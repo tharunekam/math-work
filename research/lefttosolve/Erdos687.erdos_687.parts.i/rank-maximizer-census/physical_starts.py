@@ -6,7 +6,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import combinations
-from math import prod
+from math import prod, gcd, isqrt
 from pathlib import Path
 import json
 
@@ -86,13 +86,69 @@ def check(k, seed, raw):
     return len(cubes)
 
 
+def check_examples_and_spectrum(rank, group, model, spectrum, certificates):
+    @cache
+    def prime(p):
+        if p <= 100000:
+            return p >= 2 and all(p % d for d in range(2, isqrt(p)+1))
+        factors = certificates[str(p)]
+        assert len({q for q, _, _ in factors}) == len(factors)
+        known = 1
+        for raw_q, e, a in factors:
+            q = int(raw_q)
+            assert q < p and e > 0 and prime(q)
+            known *= q ** e
+            assert pow(a, p-1, p) == 1
+            assert gcd(pow(a, (p-1)//q, p)-1,p) == 1
+        return (p-1) % known == 0 and known**2 > p
+
+    start = int(group["firstStart"])
+    support = model["smallPrimes"] + [int(p) for _,p in model["extraPrimeByOffset"]]
+    assert all((start+t) % int(p) == 0 for t,p in model["extraPrimeByOffset"])
+    assert len(set(support)) == len(support) == int(rank)
+    assert all(prime(p) for p in support)
+    radical = prod(support)
+    assert str(radical) == model["radical"]
+    assert [i for i in range(group["gap"]+1) if gcd(start+i,radical)==1] == [0,group["gap"]]
+
+    cubes = [tuple(map(tuple, c["fixed"])) for c in group["cylinders"]]
+    holes = [c["holes"] for c in group["cylinders"]]
+    @cache
+    def partition(state):
+        if not state:
+            return {}
+        if all(not conditions for _,conditions in state):
+            d = max(len(holes[i]) for i,_ in state)
+            top = [holes[i] for i,_ in state if len(holes[i]) == d]
+            counts = Counter(t for h in top for t in h)
+            return {(d,len(top),sum(v*v for v in counts.values())): Fraction(1)}
+        frequencies = Counter(p for _,conditions in state for p,_ in conditions)
+        p = max(frequencies, key=frequencies.get)
+        allowed = {r for _,conditions in state for q,r in conditions if q==p}
+        buckets = Counter()
+        for value,weight in [(r,1) for r in allowed] + [(None,p-len(allowed))]:
+            if not weight:
+                continue
+            child = tuple((i,tuple((q,v) for q,v in cond if q!=p)) for i,cond in state
+                          if all(q!=p or v==value for q,v in cond))
+            for key,mass in partition(child).items():
+                buckets[key] += weight*mass/p
+        return dict(buckets)
+    masses = partition(tuple(enumerate(cubes)))
+    predicted = {(v["degree"],v["leading"],v["variance"]): Fraction(*map(int,v["density"]))
+                 for v in spectrum}
+    assert masses == predicted
+
 def main():
     seeds = json.loads((HERE/"balanced-input.json").read_text())
     data = json.loads((HERE/"physical-starts.json").read_text())
+    models = json.loads((HERE/"first-witnesses.json").read_text())
+    spectra = json.loads((HERE/"multiplicity-spectrum.json").read_text())
     total = 0
     for k, group in data.items():
         count = check(int(k), seeds[k], group)
         print(f"rank {k}: {count} cylinders; first start {group['firstStart']}")
+        check_examples_and_spectrum(k, group, models["examples"][k], spectra[k], models["primality"])
         total += count
     assert total == 102
     print("All 102 cylinders, 14 exact densities, first starts and least periods verified.")

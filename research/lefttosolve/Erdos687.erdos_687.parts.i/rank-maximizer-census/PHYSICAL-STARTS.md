@@ -44,3 +44,5 @@ The density of a system is the reciprocal product of its primes. We computed the
 | 43 | 610 | 2 | 84419989154651374591226707880455708908264845813204416715136102992601675601 |
 
 Run `python3 physical_starts.py` to re-enumerate all normalized phases, check their projections and compute every density, least period and first start from the fixed congruences. The balanced-input completeness premise is the published Ziller enumeration cited in the [rank classification](README.md).
+
+[Exact multiplicity, Gaussian fluctuations and first realizing squarefree moduli](MULTIPLICITIES.md)
