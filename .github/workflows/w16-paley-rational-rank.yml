@@ -51,6 +51,8 @@ jobs:
         working-directory: patch/research/lefttosolve/Erdos77.erdos_77/paley17-rational-rank/
         run: |
           set -euo pipefail
+          node verify_rank_nine.js > "$RUNNER_TEMP/paley17-spectrum.json"
+          diff --strip-trailing-cr -u rank-nine-minors.json "$RUNNER_TEMP/paley17-spectrum.json"
           node verify_projective.js > "$RUNNER_TEMP/paley17-projective.json"
           diff --strip-trailing-cr -u projective-census.json "$RUNNER_TEMP/paley17-projective.json"
       - name: Install the hash-pinned Windows Lean release
@@ -77,12 +79,13 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Compile the exact rational rank witness and audit its five named declarations
+      - name: Compile the rational rank witness and its rank-nine determinant constraints
         working-directory: formal
         run: |
           set -euo pipefail
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-rational-rank/RamseyPaleyRational.lean > ../staged/RamseyPaleyRational.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-rational-rank/RamseyPaleyRankNine.lean > ../staged/RamseyPaleyRankNine.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-rational-rank/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
