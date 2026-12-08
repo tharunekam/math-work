@@ -1,0 +1,53 @@
+import ElementaryOrder
+import OptimalOrder001
+import OptimalOrder002
+import OptimalOrder111
+import OptimalOrder446
+import OptimalOrder447
+import OptimalOrder450
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.OptimalPrimeGraph
+open A154258.Elliptic A154258.KernelPratt A154258.Pocklington
+
+
+theorem prime_156057142362405642626765773 : Nat.Prime 156057142362405642626765773 := by
+  apply prime_from_factor_list (F:=156057142362405642626765772) (w:=5) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [2,2,3,11,107,827,13360429867023845339] (by decide +kernel)
+  · intro p mem
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact prime_2
+    · exact prime_2
+    · exact prime_3
+    · exact prime_11
+    · exact prime_107
+    · exact prime_827
+    · exact prime_13360429867023845339
+  · exact power_one (lowBits 90 156057142362405642626765772) (by decide +kernel) (by decide +kernel)
+  · intro p mem
+    have check_2 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/2)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/2) 78028571181202821313382886 (lowBits 90 (156057142362405642626765772/2)) (by decide +kernel) (by decide +kernel)
+    have check_3 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/3)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/3) 40460588811212180798513489 (lowBits 90 (156057142362405642626765772/3)) (by decide +kernel) (by decide +kernel)
+    have check_11 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/11)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/11) 105957362280777955702371183 (lowBits 90 (156057142362405642626765772/11)) (by decide +kernel) (by decide +kernel)
+    have check_107 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/107)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/107) 35313158694905095312630149 (lowBits 90 (156057142362405642626765772/107)) (by decide +kernel) (by decide +kernel)
+    have check_827 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/827)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/827) 49974581234734214150551345 (lowBits 90 (156057142362405642626765772/827)) (by decide +kernel) (by decide +kernel)
+    have check_13360429867023845339 : ∃ v : ZMod 156057142362405642626765773, ((5 : ZMod 156057142362405642626765773)^(156057142362405642626765772/13360429867023845339)-1)*v=1 :=
+      unit_check 156057142362405642626765773 5 (156057142362405642626765772/13360429867023845339) 99547084137787308165743570 (lowBits 90 (156057142362405642626765772/13360429867023845339)) (by decide +kernel) (by decide +kernel)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact check_2
+    · exact check_2
+    · exact check_3
+    · exact check_11
+    · exact check_107
+    · exact check_827
+    · exact check_13360429867023845339
+
+#print axioms prime_156057142362405642626765773
+end A154258.OptimalPrimeGraph

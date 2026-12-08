@@ -1,0 +1,43 @@
+import ElementaryOrder
+import OptimalOrder001
+import OptimalOrder437
+import OptimalOrder438
+import OptimalOrder442
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.OptimalPrimeGraph
+open A154258.Elliptic A154258.KernelPratt A154258.Pocklington
+
+
+theorem prime_11463819737564624158148160437 : Nat.Prime 11463819737564624158148160437 := by
+  apply prime_from_factor_list (F:=11463819737564624158148160436) (w:=2) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [2,2,503,306829,18569703410096869607] (by decide +kernel)
+  · intro p mem
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl
+    · exact prime_2
+    · exact prime_2
+    · exact prime_503
+    · exact prime_306829
+    · exact prime_18569703410096869607
+  · exact power_one (lowBits 96 11463819737564624158148160436) (by decide +kernel) (by decide +kernel)
+  · intro p mem
+    have check_2 : ∃ v : ZMod 11463819737564624158148160437, ((2 : ZMod 11463819737564624158148160437)^(11463819737564624158148160436/2)-1)*v=1 :=
+      unit_check 11463819737564624158148160437 2 (11463819737564624158148160436/2) 5731909868782312079074080218 (lowBits 96 (11463819737564624158148160436/2)) (by decide +kernel) (by decide +kernel)
+    have check_503 : ∃ v : ZMod 11463819737564624158148160437, ((2 : ZMod 11463819737564624158148160437)^(11463819737564624158148160436/503)-1)*v=1 :=
+      unit_check 11463819737564624158148160437 2 (11463819737564624158148160436/503) 5377218059058801928235608273 (lowBits 96 (11463819737564624158148160436/503)) (by decide +kernel) (by decide +kernel)
+    have check_306829 : ∃ v : ZMod 11463819737564624158148160437, ((2 : ZMod 11463819737564624158148160437)^(11463819737564624158148160436/306829)-1)*v=1 :=
+      unit_check 11463819737564624158148160437 2 (11463819737564624158148160436/306829) 6356504225788787861510461198 (lowBits 96 (11463819737564624158148160436/306829)) (by decide +kernel) (by decide +kernel)
+    have check_18569703410096869607 : ∃ v : ZMod 11463819737564624158148160437, ((2 : ZMod 11463819737564624158148160437)^(11463819737564624158148160436/18569703410096869607)-1)*v=1 :=
+      unit_check 11463819737564624158148160437 2 (11463819737564624158148160436/18569703410096869607) 213542818662347064467987013 (lowBits 96 (11463819737564624158148160436/18569703410096869607)) (by decide +kernel) (by decide +kernel)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl
+    · exact check_2
+    · exact check_2
+    · exact check_503
+    · exact check_306829
+    · exact check_18569703410096869607
+
+#print axioms prime_11463819737564624158148160437
+end A154258.OptimalPrimeGraph
