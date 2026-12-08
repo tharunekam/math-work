@@ -30,7 +30,8 @@ private noncomputable def extend (s : Stage) : Stage := by
   let p := nextPrime s
   let L := 2*p*p
   obtain ⟨hp,above,_⟩ := next_spec s
-  have two : 2 < p := lt_of_le_of_lt s.two above
+  have oldBound : s.cap < p := above
+  have two : 2 < p := lt_of_le_of_lt s.two oldBound
   have pl : 2*p ≤ L := by
     have h := Nat.mul_le_mul_left (2*p) (show 1≤p by omega)
     simpa only [Nat.mul_one] using h
@@ -63,7 +64,8 @@ private def members (s : Stage) (x : ℕ) : Prop := ∃ n, (stages s n).mem x
 
 private theorem cap_step (s : Stage) (n : ℕ) :
     (stages s (n+1)).cap = 4*(nextPrime (stages s n))^2 := by
-  change 2*_ * _ + 2*_ * _ = 4*_ ^2
+  let p := nextPrime (stages s n)
+  change 2*p*p+2*p*p = 4*p^2
   ring
 
 private theorem cap_increases (s : Stage) (n : ℕ) :
@@ -91,4 +93,119 @@ private theorem union_sidon (s : Stage) : Sidon (members s) := by
     (persists s (by dsimp [n]; omega) hi) (persists s (by dsimp [n]; omega) hj)
     (persists s (by dsimp [n]; omega) hk) (persists s (by dsimp [n]; omega) hl) eq
 
+private theorem seed_prefix (s : Stage) {x : ℕ} (hx : x≤s.cap) :
+    members s x ↔ s.mem x := by
+  have below : ∀ n, s.cap ≤ (stages s n).cap := by
+    intro n
+    induction n with
+    | zero => exact le_rfl
+    | succ n ih => exact ih.trans (cap_increases s n).le
+  constructor
+  · rintro ⟨n,hn⟩
+    induction n with
+    | zero => exact hn
+    | succ n ih =>
+      rcases hn with old | ⟨b,_,eq⟩
+      · exact ih old
+      · let p := nextPrime (stages s n)
+        have lt : (stages s n).cap < p := (next_spec _).2.1
+        have h := below n
+        change x = 2*p*p+b at eq
+        nlinarith [Nat.le_mul_self p]
+  · exact fun h => ⟨0,h⟩
+
+private theorem points_at_end (s : Stage) (n : ℕ) :
+    nextPrime (stages s n) ≤ count (members s) (stages s (n+1)).cap := by
+  let p := nextPrime (stages s n)
+  let L := 2*p*p
+  let g := fun i => L+parabola p i
+  have pos : 0 < p := by
+    have h := (next_spec (stages s n)).2.1
+    have h' := (stages s n).two
+    dsimp [p]; omega
+  have different {i j : ℕ} (eq : g i=g j) : i=j := by
+    change L+parabola p i=L+parabola p j at eq
+    rcases lt_trichotomy i j with h | h | h
+    · have := parabola_spacing pos h; omega
+    · exact h
+    · have := parabola_spacing pos h; omega
+  let xs := (List.range p).map g
+  have unique : xs.Nodup := List.pairwise_map.mpr
+    (List.nodup_range.imp_of_mem (fun _ _ ne eq => ne (different eq)))
+  have cover : xs ⊆ points (members s) (stages s (n+1)).cap := by
+    rintro x hx
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
+    have hi' := List.mem_range.mp hi
+    have upper := parabola_bound (p:=p) hi'
+    have hpos : 0<L := Nat.mul_pos (by omega : 0<2*p) pos
+    have mem : members s (g i) := ⟨n+1,Or.inr ⟨parabola p i,⟨i,hi',rfl⟩,rfl⟩⟩
+    have hcap : (stages s (n+1)).cap = L+L := rfl
+    have small : g i ≤ (stages s (n+1)).cap := by
+      change parabola p i+p<L at upper
+      rw [hcap]; dsimp [g]; omega
+    have positive : 0<g i := by dsimp [g]; omega
+    simp [points,Nat.lt_succ_iff,small,positive,mem]
+  simpa [xs,count] using unique.length_le_of_subset cover
+
+private theorem bracket (D : ℕ → ℕ) (N n : ℕ)
+    (lo : D 1≤N) (hi : N<D (n+2)) :
+    ∃ k, D (k+1)≤N ∧ N<D (k+2) := by
+  induction n with
+  | zero => exact ⟨0,lo,hi⟩
+  | succ n ih =>
+    by_cases prior : N<D (n+2)
+    · exact ih prior
+    · exact ⟨n+1,Nat.le_of_not_gt prior,hi⟩
+
+private theorem all_cutoffs (s : Stage) {N : ℕ} (large : (stages s 1).cap ≤ N) :
+    N ≤ 256*(count (members s) N)^4 := by
+  have wide := cap_ge_index s (N+2)
+  obtain ⟨k,lower,upper⟩ := bracket (fun n => (stages s n).cap) N N large (by omega)
+  let p := nextPrime (stages s k)
+  let q := nextPrime (stages s (k+1))
+  let A := count (members s) N
+  have prev : (stages s (k+1)).cap = 4*p^2 := cap_step s k
+  have next : (stages s (k+2)).cap = 4*q^2 := cap_step s (k+1)
+  have seen : p ≤ A := (points_at_end s k).trans (count_mono _ lower)
+  have small : q ≤ 8*p^2 := by
+    have h := (next_spec (stages s (k+1))).2.2
+    change q ≤ 2*(stages s (k+1)).cap at h
+    rw [prev] at h
+    omega
+  change N < (stages s (k+2)).cap at upper
+  calc
+    N ≤ 4*q^2 := by omega
+    _ ≤ 4*(8*p^2)^2 := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left small 2)
+    _ = 256*p^4 := by ring
+    _ ≤ 256*A^4 := Nat.mul_le_mul_left 256 (Nat.pow_le_pow_left seen 4)
+
+/-- Every prescribed finite positive Sidon seed extends to one unbounded Sidon
+set attaining a fourth-power bound everywhere beyond a threshold and the
+square-root bound of constant one half on arbitrarily large endpoints. -/
+theorem seeded_fourth_power_and_square_root (P : ℕ → Prop) (B : ℕ)
+    (bounded : ∀ x, P x → 0<x ∧ x≤B) (ps : Sidon P) :
+    ∃ A : ℕ → Prop, (∀ x, x≤B → (A x ↔ P x)) ∧ Sidon A ∧
+      (∀ M, ∃ x, M<x ∧ A x) ∧
+      (∃ T, ∀ N, T≤N → N≤256*(count A N)^4) ∧
+      ∀ M, ∃ N, M<N ∧ N≤4*(count A N)^2 := by
+  let s : Stage := ⟨P,max 2 B,le_max_left _ _,
+    fun x hx => ⟨(bounded x hx).1,(bounded x hx).2.trans (le_max_right _ _)⟩,ps⟩
+  refine ⟨members s, fun x hx => seed_prefix s (hx.trans (le_max_right 2 B)),
+    union_sidon s, ?_, ⟨(stages s 1).cap,fun _ h => all_cutoffs s h⟩, ?_⟩
+  · intro M
+    let p := nextPrime (stages s M)
+    have above : (stages s M).cap < p := (next_spec _).2.1
+    have ge := cap_ge_index s M
+    have positive : 0<p := by omega
+    refine ⟨2*p*p + parabola p 0, ?_, M+1, Or.inr ⟨_,⟨0,positive,rfl⟩,rfl⟩⟩
+    nlinarith [Nat.le_mul_self p]
+  · intro M
+    have ge := cap_ge_index s (M+1)
+    refine ⟨(stages s (M+1)).cap, by omega, ?_⟩
+    calc
+      (stages s (M+1)).cap = 4*(nextPrime (stages s M))^2 := cap_step s M
+      _ ≤ _ := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (points_at_end s M) 2)
+
 end DenseSidon.BertrandChain
+
+#print axioms DenseSidon.BertrandChain.seeded_fourth_power_and_square_root
