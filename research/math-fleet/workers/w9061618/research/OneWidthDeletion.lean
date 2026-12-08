@@ -21,7 +21,7 @@ private theorem near_width {k s : ℕ} (le : k ≤ 4*s) : width k ≤ width s + 
   have small : s+1 < 2^(width s) := Nat.lt_log2_self
   have bound : k+1 < 2^(width s+2) := by
     rw [Nat.pow_add]
-    norm_num
+    change k + 1 < 2 ^ width s * 4
     omega
   change (k + 1).log2 + 1 ≤ width s + 2
   exact (Nat.log2_lt (show k + 1 ≠ 0 by omega)).mpr bound
@@ -125,6 +125,20 @@ theorem owner_separation {V : ℕ → ℕ} (g : Geometry V) {k s : ℕ} (hk : 25
     nlinarith only [upper,prev,wprev,delta,coeff,kr,growth,large]
   exact_mod_cast result
 
+/-- Once height 256 is reached, the lower quadratic volume growth pays for
+the entire possible width jump and still gains at least 96 deletion bits. -/
+theorem deletion_jump {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k)
+    (rise : V k+k ≤ V (k+1)) : deletions V k + 96 ≤ deletions V (k+1) := by
+  unfold deletions
+  rw [← Nat.floor_add_natCast (nonnegative g hk) 96]
+  apply Nat.floor_le_floor
+  have kr : (256:ℝ) ≤ k := by exact_mod_cast hk
+  have step : (V k:ℝ)+(k:ℝ) ≤ (V (k+1):ℝ) := by exact_mod_cast rise
+  have w : (width (k+1):ℝ) ≤ (width k:ℝ)+1 := by exact_mod_cast LogCritical.width_step k
+  have change := mul_le_mul_of_nonneg_left step (show 0≤rate by linarith [rate_bounds.1])
+  have cost := mul_nonneg (show 0≤rate-2/5 by linarith [rate_bounds.1]) (Nat.cast_nonneg k : (0:ℝ)≤_)
+  nlinarith only [change,cost,kr,w]
+
 theorem deletion_step {V : ℕ → ℕ} {k : ℕ} (hk : 256 ≤ k)
     (rise : V k+k ≤ V (k+1)) : deletions V k ≤ deletions V (k+1) := by
   apply Nat.floor_le_floor
@@ -159,3 +173,5 @@ end DenseSidon.MixedRadix.OneWidth
 
 #print axioms DenseSidon.MixedRadix.OneWidth.owner_separation
 #print axioms DenseSidon.MixedRadix.OneWidth.deletion_step
+
+#print axioms DenseSidon.MixedRadix.OneWidth.deletion_jump

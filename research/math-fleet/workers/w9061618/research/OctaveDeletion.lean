@@ -1,3 +1,4 @@
+import E39WeightedDeletion
 import OctavePrimeHeight
 import CompleteDeletionBound
 
@@ -121,6 +122,37 @@ theorem erased_length (K : ℕ) :
   rw [List.length_range,←Nat.mul_assoc] at t
   exact t
 
+/-- Summing the dyadic deletion allowance at the actual height removes one
+factor of K+1 from the cumulative deletion bound. -/
+theorem erased_geometric (K : ℕ) :
+    (erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K + 1) := by
+  let charge (k : ℕ) := ((List.range (k+1)).flatMap (table k)).length
+  have empty (k : ℕ) (low : k < 257) : charge k = 0 := by
+    have nilRow (s : ℕ) : table k s = [] := by
+      classical
+      simp [table,show ¬257 ≤ k by omega]
+    simp [charge,nilRow]
+  have bound (k : ℕ) (le : k ≤ K) : charge k ≤ 4*(K+1)*2^(deletionBits k) := by
+    have rows (s : ℕ) (hs : s ∈ List.range (k+1)) :
+        (table k s).length ≤ 2^(2+deletionBits k) :=
+      row_length (by have h := List.mem_range.mp hs; omega) (Nat.le_refl k)
+    have sum := flatMap_bound (table k) (List.range (k+1)) _ rows
+    change ((List.range (k+1)).flatMap (table k)).length ≤ _
+    calc
+      _ ≤ (k+1)*2^(2+deletionBits k) := by simpa only [List.length_range] using sum
+      _ ≤ (K+1)*2^(2+deletionBits k) :=
+        Nat.mul_le_mul_right _ (Nat.add_le_add_right le 1)
+      _ = 4*(K+1)*2^(deletionBits k) := by rw [Nat.pow_add]; ring
+  have gain (k : ℕ) (large : 257 ≤ k) : deletionBits k + 1 ≤ deletionBits (k+1) := by
+    have j := OneWidth.deletion_jump geometry (show 256 ≤ k by omega)
+      (show volume k + k ≤ volume (k+1) by have h := (volume_step k).1; omega)
+    change OneWidth.deletions volume k + 1 ≤ OneWidth.deletions volume (k+1)
+    omega
+  have exactSum := E39WeightedDeletion.actual_size (fun k => (List.range (k+1)).flatMap (table k)) (K+1)
+  change (erased K).length = E39WeightedDeletion.chargeSum charge (K+1) at exactSum
+  rw [exactSum]
+  exact E39WeightedDeletion.geometric charge deletionBits 257 (4*(K+1)) K empty bound gain
+
 theorem erased_budget {k : ℕ} (hk : 256≤k) :
     16*(labelBits k*(erased k).length) ≤ 2^(labelBits k) :=
   (Nat.mul_le_mul_left 16 (Nat.mul_le_mul_left (labelBits k) (erased_length k))).trans
@@ -203,3 +235,5 @@ end DenseSidon.MixedRadix.OctaveVolume
 #print axioms DenseSidon.MixedRadix.OctaveVolume.list_size
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_budget
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_mem
+
+#print axioms DenseSidon.MixedRadix.OctaveVolume.erased_geometric

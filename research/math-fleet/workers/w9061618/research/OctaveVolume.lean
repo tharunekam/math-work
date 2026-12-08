@@ -55,7 +55,6 @@ theorem volume_bounds (k : ℕ) :
   | zero => decide
   | succ k ih =>
     obtain ⟨lo,hi⟩ := volume_step k
-    change (k+1)*(k+1+1) ≤ 2*volume (k+1) ∧ 2*volume (k+1) ≤ (k+1)*(k+1+3)
     rw [show (k+1)*(k+1+1)=k*(k+1)+2*(k+1) by ring,
       show (k+1)*(k+1+3)=k*(k+3)+2*(k+2) by ring]
     omega
