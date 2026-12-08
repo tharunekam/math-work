@@ -8,7 +8,13 @@ const trim=p=>{p=p.slice();while(p.length&&p.at(-1)===0n)p.pop();return p;};
 const prim=p=>{p=trim(p);const g=p.reduce(bGcd,0n);return g?p.map(x=>x/g):p;};
 const plus=(p,q,s=1n)=>trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||0n)+s*(q[i]||0n)));
 const prod=(p,q)=>{const r=Array(p.length+q.length).fill(0n);for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]+=p[i]*q[j];return trim(r);};
-const H=[1,3,4,7,9,12,13];
+const extensions=[[16],[19],[21],[16,19],[16,21]];
+const tail=process.argv.slice(2).map(Number);
+if(tail.length&&!extensions.some(v=>String(v)===String(tail)))throw Error("unsupported base tail");
+const H=[1,3,4,7,9,12,13,...tail];
+for(const R of [9,12])for(const a of H)for(const b of H)for(const c of H){
+ if(R*(4*a*b-(a+b-c)**2)===a*b*c)throw Error("old pin present");
+}
 function curves(R){const F=[],put=x=>F.push(x.map(BigInt)),uni=(a,b,c)=>{put([a,0,0,b,0,c]);put([0,0,a,0,b,c]);};
  uni(0,1,-3*R);
  for(const a of H)uni(1,-4*R,R*a);
@@ -62,7 +68,7 @@ function atPin(P,idx,t){const R=P[idx],{a,b,c,d,prod}=t,inv=Imul(R,inversePositi
  go(I,initial);return {visits,ex,maxsize};}
 function grade(){const B=boxes();let thinX=0,thinY=0,physical=0,pins=0,visits=0,maxsize=0,physical9=0,physical12=0;const un=[];
  for(const [x,y] of B.items){
- const P=[...P0,x,y];if(!triples(P,x).length){thinX++;continue;}if(y[1]<13n*S&&!triples(P,y).length){thinY++;continue;}physical++;let good=false;
+ const P=[...P0,x,y];if(!triples(P,x).length){thinX++;continue;}if(y[1]<BigInt(Math.max(...H))*S&&!triples(P,y).length){thinY++;continue;}physical++;let good=false;
  for(const idx of [4,5]){let max=-1;for(const t of triples(P,P[idx])){const a=atPin(P,idx,t);pins++;visits+=a.visits;maxsize=Math.max(maxsize,a.maxsize);max=Math.max(max,a.ex);if(max>0)break;}
  if(max<=0){good=true;if(idx===4)physical9++;else physical12++;break;}}
  if(!good)un.push([x.map(String),y.map(String)]);
