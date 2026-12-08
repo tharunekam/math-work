@@ -1,4 +1,5 @@
 import CappedObserverInputs
+import CappedRealStar
 
 noncomputable section
 namespace Erdos132.CappedStar

@@ -1,4 +1,4 @@
-import CappedRealStar
+import CappedStarCharts
 import CappedHeptagon5483
 import CappedHexNormalization
 
