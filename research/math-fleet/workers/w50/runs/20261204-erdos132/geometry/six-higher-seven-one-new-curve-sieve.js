@@ -31,8 +31,10 @@ function makeSevenProbe(chart){const b=unknowns(chart),{all,G,T,resultant,comps}
   }
  }else for(let r=0;r<G.length;r++)for(let i=0;i<G[r].length;i++){
   const p=initial(G[r][i]);if(!p){remaining.push([r,i,'generic']);continue;}if(p.length<2)continue;
+  const cache=new Map();const cutpair=(k,l)=>{if(k>l)[k,l]=[l,k];const id=k*8+l;if(!cache.has(id))cache.set(id,rootCut(p,pair(k,l)));return cache.get(id);};
+  const others=Array.from({length:G.length},(_,j)=>j).filter(j=>j!==r);const A=cutpair(others[0],others[1]),B=cutpair(others[2],others[3]);if(A.length===1&&B.length===1)continue;
   const failed=[];for(let rare=0;rare<G.length;rare++){let a=p;const T=[];for(let k=0;k<G.length;k++)if(k!==r&&k!==rare)T.push(k);
-   for(let offset=1;offset<T.length&&a.length>1;offset++)for(let z=0;z+offset<T.length&&a.length>1;z++){const k=T[z],l=T[z+offset];a=rootCut(a,pair(k,l));runs++;}
+   for(let offset=1;offset<T.length&&a.length>1;offset++)for(let z=0;z+offset<T.length&&a.length>1;z++){const k=T[z],l=T[z+offset];a=pg(a,cutpair(k,l));runs++;}
    if(a.length>1)failed.push(rare);
   }if(failed.length)remaining.push([r,i,failed]);}
  return {anchors:oldOnlyCase?[]:[anchor1,anchor2],tested,removed,empty,runs,remaining};}
