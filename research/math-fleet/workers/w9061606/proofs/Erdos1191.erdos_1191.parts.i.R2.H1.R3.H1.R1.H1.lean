@@ -811,20 +811,21 @@ theorem band_square {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0∉S)
   change H^2*(H*(count S H)^2+mass (increment S H) n) ≤
     H*(H+H)*(H*count S (H*H)+H^2) at cap
   have hs : mass (increment S H) n ≤ 6*H^2 := by
-    refine Nat.le_of_mul_le_mul_left (a:=H^2) ?_ (by positivity)
+    refine Nat.le_of_mul_le_mul_left (c:=H^2) ?_ (by positivity)
     have up := Nat.mul_le_mul_left (2*H^3) bound
     nlinarith only [cap,up,Nat.zero_le (H^3*(count S H)^2)]
   have diff (i : ℕ) : shell S (n+i)=increment S H (i+1) := by
     simp only [shell,increment,H,Nat.add_one_sub_one]
-    rw [show n+i+1=n+(i+1) by omega,pow_add,pow_add]
+    rw [show n+i+1=n+(i+1) by omega, pow_add n (i+1), pow_add n i]
   let f (i : ℕ) := 2^(n-(i+1))*shell S (n+i)
   have cs := sum_mul_sq_le_sq_mul_sq (range n) (fun _ => (1:ℕ)) f
   have eq : (∑ i ∈ range n, f i^2)=mass (increment S H) n := by
     rw [mass_eq_sum]
     exact sum_congr rfl (fun i _ => by simp only [f,mul_pow,two_sq,diff])
   have c : (band S n n)^2 ≤ n*mass (increment S H) n := by
-    simpa only [one_mul,one_pow,sum_const,card_range,nsmul_eq_mul,mul_one,eq] using cs
-  exact c.trans (by nlinarith only [Nat.mul_le_mul_left n hs])
+    change (∑ i ∈ range n, f i)^2 ≤ _
+    simpa only [one_mul,one_pow,sum_const,card_range,nsmul_eq_mul,Nat.cast_id,mul_one,eq] using cs
+  exact c.trans (by simpa only [H, Nat.mul_left_comm, Nat.mul_comm, Nat.mul_assoc] using Nat.mul_le_mul_left n hs)
 
 private theorem split_square (a b : ℕ) : 3*(a+b)^2≤4*a^2+12*b^2 := by
   zify
@@ -870,7 +871,7 @@ theorem prefix_band_square {S : Finset ℕ} (sid : IsSidon (S:Set ℕ)) (pos : 0
   have incl : 2^k*band S 0 n ≤ band S 0 (n+k) := by rw [band_add]; omega
   have scaled := Nat.pow_le_pow_left incl 2
   rw [mul_pow,two_sq] at scaled
-  refine Nat.le_of_mul_le_mul_left (a:=4^k) ?_ (by positivity)
+  refine Nat.le_of_mul_le_mul_left (c:=4^k) ?_ (by positivity)
   have rhs := Nat.mul_le_mul_right (64*4^n*4^k) upper
   nlinarith only [big,scaled,rhs]
 
@@ -894,7 +895,7 @@ private theorem weight_sum_bound (S : Finset ℕ) (k : ℕ) :
     have h := sum_le_sum (s:=S.filter (·≤1)) (fun x _ =>
       shell_weight (k:=k) (j:=0) (a:=x) (by omega) (by simp))
     simpa only [Nat.sub_zero,pow_zero,band,sum_range_zero,mul_zero,add_zero,
-      sum_const,nsmul_eq_mul,count,mul_comm] using h
+      sum_const,nsmul_eq_mul,Nat.cast_id,count,zero_mul,mul_comm] using h
   | succ j ih =>
     intro hj
     let U := S.filter (·≤4^j)
@@ -912,17 +913,17 @@ private theorem weight_sum_bound (S : Finset ℕ) (k : ℕ) :
       shell_weight (k:=k) (show j≤k by omega) (high x hx))
     have card : (V \ U).card=shell S j := card_sdiff_of_subset uv
     have tail : (∑ x ∈ V \ U, weight (4^k) x) ≤ 2^(k-j)*shell S j := by
-      simpa only [sum_const,nsmul_eq_mul,card,mul_comm] using hsum
+      simpa only [sum_const,nsmul_eq_mul,card,Nat.cast_id,mul_comm] using hsum
     have prev := ih (by omega)
     have joined := add_le_add tail prev
     change _+(∑ x ∈ U, weight (4^k) x)≤_ at joined
     rw [sum_sdiff uv] at joined
-    have rec : band S 0 (j+1)=2*band S 0 j+shell S j := by
+    have band_succ : band S 0 (j+1)=2*band S 0 j+shell S j := by
       rw [band_add]
       simp [band]
     have pw : (2:ℕ)^(k-j)=2*2^(k-(j+1)) := by
       rw [←pow_succ',show k-(j+1)+1=k-j by omega]
-    rw [rec]
+    rw [band_succ]
     rw [pw] at joined
     nlinarith only [joined]
 
@@ -1049,7 +1050,9 @@ theorem weighted_code {A : Set ℕ} {b : ℕ → ℕ}
   calc
     weighted A N = ∑ p ∈ pairs A N N, Nat.sqrt (N / b (p.2-p.1)) := by
       exact sum_congr rfl (fun p hp => by rw [lab p hp] <;> rfl)
-    _ = ∑ i ∈ observed A N N, Nat.sqrt (N / b i) := (sum_image inj).symm
+    _ = ∑ i ∈ observed A N N, Nat.sqrt (N / b i) := by
+      unfold observed
+      rw [sum_image inj]
     _ = ∑ i ∈ Icc 1 N, Nat.sqrt (N / b i) := by
       apply sum_subset inc
       intro i hi hmissing
@@ -1126,7 +1129,9 @@ theorem regular_transport (A : Set ℕ) (positive : ∀ a ∈ A, 1 ≤ a) (sid :
   obtain ⟨U, low⟩ := weighted_eventual_lower (A:=A) (d:=d) (J:=J) (by
     intro j hj
     rw [cardinal_id positive]
-    simpa only [Nat.mul_right_comm, Nat.mul_assoc, Nat.mul_comm] using (lower j hj).le)
+    calc
+      2 ^ j ≤ d * (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j := (lower j hj).le
+      _ = _ := by ac_rfl)
   have hi := regular_upper sid (C:=C) (J:=J) (by
     intro j hj
     rw [cardinal_id positive]
