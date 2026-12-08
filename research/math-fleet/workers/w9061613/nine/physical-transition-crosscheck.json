@@ -1,0 +1,15 @@
+{
+  "scope": "Cross-check of the full five-row transfer against direct enumeration of physically disjoint anchored selections",
+  "physical_semantics": "ef20dae1d989f0e851a27a4fe3e48568a49daf17",
+  "kernel_candidate": "00598c1a1917b3e38c9fcacb6d357eed5351bb64",
+  "independent_numeric_replay": {
+    "profiles": 99,
+    "distinct": 87,
+    "edges": 84,
+    "states": 1103,
+    "pairs": 108306,
+    "disagreements": 0
+  },
+  "formula": "Given incoming masks a,b and current holes h, enumerate all disjoint anchored sets with occupancy (x,y,z), require a&h=0, (a|h)&x=0, b&y=0, ((a|h|x)&31)=31, and return 128*(b|y)+z. Direct enumeration and the MRV transfer yield identical next sets on every tabulated step.",
+  "kernel_verified": false
+}
