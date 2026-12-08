@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { PP, Q, Z0, Z1, differences, masks, minus, plus, pseudo, rows, scale, times } from './sharp-stars-generic-rank.mjs';
 import { SCALE, actualLists, ceil, comparisons, deriv, evsign, exactDiv, floor, iAdd, iDiv, iEval, iMul, iPoly, ic, inside, labelsByIndex, permittedRows, primitive, resultants, squareRoot, strip, sturm, survivors, sylvester, variation, zgcd } from './sharp-stars-low-order.mjs';
 
@@ -55,6 +56,7 @@ function verifyCandidateAt(candidate,required,kI){
  return {rootBox:kI.map(String),tuples:candidate.sets.length,pruned,rank,deepest,unresolved};
 }
 
+function verifyEleven(){
 const base=survivors(resultants,2), candidates=actualLists(base);
 const specialZero=base.zsets.filter(set=>actualLists({polys:[{p:'',sets:[set]}]}).length);
 if(JSON.stringify(specialZero)!=='[[8,11]]')throw Error('unexpected reciprocal curve');
@@ -83,4 +85,9 @@ for(const [name,tests] of targets){
  if(run.some(c=>c.roots.some(r=>r.unresolved.length)))throw Error('unresolved '+name);
  outputs[name]={polynomials:run.length,rootCount:run.reduce((s,c)=>s+c.roots.length,0),forests:tests.reduce((s,c)=>s+c.sets.length,0),maximumDepth:Math.max(...run.flatMap(c=>c.roots.map(r=>r.deepest))),records:run};
 }
-console.log(JSON.stringify(outputs,null,2));
+return outputs;
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+ console.log(JSON.stringify(verifyEleven(),null,2));
+}
+export { allRootBoxes, removeAtRoot, verifyCandidateAt };
