@@ -23,7 +23,7 @@ diff -u --strip-trailing-cr <(printf 'A\t%s\n' "$child" "$reduction" | sort) "$r
 test -z "$(git status --porcelain)"
 test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
 test "$(git hash-object "$reduction")" = 0157684385578417e6d6891a8e007ca78f0be708
-test "$(git hash-object "$child")" = 14a0b519a0fa6bb4189f95cbb38485da08d5d603
+test "$(git hash-object "$child")" = 4ad8376080b3ef3fe8676209c38dd35a551238f7
 test "$(git hash-object "$parent")" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
 sha256sum "$parent" "$reduction" "$child" | tee "$result/source-sha256.txt"
 git rev-parse HEAD HEAD^ HEAD^{tree} "$BASE" > "$result/commits.txt"
