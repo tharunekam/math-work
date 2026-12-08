@@ -1,0 +1,30 @@
+{
+  "sha256": "70eb01aef7baeb97b68b2025cf762d5df89d7f0420ec8b69e64d36aa9d0259c6",
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SeedSuffixComponent.olean",
+        "SeedSuffixComponent.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.84,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "ComponentAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.82,
+      "stdout": "'SeedSuffixComponent.component' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuffixComponent.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuffixComponent.component_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuffixComponent.outside_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuffixComponent.outside_triple_even' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
