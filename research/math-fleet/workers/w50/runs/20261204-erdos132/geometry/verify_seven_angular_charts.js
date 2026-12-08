@@ -222,6 +222,8 @@ function projectedSevenSix(N,pins){
  }
  return {N,pins,p:String(p),k:String(k),w:String(w),g:String(g),phi,exp,grades};
 }
+module.exports={circularGapCensus,normalizedCircleCharts};
+if(require.main===module){
 const fs=require("node:fs"),path=require("node:path");
 const lock=JSON.parse(fs.readFileSync(path.join(__dirname,"seven-angular-charts.json"),"utf8"));
 const counts=[],rows=[];
@@ -237,3 +239,4 @@ for(const {N,pins} of all){
 }
 if(all.length!==380||high!==328||six!==40||low!==12)throw Error("host totals");
 console.log(JSON.stringify({counts,terminal:rows.length,models:charts.continuous.length,isolated:charts.discrete.length,high,six,low}));
+}
