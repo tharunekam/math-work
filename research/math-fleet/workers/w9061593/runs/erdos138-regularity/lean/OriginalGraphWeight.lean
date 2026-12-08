@@ -46,6 +46,20 @@ noncomputable def originalMarkWeight (A : Finset ((Fin m → G) × Z))
   let L (x : Fin m → G) := OMA.MixedDifferenceFaces.mixed F x (x+h) k.1
   exact ((O.filter fun x => L x=k.2).card : ℝ)/(Fintype.card (Fin m → G):ℝ)
 
+theorem original_weight_marginal_le_one [Fintype V] (A : Finset ((Fin m → G) × Z))
+    (F : (Fin m → G) → Z → V) (h : Fin m → G) (z : Z) :
+    (∑ v : V, originalMarkWeight A F h (z,v)) ≤ 1 := by
+  classical
+  let X := Fin m → G
+  have nx : 0 < (Fintype.card X:ℝ) := by exact_mod_cast Fintype.card_pos
+  let O := OMA.OriginalRectangleMass.validOriginalOrigins A h z
+  let L (x : X) := OMA.MixedDifferenceFaces.mixed F x (x+h) z
+  have eq : (∑ v : V, (O.filter fun x => L x=v).card)=O.card := by
+    simpa using Finset.sum_card_fiberwise_eq_card_filter O (univ : Finset V) L
+  change (∑ v : V, ((O.filter fun x => L x=v).card:ℝ)/(Fintype.card X:ℝ)) ≤ 1
+  rw [←sum_div,div_le_iff₀ nx,one_mul,←Nat.cast_sum,eq]
+  exact_mod_cast Finset.card_le_univ O
+
 theorem original_weight_caps [Fintype Z] [Fintype V] (A : Finset ((Fin m → G) × Z))
     (F : (Fin m → G) → Z → V) (h : Fin m → G) :
     (∀ k, 0 ≤ originalMarkWeight A F h k ∧ originalMarkWeight A F h k ≤ 1) ∧
@@ -60,16 +74,8 @@ theorem original_weight_caps [Fintype Z] [Fintype V] (A : Finset ((Fin m → G) 
     rw [one_mul]
     exact_mod_cast Finset.card_le_univ _
   · rw [Fintype.sum_prod_type]
-    have fiber (z : Z) : (∑ v : V, originalMarkWeight A F h (z,v)) ≤ 1 := by
-      let O := OMA.OriginalRectangleMass.validOriginalOrigins A h z
-      let L (x : X) := OMA.MixedDifferenceFaces.mixed F x (x+h) z
-      have eq : (∑ v : V, (O.filter fun x => L x=v).card)=O.card := by
-        simpa using Finset.sum_card_fiberwise_eq_card_filter O (univ : Finset V) L
-      change (∑ v : V, ((O.filter fun x => L x=v).card:ℝ)/(Fintype.card X:ℝ)) ≤ 1
-      rw [←sum_div,div_le_iff₀ nx,one_mul,←Nat.cast_sum,eq]
-      exact_mod_cast Finset.card_le_univ O
     calc
-      _ ≤ ∑ _z : Z, (1:ℝ) := sum_le_sum (fun z _ => fiber z)
+      _ ≤ ∑ _z : Z, (1:ℝ) := sum_le_sum (fun z _ => original_weight_marginal_le_one A F h z)
       _ = _ := by simp
 
 /-- Boolean marks and subset masks describe exactly the same vertices. -/
