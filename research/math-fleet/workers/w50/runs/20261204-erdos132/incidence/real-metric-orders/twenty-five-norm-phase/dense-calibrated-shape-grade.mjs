@@ -1,0 +1,101 @@
+// Input: node dense-calibrated-shape-grade.mjs t support comma-separated non-singleton weights.
+const [t,maxSupport]=process.argv.slice(2,4).map(Number);
+const shape=process.argv[4].split(",").map(Number);
+if(shape.some(x=>![2,3,4].includes(x))||shape.reduce((v,x)=>v+x-1,0)!==t||maxSupport<shape.length||maxSupport>25)throw Error("invalid marked profile");
+const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
+const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
+const maps=[],neigh=V.map(()=>new Int32Array(5));
+for(const a of V)for(const b of V)if(b!==a)neigh[a][mod((a%5-b%5)**2+2*((a/5|0)-(b/5|0))**2)]|=1<<b;
+for(const shift of V)for(const scale of V.slice(1))for(const sign of [1,-1]){
+ const p=V.map(i=>{const x=i%5,y=sign*(i/5|0),u=scale%5,v=scale/5|0;
+  return 1<<pack(shift%5+x*u-2*y*v,(shift/5|0)+x*v+y*u);});
+ const table=new Int32Array(5*32);
+ for(let g=0;g<5;g++)for(let m=1;m<32;m++){
+  const bit=m&-m;table[g*32+m]=table[g*32+(m^bit)]|p[5*g+31-Math.clz32(bit)];
+ }
+ maps.push(table);
+}
+
+const pop=bits,all=Array.from({length:maxSupport+1},()=>[]),seen=new Uint8Array(1<<22);
+for(let mask=3;mask<1<<25;mask+=4){
+ const s=pop(mask);if(s>maxSupport||seen[mask>>>3]&(1<<(mask&7)))continue;
+ for(const p of maps){const x=p[mask&31]|p[32+(mask>>>5&31)]|p[64+(mask>>>10&31)]|p[96+(mask>>>15&31)]|p[128+(mask>>>20)];seen[x>>>3]|=1<<(x&7);}
+ all[s].push(V.filter(z=>mask&(1<<z)));
+}
+const norm=(a,b)=>mod((a%5-b%5)**2+2*((a/5|0)-(b/5|0))**2),negAt=(v,w)=>pack(2*(v%5)-w%5,2*(v/5|0)-(w/5|0));
+
+function winds(U,mask,h){
+ const slopes=[];for(let u=1;u<25;u++)if(norm(0,u)===h){const x=u%5,y=u/5|0;
+ // zeta=3+j has zeta²−zeta+1=0 in F5[j]/(j²+2).
+ const f=pack(3*x-2*y,x+3*y),g=pack(f%5-x,(f/5|0)-y);
+ for(const [v,a,b]of [[u,1,0],[f,0,1],[g,-1,1]]){
+  slopes[v]=[a,b];slopes[pack(-v%5,-(v/5|0))]=[-a,-b];}
+ break;}
+ const X=Array(U.length).fill(null),Y=[];
+ for(let k=0;k<U.length;k++)if((mask&1<<k)&&X[k]===null){X[k]=0;Y[k]=0;const Q=[k];for(let t=0;t<Q.length;t++){
+  const i=Q[t];for(let j=0;j<U.length;j++)if(mask&1<<j){const d=pack(U[j]%5-U[i]%5,(U[j]/5|0)-(U[i]/5|0)),ab=slopes[d];if(!ab)continue;
+   const x=X[i]+ab[0],y=Y[i]+ab[1];if(X[j]===null){X[j]=x;Y[j]=y;Q.push(j);}else if(X[j]!==x||Y[j]!==y)return true;
+  }
+ }}return false;
+}
+function denseTriangles(U,shape,n){
+ const s=U.length,L=n+1,w4=shape.filter(x=>x===4).length,w2=shape.filter(x=>x===2).length,w1=s-shape.length+shape.filter(x=>x===1).length,w3=s-w4-w2-w1;
+ const delta=5*w4+3*w3+w2-L,T=w4+Math.max(0,w3-delta);
+ if(w4<=delta||T<8)throw Error("requires all four-site rhombi and eight guaranteed triangle digits");
+ const H=Array.from({length:s},()=>new Uint8Array(s)),near=Array.from({length:s},()=>new Int32Array(5)),base=new Int16Array(5),degree=Array.from({length:s},()=>new Int16Array(5));
+ for(let i=0;i<s;i++)for(let j=0;j<i;j++){const h=norm(U[i],U[j]);H[i][j]=H[j][i]=h;near[i][h]|=1<<j;near[j][h]|=1<<i;base[h]+=9;degree[i][h]++;degree[j][h]++;}
+ const axisIndex=(x,y)=>x===0?5:mod(y*[0,1,3,2,4][x]);
+ const dir=Array.from({length:s},()=>new Int8Array(s));for(let i=0;i<s;i++)for(let j=0;j<i;j++)dir[i][j]=dir[j][i]=axisIndex(mod(U[i]%5-U[j]%5),mod((U[i]/5|0)-(U[j]/5|0)));
+ const perp=Array.from({length:6},(_,i)=>i===5?0:axisIndex(mod(-2*i),1));
+ const ordinaryClass=Array.from({length:6},(_,i)=>{const a=i===5?2:mod(1+2*i*i);return a===1||a===4?0:1;});
+let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),chosen=[],dd=[];const all=(1<<s)-1;
+ function picks(count,w,start,avail,mask,next){if(count===0){next(mask,avail);return;}
+  for(let candidates=avail&~((1<<start)-1);candidates;candidates&=candidates-1){const bit=candidates&-candidates,i=31-Math.clz32(bit),v=w-3;
+   for(let h=1;h<=4;h++)W[h]+=3*v*degree[i][h];
+   for(let k=0;k<chosen.length;k++)W[H[chosen[k]][i]]+=v*dd[k];
+   chosen.push(i);dd.push(v);picks(count-1,w,i+1,avail^bit,mask|bit,next);chosen.pop();dd.pop();
+   for(let k=0;k<chosen.length;k++)W[H[chosen[k]][i]]-=v*dd[k];
+   for(let h=1;h<=4;h++)W[h]-=3*v*degree[i][h];
+  }
+ }
+ picks(w4,4,0,all,0,(R,v1)=>{
+  const reach=new Int32Array(5);for(let b=R;b;b&=b-1){const i=31-Math.clz32(b&-b);for(let h=1;h<=4;h++)reach[h]|=near[i][h];}
+  picks(w2,2,0,v1,0,(T2,v2)=>picks(w1,1,0,v2,0,(T1,triples)=>{
+   count++;let forced=0;for(let h=1;h<=4;h++){
+    if(W[h]<4*L||(W[h]<6*L&&(reach[h]&R)))return;
+    if(W[h]<5*L)forced|=reach[h]&triples;
+   }if(bits(forced)>delta)return;
+   if(delta===0){
+    const mask=R|triples;
+    for(let i=R;i;i&=i-1){const j=31-Math.clz32(i&-i);for(let h=1;h<=4;h++)if(W[h]<6*L&&bits(near[j][h]&mask)>4)return;}
+    let obstruction=windCache.get(mask);
+    if(obstruction===undefined){obstruction=[0,1,2,3,4].map(h=>h?winds(U,mask,h):false);windCache.set(mask,obstruction);}
+    for(let h=1;h<=4;h++)if(W[h]<5*L){
+     if(obstruction[h])return;
+     let e=0;for(let b=triples;b;b&=b-1){const i=31-Math.clz32(b&-b);e+=bits(near[i][h]&triples);}e/=2;
+     if(W[h]-9*e<Math.max(0,L-3*e)+3*Math.max(0,L-2*e))return;
+    }
+   let allowed=0;
+    for(let sig=0;sig<2;sig++)for(let special=0;special<=4;special++){
+     let good=true;
+     for(let Rleft=R;Rleft;Rleft&=Rleft-1){
+      const i=31-Math.clz32(Rleft&-Rleft);let can=false;
+      for(let axis=0;axis<6&&!can;axis++){
+       if(ordinaryClass[axis]!==sig)continue;let ok=true;
+       for(let h=1;h<=4;h++){
+        const neighbours=near[i][h]&mask;if(W[h]>=6*L||!neighbours)continue;
+        const specialNorm=Number(h===2||h===3)!==sig;
+        if(specialNorm&&special!==h){ok=false;break;}
+        const selected=specialNorm?perp[axis]:axis;let on=false,off=false;
+        for(let b=neighbours;b;b&=b-1){const j=31-Math.clz32(b&-b);if(dir[i][j]===selected)on=true;else off=true;}
+        if((specialNorm&&on)||(on&&off)){ok=false;break;}
+       }if(ok)can=true;
+      }if(!can){good=false;break;}
+     }if(good)allowed|=1<<(5*sig+special);
+    }if(!allowed)return;
+   }remaining++;
+  }));
+ });return [count,remaining];
+}
+const out=all[maxSupport].reduce(([checked,surviving],U)=>{const [a,b]=denseTriangles(U,shape,t+maxSupport);return [checked+a,surviving+b];},[0,0]);
+console.log(JSON.stringify({t,s:maxSupport,shape,checked:out[0],surviving:out[1]}));
