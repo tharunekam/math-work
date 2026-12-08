@@ -164,3 +164,73 @@ end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.survivingSet_stage_count
 #print axioms DenseSidon.MixedRadix.survivingSet_endpoint_loss
 #print axioms DenseSidon.MixedRadix.survivingSet_all_rational_exponents
+
+namespace DenseSidon.MixedRadix
+
+/-- After the exceptional prime labels are discarded, the counting function
+keeps the prime supply up to its original logarithmic denominator. -/
+set_option exponentiation.threshold 600 in
+theorem survivingSet_logarithmic_stage_count {k N : ℕ} (hk : 4000 ≤ k)
+    (low : stageCutoff k ≤ N) :
+    let L := 7*(k*k)/17
+    2^(L-2) ≤ L * (Set.Icc 1 N ∩ survivingSet).ncard := by
+  let L := 7*(k*k)/17
+  let D := (erased k).length
+  let M := (Set.Icc 1 N ∩ survivingSet).ncard
+  let t := L-4*k-2
+  have sq := Nat.mul_le_mul_right k hk
+  have large : 500 ≤ t := by dsimp [t,L]; omega
+  have two : 2≤L := by dsimp [L]; omega
+  have estimate := DenseSidon.PrimeCount.dyadic (L-1)
+  rw [show L-1+1=L by omega] at estimate
+  have total := labelled_count k N hk low
+  change Nat.primeCounting (2^(L-1)) ≤ M+D+2^500 at total
+  have small : D ≤ 2^t := (erased_size k).trans (total_deletion_room k hk)
+  have cutoff : 2^500 ≤ (2:ℕ)^t := Nat.pow_le_pow_right (by decide) large
+  have powpos : 0<(2:ℕ)^t := Nat.pow_pos (by decide)
+  have kb : k ≤ (2:ℕ)^k := Nat.le_of_lt Nat.lt_two_pow_self
+  have kk := Nat.mul_le_mul kb kb
+  rw [←Nat.pow_add] at kk
+  have lb : L ≤ (2:ℕ)^(k+k) := by dsimp [L]; omega
+  have base := Nat.mul_le_mul lb (show D+2^500+1 ≤ 4*2^t by omega)
+  have id : (2:ℕ)^(k+k)*(4*2^t) = 2^(k+k+2+t) := by
+    rw [Nat.pow_add 2 (k+k+2) t, Nat.pow_add 2 (k+k) 2, Nat.mul_assoc]
+  have spill : L*(D+2^500+1) ≤ 2^(L-2) := by
+    rw [id] at base
+    exact base.trans (Nat.pow_le_pow_right (by decide) (by dsimp [t]; omega))
+  have cap := Nat.mul_le_mul (show L-1 ≤ L by omega) total
+  have algebra : L*(M+D+2^500)+L = L*M+L*(D+2^500+1) := by simp only [Nat.mul_add,Nat.mul_one,Nat.add_assoc]
+  have enough := estimate.trans (Nat.add_le_add_right cap L)
+  rw [algebra] at enough
+  have double : (2:ℕ)^(L-1) = 2^(L-2)*2 := by
+    rw [show L-1 = (L-2)+1 by omega, Nat.pow_succ]
+  rw [double] at enough
+  change 2^(L-2) ≤ L*M
+  omega
+
+/-- With the logarithmic factor displayed, the linear exponent loss at the next
+height is 35k+78. -/
+theorem survivingSet_logarithmic_endpoint {k N : ℕ} (hk : 4000 ≤ k)
+    (lo : stageCutoff k ≤ N) (hi : N ≤ stageCutoff (k+1)) :
+    let L := 7*(k*k)/17
+    N^7 ≤ (L*(Set.Icc 1 N ∩ survivingSet).ncard)^17 * 2^(35*k+78) := by
+  let L := 7*(k*k)/17
+  have sq := Nat.mul_le_mul_right k hk
+  have lost : 7*(k*k) ≤ 17*(L-2)+50 := by dsimp [L]; omega
+  have ex : ((k+1)*(k+1)+3*(k+1))*7 ≤ (L-2)*17 + (35*k+78) := by
+    simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one]
+    omega
+  have cap := Nat.pow_le_pow_left hi 7
+  unfold stageCutoff at cap
+  rw [←Nat.pow_mul] at cap
+  have lower := Nat.pow_le_pow_left (survivingSet_logarithmic_stage_count hk lo) 17
+  change ((2:ℕ)^(L-2))^17 ≤ _ at lower
+  rw [←Nat.pow_mul] at lower
+  exact cap.trans ((Nat.pow_le_pow_right (by decide : 0<2) ex).trans (by
+    rw [Nat.pow_add]
+    exact Nat.mul_le_mul_right _ lower))
+
+end DenseSidon.MixedRadix
+
+#print axioms DenseSidon.MixedRadix.survivingSet_logarithmic_stage_count
+#print axioms DenseSidon.MixedRadix.survivingSet_logarithmic_endpoint
