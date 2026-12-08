@@ -5,6 +5,7 @@ import {paysCalibratedFive} from "./calibrated-five-weighted-cuts.mjs";
 // Input: node dense-calibrated-shape-grade.mjs t support comma-separated non-singleton weights.
 const [t,maxSupport]=process.argv.slice(2,4).map(Number);
 const shape=process.argv[4].split(",").map(Number);
+const selectedOnly=process.argv.includes("--selected");
 if(shape.some(x=>![2,3,4].includes(x))||shape.reduce((v,x)=>v+x-1,0)!==t||maxSupport<shape.length||maxSupport>25)throw Error("invalid marked profile");
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
 const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
@@ -21,7 +22,7 @@ for(const shift of V)for(const scale of V.slice(1))for(const sign of [1,-1]){
 }
 
 const pop=bits,all=Array.from({length:maxSupport+1},()=>[]),seen=new Uint8Array(1<<22);
-for(let mask=3;mask<1<<25;mask+=4){
+for(let mask=3;!selectedOnly&&mask<1<<25;mask+=4){
  const s=pop(mask);if(s>maxSupport||seen[mask>>>3]&(1<<(mask&7)))continue;
  for(const p of maps){const x=p[mask&31]|p[32+(mask>>>5&31)]|p[64+(mask>>>10&31)]|p[96+(mask>>>15&31)]|p[128+(mask>>>20)];seen[x>>>3]|=1<<(x&7);}
  all[s].push(V.filter(z=>mask&(1<<z)));
@@ -42,7 +43,7 @@ function winds(U,mask,h){
   }
  }}return false;
 }
-function denseTriangles(U,shape,n){
+function denseTriangles(U,shape,n,selection){
  const s=U.length,L=n+1,w4=shape.filter(x=>x===4).length,w2=shape.filter(x=>x===2).length,w1=s-shape.length+shape.filter(x=>x===1).length,w3=s-w4-w2-w1;
  const delta=5*w4+3*w3+w2-L,T=w4+Math.max(0,w3-delta);
  if(w4<=delta||T<8)throw Error("requires all four-site rhombi and eight guaranteed triangle digits");
@@ -60,7 +61,7 @@ function denseTriangles(U,shape,n){
  const ordinaryClass=Array.from({length:6},(_,i)=>{const a=i===5?2:mod(1+2*i*i);return a===1||a===4?0:1;});
 let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),chosen=[],dd=[];const all=(1<<s)-1;
  function picks(count,w,start,avail,mask,next){if(count===0){next(mask,avail);return;}
-  for(let candidates=avail&~((1<<start)-1);candidates;candidates&=candidates-1){const bit=candidates&-candidates,i=31-Math.clz32(bit),v=w-3;
+  for(let candidates=(selection?selection[w]:all)&avail&~((1<<start)-1);candidates;candidates&=candidates-1){const bit=candidates&-candidates,i=31-Math.clz32(bit),v=w-3;
    for(let h=1;h<=4;h++)W[h]+=3*v*degree[i][h];
    for(let k=0;k<chosen.length;k++)W[H[chosen[k]][i]]+=v*dd[k];
    chosen.push(i);dd.push(v);picks(count-1,w,i+1,avail^bit,mask|bit,next);chosen.pop();dd.pop();
@@ -198,5 +199,21 @@ for(let h=1;h<=4;h++)if((W[h]<6*L||(needCalibrated&(1<<h)))&&(reach[h]&marked)){
   }));
  });return [count,remaining];
 }
+if(selectedOnly){
+ const {createInterface}=await import("node:readline");
+ let checked=0,surviving=0;
+ for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
+  if(!line.trim())continue;
+  const [U,rhombi,doubles,singles]=JSON.parse(line),n=U.length;
+  if(n!==maxSupport||new Set(U).size!==n||U.some(x=>!Number.isInteger(x)||x<0||x>=25))throw Error("invalid selected support");
+  if([rhombi,doubles,singles].some(m=>!Number.isInteger(m)||m<0||m>=(1<<n))||(rhombi&doubles)||(rhombi&singles)||(doubles&singles))throw Error("invalid selected masks");
+  if(bits(rhombi)!==shape.filter(w=>w===4).length||bits(doubles)!==shape.filter(w=>w===2).length||bits(singles)!==n-shape.length)throw Error("wrong selected weights");
+  checked++;const result=denseTriangles(U,shape,t+n,{1:singles,2:doubles,4:rhombi});
+  if(result[1]>1)throw Error("selected weight placement duplicated");
+  surviving+=result[1];
+ }
+ console.log(JSON.stringify({t,s:maxSupport,shape,selected:checked,surviving}));
+}else{
 const out=all[maxSupport].reduce(([checked,surviving],U)=>{const [a,b]=denseTriangles(U,shape,t+maxSupport);return [checked+a,surviving+b];},[0,0]);
 console.log(JSON.stringify({t,s:maxSupport,shape,checked:out[0],surviving:out[1]}));
+}
