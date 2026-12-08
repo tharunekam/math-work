@@ -1,0 +1,73 @@
+{
+  "status": 0,
+  "seconds": 17.0,
+  "command": [
+    "/workspace/scratch/4e72a34c45ad/focused-native/runtime/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "--json",
+    "--setup=/workspace/scratch/4e72a34c45ad/focused-native/diagnostics/BothNative.setup.json",
+    "/workspace/scratch/4e72a34c45ad/child-recovery/h2-submission/BothNative.lean"
+  ],
+  "module": "BothNative",
+  "sourceSHA256": "c325c447223ea5b42a57bb968b51daaad73cd013e4956e11bc8e237cd413af19",
+  "outputSHA256": "bd8847c88bd1fda1599336ecd170b39aebb9e242dc07dd54228067ce829f109b",
+  "lean": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+  "prerequisite_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+  "prerequisite_pr": 226118,
+  "upstream": "799a5e21cd6deccd5c21029799dce36002850530",
+  "lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "catalogue_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "stdout": "{\"caption\":\"\",\"data\":\"'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1600},\"fileName\":\"/workspace/scratch/4e72a34c45ad/child-recovery/h2-submission/BothNative.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1600},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1601},\"fileName\":\"/workspace/scratch/4e72a34c45ad/child-recovery/h2-submission/BothNative.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1601},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "files": {
+    "reductions": {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+      "sha256": "fe72a713d0a8b7130f1085b738fd6e39522a9328ee13c50a2ab8302e1262b12e",
+      "blob": "a3c9d3e6b8bda0f07339b28d31de5ce654f27c91",
+      "lint": {
+        "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1",
+        "hypotheses": [
+          "∀ b : ℕ → ℕ,\n    (∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →\n      (x = b i ∨ x = b i + i) → (y = b j ∨ y = b j + j) →\n      x < y → b (y - x) = x) →\n    ∀ m J : ℕ,\n      (∀ n ≥ J, 4 ^ n ≤ m * (∑ i ∈ Finset.Icc 1 (4 ^ n), Nat.sqrt (4 ^ n / b i))) →\n      (∀ p q t : ℕ, q ≤ p → p < t → t ≤ 2 * q →\n      ∃ c L : ℕ, 0 < c ∧ ∀ H ≥ L,\n        H ≤ c * ((Finset.Icc 1 H).filter\n          (fun d => d ^ p < (b d) ^ q ∧ (b d) ^ q < d ^ t)).card)",
+          "∀ b : ℕ → ℕ,\n    (∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →\n      (x = b i ∨ x = b i + i) → (y = b j ∨ y = b j + j) →\n      x < y → b (y - x) = x) →\n    (∀ p q t : ℕ, q ≤ p → p < t → t ≤ 2 * q →\n      ∃ c L : ℕ, 0 < c ∧ ∀ H ≥ L,\n        H ≤ c * ((Finset.Icc 1 H).filter\n          (fun d => d ^ p < (b d) ^ q ∧ (b d) ^ q < d ^ t)).card) →\n    ∀ m M U : ℕ, ∃ N ≥ U,\n      let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N ∨ M * N < S"
+        ],
+        "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H2",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1"
+      }
+    },
+    "proofs": {
+      "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean",
+      "sha256": "fa617a1ede1cab8a3d6022fbf364b2fbb6a2426b938335b9f5e59d57120dbb9c",
+      "blob": "13e4365059bfdbcf013f61e0f8eeaee3471f288d",
+      "lint": {
+        "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1"
+      }
+    }
+  },
+  "status_label": "NATIVE_VERIFIED_STOCK_PENDING",
+  "scope": "The complete reduction and leaf proof bodies compiled together against the literal parent H2 and source-matched IsSidon with focused, pinned Mathlib imports. Both exact submission files separately passed the canonical tools/lint.py with their staged prerequisites and canonical catalogue. The original tools/check.sh through production imports remains a separate check.",
+  "utc": "2026-12-08T08:47:44.899589+00:00"
+}

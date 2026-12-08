@@ -1,0 +1,73 @@
+name: Verify the Erdős 1191 intrinsic-band reduction and density proof
+'on':
+  push:
+    branches:
+    - research/math-fleet/w9061606
+    paths:
+    - .github/workflows/w9061606-intrinsic-band.yml
+    - research/math-fleet/workers/w9061606/h2-intrinsic/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        path: harness
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w9061606/h2-intrinsic/
+          /research/math-fleet/workers/w9061606/clean-fork/reduction.lean
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: 799a5e21cd6deccd5c21029799dce36002850530
+        path: canonical
+        fetch-depth: 1
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /data/
+          /tools/
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.lean
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean
+          /proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Install and verify the pinned Lean toolchain
+      run: |
+        set -euo pipefail
+        mkdir -p results
+        if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] && (( $(df -Pk "$RUNNER_TEMP" | awk 'NR == 2 {print $4}') < 36*1024*1024 )); then
+          sudo rm -rf /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+        fi
+        df -h "$RUNNER_TEMP" >results/disk-before-cache.txt
+        set -euo pipefail
+        archive="$RUNNER_TEMP/lean.tar.zst"
+        curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+        echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+        tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+        rm "$archive"
+        echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >>"$GITHUB_PATH"
+    - name: Restore the pinned Mathlib cache and run both stock checks
+      run: |
+        set -euo pipefail
+        (cd formal && lake exe cache get) >results/mathlib-cache.log 2>&1 || { tail -50 results/mathlib-cache.log; exit 1; }
+        bash harness/research/math-fleet/workers/w9061606/h2-intrinsic/verify_stock.sh
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w9061606-intrinsic-band-${{ github.run_id }}-${{ github.run_attempt }}
+        path: results/
+        if-no-files-found: error
+        retention-days: 30
