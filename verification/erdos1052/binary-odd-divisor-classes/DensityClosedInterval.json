@@ -1,0 +1,74 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T07:09:05.463836+00:00",
+  "source": {
+    "path": "DensityClosedInterval.lean",
+    "size_bytes": 2934,
+    "sha256": "dba0f65d8e0e4b670db8f72a649e399ced5d0e84a9abd91912ad5b82bee5fb18",
+    "git_blob": "f05a23c1bd371666b0005ef3a5dc0980c49ea26e"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".:../uniform-a091",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityClosedInterval.olean",
+        "DensityClosedInterval.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.admissible_closed_period_bound' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.admissible_closed_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DensityClosedInterval"
+      ],
+      "stdout": "replaying DensityClosedInterval\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityClosedInterval.olean",
+    "sha256": "60ba1644ba58c3c5d8231bae3fa0c291ae4fd9a2f00d4f8783acb1dc976f175c"
+  },
+  "imports": [
+    "BinaryOddDivisorClasses"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.admissible_closed_period_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.admissible_closed_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
