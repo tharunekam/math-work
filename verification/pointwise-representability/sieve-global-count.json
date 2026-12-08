@@ -1,0 +1,104 @@
+{
+  "verified_utc": "2026-12-08T06:12:36.178806+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module_sources": [
+    {
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c"
+    },
+    {
+      "path": "lemmas/SunSieveCapacity.lean",
+      "git_blob": "d5a2a454b078aca56f7edc769b929923babef51f",
+      "sha256": "7d49930f7253ceb515c1bc24e050e219f45e9063ae7e05737ee663e58908b7b1"
+    },
+    {
+      "path": "lemmas/SunSieveWindows.lean",
+      "git_blob": "d4e0c251e8e6bee833b93343e5ede42f9a966523",
+      "sha256": "cfebf7485fbfb636b3e8b9d2006336b074fa5da8b14c2a64063c14d5277f47c7"
+    },
+    {
+      "path": "lemmas/SunGlobalOffsetInjection.lean",
+      "git_blob": "6ed20806de1fd8fb9180163f104589c9045148ea",
+      "sha256": "700a70d8d0f856fac4df390f4e021da4741e6ed84e1b21aeb588ed591439e814"
+    },
+    {
+      "path": "lemmas/SunSieveGrid.lean",
+      "git_blob": "d9701f6700de80e6820c1cdff66140cf9606dd76",
+      "sha256": "aa4f3de3940d66b3e593405394a884d6e98368fcc04173eb0100ba26547959f6"
+    },
+    {
+      "path": "lemmas/SunSieveGlobalCount.lean",
+      "git_blob": "59de393cb3f8025f5121f32f9b2783847fb59fba",
+      "sha256": "5cdf10aa6d543b0d76267bdc0a305c6048d74a5adcf5b9b71c55ce6abc4be4ff"
+    }
+  ],
+  "existing_dependency_base": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "existing_dependency": "lemmas/PrimitiveOrderStep.lean",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunGlobalOffsetInjection.olean",
+        "lemmas/SunGlobalOffsetInjection.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": "'SunOffsetInjection.order_divides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunOffsetInjection.exponent_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunOffsetInjection.offset_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunGlobalOffsetInjection"
+      ],
+      "exit_code": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M600",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSieveGrid.olean",
+        "lemmas/SunSieveGrid.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": "'SunSieveWindows.count_of_injective_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunSieveGrid"
+      ],
+      "exit_code": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSieveGlobalCount.olean",
+        "lemmas/SunSieveGlobalCount.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": "'SunSieveWindows.two_per_cell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunSieveGlobalCount"
+      ],
+      "exit_code": 0,
+      "combined_output": ""
+    }
+  ],
+  "scope": "Two surviving positive odd-odd residuals per exponent rectangle, injective across all cells after the explicit row cutoff, for arbitrary finite sizes I and J. This research lemma leaves obstructions from larger primes open."
+}
