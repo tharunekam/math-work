@@ -1,0 +1,73 @@
+{
+  "PackedHelpers": {
+    "path": "local-certificates/BoundedThirteen.lean",
+    "sha": "c58330b50df35ff8a561f04ae17e83a27aff3d2a015e6d6865a4f0f3fcf48b8e",
+    "needs": [],
+    "decls": [
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "kind": "prefix"
+  },
+  "LocalRules": {
+    "path": "local-certificates/LocalRules.lean",
+    "sha": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.copy",
+      "W402.LongestPath.Fixed.LocalCertificate.split"
+    ]
+  },
+  "Resolution": {
+    "path": "sat-spanning/Resolution.lean",
+    "sha": "dd7594d4f854f0ce3ce7e7a28dac22fbce65f07806b729a76ab73c7998e157ee",
+    "needs": [],
+    "decls": [
+      "W9061608.GraphResolution.consume_sound",
+      "W9061608.GraphResolution.row_sound",
+      "W9061608.GraphResolution.refutation"
+    ]
+  },
+  "Extension": {
+    "path": "near-endpoint/Extension.lean",
+    "sha": "32c735751f95affc547b9d5f7db87c5efa502ae3040e0913c3f0c876fca5cbf1",
+    "needs": [
+      "LocalRules"
+    ],
+    "decls": [
+      "W9061608.LongestExtension.covered_of_check"
+    ]
+  },
+  "Examples": {
+    "path": "near-endpoint/Examples.lean",
+    "sha": "7e95bcf56087e4e62bee47ac754bb8ff68945e43189b4fd5093e6e57cb9d75cc",
+    "needs": [
+      "Extension"
+    ],
+    "decls": [
+      "W9061608.LongestExtension.Examples.covers1",
+      "W9061608.LongestExtension.Examples.covers5",
+      "W9061608.LongestExtension.Examples.covers6",
+      "W9061608.LongestExtension.Examples.covers10",
+      "W9061608.LongestExtension.Examples.covers14",
+      "W9061608.LongestExtension.Examples.covers15"
+    ],
+    "seconds": 600
+  },
+  "ExtendedGeometry": {
+    "path": "near-endpoint/ExtendedGeometry.lean",
+    "sha": "11871055342f8a5d6db58892c1156b83d27579ee985dff7a61bde480a04bd4e2",
+    "needs": [
+      "Extension",
+      "Resolution"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.ExtendedGeometry.reason_sound",
+      "W9061608.GraphResolution.ExtendedGeometry.exclude_path",
+      "W9061608.GraphResolution.ExtendedGeometry.force_cycle"
+    ]
+  }
+}
