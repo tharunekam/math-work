@@ -1,0 +1,64 @@
+{
+  "source": "SeedUniformBudget.lean",
+  "source_sha256": "9191369326f8fe4aa14dd76d7b30fc6b3f49a0b91dee57eb22ef24fbfc673794",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SeedUniformBudget\n#print axioms SeedUniformBudget.component\n#print axioms SeedUniformBudget.outside\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.24662028400052804
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedUniformBudget.olean",
+        "SeedUniformBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3.072925586000565
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedUniformBudget"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.688788007000767
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedUniformBudget.component' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedUniformBudget.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.6300082489997294
+    }
+  ],
+  "source_dependencies_sha256": {
+    "CertifiedSeedBudget.lean": "c999ba435fe7175ac79c94ef6024cad007543c8288e5c6c32559ecf1987836fd",
+    "SeedSortedBudget.lean": "2c1b1ffaa32e02cf1b72764805fea5f3eba281c0e4c5e578579112e2c46f5da4",
+    "SeedValuationGrowth.lean": "d56a964e82e62299949f95df49cedcc8bf8a5e8f5b25e02233d3e2293827aae8",
+    "SeedValuationSplit.lean": "78f24a8f2d543c2ca672dc2b9aa2fd4d8cd35494c4e39b8a4c6998dcb94771a8",
+    "NonDonorBudget.lean": "8ee797035dd75b7d3bd99be9f7b6d413f6fc9035ad1cf5f0039c804eebbd7b85"
+  },
+  "source_commit": "5fc200500962065611220565a535d47bf3adfb4a",
+  "source_repository": "tharunekam/math-work",
+  "source_path": "lemmas/SeedUniformBudget.lean"
+}
