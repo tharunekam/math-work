@@ -1,0 +1,141 @@
+name: Check repeated-41 tail research adapters
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-repeated41-tail-adapters.yml
+      - research/erdos1052/prime41-tail/verify-adapters.py
+      - research/erdos1052/prime41-tail/candidates/*.lean
+      - research/erdos1052/prime41-tail/supplier_*.lean
+      - research/erdos1052/prime41-tail/Repeated41Tail*.lean
+      - research/erdos1052/prime41-tail/Alternative41*.lean
+      - lemmas/Alternative41*.lean
+      - lemmas/Repeated41Tail*.lean
+      - lemmas/Force8191*.lean
+      - lemmas/supplier_*.lean
+      - 'Alternative41*.lean'
+      - 'Repeated41Tail*.lean'
+      - 'Force8191*.lean'
+      - 'supplier_*.lean'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      BASE: 481dce17db59d7b46128d3f5dc1569b8cd0371cc
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      PARENT: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1
+      PARENT_BLOB: 8c0262b39c929c656f937c54e255ff106da63e8b
+      MODULE: OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R2_H2_R2_H2_R1_H2_R1_H2_R1_H4_R1
+      SCRIPT: evidence/research/erdos1052/prime41-tail/verify-adapters.py
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            lemmas
+            research/erdos1052/prime41-tail
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          sparse-checkout: |
+            tools
+            data
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+
+      - name: Check pinned inputs and record the research dependency graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(git -C canonical rev-parse "HEAD:reductions/$PARENT.lean")" = "$PARENT_BLOB"
+          test "$(python3 -c 'import json; print(json.load(open("canonical/data/catalog.json"))["meta"]["upstreamCommit"])')" = "$FC"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          (cd canonical && python3 -I - <<'PY'
+          import os, runpy
+          helpers = runpy.run_path("tools/proof_checkout.py")
+          helpers["restore"](helpers["lint_prerequisites"]("proofs/" + os.environ["PARENT"] + ".H2.lean"), "HEAD")
+          PY
+          )
+          test "$(git -C canonical hash-object "reductions/$PARENT.lean")" = "$PARENT_BLOB"
+          {
+            echo "evidence=$GITHUB_SHA upstream=$BASE formal=$FC parent=$PARENT_BLOB"
+            sha256sum canonical/tools/oma_stage.lean canonical/tools/check.sh "canonical/reductions/$PARENT.lean" formal/lake-manifest.json "$SCRIPT"
+          } | tee results/sources.txt
+          python3 -I "$SCRIPT" --evidence evidence --results results
+
+      - name: Restore the pinned release and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check | tee results/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/$release/bin:$PATH"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          cd formal
+          lake exe cache get >../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Stage the canonical H2 parent using upstream's library settings
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          for library in OMAStatements OMAReductions; do
+            mkdir -p "$library"
+            cat >>lakefile.toml <<TOML
+
+          [[lean_lib]]
+          name = "$library"
+          globs = ["$library.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          done
+          lean --run ../canonical/tools/oma_stage.lean "$GITHUB_WORKSPACE/canonical" "$MODULE" --git 2>&1 | tee ../results/stage.log
+          test "$(git hash-object "${MODULE//./\/}.lean")" = "$PARENT_BLOB"
+          lake build "$MODULE" 2>&1 | tee ../results/build-parent.log
+
+      - name: Compile partial adapters, replay their objects, and audit their axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$SCRIPT" --evidence evidence --formal formal --results results
+
+      - name: Preserve manifests, exact sources, compiler diagnostics, and audit reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-tail-adapters-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

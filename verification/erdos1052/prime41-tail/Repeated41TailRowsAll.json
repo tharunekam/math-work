@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "Repeated41TailRowsAll",
+  "utc": "2026-12-08T17:11:32.130024+00:00",
+  "source_sha256": "8a0605a207ef25290574988d3ec4c0f91aa7fca7a763a261fc8e6d47e4378d82",
+  "source_git_blob": "bf8feac93737fd753780be9a0aff062c9b51da7b",
+  "input_rows_sha256": "318f84cea96d2e218d38e29eb935f5d5799fa40051f661804f8b388703098580",
+  "imports_sha256": {
+    "Repeated41TailRowsPart0": "6128d844b9561fc36f142cb9445984cfd9cb8a0da6637574a5346ba0f868a987",
+    "Repeated41TailRowsPart1": "aeede352592cc43b17a816503e26f84165b0585f94a15b80cc1850b61c531eed",
+    "Repeated41TailRowsPart2": "27102ee4658e0f37d1c23f369914c3639728faa7f80d62890a33b8d211da2700",
+    "Repeated41TailRowsPart3": "b3c5298736603b0b0362dbb19dea83510038d3b5b018fc46d8b606a00d963544",
+    "Repeated41TailRowsPart4": "b8d2c0440ccda7fbc6d4cd27b39a2b8f3d7f3e0aa6b51979c4cc3785e54955f4",
+    "Repeated41TailRowsPart5": "4cb5f01ef7ad1bd617354bbafb576293e9608e0c24f62451f9601fa608182059",
+    "Repeated41TailRowsPart6": "5f4a9451da8a97d9224fdf81a81111bdeb483bd9bd735b0bec47e067f94a3a1f",
+    "Repeated41TailRowsPart7": "e587845ca909a80f217def5a4ac08f62bc190cd0a5b809eeddb8f717e638cace"
+  },
+  "object_sha256": "c03608a1b45349f4b309eb9d9181db6fb8b0b0a90884850f9d8cdd8d1dda04fe",
+  "object_bytes": 64336,
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.292
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/74af0096e8dc/lean-runtime/row-kernel-ivwzoztr/objects/Repeated41TailRowsAll.olean",
+        "Repeated41TailRowsAll.lean"
+      ],
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.699
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41TailRowsAll"
+      ],
+      "stdin": "",
+      "stdout": "replaying Repeated41TailRowsAll\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.592
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import Repeated41TailRowsAll\n#print axioms Repeated41TailRowsAll.certified\n#print axioms Repeated41TailRowsAll.row_count\n",
+      "stdout": "'Repeated41TailRowsAll.certified' depends on axioms: [propext, Quot.sound]\n'Repeated41TailRowsAll.row_count' does not depend on any axioms\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.702
+    }
+  ]
+}
