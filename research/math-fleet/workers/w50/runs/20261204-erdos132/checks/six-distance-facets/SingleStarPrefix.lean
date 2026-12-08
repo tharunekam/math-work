@@ -56,9 +56,9 @@ theorem mem_frontier (b : Bank) (labels : Nat → Nat) (bound : ∀ i,labels i<5
       ⟨List.mem_range.mpr (bound _),possible d (Nat.lt_succ_self d)⟩,rfl⟩
 
 def wellFormed (b : Bank) : Bool :=
-  decide (b.order.length=7 ∧ b.order.Nodup) && b.order.all (fun p => decide (p<7)) &&
+  decide (b.order.length=7 ∧ b.order.Nodup) && (b.order.all (fun p => decide (p<7)) &&
     (List.range 8).all fun d => (b.levels[d]?.getD []).all fun q =>
-      decide (q.pins.length=4 ∧ q.pins.Nodup) && q.pins.all (b.order.take d).contains
+      decide (q.pins.length=4 ∧ q.pins.Nodup) && q.pins.all (b.order.take d).contains)
 
 def checked (b : Bank) : Bool := wellFormed b && decide (frontier b 7=b.finalStars)
 
