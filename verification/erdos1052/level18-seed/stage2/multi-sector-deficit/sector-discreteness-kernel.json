@@ -1,0 +1,72 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Integer discreteness and strict Euler gaps with cyclotomic error 1000/53^k.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "c439f51c9512d12477574680c0526ce6a41277a0",
+  "sha256": "7b71a53c4419f24ddf69c164cd5a0b33bbffa12f32f8c9cc15ad931fcf21e5c3",
+  "bytes": 2661,
+  "audit_source": "import SplitForestSectorDiscreteness\n#print axioms Erdos1052.SplitForestDyadic.integerLower\n#print axioms Erdos1052.SplitForestDyadic.sectorGap\n#print axioms Erdos1052.SplitForestDyadic.sectorGapOfEuler\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.229
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestSectorDiscreteness.olean",
+        "SplitForestSectorDiscreteness.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 220.619
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestSectorDiscreteness"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestSectorDiscreteness\n",
+      "stderr": "",
+      "seconds": 125.862
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestSectorDiscretenessAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.integerLower' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.sectorGap' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.sectorGapOfEuler' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 74.724
+    }
+  ],
+  "import_sources": {},
+  "verified_at": "2026-12-08T15:54:48.124246+00:00",
+  "source_commit": "6337b5e3b49482198615a9f68d851cfb5d43b83d"
+}

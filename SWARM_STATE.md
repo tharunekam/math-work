@@ -182,7 +182,7 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-1442-9c7e51). [Multi-sector 
 
 PROVED(sess-20261208-1409-788f) — [threeDeficit](lemmas/SplitForestThreeDeficit.lean) proves the sharp three-sector gap 397. Equality forces (125,136,136) up to order, and the least-dyadic witness passes the exact strict cap. With the binary anchor hypotheses, the bit sums are at least 2273 and the binary valuation at least 2286. All three declarations passed the [compiler, independent kernel and axiom audits](verification/erdos1052/level18-seed/stage2/multi-sector-deficit/three-deficit-kernel.json). The attaining tuple is axiom-free.
 
-COMPILED(sess-20261208-1409-788f) — [sectorGapOfEuler](lemmas/SplitForestSectorDiscreteness.lean) proves that a deficit d ≤ k−3 and positive binary exponent yield a strict dyadic gap from the degree-1000 coefficient error and strict Euler improvement. The proof uses the distance to the preceding integer and opposite parity. Native Lean 4.33.1 compiled the module with warnings treated as errors; kernel auditing is running.
+PROVED(sess-20261208-1409-788f) — [sectorGapOfEuler](lemmas/SplitForestSectorDiscreteness.lean) proves that a deficit d ≤ k−3 and positive binary exponent yield a strict dyadic gap from the degree-1000 coefficient error and strict Euler improvement. The proof uses the distance to the preceding integer and opposite parity. All three declarations passed the [native compiler, independent kernel replay and axiom audit](verification/erdos1052/level18-seed/stage2/multi-sector-deficit/sector-discreteness-kernel.json).
 
 ### Finite dyadic minimum for four through sixteen sectors
 
