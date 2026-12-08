@@ -1,0 +1,40 @@
+name: W9061631 weighted divisor certificates through 10^18
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths:
+      - 'research/math-fleet/workers/w9061631/research/finite-1e18/extend.mjs'
+      - '.github/workflows/w9061631-exact-window-18.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w9061631/research/finite-1e18/extend.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 4a41e37694e2766865df49409d32f8bb5cb6ddd7
+          path: registered
+          sparse-checkout: |
+            reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+            proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+          sparse-checkout-cone-mode: false
+      - name: Enumerate all masked inputs and validate their weighted divisors
+        run: |
+          mkdir -p results
+          for shard in {0..9}; do
+            node 'research/math-fleet/workers/w9061631/research/finite-1e18/extend.mjs' 'registered/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'registered/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean' "$shard" "results/shard-$shard.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: weighted-divisor-witnesses-1e18
+          path: results
