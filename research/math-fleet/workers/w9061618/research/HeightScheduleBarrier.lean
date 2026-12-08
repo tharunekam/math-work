@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 namespace DenseSidon.MixedRadix.HeightSchedule
 
-def potential (v : ℕ → ℝ) (k : ℕ) : ℝ := v k/((k:ℝ)*((k:ℝ)+1))
+noncomputable def potential (v : ℕ → ℝ) (k : ℕ) : ℝ := v k/((k:ℝ)*((k:ℝ)+1))
 
 private theorem step {v : ℕ → ℝ} {a : ℝ} {k : ℕ} (hk : 0<k) (nonneg : 0≤v k)
     (small : v (k+1)-v k+2*(k:ℝ) ≤ a*Real.sqrt (v k)) :
@@ -45,8 +45,10 @@ private theorem decrease_on_block {v : ℕ → ℝ} {a : ℝ} {K : ℕ}
       dsimp only [b]
       apply (div_le_div_iff₀ (by positivity) (by positivity)).2
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left denom (show 0≤d from ha)
-    exact (add_le_add_left amount (potential v (k+1))).trans (step kpos (hv k) (small k lo hi))
-  have prefix (j : ℕ) (bound : j≤K) : potential v (K+j)+(j:ℝ)*b ≤ potential v K := by
+    have z:=step kpos (hv k) (small k lo hi)
+    change potential v (k+1)+d*(k:ℝ)/(((k:ℝ)+1)*((k:ℝ)+2))≤potential v k at z
+    linarith only [amount,z]
+  have blockSum (j : ℕ) (bound : j≤K) : potential v (K+j)+(j:ℝ)*b ≤ potential v K := by
     induction j with
     | zero => simp
     | succ j ih =>
@@ -55,7 +57,7 @@ private theorem decrease_on_block {v : ℕ → ℝ} {a : ℝ} {K : ℕ}
       push_cast
       rw [show K+(j+1)=K+j+1 by omega]
       linarith only [prev,next]
-  have endp := prefix K le_rfl
+  have endp := blockSum K le_rfl
   have total : (K:ℝ)*b=d/6 := by
     dsimp only [b]
     field_simp [ne_of_gt Kpos] <;> ring

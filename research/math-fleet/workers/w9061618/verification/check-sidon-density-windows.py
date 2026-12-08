@@ -44,12 +44,12 @@ group = run([lake,"build","FormalConjecturesForMathlib.Combinatorics.Basic"],for
 library = run([lake,"env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],formal,"path").stdout.decode().strip()
 env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) for entry in library.split(os.pathsep) if entry])
 invalid = set() if group.returncode == 0 else {"FormalConjecturesForMathlib.Combinatorics.Basic"}
-theorems = {"BinaryHeightMaximum":["half_word","max_height"],"BinaryHeightPair":["pair_iff"],
+theorems = {"HeightScheduleBarrier":["coefficient_barrier","quadratic_attainment"],"BinaryHeightMaximum":["half_word","max_height"],"BinaryHeightPair":["pair_iff"],
             "BinaryHeightCost":["capacity_product","capacity_le"],"BinaryHeightCoordinates":["recode_iff"],
             "BinaryHeightSet":["sidonSet_sidon","sidonSet_infinite","next_entropy_ceiling"],
             "BinaryHeightBound":["binary_stage","binary_quantitative_sidon"]}
 summary = {}
-for module in "MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity BinaryHeightMaximum BinaryHeightCost BinaryHeightPair BinaryHeightCoordinates PrimeSurvivorCount BinaryHeightSet BinaryHeightBound".split():
+for module in "HeightScheduleBarrier MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity BinaryHeightMaximum BinaryHeightCost BinaryHeightPair BinaryHeightCoordinates PrimeSurvivorCount BinaryHeightSet BinaryHeightBound".split():
     name = module + ".lean"
     source = git("show","HEAD:research/math-fleet/workers/w9061618/research/"+name)
     (stage/name).write_bytes(source)
@@ -74,7 +74,8 @@ for module in "MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks
             audits.append(value)
     meta["audited_declarations"] = audits
     for name in theorems.get(module,[]):
-        matched = [x for x in audits if "BinaryHeight."+name+"'" in x]
+        namespace = "HeightSchedule" if module == "HeightScheduleBarrier" else "BinaryHeight"
+        matched = [x for x in audits if namespace+"."+name+"'" in x]
         if len(matched)!=1:
             invalid.add(module)
             continue
