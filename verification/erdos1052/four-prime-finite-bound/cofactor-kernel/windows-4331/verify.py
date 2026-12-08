@@ -73,6 +73,16 @@ def main():
     current = api["Receipt"](result/"setup", research=RESEARCH, canonical=CANONICAL, mathlib=api["MATHLIB"])
     try:
         api["prepare"](root/"original",stage,current)
+        # The finite replay supplied an import-only prelude. Extend it uniformly to
+        # make every tactic used by the later, byte-identical theorem sources available.
+        prelude = stage/"ResidualImports.lean"
+        original_prelude = prelude.read_bytes()
+        original_roots = [line.split()[1] for line in original_prelude.decode().splitlines()]
+        roots = list(dict.fromkeys([*original_roots, *EXTRA]))
+        expanded_prelude = "".join("import " + name + "\n" for name in roots).encode()
+        prelude.write_bytes(expanded_prelude)
+        current.data["prelude"] = {"original_sha256": api["sha"](original_prelude),
+                                   "staged_sha256": api["sha"](expanded_prelude), "imports": roots}
         for name, expected in MATH.items():
             (stage/(name+".lean")).write_bytes(pinned(research, "lemmas/"+name+".lean", expected))
         inventory = {}
@@ -94,8 +104,6 @@ def main():
         os.environ["PATH"] = str(lean.parent)+os.pathsep+os.environ["PATH"]
         version = current.run("lean-version",[lean,"--version"],formal).read_text(encoding="utf-8")
         require(api["LEAN"] in version and "version 4.33.1" in version,version)
-        roots = [line.split()[1] for line in (stage/"ResidualImports.lean").read_text().splitlines()]
-        roots += EXTRA
         current.run("targeted-mathlib-cache",[lean.with_name("lake.exe"),"exe","cache","get",*roots],formal)
         paths, pins = [], {}
         for pkg in json.loads((formal/"lake-manifest.json").read_bytes())["packages"]:
@@ -109,7 +117,7 @@ def main():
             require(any((p/(name.replace(".","/")+".olean")).is_file() for p in paths),name)
         current.data.update(lean=version.strip(), release=release["ASSET"], packages=pins)
         current.passed()
-        # These first five ancestor declarations are the exact published staging of the finite original.
+        # The first five modules provide the prelude and the published finite replay ancestor declarations.
         order = list(api["ORDER"])[:5] + ["BinaryResidualTripleExclusions", *inventory,
                                           "BinarySmallResidues","BinaryResidualCofactorGap","BinaryDivisorResidues"]
         current = api["Receipt"](result/"cofactor", source_revision=RESEARCH,
