@@ -120,4 +120,88 @@ theorem norm_sampled_power_is_linear (ds : List ℕ) (j h M : ℕ) (α : ℝ)
   simp_rw [point]
   exact norm_linear_phase_translated_Icc _ c M
 
+
+/-- A completely explicit integer horizon for one real power recurrence at degree j+1. -/
+def powerRecurrenceHorizon (j Q : ℕ) : ℕ :=
+  let A := 4*Q^2
+  let V := (j+1).factorial*Q^2*overlapProduct A j
+  2*overlapLoss A j+2*V+overlapFinal A j*V^j*Q+1
+
+/-- A short positive recurrence for a real phase of every positive integer degree. -/
+theorem power_recurrence_all_degrees (j : ℕ) (α : ℝ) (Q : ℕ) (q1 : 1≤Q) :
+    ∃ (r : ℕ) (z : ℤ), 1≤r ∧ r≤powerRecurrenceHorizon j Q ∧
+      |α*(r:ℝ)^(j+1)-(z:ℝ)|≤(Q:ℝ)⁻¹ := by
+  rcases eq_or_lt_of_le q1 with rfl | q2
+  · refine ⟨1,round α,le_rfl,?_,?_⟩
+    · unfold powerRecurrenceHorizon
+      omega
+    · have h := abs_sub_round α
+      simp only [Nat.cast_one,one_pow,mul_one,inv_one]
+      linarith
+  let A := 4*Q^2
+  let B := overlapFinal A j
+  let V := (j+1).factorial*Q^2*overlapProduct A j
+  let R := powerRecurrenceHorizon j Q
+  have formula : R=2*overlapLoss A j+2*V+B*V^j*Q+1 := rfl
+  have apos : 0<A := Nat.mul_pos (by decide) (pow_pos (by omega) 2)
+  have bp : 0<B := overlapFinal_pos A j apos
+  have rp : 1≤R := by omega
+  by_contra no
+  push Not at no
+  obtain ⟨h,hh,signal⟩ := positive_harmonic_of_recurrence_failure
+    (fun r=>α*(r:ℝ)^(j+1)) q2 rp
+    (fun r lo hi => (no r (round (α*(r:ℝ)^(j+1))) lo hi).le)
+  rw [mem_Icc] at hh
+  have high : (R:ℝ)/(A:ℝ)≤
+      ‖∑ t∈Icc 1 R,recurPhase ((h:ℝ)*(α*(t:ℝ)^(j+1)))‖ := by
+    simpa [A] using signal
+  obtain ⟨ds,len,prod0,prodcap,loss,final⟩ :=
+    many_actual_overlap_shifts j A R _ apos (by omega) high
+  let v := (j+1).factorial*h*ds.prod
+  let z := round ((v:ℝ)*α)
+  let δ : ℝ := |(v:ℝ)*α-(z:ℝ)|
+  have vpos : 1≤v := Nat.mul_pos (Nat.mul_pos (Nat.factorial_pos _) hh.1) prod0
+  have vcap : v≤V := Nat.mul_le_mul
+    (Nat.mul_le_mul_left _ (by omega : h≤Q^2)) prodcap
+  have shrink : (v:ℝ)^j*δ≤(Q:ℝ)⁻¹ := by
+    by_cases zero : δ=0
+    · rw [zero,mul_zero]
+      positivity
+    have nn : 0≤δ := abs_nonneg _
+    have δp : 0<δ := lt_of_le_of_ne nn (Ne.symm zero)
+    have br : (0:ℝ)<B := by exact_mod_cast bp
+    have qr : (0:ℝ)<Q := by exact_mod_cast (show 0<Q by omega)
+    have phase := norm_sampled_power_is_linear ds j h (R-ds.sum) α len
+    have geom := geom_phase_le (t:=(v:ℝ)*α) δp (le_refl δ) (R-ds.sum)
+    have m : ((R-ds.sum:ℕ):ℝ)/(B:ℝ) ≤ (2*δ)⁻¹ := (final.trans_eq phase).trans geom
+    have half : (R:ℝ) ≤ ((R-ds.sum:ℕ):ℝ)+((R-ds.sum:ℕ):ℝ) := by
+      exact_mod_cast (show R ≤ (R-ds.sum)+(R-ds.sum) by omega)
+    have scaled := (div_le_div_iff₀ br (show 0<2*δ by positivity)).mp
+      (show ((R-ds.sum:ℕ):ℝ)/(B:ℝ)≤1/(2*δ) by simpa only [one_div] using m)
+    have bd : (R:ℝ)*δ≤(B:ℝ) := by
+      have t := mul_le_mul_of_nonneg_right half nn
+      nlinarith only [scaled,t]
+    have req : (B:ℝ)*(V:ℝ)^j*(Q:ℝ)≤(R:ℝ) := by
+      exact_mod_cast (show B*V^j*Q≤R by omega)
+    have whole : (B:ℝ)*((V:ℝ)^j*δ*(Q:ℝ))≤(B:ℝ)*1 := by
+      calc
+        _ = ((B:ℝ)*(V:ℝ)^j*(Q:ℝ))*δ := by ring
+        _ ≤ (R:ℝ)*δ := mul_le_mul_of_nonneg_right req nn
+        _ ≤ _ := by simpa only [mul_one] using bd
+    have vc : (v:ℝ)^j≤(V:ℝ)^j := by exact_mod_cast Nat.pow_le_pow_left vcap j
+    calc
+      _ ≤ (V:ℝ)^j*δ := mul_le_mul_of_nonneg_right vc nn
+      _ ≤ (Q:ℝ)⁻¹ := by
+        rw [←one_div]
+        exact (le_div_iff₀ qr).mpr ((mul_le_mul_left br).mp whole)
+  have bad := no v ((v:ℤ)^j*z) vpos ((show V≤R by omega).trans' vcap)
+  have distance : |α*(v:ℝ)^(j+1)-(((v:ℤ)^j*z:ℤ):ℝ)|=(v:ℝ)^j*δ := by
+    have algebra : α*(v:ℝ)^(j+1)-(((v:ℤ)^j*z:ℤ):ℝ)=(v:ℝ)^j*((v:ℝ)*α-(z:ℝ)) := by
+      push_cast
+      rw [pow_succ]
+      ring
+    rw [algebra, abs_mul, abs_of_nonneg (show 0≤(v:ℝ)^j by positivity)]
+  rw [distance] at bad
+  exact (not_lt_of_ge shrink) bad
+
 end E138Regularity.Higher
