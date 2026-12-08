@@ -33,7 +33,7 @@ theorem original_bohr_generators_remain_observable {G : Type*} [Fintype G] [AddC
   let v := fourierCoeff (fun z => (m z:ℂ)) χ
   have h : a^3/256 ≤ ‖u‖^2 := by
     have sq := (mem_filter.mp selected).2
-    simpa only [originalSpectrum,Complex.sq_norm,u] using sq
+    simpa only [originalSpectrum,Complex.normSq_eq_norm_sq,u] using sq
   have power : a^4 ≤ a^3 := by
     simpa only [pow_succ,mul_one] using mul_le_mul_of_nonneg_left a1 (pow_nonneg ap.le 3)
   have compare : (a^2/16)^2 ≤ ‖u‖^2 := by nlinarith only [power,h]
