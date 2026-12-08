@@ -42,7 +42,9 @@ theorem choose_original_model_cell {I : Type*} [Fintype I] [Nonempty I]
           ⟨Classical.choice (inferInstance : Nonempty (Fin N)), mem_univ _, poor i _⟩
       _ = _ := by
         simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
-        field_simp <;> ring
+        have npos : (N : ℝ) ≠ 0 := by
+          exact_mod_cast (NeZero.ne N)
+        field_simp [npos] <;> ring
   have strict : (∑ i, ∑ a, ∑ x, score i a x) < ∑ i, μ*(Fintype.card (X i) : ℝ) :=
     sum_lt_sum (fun i _ => (cut i).le)
       ⟨Classical.choice (inferInstance : Nonempty I), mem_univ _, cut _⟩
