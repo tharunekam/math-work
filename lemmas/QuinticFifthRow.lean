@@ -1,4 +1,7 @@
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Rat.Cast.Order
 
 /-! A rational fifth row of a square-additive rectangle from four points on a quadratic.
 The calculation is valid over any field. The four row labels have to be distinct. -/
@@ -289,4 +292,136 @@ theorem five_by_five_of_quadratic {a b c d e r s t u A B C : K}
 
 #print axioms five_by_five_of_quadratic
 
+end SquareAdditive.QuinticCompletion
+
+namespace SquareAdditive.QuinticCompletion
+
+/-- Clear a finite list of rational denominators using a positive integer. -/
+private theorem clear_list (qs : List ℚ) :
+    ∃ d : ℕ, 0<d ∧ ∀ q ∈ qs, ∃ z : ℤ, (z : ℚ)=(d : ℚ)*q := by
+  induction qs with
+  | nil => exact ⟨1,by decide,by simp⟩
+  | cons q qs ih =>
+    obtain ⟨d,hd,clear⟩ := ih
+    refine ⟨d*q.den,Nat.mul_pos hd q.den_pos,?_⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with e|mem
+    · subst x
+      refine ⟨(d : ℤ)*q.num,?_⟩
+      push_cast
+      rw [← Rat.mul_den_eq_num q]
+      ring
+    · obtain ⟨z,hz⟩ := clear x mem
+      refine ⟨(q.den : ℤ)*z,?_⟩
+      push_cast
+      rw [hz]
+      ring
+
+/-- Translate signed row and column labels in opposite directions while preserving every sum. -/
+private theorem translate_integer_grid (R C : Finset ℤ) (nonempty : R.Nonempty)
+    (grid : ∀ x ∈ R, ∀ y ∈ C, ∃ z : ℤ, x+y=z^2) :
+    ∃ A B : Finset ℕ, A.card=R.card ∧ B.card=C.card ∧ ∀ a ∈ A, ∀ b ∈ B, IsSquare (a+b) := by
+  classical
+  let m := R.min' nonempty
+  have rnon (x : ℤ) (hx : x ∈ R) : 0 ≤ x-m := sub_nonneg.mpr (R.min'_le x hx)
+  have cnon (y : ℤ) (hy : y ∈ C) : 0 ≤ y+m := by
+    obtain ⟨z,hz⟩ := grid m (R.min'_mem nonempty) y hy
+    rw [add_comm,hz]
+    exact sq_nonneg z
+  let f (x : ℤ) := (x-m).toNat
+  let g (y : ℤ) := (y+m).toNat
+  have castf (x : ℤ) (hx : x ∈ R) : (f x : ℤ)=x-m := Int.toNat_of_nonneg (rnon x hx)
+  have castg (y : ℤ) (hy : y ∈ C) : (g y : ℤ)=y+m := Int.toNat_of_nonneg (cnon y hy)
+  refine ⟨R.image f,C.image g,Finset.card_image_of_injOn ?_,Finset.card_image_of_injOn ?_,?_⟩
+  · intro x hx y hy eq
+    have ch := congrArg (fun n : ℕ => (n : ℤ)) eq
+    rw [castf x hx,castf y hy] at ch
+    exact sub_left_inj.mp ch
+  · intro x hx y hy eq
+    have ch := congrArg (fun n : ℕ => (n : ℤ)) eq
+    rw [castg x hx,castg y hy] at ch
+    exact add_right_cancel ch
+  · intro a ha b hb
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hb
+    obtain ⟨z,hz⟩ := grid x hx y hy
+    refine ⟨z.natAbs,?_⟩
+    apply (Nat.cast_inj (R:=ℤ)).mp
+    rw [Nat.cast_add,castf x hx,castg y hy,Int.natAbs_mul_self]
+    calc
+      x-m+(y+m)=x+y := by ring
+      _=z*z := hz.trans (pow_two z)
+
+/-- Clear all square roots simultaneously, then translate. The two finite sets keep their original sizes. -/
+theorem natural_grid_of_rational (rows cols : List ℚ) (R0 : rows ≠ [])
+    (rows_nd : rows.Nodup) (cols_nd : cols.Nodup)
+    (grid : ∀ x ∈ rows, ∀ y ∈ cols, Square (x+y)) :
+    ∃ A B : Finset ℕ, A.card=rows.length ∧ B.card=cols.length ∧
+      ∀ a ∈ A, ∀ b ∈ B, IsSquare (a+b) := by
+  classical
+  let root (x y : ℚ) := if h : x ∈ rows ∧ y ∈ cols then (grid x h.1 y h.2).choose else 0
+  have root_eq (x y : ℚ) (hx : x ∈ rows) (hy : y ∈ cols) : x+y=(root x y)^2 := by
+    simpa only [root,dif_pos (And.intro hx hy)] using (grid x hx y hy).choose_spec
+  let S := rows++cols++rows.flatMap (fun x => cols.map (root x))
+  have rmem (x : ℚ) (hx : x ∈ rows) : x ∈ S :=
+    List.mem_append_left _ (List.mem_append_left _ hx)
+  have cmem (y : ℚ) (hy : y ∈ cols) : y ∈ S :=
+    List.mem_append_left _ (List.mem_append_right _ hy)
+  have smem (x y : ℚ) (hx : x ∈ rows) (hy : y ∈ cols) : root x y ∈ S :=
+    List.mem_append_right _ (List.mem_flatMap.mpr ⟨x,hx,List.mem_map_of_mem hy⟩)
+  obtain ⟨D,hD,clear⟩ := clear_list S
+  let lift (x : ℚ) := if h : x ∈ S then (clear x h).choose else 0
+  have convert (x : ℚ) (hx : x ∈ S) : ((lift x : ℤ) : ℚ)=(D : ℚ)*x := by
+    simpa only [lift,dif_pos hx] using (clear x hx).choose_spec
+  let scale (x : ℚ) := (D : ℤ)*lift x
+  have scaled (x : ℚ) (hx : x ∈ S) : ((scale x : ℤ) : ℚ)=(D : ℚ)^2*x := by
+    unfold scale
+    push_cast
+    rw [convert x hx]
+    ring
+  have injective (x y : ℚ) (hx : x ∈ S) (hy : y ∈ S) (h : scale x=scale y) : x=y := by
+    have ch := congrArg (fun z : ℤ => (z : ℚ)) h
+    rw [scaled x hx,scaled y hy] at ch
+    exact mul_left_cancel₀ (pow_ne_zero 2 (by exact_mod_cast Nat.ne_of_gt hD : (D:ℚ) ≠ 0)) ch
+  let R := rows.toFinset.image scale
+  let C := cols.toFinset.image scale
+  have rcard : R.card=rows.length := by
+    rw [show R=rows.toFinset.image scale from rfl,Finset.card_image_of_injOn,
+      List.toFinset_card_of_nodup rows_nd]
+    exact fun x hx y hy h => injective x y (rmem x (List.mem_toFinset.mp hx))
+      (rmem y (List.mem_toFinset.mp hy)) h
+  have ccard : C.card=cols.length := by
+    rw [show C=cols.toFinset.image scale from rfl,Finset.card_image_of_injOn,
+      List.toFinset_card_of_nodup cols_nd]
+    exact fun x hx y hy h => injective x y (cmem x (List.mem_toFinset.mp hx))
+      (cmem y (List.mem_toFinset.mp hy)) h
+  have signed (a : ℤ) (ha : a ∈ R) (b : ℤ) (hb : b ∈ C) : ∃ z : ℤ, a+b=z^2 := by
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hb
+    have rx := List.mem_toFinset.mp hx
+    have cy := List.mem_toFinset.mp hy
+    refine ⟨lift (root x y),Rat.intCast_injective ?_⟩
+    push_cast
+    rw [scaled x (rmem x rx),scaled y (cmem y cy),convert _ (smem x y rx cy)]
+    calc
+      _=(D:ℚ)^2*(x+y) := by ring
+      _=((D:ℚ)*root x y)^2 := by rw [root_eq x y rx cy]; ring
+  have nonempty : R.Nonempty := Finset.card_pos.mp (by
+    rw [rcard]
+    exact List.length_pos_iff.mpr R0)
+  obtain ⟨A,B,ra,cb,g⟩ := translate_integer_grid R C nonempty signed
+  exact ⟨A,B,ra.trans rcard,cb.trans ccard,g⟩
+
+theorem natural_five_by_five_of_quadratic {a b c d e r s t u A B C : ℚ}
+    (dist : FourDistinct r s t u) (cols : [a,b,c,d,e].Nodup)
+    (through : ∀ x ∈ [r,s,t,u], (quadratic A B C x)^2=productAt a b c d e x)
+    (grid : ∀ x ∈ [r,s,t,u], ∀ k ∈ [a,b,c,d,e], Square (x+k))
+    (fresh : extraRow a b c d e r s t u A ∉ [r,s,t,u]) :
+    ∃ X Y : Finset ℕ, X.card=5 ∧ Y.card=5 ∧ ∀ x ∈ X, ∀ y ∈ Y, IsSquare (x+y) := by
+  obtain ⟨rs,cs,rlen,clen,rnd,cnd,h⟩ := five_by_five_of_quadratic dist cols through grid fresh
+  have R0 : rs ≠ [] := by intro e; simp [e] at rlen
+  obtain ⟨X,Y,hX,hY,hXY⟩ := natural_grid_of_rational rs cs R0 rnd cnd h
+  exact ⟨X,Y,hX.trans rlen,hY.trans clen,hXY⟩
+
+#print axioms natural_five_by_five_of_quadratic
 end SquareAdditive.QuinticCompletion
