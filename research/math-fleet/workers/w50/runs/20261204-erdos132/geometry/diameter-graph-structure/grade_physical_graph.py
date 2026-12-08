@@ -1,4 +1,4 @@
-"""Grade the exceptional diameter star and golden-ratio path bound with the original W50 axiom auditor."""
+"""Grade the golden-ratio and square-root-two diameter graph classifications."""
 import hashlib
 import json
 import os
@@ -24,7 +24,9 @@ def main():
     names={"PlanarGram":"c325bd25c4885c1a89353f405b9630ff71045c8f",
            "DiameterGoldenPhysical":"9103b2b7abe5179a6d0ff92986e71c137fcf2e63",
            "DiameterGraphStructure":"a5f87de1f8f6cb40083d3b56c5ab1fdd9464d1c4",
-           "DiameterPhysicalGraph":"d7bb569a93ea2d7e9aa3892176316a99eb08dca6"}
+           "DiameterPhysicalGraph":"d7bb569a93ea2d7e9aa3892176316a99eb08dca6",
+           "RootTwoGraph":"4375dcf4cad923e29d959ff8a39436794af39422",
+           "RootTwoPhysical":"37e0c69e74f9c1e5563cede9fb7e0f1d331bd2c1"}
     expected={}
     for name,wanted in names.items():
         file=name+".lean"
@@ -36,10 +38,10 @@ def main():
         assert not re.search(r"\b(?:sorry|admit|sorryAx|native_decide|axiom|unsafe|implemented_by)\b",text)
         expected[name]=re.findall(r"^#print axioms (\S+)$",text,re.M)
         (build/file).write_bytes(data)
-    assert [len(v) for v in expected.values()]==[3,5,2,4]
+    assert [len(v) for v in expected.values()]==[3,5,2,4,6,2]
     (receipt/"source.txt").write_bytes(git(src,"rev-parse","HEAD"))
     if "--sources-only" in sys.argv:
-        print("Authenticated fourteen declarations for the full physical diameter graph classification.")
+        print("Authenticated twenty-two declarations for the physical diameter graph classifications.")
         return
     revision=git(formal,"rev-parse","HEAD").decode().strip()
     assert revision=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
