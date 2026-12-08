@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-08T15:07:23.032258+00:00",
+  "native_lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "input_sha256": "f8976839cb4e61180b7e287ab55479b27fea9a5a7d197d51299556090b167dd7",
+  "olean_sha256": "d45a70a0f67efdd5ccd51293d47433f3cdcc358f9b667a06e17b1c2f6570bb7d",
+  "mathlib_dependencies": [],
+  "checks": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OddMultipleResidue.olean OddMultipleResidue.lean",
+      "exit_code": 0,
+      "stdout_stderr": "'Uniform53.half_modulus_iff_odd_multiple' depends on axioms: [propext, Quot.sound]\n'Uniform53.exclude_odd_multiples_at_level' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": "leanchecker -v OddMultipleResidue",
+      "exit_code": 0,
+      "stdout_stderr": "replaying OddMultipleResidue\n"
+    }
+  ],
+  "scope": "Exact two-way description of the half-modulus residue for every natural modulus 2m, including m=0, and its all-dyadic-level forward use from a forbidden residue to every odd multiple. The unitary-perfect and prime-existence hypotheses of the full cofactor modules have separate verification."
+}
