@@ -1,0 +1,56 @@
+{
+  "prerequisite_branch": "research/math-fleet/w843",
+  "prerequisite_commit": "0b5f68aaeff06978d7cfd58ebc235d9aaaed727c",
+  "source_run": {
+    "run_id": 47844511588,
+    "job_id": 146716601890,
+    "source": "00210af70dd29a79fd452e8ea7a0cef3b8c50b2c",
+    "verified_reused_objects": 29,
+    "accepted_exports": 94,
+    "total_expected_exports": 194,
+    "target_accepted": false
+  },
+  "corroborating_run": {
+    "run_id": 47836989988,
+    "job_id": 146690401413,
+    "three_original_modules_exit": 1
+  },
+  "repairs": [
+    {
+      "module": "Packets",
+      "original_path": "research/fifth-power/Packets.lean",
+      "original_blob": "55e6137a3f13bb0ee8165b67c6f60f0078776842",
+      "candidate_blob": "2e517bdaaf9e60343aaf5aeb87cf44cc887e992c"
+    },
+    {
+      "module": "FineGrid",
+      "original_path": "research/eleven-thirds/FineGrid.lean",
+      "original_blob": "74e333a200604f0b7fc1024f928c085949ad2267",
+      "candidate_blob": "c2670b7c8905ed25646634777953e709a616823c"
+    },
+    {
+      "module": "BandPartition",
+      "original_path": "research/eleven-thirds/BandPartition.lean",
+      "original_blob": "a24a4abcf53fd79e26be166115f834fa94546061",
+      "candidate_blob": "d7f1c2fcc377a740ef86006347405ec8191a2527"
+    }
+  ],
+  "source_findings": {
+    "Packets": "Retain the factorial formula for C(192,32) and bound numeric reduction locally at the private cost theorem.",
+    "FineGrid": "Separate the inequality token from the variable m, use the nonzero premise of Nat.log2_self_le, and give the two small dyadic power-addition identities directly. Scope the exponentiation limit to fine_grid_scale.",
+    "BandPartition": "Document the module and supply the terminal band's explicitly available prime-membership pair in the missing forward implication."
+  },
+  "independent_arithmetic": {
+    "choose_192_32": "2861517736436550142707282052072092546",
+    "cost_check": "2^640 * 3^480 <= C(192,32) * 2^1280",
+    "grid_cases": 539,
+    "grid_range": "Around 2^k for k=40..129, offsets -1, 0, 1, 65535, 65536 and 65537, omitting T<2^40.",
+    "band_cases": {
+      "tuples": 108472,
+      "primeMapTests": 7864556,
+      "disjointTests": 285327,
+      "range": "All x=2..15, n=0..3, antitone endpoints in 0..18 with x <= edge 0. Separation is checked only when 2 <= edge n. Membership at every prefix is checked for all p=0..18."
+    }
+  },
+  "ordinary_lean_status": "Awaiting the stock Lean 4.33.1 run on these replacement sources."
+}
