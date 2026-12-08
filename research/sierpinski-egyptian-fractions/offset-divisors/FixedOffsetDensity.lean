@@ -279,4 +279,77 @@ theorem bounded_divisors_density_one (eps : ℝ) (heps : 0<eps) :
   push_cast at hk
   nlinarith only [hc,hk,mul_nonneg heps.le (sub_nonneg.mpr hr)]
 
+/-- The binary Egyptian-fraction equation at numerator m. -/
+def binary (m x : ℕ) : Prop :=
+  ∃ y z : ℕ, 0<y ∧ 0<z ∧ m*y*z=x*(y+z)
+
+/-- Opposite factors directly exhibit the two denominators; no gcd assumption
+is needed in this direction. -/
+theorem binary_of_opposite {m x : ℕ} (hx : 0<x) (h : Opposite m x) :
+    binary m x := by
+  obtain ⟨a,b,⟨u,hu⟩,⟨v,hv⟩,⟨t,ht⟩⟩ := h
+  have ha : 0<a := by
+    by_contra! hn
+    have hz : a=0 := by omega
+    simp [hz] at hu
+    omega
+  have hup : 0<u := by
+    by_contra! hn
+    have hz : u=0 := by omega
+    simp [hz] at hu
+    omega
+  have hvp : 0<v := by
+    by_contra! hn
+    have hz : v=0 := by omega
+    simp [hz] at hv
+    omega
+  have htp : 0<t := by
+    by_contra! hn
+    have hz : t=0 := by omega
+    simp [hz] at ht
+    omega
+  refine ⟨t*u,t*v,Nat.mul_pos htp hup,Nat.mul_pos htp hvp,?_⟩
+  calc
+    m*(t*u)*(t*v) = (m*t)*(t*u*v) := by ring
+    _ = (a+b)*(t*u*v) := by rw [ht]
+    _ = (a*u)*(t*v)+(b*v)*(t*u) := by ring
+    _ = x*(t*u+t*v) := by rw [←hu,←hv]; ring
+
+/-- The converse in Huang--Vaughan, Lemma 2.2, expressed using the divisor
+predicate used in the formal density proof. -/
+theorem opposite_of_binary {m x : ℕ} (hc : m.Coprime x) (h : binary m x) :
+    Opposite m x := by
+  obtain ⟨y,z,_,hz,heq⟩ := h
+  let g := y.gcd z
+  have hg : 0<g := Nat.gcd_pos_of_pos_right _ hz
+  obtain ⟨u,v,cop,hu,hv⟩ := Nat.exists_coprime y z
+  change y=u*g at hu
+  change z=v*g at hv
+  have eq : m*g*u*v=x*(u+v) := by
+    apply Nat.eq_of_mul_eq_mul_left hg
+    calc
+      g*(m*g*u*v) = m*y*z := by rw [hu,hv]; ring
+      _ = x*(y+z) := heq
+      _ = g*(x*(u+v)) := by rw [hu,hv]; ring
+  have du : u∣x*u+x*v := by
+    rw [←Nat.mul_add,←eq]
+    exact ⟨m*g*v,by ring⟩
+  have dv : v∣x*u+x*v := by
+    rw [←Nat.mul_add,←eq]
+    exact ⟨m*g*u,by ring⟩
+  have ux : u∣x := cop.dvd_of_dvd_mul_right
+    ((Nat.dvd_add_iff_right (dvd_mul_left u x)).mpr du)
+  have vx : v∣x := cop.symm.dvd_of_dvd_mul_right
+    ((Nat.dvd_add_iff_left (dvd_mul_left v x)).mpr dv)
+  refine ⟨u,v,ux,vx,hc.dvd_of_dvd_mul_left ?_⟩
+  exact ⟨g*u*v,by rw [←eq]; ring⟩
+
+theorem opposite19_iff_binary {x : ℕ} (hx : 0<x) : Opposite 19 x ↔ binary 19 x := by
+  refine ⟨binary_of_opposite hx,?_⟩
+  intro h
+  by_cases hd : 19∣x
+  · exact ⟨19,19,hd,hd,by decide⟩
+  · exact opposite_of_binary ((by decide : Nat.Prime 19).coprime_iff_not_dvd.mpr hd) h
+
+
 end Sierpinski.FixedOffsetDensity
