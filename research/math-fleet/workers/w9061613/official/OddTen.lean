@@ -5,7 +5,7 @@ namespace PentominoPhysicalZones
 open OMA.S_oeis_a214294
 open PentominoHoleExclusions PentominoPhysical PentominoShallowDiagonal
 
-theorem odd_normalized {n : Nat} (large : 41≤n) (odd : n%2=1)
+theorem odd_normalized {n : Nat} (large : 30≤n) (odd : n%2=1)
     {F : Finset (Finset Cell)} (pack : IsPacking n F) (total : (BoardHoles n F).card=10)
     (each : ∀ s t, 2≤cornerCount n (BoardHoles n F) s t)
     (top : (zoneHoles n (BoardHoles n F) .nw).card=3) : False := by
@@ -35,11 +35,11 @@ theorem odd_normalized {n : Nat} (large : 41≤n) (odd : n%2=1)
   have signed := physical_signature (by omega) odd pack av bv cv tv exacts.1 exacts.2
   have exception := final_two (by omega : n%6=1 ∨ n%6=3 ∨ n%6=5)
     av tv bv cv nflags sflags signed
-  exact impossible_exceptions large pack (exception.elim (fun h=>Or.inl h.1) (fun h=>Or.inr h.1)) A west north
+  exact impossible_exceptions large pack (exception.elim (fun h=>Or.inl h.1) (fun h=>Or.inr h.1)) A C B west north
 
-/-- On any odd side of length at least forty-one, ten physical holes are
+/-- On any odd side of length at least thirty, ten physical holes are
 impossible under the four registered 9-square lower bounds. -/
-theorem registered_ten_odd : ∀ n≥41, n%2=1 → ConstrainedExcluded n 10 := by
+theorem registered_ten_odd : ∀ n≥30, n%2=1 → ConstrainedExcluded n 10 := by
   intro n large odd F pack total each _
   obtain ⟨orientation,_⟩ := opposite_triples (by omega) pack each total (by omega) (by omega)
   rcases orientation with ⟨nw,_,_,_⟩ | ⟨_,ne,_,_⟩

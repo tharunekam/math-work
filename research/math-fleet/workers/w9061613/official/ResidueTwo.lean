@@ -4,7 +4,7 @@ namespace PentominoPhysicalZones
 open OMA.S_oeis_a214294
 open PentominoHoleExclusions PentominoPhysical PentominoShallowDiagonal
 
-private theorem no_normalized {n : Nat} (large : 41≤n) (side : n%6=2)
+private theorem no_normalized {n : Nat} (large : 30≤n) (side : n%6=2)
     {F : Finset (Finset Cell)} (pack : IsPacking n F) (total : (BoardHoles n F).card=10)
     (each : ∀ s t, 2≤cornerCount n (BoardHoles n F) s t)
     (top : (zoneHoles n (BoardHoles n F) .nw).card=3) : False := by
@@ -20,7 +20,7 @@ private theorem no_normalized {n : Nat} (large : 41≤n) (side : n%6=2)
 
 /-- On sides congruent to two modulo six the four depth-five edge projections
 alone rule out ten holes in the registered problem. -/
-theorem registered_ten_mod_two : ∀ n≥41, n%6=2 → ConstrainedExcluded n 10 := by
+theorem registered_ten_mod_two : ∀ n≥30, n%6=2 → ConstrainedExcluded n 10 := by
   intro n large side F pack total each _
   obtain ⟨orientation,_⟩ := opposite_triples (by omega) pack each total (by omega) (by omega)
   rcases orientation with ⟨nw,_,_,_⟩ | ⟨_,ne,_,_⟩
