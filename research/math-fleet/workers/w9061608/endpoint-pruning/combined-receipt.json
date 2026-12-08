@@ -1,0 +1,27 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "base_commit": "222a7f42cf826af7d12d512dc0f8101226f99c08",
+  "source": "CheckPruned.lean",
+  "source_sha256": "3a255d111d22077b4a2ae7cd93730bd7de240423491ba9939c4ff3c993d5b1ac",
+  "command": "lean -j1 -DwarningAsError=true CheckPruned.lean",
+  "exit": 0,
+  "stdout": "'W402.EndpointMasks.sweepPruned_eq_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Proves the complete recursive sweep with both two-edge summaries and saturated child pruning agrees with the original endpoint sweep for every covered directed graph, depth, vertex, used set, and active set.",
+  "assembly": {
+    "maximum_bytes": 524288,
+    "scalar": {
+      "input_sha256": "ee798cc234ec461bfe616ca862c34eaa2f72d8f18671c373562e0c6093d3e89e",
+      "command": "python3 assemble.py original.lean candidate-scalar-pruned.lean",
+      "stdout": "scalar 523732 15f1db5750c2edac2d7b49c91aa77d1f99623473d3719a5eae758d74bb1015d0\n",
+      "exit": 0
+    },
+    "window": {
+      "input_sha256": "2a18386dfc784f810553f06d42f508d3ef456eee6ef856481448d8dde2e92fde",
+      "command": "python3 assemble.py candidate.lean candidate-window-pruned.lean",
+      "stdout": "window 524156 5b62ca0fd14bcbe12a5a3d17d6710426d192a1fb7d39da3ed936707e19538cb3\n",
+      "exit": 0
+    }
+  },
+  "graph_checker_status": "Only the arithmetic/search core and archive assembly were verified by these commands. The upstream stock graph checker is separate."
+}
