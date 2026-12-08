@@ -1,0 +1,155 @@
+structure HintAlphabet where
+  tags : PackedBook
+  keys : PackedBook
+
+inductive OmissionHint where
+  | enough
+  | complete (key : Nat)
+  | matching (preferred : List Nat)
+  | branch (key : Nat) (children : List OmissionHint)
+
+def readKeys (book : PackedBook) : Nat → Nat → Option (List Nat × Nat)
+  | 0, data => some ([], data)
+  | n + 1, data => do
+    let (key, rest) ← book.read data
+    let (later, ending) ← readKeys book n rest
+    return (key :: later, ending)
+
+def readChildren (next : Nat → Option (OmissionHint × Nat)) :
+    Nat → Nat → Option (List OmissionHint × Nat)
+  | 0, data => some ([], data)
+  | n + 1, data => do
+    let (child, rest) ← next data
+    let (children, ending) ← readChildren next n rest
+    return (child :: children, ending)
+
+def readHints (book : HintAlphabet) : Nat → Nat → Option (OmissionHint × Nat)
+  | 0, _ => none
+  | fuel + 1, data => do
+    let (tag, rest) ← book.tags.read data
+    if tag ≤ 45 then
+      let (chosen, ending) ← readKeys book.keys tag rest
+      return (.matching chosen, ending)
+    else if tag = 64 then return (.enough, rest)
+    else if tag = 65 then
+      let (key, ending) ← book.keys.read rest
+      return (.complete key, ending)
+    else if 66 ≤ tag ∧ tag ≤ 69 then
+      let (key, middle) ← book.keys.read rest
+      let (children, ending) ← readChildren (readHints book fuel) (tag - 65) middle
+      return (.branch key children, ending)
+    else none
+
+/-- Use absolute board coordinates for a finite mask. -/
+def physicalMask (sites : List Nat) : Nat :=
+  sites.foldl (fun mask site => mask ||| (1 <<< site)) 0
+
+structure RankedAP where
+  key : Nat
+  mask : Nat
+
+/-- A key is kept only when all four underlying sites can occur. -/
+def activeProgressions (keys : List Nat) (lookup : RowDB)
+    (universe : List Nat) : List RankedAP :=
+  let allowedMask := physicalMask universe
+  keys.filterMap fun key => do
+    let sites ← lookup key
+    let mask := physicalMask sites
+    if (mask &&& allowedMask) == mask then return ⟨key, mask⟩ else none
+
+structure WidthGroups where
+  one : List RankedAP := []
+  two : List RankedAP := []
+  three : List RankedAP := []
+  four : List RankedAP := []
+
+/-- One physical progression has at most four available sites. Removing its
+lowest set bit distinguishes the four possible nonempty cardinalities. -/
+def appendByWidth (row : RankedAP) (groups : WidthGroups) : WidthGroups :=
+  let first := row.mask &&& (row.mask - 1)
+  if first == 0 then {groups with one := row :: groups.one} else
+    let second := first &&& (first - 1)
+    if second == 0 then {groups with two := row :: groups.two} else
+      let third := second &&& (second - 1)
+      if third == 0 then {groups with three := row :: groups.three}
+      else {groups with four := row :: groups.four}
+
+/-- Group the active rows by width in one traversal, preserving the fixed
+order within each group. -/
+def eligibleProgressions (rows : List RankedAP) (universe held : List Nat) : List RankedAP :=
+  let live := physicalMask universe
+  let present := physicalMask held
+  let collect := fun (row : RankedAP) (groups : WidthGroups) =>
+    if (row.mask &&& live) != row.mask then groups else
+      let freeMask := row.mask ^^^ (row.mask &&& present)
+      if freeMask == 0 then groups else
+        appendByWidth {row with mask := freeMask} groups
+  let groups := rows.foldr collect ({} : WidthGroups)
+  groups.one ++ groups.two ++ groups.three ++ groups.four
+
+def takeDisjoint : List RankedAP → Nat → Nat → List Nat
+  | [], _, _ => []
+  | _ :: _, 0, _ => []
+  | row :: rows, budget + 1, occupied =>
+    if (row.mask &&& occupied) == 0 then
+      row.key :: takeDisjoint rows budget (occupied ||| row.mask)
+    else takeDisjoint rows (budget + 1) occupied
+
+def realizeChildren (next : List Nat → List Nat → Nat → OmissionHint → Option Tree)
+    (universe : List Nat) (need : Nat) : List Nat → List Nat → List OmissionHint → Option (List Tree)
+  | _, [], [] => some []
+  | earlier, x :: xs, child :: children => do
+    let first ← next (rest universe [x]) earlier need child
+    let more ← realizeChildren next universe need (x :: earlier) xs children
+    return first :: more
+  | _, _, _ => none
+
+def realizeHints (lookup : RowDB) (pool : List RankedAP) :
+    Nat → List Nat → List Nat → Nat → OmissionHint → Option Tree
+  | 0, _, _, _, _ => none
+  | _ + 1, _, _, 0, _ => some .enough
+  | _ + 1, _, _, _ + 1, .enough => some .enough
+  | _ + 1, _, _, _ + 1, .complete key => some (.completed key)
+  | _ + 1, universe, held, need + 1, .matching preferred =>
+    let rows := eligibleProgressions pool universe held
+    let before := preferred.filterMap fun key => rows.find? (fun r => r.key == key)
+    some (.matching (takeDisjoint (before ++ rows) (need + 1) 0))
+  | fuel + 1, universe, held, need + 1, .branch key hints => do
+    let sites ← visible lookup universe held key
+    let children ← realizeChildren (realizeHints lookup pool fuel) universe need held sites hints
+    return .branch key children
+
+def hintedTree (book : HintAlphabet) (keys : List Nat) (e : Entry) : Option Tree := do
+  let (hint, ending) ← readHints book e.depth e.encoded
+  if ending != 1 then none else
+    let fixed := leftSites e.word
+    let universe := available fixed
+    let lookup := rightRow fixed
+    let pool := activeProgressions keys lookup universe
+    realizeHints lookup pool e.depth universe [] (universe.length - 17) hint
+
+def hintedAccepted (book : HintAlphabet) (keys : List Nat) (e : Entry) : Bool :=
+  match hintedTree book keys e with
+  | none => false
+  | some tree =>
+    let fixed := leftSites e.word
+    verify (rightRow fixed) e.depth (available fixed) [] ((available fixed).length - 17) tree
+
+theorem hintedSound (book : HintAlphabet) (keys : List Nat) (e : Entry)
+    (ok : hintedAccepted book keys e = true) : Statement e.word := by
+  intro s free held
+  cases result : hintedTree book keys e with
+  | none => simp [hintedAccepted, result] at ok
+  | some tree =>
+    have accepted : verify (rightRow (leftSites e.word)) e.depth (available (leftSites e.word))
+        [] ((available (leftSites e.word)).length - 17) tree = true := by
+      simpa [hintedAccepted, result] using ok
+    exact certified_right free (leftSites e.word) held 17 e.depth tree accepted
+
+def useHints (book : HintAlphabet) (keys : List Nat) (e : Entry)
+    (ok : hintedAccepted book keys e = true) : ProvedWord :=
+  ⟨e.word, hintedSound book keys e ok⟩
+
+def chosenBounds (refs : List (List ProvedWord × Nat)) : Dictionary :=
+  sharedBounds (refs.filterMap fun pair => pair.1[pair.2]?)
+
