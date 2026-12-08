@@ -1,3 +1,9 @@
+## December 8, 21:50 UTC — original theorem through 4,004,000
+
+The local pinned Lean 4.33.1 run accepted all 178 source modules underlying A154258.Bits.Cert4004000.Basis.exact_four_million_shells. The theorem covers every one of the 4,003,996 inputs from 5 through 4,004,000 with genuine odd primes and the original Fibonacci index and parity conditions. Verified immutable receipt 3b72024501443f9f61e703e514672d330094f432 includes the actual commands, output, axiom audit, exact source pin and upstream statement. The independently checked proof through 2,100,000 remains recorded below. The stronger three-prime and two-deletion endpoint is separate. The all-natural conjecture is still open.
+
+All 150 current publisher entries were compared to live prior filings in 23886fd9f489340db9b77f57d6afd076854f9072. The group reconciliation is in 0088b19ec6a76206694151f1d14fc58e0e43d621. Both W406 and the Sierpiński pair remain with their original publisher. Large-step natural exclusions and the unconditional six-witness theorem for each odd prime compile at ad4b3ddebc62fb271a4666eaadcb249b8554b5a1. The six small dense blocks are being checked with a lower-memory residue certificate. Active generation six now expires at 23:10 UTC according to the live registry.
+
 ## December 8, 21:45 UTC — exact original prefix through 2,100,000
 
 Commit 59fe03f9098cdf2f9f9a9372d943299939b0bb5f records a clean Linux Lean 4.33.1 check of all 142 modules and the exact theorem A154258.NextHundredThousand.original_through_2100000. It covers all 2,099,996 integers from 5 to 2,100,000, including all original prime, oddness and index conditions. The final audit lists propext, Classical.choice and Quot.sound. The receipt contains every command and source hash, the successful serial retry for one memory-interrupted shard, and the exact upstream statement. The unrestricted root remains open. Native 48166848672 is an independent replay.
