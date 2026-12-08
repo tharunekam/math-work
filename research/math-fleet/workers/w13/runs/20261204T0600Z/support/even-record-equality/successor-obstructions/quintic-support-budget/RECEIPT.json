@@ -1,0 +1,46 @@
+{
+  "scope": "ordinary proof and exact independent arithmetic, not root proof",
+  "root_solved": false,
+  "kernel_checked": false,
+  "reservation": "8dd8ba1dd397f95b9d8772f6610bfe387d058d0c",
+  "python": {
+    "command": "python replay.py > python.stdout.json",
+    "version": "3.13.5",
+    "exit": 0,
+    "source_sha256": "dc530f72f9084a21482ad10e8e9c0d1cd57114c919a663c91f6b530a0d98bf99",
+    "stdout_sha256": "75a0986a47a2a3f326054ed5592a00d2502609ba7574a60a56831e224976d788"
+  },
+  "node": {
+    "command": "node independent_check.js > javascript.stdout.json",
+    "version": "22.16.0",
+    "exit": 0,
+    "source_sha256": "6d830094b62bc97380481837f3015914a41f17bc0aa018ceb29c9aa8ddfa8e03",
+    "stdout_sha256": "75a0986a47a2a3f326054ed5592a00d2502609ba7574a60a56831e224976d788"
+  },
+  "cmp_exit": 0,
+  "trial_primality": {
+    "ell": 47376559873,
+    "through": 217661,
+    "python_command": "next((d for d in range(2,math.isqrt(l)+1) if l%d==0),None)",
+    "python_output": "47376559873 217661 None",
+    "node_command": "for(let i=2n; i*i<=n; i++) if(n%i===0n) throw Error('composite')",
+    "node_output": "47376559873 217661 true"
+  },
+  "lean": {
+    "command": "lake env lean QuinticSupportBudget.lean",
+    "exit": 127,
+    "source_sha256": "407fdb95d5004b0b60d4c940195409627f248f743cc414ce2e36fd1e8f95647f",
+    "stdout_stderr": "lean-attempt.log",
+    "log_sha256": "e0d09800320a395ba21e1da1e72be06863430866a40a47505b5366d29d80fe85",
+    "archived_pins": [
+      "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "0df444a360eaa60ab8c11dca51a86af692955474"
+    ],
+    "current_pins_refreshed": false,
+    "upstream_head_observed": "a8720c5dd7349ac38861116094ef446372f359ea"
+  },
+  "prior_quintic_output_reconciled": "25747e0013169374841bd060d1af45b21f2575a3",
+  "no_independent_subagent": true,
+  "root_submission": false
+}
