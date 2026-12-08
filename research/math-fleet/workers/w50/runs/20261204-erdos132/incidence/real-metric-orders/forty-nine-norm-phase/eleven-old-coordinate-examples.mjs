@@ -1,0 +1,3 @@
+import {coordinateLift} from './old-diameter-coordinate-charts.mjs';
+const cases=[{"sites":[0,9,12,17,18,22,24,25,27,29,31,32,34,35,38,39,42,44,47,14,21,28],"b":[0,1,2,2,2,2,2],"caps":[0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,1,0,0,2,1,0,1,1,0,1,2,1,0,1,1,0,1,0,0,0,1,1,0,0,0,0,1,0,0,1,0]},{"sites":[0,7,14,15,16,19,20,23,24,25,26,30,31,32,33,35,36,37,40,41,42,21,28],"b":[0,2,2,1,2,2,2],"caps":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,0,1,1,1,1,0,2,0,1,1,1,1,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0]}];
+const rows=cases.map(x=>coordinateLift(x.sites,x.b,x.caps));if(rows.some(x=>x.ok||x.capped))throw Error('unresolved test case');console.log(JSON.stringify(rows,null,2));
