@@ -35,9 +35,11 @@ assert digest((target/"S_erdos_132.olean").read_bytes()) == "4fa760fc73cd06526ad
 roots = OrderedDict()
 for name in ["CollinearRare","FrequencyBudget","OddRareMass","ScarceColourCover","OddScarceCore","ThirteenFrequency"]:
     roots[name] = run/("lines" if name=="CollinearRare" else "finite")/(name+".lean")
+for name in ["PlanarGram","TwelveAxialMetric","TriangularModels","SevenLengthCensusCore","FifteenLatticeCensus"]:
+    roots[name]=run/"finite"/(name+".lean")
 for name in ["DeletionAverages","DeletionLists","DeletionEdgeLists","UpperPairClasses","CompleteOrientations",
              "ProjectDeletionRows","ClassifiedDeletionGraphs","UnlabelledDeletionHistograms","HistogramObstructions",
-             "WholeColouringObstructions","CanonicalListCounts","CanonicalMeasuredLabels","EndpointDeletions"]:
+             "WholeColouringObstructions","CanonicalListCounts","CanonicalMeasuredLabels","EndpointDeletions","PhysicalLatticeParents"]:
     roots[name] = packet/(name+".lean")
 # Optional already-validated regular polygon implementation. Only add the downstream boundary
 # after checking that the previous native artifact corresponds to one of the exact W50 sources.
@@ -55,6 +57,7 @@ if len(sys.argv)>5:
         for f in d.glob("RegularDeletion.*"):
             if f.is_file():shutil.copyfile(f,work/f.name)
         roots["RegularEndpointBoundary"]=packet/"RegularEndpointBoundary.lean"
+        roots["SixteenFromFifteen"]=packet/"SixteenFromFifteen.lean"
         break
 
 env = dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[work,project/".lake/build/lib/lean",
