@@ -1,0 +1,100 @@
+name: Verify the complete twelve-site theorem against its native providers
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/native-join-inputs.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  canonical-twelve:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 360
+    env:
+      SCOPE: canonical12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a86523e635e106a995ea5c41a8dad65e30060727
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: primary
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dc65c2b4647c2d9499a95f19e8661699111293bc
+          path: provider
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          path: original
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f375e8523687d2cdeed653cba81a10d9228a38b9
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover original providers and grade the source dependency closure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          worker="$GITHUB_WORKSPACE/own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          python "$worker/grade.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/diameter" "$GITHUB_WORKSPACE/results" "$SCOPE" | tee "$GITHUB_WORKSPACE/results/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-canonical-twelve-kernel
+          path: results/
+          if-no-files-found: error
