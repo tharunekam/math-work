@@ -19,6 +19,8 @@ structure OriginalChartCertificate (p n B : ℕ) [Fact p.Prime]
   base : Fin cellCount → Fin n → ZMod p
   step : Fin cellCount → ZMod p
   stepNonzero : ∀ i, step i ≠ 0
+  fits : ∀ i, (n+1)*(2*length i) ≤ p
+  drift : ∀ i, 8*((n+1)*(2*length i))*(step i).val ≤ p
   coefficient : Fin cellCount → Fin alternatives → Finset (Fin n) → ZMod p
   marked : (i : Fin cellCount) → Finset (Fin n → Fin (length i))
   original : ∀ i j, j ∈ marked i →
@@ -40,7 +42,7 @@ theorem original_certificate_physical_box {p n B : ℕ} [Fact p.Prime]
     (heavy : ∀ t ∈ S, β ≤ Complex.normSq (𝔼 x : ZMod p, frequencyIntegrand f (ξ t) χ t x))
     (C : OriginalChartCertificate p n B S ξ d) :
     ∃ (L : ℕ) (b : Fin n → ZMod p) (q : ZMod p) (c : Finset (Fin n) → ZMod p),
-      B ≤ L ∧ 0 < L ∧ q ≠ 0 ∧
+      B ≤ L ∧ 0 < L ∧ q ≠ 0 ∧ (n+1)*(2*L) ≤ p ∧ 8*((n+1)*(2*L))*q.val ≤ p ∧
       (β*d/(C.alternatives : ℝ) ≤ 𝔼 j : Fin n → Fin L,
         let h := fun k => b k + q*((j k).val : ZMod p)
         Complex.normSq (𝔼 x : ZMod p, frequencyIntegrand f (physicalFrequency c h) χ h x)) ∧
@@ -56,6 +58,6 @@ theorem original_certificate_physical_box {p n B : ℕ} [Fact p.Prime]
     (fun i j hj => heavy _ (C.original i j hj)) C.agreement
     (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left C.density β0)
   exact ⟨C.length i, C.base i, C.step i, C.coefficient i a, C.retainedWidth i,
-    C.lengthPositive i, C.stepNonzero i, signal, endpoint⟩
+    C.lengthPositive i, C.stepNonzero i, C.fits i, C.drift i, signal, endpoint⟩
 
 end E138Regularity.Higher

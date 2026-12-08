@@ -22,7 +22,7 @@ theorem registered_failure_to_physical_box {P n M k B J : ℕ} [Fact (P+1).Prime
       ∃ C : OriginalChartCertificate (P+1) n B S ξ d, C.alternatives ≤ J) →
     ∃ (L : ℕ) (b : Fin n → ZMod (P+1)) (q : ZMod (P+1))
         (c : Finset (Fin n) → ZMod (P+1)),
-      B ≤ L ∧ 0 < L ∧ q ≠ 0 ∧
+      B ≤ L ∧ 0 < L ∧ q ≠ 0 ∧ (n+1)*(2*L) ≤ P+1 ∧ 8*((n+1)*(2*L))*q.val ≤ P+1 ∧
       ((α/2)*d/(J:ℝ) ≤ 𝔼 j : Fin n → Fin L,
         let h := fun u => b u+q*((j u).val : ZMod (P+1))
         Complex.normSq (𝔼 x : ZMod (P+1), frequencyIntegrand
@@ -40,9 +40,9 @@ theorem registered_failure_to_physical_box {P n M k B J : ℕ} [Fact (P+1).Prime
   have loss : (α/2)*d/(J:ℝ) ≤ (α/2)*d/(C.alternatives:ℝ) :=
     div_le_div_of_nonneg_left (mul_nonneg half d0)
       (by exact_mod_cast C.alternativesPositive) (by exact_mod_cast capacity)
-  obtain ⟨L, b, q, c, width, pos, nz, signal, U, degree, endpoint⟩ :=
+  obtain ⟨L, b, q, c, width, pos, nz, fits, drift, signal, U, degree, endpoint⟩ :=
     original_certificate_physical_box large (fun z : ZMod (P+1) => F z)
       ZMod.stdAddChar half heavy C
-  exact ⟨L, b, q, c, width, pos, nz, loss.trans signal, U, degree, loss.trans endpoint⟩
+  exact ⟨L, b, q, c, width, pos, nz, fits, drift, loss.trans signal, U, degree, loss.trans endpoint⟩
 
 end E138Regularity.Higher
