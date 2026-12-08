@@ -16,7 +16,8 @@ theorem original_r1_dyadic_denominator (k : ℕ) :
   have bound := Nat.pow_le_pow_left (k_bounded_by_power k) 2
   calc
     _ ≤ 256 * (2^k)^2 * 2^k := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ bound)
-    _ = _ := by rw [← pow_mul,pow_add,← mul_assoc]; congr 1 <;> ring
+    _ = 2^8 * (2^(k*2)*2^k) := by rw [pow_mul]; ring
+    _ = _ := by rw [← pow_add,← pow_add]; congr 1; omega
 
 private theorem r1_linear_growth {k : ℕ} (hk : 4 ≤ k) : 8+3*k ≤ 2^(k+1) := by
   induction k, hk using Nat.le_induction with
@@ -49,10 +50,9 @@ theorem original_r1_indicator_exponent_room {k : ℕ} (hk : 4 ≤ k) :
 /-- The square of the actual dyadic beta still dominates the literal η. -/
 theorem original_r1_beta_square_reserve {B a : ℕ} (pos : 0 < B) (room : a ≤ 2^(B-1)) :
     2*(a * 2^(2*B)) ≤ 2^(3*B) := by
-  have two : 2*2^(B-1) = 2^B := by
-    have eq : B-1+1=B := by omega
-    rw [← eq, pow_succ]
-    omega
+  have two : 2*2^(B-1) = 2^B := calc
+    _ = 2^((B-1)+1) := by rw [pow_succ,Nat.mul_comm]
+    _ = _ := by congr 1; omega
   calc
     _ = (2*a)*2^(2*B) := by ring
     _ ≤ (2*2^(B-1))*2^(2*B) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ room)
