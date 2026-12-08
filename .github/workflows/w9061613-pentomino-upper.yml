@@ -42,6 +42,8 @@ jobs:
         run: |
           mkdir -p results
           python3 evidence/research/math-fleet/workers/w9061613/finite/encode17.py > results/encode17.json
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror evidence/research/math-fleet/workers/w9061613/nine/edge_frontiers.cpp -o edge_frontiers
+          ./edge_frontiers > results/edge_frontiers.txt
       - name: Authenticate pinned dependencies and sources
         run: |
           set -euo pipefail
@@ -75,12 +77,19 @@ jobs:
           (cd formal && lake env lean -o OMAReductions/R_oeis_a214294_R2.olean OMAReductions/R_oeis_a214294_R2.lean) | tee results/reduction.log
           printf '%s\n' 'lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean' > results/command.txt
           git -C upstream rev-parse HEAD > results/upstream-commit.txt
-          cp "evidence/research/math-fleet/workers/w9061613/Physical.lean" formal/Physical.lean
-          (cd formal && lake env lean -j1 -DwarningAsError=true --json Physical.lean) > results/physical.jsonl
-          cp "evidence/research/math-fleet/workers/w9061613/Counter.lean" formal/Counter.lean
-          (cd formal && lake env lean -j1 -DwarningAsError=true --json Counter.lean) > results/counter.jsonl
           rc=0
-          (cd formal && lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean) > results/lean.jsonl 2>&1 || rc=$?
+          : > results/lean.jsonl
+          for module in Physical Counter SixCertificates NineHoles Gap; do
+            cp "evidence/research/math-fleet/workers/w9061613/$module.lean" "formal/$module.lean"
+            cmd=(lake env lean -j1 -DwarningAsError=true --json -o "$module.olean" "$module.lean")
+            printf '%q ' "${cmd[@]}" >> results/commands.txt
+            printf '\n' >> results/commands.txt
+            status=0
+            (cd formal && "${cmd[@]}") > "results/$module.jsonl" 2>&1 || status=$?
+            printf '%s\n' "$status" > "results/$module.exit"
+            cat "results/$module.jsonl" >> results/lean.jsonl
+            if test "$status" -ne 0; then rc=1; fi
+          done
           printf '%s\n' "$rc" > results/lean.exit
           python3 - <<'PY'
           import json, pathlib, re
@@ -88,7 +97,7 @@ jobs:
           approved={'propext','Classical.choice','Quot.sound'}
           audits=[]
           errors=[]
-          for line in (''.join((root / name).read_text() for name in ('lean.jsonl', 'physical.jsonl', 'counter.jsonl'))).splitlines():
+          for line in (root/'lean.jsonl').read_text().splitlines():
               try: obj=json.loads(line)
               except ValueError: continue
               data=str(obj.get('data',''))
@@ -99,8 +108,8 @@ jobs:
           code=int((root/'lean.exit').read_text())
           result={'scope':'A214294 area and exact finite side lists; six geometric certificate families outstanding',
                   'compiler_exit':code,'errors':errors,'axioms':[sorted(a) for a in audits],
-                  'expected_audits':7,'observed_audits':len(audits),
-                  'success':code==0 and not errors and len(audits)==7 and all(a<=approved for a in audits)}
+                  'expected_audits':11,'observed_audits':len(audits),
+                  'success':code==0 and not errors and len(audits)==11 and all(a<=approved for a in audits)}
           (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
           print(json.dumps(result,indent=2))
           if not result['success']: raise SystemExit(1)
