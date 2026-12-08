@@ -26,14 +26,15 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/reproducible-forks/
             /research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-stock.sh
             /research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-priority.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          repository: tharunekam/open-math-agents
+          repository: lefttosolve2/open-math-agents
           fetch-depth: 2
-          ref: ${{ env.CANDIDATE }}
+          ref: ${{ env.BASE }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -44,6 +45,19 @@ jobs:
             /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
             /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
             /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate-input
+          ref: 2b656bd787f401fc0decbbc82d69e615510a5f68
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /verification/oma-publication/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+      - name: Restore the exact original fork commit and compare its complete tree and diff
+        run: python3 -I worker/research/math-fleet/workers/w9061618/publication/reproducible-forks/restore.py w406
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: formal

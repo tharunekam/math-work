@@ -27,12 +27,14 @@ jobs:
           path: harness
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+            /research/math-fleet/workers/w9061618/publication/reproducible-forks/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          repository: tharunekam/open-math-agents
-          ref: ${{ env.PROOF_COMMIT }}
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
           fetch-depth: 4
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -42,6 +44,17 @@ jobs:
             /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
             /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
             /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate-input
+          ref: 0780a0abf87e78b355afd0a768b4e9a967b96314
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
+            /research/math-fleet/workers/w9061631/research/owner-stream/screened/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+      - name: Restore the exact original fork commit and compare its complete tree and diff
+        run: python -I harness/research/math-fleet/workers/w9061618/publication/reproducible-forks/restore.py w31
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: formal
