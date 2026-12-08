@@ -15,7 +15,8 @@ def lookup(name, values, offset, typ, default):
     defs = []
     for base in range(0, len(values), chunk):
         body = tree(base, min(len(values), base+chunk), values.__getitem__)
-        defs.append(f"def {name}Chunk{base//chunk} (i : Nat) : {typ} :=\n  {body}\n")
+        parameter = "_i" if min(len(values),base+chunk) == base+1 else "i"
+        defs.append(f"def {name}Chunk{base//chunk} ({parameter} : Nat) : {typ} :=\n  {body}\n")
     def dispatch(lo, hi):
         if hi-lo == 1:
             return f"{name}Chunk{lo} i"
