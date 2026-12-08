@@ -1556,9 +1556,9 @@ structure PackedBook where
 
 def readSymbol (symbols : Array Nat) : List Nat → Nat → Nat → Nat → Option (Nat × Nat)
   | [], _, _, _ => none
-  | count :: more, prefix, offset, data =>
+  | count :: more, digitCode, offset, data =>
     if data ≤ 1 then none else
-    let code := 2 * prefix + data % 2
+    let code := 2 * digitCode + data % 2
     if code < count then
       (symbols[offset + code]?).map (fun value => (value, data / 2))
     else
