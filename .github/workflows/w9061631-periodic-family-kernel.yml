@@ -1,0 +1,68 @@
+name: Check the positive residue-family prefilters on the original Lean release
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths:
+      - .github/workflows/w9061631-periodic-family-kernel.yml
+      - research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies19.lean
+      - research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies17.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/family-prefilter/
+      - name: Authenticate both concrete family banks and the native release
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          git rev-parse HEAD >evidence/worker-commit.txt
+          echo '1e90d86c43519f148ac16a09860b5ce45287085f892348a978e142b05e741a8b  research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies19.lean' | shasum -a 256 -c -
+          echo '49dc160e763840956ceae64a5b119b4a7f435e3e861f2c11ef6ac71e0de5046d  research/math-fleet/workers/w9061631/research/family-prefilter/CoreFamilies17.lean' | shasum -a 256 -c -
+          test "$(uname -sm)" = 'Darwin arm64'
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c - | tee evidence/release.txt
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$bin/lean" --version | tee evidence/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 evidence/version.txt
+          echo "$bin" >>"$GITHUB_PATH"
+      - name: Verify both residue lifts, all six exact mask checks and all six full-period cardinalities
+        run: |
+          python3 -I - <<'PY'
+          import json,pathlib,subprocess,time
+          root=pathlib.Path("research/math-fleet/workers/w9061631/research/family-prefilter")
+          evidence=pathlib.Path("evidence")
+          failed=False
+          for size,namespace in [(17,"SierpinskiOriginalResidueFamilies"),(19,"SierpinskiResidueFamilies")]:
+              source=root/f"CoreFamilies{size}.lean"
+              names=["lift","covered_or_survives","checked3850","count3850","checked1936","count1936","checked3875","count3875"]
+              module=evidence/f"Audit{size}.lean"
+              module.write_text(source.read_text()+"\n"+"\n".join("#print axioms "+namespace+"."+n for n in names)+"\n")
+              cmd=["lean","-DwarningAsError=true",str(module)]
+              start=time.monotonic()
+              run=subprocess.run(cmd,capture_output=True)
+              (evidence/f"stdout{size}.txt").write_bytes(run.stdout)
+              (evidence/f"stderr{size}.txt").write_bytes(run.stderr)
+              msg=(run.stdout+run.stderr).decode("utf-8",errors="replace")
+              rec={"argv":cmd,"exit":run.returncode,"seconds":round(time.monotonic()-start,3)}
+              print("PERIODIC_FAMILY_KERNEL",json.dumps(rec),flush=True)
+              print(msg,flush=True)
+              (evidence/f"receipt{size}.json").write_text(json.dumps(rec,indent=2)+"\n")
+              failed|=bool(run.returncode) or any(namespace+"."+n not in msg for n in names) or any(w in msg for w in ("sorryAx","Lean.trustCompiler","Lean.ofReduceBool"))
+          raise SystemExit(int(failed))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: periodic-family-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 30
