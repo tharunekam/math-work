@@ -43,8 +43,7 @@ theorem permuteCoeff_zero {d m : ℕ} (e : Equiv.Perm (CoeffIndex d m)) :
     intro i
     rcases i with _ | (i | i) <;> rfl
   unfold permuteCoeff coeffTuple
-  simp only [h]
-  rfl
+  simp only [h] <;> rfl
 
 theorem differentiable_coeffEntry {d m : ℕ} (i : CoeffIndex d m) :
     Differentiable ℝ (fun x : Coeff d m => coeffEntry x i) := by
