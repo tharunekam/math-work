@@ -23,3 +23,5 @@ python cyclic-12-classification/replay-exclusions.py
 ```
 
 The first command checks each positive coloring, its point labeling and the partition of all 8,931 source indices. The second independently compiles the two C++20 searches and checks every finite exclusion and stated Tutte barrier. Each positive JSON row stores its zero-based index in the unrestricted twelve-color manifest, its point labels in vertex order, and the large-line colors in original mask order.
+
+`CyclicShadowNecessity.lean` proves the matching implication for any normalized labeling and any family of large lines. The Lean 4.33.1 kernel accepted `matching_of_cyclic` with the three standard axioms. The signed finite data and the two exhaustive programs supply the classification on the enumerated configurations.
