@@ -1,0 +1,81 @@
+name: E19 rank-eight concrete kernel certificates
+on:
+  push:
+    branches:
+      - research/support-e19-rank8-20261208
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Independently regenerate the complete census
+        shell: bash
+        working-directory: research/support/erdos19-rank8
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          python3 census.py | tee verification/census.log
+          python3 independent.py | tee verification/independent.log
+          echo '8e921ccc9a2798dfebdb29560ec6927742ae822824e84bf564b56d1ec0f04c48  rank8-certificates.json' | sha256sum -c - | tee verification/source-hash.log
+          python3 generate_lean.py | tee verification/generator.log
+          sha256sum generated/*.lean > verification/lean-sha256.txt
+      - name: Install the exact released Lean kernel
+        shell: bash
+        working-directory: research/support/erdos19-rank8
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check each concrete table with warnings fatal and audit every theorem
+        shell: bash
+        working-directory: research/support/erdos19-rank8
+        run: |
+          set -euo pipefail
+          lean --version | tee verification/lean-version.txt
+          grep '4.33.1' verification/lean-version.txt
+          set +e
+          find generated -name '*.lean' -print0 | xargs -0 -n1 -P2 bash -c '
+            p="$1"
+            name="$(basename "$p" .lean)"
+            lean -DwarningAsError=true -DElab.async=false "$p" > "verification/$name.log" 2>&1
+            code=$?
+            echo "$code" > "verification/$name.exit"
+            cat "verification/$name.log"
+            exit "$code"
+          ' _
+          result=$?
+          set -e
+          echo "$result" > verification/aggregate.exit
+          test "$result" = 0
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('verification')
+          files=list(p.glob('Rank8_*.log'))
+          assert len(files)==23
+          assert all(f.with_suffix('.exit').read_text().strip()=='0' for f in files)
+          seen=set()
+          for f in files:
+              for line in f.read_text().splitlines():
+                  m=re.search(r'case(\d+)_verified.*(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)',line)
+                  if m:
+                      assert int(m[1]) not in seen
+                      seen.add(int(m[1]))
+                      assert set(x.strip() for x in (m[2] or '').split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},line
+          assert seen==set(range(367)),(len(seen),sorted(set(range(367))-seen))
+          print('367 concrete table declarations passed; only standard permitted axioms')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-rank8-census-and-native-kernel
+          path: |
+            research/support/erdos19-rank8/rank8-certificates.json
+            research/support/erdos19-rank8/generated
+            research/support/erdos19-rank8/verification
