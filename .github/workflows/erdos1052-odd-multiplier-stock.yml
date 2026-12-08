@@ -13,9 +13,57 @@ permissions:
   contents: read
 
 jobs:
-  stock:
+  select:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
+    timeout-minutes: 6
+    permissions:
+      actions: write
+    outputs:
+      run_stock: ${{ steps.choose.outputs.run_stock }}
+    steps:
+      - name: Retain an active original check or retire its queued copy
+        id: choose
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          url = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47990565700"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          def get():
+              with urlopen(Request(url, headers=headers), timeout=20) as response:
+                  row = json.load(response)
+              if (row["id"], row["head_sha"], row["path"]) != (47990565700, "46064bb8cdf6a38f6f9faab4d35ede1b567013a0", ".github/workflows/erdos1052-odd-multiplier-stock.yml"):
+                  raise ValueError("The previous run identity differs")
+              return row
+          row = get()
+          if row["status"] == "queued":
+              try:
+                  with urlopen(Request(url + "/cancel", headers=headers, data=b"", method="POST"), timeout=20):
+                      pass
+              except HTTPError as error:
+                  if error.code != 409:
+                      raise
+              for attempt in range(75):
+                  row = get()
+                  if row["status"] == "completed":
+                      break
+                  time.sleep(3)
+          run = row["status"] == "completed" and row["conclusion"] != "success"
+          if row["status"] == "queued":
+              raise RuntimeError("The original check is still queued")
+          print("Original run", row["status"], row["conclusion"], "; replacement", run)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("run_stock=" + str(run).lower(), file=out)
+          PY
+
+  stock:
+    needs: select
+    if: needs.select.outputs.run_stock == 'true' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-26.04
     timeout-minutes: 180
     env:
       PACKET: research/verification/erdos1052/odd-multiplier-reduction
