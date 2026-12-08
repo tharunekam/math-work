@@ -1,0 +1,111 @@
+name: Verify exact two-term prime classification, three-term identities and periodicity of all rational recipe banks
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: ['.github/workflows/w9061631-egyptian-formula-periods.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 250
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8e05766bd40a5788b028332b1e41335ab786dbab
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-sieve/EgyptianPolynomialRigidity.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/EgyptianRationalPolynomial.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/EgyptianRationalFunctionEscape.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/EgyptianFormulaPeriodicity.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/EgyptianPrimeCoverage.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-prime-density.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/prime-density-replay.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify the native revision and load the exact mathematical prerequisites
+        working-directory: formal
+        run: |
+          $version = lean --version
+          if ($LASTEXITCODE -or $version -notmatch "819816b2e0a3bf405af45ae5c7af2491d8f5bee6") { throw "unexpected Lean revision $version" }
+          New-Item -ItemType Directory -Force ../evidence | Out-Null
+          $version | Out-File ../evidence/lean-version.txt
+          lake exe cache get Mathlib.Analysis.Polynomial.Basic Mathlib.Topology.Order.IntermediateValue Mathlib.Algebra.Polynomial.Roots Mathlib.Algebra.Ring.Rat Mathlib.NumberTheory.PrimesCongruentOne Mathlib.Algebra.Polynomial.FieldDivision Mathlib.Analysis.Polynomial.Order Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.GCD.Basic Mathlib.Tactic
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD) -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "mathlib pin mismatch" }
+      - name: Replay all 100947 period indices and 3523500 direct denominator trials
+        shell: bash
+        run: |
+          set -euo pipefail
+          node worker/research/math-fleet/workers/w9061631/research/nested-sieve/verify-prime-density.mjs >evidence/prime-density-replay.json
+          cmp evidence/prime-density-replay.json worker/research/math-fleet/workers/w9061631/research/nested-sieve/prime-density-replay.json
+      - name: Check the prime classification first, then the full eventual-periodicity chain and all axioms
+        shell: bash
+        working-directory: formal
+        env:
+          PYTHONUTF8: 1
+        run: |
+          python -I -X utf8 - <<'PY'
+          import json,pathlib,shutil,subprocess,time
+          evidence=pathlib.Path("../evidence")
+          worker=pathlib.Path("../worker/research/math-fleet/workers/w9061631/research/nested-sieve/")
+          output=pathlib.Path(".lake/build/lib/lean")
+          output.mkdir(parents=True,exist_ok=True)
+          modules=["EgyptianPrimeCoverage","EgyptianPolynomialRigidity","EgyptianRationalPolynomial","EgyptianRationalFunctionEscape","EgyptianFormulaPeriodicity"]
+          blobs={"EgyptianPrimeCoverage":"b0f974d6ea2753160f7e31a1d7403b215e8d3227","EgyptianPolynomialRigidity":"4f121d0f4b32165544aebeb9522ef87bd05828c2","EgyptianRationalPolynomial":"f4c1fa37790ad01f6413c1ea53315a7b5a7305a1","EgyptianRationalFunctionEscape":"3bf406caeeb1ffe175f51a98c37f78ba2e210f8e","EgyptianFormulaPeriodicity":"1208bbe08f45570d86e8c1ff29a5c8d0b8a3273c"}
+          names=["EgyptianPolynomialRigidity."+n for n in ["hits_iff_defect","rational_function_bank_escape_progression","rational_evaluation_congr","rational_integrality_periodic","nonpolynomial_integral_bounded","rational_formula_hits_periodic","rational_function_bank_hits_periodic"]]+["EgyptianPrimeCoverage.two_terms_iff","EgyptianPrimeCoverage.three_term_class"]
+          for mod in modules:
+              file=worker/(mod+".lean")
+              assert subprocess.check_output(["git","hash-object",str(file)],text=True).strip()==blobs[mod],mod
+              shutil.copyfile(file,mod+".lean")
+          pathlib.Path("AuditEgyptian.lean").write_text("import EgyptianPrimeCoverage\nimport EgyptianFormulaPeriodicity\n"+"".join("#print axioms "+n+"\n" for n in names),encoding="utf-8")
+          for mod in [*modules,"AuditEgyptian"]:
+              cmd=["lake","env","lean","-DwarningAsError=true"]
+              if mod in modules:cmd+=["-o",str(output/(mod+".olean"))]
+              cmd.append(mod+".lean")
+              start=time.monotonic()
+              run=subprocess.run(cmd,capture_output=True,timeout=2600)
+              (evidence/(mod+".stdout")).write_bytes(run.stdout)
+              (evidence/(mod+".stderr")).write_bytes(run.stderr)
+              combined=(run.stdout+run.stderr).decode("utf8",errors="replace")
+              record={"commit":"8e05766bd40a5788b028332b1e41335ab786dbab","blob":blobs.get(mod),"command":cmd,"seconds":round(time.monotonic()-start,2),"exit":run.returncode}
+              (evidence/(mod+".json")).write_text(json.dumps(record,indent=2)+"\n",encoding="utf8")
+              print(json.dumps(record),flush=True);print(combined,flush=True)
+              if run.returncode:raise SystemExit(run.returncode)
+              if mod=="AuditEgyptian":
+                  assert all(n in combined for n in names)
+                  assert not any(token in combined for token in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: egyptian-prime-coverage-and-formula-periods
+          path: evidence/
+          retention-days: 30
