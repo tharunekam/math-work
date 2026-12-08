@@ -33,7 +33,8 @@ theorem four_exhaustive (s : Stage) (pages : List FourPage)
   have index : raw-p.start<p.codes.length := by omega
   have ok := List.all_eq_true.mp (List.all_eq_true.mp valid p hp)
     (raw-p.start) (List.mem_range.mpr index)
-  exact ⟨_,by simpa only [Nat.add_sub_of_le lower] using ok⟩
+  have sum : p.start+(raw-p.start)=raw := by omega
+  exact ⟨_,by simpa only [sum] using ok⟩
 
 end Erdos132.LowerRootMasks
 #print axioms Erdos132.LowerRootMasks.four_exhaustive
