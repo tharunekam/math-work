@@ -49,12 +49,17 @@ jobs:
           grep -F '0df444a360eaa60ab8c11dca51a86af692955474' "$results/mathlib-commit.txt"
           node --version > "$results/node-version.txt"
           sha256sum "$src/"* > "$results/sources.sha256"
-          printf '%s\n' "lake env lean -j1 $src/RelativeFeatureCuts.lean" > "$results/commands.txt"
+          : > "$results/commands.txt"
+          : > "$results/lean.stdout"
+          : > "$results/lean.stderr"
           rc=0
-          timeout 900 lake env lean -j1 "$src/RelativeFeatureCuts.lean" > "$results/lean.stdout" 2> "$results/lean.stderr" || rc=$?
+          for module in RelativeFeatureCuts EvenColorFocus; do
+            printf '%s\n' "lake env lean -j1 $src/$module.lean" >> "$results/commands.txt"
+            timeout 900 lake env lean -j1 "$src/$module.lean" >> "$results/lean.stdout" 2>> "$results/lean.stderr" || rc=$?
+          done
           echo "$rc" > "$results/lean.exit"
           cat "$results/lean.stdout" "$results/lean.stderr"
-          for name in audit; do
+          for name in audit repair-audit; do
             printf '%s\n' "node $src/$name.cjs" >> "$results/commands.txt"
             rc=0
             node "$src/$name.cjs" > "$results/$name.stdout" 2> "$results/$name.stderr" || rc=$?
@@ -67,7 +72,7 @@ jobs:
           from pathlib import Path
           p=Path(os.environ["RESULTS"])
           s=Path(os.environ["SRC"])
-          for n in ("lean","audit"):
+          for n in ("lean","audit","repair-audit"):
               assert (p/(n+".exit")).read_text().strip()=="0",n
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -77,8 +82,8 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==5,seen
-          for n in ("audit",):
+          assert len(seen)==10,seen
+          for n in ("audit","repair-audit"):
               assert (p/(n+".stdout")).read_bytes()==(s/(n+".stdout")).read_bytes(),n
           print("Exact research helper and audit replay passed.")
           PY
