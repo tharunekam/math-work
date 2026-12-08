@@ -1,0 +1,59 @@
+{
+  "module": "MultiSectorCoefficient",
+  "source_sha256": "ce2b3a80ae078c64c70182e890b9748632def8bca64efce31e5eec56ccc97cf0",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:02:12.776333+00:00",
+  "imports_sha256": {
+    "MultiSectorCoefficientEnvelope": "0d7357b993a675fc92582f46032fab6fc384c612d9b3c8978677bcb53f818fe6"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorCoefficient\n#print axioms MultiSectorCoefficient.uniform\n#print axioms MultiSectorCoefficient.strict_lower\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 7.37
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficient.olean",
+        "MultiSectorCoefficient.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 233.16
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorCoefficient"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 11.28
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorCoefficient.uniform' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficient.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 13.13
+    }
+  ],
+  "olean_sha256": "a19779d8fc3e5fa7169283b2404be3871ce47efb34bbae7c7a27bb2443e3d442"
+}

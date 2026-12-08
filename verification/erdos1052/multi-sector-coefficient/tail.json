@@ -1,0 +1,48 @@
+{
+  "module": "MultiSectorCoefficientTail",
+  "session": "sess-20261208-1548-a6cb",
+  "source_sha256": "561cc0da4daff9c44cc0a2470df718a272d5ef490b73dbfd78993ed821670b5a",
+  "source_git_blob": "7777ac577db75f47096c2dd5e3899bc50450b78d",
+  "olean_sha256": "656e943723d8e194144f2e69837fdab3038502c1f191372ad63f1f8a9e4f38f8",
+  "imports_sha256": {
+    "MultiSectorCoefficientEnvelope": "0d7357b993a675fc92582f46032fab6fc384c612d9b3c8978677bcb53f818fe6"
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorCoefficientTail\n#print axioms MultiSectorCoefficientTail.integer_gap\n#print axioms MultiSectorCoefficientTail.from_products\n#print axioms MultiSectorCoefficientTail.power_threshold\n#print axioms MultiSectorCoefficientTail.strict_lower\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficientTail.olean",
+        "MultiSectorCoefficientTail.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "MultiSectorCoefficientTail"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorCoefficientTail.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientTail.from_products' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientTail.power_threshold' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientTail.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -211,3 +211,5 @@ PROVED(sess-20261208-1548-a6cb) — The [uniform envelope](lemmas/MultiSectorCoe
 ### Dyadic deficit for an arbitrary number of sectors
 
 CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 16:06:45 UTC) — extend the exact 1–16 table to a uniform lower bound on total deficit at an arbitrary sector count, and certify the next sharp values when a finite table permits. Own `lemmas/MultiSectorGrowth*.lean`. This scope concerns the joint powers inequality once individual gaps hold; the exceptional large-deficit case is kept explicit.
+
+PROVED(sess-20261208-1548-a6cb) — The [two-sided normalized coefficient estimate](lemmas/MultiSectorCoefficient.lean) and [strict integer lower gap](lemmas/MultiSectorCoefficientTail.lean) apply when D<k times the smallest opposing exponent. Both use the cross-multiplied factorization and exact degree balance. [Uniform kernel check](verification/erdos1052/multi-sector-coefficient/uniform.json) · [fresh tail replay](verification/erdos1052/multi-sector-coefficient/tail.json).
