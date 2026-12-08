@@ -43,7 +43,7 @@ def generate(root, phase):
         if len(values) < 100:
             return expr
         name = f"branch{len(defs)}"
-        defs.append(f"private def {name} : SearchTree := {expr}")
+        defs.append(f"private noncomputable def {name} : SearchTree := {expr}")
         return name
     values = dictionary(phase)
     assert len(values) == [39633,39500][phase]
@@ -51,7 +51,7 @@ def generate(root, phase):
     header = f"\nset_option maxHeartbeats 0\nset_option maxRecDepth 200000\nnamespace {ns}\n"
     end = f"\nend {ns}\n"
     name = prefix+"Data"
-    (root/(name+".lean")).write_text("import SevenGrid\n"+header+"\n".join(defs)+f"\ndef tree : SearchTree := {top}\n"+end,encoding="utf-8")
+    (root/(name+".lean")).write_text("import SevenGrid\n"+header+"\n".join(defs)+f"\nnoncomputable def tree : SearchTree := {top}\n"+end,encoding="utf-8")
     blocks = 30
     names = []
     for k in range(blocks):
