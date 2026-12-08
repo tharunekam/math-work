@@ -58,7 +58,7 @@ for item in json.loads(odd.read_text())["modules"]:
         if sha(path)!=item["sha256"]:
             raise ValueError("odd-diameter source mismatch: "+item["name"])
         sources[item["name"]]=path
-new=["RareDiameterAvoidance","RareDiameterMajority"]
+new=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundary"]
 for name in new:
     sources[name]=own/"certificates/integration"/(name+".lean")
 upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"

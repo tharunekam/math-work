@@ -57,7 +57,7 @@ theorem isolated_pair (A : Finset Plane) (D : ℝ) (many : 5≤A.card)
   obtain ⟨uA,out⟩ := Finset.mem_sdiff.mp (sub hu)
   exact out (Finset.mem_filter.mpr ⟨uA,v,hv,equal⟩)
 
-private theorem join_isolates {A H J : Finset Plane} {D : ℝ}
+theorem join_isolates {A H J : Finset Plane} {D : ℝ}
     (ja : J⊆A) (sub : H⊆A\J) (safe : avoids H D)
     (isolated : ∀ u∈J,∀ v∈A,dist u v≠D) :
     J∪H⊆A ∧ (J∪H).card=J.card+H.card ∧ avoids (J∪H) D := by
