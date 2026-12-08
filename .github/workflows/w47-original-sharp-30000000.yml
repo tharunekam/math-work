@@ -1,0 +1,71 @@
+name: Verify Sun through 30 million and certify the sharp Fibonacci budget
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-original-sharp-30000000.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 330
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve LF source bytes and long registered paths
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9e0a9b684c5b6cf8df17aa5679178dd8df9f01e4
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/pinned-linux-original-three-after-two-deletions.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 34948af6104500fd4fb7d50ffd96ea2f1842cd48
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/
+            /research/math-fleet/workers/w47/runs/a154258/prime-mask/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify all three original witnesses, 299 segments, and the uniform optimum
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -X utf8 "proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/stock_replay.py" --proof proof --baseline baseline --formal formal --results results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sun-sharp-thirty-million-pinned-receipts
+          path: |
+            results/checks/
+            results/runner/public-receipts/
+          retention-days: 30
