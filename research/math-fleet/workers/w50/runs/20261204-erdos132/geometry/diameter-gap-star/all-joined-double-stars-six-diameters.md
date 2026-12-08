@@ -1,0 +1,34 @@
+# The second distance is rare for joined double stars with six diameter edges
+
+Let a finite planar set have a diameter graph consisting of two stars joined by the inter-hub diameter ac, together with isolated vertices. The hubs both have proper leaves, with no common leaf. Write D>1 for the diameter after normalizing the second distance to one, d for the number of diameter edges, m for the number of unit edges and n for the number of sites. Then
+
+    d+m ≤ n+6.
+
+Thus six diameter edges suffice for this class at every order and ratio. The general public bound for two covers was n+8. This improves the [sharp joined-star exclusion](redundant-disks-sharp-stars.md).
+
+## Geometry independent of equality
+
+Set a=(0,0), c=(D,0). The two nonempty proper leaf families lie on the same side of the base ac. Indeed disjoint diameter segments must cross, so opposite-side proper leaves cannot occur in the two different families; fixing one leaf in either family fixes the side of all leaves in the other. Reflect to choose the upper side. Each proper a-leaf is D(cos θ,sin θ) for 0<θ≤λ=2arcsin(1/(2D))<π/3, because its distance from c is at most one. The other proper leaves have reflected angular coordinates.
+
+All proper same-family distances are strictly below one, since their arc span is strictly less than λ. A hub can see a proper leaf at unit distance only in the opposite family at angle λ. The distance between proper leaves from opposite families is strictly decreasing in either angle. In fact the polar argument of a c-leaf about a is π/2−φ/2>λ, since λ<π/3, so the cosine rule gives the claim. As every leaf–leaf distance is at most one, the only possible proper leaf–leaf unit edge joins the two lowest-angle leaves. Write g for the indicator of this edge. Write j for the number (0,1,2) of unit contacts from a hub to an opposite proper leaf.
+
+The only possible diameter-endpoint centers of ordinary unit edges are a,c and the highest-angle proper leaf of each family. Every lower proper leaf is strictly between the opposite hub (angle zero) and the high leaf on a short D-circle arc; the ordinary point lies within one of both endpoints and D>1, so the strict radial arc inequality makes its distance to the lower leaf strictly less than one.
+
+The ratio satisfies D≤√3: choose a proper leaf in each family and use the two disjoint diameter segments. The sum of the four squared cross-distances is 2D² plus four times the squared distance between their midpoints. Exactly one of those cross-distances, ac, equals D, and the other three are at most one. Thus 2D²≤D²+3.
+
+## Unit lens and three constraints
+
+For unit-separated points p,q, each half of their common unit lens, cut along pq, has diameter at most one. Every unit pair in a half includes p or q. To verify this, put p=(0,0), q=(1,0), and H=(1/2,√3/2) above the line. The upper half-lens lies in the Reuleaux triangle about p,q,H. Indeed its lower base segment and its two unit-circle boundary arcs lie within one of H: the arcs joining q to H about p and p to H about q are strictly within one of H at all nonbase interior points by the chord formula (and at H itself). The same is true strictly on the open base segment, and convexity fills in the body. Thus only p and q in this half-lens are at unit distance from H. Any unit pair in the Reuleaux triangle contains a defining corner by the smooth-arc diameter criterion, so in this half-lens it contains p or q. Reflection handles the lower half.
+
+Consequently if three centers have all pair distances at least one, every unit pair in their common three disks contains one of those centers. The centers belong to the unit lens of a proposed pair; two of them lie in the same closed half-lens. Those two have mutual distance exactly one and must include one of the proposed endpoints. In particular if each center has a neighbor among the three at distance >1, there is no such unit pair at all.
+
+## Counting the four cases
+
+There are d+1 diameter endpoints. Ordinary means all the other sites. Let h≤1 be the number of common unit neighbors of a,c, and z the number of globally unit-inactive sites. We use the public [two-cover inactive-vertex estimate](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/research/erdos_132/two_cover_diameter.md), which here says m≤n+2+h−z because ac is a diameter.
+
+- If j≥1, the hubs and that high opposite unit contact form a triangle with sides D,D,1. The three-disk lemma forbids ordinary–ordinary unit edges. The ordinary sites have at most (n−d−1)+4 incidences to the four effective endpoint disks by the equal-disk excess. Adding the endpoint edges j+g≤3 gives m≤n+6−d.
+- If j=0 and g=0, among the d−1 proper leaves only the two highs can have any unit contact. Thus z≥d−3. The public estimate and h≤1 give m≤n+6−d.
+- Suppose j=0, g=1 and h=0. Only the two highs and two lows can be active among the proper leaves. If these are fewer than four distinct sites, z≥d−4 and the public estimate suffices. Otherwise the two lows have exactly their one unit edge to each other. In the public estimate's unit graph on the complement of the hubs, deleting globally inactive sites and strictly intermediate hub-unit neighbors never deletes these low leaves. They form an isolated two-vertex component. The diameter bound on the remaining vertices plus one edge for this component improves the edge count by one: at most k−1 edges on k retained vertices. The same extra unit of slack holds if a cover point is inactive, since removing an inactive hub only reduces the available extreme slots in the public derivation. Hence m≤n+1−z≤n+6−d.
+- Finally suppose j=0, g=1 and h=1. Let x be the common unit neighbor. It is ordinary, since no proper leaf is unit from its own hub. All ordinary points lie in the disks about a,c,x. By the three-disk lemma every ordinary unit pair contains x: the two diameter endpoints a,c are outside the common intersection. Write γ=arccos(D/2). The common point x is the upper equilateral-arc intersection, at angle γ from a. The lower choice would be farther than one from a positive-angle proper leaf, since at angle zero its distance from c is one and then the angular difference grows strictly. Every proper leaf is strictly closer than one to x. Its angle is in (0,λ], with λ<2γ because D²(4−D²)>1 for 1<D≤√3. Its angular difference from γ is therefore strictly less than γ, the one giving distance one at c. Reflection gives the same bound in the other family. Remove x from the ordinary sites and treat it as a fifth disk center. The remaining O′=n−d−2 sites have at most O′+5 unit incidences to a,c, the two high leaves and x. Add the two edges xa,xc and the sole endpoint edge counted by g. This gives m≤n+6−d.
+
+No step here requires the saturation d+m=n+8, a lower bound on n, or a native checker assumption.
