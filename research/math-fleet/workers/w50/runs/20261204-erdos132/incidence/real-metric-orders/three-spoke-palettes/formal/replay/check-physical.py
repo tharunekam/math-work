@@ -146,7 +146,8 @@ end Erdos132.ThreeSpokeBatch
             out.write(line)
         code=proc.wait()
     print(name,"exit",code,flush=True)
-    if code or "sorryAx" in log.read_text():
+    transcript=log.read_text()
+    if code or any(marker in transcript for marker in ("warning:","error:","sorryAx")):
         raise SystemExit(code or 1)
     stack.remove(name);done.add(name)
 for target in args.targets:
