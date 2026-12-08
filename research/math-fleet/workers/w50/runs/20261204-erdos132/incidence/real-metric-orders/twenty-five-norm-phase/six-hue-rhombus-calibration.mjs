@@ -2,6 +2,7 @@
 import {exact,projected,minors,removeLinear} from "./paired-rhombus-cross-spectra.mjs";
 import {rhombus,mod,frequencies,partitions,geometry} from "./triangle-frame-constraints.mjs";
 
+export function sixHueRhombusPoses(visit=()=>{}) {
 const rows=[];
 for(const [x,y]of rhombus)for(const [u,v]of rhombus)rows.push([-2*x,-2*y,2*u,2*v,-2*(3*x*u+y*v),6*(x*v-y*u),3*x*x+y*y+3*u*u+v*v]);
 const stats={charts:0,partitions:0,consistent:0,spaces:0,admissible:0,calibrated:0,norms:[0,0,0,0,0]};
@@ -26,6 +27,7 @@ for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(mod(a*a+3*b*b)===1)for(let X=0;X<5;X+
    if(!pose.B)continue;
    const h=mod(X*X+3*Y*Y),U=mod(a*X+3*b*Y),V=mod(-b*X+a*Y);
    if(!X||!Y||!U||!V)throw Error("six-hue rhombus neighbor lies on a principal residue axis");
+   visit({a,b,X,Y,...pose});
    stats.admissible++;stats.norms[h]++;
    if(h===1||h===4){
     if(!["[[3,1,0]]","[[3,-1,0]]"].includes(JSON.stringify(pose.rows)))throw Error("unexpected noncalibrated locus");continue;
@@ -46,4 +48,6 @@ for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(mod(a*a+3*b*b)===1)for(let X=0;X<5;X+
   }
  }
 }
-console.log(JSON.stringify(stats,null,2));
+return stats;
+}
+if(process.argv[1]&&import.meta.url===(await import("node:url")).pathToFileURL(process.argv[1]).href)console.log(JSON.stringify(sixHueRhombusPoses(),null,2));
