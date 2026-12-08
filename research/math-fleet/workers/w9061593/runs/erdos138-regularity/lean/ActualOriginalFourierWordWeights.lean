@@ -36,7 +36,7 @@ theorem original_fourier_word_weight_laws (m L : ℕ) (mp : 0<m) (lp : 0<L) :
   refine ⟨pos,mass,?_⟩
   simpa only [Fintype.card_fin] using ambient_finite_fourier_collision w mass
 
-private theorem original_phase_sum_product {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
+theorem actual_original_phase_sum_product {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
     recurPhase (∑ j ∈ s, f j)=∏ j ∈ s, recurPhase (f j) := by
   classical
   induction s using Finset.induction_on with
@@ -52,7 +52,7 @@ theorem actual_original_fourier_word_expansion (m L : ℕ) (mp : 0<m) (lp : 0<L)
   let digit := originalFourierWordIndex m L mp lp
   have phase (z : Fin m → Fin L) :
       (∏ i, recurPhase (((z i).val:ℝ)*θ))=recurPhase (((digit z).val:ℝ)*θ) := by
-    rw [←original_phase_sum_product]
+    rw [←actual_original_phase_sum_product]
     change recurPhase (∑ j, ((z j).val:ℝ)*θ)=recurPhase (((∑ j, (z j).val:ℕ):ℝ)*θ)
     rw [Nat.cast_sum,sum_mul]
   have grouped (j : Fin (m*L)) :

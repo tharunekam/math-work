@@ -47,7 +47,9 @@ theorem ambient_product_word_weights (d W : ℕ) (π : Fin W → ℝ)
     simp only [mass,prod_const_one]
   refine ⟨fun a => prod_nonneg (fun i _ => pos (a i)),good,?_,?_⟩
   · change (∑ a : Fin d → Fin W, (∏ i, π (a i))^2)=_
-    simp only [Finset.prod_pow]
+    have expanded (a : Fin d → Fin W) : (∏ i, π (a i))^2=∏ i, (π (a i))^2 :=
+      (Finset.prod_pow univ 2 (fun i => π (a i))).symm
+    simp_rw [expanded]
     rw [← Fintype.prod_sum (fun (_ : Fin d) (i : Fin W) => (π i)^2)]
     simp only [prod_const,card_univ,Fintype.card_fin]
   · rw [Fintype.sum_prod_type]
