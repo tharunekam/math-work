@@ -1,0 +1,42 @@
+{
+  "kind": "Lean kernel verification of a finite witness for the exponent-class obstruction",
+  "session": "sess-20261208-0427-1c15",
+  "problem": "OeisA308734.conjecture",
+  "input": "6009713500803843031",
+  "scope": "every representation of this one integer has d nonzero modulo 3 and d different from 4 and 13 modulo 27; positive witness and size bounds",
+  "file": "lemmas/ModerateExponentWitness.lean",
+  "git_blob": "e50d6ad93e99697a15246dbf2255be21cee124dc",
+  "sha256": "333003051a657aedb76ea3d505f3b26b85fe3bd484ab7b9f6ba55e3fdb940f7a",
+  "upstream_main_checked": "8df8c06fd798addb60286d7319610951be01a259",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies_at": "9d6057d49aef3b6b214311dc2f0bffe006dff614",
+  "dependency_blobs": {
+    "lemmas/PrimitiveFinite.lean": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+    "lemmas/PrimitiveBinaryNorm.lean": "95ae84cf77fb1d0301123ef3150fc322f03dacb1"
+  },
+  "environment": {
+    "LEAN_PATH": "$PWD/idea-branches/build",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "command": "lean -R idea-branches/replay -o idea-branches/build/lemmas/ModerateExponentWitness.olean idea-branches/replay/lemmas/ModerateExponentWitness.lean",
+      "exit": 0,
+      "output": "'SunModerateExponent.exponent_classes' depends on axioms: [propext, Quot.sound]\n'SunModerateExponent.represented' does not depend on any axioms\n"
+    },
+    {
+      "command": "leanchecker -v lemmas.ModerateExponentWitness",
+      "exit": 0,
+      "output": "replaying lemmas.ModerateExponentWitness\n"
+    },
+    {
+      "command": "python idea-branches/check_moderate.py",
+      "exit": 0,
+      "output": "Checked all 554 size-feasible exponent tuples in the forbidden classes.\n"
+    }
+  ],
+  "status": "compiled and replayed as a research lemma",
+  "checked_utc": "2026-12-08T04:52:29.587927+00:00",
+  "source_commit": "663e532cf14466cf2b068c5e1fdd0b2263477a95"
+}

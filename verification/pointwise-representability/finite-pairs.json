@@ -1,0 +1,84 @@
+{
+  "session": "sess-20261208-0427-1c15",
+  "module": "lemmas.FiniteRootPairs",
+  "theorem": "RestrictedSquares.rootPair_9990895_iff",
+  "source": "lemmas/FiniteRootPairs.lean",
+  "source_sha256": "fcaf937ecc11552035d4b68f264ecbb63048e2245adfdbedf5f7e07e50f85777",
+  "verification_scope": "Research helper for the fixed input 9990895.",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-unknown-linux-gnu"
+  },
+  "upstream_pin": {
+    "open_math_agents": "8df8c06fd798addb60286d7319610951be01a259",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "dependencies": [
+    {
+      "path": "lemmas/PrimitiveBinaryNorm.lean",
+      "revision": "b8e01e60b481ee21c841fc4a3375580ca0a96ef0",
+      "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+      "sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983"
+    },
+    {
+      "path": "lemmas/PrimitiveFinite.lean",
+      "revision": "b8e01e60b481ee21c841fc4a3375580ca0a96ef0",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f"
+    }
+  ],
+  "workspace_layout": {
+    "fleet": "working tree of tharunekam/math-work",
+    "idea-toolchain/modules": "compiled module search path",
+    "idea-toolchain/replay/lemmas/FiniteRootPairs.lean": "byte-identical copy of the submitted research helper",
+    "setup": "source toolchain-scout/env.sh; export LEAN_PATH=\"$PWD/idea-toolchain/modules\" (from workspace root)"
+  },
+  "checks": [
+    {
+      "cwd": "fleet",
+      "command": "taskset -c 4 lean -j1 -o \"$LEAN_PATH/lemmas/PrimitiveBinaryNorm.olean\" lemmas/PrimitiveBinaryNorm.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "fleet",
+      "command": "taskset -c 4 lean -j1 -o \"$LEAN_PATH/lemmas/PrimitiveFinite.olean\" lemmas/PrimitiveFinite.lean",
+      "exit_code": 0,
+      "stdout": "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "cwd": ".",
+      "command": "taskset -c 4 lean -j1 idea-toolchain/FiniteRootPairs.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "idea-toolchain/replay",
+      "command": "taskset -c 4 lean -j1 -o \"$LEAN_PATH/lemmas/FiniteRootPairs.olean\" lemmas/FiniteRootPairs.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "idea-toolchain/replay",
+      "command": "taskset -c 4 lean -j1 Audit.lean",
+      "exit_code": 0,
+      "stdout": "'RestrictedSquares.rootPair_9990895_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "cwd": ".",
+      "command": "taskset -c 4 leanchecker lemmas.FiniteRootPairs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "independent_audit_source": "import lemmas.FiniteRootPairs\n#print axioms RestrictedSquares.rootPair_9990895_iff\nexample (u v : Nat) :\n  (∃ a b c d x y : Nat, u = 2^a * 3^b ∧ v = 2^c * 5^d ∧\n    9990895 = u^2 + v^2 + x^2 + y^2) ↔\n    (u = 18 ∧ v = 3125) ∨ (u = 27 ∧ v = 3125) ∨\n    (u = 81 ∧ v = 250) ∨ (u = 162 ∧ v = 3125) := RestrictedSquares.rootPair_9990895_iff u v\n",
+  "source_commit": "bdba2bd96f0527d42c477948f9572727c7b1a2ab"
+}

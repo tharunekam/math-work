@@ -1,0 +1,27 @@
+{
+  "session": "sess-20261208-0427-1c15",
+  "scope": "Two supporting theorems for Sun’s four-square problem; the universal upstream theorem is open.",
+  "source_commit": "ce40c0e81fdf49275d361a9563c65dcfb179e4ff",
+  "path": "lemmas/PrimitiveExponentSieve.lean",
+  "sha256": "cd84a93319580d55a4e80ab20503a6fff01c81d50e35c4060deffbefebbfd47e",
+  "toolchain": "Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "upstream_inspected": "8df8c06fd798addb60286d7319610951be01a259",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imports": [
+    "Init"
+  ],
+  "working_directory": "Checkout root containing lemmas/; LEAN_PATH set to this directory.",
+  "checks": [
+    {
+      "command": "lean -j1 -o lemmas/PrimitiveExponentSieve.olean lemmas/PrimitiveExponentSieve.lean",
+      "exit_code": 0,
+      "stdout_and_stderr": "'SunPrimitiveExponent.exponent_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveExponent.progression_witness' depends on axioms: [propext]\n"
+    },
+    {
+      "command": "leanchecker lemmas.PrimitiveExponentSieve",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    }
+  ]
+}
