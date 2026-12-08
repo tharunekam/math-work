@@ -22,6 +22,7 @@ first, body = prefix.split(b"\n", 1)
 if first != b"import " + inputs["target_module"].encode() or not sep:
     raise ValueError("unexpected archive boundary")
 exports = [
+    "W402.ByteDegree.weight_eq_card",
     "W402.PathChecks.scan_iff", "W402.PathChecks.scan_empty_mask",
     "W402.LongestPath.PackedBoard.rowBits_mem", "W402.LongestPath.PackedBoard.embedding_of_positive",
     "W402.LongestPath.PackedBoard.real_included", "W402.EndpointMasks.sweepRowsAll_eq",
