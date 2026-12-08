@@ -83,7 +83,7 @@ jobs:
       - name: Verify the exact physical bank component and audit its exported declarations
         shell: pwsh
         run: |
-          python -I current/research/math-fleet/workers/w382/native/portable21/survivor-bank/check.py original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt support "$env:PROOF_STAGE"
+          python -I -X utf8 current/research/math-fleet/workers/w382/native/portable21/survivor-bank/check.py original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt support "$env:PROOF_STAGE"
           if ($LASTEXITCODE -ne 0) { throw 'Physical verification failed' }
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
