@@ -26,7 +26,7 @@ function traversal(i,b,capacity=40){
   for(let p=0;p<level.length;p+=capacity){let txt='import '+prev+'\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n'+pre;
    for(const n of level.slice(p,p+capacity)){
     const t='safe '+bank+' node'+n.id+' '+(5-n.ss.length);
-    if(n.ss.length===5){txt+='theorem safe'+n.id+' : '+t+' := by decide\n';continue;}
+    if(n.ss.length===5){txt+='theorem safe'+n.id+' : '+t+' := by unfold safe; decide\n';continue;}
     const ks=n.children.map(c=>'node'+c);
     txt+='theorem step'+n.id+' : successors '+bank+' node'+n.id+'='+list(ks)+' := by decide\n';
     txt+='theorem safe'+n.id+' : '+t+' := by\n  unfold safe\n  rw [step'+n.id+']\n  exact ';
