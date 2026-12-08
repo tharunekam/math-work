@@ -1,5 +1,7 @@
 # Every exceptional 10321 six-repeat configuration has at least 65 distinct primes
 
+The exceptional branch in this statement includes the assumptions 7933 ∤ n and 8191 ∤ n. The 103 initial profiles in global/RankSixException.md were generated above 8191 using precisely these two exclusions. Having the six specified repeated prime factors alone does not establish this seed coverage. The branch bounds pass unchanged to every configuration satisfying the exclusions or directly certified to enter one of those profiles.
+
 Let n satisfy the registered simultaneous 13313 and 39937 valuation-six assumptions and the exceptional six-repeat classification with repeated odd primes 13313, 39937, F, P, r and 10321. Then ω(n) ≥ 65. The earlier established lower bound is 63 and ω(n) is odd.
 
 At support 63 the directed abundance forest, the named continuation checks and the symbolic one-prime exclusions are recorded in rank-six-shorter/. The last 35-low family has two symbolic low primes after the common named prefix. In rank-six-shorter/paired/complete-lift.md and descendant.md, the twenty lifted trace characters and fixed-source estimates exclude the five descendant families. For the five sibling families the (64,256) and (16,256) intervals are covered by prior full arithmetic receipts. The final three pairs have multipliers (4,16), (4,64) and (16,64). Their two low primes must simultaneously be jr−1 and mr−1, with the same prime r dividing C.

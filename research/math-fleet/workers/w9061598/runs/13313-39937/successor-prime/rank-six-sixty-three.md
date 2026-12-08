@@ -1,5 +1,7 @@
 # All exceptional 10321 rank-six profiles need at least 63 prime divisors
 
+The exceptional branch in this statement includes the assumptions 7933 ∤ n and 8191 ∤ n. The 103 initial profiles in global/RankSixException.md were generated above 8191 using precisely these two exclusions. Having the six specified repeated prime factors alone does not establish this seed coverage. The branch bounds pass unchanged to every configuration satisfying the exclusions or directly certified to enter one of those profiles.
+
 Assume the registered simultaneous 13313/39937 exponent hypotheses and the exceptional classification with six repeated odd primes 13313, 39937, F, P, r and 10321. The earlier rank-six bound is 61, and the number of distinct prime factors is odd. It remains to rule out equality at 61.
 
 The exact reciprocal-forest search in rank-six-34-low.md completed 36,620 profiles at 34 additional low simple primes. Each contradicts the required binary valuation a+1≥3329 by the bound 2164. It also left 562 terminal profiles with 33 low primes and 25 with 32. For the 562 profiles, rank-six-33-tip-obstructions.md forces C to supply the only spare prime through 84 finite Lucas obstructions and 53 exact divisor/Diophantine checks. The total valuation is at most 2919. The independent Lucas-pair and quadratic-algebra recurrences agree on the full stored residues.

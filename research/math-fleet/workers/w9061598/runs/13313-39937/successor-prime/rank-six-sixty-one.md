@@ -1,5 +1,7 @@
 # At least 61 prime divisors in the exceptional 10321 rank-six case
 
+The exceptional branch in this statement includes the assumptions 7933 ∤ n and 8191 ∤ n. The 103 initial profiles in global/RankSixException.md were generated above 8191 using precisely these two exclusions. Having the six specified repeated prime factors alone does not establish this seed coverage. The branch bounds pass unchanged to every configuration satisfying the exclusions or directly certified to enter one of those profiles.
+
 Work in the registered 13313/39937 hypotheses, and assume the exceptional classification in which exactly the six odd primes 13313,39937,F,P,r,10321 repeat. The rank-six result at d75d8ec3b48bd8700021ac52c48c7d6fad319939 gives ω(n)≥59, and the original parity result makes ω(n) odd. We exclude equality at 59. This packet records an exact mathematical deduction and executable finite certificates. A full Lean binding of the forest enumeration to the registered telescope remains open.
 
 ## Completing the 32-node pool
