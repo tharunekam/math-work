@@ -1,0 +1,7 @@
+'use strict';
+function splitPrime(n,start=65501){function prime(p){if(p<2)return false;for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true;}
+ let p=Math.ceil((start-1)/n)*n+1;while(!prime(p))p+=n;const modp=x=>(x%p+p)%p,inv=new Int32Array(p);inv[1]=1;for(let i=2;i<p;i++)inv[i]=modp(-Math.floor(p/i)*inv[p%i]);
+ const pow=(x,n)=>{if(n<0)return pow(inv[x],-n);let z=1;while(n){if(n%2)z=modp(z*x);x=modp(x*x);n=Math.floor(n/2);}return z;},trim=P=>{while(P.length&&!P.at(-1))P.pop();return P;},mon=P=>P.length?P.map(x=>modp(x*inv[P.at(-1)])):[],pd=(P,Q)=>{P=P.slice();const z=Array(Math.max(0,1+P.length-Q.length)).fill(0);while(P.length>=Q.length){const i=P.length-Q.length,c=modp(P.at(-1)*inv[Q.at(-1)]);z[i]=c;for(let j=0;j<Q.length;j++)P[i+j]=modp(P[i+j]-c*Q[j]);trim(P);}return [trim(z),P];},pg=(a,b)=>b.length?pg(b,pd(a,b)[1]):mon(a),pm=(a,b)=>{const z=Array(a.length+b.length).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]=modp(z[i+j]+a[i]*b[j]);return trim(z);},pl=(a,b)=>mon(pm(pd(a,pg(a,b))[0],b));
+ const small=[];for(let k=2;k<=n;k++)if(n%k===0&&prime(k))small.push(k);let root=1;if(n>1){for(let x=2;x<p;x++){const w=pow(x,(p-1)/n);if(small.every(d=>pow(w,n/d)!==1)){root=w;break;}}}if(pow(root,n)!==1||small.some(d=>pow(root,n/d)===1))throw Error('bad root order');
+ return {prime:p,pg,pd,pl,mon,modp,pow,ofroot:(k,N)=>{if(N!==n)throw Error('unregistered root');return pow(root,k);}};}
+module.exports={splitPrime};
