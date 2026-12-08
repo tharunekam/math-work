@@ -9,6 +9,7 @@ on:
       - 'research/math-fleet/workers/w9061617/analytic/check_composition.py'
       - 'research/math-fleet/workers/w9061617/analytic/compose_clean_fork.py'
       - 'research/math-fleet/workers/w9061617/analytic/rewrite_weak_dyadic.py'
+      - 'research/math-fleet/workers/w9061617/analytic/measure_direct_inventory.py'
 permissions:
   contents: read
 concurrency:
@@ -29,6 +30,24 @@ jobs:
           path: work
           sparse-checkout: research/math-fleet/workers/w9061617
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original-objects
+          ref: 0b5f68aaeff06978d7cfd58ebc235d9aaaed727c
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/verification/analytic-complete-47722743205/reconstruction/full-sources.zip
+            /research/math-fleet/workers/w843/verification/analytic-source-closure/object-analysis.zip
+          persist-credentials: false
+      - name: Recompute both direct source inventories
+        shell: pwsh
+        run: |
+          $archives = "original-objects/research/math-fleet/workers/w843/verification"
+          $inventory = python -X utf8 work/research/math-fleet/workers/w9061617/analytic/measure_direct_inventory.py "$archives/analytic-complete-47722743205/reconstruction/full-sources.zip" "$archives/analytic-source-closure/object-analysis.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path receipt -Force | Out-Null
+          $inventory | Set-Content -Encoding utf8 receipt/direct-source-inventory.json
+          Get-Content receipt/direct-source-inventory.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: loader
