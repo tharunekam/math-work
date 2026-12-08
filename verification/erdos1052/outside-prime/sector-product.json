@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-12-08T06:05:57.285874+00:00",
+  "session_id": "sess-20261208-0555-bf1e",
+  "claim_commit": "5ac73b6",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imports": [
+    "Mathlib.Data.Finset.NatDivisors",
+    "Mathlib.RingTheory.Polynomial.Cyclotomic.Eval",
+    "Mathlib.Data.Int.NatAbs",
+    "Mathlib.Tactic.Ring"
+  ],
+  "source": {
+    "file": "OutsideSectorProduct.lean",
+    "bytes": 4195,
+    "sha256": "3747a7ec5d731817fca2d743891f6988ba330ae9f3261aa9d887d948d9dcfa8d",
+    "git_blob": "685f0a3634e451b47211b156ba40f7bdb9adfbe8"
+  },
+  "checks": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsideSectorProduct.olean OutsideSectorProduct.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true OutsideSectorProductAxioms.lean",
+      "exit_code": 0,
+      "stdout": "'OutsideSectorProduct.odd_cyclotomic_eval_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideSectorProduct.raw_int' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideSectorProduct.raw_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideSectorProduct.one_lt_sector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideSectorProduct.sector_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideSectorProduct.sectors_53' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit_source": "import OutsideSectorProduct\n#print axioms OutsideSectorProduct.odd_cyclotomic_eval_product\n#print axioms OutsideSectorProduct.raw_int\n#print axioms OutsideSectorProduct.raw_product\n#print axioms OutsideSectorProduct.one_lt_sector\n#print axioms OutsideSectorProduct.sector_product\n#print axioms OutsideSectorProduct.sectors_53\n",
+  "axioms": {
+    "odd_cyclotomic_eval_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "one_lt_sector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sector_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sectors_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "assumptions": "The integer product holds for any x>1 and any odd natural t. The normalized product additionally requires x to be an odd natural. A sector at a positive divisor is >1 when x\u22653. The prime-53 specialization assumes e>0 and odd t."
+}

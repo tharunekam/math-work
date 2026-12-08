@@ -1,0 +1,36 @@
+{
+  "session": "sess-20261208-0555-bf1e",
+  "claim": "5ac73b6a294a623955f97388b24001959d7b0e46",
+  "scope": "OutsidePrimeBalance",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "OutsidePrimeBalance.lean": {
+      "sha256": "ba5cc41b0c2000861c9653d16d960a013801b09a45b76bf22009ad0bd863bbf2",
+      "git_blob": "b425f33b2394e7b844aa9fa8d071fe4eebac8269"
+    }
+  },
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeBalance.olean OutsidePrimeBalance.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'OutsidePrimeBalance.single_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.pair_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.odd_into_n' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.ordinary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.repeat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.binary_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.five_in_binary' depends on axioms: [propext, Quot.sound]\n'OutsidePrimeBalance.small_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBalance.odd_count_le_binary' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import OutsidePrimeBalance\n#print axioms OutsidePrimeBalance.single_dvd\n#print axioms OutsidePrimeBalance.pair_dvd\n#print axioms OutsidePrimeBalance.odd_into_n\n#print axioms OutsidePrimeBalance.ordinary_eq\n#print axioms OutsidePrimeBalance.repeat_mem\n#print axioms OutsidePrimeBalance.binary_mem\n#print axioms OutsidePrimeBalance.five_in_binary\n#print axioms OutsidePrimeBalance.small_primes\n#print axioms OutsidePrimeBalance.odd_count_le_binary\n",
+  "public_theorems_checked": 9,
+  "reproduction": "Copy the listed sources to a fresh directory. LEAN_PATH contains that directory and the package libraries from the pinned formal-conjectures checkout. Run the recorded commands."
+}

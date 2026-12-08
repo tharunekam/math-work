@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261208-0555-bf1e",
+  "claim": "5ac73b6a294a623955f97388b24001959d7b0e46",
+  "scope": "OutsidePrimeCount",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "OutsidePrimeBalance.lean": {
+      "sha256": "ba5cc41b0c2000861c9653d16d960a013801b09a45b76bf22009ad0bd863bbf2",
+      "git_blob": "b425f33b2394e7b844aa9fa8d071fe4eebac8269"
+    },
+    "BinaryComponent53.lean": {
+      "sha256": "c1613cefa8515223a7ff66bedbc811df9e70e478fdfb7afa16a6784d2b42c99d",
+      "git_blob": "46a46218ceef514766eaa50b7af50b5cf01753b1"
+    },
+    "OutsidePrimeBinary.lean": {
+      "sha256": "b0a2d827be008ed0258585187adc200eb0c8db8e5fc070ae99d32882b3d93df7",
+      "git_blob": "3b7621858afb813059672e33cb105e2bac71034f"
+    },
+    "OutsidePrimeSelection.lean": {
+      "sha256": "2a543c1dc7b7cf78899670e0eb281b5bf5908adb35d9d82299a3b223160d9716",
+      "git_blob": "de9fa1c57d279b2ac15f63c90e9780894e09f4bd"
+    },
+    "OutsidePrimeCount.lean": {
+      "sha256": "0ec6130c6096fbd84074c83edc434453d8e64203356f85f82c80ef361105c556",
+      "git_blob": "4ffb4a39ec8866a1847a34f280733f7e519ec943"
+    }
+  },
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeBalance.olean OutsidePrimeBalance.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o BinaryComponent53.olean BinaryComponent53.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeBinary.olean OutsidePrimeBinary.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeSelection.olean OutsidePrimeSelection.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeCount.olean OutsidePrimeCount.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'OutsidePrimeCount.two_families' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeCount.of_carriers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import OutsidePrimeCount\n#print axioms OutsidePrimeCount.two_families\n#print axioms OutsidePrimeCount.of_carriers\n",
+  "public_theorems_checked": 2,
+  "reproduction": "Copy the listed sources to a fresh directory. LEAN_PATH contains that directory and the package libraries from the pinned formal-conjectures checkout. Run the recorded commands."
+}

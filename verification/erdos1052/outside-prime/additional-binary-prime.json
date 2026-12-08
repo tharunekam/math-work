@@ -1,0 +1,56 @@
+{
+  "session": "sess-20261208-0555-bf1e",
+  "claim": "5ac73b6a294a623955f97388b24001959d7b0e46",
+  "scope": "OutsidePrimeBinary",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "OutsidePrimeBalance.lean": {
+      "sha256": "ba5cc41b0c2000861c9653d16d960a013801b09a45b76bf22009ad0bd863bbf2",
+      "git_blob": "b425f33b2394e7b844aa9fa8d071fe4eebac8269"
+    },
+    "BinaryComponent53.lean": {
+      "sha256": "c1613cefa8515223a7ff66bedbc811df9e70e478fdfb7afa16a6784d2b42c99d",
+      "git_blob": "46a46218ceef514766eaa50b7af50b5cf01753b1"
+    },
+    "OutsidePrimeBinary.lean": {
+      "sha256": "b0a2d827be008ed0258585187adc200eb0c8db8e5fc070ae99d32882b3d93df7",
+      "git_blob": "3b7621858afb813059672e33cb105e2bac71034f"
+    }
+  },
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeBalance.olean OutsidePrimeBalance.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o BinaryComponent53.olean BinaryComponent53.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeBinary.olean OutsidePrimeBinary.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'OutsidePrimeBinary.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBinary.binary_at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBinary.extra_binary_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeBinary.three_outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import OutsidePrimeBinary\n#print axioms OutsidePrimeBinary.incompatible\n#print axioms OutsidePrimeBinary.binary_at_least_three\n#print axioms OutsidePrimeBinary.extra_binary_prime\n#print axioms OutsidePrimeBinary.three_outside\n",
+  "public_theorems_checked": 4,
+  "reproduction": "Copy the listed sources to a fresh directory. LEAN_PATH contains that directory and the package libraries from the pinned formal-conjectures checkout. Run the recorded commands."
+}
