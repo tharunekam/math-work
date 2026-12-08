@@ -87,7 +87,13 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
      let e=0;for(let b=marked;b;b&=b-1){const i=31-Math.clz32(b&-b);e+=bits(near[i][h]&marked);}e/=2;
      if(W[h]-9*e<Math.max(0,L-3*e)+3*Math.max(0,L-2*e))return false;
     }
-   let allowed=0;
+   for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)){
+ let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){const a=1<<i,b=1<<j,wi=R&a?4:triples&a?3:T2&a?2:1,wj=R&b?4:triples&b?3:T2&b?2:1;
+  if((marked&a)&&(marked&b))cap++;
+  else if(marked&a)cap+=Math.min(2,wj);else if(marked&b)cap+=Math.min(2,wi);
+  else if(R&a)cap+=Math.min(4,2*wj);else if(R&b)cap+=Math.min(4,2*wi);else cap+=wi*wj;
+ }if(cap<L)return false;
+}let allowed=0;
     for(let sig=0;sig<2;sig++)for(let special=0;special<=4;special++){
      let good=true;
      for(let Rleft=R;Rleft;Rleft&=Rleft-1){
@@ -104,7 +110,7 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
         if(((isSix||specialNorm)&&on)||(on&&off)){ok=false;break;}
        }if(ok)can=true;
       }if(!can){good=false;break;}
-     }if(good)allowed|=1<<(5*sig+special);
+     }if(good&&special&&W[special]>=6*L&&W[special]<7*L&&(reach[special]&R)){let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;cap+=(mask&(1<<i|1<<j))?1:wi*wj;}if(cap<L)good=false;}if(good&&special&&W[special]<6*L&&(reach[special]&marked)){let max49=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;if((marked>>i&1)&&(marked>>j&1))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;}if(good)allowed|=1<<(5*sig+special);
     }if(!allowed)return false;
    
 return true;}
