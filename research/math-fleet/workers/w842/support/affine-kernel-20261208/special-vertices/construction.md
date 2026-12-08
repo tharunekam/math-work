@@ -1,0 +1,9 @@
+# Additional finite vertices in the rectangle construction
+
+Use the five ordinary background edge types from the rectangle construction, distributing h colors across them. Add k special vertices. For each special vertex give its edges to the tail, left anchors and right anchors i colors private to that vertex (0 ≤ i ≤ 3). If i=0 use the permanent tail background. The edges between special vertices can use the permanent background, one new shared color, or distinct new colors. All three choices yield a full coloring of the countably infinite graph.
+
+An infinite subset with x left, y right and t special vertices, with x,y ≥ 2, uses exactly F(t)+xy colors. Here F(t)=h+it plus respectively 0, the indicator of t≥2, or t(t−1)/2. The full coloring uses c=F(k)+ab colors. When either primary side supplies at most one vertex, at most F(k)+b colors occur, taking a≤b. It therefore suffices that F(k)+b<m and, for every t=0,…,k, the largest divisor of m−F(t) through a, multiplied by b, is strictly below m−F(t).
+
+The previously missed m=780964, g=389655420 has h=3, k=1, i=3, a=10529 and b=37082. The full palette is c=390436384. If the special vertex is absent the required product is 780961; if present it is 780958. Neither product fits the rectangle. This repairs this particular gap. For m=1568 and g=37638 choose h=1,k=1,i=2,a=197,b=199.
+
+The finite sweep compiles with g++ -O3 -Wall -Wextra -Werror -std=c++20 search.cpp -o search. Running ./search 1565 1600 10 exited 0. Its 36 rows cover 2681781 of 9248118 target-gap pairs in the stated middle bands using only this construction. The missing column reports cases where other methods are needed. Counts are per (target,gap), not numbers of conjectures or a claimed exhaustive solution. The implementation stores the maximum feasible b by final offset and anchor size. A maximum belongs to a single shape satisfying every offset test.
