@@ -67,7 +67,7 @@ theorem original_quad_domain_spectral_support {p : ℕ} [Fact p.Prime] (S : Fins
   have split : (∑ χ : AddChar (ZMod p) ℂ, (originalSpectrum y χ)^4) =
       (density S)^8 + nontrivialRowEighth S := by
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : AddChar (ZMod p) ℂ)), original_spectrum_zero]
-    change ((density S)^2)^4 + _ = _
+    change ((density S)^2)^4 + nontrivialRowEighth S = _
     ring
   rw [spectrum, split] at lower
   exact lower
