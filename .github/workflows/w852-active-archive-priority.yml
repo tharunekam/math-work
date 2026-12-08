@@ -1,0 +1,36 @@
+name: Reconcile all verified archive paths with signed and public priority
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-active-archive-priority.yml', 'research/math-fleet/workers/w852/publication/archive-priority-dec08.py']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w852/publication/archive-priority-dec08.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd880de4237f5fb4c5bcabd40358eeb6a18584aa
+          path: archive
+          persist-credentials: false
+          sparse-checkout: |
+            verification/oma-publication/
+      - name: Verify each archived proof and join all canonical and all-author earliest views
+        run: |
+          set -euo pipefail
+          mkdir result
+          git -C archive rev-parse HEAD > result/archive-commit.txt
+          python3 -I -u work/research/math-fleet/workers/w852/publication/archive-priority-dec08.py archive result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-archive-priority-${{ github.sha }}
+          path: result/
