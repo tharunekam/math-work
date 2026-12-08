@@ -1,0 +1,69 @@
+{
+  "module": "lemmas.PrimitiveTwoChannelCutoffs",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "0b3bbfd137f9c7873f38010471f3e121bfecb18f",
+    "path": "lemmas/PrimitiveTwoChannelCutoffs.lean",
+    "bytes": 4095,
+    "git_blob": "8138e9e6a58a907da01bea70edeb82d31634118f",
+    "sha256": "3ed925fe817cfc5307fa3f65b2423c68504694a745ffd0d884371645171f50dd",
+    "imports": {
+      "lemmas/PrimitiveInertChains.lean": "ed06e6050ee61f0af87f520660c88936321a5e35",
+      "lemmas/PrimitiveChainTruncation.lean": "c58813f1b44f0069eca05fd42c70cbc703d6ab39",
+      "lemmas/PrimitiveCrtBudget.lean": "68aeefdbc87c8634ed61befde215aa3048f3fbb5"
+    }
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "shell_environment": [
+    "export LEAN_PATH=.",
+    "export PATH=/tmp/clean/lean/bin:$PATH"
+  ],
+  "commands": [
+    {
+      "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveTwoChannelCutoffs.olean lemmas/PrimitiveTwoChannelCutoffs.lean",
+      "exit_status": 0,
+      "stdout": "'PrimitiveSelector.channelEdge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.channelPrime_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.fixed_edge_witness' depends on axioms: [Classical.choice]\n'PrimitiveSelector.exists_channel_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.two_channel_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveTwoChannelCutoffs",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "object": {
+    "path": "lemmas/PrimitiveTwoChannelCutoffs.olean",
+    "sha256": "c583f551b24338348cce52f8d23be673a971e00ae285c953a96b0d5a74ba1fbc"
+  },
+  "axiom_audit": {
+    "method": "The source prints the axiom dependencies during compilation.",
+    "declarations": {
+      "PrimitiveSelector.channelEdge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.channelPrime_prime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.fixed_edge_witness": [
+        "Classical.choice"
+      ],
+      "PrimitiveSelector.exists_channel_cutoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.two_channel_cutoffs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "Select fixed valuation and cofactor witnesses once for each edge. Truncate the actual seeded prime sequences and bound the full CRT modulus by 3^E using the same witnesses, for E ≥ 6250 and 100*(k+1) ≤ E."
+}
