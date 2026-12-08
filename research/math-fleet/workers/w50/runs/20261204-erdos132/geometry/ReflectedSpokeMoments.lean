@@ -45,8 +45,10 @@ theorem offcircle_coordinates {g d u v x y s t : ℝ}
     nlinarith [hm]
   have hxs : x-s ≠ 0 := by
     intro h
+    have hx : x = s := sub_eq_zero.mp h
+    have hz : y^2 - t^2 = 0 := by simpa [hx] using hy
     apply hoff
-    nlinarith [hy, h]
+    rw [hx, sub_eq_zero.mp hz]
   have h2 : 2*d^2*(x^2-s^2) + (u^2+v^2)*(y^2-t^2) = 0 := by
     linear_combination hs / 8
   rw [hy] at h2
