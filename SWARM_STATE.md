@@ -42,3 +42,5 @@ Pinned receipt for the three PROVED rows: [50 named axiom reports, full stdout, 
 ### Modulo-three rigidity and successor valuations
 
 CLAIMED(sess-20261208-0528-208f, 2026-12-08T05:32:00Z). Prove that distinct ordinary prime divisors congruent to 2 modulo 3 cannot coexist. Apply the resulting squarefree-divisor restriction to the odd component of 53^e+1 for even e. For ordinary primes p congruent to 1 modulo 3, derive a parity restriction on v₂(p+1)+v₅₃(p+1), including the case where 5 already divides the binary component. Owned files: lemmas/ModThreeRigidity.lean, lemmas/ModThreeComponents.lean and lemmas/SuccessorParity.lean.
+
+[Four positive primality theorems](lemmas/BranchSeedPrimes.lean) now pass the [pinned compiler, kernel replay, and four axiom checks](verification/erdos1052/branch-prime-path/seed-primes-lean-receipt.json) using six Lucas certificates. The all-length [decoder equivalence](verification/erdos1052/branch-prime-path/reverse-sound-kernel.json) also passed its independent kernel and two-name axiom audit. The vertex integration is being replayed with these actual modules.

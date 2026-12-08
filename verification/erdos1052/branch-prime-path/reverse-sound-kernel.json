@@ -1,0 +1,63 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "started_at": "2026-12-08T05:33:24.935519+00:00",
+  "verified": true,
+  "module": "BranchReverseSound",
+  "source_blob": "2a0959ac4ee2ae7a2f9a139e0084a9123fbb76a9",
+  "source_sha256": "2d5f4e0f06be1a2cb3f31434dfa6da2d704c6756d539cbb7f27fccf73be1afca",
+  "toolchain": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audit_input": "import BranchReverseSound\n#print axioms BranchReverseDecoder.decode_sound\n#print axioms BranchReverseDecoder.mem_decode_iff\n",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.06
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchReverseSound.olean",
+        "BranchReverseSound.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.5
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "BranchReverseSound"
+      ],
+      "exit_status": 0,
+      "stdout": "replaying BranchReverseSound\n",
+      "stderr": "",
+      "seconds": 3.26
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "BranchReverseSoundAudit.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'BranchReverseDecoder.decode_sound' depends on axioms: [propext, Quot.sound]\n'BranchReverseDecoder.mem_decode_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.34
+    }
+  ],
+  "finished_at": "2026-12-08T05:33:29.093471+00:00",
+  "source_commit": "6034c13b84716bf528e800e95dac26a7df4f58d2"
+}
