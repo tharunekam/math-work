@@ -1,0 +1,54 @@
+name: W50 stock hereditary six-to-seven site coverage
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-six-root-cover.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-six-root-cover.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/make-six-root-kernel-pages.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/seven-site-star-masks.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/six-to-seven-normalized-headers.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixRootMasks.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PackedSubword.lean
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    concurrency:
+      group: w50-six-root-cover
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the stock Linux compiler and check its official release digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name='lean-4.33.1-linux.tar.zst'
+          gh api 'repos/leanprover/lean4/releases/tags/v4.33.1' --jq '.assets[] | select(.name == "lean-4.33.1-linux.tar.zst") | .digest' > "$RUNNER_TEMP/lean-release-digest"
+          digest=$(cat "$RUNNER_TEMP/lean-release-digest")
+          test "${#digest}" -eq 71
+          curl --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/$name" -o "$RUNNER_TEMP/$name"
+          cd "$RUNNER_TEMP"
+          echo "${digest#sha256:}  $name" | sha256sum --check
+          tar --zstd --exclude='*.a' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*' -xf "$name"
+          rm "$name"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Grade all 454,656 rooted stars through their 573 projected masks and 270 exact lifts
+        run: |
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-six-root-cover.py' "$RUNNER_TEMP/six-root-cover" receipts
+      - name: Preserve all checked sources, native Lean objects, logs and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-six-root-cover-native
+          path: receipts/
