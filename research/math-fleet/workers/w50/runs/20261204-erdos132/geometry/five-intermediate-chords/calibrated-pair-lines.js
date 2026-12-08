@@ -86,4 +86,26 @@ function angleGuard(old,D){
 function matches(){
  return pairs(3).flatMap(p=>[0,1,2].flatMap(i=>[0,1,2].filter(j=>j!==i).map(j=>[p,[i,j]])));
 }
-module.exports={bank,pairProjection,eliminateAngular,angleGuard,matches};
+function pairLedger(model,seed,first=0,end=280) {
+ const B=bank(model),S=B.templates[seed],guard=angleGuard(B.old,B.D),patterns=matches();
+ const polys=new Map(),wild=[];
+ let constant=0;
+ for(let t=first;t<end;t++){
+   const T=B.templates[t];
+   for(const [j,m] of patterns.entries()){
+     const x=pairProjection(S,T,m,B.old);
+     const q=eliminateAngular(x.poly,guard);
+     if(q===null){wild.push([t,j,x.kind]);continue;}
+     if(q.length<=1){constant++;continue;}
+     const key=q.join(',');
+     if(!polys.has(key))polys.set(key,{p:q.map(String),pairs:[]});
+     polys.get(key).pairs.push([t,j]);
+   }
+ }
+ return {model,seed,tag:S.tag,first,end,patterns:patterns.length,constant,wild,polynomials:[...polys.values()]};
+}
+module.exports={bank,pairProjection,eliminateAngular,angleGuard,matches,pairLedger};
+if(require.main===module){
+ const [model,seed,first,end]=process.argv.slice(2);
+ console.log(JSON.stringify(pairLedger(model,Number(seed),Number(first||0),Number(end||280))));
+}
