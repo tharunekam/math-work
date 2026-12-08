@@ -1,6 +1,8 @@
 # Four row changes cannot extend a rank-43 maximum to width 618 while retaining its interior
 
-Normalize a maximal width-610 rank-43 gap with coprime endpoints at offsets 0 and 610. Keep the parity row fixed. If a rank-44 cover produces an even width of at least 618 with an interior containing all the old interior offsets, then it changes at least five of the 42 odd prime residue classes of the original pattern. A row change may select any new prime or a different residue of its old prime. The one extra rank-44 prime is free. The statement applies to both maximal orientations of rank 43 and allows arbitrary sizes for every replacement prime.
+Normalize a maximal width-610 rank-43 gap with coprime endpoints at offsets 0 and 610. If a rank-44 cover produces an even width of at least 618 with an interior containing all the old interior offsets, then it changes at least five of the 42 odd prime residue classes of the original pattern. A row change may select any new prime or a different residue of its old prime. The one extra rank-44 prime is free. The statement applies to both maximal orientations of rank 43 and allows arbitrary sizes for every replacement prime.
+
+## Keeping the parity row fixed
 
 The parity row covers the 305 odd interior offsets. On the even offsets write $h=d/2$. The 42 odd rows cover $h=1,\ldots,304$, and the old boundary indices are 0 and 305. Any width of at least 618 containing this block has 308 consecutive covered half-indices containing $[1,304]$. Their left endpoint lies in $\{-3,-2,-1,0,1\}$. It is sufficient to rule out retaining 38 specified odd rows and filling with five arbitrary rows. This also includes changes of fewer than four original rows, since extra released rows can always be restored as they stood. The second physical orientation is exactly the reflection $h\mapsto305-h$.
 
@@ -15,3 +17,13 @@ For every one of the $\binom{42}{4}=111{,}930$ choices of released rows, remove 
 | 1 | 111,930 | 222,513 | 0 |
 
 All 559,650 cases completed twice. The first enumeration used independently sliced quartet indices; the separate readable full traversal in [the checker](rank43-four-row-edits.mjs) has no node cap and reproduced all five counts and all 1,631,882 visited nodes. [The certificate](rank43-four-row-edits.json) includes both start-residue vectors and the immutable earlier rank-43 classification. This is a local obstruction for unchanged classes around a fixed old maximal interval. It makes no assertion about the global rank-44 maximum or covers that move away from this interval.
+
+## Reversing the parity row requires at least eleven changes
+
+If the new parity row covers the even offsets, put $d=2h+1$ for the sites it misses. The old interior contains $h=0,\ldots,304$. A consecutive window of 308 half-indices containing this required block has left endpoint $u=-3,-2,-1,0$. Every old odd row with original start residue $a_p$ tests $2h+1+a_p\equiv0\pmod p$. Inspecting all 42 original odd rows leaves 77 sites for each $u=-3,-2,-1$ and 78 for $u=0$. Removing any of the old rows can only enlarge this stock.
+
+Even granting the repair labels full freedom to use original primes, each of these four fixed stocks requires exactly 12 distinct odd-prime classes. The negative search at budget 11 permits every odd prime through 307 and all singleton replacements thereafter. It takes 257,257,257,238 nodes for the four offsets, respectively. The following single list of pairs $(p,h\bmod p)$ covers all four stocks directly:
+
+`[[3,0],[5,0],[7,2],[11,2],[13,0],[17,4],[19,3],[37,7],[41,28],[43,24],[47,29],[53,20]]`
+
+If $d$ original odd rows are changed and one extra prime is added, at most $d+1$ prime classes are available to cover this stock. Thus a reversed parity incurs at least 11 original odd-row changes. The list of twelve covers the isolated stock. Additional holes created by actually releasing old rows remain a constraint for an extension of the original pattern.

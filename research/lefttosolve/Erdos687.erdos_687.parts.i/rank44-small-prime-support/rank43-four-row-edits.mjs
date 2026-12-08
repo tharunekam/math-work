@@ -33,7 +33,7 @@ function optionsForHoles(holes, available) {
   return options.sort((a, b) => b.maximum - a.maximum || a.p - b.p);
 }
 
-function exactSearch(holes, options) {
+function exactSearch(holes, options, initialBudget = 5) {
   let nodes = 0;
   function visit(uncovered, stock, budget, index) {
     nodes++;
@@ -53,7 +53,7 @@ function exactSearch(holes, options) {
     }
     return visit(uncovered, stock, budget, index + 1);
   }
-  const found = visit((1n << BigInt(holes.length)) - 1n, holes.length, 5, 0);
+  const found = visit((1n << BigInt(holes.length)) - 1n, holes.length, initialBudget, 0);
   return {nodes, found};
 }
 
@@ -100,3 +100,17 @@ assert.deepEqual(results,cert.results);
 assert.equal(results.reduce((sum,r)=>sum+r.count,0),cert.total_cases);
 assert.equal(results.reduce((sum,r)=>sum+r.nodes,0),cert.total_search_nodes);
 console.log(JSON.stringify(results));
+
+const reversed = half(cert.old_orientations[0].map(([p,r]) => [p,r+1]));
+assert.deepEqual(reversed,cert.reversed_parity.original_odd_rows);
+for (const packet of cert.reversed_parity.sets) {
+  const holes = Array.from({length:308}, (_,i)=>i+packet.offset)
+    .filter(h => reversed.every(([p,r]) => mod(h,p) !== r));
+  assert.deepEqual(holes,packet.holes);
+  const witness = packet.twelve_row_witness;
+  assert.equal(new Set(witness.map(([p]) => p)).size,12);
+  assert(witness.every(([p,r]) => primeList(307).includes(p) && r>=0 && r<p));
+  assert(holes.every(h=>witness.some(([p,r])=>mod(h,p)===r)));
+  assert.deepEqual(exactSearch(holes,optionsForHoles(holes,primeList(307)),11),
+    {nodes:packet.negative_eleven_nodes, found:false});
+}
