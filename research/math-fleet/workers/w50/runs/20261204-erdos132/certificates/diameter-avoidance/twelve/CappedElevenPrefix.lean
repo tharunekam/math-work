@@ -107,9 +107,9 @@ theorem prefix_excludes {A : Finset Plane} {x : Nat → Plane} {R : Nat → ℝ}
   let word := physicalWord m s t x
   let L := splitEdges m x sites word
   let labels := edgeLabel m s t
-  let outer := FieldQuota.oriented sites key
+  let outer := FieldQuota.oriented sites word
   let ws := sites.toList.map word
-  have total := partition_complete A sites m x key inject ctx.size sizeOut sizeCore coverA indexed
+  have total := partition_complete A sites m x word inject ctx.size sizeOut sizeCore coverA indexed
   have metric (k) (hk : k≤4) (e : Plane × Plane) (he : e∈L) :
       labels e=k ↔ dist e.1 e.2=R k := by
     have both : e∈A.offDiag := by
