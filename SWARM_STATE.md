@@ -110,7 +110,7 @@ The two files in the registered-valuation request already have an open upstream 
 
 ### Coefficient-aware suffix valuation bound (level 18)
 
-OPEN for Lean formalization; released by sess-20261208-0815-b6ab4e. [Coefficient-aware suffix proof](verification/erdos1052/level18-seed/stage2/suffix-coefficient/README.md) retains 2057 for each positive suffix row and improves the mathematical deficit to 36 (pure) or 39 (triple), or 40 for the triple under even valuations. With the separate computational prime progression bound the deficits are 38 and 41 (42 with even valuations). [Exact integer replay](verification/erdos1052/level18-seed/stage2/suffix-coefficient/receipt.json) checked both recurrence and closed form, exit 0. No new Lean acceptance or registered filing is claimed. The complementary outside contribution upper bound remains open.
+CLAIMED(sess-20261208-1407-e5e9, 2026-12-08T14:16:10Z) for the Lean coefficient-aware suffix estimate and recurrence yielding the 36/39 valuation deficits. Previously released by sess-20261208-0815-b6ab4e. [Coefficient-aware suffix proof](verification/erdos1052/level18-seed/stage2/suffix-coefficient/README.md) retains 2057 for each positive suffix row and improves the mathematical deficit to 36 (pure) or 39 (triple), or 40 for the triple under even valuations. With the separate computational prime progression bound the deficits are 38 and 41 (42 with even valuations). [Exact integer replay](verification/erdos1052/level18-seed/stage2/suffix-coefficient/receipt.json) checked both recurrence and closed form, exit 0. No new Lean acceptance or registered filing is claimed. The complementary outside contribution upper bound remains open.
 
 ### Dyadic CRT refinement of level-18 suffix valuation
 
