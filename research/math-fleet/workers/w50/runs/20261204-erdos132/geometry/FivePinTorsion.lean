@@ -18,7 +18,7 @@ theorem five_pins_torsion {A : Finset G} (five : A.card = 5)
       obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp hx
       exact mem_differences.mpr ⟨z,hz,a,ha,rfl⟩
     have n := Finset.card_le_card inc
-    rwa [Finset.card_image_of_injective _ (fun _ _ h => sub_right_cancel h),five] at n
+    rwa [Finset.card_image_of_injective _ (fun _ _ h => sub_left_inj.mp h),five] at n
   refine ⟨D.card,lower,few,?_⟩
   intro x hx
   let d := x-a
@@ -29,14 +29,16 @@ theorem five_pins_torsion {A : Finset G} (five : A.card = 5)
     exact sub_mem_of_small_difference small hz hd
   have eqD : D.image (fun z => z-d) = D := by
     apply Finset.eq_of_subset_of_card_le inc
-    rw [Finset.card_image_of_injective _ (fun _ _ h => sub_right_cancel h)]
-  have sums : (∑ z ∈ D, z-d) = ∑ z ∈ D, z := by
+    rw [Finset.card_image_of_injective _ (fun _ _ h => sub_left_inj.mp h)]
+  have inj : Set.InjOn (fun z : G => z - d) (↑D : Set G) :=
+    fun _ _ _ _ e => sub_left_inj.mp e
+  have sums : D.sum (fun z : G => z - d) = D.sum (fun z : G => z) := by
     calc
-      (∑ z ∈ D, z-d) = ∑ y ∈ D.image (fun z => z-d), y := by
-        rw [Finset.sum_image]
-        exact fun _ _ _ _ e => sub_right_cancel e
-      _ = ∑ z ∈ D, z := by rw [eqD]
-  rw [Finset.sum_sub_distrib, Finset.sum_const] at sums
+      D.sum (fun z : G => z - d) = (D.image (fun z : G => z-d)).sum (fun y : G => y) :=
+        (Finset.sum_image (f := fun y : G => y) inj).symm
+      _ = D.sum (fun z : G => z) := by rw [eqD]
+  rw [Finset.sum_sub_distrib (f := fun z : G => z) (g := fun _ : G => d),
+    Finset.sum_const] at sums
   change D.card • d = 0
   exact sub_eq_self.mp sums
 
