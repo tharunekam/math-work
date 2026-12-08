@@ -37,7 +37,7 @@ function make(h,sites=null,words=null){
 function prime(q){if(q<2)return false;for(let j=2;j*j<=q;j++)if(q%j===0)return false;return true;}
 function pow(a,b,p){let v=1;while(b){if(b%2)v=v*a%p;a=a*a%p;b=Math.floor(b/2);}return v;}
 const primes=Array.from({length:1500},(_,i)=>10007+4*i).filter(prime);
-function modulus(h,f,extra,run=0,useEdges=false){
+function modulus(h,f,extra,run=0,useEdges=false,saveCases=false){
  const F=f.map(Number);
  for(const p of primes){
   let roots=[];const mod=x=>(x%p+p)%p,at=(q,t)=>q.reduceRight((a,b)=>mod(a*t+Number(b)),0);
@@ -64,10 +64,10 @@ function modulus(h,f,extra,run=0,useEdges=false){
    const sub=(a,b)=>mod(a%p-b%p)+p*mod(Math.floor(a/p)-Math.floor(b/p));
    const sq=e=>{const x=e%p,y=Math.floor(e/p);return [mod(x*x-y*y),mod(2*x*y)];};
    const ds=pts.map((u,i)=>pts.slice(0,i).map(v=>{const [a,b]=sq(sub(u[0],v[0])),[c,e]=sq(sub(u[1],v[1]));return mod(a+t*c)+p*mod(b+t*e);}));
-   const limit=h.h?11:9;let survivors=0;const final=[];
+   const limit=h.h?11:9;let survivors=0;const final=[],cases=[];
    for(const u of U){
     const ix=[];for(let k=0;k<masks.length;k++)if(masks[k].every(x=>u.includes(x)))ix.push(k);
-    if(ix.length<limit)continue;const valid=new Set([...old,...u]);
+    if(ix.length<limit)continue;if(saveCases)cases.push({u,pts:ix.map(k=>pts[k]),ix});const valid=new Set([...old,...u]);
     function possible(chosen,start,e){
      if(chosen.length>=limit)return true;
      for(let j=start;j<ix.length;j++){if(chosen.length+ix.length-j<limit)return false;
@@ -77,17 +77,17 @@ function modulus(h,f,extra,run=0,useEdges=false){
     }
     if(possible([],0,new Set())){survivors++;final.push({u,ix});}
    }
-   return {p,t,max,survivors,final};
+   return {p,t,max,survivors,final,...(saveCases?{cases,old:[...old],limit}: {})};
   }
  }throw Error('no good residue');
 }
-function grade(base,f,attempts=2,useEdges=false){
+function grade(base,f,attempts=2,useEdges=false,saveCases=false){
  const p=f.map(BigInt),extra=new Map();for(const q of base.exceptions){
   if(q.p.length<p.length||!divZ(q.p,p))continue;
   for(const z of q.entries)extra.set(z.loc,z);
  }
  let best=null;for(let j=0;j<attempts;j++){
-  const z=modulus(base,f,[...extra.values()],j,useEdges);if(!best||(useEdges?best.survivors>z.survivors:best.max>z.max))best=z;
+  const z=modulus(base,f,[...extra.values()],j,useEdges,saveCases);if(!best||(useEdges?best.survivors>z.survivors:best.max>z.max))best=z;
   if(best.max<(base.h?11:9)||(useEdges&&!best.survivors))break;
  }
  return {f,extra:extra.size,...best};
