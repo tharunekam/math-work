@@ -1,6 +1,6 @@
 # Multi-sector cyclotomic descendant-forest deficit at level 18
 
-Research theorem with exact arithmetic replay, not a registered proof or Lean-kernel acceptance. Extends the two-sector split-cyclotomic argument without requiring a separate compositeness certificate for each new sector.
+The exact arithmetic replay gives the relaxed minimum for each of the 16 sector counts. Lean independently verifies the three-sector minimum and the integer-discreteness argument for any sector with a sufficiently small deficit. The arbitrary-multiplier theorem remains a research result. [Three-sector kernel receipt](three-deficit-kernel.json) · [Discreteness kernel receipt](sector-discreteness-kernel.json)
 
 Let n be unitary perfect with unique repeated odd prime 53, a=v2(n) congruent to 2 mod 4, and 3 dividing a. Set k=2^18, A=53^k, e=v53(n). Let d be any odd positive divisor of e/k, with e/k odd and d<=1000. Define r=tau(d). Factor
 
@@ -64,4 +64,4 @@ For example d=15 has four sectors and conditional deficit >=533, rather than the
 
 ## Reproduction
 
-Run python3 -I verify.py. Both DP recurrences execute in the same script and use exact integer arithmetic; see stdout.txt and receipt.json. No native Lean or independent human review is asserted. A formal proof would need the original supplier partition assembly, a coefficient bound for general cyclotomic polynomials, the dyadic discreteness bridge, and kernel replay of the finite table. Preserve the existing split-forest assembly and finite closure owners.
+Run python3 -I verify.py. Both DP recurrences execute in the same script and use exact integer arithmetic; see stdout.txt and receipt.json. `threeDeficit` proves the r=3 minimum 397 and shows that equality forces (125,136,136) up to order. `threeDeficitWitness` checks the attaining integer tuple without axioms. `threeSectorExponents` gives 2273 binary units and the resulting valuation bound 2286 under the stated anchor hypotheses. `sectorGapOfEuler` proves the strict lower gap from the coefficient lower bound and Euler improvement. The full general theorem still requires the original multi-sector forest assembly, the cyclotomic coefficient bounds, and kernel checks of the remaining multi-sector rows beyond r=3. [Three-sector Lean source](../../../../../lemmas/SplitForestThreeDeficit.lean) · [Discreteness Lean source](../../../../../lemmas/SplitForestSectorDiscreteness.lean)
