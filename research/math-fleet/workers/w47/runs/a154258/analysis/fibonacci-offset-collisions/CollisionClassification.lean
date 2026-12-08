@@ -51,6 +51,7 @@ private theorem small_table : ∀ (i s : Fin 13) (t j : Fin 6),
     2 ≤ (s:ℕ) → s.val<i.val → 2 ≤ j.val → j.val<t.val →
     fib i.val + fib j.val^2 = fib s.val + fib t.val^2 →
     Regular i.val s.val t.val j.val ∨ Isolated i.val s.val t.val j.val := by
+  unfold Regular Isolated
   decide +kernel
 
 theorem classify (i s t j : ℕ) (hs : 2≤s) (hsi : s<i) (hj : 2≤j) (hjt : j<t)
