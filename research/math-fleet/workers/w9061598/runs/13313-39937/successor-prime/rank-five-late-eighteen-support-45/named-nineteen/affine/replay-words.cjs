@@ -23,6 +23,6 @@ function singleSymbolWords(rows){
   }
  }return out;
 }
-const rows=[];for(const f of fs.readdirSync(root).filter(x=>/^range-\\d+\\.json$/.test(x)).sort()){const z=JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));for(const e of z.records){if(e.forms?.length)rows.push({names:[...inputs[e.parent].row,e.q],forms:e.forms});}}
+const rows=[];for(const f of fs.readdirSync(root).filter(x=>/^range-\d+\.json$/.test(x)).sort()){const z=JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));for(const e of z.records){if(e.forms?.length)rows.push({names:[...inputs[e.parent].row,e.q],forms:e.forms});}}
 if(require.main===module){const i=Number(process.argv[2]||0),f="word-"+String(i).padStart(5,"0")+".json",want=JSON.parse(fs.readFileSync(path.join(dir,f),"utf8"));assert.deepEqual(singleSymbolWords(rows.slice(i,i+want.rows)),want);console.log("Verified",i,want.rows);}
 module.exports={singleSymbolWords,rows};
