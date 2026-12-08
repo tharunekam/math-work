@@ -15,7 +15,7 @@ private theorem small_value {r : Fin 5 → Nat} (h : Exceptional r) (c : Fin 5)
   obtain ⟨s,table⟩ := h
   obtain ⟨j,rfl⟩ := s.surjective c
   rw [table] at low ⊢
-  fin_cases j <;> decide
+  fin_cases j <;> norm_num [eRow] at low ⊢
 
 private theorem two_values {n : Nat} {v : Fin n → Nat} (a b : Nat) (ab : a≤b)
     (two : ∀ i,v i=a ∨ v i=b) : ∃ j : Nat, (∑ i,v i)=n*a+j*(b-a) := by
@@ -78,7 +78,7 @@ theorem exclude (f : Fin 5 → Nat) (t : Fin 11 → Fin 5 → Nat)
       have l := hh (s 0)
       rw [source] at l
       change 3=(if s 0=d then 5 else 10) at l
-      split at l <;> contradiction
+      split at l <;> omega
     have bound (c : Fin 5) : f (s c)≤eRow c+3 := by
       simpa only [source] using decagon x model i apart (s c)
     have b0 : f (s 0)≤6 := bound 0
