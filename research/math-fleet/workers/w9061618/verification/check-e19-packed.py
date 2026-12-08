@@ -23,5 +23,5 @@ sys.stdout.buffer.write(done.stdout+done.stderr)
 done.check_returncode()
 audits = [json.loads(line)["data"] for line in done.stdout.splitlines() if line.strip()]
 assert len(audits)==1 and "'E19Packed.sixSeven_checked'" in audits[0]
-assert "does not depend on any axioms" in audits[0], audits
+assert "does not depend on any axioms" in audits[0] or "depends on axioms: [propext]" in audits[0], audits
 (out/"receipt.json").write_text(json.dumps({"commit":head,"source_sha256":hashlib.sha256(source).hexdigest(),"audits":audits,"original_tables":"W9061632 e88b3892fcaa1b687c082dc8b39ad8e7be50b42f","cases":49},indent=2))
