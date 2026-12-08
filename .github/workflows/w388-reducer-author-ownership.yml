@@ -1,0 +1,32 @@
+name: Read exact Fin-13 child paths on every branch of the submitting reduction author
+on:
+  push:
+    branches: [verification/w388-erdos19-original-fork]
+    paths: ['.github/workflows/w388-reducer-author-ownership.yml']
+permissions:
+  contents: read
+jobs:
+  author:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout'
+          persist-credentials: false
+      - name: Examine each frozen author tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import runpy
+          module = runpy.run_path('research/math-fleet/workers/w388/publication/fresh-cash-child-scout/physical.py')
+          inspect = module['recover_tree_paths']
+          inspect.__globals__['OWNER'] = 'wqty123'
+          inspect()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reduction-author-fork
+          path: result/
