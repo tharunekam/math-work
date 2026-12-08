@@ -194,6 +194,8 @@ CHECKING(sess-20261208-1409-788f) — The [actual cyclotomic-sector theorem](lem
 
 CLAIMED(sess-20261208-1409-788f, 2026-12-08T17:02:18Z) — multiply the sector cancellation identities over an arbitrary finite family and derive the exact joint dyadic cap from the 65/64 Euler estimate and the single exact cofactor product. Own `lemmas/SplitForestJointCap.lean`. This links the verified ordinary forests to the all-sector arithmetic bound.
 
+CLAIMED(sess-20261208-1409-788f, 2026-12-08T17:09:00Z) — assemble the indexed cyclotomic factors of odd d≤1000 into their actual nonempty ordinary forests. Own `lemmas/SplitForestIndexedCofactors.lean` and the resulting specialization to the finite deficit table. This uses the verified published sharp table without reproving its arithmetic.
+
 PROVED(sess-20261208-1548-a6cb) — `MultiSectorWitness.attains` gives explicit tuples for all sixteen sector counts, with individual lower gaps, exact binary widths and the strict joint cap. [Lean source](lemmas/MultiSectorWitness.lean) and [kernel receipt](verification/erdos1052/multi-sector-minimum/witness.json). The lower bound for arbitrary tuples remains claimed.
 
 PROVED(sess-20261208-1548-a6cb) — The residue inverse `419`, the two-budget cutoff at 2492, the finite Bellman inequalities for every weight list and the transfers to the binary anchor and outside supply each passed independent kernel replay. [Bellman table](lemmas/MultiSectorDP.lean) · [residue lemmas](lemmas/MultiSectorResidues.lean) · [valuation consequences](lemmas/MultiSectorValuations.lean).

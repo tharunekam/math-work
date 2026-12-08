@@ -2,8 +2,10 @@ import SplitForestManySelections
 
 namespace Erdos1052.SplitForestDyadic
 
+universe u
+
 /-- Cancellation across any finite family keeps exactly the product of its root products. -/
-theorem aggregateSectorCancellation {ι : Type*} {bin val : Nat → Nat}
+theorem aggregateSectorCancellation {ι : Type u} {bin val : Nat → Nat}
     (tags : List ι) (F : ι → OrdinaryForest bin val) :
     let U := tags.flatMap (fun j => (F j).vertices)
     2 ^ (U.map bin).sum * 53 ^ (U.map val).sum * U.prod =
@@ -70,7 +72,7 @@ theorem jointSectorCap {M B V R u v : Nat} (large : 10 ≤ M) (room : V ≤ M)
 
 /-- Applying the estimate to selected ordinary forests requires only their
 joint root size, the available valuation degree, and the anchor Euler bound. -/
-theorem forestFamilyCap {ι : Type*} {bin val : Nat → Nat} (tags : List ι)
+theorem forestFamilyCap {ι : Type u} {bin val : Nat → Nat} (tags : List ι)
     (F : ι → OrdinaryForest bin val) {M : Nat} (large : 10 ≤ M)
     (size : 2 * (tags.map (fun j => (F j).roots.prod)).prod = 53 ^ M + 1) :
     let U := tags.flatMap (fun j => (F j).vertices)
