@@ -96,9 +96,9 @@ def candidates (a : Nat) : List (List Nat) :=
     concatMap (fun c =>
       let C := atIndex c
       let partialCharge := A.charge+B.charge+C.charge
-      (fromIndex c).filterMap fun d =>
+      concatMap (fun d =>
         let D := atIndex d
-        if partialCharge+D.charge=target then some (configuration A B C D) else none) (fromIndex b)) (fromIndex a)
+        if partialCharge+D.charge=target then [configuration A B C D] else []) (fromIndex c)) (fromIndex b)) (fromIndex a)
 
 def digit (p i : Nat) : Nat := (p/16^i)%16
 
