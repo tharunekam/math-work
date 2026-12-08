@@ -1,5 +1,5 @@
 'use strict';
-const Z=require('./high-symbolic.js'),P=require('../six-higher-model-nine-projection.js'),{pg,modp}=require('../six-higher-eight-pin-curve-sieve.js'),{real}=require('./low-projection.js');
+const Z=require('./high-symbolic.js'),P=require('../six-higher-model-nine-projection.js'),{pg,modp}=require('../six-higher-eight-pin-curve-sieve.js'),{real,rootUnion}=require('./low-projection.js');
 const {add,sub,mul,sq,scale}=Z,prime=65521n,trim=p=>{while(p.length&&!p.at(-1))p.pop();return p;},red=p=>trim(p.map(v=>modp(Number(v%prime))));
 const forbidden=[[0n,1n],[-1n,1n],[1n,1n],[-1n,3n],[1n,3n]];
 function trimBoundary(p){for(const q of forbidden)while(p.length>1){const h=P.divZ(p,q);if(!h)break;p=h;}return p;}
@@ -23,7 +23,7 @@ function chartSupports(i){
   }
  }
  if(b.free.length>=3||b.lines.some(q=>q.words.size+b.free.length>=3))throw Error('unprocessed generic line');
- const cells=new Map();for(const a of b.critical.values())for(const r of real(a)){const key=r.I.join();if(!cells.has(key)||cells.get(key).p.length>r.p.length)cells.set(key,r);}
- return {i,sections:b.points.length,lines:b.lines.length,common,rich,polynomials:b.critical.size,roots:[...cells.values()]};
+ const cells=rootUnion();for(const a of b.critical.values())for(const r of real(a))cells.include(r);
+ return {i,sections:b.points.length,lines:b.lines.length,common,rich,polynomials:b.critical.size,roots:cells.values()};
 }
 module.exports={trimBoundary,addCrossings,chartSupports};
