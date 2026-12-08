@@ -84,7 +84,7 @@ if(argument==="--receipt"){
   if(![7,8].includes(cap)||!Number.isInteger(limit)||limit<1)throw Error("invalid certificate parameters");
   const expected=saved.rows??[saved],byKey=new Map(records.map(g=>[g.w.join(","),g]));
   const roots=expected.map(v=>{const g=byKey.get(v.edges.join(","));if(!g)throw Error("unscheduled diameter graph");return g;});
-  const extra=saved.sixPalette?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
+  const extra=saved.rectangularSix?require("./six_circle_rectangular.js").sixCircleRectangularTest(m).test:saved.sixPalette?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
   const actual=lowerGrade(m,C,roots,table.bits,limit,cap,extra);
   actual.forEach((v,i)=>{for(const [key,value] of Object.entries(v)){
     if(JSON.stringify(value)!==JSON.stringify(expected[i][key]))throw Error("receipt mismatch: "+i+" "+key);
@@ -95,7 +95,7 @@ if(argument==="--receipt"){
   if(!Number.isInteger(limit)||limit<1||![7,8].includes(cap))throw Error("positive node cap and circle cap 7 or 8 required");
   const selection=process.argv.find(v=>v.startsWith("--orbits="));
   const selected=selection?selection.slice(9).split(",").map(v=>{if(!/^[0-9]+$/.test(v)||!records[Number(v)])throw Error("invalid orbit: "+v);return records[Number(v)];}):records;
-  const extra=process.argv.includes("--six-palette")?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
+  const extra=process.argv.includes("--rectangular-six")?require("./six_circle_rectangular.js").sixCircleRectangularTest(m).test:process.argv.includes("--six-palette")?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
   const rows=lowerGrade(m,C,selected,table.bits,limit,cap,extra);
   for(const row of rows)console.log(JSON.stringify(row));
   console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
