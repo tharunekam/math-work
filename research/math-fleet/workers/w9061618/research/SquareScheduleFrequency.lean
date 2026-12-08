@@ -1,6 +1,11 @@
 import SidonWindowEndpoints
 import SquareScheduleCounting
 
+/-!
+Each finite square-window witness bounds the number of its fast degrees.
+A dyadic summation carries this restriction over to all realizable schedules.
+-/
+
 namespace DenseSidon.WindowEnergy
 open Finset DenseSidon.Blocks
 open scoped BigOperators

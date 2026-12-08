@@ -6,6 +6,11 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+/-!
+Cauchy–Schwarz bounds the contribution of each shell, and a telescoping ratio estimate
+controls the old mass across square checkpoints.
+-/
+
 namespace DenseSidon.WindowEnergy
 open Finset
 open scoped BigOperators

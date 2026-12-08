@@ -4,6 +4,11 @@ import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
+/-!
+Within-block differences bound the square sum of the occupancy counts for a finite Sidon set.
+Aligned initial intervals decompose into disjoint complete blocks.
+-/
+
 namespace DenseSidon.Blocks
 
 /-- Positive integers in the `i`-th block of width `W`. -/

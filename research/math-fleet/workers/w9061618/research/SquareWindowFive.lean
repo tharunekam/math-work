@@ -1,5 +1,10 @@
 import SquareWindowEnergy
 
+/-!
+Removing the first two impossible indices sharpens the square-window area to 153/32.
+Each index whose scheduled degree exceeds the stated threshold consumes part of that area.
+-/
+
 namespace DenseSidon.WindowEnergy
 
 open Finset

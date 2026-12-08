@@ -3,6 +3,11 @@ import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+An interval count for exceptional exponents gives a logarithmic bound at arbitrary cutoffs
+by partitioning consecutive dyadic bands.
+-/
+
 namespace DenseSidon.WindowEnergy
 
 /-- Fast schedule indices in the half-open integer interval (J,K]. -/

@@ -5,6 +5,11 @@ import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
+/-!
+Affine images of exponential CRT labels have unique unordered pair sums.
+The final specialization certifies the upper template in the six-checkpoint witness.
+-/
+
 set_option maxRecDepth 2000000
 set_option maxHeartbeats 12000000
 

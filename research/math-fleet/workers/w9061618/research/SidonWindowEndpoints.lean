@@ -1,6 +1,11 @@
 import SidonBlockMoments
 import SquareWindowFive
 
+/-!
+Apply the block and shell bounds to a single finite Sidon set at its actual square endpoints.
+The finite-realization hypothesis then restricts the possible exponent schedule.
+-/
+
 namespace DenseSidon.WindowEnergy
 open Finset DenseSidon.Blocks
 open scoped BigOperators
