@@ -26,7 +26,9 @@ theorem original_shared_physical_probes {G Z V : Type*} {m : ℕ}
     ∃ (a : Fin 4096 → Z) (B : Finset (Fin m → G)),
       (δ^8192/4)*(μ₀/2)*(Fintype.card (Fin m → G):ℝ) ≤ B.card ∧
       ∀ h ∈ B, ∃ w : Fin 4096 → V, goodRawProbe (originalMarkWeight A F h) e (zipProbe a w) ∧
-        ∀ j, e/16 ≤ originalMarkWeight A F h (a j,w j) := by
+        (∀ j, e/16 ≤ originalMarkWeight A F h (a j,w j)) ∧
+        δ*(Fintype.card Z:ℝ) ≤ ∑ i : Z × V, probeLeft (originalMarkWeight A F h) (e/16) i ∧
+        δ*(Fintype.card Z:ℝ) ≤ ∑ i : Z × V, (originalMarkWeight A F h i)^2 := by
   classical
   intro μ₀ α η e δ
   let p := (Fintype.card Z:ℝ)
@@ -62,7 +64,7 @@ theorem original_shared_physical_probes {G Z V : Type*} {m : ℕ}
       dsimp only [probeLeft]
       split_ifs <;> first | exact ((original_weight_caps A F h).1 k).1 | norm_num
     exact div_nonneg (nl i) (sum_nonneg (fun k _ => nl k))
-  obtain ⟨a,B,_,count,lift⟩ := common_physical_probe_projection T 4096 P
+  obtain ⟨a,B,sub,count,lift⟩ := common_physical_probe_projection T 4096 P
     (fun h s => goodRawProbe (μ h) e s) (show 0 ≤ 1/(δ*p) by positivity) pos
     (fun h hh => (obs h hh).2.1) (fun h hh => (obs h hh).2.2)
   have cancel : δ^4096*((1/(δ*p))^4096*p^4096)=1 := by
@@ -83,6 +85,9 @@ theorem original_shared_physical_probes {G Z V : Type*} {m : ℕ}
       _ ≤ _ := bound
   · intro h hh
     obtain ⟨w,g,alive⟩ := lift h hh
-    exact ⟨w,g,all_probe_marks_authentic (μ h) (e/16) (zipProbe a w) alive⟩
+    have marg := original_weight_caps A F h
+    have raw := observable_row_raw_masses (μ h) ep e1
+      (fun i => (marg.1 i).1) (fun i => (marg.1 i).2) marg.2 (visible h (sub hh))
+    exact ⟨w,g,all_probe_marks_authentic (μ h) (e/16) (zipProbe a w) alive,raw⟩
 
 end E138Regularity.PhysicalProbeSampling

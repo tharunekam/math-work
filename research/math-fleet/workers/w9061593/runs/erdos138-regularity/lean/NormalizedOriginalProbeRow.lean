@@ -99,4 +99,25 @@ theorem all_probe_marks_authentic {K : Type*} [Fintype K] (μ : K → ℝ) (u : 
     prod_eq_zero (mem_univ j) zero
   exact positive.ne' vanishes
 
+/-- The two unnormalized masses survive with the original physical normalization. -/
+theorem observable_row_raw_masses (μ : Z × V → ℝ) {e : ℝ} (ep : 0 < e) (_ecap : e ≤ 1)
+    (np : ∀ i, 0 ≤ μ i) (cap : ∀ i, μ i ≤ 1) (total : (∑ i, μ i) ≤ Fintype.card Z)
+    (visible : (e^2/32)*(Fintype.card Z:ℝ)^2 ≤ interaction (probeLeft μ (e/16))
+      (fun i => (μ i)^2) (normalizedPairSums (Fintype.card Z:ℝ) μ)) :
+    (e^2/32)*(Fintype.card Z:ℝ) ≤ ∑ i, probeLeft μ (e/16) i ∧
+    (e^2/32)*(Fintype.card Z:ℝ) ≤ ∑ i, (μ i)^2 := by
+  classical
+  have pp : 0 < (Fintype.card Z:ℝ) := by exact_mod_cast Fintype.card_pos
+  have dp : 0 < e^2/32 := by positivity
+  have left (i : Z × V) : 0 ≤ probeLeft μ (e/16) i ∧ probeLeft μ (e/16) i ≤ μ i := by
+    dsimp only [probeLeft]; split_ifs <;> simp [np]
+  obtain ⟨range,_⟩ := pair_sums_probability_cap (Fintype.card Z:ℝ) pp μ np cap total
+  have raw := normalize_original_neighborhood pp dp (probeLeft μ (e/16)) (fun i => (μ i)^2)
+    (fun i x => normalizedPairSums (Fintype.card Z:ℝ) μ (i+x))
+    (fun i => (left i).1) (fun i => sq_nonneg _) (fun i x => (range (i+x)).2)
+    ((sum_le_sum (fun i _ => (left i).2)).trans total)
+    ((sum_le_sum (fun i _ => by simpa only [pow_two,mul_one] using
+      mul_le_mul_of_nonneg_left (cap i) (np i))).trans total) visible
+  exact ⟨raw.1,raw.2.1⟩
+
 end E138Regularity.PhysicalProbeSampling
