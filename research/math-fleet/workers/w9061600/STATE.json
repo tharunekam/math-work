@@ -72,7 +72,7 @@
       "refs_changed_during_fork_read": []
     }
   },
-  "phase": "Complete first-candidate source, original stock lint and kernel check pending",
+  "phase": "Exact new-source stock check in progress. First native lint accepted the target and complete source import chain.",
   "verified_lean": false,
   "upstream_pr": null,
   "proof_method": "Gauss reduction and an integral cubic divisibility constraint on 16 small quadratic forms. The three quadratic unit classes reduce to one cubic Thue equation; the real unit window and the 29-adic lift resolve it.",
@@ -107,36 +107,89 @@
     "cubic_real": "fb45b52d1648d2549420d30c5a38ef5ee01381eb"
   },
   "formal_source": {
-    "worker_commit": "ecef879b06868df6328002010df4d3e08c145f08",
+    "worker_commit": "6bea58c9c59322756fb694bb3c786679f42a604c",
     "path": "research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean",
-    "blob": "de047c5db10500fd11795f115bfa17721e473788",
-    "sha256": "9f71600ae7e97c2de6aa7d2e85c3f0d7b41abd50e5a5e586128cd10c6d3f88fc",
-    "bytes": 45530,
-    "exact_decl": "OMA.solution : OMA.R_oeis_a075788_R1_H3_R1.H2",
-    "required_parent": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
-    "canonical_base": "0378a586ab8232cd612dd5b256201062dc8fd294",
-    "canonical_checker": {
+    "blob": "96ebdbd4f3515413ec0be30950cc1d1298ba0ecb",
+    "sha256": "154054a0194396ec7f4a0173fb8392307ea49a5b38a1928c23149fa19b9bd798",
+    "bytes": 45544,
+    "canonical_base": "49f5961cc4906a97cf7a8c30eff3059c12d767cc",
+    "kernel_status": "PENDING",
+    "exact_target": "OMA.R_oeis_a075788_R1_H3_R1.H2",
+    "theorem": "OMA.solution",
+    "holes": 0,
+    "approved_axioms_to_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_delta": "The coefficient scaling explicitly casts the natural quotient n/24 into the integers.",
+    "native_run": 47974183775,
+    "jobs": [
+      {
+        "id": 147167400871,
+        "name": "stock (rapid, ubuntu-slim, 15)",
+        "status": "in_progress",
+        "conclusion": null,
+        "lint_step": true
+      },
+      {
+        "id": 147167401190,
+        "name": "lint",
+        "status": "queued",
+        "conclusion": null,
+        "lint_step": false
+      },
+      {
+        "id": 147167401264,
+        "name": "stock (extended, ubuntu-26.04, 100)",
+        "status": "queued",
+        "conclusion": null,
+        "lint_step": false
+      }
+    ],
+    "original_official_lint": {
+      "source": "ecef879b06868df6328002010df4d3e08c145f08",
       "run": 47972608971,
-      "jobs": [
-        {
-          "job": 147162166463,
-          "name": "stock",
-          "status": "queued",
-          "conclusion": null
-        },
-        {
-          "job": 147162166856,
-          "name": "lint",
-          "status": "queued",
-          "conclusion": null
-        }
-      ],
-      "candidate_status": "UNVERIFIED"
+      "job": 147162166856,
+      "artifact_id": 16128209242,
+      "status": "success"
     },
-    "source_holes": {
-      "sorry": false,
-      "admit": false,
-      "custom_axiom": false
-    }
+    "exact_current_inputs": [
+      {
+        "path": "tools/check.sh",
+        "git_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+        "same": true
+      },
+      {
+        "path": "tools/lint.py",
+        "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+        "same": true
+      },
+      {
+        "path": "tools/oma_audit.lean",
+        "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+        "same": true
+      },
+      {
+        "path": "statements/oeis-a075788.lean",
+        "git_blob": "395f64b2cabebfe67a520baa624b89d42cb4506f",
+        "same": true
+      },
+      {
+        "path": "reductions/oeis-a075788.R1.lean",
+        "git_blob": "4e14028fc0650c0bd5022abb04ac94d69da96ff0",
+        "same": true
+      },
+      {
+        "path": "reductions/oeis-a075788.R1.H3.R1.lean",
+        "git_blob": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+        "same": true
+      }
+    ]
+  },
+  "integral_points": {
+    "independent_source": "a59c83fec72301b30a951701e471391df64fc0f4",
+    "worker": "0c48f8b5dce6a81a07e7484e79875d7f0336c105",
+    "official_step": "natural coordinates only"
   }
 }
