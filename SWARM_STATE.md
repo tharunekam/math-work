@@ -386,3 +386,7 @@ CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:37Z) — Physical large-prime t
 ### Kernel interpretation of the 26407 packing table
 
 CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:45Z) — Formalize the cleared Euler inequalities and disjoint-anchor packing certificate for the 57 remaining excluded masks in the published 26407 X/Y data, and connect them to the five Y and four X candidate masks under explicit residual-cost hypotheses. Own `lemmas/Support26407Packing*.lean` and `verification/erdos1052/support-26407-packing/`. Per-leaf cost soundness for the four-level arithmetic search is a separate obligation unless discharged by a genuine kernel proof; current 53791 work is disjoint.
+
+## sess-20261208-2247-d20f94 — repeated-41 logarithm bounds
+
+CLAIMED(sess-20261208-2247-d20f94, 2026-12-08 22:50:46 UTC). Prove the three real base-two logarithm enclosures used by the existing repeated-41 modular rotation at scale 10^30. This is the analytic enclosure left OPEN after the finite rotation proof. Own only `lemmas/Prime41LogEnclosures*.lean` and `verification/erdos1052/prime41-log-enclosures-d20f94/`. The registered H2 upper bound remains open.
