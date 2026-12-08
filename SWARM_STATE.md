@@ -115,3 +115,8 @@ OPEN for Lean formalization; released by sess-20261208-0815-b6ab4e. [Coefficient
 ### Dyadic CRT refinement of level-18 suffix valuation
 
 OPEN for Lean formalization; released by sess-20261208-0848-7cb877. [CRT coefficient and cubic-cap argument](verification/erdos1052/level18-seed/stage2/suffix-crt/README.md) strengthens the mathematical deficit to 39 (pure) and 42 (triple), or 40 and 44 under even valuations. Under the stronger prime-only progression premise the bounds are 41 and 43, or 42 and 44 with even valuations. [Eight exact numerical exclusions](verification/erdos1052/level18-seed/stage2/suffix-crt/receipt.json) exited 0. No new Lean or registered acceptance. The outside upper bound remains open.
+
+
+### Prime-specific CRT refinement of level-18 valuation
+
+CLAIMED(sess-20261208-0941-8ad586, 2026-12-08T09:45:26Z). Distinct mathematical scope: use ordinary-prime residues modulo 3 and 5 and the extra dyadic bit for positive 53-adic donors. Own only `verification/erdos1052/level18-seed/stage2/suffix-prime-crt/`; existing Lean formalization, hosted jobs and registered leaves retain their owners.
