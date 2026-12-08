@@ -1,0 +1,9 @@
+# Compact first-divisor proof through 10^20
+
+The full single-file Lean candidate for the exact registered terminal statement is 310,345 UTF-8 bytes (Git 35c7f646f421471bd032201a0ca67e84f782b863, SHA-256 f709dfb13681deea868153358bdaff6bd1c50cc356fd69236f74f03a022804cc). This leaves 213,943 bytes below the production per-file limit. Its mathematical scope and all 100 disjoint intervals match the immutable 858,476-byte source 95918e6a46962a54e8739cb68fbb9152fc26eb1a. The larger source remains available for independent comparison.
+
+The 14,213 distinct coefficient triples in the literal certificates use 960 different values of q=5rst−1 and 5,600 distinct pairs (q,r). Once q and r are known the program recovers s as (−rn mod q) and t=(q+1)/(5rs). Fifty fixed q-residue masks assign 81,214 of the 104,241 remaining inputs. A collision-free index with 6,397 displacement buckets and 27,883 positions supplies a ten-bit modulus ID for the remaining 23,027. At most 35 candidate r values are examined per selected q. The outer Lean arithmetic check verifies the selected coefficients directly for each leaf.
+
+A separately implemented reader parsed the compiled tables from the literal Lean source, re-evaluated all 104,241 routes, and checked positive x,a,b, the two divisibilities into x, (5x−n) dividing a+b, 3x≤n, and 108(5x−n)≤n. This readback took 467,740 candidate r trials. It produced 8,181 different valid tuples from the original 104,241 examples.
+
+Run `node compact/emit-and-replay.mjs . SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean generated.lean` from the parent directory to reproduce the proof and the literal-route replay. The canonical checker pins the corrected reducer, the registered parent and the Lean/Mathlib revisions, then creates a clean two-file checkout and executes the stock scripts. [Actual native job](https://github.com/tharunekam/math-work/actions/runs/48163465459/job/147821880284).
