@@ -82,7 +82,7 @@ def main():
         source += dispatch(groups[chart], "  ") + "\n"
     source += """theorem covers (c : Shape) (w : Nat) (bounded : w < radix c ^ 7)
     (available : active c w = true) (mirror : Mirrors c w) :
-    ∃ i g, matches c w i g = true := by
+    ∃ i g, «matches» c w i g = true := by
   obtain ⟨h,ok⟩ : ∃ h, checkHint c w h = true := by
     cases c with
     | hex => exact covers_hex w bounded

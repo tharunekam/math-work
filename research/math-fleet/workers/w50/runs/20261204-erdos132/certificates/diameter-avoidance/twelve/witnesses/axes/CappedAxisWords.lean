@@ -50,7 +50,7 @@ def representative (c : Shape) (n : Nat) : Nat := (representatives c)[n]?.getD 0
 def relabel (c : Shape) (g i : Nat) : Nat :=
   (((actions c)[g]?.getD #[])[i]?).getD i
 
-def matches (c : Shape) (w index group : Nat) : Bool :=
+def «matches» (c : Shape) (w index group : Nat) : Bool :=
   decide (index < (representatives c).size) && decide (group < (actions c).size) &&
   (List.range 7).all (fun i =>
     digit c w i == digit c (representative c index) (relabel c group i))
@@ -58,13 +58,13 @@ def matches (c : Shape) (w index group : Nat) : Bool :=
 def checkHint (c : Shape) (w hint : Nat) : Bool :=
   if hint = 0 then !(active c w)
   else if hint < 442 then bad c w ((hint-1)/21) ((hint-1)%21)
-  else matches c w ((hint-442)/16) ((hint-442)%16)
+  else «matches» c w ((hint-442)/16) ((hint-442)%16)
 
 /-- Every checked active and physically consistent word is the exact image
 of one of the remaining integral row-certificate words. -/
 theorem classified (c : Shape) (w hint : Nat) (available : active c w = true)
     (mirror : Mirrors c w) (checked : checkHint c w hint = true) :
-    ∃ index group, matches c w index group = true := by
+    ∃ index group, «matches» c w index group = true := by
   unfold checkHint at checked
   split at checked
   · simp [available] at checked
@@ -72,10 +72,10 @@ theorem classified (c : Shape) (w hint : Nat) (available : active c w = true)
     · exact (bad_impossible c w _ _ mirror checked).elim
     · exact ⟨_,_,checked⟩
 
-theorem matches_spec (c : Shape) (w i g : Nat) (h : matches c w i g = true) :
+theorem matches_spec (c : Shape) (w i g : Nat) (h : «matches» c w i g = true) :
     i < (representatives c).size ∧ g < (actions c).size ∧
     ∀ j, j < 7 → digit c w j = digit c (representative c i) (relabel c g j) := by
-  simpa only [matches,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range,
+  simpa only [«matches»,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range,
     beq_iff_eq,and_assoc] using h
 
 end Erdos132.CappedAxisWords
