@@ -20,6 +20,7 @@ MODULES = {
         "OrdinaryForest.select", "OrdinaryForest.selectSubset", "OrdinaryForest.selectNodup",
         "OrdinaryForest.selectRoot", "OrdinaryForest.selectChild", "OrdinaryForest.disjointSelections",
     ],
+    "SplitForestPartition": ["completeSupplierBound"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
