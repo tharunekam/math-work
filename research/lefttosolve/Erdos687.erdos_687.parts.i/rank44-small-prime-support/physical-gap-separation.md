@@ -35,6 +35,21 @@ To realize $d=v$, fix the four specified large primes in any chosen bijection wi
 
 These fourteen conclusions apply to all but a proportion $O(1/\log\log X)$ of the rank-44 moduli $N\le X$ having a coprime gap of width at least 616. The classification in this directory shows that at most four prime divisors are at least 307. Those with precisely four have a positive leading term of order $X(\log\log X)^3/\log X$. The remaining moduli have at most three such primes, so their count is $O(X(\log\log X)^2/\log X)$ by the same finite-support count. This asymptotic orders moduli by size. The extremizing interval positions may be far beyond $N$.
 
+## Frequency at the exact rank-43 separation
+
+There is one radical $M$ giving the old rank-43 maximum. For any specified new radical $N$ in this family, let $G=\gcd(M,N)$. Its value is 15695870220016261622585680847036619757153548815071888159625442510. The five primes of $M$ outside $N$ are $131,151,157,173,199$, so $M/G=106917076459$. The four possible residues of $d=b-a$ are distinct.
+
+| Old orientation in the catalogue | New orientation | Least nonnegative residue modulo $G$ |
+|---:|---|---:|
+| 0 | Forward | 2166002566927180182797423516357470541233819644726853653739137000 |
+| 0 | Reflected | 7680848909198828848852822098784161882820466003877724516472731632 |
+| 1 | Forward | 8015021310817432773732858748252457874333082811194163643152710872 |
+| 1 | Reflected | 13529867653089081439788257330679149215919729170345034505886305504 |
+
+For a fixed integer delay $d$, there are exactly 24 pairs of maximum-gap starts $(a,a+d)$ in one period of length $\operatorname{lcm}(M,N)$ if $d$ is in the table, and zero pairs otherwise. One row of the table fixes both orientations. Every permutation of the four large-prime repairs then gives exactly one simultaneous CRT solution modulo the least common multiple. The 24 solutions are distinct modulo $N$.
+
+At the nearest possible endpoint distance, the first row realizes an old gap on the left, and its reflection in the last row realizes an old gap on the right. Their new orientations differ. Hence 48 distinct new starts are involved among the $48(M/G)$ new maximum-gap starts in that common period. For any fixed choice of the four large primes, exactly **one in 106,917,076,459** of its maximum-gap starts has an old rank-43 maximum at this sharp distance. The signed difference residues, the five-prime product, and this multiplicity were independently checked.
+
 ## Direct verification
 
 Run `node physical-gap-separation.mjs`, optionally passing a local copy of the original `physical-starts.json`. The program authenticates the original catalogue as Git blob `d44cfcbffc5e2fd41105da273f0536e35b4c4b82` and solves each system using integer arithmetic. For each of the fourteen minima, it also reconstructs two concrete positive starting integers with new large primes $307,311,313,317$. It tests every integer in both intervals for divisibility by all the relevant prime factors, including both endpoints. The archived JSON gives these starts, complete moduli as prime lists, common CRT period and the relevant lower-rank catalogue entry.
