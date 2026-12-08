@@ -71,11 +71,25 @@ if mode == "join":
 elif mode == "standalone":
     module = "BoundedTwelve"
     source_sha = "b1902cb3cd62ba9aee9e35f26d5f651f64942da3603147c564bfac3a9a08e5d2"
+elif mode in ("lift", "component-join", "component-standalone"):
+    area = area.parent / "component-cycles"
+    selections = {
+        "lift": ("ComponentLift", "fefb8caa54e81514eefdbdbcf0ff4252d28a057fd78c1cac1f84049406cfa833"),
+        "component-join": ("JoinComponents", "a1fc71544ad7a8b7ffedd7e153100292a5081e0fb70262f460c93b93f43ec8ed"),
+        "component-standalone": ("BoundedComponents", "d11e64294284e6505bd465f3ff86e44ef04500de0e9d01ab78f2710708bea7be"),
+    }
+    module, source_sha = selections[mode]
+    component_exports = ["W402.Components.closed_part", "W402.Components.disconnected_lift",
+                         "W402.Components.cut_edge_lift"]
+    if mode == "lift":
+        exports = component_exports
+    else:
+        exports += component_exports + ["W402.Components.disconnected_twenty_five", "W402.Components.cut_edge_twenty_five"]
 else:
-    raise ValueError("select join or standalone")
+    raise ValueError("unknown graph verification mode")
 build = result / mode
 build.mkdir(exist_ok=True)
-if mode == "join":
+if mode in ("join", "component-join"):
     original = root / "accepted-graph-packets.zip"
     with original.open("wb") as target:
         subprocess.run(["gh","api","repos/tharunekam/math-work/actions/artifacts/16143146353/zip"],

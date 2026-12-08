@@ -1,10 +1,11 @@
-name: Prove that every qualifying graph through twelve vertices contains a four- or eight-cycle
+name: Prove four- or eight-cycles in disconnected and cut-edge graphs through order twenty-five
 on:
   push:
     branches: [research/math-fleet/w9061608]
     paths:
       - '.github/workflows/w9061608-order-twelve.yml'
       - 'research/math-fleet/workers/w9061608/order-twelve/**'
+      - 'research/math-fleet/workers/w9061608/component-cycles/**'
 permissions:
   contents: read
   actions: read
@@ -37,31 +38,43 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Prove the cardinality reduction and four-or-eight-cycle conclusion from ten accepted equations
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/order-twelve/check.py join
+      - name: Check the general component and cut-edge reductions directly against pinned Mathlib
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/order-twelve/check.py lift
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: graph-twelve-join-${{ github.run_id }}
+          name: graph-component-lifts-${{ github.run_id }}
           path: |
-            result/join-*.json
-            result/join-*.stdout
-            result/join-*.stderr
+            result/lift-*.json
+            result/lift-*.stdout
+            result/lift-*.stderr
           if-no-files-found: warn
           retention-days: 30
-      - name: Compile the standalone proof against pinned Mathlib and audit the same four declarations
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/order-twelve/check.py standalone
+      - name: Prove the two order-twenty-five conclusions from the accepted finite packet objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/order-twelve/check.py component-join
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: graph-twelve-standalone-${{ github.run_id }}
+          name: component-twenty-five-join-${{ github.run_id }}
           path: |
-            result/standalone-*.json
-            result/standalone-*.stdout
-            result/standalone-*.stderr
-            result/standalone/BoundedTwelve.olean
-            result/standalone/BoundedTwelve.lean
+            result/component-join-*.json
+            result/component-join-*.stdout
+            result/component-join-*.stderr
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Recompile the entire theorem from standalone source and audit all nine exported declarations
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/order-twelve/check.py component-standalone
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: component-twenty-five-standalone-${{ github.run_id }}
+          path: |
+            result/component-standalone-*.json
+            result/component-standalone-*.stdout
+            result/component-standalone-*.stderr
+            result/component-standalone/BoundedComponents.olean
+            result/component-standalone/BoundedComponents.lean
           if-no-files-found: warn
           retention-days: 30

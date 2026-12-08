@@ -3453,7 +3453,8 @@ theorem closed_part {bound : Nat} (small : SmallCycleBound bound)
   let D : Finset T := Finset.univ.filter fun x => x.val ∈ M
   have degree (x : T) : H.degree x = G.degree x.val := by
     apply SimpleGraph.degree_induce_of_neighborSet_subset
-    exact fun y hy => closed x.val x.property y hy
+    intro y hy
+    exact closed x.val x.property y hy
   let embed : T ↪ V := ⟨Subtype.val, Subtype.val_injective⟩
   have marks : D.card ≤ M.card := by
     have sub : D.map embed ⊆ M := by

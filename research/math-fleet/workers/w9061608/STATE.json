@@ -7,7 +7,7 @@
   "run_id": "w9061608-erdos64-publish-20261208",
   "generation": 2,
   "claim_commit": "fac1f5d306a3dc4a15796f4282f828e2d4d08958",
-  "recorded_at": "2026-12-08T07:21:36Z",
+  "recorded_at": "2026-12-08T07:29:30Z",
   "expires_at": "2026-12-08T08:43:23Z",
   "prior_worker": "w402",
   "prior_worker_head": "25234fbeb2169391cf595b16f03a057935e085fb",
@@ -527,6 +527,43 @@
     },
     "status_of_exact_target": "The complete registered source is below 524288 bytes and contains no placeholders. The stock checker must accept the complete theorem before publication.",
     "all_row_masks": 16777216,
-    "receipt": "byte-degrees/replay.json"
+    "receipt": "byte-degrees/replay.json",
+    "stock": {
+      "harness_commit": "bc8d442968f43b93c1c2cb1c591a6bda82976187",
+      "canonical": "d70740b7ba2bfc56c6960bfd683125e545704ab7",
+      "source_blob": "35a0d2de4324576498e189b1c0d3e716be11d14e",
+      "run": 48010220857,
+      "job": 147286058122
+    }
+  },
+  "component_cycles": {
+    "scope": "Qualifying disconnected graphs through 25 vertices, and graphs of minimum degree three through 25 for which deletion of some edge disconnects the graph. The original connected bounded problem remains open.",
+    "input_orders": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "sources": {
+      "ComponentLift": {
+        "path": "component-cycles/ComponentLift.lean",
+        "sha256": "fefb8caa54e81514eefdbdbcf0ff4252d28a057fd78c1cac1f84049406cfa833"
+      },
+      "JoinComponents": {
+        "path": "component-cycles/JoinComponents.lean",
+        "sha256": "a1fc71544ad7a8b7ffedd7e153100292a5081e0fb70262f460c93b93f43ec8ed"
+      },
+      "BoundedComponents": {
+        "path": "component-cycles/BoundedComponents.lean",
+        "sha256": "d11e64294284e6505bd465f3ff86e44ef04500de0e9d01ab78f2710708bea7be"
+      }
+    },
+    "native": "Independent Mathlib check of the three general reductions, then a join against ten accepted equations, then standalone recompilation and axiom audit."
   }
 }
