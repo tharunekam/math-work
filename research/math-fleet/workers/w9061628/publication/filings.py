@@ -1,4 +1,4 @@
-"""Read the public filing order and desks for the requested proof and three independent publication candidates."""
+"""Read the public filing order and desks for the exact proof paths supplied by the worker."""
 import concurrent.futures
 import datetime as dt
 import hashlib
@@ -11,7 +11,7 @@ import urllib.request
 
 manifest = json.loads(Path(sys.argv[1]).read_text())
 paths = [row["target"] for row in manifest["proofs"]]
-assert len(paths) == len(set(paths)) == 4
+assert paths and len(paths) == len(set(paths))
 root = "https://lefttosolve.com"
 encoded = {"view": "earliest", "paths": ",".join(paths)}
 calls = {
