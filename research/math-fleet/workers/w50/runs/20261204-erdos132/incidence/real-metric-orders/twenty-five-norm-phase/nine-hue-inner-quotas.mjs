@@ -1,6 +1,6 @@
 import {binary,three,four,five,pentagonCenter} from "./classified-inner-spectra.mjs";
 const [totalSites,quota,diameterCap,ordinaryCap,totalHues=9]=process.argv.slice(2).map(Number);
-if(![totalSites,quota,diameterCap,ordinaryCap].every(Number.isInteger)||totalSites<20||![8,9].includes(totalHues))throw Error("expected site count, minimum ordinary mass, maximum diameter mass and maximum ordinary mass");
+if(![totalSites,quota,diameterCap,ordinaryCap].every(Number.isInteger)||totalSites<20||![8,9,10].includes(totalHues))throw Error("expected site count, minimum ordinary mass, maximum diameter mass and maximum ordinary mass");
 const two=m=>m*(m-1)/2, total=two(totalSites),unitTable=[0,0,1,3,5,7,9,12,14,18,20,23,27,30,33,37,41,43,46,50,54,57],
  unit=m=>unitTable[m]??two(m),g=[1,3,5,7,9,12,13,16,33],
  minimum=m=>{const i=g.findIndex(max=>m<=max);return i<0?9:i;},
