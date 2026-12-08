@@ -49,6 +49,7 @@ private theorem local_order : ∀ i : Fin 11, ∀ k : Fin 4,
     let a:=step i (k.val+1); let b:=step i (k.val+2); let o:=step i (k.val+7)
     fullDiameter a o ∧ fullDiameter b o ∧ counterclockwise o a b ∧
       counterclockwise o i a ∧ counterclockwise o i b := by
+  unfold counterclockwise fullDiameter
   decide
 
 theorem increases (p : Fin 11 → ℂ)
