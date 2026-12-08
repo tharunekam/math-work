@@ -1,0 +1,48 @@
+name: Read live original-target desks and ownership
+on:
+  push:
+    branches: [verification/w388-current-original-intake]
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/w388-current-original-intake
+            research/math-fleet/workers/w852/publication/official-open-batches
+            research/math-fleet/workers/w852/publication/new-child-fleet-claims.py
+      - name: Read exact live desk and signed priority
+        shell: bash
+        run: |
+          python3 -I research/math-fleet/workers/w852/publication/official-open-batches/check-exposed-steps.py receipts verification/w388-current-original-intake/inventory.json
+          cat receipts/summary.json
+      - name: Check latest official proof, alternate reductions and declared statement
+        if: always()
+        run: python3 -I research/math-fleet/workers/w852/publication/official-open-batches/current-canonical-targets.py verification/w388-current-original-intake/inventory.json
+      - name: Read all current worker ownership records and controls
+        if: always()
+        run: |
+          python3 -I -u - <<'PY'
+          import importlib.util, json
+          from pathlib import Path
+          path = Path("research/math-fleet/workers/w852/publication/new-child-fleet-claims.py")
+          spec = importlib.util.spec_from_file_location("ownership", path)
+          audit = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(audit)
+          inventory = json.loads(Path("verification/w388-current-original-intake/inventory.json").read_bytes())
+          audit.TARGETS = tuple(row["id"] for row in inventory["remaining_direct_children"])
+          audit.run()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-original-target-intake
+          path: |
+            receipts/
+            worker-claim-evidence/
+          if-no-files-found: error
