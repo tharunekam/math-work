@@ -1,0 +1,74 @@
+name: W50 five-pin intermediate chord models
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-five-intermediate-chords.yml]
+permissions: {contents: read}
+defaults:
+  run:
+    working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-intermediate-chords
+jobs:
+  rigid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4, 5, 6]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0dffa0f1bd34850cc9d5512a6b37bb0b169cd3cc
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - env:
+          K: ${{ matrix.k }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          node check-intermediate.js "$K" cover
+          for file in finite-"$K"/*.json; do
+            name=$(basename "$file" .json)
+            node check-intermediate.js "$K" calibrated "$name"
+          done
+  curves:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0dffa0f1bd34850cc9d5512a6b37bb0b169cd3cc
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - env:
+          I: ${{ matrix.i }}
+        run: node check-intermediate.js 4 curves "$I"
+  moving:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [4, 5, 9, 10, 11, 12, 15, 17]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0dffa0f1bd34850cc9d5512a6b37bb0b169cd3cc
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - env:
+          I: ${{ matrix.i }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          node check-intermediate.js 6 moving "$I" --precheck | tee "$RUNNER_TEMP/moving-$I.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-chord-angular-${{ matrix.i }}
+          path: ${{ runner.temp }}/moving-*.json
