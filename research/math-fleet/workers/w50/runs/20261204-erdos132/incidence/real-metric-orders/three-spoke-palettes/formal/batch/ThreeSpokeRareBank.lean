@@ -26,13 +26,17 @@ theorem rare_cross_colour {ι : Type*} (A : Finset Plane) (region : Plane→ι)
       apply same x hx y hy
       simp [eq,mi]
     · intro x hx y hy ne cell
-      simpa only [←hi,←mi,←lo] using within x hx y hy ne cell
+      have p := within x hx y hy ne cell
+      rw [hi,mi,lo] at p
+      exact p
   · refine ⟨(2-Real.sqrt 3)/2,by simp [lo],quadratic_charge A region scale sc ?_ ?_⟩
     · intro x hx y hy eq
       apply same x hx y hy
       simp [eq,lo]
     · intro x hx y hy ne cell
-      simpa only [←hi,←mi,←lo] using within x hx y hy ne cell
+      have p := within x hx y hy ne cell
+      rw [hi,mi,lo] at p
+      exact p
 
 #print axioms rare_cross_colour
 end Erdos132.ThreeSpokeBatch

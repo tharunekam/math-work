@@ -24,7 +24,7 @@ theorem rational_charge {ι : Type*} (A : Finset Plane) (region : Plane→ι) (c
   have rc := normalized_square (z:=3/4) cp (by norm_num)
   apply Erdos132.ThirdGradeGeometry.partition_frequency A region ([1,3,4,7,12]:List ℕ)
     (by decide : (3:ℕ)≠0) (c:=2*c) (r:=Real.sqrt (3/4)/c) (by positivity) _ _ _ rational_checked
-  · norm_num
+  · change (2*c)^2*(Real.sqrt ((3:ℝ)/4)/c)^2=3
     linear_combination 4*rc
   · intro x hx y hy eq
     apply same x hx y hy
@@ -33,11 +33,11 @@ theorem rational_charge {ι : Type*} (A : Finset Plane) (region : Plane→ι) (c
     have h := palette x hx y hy ne cell
     simp only [List.mem_cons,List.not_mem_nil,or_false] at h
     rcases h with h|h|h|h|h
-    · exact ⟨4,by decide,by norm_num; linear_combination 4*h⟩
-    · exact ⟨12,by decide,by norm_num; linear_combination 4*h⟩
-    · exact ⟨1,by decide,by norm_num; linear_combination 4*h⟩
-    · exact ⟨3,by decide,by norm_num; linear_combination 4*h⟩
-    · exact ⟨7,by decide,by norm_num; linear_combination 4*h⟩
+    · exact ⟨4,by decide,by change (2*c)^2*sqDist x y=4; linear_combination 4*h⟩
+    · exact ⟨12,by decide,by change (2*c)^2*sqDist x y=12; linear_combination 4*h⟩
+    · exact ⟨1,by decide,by change (2*c)^2*sqDist x y=1; linear_combination 4*h⟩
+    · exact ⟨3,by decide,by change (2*c)^2*sqDist x y=3; linear_combination 4*h⟩
+    · exact ⟨7,by decide,by change (2*c)^2*sqDist x y=7; linear_combination 4*h⟩
 
 theorem quadratic_charge {ι : Type*} (A : Finset Plane) (region : Plane→ι) (c : ℝ) (cp : 0<c)
     (same : ∀x∈A,∀y∈A,c^2*sqDist x y=(2-Real.sqrt 3)/2→region x=region y)
