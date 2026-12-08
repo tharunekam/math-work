@@ -31,25 +31,22 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
-    "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/VacancySymmetricBudget.lean": "7685a9e4ec5c26a6e59186ea5a40192e43663c58",
-    "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismCertificate.lean": "b1b5974026e01327a73c1c839a9f7753b8eb5863",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismGraph.lean": "aa03a325d60b6c7b886cd7ac6127d73b1d011b55",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismMask.lean": "7a6b1ddf4399570ba149d1a44565b8307c4ac5ac",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismRelative.lean": "824ee05135279db4a2faee1a82894d20d9d8485c",
-    "research/math-fleet/workers/w58/certificates/far_corner/BoundaryOrientation.lean": "3db926dee2e73d92b4c837b424c9af12783796ae",
-    "research/math-fleet/workers/w58/no_two/OneRowClosure.lean": "43af40caea96ebfb9c9691b42368744611571113",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/LocalRup.lean": "012cca2929c0e9196ac566630fac310e40795322",
-    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerRup.lean": "ea035e00289384490f2d6e828057985f159c7013",
-    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerFive.lean": "69626b32092294120bcd040fe057e5f64ee37616",
+    "research/math-fleet/workers/w58/helpers/RowContraction.lean": "0db76d10e2bcc782343e53e7962dbf16959e2926",
+    "research/math-fleet/workers/w58/helpers/MultilinearRounding.lean": "f5fff3b47f450772151399681558952f113cdbd6",
+    "research/math-fleet/workers/w58/bridges/EmptySquare.lean": "67d86a8587ae324c9c27cb26c3ad6b111e5ba5eb",
+    "research/math-fleet/workers/w58/bridges/AlternatingLayers.lean": "e206231c370da726418e5169363300e783fc5347",
+    "research/math-fleet/workers/w58/bridges/RowReplacement.lean": "337038544bccea1c173294cef1eaf6f1e6645520",
+    "research/math-fleet/workers/w58/bridges/RowReplacementEdges.lean": "5a0098d64bba7e7834962e74f8f40e3db00d702a",
+    "research/math-fleet/workers/w58/bridges/VacancyPrice.lean": "8fbad325e0d3f4a061e69c73b9b99d524c57c18b",
+    "research/math-fleet/workers/w58/bridges/ReplacementVacancies.lean": "51f1157124e74d61724ab56e104a8e1767db31f5",
+    "research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean": "eb1815b3ffce5483126140004911665a0438d726",
+    "research/math-fleet/workers/w58/bridges/ReplacementBound.lean": "abe7a6bdbdfa608c2e1db46002047ae136fa069b",
+    "research/math-fleet/workers/w58/bridges/MarkedReplacement.lean": "1ca16e42d0b853ed8bf3a8890a85d6e250465e2f",
 }
 
 REPLAY_PINS = {
-    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.js": "4a37e1f3d76400d338a444b804ed9e93d9e8bfe8",
-    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.json": "326e856e1df0325208307f33be73103c13a0181a"
+    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.js": "412c8dafcbcacff7d29bbfe35b288d7c58efc0e9",
+    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.json": "bf79c87acc12c2a8f2eef14f3c7dbe45d4533593",
 }
 
 BOOTSTRAP = {
@@ -234,7 +231,7 @@ def audit_axioms(name, source):
     return declarations
 
 
-def replay_walsh():
+def replay_face_ratio():
     sources = {}
     for path, expected in REPLAY_PINS.items():
         data = git_output(EVIDENCE, "cat-file", "blob", "HEAD:" + path)
@@ -244,11 +241,11 @@ def replay_walsh():
                          "bytes": len(data)}
     source = next(path for path in REPLAY_PINS if path.endswith(".js"))
     expected = next(path for path in REPLAY_PINS if path.endswith(".json"))
-    code = run_command("VacancySymmetricWalshReplay", [executable("node"), str(EVIDENCE / source)])
-    actual = (RESULTS / "VacancySymmetricWalshReplay.stdout.log").read_bytes()
+    code = run_command("FaceRatioStationarityReplay", [executable("node"), str(EVIDENCE / source)])
+    actual = (RESULTS / "FaceRatioStationarityReplay.stdout.log").read_bytes()
     want = git_output(EVIDENCE, "cat-file", "blob", "HEAD:" + expected)
     equal = actual.replace(b"\r\n", b"\n") == want.replace(b"\r\n", b"\n")
-    save_json("vacancy-symmetric-walsh-replay.json", {
+    save_json("face-ratio-stationarity-replay.json", {
         "source_pins": sources, "exit_status": code, "stdout_matches": equal,
         "actual_sha256": hashlib.sha256(actual).hexdigest(),
         "expected_sha256": hashlib.sha256(want).hexdigest(),
@@ -258,7 +255,7 @@ def replay_walsh():
 
 def check():
     modules = prepare_sources()
-    replay_ok = replay_walsh()
+    replay_ok = replay_face_ratio()
     verify_mathlib_checkout()
     lake = executable("lake")
     output = FORMAL / ".lake/build/lib/lean"
