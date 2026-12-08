@@ -1,0 +1,209 @@
+{
+  "problem": "Erdos552.erdos_552.parts.ii",
+  "status": "OPEN_RESEARCH_ONLY",
+  "scope": "independent shifted-projective finite-field rank verification",
+  "worker_head": "eb7c17247e827db4dca0b4aaaea7fff385f6f6ea",
+  "operations_revision": 5245,
+  "fleet_revision": 1789,
+  "ownership": "G17 expired 2026-12-08T10:15:37.048Z; stock agent_claims.py inspected; local GitHub DNS blocked, could not supply byte-exact registries to stock Python planner. No lease claim, no central registry mutation. Verification branch independent.",
+  "new_result": {
+    "proof": "e0ff345733aaf15002b74ad0c01d6d5f3fc789dc",
+    "lean": "96bc485f119599af8e366aed1e4985c76b12d64c",
+    "lean_blob": "f81d372dacbf59979378584271195adede2ed1a3",
+    "lean_sha256": "6a8eef27420f5f78807968fcaee66c4b50687b1914517eec0120c4326316fafa",
+    "audit": "ee716a3284cc2ef8c8b6c132cc1eb61642e84d60",
+    "audit_blob": "3cea2f1a633c7eeb1800f3f03bfec9ce47d4abaa",
+    "audit_sha256": "dd074db8fdd9b16f064c5909ab82cb61f0f98a0d747aaaef25bf80510188a779",
+    "results": "b52cd1690ad9fe6deee5c6f966a5337cf4cf51ec",
+    "results_blob": "15ba459ba1841c6b3724d203505c9607dac9aad7",
+    "results_sha256": "37649478cfda2ffd787e1f172708520f3ae087f03bc42560baf0cb414a98a655",
+    "local_git_blob_matches": true,
+    "audit_replayed_byte_for_byte": true,
+    "checker_dispatch": "9c0be5156e0eb0c00c560c3975a46bba9133f19e",
+    "run": 48169869293,
+    "checker_status": "queued; four scalar lemmas not yet kernel accepted",
+    "counts": {
+      "labelled_graphs": 4560,
+      "small_rank_checks": 31920,
+      "larger_controls": 9,
+      "larger_rank_checks": 60,
+      "nonzero_full_matching_checks": 8243,
+      "nonzero_singleton_positive_part_actual_controls": 0,
+      "materialized_candidates": 3,
+      "large_symbolic_exclusions": 7
+    },
+    "theorem": "At N=D(D-1), min degree >=D-h, maximum D, excess deficits e<=C D^(1/3), rank_F(B-(D-1)I)=Omega(D^(2/3)) uniformly over fields; linear if k=O(1), e=o(D). Uses Furedi at N+1 and induced matching; graph-level proof not formalized. Prescribed separating family passes old nonsquare rank bound, rounded cuts and walk moments but not extension independence. Does not establish missing orders; actual polarity witnesses exist at many of these orders."
+  },
+  "historical_lean": {
+    "successful_declarations": 10,
+    "receipts": [
+      {
+        "job": 146312572935,
+        "module": "LeaveParity",
+        "source_commit": "6c71ca882359c5b73dfed887d68e81f1351520fa",
+        "source": "research/math-fleet/workers/w9061569/regular/LeaveParity.lean",
+        "blob": "5d5be8bc8e97988548fe61603b98a484b63af98b",
+        "sha256": "5a1e77a46cecf7751bbf658bfdfbfa458b64f6bcdf7af88ae1261463826313a1",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "LeaveParity.olean",
+          "LeaveParity.lean"
+        ],
+        "axioms": {
+          "Erdos552.even_finrank_of_comp_self_eq_nonsquare_smul_id": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.even_finrank_invariant_of_sq_eq_nonsquare_smul": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0,
+        "independent_sha256_match": true,
+        "immutable_and_current_blob_match": true
+      },
+      {
+        "job": 146319074566,
+        "module": "LiftedDiagonal",
+        "source_commit": "760605334ea446e078bb170f3b274933fbfa12c8",
+        "source": "research/math-fleet/workers/w9061569/regular/LiftedDiagonal.lean",
+        "blob": "8404ebd0f81a251970deb76575c30471e5973cf6",
+        "sha256": "95023b0089a5ec69d512564427fec2c4a4ad39a4ebbb78d7b27c244da795d3aa",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "LiftedDiagonal.olean",
+          "LiftedDiagonal.lean"
+        ],
+        "axioms": {
+          "Erdos552.four_dvd_diag_square_sub_row_squares": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.no_symmetric_square_lifting_binary_of_bad_diagonal": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0,
+        "independent_sha256_match": true,
+        "immutable_and_current_blob_match": true
+      },
+      {
+        "job": 146319074924,
+        "module": "PairMoments",
+        "source_commit": "760605334ea446e078bb170f3b274933fbfa12c8",
+        "source": "research/math-fleet/workers/w9061569/regular/PairMoments.lean",
+        "blob": "10abc6bffc687b4576ddfe7a6369bd39e6c9bc28",
+        "sha256": "c8c2657de5ffc26e58e5f30a628edf310e0b46780d4c67b4bf13381ca51ee170",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "PairMoments.olean",
+          "PairMoments.lean"
+        ],
+        "axioms": {
+          "Erdos552.private_pair_cap_of_incidence_moments": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.shifted_profile_bound_of_private_pair_cap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0,
+        "independent_sha256_match": true,
+        "immutable_and_current_blob_match": true
+      },
+      {
+        "job": 146329049803,
+        "module": "PrivatePairs",
+        "source_commit": "c491336ee952a99d1f2fbb29e8ae05d26ee606fc",
+        "source": "research/math-fleet/workers/w9061569/regular/PrivatePairs.lean",
+        "blob": "d935ac0c7afb9c08273e0db0d4f576a9c0b269b1",
+        "sha256": "0cf7f9ccf7d32a4f2626c86af089f3bad6ef5e12c292a209ff039c1f7c18532a",
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          "PrivatePairs.olean",
+          "PrivatePairs.lean"
+        ],
+        "axioms": {
+          "Erdos552.private_pair_block_opposite_parity": [],
+          "Erdos552.private_pair_block_same_parity": [],
+          "Erdos552.common_neighbor_grid_bound": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Erdos552.private_pair_order_le_degree_product_add_two": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit_code": 0,
+        "independent_sha256_match": true,
+        "immutable_and_current_blob_match": true
+      }
+    ],
+    "other_pending": [
+      48156423789,
+      48145606751,
+      48134850450
+    ],
+    "no_replays": true
+  },
+  "publication": {
+    "W103_PR328": "merged",
+    "H2": {
+      "receipt": 36646,
+      "canonical": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+      "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "sha256": "8691a62ef3dd97b803f5fe7b8d447a25525ed9675f971605677cd4320ccee2bf",
+      "matches_signed_worker_record": true,
+      "commit_message_entry_hash": "b62a4ae1049fca8b869807e57f8e8dcf224d859e4ebbfc9aed47ee0307a16446"
+    },
+    "H3": {
+      "receipt": 36280,
+      "canonical": "737f550cababfc8a9992fcf91298726a21e97760",
+      "blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "sha256": "c49402d23892491bef5a4d1960701c65c7848e1a195ac7b9518367ad6deabb63",
+      "matches_signed_worker_record": true,
+      "commit_message_entry_hash": "d650e811da04f32257fe4199a169271ef6fefa1ce54937ec8b77105eb104e2d9"
+    },
+    "signed_endpoints": "inaccessible, but actual canonical bytes independently hashed and match W115/W95 signed manifests and landing records; entry hash in commit message is not source SHA256.",
+    "W121": "owner run 47718911940 compile failure, independent run 47718378237 compile success; no changes or lease",
+    "no_duplicate_submission": true
+  },
+  "next": "Extend the induced-matching argument to more abundant larger deficits and study low-rank shifted Gram candidates satisfying the extension independence condition itself. Monitor existing checker runs without replay. Keep owner records unchanged until valid stock planner acquisition."
+}
