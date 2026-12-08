@@ -1,11 +1,11 @@
-name: W50 actual observer Cramer chart, unique star and bounded circumcircle soundness
+name: W50 full real-soundness theorem for twelve points on 757 explicit seven-site core boxes
 on:
   push:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-observer-chart-soundness.yml
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-observer-chart-soundness.py
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PhysicalObserverSeedSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-complete-observer-model.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PhysicalObserverTwelvePoints.lean
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
       group: w50-observer-chart-soundness
       cancel-in-progress: true
     runs-on: windows-2025-vs2026
-    timeout-minutes: 100
+    timeout-minutes: 120
     env:
       PYTHONUTF8: '1'
     steps:
@@ -59,10 +59,10 @@ jobs:
           lake exe cache get
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
-      - name: Grade physical observer reconstruction, the circumradius obstruction and complete star seed selection
+      - name: Grade all 31 mathematical dependencies through the genuine twelve-point frequency contradiction
         shell: pwsh
         run: |
-          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-observer-chart-soundness.py' formal "$env:RUNNER_TEMP/observercharts" receipts
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-complete-observer-model.py' formal "$env:RUNNER_TEMP/observercharts" receipts
           exit $LASTEXITCODE
       - name: Preserve version, source blobs, actual stdout and stock Lean objects
         if: always()
