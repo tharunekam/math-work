@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "lemmas/SunObstructionCapacity.lean": "ba6ca34f0f5e0d46a07a62b59494d16ffc3a5386ff1e02b280c60ed093776339"
+  },
+  "audit_source": "module\nprelude\nimport lemmas.SunObstructionCapacity\n#print axioms SunObstructionCapacity.hits\n#print axioms SunObstructionCapacity.transpose\n#print axioms SunObstructionCapacity.demand_le_capacity\n#print axioms SunObstructionCapacity.two_per_row\n#print axioms SunObstructionCapacity.deficient_row\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.198
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunObstructionCapacity.olean",
+        "lemmas/SunObstructionCapacity.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.982
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunObstructionCapacity"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunObstructionCapacity\n",
+      "stderr": "",
+      "seconds": 5.053
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunObstructionCapacity.hits' does not depend on any axioms\n'SunObstructionCapacity.transpose' depends on axioms: [propext, Quot.sound]\n'SunObstructionCapacity.demand_le_capacity' depends on axioms: [propext, Quot.sound]\n'SunObstructionCapacity.two_per_row' depends on axioms: [propext, Quot.sound]\n'SunObstructionCapacity.deficient_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.304
+    }
+  ]
+}
