@@ -1,0 +1,92 @@
+name: Kernel-check the E142 direct descending classifier and its three finite rank inventories
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-direct-descending-physical-ranks.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  physical-ranks:
+    runs-on: windows-2025
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/
+      - name: Independently compare every one of the 2892 classified boards
+        shell: bash
+        run: node verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/replay.cjs verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean
+      - name: Download the original owner fibre containing the failing H1 subproof when available
+        id: fibre
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47705347330
+          artifact-ids: 16016791668
+          merge-multiple: true
+          path: original-fibre
+      - name: Recover the pinned H1 source without running its old failed job again
+        if: ${{ steps.fibre.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py recover-owner-source
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Compile the general direct selector, branching soundness and rank coverage
+        id: core
+        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py DescendingCore "$env:E142_NATIVE"
+      - name: Certify all 31 physical words at suffix rank 14
+        if: ${{ !cancelled() && steps.core.outcome == 'success' }}
+        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py Rank14 "$env:E142_NATIVE"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-direct-selector-through-rank-14
+          path: |
+            descending-checked/*.log
+            descending-checked/*.json
+            descending-checked/*.lean
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Certify all 490 physical words at suffix rank 13
+        if: ${{ !cancelled() && steps.core.outcome == 'success' }}
+        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py Rank13 "$env:E142_NATIVE"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-direct-selector-through-rank-13
+          path: |
+            descending-checked/*.log
+            descending-checked/*.json
+            descending-checked/*.lean
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Certify all 1378 physical words at suffix rank 12
+        if: ${{ !cancelled() && steps.core.outcome == 'success' }}
+        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py Rank12 "$env:E142_NATIVE"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-direct-selector-through-rank-12
+          path: |
+            descending-checked/*.log
+            descending-checked/*.json
+            descending-checked/*.lean
+          if-no-files-found: warn
+          retention-days: 30
