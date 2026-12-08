@@ -1,0 +1,83 @@
+name: Verify strict Type I denominators and their exact weighted divisors
+on:
+  push:
+    branches: [research/math-fleet/w9061627]
+    paths: [.github/workflows/w9061627-type-i-order.yml, research/math-fleet/workers/w9061627/research/finite-1e17/type-i/OrderedDivisors.lean]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    env:
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061627/research/finite-1e17/type-i/OrderedDivisors.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile and verify the exact axiom report
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          src=../worker/research/math-fleet/workers/w9061627/research/finite-1e17/type-i/OrderedDivisors.lean
+          echo "43531d1c89221ed2944b1e11592aef3c404cb82b22686aae3b4db96f8619f713  $src" | sha256sum -c -
+          cmd=(lake env lean -DwarningAsError=true "$src")
+          echo "lake env lean -DwarningAsError=true $src" >../result/command
+          rc=0
+          "${cmd[@]}" >../result/stdout 2>../result/stderr || rc=$?
+          echo "$rc" >../result/exit
+          cat ../result/stdout ../result/stderr
+          test "$rc" -eq 0
+          python3 -I - <<'PY'
+          import re, pathlib
+          log=pathlib.Path("../result/stdout").read_text()
+          lines=[s for s in log.splitlines() if "SierpinskiTypeI.ordered_certificate" in s]
+          assert len(lines)==1,log
+          m=re.search(r"depends on axioms: \[(.*?)\]",lines[0])
+          assert m and set(map(str.strip,m[1].split(","))) <= {"propext","Classical.choice","Quot.sound"},log
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: type-I-ordered-divisors
+          path: result/
+          retention-days: 30
