@@ -10,11 +10,11 @@ function modelZeroPencil(host){
   const T=add(m(1,0),m(-1,0)),E=sub(two,T),L=sub(m(1,0),m(-1,0));
   const M=scale(mul(E,L),2n), relative=host?.relative||[[2,0],[0,1],[1,1]];
   const H=host?.H||[[1,0],[2,0],[3,0],[-2,1],[-1,1],[0,1],[1,1],[2,1]];
-  const D=H.map(([a,b])=>sub(sub(two,m(a,b)),m(-a,-b)));
+  const D=H.map(([a,b,sign=1])=>sub(sub(two,m(a,b,BigInt(sign))),m(-a,-b,BigInt(sign))));
   function build(i,j,k){
     const a=D[i],b=D[j],c=D[k],mid=sub(add(a,c),mul(T,b)),x=sub(add(a,c),scale(b,2n)),d=mul(E,sub(c,a)),lx=mul(L,x);
     const Y=add(lx,d),Z=sub(lx,d),B=scale(mul(L,mid),2n),r=sub(mul(Y,Z),mul(M,sub(B,M))),off=sub(B,scale(M,2n));
-    const tests=relative.map(([a,b])=>{const s=sub(sub(B,mon(Y,-a,-b)),mon(Z,a,b));return D.map(d=>sub(s,mul(M,d)));});
+    const tests=relative.map(([a,b,sign=1])=>{const s=sub(B,scale(add(mon(Y,-a,-b),mon(Z,a,b)),BigInt(sign)));return D.map(d=>sub(s,mul(M,d)));});
     return {r,off,tests,Y,Z,B,M};
   }
   const unpack=k=>{const a=Math.round(k/256);return [a,k-256*a];};
