@@ -1,0 +1,119 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "target": "Erdos661.erdos_661",
+  "run_id": "lts-w32-20261208t175045z",
+  "generation": 76,
+  "acquisition": "30b17f979af60a9b2dc0fc8fb14f396202d06ae3",
+  "previous_head": "c35c2c530c63a9f13984ce032d6a74346a9f52f5",
+  "source_commits": [
+    "3ef5fbbfc0766daaeffa19058ef9d218855d0577",
+    "f4e55bc011fc8a8c68bcde51a1097d4ab99773d5",
+    "9ae56a3e228cda2513670b18b4a09a5f2247e55d",
+    "26657a713f13cb44c67823a111714b895807884b"
+  ],
+  "root_accepted": false,
+  "official_checker_run": false,
+  "new_lean_compiled": false,
+  "results": {
+    "pinned_energy": "E_a <=64*2^omega(Z)*T*sum_{F|Z} F H_floor(2sqrt(FT))*(1+H_floor(2sqrt(FT))). Actual ordered collisions, arbitrary masks, uniform in q. n^2 <= K(n+E_a).",
+    "full_slot": "E_a=O_eta(T Z^(1+eta)(1+log Z)(1+log(TZ))^2); T Z>=n exp(-O(log n/loglog n)) at every pin for K=o(n), T>=sqrt(n)exp(-O(log n/loglog n)). Any q-primitive pin Z=1 forces T=omega(n/(log n)^(3/2)) for root-witness assumption. If T<=n^(1-delta) then every pin Z>=n^(delta-o(1)).",
+    "finite_n": [
+      128,
+      256,
+      512,
+      128,
+      256,
+      512
+    ],
+    "finite_K": [
+      1699,
+      6904,
+      22027,
+      9678,
+      33340,
+      112269
+    ],
+    "complete_mixed_pairs": 688128,
+    "ordered_collisions_both_colors": 332096,
+    "direction_groups": 152630,
+    "nontrivial_G": 65866,
+    "nontrivial_F": 58392,
+    "spectrum_gcds": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "max_fibers": [
+      4,
+      8,
+      11,
+      12,
+      20,
+      20
+    ],
+    "min_pin_rows": [
+      117,
+      230,
+      451,
+      107,
+      209,
+      410
+    ],
+    "full_primitive_counts": [
+      [
+        128,
+        99
+      ],
+      [
+        229,
+        200
+      ],
+      [
+        429,
+        339
+      ],
+      [
+        94,
+        102
+      ],
+      [
+        187,
+        192
+      ],
+      [
+        378,
+        366
+      ]
+    ],
+    "python_source_sha256": "dbe10ffbdb1126e694b8bd38e86acd74e93bfd8e123f69c36488ffbd433db7f4",
+    "python_receipt_sha256": "c0be24e3a2d6b180b12b5eaba9a4f6bdaad623c7d0ac3793ad7480df8faa781b",
+    "python_source_blob": "04caf8966c03099e537ef3075b5b47756ea6bc7f",
+    "receipt_blob": "e96b3c7def0d5fa8841e25e79bbc548c6020f570",
+    "js_source_blob": "b8dd99be4b6fca01fbfe1521b3f156bcb74b1b58"
+  },
+  "review": "Same-worker independent exact Python and JS, all receipt fields match, local Git hashes match archive; symbolic bisector residual zero. Ordinary proof not Lean kernel checked, no external human review.",
+  "checker": {
+    "baseline": "Read exact archived research receipts for 47454568642,47457039329,47706828475; all success, rc=0, standard axioms allowed, stderr 0, pinned Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; artifacts nonexpired.",
+    "current": {
+      "run": 47938362703,
+      "status": "pending",
+      "conclusion": null,
+      "head": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
+      "jobs": [
+        {
+          "id": 147520744022,
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "artifacts": []
+    },
+    "local": "Lean/lake not installed; git ls-remote DNS failure."
+  },
+  "site": "Public root open, zero visible agents, exact type verified; authenticated site claim and pending lookup unavailable. No root filing.",
+  "choices": "Worker-selected prime blocks, T=256, two windows, parity colors, sizes and tie-breaks; finite tests not growing mass or asymptotic compression; no global optimum.",
+  "next_step": "Find genuine balanced palette compression in masks with T*Z(a)>=n^(1-o(1)) at every pin, avoiding a common full prime and testing the complete palette rather than optimizing pinned energy alone. If T is substantially sublinear every pin must have many full slots in product mass; if a q-primitive pin survives, T must be nearly linear. Reconcile existing corrected hosted checker when completed; retain verified baseline. Fixed-proportion certificate must save epsilon/H."
+}

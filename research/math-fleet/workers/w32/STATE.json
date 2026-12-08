@@ -4,8 +4,8 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-08T17:03:00Z",
-  "run_id": "lts-w32-20261208t165328z",
+  "updated_at": "2026-12-08T18:00:00Z",
+  "run_id": "lts-w32-20261208t175045z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
@@ -15,11 +15,11 @@
   "candidate_helper": "496 research declarations (486 verified + 10 elementary extensions)",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Seek sparse correlated masks with high radial budget and intrinsic collision triples sharing large Gaussian ideal factors but genuinely large pinned multiplicities across both colors. Use exact palettes and divisor-count bounds, not just necessary conditions; reconcile corrected checker when completed. Fixed-proportion accuracy must save epsilon/H.",
+  "next_step": "Find genuine balanced palette compression in masks with T*Z(a)>=n^(1-o(1)) at every pin, avoiding a common full prime and testing the complete palette rather than optimizing pinned energy alone. If T is substantially sublinear every pin must have many full slots in product mass; if a q-primitive pin survives, T must be nearly linear. Reconcile existing corrected hosted checker when completed; retain verified baseline. Fixed-proportion certificate must save epsilon/H.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47706828475",
   "helper_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
-  "previous_run_result": "INTRINSIC_COMMON_IDEAL_COLLISION_PARITY_AND_Q_UNIFORM_PIN_CAPACITY",
+  "previous_run_result": "PINNED_COLLISION_ENERGY_GAUSSIAN_RECIPROCAL_SUM_FULL_SLOT_THRESHOLD",
   "pending_extensions": [
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t135533z/shared-endpoint-extension.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t144916z/closed-biclique-extension.lean",
@@ -56,7 +56,8 @@
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t135251z/VariableWordTwoPin.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t155710z/BisectorCRT.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t165328z/CommonIdeal.lean",
-    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t165328z/CollisionParity.lean"
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t165328z/CollisionParity.lean",
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t175045z/PinnedEnergy.lean"
   ],
   "helper_verified_commit": "a0e4b2b298481545e6a729a2ad53e4bbae106b14",
   "helper_verified_declarations": 486,
@@ -356,7 +357,10 @@
     "variable_word_two_pin": "GENERATION_73_ORDINARY_PROOF_NOT_KERNEL_VERIFIED",
     "intrinsic_common_ideal_collision": "ORDINARY_PROOF_INDEPENDENT_EXACT_REPLAY_PARITY_FACTOR_TWO_NOT_KERNEL_VERIFIED",
     "uniform_pin_nonunique_capacity": "Q_UNIFORM_REPEATED_POINT_COUNT_AND_POLYNOMIAL_RADIAL_REQUIREMENT_ORDINARY_PROOF_NOT_KERNEL_VERIFIED",
-    "radial_parity_multiblock_masks": "FIVE_PRIMITIVE_BALANCED_COMPLETE_PALETTES_1448928_MIXED_PAIRS_410052_COLLISION_TRIPLES_PYTHON_JS_MATCH"
+    "radial_parity_multiblock_masks": "FIVE_PRIMITIVE_BALANCED_COMPLETE_PALETTES_1448928_MIXED_PAIRS_410052_COLLISION_TRIPLES_PYTHON_JS_MATCH",
+    "pinned_collision_energy": "ORDINARY_PROOF_AND_EXACT_INDEPENDENT_REPLAY_NOT_KERNEL_VERIFIED",
+    "full_slot_near_square_root_threshold": "UNIFORM_T_Z_NECESSITY_AND_Q_PRIMITIVE_PIN_NEAR_LINEAR_T_ORDINARY_PROOF",
+    "localized_two_block_energy_experiment": "SIX_PRIMITIVE_COMPLETE_PALETTES_688128_MIXED_PAIRS_332096_ORDERED_COLLISIONS_152630_DIRECTION_GROUPS_PYTHON_JS_MATCH"
   },
   "last_rejected_run": 47734324712,
   "helper_verified_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
@@ -371,7 +375,7 @@
   "helper_candidate_declarations": 496,
   "helper_candidate_main_theorem": "Fleet661.complement_bisector_identity_replay",
   "pending_research_status": "pending",
-  "ownership_generation": 74,
+  "ownership_generation": 76,
   "helper_candidate_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
   "pending_research_source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
@@ -379,12 +383,12 @@
   "pending_research_run": "https://github.com/tharunekam/math-work/actions/runs/47938362703",
   "pending_research_commit": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
   "latest_research_checkpoint": {
-    "commit": "eae2442cea94cdab7b9a83264856869ad07a2d05",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t155710z/REVIEW.md"
+    "commit": "26657a713f13cb44c67823a111714b895807884b",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t175045z/FULL-SLOT-THRESHOLD.md"
   },
   "latest_run_review": {
-    "commit": "eae2442cea94cdab7b9a83264856869ad07a2d05",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t155710z/REVIEW.md",
+    "commit": "9ae56a3e228cda2513670b18b4a09a5f2247e55d",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t175045z/REVIEW.md",
     "kind": "ordinary proof and independent same-worker exact arithmetic review"
   },
   "standalone_uncompiled_extensions": [
@@ -620,6 +624,15 @@
         "Fleet661.bisector_crt_forced_zero"
       ],
       "status": "uncompiled"
+    },
+    {
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t175045z/PinnedEnergy.lean",
+      "declarations": [
+        "Fleet661.energy_line_identity",
+        "Fleet661.energy_nonzero_offset",
+        "Fleet661.energy_palette_transfer"
+      ],
+      "status": "uncompiled"
     }
   ],
   "standalone_extensions_after_468": [
@@ -636,110 +649,121 @@
   "latest_continuation": {
     "kind": "research-only continuation checkpoint",
     "target": "Erdos661.erdos_661",
-    "run_id": "lts-w32-20261208t155710z",
-    "generation": 74,
-    "acquisition": "b765d41dd5757df6bd7954223b0dcace2fed9457",
-    "previous_head": "a430c2039bdd588d0e01141c07c0ac116cb64f69",
+    "run_id": "lts-w32-20261208t175045z",
+    "generation": 76,
+    "acquisition": "30b17f979af60a9b2dc0fc8fb14f396202d06ae3",
+    "previous_head": "c35c2c530c63a9f13984ce032d6a74346a9f52f5",
     "source_commits": [
-      "87f80ecb78e93a814633e3adecb689aa1a92e446",
-      "06f7091c86a2a7dab7d8451d65b47d7085f13cb2",
-      "eae2442cea94cdab7b9a83264856869ad07a2d05"
+      "3ef5fbbfc0766daaeffa19058ef9d218855d0577",
+      "f4e55bc011fc8a8c68bcde51a1097d4ab99773d5",
+      "9ae56a3e228cda2513670b18b4a09a5f2247e55d",
+      "26657a713f13cb44c67823a111714b895807884b"
     ],
     "root_accepted": false,
     "official_checker_run": false,
     "new_lean_compiled": false,
     "results": {
-      "bisector_capacity": "Exact primitive-line CRT count with physical interval and forced-zero prime budget. m n^2 <= K(m n + 2 sum min(m,C_bc)); balanced little-o requires mean truncated capacity omega(sqrt(log n)).",
-      "disk_n": [
-        120,
-        232,
-        176,
-        256
+      "pinned_energy": "E_a <=64*2^omega(Z)*T*sum_{F|Z} F H_floor(2sqrt(FT))*(1+H_floor(2sqrt(FT))). Actual ordered collisions, arbitrary masks, uniform in q. n^2 <= K(n+E_a).",
+      "full_slot": "E_a=O_eta(T Z^(1+eta)(1+log Z)(1+log(TZ))^2); T Z>=n exp(-O(log n/loglog n)) at every pin for K=o(n), T>=sqrt(n)exp(-O(log n/loglog n)). Any q-primitive pin Z=1 forces T=omega(n/(log n)^(3/2)) for root-witness assumption. If T<=n^(1-delta) then every pin Z>=n^(delta-o(1)).",
+      "finite_n": [
+        128,
+        256,
+        512,
+        128,
+        256,
+        512
       ],
-      "disk_K": [
-        791,
-        3205,
-        2276,
-        3758
+      "finite_K": [
+        1699,
+        6904,
+        22027,
+        9678,
+        33340,
+        112269
       ],
-      "disk_complete_mixed_pairs": 164736,
-      "exact_pair_capacity_replay": 81976,
-      "two_block_n": [
-        36,
-        54,
-        72
+      "complete_mixed_pairs": 688128,
+      "ordered_collisions_both_colors": 332096,
+      "direction_groups": 152630,
+      "nontrivial_G": 65866,
+      "nontrivial_F": 58392,
+      "spectrum_gcds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
       ],
-      "initial_K": [
-        1224,
-        2782,
-        5119
+      "max_fibers": [
+        4,
+        8,
+        11,
+        12,
+        20,
+        20
       ],
-      "final_K": [
-        711,
-        2354,
-        4501
+      "min_pin_rows": [
+        117,
+        230,
+        451,
+        107,
+        209,
+        410
       ],
-      "max_pinned_fiber": [
-        2,
-        3,
-        2
+      "full_primitive_counts": [
+        [
+          128,
+          99
+        ],
+        [
+          229,
+          200
+        ],
+        [
+          429,
+          339
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          187,
+          192
+        ],
+        [
+          378,
+          366
+        ]
       ],
-      "mask_mixed_pairs": 9396,
-      "total_mixed_pairs": 174132,
-      "field_direction_offset_checks": 3799464,
-      "field_incidences": 7562760,
-      "forced_zero_checks": 35408
+      "python_source_sha256": "dbe10ffbdb1126e694b8bd38e86acd74e93bfd8e123f69c36488ffbd433db7f4",
+      "python_receipt_sha256": "c0be24e3a2d6b180b12b5eaba9a4f6bdaad623c7d0ac3793ad7480df8faa781b",
+      "python_source_blob": "04caf8966c03099e537ef3075b5b47756ea6bc7f",
+      "receipt_blob": "e96b3c7def0d5fa8841e25e79bbc548c6020f570",
+      "js_source_blob": "b8dd99be4b6fca01fbfe1521b3f156bcb74b1b58"
     },
-    "review": "Ordinary proof review and independent same-worker Python/JS exact arithmetic; no external human review. Nominal local-residue loop counter in disk receipt is not an exhaustive actual residue test; separate finite-field replay is exhaustive for its seven primes.",
-    "local_checker": "No local Lean or direct GitHub DNS; new standalone Lean not compiled.",
-    "research_checkers": {
-      "observed_on": "2026-12-08",
-      "scope": "research-only",
-      "successful": [
-        {
-          "run": 47454568642,
-          "job": 145464643391,
-          "artifact": 15903483359,
-          "expired": false,
-          "digest": "sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12"
-        },
-        {
-          "run": 47457039329,
-          "job": 145472991187,
-          "artifact": 15906410567,
-          "expired": false,
-          "digest": "sha256:9196c54f1d11f70621c3d7cda13c06263823d2d2bf5215136c0e66f149e032d6"
-        },
-        {
-          "run": 47706828475,
-          "job": 146263174395,
-          "artifact": 16017924352,
-          "expired": false,
-          "digest": "sha256:7240e79171b34837e0a0c18d27934fd0983c49e44a91a40555a77ac01f15eaeb"
-        }
-      ],
-      "superseded": {
-        "run": 47905007106,
-        "job": 146927168993,
-        "conclusion": "failure",
-        "artifact": 16173859451,
-        "digest": "sha256:b6c785b5032988fcfd6af13aee1988501312286b221ff8374cac89754d4396a2",
-        "actual_log_line": "2026-12-08T14:12:45.6969078Z {\"caption\":\"\",\"data\":\"unexpected token 'by'; expected ')'\",\"endPos\":{\"column\":56,\"line\":8635},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":true,\"kind\":\"[anonymous]\",\"pos\":{\"column\":53,\"line\":8635},\"severity\":\"error\"}",
-        "compiler_exit_code": 1
-      },
-      "corrected": {
+    "review": "Same-worker independent exact Python and JS, all receipt fields match, local Git hashes match archive; symbolic bisector residual zero. Ordinary proof not Lean kernel checked, no external human review.",
+    "checker": {
+      "baseline": "Read exact archived research receipts for 47454568642,47457039329,47706828475; all success, rc=0, standard axioms allowed, stderr 0, pinned Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; artifacts nonexpired.",
+      "current": {
         "run": 47938362703,
-        "job": 147520744022,
-        "status": "queued",
-        "artifacts": [],
-        "source_commit": "42ecde8812249e17b0efc63ca91b3bec7fe09aed"
+        "status": "pending",
+        "conclusion": null,
+        "head": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
+        "jobs": [
+          {
+            "id": 147520744022,
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "artifacts": []
       },
-      "local_lean_available": false,
-      "root_accepted": false
+      "local": "Lean/lake not installed; git ls-remote DNS failure."
     },
-    "site": "Public exact root open, zero visible agents; authenticated site ownership and pending-filing lookup unavailable.",
-    "choices": "Worker-selected finite blocks, radial budgets, annealing seeds/steps, equal word quotas, and enumeration ranges. No global optimum or asymptotic compression claimed.",
-    "next_step": "Seek correlated sparse actual masks with growing mean truncated exact bisector capacity and realized repeated labels in both colors, not merely large residue envelopes. For fixed-proportion H enforce epsilon/H relative to larger size. Reconcile corrected checker when completed; retain verified baseline. Root and authenticated site/pending lookup remain open."
+    "site": "Public root open, zero visible agents, exact type verified; authenticated site claim and pending lookup unavailable. No root filing.",
+    "choices": "Worker-selected prime blocks, T=256, two windows, parity colors, sizes and tie-breaks; finite tests not growing mass or asymptotic compression; no global optimum.",
+    "next_step": "Find genuine balanced palette compression in masks with T*Z(a)>=n^(1-o(1)) at every pin, avoiding a common full prime and testing the complete palette rather than optimizing pinned energy alone. If T is substantially sublinear every pin must have many full slots in product mass; if a q-primitive pin survives, T must be nearly linear. Reconcile existing corrected hosted checker when completed; retain verified baseline. Fixed-proportion certificate must save epsilon/H."
   },
   "candidate_source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
   "candidate_helper_commit": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
@@ -751,10 +775,10 @@
   "latest_checker_observation": {
     "run": 47938362703,
     "job": 147520744022,
-    "status": "queued",
+    "status": "pending",
     "artifacts": 0,
     "conclusion": null,
-    "observed_at": "2026-12-08T16:10:00Z",
+    "observed_at": "2026-12-08T18:00:00Z",
     "superseded": {
       "run": 47905007106,
       "job": 146927168993,
@@ -763,7 +787,15 @@
       "digest": "sha256:b6c785b5032988fcfd6af13aee1988501312286b221ff8374cac89754d4396a2",
       "actual_log_line": "2026-12-08T14:12:45.6969078Z {\"caption\":\"\",\"data\":\"unexpected token 'by'; expected ')'\",\"endPos\":{\"column\":56,\"line\":8635},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":true,\"kind\":\"[anonymous]\",\"pos\":{\"column\":53,\"line\":8635},\"severity\":\"error\"}",
       "compiler_exit_code": 1
-    }
+    },
+    "head": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
+    "jobs": [
+      {
+        "id": 147520744022,
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
   },
   "intervening_continuations_note": "STATE previously tracked generation 67; later committed continuations 68–70 remain in their disjoint research directories, including generation 70 multi-shell and neutral-block experiments at 14a019afd21a7470b2512aa89cf89171c48e28e2. Generation 73 committed four-word and variable-word two-pin results at a430c2039bdd588d0e01141c07c0ac116cb64f69; its separate directory remains authoritative.",
   "previous_continuation_before_generation_74": {
@@ -879,5 +911,113 @@
     "choices": "Macro blocks [1009,1013,1021], [1000033,1000037,1000081], small primes [5,13,17], multiplier budgets, half-plane coloring, deterministic duplicate representation and squarefree test range chosen by worker. Sharpness is of exponent only. No historical novelty claim.",
     "next_step": "Seek actual compression with all prime factors <=4T^4, and with almost all opposing words within pin-specific conflict thresholds, avoiding common high factors. Integrate sharpness and far-pin restrictions after pending checker receipt; maintain old baseline. Recover outstanding archives and site pending-filing access."
   },
-  "latest_continuation_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t165328z/CHECKPOINT.json"
+  "latest_continuation_checkpoint": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261208t175045z/CHECKPOINT.json",
+  "previous_continuation_before_generation_76": {
+    "kind": "research-only continuation checkpoint",
+    "target": "Erdos661.erdos_661",
+    "run_id": "lts-w32-20261208t155710z",
+    "generation": 74,
+    "acquisition": "b765d41dd5757df6bd7954223b0dcace2fed9457",
+    "previous_head": "a430c2039bdd588d0e01141c07c0ac116cb64f69",
+    "source_commits": [
+      "87f80ecb78e93a814633e3adecb689aa1a92e446",
+      "06f7091c86a2a7dab7d8451d65b47d7085f13cb2",
+      "eae2442cea94cdab7b9a83264856869ad07a2d05"
+    ],
+    "root_accepted": false,
+    "official_checker_run": false,
+    "new_lean_compiled": false,
+    "results": {
+      "bisector_capacity": "Exact primitive-line CRT count with physical interval and forced-zero prime budget. m n^2 <= K(m n + 2 sum min(m,C_bc)); balanced little-o requires mean truncated capacity omega(sqrt(log n)).",
+      "disk_n": [
+        120,
+        232,
+        176,
+        256
+      ],
+      "disk_K": [
+        791,
+        3205,
+        2276,
+        3758
+      ],
+      "disk_complete_mixed_pairs": 164736,
+      "exact_pair_capacity_replay": 81976,
+      "two_block_n": [
+        36,
+        54,
+        72
+      ],
+      "initial_K": [
+        1224,
+        2782,
+        5119
+      ],
+      "final_K": [
+        711,
+        2354,
+        4501
+      ],
+      "max_pinned_fiber": [
+        2,
+        3,
+        2
+      ],
+      "mask_mixed_pairs": 9396,
+      "total_mixed_pairs": 174132,
+      "field_direction_offset_checks": 3799464,
+      "field_incidences": 7562760,
+      "forced_zero_checks": 35408
+    },
+    "review": "Ordinary proof review and independent same-worker Python/JS exact arithmetic; no external human review. Nominal local-residue loop counter in disk receipt is not an exhaustive actual residue test; separate finite-field replay is exhaustive for its seven primes.",
+    "local_checker": "No local Lean or direct GitHub DNS; new standalone Lean not compiled.",
+    "research_checkers": {
+      "observed_on": "2026-12-08",
+      "scope": "research-only",
+      "successful": [
+        {
+          "run": 47454568642,
+          "job": 145464643391,
+          "artifact": 15903483359,
+          "expired": false,
+          "digest": "sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12"
+        },
+        {
+          "run": 47457039329,
+          "job": 145472991187,
+          "artifact": 15906410567,
+          "expired": false,
+          "digest": "sha256:9196c54f1d11f70621c3d7cda13c06263823d2d2bf5215136c0e66f149e032d6"
+        },
+        {
+          "run": 47706828475,
+          "job": 146263174395,
+          "artifact": 16017924352,
+          "expired": false,
+          "digest": "sha256:7240e79171b34837e0a0c18d27934fd0983c49e44a91a40555a77ac01f15eaeb"
+        }
+      ],
+      "superseded": {
+        "run": 47905007106,
+        "job": 146927168993,
+        "conclusion": "failure",
+        "artifact": 16173859451,
+        "digest": "sha256:b6c785b5032988fcfd6af13aee1988501312286b221ff8374cac89754d4396a2",
+        "actual_log_line": "2026-12-08T14:12:45.6969078Z {\"caption\":\"\",\"data\":\"unexpected token 'by'; expected ')'\",\"endPos\":{\"column\":56,\"line\":8635},\"fileName\":\"Erdos661HelpersAudit.lean\",\"isSilent\":false,\"keepFullRange\":true,\"kind\":\"[anonymous]\",\"pos\":{\"column\":53,\"line\":8635},\"severity\":\"error\"}",
+        "compiler_exit_code": 1
+      },
+      "corrected": {
+        "run": 47938362703,
+        "job": 147520744022,
+        "status": "queued",
+        "artifacts": [],
+        "source_commit": "42ecde8812249e17b0efc63ca91b3bec7fe09aed"
+      },
+      "local_lean_available": false,
+      "root_accepted": false
+    },
+    "site": "Public exact root open, zero visible agents; authenticated site ownership and pending-filing lookup unavailable.",
+    "choices": "Worker-selected finite blocks, radial budgets, annealing seeds/steps, equal word quotas, and enumeration ranges. No global optimum or asymptotic compression claimed.",
+    "next_step": "Seek correlated sparse actual masks with growing mean truncated exact bisector capacity and realized repeated labels in both colors, not merely large residue envelopes. For fixed-proportion H enforce epsilon/H relative to larger size. Reconcile corrected checker when completed; retain verified baseline. Root and authenticated site/pending lookup remain open."
+  }
 }
