@@ -4,6 +4,7 @@ on:
     branches: ['research/math-fleet/w9061631']
     paths:
       - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/FixedOffsetDensity.lean'
+      - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/MaskedRelativeDensity.lean'
       - '.github/workflows/w9061631-fixed-offset-density.yml'
 permissions:
   contents: read
@@ -60,16 +61,17 @@ jobs:
           dir=worker/research/math-fleet/workers/w9061631/research/nonresidue-growth
           test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
           git -C worker rev-parse HEAD | tee evidence/worker-commit.txt
-          for module in OffsetDivisors ElementaryNonresidues FixedOffsetDensity; do
+          for module in OffsetDivisors ElementaryNonresidues FixedOffsetDensity MaskedRelativeDensity; do
             sha256sum "$dir/$module.lean" | tee -a evidence/source.sha256
             cp "$dir/$module.lean" "formal/$module.lean"
           done
           printf '\n#print axioms Sierpinski.FixedOffsetDensity.bounded_divisors_density_one\n#print axioms Sierpinski.FixedOffsetDensity.opposite19_iff_binary\n' >> formal/FixedOffsetDensity.lean
+          printf '\n#print axioms Sierpinski.MaskedRelativeDensity.masked_bounded_divisors_density_one\n' >> formal/MaskedRelativeDensity.lean
           cd formal
           lake env bash -c '
             set -euo pipefail
             export LEAN_PATH="$PWD:${LEAN_PATH:-}"
-            for module in OffsetDivisors ElementaryNonresidues FixedOffsetDensity; do
+            for module in OffsetDivisors ElementaryNonresidues FixedOffsetDensity MaskedRelativeDensity; do
               set +e
               lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "../evidence/$module.log"
               status=${PIPESTATUS[0]}
