@@ -1,0 +1,38 @@
+{
+  "status": "EXPERIMENTAL_SOURCE_ONLY_NOT_NATIVE_CHECKED",
+  "purpose": "Isolate the inline certificate-term representation from shared verifier refactoring. Two exact shorter native attempts failed without retrievable diagnostics; no cause is asserted.",
+  "baseline": {
+    "commit": "ed824c07509932b8589f75c4e3121da8cae1d389",
+    "blob": "43668a3693c463924d93f0df3be8e23235c69140",
+    "normalized": 425349,
+    "accepted_native_run": 47706020546
+  },
+  "direct": {
+    "commit": "7d8879530c5c9813295af93995da3757529e4fb1",
+    "blob": "1a4dc42bc36a0a5afba3e9ab7e2fb2c828a037e0",
+    "normalized": 345759,
+    "failed_native_run": 47713670564
+  },
+  "staged": {
+    "path": "research/math-fleet/workers/w57/cleanup/pr181010/experiments/staged/proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+    "blob": "ecb48fff89d41664a187efd31088436309232e86",
+    "bytes": 472998,
+    "characters": 460773,
+    "lines": 7400,
+    "normalized": "not measured by official prooflen.py"
+  },
+  "comparison": {
+    "payloads_equal": 462,
+    "order_counts": {
+      "22": 117,
+      "24": 120,
+      "26": 225
+    },
+    "verify_and_verify_sound_text_identical": true,
+    "rewritten_direct_case_declarations": 462,
+    "other_text_unchanged": true,
+    "source_transformation": "For each exact direct case declaration, restore the corresponding baseline private subtype definition wordsN with by decide +kernel and call the identical verify_sound theorem using wordsN.val and wordsN.property. Preserve per-declaration maxRecDepth and maxHeartbeats options."
+  },
+  "verification": "Static textual comparison only. No Lean compile, official lint, normalized-length verdict, native acceptance or current upstream qualification. Do not publish.",
+  "next": "Run a distinct pinned native check on these bytes, preferably with early prerequisite artifact and reserved time for diagnostics; do not reuse baseline acceptance. If failed, obtain exact output rather than guessing. Signed predecessor clearance, current incumbent and guards remain required."
+}
