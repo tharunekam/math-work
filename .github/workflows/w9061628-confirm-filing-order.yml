@@ -1,0 +1,26 @@
+name: Read filing order for the accepted Erdős 39 pair and three current desks
+on:
+  push:
+    branches: [research/math-fleet/w9061628]
+    paths:
+      - .github/workflows/w9061628-confirm-filing-order.yml
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061628/publication/accepted-filing-order.py
+      - name: Read signed receipts, both public indexes and all four current desks
+        id: order
+        run: python3 -I research/math-fleet/workers/w9061628/publication/accepted-filing-order.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: certified-39-${{ steps.order.outputs.e39 }}-358-${{ steps.order.outputs.e358 }}-330-${{ steps.order.outputs.a330 }}-sier-${{ steps.order.outputs.sier }}
+          path: priority/
+          retention-days: 30
