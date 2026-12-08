@@ -126,7 +126,7 @@ def prepare_stock():
         path=row["path"]
         source=(CLEAN/path).read_bytes()
         assert blob(source)==row["git_blob"] and sha256(source).hexdigest()==row["sha256"]
-        lint = json.loads(command([sys.executable,"-I","tools/lint.py",path,"data/catalog.json"],CLEAN))
+        lint = json.loads(command([sys.executable,"-X","utf8","-I","tools/lint.py",path,"data/catalog.json"],CLEAN))
         assert lint["ok"] and lint["imports"]
         save(Path(path).stem+"-lint.json",lint)
         modules.add(lint["imports"])
