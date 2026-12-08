@@ -87,7 +87,7 @@ theorem rational_polynomial_progression (ps : List (Polynomial ℚ)) {m P : ℝ}
     push_cast
     linarith
 
-private theorem bank_progression (bank : List (List (Polynomial ℚ))) {m P : ℝ}
+theorem bank_progression (bank : List (List (Polynomial ℚ))) {m P : ℝ}
     (hm : 1≤m) (hP : 0≤P) (lengths : ∀ ps∈bank, (ps.length:ℝ)<m) :
     ∃ D K : ℕ, 0<D ∧ ∀k : ℕ, K<k → D∣k → ∀ps∈bank, ¬rationalHits ps m P k := by
   induction bank with
