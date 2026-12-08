@@ -1,0 +1,114 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "registered_problem": "Erdos1052 repeated-41 H2 sibling of the force-8191 leaf",
+  "theorem": "Alternative41Disjunction.exclusive_alternative",
+  "kind": "conditional finite-support dichotomy, not a registered H2 exponent bound",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "input_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "modules": {
+    "Alternative41Seeds": {
+      "source": {
+        "sha256": "1668983cad2f0700acebc9271fca9b6e68a58b90ab1a591878cc003ecf3abb89",
+        "git_blob": "88a2e474b4e76198654a2626100c6ab17f3f3bbe"
+      },
+      "olean": {
+        "sha256": "e51b9d426e6798665f2020e8cbbc581143c5243074f2aa74af425eef9d95138e",
+        "git_blob": "acdf06ff6bbd6fc73f7685b800590ea8dbaa0047"
+      }
+    },
+    "Alternative41Tail": {
+      "source": {
+        "sha256": "04c625cdda7f281e5739151af83c5e29e6a87b179735039fbe321ee22ef9fbac",
+        "git_blob": "620877093eb3ee968227b5825e542b19162fd7a7"
+      },
+      "olean": {
+        "sha256": "b426f58782ddd38dadfacabef8ac49ce7b4472f01eb3377b513979815fffea77",
+        "git_blob": "5452d7046766347d5a0904a0c37657ec48e83ba3"
+      }
+    },
+    "Alternative41BaseBudget": {
+      "source": {
+        "sha256": "821e8a47c095c84b2090d69afad9efa31a19e0f54a2ff6992deac1518d46259c",
+        "git_blob": "ed6b55b11647788f12cde8646f5b2a6c54c578cb"
+      },
+      "olean": {
+        "sha256": "33faac39b34f2755f92db9a804894963a0045bcf2db9dc7bb41c66470339b952",
+        "git_blob": "4226759a3850e6f6b809d3b6ee584b87968c7d96"
+      }
+    },
+    "Alternative41Forest": {
+      "source": {
+        "sha256": "914731f47cd825c3339c92be86ee1a57141ad678fbcd9b6932a44e8a4703f4b1",
+        "git_blob": "07cd68ebf29da595fdf573ffcf0c1c03e8f2cffe"
+      },
+      "olean": {
+        "sha256": "a4e75624decddba321143ef1b0d80965b23819c8ffef44e7194097167899049a",
+        "git_blob": "3904fd31ffed826ff6d67cce32b622adab841551"
+      }
+    },
+    "Alternative41Disjunction": {
+      "source": {
+        "sha256": "fab32afa85777e47555cab51726d7b4ba22216f00cb6eede543cf4e1a58fc9e8",
+        "git_blob": "7b2d1bf6e43d5ff94e0c9adc69dd5f0dfd0d97b1"
+      },
+      "olean": {
+        "sha256": "62ab29b24966bcf6b2109d692142319cab7a923ead26080fa03f1f3d43beb8f8",
+        "git_blob": "760b282ab28ba9f2698cd2d0700ef5fae3a6850e"
+      }
+    }
+  },
+  "other_imports": {
+    "Force8191Forest": {
+      "source": {
+        "sha256": "e0451032c63509352ea1cb0476153c8d52b603adf57ee282e24352d26619fbe0",
+        "git_blob": "d93f87448c643d6a579e3f5494e3239ff3336f63"
+      },
+      "olean": {
+        "sha256": "003b39299bd0f29c8405ac0a2ce8544f1d943eb482624fb9e44c80f38aa7d888",
+        "git_blob": "58e610ace6d2f71c5c31a86bf167735c72ef212b"
+      }
+    },
+    "Force8191ForestSupport": {
+      "source": {
+        "sha256": "3851dac41c97b4c449fb1ec984432686eb623b9438544822a165976fdd651524",
+        "git_blob": "bef920952a0c58e2838e3c832bf2c6aaf5dca53c"
+      },
+      "olean": {
+        "sha256": "368a0c59a99fffeb3d5622026621f00f37b96231e33cba239c2b820a481386a5",
+        "git_blob": "0d70ba93b02dd5b69865134e50216a7a98be5027"
+      }
+    },
+    "Force8191Euler": {
+      "source": {
+        "sha256": "25999e589e96f52b896876986d62cad66cd6bae25bd70691024f5612c6b1e076",
+        "git_blob": "d25b826844d19d6eac0b6d14ebbcbb261df6c52e"
+      },
+      "olean": {
+        "sha256": "ca0f8375c5d301a2587050c84320982d05c734dc68977ec9ef77d4e16aa73864",
+        "git_blob": "6121549d0eb09e64cbb011d9093f31f729e5e6a4"
+      }
+    }
+  },
+  "working_directory": "phase1-a6cb/tail41",
+  "checks": [
+    {
+      "command": "flock ../../lean-runtime/f99c-lean.lock python ../../lean-runtime/once.py leanchecker --fresh Alternative41Disjunction",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py lean -DwarningAsError=true --stdin",
+      "stdin": "import Alternative41Disjunction\n#print axioms Alternative41Seeds.grid_total\n#print axioms Alternative41Tail.tail_bound\n#print axioms Alternative41BaseBudget.budget_bound\n#print axioms Alternative41Forest.charge_bound\n#print axioms Alternative41Disjunction.not_both\n#print axioms Alternative41Disjunction.exclusive_alternative\n",
+      "exit": 0,
+      "stdout": "'Alternative41Seeds.grid_total' depends on axioms: [propext, Quot.sound]\n'Alternative41Tail.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Alternative41BaseBudget.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Alternative41Forest.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Alternative41Disjunction.not_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Alternative41Disjunction.exclusive_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "python interval-alternative.py",
+      "exit": 0,
+      "stdout": "finite=54214059/1000000000000 (179 admitted), tail\u2264157814/1000000000000, total\u226454371873/1000000000000, required>55158540/1000000000000; both-included product>2\n",
+      "stderr": ""
+    }
+  ]
+}
