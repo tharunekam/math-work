@@ -3,7 +3,7 @@ import PhysicalObserverIntervalSoundness
 import RealRootCoverPolynomial
 
 namespace Erdos132.ConicFiber
-open Erdos132.RoundedInterval (Rep whole_rep zero_rep add_rep mul_rep root_rep nearCenter_rep)
+open Erdos132.RoundedInterval (Rep whole_rep zero_rep add_rep mul_rep nearCenter_rep)
 open Erdos132.ObserverInterval (times_rep divided_rep)
 open Erdos132.RealRootCover (Coeffs val)
 open Erdos132.ConicFrame (Diagram xrow yrow)
@@ -20,6 +20,25 @@ theorem horner_rep (D : Int) (hd : 0<D) (b : RoundedInterval.Box) (x : ℝ)
   | cons a p ih =>
     obtain ⟨product,more⟩:=Bool.and_eq_true_iff.mp h
     exact add_rep (integer_rep D a) (mul_rep hd bx (ih more) product)
+
+theorem sqrt_box_rep (D : Int) (pos : 0<D) (ok : sqrtOK D=true) :
+    Rep D sqrtBox (Real.sqrt 3) := by
+  have h : 0≤sqrtLo ∧ 0≤sqrtLo+1 ∧ sqrtLo^2≤3*D^2 ∧ 3*D^2≤(sqrtLo+1)^2 := of_decide_eq_true ok
+  have l : (0:ℝ)≤sqrtLo := by exact_mod_cast h.1
+  have u : (0:ℝ)≤(sqrtLo+1:Int) := by exact_mod_cast h.2.1
+  have d : (0:ℝ)<D := by exact_mod_cast pos
+  have x := mul_nonneg d.le (Real.sqrt_nonneg 3)
+  have square : ((D:ℝ)*Real.sqrt 3)^2=3*D^2 := by
+    rw [mul_pow,Real.sq_sqrt (by norm_num)]
+    ring
+  apply whole_rep
+  constructor
+  · apply (sq_le_sq₀ l x).mp
+    rw [square]
+    exact_mod_cast h.2.2.1
+  · apply (sq_le_sq₀ x u).mp
+    rw [square]
+    exact_mod_cast h.2.2.2
 
 /-- The actual point in the equilateral frame belongs to the original
 757-box observer bank for this exceptional parameter. -/
@@ -48,7 +67,7 @@ theorem pin_enclosed (C : Diagram) (E : Fiber) (cert : valid C E=true)
   obtain ⟨xc,yc⟩:=Bool.and_eq_true_iff.mp bounds
   have a:=horner_rep E.D data.1 _ t tRep _ xa
   have b:=horner_rep E.D data.1 _ t tRep _ ya
-  have sqrtR:=root_rep data.1 (integer_rep E.D 3) (by norm_num) rootOK
+  have sqrtR:=sqrt_box_rep E.D data.1 rootOK
   have px:=divided_rep data.1 (add_rep (times_rep 2 a) b) (times_rep 6 q) xd
   have py:=divided_rep data.1 (mul_rep data.1 sqrtR b prod) (times_rep 6 q) yd
   exact ⟨nearCenter_rep data.1 (by decide) px xc,nearCenter_rep data.1 (by decide) py yc⟩
@@ -56,3 +75,4 @@ theorem pin_enclosed (C : Diagram) (E : Fiber) (cert : valid C E=true)
 end Erdos132.ConicFiber
 #print axioms Erdos132.ConicFiber.horner_rep
 #print axioms Erdos132.ConicFiber.pin_enclosed
+
