@@ -1,0 +1,75 @@
+name: Verify the Sierpinski weighted-square factor construction at all 72 offsets
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths:
+      - .github/workflows/w9061631-square-shift.yml
+      - research/math-fleet/workers/w9061631/research/nonresidue-growth/SquareShift.lean
+      - research/math-fleet/workers/w9061631/research/nonresidue-growth/square-shifts.mjs
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nonresidue-growth/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/native-toolchain.txt
+          grep -F "$LEAN_REV" evidence/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Restore the exact Mathlib packages and check the square-factor theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C worker rev-parse HEAD >evidence/source-commit.txt
+          src="worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/"
+          node "$src/square-shifts.mjs" >evidence/recomputed.json
+          diff -u "$src/square-shifts.json" evidence/recomputed.json
+          cp "$src/SquareShift.lean" mathlib/SquareShift.lean
+          sha256sum mathlib/SquareShift.lean >evidence/source-sha256.txt
+          printf '\n#print axioms Sierpinski.SquareShift.registered_power\n' >>mathlib/SquareShift.lean
+          cd mathlib
+          test "$(git rev-parse HEAD)" = "$MATHLIB"
+          lake exe cache get
+          printf '%s\n' 'lake env lean -DwarningAsError=true SquareShift.lean' >../evidence/command.txt
+          rc=0
+          lake env lean -DwarningAsError=true SquareShift.lean >../evidence/stdout.txt 2>../evidence/stderr.txt || rc=$?
+          echo "$rc" >../evidence/exit.txt
+          cat ../evidence/stdout.txt ../evidence/stderr.txt
+          test "$rc" -eq 0
+          grep -F registered_power ../evidence/stdout.txt
+          test ! -s ../evidence/stderr.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-square-shifts-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
