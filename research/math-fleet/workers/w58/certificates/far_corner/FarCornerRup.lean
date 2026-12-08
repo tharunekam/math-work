@@ -936,7 +936,7 @@ theorem impossible (v : Nat → Bool) (ha : around (slot v))
   have h827 : Holds v c827 :=
     entails v c827 [c720, c721, c722, c723, c724, c725, c726, c727, c728, c729, c730, c731, c732, c733, c734, c735, c736, c738, c770, c811, c737, c821, c134, c802, c116, c789, c74, c742, c98, c822, c62, c818, c38, c792, c8, c813, c825, c350, c797, c332, c784, c296, c785, c314, c826, c686, c206, c422, c550, c559, c659, c668, c766, c269] (by decide +kernel)
       ⟨h720, h721, h722, h723, h724, h725, h726, h727, h728, h729, h730, h731, h732, h733, h734, h735, h736, h738, h770, h811, h737, h821, h134, h802, h116, h789, h74, h742, h98, h822, h62, h818, h38, h792, h8, h813, h825, h350, h797, h332, h784, h296, h785, h314, h826, h686, h206, h422, h550, h559, h659, h668, h766, h269, trivial⟩
-  simpa [Holds, c827] using h827
+  simp [Holds, c827] at h827
 
 #print axioms impossible
 

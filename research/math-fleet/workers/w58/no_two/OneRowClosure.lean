@@ -15,6 +15,7 @@ theorem rung_phases (e o r t : Bool) :
     valid e o r t ↔
       ((r = true ∧ t = true) → e = true → (!o) = true) ∧
       ((r = false ∧ t = false) → (!o) = true → e = true) := by
+  unfold valid
   cases e <;> cases o <;> cases r <;> cases t <;> decide
 
 variable {V : Type*}
