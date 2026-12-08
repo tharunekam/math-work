@@ -1,0 +1,42 @@
+{
+  "audit_source_sha256": "1a26c0887a9eb2789d07f03efb644c4794a310fcd3b49745446392fab621bb82",
+  "claim": "aa2cb14d4be3b99b92f57d774d350b569966e128",
+  "count": 32,
+  "files": [
+    {
+      "first": 10001,
+      "generation_receipt": "partition-primes-10001-10032.json",
+      "generation_receipt_sha256": "b1ac4852cf72c04beee5942ea4b5bce9242c41f0880537c4dbe92f097b998f5a",
+      "last": 10032,
+      "rows": 32,
+      "table": "partition-primes-10001-10032.tsv",
+      "table_sha256": "2af156d0931e0d35cfd598dfa3188f228bc1573e854e41c34da30458dcefcb46"
+    }
+  ],
+  "first": 10001,
+  "generation_source_sha256": "ed6fcb96178af1dba4f0117169a562e40a17990b68a136e97e25c340f5f8474d",
+  "independent_readback": "Validated every decimal entry via sigma and signed-sigma recurrences for the partition coefficients, every k bound, and exact reconstruction of its prime. Primality is proved by fmpz_is_prime in the listed source-bound generation receipts.",
+  "last": 10032,
+  "least_k_equals_one": 0,
+  "least_k_maximizers": [
+    10014
+  ],
+  "least_k_maximum": 1118,
+  "primality_provenance": {
+    "algorithm": "The Python method calls fmpz_is_prime. FLINT 3.6.0 selects _fmpz_is_prime(n, 1), with classical primality-proving tests and an APRCL fallback.",
+    "binding": "https://github.com/flintlib/python-flint/blob/0.9.0/src/flint/types/fmpz.pyx",
+    "binding_git_blob": "2d6e3cf10d283e9e410d6b4970b5087302effa67",
+    "flint": "3.6.0",
+    "implementation": "https://github.com/flintlib/flint/blob/v3.6.0/src/fmpz/is_prime.c",
+    "implementation_git_blob": "9253a244d5bcc3d21c0991e9c5b5d272e3d88e53",
+    "python_flint": "0.9.0"
+  },
+  "prime_decimal_digits_max": 292,
+  "prime_decimal_digits_min": 289,
+  "registered_target": "OMA.R_oeis_a239207_R1.H2",
+  "replay": [
+    "python verify_partition_tail.py 10001 10032 --workers 4",
+    "python audit_partition_tail.py partition-primes-10001-10032.json --out partition-prime-audit-10001-10032.json"
+  ],
+  "sha256_all_data_rows_without_headers": "13c6e9c7ab0c2d7da7dcda6c659ffd3a7d3c7ceabd3b1328148293b72b702fd7"
+}
