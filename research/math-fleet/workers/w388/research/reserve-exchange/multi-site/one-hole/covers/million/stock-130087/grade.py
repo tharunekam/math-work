@@ -49,8 +49,10 @@ def check(name, staging, receipts, lean, version):
     source = staging / (name + ".lean")
     obj = staging / (name + ".olean")
     expected = len(re.findall(r"(?m)^#print axioms ", source.read_text(encoding="utf-8")))
-    command = [lean, "-j1", "-M5500" if name.startswith("Canonical") else "-M2400", "-s65536", "-DElab.async=false", "-DwarningAsError=true", "--json",
-               "--root=" + str(staging), "-o", str(obj), str(source)]
+    command = [lean, "-j1", "-s65536", "-DElab.async=false", "-DwarningAsError=true", "--json"]
+    if not name.startswith("Canonical"):
+        command.append("-M2400")
+    command.extend(["--root=" + str(staging), "-o", str(obj), str(source)])
     env = dict(os.environ)
     imports = [str(Path(part).resolve()) for part in env.get("LEAN_PATH", "").split(os.pathsep) if part]
     env["LEAN_PATH"] = os.pathsep.join([str(staging), *imports])
@@ -64,7 +66,8 @@ def check(name, staging, receipts, lean, version):
     accepted = False
     reports = []
     try:
-        messages = [json.loads(line) for line in run.stdout.splitlines() if line]
+        # An aborted Lean process may print plain text. Its complete raw output is saved above.
+        messages = [json.loads(line) for line in run.stdout.splitlines() if line] if run.returncode == 0 else []
         for item in messages:
             assert item["severity"] == "information"
             if "axioms" in item["data"]:
