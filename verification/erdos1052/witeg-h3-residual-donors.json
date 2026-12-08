@@ -1,0 +1,41 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "scope": "Finite disjoint allocation of complete donor factor blocks and one paying resource per nonterminal from the residual product divisibility. H3 remains open.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source": {
+    "path": "lemmas/WitegResidualDonors.lean",
+    "git_blob": "128596f32fc31e91a00e617077ed3434ee441b13",
+    "sha256": "5f97523740b8f38e3c3800ce876a9eac4f6f6be0da478613701333752c7af4d2",
+    "bytes": 7113
+  },
+  "dependencies": [
+    {
+      "path": "lemmas/WitegFiniteAbundance.lean",
+      "git_blob": "351aa65498d0a0fcab3afaf71dd9672582e8097e",
+      "sha256": "450e72c85e9a05db1e578d968c86e92a259b9af6018c4629438c42e15edcd800",
+      "bytes": 11853
+    }
+  ],
+  "audit_source": "import WitegResidualDonors\n#print axioms WitegResidualDonors.factor_allocation\n#print axioms WitegResidualDonors.donor_allocation\n#print axioms WitegResidualDonors.residual_payments\n",
+  "checks": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegFiniteAbundance.olean WitegFiniteAbundance.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegResidualDonors.olean WitegResidualDonors.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "output": "'WitegResidualDonors.factor_allocation' depends on axioms: [propext, Quot.sound]\n'WitegResidualDonors.donor_allocation' depends on axioms: [propext, Quot.sound]\n'WitegResidualDonors.residual_payments' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "public_theorems": 3,
+  "recorded_utc": "2026-12-08T06:10:27.963062+00:00",
+  "environment": "The module directory is in LEAN_PATH along with the pinned Lean standard library."
+}
