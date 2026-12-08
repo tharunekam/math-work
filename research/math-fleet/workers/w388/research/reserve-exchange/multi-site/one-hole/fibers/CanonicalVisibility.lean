@@ -1,6 +1,8 @@
 import FormalConjectures.ErdosProblems.«687»
 import PhaseVisibility
 
+/-! Connect finite phase visibility to the registered Erdős 687 covering function. -/
+
 namespace W388.PhaseVisibility
 
 theorem green_iff_covered (X K : ℕ) :
