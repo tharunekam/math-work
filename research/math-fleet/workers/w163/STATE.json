@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Universal 1/12 coefficient now asymptotically sharp by x^5 graphs over F_(4^r), exact delta=n(n-1)/12-n+1+r(r+1). Do not pursue smaller universal coefficient. Study compatible restrictions and nonlinear template suppression in multiplicity-two line designs. Erdős 161(i) open.",
+  "next_work": "Sharp adaptive switch threshold on independent multiplicity-two signs, and universal witness-triple Suen bound for any sublinear class size B=o(n). Continue with genuinely correlated deterministic signs or linear-size/heavy direction classes; root open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -39,7 +39,7 @@
     "conclusion": "success",
     "artifact_id": 15931150139,
     "artifact_digest": "sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6",
-    "latest_observation": "Run 47511497103 verified completed success; 47970668068, 47972120919, 47977069511, and 47977950590 observed queued. New research helper proofs not yet kernel-verified."
+    "latest_observation": "Run 47511497103 completed success, 47977069511 and 47977950590 queued at start of run; no new kernel receipt claimed."
   },
   "direction_affine_research": {
     "fourteen_support": "c4f1e62ea3b19558d894acf6b7bbf5db4821168c",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-08 UTC public exact target remains open; Brave originating context unavailable. No site claim or submission. W72 receipt pages and solved-elsewhere API inaccessible; previously verified W72 canonical landing retained. W99 exclusions preserved.",
+  "public_observation": "2026-12-08 UTC web page reports exact target open and 0 site agents; Brave originating context unavailable. No claim or submission. W99 exclusions and W72 exact canonical landing retained.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -1852,5 +1852,44 @@
         }
       ]
     }
+  },
+  "adaptive_switch_barrier": {
+    "base": "cbae6891c456f8f36293a3343bf6c7c9ff990084",
+    "owner_generation": 14,
+    "proof": "research/math-fleet/workers/w163/affine/adaptive-switch-barrier/RESEARCH.md",
+    "generalization": "research/math-fleet/workers/w163/affine/adaptive-switch-barrier/GENERAL_BOUNDED_CLASS.md",
+    "lean": "research/math-fleet/workers/w163/affine/adaptive-switch-barrier/AdaptiveSwitchBarrier.lean",
+    "audit": "research/math-fleet/workers/w163/affine/adaptive-switch-barrier/audit.cjs",
+    "receipt": "research/math-fleet/workers/w163/affine/adaptive-switch-barrier/audit-receipt.json",
+    "result": "For independent random class signs with max class size B=o(n), all adaptive pair switches have both colors' monochromatic sets of size (1-epsilon)sqrt(6 log2(n/B)) with probability tending to one. Fixed offset failure exp(-c n^3/(B k^6)) via exact witness-triple overlap and general Suen inequality. Multiplicity-two has matching upper scale sqrt(6 log2 n), extends to sublinear direction multiplicities and small-entropy adaptive patching. Root remains open.",
+    "audit_counts": {
+      "affineSets": 75,
+      "affinePlaneClasses": 67726,
+      "flats": 664,
+      "affinePairs": 36855,
+      "intersectionTwoShared": 272,
+      "distinctTriangleCollisions": 851,
+      "jointCylinderChecks": 23921,
+      "assignmentChecks": 1633106,
+      "conflictingCylinders": 3885,
+      "arbitraryPartitions": 65,
+      "goodSetChecks": 39286,
+      "partitionPairChecks": 192972,
+      "witnessTailChecks": 672,
+      "witnessNeighborhoods": 286,
+      "polynomialIdentities": 44551,
+      "nontrivialOverlap": 26203
+    },
+    "audit_executions": 3,
+    "exact_staged_replay": true,
+    "blobs": {
+      "RESEARCH.md": "7c6f348c35b0463c487883413a9ad5d809b36bf6",
+      "GENERAL_BOUNDED_CLASS.md": "d462155ef5e880cf92e49c075e533eb52d5dbc2c",
+      "AdaptiveSwitchBarrier.lean": "e5d3798e683614348c68a789d1545d674eb07d56",
+      "audit.cjs": "769e65ad55eb44abd012ee644096c4e1f3c1f0f8",
+      "audit.stdout": "d8f81d1b4984013d02768da6a8ea80cac61739bd",
+      "audit-receipt.json": "fecaa6588e2a3cc151b19138d8fadce0fbe2a032"
+    },
+    "lean_status": "Five structural and polynomial helper candidates; pinned hosted workflow created, not yet run on worker. No local Lean or official root checker. Full analytic theorem; external priority unconfirmed."
   }
 }
