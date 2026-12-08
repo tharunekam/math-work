@@ -9,14 +9,14 @@ namespace E138Regularity.PhysicalProbeSampling
 arithmetic progressions. At every point of each progression all listed
 frequencies are frozen along its actual nonzero physical stride for all
 vertical prefixes shorter than twice L. -/
-theorem disjoint_frozen_planar_rows {p : ℕ} [Fact p.Prime] (m : ℕ)
+theorem bounded_disjoint_frozen_planar_rows {p : ℕ} [Fact p.Prime] (m : ℕ)
     (a b : Fin m → ZMod p) (q : ZMod p) (qn : q≠0) (Q U M J L H : ℕ)
     (qp : 0<Q) (up : 0<U) (jp : 0<J)
     (inner : Q^m*J≤M) (outer : U^simultaneousSquareBudget m*M≤H)
     (small : Q^m<p) (coarseSmall : U^simultaneousSquareBudget m<p)
     (budget : ((2*L:ℕ):ℝ)*(2*Real.pi*(Q:ℝ)⁻¹)+
       (((2*M:ℕ):ℝ)*((2*L:ℕ):ℝ))*((Q:ℝ)^m*(2*Real.pi*(U:ℝ)⁻¹))≤1) :
-    ∃ P : OrdinaryAPPartition H, ∀ c, 0<P.stride c ∧ J≤P.length c ∧ P.length c<2*J ∧
+    ∃ P : OrdinaryAPPartition H, ∀ c, 0<P.stride c ∧ P.stride c≤Q^m*U^simultaneousSquareBudget m ∧ J≤P.length c ∧ P.length c<2*J ∧
       (P.stride c:ZMod p)*q≠0 ∧ ∀ i (t : Fin (P.length c)) (k : Fin (2*L)),
         ‖AddChar.zmodAddEquiv (a i+(P.index ⟨c,t⟩).val • b i)
           (k.val • ((P.stride c:ZMod p)*q))-1‖≤1 := by
@@ -45,6 +45,29 @@ theorem disjoint_frozen_planar_rows {p : ℕ} [Fact p.Prime] (m : ℕ)
     rw [step,Nat.cast_mul]
     exact mul_ne_zero (mul_ne_zero (nonzero _ dp (dc.trans_lt small))
       (nonzero _ rp (rc.trans_lt coarseSmall))) qn
-  exact ⟨positive,width,upper,nz,fun i t k => all t k.val k.isLt i⟩
+  have bounded : R.stride c≤Q^m*U^simultaneousSquareBudget m := by
+    rw [step]
+    exact Nat.mul_le_mul dc rc
+  exact ⟨positive,bounded,width,upper,nz,fun i t k => all t k.val k.isLt i⟩
+
+/-- Partition a whole inherited horizontal interval into long disjoint
+arithmetic progressions. At every point of each progression all listed
+frequencies are frozen along its actual nonzero physical stride for all
+vertical prefixes shorter than twice L. -/
+theorem disjoint_frozen_planar_rows {p : ℕ} [Fact p.Prime] (m : ℕ)
+    (a b : Fin m → ZMod p) (q : ZMod p) (qn : q≠0) (Q U M J L H : ℕ)
+    (qp : 0<Q) (up : 0<U) (jp : 0<J)
+    (inner : Q^m*J≤M) (outer : U^simultaneousSquareBudget m*M≤H)
+    (small : Q^m<p) (coarseSmall : U^simultaneousSquareBudget m<p)
+    (budget : ((2*L:ℕ):ℝ)*(2*Real.pi*(Q:ℝ)⁻¹)+
+      (((2*M:ℕ):ℝ)*((2*L:ℕ):ℝ))*((Q:ℝ)^m*(2*Real.pi*(U:ℝ)⁻¹))≤1) :
+    ∃ P : OrdinaryAPPartition H, ∀ c, 0<P.stride c ∧ J≤P.length c ∧ P.length c<2*J ∧
+      (P.stride c:ZMod p)*q≠0 ∧ ∀ i (t : Fin (P.length c)) (k : Fin (2*L)),
+        ‖AddChar.zmodAddEquiv (a i+(P.index ⟨c,t⟩).val • b i)
+          (k.val • ((P.stride c:ZMod p)*q))-1‖≤1 := by
+
+  obtain ⟨P,g⟩ := bounded_disjoint_frozen_planar_rows m a b q qn Q U M J L H qp up jp
+    inner outer small coarseSmall budget
+  exact ⟨P,fun c => ⟨(g c).1,(g c).2.2⟩⟩
 
 end E138Regularity.PhysicalProbeSampling
