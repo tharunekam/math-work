@@ -14,3 +14,11 @@ For the upper bound, preassign color `i` to the pair joining `h` to vertex `i`. 
 Run `python3 verify-twelve.py certificates` to replay the target arrays. Each JSONL row contains its list of large-line bitmasks and the twelve-color assignment in hexadecimal digits for all completed lines sorted by increasing bitmask. For the broader replay, generate `rank11-run/families-11` as described in the adjacent census. Compile `twelve-color.cpp` with a C++20 compiler, run it with arguments `20 500` on that file as standard input, and pass the input and resulting output filenames to `verify-twelve.py`.
 
 The global classification of admissible incidence families relies on the exhaustive canonical enumeration documented in [research PR #648](https://github.com/tharunekam/math-work/pull/648). The lower bound is a kernel theorem. The upper bounds in this packet are independently replayed constructive certificates for all the enumerated configurations.
+
+## Which colorings are cyclic?
+
+The pair-sum construction achieves twelve colors on exactly 8,870 of the 8,931 configurations. The 61 remaining configurations still have the unrestricted twelve-colorings verified above. The `cyclic-12-classification` directory contains every positive witness, 36 explicit Tutte barriers and two independent exhaustive searches for the remaining 25 exclusions.
+
+## Chromatic number of the large-line obstructions
+
+All 224 deletion-minimal obstructions have chromatic number six on their large lines. Deleting any one of the 2,254 indexed lines gives a five-colorable family. The 28 modules in `core-critical` prove all three statements for each individual obstruction. `python3 core-critical/replay-six.py` rebuilds the declarations and checks their axiom reports with Lean 4.33.1, using the adjacent census for source dependencies.
