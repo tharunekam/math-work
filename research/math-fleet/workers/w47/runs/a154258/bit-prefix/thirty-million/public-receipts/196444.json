@@ -1,0 +1,108 @@
+{
+  "interval": {
+    "start": 196444,
+    "end": 296443,
+    "origin": 193400,
+    "lower": 3044,
+    "width": 103043,
+    "qs": 545,
+    "max_shift": 3038,
+    "prime_bits": 8276
+  },
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "page_group_limit": 4,
+  "modules": [
+    {
+      "module": "Segment196444Data",
+      "source_sha256": "9c63648d1353b73d582d63a602bba088d34e89249d0a016e6de32ecb43c02893",
+      "identity": "a7091da1e14a236edf2eb923c41cddf187997165d85856cf9b792d2eed89b4f6",
+      "imports": {
+        "BudgetShiftRows": "7de546ae83fc4590dcab4bcf34d3d7822f2b7dde423ac89a330cb22989915e4f"
+      },
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M800",
+        "-DwarningAsError=true",
+        "-o",
+        "Segment196444Data.olean",
+        "Segment196444Data.lean"
+      ],
+      "seconds": 0.803,
+      "exit_code": 0,
+      "stdout": "",
+      "olean_sha256": "45dc48dc2805dec3ae0bff8c13edfc4eaf47d9b5a97f1dbbdfec0f54534562e4"
+    },
+    {
+      "module": "Segment196444Part00",
+      "source_sha256": "afaf32a2eda6f6a1a9bd546aef2c1d8e261589bfbf7ef20b7b7e8f347e4c0eb5",
+      "identity": "9e969ff2fa2c22291334e08b0c77d7f944497e47ea1fef8c6ce729c0d96d7271",
+      "imports": {
+        "Segment196444Data": "a7091da1e14a236edf2eb923c41cddf187997165d85856cf9b792d2eed89b4f6",
+        "TrialDivisors": "627a05b041d3f8ec60c8f4a439268368ddf877b53cb4f1d93395905f2f88c26f"
+      },
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M800",
+        "-DwarningAsError=true",
+        "-o",
+        "Segment196444Part00.olean",
+        "Segment196444Part00.lean"
+      ],
+      "seconds": 0.427,
+      "exit_code": 0,
+      "stdout": "",
+      "olean_sha256": "61d2b08511a5df832902eaf0f5312b374af791e592f7a02770ded4a5584178b2"
+    },
+    {
+      "module": "Segment196444Part04",
+      "source_sha256": "3d98a358e1276c38d7bdb4b37d9b3869c55a053c1339a883e90a964fd86bb6c1",
+      "identity": "136fe7b04df91f4b9277232201c389b03727fa1cdab02c7285002a00a2460ce7",
+      "imports": {
+        "Segment196444Data": "a7091da1e14a236edf2eb923c41cddf187997165d85856cf9b792d2eed89b4f6",
+        "TrialDivisors": "627a05b041d3f8ec60c8f4a439268368ddf877b53cb4f1d93395905f2f88c26f"
+      },
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M800",
+        "-DwarningAsError=true",
+        "-o",
+        "Segment196444Part04.olean",
+        "Segment196444Part04.lean"
+      ],
+      "seconds": 0.596,
+      "exit_code": 0,
+      "stdout": "",
+      "olean_sha256": "1df7f9e6f5cfba329eac26c7aa2f9c6404544815343a55c95a9884337ed48677"
+    },
+    {
+      "module": "Checked196444",
+      "source_sha256": "4b489ae3255c031a2653ff1cd52e4dc5cbcd66a5606efad4de03c32e16898c63",
+      "identity": "b29a724407ac46c695dbea1c8236e56e2c97dc9318173f71a85ea294a827f8af",
+      "imports": {
+        "Segment196444Part00": "9e969ff2fa2c22291334e08b0c77d7f944497e47ea1fef8c6ce729c0d96d7271",
+        "Segment196444Part04": "136fe7b04df91f4b9277232201c389b03727fa1cdab02c7285002a00a2460ce7",
+        "CertifiedRange": "1be1b135ddba3e859b51aae21f86f2a8a0f789559609e8939a95d3c6f9d81f82"
+      },
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M800",
+        "-DwarningAsError=true",
+        "-o",
+        "Checked196444.olean",
+        "Checked196444.lean"
+      ],
+      "seconds": 0.46,
+      "exit_code": 0,
+      "stdout": "'A154258.SegmentedPrimeCover.B196444.prime_bits' depends on axioms: [propext, Quot.sound]\n'A154258.SegmentedPrimeCover.B196444.coverage' depends on axioms: [propext]\n'A154258.SegmentedPrimeCover.B196444.covers_inputs' depends on axioms: [propext, Quot.sound]\n",
+      "olean_sha256": "5fea1042ce5acbd3c75531f806856798317092e5a5de1e4a4088c5a1dfbb0532"
+    }
+  ]
+}
