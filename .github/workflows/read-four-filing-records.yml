@@ -1,0 +1,54 @@
+name: Read two missing historical envelopes and authenticate both additional signed shorter proofs
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/read-four-filing-records.yml
+      - verification/oma-publication/evidence/20261208-four-filing-readback/check.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/evidence/20261208-four-filing-readback/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: archive
+          ref: 6b94e6d6b1567781b9b4ec12ae462934eee4c63f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+            /verification/oma-publication/reductions/opg-exact-colorings-of-graphs.R2.H2.R1.lean
+            /verification/oma-publication/proofs/oeis-a290342.R1.H1.lean
+            /verification/oma-publication/proofs/oeis-a352632.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: helper
+          ref: 4604be1399538efbaf821bfef86bd73d2369c1e3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w141/cert/signed_receipt.py
+      - name: Read source-bound receipts, canonical blobs and signed filing status independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          verifier=research/math-fleet/workers/w141/cert/signed_receipt.py
+          test "$(git -C helper rev-parse HEAD:"$verifier")" = badbf58dd5aee3d40802d306b0ef4c31fb945325
+          python3 -I audit/verification/oma-publication/evidence/20261208-four-filing-readback/check.py audit/verification/oma-publication/evidence/20261208-four-filing-readback/targets.json "helper/$verifier" archive results
+      - name: Preserve signed public receipts and exact canonical observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: four-filing-sources-and-current-shorter-priority
+          path: results/
+          retention-days: 30
