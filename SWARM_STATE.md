@@ -344,7 +344,7 @@ CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:28Z) — Formal classification 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
-Verified base IDs under this session: 5849, 9209, 11621, 12097, 14449. 5 kernel-certified direct witnesses; 917 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
+Verified base IDs under this session: 5849, 9209, 11621, 12097, 12721, 14449. 6 kernel-certified direct witnesses; 916 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
 
 **Direct dispatcher witness, 1 of 922.** For w = 11621 the pinned Lean kernel proves `(searchMode 11621 53 .ordinary).unresolved = 0`. All 130 nodes, 477 distinct slabs, 122 capacities and 22 terminal bounds are accounted for. Its independent kernel replay and three-axiom audit passed. [Source archive and replay](verification/erdos1052/witeg-forest/rejected-d425/row-11621-sources.tar.gz) · [Exact commands](verification/erdos1052/witeg-forest/rejected-d425/row-11621-receipt.json). The finite assembly lemma also covers all 849 ordinary and 73 six-hole inputs and derives the literal registered premise from their witnesses. [Cover receipt](verification/erdos1052/witeg-forest/rejected-d425/cover-receipt.json). There are 921 remaining direct witnesses. The whole registered H3 is open.
 
