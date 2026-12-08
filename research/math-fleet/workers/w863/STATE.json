@@ -1236,6 +1236,37 @@
           "additional_public_theorem_names": 30,
           "scope": "New to explicit state inventory, not new compilation; definitions excluded from theorem count; no registered theorem verdict."
         }
+      },
+      "third_native_attempt": {
+        "run": 47816150301,
+        "job": 146618727663,
+        "checked_worker": "6e0d740723c040d90e16b5c3afec6d24180fce16",
+        "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/47816150301/source-bound-repair.json",
+        "passed_modules": 10,
+        "passed_distinct_declarations": 74,
+        "additional_public_theorems": 0,
+        "failed_modules": [
+          "W863FacetEvaluation",
+          "W863PullbackRegularity"
+        ],
+        "blocked_modules": [
+          "W863AffineStokes",
+          "W863RegisteredStokes"
+        ],
+        "repair_candidates": [
+          {
+            "path": "research/lefttosolve/wp-hodge-conjecture/staging/stokes-47816150301/W863FacetEvaluation.lean",
+            "original_blob": "69db1f66aa730eb2ab0915314c3a326f2228e255",
+            "scope": "explicit alternating-map scalar evaluation and pointwise removeNth identity"
+          },
+          {
+            "path": "research/lefttosolve/wp-hodge-conjecture/staging/stokes-47816150301/W863PullbackRegularity.lean",
+            "original_blob": "0020678757de1133c4bdb948a1323b80c375da2c",
+            "scope": "use canonical normed linear-isometry equivalence directly rather than independently elaborated CLM"
+          }
+        ],
+        "native_repair_verdict": null,
+        "staging_reason": "Root W863*.lean changes would cancel the pending ordinary H2 stock job even though these repairs concern Stokes. No active checker inputs changed."
       }
     },
     "relative_support_obstruction": {

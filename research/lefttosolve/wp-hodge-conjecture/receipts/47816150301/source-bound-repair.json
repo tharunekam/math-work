@@ -1,0 +1,81 @@
+{
+  "run": 47816150301,
+  "job": 146618727663,
+  "completed_utc": "2026-12-08T09:15:19Z",
+  "checked_worker": "6e0d740723c040d90e16b5c3afec6d24180fce16",
+  "compared_worker": "abe10aa8434bf817e21346e7c85ecb5926326b8b",
+  "artifact": 16152406505,
+  "artifact_digest": "sha256:4018a53eefc313f6301cb3a97b9cf9860e77a3ef35519bcb85bc1b8e80170adb",
+  "artifact_bytes": 12508,
+  "archive_independently_downloaded": false,
+  "raw_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/47816150301/native-receipt-from-log.json",
+  "module_inputs_changed_since_checked_worker": 0,
+  "passed_modules": [
+    "W863SimplexSlice",
+    "W863CoordinateExterior",
+    "W863SimplexFTC",
+    "W863SimplexInterior",
+    "W863SimplexFaces",
+    "W863SimplexReindex",
+    "W863FacetOrientation",
+    "W863FacetDerivative",
+    "W863SmoothFacePeriod",
+    "W863Periods"
+  ],
+  "passed_distinct_declarations": 74,
+  "additional_distinct_accepted_declarations": 0,
+  "additional_public_theorems": 0,
+  "failed": [
+    {
+      "module": "W863FacetEvaluation",
+      "sha256": "ffbf4169648b669a22b0e28773dc4287e751ff997f0d3debe2be2875b04b1381",
+      "diagnostics": "W863FacetEvaluation.lean:33:10: warning: This simp argument is unused:\n  sum_axis\n\nHint: Omit it from the simp argument list.\n  [apply] simp [axis_entry, Ne.symm (Fin.succ_ne_zero a)]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW863FacetEvaluation.lean:103:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  0 • ?m\nin the target expression\n  (-1) ^ ↑a.succ • (0 • ω x) (a.succ.removeNth M) = 0\n\nj : ℕ\nω : AmbientForm (Param (j + 1)) j\nx : Param (j + 1)\nu : Param j\nℓ : Param (j + 1) →L[ℝ] ℝ := ∑ i, coord i\nF : Param (j + 1) →L[ℝ] Param (j + 1) [⋀^Fin j]→L[ℝ] ℂ := ℓ.smulRight (ω x)\nT : Param (j + 1) [⋀^Fin (j + 1)]→L[ℝ] ℂ := ContinuousAlternatingMap.alternatizeUncurryFin F\nM : Fin (j + 1) → Param (j + 1) := edgeFrame 0\naxis_one : ∀ (i : Fin (j + 1)), ℓ (axis i) = 1\nfirst : ℓ (M 0) = 1\nrest : ∀ (a : Fin j), ℓ (M a.succ) = 0\na : Fin j\n⊢ (-1) ^ ↑a.succ • (0 • ω x) (a.succ.removeNth M) = 0\nW863FacetEvaluation.lean:111:81: error: unsolved goals\nj : ℕ\nω : AmbientForm (Param (j + 1)) j\nx : Param (j + 1)\nu : Param j\nℓ : Param (j + 1) →L[ℝ] ℝ := ∑ i, coord i\nF : Param (j + 1) →L[ℝ] Param (j + 1) [⋀^Fin j]→L[ℝ] ℂ := ℓ.smulRight (ω x)\nT : Param (j + 1) [⋀^Fin (j + 1)]→L[ℝ] ℂ := ContinuousAlternatingMap.alternatizeUncurryFin F\nM : Fin (j + 1) → Param (j + 1) := edgeFrame 0\naxis_one : ∀ (i : Fin (j + 1)), ℓ (axis i) = 1\nfirst : ℓ (M 0) = 1\nrest : ∀ (a : Fin j), ℓ (M a.succ) = 0\non_face : T M = (ω x) fun a => (fderiv ℝ (faceAffine 0) u) (axis a)\ni : Fin (j + 1)\na✝ : i ∈ Finset.univ\n⊢ (ω x) (i.removeNth axis) = (ω x) fun h => axis (i.succAbove h)\nW863FacetEvaluation.lean:118:37: warning: This simp argument is unused:\n  Fin.removeNth\n\nHint: Omit it from the simp argument list.\n  [apply] simp [zsmul_eq_mul, coefficient]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+    },
+    {
+      "module": "W863PullbackRegularity",
+      "sha256": "e645548e4c57527cb93d5876e77abb4230fe080f4b30b9433feee6e964cd378a",
+      "diagnostics": "W863PullbackRegularity.lean:40:6: error: Type mismatch\n  ContDiff.comp (ContinuousLinearMap.contDiff ?m.250) hA\nhas type\n  ContDiff ℝ r (⇑?m.250 ∘ A)\nbut is expected to have type\n  ContDiff ℝ r fun x => L (A x)\nW863PullbackRegularity.lean:40:6: error: Application type mismatch: The argument\n  L\nhas type\n  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (F [×j + 1]→L[ℝ] G)\n    ContinuousMultilinearMap.instTopologicalSpace ContinuousMultilinearMap.addCommMonoid (F →L[ℝ] F [×j]→L[ℝ] G)\n    ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid ContinuousMultilinearMap.instModule\n    ContinuousLinearMap.module\nbut is expected to have type\n  @ContinuousLinearMap ℝ ℝ Field.toSemifield.toDivisionSemiring.toSemiring\n    Field.toSemifield.toDivisionSemiring.toSemiring (RingHom.id ℝ) (F [×j + 1]→L[ℝ] G)\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ContinuousMultilinearMap.normedAddCommGroup'.toAddCommMonoid\n    ?m.254 PseudoMetricSpace.toUniformSpace.toTopologicalSpace NormedAddCommGroup.toAddCommGroup.toAddCommMonoid\n    ContinuousMultilinearMap.normedSpace'.toModule NormedSpace.toModule\nin the application\n  ContinuousLinearMap.contDiff L\n"
+    }
+  ],
+  "blocked": [
+    {
+      "module": "W863AffineStokes",
+      "blocked_by": [
+        "W863FacetEvaluation"
+      ]
+    },
+    {
+      "module": "W863RegisteredStokes",
+      "blocked_by": [
+        "W863AffineStokes",
+        "W863PullbackRegularity"
+      ]
+    }
+  ],
+  "repair_candidates": [
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/staging/stokes-47816150301/W863FacetEvaluation.lean",
+      "original_blob": "69db1f66aa730eb2ab0915314c3a326f2228e255",
+      "scope": "explicit alternating-map scalar evaluation and pointwise removeNth identity"
+    },
+    {
+      "path": "research/lefttosolve/wp-hodge-conjecture/staging/stokes-47816150301/W863PullbackRegularity.lean",
+      "original_blob": "0020678757de1133c4bdb948a1323b80c375da2c",
+      "scope": "use canonical normed linear-isometry equivalence directly rather than independently elaborated CLM"
+    }
+  ],
+  "mathlib_source_refs": {
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "curry": "6e759e7d5780868dd0dadd66f360ce52165c067f",
+    "contDiff_basic": "fdc4223dfb61b4cf3a3ba2bf8b33589e3feb336b",
+    "alternating_smul": "d010eb5a66c9606963d401fd9360460d0d03b6a7",
+    "fin_tuple": "b9119b3c735890ba7a15881fe48428619f309dfe"
+  },
+  "native_repair_verdict": null,
+  "staging_reason": "Root W863*.lean changes would cancel the pending ordinary H2 stock job even though these repairs concern Stokes. No active checker inputs changed.",
+  "canonical": "c2acd2a835c702c86a6b35080136c566b93c9a11",
+  "canonical_proof_paths": {
+    "w390": 404,
+    "h2": 404
+  }
+}
