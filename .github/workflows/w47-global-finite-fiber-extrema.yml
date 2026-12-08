@@ -1,0 +1,52 @@
+name: Exhaust all Fibonacci-square translate multiplicities
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-global-finite-fiber-extrema.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12e0897d9f2bf329dd6434d3d0675a27d6c447f0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/*
+      - name: Audit finite displacement residue classes
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          start=$(( PART * 64 ))
+          end=$(( start + 64 ))
+          if [ "$end" -gt 2039 ]; then end=2039; fi
+          node research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/census.cjs 464 2039 "$start" "$end" "residue-$PART.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: residues-${{ matrix.part }}
+          path: residue-*.json
+  result:
+    needs: census
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12e0897d9f2bf329dd6434d3d0675a27d6c447f0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/aggregate.cjs
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+      - run: node research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/aggregate.cjs all | tee global-extrema.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: global-extrema-exact
+          path: global-extrema.json
