@@ -18,7 +18,7 @@ function check(){
  let seed=0x711c05;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
  for(const m of [24,30,36,42,60,72,84,105,120,144,180,210]){const ts=divs(m),cs=ts.map(t=>cosets(m,t)),f=compile(m);for(let rep=0;rep<80;rep++){let k=1+rand(m),A=0n,D=[];for(let d=0;d<m;d++)if(rand(5)===0){D.push(d);let a=rand(m);for(let j=0;j<k;j++)A|=1n<<BigInt((a+j*d)%m)}let B=compress(m,A,f);for(const d of D){let t=m/gcd(d,m);checkThat(pop(B&cs[ts.indexOf(t)][0])>=Math.min(k,t),"actual cyclic AP box");counts.actualAPRows++}let deficit=0;for(const t of ts){let n=D.filter(d=>m/gcd(d,m)===t).length;deficit+=Math.min(n,Math.max(0,t-k))}checkThat(D.length<=pop(A)+deficit,"actual AP deficit");counts.actualAPFamilies++}}
  // Distinct directions alone do not suffice for arbitrary truncation.
- checkThat(5>1,"five distinct directions can all have singleton support"); counts.negativeControls++;
+ let bad=0n; for(let d=1;d<=5;d++) for(let j=0;j<1;j++) bad|=1n<<BigInt((2+j*d)%7); checkThat(pop(bad)===1 && 5>pop(bad),"five distinct directions can all have singleton support"); counts.negativeControls++;
  return counts
 }
 console.log(JSON.stringify(check(),null,2));
