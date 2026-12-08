@@ -1,0 +1,4 @@
+import SupportContinuationMass
+#print axioms Erdos1052.SupportContinuationMass.cost_halves
+#print axioms Erdos1052.SupportContinuationMass.chain_mass
+#print axioms Erdos1052.SupportContinuationMass.exclude
