@@ -41,7 +41,7 @@ ids=list(range(len(page_names)))
 result="\n".join("import "+p for p in page_names)+"\n\nnamespace Erdos132.FourHueRoot\nopen Erdos132.ReflectedPattern\n"
 result+="\ndef allRows := "+expression([f"rows{i:03}" for i in ids])+"\n"
 result+="\nset_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\ntheorem all_checked : allRows.all (fun t => checked t.1 t.2.1 t.2.2)=true := by\n"
-result+="  simp only [allRows,List.all_append,"+",".join(f"checked{i:03}" for i in ids)+",Bool.and_self]\n"
+result+="  simp [allRows,List.all_append,"+",".join(f"checked{i:03}" for i in ids)+"]\n"
 result+="\nend Erdos132.FourHueRoot\n#print axioms Erdos132.FourHueRoot.all_checked\n"
 (dest/"FourHueGramAll.lean").write_text(result,encoding="utf8",newline="\n")
 print(json.dumps({"rows":len(rows),"pages":len(page_names),"first":page_names[0],"last":page_names[-1]}))
