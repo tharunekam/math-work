@@ -29,12 +29,16 @@ function jointSix(chart){
   for(let a=0;a<=degree;a++)for(let j=0;j<h;j++){
     const paired=sites.reduce((n,[x,y],i)=>n+sites.slice(i+1).filter(([u,v])=>x+u===a&&(y+v)%h===j).length,0);
     if(paired&&sites.length-paired<2+(8-chart.classes)){exceptionalAxes.push({axis:a,phase:j});continue;}
-    const v=axialCircleFamily(h,k,miss,a,j,h===1?rationalCircleField(2):ring,6);if(!v)continue;
+    const v=axialCircleFamily(h,k,miss,a,j,h===1?rationalCircleField(2):ring,6,true);if(!v)continue;
     for(const rec of v.records){axialRecords++;const N=parse(rec.n),D=parse(rec.d);
       keep({p:rec.p,x:pack(times(N,mono(degree+a,j))),y:pack(times(N,mono(degree-a,-j))),d:pack(shift(D,degree))});
     }
   }
   const rows=Array.from(all.values(),r=>({...r,P:parse(r.p),X:parse(r.x),Y:parse(r.y),D:parse(r.d)})),allAtoms=[];
+  const generic=[];
+  for(const r of rows.filter(row=>!row.P.length)){
+    if(!generic.some(a=>!minus(times(a.X,r.D),times(r.X,a.D)).length&&!minus(times(a.Y,r.D),times(r.Y,a.D)).length))generic.push(r);
+  }
   function visit(P){
     const points=[];
     for(const r of rows){if(gcd(P,r.P).length!==P.length)continue;
@@ -52,8 +56,9 @@ function jointSix(chart){
   for(const atom of rootAtoms(ring,rows.map(r=>r.p)))visit(atom);
   const end=extendRootAtoms({h,k,miss,pinnedCount:6,a:allAtoms},ring);
   return {h,k,miss,offPolynomials:off.polynomials.length,offRecords,axialRecords,atoms:allAtoms.length,terminal:end.length,
-    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(7,...end.map(r=>r.maximum)),
-    ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(7,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
+    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(7+generic.length,...end.map(r=>r.maximum)),
+    ...(generic.length?{genericSites:generic.length}:{}),
+    ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(7+generic.length,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
 }
 const charts=require("./six-circular-angular-sections.json").charts.continuous;
 for(const v of process.argv.slice(2).filter(x=>x!=="--precheck")){const i=Number(v);if(!Number.isInteger(i)||!charts[i]||charts[i].classes<6)throw Error("expected a six/seven/eight-chord chart index");console.log(JSON.stringify({index:i,...jointSix(charts[i])}));}
