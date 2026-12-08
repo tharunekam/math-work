@@ -22,9 +22,13 @@ variable (oddTick : ∀ (p : Profile) (i : Nat),
 variable (evenTick : ∀ (p : Profile) (i : Nat),
   (F p).2 (i+1) = (p.2 (i+1) ^^ ((F p).1 (i+1) || p.2 i)))
 
+include oddTick in
 theorem first (p : Profile) (x d : Nat) (h : Signal p x (d+1)) :
     (F p).1 (x+1) = true := by
   rw [oddTick, h.2.1 (x+1) (by omega) (by omega), h.1]
+  rfl
+
+include oddTick evenTick
 
 theorem advance (p : Profile) (x d : Nat) (h : Signal p x (d+1)) :
     Signal (F p) (x+1) d := by
@@ -36,6 +40,7 @@ theorem advance (p : Profile) (x d : Nat) (h : Signal p x (d+1)) :
     | succ k =>
       rw [oddTick, h.2.1 (k+1) (by omega) (by omega),
         h.2.2 k (by omega) (by omega), h.2.1 k (by omega) (by omega)]
+      rfl
   refine ⟨?_, zeroA, ?_⟩
   · rw [black]
     cases (F p).2 (x+1) <;> rfl
@@ -45,6 +50,7 @@ theorem advance (p : Profile) (x d : Nat) (h : Signal p x (d+1)) :
     | succ k =>
       rw [evenTick, h.2.2 (k+1) (by omega) (by omega),
         zeroA (k+1) (by omega) (by omega), h.2.2 k (by omega) (by omega)]
+      rfl
 
 theorem reaches (p : Profile) (x d : Nat) (h : Signal p x (d+1)) :
     (iterate F (d+1) p).1 (x+d+1) = true := by
@@ -65,6 +71,7 @@ theorem forbidden (p : Profile) (x d : Nat)
   apply reaches F oddTick evenTick
   refine ⟨?_, fun j _ _ => white j, zeros⟩
   rw [head]
+  rfl
 
 end
 end Rule30SectionEdge

@@ -1,20 +1,21 @@
-import Init
+prelude
 import Init.Omega
 
 namespace Rule30MixedDerivative
 
-private theorem xor_assoc' (a b c : Bool) : (a ^^ b) ^^ c = a ^^ (b ^^ c) := by
+private theorem xor_assoc' (a b c : Bool) : ((a ^^ b) ^^ c) = (a ^^ (b ^^ c)) := by
   cases a <;> cases b <;> cases c <;> rfl
 
-private theorem xor_zero (a : Bool) : a ^^ false = a := by
+private theorem xor_zero (a : Bool) : (a ^^ false) = a := by
   cases a <;> rfl
 
 def mixed (f : Bool → Bool → Bool) : Bool :=
   ((f false false ^^ f false true) ^^ f true false) ^^ f true true
 
 private theorem mix_xor (f g : Bool → Bool → Bool) :
-    mixed (fun x y => f x y ^^ g x y) = mixed f ^^ mixed g := by
+    mixed (fun x y => f x y ^^ g x y) = (mixed f ^^ mixed g) := by
   unfold mixed
+  dsimp only
   cases f false false <;> cases f false true <;> cases f true false <;>
     cases f true true <;> cases g false false <;> cases g false true <;>
     cases g true false <;> cases g true true <;> rfl
@@ -22,6 +23,7 @@ private theorem mix_xor (f g : Bool → Bool → Bool) :
 private theorem or_on_four (a : Bool) (b : Bool → Bool) :
     mixed (fun x y => (x ^^ a) || (y ^^ b x)) = true := by
   unfold mixed
+  dsimp only
   cases a <;> cases b false <;> cases b true <;> rfl
 
 /-- The two western inputs are any common prescribed time sequences. -/
@@ -42,7 +44,7 @@ def parity : Nat → Bool
   | n + 1 => parity n ^^ true
 
 private theorem west_translation (p q : Nat → Bool) (x : Bool) (n : Nat) :
-    west p q x n = x ^^ west p q false n := by
+    west p q x n = (x ^^ west p q false n) := by
   induction n with
   | zero => exact (xor_zero x).symm
   | succ n ih =>
@@ -51,7 +53,7 @@ private theorem west_translation (p q : Nat → Bool) (x : Bool) (n : Nat) :
     exact xor_assoc' _ _ _
 
 private theorem middle_translation (p q : Nat → Bool) (x y : Bool) (n : Nat) :
-    middle p q x y n = y ^^ middle p q x false n := by
+    middle p q x y n = (y ^^ middle p q x false n) := by
   induction n with
   | zero => exact (xor_zero y).symm
   | succ n ih =>
@@ -68,12 +70,12 @@ theorem odd_neighbor_forcing (p q : Nat → Bool) (n : Nat) :
     (congrArg (fun z => (x ^^ west p q false n) || z) (middle_translation p q x y n))
 
 theorem mixed_derivative_time (p q : Nat → Bool) (initial : Bool → Bool → Bool) (n : Nat) :
-    mixed (fun x y => east p q initial x y n) = mixed initial ^^ parity n := by
+    mixed (fun x y => east p q initial x y n) = (mixed initial ^^ parity n) := by
   induction n with
   | zero => exact (xor_zero (mixed initial)).symm
   | succ n ih =>
     change mixed (fun x y => east p q initial x y n ^^ (west p q x n || middle p q x y n)) =
-      mixed initial ^^ (parity n ^^ true)
+      (mixed initial ^^ (parity n ^^ true))
     rw [mix_xor, ih, odd_neighbor_forcing]
     exact xor_assoc' _ _ _
 
@@ -103,9 +105,9 @@ private theorem unchanged_west (seed : Int → Bool) (j : Int) (x y : Bool) (n :
     simp [orbit, perturb, show i ≠ j by omega, show i ≠ j+1 by omega]
   | succ n ih =>
     intro i hi
-    change orbit (perturb seed j x y) n i ^^
-      (orbit (perturb seed j x y) n (i-2) || orbit (perturb seed j x y) n (i-1)) =
-      orbit seed n i ^^ (orbit seed n (i-2) || orbit seed n (i-1))
+    change (orbit (perturb seed j x y) n i ^^
+      (orbit (perturb seed j x y) n (i-2) || orbit (perturb seed j x y) n (i-1))) =
+      (orbit seed n i ^^ (orbit seed n (i-2) || orbit seed n (i-1)))
     rw [ih i hi, ih (i-2) (by omega), ih (i-1) (by omega)]
 
 private theorem three_cells (seed : Int → Bool) (j : Int) (x y : Bool) (n : Nat) :
@@ -126,7 +128,7 @@ private theorem three_cells (seed : Int → Bool) (j : Int) (x y : Bool) (n : Na
     rw [show j+1-2=j-1 by omega, show j+1-1=j by omega,
       show j+2-2=j by omega, show j+2-1=j+1 by omega]
     simp only [hu,hv,hw, unchanged_west seed j x y n (j-2) (by omega),
-      unchanged_west seed j x y n (j-1) (by omega)] <;> exact ⟨rfl, rfl, rfl⟩
+      unchanged_west seed j x y n (j-1) (by omega)] <;> exact ⟨True.intro, True.intro, True.intro⟩
 
 theorem true_row_derivative (seed : Int → Bool) (j : Int) (n : Nat) :
     mixed (fun x y => orbit (perturb seed j x y) n (j+2)) = parity n := by
