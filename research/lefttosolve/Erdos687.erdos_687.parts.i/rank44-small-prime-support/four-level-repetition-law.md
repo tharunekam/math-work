@@ -61,3 +61,24 @@ For $t>X^{1/20}$ the trivial bound $X/t$ for $P$ gives $O(Xe^{-\delta L/60}\delt
  \quad(2\le r\le4).
 \]
 After division by $X\delta^{-43}(1+\lambda)^3/L$ it tends to zero, since $\delta^{r-1}\ell^{r-2}=\delta\lambda^{r-2}$. This completes the estimate for the complementary sector.
+
+
+### The physical prime factors behind the four coefficients
+
+Suppose $\lambda\to\lambda_0\in(0,\infty)$, and take any $y_X\to\infty$ with $\log\log y_X=o(\ell)$. Apart from the one prime above $\sqrt X$, let $J$ count the actual prime factors exceeding $y_X$. Its limiting law is
+\[
+ \Pr(J=j)\longrightarrow
+ \frac{C_{j+1}\lambda_0^j/j!}
+ {C_1+C_2\lambda_0+C_3\lambda_0^2/2+C_4\lambda_0^3/6},
+ \qquad 0\le j\le3.
+\]
+Indeed, every summable prime factor lies below $y_X$ with probability tending to one. Each selected diffuse prime lies above $y_X$ with probability tending to one because the fraction of its reciprocal prime mass below $y_X$ is $o(1)$. Thus the labels in the product expansion identify the actual large factors asymptotically. When $\lambda\to0$, the limit is $J=0$. When $\lambda\to\infty$, it is $J=3$ and the remaining forty-prime radical is $D$.
+
+Conditionally on a level $j$ of positive limiting probability, the remaining radical has limiting masses proportional to $F_{j+1}(K)/(K\prod_{q\mid K}\log q)$. The ordered values $\log\log q/\ell$ of the $j$ mesoscopic primes converge independently of this radical to the order statistics of $j$ independent uniform variables on $[0,1]$. For $0<z<1$, Mertens' theorem gives the fraction of the reciprocal-prime mass below $\exp(L^z)$ as $z+o(1)$. Collision errors vanish as in the product expansion. The prime-count comparison is uniform on the part of the tilted mass with $\log(Km)=o(L)$, so these joint laws are preserved when passing from the product weights to the actual moduli.
+
+For finite positive $\lambda_0$, if $p$ is the prime above $\sqrt X$, then on the level $J=j\ge1$,
+\[
+ \frac{\log\bigl(1+\log(X/p)\bigr)}{\ell}
+ \ \Longrightarrow\ \max(U_1,\ldots,U_j)
+\]
+for independent uniform $U_i$. Indeed the sum of the logarithms of the mesoscopic primes lies between the largest such logarithm and $j$ times that largest logarithm. The other contributions to $\log(X/p)$ are negligible on this scale. The fixed-core radical is tight, the tilted log of the additional powers has expectation at most $43/\delta=O(\ell)$, and the uniform prime-endpoint comparison makes $\log(X/M)$ tight. The same log expression converges to zero when $J=0$. Thus the cubic law gives both the limiting number of these factors and the logarithmic deficit they produce in the largest prime.
