@@ -1,6 +1,6 @@
 # Two sharp direct-return prime bounds
 
-Let $q$ be a prime satisfying $q\equiv1\pmod{3\cdot2^{k+2}}$ and $53^2\mid q+1$. The least such prime is **210,817,253,377** at $k=18$ and **3,453,757,685,761** at $k=24$. Whether either prime occurs in an actual unitary perfect number remains open.
+Let $q$ be a prime satisfying $q\equiv1\pmod{3\cdot2^{k+2}}$ and $53^2\mid q+1$. The least such prime is **210,817,253,377** at $k=18$ and **3,453,757,685,761** at $k=24$. Both occur as divisors of the indicated powers of 53. When 53 is the unique repeated odd prime of a unitary-perfect number, the ordinary-prime successors rule out both endpoints. The least arithmetic odd-seed primes left after those exclusions are 308,017,102,849 and 49,261,395,836,929. [Exact seed multipliers](odd-multiplier/README.md) · [Unitary exclusions and the new bounds](endpoint-exclusions/README.md)
 
 | Level | First positive CRT solution | Step | Smaller composite terms | First prime |
 |---:|---:|---:|---:|---:|
