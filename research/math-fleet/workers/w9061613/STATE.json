@@ -21,7 +21,7 @@
   "mathematical_scope": "Prove that a V-pentomino packing of an n by n square, n at least 17, cannot have nine, ten, or eleven holes under the registered corner assumptions.",
   "source": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072",
   "credit": "lania980 for the independently checkable combinatorial upper bound; previous W30 through W9061558 workers for the existing kernel bridge.",
-  "remaining": "Finish strict native checks, large even ten residue-zero and residue-four components, and the full eleven-hole physical/kernel proof. No upstream submission has been requested from this lane.",
+  "remaining": "Complete the ten-hole n≡0 (mod 30) physical theorem and the eleven-hole families, and obtain strict full kernel/signature receipts before upstream submission.",
   "central_claim": {
     "generation": 16,
     "commit": "823a4d6ce0f4f3b8d911e89e7925db1883167ba4",
@@ -260,7 +260,16 @@
         "kernel_status": "Complete source; native checking queued."
       },
       "general_signed_holes": "b731b0509dd3da95d72931e283f2e81dda964182",
-      "residue_four_opposite_ten": "af25eaaed584be66ad23f7227307fe84eb50510b"
+      "residue_four_opposite_ten": "af25eaaed584be66ad23f7227307fe84eb50510b",
+      "five_nonzero": {
+        "source": "7a9ae6d3d3a1cf2cf14ab91d33094265f73b6e63",
+        "residue_four": "78d4c44eda4004c14f7a9018ad785dd85c9a277b",
+        "all_corner_profiles": "2ad96e41fbd66b36dcd1f1bc0975b936061f72a4",
+        "uniform_three_point_strip": "0104fec155fe479605484c642afd651e7990a3e2",
+        "single_hole_transfer": "e30573f5b4c0b24a29e69d3cb683ac6f2492eb36",
+        "native": "full registered checker pending",
+        "remaining": "For n≥50 it suffices to handle n divisible by 30, since area restricts n to multiples of five."
+      }
     },
     "large11": {
       "four_doubles": "e5ba435e39c6cf923f5f4671b6cf993cf3ceb096",
@@ -351,7 +360,9 @@
         "declaration": "PentominoThirty.registered_ten30",
         "hosted": 48031598121,
         "status": "Native independent boundary replay complete; full stock check queued."
-      }
+      },
+      "whole_source": "7a9ae6d3d3a1cf2cf14ab91d33094265f73b6e63",
+      "hosted": 48035261087
     },
     "small11": {
       "short_sectors": {
@@ -379,6 +390,16 @@
         "commit": "77ac6c459367b97a79166b6376f720db9bee6f7a",
         "declaration": "PentominoEleven.Side26.exclude26",
         "native": "queued"
+      },
+      "four_small_sources": {
+        "checkpoint": "a78edcf9df5c977a40f27eef87087bf61b2c665b",
+        "sides": [
+          19,
+          21,
+          24,
+          26
+        ],
+        "status": "Support source complete; pinned kernel checking pending."
       }
     },
     "unequal_sector_bridge": "408672fef3fb6272c8d4c2f0a17d2da82f8cd0f7",
@@ -450,7 +471,7 @@
       "native_status": "Queued"
     }
   },
-  "updated_at": "2026-12-08T09:44:25Z",
+  "updated_at": "2026-12-08T10:01:30Z",
   "registry_update": {
     "supersedes_local_checkpoint": "d743aabf1d71948e2a6f39d8148b80c3c58ebbd6",
     "original_hosted_run": 47997580782,
