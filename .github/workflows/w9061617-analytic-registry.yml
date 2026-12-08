@@ -1,0 +1,71 @@
+name: Record the W9061617 analytic verification checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w9061617]
+    paths:
+      - 'research/math-fleet/workers/w9061617/verification/registry-event.json'
+      - '.github/workflows/w9061617-analytic-registry.yml'
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact registry bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+            /research/math-fleet/workers/w9061617/verification/registry-event.json
+      - name: Apply the official planner with an exact head lease
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=research/agent-operations/CONTROL.json
+          mkdir -p "$RUNNER_TEMP/w9061617-plan"
+          temp="$RUNNER_TEMP/w9061617-plan"
+          cp tools/agent_claims.py "$temp/planner.py"
+          cp research/math-fleet/workers/w9061617/verification/registry-event.json "$temp/action.json"
+          test "$(git hash-object "$temp/planner.py")" = 542477b7681c3b2c082689038e4fd6d59bc5a66b
+          git config user.name "math-work verification"
+          git config user.email "tharunekam@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin refs/heads/agent-operations
+            head=$(git rev-parse FETCH_HEAD)
+            blob=$(git rev-parse "$head:$target")
+            git show "$head:$target" > "$temp/state.json"
+            python -I - "$temp" "$head" "$blob" <<'PY'
+          import datetime, importlib.util, json, pathlib, sys
+          root, head, blob = pathlib.Path(sys.argv[1]), *sys.argv[2:]
+          spec = importlib.util.spec_from_file_location("planner", root/"planner.py")
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          action = json.loads((root/"action.json").read_bytes())
+          assert action["track"] == "cleanup" and action["task"] == "support-a7612bea5f1ab2ff8e680076870b17dae8946e463f9d8c3579d03476024e7a40"
+          assert action["generation"] == 1 and action["run_id"] == "w9061617-687-analytic-extract"
+          assert action["op"] in ("heartbeat","complete")
+          action["now"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          plan = module.plan((root/"state.json").read_bytes(),action,head,blob)
+          assert plan["changed"] and plan["status"] == action["op"]
+          (root/"new.json").write_bytes(plan["content"].encode())
+          (root/"digest").write_text(plan["new_blob"])
+          print(plan["task"],plan["status"],plan["new_blob"])
+          PY
+            new=$(git hash-object -w "$temp/new.json")
+            test "$new" = "$(cat "$temp/digest")"
+            export GIT_INDEX_FILE="$temp/git-index"
+            git read-tree "$head"
+            git update-index --add --cacheinfo "100644,$new,$target"
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$head" -m "Record independent Erdős 687 analytic verification checkpoint")
+            if git push --force-with-lease="refs/heads/agent-operations:$head" origin "$commit:refs/heads/agent-operations"; then
+              echo "Committed $commit"
+              exit 0
+            fi
+          done
+          exit 1
