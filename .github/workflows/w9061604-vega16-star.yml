@@ -1,0 +1,90 @@
+name: Verify the unconditional Vega16 star and six source rows
+on:
+  push:
+    branches: [research/math-fleet/w9061604]
+    paths:
+      - 'research/math-fleet/workers/w9061604/vega16/f-only-donors/VegaDonors.lean'
+      - 'research/math-fleet/workers/w9061604/vega16/f-only-donors/inputs/*.lean'
+      - 'research/math-fleet/workers/w9061604/vega16/f-only-donors/star-complete/*.lean'
+      - '.github/workflows/w9061604-vega16-star.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: 'research/math-fleet/workers/w9061604/vega16/f-only-donors'
+      - name: Replay the finite graph statement
+        run: |
+          cd "work/research/math-fleet/workers/w9061604/vega16/f-only-donors"
+          python3 -I verify.py > fresh-receipt.json
+          cmp fresh-receipt.json receipt.json
+          python3 -m unittest discover -p test_verify.py -v
+      - name: Replay the complete star and original support count
+        run: |
+          cd work/research/math-fleet/workers/w9061604/vega16/f-only-donors/star-complete
+          python3 -I verify.py > fresh.json
+          cmp fresh.json receipt.json
+          python3 -m unittest discover -p test_verify.py -v
+          python3 -I count_supports.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+          path: compiler
+          sparse-checkout: .github/actions/w113-modular-lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: ./compiler/.github/actions/w113-modular-lean
+      - name: Authenticate dependencies and compile the conditional theorem
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          source_dir="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w9061604/vega16/f-only-donors"
+          out="$RUNNER_TEMP/vega-donors"
+          mkdir -p "$out" "$GITHUB_WORKSPACE/receipts"
+          cd "$GITHUB_WORKSPACE/formal"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version | tee "$GITHUB_WORKSPACE/receipts/lean-version.txt"
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$GITHUB_WORKSPACE/receipts/lean-version.txt"
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          env_paths="$(lake env printenv LEAN_PATH)"
+          absolute_paths="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$env_paths")"
+          export LEAN_PATH="$out:$absolute_paths"
+          cp "$source_dir"/inputs/*.lean "$source_dir"/VegaDonors.lean "$source_dir"/star-complete/*.lean "$out/"
+          cd "$out"
+          test "$(git hash-object Interpolation.lean)" = b3b981a118fb65174c65bd515a10f77531fbcdef
+          test "$(git hash-object SupportLift.lean)" = ebd5533934c53532973a9373b319ea2e463e313f
+          test "$(git hash-object W160Mask.lean)" = 54174baa96d7350e1211bd735a4ec250c4d03a22
+          sha256sum *.lean | tee "$GITHUB_WORKSPACE/receipts/sources.sha256"
+          for module in StarCore Interpolation SupportLift W160Mask VegaDonors StarBind; do
+            lean --root=. -o "$module.olean" "$module.lean" 2>&1 | tee "$GITHUB_WORKSPACE/receipts/$module.log"
+          done
+          python3 - "$GITHUB_WORKSPACE/receipts/VegaDonors.log" <<'PY'
+          from pathlib import Path
+          import sys
+          text = Path(sys.argv[1]).read_text()
+          for name in ["preserves_edges", "core_image", "mask_of_table", "mask_of_four_domains", "mask_of_four_image_domains"]:
+              assert f"'W9061604VegaDonors.{name}'" in text, name
+          assert "sorryAx" not in text
+          for file, names in [("StarCore", ["W9061604Star.ordered_sparse"]), ("StarBind", ["W9061604StarBind.star_sparse", "W9061604StarBind.mask_of_star_rows"])]:
+              log = Path(sys.argv[1]).with_name(file + ".log").read_text()
+              for name in names:
+                  assert f"'{name}'" in log, name
+              assert "sorryAx" not in log
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061604-vega16-complete-star-verification
+          path: receipts
