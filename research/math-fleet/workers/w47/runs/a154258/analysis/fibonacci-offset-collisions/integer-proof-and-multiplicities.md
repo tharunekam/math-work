@@ -1,5 +1,7 @@
 # Short integer proof and exact multiplicities
 
+The W47 archive already contains the unconditional classification and a successful Lean 4.33.1 proof. The original mathematical record is 681511bdf83e0f4f845acdee080c40326decf285; the pinned native source is 91a86b4f4938f178f3fa98cbe7221bc76b81fda5 in ../../shift-collisions/formal/classification-native.json. Its Nat.fib interface is NatFibCollision.oriented_exact. That version begins the families at t=6 and lists nine unrestricted smaller collisions. Four of those nine are regular at t=4,5, so beginning the same two families at t=4 leaves exactly five isolated pairs. The prior admissible multiplicity correction agrees. The work here independently verifies the classification and applies it to additional domains. The newly queued native job checks only this alternate proof implementation.
+
 Assume F_i−F_s=F_t²−F_j² with i>s≥2 and t>j≥2. Write D=F_t²−F_j² and D₁=F_t²−F_(t−1)². For t≥6 put k=2t−5, a=F_(t−3), b=F_(t−2), so 0<a<b<2a. Three elementary identities give all necessary bounds:
 
     D₁ − F_(k+2) = b²−a² > 0,

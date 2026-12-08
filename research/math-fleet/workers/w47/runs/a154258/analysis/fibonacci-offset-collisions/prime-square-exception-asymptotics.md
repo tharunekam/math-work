@@ -1,5 +1,7 @@
 # Size of the exact prime-square exception in the original reduction
 
+The W47 archive already contains the unconditional classification and a successful Lean 4.33.1 proof. The original mathematical record is 681511bdf83e0f4f845acdee080c40326decf285; the pinned native source is 91a86b4f4938f178f3fa98cbe7221bc76b81fda5 in ../../shift-collisions/formal/classification-native.json. Its Nat.fib interface is NatFibCollision.oriented_exact. That version begins the families at t=6 and lists nine unrestricted smaller collisions. Four of those nine are regular at t=4,5, so beginning the same two families at t=4 leaves exactly five isolated pairs. The prior admissible multiplicity correction agrees. The work here independently verifies the classification and applies it to additional domains. The newly queued native job checks only this alternate proof implementation.
+
 Let E(X) count distinct integers n≤X for which the submitted reduction's exceptional square m² is the residual of an eligible pair, with m an odd prime and m²≤n<(m+1)². Restricting to n>450 subtracts exactly 92 for X≥450. Write E_idx(X) when each admissible original index pair is counted separately. With φ=(1+√5)/2,
 
     E(X) = [2/(9(log φ)²)] √X log X + O(√X),

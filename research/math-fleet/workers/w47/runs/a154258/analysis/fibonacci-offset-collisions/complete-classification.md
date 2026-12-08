@@ -1,5 +1,7 @@
 # All equalities between two admissible Fibonacci-square offsets
 
+The W47 archive already contains the unconditional classification and a successful Lean 4.33.1 proof. The original mathematical record is 681511bdf83e0f4f845acdee080c40326decf285; the pinned native source is 91a86b4f4938f178f3fa98cbe7221bc76b81fda5 in ../../shift-collisions/formal/classification-native.json. Its Nat.fib interface is NatFibCollision.oriented_exact. That version begins the families at t=6 and lists nine unrestricted smaller collisions. Four of those nine are regular at t=4,5, so beginning the same two families at t=4 leaves exactly five isolated pairs. The prior admissible multiplicity correction agrees. The work here independently verifies the classification and applies it to additional domains. The newly queued native job checks only this alternate proof implementation.
+
 For any indices i>s≥2 and t>j≥2, the equality F_i+F_j² = F_s+F_t² holds exactly in the following cases (before even imposing any parity restriction).
 
 * For any t≥4, j=t−2 and either (i,s)=(2t−1,2t−3) or (i,s)=(2t,2t−1).
