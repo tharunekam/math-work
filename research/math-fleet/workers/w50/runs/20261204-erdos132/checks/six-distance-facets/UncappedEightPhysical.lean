@@ -3,7 +3,8 @@ import SixPinChartEligibility
 import Mathlib.Data.List.Perm.Basic
 
 namespace Erdos132.SixPinMeasurements
-open Finset Erdos132.SixPinClique (Bank)
+open Finset
+open Erdos132.SixPinClique (Bank)
 open Erdos132.ScarceColourCover (spectrum)
 open Erdos132.SixPinPairCensus (observed eligible)
 open Erdos132.UncappedPairBound (spokes joined deleteZero special)
@@ -24,7 +25,7 @@ theorem Chart.joined_labels {A} (q : Chart A) (bank : Bank) (fit : q.matches ban
   have app (l r : List (Fin 11 × Fin 11)) : q.hues (l++r)=q.hues l++q.hues r:=List.map_append
   have star (j : Fin 5) : spokes (q.starCode j)=q.hues (spokeEdges j):=q.spoke_labels j
   simp only [joined,pairFrame,q.pin_labels bank fit,star,app]
-  rfl
+  all_goals rfl
 
 theorem Chart.delete_labels {A} (q : Chart A) (bank : Bank) (fit : q.matches bank)
     (a b : Fin 5) :
@@ -33,7 +34,7 @@ theorem Chart.delete_labels {A} (q : Chart A) (bank : Bank) (fit : q.matches ban
   have drop (l : List (Fin 11 × Fin 11)) (n : Nat) : q.hues (l.drop n)=(q.hues l).drop n:=List.map_drop
   have star (j : Fin 5) : spokes (q.starCode j)=q.hues (spokeEdges j):=q.spoke_labels j
   simp only [deleteZero,deleteFrame,q.pin_labels bank fit,star,app,drop]
-  rfl
+  all_goals rfl
 
 /-- Every observed eight-point extension uses the old signed pair bank,
 or is exactly the newly admitted root-4 join. The ambient eleven-site set has
