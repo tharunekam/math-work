@@ -1,0 +1,27 @@
+# A growing presieve for every original H2 input
+
+Let m be any sufficiently large prime. Put L=log log m and z=L sqrt(log L), and let u=F_i+F_j²≤2m be any of the registered eligible offsets, with i,j≥2 and at least one Fibonacci value odd. There are at least (log m)^(2−o(1)) **distinct** positive odd competitors r=m²+u−F_s−F_t², all strictly below m², every one coprime to the product of the primes ≤z. The error o(1) is uniform in the original indices and offset. In particular this positive result is pointwise in the prime root as well as the H2 input. It does not require a typical root, an unsolved conjecture, or a hypothesis on u other than the original one.
+
+## A short simultaneous index period
+
+For every p>5 the characteristic roots α,β of X²−X−1 are distinct nonzero elements of the quadratic field over F_p, with αβ=−1. In the split case both have order dividing p−1; in the nonsplit case α^p=β and β^p=α, so both orders divide 2(p+1). The same Binet recurrence in the finite field shows the entire Fibonacci state has one of these periods. For 2,3,5 one may include their respective periods 3,8,20. Take T to be the lcm of 3,8,20 and all p−1 and 2(p+1) for 5<p≤z. It is a simultaneous Fibonacci period. We need only
+\[
+ \log T \ll z\,\frac{loglog z}{log z}.
+\]
+Here is the estimate explicitly. Let x=z+1 and split prime divisors q of the lcm at x/log x. The first powers of the smaller q cost O(x/log x) by the elementary Chebyshev bound. All additional prime powers of exponent ≥2 in the factorization cost O(sqrt(x) log x), by bounding the total contribution for q≤sqrt(x) by log(2x) each. The leading factor 2 in the definition costs O(1) outside this accounting. For q>x/log x dividing p±1 write p=aq±1 with a≤2 log x. The number of such primes q up to (x+1)/a is
+\[
+ \ll \frac{x}{\varphi(a)(log x)^2}
+\]
+uniformly for those a, for either sign. Indeed the Brun–Selberg upper sieve on n(an±1) has two excluded classes at primes not dividing 2a and one at odd primes dividing a. The extra Euler factor is bounded by a constant times a/φ(a), since [(p−1)/(p−2)]/[p/(p−1)] is 1+1/(p(p−2)). Odd a contributes at most the small even exception. Taking a fixed small positive power of x/a for the sieve limit makes the remainder negligible uniformly: the number of roots at squarefree d is at most 2^ω(d) and its exact counting error is bounded by that number. This is the standard two-linear-form upper sieve; see the worked n(an+1) calculation in Chapter 12 of the AMS sieve notes, https://www.ams.org/bookstore/pspdf/gsm-134-prev.pdf and Kevin Ford, *Sieve Methods*, §3, https://ford126.web.illinois.edu/sieve2023.pdf . Summing the displayed bound uses sum_(a≤Y)1/φ(a) ≪ log(2Y), obtained by expanding a/φ(a)=sum_(d|a) μ²(d)/φ(d). Multiplying by log(2x) bounds the contribution of all the large q. This proves the estimate without an assumption on primes of the form aq±1.
+
+Consequently log T = O(L log log L / sqrt(log L))=o(L). Thus T=(log m)^o(1). More generally any z=z(m) tending to infinity with z log log z / log z=o(log log m) is allowed. For any fixed ε>0 one can take z=c_ε L log L/log log L while keeping T≤(log m)^ε.
+
+## Construction and distinctness
+
+Let v=log_φ m, where φ is the golden ratio. Select all s in [1.15v,1.25v] congruent to i modulo T, and all t in [0.75v,0.80v] congruent to j modulo T. Every residue class has ≫v/T representatives in each interval. We have F_s=O(m^1.25), F_t² between constant multiples of m^1.50 and m^1.60, and the latter dominates u≤2m. Hence 0<F_s+F_t²−u<m²−3. At each small prime, F_s+F_t²≡u, so the competing residual is congruent to the invertible m². This proves oddness, coprimality to the primorial, the strict separation from m² and all eligibility constraints. For fixed t the F_s are distinct. Distinct squared-index rows cannot collide: consecutive squared Fibonacci values in that range differ by ≫m^1.50, more than the entire ordinary-index span O(m^1.25). Thus the number of distinct r is ≫(log m/T)²=(log m)^(2−o(1)). A matching with no repeated ordinary or squared index has size ≫log m/T. At fixed ε one may simultaneously use the stronger z above and get ≫_ε(log m)^(2−2ε) competitors.
+
+The construction also works with any auxiliary height X tending to infinity in place of the power windows for m. Specifically set v=log_φ X, choose s in [0.55v,0.62v] and t in [0.38v,0.42v] in their prescribed classes. Whenever u≤sqrt(X), X≤m², and log X/T→infinity, this yields ≫(log X/T)² distinct eligible z-rough competitors with displacement strictly between 0 and X. Every assertion follows by the same inequalities, with the squared term now between constants times X^0.76 and X^0.84.
+
+## Composite witnesses on the genuinely obstructed prime roots
+
+Combine this with W47's earlier signed-displacement progressions. On the unbounded prime roots for which u=2 has no prime residual within X=exp(c(log m)^(1/3)) of m², the inner window nevertheless contains (log m)^(2/3−o(1)) distinct eligible z-rough **composites**. On the simultaneous obstructed sequence, with X=exp(c(log m)^(1/5)), every eligible u≤sqrt(X) has at least (log m)^(2/5−o(1)) such composites in that same inner window. Here T=(log m)^o(1) indeed remains negligible compared with log X. The simultaneous obstruction and its unconditional prime-root construction are at 752be267696c0e54e68bb072226be0ced8856cb0. This explains exactly how much of the H2 proper-divisor exclusion the pointwise presieve establishes. The remaining range z<p<m is still essential to the unbounded theorem.
