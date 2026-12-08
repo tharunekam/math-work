@@ -1,0 +1,11 @@
+# Direct signed cover of every star on seven sparse pins
+
+The 36 seven-site roots permit 2,812,500 raw stars, with the seven squared-distance labels independently drawn from five names. Exactly 208 are in the retained tables. A further 101,954 already contain fourteen equal distances on the 28 edges. Every one of the other 2,710,338 stars contains a particular signed impossible word. The selected witnesses have four sites in 61,767 stars, five in 2,633,831, six in 14,738 and seven in two.
+
+A partial star specifies the new distances only at the old vertices of its actual impossible subword. These 2,710,338 rejections use 97,642 partial stars across all 36 roots and 1,898 distinct signed source words. The number of selected rules by subword order is 139, 87,716, 9,785 and 2 respectively. Each rule independently verifies all edges of the selected impossible word, a site injection into the eight vertices, and an injection of all its hue labels into the five physical values. All completions of that partial star therefore share the same geometric contradiction.
+
+The cover first finds monochromatic four-site impossibilities and the complete signed five-site library. It adds the original exact six-site witnesses for individual terminals. For the remaining 7,121 visited raw stars it normalizes physical six- or seven-site subsets against their direct signed catalogues and projects the resulting witness. This computation uses the positive list only to select the 208 permitted output stars. It needs no assumption that all five-, six-, or seven-site physical subwords belong to an external positive list.
+
+The format follows `six-pin-star-rules` with seven pins. Fields are root index, old-pin mask, compact base-five assignment in increasing pin order, source index, little-endian nibble-packed site map, and nibble-packed hue map. Source IDs refer to `seven-star-direct/sources.txt`, which extends the existing eleven-site table with the exceptional order-seven word and additional upper signed rows. Every row contains the new vertex, index 7.
+
+Run `node seven-star-direct/check.mjs .` from the containing packet to recompute all 36 root covers and verify every stored row. This is an exact calculation. The corresponding all-input Lean grade is tracked separately.
