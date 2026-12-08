@@ -35,7 +35,7 @@ def char(R,z):
         if m:a=[x-m*y for x,y in zip(a,t)]
     a[3]%=1;return tuple(a)
 
-def census():
+def census(record=None):
     current={()};levels=[]
     for rank in range(4):
         groups=defaultdict(int);example={};nxt=set()
@@ -47,6 +47,7 @@ def census():
                 v=char(R,z);w=tuple(-t for t in v[:3])+((-v[3])%1,)
                 colors.setdefault(min(v,w),z)
             n=len(colors);groups[n]+=1
+            if record is not None:record(R,3-rank,n)
             if n not in example:example[n]=[[str(x) for x in r] for r in R]
             if rank==3:continue
             for a,b in combinations(colors.values(),2):
