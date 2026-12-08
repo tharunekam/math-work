@@ -1,0 +1,45 @@
+# A joint normal law for the total number of prime factors of the 28 original square residuals
+
+Let D be the fixed set of 28 displacements for the three original Fibonacci inputs at a common prime square. Choose S ⊆ D. For each x take the reduced class R modulo Q from the preceding construction, where Q ≤ (log x)^700. Put L = log log x, T = log L, and z = x^(1/L). Choose m uniformly from the primes in (x,2x] congruent to R modulo Q for which no prime ≤ z divides any m²+d with d in S. When S is empty the last condition is vacuous. Let ω count distinct rational prime factors. For d outside S write c_d = #{p prime : p divides Q and p divides R²+d}. This deterministic term counts precisely the prime factors forced by the fixed part of the progression, regardless of their valuations.
+
+The following 28 random variables converge jointly to independent standard normal laws as x tends to infinity.
+
+* For d in S take (ω(m²+d) − T)/√T.
+* For d outside S take (ω(m²+d) − c_d − L)/√L.
+
+One may keep any fixed finite list of disjoint exponent windows (z^a,z^b], with 1 ≤ a < b < ∞. The counts of prime factors of each marked value in those windows converge jointly to independent Poisson laws of means log(b/a). In the limit they are independent of all 28 normal coordinates. The conclusion continues to hold upon requiring squarefreeness of every marked value and prime comparison centers of all 28 types in every interval of length x/(log x)^J of the same square shell, for fixed J.
+
+In particular, with S=D, a relative proportion tending to one of these prime roots have all 28 original residuals squarefree and pairwise coprime, with each containing (1+o(1)) log log log x prime factors in the sense of convergence in probability. Their product has (28+o(1)) log log log x distinct prime factors. These assertions still hold conditional on any fixed positive-probability choice of the finite Poisson-window counts. The result describes the actual number of distinct prime divisors of the full integer m²+d.
+
+## Truncation and local probabilities
+
+Set w=(log x)^701 and Y=x^(1/T^(1/4)). Eventually Q<w<z<z^B<Y for any fixed B>1. Choose B larger than all the finite window endpoints. Count bulk factors in (z^B,Y] for marked d and in (w,Y] for unmarked d. Keep the finite-band counts as additional variables. For p>w the nonzero root sets of different quadratics are disjoint. Indeed, a common root would make p divide the fixed nonzero difference of the two displacements. Every such p is prime to Q. Let ρ_d(p) be the number of nonzero roots of t²+d, and let ρ_S(p) count the union of the marked root sets. Define
+
+    h_d(p) = ρ_d(p)/(p−1)                                  if p>z,
+    h_d(p) = ρ_d(p)/(p−1−ρ_S(p))                           if w<p≤z and d is unmarked.
+
+The second denominator accounts for the condition already placed on the prime root. If p is assigned to an unmarked value, its roots ensure the marked polynomials are units at p. Inserting this assignment therefore removes that prime from the auxiliary roughness sieve. There is no marked bulk or marked Poisson variable with a prime at most z.
+
+For each bulk or window variable i let μ_i be the sum of its h_d(p) over its own prime interval. Beyond fixed exceptional primes ρ_d=1+χ_d for the fixed nonprincipal quadratic character of −d. The prime number theorem for a fixed modulus and Mertens' formula show that the marked bulk mean is T−(log T)/4−log B+o(1), and that the unmarked bulk mean is L−log(701L)−(log T)/4+o(1). For the latter the correction made to the reciprocal denominator below z is O(Σ_{p>w}p^−2)=o(1). The fixed-window means tend to log(b/a). In particular the bulk means differ from T and L by o(√T) and o(√L), respectively.
+
+## Quantitative joint factorial moments
+
+For any fixed orders r_i and any fixed A>0, under the roughness condition the expectation of the product of the falling factorials of the truncated counts equals
+
+    ∏ μ_i^r_i + o(L^−A).
+
+Here the comparison uses the actual local sums μ_i, so a changing small error in a prime harmonic sum is never differentiated or amplified. To verify the formula, expand the falling factorials into ordered assignments. Repeated primes within the same coordinate are excluded by definition. For distinct coordinates the intervals are disjoint within each polynomial, and the disjoint root sets rule out shared primes across polynomials. The product t of assigned primes is ≤Y^(Σ r_i)=x^o(1). Remove the primes of t from the roughness sieve. The main term from a fixed assignment is its product of root probabilities times the sieve product V_Q(z), with exactly the denominator corrections in h_d for primes of t up to z. At level x^(1/3) the upper and lower fundamental-lemma weights have relative main-term error O(exp(−cL)) uniformly in these deletions, for some c>0. The dimension and its upper-product constant come from the same finite fixed polynomial system as in the preceding joint Poisson proof. Deleting primes only lowers the product used for the upper dimension condition. For the empty marked set the sieve product is one and no weights are needed.
+
+With v the sieve modulus, vt≤x^(1/3+o(1))<x^(2/5). Although the auxiliary weights depend on t, their absolute values are bounded by one and in each sum v is coprime to t. The total remainder is bounded by the weighted Bombieri–Vinogradov sum at Qvt from the preceding proof. Each squarefree product has at most a fixed divisor-power weight of possible assignments, CRT residues and splittings. Arbitrarily high log savings are available. After division by the rough-root count the error is o(L^−A) for every fixed A; its leading lower bound is x/(log x)^C for a fixed C. The relative fundamental-lemma error times O_r((1+L)^r) has the same precision, as does the denominator normalization. In replacing the ordered mutually distinct main-term sum by unrestricted products of the local sums, each identification costs O(Σ_{p>w}p^−2) times a fixed power of 1+L. This proves the formula.
+
+Compare the resulting mixed factorial moments with those of independent Poisson variables of the same means μ_i. Every fixed mixed centered moment is a polynomial in the factorial moments and the μ_i with coefficients of at most polynomial size in L. The arbitrary precision just proved survives this change of basis. After division by √μ_i for each centered bulk coordinate, the comparison variables converge in moments to independent standard normals there and independent finite Poisson laws on the window coordinates. These joint limit laws have moment generating functions around zero and are moment-determinate. The multivariate method of moments gives the joint convergence.
+
+## Recovering the full original integers
+
+Each m²+d is at most 5x² for large x. Primes above Y can contribute at most log(5x²)/log Y=O(T^(1/4)) distinct factors to any one original value. This deterministic error is o(√T) and o(√L). Marked values have no factors at most z, and the total count in (z,z^B] has bounded expectation by the finite-band result. Its contribution divided by √T vanishes in probability.
+
+For each unmarked d, primes dividing Q contribute exactly c_d. All are ≤w. The other distinct prime factors at most w contribute O(T) in conditional expectation. For completeness, for p≤w with p not dividing Q, count the roots of t²+d modulo p which are nonzero and survive all marked exclusions. Away from a fixed finite set there are at most two such roots, and the local conditional density is at most 2/(p−1−ρ_S(p))=O(1/p). The finite exceptional primes contribute at most a constant to ω. Sum the upper fundamental-lemma estimates with p removed from the sieve whenever assigned. Here p≤w=x^o(1) and the summed progression errors satisfy the same weighted Bombieri–Vinogradov bound. The harmonic sum is O(log log w)=O(T). Since T=o(√L), Markov's inequality removes these small nonforced factors on the unmarked scale. This proves recovery of the claimed full counts. The earlier square-divisor and bad-shell estimates discard a set of relative size o(1); this preserves joint weak convergence. Common factors among marked values divide fixed differences and thus cannot survive joint roughness for large x. Conditioning on a fixed window atom uses half-integer box boundaries and the positive limiting mass of that atom.
+
+## Dependencies
+
+The displacement catalogue, admissible classes, weighted progression estimate, large-square-divisor estimate and same-shell comparison estimates are as in commits 22ead9e12fa3c2c1a9a86d247e43afddea837951, 1d8799c9e1e5ea9a2d2e757cb66a99bee5ad161b and e28d77ed168c7d9bd8c99ee92cdae72989d0696e. The quantitative fundamental lemma is Theorem 3.6 of Kevin Ford's *Sieve Methods Lecture Notes*, https://ford126.web.illinois.edu/sieve2023.pdf. For the general sieve-moment approach see A. Granville and K. Soundararajan, *Sieving and the Erdős–Kac theorem*, https://arxiv.org/abs/math/0606039. The derivation above is a written analytic result and has no Lean kernel receipt.
