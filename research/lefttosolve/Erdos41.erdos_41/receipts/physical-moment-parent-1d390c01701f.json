@@ -1,0 +1,136 @@
+{
+  "source_commit": "1d390c01701fca0e48d2a015477153520c8f50d5",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47897571524",
+  "targets": [
+    "PhysicalParentGaps",
+    "PhysicalMomentSecantLine"
+  ],
+  "lean_path": ".",
+  "modules": [
+    {
+      "module": "ListTripleBridge",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean",
+      "source_sha256": "8e3830f531f4a084ee20e7807e922dd9777e55b084aaea122dce04c25da6bc65",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "ListTripleBridge.olean",
+        "ListTripleBridge.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.ListTripleBridge.rectangle' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.quotient_iff' does not depend on any axioms\n'Erdos41.ListTripleBridge.permutation_quotient_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.ListTripleBridge.list_iff_multiset_quotient' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 28880,
+      "seconds": 0.152,
+      "validated": true
+    },
+    {
+      "module": "PrimitiveGapExclusion",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PrimitiveGapExclusion.lean",
+      "source_sha256": "62a2fa9087d8c78c00d7271cce785f85334e73446bd5d3cefa612ea91acbf546",
+      "requires": [
+        "ListTripleBridge"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrimitiveGapExclusion.olean",
+        "PrimitiveGapExclusion.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PrimitiveGapExclusion.excludes' depends on axioms: [propext, Quot.sound]\n'Erdos41.PrimitiveGapExclusion.uniform_gap' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 13416,
+      "seconds": 0.243,
+      "validated": true
+    },
+    {
+      "module": "PhysicalParentGaps",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalParentGaps.lean",
+      "source_sha256": "771b7c31742ad7a39752375fc41fad18777e62337df13e710bb29787d396c163",
+      "requires": [
+        "PrimitiveGapExclusion"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PhysicalParentGaps.olean",
+        "PhysicalParentGaps.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PhysicalParentGaps.allowed' depends on axioms: [propext, Quot.sound]\n'Erdos41.PhysicalParentGaps.at_most_two' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 12368,
+      "seconds": 0.16,
+      "validated": true
+    },
+    {
+      "module": "MomentPairCoordinates",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/MomentPairCoordinates.lean",
+      "source_sha256": "19341b33401c8db6ce23eb27ad3c21b78964f6395e5cf0c68e61ae2eee5c7c11",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "MomentPairCoordinates.olean",
+        "MomentPairCoordinates.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.MomentPairCoordinates.cubic_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.MomentPairCoordinates.discriminants' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.MomentPairCoordinates.secant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.MomentPairCoordinates.fourth_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 48216,
+      "seconds": 0.789,
+      "validated": true
+    },
+    {
+      "module": "PhysicalMomentSecantLine",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalMomentSecantLine.lean",
+      "source_sha256": "a1bdade2ee8f8267a894a6a4e4177309472753b95beed776c7b1504f18c10e54",
+      "requires": [
+        "MomentPairCoordinates"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PhysicalMomentSecantLine.olean",
+        "PhysicalMomentSecantLine.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PhysicalMomentSecantLine.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PhysicalMomentSecantLine.zero_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 18688,
+      "seconds": 0.327,
+      "validated": true
+    }
+  ],
+  "all_passed": true
+}
