@@ -1,0 +1,44 @@
+{
+  "module": "SunResidueMask",
+  "sha256": "8510a4c358aefcc7a9a1e0325238d83dd26b0d821314ebba95f551c82c6c9949",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M",
+        "780",
+        "-DwarningAsError=true",
+        "-o",
+        "SunResidueMask.olean",
+        "SunResidueMask.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_s": 13.39
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunResidueMask"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_s": 20.61
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "SunResidueAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunResidueMask.compressed_sound' depends on axioms: [propext, Quot.sound]\n'SunResidueMask.supplied_sound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "audit_source": "import SunResidueMask\n#print axioms SunResidueMask.compressed_sound\n#print axioms SunResidueMask.supplied_sound\n"
+}
