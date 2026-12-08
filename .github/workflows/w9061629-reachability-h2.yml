@@ -1,0 +1,203 @@
+name: Check the fifteen-point Erdős 107 reachability proof
+on:
+  push:
+    branches: [research/math-fleet/w9061629]
+    paths:
+      - 'research/math-fleet/workers/w9061629/submission/check-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: w9061629-reachability-stock
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    defaults:
+      run:
+        shell: bash
+    env:
+      LEAF: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean
+      SUBMISSION: research/math-fleet/workers/w9061629/submission
+      CANONICAL_PIN: b2ae2886c23d88aba913cf87924102d09b43ed4c
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Read this immutable verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061629/submission/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean
+            /research/math-fleet/workers/w9061629/submission/check-request.json
+      - name: Read the accepted statement, reduction and stock checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b2ae2886c23d88aba913cf87924102d09b43ed4c
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - name: Pin the source, validate prerequisites, and run the stock lint
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          git -C submission rev-parse HEAD | tee results/worker.commit
+          git -C canonical rev-parse HEAD | tee results/canonical.commit
+          test "$(cat results/worker.commit)" = "$GITHUB_SHA"
+          test "$(cat results/canonical.commit)" = "$CANONICAL_PIN"
+          cp "submission/$SUBMISSION/check-request.json" results/
+          cp "submission/$SUBMISSION/$LEAF" "canonical/$LEAF"
+          cp "canonical/$LEAF" results/
+          mkdir -p results/reductions
+          cp canonical/reductions/*.lean results/reductions/
+          cd canonical
+          echo 'c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a  tools/check.sh' | sha256sum --check
+          python3 -I - <<'PYTHON'
+          import hashlib, json, os, pathlib, subprocess
+          proof = pathlib.Path(os.environ['LEAF'])
+          req = json.loads(pathlib.Path('../results/check-request.json').read_bytes())
+          for row in req['declared_ancestors']:
+              actual = subprocess.check_output(['git','hash-object',row['path']], text=True).strip()
+              assert actual == row['blob'], (row, actual)
+          for path, key in [('tools/check.sh','checker_blob'),('tools/lint.py','lint_blob')]:
+              assert subprocess.check_output(['git','hash-object',path], text=True).strip() == req[key]
+          data = proof.read_bytes()
+          blob = subprocess.check_output(['git', 'hash-object', str(proof)], text=True).strip()
+          assert req['path'] == str(proof)
+          assert 0 < len(data) == req['bytes']
+          assert blob == req['git_blob']
+          assert hashlib.sha256(data).hexdigest() == req['sha256']
+          assert json.loads(pathlib.Path('data/catalog.json').read_bytes())['meta']['upstreamCommit'] == os.environ['FC_PIN']
+          PYTHON
+          sha256sum "$LEAF" tools/{check.sh,lint.py,oma_audit.lean,oma_stage.lean} > ../results/input-sha256.txt
+          git diff --exit-code -- tools data reductions
+          python3 -I tools/lint.py "$LEAF" data/catalog.json > ../results/lint.json
+          cat ../results/lint.json
+          python3 -I -c 'import json; assert json.load(open("../results/lint.json"))["ok"]'
+      - name: Provision the stock environment on the runner's ephemeral volume
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma-w9061629
+          sudo chown "$(id -u):$(id -g)" /mnt/oma-w9061629
+          scratch=/mnt/oma-w9061629
+          # The registered reductions import FormalConjectures.ErdosProblems.«107» and Mathlib.Tactic.
+          # Select the larger mount of the two ordinary GitHub runner scratch locations.
+          if (( $(df --output=avail -B1 "$RUNNER_TEMP" | tail -1) > $(df --output=avail -B1 "$scratch" | tail -1) )); then
+            scratch="$RUNNER_TEMP/oma-w9061629"
+            mkdir -p "$scratch"
+          fi
+          df -hT "$scratch" | tee results/disk-before.txt
+          free -h | tee results/memory-before.txt
+          # The runner is job-local. If the chosen volume is small, free only
+          # unused preinstalled mobile/managed SDKs on the same filesystem.
+          for sdk in /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc; do
+            if (( $(df --output=avail -B1 "$scratch" | tail -1) < 26000000000 )) && [[ -d "$sdk" ]] &&
+                [[ "$(stat -c %d "$sdk")" = "$(stat -c %d "$scratch")" ]]; then
+              sudo rm -rf -- "$sdk"
+            fi
+          done
+          echo "OMA_FC=$scratch/fc" >> "$GITHUB_ENV"
+          echo "OMA_SCRATCH=$scratch" >> "$GITHUB_ENV"
+          cd "$scratch"
+          curl --fail --location --retry 4 --retry-all-errors --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$scratch/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          git init -q fc
+          git -C fc remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C fc fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$FC_PIN"
+          git -C fc checkout --detach --quiet FETCH_HEAD
+      - name: Install exact Mathlib cache and verify dependency pins
+        run: |
+          set -euo pipefail
+          cd "$OMA_FC"
+          test "$(git rev-parse HEAD)" = "$FC_PIN"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$GITHUB_WORKSPACE/results/lean-version.txt"
+          # Use the catalog project's normal cache command, with one retry for transport failures.
+          lake exe cache get > "$GITHUB_WORKSPACE/results/cache.log" 2>&1 ||
+            lake exe cache get >> "$GITHUB_WORKSPACE/results/cache.log" 2>&1
+          tail -10 "$GITHUB_WORKSPACE/results/cache.log"
+          python3 -I - <<'PYTHON'
+          import json, os, pathlib, subprocess
+          deps = {}
+          for item in json.loads(pathlib.Path('lake-manifest.json').read_bytes())['packages']:
+              actual = subprocess.check_output(['git','-C', '.lake/packages/'+item['name'], 'rev-parse','HEAD'], text=True).strip()
+              assert actual == item['rev'], (item['name'], actual, item['rev'])
+              deps[item['name']] = actual
+          assert deps['mathlib'] == os.environ['MATHLIB_PIN']
+          out = pathlib.Path(os.environ['GITHUB_WORKSPACE'], 'results')
+          (out/'dependency-pins.json').write_text(json.dumps(deps, indent=2)+'\n')
+          PYTHON
+          df -hT "$OMA_FC" | tee "$GITHUB_WORKSPACE/results/disk-ready.txt"
+      - name: Run the unmodified stock checker on the complete proof
+        run: |
+          set -euo pipefail
+          cd canonical
+          out="$GITHUB_WORKSPACE/results"
+          set +e
+          /usr/bin/time -v -o "$out/stock.resources" bash tools/check.sh "$LEAF" "$out/verdict.json" > "$out/stock.log" 2>&1
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$out/stock.exit"
+          cat "$out/stock.log"
+          if [[ -f "$out/verdict.json" ]]; then cat "$out/verdict.json"; fi
+          test "$status" -eq 0
+          python3 -I - <<'PYTHON'
+          import json, os, pathlib
+          v = json.loads(pathlib.Path(os.environ['GITHUB_WORKSPACE'],'results','verdict.json').read_bytes())
+          assert v['file'] == os.environ['LEAF'] and v['ok'] is True and v['verdict'] == 'accepted', v
+          assert v['target'] == 'OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2' and not v['errors'], v
+          PYTHON
+      - name: Independently replay the submitted module in the stock Lean kernel
+        run: |
+          set -euo pipefail
+          cd "$OMA_FC"
+          out="$GITHUB_WORKSPACE/results"
+          cp "$GITHUB_WORKSPACE/canonical/$LEAF" E107ReachabilityCandidate.lean
+          obj=.lake/build/lib/lean/E107ReachabilityCandidate.olean
+          set +e
+          /usr/bin/time -v -o "$out/compile.resources" timeout 3600 lake env lean -j1 -DElab.async=false -o "$obj" E107ReachabilityCandidate.lean > "$out/compile.log" 2>&1
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$out/compile.exit"
+          cat "$out/compile.log"
+          test "$status" -eq 0
+          sha256sum "$obj" > "$out/proof-object.sha256"
+          set +e
+          /usr/bin/time -v -o "$out/kernel.resources" timeout 3600 lake env leanchecker E107ReachabilityCandidate > "$out/kernel.log" 2>&1
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$out/kernel.exit"
+          cat "$out/kernel.log"
+          test "$status" -eq 0
+      - name: Preserve immutable inputs, diagnostics, performance and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-reachability-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
