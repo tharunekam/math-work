@@ -39,7 +39,7 @@ theorem replacement_ge_selector (hn : 2 ≤ n) (G : SimpleGraph (Cube n))
   exact hle
 
 /-- Marked half-retention selector; the mark may have either sign. -/
-def marked (a : ℝ) (b : Fin n → ℝ) : Fin n → ℝ := fun i => 1/2 + a*b i
+noncomputable def marked (a : ℝ) (b : Fin n → ℝ) : Fin n → ℝ := fun i => 1/2 + a*b i
 
 theorem marked_in_unit (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1/2)
     (b : Fin n → ℝ) (hb : ∀ i, |b i| ≤ 1) : InUnitCube (marked a b) := by
