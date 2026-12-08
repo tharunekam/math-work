@@ -1,0 +1,110 @@
+{
+  "checked_utc": "2026-12-08T06:00:20.054191+00:00",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M600",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSieveCapacity.olean",
+        "lemmas/SunSieveCapacity.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunSieveWindows.escape_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "lemmas.SunSieveCapacity"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M600",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSieveWindows.olean",
+        "lemmas/SunSieveWindows.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunSieveWindows.escape_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSieveWindows.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "lemmas.SunSieveWindows"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M600",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSieveDistinct.olean",
+        "lemmas/SunSieveDistinct.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunSieveWindows.distinct_offsets' depends on axioms: [propext, Quot.sound]\n'SunSieveWindows.two_distinct_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "lemmas.SunSieveDistinct"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "source_sha256": {
+    "lemmas/SunSieveCapacity.lean": "7d49930f7253ceb515c1bc24e050e219f45e9063ae7e05737ee663e58908b7b1",
+    "lemmas/SunSieveWindows.lean": "cfebf7485fbfb636b3e8b9d2006336b074fa5da8b14c2a64063c14d5277f47c7",
+    "lemmas/SunSieveDistinct.lean": "79057a2260b52190b393975e7e720f40303344c7158a587550141ecd4bae8c9e"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "project": "https://github.com/tharunekam/math-work",
+  "scope": "Core Lean research lemmas for the primitive odd-odd offset grid. Each module compiles and independently passes leanchecker. No registered full-problem checker was invoked.",
+  "lean_path": "The three sources in lemmas/, plus the stock Init modules bundled with the Lean 4.33.1 release.",
+  "tactics": "The finite decidable tables use kernel reduction.",
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "arithmetic": {
+    "rows": 42,
+    "columns": 9,
+    "positive_distinct_residuals_per_fitting_rectangle": 2,
+    "inert_primes": [
+      3,
+      7,
+      11,
+      19,
+      23,
+      31,
+      43,
+      47,
+      59
+    ],
+    "row_caps_other_than_three": [
+      14,
+      9,
+      5,
+      4,
+      3,
+      2,
+      2,
+      2
+    ],
+    "total_row_cap": 41
+  }
+}
