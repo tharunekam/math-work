@@ -173,7 +173,7 @@ function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8){
   for(let d=1;d<=2*(layers-1);d++)bad=times(bad,minus(shift([one],2*order*d),[one]));
   return matchOutside(R,s,old,proj,bad,8-old.length);
 }
-function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8) {
+function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null) {
   const {one,zero,root,plus,minus,times,shift,gcd,without,pack}=R;
   const scale=layers-1,S=shift([one],scale),A=[],B=[],coords=[],old=[];
   for(let a=0;a<layers;a++)for(let j=0;j<order;j++)if(!omitted.includes(a*order+j)){
@@ -217,7 +217,7 @@ function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8) {
           if(i===test.length){
             if(!P.length){output.add("GENERIC");return}
             P=without(P,circle);for(const p of axes)P=without(P,p);
-            if(P.length>1)output.add(pack(P));return;
+            if(P.length>1){output.add(pack(P));if(collect)collect({p:pack(P),x:pack(X),y:pack(Y),d:pack(D)});}return;
           }
           for(const e of unused){const f=equations[test[i]][e],q=f.length?(P.length?gcd(P,f):without(f,bad)):P;
             if(q.length!==1)visit(q,i+1,unused.filter(v=>v!==e))}
@@ -285,6 +285,7 @@ function extendRootAtoms(data,R){
   function run(P,sites){
     const points=[...rows,[[],[],constant]];
     for(const q of sites){
+      if(q.x!==undefined){points.push([parse(q.x),parse(q.y),parse(q.d)]);continue;}
       const N=parse(q.n),D=parse(q.d);
       points.push([times(N,mono(degree+q.axis,q.phase)),times(N,mono(degree-q.axis,-q.phase)),times(D,S)]);
     }
@@ -357,7 +358,7 @@ function rationalCircleField(order){
    primitive:P.prim,gcd:P.gcd,quo:P.quo,without:P.without,constPoly:n=>[BigInt(n)],pack:p=>p.map(String).join(";")};
 }
 
-module.exports={integerPolynomials,circleField,rationalCircleField,offaxisCircleFamily,axialCircleFamily,candidatesAtAtoms,extendRootAtoms};
+module.exports={integerPolynomials,circleField,rationalCircleField,offaxisCircleFamily,axialCircleFamily,rootAtoms,candidatesAtAtoms,extendRootAtoms};
 if(require.main===module){
 const families = [[2,4,[]],[3,3,[0]],[3,3,[3]],[5,2,[0,1]],[5,2,[0,2]],[5,2,[0,5]],[4,2,[]]];
 const expectedBounds=[11,9,10,9,9,9,14];

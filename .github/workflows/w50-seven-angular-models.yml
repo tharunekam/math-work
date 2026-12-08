@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_seven_generic_models.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_seven_chords.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/seven-angular-charts.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_seven_joint_coordinates.js
 permissions:
   contents: read
 jobs:
@@ -31,6 +32,8 @@ jobs:
             git rev-parse HEAD
             node --version
             node verify_seven_generic_models.js "${{ matrix.shard }}" 4
+            if [[ "${{ matrix.shard }}" == 0 ]]; then node verify_seven_joint_coordinates.js 0; fi
+            if [[ "${{ matrix.shard }}" == 2 ]]; then node verify_seven_joint_coordinates.js 38; fi
           } | tee "$RUNNER_TEMP/seven-angular-extensions.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
