@@ -74,4 +74,35 @@ theorem upper_of_catalogue_coverage {listed : Nat → Prop}
     simpa only [reflect,inv] using hh.symm
 
 #print axioms upper_of_catalogue_coverage
+/-- It suffices to cover the 21+19 boards once dense left halves have a
+40-point ceiling. Reversing the ambient board before deletion means only
+the listed orientation needs a saturation certificate. -/
+theorem upper_of_twenty_one_nineteen {listed : Nat → Prop}
+    (dense : ∀ t : Nat → Bool, Free t 90 → 23 ≤ count t 0 45 → count t 0 90 ≤ 40)
+    (coverage : ∀ t : Nat → Bool, Free t 90 → count t 0 45 = 21 → count t 45 45 = 19 →
+      ∃ w, listed w ∧ ∀ i, i < 90 → t i = w.testBit i)
+    (maximal : ∀ w, listed w → Saturated w.testBit 90)
+    (s : Nat → Bool) (hs : Free s 90) : count s 0 90 ≤ 40 := by
+  by_cases small : count s 0 90 ≤ 40
+  · exact small
+  exfalso
+  obtain ⟨t, ht, h41⟩ := exists_forty_one s hs (count s 0 90 - 41) (by omega)
+  have exclude (u : Nat → Bool) (hu : Free u 90) (size : count u 0 90 = 41)
+      (heavy : 20 < count u 0 45) : False := by
+    by_cases large : 23 ≤ count u 0 45
+    · have bound := dense u hu large
+      omega
+    refine excludes_shallow_forty_one ?_ u hu size heavy (by omega)
+    intro v hv left right
+    obtain ⟨w, listedWord, agree⟩ := coverage v hv left right
+    exact saturated_of_agree (fun i hi => (agree i hi).symm) (maximal w listedWord)
+  by_cases heavy : 20 < count t 0 45
+  · exact exclude t ht h41 heavy
+  have halves : count t 0 90 = count t 0 45 + count t 45 45 := count_append t 0 45 45
+  have total : count (reflect t) 0 90 = 41 := (reflect_count t 0 90 (by decide)).trans h41
+  have left : count (reflect t) 0 45 = count t 45 45 := reflect_count t 0 45 (by decide)
+  exact exclude (reflect t) (reflect_free ht) total (by omega)
+
+#print axioms upper_of_twenty_one_nineteen
+
 end Erdos142Interval90.FortyWitnesses

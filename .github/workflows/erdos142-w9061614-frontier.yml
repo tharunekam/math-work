@@ -1,0 +1,66 @@
+name: Check the single 21+19 frontier for Erdős 142
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061614
+    paths:
+      - 'research/math-fleet/workers/w9061614/lean/Deletion.lean'
+      - 'research/math-fleet/workers/w9061614/lean/CatalogueCoverage.lean'
+      - '.github/workflows/erdos142-w9061614-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061614/lean
+      - name: Install stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the deletion and coverage theorems and audit their axioms
+        shell: bash
+        working-directory: research/math-fleet/workers/w9061614/lean
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          mkdir -p receipt
+          git rev-parse HEAD > receipt/commit
+          lean --version | tee receipt/version
+          for module in FortyWitnesses BoardExtension Deletion CatalogueCoverage; do
+            sha256sum "$module.lean" >> receipt/sha256
+            echo "lean -j1 -DwarningAsError=true -o $module.olean $module.lean" >> receipt/commands
+            status=0
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" >"receipt/$module.stdout" 2>"receipt/$module.stderr" || status=$?
+            echo "$status" > "receipt/$module.exit"
+            cat "receipt/$module.stdout" "receipt/$module.stderr"
+            test "$status" = 0
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for module, name in [("Deletion", "excludes_shallow_forty_one"),
+                               ("CatalogueCoverage", "upper_of_twenty_one_nineteen")]:
+              stdout = Path(f"receipt/{module}.stdout").read_text()
+              pattern = rf"'{re.escape('Erdos142Interval90.FortyWitnesses.' + name)}' depends on axioms: \[([^\]]*)\]"
+              match = re.search(pattern, stdout)
+              if not match or not set(map(str.strip, match[1].split(","))) <= allowed:
+                  raise SystemExit(f"Missing or unapproved axiom audit for {name}")
+          PY
+      - name: Upload compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos142-single-frontier
+          path: research/math-fleet/workers/w9061614/lean/receipt

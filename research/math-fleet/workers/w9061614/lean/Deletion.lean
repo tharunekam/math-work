@@ -53,7 +53,7 @@ private theorem restore_point (s : Nat → Bool) (p : Nat) (hp : s p = true) :
   by_cases heq : i = p <;> simp_all [erasePoint, insertPoint]
 
 /-- Delete occupied sites until a free board of size 41 remains. -/
-private theorem exists_forty_one (s : Nat → Bool) (hs : Free s 90) (k : Nat)
+theorem exists_forty_one (s : Nat → Bool) (hs : Free s 90) (k : Nat)
     (hk : count s 0 90 = 41 + k) : ∃ t, Free t 90 ∧ count t 0 90 = 41 := by
   induction k generalizing s with
   | zero => exact ⟨s, hs, by omega⟩
@@ -98,5 +98,36 @@ theorem upper_of_unbalanced_saturation
   exact blocks ht
 
 #print axioms upper_of_unbalanced_saturation
+
+/-- A left-heavy 41-point board with at most 22 points on the left contains a
+21+19 subboard. Restoring the erased site contradicts saturation. -/
+theorem excludes_shallow_forty_one
+    (frontier : ∀ u : Nat → Bool, Free u 90 → count u 0 45 = 21 →
+      count u 45 45 = 19 → Saturated u 90)
+    (t : Nat → Bool) (ht : Free t 90) (total : count t 0 90 = 41)
+    (heavy : 20 < count t 0 45) (shallow : count t 0 45 ≤ 22) : False := by
+  have halves : count t 0 90 = count t 0 45 + count t 45 45 := count_append t 0 45 45
+  obtain ⟨p, hp, selected, side⟩ : ∃ p, p < 90 ∧ t p = true ∧
+      (p < 45 ↔ count t 0 45 = 22) := by
+    by_cases left : count t 0 45 = 22
+    · obtain ⟨p, _, hi, on⟩ := exists_site t 0 45 (by omega)
+      exact ⟨p, by omega, on, by omega⟩
+    · obtain ⟨p, lo, hi, on⟩ := exists_site t 45 45 (by omega)
+      exact ⟨p, by omega, on, by omega⟩
+  have whole := count_erase t p 0 90 selected
+  have left := count_erase t p 0 45 selected
+  simp [hp] at whole
+  simp only [Nat.zero_le, true_and, Nat.zero_add] at left
+  have leftSize : count (erasePoint t p) 0 45 = 21 := by
+    split at left <;> omega
+  have halvesAfter : count (erasePoint t p) 0 90 =
+      count (erasePoint t p) 0 45 + count (erasePoint t p) 45 45 :=
+    count_append _ 0 45 45
+  have sat := frontier _ (erase_free ht p) leftSize (by omega)
+  have blocked := sat p hp (by simp [erasePoint])
+  rw [restore_point t p selected] at blocked
+  exact blocked ht
+
+#print axioms excludes_shallow_forty_one
 
 end Erdos142Interval90.FortyWitnesses
