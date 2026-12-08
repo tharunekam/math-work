@@ -3,7 +3,7 @@ import SpectrumFields
 namespace Erdos132.SpectrumFields.Moduli
 open Polynomial
 
-def p0 : ℤ[X] := X^2+C (1 : ℤ)+C (-4 : ℤ)*X
+noncomputable def p0 : ℤ[X] := X^2+C (1 : ℤ)+C (-4 : ℤ)*X
 
 theorem irr0 : Irreducible (p0.map (Int.castRingHom ℚ)) := by
   have mon : p0.Monic := by unfold p0; monicity!
@@ -18,7 +18,7 @@ theorem irr0 : Irreducible (p0.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr0
 
-def p1 : ℤ[X] := X^3+C (-3 : ℤ)+C (9 : ℤ)*X+C (-6 : ℤ)*X^2
+noncomputable def p1 : ℤ[X] := X^3+C (-3 : ℤ)+C (9 : ℤ)*X+C (-6 : ℤ)*X^2
 
 theorem irr1 : Irreducible (p1.map (Int.castRingHom ℚ)) := by
   have mon : p1.Monic := by unfold p1; monicity!
@@ -33,7 +33,7 @@ theorem irr1 : Irreducible (p1.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr1
 
-def p2 : ℤ[X] := X^2+C (12 : ℤ)+C (-9 : ℤ)*X
+noncomputable def p2 : ℤ[X] := X^2+C (12 : ℤ)+C (-9 : ℤ)*X
 
 theorem irr2 : Irreducible (p2.map (Int.castRingHom ℚ)) := by
   have mon : p2.Monic := by unfold p2; monicity!
@@ -48,7 +48,7 @@ theorem irr2 : Irreducible (p2.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr2
 
-def p3 : ℤ[X] := X^2+C (1 : ℤ)+C (-3 : ℤ)*X
+noncomputable def p3 : ℤ[X] := X^2+C (1 : ℤ)+C (-3 : ℤ)*X
 
 theorem irr3 : Irreducible (p3.map (Int.castRingHom ℚ)) := by
   have mon : p3.Monic := by unfold p3; monicity!
@@ -63,7 +63,7 @@ theorem irr3 : Irreducible (p3.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr3
 
-def p4 : ℤ[X] := X^2+C (3 : ℤ)+C (-5 : ℤ)*X
+noncomputable def p4 : ℤ[X] := X^2+C (3 : ℤ)+C (-5 : ℤ)*X
 
 theorem irr4 : Irreducible (p4.map (Int.castRingHom ℚ)) := by
   have mon : p4.Monic := by unfold p4; monicity!
@@ -78,7 +78,7 @@ theorem irr4 : Irreducible (p4.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr4
 
-def p5 : ℤ[X] := X^2+C (-1 : ℤ)+C (-3 : ℤ)*X
+noncomputable def p5 : ℤ[X] := X^2+C (-1 : ℤ)+C (-3 : ℤ)*X
 
 theorem irr5 : Irreducible (p5.map (Int.castRingHom ℚ)) := by
   have mon : p5.Monic := by unfold p5; monicity!
@@ -93,7 +93,7 @@ theorem irr5 : Irreducible (p5.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr5
 
-def p6 : ℤ[X] := X^2+C (2 : ℤ)+C (-6 : ℤ)*X
+noncomputable def p6 : ℤ[X] := X^2+C (2 : ℤ)+C (-6 : ℤ)*X
 
 theorem irr6 : Irreducible (p6.map (Int.castRingHom ℚ)) := by
   have mon : p6.Monic := by unfold p6; monicity!
@@ -108,7 +108,7 @@ theorem irr6 : Irreducible (p6.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr6
 
-def p7 : ℤ[X] := X^2+C (4 : ℤ)+C (-8 : ℤ)*X
+noncomputable def p7 : ℤ[X] := X^2+C (4 : ℤ)+C (-8 : ℤ)*X
 
 theorem irr7 : Irreducible (p7.map (Int.castRingHom ℚ)) := by
   have mon : p7.Monic := by unfold p7; monicity!
@@ -123,7 +123,7 @@ theorem irr7 : Irreducible (p7.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr7
 
-def p8 : ℤ[X] := X^4+C (1 : ℤ)+C (-16 : ℤ)*X+C (20 : ℤ)*X^2+C (-8 : ℤ)*X^3
+noncomputable def p8 : ℤ[X] := X^4+C (1 : ℤ)+C (-16 : ℤ)*X+C (20 : ℤ)*X^2+C (-8 : ℤ)*X^3
 
 theorem irr8 : Irreducible (p8.map (Int.castRingHom ℚ)) := by
   have mon : p8.Monic := by unfold p8; monicity!
@@ -135,10 +135,10 @@ theorem irr8 : Irreducible (p8.map (Int.castRingHom ℚ)) := by
     simp only [Erdos132.SpectrumIrreducibility.eval]
     linear_combination h
   apply rational_irreducible mon
-  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p8,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X]
+  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p8,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X,coeff_one]
 #print axioms irr8
 
-def p9 : ℤ[X] := X^3+C (-1 : ℤ)+C (9 : ℤ)*X+C (-6 : ℤ)*X^2
+noncomputable def p9 : ℤ[X] := X^3+C (-1 : ℤ)+C (9 : ℤ)*X+C (-6 : ℤ)*X^2
 
 theorem irr9 : Irreducible (p9.map (Int.castRingHom ℚ)) := by
   have mon : p9.Monic := by unfold p9; monicity!
@@ -153,7 +153,7 @@ theorem irr9 : Irreducible (p9.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr9
 
-def p10 : ℤ[X] := X^4+C (1 : ℤ)+C (-12 : ℤ)*X+C (19 : ℤ)*X^2+C (-8 : ℤ)*X^3
+noncomputable def p10 : ℤ[X] := X^4+C (1 : ℤ)+C (-12 : ℤ)*X+C (19 : ℤ)*X^2+C (-8 : ℤ)*X^3
 
 theorem irr10 : Irreducible (p10.map (Int.castRingHom ℚ)) := by
   have mon : p10.Monic := by unfold p10; monicity!
@@ -165,10 +165,10 @@ theorem irr10 : Irreducible (p10.map (Int.castRingHom ℚ)) := by
     simp only [Erdos132.SpectrumIrreducibility.eval]
     linear_combination h
   apply rational_irreducible mon
-  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p10,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X]
+  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p10,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X,coeff_one]
 #print axioms irr10
 
-def p11 : ℤ[X] := X^2+C (2 : ℤ)+C (-4 : ℤ)*X
+noncomputable def p11 : ℤ[X] := X^2+C (2 : ℤ)+C (-4 : ℤ)*X
 
 theorem irr11 : Irreducible (p11.map (Int.castRingHom ℚ)) := by
   have mon : p11.Monic := by unfold p11; monicity!
@@ -183,7 +183,7 @@ theorem irr11 : Irreducible (p11.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr11
 
-def p12 : ℤ[X] := X^2+C (13 : ℤ)+C (-10 : ℤ)*X
+noncomputable def p12 : ℤ[X] := X^2+C (13 : ℤ)+C (-10 : ℤ)*X
 
 theorem irr12 : Irreducible (p12.map (Int.castRingHom ℚ)) := by
   have mon : p12.Monic := by unfold p12; monicity!
@@ -198,7 +198,7 @@ theorem irr12 : Irreducible (p12.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr12
 
-def p13 : ℤ[X] := X^4+C (1 : ℤ)+C (-7 : ℤ)*X+C (14 : ℤ)*X^2+C (-8 : ℤ)*X^3
+noncomputable def p13 : ℤ[X] := X^4+C (1 : ℤ)+C (-7 : ℤ)*X+C (14 : ℤ)*X^2+C (-8 : ℤ)*X^3
 
 theorem irr13 : Irreducible (p13.map (Int.castRingHom ℚ)) := by
   have mon : p13.Monic := by unfold p13; monicity!
@@ -210,10 +210,10 @@ theorem irr13 : Irreducible (p13.map (Int.castRingHom ℚ)) := by
     simp only [Erdos132.SpectrumIrreducibility.eval]
     linear_combination h
   apply rational_irreducible mon
-  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p13,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X]
+  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p13,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X,coeff_one]
 #print axioms irr13
 
-def p14 : ℤ[X] := X^2+C (18 : ℤ)+C (-10 : ℤ)*X
+noncomputable def p14 : ℤ[X] := X^2+C (18 : ℤ)+C (-10 : ℤ)*X
 
 theorem irr14 : Irreducible (p14.map (Int.castRingHom ℚ)) := by
   have mon : p14.Monic := by unfold p14; monicity!
@@ -228,7 +228,7 @@ theorem irr14 : Irreducible (p14.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr14
 
-def p15 : ℤ[X] := X^2+C (8 : ℤ)+C (-12 : ℤ)*X
+noncomputable def p15 : ℤ[X] := X^2+C (8 : ℤ)+C (-12 : ℤ)*X
 
 theorem irr15 : Irreducible (p15.map (Int.castRingHom ℚ)) := by
   have mon : p15.Monic := by unfold p15; monicity!
@@ -243,7 +243,7 @@ theorem irr15 : Irreducible (p15.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr15
 
-def p16 : ℤ[X] := X^4+C (1 : ℤ)+C (-8 : ℤ)*X+C (14 : ℤ)*X^2+C (-7 : ℤ)*X^3
+noncomputable def p16 : ℤ[X] := X^4+C (1 : ℤ)+C (-8 : ℤ)*X+C (14 : ℤ)*X^2+C (-7 : ℤ)*X^3
 
 theorem irr16 : Irreducible (p16.map (Int.castRingHom ℚ)) := by
   have mon : p16.Monic := by unfold p16; monicity!
@@ -255,10 +255,10 @@ theorem irr16 : Irreducible (p16.map (Int.castRingHom ℚ)) := by
     simp only [Erdos132.SpectrumIrreducibility.eval]
     linear_combination h
   apply rational_irreducible mon
-  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p16,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X]
+  apply quartic_irreducible mon dg _ nr _ <;> norm_num [p16,coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X,coeff_one]
 #print axioms irr16
 
-def p17 : ℤ[X] := X^2+C (4 : ℤ)+C (-1 : ℤ)*X
+noncomputable def p17 : ℤ[X] := X^2+C (4 : ℤ)+C (-1 : ℤ)*X
 
 theorem irr17 : Irreducible (p17.map (Int.castRingHom ℚ)) := by
   have mon : p17.Monic := by unfold p17; monicity!
@@ -273,7 +273,7 @@ theorem irr17 : Irreducible (p17.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr17
 
-def p18 : ℤ[X] := X^2+C (5 : ℤ)+C (-5 : ℤ)*X
+noncomputable def p18 : ℤ[X] := X^2+C (5 : ℤ)+C (-5 : ℤ)*X
 
 theorem irr18 : Irreducible (p18.map (Int.castRingHom ℚ)) := by
   have mon : p18.Monic := by unfold p18; monicity!
@@ -288,7 +288,7 @@ theorem irr18 : Irreducible (p18.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr18
 
-def p19 : ℤ[X] := X^2+C (9 : ℤ)+C (-4 : ℤ)*X
+noncomputable def p19 : ℤ[X] := X^2+C (9 : ℤ)+C (-4 : ℤ)*X
 
 theorem irr19 : Irreducible (p19.map (Int.castRingHom ℚ)) := by
   have mon : p19.Monic := by unfold p19; monicity!
@@ -303,7 +303,7 @@ theorem irr19 : Irreducible (p19.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr19
 
-def p20 : ℤ[X] := X^2+C (8 : ℤ)+C (-8 : ℤ)*X
+noncomputable def p20 : ℤ[X] := X^2+C (8 : ℤ)+C (-8 : ℤ)*X
 
 theorem irr20 : Irreducible (p20.map (Int.castRingHom ℚ)) := by
   have mon : p20.Monic := by unfold p20; monicity!
@@ -318,7 +318,7 @@ theorem irr20 : Irreducible (p20.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr20
 
-def p21 : ℤ[X] := X^2+C (13 : ℤ)+C (-8 : ℤ)*X
+noncomputable def p21 : ℤ[X] := X^2+C (13 : ℤ)+C (-8 : ℤ)*X
 
 theorem irr21 : Irreducible (p21.map (Int.castRingHom ℚ)) := by
   have mon : p21.Monic := by unfold p21; monicity!
@@ -333,7 +333,7 @@ theorem irr21 : Irreducible (p21.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr21
 
-def p22 : ℤ[X] := X^2+C (12 : ℤ)+C (-12 : ℤ)*X
+noncomputable def p22 : ℤ[X] := X^2+C (12 : ℤ)+C (-12 : ℤ)*X
 
 theorem irr22 : Irreducible (p22.map (Int.castRingHom ℚ)) := by
   have mon : p22.Monic := by unfold p22; monicity!
@@ -348,7 +348,7 @@ theorem irr22 : Irreducible (p22.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr22
 
-def p23 : ℤ[X] := X^3+C (-1 : ℤ)+C (5 : ℤ)*X+C (-6 : ℤ)*X^2
+noncomputable def p23 : ℤ[X] := X^3+C (-1 : ℤ)+C (5 : ℤ)*X+C (-6 : ℤ)*X^2
 
 theorem irr23 : Irreducible (p23.map (Int.castRingHom ℚ)) := by
   have mon : p23.Monic := by unfold p23; monicity!
@@ -363,7 +363,7 @@ theorem irr23 : Irreducible (p23.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr23
 
-def p24 : ℤ[X] := X^3+C (-1 : ℤ)+C (6 : ℤ)*X+C (-5 : ℤ)*X^2
+noncomputable def p24 : ℤ[X] := X^3+C (-1 : ℤ)+C (6 : ℤ)*X+C (-5 : ℤ)*X^2
 
 theorem irr24 : Irreducible (p24.map (Int.castRingHom ℚ)) := by
   have mon : p24.Monic := by unfold p24; monicity!
@@ -378,7 +378,7 @@ theorem irr24 : Irreducible (p24.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr24
 
-def p25 : ℤ[X] := X^2+C (-1 : ℤ)+C (3 : ℤ)*X
+noncomputable def p25 : ℤ[X] := X^2+C (-1 : ℤ)+C (3 : ℤ)*X
 
 theorem irr25 : Irreducible (p25.map (Int.castRingHom ℚ)) := by
   have mon : p25.Monic := by unfold p25; monicity!
@@ -393,7 +393,7 @@ theorem irr25 : Irreducible (p25.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr25
 
-def p26 : ℤ[X] := X^2+C (9 : ℤ)+C (-7 : ℤ)*X
+noncomputable def p26 : ℤ[X] := X^2+C (9 : ℤ)+C (-7 : ℤ)*X
 
 theorem irr26 : Irreducible (p26.map (Int.castRingHom ℚ)) := by
   have mon : p26.Monic := by unfold p26; monicity!
@@ -408,7 +408,7 @@ theorem irr26 : Irreducible (p26.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr26
 
-def p27 : ℤ[X] := X^2+C (-9 : ℤ)+C (-4 : ℤ)*X
+noncomputable def p27 : ℤ[X] := X^2+C (-9 : ℤ)+C (-4 : ℤ)*X
 
 theorem irr27 : Irreducible (p27.map (Int.castRingHom ℚ)) := by
   have mon : p27.Monic := by unfold p27; monicity!
@@ -423,7 +423,7 @@ theorem irr27 : Irreducible (p27.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr27
 
-def p28 : ℤ[X] := X^3+C (-81 : ℤ)+C (81 : ℤ)*X+C (-18 : ℤ)*X^2
+noncomputable def p28 : ℤ[X] := X^3+C (-81 : ℤ)+C (81 : ℤ)*X+C (-18 : ℤ)*X^2
 
 theorem irr28 : Irreducible (p28.map (Int.castRingHom ℚ)) := by
   have mon : p28.Monic := by unfold p28; monicity!
@@ -438,7 +438,7 @@ theorem irr28 : Irreducible (p28.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr28
 
-def p29 : ℤ[X] := X^2+C (5 : ℤ)+C (-10 : ℤ)*X
+noncomputable def p29 : ℤ[X] := X^2+C (5 : ℤ)+C (-10 : ℤ)*X
 
 theorem irr29 : Irreducible (p29.map (Int.castRingHom ℚ)) := by
   have mon : p29.Monic := by unfold p29; monicity!
@@ -453,7 +453,7 @@ theorem irr29 : Irreducible (p29.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr29
 
-def p30 : ℤ[X] := X^3+C (-7 : ℤ)+C (14 : ℤ)*X+C (-7 : ℤ)*X^2
+noncomputable def p30 : ℤ[X] := X^3+C (-7 : ℤ)+C (14 : ℤ)*X+C (-7 : ℤ)*X^2
 
 theorem irr30 : Irreducible (p30.map (Int.castRingHom ℚ)) := by
   have mon : p30.Monic := by unfold p30; monicity!
@@ -468,67 +468,59 @@ theorem irr30 : Irreducible (p30.map (Int.castRingHom ℚ)) := by
   exact small_irreducible mon (by omega) (by omega) nr
 #print axioms irr30
 
-def linear0 : ℤ[X] := X+C (-3 : ℤ)
+noncomputable def linear0 : ℤ[X] := X+C (-3 : ℤ)
 theorem irrLinear0 : Irreducible (linear0.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear0; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear0
-  compute_degree!
+  simpa only [linear0, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-3 : ℤ)))
 #print axioms irrLinear0
 
-def linear1 : ℤ[X] := X+C (-7 : ℤ)
+noncomputable def linear1 : ℤ[X] := X+C (-7 : ℤ)
 theorem irrLinear1 : Irreducible (linear1.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear1; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear1
-  compute_degree!
+  simpa only [linear1, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-7 : ℤ)))
 #print axioms irrLinear1
 
-def linear2 : ℤ[X] := X+C (-4 : ℤ)
+noncomputable def linear2 : ℤ[X] := X+C (-4 : ℤ)
 theorem irrLinear2 : Irreducible (linear2.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear2; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear2
-  compute_degree!
+  simpa only [linear2, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-4 : ℤ)))
 #print axioms irrLinear2
 
-def linear3 : ℤ[X] := X+C (1 : ℤ)
+noncomputable def linear3 : ℤ[X] := X+C (1 : ℤ)
 theorem irrLinear3 : Irreducible (linear3.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear3; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear3
-  compute_degree!
+  simpa only [linear3, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (1 : ℤ)))
 #print axioms irrLinear3
 
-def linear4 : ℤ[X] := X+C (-2 : ℤ)
+noncomputable def linear4 : ℤ[X] := X+C (-2 : ℤ)
 theorem irrLinear4 : Irreducible (linear4.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear4; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear4
-  compute_degree!
+  simpa only [linear4, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-2 : ℤ)))
 #print axioms irrLinear4
 
-def linear5 : ℤ[X] := X+C (-5 : ℤ)
+noncomputable def linear5 : ℤ[X] := X+C (-5 : ℤ)
 theorem irrLinear5 : Irreducible (linear5.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear5; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear5
-  compute_degree!
+  simpa only [linear5, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-5 : ℤ)))
 #print axioms irrLinear5
 
-def linear6 : ℤ[X] := X+C (-1 : ℤ)
+noncomputable def linear6 : ℤ[X] := X+C (-1 : ℤ)
 theorem irrLinear6 : Irreducible (linear6.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear6; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear6
-  compute_degree!
+  simpa only [linear6, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-1 : ℤ)))
 #print axioms irrLinear6
 
-def linear7 : ℤ[X] := X+C (-8 : ℤ)
+noncomputable def linear7 : ℤ[X] := X+C (-8 : ℤ)
 theorem irrLinear7 : Irreducible (linear7.map (Int.castRingHom ℚ)) := by
-  apply rational_irreducible (by unfold linear7; monicity!)
   apply irreducible_of_degree_eq_one
-  unfold linear7
-  compute_degree!
+  simpa only [linear7, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C] using
+    (degree_X_add_C ((Int.castRingHom ℚ) (-8 : ℤ)))
 #print axioms irrLinear7
 end Erdos132.SpectrumFields.Moduli
