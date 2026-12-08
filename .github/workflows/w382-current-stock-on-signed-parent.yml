@@ -1,0 +1,218 @@
+name: Check three W382 children together on the existing signed predecessor
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-current-stock-on-signed-parent.yml]
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the immutable official priority manifest and reader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b0d74516eff034d8c0d4d6e2247601add15e1863
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py
+            /verification/oma-publication/evidence/20261208-batch-priority-refresh/pending-targets.json
+      - name: Read current filing authority for the independently accepted E1052 candidate
+        run: python3 -I harness/verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py harness/verification/oma-publication/evidence/20261208-batch-priority-refresh/pending-targets.json site
+      - name: Upload current authority before compilation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1052-and-A390799-current-authority
+          path: site/
+  native:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    env:
+      BASE: 1ba7fb8431bdfda2ddba17b2d21dc17326f50864
+      PARENT_PATH: reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the pinned native compiler installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b0d74516eff034d8c0d4d6e2247601add15e1863
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Bind the actual signed predecessor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 20154c3879c725cd774fef1c24e310d2a128ba5e
+          path: signed
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean
+      - name: Read the exact original H1 source and manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 091b2ae52926fed91d5a5e96959a4b2f200b30da
+          path: H1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h1/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean
+            /research/math-fleet/workers/w382/finset-package/portable-h1/manifest.json
+      - name: Read the exact original H2 source and manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: cde4353786a0325031e0608568b0e4247a978ab0
+          path: H2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h2/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean
+            /research/math-fleet/workers/w382/finset-package/portable-h2/manifest.json
+      - name: Read the exact original H3 source and manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 8ddce3cd481ea980f9e7b3ab4b75d921a313cf27
+          path: H3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h3/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean
+            /research/math-fleet/workers/w382/finset-package/portable-h3/manifest.json
+      - name: Read the pinned upstream checker and all canonical E142 prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1ba7fb8431bdfda2ddba17b2d21dc17326f50864
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Erdos142.erdos_142*.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1*.lean
+            /proofs/Erdos142.erdos_142.variants.lower.R1*.lean
+      - name: Obtain the original locked Formal Conjectures tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind source hashes, the signed parent and the current upstream checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean)" = ffe387a2847c98ca4565cea7325f28a89b393824
+          test "$(git -C signed rev-parse HEAD:"$PARENT_PATH")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          test "$(git -C canonical hash-object -w "$PWD/signed/$PARENT_PATH")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          idx="$RUNNER_TEMP/signed-parent-index"
+          GIT_INDEX_FILE="$idx" git -C canonical read-tree "$BASE"
+          GIT_INDEX_FILE="$idx" git -C canonical update-index --add --cacheinfo "100644,3b59b346475abbc0aa7ffd69e3e9ae0b82904893,$PARENT_PATH"
+          tree=$(GIT_INDEX_FILE="$idx" git -C canonical write-tree)
+          on_parent=$(git -C canonical -c user.name=checker -c user.email=checker@localhost commit-tree "$tree" -p "$BASE" -m 'Check the source of submitted receipt 61614')
+          git -C canonical reset -q --hard "$on_parent"
+          test "$(git -C canonical diff --name-only "$BASE" "$on_parent")" = "$PARENT_PATH"
+          printf '%s\n' "$on_parent" > result/parent-tip.txt
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+          test "$(git -C H1 rev-parse HEAD)" = 091b2ae52926fed91d5a5e96959a4b2f200b30da
+          test "$(git -C H1 rev-parse HEAD:research/math-fleet/workers/w382/finset-package/portable-h1/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean)" = bf9f8a5eaea71087bbea23598a38387756e96078
+          printf '%s  %s\n' f6a4004c981ccbc0f10a1ac4d8bbb0885544e4880437cb9c1491628daff83680 H1/research/math-fleet/workers/w382/finset-package/portable-h1/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean | sha256sum --check
+          jq -e --arg digest 'f6a4004c981ccbc0f10a1ac4d8bbb0885544e4880437cb9c1491628daff83680' --arg blob 'bf9f8a5eaea71087bbea23598a38387756e96078' --arg target 'OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H1' '.sha256 == $digest and .git_blob == $blob and .target == $target and .bytes < 524288' H1/research/math-fleet/workers/w382/finset-package/portable-h1/manifest.json >/dev/null
+          test "$(git -C H2 rev-parse HEAD)" = cde4353786a0325031e0608568b0e4247a978ab0
+          test "$(git -C H2 rev-parse HEAD:research/math-fleet/workers/w382/finset-package/portable-h2/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean)" = c3c1f6c4395b50628d99d76b43b28de956238648
+          printf '%s  %s\n' d408084335f536e9cb8265f845af4f358e47ca9772fd7b2801791955f367b0ad H2/research/math-fleet/workers/w382/finset-package/portable-h2/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean | sha256sum --check
+          jq -e --arg digest 'd408084335f536e9cb8265f845af4f358e47ca9772fd7b2801791955f367b0ad' --arg blob 'c3c1f6c4395b50628d99d76b43b28de956238648' --arg target 'OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H2' '.sha256 == $digest and .git_blob == $blob and .target == $target and .bytes < 524288' H2/research/math-fleet/workers/w382/finset-package/portable-h2/manifest.json >/dev/null
+          test "$(git -C H3 rev-parse HEAD)" = 8ddce3cd481ea980f9e7b3ab4b75d921a313cf27
+          test "$(git -C H3 rev-parse HEAD:research/math-fleet/workers/w382/finset-package/portable-h3/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean)" = 3f15f358e43c08efae06c998735b9fd7a7d38d3c
+          printf '%s  %s\n' 865b1621ead27f25c8be70e2974ca2d41436668868375d30f50013f1ae33fbb2 H3/research/math-fleet/workers/w382/finset-package/portable-h3/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean | sha256sum --check
+          jq -e --arg digest '865b1621ead27f25c8be70e2974ca2d41436668868375d30f50013f1ae33fbb2' --arg blob '3f15f358e43c08efae06c998735b9fd7a7d38d3c' --arg target 'OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H3' '.sha256 == $digest and .git_blob == $blob and .target == $target and .bytes < 524288' H3/research/math-fleet/workers/w382/finset-package/portable-h3/manifest.json >/dev/null
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Apply each one-file child independently to the signed-parent tree and run the native checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w382-children-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w382-children-rootfs:local >/dev/null
+          on_parent=$(cat result/parent-tip.txt)
+          failed=0
+          while IFS='|' read -r key input file blob target; do
+            out="$PWD/result/$key"
+            mkdir -p "$out"
+            test "$(git -C canonical hash-object -w "$PWD/$input")" = "$blob"
+            idx="$RUNNER_TEMP/child-$key"
+            GIT_INDEX_FILE="$idx" git -C canonical read-tree "$on_parent"
+            GIT_INDEX_FILE="$idx" git -C canonical update-index --add --cacheinfo "100644,$blob,$file"
+            tree=$(GIT_INDEX_FILE="$idx" git -C canonical write-tree)
+            child=$(git -C canonical -c user.name=checker -c user.email=checker@localhost commit-tree "$tree" -p "$on_parent" -m "Check $file")
+            git -C canonical reset -q --hard "$child"
+            test "$(git -C canonical diff --name-only "$on_parent" "$child")" = "$file"
+            printf '%s %s %s %s\n' "$BASE" "$on_parent" "$child" "$blob" > "$out/commit-binding.txt"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$out/command.txt"
+            rc=0
+            timeout -k 20 3000 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e OMA_CHECK_GIT_SOURCE=1 -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w382-children-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              > "$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$out/exit.txt"
+            cat "$out/checker.log"
+            if ! test "$rc" -eq 0 || ! jq -e --arg f "$file" --arg t "$target" '.file == $f and .target == $t and .verdict == "accepted" and .ok and .errors == []' "$out/verdict.json"; then failed=1; else :; fi
+
+          done <<'CANDIDATES'
+          H1|H1/research/math-fleet/workers/w382/finset-package/portable-h1/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean|proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean|bf9f8a5eaea71087bbea23598a38387756e96078|OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H1
+          H2|H2/research/math-fleet/workers/w382/finset-package/portable-h2/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean|proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean|c3c1f6c4395b50628d99d76b43b28de956238648|OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H2
+          H3|H3/research/math-fleet/workers/w382/finset-package/portable-h3/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean|proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean|3f15f358e43c08efae06c998735b9fd7a7d38d3c|OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H3
+          CANDIDATES
+          exit "$failed"
+      - name: Preserve the three independent native checker transcripts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-three-children-on-signed-parent
+          path: |
+            result/
+            !result/*/objects/
+          retention-days: 30
