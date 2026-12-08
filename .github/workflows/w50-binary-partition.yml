@@ -9,6 +9,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/MidpointLens.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ResiduePinCut.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/PentagonLens.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ElevenCircularTable.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ParallelSecondCopies.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/FrequentPalette.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/MatchingPalette.lean
@@ -34,6 +36,8 @@ jobs:
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/MidpointLens.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ResiduePinCut.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/PentagonLens.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ElevenCircularTable.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ParallelSecondCopies.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
@@ -61,6 +65,11 @@ jobs:
         working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
         run: |
           python -c "import json, subprocess, sys; from pathlib import Path; assert json.loads(subprocess.check_output([sys.executable, 'check_binary_small_words.py'])) == json.loads(Path('binary-small-words.json').read_text())"
+          exit $LASTEXITCODE
+      - name: Independently check the split-prime host capacities
+        shell: pwsh
+        run: |
+          python 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py'
           exit $LASTEXITCODE
       - name: Enable the long project paths used by Mathlib
         shell: pwsh
