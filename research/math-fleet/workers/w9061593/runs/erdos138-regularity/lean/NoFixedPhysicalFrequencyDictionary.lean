@@ -8,8 +8,14 @@ namespace E138Regularity.PhysicalProbeSampling
 private def reciprocalScalePerm {K : Type*} [Field K] (k : K) (hk : k≠0) : K ≃ K where
   toFun c := k/c
   invFun c := k/c
-  left_inv c := by by_cases zero : c=0 <;> simp [zero,hk]
-  right_inv c := by by_cases zero : c=0 <;> simp [zero,hk]
+  left_inv c := by
+    by_cases zero : c=0
+    · simp [zero]
+    · field_simp [zero,hk] <;> ring
+  right_inv c := by
+    by_cases zero : c=0
+    · simp [zero]
+    · field_simp [zero,hk] <;> ring
 
 /-- At each fixed nonzero frequency the combined squared magnitude over ALL
 nonzero row scales is δ(1−δ), independently of the chosen frequency. -/

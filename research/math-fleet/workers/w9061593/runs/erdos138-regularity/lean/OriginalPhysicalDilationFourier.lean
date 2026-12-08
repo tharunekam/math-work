@@ -17,7 +17,7 @@ theorem original_dilated_row_fourier {p : ℕ} [Fact p.Prime]
     (f : ZMod p → ℂ) (c k : ZMod p) (hc : c≠0) :
     fourierCoeff (fun t => f (c*t)) (AddChar.zmodAddEquiv k) =
     fourierCoeff f (AddChar.zmodAddEquiv (k/c)) := by
-  have factor (t : ZMod p) : (k/c)*(c*t)=k*t := by field_simp
+  have factor (t : ZMod p) : (k/c)*(c*t)=k*t := by field_simp [hc] <;> ring
   unfold fourierCoeff
   apply Fintype.expect_equiv (originalRowScalePerm c hc)
   intro t

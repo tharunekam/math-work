@@ -71,7 +71,7 @@ theorem global_model_or_original_spectral_mass {n p : ℕ} [Fact p.Prime] (hn : 
       rw [Fintype.expect_eq_sum_div_card, Fintype.card_fin]
       apply (le_div_iff₀ np).mpr
       calc
-        _ = d/2 := by field_simp
+        _ = d/2 := by field_simp [ne_of_gt np] <;> ring
         _ ≤ _ := total
     calc
       _ ≤ (𝔼 i : Fin n, 𝔼 u : Fin n → Fin p, X i u)^8 :=
