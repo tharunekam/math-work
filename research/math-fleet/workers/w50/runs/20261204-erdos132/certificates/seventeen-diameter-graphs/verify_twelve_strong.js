@@ -164,8 +164,70 @@ function makeDistanceInequalityTest() {
     return infeasible(facets);
   };
 }
-function strengthenedTwelve(roots,bits,limit){
-  const base=ordinal(bits,96,radial),geometry=makeDistanceInequalityTest(),ptolemy=new Map(),cache=new Map();
+function congruentFrames(base,cap){
+ const layouts=new Map();
+ function layout(m){
+   if(layouts.has(m))return layouts.get(m);
+   const id=Array.from({length:m},()=>Array(m)),segments=[];let k=0;
+   for(let a=0;a<m;a++)for(let b=a+1;b<m;b++){id[a][b]=id[b][a]=k;segments.push([a,b,k++]);}
+   const side=(a,b,x)=>((b-a+m)%m)<((x-a+m)%m)?0:1;
+   const v={id,segments,side};layouts.set(m,v);return v;
+ }
+ const pop=v=>{let a=0;for(;v;v&=v-1)a++;return a;};
+ return function grade(arg){
+   let seed=arg.seed;const m=arg.m,{id,segments,side}=layout(m);
+   for(;;){
+     const result=base({...arg,seed});if(!result.ok)return result;
+     const d=result.domains.slice(),rank=d.map(v=>v&(v-1)?0:32-Math.clz32(v));
+     const groups=Array.from({length:9},()=>[]);
+     for(const [u,v,e] of segments)if(rank[e])for(const [a,b] of [[u,v],[v,u]]){
+       const tab=new Map(),entries=[];
+       for(let x=0;x<m;x++)if(x!==a&&x!==b){
+         const l=rank[id[a][x]],r=rank[id[b][x]];if(!l||!r)continue;
+         const key=2*(9*l+r)+side(a,b,x);
+         if(tab.has(key))return {ok:false,rule:"frame-two-pins"};
+         tab.set(key,x);entries.push([key,x]);
+       }
+       if(entries.length)groups[rank[e]].push({a,b,tab,entries});
+     }
+     let changed=false;const circles=[...(result.circles||[])];
+     function merge(mask){
+       if(pop(mask)<4)return;
+       for(let i=circles.length-1;i>=0;){if(pop(circles[i]&mask)>=3){mask|=circles.splice(i,1)[0];i=circles.length-1;}else i--;}
+       circles.push(mask);
+     }
+     for(const group of groups)for(const src of group)if(src.a<src.b)for(const dst of group)for(const parity of [0,1]){
+       if(src===dst&&!parity)continue;
+       const from=[src.a,src.b],to=[dst.a,dst.b];
+       for(const [key,x] of src.entries){const y=dst.tab.get(key^parity);if(y!==undefined){from.push(x);to.push(y);}}
+       if(from.length<3)continue;
+       for(let i=0;i<from.length;i++)for(let j=0;j<i;j++){
+         const e=id[from[i]][from[j]],f=id[to[i]][to[j]],common=d[e]&d[f];
+         if(!common)return {ok:false,rule:"frame-distance"};
+         if(common!==d[e]||common!==d[f]){d[e]=d[f]=common;changed=true;}
+       }
+       if(parity===0&&from.length>=3){
+         const seen=new Set();
+         for(const x of from){if(seen.has(x))continue;
+           const component=new Set([x]),stack=[x];
+           while(stack.length){const z=stack.pop();seen.add(z);
+             for(let i=0;i<from.length;i++){
+               let w;if(from[i]===z)w=to[i];else if(to[i]===z)w=from[i];else continue;
+               if(!component.has(w)){component.add(w);stack.push(w);}
+             }
+           }
+           if(component.size>=4)merge([...component].reduce((a,v)=>a|(1<<v),0));
+         }
+       }
+     }
+     if(circles.some(v=>pop(v)>=cap))return {ok:false,rule:"frame-circle"+cap};
+     if(!changed)return {...result,circles,circle:Math.max(0,...circles.map(pop))};
+     seed=d;
+   }
+ };
+}
+function strengthenedTwelve(roots,bits,limit,useFrames=false){
+  const rank=ordinal(bits,96,radial),base=useFrames?congruentFrames(rank,8):rank,geometry=makeDistanceInequalityTest(),ptolemy=new Map(),cache=new Map();
   const primary=testPrincipal(perimeter(13));
   function prop(arg){const v=base(arg);if(!v.ok)return v;const term=circlePtolemyCheck(12,v.domains,v.circles,ptolemy);return term?{ok:false,rule:term}:v;}
   function check(m,d,c,g){return mixed(m,d,c,primary,g)??(geometry(m,d)?"crossing-perimeter":null);}
@@ -180,13 +242,14 @@ function strengthenedTwelve(roots,bits,limit){
   return records;
 }
 const fs=require("node:fs");
-const [offset=0,shards=1,limit=3000]=process.argv.slice(2).map(Number);
+const [offset=0,shards=1,limit=3000]=process.argv.slice(2,5).map(Number);
+const useFrames=process.argv[5]==="frames";
 if(!Number.isInteger(offset)||!Number.isInteger(shards)||offset<0||offset>=shards)throw Error("bad shard");
 const graphs=JSON.parse(fs.readFileSync("twelve-orbits.json","utf8"));
 const bits=fs.readFileSync("thirteen-absolute-quartets.hex","utf8").trim();
 let seen=0,closed=0;
 for(let i=offset;i<graphs.length;i+=shards){
-  const row=strengthenedTwelve([graphs[i]],bits,limit)[0];seen++;if(row.closed)closed++;
+  const row=strengthenedTwelve([graphs[i]],bits,limit,useFrames)[0];seen++;if(row.closed)closed++;
   console.log(JSON.stringify({i,...row}));
 }
 console.log(JSON.stringify({offset,shards,limit,seen,closed,remaining:seen-closed}));

@@ -31,7 +31,7 @@ jobs:
             git rev-parse HEAD
             node --version
             if [[ "${{ matrix.shard }}" == 0 ]]; then python3 verify_twelve_quartets.py; fi
-            node verify_twelve_strong.js "${{ matrix.shard }}" 8 3000
+            node verify_twelve_strong.js "${{ matrix.shard }}" 8 3000 frames
           } | tee "$RUNNER_TEMP/twelve-endpoints.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
