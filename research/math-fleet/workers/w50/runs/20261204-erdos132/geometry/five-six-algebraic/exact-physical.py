@@ -72,10 +72,36 @@ def exact_points(m,J,u,v,ids):
                 clique(picked+[v],[x for x in candidates[n+1:] if adj[x][v]])
         clique([],list(range(len(q))))
         return {'palette':labels,'candidates':len(q),'maximumIncludingPins':5+best}
+    def partial_palette(chosen,labels):
+        allowed=set(labels);pool={rk(pt):pt for pt in points};pool[rk((zero,zero))]=(zero,zero)
+        hs=[values[t] for t in labels]
+        for g,indices in enumerate(B['groups']):
+            if len(indices)>=4:continue
+            t=char(*B['axes'][g]);lev=[Pn[i][0]+mul(t,Pn[i][1]) for i in indices]
+            for a,b in itertools.combinations(range(len(lev)),2):
+                ih=inv(lev[b]-lev[a])
+                for ha,hb in itertools.permutations(hs,2):
+                    Y=mul(ha-hb,ih);pt=(mul(t,Y),Y)
+                    if mul(*pt)!=one:pool[rk(pt)]=pt
+        forced={rk(points[j]) for j in chosen};base=Pn+[points[j] for j in chosen]
+        candidates=[z for key,z in pool.items() if key not in forced]
+        spoke=[{tok(dist(z,q)) for q in base} for z in candidates]
+        edges=[[tok(dist(z,q)) for q in candidates[:i]] for i,z in enumerate(candidates)];best=0
+        def extend(sel,start,labs):
+            nonlocal best
+            best=max(best,len(sel))
+            if best+len(base)>=17:return
+            for j in range(start,len(candidates)):
+                if len(sel)+len(candidates)-j<=best or best+len(base)>=17:return
+                c=labs|spoke[j]|{edges[j][i] for i in sel}
+                if len(c)<=8:extend(sel+[j],j+1,c)
+        extend([],0,allowed)
+        return {'selected':chosen,'palette':labels,'weakOrCalibratedCandidates':len(candidates),'maximumIncludingPins':len(base)+best}
     full=sorted({tuple(h) for x,h in tails if len(h)==8})
     graded=[known_palette(z) for z in full]
-    unresolved=sum(len(h)<8 for x,h in tails)+sum(z['maximumIncludingPins']>=17 for z in graded)
-    return {'inputIds':len(ids),'invalid':invalid,'distinctCalibrated':len(points),'maxCalibratedCapped':maximum,'required':k,'reachesThreshold':len(tails),'paletteSizes':sorted({len(t[1]) for t in tails}),'fixedPaletteGrades':graded,'unresolved':unresolved}
+    partials=[partial_palette(x,h) for x,h in tails if len(h)==7]
+    unresolved=sum(len(h)<7 for x,h in tails)+sum(z['maximumIncludingPins']>=17 for z in graded+partials)
+    return {'inputIds':len(ids),'invalid':invalid,'distinctCalibrated':len(points),'maxCalibratedCapped':maximum,'required':k,'reachesThreshold':len(tails),'paletteSizes':sorted({len(t[1]) for t in tails}),'fixedPaletteGrades':graded,**({'sevenPaletteGrades':partials} if partials else {}),'unresolved':unresolved}
 def terminal(D,rows):
     out=[];p=tuple(map(int,D['h']))
     for b in rows['tails']:
