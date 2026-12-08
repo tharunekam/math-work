@@ -15,7 +15,8 @@ theorem provided {α : Type} (P : α → Prop) (xs : List α) (h : provides P xs
   | cons a xs ih =>
     intro x member
     rcases List.mem_cons.mp member with eq|tail
-    · exact eq ▸ h.1
+    · subst x
+      exact h.1
     · exact ih h.2 x tail
 
 end Erdos132.ConicFiber
