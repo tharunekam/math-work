@@ -2,6 +2,9 @@ import CappedStarCharts
 
 namespace Erdos132.CappedStar
 
+set_option maxRecDepth 300000
+set_option maxHeartbeats 100000000
+
 def action (c : Kind) (index : Nat) : Fin 7→Fin 7 :=
   match c with
   | .hex=>
@@ -228,8 +231,6 @@ def coverage (c : Kind) (start : Nat) (hs : Array Nat) : Bool :=
 def arithmetic (c : Kind) (start count : Nat) : Bool :=
   (List.range count).all (fun i=>checked c (entry c (start+i)))
 
-set_option maxRecDepth 300000
-set_option maxHeartbeats 100000000
 
 theorem preserves (c : Kind) (k : Fin 16) (i j : Fin 7) :
     base c (action c k.val i).val (action c k.val j).val=base c i.val j.val := by

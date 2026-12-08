@@ -72,7 +72,18 @@ theorem qadd {m} (t x y : ℝ) (a b : Quad m) :
 def divide {m} (a : K m) (g : ℤ) : K m :=
   ⟨⟨a.val.a/g,a.val.b/g,a.val.c/g,a.val.d/g⟩,by
     obtain ⟨v,h⟩ := a
-    cases m <;> simp_all [Closed]⟩
+    cases m with
+    | linear =>
+      obtain ⟨hb,hc,hd⟩ := h
+      exact ⟨by simp [hb],by simp [hc],by simp [hd]⟩
+    | quadratic =>
+      obtain ⟨hc,hd⟩ := h
+      exact ⟨by simp [hc],by simp [hd]⟩
+    | cubic =>
+      change v.d / g = 0
+      change v.d = 0 at h
+      simp [h]
+    | quartic => trivial⟩
 
 def content {m} (a : Quad m) : ℕ :=
   (List.finRange 6).foldl (fun n i=>Nat.gcd n (Nat.gcd (a i).val.a.natAbs
