@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using Mask = std::uint32_t;
@@ -62,7 +63,7 @@ int required(int s) {
   return 9;
 }
 
-void inspect(const std::vector<int>& sites,const Geometry& g,Evidence& record) {
+void inspect(const std::vector<int>& sites,const Geometry& g,Evidence& record,bool dump) {
   const int s=sites.size(), threshold=s+5;
   Counts base{};
   int degree[25][5]{}, projections[25][2][3][5]{};
@@ -141,6 +142,14 @@ void inspect(const std::vector<int>& sites,const Geometry& g,Evidence& record) {
       if (passedProjection) ++record.projectedPass;
       if (!passedJoint) continue;
       ++record.jointPass;
+      if (dump) {
+        Mask mask=0;
+        for (int site:sites) mask|=Mask{1}<<site;
+        std::cout<<"placement "<<mask;
+        for (int site:t) std::cout<<' '<<site;
+        for (int h=1;h<=4;h++) std::cout<<' '<<quota[h];
+        std::cout<<'\n';
+      }
       std::sort(quota.begin()+1,quota.end());
       int code=0;
       for (int h=1;h<=4;h++) code=5*code+(quota[h]-1);
@@ -149,7 +158,8 @@ void inspect(const std::vector<int>& sites,const Geometry& g,Evidence& record) {
 }
 
 int main(int argc,char** argv) {
-  if (argc!=2) throw std::invalid_argument("pass a support size 7 through 25");
+  const bool dump=argc==3 && std::string(argv[2])=="--placements";
+  if (argc!=2 && !dump) throw std::invalid_argument("pass a support size and optionally --placements");
   const int size=std::atoi(argv[1]);
   if (size<7 || size>25) throw std::invalid_argument("support size out of range");
   const auto permutations=group(); const Geometry g;
@@ -165,7 +175,7 @@ int main(int argc,char** argv) {
         for (int i:sites) image|=p[i];
         seen[image]=true;
       }
-      inspect(sites,g,r);
+      inspect(sites,g,r,dump);
     }
     const Mask low=mask&-mask, next=mask+low;
     mask=next|(((mask^next)/low)>>2);
