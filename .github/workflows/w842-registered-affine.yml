@@ -1,0 +1,88 @@
+name: Verify the affine-divisor criterion against the registered Erickson graph predicate
+on:
+  push:
+    branches: [research/math-fleet/w842-affine-kernel-20261208]
+    paths:
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/lean/*.lean'
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/lean/check_registered.py'
+      - '.github/workflows/w842-registered-affine.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      CANONICAL: 8bde40409aeb892d50fd8e83bbc9b64067f7de02
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKAGE: research/math-fleet/workers/w842/support/affine-kernel-20261208/lean
+    steps:
+      - name: Read the bridge and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w842/support/affine-kernel-20261208/lean
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the finite coloring bridge
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bbcdb6deb99e50f3051bcae6fba8a366dea4bf9c
+          path: bridge
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/direction-palette
+      - name: Read the prime-plane construction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d6caa76c591092d47a4c4ba532c49e26c1e35837
+          path: geometry
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/paired/affine-grid/lean/directions
+      - name: Fetch the canonical coloring statement and reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the verified runtime and check the imported theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          python3 "evidence/$PACKAGE/check_registered.py" prepare
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake build +OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1) >result/dependencies.log 2>&1
+          (cd formal && lake env python3 "../evidence/$PACKAGE/check_registered.py" check)
+      - name: Retain the exact proof receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-registered-affine-${{ github.sha }}
+          path: result/
