@@ -106,4 +106,85 @@ theorem first_iff_divisor_vaughan {n : ℕ} (hn : 0<n) :
     have r := branch_scale_same hg (vaughan_to_first v)
     simpa only [en,Nat.mul_comm g N] using r
 
+
+/-- The bounded Type-I form after splitting two positive scales. -/
+def divisorTypeI (n : ℕ) : Prop :=
+  ∃ g h N A D F : ℕ, 0<g ∧ 0<h ∧ 0<N ∧ 0<A ∧ 0<D ∧ 0<F ∧
+    n=g*h*N ∧ F≤2*N ∧ F∣5*g*A^2*D+1 ∧ 5*A*D∣N+F
+
+theorem second_to_divisor_typeI {n : ℕ} (H : branch n n) : divisorTypeI n := by
+  obtain ⟨x,a,b,lo,hi,ad,bd,hit⟩ := H
+  obtain ⟨g,M,u,A,D,f,hg,hM,hu,hA,hD,hf,en,_,sum,cap,weight⟩ :=
+    weighted_factorization lo hi ad bd hit
+  obtain ⟨h,F,N,hh,cop,ef,eM⟩ := Nat.exists_coprime' (Nat.gcd_pos_of_pos_left M hf)
+  have hd : h∣f := ⟨F,by rw [ef]; ring⟩
+  have hn : h∣n := ⟨g*N,by rw [en,eM]; ring⟩
+  have hsum : h∣u+n*A := hd.trans weight
+  have ud : h∣u := (Nat.dvd_add_iff_left (dvd_mul_of_dvd_left hn A)).mpr hsum
+  obtain ⟨U,eU⟩ := ud
+  have hN : 0<N := Nat.pos_of_dvd_of_pos ⟨h,eM⟩ hM
+  have fp : 0<F := Nat.pos_of_dvd_of_pos ⟨h,ef⟩ hf
+  have step : N+F=5*A*D*U := by
+    apply Nat.mul_left_cancel hh
+    calc
+      h*(N+F)=M+f := by rw [eM,ef]; ring
+      _ = 5*(u*D*A) := sum.symm
+      _ = h*(5*A*D*U) := by rw [eU]; ring
+  have newCap : F≤2*N := Nat.le_of_mul_le_mul_left (by
+    calc
+      h*F = f := by rw [ef]; ring
+      _ ≤ 2*M := cap
+      _ = h*(2*N) := by rw [eM]; ring) hh
+  have norm : F∣U+g*N*A := by
+    apply (Nat.mul_dvd_mul_iff_right hh).mp
+    have rhs : u+n*A=(U+g*N*A)*h := by rw [eU,en,eM]; ring
+    simpa only [←ef,←rhs] using weight
+  obtain ⟨w,ew⟩ := norm
+  have all : F∣N*(5*g*A^2*D+1)+F := by
+    refine ⟨5*A*D*w,?_⟩
+    calc
+      N*(5*g*A^2*D+1)+F=(5*A*D)*(U+g*N*A) := by nlinarith only [step]
+      _ = F*(5*A*D*w) := by rw [ew]; ring
+  have prod : F∣N*(5*g*A^2*D+1) := (Nat.dvd_add_iff_left (dvd_refl F)).mpr all
+  exact ⟨g,h,N,A,D,F,hg,hh,hN,hA,hD,fp,by rw [en,eM]; ring,newCap,
+    cop.dvd_of_dvd_mul_left prod,U,step⟩
+
+theorem divisor_typeI_to_second {n : ℕ} (H : divisorTypeI n) : branch n n := by
+  obtain ⟨g,h,N,A,D,F,hg,hh,_,_,_,fp,en,cap,fac,U,step⟩ := H
+  let x := A*D*U
+  have ex : N+F=5*x := by dsimp [x]; rw [step]; ring
+  have low : N<5*x := by omega
+  have high : 5*x≤3*N := by omega
+  have delta : 5*x-N=F := by omega
+  have sum : F∣U+(g*N)*A+F*(g*A) := by
+    have idn : U+(g*N)*A+F*(g*A)=(5*g*A^2*D+1)*U := by
+      calc
+        U+(g*N)*A+F*(g*A)=U+(N+F)*(g*A) := by ring
+        _ = _ := by rw [step]; ring
+    rw [idn]
+    exact dvd_mul_of_dvd_left fac U
+  have fit : F∣U+(g*N)*A := (Nat.dvd_add_iff_left (dvd_mul_right F (g*A))).mpr sum
+  have base : branch N (g*N) :=
+    ⟨x,U,A,low,high,⟨A*D,by dsimp [x]; ring⟩,⟨D*U,by dsimp [x]; ring⟩,
+     by simpa only [delta] using fit⟩
+  have out := branch_scale_weight hh (branch_scale_same hg base)
+  have nform : n=h*(g*N) := by rw [en]; ring
+  simpa only [nform] using out
+
+theorem second_iff_divisor_typeI {n : ℕ} : branch n n ↔ divisorTypeI n :=
+  ⟨second_to_divisor_typeI,divisor_typeI_to_second⟩
+
+theorem weighted_iff_divisor_forms {n : ℕ} (hn : 0<n) :
+    SierpinskiVaughan.weighted n ↔ (∃ N : ℕ, N∣n ∧ vaughan N) ∨ divisorTypeI n := by
+  constructor
+  · rintro ⟨x,lo,hi,a,b,ad,bd,h | h⟩
+    · exact Or.inl ((first_iff_divisor_vaughan hn).mp
+        ⟨x,a,b,lo,hi,ad,bd,by simpa only [Nat.one_mul] using h⟩)
+    · exact Or.inr (second_to_divisor_typeI ⟨x,a,b,lo,hi,ad,bd,h⟩)
+  · rintro (h | h)
+    · obtain ⟨x,a,b,lo,hi,ad,bd,fit⟩ := (first_iff_divisor_vaughan hn).mpr h
+      exact ⟨x,lo,hi,a,b,ad,bd,Or.inl (by simpa only [Nat.one_mul] using fit)⟩
+    · obtain ⟨x,a,b,lo,hi,ad,bd,fit⟩ := divisor_typeI_to_second h
+      exact ⟨x,lo,hi,a,b,ad,bd,Or.inr fit⟩
+
 end SierpinskiNormalForms
