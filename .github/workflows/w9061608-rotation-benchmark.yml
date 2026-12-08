@@ -1,4 +1,4 @@
-name: Verify the two-rotation graph decoder and the largest certificate
+name: Check the guarded graph endpoints and the order twenty certificate
 on:
   push:
     branches: [research/math-fleet/w9061608]
@@ -43,25 +43,23 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Rebuild both exact sources and independently reconstruct all their physical images
+      - name: Reproduce all endpoint decisions and the byte-identical guarded source
         run: |
           $work = 'harness/research/math-fleet/workers/w9061608'
-          $prior = 'reference/research/math-fleet/workers/w402'
-          node "$work/rotation-images/recode.mjs" $prior "$work/domain-width/Repaired.lean" comparison
+          $prior = 'reference/research/math-fleet/workers/w402/longest-path/complete'
+          node "$work/guarded-endpoints/replay.mjs" $prior "$work/rotation-images/TwoRotationCandidate.lean" comparison
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node "$work/rotation-images/recode.mjs" $prior "$work/domain-width/Repaired.lean" comparison --double
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -c "import pathlib as p; w=p.Path('$work/rotation-images'); out=p.Path('comparison'); assert all((w/n).read_bytes()==(out/n).read_bytes() for n in ['RotationCandidate.lean','TwoRotationCandidate.lean','replay.json','paired-replay.json'])"
+          python -c "import pathlib as p; w=p.Path('$work/guarded-endpoints'); out=p.Path('comparison'); assert all((w/n).read_bytes()==(out/n).read_bytes() for n in ['Candidate.lean','profile.json'])"
       - name: Restore the locked Mathlib environment and stage the exact selected proof declarations
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py setup
       - name: Compile the common graph proof and decoder with seven audited exports
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py helpers
-      - name: Check the selected small and intermediate finite graph orders
+      - name: Check the smallest order using the guarded incidence and fresh-vertex decisions
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py small
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rotation-common-and-intermediate-${{ github.run_id }}
+          name: guarded-endpoints-and-smallest-${{ github.run_id }}
           path: |
             result/toolchain.json
             result/manifest.json
@@ -72,15 +70,15 @@ jobs:
             comparison/*.json
           if-no-files-found: warn
           retention-days: 30
-      - name: Check the largest archived graph order with the pinned kernel
+      - name: Check order twenty, whose reference evaluation had the most full path verifications
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py largest
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rotation-largest-${{ github.run_id }}
+          name: guarded-endpoints-order20-${{ github.run_id }}
           path: |
-            result/kernel/P21.json
-            result/kernel/P21.stdout
-            result/kernel/P21.stderr
+            result/kernel/P20.json
+            result/kernel/P20.stdout
+            result/kernel/P20.stderr
           if-no-files-found: warn
           retention-days: 30
