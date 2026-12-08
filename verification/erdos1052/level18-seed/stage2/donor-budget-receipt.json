@@ -1,0 +1,49 @@
+{
+  "source": "DonorBudget.lean",
+  "source_sha256": "cad81920ef85cf9b351a7d755bb9b8d19e5157f0d5a33d2579bb166405678901",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "audit_source": "import DonorBudget\n#print axioms DonorBudget.product_bound\n#print axioms DonorBudget.level18_deficits\n#print axioms DonorBudget.outside_level18\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "DonorBudget.olean",
+        "DonorBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "DonorBudget"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "DonorAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'DonorBudget.product_bound' depends on axioms: [propext, Quot.sound]\n'DonorBudget.level18_deficits' depends on axioms: [propext, Quot.sound]\n'DonorBudget.outside_level18' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
