@@ -1,0 +1,27 @@
+name: Record the A214294 mathematical checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - 'research/math-fleet/workers/w9061613/STATE.json'
+permissions: {}
+jobs:
+  record:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061613'
+    runs-on: windows-2025-vs2026
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+            /research/math-fleet/workers/w9061613/checker/record_pentomino_checkpoint.py
+            /research/math-fleet/workers/w9061613/checker/zones-cutoff.json
+            /research/math-fleet/workers/w9061613/STATE.json
+            /research/math-fleet/workers/w9061613/resolution/Resolution.lean
+      - name: Record the guarded proof checkpoint
+        run: python -X utf8 -I research/math-fleet/workers/w9061613/checker/record_pentomino_checkpoint.py
