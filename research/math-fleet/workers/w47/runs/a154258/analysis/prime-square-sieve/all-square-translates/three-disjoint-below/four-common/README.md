@@ -1,0 +1,11 @@
+# Common prime summands across all four original square offsets
+
+For every odd integer m greater than one, the four inputs m²+2, m²+3, m²+11 and m²+27 have no common odd prime summand in the original Fibonacci representation. This holds at every odd prime root and for unrestricted Fibonacci indices. It places a constraint on simultaneous representations and leaves the individual existence questions open.
+
+More generally, for an arbitrary base n the four inputs n, n+1, n+9 and n+25 admit exactly the common eligible deficits 2, 3 and 5. Here a deficit h means that h, h+1, h+9 and h+25 are all eligible sums F_s+F_t². Consequently their simultaneous odd prime witnesses are precisely the odd primes among n−2, n−3 and n−5 whenever the subtraction is nonnegative.
+
+Apply CommonPattern.joint_reduction with K=12 and B=25, using 25 < F_9=34. In its first branch all four numbers lie in a translate of E={0}∪{F_i:i≥2}. The adjacent pair forces its normalized first entry c to be 0, 1 or 2: the only consecutive pairs in E are (0,1),(1,2),(2,3), since the gap after F₄=3 is at least two. In all three cases c+9 is 9, 10 or 11, between 8 and 13, so this branch is impossible. In a translate of the Fibonacci squares, the adjacent pair would consist of two consecutive positive squares, which do not exist. The remaining branch has every ordinary index ≤24 and every squared index ≤12. Enumerating eligible shifts in that exact rectangle leaves only the three deficits. All three are attained as shown in finite.json. This argument includes every representation at every height.
+
+Take n=m²+2. For odd m, n is odd and an odd prime forces the first deficit to be even. The only choice is 2, giving p=m², composite when m>1. For even m≥4 the odd deficits give p=m²−1 or m²−3. The former is divisible by m−1 and is composite. Thus the four inputs share a prime exactly when m²−3 is prime, and then this is their only common odd prime. At m=2 the only common prime is 3. For prime roots ≥3, this four-way intersection is empty even if the four individual witness sets are all nonempty.
+
+Source ingredients are the prior W47 all-index pattern reduction and the independently reproducible complete 24-by-12 original-eligibility check. The concrete four-offset Lean endpoint has separate checker status.
