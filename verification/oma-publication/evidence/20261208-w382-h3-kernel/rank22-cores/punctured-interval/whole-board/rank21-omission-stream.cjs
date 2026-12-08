@@ -5,6 +5,7 @@ const {checkFirstOmission}=require("../first-omission.cjs");
 const {encodeTree,decodeTree}=require("../packed-tree.cjs");
 const {verifyOmissionTree}=require("../verify-omissions.cjs");
 const {sha256Ascii}=require("./sha256-ascii.cjs");
+const {counterexample}=require("./counterexample.cjs");
 
 /** Regenerate every rank-21 certificate in a deterministic prefix class.
  * The verifier decodes the serialized tree before testing its APs.
@@ -17,7 +18,7 @@ function runPrefix(prefix,width,shared,onLine) {
   let first=null,hardest=null;
   const census=fastEnumerateHalf(45,21,bounds,word=>{
     const tree=checkFirstOmission(shared.geometry(word),[0,0],0,19);
-    if(!tree.tree)throw Error("proposed rank-21 bound failed at "+word);
+    if(!tree.tree)throw Error("physical counterexample: "+JSON.stringify(counterexample(word,19)));
     const encoded=encodeTree(tree.tree),data=verifyOmissionTree(word,19,outer,decodeTree(encoded),bounds);
     if(tree.states!==data.nodes||word%(2**width)!==prefix)throw Error("case changed during independent verification");
     const line=JSON.stringify([word,encoded])+"\n";
