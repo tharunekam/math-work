@@ -1,0 +1,41 @@
+name: W50 exact seven-pin conic closures
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-seven-pin-conic-grades.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check the five-neighbor bound, finite anchors and all nine conics
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/grades"
+          mkdir -p "$d"
+          node --version | tee "$d/node-version"
+          git rev-parse HEAD | tee "$d/head"
+          for name in five-strict-diameter-neighbors seven-lattice-six-anchors seven-rigid-box-extensions seven-five-family-conics seven-five-conic-stars seven-five-generic-conic-closure seven-five-special-conic-closure; do
+            git hash-object "$name.js" | tee "$d/$name.blob"
+            node "$name.js" > "$d/$name.json"
+            expected="$name.json"
+            if [[ "$name" == seven-lattice-six-anchors ]]; then expected=seven-lattice-six-extensions.json; fi
+            cmp "$d/$name.json" "$expected"
+          done
+          echo "All seven grades reproduced" | tee "$d/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-seven-conics-${{ github.run_id }}
+          path: ${{ runner.temp }}/grades
