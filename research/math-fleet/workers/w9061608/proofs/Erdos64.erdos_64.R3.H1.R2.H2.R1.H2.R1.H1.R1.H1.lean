@@ -159,7 +159,7 @@ private theorem unused_insert (seen x i : Nat) :
   · subst i
     simp [Nat.testBit_or]
   · have opposite : i ≠ x := Ne.symm h
-    simp_all [Nat.testBit_or, Nat.testBit_two_pow]
+    simp_all [Nat.testBit_or]
 
 theorem scan_iff (seen : Nat) (xs : List Nat) :
     scan seen xs = true ↔ xs.Nodup ∧ ∀ i ∈ xs, seen.testBit i = false := by
@@ -2897,12 +2897,15 @@ def PackedBoard.bitSurvivors (b : PackedBoard) (order : Nat) (u : Fin b.size) (f
 
 theorem PackedBoard.bitSurvivors_eq (b : PackedBoard) (order : Nat) (u : Fin b.size) (flag : Nat → Bool) :
     b.bitSurvivors order u flag = b.diagram.cachedSurvivors order u flag := by
+
+  let F (test : Nat → Bool) := W402.EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size u (b.diagram.namedMask test)
+  have rows (v t : Nat) : (b.rowBits v).testBit t = true ↔ t ∈ b.diagram.cachedNeighbors v := by
+    rw [b.diagram.cachedNeighbors_eq]
+    exact b.rowBits_mem v t
   unfold PackedBoard.bitSurvivors
-  rw [b.setNeighbors_eq, b.quickReject_eq, b.diagram.guardedPre_eq]
-  apply W402.EndpointMasks.sweepRowsAll_eq
-  intro v t
-  rw [b.diagram.cachedNeighbors_eq]
-  exact b.rowBits_mem v t
+  rw [b.setNeighbors_eq]
+  exact (congrArg F ((congrArg (fun q => b.diagram.guardedPre q order u flag) b.quickReject_eq).trans (b.diagram.guardedPre_eq order u flag))).trans
+    (W402.EndpointMasks.sweepRowsAll_eq _ _ rows _ _ _)
 
 end W402.LongestPath
 
@@ -2922,12 +2925,14 @@ def PackedBoard.fastChildren (b : PackedBoard) (order : Nat) (u : Fin b.size)
 
 theorem PackedBoard.fastChildren_eq (b : PackedBoard) (order : Nat) (u : Fin b.size)
     (fronts : Nat → List (List Nat)) : b.fastChildren order u fronts = b.children order u fronts := by
-  unfold PackedBoard.fastChildren PackedBoard.fastChoices
-  rw [storedPivot_eq, b.quickMark_eq]
+
   let flag : Nat → Bool := fun j => b.diagram.exposed order j (fronts j)
-  exact congrArg (fun keep : Nat => (BoardEdit.choices b.size (b.diagram.markTest u)
-    (decide (b.size < 21 ∧ flag u.val = false)) (fun j => keep.testBit j)).map
-      (BoardEdit.packed b u.val)) (b.bitSurvivors_eq order u flag)
+  let out (f : Nat → Bool) (m : Bool) (keep : Nat) :=
+    (BoardEdit.choices b.size m (decide (b.size < 21 ∧ f u.val = false))
+      (fun j => keep.testBit j)).map (BoardEdit.packed b u.val)
+  exact (congrArg (fun f => out f (b.quickMark u) (b.bitSurvivors order u f)) (storedPivot_eq u.val flag)).trans
+    ((congrArg (fun m => out flag m (b.bitSurvivors order u flag)) (b.quickMark_eq u)).trans
+      (congrArg (out flag (b.diagram.markTest u)) (b.bitSurvivors_eq order u flag)))
 
 end W402.LongestPath
 
