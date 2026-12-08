@@ -1,0 +1,186 @@
+{
+  "repository": "tharunekam/math-work",
+  "branch": "swarm/problem-OeisA308734.conjecture",
+  "session": "sess-20261208-0415-540d",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "LEAN_PATH": ".",
+  "method": "Read each source from its pinned Git commit. Compile each module with a single Lean worker, then independently replay its object with the stock leanchecker.",
+  "imports": [
+    {
+      "module": "lemmas.PrimitiveFiniteDelay",
+      "dependency": "lemmas.PrimitiveFinite",
+      "dependency_source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "dependency_source_sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f"
+    }
+  ],
+  "modules": [
+    {
+      "path": "lemmas/PrimitiveFinite.lean",
+      "source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "source_sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "lemmas/PrimitiveFinite.olean",
+          "lemmas/PrimitiveFinite.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.586,
+        "stdout": [
+          "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]",
+          "'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveFinite"
+        ],
+        "exit": 0,
+        "seconds": 3.668,
+        "stdout": [],
+        "stderr": []
+      },
+      "checked_utc": "2026-12-08T04:39:44.974113+00:00"
+    },
+    {
+      "path": "lemmas/PrimitiveSelectorChain.lean",
+      "source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "git_blob": "a96d5dee4f754b7ac0e284568b75a815f3c7b944",
+      "source_sha256": "a8a5cb9adeb2d97ee547b49d31f6d25622e8fbe6d759241a047ce164e66f4ede",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "lemmas/PrimitiveSelectorChain.olean",
+          "lemmas/PrimitiveSelectorChain.lean"
+        ],
+        "exit": 0,
+        "seconds": 18.363,
+        "stdout": [
+          "'Sun.PrimitiveSelector.channel_seed' depends on axioms: [propext, Quot.sound]",
+          "'Sun.PrimitiveSelector.chainLcm_dvd' depends on axioms: [propext, Quot.sound]",
+          "'Sun.PrimitiveSelector.excludes_first_root_one' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveSelectorChain"
+        ],
+        "exit": 0,
+        "seconds": 6.575,
+        "stdout": [],
+        "stderr": []
+      },
+      "checked_utc": "2026-12-08T04:40:19.430842+00:00"
+    },
+    {
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "source_sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "lemmas/PrimitiveOrderStep.olean",
+          "lemmas/PrimitiveOrderStep.lean"
+        ],
+        "exit": 0,
+        "seconds": 1.651,
+        "stdout": [],
+        "stderr": []
+      },
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveOrderStep"
+        ],
+        "exit": 0,
+        "seconds": 0.754,
+        "stdout": [],
+        "stderr": []
+      },
+      "checked_utc": "2026-12-08T04:39:30.567734+00:00"
+    },
+    {
+      "path": "lemmas/PrimitiveLocalLift.lean",
+      "source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "git_blob": "5654d748c108d47277d65f315565c1be970d57f0",
+      "source_sha256": "1589d0aa8ab0da813dd980e680c73a72e01c4fb01120d6d29852ddf1a7fcc593",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "lemmas/PrimitiveLocalLift.olean",
+          "lemmas/PrimitiveLocalLift.lean"
+        ],
+        "exit": 0,
+        "seconds": 2.247,
+        "stdout": [
+          "'SunPrimitiveLocalLift.square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.lift_one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.lift_binary_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.square_root_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.construction_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveLocalLift"
+        ],
+        "exit": 0,
+        "seconds": 1.09,
+        "stdout": [],
+        "stderr": []
+      },
+      "checked_utc": "2026-12-08T04:39:34.379497+00:00"
+    },
+    {
+      "path": "lemmas/PrimitiveFiniteDelay.lean",
+      "source_commit": "a59d38fd7595ae09f001b7d8cfcd97a4eaca5ee9",
+      "git_blob": "7bc0a2c8161875b9278afb256243bd7e15b93fcc",
+      "source_sha256": "5f1de293931674c6615439c712c6f1db9918d0b6bc77b7d128531c8036a6a6fa",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "lemmas/PrimitiveFiniteDelay.olean",
+          "lemmas/PrimitiveFiniteDelay.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.063,
+        "stdout": [
+          "'SunPrimitiveFiniteDelay.lower_bound' depends on axioms: [propext, Quot.sound]",
+          "'SunPrimitiveFiniteDelay.primitive_delay_five' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveFiniteDelay"
+        ],
+        "exit": 0,
+        "seconds": 2.858,
+        "stdout": [],
+        "stderr": []
+      },
+      "checked_utc": "2026-12-08T04:39:54.162999+00:00"
+    }
+  ]
+}
