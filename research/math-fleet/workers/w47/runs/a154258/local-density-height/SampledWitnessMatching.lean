@@ -21,8 +21,7 @@ theorem occupied_rows {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordinary
     Finset.card_eq_sum_card_image ordinary T
   have energy : (∑ s ∈ T.image ordinary, (degree s)^2) = T.card + collisions T ordinary := by
     simp_rw [sq_as_degree]
-    rw [Finset.sum_add_distrib, ← mass]
-    rfl
+    rw [Finset.sum_add_distrib, ← mass] <;> rfl
   have c := Finset.sum_mul_sq_le_sq_mul_sq (T.image ordinary) (fun _ => (1:ℕ)) degree
   simpa [← mass, energy] using c
 
