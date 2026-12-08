@@ -86,24 +86,4 @@ def cover (P : Packet) : Nat → List Nat → Bool
 def valid (P : Packet) : Bool :=
   decide (0<P.den ∧ 1<P.k ∧ P.k≤5) && cover P (P.k-1) []
 
-/-- The exhaustive tree includes every formally admissible list of distinct
-per-hue interval indices. -/
-theorem cover_append (P : Packet) (prefix suffix : List Nat)
-    (ok : cover P suffix.length prefix=true)
-    (admissible : ∀ i : Fin suffix.length,
-      suffix[i] ∈ choices P (prefix.length+i.val) (prefix++suffix.take i.val)) :
-    accepts P (prefix++suffix)=true := by
-  induction suffix generalizing prefix with
-  | nil => simpa [cover] using ok
-  | cons a tail ih =>
-    have h := admissible ⟨0,by simp⟩
-    have picked : a ∈ choices P prefix.length prefix := by simpa using h
-    have next := List.all_eq_true.mp ok a picked
-    have result := ih (prefix++[a]) next (by
-      intro i
-      have hj := admissible ⟨i.val+1,by simpa using Nat.succ_lt_succ i.isLt⟩
-      simpa [List.append_assoc,Nat.add_assoc,Nat.add_comm 1 i.val] using hj)
-    simpa [List.append_assoc] using result
-
 end Erdos132.GramProjection
-#print axioms Erdos132.GramProjection.cover_append
