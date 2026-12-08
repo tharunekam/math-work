@@ -32,7 +32,13 @@ theorem count_samples_realizing_difference (Q : Finset ℕ) {k : ℕ} (two : 2 �
   · obtain ⟨a, b, ha, hb, ab, delta⟩ := hit
     let pair : Finset ℕ := {a, b}
     have pairCard : pair.card = 2 := by simp [pair, ne_of_lt ab]
-    have pairSub : pair ⊆ Q := by simp [pair, ha, hb]
+    have pairSubset {T : Finset ℕ} (first : a ∈ T) (second : b ∈ T) : pair ⊆ T := by
+      intro x hx
+      rcases Finset.mem_insert.mp hx with rfl | singleton
+      · exact first
+      · rcases Finset.mem_singleton.mp singleton with rfl
+        exact second
+    have pairSub : pair ⊆ Q := pairSubset ha hb
     have same : (Q.powersetCard k).filter (fun T => positiveDifference (fun x => x ∈ T) t) =
         (Q.powersetCard k).filter (fun T => pair ⊆ T) := by
       ext T
@@ -42,7 +48,9 @@ theorem count_samples_realizing_difference (Q : Finset ℕ) {k : ℕ} (two : 2 �
         have sub := (Finset.mem_powersetCard.mp hT).1
         obtain ⟨h₁, h₂⟩ := (sidon_iff_unique_positive_differences _).mp qs a b u v
           ha hb (sub hu) (sub hv) ab uv (delta.trans diff.symm)
-        exact ⟨hT, by simpa [pair, h₁, h₂] using (show u ∈ T ∧ v ∈ T from ⟨hu, hv⟩)⟩
+        subst u
+        subst v
+        exact ⟨hT, pairSubset hu hv⟩
       · rintro ⟨hT, ends⟩
         exact ⟨hT, a, b, ends (by simp [pair]), ends (by simp [pair]), ab, delta⟩
     rw [same, Finset.card_filter_powersetCard_subset pair Q k pairSub (by omega), pairCard]

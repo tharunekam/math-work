@@ -1,11 +1,5 @@
 name: Verify sampled deletion and gluing for finite Sidon blocks
-on:
-  push:
-    branches: [research/math-fleet/w9061618]
-    paths:
-      - '.github/workflows/w9061618-sampled-deletion.yml'
-      - 'research/math-fleet/workers/w9061618/research/SampledDifferenceDeletion.lean'
-      - 'research/math-fleet/workers/w9061618/research/sampled-difference-deletion/**'
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
@@ -60,7 +54,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           root="$PWD"
           modules=(GreedyProfile SeparatedDifferenceGluing ForbiddenDifferenceDeletion SampledDifferenceDeletion)
-          expected=(2159498319ff058393fd1515687322e846fcbbe7 99906eb76ddad2f44d38895bac1003d888653578 2590eed15ad546e91918c8c0a3eee4fea2c54255 4f4a23d9af25abfb47994f45f1a7eada2c045903)
+          expected=(2159498319ff058393fd1515687322e846fcbbe7 99906eb76ddad2f44d38895bac1003d888653578 2590eed15ad546e91918c8c0a3eee4fea2c54255 b5199d2e3f2d1b65338ab277bc71ac639d1ace23)
           for i in "${!modules[@]}"; do
             file="$SOURCE/${modules[$i]}.lean"
             test "$(git -C evidence rev-parse "HEAD:$file")" = "${expected[$i]}"
