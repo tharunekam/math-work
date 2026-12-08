@@ -9,7 +9,7 @@ theorem dvd_multiplier_residual {j r q a C s : ℕ}
   have hzero : Nat.ModEq q q 0 := Nat.modEq_zero_iff_dvd.mpr (dvd_refl q)
   have hone : Nat.ModEq q (j*r) 1 := by
     rw [hjr]
-    simpa using Nat.ModEq.add_right 1 hzero
+    exact Nat.ModEq.add_right 1 hzero
   have hpow : Nat.ModEq q ((j*r)^a*s+1) (s+1) := by
     simpa using Nat.ModEq.add_right 1 (Nat.ModEq.mul_right s (Nat.ModEq.pow a hone))
   apply Nat.modEq_zero_iff_dvd.mp
