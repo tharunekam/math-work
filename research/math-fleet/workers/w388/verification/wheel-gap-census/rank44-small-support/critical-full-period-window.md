@@ -63,3 +63,19 @@ For all $K\le\sqrt X$, the same elementary upper bound on the prime count and $\
  C\,\frac{F_*(K)}K\prod_{q\mid K}\left(\frac1{\log q}+\delta\right).
 \]
 The sum of the additional one-prime terms $\delta/q$ up to $\sqrt X$ is $O(u\log L/L)=o(1)$. The other one-prime terms have a convergent series with tail $O(1/\log y)$ above $y$. Expanding the 43-fold product as before proves tightness of $K$ and the second asymptotic. Finally the ratio of the two scales is $e^u/(Lu^{43})$, which tends to $e^t$ at the asserted center.
+
+
+## Size of the large prime inside its sector
+
+In the one-large-prime class write the modulus as $M=Kmp$ as above. The macroscopic length of the prime and its finer deficit have the limits
+\[
+ \frac{\log p}{\log X}\longrightarrow 1\quad\text{in probability},\qquad
+ \frac{u}{\log X}\log\frac Xp\ \Longrightarrow\ \operatorname{Gamma}(43,1).
+\]
+Moreover $M/X$ tends to the uniform law on $[0,1]$, independently of the limiting 43-prime core and of this gamma variable.
+
+Indeed, with $K$ fixed the preceding prime-count comparison approximates the law on the exponents of $m$ in total variation by the product distribution proportional to $m^{-\delta}$. Each individual exponent $a_q$ has $\Pr(a_q\ge j)=q^{-\delta j}$, so the 43 independent variables $\delta a_q\log q$ converge jointly to independent exponential variables of mean one. Their sum tends to $\operatorname{Gamma}(43,1)$. Tightness of $K$ proved above allows these fixed-core limits to be mixed.
+
+For $0<z\le1$, imposing $M/X\le z$ replaces the upper prime endpoint by $zX/(Km)$; for $\log m\le L/\sqrt u$ this changes the count by a factor $z+o(1)$ uniformly for fixed $K$. This proves the uniform law and independence from any bounded statistic of the tilted exponents and the limiting core. In particular $\log(X/M)$ is tight. Since $\delta\log K$ tends to zero in probability as well, the identity $\delta\log(X/p)=\delta\log K+\delta\log m+\delta\log(X/M)$ proves the finer assertion. The same limit and $u\to\infty$ give $\log p/\log X\to1$.
+
+In the small-prime class, tightness of the radical implies that its largest prime factor has logarithm $o(\log X)$ in probability. Consequently at the critical center the unconditional random variable $\log P^+(M)/\log X$ tends to a Bernoulli variable with success probability given by the displayed crossover formula.
