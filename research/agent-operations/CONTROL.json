@@ -1,6 +1,6 @@
 {
   "previous_control": "317c00e0d389b765442d0567510b95cb583d9bef",
-  "revision": 4647,
+  "revision": 4648,
   "schema_version": 1,
   "tasks": {
     "cleanup:a113917-signed-proof-credit": {
@@ -1415,11 +1415,15 @@
       "run_id": "completion-support-3dc47d81-20261204"
     },
     "cleanup:w382-windows-checker-utf8": {
-      "checkpoint": null,
-      "expires_at": "2026-12-08T05:20:51.203717Z",
+      "checkpoint": {
+        "commit": "bef174a59c957009f5bef5ace6c24a86dc09760f",
+        "path": ".github/workflows/w382-survivor-component.yml"
+      },
+      "expires_at": null,
       "generation": 1,
       "opened_at": "2026-12-08T03:50:51.203717Z",
-      "phase": "work",
+      "phase": "blocked",
+      "reason": "Two corrected single-job Windows checks from merged PR #533 are queued at https://github.com/tharunekam/math-work/actions/runs/47982161569 and https://github.com/tharunekam/math-work/actions/runs/47982161523. Read their checker verdicts when finished. Draft https://github.com/tharunekam/math-work/pull/534 contains the two verified matrix invocation fixes. Resume after both original runs 47939606748 and 47937852713 finish or are independently superseded. Merge #534 only after confirming no equivalent live replacements, then verify its Windows and Lean results. Read-only import-parser replay on four pinned Lean sources passed. No kernel acceptance is claimed for the repaired workflows yet.",
       "run_id": "w382-windows-stock-encoding-20261208"
     },
     "cleanup:w49-47457197309-and-production-artifacts": {
