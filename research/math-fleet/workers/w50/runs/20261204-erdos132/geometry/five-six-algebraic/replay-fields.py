@@ -59,7 +59,16 @@ def main():
         grade = runpy.run_path(str(BASE/'terminal-first-batch.py'))['grade']
         qualifiers = {tuple(r['h']):r for r in parts('qualified')}
         for rec in parts('terminal')[span]:
-            raw=rec['result']; out=grade(m,qualifiers[tuple(raw['h'])],signed_guards=raw.get('signedGuards',False))
+            raw=rec['result']; q=qualifiers[tuple(raw['h'])]
+            if raw.get('saturated'):
+                with tempfile.TemporaryDirectory() as work:
+                    flags=[{'p':z['p'],'u':z['u']} for z in raw['saturated']['grades']]
+                    src=Path(work)/'qualifier.json';src.write_text(json.dumps({'qualifier':q,'flags':flags}))
+                    s=json.loads(subprocess.check_output(['node',str(BASE/'saturated-first-primes.js'),str(src)]))
+                assert s['closed'] and s==raw['saturated']
+                out={'model':m,'h':q['h'],'saturated':s,'unresolved':0}
+            else:
+                out=grade(m,q,signed_guards=raw.get('signedGuards',False))
             assert out == raw
             assert out['unresolved'] == 0
             print(m, rec['i'], raw['h'], 'terminal')
