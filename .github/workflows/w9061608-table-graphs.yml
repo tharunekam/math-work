@@ -1,0 +1,90 @@
+name: Topological graph refutations and the four-or-eight-cycle theorem through fifteen
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-table-graphs.yml'
+      - 'research/math-fleet/workers/w9061608/local-tables/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 190
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact Lean bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reference
+          ref: 25234fbeb2169391cf595b16f03a057935e085fb
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/longest-path/complete/direct
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Regenerate every compact table from the archived physical graphs
+        run: |
+          $work = 'harness/research/math-fleet/workers/w9061608/local-tables'
+          $prior = 'reference/research/math-fleet/workers/w402/longest-path/complete/direct'
+          foreach ($n in @(3,13,14,15)) {
+            $name = 'Table' + $n.ToString('00') + '.lean'
+            node "$work/generate.mjs" $prior $n $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python -c "import pathlib as p; assert p.Path('$name').read_bytes()==p.Path('$work/$name').read_bytes()"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Restore the exact compiler, Mathlib and accepted dependency objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py setup
+      - name: Check the local inference rules, the table soundness theorem and order three
+        id: small
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py small
+      - name: Check all order-13 board and dependency equations
+        id: p13
+        if: ${{ !cancelled() && steps.small.outcome == 'success' }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py thirteen
+      - name: Check all order-14 board and dependency equations
+        id: p14
+        if: ${{ !cancelled() && steps.small.outcome == 'success' }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py fourteen
+      - name: Check all order-15 board and dependency equations
+        id: p15
+        if: ${{ !cancelled() && steps.small.outcome == 'success' }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py fifteen
+      - name: Join the thirteen closed orders into the cycle theorem
+        if: ${{ !cancelled() && steps.p13.outcome == 'success' && steps.p14.outcome == 'success' && steps.p15.outcome == 'success' }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py join
+      - name: Compile the standalone Mathlib-only proof in an empty directory
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-tables/check.py standalone
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: local-table-kernel-${{ github.run_id }}
+          path: |
+            result/*.json
+            result/*.stdout
+            result/*.stderr
+          if-no-files-found: warn
+          retention-days: 30
