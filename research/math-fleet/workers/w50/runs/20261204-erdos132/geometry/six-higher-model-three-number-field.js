@@ -16,9 +16,9 @@ function finiteFieldOfSteps(f,a){
  function gcd(P,Q){while(Q.length){const r=divrem(P,Q,false);[P,Q]=[Q,r];}return clean(P);}const div=(P,Q)=>divrem(P,Q,true),sqfree=P=>P.length<2?P:div(P,gcd(P,clean(P.slice(1).map((p,i)=>scale(p,BigInt(i+1))))));
  return {cast,gcd,div,sqfree,native:M=>clean(M.map(reduce))};}
 function modelThreeMasks(Kernel,row,parameterKind="trace"){const p=row.poly.map(BigInt),d=p.length-1,a=p.at(-1),seed=parameterKind==="trace"?liftTrace(p):{a,f:p.map((v,i)=>i===d?1n:v*a**BigInt(d-1-i))},{K,build,records}=Kernel,D=[];for(const h of K.D)D.push(K.rect(h));for(let i=0;i<K.D.length;i++)for(let j=0;j<i;j++)D.push(K.rect(K.sub(K.D[i],K.D[j])));
- const frozen=row.recordIds.map(id=>{const z=build(records[id].word);return {id,r:K.rect(z.r),off:K.rect(z.off),central:K.rect(z.central),opts:z.options.map(t=>t.map(v=>K.rect(v)))};});
+ const frozen=row.recordIds.map(id=>{const z=build(records[id].word);return {id,r:K.rect(z.r),off:K.rect(z.off),central:K.rect(z.central),forbidden:(z.forbidden||[]).map(t=>K.rect(t)),opts:z.options.map(t=>t.map(v=>K.rect(v)))};});
  function one(f){try{const N=finiteFieldOfSteps(f,seed.a),discs=D.map(N.cast),masks=[];if(discs.some(q=>!q.length))return [{f:f.map(String),masks}];
- for(const row of frozen){const r=N.cast(row.r),extra=[N.cast(row.off),N.cast(row.central)];if(extra.some(q=>!q.length))continue;const opts=row.opts.map(t=>t.map(N.cast)),groups=opts.filter(t=>t.every(q=>q.length));
+ for(const row of frozen){const r=N.cast(row.r),extra=[N.cast(row.off),N.cast(row.central),...row.forbidden.map(N.cast)];if(extra.some(q=>!q.length))continue;const opts=row.opts.map(t=>t.map(N.cast)),groups=opts.filter(t=>t.every(q=>q.length));
  if(!r.length&&!groups.length){masks.push({id:row.id,wild:true});continue;}const seeds=r.length?[r]:groups.reduce((a,b)=>a.length<=b.length?a:b),polys=new Map();
  for(const s of seeds){let g=N.sqfree(s);if(g.length<2)continue;for(const q of [...discs,...extra,[[],[1n]]]){const h=N.gcd(g,q);if(h.length>1)g=N.div(g,h);if(g.length<=1)break;}
  for(const q of groups){if(g.length<2)break;let missing=g;for(const t of q){const h=N.gcd(missing,t);if(h.length>1)missing=N.div(missing,h);if(missing.length<2)break;}if(missing.length>1)g=N.div(g,missing);}
