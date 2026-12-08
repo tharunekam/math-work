@@ -1,0 +1,38 @@
+{
+  "template_git_blob": "cf99e0a827cf488e8cdb32f15718484131763a28",
+  "source_rows_git_blob": "c408299b8fd14f9deb5b135e191a7577938f476d",
+  "complete_roundtrip": true,
+  "mask_count": 25,
+  "basis_pattern_count": 20,
+  "example": {
+    "bound": "10000000000000000",
+    "bitmap_width": 1152,
+    "position_bits": 11,
+    "length_bits": 3,
+    "tuple_widths": [
+      7,
+      10,
+      15
+    ],
+    "dictionary": 300,
+    "trees": {
+      "certificates": {
+        "keys": 13824,
+        "packed_leaves": 128,
+        "pivots": 127,
+        "max_depth": 7
+      },
+      "positionsTree": {
+        "keys": 12709,
+        "packed_leaves": 128,
+        "pivots": 127,
+        "max_depth": 7
+      }
+    }
+  },
+  "output_sha256": "574c8692a206613f5c903e05d4964b7aa84d75f82932145636705f1cab410804",
+  "emitter_sha256": "f53c54d7ea19cb4e9fca4e1e5a2815dee18c209ac4f0ed1ed8570858e9c11b51",
+  "example_command": "node emit-finite-range.mjs compact/RangeSixteen.lean original/RangeSixteen.lean 10000000000000000 16 SierpinskiRangeSixteen RebuiltRange.lean",
+  "extend": "Use complete n,c,a,d,f JSON/JSONL input. Represent n,f or any other large number as a string. The kernel's unchanged bitmap coverage proof detects omissions; each input row's divisibility is independently checked before rendering.",
+  "status": "DATA_ROUNDTRIP_OK"
+}
