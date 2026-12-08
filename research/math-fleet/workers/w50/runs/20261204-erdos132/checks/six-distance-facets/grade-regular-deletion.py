@@ -31,9 +31,10 @@ for style, rel in [("sphere","RegularDeletion.lean"),("algebra","regular-complex
     directory=work/style
     directory.mkdir(parents=True,exist_ok=True)
     dst=directory/"RegularDeletion.lean"
-    data=(packet/rel).read_bytes()
+    expected=git(packet,"rev-parse","HEAD:./"+rel)
+    data=subprocess.check_output(["git","-C",str(packet),"cat-file","blob",expected])
     blob=sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
-    assert blob==git(packet,"rev-parse","HEAD:./"+rel)
+    assert blob==expected,(rel,blob,expected)
     dst.write_bytes(data)
     env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[directory,project/".lake/build/lib/lean",
          *sorted((project/".lake/packages").glob("*/.lake/build/lib/lean"))])))
