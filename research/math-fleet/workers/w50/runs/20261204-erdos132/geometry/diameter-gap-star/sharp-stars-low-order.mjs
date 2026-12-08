@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { PP, differences, minus, one, rows, scale, times, trim } from './sharp-stars-generic-rank.mjs';
 
 // Exact integer polynomial remainders, fraction-free Sylvester determinants,
@@ -115,4 +116,7 @@ for(const n of [4,3]){
    classesAfterOrder:physical.length,records};
 }
 result.parameterBoxDenominator=String(SCALE);
-console.log(JSON.stringify(result,null,2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(result,null,2));
+}
+export { SCALE, actualLists, ceil, comparisons, deriv, evsign, exactDiv, floor, iAdd, iDiv, iEval, iMul, iPoly, ic, inside, labelsByIndex, permittedRows, primitive, resultants, squareRoot, strip, sturm, survivors, sylvester, variation, zgcd };
