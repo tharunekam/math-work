@@ -1,0 +1,212 @@
+{
+  "observed": "2026-12-08T13:44:35Z",
+  "official_pr": "https://github.com/lefttosolve2/open-math-agents/pull/226118",
+  "named_fork": "tharunekam/open-math-agents:batch/erdos1191-bounded-endpoint-w9061602",
+  "named_fork_tip": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+  "prior_verified_source": "c4408679f027f149a538b19532e0d8e19407f366",
+  "canonical_replay_base": "8efada26c95746a7b8000cf1a1aaf6d04a1c5a26",
+  "original_named_fork_readback": {
+    "time": "2026-12-08 13:16:06 UTC",
+    "route": "Existing official PR #226118 on the original named fork branch",
+    "owner_release_commit": "7559990f9b36e6f98402c81cb149e08213e241ae",
+    "owner_release_blob": "280e33ce3ac1b4e4f449f3a55e2a132f28464f29",
+    "mathematical_ownership": "W96",
+    "verification_ownership": "W9061606",
+    "official_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226118",
+    "named_fork_branch": "batch/erdos1191-bounded-endpoint-w9061602",
+    "named_fork_head": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+    "named_fork_tree": "66edfd1482bcf6915c7949b3ce17698ec59c22ef",
+    "named_fork_first_parent": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "fork_base": "755ff3f025a719213e19e8e4b0c920e986f2f7bb",
+    "proofs": [
+      {
+        "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "git_blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+        "sha256": "c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193",
+        "utf8_bytes": 49777
+      },
+      {
+        "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "git_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+        "sha256": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+        "utf8_bytes": 8956
+      }
+    ],
+    "physical_changes": [
+      [
+        "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "added",
+        "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f"
+      ],
+      [
+        "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "added",
+        "cdee8a947b5807285b0800bb85ff051c98c31737"
+      ]
+    ],
+    "native_stock_base": "cc864d17179da1aac30a1bbccd68ea9e6732e9e8",
+    "native_stock_head": "c4408679f027f149a538b19532e0d8e19407f366",
+    "native_stock_tree": "3dc4224c0ebb356e59de61ba3a8b257578aca821",
+    "native_job": 147287788158,
+    "artifact": {
+      "id": 16154373066,
+      "bytes": 41364,
+      "sha256": "1870803f1f564e9129fad9ae3b6175728bdfa6a0964eaa408bdaf8774928a0e6"
+    },
+    "matching_signed_or_competing_receipt_as_of": "Empty at 2026-12-08T12:31:35Z (source on W388 18d3df57ec97a0969884635961d459f6952f2661)",
+    "observed_pr_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "observed_pr_file_count": 1,
+    "public_projection": "The GitHub PR projection last observed at its earlier one-file head. The checked actual fork branch advanced by a guarded no-force fast-forward. The public metadata update request returned HTTP 403 Resource not accessible by integration.",
+    "full_source_lineage_bridge": "a061fd3e60fc49f4cf0c9664a9b6e9aac6372058",
+    "lineage_bridge_state": "Verified tree and two genuine parents; the staging-ref move returned GitHub internal error B9D1:196F67:4824636:CC7021D:6B18009A at 13:05:32Z."
+  },
+  "native": {
+    "run": 48070276587,
+    "job": 147490953984,
+    "verifier": "ea07b304883082c123b32f552b87e563398dd386",
+    "conclusion": "success",
+    "environments": [
+      "actual named fork",
+      "canonical checker with the same two proof/reduction files"
+    ],
+    "verdicts": [
+      {
+        "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "hypotheses": [
+          "∀ (A : Set ℕ), (∀ a ∈ A, 1 ≤ a) → IsSidon A → ∀ d C J : ℕ,\n    (∀ j ≥ J, 2 ^ j < d * (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j) →\n    (∀ j ≥ J, (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j ≤ C * 2 ^ j) →\n    ∃ (b : ℕ → ℕ) (m M U : ℕ),\n      (∀ i, 0 < i → ∀ x, b i = x + 1 ↔ x ∈ A ∧ x + i ∈ A) ∧\n      ∀ N ≥ U,\n        let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n        N ≤ m * S ∧ S ≤ M * N",
+          "∀ b : ℕ → ℕ,\n    (∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →\n      (x = b i ∨ x = b i + i) → (y = b j ∨ y = b j + j) →\n      x < y → b (y - x) = x) →\n    ∀ m M U : ℕ, ∃ N ≥ U,\n      let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N ∨ M * N < S"
+        ],
+        "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_47126a70754d2f457a2cfdc35e5b34d2\n'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_8eb4c0b8dc1312b87b3b3c0a5edd450e\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "hypotheses": [
+          "∀ (A : Set ℕ), (∀ a ∈ A, 1 ≤ a) → IsSidon A → ∀ d C J : ℕ,\n    (∀ j ≥ J, 2 ^ j < d * (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j) →\n    (∀ j ≥ J, (A ∩ Set.Icc 1 (2 ^ j)).ncard ^ 2 * j ≤ C * 2 ^ j) →\n    ∃ (b : ℕ → ℕ) (m M U : ℕ),\n      (∀ i, 0 < i → ∀ x, b i = x + 1 ↔ x ∈ A ∧ x + i ∈ A) ∧\n      ∀ N ≥ U,\n        let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n        N ≤ m * S ∧ S ≤ M * N",
+          "∀ b : ℕ → ℕ,\n    (∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →\n      (x = b i ∨ x = b i + i) → (y = b j ∨ y = b j + j) →\n      x < y → b (y - x) = x) →\n    ∀ m M U : ℕ, ∃ N ≥ U,\n      let S := ∑ i ∈ Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N ∨ M * N < S"
+        ],
+        "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_04948e3bc5b59af53fc67a93b98bc6c2\n'OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_cfc373c1967b892276ec2cb194fca8d3\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16172457879,
+        "name": "E1191-a67c39df-8efada26-canonical-replay",
+        "sha256": "sha256:d01c334ef95712de494165a5e31af3232e13f0807f9da880d6f9972e32fbdd0b"
+      },
+      {
+        "id": 16171848930,
+        "name": "E1191-a67c39df-original-named-ref",
+        "sha256": "sha256:a79450dd78b578406683ab3fb8617e0a3423ce574f8f17cd7d22e14bed1eefb0"
+      }
+    ]
+  },
+  "priority": {
+    "run": 48035948480,
+    "job": 147372635018,
+    "artifact": "sha256:57f3c548256064e5d87962735dec9872de03f5e03079047bd2b37014d71eadbb",
+    "responses": {
+      "pending_excluding_owner": {
+        "http_status": 200,
+        "response": {
+          "asOf": "2026-12-08T13:29:40.333Z",
+          "earliest": {}
+        },
+        "url": "https://lefttosolve.com/api/pending?view=earliest&paths=reductions%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean%2Cproofs%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean&by=tharunekam"
+      },
+      "pending_including_owner": {
+        "http_status": 200,
+        "response": {
+          "asOf": "2026-12-08T13:29:40.333Z",
+          "earliest": {}
+        },
+        "url": "https://lefttosolve.com/api/pending?view=earliest&paths=reductions%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean%2Cproofs%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean&by=longvvy"
+      },
+      "signed": {
+        "http_status": 200,
+        "response": {
+          "earliest": {},
+          "enabled": true,
+          "live": true
+        },
+        "url": "https://lefttosolve.com/api/queue?view=earliest&paths=reductions%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean%2Cproofs%2FErdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean"
+      }
+    }
+  },
+  "public_projection": {
+    "open": true,
+    "merged": false,
+    "head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "git_pull_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "base": "8bde40409aeb892d50fd8e83bbc9b64067f7de02",
+    "changed_files": [
+      "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean"
+    ],
+    "issue_comments": 0,
+    "reviews": 0,
+    "review_comments": 0,
+    "review_threads": 0
+  },
+  "disposition": "Both exact sources passed both stock checks. The sole existing official PR projects the earlier one-file tip. Monitor that PR for the matching two-file head and verify actual landed blobs, with its original thread and authorship preserved."
+}
