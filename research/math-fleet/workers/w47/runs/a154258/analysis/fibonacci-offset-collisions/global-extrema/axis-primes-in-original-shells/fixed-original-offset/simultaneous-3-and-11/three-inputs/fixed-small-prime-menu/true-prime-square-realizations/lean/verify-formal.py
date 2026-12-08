@@ -18,7 +18,7 @@ assert (formal/".lake/build/lib/lean").is_dir()
 (result/"generated").mkdir(exist_ok=True)
 if stage=="fibers":
     names_by_module={"KernelPratt":["prime_of_checked"],"KnownOrder":["prime_of_large_order"],"ShortProfile":["exact_short_fiber"]}
-    names_by_module.update({"TrueProfile"+i:["checked","complete","positive_labels"] for i in shard})
+    names_by_module.update({"TrueProfile"+i:["checked","complete","positive_labels","positive_short_conditions"] for i in shard})
 else:
     names_by_module={"Positive"+i:["original_primes"] for i in shard}
 for module,names in names_by_module.items():

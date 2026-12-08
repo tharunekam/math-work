@@ -17,6 +17,15 @@ instance (r : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Decidable (Factual r q) := b
   unfold Factual
   infer_instance
 
+/-- A listed positive falls in the three registered offsets and has
+genuine original Fibonacci shift below the exact finite cutoff. -/
+def InOriginalShortRange (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
+  (q.2.1=3 ∨ q.2.1=11 ∨ q.2.1=27) ∧ Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2<9000
+
+instance (q : ℕ × ℕ × ℕ × ℕ) : Decidable (InOriginalShortRange q) := by
+  unfold InOriginalShortRange
+  infer_instance
+
 def Negative (n w : ℕ) : Prop :=
   (1 < w ∧ w < n ∧ n % w = 0) ∨
     (value (lowBits 512 (n-1)) = n-1 ∧

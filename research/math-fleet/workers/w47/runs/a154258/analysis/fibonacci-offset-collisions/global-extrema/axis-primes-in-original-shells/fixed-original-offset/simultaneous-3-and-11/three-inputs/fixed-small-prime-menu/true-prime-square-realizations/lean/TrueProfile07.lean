@@ -215,8 +215,17 @@ theorem positive_labels :
   intro q hq
   exact of_decide_eq_true (List.all_eq_true.mp finite q hq)
 
+/-- Every listed positive occurrence lies in the original offset and shift range. -/
+theorem positive_short_conditions :
+    ∀ q ∈ profile.labels, ShortProfile.InOriginalShortRange q := by
+  have finite : profile.labels.all (fun q => decide (ShortProfile.InOriginalShortRange q)) = true := by
+    decide +kernel
+  intro q hq
+  exact of_decide_eq_true (List.all_eq_true.mp finite q hq)
+
 #print axioms checked
 #print axioms complete
 #print axioms positive_labels
+#print axioms positive_short_conditions
 
 end A154258.TrueProfile07
