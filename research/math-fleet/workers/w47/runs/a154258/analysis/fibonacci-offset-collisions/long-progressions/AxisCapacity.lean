@@ -1,5 +1,5 @@
 import SeparatedProgressions
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
