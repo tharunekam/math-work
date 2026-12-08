@@ -57,10 +57,10 @@ theorem trace_of_no_extension {V F : Type*} [Fintype V] [DecidableEq V] [Field F
       by_cases eq : u = v
       · subst v
         rfl
-      rw [fit u v eq,fit v u eq.symm]
+      rw [fit u v eq,fit v u (Ne.symm eq)]
       by_cases uv : G.Adj u v
-      · simp [uv,G.symm uv]
-      · have vu : ¬ G.Adj v u := fun h => uv (G.symm h)
+      · simp [uv,G.symm.symm _ _ uv]
+      · have vu : ¬ G.Adj v u := fun h => uv (G.symm.symm _ _ h)
         simp [uv,vu]
     have binary (i : S) (v : V) : M (e i) v = 0 ∨ M (e i) v = 1 := by
       by_cases eq : e i = v

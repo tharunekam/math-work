@@ -7,6 +7,7 @@ namespace Erdos77DiagonalExtension
 
 variable {F V S : Type*} [Field F] [Fintype V] [Fintype S] [DecidableEq S]
 
+omit [DecidableEq S] in
 /-- Restricting to a principal block of full rank leaves a spanning
 family of columns, even when the chosen index map is not injective. -/
 theorem columns_span_of_principal_rank (M : Matrix V V F) (e : S → V)
