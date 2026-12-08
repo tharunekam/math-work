@@ -1,0 +1,27 @@
+name: Read current signed order for the two verified Sierpinski submission paths
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - '.github/workflows/w9061624-sierpinski-signed-linux.yml'
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/lookup-r2-sites-and-archive.py
+      - name: Read both current desks, signed queue and two public views
+        run: python3 'research/math-fleet/workers/w9061624/research/lookup-r2-sites-and-archive.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-official-order-${{ github.run_id }}
+          path: site-results
+          retention-days: 30
