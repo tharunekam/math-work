@@ -1,0 +1,34 @@
+name: W50 eleven-site maximal diameter-free roots
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/rooted_replay.cpp'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/validate_rooted_interval.mjs'
+      - '.github/workflows/w50-eleven-maximal-roots.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        interval: ['5359 5368','5369 5378','5379 5388','5389 5398','5399 5408','5409 5418','5419 5428','5429 5438','5439 5448','5449 5458','5459 5469','5471 5482','5483 5494','5495 5506','5507 5520','5521 5524']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check all rooted extensions in this interval
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132
+        run: |
+          set -euo pipefail
+          c++ -Wall -Wextra -pedantic -O3 -std=c++20 certificates/eleven-core/rooted_replay.cpp -o /tmp/rooted-replay
+          /tmp/rooted-replay certificates/models.tsv ${{ matrix.interval }} | tee /tmp/replay.log
+          read -r first last <<< '${{ matrix.interval }}'
+          node certificates/eleven-core/validate_rooted_interval.mjs certificates/models.tsv certificates/eleven-core/all-165-maximal-roots-replay.json /tmp/replay.log "$first" "$last" > "$RUNNER_TEMP/root-interval.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: maximal-roots-${{ matrix.interval }}
+          path: |
+            /tmp/replay.log
+            ${{ runner.temp }}/root-interval.json
