@@ -74,13 +74,17 @@ theorem sound (start count : Nat) (rows : List Nat) (checked : verify start coun
       | nil => simp [verify,good] at checked
       | cons c rows =>
         have both : witness start c=true ∧ verify (start+1) n rows=true := by
-          simpa only [verify,good,if_true,Bool.and_eq_true] using checked
+          simpa [verify,good] using checked
         by_cases eq : raw=start
-        · exact ⟨c,eq ▸ both.1⟩
+        · subst raw
+          exact ⟨c,both.1⟩
         · exact ih (start+1) rows both.2 raw (by omega) (by omega) valid
     · have bad : admissible start=false := by cases h : admissible start <;> simp_all
       have tail : verify (start+1) n rows=true := by simpa [verify,bad] using checked
-      have ne : raw≠start := fun h => good (h ▸ valid)
+      have ne : raw≠start := by
+        intro h
+        subst raw
+        exact good valid
       exact ih (start+1) rows tail raw (by omega) (by omega) valid
 
 theorem join {s a b : Nat} (left : Works s a) (right : Works (s+a) b) : Works s (a+b) := by
