@@ -1,4 +1,4 @@
-name: Check prime obstructions for the level-18 cofactors
+name: Check level-18 prime obstructions and eight ordinary primes
 on:
   push:
     branches: [swarm/problem-Erdos1052.erdos_1052]
@@ -6,6 +6,18 @@ on:
       - 'verification/erdos1052/level18-seed/stage2/SeedResidues.lean'
       - 'verification/erdos1052/level18-seed/stage2/SeedCofactorRoots.lean'
       - 'verification/erdos1052/level18-seed/stage2/SeedComposite.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedParities.lean'
+      - 'verification/erdos1052/level18-seed/stage2/FourFactors.lean'
+      - 'verification/erdos1052/level18-seed/stage2/FourOrdinarySeeds.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedExponent.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedChild.lean'
+      - 'verification/erdos1052/level18-seed/stage2/Power53Order.lean'
+      - 'verification/erdos1052/level18-seed/stage2/OrdinarySeedChild.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedOrder.lean'
+      - 'verification/erdos1052/level18-seed/stage2/PrimeSeedChild.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedExpansion.lean'
+      - 'verification/erdos1052/level18-seed/stage2/UnitarySeedExpansion.lean'
+      - 'verification/erdos1052/level18-seed/stage2/EightOrdinaryPrimes.lean'
       - '.github/workflows/swarm-level18-seed-compositeness.yml'
 permissions:
   contents: read
@@ -78,22 +90,25 @@ jobs:
           src="$GITHUB_WORKSPACE/evidence/$PACKET"
           mkdir -p ResearchObjects
           cp "$src"/{Repeated53Levels,UnitaryOrdinaryPaths}.lean .
-          cp ../evidence/verification/erdos1052/level18-seed/stage2/{SeedResidues,SeedCofactorRoots,SeedComposite}.lean .
+          cp ../evidence/verification/erdos1052/level18-seed/stage2/{SeedResidues,SeedCofactorRoots,SeedComposite,SeedParities,FourFactors,FourOrdinarySeeds,SeedExponent,SeedChild,Power53Order,OrdinarySeedChild,SeedOrder,PrimeSeedChild,SeedExpansion,UnitarySeedExpansion,EightOrdinaryPrimes}.lean .
           git -C ../evidence rev-parse HEAD
           git -C ../canonical rev-parse HEAD
-          sha256sum Repeated53Levels.lean UnitaryOrdinaryPaths.lean SeedResidues.lean SeedCofactorRoots.lean SeedComposite.lean
+          sha256sum Repeated53Levels.lean UnitaryOrdinaryPaths.lean {SeedResidues,SeedCofactorRoots,SeedComposite,SeedParities,FourFactors,FourOrdinarySeeds,SeedExponent,SeedChild,Power53Order,OrdinarySeedChild,SeedOrder,PrimeSeedChild,SeedExpansion,UnitarySeedExpansion,EightOrdinaryPrimes}.lean
           lake env bash -euo pipefail -c '
             export LEAN_PATH="$PWD/ResearchObjects:$LEAN_PATH"
             for mod in Repeated53Levels UnitaryOrdinaryPaths; do
               lean -j1 -o "ResearchObjects/$mod.olean" "$mod.lean"
             done
-            for mod in SeedResidues SeedCofactorRoots SeedComposite; do
+            for mod in SeedResidues SeedCofactorRoots SeedComposite SeedParities FourFactors FourOrdinarySeeds SeedExponent SeedChild Power53Order OrdinarySeedChild SeedOrder PrimeSeedChild SeedExpansion UnitarySeedExpansion EightOrdinaryPrimes; do
               lean -j1 -DwarningAsError=true -o "ResearchObjects/$mod.olean" "$mod.lean"
-              leanchecker "$mod"
             done
-            echo "import SeedComposite" > SeedAudit.lean
+            leanchecker EightOrdinaryPrimes
+            echo "import EightOrdinaryPrimes" > SeedAudit.lean
             for thm in not_dvd_67 not_dvd_1747 pure_not_prime triple_not_prime; do
               echo "#print axioms SeedComposite.$thm" >> SeedAudit.lean
+            done
+            for thm in FourOrdinarySeeds.four PrimeSeedChild.exists_ordinary_successor UnitarySeedExpansion.unique_supplier UnitarySeedExpansion.level18_expand EightOrdinaryPrimes.eight; do
+              echo "#print axioms $thm" >> SeedAudit.lean
             done
             lean -DwarningAsError=true SeedAudit.lean | tee SeedAxioms.txt
           '
