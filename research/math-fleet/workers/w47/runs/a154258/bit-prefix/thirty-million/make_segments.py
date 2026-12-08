@@ -51,6 +51,32 @@ end A154258.SegmentedPrimeCover
 """
     (out/'BudgetShiftRows.lean').write_text(text)
 
+def write_divisor_table(out):
+    groups = []
+    for start in range(0,43,3):
+        name = f"TrialGroup{start:02d}"
+        groups.append(name)
+        lines = ["import DivisorPages", "namespace A154258.SegmentedPrimeCover",
+                 "set_option maxRecDepth 32768"]
+        for page in range(start,min(start+3,43)):
+            vals = [q for q in range(max(2,128*page),128*(page+1))
+                    if all(q%i for i in range(2,isqrt(q)+1))]
+            lines.append(f"def trial{page} : List Nat := {vals}")
+            lines.append(f"theorem trial_eq{page} : divisorPage {page} = trial{page} := by decide +kernel")
+        lines.append("end A154258.SegmentedPrimeCover")
+        (out/(name+".lean")).write_text("\n".join(lines)+"\n")
+    (out/"TrialDivisors.lean").write_text("".join(f"import {g}\n" for g in groups))
+
+def write_checks(flags, origin, width, qs):
+    count = (qs+127)//128
+    checks = []
+    for page in range(count):
+        checks.append(f"private theorem check{page} : (divisorPage {page}).all (testPrime {flags} {origin} {width}) = true := by\n  rw [trial_eq{page}]\n  decide +kernel")
+    names = ", ".join(f"check{i}" for i in range(count))
+    indices = list(range(count))
+    checks.append(f"theorem prime_bits : (divisorsBelow {qs}).all (testPrime {flags} {origin} {width}) = true := by\n  apply pages_sound\n  change (List.range {count}).all _ = true\n  rw [show List.range {count} = {indices} by decide +kernel]\n  simp only [List.all_cons, List.all_nil, {names}, Bool.true_and]")
+    return "\n".join(checks)
+
 def write_segment(out, packed, rows, start, end):
     origin = max(0,start-CAP)//8*8
     flags = translated(packed,origin,end)
@@ -68,12 +94,12 @@ def write_segment(out, packed, rows, start, end):
     lower, width = start-origin, end-origin
     tag = f'B{start}'
     source = f"""import BudgetShiftRows
+import TrialDivisors
 namespace A154258.SegmentedPrimeCover.{tag}
 set_option maxRecDepth 32768
 set_option maxHeartbeats 0
 def flags : Nat := 0x{flags:x}
-theorem prime_bits :
-    (divisorsBelow {qs}).all (testPrime flags {origin} {width}) = true := by decide +kernel
+{write_checks("flags",origin,width,qs)}
 theorem coverage : coverTest flags {lower} {width} shifts = true := by decide +kernel
 #print axioms prime_bits
 #print axioms coverage
@@ -96,6 +122,7 @@ if __name__ == '__main__':
     rows=shift_rows()
     assert len(rows)==277
     write_rows(args.output,rows)
+    write_divisor_table(args.output)
     packed=prime_bytes(CEILING)
     intervals=list(segments())
     if args.pilot:

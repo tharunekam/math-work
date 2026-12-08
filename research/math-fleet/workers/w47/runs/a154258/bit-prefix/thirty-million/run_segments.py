@@ -1,0 +1,76 @@
+"""Replay source modules and record genuine per-module kernel observations."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+from split_segment import split_segment
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def run():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--generated',type=Path,required=True)
+    parser.add_argument('--build',type=Path,required=True)
+    parser.add_argument('--lean',type=Path,required=True)
+    parser.add_argument('--base-modules',type=Path,required=True)
+    parser.add_argument('--start',type=int,nargs='*')
+    args=parser.parse_args()
+    src=args.generated.resolve()
+    root=Path(__file__).resolve().parent
+    build=args.build.resolve()
+    build.mkdir(parents=True,exist_ok=True)
+    receipt_dir=root/'receipts'
+    receipt_dir.mkdir(exist_ok=True)
+    env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[build,args.base_modules.resolve()])))
+    records=json.loads((src/'segments.json').read_text())
+    priorities=[4_004_001,29_904_001,17_504_001]
+    if args.start:
+        records=[r for r in records if r['start'] in args.start]
+    records.sort(key=lambda r:(priorities.index(r['start']) if r['start'] in priorities else 3,
+                               0 if r['start']>4_004_000 else 1,r['start']))
+    version=subprocess.check_output([args.lean,'--version'],text=True).strip()
+    def compile(name, path):
+        dest=build/(name+'.lean')
+        out=build/(name+'.olean')
+        evidence=build/(name+'.json')
+        source_sha=digest(path)
+        if out.exists() and evidence.exists():
+            prior=json.loads(evidence.read_text())
+            if prior['source_sha256']==source_sha and prior['lean']==version:
+                return prior
+        shutil.copyfile(path,dest)
+        cmd=[str(args.lean),'-j1','-M800','-DwarningAsError=true','-o',out.name,dest.name]
+        before=time.monotonic()
+        proc=subprocess.run(cmd,cwd=build,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        entry=dict(module=name,source_sha256=source_sha,lean=version,command=cmd,
+                   seconds=round(time.monotonic()-before,3),exit_code=proc.returncode,stdout=proc.stdout)
+        if proc.returncode:
+            print(json.dumps(entry),flush=True)
+            raise SystemExit(1)
+        for axioms in re.findall(r'depends on axioms: \[([^\]]*)\]',proc.stdout):
+            if set(axioms.split(', '))-{'propext','Classical.choice','Quot.sound'}:
+                raise ValueError(axioms)
+        evidence.write_text(json.dumps(entry)+'\n')
+        return entry
+    prereqs=[(n,root) for n in ['SegmentSieveCore','DivisorPages','CertifiedRange']]
+    prereqs += [(p.stem,src) for p in sorted(src.glob('TrialGroup*.lean'))]
+    prereqs += [(n,src) for n in ['TrialDivisors','BudgetShiftRows']]
+    common=[compile(n,p/(n+'.lean')) for n,p in prereqs]
+    (receipt_dir/'common.json').write_text(json.dumps(common,indent=2)+'\n')
+    for record in records:
+        start=record['start']
+        modules=split_segment(src/f'Segment{start}.lean',record)
+        observations=[compile(n,src/(n+'.lean')) for n in modules]
+        assert 'covers_inputs' in observations[-1]['stdout']
+        receipt=dict(interval=record,lean=version,modules=observations)
+        (receipt_dir/f'{start}.json').write_text(json.dumps(receipt,indent=2)+'\n')
+        print(f"verified [{start}, {record['end']}] in {len(modules)} modules",flush=True)
+
+if __name__=='__main__':
+    run()
