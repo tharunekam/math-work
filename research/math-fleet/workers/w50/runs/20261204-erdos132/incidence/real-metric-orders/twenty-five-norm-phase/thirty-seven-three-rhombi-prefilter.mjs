@@ -1,7 +1,7 @@
 // Necessary weighted bounds for the four 37-extra profiles with three rhombi.
 const [maxSupport,doubles,triples]=process.argv.slice(2,5).map(Number);
 const extras=3*3+2*triples+doubles;
-const supported=["37,17,0,14","37,18,0,14","37,19,0,14","37,18,2,13","38,18,1,14","38,19,1,14"];
+const supported=["37,17,0,14","37,18,0,14","37,19,0,14","37,18,2,13","38,18,1,14","38,19,1,14","39,19,2,14","39,18,0,15","39,19,0,15","39,20,0,15"];
 if(!supported.includes([extras,maxSupport,doubles,triples].join()))throw Error("unsupported profile");
 const emit=process.argv.includes("--records");
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
