@@ -41,7 +41,7 @@ private theorem reduce_abs (a b : ℤ) (hb : b ≠ 0)
   have bp : 1 ≤ |b| := by have := abs_pos.mpr hb; omega
   have bn : 1 ≤ |b|*|b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
   have hab : -1 ≤ |a|^2-82*|b|^2 ∧ |a|^2-82*|b|^2 ≤ 1 := by
-    simpa only [sq_abs, sq] using hn
+    simpa only [sq_abs, sq, mul_assoc] using hn
   have low : 8*|b| < |a| := by
     by_contra! h
     have hs := mul_self_le_mul_self (abs_nonneg a) h
@@ -93,7 +93,7 @@ private theorem unit_classes_aux (n : ℕ) :
         exact Zsqrtd.ext (by simpa using ha) (by simpa using hzero)
       · have ha : g.re = -1 := by omega
         have hg : g = -1 := Zsqrtd.ext (by simpa using ha) (by simpa using hzero)
-        exact ⟨-1, Or.inl (by rw [hg]; norm_num)⟩
+        exact ⟨-1, Or.inl (hg.trans (by decide))⟩
     · have hn : -1 ≤ g.re*g.re-82*g.im*g.im ∧ g.re*g.re-82*g.im*g.im ≤ 1 := by
         simpa only [Zsqrtd.norm_def] using abs_le.mp (le_of_eq habs)
       rcases reduce_abs g.re g.im hzero hn with smaller | smaller
@@ -101,7 +101,8 @@ private theorem unit_classes_aux (n : ℕ) :
           rw [← hgt]
           apply int_height
           change |g.re*1+g.im*(-9)| < |g.im|
-          convert smaller using 2 <;> ring
+          rw [show g.re*1+g.im*(-9) = g.re-9*g.im by ring]
+          exact smaller
         have hunit : (g*eps82Inv).norm.natAbs = 1 := by
           rw [Zsqrtd.norm_mul, Int.natAbs_mul, hnorm, one_mul]
           decide
@@ -111,7 +112,8 @@ private theorem unit_classes_aux (n : ℕ) :
           rw [← hgt]
           apply int_height
           change |g.re*1+g.im*9| < |g.im|
-          convert smaller using 2 <;> ring
+          rw [show g.re*1+g.im*9 = g.re+9*g.im by ring]
+          exact smaller
         have hunit : (g*eps82).norm.natAbs = 1 := by
           rw [Zsqrtd.norm_mul, Int.natAbs_mul, hnorm, one_mul]
           decide
