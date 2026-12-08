@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("CoarseDerivativeMargins", 0, "Mathlib", "Fleet687.ClassicalPairs.fifth_derivative_error"),
         ("StationaryApproximation", 0, ("FirstDerivativeIntegral", "FiniteFresnel"), "Fleet687.ClassicalPairs.stationary_interval_approx"),
         ("FirstDerivativeIntegral", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.first_derivative_integral"),
         ("MixedDifferenceMVT", 0, "Mathlib", "Fleet687.ClassicalPairs.forwardDiff_magnitude"),
