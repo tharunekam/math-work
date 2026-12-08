@@ -13,7 +13,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 40
+    timeout-minutes: 100
     steps:
       - name: Preserve exact source bytes
         run: git config --global core.autocrlf false
@@ -88,7 +88,7 @@ jobs:
           external=geometry-input/research/math-fleet/workers/w9061613
           test "$(git -C geometry-input rev-parse HEAD)" = 3a3ff400c99e8baa6280c708d76bfe90231e3181
           worker=evidence/research/math-fleet/workers/w9061613
-          sha256sum "$worker"/{Physical,Gap}.lean "$worker"/official/{PhysicalSweep,RectangularSector}.lean "$worker"/finite/{CornerBudget,SectorQuotas}.lean "$worker"/nine/analytic/SignedNine.lean "$worker"/eleven/DeepOrdinary.lean "$external"/signed-colors/finite18/{SectorEncoding,SectorGeometry}.lean > results/source.sha256
+          sha256sum "$worker"/{Physical,Gap}.lean "$worker"/official/{PhysicalSweep,RectangularSector,SweepMasks,AnchoredMasks,AnchorStep,PhysicalBand}.lean "$worker"/finite/{CornerBudget,SectorQuotas}.lean "$worker"/nine/RowScan.lean "$worker"/nine/analytic/SignedNine.lean "$worker"/eleven/DeepOrdinary.lean "$external"/signed-colors/finite18/{SectorEncoding,SectorGeometry}.lean > results/source.sha256
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
       - name: Compile the physical sweep and normalized rectangular sector modules
         run: |
@@ -106,8 +106,8 @@ jobs:
           : > results/lean.jsonl
           external=geometry-input/research/math-fleet/workers/w9061613
           worker=evidence/research/math-fleet/workers/w9061613
-          cp "$worker"/{Physical,Gap}.lean "$worker"/official/{PhysicalSweep,RectangularSector}.lean "$worker"/finite/{CornerBudget,SectorQuotas}.lean "$worker"/nine/analytic/SignedNine.lean "$worker"/eleven/DeepOrdinary.lean "$external"/signed-colors/finite18/{SectorEncoding,SectorGeometry}.lean formal/
-          for module in Physical Gap PhysicalSweep CornerBudget SectorQuotas SignedNine DeepOrdinary SectorEncoding SectorGeometry RectangularSector; do
+          cp "$worker"/{Physical,Gap}.lean "$worker"/official/{PhysicalSweep,RectangularSector,SweepMasks,AnchoredMasks,AnchorStep,PhysicalBand}.lean "$worker"/finite/{CornerBudget,SectorQuotas}.lean "$worker"/nine/RowScan.lean "$worker"/nine/analytic/SignedNine.lean "$worker"/eleven/DeepOrdinary.lean "$external"/signed-colors/finite18/{SectorEncoding,SectorGeometry}.lean formal/
+          for module in Physical Gap PhysicalSweep CornerBudget SectorQuotas SignedNine DeepOrdinary SectorEncoding SectorGeometry RectangularSector RowScan SweepMasks AnchoredMasks AnchorStep PhysicalBand; do
             cmd=(lake env lean -j1 -DwarningAsError=true --json -o "$module.olean" "$module.lean")
             printf '%q ' "${cmd[@]}" >> results/commands.txt
             printf '\n' >> results/commands.txt
@@ -124,7 +124,7 @@ jobs:
           import json, pathlib, re
           root=pathlib.Path('results')
           approved={'propext','Classical.choice','Quot.sound'}
-          required={'PentominoPhysical.physical_sweep','PentominoPhysical.earlier_succ','PentominoPhysical.earlier_future_empty','PentominoPhysical.transverse_overhang','PentominoCornerBudget.nine_forces_clean_corner','PentominoCornerBudget.ten_double_opposite','PentominoSectorQuotas.nine','PentominoSectorQuotas.eleven','PentominoDeepOrdinary.no_adjacent_clean','PentominoDeepOrdinary.concentrated_corner','PentominoRectangularSector.anchor_bound','PentominoRectangularSector.hole_owner','PentominoRectangularSector.placement_sector'}
+          required={'PentominoPhysical.anchored_mask_eq','PentominoPhysical.unique_per_anchor','PentominoPhysical.advance_scan','PentominoPhysical.scanBand_free','PentominoPhysical.physical_sweep','PentominoPhysical.earlier_succ','PentominoPhysical.earlier_future_empty','PentominoPhysical.transverse_overhang','PentominoCornerBudget.nine_forces_clean_corner','PentominoCornerBudget.ten_double_opposite','PentominoSectorQuotas.nine','PentominoSectorQuotas.eleven','PentominoDeepOrdinary.no_adjacent_clean','PentominoDeepOrdinary.concentrated_corner','PentominoRectangularSector.anchor_bound','PentominoRectangularSector.hole_owner','PentominoRectangularSector.placement_sector'}
           audits={}
           errors=[]
           for line in (root/'lean.jsonl').read_text().splitlines():
