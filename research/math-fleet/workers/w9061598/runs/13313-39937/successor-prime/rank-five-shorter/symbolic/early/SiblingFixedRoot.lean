@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.GroupWithZero.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 namespace E1052.SiblingFixedRoot
 
@@ -13,14 +14,15 @@ theorem supplier_bounds (j u r : ℤ) (e : ℕ)
       2*u*(j*r-1)*r^e-1 < 2*j*u*r^(e+1) := by
   have he : 1 ≤ r^e := one_le_pow₀ (by omega)
   have hle : (r-1)^e ≤ r^e := pow_le_pow_left₀ (by omega) (by omega) e
-  have hgap : 1 < 2*u*(j-1)*r^e := calc
-    1 < 2*1*1*1 := by decide
-    _ ≤ 2*u*(j-1)*r^e := by gcongr <;> omega
+  have hs := mul_le_mul_of_nonneg_right hu (show 0 ≤ j - 1 by omega)
+  have ho : (1 : ℤ) ≤ u*(j-1) := by nlinarith only [hs, hj]
+  have ht := mul_le_mul_of_nonneg_right ho (show 0 ≤ r^e by omega)
+  have hgap : 1 < 2*u*(j-1)*r^e := by nlinarith only [ht, he]
   constructor
   · calc
       2*j*u*(r-1)^(e+1) ≤ 2*j*u*(r^e*(r-1)) := by
         rw [pow_succ]
-        gcongr
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hle (by omega)) (by positivity)
       _ < 2*u*(j*r-1)*r^e-1 := by nlinarith only [hgap]
   · rw [pow_succ]
     have hprod : 0 ≤ u*r^e := mul_nonneg (by omega) (by omega)
@@ -43,9 +45,11 @@ theorem pair_bounds (j m u v r : ℤ) (e f : ℕ)
   have h3 := mul_lt_mul_of_pos_right A.2 (lt_trans hb B.1)
   have h4 := mul_lt_mul_of_pos_left B.2 (lt_trans (lt_trans ha A.1) A.2)
   have en : e+f+2 = (e+1)+(f+1) := by omega
-  rw [en, pow_add, pow_add]
-  constructor
-  · nlinarith only [lt_trans h1 h2]
-  · nlinarith only [lt_trans h3 h4]
+  have rearrange (x : ℤ) : 4*j*m*(u*v)*x^(e+f+2) =
+      (2*j*u*x^(e+1))*(2*m*v*x^(f+1)) := by
+    rw [en, pow_add x (e+1) (f+1)]
+    ring
+  rw [rearrange (r-1), rearrange r]
+  exact ⟨lt_trans h1 h2, lt_trans h3 h4⟩
 
 end E1052.SiblingFixedRoot
