@@ -1,0 +1,64 @@
+name: Bind the two observed signed submissions to their exact verified Lean sources
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/verify-live-signed-source-bindings.yml
+      - verification/oma-publication/evidence/20261208-signed-filing-reconciliation/verify_envelopes.py
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - name: Read the two independent first-party observations
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-signed-filing-reconciliation/
+            /verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py
+      - name: Read the independent signed-receipt verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4604be1399538efbaf821bfef86bd73d2369c1e3
+          path: helper
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w141/cert/signed_receipt.py
+      - name: Verify both SSH signatures, journal entry hashes, proof hashes and immutable Git blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          verifier=research/math-fleet/workers/w141/cert/signed_receipt.py
+          test "$(git -C helper rev-parse HEAD:"$verifier")" = badbf58dd5aee3d40802d306b0ef4c31fb945325
+          python3 -I audit/verification/oma-publication/evidence/20261208-signed-filing-reconciliation/verify_envelopes.py "helper/$verifier" audit/verification/oma-publication/evidence/20261208-signed-filing-reconciliation/first-party.json envelopes
+      - name: Preserve the signed receipts, envelopes, SSH verification output and any source discrepancies
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-signed-source-envelopes
+          path: envelopes/
+      - name: Read priority for the eight paths outside the prior fifteen-target observation
+        continue-on-error: true
+        if: always()
+        run: python3 -I audit/verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py audit/verification/oma-publication/evidence/20261208-signed-filing-reconciliation/outstanding.json remaining
+      - name: Capture the historical W141 receipt state following its canonical reconciliation
+        continue-on-error: true
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p historical
+          curl -sS --fail --max-time 20 https://lefttosolve.com/api/submissions/fe43ccb89e449221d4f9f600 -o historical/w141.json
+          python3 -c 'import json; r=json.load(open("historical/w141.json")); print("W141_PUBLIC_STATE", json.dumps([e for e in r["receipts"] if e["seq"] == 43101]))'
+      - name: Preserve the additional public reads
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: remaining-eight-priority-and-w141
+          path: |
+            remaining/
+            historical/
