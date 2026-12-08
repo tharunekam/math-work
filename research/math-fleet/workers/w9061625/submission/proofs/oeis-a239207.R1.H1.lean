@@ -706,25 +706,36 @@ theorem valuesBound (v n width upper : Nat) (h : width < upper) :
   exact Nat.lt_trans (Nat.mod_lt _ (Nat.two_pow_pos width))
     (Nat.pow_lt_pow_right (by decide : 1 < 2) h)
 
-private theorem digit_packedValues (f : Nat → Nat) (bound : ∀ i, f i < 2^1001)
-    (n : Nat) (hn : n ≤ 1000) : digit 1001 (packedValues f) n = f n := by
-  have hb : ∀ x ∈ (List.range 1001).map f, x < 2^1001 := by
+private theorem readTableCoefficient (f : Nat → Nat) (w size n : Nat)
+    (bound : ∀ i, f i < 2 ^ w) (index : n < size) :
+    digit w (((List.range size).map f).foldr (fun a b => a + 2 ^ w * b) 0) n = f n := by
+  have hb : ∀ x ∈ (List.range size).map f, x < 2^w := by
     intro x hx
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hx
     exact bound i
-  unfold digit packedValues
-  rw [pack_digit 1001 ((List.range 1001).map f) hb n]
-  exact getD_map_range f 1001 n (by omega)
+  exact (pack_digit w ((List.range size).map f) hb n).trans (getD_map_range f size n index)
+
+private theorem digit_packedValues (f : Nat → Nat) (bound : ∀ i, f i < 2^1001)
+    (n : Nat) (hn : n ≤ 1000) : digit 1001 (packedValues f) n = f n :=
+  readTableCoefficient f 1001 1001 n bound (by omega)
+
+private theorem ordinaryCountDigit (w N n : Nat) (hw : N < w) (hn : n ≤ N) :
+    OMA.S_oeis_a239207.pt n = digit w (computedP w N) n :=
+  partitionCount_eq_fast w N n hw hn
+
+private theorem strictCountDigit (w N n : Nat) (hw : N < w) (hn : n ≤ N) :
+    OMA.S_oeis_a239207.q n = digit w (computedQ w N) n :=
+  strictPartitionCount_eq_packed w N n hw hn
 
 theorem counts_correct (n : Nat) (_hn : 1 < n) (hn : n ≤ 1000) :
     OMA.S_oeis_a239207.pt n = pValue n ∧ OMA.S_oeis_a239207.q n = qValue n := by
   constructor
   · have hp : OMA.S_oeis_a239207.pt n = digit 1001 (computedP 1001 1000) n :=
-      partitionCount_eq_fast 1001 1000 n (by decide) hn
+      ordinaryCountDigit 1001 1000 n (by decide) hn
     rw [ordinary_match] at hp
     exact hp.trans (digit_packedValues pValue (fun i => valuesBound _ i 112 1001 (by decide)) n hn)
   · have hq : OMA.S_oeis_a239207.q n = digit 1001 (computedQ 1001 1000) n :=
-      strictPartitionCount_eq_packed 1001 1000 n (by decide) hn
+      strictCountDigit 1001 1000 n (by decide) hn
     rw [strict_match] at hq
     exact hq.trans (digit_packedValues qValue (fun i => valuesBound _ i 112 1001 (by decide)) n hn)
 
@@ -997,7 +1008,7 @@ private theorem leastPositive {R : Nat → Prop} {n : Nat} (pos : 0 < n) (ret : 
         · exact False.elim (smaller ⟨t,ht,by omega,ok⟩)⟩
 
 /-- If every one-prime-factor quotient of a period fails, all positive returns
-up to that period are exactly the period. The function need only admit the
+up to that period are exactly the period. The function need only satisfy the
 stated subtraction and repeated-return identities. -/
 theorem firstReturnExact {α : Type} {val : Nat → α} {L : Nat} (pos : 0 < L)
     (ret : val L = val 0)

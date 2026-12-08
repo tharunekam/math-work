@@ -1,0 +1,83 @@
+{
+  "phase": "warning-control",
+  "candidate_sha256": "32c3ffb4be1fc0d5dccfa92e526f795d962ae1d46b100dff3a8d5db32d35da3f",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.408,
+    "exit": 0,
+    "max_sampled_rss_bytes": 76525568,
+    "at_peak_rss_bytes": {
+      "RssAnon": 10428416,
+      "RssFile": 827392,
+      "RssShmem": 65269760
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+  ],
+  "modules": [
+    {
+      "module": "NarrowWarningControl",
+      "sha256": "7e92fd8db89f5c7a85d194d41548eb8b281542b6f6d897f54d0b70909d9176f2",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "3200",
+          "-DwarningAsError=true",
+          "-o",
+          "NarrowWarningControl.olean",
+          "NarrowWarningControl.lean"
+        ],
+        "elapsed_seconds": 1.604,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1856307200,
+        "at_peak_rss_bytes": {
+          "RssAnon": 133226496,
+          "RssFile": 897024,
+          "RssShmem": 1722183680
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "40bb8c5986d8cc7ae2b296dd4969c4159bf3e217bb3ee9946bc66622e8dfbc9f",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowWarningControl"
+        ],
+        "elapsed_seconds": 1.617,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1586294784,
+        "at_peak_rss_bytes": {
+          "RssAnon": 74493952,
+          "RssFile": 929792,
+          "RssShmem": 1510871040
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}
