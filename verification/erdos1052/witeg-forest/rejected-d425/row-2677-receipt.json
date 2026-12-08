@@ -1,0 +1,100 @@
+{
+  "base": 2677,
+  "nodes": 606,
+  "full_slabs": 2361,
+  "needed_slabs": 1331,
+  "upper_by_windows": {
+    "5": 42,
+    "3": 106,
+    "1": 28,
+    "2": 99,
+    "6": 17,
+    "4": 67
+  },
+  "session_id": "sess-20261208-2219-d425",
+  "source_commit": "639db3a0bc40ebf07e3d7dc16ee3b644ad7b87c3",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "theorem": "WitegShortRow2677.rejected",
+  "statement": "(WitegForest.searchMode 2677 53 .ordinary).unresolved = 0",
+  "source_archive": "row-2677-sources.tar.gz",
+  "archive_sha256": "a09cea3032a6470e72a2648bc31f601d195e0b1d18d4f16a39b930d08cb270d4",
+  "source_modules": 63,
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-M1100",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegRejectedConfig2677.olean",
+        "WitegRejectedConfig2677.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "'WitegRow2677.config_eq' depends on axioms: [propext]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegRejectedConfig2677"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "replaying WitegRejectedConfig2677\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-M1100",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegShortCaps2677.olean",
+        "WitegShortCaps2677.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegShortCaps2677"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "replaying WitegShortCaps2677\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-M1100",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegShortRow2677.olean",
+        "WitegShortRow2677.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "'WitegShortRow2677.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegShortRow2677"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "replaying WitegShortRow2677\n"
+    }
+  ]
+}
