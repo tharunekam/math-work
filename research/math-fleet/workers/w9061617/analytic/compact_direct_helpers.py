@@ -10,7 +10,7 @@ UNUSED = {
     "FiniteACorrelation": ("theorem finite_A_of_correlations", "private theorem weighted_row"),
     "MixedDifferenceMVT": ("/-- Uniform bounds transfer from the kth derivative", "#print axioms forwardDiff_mean_value"),
     "ShiftPowerAverage": ("theorem sum_inverse_fourth_root", "#print axioms sum_shift_power"),
-    "IntegerWindowModes": ("theorem seventeen_modes", "#print axioms integer_trapezoid"),
+    "IntegerWindowModes": ("/-- Only modes 0 and 1 require separate estimates", "#print axioms integer_trapezoid"),
     "CoarseDerivativeMargins": ("theorem derivative_range_overlap", "#print axioms fifth_derivative_error"),
 }
 
