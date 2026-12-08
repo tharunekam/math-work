@@ -1,0 +1,78 @@
+name: W50 six-circle differences and generic sections
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-six-circle-differences.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SmallAngleDifference.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_six_high_generic.js
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    concurrency:
+      group: w50-six-circle-differences
+      cancel-in-progress: true
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 320
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out the angle-group proof and chart data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Enable the long project paths used by Mathlib
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - name: Check out the exact catalogue environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official Lean 4.33.1 Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean release digest mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -LiteralPath $archive
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append
+          & (Join-Path $bin 'lean.exe') --version
+      - name: Load the pinned Mathlib build
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content 'lean-toolchain' -Raw).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Wrong Lean toolchain' }
+          lake exe cache get
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
+      - name: Check the two-dimensional angular sections
+        shell: pwsh
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        run: |
+          node --version
+          node verify_six_high_generic.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the six-point difference theorem with stock Lean
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          Copy-Item '../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SmallAngleDifference.lean' 'SmallAngleDifference.lean'
+          lake env lean -DwarningAsError=true SmallAngleDifference.lean
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
