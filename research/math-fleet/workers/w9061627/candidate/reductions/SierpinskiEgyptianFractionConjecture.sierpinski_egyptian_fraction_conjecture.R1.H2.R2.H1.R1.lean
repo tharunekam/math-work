@@ -348,21 +348,34 @@ private theorem split_pair {p x u v : ℕ} (hp : 0 < p) (hx : p < 5 * x)
     _ = p * (y * z) + r * y * z := by ring
     _ = p * (y * z + x * z + x * y) := by rw [hpair]; dsimp [D]; ring
 
+set_option maxHeartbeats 1000000 in
 theorem main : H1 → H2 → OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R1_H2_R2.H1 := by
   intro localFour rest p hp h180 hlarge hcomp hf4 h7 h13 hd9 hshift h5 h4 h9 h9' h14 h14'
   have hbase := residue_16380 h180 h7 h13
   by_cases h17 : p % 17 = 1
-  · have hclass : p % 278460 = 1 :=
-      (Nat.modEq_and_modEq_iff_modEq_mul (by decide : (16380 : ℕ).Coprime 17)).mp ⟨hbase, h17⟩
+  · have hb : p ≡ 1 [MOD 16380] := by
+      change p % 16380 = 1
+      exact hbase
+    have hs : p ≡ 1 [MOD 17] := by
+      change p % 17 = 1
+      exact h17
+    have hc : p ≡ 1 [MOD 278460] :=
+      (Nat.modEq_and_modEq_iff_modEq_mul (by decide : (16380 : ℕ).Coprime 17)).mp ⟨hb, hs⟩
+    have hclass : p % 278460 = 1 := by
+      change p % 278460 = 1 at hc
+      exact hc
     have h210 : p % 210 = 1 := by
       rw [← Nat.mod_mod_of_dvd p (by decide : 210 ∣ 16380), hbase]
     by_cases hits : (193 ∣ p + 4 ∨ 193 ∣ 4 * p + 1 ∨ 199 ∣ p + 9 ∨ 199 ∣ 9 * p + 1)
     · obtain ⟨x, y, z, hx, hy, hz, he⟩ := localFour p h210 hits
       exact OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R1.decomposition_of_identity hp.pos hx hy hz he
-    · obtain ⟨k, hk⟩ : ∃ k : ℕ, p = 278460 * k + 1 := ⟨p / 278460, by omega⟩
-      subst p
+    · have hk : p = 278460 * (p / 278460) + 1 := by
+        simpa only [hclass, Nat.add_comm 1] using (Nat.mod_add_div p 278460).symm
+      have hrest := rest (p / 278460)
+      dsimp only at hrest
+      rw [← hk] at hrest
       obtain ⟨x, hx, _, u, v, huv, hu, hv⟩ :=
-        rest k hp hlarge hcomp hf4 hd9 hshift h5 h4 h9 h9' h14 h14' hits
+        hrest hp hlarge hcomp hf4 hd9 hshift h5 h4 h9 h9' h14 h14' hits
       exact split_pair hp.pos hx huv hu hv
   · obtain ⟨x, y, z, hx, hy, hz, he⟩ := SierpinskiResidue17.cover p hbase h17
     exact OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R1.decomposition_of_identity hp.pos hx hy hz he
