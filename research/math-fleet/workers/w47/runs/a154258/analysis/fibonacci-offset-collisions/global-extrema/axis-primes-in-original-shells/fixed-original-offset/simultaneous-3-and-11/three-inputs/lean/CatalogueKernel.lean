@@ -34,8 +34,9 @@ theorem complete {n p : ℕ} {ps : List ℕ} (divs : Array ℕ)
     omega
   let d := divs[s*32+t]!
   have test : Cell n s t d ps := cover ⟨s,bs⟩ ⟨t,bt⟩
-  unfold Cell at test
-  dsimp only at test
+  change s ≤ 1 ∨ t ≤ 1 ∨ n < Nat.fib s+(Nat.fib t)^2 ∨ n-(Nat.fib s+(Nat.fib t)^2) < 3 ∨
+    n-(Nat.fib s+(Nat.fib t)^2) ∈ ps ∨ (1 < d ∧ d < n-(Nat.fib s+(Nat.fib t)^2) ∧
+    (n-(Nat.fib s+(Nat.fib t)^2))%d=0) at test
   have pv : n-(Nat.fib s+(Nat.fib t)^2)=p := by omega
   rw [pv] at test
   rcases test with h|h|h|h|h|⟨dl,du,dm⟩
