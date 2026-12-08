@@ -81,7 +81,8 @@ targets = {"NearPerfectCapacity", "NearPerfectBudget", "RareDistanceDeletion", "
 if mode == "all":
     visit("TwoUnmatched")
     visit("ThreeUnmatched")
-    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched"})
+    visit("DiameterObserverReflection")
+    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection"})
 visit("NearPerfectComplete")
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
