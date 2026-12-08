@@ -54,7 +54,8 @@ theorem nonsplit_gap (two : (2:K) ≠ 0) {b d z : K}
     exact hzd (by simpa [pow_two] using he)
   have he : x^2-v^2=d := by
     dsimp [x,v]
-    field_simp [two, hz] <;> ring
+    field_simp [two, hz]
+    ring
   refine ⟨x, ?_⟩
   intro y hy
   have hs : v^2=b*y^2 := by linear_combination hy-he
@@ -65,7 +66,8 @@ theorem nonsplit_gap (two : (2:K) ≠ 0) {b d z : K}
     exact hv hs
   apply hb
   refine ⟨v/y, ?_⟩
-  field_simp [hny] <;> linear_combination -hs
+  field_simp [hny]
+  linear_combination -hs
 
 /-- The size conditions hold in every finite prime field of characteristic ≥5. -/
 theorem pell_gap [Fintype K] (two : (2:K) ≠ 0) (three : (3:K) ≠ 0)
@@ -85,7 +87,9 @@ theorem affine_gap [Fintype K] (two : (2:K) ≠ 0) (three : (3:K) ≠ 0)
     ∃ h : K, ∀ y : K, (slope*h+offset)^2-b*y^2 ≠ d := by
   obtain ⟨x, hx⟩ := pell_gap two three (b := b) hd
   refine ⟨(x-offset)/slope, ?_⟩
-  have he : slope*((x-offset)/slope)+offset=x := by field_simp [hv]
+  have he : slope*((x-offset)/slope)+offset=x := by
+    field_simp [hv]
+    ring
   rw [he]
   exact hx
 

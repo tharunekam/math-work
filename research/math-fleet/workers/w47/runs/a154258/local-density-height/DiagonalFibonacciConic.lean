@@ -14,11 +14,11 @@ def shift (t c : ℕ) : ℤ := fibZ (2*t+c) + fibZ t^2
 def normConstant (c : ℕ) : ℤ := 1+5*fibZ c-5*(-1:ℤ)^c
 
 theorem fib_add_two (n : ℕ) : fibZ (n+2) = fibZ n + fibZ (n+1) := by
-  exact_mod_cast (Nat.fib_add_two (n := n))
+  simp only [fibZ, Nat.fib_add_two (n := n), Nat.cast_add]
 
 theorem fib_add_succ (i j : ℕ) :
     fibZ (i+j+1) = fibZ i*fibZ j + fibZ (i+1)*fibZ (j+1) := by
-  exact_mod_cast Nat.fib_add i j
+  simp only [fibZ, Nat.fib_add i j, Nat.cast_add, Nat.cast_mul]
 
 theorem fib_add_plain (i j : ℕ) :
     fibZ (i+j) = fibZ i*fibZ (j+1) + (fibZ (i+1)-fibZ i)*fibZ j := by

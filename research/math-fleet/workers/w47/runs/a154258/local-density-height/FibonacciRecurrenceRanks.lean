@@ -12,7 +12,7 @@ theorem advance_pair (u : ℕ → K) (rec : ∀ n, u (n+2)=u n+u (n+1)) (j h : �
   | zero => simp
   | succ h ih =>
     have hf : (Nat.fib (h+2):K)=(Nat.fib h:K)+(Nat.fib (h+1):K) := by
-      exact_mod_cast (Nat.fib_add_two (n := h))
+      rw [Nat.fib_add_two (n := h), Nat.cast_add]
     constructor
     · change u (j+h+1)=((Nat.fib (h+2):K)-(Nat.fib (h+1):K))*u j+
         (Nat.fib (h+1):K)*u (j+1)
