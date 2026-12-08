@@ -1,5 +1,6 @@
 import CoreMathlib
-import Mathlib.Tactic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.List.Nodup
 
 namespace A154258.Bits.Multiplicity
 
@@ -25,12 +26,12 @@ theorem marks_spec (P n : Nat) (us : List Nat) :
   induction us with
   | nil => simp [marks, successes]
   | cons u us ih =>
-    change (((marks P (u :: us)).one.testBit n = true) ↔ _) ∧ _
     rcases ih with ⟨h₁,h₂,h₃⟩
     unfold successes at h₁ h₂ h₃ ⊢
     cases h : (P <<< u).testBit n <;>
-      simp [marks, List.filter_cons, Nat.testBit_or, Nat.testBit_and, Bool.or_eq_true,
-        Bool.and_eq_true, h, h₁, h₂, h₃] <;> omega
+      simp [-Nat.testBit_shiftLeft, marks, Nat.testBit_or, Nat.testBit_and, Bool.or_eq_true,
+        h, h₁, h₂, h₃]
+    omega
 
 def PrimeWitness (n p : Nat) : Prop :=
   p.Prime ∧ Odd p ∧ ∃ s t : Nat, 1 < s ∧ 1 < t ∧
