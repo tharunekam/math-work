@@ -24,8 +24,8 @@ theorem extension_injective {A B G : Type*}
     exact hsep (x.2 - y.2) (sub_ne_zero.mpr hn) (y.1 - x.1) hd
   have h₁ : x.1 = y.1 := by
     apply hf
-    apply add_right_cancel (b := g y.2)
-    simpa only [h₂] using h
+    exact add_right_cancel (show f x.1 + g y.2 = f y.1 + g y.2 by
+      simpa only [h₂] using h)
   exact Prod.ext h₁ h₂
 
 /-- The avoidance criterion is also necessary. -/
