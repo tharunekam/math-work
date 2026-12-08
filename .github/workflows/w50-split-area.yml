@@ -1,4 +1,4 @@
-name: Verify global wedge complement identities
+name: Verify exact area-square and lattice vector identities
 on:
   push:
     branches: [evidence/w50-integral-profile-20261206]
@@ -63,7 +63,7 @@ jobs:
           sha256sum "$packet/incidence/SplitArea.lean" | tee ../results/source-sha256.txt
           lean -j1 -o SplitArea.olean SplitArea.lean 2>&1 | tee ../results/SplitArea.log
           python "$packet/checks/audit_lean_log.py" SplitArea.lean ../results/SplitArea.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitArea.log)" = 3
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitArea.log)" = 4
           printf '%s\n' 'import SplitArea' '#check @Erdos132.SplitArea.integral_norm_chord' '#print axioms Erdos132.SplitArea.integral_norm_chord' > SplitAreaReimport.lean
           lean -j1 SplitAreaReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitAreaReimport.lean ../results/reimport.log
