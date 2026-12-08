@@ -22,14 +22,14 @@ theorem field_test_from_heights (F : Subfield ℝ) {s x y u v : ℝ}
   have base := F.add_mem (F.add_mem (F.pow_mem (F.sub_mem hx hy) 2) hu) hv
   constructor
   · intro hit
-    have inside := F.div_mem (F.sub_mem base (F.div_mem hit scale)) (F.natCast_mem 2)
+    have inside := F.div_mem (F.sub_mem base (F.div_mem hit scale)) (ofNat_mem F 2)
     have e : (((x-y)^2+u^2+v^2)-chartSq s (x,u) (y,v)/s)/2=u*v := by
       unfold chartSq
       dsimp only
       field_simp [nz] <;> ring
     exact e ▸ inside
   · intro prod
-    have inside := F.mul_mem scale (F.sub_mem base (F.mul_mem (F.natCast_mem 2) prod))
+    have inside := F.mul_mem scale (F.sub_mem base (F.mul_mem (ofNat_mem F 2) prod))
     have e : s*((x-y)^2+u^2+v^2-2*(u*v))=chartSq s (x,u) (y,v) := by
       unfold chartSq
       dsimp only

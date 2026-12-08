@@ -33,7 +33,7 @@ theorem common_product (F : Subfield ℝ) {s c d u v : ℝ}
     (hu : u^2∈F) (hv : v^2∈F) (notIn : u∉F)
     (same : c-2*s*u=d-2*s*v) : u=v := by
   refine equal_height_products F hu hv ?_ notIn
-  have h := F.div_mem (F.sub_mem hc hd) (F.mul_mem (F.natCast_mem 2) scale)
+  have h := F.div_mem (F.sub_mem hc hd) (F.mul_mem (ofNat_mem F 2) scale)
   have eq : (c-d)/(2*s)=u-v := by
     apply (div_eq_iff (mul_ne_zero (by norm_num) positive)).mpr
     linear_combination same

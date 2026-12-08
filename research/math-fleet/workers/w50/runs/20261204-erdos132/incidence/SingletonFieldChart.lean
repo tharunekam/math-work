@@ -22,13 +22,13 @@ theorem sq_mem_iff (F : Subfield ℝ) {s : ℝ} {p q : XY} (hs : s∈F)
   rw [split_sq]
   constructor
   · intro h
-    have inside := F.div_mem (F.sub_mem base h) (F.mul_mem (F.natCast_mem 2) hs)
+    have inside := F.div_mem (F.sub_mem base h) (F.mul_mem (ofNat_mem F 2) hs)
     have e : (baseTerm s p q-(baseTerm s p q-2*s*(p.2*q.2)))/(2*s)=p.2*q.2 := by
       field_simp [nz]
       <;> ring
     rwa [e] at inside
   · intro h
-    exact F.sub_mem base (F.mul_mem (F.mul_mem (F.natCast_mem 2) hs) h)
+    exact F.sub_mem base (F.mul_mem (F.mul_mem (ofNat_mem F 2) hs) h)
 
 /-- Every marked edge joins two particular horizontal lines; all such cross
 pairs have the marked length. The inputs are exactly the coordinates obtained

@@ -64,7 +64,7 @@ theorem no_field_diamond (F : Subfield ℝ) {a b p q : XY} {d : ℝ} (ab : a≠b
     rw [hd]
     exact F.zero_mem
   · rw [eq] at h
-    have inside := F.div_mem h (F.natCast_mem 3)
+    have inside := F.div_mem h (ofNat_mem F 3)
     have arith : (3*d)/3=d := by ring
     exact foreign (arith ▸ inside)
 
@@ -92,13 +92,13 @@ theorem no_field_four_cycle (F : Subfield ℝ) {a b p q : XY} {d : ℝ} (ab : a�
     exact F.zero_mem
   · have h : d=dSq p q/3 := by linarith only [e,u]
     rw [h]
-    exact F.div_mem v (F.natCast_mem 3)
+    exact F.div_mem v (ofNat_mem F 3)
   · have h : d=dSq a b/3 := by linarith only [e,v]
     rw [h]
-    exact F.div_mem u (F.natCast_mem 3)
+    exact F.div_mem u (ofNat_mem F 3)
   · have h : d=(dSq a b+dSq p q)/4 := by linarith only [e]
     rw [h]
-    exact F.div_mem (F.add_mem u v) (F.natCast_mem 4)
+    exact F.div_mem (F.add_mem u v) (ofNat_mem F 4)
 
 theorem no_changed_four_cycle {a b p q a' b' p' q' : XY} {d d' : ℝ}
     (ab : a≠b) (pq : p≠q) (ab' : a'≠b') (pq' : p'≠q')

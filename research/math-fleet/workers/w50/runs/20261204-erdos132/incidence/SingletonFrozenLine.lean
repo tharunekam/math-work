@@ -78,7 +78,7 @@ theorem frozen_line_isolates (F : Subfield ℝ) {p q x : XY} {t d : ℝ}
       apply (eq_div_iff (mul_ne_zero (by norm_num) nz)).mpr
       nlinarith only [coord]
     rw [val]
-    exact F.div_mem (F.add_mem (F.sub_mem pc qc) pq) (F.mul_mem (F.natCast_mem 2) pq)
+    exact F.div_mem (F.add_mem (F.sub_mem pc qc) pq) (F.mul_mem (ofNat_mem F 2) pq)
   have ht' := F.sub_mem F.one_mem ht
   have nt : 1-t≠0 := by intro h; apply t1; linarith
   apply three_radii F ht' ht (F.neg_mem F.one_mem) (F.mul_mem (F.mul_mem ht ht') pq)

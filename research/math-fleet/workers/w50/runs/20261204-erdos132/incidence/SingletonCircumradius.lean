@@ -42,10 +42,8 @@ theorem radius_in_field (F : Subfield ℝ) {d a b c : ℝ}
     change d*H=a*b*c at relation
     rw [eq,mul_zero] at relation
     exact nm relation.symm
-  have two_mem : (2 : ℝ) ∈ F := by
-    simpa only [one_add_one_eq_two] using F.add_mem F.one_mem F.one_mem
   have hmem : H∈F :=
-    F.sub_mem (F.sub_mem (F.sub_mem (F.mul_mem two_mem
+    F.sub_mem (F.sub_mem (F.sub_mem (F.mul_mem (ofNat_mem F 2)
       (F.add_mem (F.add_mem (F.mul_mem ha hb) (F.mul_mem hb hc)) (F.mul_mem hc ha)))
       (F.pow_mem ha 2)) (F.pow_mem hb 2)) (F.pow_mem hc 2)
   have eq : d=(a*b*c)/H := (eq_div_iff h0).mpr relation

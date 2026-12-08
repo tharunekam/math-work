@@ -50,7 +50,7 @@ theorem anchor_parts (F : Subfield ℝ) {a b p : XY} (different : a≠b)
     field_simp [nz]
     <;> nlinarith [proj]
   have xmem : (anchor a b p).1∈F := hx.symm ▸ F.div_mem (F.sub_mem (F.add_mem ab ap) bp)
-    (F.mul_mem (F.natCast_mem 2) ab)
+    (F.mul_mem (ofNat_mem F 2) ab)
   have base : anchor a b a=(0,0) := by simp [anchor,relative,dot,det]
   have iso := anchor_isometry different a p
   rw [base] at iso

@@ -17,9 +17,7 @@ theorem equal_height_products (F : Subfield ℝ) {u v : ℝ}
   have both := F.add_mem sum delta
   have twice : u+v+(u-v)=2*u := by ring
   rw [twice] at both
-  have two_mem : (2 : ℝ) ∈ F := by
-    simpa only [one_add_one_eq_two] using F.add_mem F.one_mem F.one_mem
-  have h := F.div_mem both two_mem
+  have h := F.div_mem both (ofNat_mem F 2)
   have e : (2*u)/2=u := by ring
   exact outside (e ▸ h)
 
