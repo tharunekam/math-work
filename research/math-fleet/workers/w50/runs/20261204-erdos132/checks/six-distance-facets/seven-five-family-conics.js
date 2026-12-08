@@ -2,7 +2,8 @@
 function reduceWord(w){
  const W=Array.from({length:7},()=>Array(7).fill(-1));let at=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)W[i][j]=W[j][i]=+w[at++];
  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
- const add=(a,b,k=1)=>a.map((x,j)=>x+k*b[j]),sc=(a,k)=>a.map(x=>k*x),P=v=>{const g=v.reduce(gcd,0)*(v.find(Boolean)<0?-1:1);if(v.some(x=>!Number.isSafeInteger(x)))throw Error('unsafe');return g?v.map(x=>x/g):v;};
+ const exact=x=>{if(!Number.isSafeInteger(x))throw Error('unsafe integer');return x;};
+ const add=(a,b,k=1)=>a.map((x,j)=>exact(x+exact(k*b[j]))),sc=(a,k)=>a.map(x=>exact(k*x)),P=v=>{const g=v.reduce(gcd,0)*(v.find(Boolean)<0?-1:1);if(v.some(x=>!Number.isSafeInteger(x)))throw Error('unsafe');return g?v.map(x=>x/g):v;};
  function rref(R){const B=[];for(let p of R){p=P(p);for(const q of B){const d=q.findIndex(Boolean);if(p[d])p=P(add(sc(p,q[d]),q,-p[d]));}if(!p.some(Boolean))continue;const j=p.findIndex(Boolean);for(let l=0;l<B.length;l++){const q=B[l];if(q[j])B[l]=P(add(sc(q,p[j]),p,-q[j]));}B.push(p);B.sort((a,b)=>a.findIndex(Boolean)-b.findIndex(Boolean));}return B;}
  function mon(a,b){const v=[],n=a.length-1;for(let i=0;i<n;i++)for(let j=i;j<n;j++)v.push(i===j?a[i]*b[i]:a[i]*b[j]+a[j]*b[i]);for(let i=0;i<=n;i++)v.push(i===n?a[n]*b[n]:a[i]*b[n]+a[n]*b[i]);return v;}
  const res=[];

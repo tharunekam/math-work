@@ -12,10 +12,14 @@ function familyStars(F,vertical=false){
  function exclude(L,bad){if(!bad.length)return [];if(L===null)return null;return unique(L.map(f=>quo(f,gcd(f,bad))));}
 
  const one=[1n],z=[],square=a=>mul(a,a), [A,B,C,D,E,G]=F.R[0].map(BigInt),[u,v,den]=F.base.map(BigInt);
- if(den!==1n)throw Error('incompatible base');
+ if(den!==1n||A*u*u+B*u*v+C*v*v+D*u+E*v+G!==0n)throw Error('invalid conic base');
+ const determinant=8n*A*C*G+2n*B*D*E-2n*A*E*E-2n*C*D*D-2n*G*B*B;
+ if(!determinant)throw Error('singular projective conic');
+ const baseHues=F.K.map(([a,b,c])=>BigInt(a)*u+BigInt(b)*v+BigInt(c));
+ if(!baseHues.includes(0n)&&new Set(baseHues).size===5)throw Error('included basepoint');
  const aa=2n*A*u+B*v+D,bb=B*u+2n*C*v+E;
  const den0=vertical?[C]:[A,B,C],grad=vertical?[bb]:[aa,bb],dd=trim(den0),fX=sub(sc(dd,u),vertical?z:grad),fY=sub(sc(dd,v),vertical?grad:mul([0n,1n],grad));
- if(!dd.length)return {verticalEmpty:true,stars:[]};
+ if(!dd.length){if(!vertical||!bb)throw Error('unprocessed line component');return {verticalEmpty:true,stars:[]};}
  const li=r=>add(add(sc(fX,r[0]),sc(fY,r[1])),sc(dd,r[2]));
  const K=F.K.map(li),Q=sc(dd,F.H),Q9=sc(Q,9),Q3=sc(Q,3),P=F.coords.map(p=>p.map(li));
  // All coordinates P/(3Q) and squared hues K/Q.
