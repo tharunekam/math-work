@@ -1,5 +1,5 @@
 'use strict';
-function fourFreshWords(K,P,M,chart) {
+function fourFreshWords(K,P,M,chart,noncentralWord) {
  const {C,O,I,k,add,sub,mul,zero}=K,{trim,plus,minus,scale,times,normalize,gcd,quot}=P,{Q,L}=chart,det=(a,b)=>sub(mul(a[0],b[1]),mul(a[1],b[0]));
  const frames=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let l=j+1;l<5;l++){const p=K.pins[i],e=K.pins[j].map((v,h)=>sub(v,p[h])),f=K.pins[l].map((v,h)=>sub(v,p[h]));frames.push({i,j,l,e,f,H:mul(C(2),mul(k,det(e,f)))});}
  const common=frames.reduce((v,q)=>mul(v,q.H),I),den=scale(Q[0],common),den2=times(den,den),palette=L.map(v=>scale(times(v,Q[0]),mul(common,common))),pins=K.pins.map(p=>p.map(v=>scale(den,v)));
