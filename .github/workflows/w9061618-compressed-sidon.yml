@@ -1,4 +1,4 @@
-name: Check the compressed prime-word Sidon construction and its explicit all-cutoff inequality
+name: Check the radix-27 prime-word Sidon set and its degree-ten all-cutoff bound
 on:
   push:
     branches: [research/math-fleet/w9061618]
@@ -57,13 +57,13 @@ jobs:
         run: |
           set -euo pipefail
           root="$PWD"
-          cp "evidence/$SOURCE/"{MixedRadixSidon,SparseHeightTags,MixedRadixRigidity,ModulusBlocks,PrimeCodeSidon,CodeCounting,PrimeHeight,DyadicPrimeSupply,PrimeWordBuilder,PrimeDigits,DyadicPrimeCount,ConcretePrimeCode,CollisionWitness,CollisionList,AlterationCount,CollisionCoordinates,SurvivingWords,DeletionSeparation,DeletionTables,CompleteDeletionBound,CoordinatesBounds,CriticalSidonBudget,CriticalSidonHeight,LogCriticalBudget,ActualModulusBudget,ActualModulusHeight,ActualModulusWords,ActualModulusDensity,SparseHeightWords,SparseHeightCapacity,SparseHeightDensity,SparseHeightEffective}.lean stage/
+          cp "evidence/$SOURCE/"{MixedRadixSidon,SparseHeightTags,MixedRadixRigidity,ModulusBlocks,PrimeCodeSidon,CodeCounting,PrimeHeight,DyadicPrimeSupply,PrimeWordBuilder,PrimeDigits,DyadicPrimeCount,ConcretePrimeCode,CollisionWitness,CollisionList,AlterationCount,CollisionCoordinates,SurvivingWords,DeletionSeparation,DeletionTables,CompleteDeletionBound,CoordinatesBounds,CriticalSidonBudget,CriticalSidonHeight,LogCriticalBudget,ActualModulusBudget,ActualModulusHeight,ActualModulusWords,ActualModulusDensity,SparseHeightWords,SparseHeightCapacity,SparseHeightDensity,SparseHeightEffective,SparseHeightTernary}.lean stage/
           git -C evidence rev-parse HEAD >results/checked-commit.txt
           cd formal
           project_path="$(lake env printenv LEAN_PATH)"
           project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
           export LEAN_PATH="$root/stage:$project_path"
-          for m in MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity SparseHeightWords SparseHeightCapacity SparseHeightDensity SparseHeightEffective; do
+          for m in MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity SparseHeightWords SparseHeightCapacity SparseHeightDensity SparseHeightEffective SparseHeightTernary; do
             (cd "$root/stage" && shasum -a 256 "$m.lean") >"$root/results/$m.sha256"
             printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
             (cd "$root/stage" && lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean") >"$root/results/$m.jsonl" 2>&1 || { cat "$root/results/$m.jsonl"; exit 1; }
@@ -78,7 +78,8 @@ jobs:
               "SparseHeightWords":["collision_reflects","taggedSet_sidon"],
               "SparseHeightCapacity":["tagged_below","next_entropy_ceiling"],
               "SparseHeightDensity":["logarithmic_stage_count"],
-              "SparseHeightEffective":["effective_all_cutoffs","explicit_quantitative_sidon"]
+              "SparseHeightEffective":["effective_all_cutoffs","explicit_quantitative_sidon"],
+              "SparseHeightTernary":["ternary_stage","ternary_quantitative_sidon"]
           }.items():
               logs=[json.loads(l).get("data","") for l in pathlib.Path("../results/"+mod+".jsonl").read_text().splitlines() if l.strip()]
               for name in names:

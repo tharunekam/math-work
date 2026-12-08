@@ -56,24 +56,43 @@ theorem countSlots_le (k : ℕ) : countSlots k≤k.log2+1 := by
 
 noncomputable def capacity (k : ℕ) := places (radixAt coords) k
 
-theorem capacity_eq (k : ℕ) : capacity k=2^(k+6*countSlots k)*mass k := by
+theorem capacity_eq (k : ℕ) : capacity k=2^k*27^(countSlots k)*mass k := by
   induction k with
   | zero => simp [capacity,places,countSlots,ActualVolume.mass,moduli]
   | succ k ih =>
     have step : capacity (k+1)=capacity k*radixAt coords k := places_succ _ _
     rw [step,ih,ActualVolume.mass_succ,countSlots]
     by_cases m : marker k
-    · simp only [radixAt,radix,if_pos m]
-      rw [show k+1+6*(countSlots k+1)=(k+6*countSlots k)+7 by omega,Nat.pow_add]
-      change _=2^(k+6*countSlots k)*128*(coords.q k*mass k)
+    · simp only [radixAt,radix,if_pos m,Nat.pow_succ]
+      change _=2^k*2*(27^(countSlots k)*27)*(coords.q k*mass k)
       ring
-    · simp only [radixAt,radix,if_neg m,Nat.add_zero,Nat.mul_one]
-      rw [show k+1+6*countSlots k=(k+6*countSlots k)+1 by omega,Nat.pow_succ]
-      change _=2^(k+6*countSlots k)*2*(coords.q k*mass k)
+    · simp only [radixAt,radix,if_neg m,Nat.add_zero,Nat.mul_one,Nat.pow_succ]
+      change _=2^k*2*27^(countSlots k)*(coords.q k*mass k)
       ring
 
-theorem capacity_pos (k : ℕ) : 0<capacity k := by
-  rw [capacity_eq]; exact Nat.mul_pos (by positivity) (ActualVolume.mass_pos k)
+theorem capacity_upper (k : ℕ) : capacity k≤2^(k+6*countSlots k)*mass k := by
+  rw [capacity_eq,Nat.pow_add,Nat.pow_mul]
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _))
+
+theorem mass_le_capacity (k : ℕ) : mass k≤capacity k := by
+  rw [capacity_eq]
+  simpa only [Nat.one_mul] using (Nat.mul_le_mul_right (mass k)
+    (show 1≤(2:ℕ)^k*27^(countSlots k) by positivity))
+
+theorem capacity_pos (k : ℕ) : 0<capacity k := (ActualVolume.mass_pos k).trans_le (mass_le_capacity k)
+
+theorem next_capacity_product (k : ℕ) :
+    capacity (k+1) < 2^(volume k+3*k+4)*27^((k+1).log2+1) := by
+  have step := (ActualVolume.volume_step k).2
+  have m := (ActualVolume.volume_floor (k+1)).2
+  have t := Nat.mul_lt_mul_of_pos_left m (show 0<(2:ℕ)^(k+1) by positivity)
+  rw [←Nat.pow_add] at t
+  have e : (k+1)+(volume (k+1)+1)≤volume k+3*k+4 := by omega
+  have low := t.trans_le (Nat.pow_le_pow_right (by decide : 0<2) e)
+  have high := Nat.pow_le_pow_right (by decide : 0<27) (countSlots_le (k+1))
+  rw [capacity_eq,show 2^(k+1)*27^countSlots (k+1)*mass (k+1)=
+      (2^(k+1)*mass (k+1))*27^countSlots (k+1) by ring]
+  exact (Nat.mul_lt_mul_of_pos_right low (by positivity)).trans_le (Nat.mul_le_mul_left _ high)
 
 theorem capacity_rises (k : ℕ) : capacity k<capacity (k+1) := by
   have q : 1<coords.q k := (primeModulus_spec k).1.one_lt
@@ -107,7 +126,7 @@ theorem tagged_positive {p : ℕ} (hp : primeLabel p) : 0<word coords p := by
 theorem entropy_ceiling (k : ℕ) :
     capacity k<2^(volume k+k+6*(k.log2+1)+1) := by
   have m := (ActualVolume.volume_floor k).2
-  rw [capacity_eq]
+  apply (capacity_upper k).trans_lt
   have h := Nat.mul_lt_mul_of_pos_left m (show 0<(2:ℕ)^(k+6*countSlots k) by positivity)
   rw [←Nat.pow_add] at h
   exact h.trans_le (Nat.pow_le_pow_right (by decide) (by have z:=countSlots_le k; omega))

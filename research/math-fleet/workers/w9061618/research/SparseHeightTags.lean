@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import MixedRadixSidon
 
 /-! Recover unordered pairs of block lengths using three binary columns at each
-power of two. Pair addition takes place independently in each radix-four column. -/
+power of two. Pair addition takes place independently in each radix-three column. -/
 
 namespace DenseSidon.MixedRadix.HeightTags
 
@@ -25,9 +25,9 @@ theorem bit_eq_zero {x t : ℕ} (h : x < 2^t) : bit x t = 0 := by
     simpa [Nat.pow_succ] using h
 
 def tag (h t : ℕ) : ℕ :=
-  bit h t + 4*bit (h*h) (2*t) + 16*bit (h*h) (2*t+1)
+  bit h t + 3*bit (h*h) (2*t) + 9*bit (h*h) (2*t+1)
 
-theorem tag_small (h t : ℕ) : tag h t ≤ 21 := by
+theorem tag_small (h t : ℕ) : tag h t ≤ 13 := by
   have a := bit_lt h t
   have b := bit_lt (h*h) (2*t)
   have c := bit_lt (h*h) (2*t+1)
@@ -105,13 +105,13 @@ theorem unordered_of_tags {a b c d : ℕ} (same : ∀ t, tag a t+tag b t=tag c t
 def marker (j : ℕ) : Prop := 2^(j+1).log2=j+1
 instance (j : ℕ) : Decidable (marker j) := inferInstanceAs (Decidable (2^(j+1).log2=j+1))
 def slot (h j : ℕ) : ℕ := if marker j then tag h (j+1).log2 else 0
-def radix (q j : ℕ) : ℕ := 2*q*(if marker j then 64 else 1)
+def radix (q j : ℕ) : ℕ := 2*q*(if marker j then 27 else 1)
 def digit (q u h j : ℕ) : ℕ := u + 2*q*slot h j
 
 theorem packed_pair_lt {q u v : ℕ} (hu : u<q) (hv : v<q) (a b j : ℕ) :
     digit q u a j+digit q v b j<radix q j := by
   by_cases m : marker j
-  · have t : slot a j+slot b j+1≤64 := by
+  · have t : slot a j+slot b j+1≤27 := by
       simp only [slot,if_pos m]
       have x := tag_small a (j+1).log2
       have y := tag_small b (j+1).log2

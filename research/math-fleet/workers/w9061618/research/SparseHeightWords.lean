@@ -2,7 +2,7 @@ import SparseHeightTags
 import ActualModulusWords
 
 /-! A single recoding of the surviving prime labels. Each prime coordinate
-has radix twice its modulus, with six extra binary places at dyadic markers. -/
+has radix twice its modulus, with a radix-27 marker at dyadic markers. -/
 
 namespace DenseSidon.MixedRadix.HeightTags
 

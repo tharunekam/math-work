@@ -65,11 +65,7 @@ theorem effective_all_cutoffs {N : ℕ} (hn : capacity 100000 ≤ N) :
   have npos := (capacity_pos k).trans_le lo
   have power : (2:ℕ)^(k*k) ≤ N := by
     have a := (Nat.pow_le_pow_right (by decide : 0<2) (volume_bounds k).1).trans (volume_floor k).1
-    have m : mass k ≤ capacity k := by
-      rw [capacity_eq]
-      simpa only [Nat.one_mul] using (Nat.mul_le_mul_right (mass k)
-        (show 1≤(2:ℕ)^(k+6*countSlots k) from Nat.pow_pos (by decide : 0<2)))
-    exact a.trans (m.trans lo)
+    exact a.trans ((mass_le_capacity k).trans lo)
   have logBound := (Nat.le_log2 npos.ne').mpr power
   have kBound : k ≤ N.log2.sqrt := Nat.le_sqrt.mpr logBound
   have lBound : (labels k:ℝ) ≤ N.log2 := by exact_mod_cast (labels_le_square k).trans logBound
@@ -154,7 +150,7 @@ theorem explicit_quantitative_sidon : ∃ A : Set ℕ, A.Infinite ∧ IsSidon A 
   have ten : (100000:ℕ).log2+1=17 := by decide
   have small : 100000+6*countSlots 100000≤2*100000 := by omega
   have bound : capacity 100000≤ActualVolume.cutoff 100000 := by
-    rw [capacity_eq,ActualVolume.cutoff]
+    apply (capacity_upper _).trans
     exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) small)
   exact ⟨taggedSet,taggedSet_infinite,taggedSet_sidon,fun _ h =>
     polynomial_loss (bound.trans ((ActualVolume.cutoff_upper _).trans h))⟩
