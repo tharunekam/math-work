@@ -1,0 +1,35 @@
+/-- A proof for a fixed left support applies to every larger support on the
+same physical board. -/
+def includesCore (larger smaller : Nat) : Bool :=
+  (leftSites smaller).all (fun j => larger.testBit j)
+
+theorem inherit_statement (small large : Nat)
+    (contains : includesCore large small = true) (proved : Statement small) : Statement large := by
+  intro s free held
+  apply proved s free
+  intro j hj
+  have present := List.all_eq_true.mp contains j hj
+  exact held j (List.mem_filter.mpr ⟨(List.mem_filter.mp hj).1, present⟩)
+
+structure ProvedWord where
+  word : Nat
+  bound : Statement word
+
+def fromEntry (e : Entry) (ok : acceptedEntry e = true) : ProvedWord :=
+  ⟨e.word, entry_sound e ok⟩
+
+structure WordMember where
+  word : Nat
+  parent : ProvedWord
+
+def certifiedMember (m : WordMember) : Bool := includesCore m.word m.parent.word
+
+def inheritedBucket (members : List WordMember) (ok : members.all certifiedMember = true) : Dictionary where
+  has := fun w => members.any (fun m => m.word == w)
+  sound := by
+    intro w recognized
+    obtain ⟨m, found, eq⟩ := List.any_eq_true.mp recognized
+    have same : m.word = w := beq_iff_eq.mp eq
+    subst w
+    exact inherit_statement m.parent.word m.word (List.all_eq_true.mp ok m found) m.parent.bound
+
