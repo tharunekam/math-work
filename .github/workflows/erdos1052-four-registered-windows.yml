@@ -1,0 +1,182 @@
+name: Check four registered Erdős 1052 proofs at a pinned upstream revision
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-four-registered-windows.yml
+      - verification/erdos1052/four-registered-stock/run.py
+      - research/erdos1052/prime41-8191/stock-input/*.lean
+      - lemmas/registered11-a091/*.lean
+
+permissions:
+  contents: read
+
+jobs:
+  four-stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-2025
+    timeout-minutes: 350
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+      MSYSTEM: MSYS
+      CHERE_INVOKING: '1'
+    steps:
+      - name: Preserve exact source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/four-registered-stock/run.py
+            /research/erdos1052/prime41-8191/stock-input/
+            /lemmas/registered11-a091/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: e60c9d82eabedc3729259f45cccb2a38a0ab94a3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Windows Lean release and Mathlib cache
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install the official checker's POSIX utilities
+        run: |
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify the checker and build the shared Formal Conjectures module
+        id: warm
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/four-registered-stock/run.py warm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-registered-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/common/
+            result/platform.json
+            result/cache.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Run the original stock checker for h1
+        id: h1
+        if: ${{ !cancelled() && steps.warm.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/four-registered-stock/run.py case h1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.h1.outcome != 'skipped' }}
+        with:
+          name: four-registered-h1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/h1/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run the original stock checker for r11-1
+        id: r11_1
+        if: ${{ !cancelled() && steps.warm.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/four-registered-stock/run.py case r11-1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.r11_1.outcome != 'skipped' }}
+        with:
+          name: four-registered-r11-1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/r11-1/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run the original stock checker for r11-2
+        id: r11_2
+        if: ${{ !cancelled() && steps.warm.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/four-registered-stock/run.py case r11-2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.r11_2.outcome != 'skipped' }}
+        with:
+          name: four-registered-r11-2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/r11-2/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run the original stock checker for r11-3
+        id: r11_3
+        if: ${{ !cancelled() && steps.warm.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/four-registered-stock/run.py case r11-3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.r11_3.outcome != 'skipped' }}
+        with:
+          name: four-registered-r11-3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/r11-3/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require four successful stock checks
+        if: always()
+        env:
+          H1_OUTCOME: ${{ steps.h1.outcome }}
+          FIRST_OUTCOME: ${{ steps.r11_1.outcome }}
+          SECOND_OUTCOME: ${{ steps.r11_2.outcome }}
+          THIRD_OUTCOME: ${{ steps.r11_3.outcome }}
+        run: |
+          $checks = @($env:H1_OUTCOME, $env:FIRST_OUTCOME, $env:SECOND_OUTCOME, $env:THIRD_OUTCOME)
+          Write-Output ($checks -join ' ')
+          if (($checks | Where-Object { $_ -ne 'success' }).Count -gt 0) { exit 1 }
