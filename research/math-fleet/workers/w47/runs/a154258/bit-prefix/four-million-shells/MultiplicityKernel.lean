@@ -36,10 +36,10 @@ def PrimeWitness (n p : Nat) : Prop :=
   p.Prime ∧ Odd p ∧ ∃ s t : Nat, 1 < s ∧ 1 < t ∧
     (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + (Nat.fib t)^2 = n
 
-theorem witness_of_specific_shift {P B qs n u : Nat} {rows : List (Nat × Nat × Nat)}
+theorem witness_of_bounded_residual {P B qs n u : Nat} {rows : List (Nat × Nat × Nat)}
     (h0 : P.testBit 0 = false) (h1 : P.testBit 1 = false) (h2 : P.testBit 2 = false)
     (cut : B < qs^2) (factors : (List.range qs).all (factorTest P B) = true)
-    (labels : rows.all Core.rowTest = true) (hn : n ≤ B)
+    (labels : rows.all Core.rowTest = true) (within : n-u ≤ B)
     (hu : u ∈ successes P n (rows.map Prod.fst)) : u ≤ n ∧ PrimeWitness n (n-u) := by
   obtain ⟨member,bit⟩ := List.mem_filter.mp hu
   simp only [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq] at bit
@@ -59,13 +59,20 @@ theorem witness_of_specific_shift {P B qs n u : Nat} {rows : List (Nat × Nat ×
     · simp [e,h0] at marked
     · simp [e,h1] at marked
   have pp : p.Prime := (Core.prime_iff_unit_factors p).2
-    ⟨hp2, unit_factor_of_mark hp2 cut factors (by dsimp [p]; omega) marked⟩
+    ⟨hp2, unit_factor_of_mark hp2 cut factors within marked⟩
   have p2 : p ≠ 2 := by intro e; simp [e,h2] at marked
   have odd : Odd p := pp.odd_of_ne_two p2
   refine ⟨le,pp,odd,s,t,hs,ht,?_,?_⟩
   · simpa only [Core.fibPair_eq,Nat.odd_iff] using ho
   · simp only [Core.fibPair_eq] at hv
     omega
+
+theorem witness_of_specific_shift {P B qs n u : Nat} {rows : List (Nat × Nat × Nat)}
+    (h0 : P.testBit 0 = false) (h1 : P.testBit 1 = false) (h2 : P.testBit 2 = false)
+    (cut : B < qs^2) (factors : (List.range qs).all (factorTest P B) = true)
+    (labels : rows.all Core.rowTest = true) (hn : n ≤ B)
+    (hu : u ∈ successes P n (rows.map Prod.fst)) : u ≤ n ∧ PrimeWitness n (n-u) :=
+  witness_of_bounded_residual h0 h1 h2 cut factors labels (by omega) hu
 
 private theorem get_three {xs : List Nat} (len : 3 ≤ xs.length) (nd : xs.Nodup) :
     ∃ a b c, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c := by
