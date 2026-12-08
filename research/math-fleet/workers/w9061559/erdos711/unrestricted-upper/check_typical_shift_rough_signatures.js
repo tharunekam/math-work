@@ -4,7 +4,7 @@ const audit = function audit(){
  const primes=n=>Array.from({length:n-1},(_,i)=>i+2).filter(p=>{for(let d=2;d*d<=p;d++)if(p%d===0)return false;return true});
  const pop=m=>{let c=0;for(;m;m&=m-1)c++;return c};
  const check=(b,msg)=>{if(!b)throw Error(msg)};
- const cnt={sieveCases:0,smallResidueAssignments:0,mediumChoices:0,conditionalMeanChecks:0,coordinateChangeChecks:0,largeResidueAssignments:0,occupancySubsetChecks:0,strictOccupancyChecks:0,offsetRowChecks:0,quotientUniformityChecks:0,conditionalDistributionCells:0,signatureImplications:0,signaturePeriodChecks:0,simultaneousSignatureChecks:0,negativeControls:0,failures:0};
+ const cnt={sieveCases:0,smallResidueAssignments:0,mediumChoices:0,conditionalMeanChecks:0,coordinateChangeChecks:0,largeResidueAssignments:0,occupancySubsetChecks:0,strictOccupancyChecks:0,offsetRowChecks:0,quotientUniformityChecks:0,conditionalDistributionCells:0,signatureImplications:0,signaturePeriodChecks:0,simultaneousSignatureChecks:0,conditionalClassRatioChecks:0,negativeControls:0,failures:0};
  const unionMasks=(ps,k,cb)=>{function go(i,m){if(i===ps.length){cb(m);return}let p=ps[i];for(let r=0;r<p;r++){let bits=0;for(let j=1;j<=k;j++)if((r+j)%p===0)bits|=1<<(j-1);go(i+1,m|bits)}}go(0,0)};
  const prod=arr=>arr.reduce((s,x)=>s*x,1);
  for(let k=3;k<=10;k++){
@@ -40,6 +40,12 @@ const audit = function audit(){
   const ps0=ps.filter(p=>p<=3),ps1=ps.filter(p=>p>3),small=prod(ps0);
   const fixed=ps1.length>1?ps1[0]:1,remaining=prod(ps1.filter(p=>p!==fixed));
   const smooth=ps0.reduce((z,p)=>{let x=1;while(x*p<=n)x*=p;return z*x},1);
+  const divs=Array.from({length:L},(_,i)=>i+1).filter(d=>L%d===0);
+  for(let Q of divs)for(let D of divs){
+   let f=new Map(),qf=new Uint32Array(Q);
+   for(let a=0;a<L;a++){let x=a%Q,y=a%D,key=x+","+y;qf[x]++;f.set(key,(f.get(key)||0)+1)}
+   for(let [key,c] of f){let x=Number(key.split(",")[0]);check(c*D===qf[x]*gcd(D,Q),"conditional class density");cnt.conditionalClassRatioChecks++}
+  }
   let rowGood=new Uint8Array(N);
   for(let d=1;d<=n;d++){
    const freq=new Uint32Array(R),cells=new Map();
