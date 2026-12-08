@@ -1,0 +1,78 @@
+name: Check the sharp three-index A154258 Fibonacci collision window
+on:
+  push:
+    branches: [support/w9061598-a154258-collision-index-bounds]
+    paths: ['.github/workflows/w9061598-a154258-sharp-window.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 5e17339a25a98ee52e755b33532428694d520312
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/support/a154258-collision-index-bounds/SharpCollisionIndexBounds.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          path: mathlib
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          persist-credentials: false
+      - name: Install the exact released kernel and its two Mathlib import closures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "5e17339a25a98ee52e755b33532428694d520312"
+          test "$(git -C evidence hash-object research/math-fleet/workers/w9061598/support/a154258-collision-index-bounds/SharpCollisionIndexBounds.lean)" = "68e5065a41284acb854d2ec1e3c36c84af9f816e"
+          test "$(git -C mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$native" >> "$GITHUB_PATH"
+          export PATH="$native:$PATH"
+          lean --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          cp "evidence/research/math-fleet/workers/w9061598/support/a154258-collision-index-bounds/SharpCollisionIndexBounds.lean" mathlib/SharpCollisionIndexBounds.lean
+          cd mathlib
+          lake exe cache get Mathlib/Data/Nat/Fib/Basic.lean Mathlib/Tactic/Linarith.lean > ../result/cache.log 2>&1 || { tail -100 ../result/cache.log; exit 1; }
+      - name: Compile the original source and audit the imported theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd mathlib
+          mkdir -p .lake/build/lib/lean
+          set -x
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SharpCollisionIndexBounds.olean SharpCollisionIndexBounds.lean 2>&1 | tee ../result/compiler.txt
+          test -s .lake/build/lib/lean/SharpCollisionIndexBounds.olean
+          cat > CollisionBoundsAudit.lean <<'LEAN'
+          import SharpCollisionIndexBounds
+          #print axioms A154258.CollisionIndexBounds.sharp_collision_index_window
+          LEAN
+          lake env lean -DwarningAsError=true CollisionBoundsAudit.lean 2>&1 | tee ../result/axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          t=Path('../result/axioms.txt').read_text()
+          name='A154258.CollisionIndexBounds.sharp_collision_index_window'
+          assert name in t
+          m=re.search(r'depends on axioms:\s*\[([^\]]*)\]',t)
+          names=[] if m is None else [s.strip() for s in m[1].split(',') if s.strip()]
+          assert m is not None or 'does not depend on any axioms' in t, t
+          assert set(names) <= {'propext','Quot.sound','Classical.choice'}, names
+          Path('../result/receipt.json').write_text(json.dumps({'source':'5e17339a25a98ee52e755b33532428694d520312','blob':'68e5065a41284acb854d2ec1e3c36c84af9f816e','mathlib':'0df444a360eaa60ab8c11dca51a86af692955474','lean':Path('../result/lean-version.txt').read_text().strip(),'theorem':name,'axioms':names,'exit':0},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a154258-sharp-collision-index-window
+          path: result/
+          retention-days: 60
