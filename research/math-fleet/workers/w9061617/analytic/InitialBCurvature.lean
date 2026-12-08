@@ -70,15 +70,16 @@ theorem log_dyadic_half_half {P a b : ℕ} (hP : 1 ≤ P) (ha : P ≤ a) (hb : b
         have hnp : (n:ℝ)+1 ≤ 2*(P:ℝ) := by
           exact_mod_cast (show n+1 ≤ 2*P by omega)
         calc
-          _ = T / (2*(P:ℝ))^2 := by ring
+          _ = T / (2*(P:ℝ))^2 := by field_simp [hPpos.ne'] <;> ring
           _ ≤ T / ((n:ℝ)+1)^2 := div_le_div_of_nonneg_left hT.le (by positivity)
             (pow_le_pow_left₀ (by positivity) hnp 2)
           _ ≤ _ := É.ap2 hT.le (show 1 ≤ n by omega)
       have neg (n : ℕ) : É.Ă (fun k ↦ -É.Ý T k) n = -É.Ă (É.Ý T) n := by
         simp only [É.Ă]
         ring
+      have hz : 0 ≤ T / (((b-1:ℕ):ℝ)+1) := div_nonneg hT.le (by positivity)
       have lower : 0 ≤ É.Ă (É.Ý T) (b-1) :=
-        (div_nonneg hT.le (by positivity)).trans (É.ᾗ hT.le (show 1 ≤ b-1 by omega)).1
+        hz.trans (É.ᾗ hT.le (show 1 ≤ b-1 by omega)).1
       have upper := (É.ᾗ hT.le (show 1 ≤ a by omega)).2
       have hden : T/(a:ℝ) ≤ T/(P:ℝ) :=
         div_le_div_of_nonneg_left hT.le hPpos (by exact_mod_cast ha)
@@ -91,7 +92,8 @@ theorem log_dyadic_half_half {P a b : ℕ} (hP : 1 ≤ P) (ha : P ≤ a) (hb : b
         hlarge hPT curve range
       norm_num at h ⊢
       exact h
-    · have card : (Icc a b).card ≤ 3*P := by rw [Nat.card_Icc]; omega
+    · have hsmall : (P:ℝ) < Real.sqrt T := lt_of_not_ge hlarge
+      have card : (Icc a b).card ≤ 3*P := by rw [Nat.card_Icc]; omega
       have hc : ((Icc a b).card:ℝ) ≤ 3*(P:ℝ) := by exact_mod_cast card
       linarith
   · have card : (Icc a b).card ≤ 1 := by rw [Nat.card_Icc]; omega
