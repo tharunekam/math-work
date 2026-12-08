@@ -3,6 +3,7 @@
 function checkOriginalModes(configs) {
   const stats = { fixtures:0, directions:0, fibers:0, goodOrigins:0, lineComparisons:0,
     multipleModes:0, thresholdsAboveOne:0, selectedHeights:0, verticalRelations:0 };
+  let totalQuadruples = 0n;
   const fail = msg => { throw Error(msg); };
   for (const {p, m, blocks, sample, thin} of configs) {
     const mod = x => (x % p + p) % p;
@@ -57,7 +58,7 @@ function checkOriginalModes(configs) {
         stats.fibers++; stats.goodOrigins+=n;
         if(groups.size>1){stats.multipleModes++;fixtureNonconstant=true;}
         if(t>1)stats.thresholdsAboveOne++;
-        validHeights.push(z); modeFibers.push({z,tag,origins,t});
+        validHeights.push(z); modeFibers.push({z,tag,origins,t, hist:[...groups].map(([v,us])=>[v,BigInt(us.length)])});
       }
       if(validHeights.length===0) continue;
       const membership = Array.from({length:count},()=>[]);
@@ -74,12 +75,24 @@ function checkOriginalModes(configs) {
           stats.verticalRelations++;
         } else vertical.set(s,out);
       }
+      const buckets = new Map();
+      for (const u of modeFibers) for (const v of modeFibers)
+        for (const [k,n] of u.hist) for (const [l,q] of v.hist) {
+          const id=mod(u.z+v.z)*p+mod(k+l);
+          buckets.set(id,(buckets.get(id)||0n)+n*q);
+        }
+      let quads=0n;
+      for (const v of buckets.values()) quads+=v*v;
+      const leastFiber=Math.min(...selected.map(([z])=>modeFibers.find(r=>r.z===z).origins.length));
+      if(BigInt(p)*quads<BigInt(selected.length)**4n*BigInt(leastFiber)**4n)
+        fail('true independently resampled physical quadruple energy too small');
+      totalQuadruples+=quads;
       stats.selectedHeights+=selected.length;stats.directions++;
     }
     if(blocks && !thin && m===2 && !fixtureNonconstant) fail('fixture missed distinct genuine modes');
     stats.fixtures++;
   }
-  return stats;
+  return {...stats,independentlyBalancedQuadruples:totalQuadruples.toString()};
 }
 
 const configs=[
