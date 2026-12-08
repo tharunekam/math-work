@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
 
 namespace A154258.SevenGrid
 
@@ -92,12 +92,10 @@ def grid (i j : ℕ) : ℕ :=
   let v := 2*a+b+d
   ((10000*(denom*u+phiNumerator*v))/denom).toNat
 
-def allowed (ph i j : ℕ) : Bool :=
-  (j == 0 || (j+ph+3)%2 == 0) &&
-  (i == 0 || j == 0 || (i+ph+3)%3 != 0 || (j+ph+3)%6 != 0)
+def allowed (ph _i j : ℕ) : Bool := j == 0 || (j+ph+3)%2 == 0
 
 def labelOK (tree : SearchTree) (ph i j : ℕ) : Bool :=
-  !allowed ph i j || present tree (grid i j)
+  !allowed ph i j || (present tree (grid i j) && startOK tree (grid i j))
 
 def GridPoint (ph x : ℕ) : Prop :=
   ∃ i j : Fin 300, allowed ph i.val j.val = true ∧ grid i.val j.val = x
