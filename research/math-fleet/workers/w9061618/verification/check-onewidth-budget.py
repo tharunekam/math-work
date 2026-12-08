@@ -45,9 +45,10 @@ env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) f
 invalid = set()
 theorems = {"OneWidthDeletion": ["collision_exponent","label_gap","supply_room","owner_separation","deletion_step"],
             "CoordinatesBounds": ["word_injective_of_mass","word_injective"],
-            "OctaveLabelGeometry": ["geometry","square_separation","active_label_below_product","word_injective"]}
+            "OctaveLabelGeometry": ["geometry","square_separation","active_label_below_product","word_injective"],
+            "OctavePrimeHeight": ["label_supply","height_large","valid","separates_labels"]}
 summary = {}
-for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry".split():
+for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight PrimeDigits DyadicPrimeSupply CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry OctavePrimeHeight".split():
     name = module + ".lean"
     source = git("show","HEAD:research/math-fleet/workers/w9061618/research/"+name)
     (stage/name).write_bytes(source)
@@ -72,7 +73,7 @@ for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon C
             audits.append(value)
     meta["audited_declarations"] = audits
     for name in theorems.get(module,[]):
-        namespace = {"CoordinatesBounds":"Coordinates","OctaveLabelGeometry":"OctaveVolume"}.get(module,"OneWidth")
+        namespace = {"CoordinatesBounds":"Coordinates","OctaveLabelGeometry":"OctaveVolume","OctavePrimeHeight":"OctaveVolume"}.get(module,"OneWidth")
         matched = [x for x in audits if namespace+"."+name+"'" in x]
         if len(matched)!=1:
             invalid.add(module)
