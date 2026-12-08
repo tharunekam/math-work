@@ -26,7 +26,16 @@ assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 meta=json.loads((HERE/"counts.json").read_bytes())
 names={"DescendingCore":["DirectionalAvailability.supports","LeftTwentyThree.choose_sound","LeftTwentyThree.rank_covers"],
        "Rank14":["enumeration","all_words"],"Rank13":["enumeration","all_words"],"Rank12":["enumeration","all_words"]}
-raw=(HERE/(scope+".lean")).read_bytes();(out/(scope+".lean")).write_bytes(raw)
+raw=(HERE/(scope+".lean")).read_bytes()
+if scope!="DescendingCore":
+    header=b"module\nprelude\npublic import DescendingCore\npublic section\n"
+    raw=raw.replace(b"\r\n",b"\n");assert raw.startswith(header)
+    # The canonical submission checks every numerical computation in its defining module.
+    # An ordinary public import in Lean 4.33 intentionally hides non-exposed definitions.
+    core=(HERE/"DescendingCore.lean").read_bytes().replace(b"\r\n",b"\n")
+    core=core.split(b"\n#print axioms OMA.Erdos142P23Suffix.",1)[0]
+    raw=core+b"\n"+raw[len(header):]
+(out/(scope+".lean")).write_bytes(raw)
 if scope!="DescendingCore":assert json.loads((out/"DescendingCore.json").read_text())["accepted"]
 arg=[str(lean),"-o",scope+".olean",scope+".lean"]
 start=time.monotonic()
