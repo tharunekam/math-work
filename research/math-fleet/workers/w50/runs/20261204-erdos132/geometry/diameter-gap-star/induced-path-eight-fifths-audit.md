@@ -1,0 +1,23 @@
+# A four-site diameter path isolates a short-distance class above 8/5
+
+Let A have distinct site distances ≤1 or D, where 8/5≤D≤(1+√5)/2; this means its second-largest distance is at most 1 and its diameter is D. Suppose P,U,V,Q in this order induce a three-edge diameter path. Then A has a rare subdiameter distance whenever it has at least eight sites. The unconditional small-order results handle the other orders n≥5. The bounds below independently certify the geometry of the induced-path reduction.
+
+Put U=(−D/2,0), V=(D/2,0), and reflect if necessary. Subtract the squared U,V distances at P and at Q and use |P−Q|≤1. This gives .4875≤x(P)≤.5125 and −.5125≤x(Q)≤−.4875 because D−1/D≥.975. Since |P−U|=D, its squared ordinate is D²−(D/2+x(P))². This expression for fixed x(P) increases in D on the indicated interval. At D=1.6 and x(P)=.5125 it exceeds .915². Both ordinates have absolute value at most 1. They share a sign since points of opposite sign would be more than one apart. Take .915<y(P),y(Q)≤1.
+
+Let I contain all sites at distance at most 1 from each of P,U,V,Q, excluding the path vertices themselves. Writing w=|x| for a site of I gives 0≤w≤.2 by the U,V disks. The upper semicircle for the horizontally farther one gives
+
+    y ≤ sqrt(1−(.8+w)²) ≤ .6−4w/3.
+
+The second inequality is its tangent bound at w=0. The horizontally opposite P or Q gives
+
+    y ≥ .915−sqrt(1−(.4875+w)²) > .03+.5w.
+
+Indeed the rightmost nonaffine function at w=0 exceeds .03 and its increasing derivative there already exceeds .5. For two I sites, set s=w₁+w₂≤.4. Their horizontal separation is at most s and their absolute vertical separation is at most .57−s/2: subtract the lower bound for the lower site from the upper bound for the upper site. Their squared separation is at most s²+(.57−s/2)². This convex quadratic is at most .57² on [0,.4], by checking the two endpoints. Hence I has diameter at most .57.
+
+The remaining sites belong to at most six nonempty groups. Two singletons are U,V. A site adjacent at distance D to U and not V cannot also be adjacent to Q: such a quadruple would give a diameter four-cycle, excluded since two common radius-D neighbors of sites at distance ≤D would be at least √3 D apart. If it is different from P, the path through U,V,Q puts it in the same coordinate window as P, including its positive ordinate by distance to Q. Even an additional adjacency to P is impossible there, since this whole cluster has diameter less than .045. Indeed all cluster points are on the same upper circle about U, ordinate sqrt(D²−(D/2+x)²). On the common x-interval the magnitude of its derivative is ≤(.5125+φ/2)/.915<1.446. Horizontal spread .025 gives diameter ≤.025 sqrt(1+1.446²)<.045. The V-only cluster is the reflection of this argument, and contains Q.
+
+A common diameter neighbor of U,V must be at horizontal coordinate zero. Of its two possible ordinates ±√3 D/2 only the positive one is feasible, because the negative one is farther than D from P. This gives at most one further singleton T. Any remaining site must meet P or Q diametrally while it is at most 1 from both U,V. Its horizontal absolute coordinate is therefore at most .2 and its vertical absolute coordinate at most .6. A diameter to P forces a vertical difference at least sqrt(1.6²−.7125²)>1.43, so its ordinate is below −.43. Its distance to Q is then greater than one, hence is D as well. The same reasoning starting at Q gives the same conclusion. The four-cycle exclusion gives at most one such common neighbor, a possible last singleton L.
+
+Different groups outside I are separated by more than .57. For the two top clusters this follows from their horizontal separation ≥.975, and to U,V their ordinates exceed .915. For T versus either top cluster, the squared gap is at least .4875²+(.8√3−1)²>.6². For L versus U,V its horizontal gap alone is ≥.6; against a top cluster its vertical gap is >1.345. T versus U,V is diametral and T versus L has vertical gap >1.8. Each outside site x has an original path vertex y as diameter mate: for every I site z, the triangle inequality gives |x−z|≥D−|y−z|≥D−1≥.6.
+
+There are at most seven groups when I is included. At n≥8 some group contains two sites. Let r be the greatest positive diameter of any group containing two. Then r≤.57 and cannot occur between distinct groups. Within a group of diameter r, the planar diameter bound gives at most the cardinality of that group occurrences; groups of smaller diameter have none. Summing gives mᵣ≤n. The diameter of A already has multiplicity at most n. All estimates here are ordinary geometric inequalities; this note supplies no native Lean receipt for the global conclusion.
