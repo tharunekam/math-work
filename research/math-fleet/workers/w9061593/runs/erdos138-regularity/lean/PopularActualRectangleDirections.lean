@@ -78,7 +78,7 @@ noncomputable def validOriginalOrigins {G H : Type*} [AddCommGroup G] [Fintype G
 
 private theorem cancel_original_card_means (s h n : ℝ) (hn : h≠0) (nn : n≠0) :
     s/n/h*(h*n)=s := by
-  field_simp
+  rw [←mul_assoc,div_mul_cancel₀ _ hn,div_mul_cancel₀ _ nn]
 
 set_option maxHeartbeats 1600000 in
 /-- Retain the *total* original origin mass across all heights on every selected
