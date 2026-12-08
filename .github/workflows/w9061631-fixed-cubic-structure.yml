@@ -1,9 +1,10 @@
-name: Verify the upper and lower arithmetic inclusions for the actual fixed offset 19
+name: Verify the exact eight fixed-offset divisor obstructions and both asymptotic inclusions
 on:
   push:
     branches: ['research/math-fleet/w9061631']
     paths:
       - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/FixedCubicStructure.lean'
+      - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/ExactOffsetCriterion.lean'
       - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/MixedCubicDivisor.lean'
       - '.github/workflows/w9061631-fixed-cubic-structure.yml'
 permissions:
@@ -62,16 +63,19 @@ jobs:
           set -euo pipefail
           src='worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/'
           git -C worker rev-parse HEAD | tee evidence/source-commit.txt
-          for mod in SharpRowCore OffsetNineteen SharpRows MixedCubicDivisor FixedCubicStructure; do
+          for mod in SharpRowCore OffsetNineteen SharpRows MixedCubicDivisor FixedCubicStructure ExactOffsetCriterion; do
             cp "$src/$mod.lean" "formal/$mod.lean"
             shasum -a 256 "$src/$mod.lean" >>evidence/source-sha256.txt
           done
           printf '\n#print axioms Sierpinski.FixedCubic.cubic_fails\n#print axioms Sierpinski.FixedCubic.pure_or_six\n' >>formal/FixedCubicStructure.lean
+          printf '\n#print axioms Sierpinski.FixedCubic.fails_iff_palette\n' >>formal/ExactOffsetCriterion.lean
+          node "$src/exact-offset-classes.mjs" >evidence/exact-classes.json
+          diff -u "$src/exact-offset-classes.json" evidence/exact-classes.json
           cd formal
           lake env bash -c '
             set -euo pipefail
             export LEAN_PATH="$PWD:${LEAN_PATH:-}"
-            for mod in SharpRowCore OffsetNineteen SharpRows MixedCubicDivisor FixedCubicStructure; do
+            for mod in SharpRowCore OffsetNineteen SharpRows MixedCubicDivisor FixedCubicStructure ExactOffsetCriterion; do
               rc=0
               lean -DwarningAsError=true -o "$mod.olean" "$mod.lean" >"../evidence/$mod.log" 2>&1 || rc=$?
               cat "../evidence/$mod.log"
