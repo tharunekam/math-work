@@ -179,22 +179,26 @@ def validate_pr(pr, branch):
 def earlier_paths(paths, include_owner=False):
     occupied = {}
     files = sorted(paths)
+    # The site excludes the queried author. Two distinct views include every author.
+    excluded_authors = (OWNER, UPSTREAM.split("/", 1)[0]) if include_owner else (OWNER,)
     for cursor in range(0, len(files), 18):
         group = files[cursor:cursor + 18]
-        response = json.loads(run("curl", "--silent", "--show-error", "--fail", "--max-time", "15", "--get",
-                                 f"{SITE}/api/pending", "--data-urlencode", "view=earliest",
-                                 "--data-urlencode", f"by={OWNER}", "--data-urlencode", "paths=" + ",".join(group),
-                                 timeout=18).stdout)
-        rows = response.get("earliest")
-        if not isinstance(rows, dict):
-            raise Unavailable("Left to Solve did not provide an exact-path priority lookup")
-        for path, row in rows.items():
-            matches = [entry for entry in group if path == entry or path.lower() == Path(entry).stem.lower()]
-            if (not matches or not isinstance(row, dict) or type(row.get("pr")) is not int
-                    or row["pr"] < 1 or not isinstance(row.get("by"), str) or not row["by"]):
-                raise Unavailable("Left to Solve returned an invalid priority entry")
-            if include_owner or row["by"].lower() != OWNER:
-                occupied.update({entry: row["pr"] for entry in matches})
+        for excluded in excluded_authors:
+            response = json.loads(run("curl", "--silent", "--show-error", "--fail", "--max-time", "15", "--get",
+                                      f"{SITE}/api/pending", "--data-urlencode", "view=earliest",
+                                      "--data-urlencode", f"by={excluded}", "--data-urlencode",
+                                      "paths=" + ",".join(group), timeout=18).stdout)
+            rows = response.get("earliest")
+            if not isinstance(rows, dict):
+                raise Unavailable("Left to Solve did not provide an exact-path priority lookup")
+            for path, row in rows.items():
+                matches = [entry for entry in group if path == entry or path.lower() == Path(entry).stem.lower()]
+                if (not matches or not isinstance(row, dict) or type(row.get("pr")) is not int
+                        or row["pr"] < 1 or not isinstance(row.get("by"), str) or not row["by"]):
+                    raise Unavailable("Left to Solve returned an invalid priority entry")
+                if include_owner or row["by"].lower() != OWNER:
+                    for entry in matches:
+                        occupied[entry] = min(occupied.get(entry, row["pr"]), row["pr"])
     return occupied
 
 

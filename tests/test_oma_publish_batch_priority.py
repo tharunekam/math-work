@@ -78,6 +78,30 @@ class BatchPriority(TestCase):
                            "  [BATCH] 9 files: 5 MO direct proofs + 4 closing step proofs")
         self.oeis = batch(185742, OEIS_BATCH, "green-notes", "b49e8d83862ea50dabc67a4fcd2222a2a427fdba")
 
+    def test_earlier_pr_lookup_can_include_the_owners_other_filing(self):
+        upstream_owner = publisher.UPSTREAM.split("/", 1)[0]
+        filings = {
+            LATIN: [(11, publisher.OWNER), (19, "another-author")],
+            A172125: [(12, upstream_owner), (21, publisher.OWNER)],
+            A354457: [(4, publisher.OWNER)],
+        }
+
+        def pending(*args, **kwargs):
+            excluded, = (arg.removeprefix("by=") for arg in args if arg.startswith("by="))
+            rows = {}
+            for path, entries in filings.items():
+                eligible = [(pr, author) for pr, author in entries if author != excluded]
+                if eligible:
+                    pr, author = min(eligible)
+                    rows[path] = {"pr": pr, "by": author}
+            return SimpleNamespace(stdout=json.dumps({"earliest": rows}).encode())
+
+        with mock.patch.object(publisher, "run", side_effect=pending) as request:
+            self.assertEqual(publisher.earlier_paths(filings), {LATIN: 19, A172125: 12})
+            self.assertEqual(request.call_count, 1)
+            self.assertEqual(publisher.earlier_paths(filings, include_owner=True),
+                             {LATIN: 11, A172125: 12, A354457: 4})
+
     def test_live_receipt_priority_includes_another_session_on_this_account(self):
         receipt = {"seq": 10, "handle": publisher.OWNER, "receivedAt": "2026-12-03T20:00:00Z"}
         with mock.patch.object(publisher, "site_request", return_value=(200, {
