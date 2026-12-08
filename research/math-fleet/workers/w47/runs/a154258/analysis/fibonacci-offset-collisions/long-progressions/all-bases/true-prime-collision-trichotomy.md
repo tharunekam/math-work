@@ -1,0 +1,27 @@
+# Which steps cause a positive density of shared-prime bases?
+
+For every fixed step d≥1 and length k≥2 let E(d,k;X) count base integers 1≤n≤X for which two of W(n),W(n+d),…,W(n+(k−1)d) contain the same actual eligible odd prime. Exactly one of three behaviors occurs.
+
+* If no hd, 1≤h<k, is in S−S, E(d,k;X)=0 for every X.
+* If some hd is in S−S, but none is a positive difference of two Fibonacci numbers or a positive difference of two positive Fibonacci squares, there is an effectively computable integer M(d,k)≥1 with E(d,k;X)=M(d,k) Li(X)+O_(d,k)(X/(log X)²).
+* If some hd is a positive difference of ordinary Fibonacci numbers or positive Fibonacci squares, E(d,k;X) has lower asymptotic density at least c₀, for a single absolute c₀>0 independent of d and k.
+
+Write C for the finite set of integers c for which I_c={i:0≤i<k, c+id∈S} has size at least two, in the second case. For a pair i<j this asks for two shifts with difference (j−i)d. Since each such gap avoids both axis families, the *given* two representations fall in the bounded rectangle of joint_reduction; this bounds the actual shifts themselves, unlike the more general finite reduction which bounds some representatives of a difference. Taking the union over the finitely many pairs gives C exactly by enumeration, with M(d,k)=|C|. A shared prime at these positions is precisely p=n−c for one of these c. The PNT counts each fixed translate by Li(X)+O_c(X/(log X)²), and the usual upper-bound sieve for each distinct pair of prime linear translates gives O_(c,c′)(X/(log X)²) simultaneous hits (the exceptional prime 2 is harmless). Finite inclusion-exclusion proves the formula. In fact, outside O_(d,k)(X/(log X)²) bases, exactly one c occurs at a colliding base. Its single true prime n−c is shared at exactly the positions I_c. Each fixed pattern J of size ≥2 therefore has leading coefficient #{c:I_c=J}. On a fixed progression n≡a mod q the leading coefficient for X in absolute integer coordinates is #{c∈C:gcd(a−c,q)=1}/φ(q); the finitely many nonunit hits contribute O_(d,k,q)(1).
+
+For the third case, a difference from zero in the ordinary axis is also a difference of two positive Fibonacci numbers: F_j=F_(j+2)−F_(j+1), with harmless adjustment of the index at F_j=1. Suppose hd=F_b−F_a, a,b≥2. Choose the common squared coordinate t=6m+2. It is always odd-valued, so BOTH original rows are eligible. Every base n=p+F_a+F_(6m+2)² witnesses an actual common prime at positions 0,h. In the squared-axis case hd=F_b²−F_a² choose common ordinary index s=6m+2, giving all n=p+F_(6m+2)+F_a². Ballot and Luca, *On the sumset of the primes and a linear recurrence*, Acta Arith. 161 (2013), Theorem 1, DOI 10.4064/aa161-1-3, give positive lower density for each of the two fixed prime sumsets. All hypotheses can be checked explicitly. F_(6m+2) has distinct characteristic roots φ⁶,φ⁻⁶ with monic integral polynomial x²−18x+1. Its squares have the three distinct roots φ¹²,1,φ⁻¹² with polynomial (x−1)(x²−322x+1). Every ratio of two distinct roots has modulus different from one and both sequences are integral and nonconstant. Deleting p=2 removes at most O(log X) integers, and translation by F_a or its square preserves lower density. The minimum of the two fixed positive lower densities gives the absolute c₀. There is no assertion of an actual natural density in this third case.
+
+For a two-term progression the middle type includes steps 9 and 25 with exactly six possible lower shifts each; hence their collision counts are both 6 Li(X)+O(X/(log X)²). Step 98 has identically zero collisions, and step 1 has positive lower density. These statements concern the true prime witnesses in the exact original problem.
+
+## How often the positive-density case occurs
+
+For fixed k the number A_k(Y) of d≤Y belonging to the positive-lower-density case is
+     
+    A_k(Y)=D_k (log_φ Y)²+O_k(log(2Y)).
+
+Let a_h(r) and b_h(r) be the fractions of indices in one Fibonacci period modulo h for which F_i≡r and F_i²≡r, respectively. Then
+    
+    D_k=∑_{1≤h<k} [ (1/2)∑_r a_h(r)² + (1/8)∑_r b_h(r)² ].
+
+In particular D_2=5/8, compared with 8/81 for the quartic count of all steps admitting even a single shared prime. To prove the formula, enumerate d=(F_j−F_i)/h and d=(F_j²−F_i²)/h, imposing integral values and 0<d≤Y. For a difference up to hY the largest index is ≤L+O_k(1) in the ordinary family or ≤L/2+O_k(1) in the square family, L=log_φ Y, by the minimum adjacent gap. Conversely all pairs with upper cutoff L−O_k(1) or L/2−O_k(1) have difference ≤Y. The difference of the two boxes costs O_k(L) pairs. Discard pairs with bounded lower exponent or with bounded separation in their exponents; there are O_k(L) such pairs. On the others the scaled leading term uniquely determines h, its type and j by the relative separation of Binet centers proved in sharp-asymptotic.md. Subtracting the exact term uniquely determines the lower index. Thus the remaining pairs represent distinct d, even across different multipliers and axis families. Divisibility by h selects pairs in the same residue class; there are half the square of the available count, up to a linear error. The square-index range is half as long, producing 1/8 instead of 1/2. This establishes the displayed explicit main term and error.
+
+References: https://doi.org/10.4064/aa161-1-3 ; https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/161/11/82377/on-the-sumset-of-the-primes-and-a-linear-recurrence
