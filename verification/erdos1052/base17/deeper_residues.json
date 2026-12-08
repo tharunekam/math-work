@@ -1,0 +1,176 @@
+{
+  "checked_at_utc": "2026-12-08T07:00:34.749759+00:00",
+  "factordb": [
+    {
+      "exponent": 512,
+      "query": "17^512+1",
+      "url": "https://factordb.com/api?query=17%5E512%2B1",
+      "id": 1000000000046520536,
+      "status": "CF",
+      "factor_decimal_lengths": [
+        1,
+        630
+      ],
+      "known_small_factors": [
+        "2"
+      ],
+      "unfactored_odd_cofactor_confirmed": true,
+      "api_sha256": "183a7677f8637e0c32075ef2d8c9352c4e14005f8d210f6260f0348b09de381f"
+    },
+    {
+      "exponent": 512,
+      "query": "(17^512+1)/2",
+      "url": "https://factordb.com/api?query=%2817%5E512%2B1%29%2F2",
+      "id": 1100000000002466230,
+      "status": "C",
+      "factor_decimal_lengths": [
+        630
+      ],
+      "known_small_factors": [],
+      "unfactored_odd_cofactor_confirmed": true,
+      "api_sha256": "a615ae037bcee7284e9e88c85d16bc8dc4468a7b862e316698735582fcb7e0fc"
+    },
+    {
+      "exponent": 1024,
+      "query": "17^1024+1",
+      "url": "https://factordb.com/api?query=17%5E1024%2B1",
+      "id": 1000000000046521048,
+      "status": "CF",
+      "factor_decimal_lengths": [
+        1,
+        1260
+      ],
+      "known_small_factors": [
+        "2"
+      ],
+      "unfactored_odd_cofactor_confirmed": true,
+      "api_sha256": "8a7029619136dcfa72e98ead60ef1efd29edf5e19b067fb2bbfaa378f69ac239"
+    },
+    {
+      "exponent": 1024,
+      "query": "(17^1024+1)/2",
+      "url": "https://factordb.com/api?query=%2817%5E1024%2B1%29%2F2",
+      "id": 1100000000001155369,
+      "status": "C",
+      "factor_decimal_lengths": [
+        1260
+      ],
+      "known_small_factors": [],
+      "unfactored_odd_cofactor_confirmed": true,
+      "api_sha256": "2718ab84024a153e85d70ea503a2e1398432e83ef07be95a3ce6cdc974199d21"
+    }
+  ],
+  "congruence_compatibility": [
+    {
+      "exponent": 512,
+      "moduli": [
+        2048,
+        3,
+        5,
+        7,
+        11,
+        31,
+        17
+      ],
+      "target_tuple": [
+        1,
+        1,
+        1,
+        5,
+        2,
+        21,
+        9
+      ],
+      "first_tuple": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "second_tuple": [
+        1,
+        1,
+        3,
+        5,
+        2,
+        21,
+        9
+      ],
+      "first_class": 249317377,
+      "second_class": 1244639233,
+      "combined_modulus": 1246586880,
+      "combined_target": 746004481
+    },
+    {
+      "exponent": 1024,
+      "moduli": [
+        4096,
+        3,
+        5,
+        7,
+        11,
+        31,
+        17
+      ],
+      "target_tuple": [
+        1,
+        1,
+        1,
+        6,
+        5,
+        4,
+        9
+      ],
+      "first_tuple": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "second_tuple": [
+        1,
+        1,
+        3,
+        3,
+        5,
+        4,
+        9
+      ],
+      "first_class": 1852071937,
+      "second_class": 1358487553,
+      "combined_modulus": 2493173760,
+      "combined_target": 1928355841
+    }
+  ],
+  "interpretation": "For each e, two allowed unit tuples multiply to the odd cofactor tuple. Each tuple is 1 mod 3, avoids -1 mod 5,7,11,31, is 1 mod 4e, and is a square mod 17. They are hypothetical residue classes, not actual divisors. Thus the cofactor product congruences alone, even with these dyadic and quadratic constraints, do not establish a witness.",
+  "cyclotomic_check": "X^512+1 and X^1024+1 are the cyclotomic polynomials Phi_1024 and Phi_2048 and are irreducible over Q. This excludes a rational polynomial splitting in the base, but does not exclude a special numerical factor at 17.",
+  "external_table_review": [
+    "FactorDB exact integer and odd-cofactor queries above",
+    "Brent/Montgomery/te Riele base-13-to-99 table: earlier audit in ../base17.json. No new indexed matching factor located."
+  ],
+  "explicit_witness_boundary": "The odd cofactor is 1 mod 6 in both cases. A divisor w that is 5 mod 6 must therefore be a proper nontrivial divisor of the odd cofactor. A qualifying prime is odd, and the recorded base-2 Fermat tests prove each odd cofactor composite. Thus any explicit numerical witness from either disjunct also supplies a proper nontrivial factor of the respective unresolved odd cofactor.",
+  "fermat_compositeness": [
+    {
+      "exponent": 512,
+      "base": 2,
+      "calculation": "N = (17**e+1)//2; r = pow(2,N-1,N)",
+      "remainder": "289606966129342284852515283852614354826048051692499872310543707173002782565490767201626161624010610637381810978175471752101333346240023842258222117159302566820096628692034059689201526796252268642465377056438747912229129111332771291032646809900568840253534894428636102349049826367563936663879887696975987804409507071912957627892069661883357997079559931104573768747529134899281730888402052517083913280561384697252077976424586575830984409209600378306850595569871696502785851121589052251259295512637519561365525461027193930182688875593689723743299902300952982842504469434522601322821656116171062379958014811165553362986800542031768428",
+      "gcd_of_r_minus_1_with_N": 1,
+      "criterion": "N is odd and the remainder is not 1, proving N composite by Fermat."
+    },
+    {
+      "exponent": 1024,
+      "base": 2,
+      "calculation": "N = (17**e+1)//2; r = pow(2,N-1,N)",
+      "remainder": "218003150276741642885491840770858836622546980192271803357078929332640552385924303074304182184940115837141467257311181604500261008370468199514441367111447006166051767853194801925361389668321823406873925804042379247546491279169611504999407180348910588699781983610962121154645764196119273956311887208075418181296341995618638283756070800502957644211454830469839260605809885411689112832055303097131455450114739097159700364853813632207800037019372710851674834130424477187670945948259220428599598245177819390453110401861106572070620144105507049930157661340515938607704827727467106762523920461035119272112845074282959685574585605114519638164704301756212157298839978292108054983981934748211624953966867079687000315196259088643623163003398577455204788957622519297910333348867688343993175061952347150228106729801677501699340275240285861947605589822869228831318237244267878889944004230829845847151992594784380807561682604729477041354197694282159984250388397374674103982780887127885683465893281634841593910208874904098663551929098000447816955935976686455539455036613057530282280743158980731064913306605249037474167344646497087481172478580982374622837138024157935722815666438042480512419277860527843036001489004636510739342520358916224898708823100163357106685678443335357629",
+      "gcd_of_r_minus_1_with_N": 1,
+      "criterion": "N is odd and the remainder is not 1, proving N composite by Fermat."
+    }
+  ]
+}

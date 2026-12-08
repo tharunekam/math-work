@@ -1,0 +1,66 @@
+{
+  "source": "MarkedNonDonors.lean",
+  "source_sha256": "24745c2c0be701baaaa0abef1e4e4e56838d71590ea87f3acd6fabbd8f960d21",
+  "dependencies": {
+    "DonorBudget.lean": "cad81920ef85cf9b351a7d755bb9b8d19e5157f0d5a33d2579bb166405678901"
+  },
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import MarkedNonDonors\n#print axioms MarkedNonDonors.product_bound\n#print axioms MarkedNonDonors.component_gap\n#print axioms MarkedNonDonors.three_deficits\n#print axioms MarkedNonDonors.outside_three\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "DonorBudget.olean",
+        "DonorBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MarkedNonDonors.olean",
+        "MarkedNonDonors.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "MarkedNonDonors"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'MarkedNonDonors.product_bound' depends on axioms: [propext, Quot.sound]\n'MarkedNonDonors.component_gap' depends on axioms: [propext, Quot.sound]\n'MarkedNonDonors.three_deficits' depends on axioms: [propext, Quot.sound]\n'MarkedNonDonors.outside_three' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
