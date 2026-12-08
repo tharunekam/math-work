@@ -1,3 +1,7 @@
+## December 8, 00:56 UTC — complete modeled covers on six through eight spokes
+
+All 168 six-spoke phase cases are positive with the original per-support caps, simultaneous pairs and all higher supports. Sources 6e2b5c728de88624edb6534d5d3f85e4edfb45de, d258093c42ef3b614c2dc2057dd0187d16adea77. All eight seven-spoke subsets and the eight-spoke universe have positive counts in both parities. The eight-spoke even model needs disjoint-cover corrections; 2,037 pairs and 1,750 triples guarantee 604,293,811,859,655,879 survivors. The odd lower bound is 7,064,188,699,835,222,147. Mathematical scope and proof are in fbbf45abb15c5a410e1a6c5a6dc97bd8963210ed; exact fully reproducible certificate and verifier in 8342bec86cda4050c5c03448153c903682690f9c and 605e160c42065efb687993b8a900948cbcd2d0f9. Order-6409 cap six and the 247-digit composite projection of exactly two have independent receipts. The modeled obstruction exclusion alone leaves prime existence open. The reduction stays SUBMITTED on #220573. Next work is the finite Lean transfer, its native build, and the unrestricted obstruction/pointwise step.
+
 ## December 8, 00:35 UTC — six-factor and four-spoke certificates
 
 The primitive order-6409 cap is six. Two independent constructions account for all 942,480 classes modulo a 188-digit integer and exclude all nonidentity representatives by integer division and a unit product. The source is 5bae6a97ebe9ace5362ea748ae50b0c70a5be8ed. The earlier 55,440-class cap-seven receipt remains reproducible.
