@@ -123,7 +123,8 @@ function matchOutside(R,s,old,proj,bad,holes){
     const host=times(minus(N,D),plus(N,D));
     if(!N.length||!D.length||!host.length)continue;
     const DD=times(D,D),ND=times(N,D),base=times(s,plus(DD,times(N,N)));
-    const rel=proj.map(q=>old.map(o=>minus(minus(base,times(q,ND)),times(o,DD))));
+    const oldProducts=old.map(o=>times(o,DD));
+    const rel=proj.map(q=>{const spoke=minus(base,times(q,ND));return oldProducts.map(z=>minus(spoke,z));});
     let genericRoot=rel[a][v];
     const invalid=times(bad,times(N,D));
     const exclude=times(invalid,host);
@@ -207,7 +208,11 @@ function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null) 
       const axes=diffs.map(([t,u])=>plus(times(X,t),times(Y,u)));
       if(axes.some(p=>!p.length))continue;
       const Q=times(S,plus(DD,times(X,Y)));
-      const equations=A.map((v,i)=>old.map(o=>minus(minus(Q,times(D,plus(times(X,B[i]),times(Y,v)))),times(DD,o))));
+      const oldProducts=old.map(o=>times(DD,o));
+      const equations=A.map((v,i)=>{
+        const spoke=minus(Q,times(D,plus(times(X,B[i]),times(Y,v))));
+        return oldProducts.map(z=>minus(spoke,z));
+      });
       let possible=without(equations[a][l],bad);
       if(possible.length===1)continue;
       const labels=old.map((_,i)=>i).filter(i=>i!==l&&i!==m&&i!==n);
