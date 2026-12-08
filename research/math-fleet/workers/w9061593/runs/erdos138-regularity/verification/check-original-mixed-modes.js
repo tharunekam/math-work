@@ -4,6 +4,7 @@ function checkOriginalModes(configs) {
   const stats = { fixtures:0, directions:0, fibers:0, goodOrigins:0, lineComparisons:0,
     multipleModes:0, thresholdsAboveOne:0, selectedHeights:0, verticalRelations:0 };
   let totalQuadruples = 0n;
+  let testedThinBudgets=0, nonemptyThinUnions=0, mixedThinAndHeavy=0;
   const fail = msg => { throw Error(msg); };
   for (const {p, m, blocks, sample, thin} of configs) {
     const mod = x => (x % p + p) % p;
@@ -52,6 +53,13 @@ function checkOriginalModes(configs) {
           groups.get(mark).push(a);
         }
         if(n===0) continue;
+        for(let threshold=1;threshold<=p;threshold++) {
+          const removed=[...groups.values()].filter(xs=>xs.length<threshold**m).reduce((k,xs)=>k+xs.length,0);
+          if(removed>m*p**(m-1)*(threshold-1)) fail('all subthreshold atoms exceeded common line budget');
+          testedThinBudgets++;
+          if(removed>0)nonemptyThinUnions++;
+          if(removed>0 && removed<n)mixedThinAndHeavy++;
+        }
         const t=Math.ceil(n/(2*m*p**(m-1)));
         const [tag, origins]=Array.from(groups).sort((a,b)=>b[1].length-a[1].length)[0];
         if(origins.length<t**m) fail('genuine atom too small');
@@ -92,7 +100,7 @@ function checkOriginalModes(configs) {
     if(blocks && !thin && m===2 && !fixtureNonconstant) fail('fixture missed distinct genuine modes');
     stats.fixtures++;
   }
-  return {...stats,independentlyBalancedQuadruples:totalQuadruples.toString()};
+  return {...stats,testedThinBudgets,nonemptyThinUnions,mixedThinAndHeavy,independentlyBalancedQuadruples:totalQuadruples.toString()};
 }
 
 const configs=[
