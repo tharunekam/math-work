@@ -61,6 +61,8 @@ jobs:
           diff --strip-trailing-cr -u schubert-degree.json "$RUNNER_TEMP/schubert-degree.json"
           node verify-explicit-degree16.js > "$RUNNER_TEMP/explicit-degree16-receipt.json"
           diff --strip-trailing-cr -u explicit-degree16-receipt.json "$RUNNER_TEMP/explicit-degree16-receipt.json"
+          node verify-dihedral-field.js > "$RUNNER_TEMP/dihedral-field.json"
+          diff --strip-trailing-cr -u dihedral-field.json "$RUNNER_TEMP/dihedral-field.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
