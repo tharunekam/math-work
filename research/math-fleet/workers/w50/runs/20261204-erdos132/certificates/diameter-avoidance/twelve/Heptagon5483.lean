@@ -70,10 +70,12 @@ theorem normalized (p : Fin 7 → Plane) (q : Fin 4 → ℝ) (positive : 0 < q 0
   obtain ⟨cubic,coordinate⟩ := homogeneous p q measured
   have coord := (mul_eq_zero.mp coordinate).resolve_left positive.ne'
   constructor
-  · field_simp [positive.ne'] <;> nlinarith only [cubic]
-  · field_simp [positive.ne'] <;> nlinarith only [coord,coordinate]
+  · field_simp [positive.ne']
+    nlinarith only [cubic]
+  · field_simp [positive.ne']
+    nlinarith only [coord,coordinate]
 
-#print axioms homogeneous
-#print axioms normalized
+#print axioms Erdos132.Heptagon5483.homogeneous
+#print axioms Erdos132.Heptagon5483.normalized
 
 end Erdos132.Heptagon5483

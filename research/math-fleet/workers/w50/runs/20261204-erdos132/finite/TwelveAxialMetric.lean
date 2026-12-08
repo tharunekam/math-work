@@ -17,10 +17,10 @@ noncomputable def put (o b c : Plane) (z : Coord) : Plane :=
   simp [put]
 
 @[simp] theorem put_first (o b c : Plane) : put o b c (1,0)=b := by
-  simp [put] <;> abel
+  simp [put]
 
 @[simp] theorem put_second (o b c : Plane) : put o b c (0,1)=c := by
-  simp [put] <;> abel
+  simp [put]
 
 theorem put_apply (o b c : Plane) (z : Coord) (i : Fin 2) :
     put o b c z i=o i+(z.1:ℝ)*(b i-o i)+(z.2:ℝ)*(c i-o i) := rfl
