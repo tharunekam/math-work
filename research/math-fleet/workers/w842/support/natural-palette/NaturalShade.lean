@@ -14,7 +14,7 @@ def Avoiding (c m : Nat) : Prop :=
     ∀ S : Nat → Prop, (∀ n, ∃ j, n ≤ j ∧ S j) →
       ∀ ks : List (Fin c), ks.Nodup → (∀ k, Seen χ S k ↔ k ∈ ks) → ks.length ≠ m
 
-private theorem finite_labels {K : Type} [DecidableEq K] {c : Nat} (ks : List K)
+theorem finite_labels {K : Type} [DecidableEq K] {c : Nat} (ks : List K)
     (nd : ks.Nodup) (full : ∀ k, k ∈ ks) (size : ks.length = c) :
     ∃ f : K → Fin c, Function.Injective f ∧ Function.Surjective f := by
   let index (k : K) : Fin ks.length := ⟨ks.idxOf k,List.idxOf_lt_length_iff.mpr (full k)⟩
