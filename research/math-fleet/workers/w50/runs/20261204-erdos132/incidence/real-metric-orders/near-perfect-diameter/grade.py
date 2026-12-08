@@ -77,7 +77,7 @@ def visit(name):
     ordered.append((name, path))
 
 targets = {"NearPerfectCapacity", "NearPerfectBudget", "RareDistanceDeletion", "TwoUnmatchedBudget",
-           "NearPerfectConcyclic", "NearPerfectConvex", "NearPerfectComplete"}
+           "NearPerfectConcyclic", "NearPerfectConvex", "NearPerfectComplete", "DiameterEndpointThreshold"}
 if mode == "all":
     visit("TwoUnmatched")
     visit("ThreeUnmatched")
@@ -90,7 +90,7 @@ if mode == "all":
     visit("ThreeUnmatchedAntipodalDouble")
     visit("ThreeUnmatchedConcentric")
     targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection", "DiameterObserverWindows", "DiameterObserverEvenPolygon", "DiameterObserverOddPolygon", "DiameterObserverFootprint", "DiameterObserverSimilarity", "DiameterObserverRegularChart", "ThreeUnmatchedExtremalCore", "ThreeUnmatchedPinSpokes", "DiameterStarEnergy", "AntipodalObserverShell", "ThreeUnmatchedAntipodalObservers", "ThreeUnmatchedAntipodalSingle", "ThreeUnmatchedAntipodalDouble", "ThreeUnmatchedConcentric"})
-visit("NearPerfectComplete")
+visit("DiameterEndpointThreshold")
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
 records = []
