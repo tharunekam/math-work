@@ -21,11 +21,11 @@
   "mathematical_scope": "Prove that a V-pentomino packing of an n by n square, n at least 17, cannot have nine, ten, or eleven holes under the registered corner assumptions.",
   "source": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072",
   "credit": "lania980 for the independently checkable combinatorial upper bound; previous W30 through W9061558 workers for the existing kernel bridge.",
-  "remaining": "Verify the geometric-to-CNF projection and concrete 9/15 corner decisions. Verify the five-depth strip for nonzero residues and close its physical transfer soundness. A deeper clean strip is still needed for multiples of six. The n=17 and other small boards and the ten-/eleven-hole exclusions still require complete kernel proofs.",
+  "remaining": "Numerical large nine-hole exclusion is complete; verify the kernel corner DAGs, 5-row certificates, all physical projections and the final sixteen exceptional profiles. Large ten-hole odd boards are excluded computationally; finish even boards and full proof. The full H2 finite board and ten-/eleven-hole kernel obligations remain.",
   "central_claim": {
-    "generation": 15,
-    "commit": "d003a16963e6b0c494f3f2655e52f965344e29e3",
-    "expires_at": "2026-12-08T06:20:34.567165Z"
+    "generation": 16,
+    "commit": "11a7c3f19fac95586d47f8a774422d81ebe29347",
+    "expires_at": "2026-12-08T08:02:33Z"
   },
   "checkpoints": {
     "lean_sources": {
@@ -124,7 +124,22 @@
           4,
           5
         ],
-        "kernel_verified": false
+        "kernel_verified": false,
+        "last_residue": {
+          "source": "a6017ea2c3d816f955bacc43a4d6202ca094a47f",
+          "receipt": "c91bed1fe01baf6d7a1173bdb5afa1dceafc78b3",
+          "remaining_after_signed_and_two_edges": 16,
+          "remaining_after_four_edges": 0,
+          "period": 6
+        },
+        "physical_transition_coverage": {
+          "source": "00598c1a1917b3e38c9fcacb6d357eed5351bb64",
+          "receipt": "a91ae6f2718c122c7ea880405fa5b10802d8c903",
+          "disjoint_selections": 99,
+          "concrete_transitions": 84,
+          "discrepancies": 0
+        },
+        "current_run": 48001133617
       }
     },
     "kernel": {
@@ -163,9 +178,31 @@
       "official_four_corner_bound": "84fcf94713e821d90a457e48be9434c8aa6085e1",
       "ten_eleven_screen": "7e8550934044f1618947dd892097971c7d937385",
       "portable_native_run": "97c0c59dd15092c78f96ad8c0266c43f06a63781"
+    },
+    "triples": {
+      "table": "6d28e3e6a13ce452db9cc591a5153d6db7750cbe",
+      "tested": 91944,
+      "feasible": 576,
+      "visits": 2419399
+    },
+    "large10": {
+      "odd": {
+        "source": "d1b55aa706ed850ae494263b9a162a11419e586b",
+        "receipt": "30e97940b0b95c083282dbf9d08b5c43e5dbfcbb",
+        "status": "Independent numerical exclusion of all odd n≥50; no corresponding complete kernel proof."
+      },
+      "one_triple_one_loose": {
+        "source": "e22da27560e24be59a7d41ea0ddbbd37b7490184",
+        "receipt": "3d4b68208bba5d3069eb052981a0e1a607d53843",
+        "remaining": "296 profiles when n is a multiple of 30. Other area-compatible residues are excluded computationally."
+      },
+      "four_doubles": {
+        "support_receipt": "b72c79189d862f2e55b101868824c99683c5434c",
+        "status": "Numerical exclusion reported by the registered independent support worker."
+      }
     }
   },
-  "updated_at": "2026-12-08 06:15:03 UTC",
+  "updated_at": "2026-12-08 06:40:30 UTC",
   "registry_update": {
     "supersedes_local_checkpoint": "d743aabf1d71948e2a6f39d8148b80c3c58ebbd6",
     "original_hosted_run": 47997580782,
