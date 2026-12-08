@@ -5,7 +5,7 @@ namespace E138Regularity.Higher
 open Finset Complex Polynomial OMA.PhysicalPolarization
 open scoped BigOperators ComplexConjugate
 
-private theorem orient_norm {m:ℕ} (v:Fin m→Bool) (z:ℂ) : ‖orientVertex v z‖=‖z‖ := by
+theorem orientVertex_norm {m:ℕ} (v:Fin m→Bool) (z:ℂ) : ‖orientVertex v z‖=‖z‖ := by
   have all (j:ℕ) : ‖((fun z:ℂ=>conj z)^[j]) z‖=‖z‖ := by
     induction j with
     | zero => rfl
@@ -18,7 +18,7 @@ private theorem true_vertex_unit {p n:ℕ} [Fact p.Prime] {I:Type*}
     (v:Fin (n+1)→Bool) (s:Fin (n+1)→I) : ‖localizedTwist P f χ q t b sample v s‖≤1 := by
   unfold localizedTwist
   dsimp only
-  rw [orient_norm,norm_mul,Complex.norm_real,Real.norm_eq_abs,χ.norm_apply,mul_one]
+  rw [orientVertex_norm,norm_mul,Complex.norm_real,Real.norm_eq_abs,χ.norm_apply,mul_one]
   exact hf _
 
 /-- A single actual vertex label, chosen independently of the physical
