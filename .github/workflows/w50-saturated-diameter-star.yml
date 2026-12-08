@@ -1,0 +1,73 @@
+name: W50 physical saturation of a diameter star
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths:
+      - '.github/workflows/w50-saturated-diameter-star.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/SaturatedStar*.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: installer
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: de6cb3949397fe2cd3cd294bfc07dca4a24d6177
+          path: geometric
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean
+      - name: Check the full Euclidean common-midpoint theorem for all matching sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$PWD/saturated-star.log"
+          exec > >(tee "$log") 2>&1
+          installer=installer/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git -C evidence rev-parse HEAD
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/SaturatedStar*.lean .
+          sha256sum TwoRadiusDiameterObservers.lean SaturatedStar*.lean
+          lake exe cache get
+          export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+          for m in TwoRadiusDiameterObservers SaturatedStarOrder SaturatedStarRanks SaturatedStarMidpoints SaturatedStarPhysical; do
+            echo "lean -o $m.olean $m.lean"
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
+            echo "$m exit=0"
+            if grep -E 'warning:|error:|sorryAx' "$m.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saturated-star-receipt
+          path: |
+            saturated-star.log
+            formal/TwoRadiusDiameterObservers.log
+            formal/SaturatedStar*.log
