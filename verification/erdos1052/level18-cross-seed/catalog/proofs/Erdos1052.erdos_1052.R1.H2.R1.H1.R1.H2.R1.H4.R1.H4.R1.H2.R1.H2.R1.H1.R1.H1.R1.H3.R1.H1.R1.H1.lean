@@ -1234,7 +1234,8 @@ private theorem reciprocity_seed {k d q : ℕ} (hq : q.Prime)
       _ = legendreSym 53 ((q : ℤ) % 53) := legendreSym.mod 53 q
       _ = legendreSym 53 2 := by rw [hresZ]
       _ = -1 := by
-        rw [legendreSym.at_two (by decide), ZMod.χ₈_nat_eq_if_mod_eight] <;> decide
+        rw [legendreSym.at_two (by decide), ZMod.χ₈_nat_eq_if_mod_eight]
+        decide
   have hpower : (53 : ZMod q) ^ (2 ^ k * d) = -1 := by
     simpa only [hsym, hhalf, Int.cast_neg, Int.cast_one, Int.cast_ofNat] using
       (legendreSym.eq_pow q (53 : ℤ)).symm
