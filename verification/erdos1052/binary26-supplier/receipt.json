@@ -1,0 +1,108 @@
+{
+  "session": "sess-20261208-0528-208f",
+  "repository": "tharunekam/math-work",
+  "branch": "swarm/problem-Erdos1052.erdos_1052",
+  "source_commit": "731638304af632e2621b4002351af82494aed6f5",
+  "source_path": "lemmas/Binary26Supplier.lean",
+  "sha256": {
+    "Binary26Supplier.olean": "84680d065b27a82763fd9eb513d6efb1015d5a58d3fdaeb5e51ed79e5530fb7b",
+    "Binary26Supplier.lean": "494479f894ca9b56d47054828d906b8c001f8ed2e8ee65a6348a4691652c95a5"
+  },
+  "dependency": {
+    "commit": "63f28c6a9ea1def9e86d4fec1aa8589a1f699950",
+    "path": "lemmas/ModThreeElementary.lean",
+    "sha256": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+    "receipt_commit": "26bb2802b809dbdcef1665721a9bb4b132e1d4da",
+    "receipt_path": "verification/erdos1052/mod-three/elementary-parity.json"
+  },
+  "toolchain": {
+    "host": "x86_64-unknown-linux-gnu",
+    "official_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "proof_scope": "All natural exponents, no upper bound. Order and exponent class modulo 53, forced pair of divisors 5 and 1613, elementary prime certificates, odd multiples of 26 and exclusion under the explicit no9 and pair_ledger inputs.",
+  "arithmetic_note_commit": "a3b0895a6882883cb7d9a2ed929d1d45886c3168",
+  "reproduction": "Put the source and audit text in a working directory included in LEAN_PATH, together with the compiled ModThreeElementary dependency. Use the stock Lean release and its core modules.",
+  "audit_source": "module\nprelude\npublic import Binary26Supplier\n\n#print axioms Binary26Supplier.factorization\n#print axioms Binary26Supplier.prime_five\n#print axioms Binary26Supplier.prime_53\n#print axioms Binary26Supplier.prime_157\n#print axioms Binary26Supplier.prime_1613\n#print axioms Binary26Supplier.cycle_53\n#print axioms Binary26Supplier.order_52\n#print axioms Binary26Supplier.entry_26\n#print axioms Binary26Supplier.forced_pair\n#print axioms Binary26Supplier.odd_multiple\n#print axioms Binary26Supplier.exclude_53_of_pair_ledger\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Binary26Supplier.olean",
+        "Binary26Supplier.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Binary26Supplier.factorization' does not depend on any axioms\n'Binary26Supplier.prime_five' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.prime_53' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.prime_157' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.prime_1613' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.cycle_53' depends on axioms: [propext]\n'Binary26Supplier.order_52' depends on axioms: [propext]\n'Binary26Supplier.entry_26' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.forced_pair' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.odd_multiple' depends on axioms: [propext, Quot.sound]\n'Binary26Supplier.exclude_53_of_pair_ledger' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "Binary26Supplier"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying Binary26Supplier with --fresh\n",
+      "stderr": ""
+    }
+  ],
+  "initial_fresh_check_attempt": "The first fresh replay was killed with exit code 137 during concurrent host workloads. The listed replay is the retry.",
+  "independent_finite_arithmetic": {
+    "first_window_plus_one": [
+      0
+    ],
+    "first_window_minus_one": [
+      26
+    ],
+    "period_remainders": {
+      "5": 1,
+      "53": 1,
+      "1613": 1
+    },
+    "entry_remainders": {
+      "5": 4,
+      "53": 52,
+      "1613": 1612
+    },
+    "factorization": {
+      "n": 67108865,
+      "factors": [
+        5,
+        53,
+        157,
+        1613
+      ]
+    },
+    "nontrivial_trial_divisors_up_to_integer_square_root": {
+      "5": [],
+      "53": [],
+      "157": [],
+      "1613": []
+    }
+  }
+}
