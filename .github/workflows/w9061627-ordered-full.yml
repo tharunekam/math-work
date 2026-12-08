@@ -1,0 +1,121 @@
+name: Check the complete 10^17 ordered three-denominator theorem
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths:
+      - .github/workflows/w9061627-ordered-full.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: 53a86d61e2b2ec2c6e8cdec7a74933267628cac0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/sierpinski-egyptian-fractions/finite-1e17/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f174bf3fe32504980d836f7fc08fc0063673a3af
+          path: parent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the exact registered reduction and new finite proof
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C parent rev-parse HEAD)" = f174bf3fe32504980d836f7fc08fc0063673a3af
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          test "$(git -C worker hash-object 'research/sierpinski-egyptian-fractions/finite-1e17/RangeSeventeen.lean')" = d0ae30a0805e9eb606f5441658e5de68b0b4dd54
+          echo '972c149e2d385ba5bf3ead79f34c0002b24b30e75f7df2b085234e11b803f5e1  worker/research/sierpinski-egyptian-fractions/finite-1e17/RangeSeventeen.lean' | shasum -a 256 -c -
+          test "$(wc -c < 'worker/research/sierpinski-egyptian-fractions/finite-1e17/RangeSeventeen.lean' | tr -d ' ')" = 161831
+          git -C worker rev-parse HEAD >evidence/worker-commit.txt
+          git -C parent rev-parse HEAD >evidence/upstream-commit.txt
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/native-toolchain.txt
+          grep -F "$LEAN_REV" evidence/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Stage the registered mathlib prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          cp 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean'
+          cd formal
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
+      - name: Compile the two auxiliary modules and the complete checked window
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          test "$(git -C worker rev-parse HEAD)" = 53a86d61e2b2ec2c6e8cdec7a74933267628cac0
+          echo '43531d1c89221ed2944b1e11592aef3c404cb82b22686aae3b4db96f8619f713  worker/research/sierpinski-egyptian-fractions/finite-1e17/OrderedDivisors.lean' | sha256sum -c -
+          echo '125949eee6012de7ea4bc05307951a57641b94e87279a2fc5147c86a692e7f1f  worker/research/sierpinski-egyptian-fractions/finite-1e17/OrderedWindow.lean' | sha256sum -c -
+          for m in OrderedDivisors RangeSeventeen OrderedWindow; do
+            cp "worker/research/sierpinski-egyptian-fractions/finite-1e17/$m.lean" "formal/$m.lean"
+          done
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          printf '\n#print axioms SierpinskiRangeSeventeen\n' >>RangeSeventeen.lean
+          mkdir -p ../evidence/oleans
+          for m in OrderedDivisors RangeSeventeen OrderedWindow; do
+            cmd=(lean -DwarningAsError=true -o "$m.olean" "$m.lean")
+            echo "${cmd[*]}" >"../evidence/$m.command"
+            rc=0
+            "${cmd[@]}" >"../evidence/$m.stdout" 2>"../evidence/$m.stderr" || rc=$?
+            echo "$rc" >"../evidence/$m.exit"
+            cat "../evidence/$m.stdout" "../evidence/$m.stderr"
+            test "$rc" -eq 0
+            cp "$m".olean* ../evidence/oleans/
+            python3 -I -c 'import pathlib,re,sys; s=pathlib.Path(sys.argv[1]).read_text(); logs=re.findall(r"depends on axioms: \[(.*?)\]",s); assert logs and all(set(map(str.strip,z.split(","))) <= {"propext","Classical.choice","Quot.sound"} for z in logs),s' "../evidence/$m.stdout"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ordered-window-1e17-native
+          path: evidence/
+          retention-days: 30
