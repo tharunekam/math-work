@@ -15,7 +15,7 @@ theorem matches {t : ℝ} (yes : potential t) : ∃m : Model,ev m (ratio m)=t :=
   · exact ⟨.two,by norm_num [ratio]⟩
   · exact ⟨.three,by norm_num [ratio]⟩
   · exact ⟨.angular,by norm_num [ev,ratio,rt,rad]⟩
-  · exact ⟨.pentagon,by norm_num [ev,ratio,rt,rad]; ring⟩
+  · exact ⟨.pentagon,by norm_num [ev,ratio,rt,rad] <;> ring⟩
 
 /-- Eight actual sites partitioned into four labeled pairs. The two-valued
 cross spectrum forces an internal ratio different from 1, 3 and 1/3. -/

@@ -1,3 +1,4 @@
+import ThreeSpokeCross
 import ThreeSpokeExactlyNine
 import ThreeSpokeDiameterCell
 import Mathlib.Data.Finset.Sort
@@ -5,9 +6,6 @@ import Mathlib.Data.Finset.Sort
 namespace Erdos132.ThreeSpokeBatch
 open Finset Erdos132.PlanarGram
 open scoped Classical
-
-noncomputable def crossLengths (S : Finset Plane) (g : Plane→Fin 4) : Finset ℝ :=
-  (S.offDiag.filter (fun e=>g e.1≠g e.2)).image (fun e=>dist e.1 e.2)
 
 private theorem ordered_three (P : Finset ℝ) (small : P.card≤3) :
     ∃l m u : ℝ,l<m ∧ m<u ∧ ∀z∈P,z∈([l,m,u]:List ℝ) := by

@@ -10,9 +10,9 @@ noncomputable def ev (m : Model) (a : N) : ℝ := (a.1:ℝ)+(a.2:ℝ)*rt m
 theorem rt_sq (m : Model) : (rt m)^2=(rad m:ℝ) := Real.sq_sqrt (by cases m <;> norm_num [rad])
 @[simp] theorem ev_num (m : Model) (q : ℚ) : ev m (num q)=(q:ℝ) := by simp [ev,num]
 @[simp] theorem ev_plus (m : Model) (a b : N) : ev m (plus a b)=ev m a+ev m b := by
-  simp [ev,plus]; ring
+  simp [ev,plus] <;> ring
 @[simp] theorem ev_minus (m : Model) (a b : N) : ev m (minus a b)=ev m a-ev m b := by
-  simp [ev,minus]; ring
+  simp [ev,minus] <;> ring
 @[simp] theorem ev_times (m : Model) (a b : N) : ev m (times m a b)=ev m a*ev m b := by
   simp only [ev,times,Rat.cast_add,Rat.cast_mul]
   linear_combination -((a.2:ℝ)*(b.2:ℝ))*rt_sq m
@@ -44,7 +44,7 @@ theorem agree_true {m : Model} {a b : N} (yes : ev m a=ev m b) : agree m a b=tru
 
 theorem ev_den (m : Model) (r s h : N) :
     ev m (den m r s h)=4*ev m r*ev m s-(ev m r+ev m s-ev m h)^2 := by
-  simp [den,gg]; ring
+  simp [den,gg] <;> ring
 theorem ev_ne_zero {m : Model} {a : N} (hn : norm m a≠0) : ev m a≠0 := by
   intro zero
   have h := ev_norm m a

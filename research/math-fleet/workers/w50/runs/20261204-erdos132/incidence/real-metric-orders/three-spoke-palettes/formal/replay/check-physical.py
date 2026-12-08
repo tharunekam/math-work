@@ -166,6 +166,8 @@ if args.shards:
         "ThreeSpokeSharpTwelve":"Erdos132.ThreeSpokeSharpTwelve.witness",
         "ThreeSpokeBinaryCell":"Erdos132.BinarySpokes.three_cross",
         "ThreeSpokeBinary":"Erdos132.BinarySpokes.card_le_four",
+        "BinaryMatchingEight":"Erdos132.BinaryMatching.three_cross_of_eight",
+        "ThreeSpokeBinaryExample":"Erdos132.BinarySpokeExample.witness",
     }
     if args.generated:
         targets["ThreeSpokeDiameterFree"]="Erdos132.ThreeSpokeDiameterFree.four_cross_distances"
