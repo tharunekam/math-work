@@ -23,9 +23,9 @@ def choose(n, k):
     return comb(n, k) if 0 <= k <= n else 0
 
 
-def profiles(m):
+def profiles(m, first_shift=2):
     root = (1 + isqrt(8 * m + 1)) // 2
-    for h in range(2, 6):
+    for h in range(first_shift, 6):
         if any(isqrt(8 * (m - j) + 1) ** 2 == 8 * (m - j) + 1 for j in range(2, h)):
             continue
         x = m - h
@@ -54,11 +54,12 @@ def dense_count(q, f, r, s):
 
 
 @cache
-def capacity(q, r, s):
+def capacity(q, r, s, expanded=False):
     # At most 6q+5 cells suffice for all four orders 4q,...,4q+3.
     best = 0
     for exact in (False, True):
-        for f in (8, 9, 7, 10, 6, 11):
+        copies = (8, 9, 7, 10, 6, 11, 5, 4, 3, 2, 1) if expanded else (8, 9, 7, 10, 6, 11)
+        for f in copies:
             count = f * q
             if count < r:
                 continue
@@ -81,13 +82,13 @@ def capacity(q, r, s):
     return best
 
 
-def exceptions(m):
+def exceptions(m, expanded=False):
     low, high = 25 * m + 1, 512 * m - 1
     intervals = [[], []]
-    for h, s, r in profiles(m):
+    for h, s, r in profiles(m, 1 if expanded else 2):
         for n in range(isqrt(2 * low) - 1, isqrt(2 * high) + 6):
             c = tri(n) + h
-            intervals[c % 2].append((c - 2 * capacity(n // 4, r, s), c))
+            intervals[c % 2].append((c - 2 * capacity(n // 4, r, s, expanded), c))
     holes = set()
     for parity, candidates in enumerate(intervals):
         cursor = low + (parity - low) % 2

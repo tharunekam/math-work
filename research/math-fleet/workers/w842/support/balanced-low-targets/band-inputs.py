@@ -1,5 +1,6 @@
 """List the (target, total) pairs left by the balanced four-role construction."""
 from pathlib import Path
+from math import isqrt
 import hashlib
 import json
 import runpy
@@ -24,7 +25,13 @@ while k * (k - 1) // 2 - 8 <= last:
     k += 1
 jobs = []
 for m in range(first, last + 1):
+    # Later bands also inherit the uniform triangular-interval theorem.
+    if m >= 3021:
+        k = (1+isqrt(8*m+1))//2+1
+        upper = k*(k+1)//2 - 2*(3*k//4) + 1
+        if k >= 74 and (k%2 == 0 or k%3 == 0 or m <= upper):
+            prior.add(m)
     if m not in prior:
-        jobs.append({"target": m, "totals": sorted(verify["exceptions"](m))})
+        jobs.append({"target": m, "totals": sorted(verify["exceptions"](m, expanded=m >= 3021))})
         verify["choose"].cache_clear()
 print(json.dumps(jobs, separators=(",", ":")))
