@@ -1,5 +1,5 @@
 prelude
-import PrimePathWordClassification
+import PrimePathVertexBridge
 open PrimePathWordEuler PrimePathEndpointWords
 example {p : List Nat} (ok : admissible p) (hp : terminalIsPrime (terminal 3 p)) :
     (numerator 3 p * 9 = denominator 3 p * 12 ↔ p = []) ∧
@@ -18,3 +18,5 @@ example {p : List Nat} (ok : admissible p) (hp : terminalIsPrime (terminal 7 p))
 #print axioms PrimePathEndpointWords.to_fortythree
 #print axioms PrimePathEndpointWords.to_thirteen
 #print axioms PrimePathWordClassification.classify
+#print axioms PrimePathVertexBridge.all_multiplier_words_iff
+#print axioms PrimePathVertexBridge.all_vertex_lists

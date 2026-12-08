@@ -1,0 +1,385 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathThreeVertices.lean",
+  "source_sha256": "dae3b68c96a2a224fd3df519f462e139464a3ce518f06c0d88ad0772df92ee15",
+  "object_sha256": "a93ab803e1e6477c62af71e0519056ceeb6d3732d60cc72e0df843eb56dea06d",
+  "scope": "Four unconditional results on the actual canonical prime paths: full multiplier iff and full vertex lists, and their two scale-two specializations. The prime-path parameter classifier is discharged by the publicly tracked PrimePathClassification.classified theorem, rebuilt here from its unchanged proof.",
+  "audit": "prelude\nimport PrimePathThreeVertices\nopen BranchPathGain BranchMultiplierInterval BranchPathTail PrimePathBarrier PrimePathCyclotomic\n\nexample {L q : Nat} (ss : List Step) (hL : 1 ≤ L)\n    (hq : 3 ≤ q) (odd : q % 2 = 1)\n    (hall : AllVertices NoProperDivisor (2 * 2^L - 1) ss) :\n    (let X := 2^L\n     eulerNumerator (2*X-1) ss * (X^q+1) =\n       eulerDenominator (2*X-1) ss * ((X+1)*X^(q-1))) ↔\n      (L=1 ∧ ((q=3 ∧ ss.map factor=[]) ∨\n              (q=5 ∧ ss.map factor=[4]) ∨ (q=7 ∧ ss.map factor=[4,4]))) ∨\n      (L=2 ∧ q=3 ∧ ss.map factor=[2]) :=\n  PrimePathThreeVertices.all_multiplier_words_iff ss hL hq odd hall\n\nexample {L q : Nat} (ss : List Step) (hL : 1 ≤ L)\n    (hq : 3 ≤ q) (odd : q % 2 = 1)\n    (hall : AllVertices NoProperDivisor (2 * 2^L - 1) ss)\n    (identity : let X := 2^L\n        eulerNumerator (2*X-1) ss * (X^q+1) =\n          eulerDenominator (2*X-1) ss * ((X+1)*X^(q-1))) :\n    let vs := (ss.map factor).scanl (fun v m => m*v-1) (2*2^L-1)\n    (L=1 ∧ ((q=3 ∧ vs=[3]) ∨ (q=5 ∧ vs=[3,11]) ∨ (q=7 ∧ vs=[3,11,43]))) ∨\n      (L=2 ∧ q=3 ∧ vs=[7,13]) :=\n  PrimePathThreeVertices.all_vertex_lists ss hL hq odd hall identity\n\nexample {q : Nat} (ss : List Step) (hq : 3 ≤ q) (odd : q % 2 = 1)\n    (hall : AllVertices NoProperDivisor 3 ss) :\n    eulerNumerator 3 ss * (2^q+1) = eulerDenominator 3 ss * (3*2^(q-1)) ↔\n      (q=3 ∧ ss.map factor=[]) ∨ (q=5 ∧ ss.map factor=[4]) ∨ (q=7 ∧ ss.map factor=[4,4])  :=\n  PrimePathThreeVertices.three_vertices_iff ss hq odd hall\n\nexample {q : Nat} (ss : List Step) (hq : 3 ≤ q) (odd : q % 2 = 1)\n    (hall : AllVertices NoProperDivisor 3 ss)\n    (identity : eulerNumerator 3 ss * (2^q+1) = eulerDenominator 3 ss * (3*2^(q-1))) :\n    let vs := (ss.map factor).scanl (fun v m => m*v-1) 3\n    (q=3 ∧ vs=[3]) ∨ (q=5 ∧ vs=[3,11]) ∨ (q=7 ∧ vs=[3,11,43])  :=\n  PrimePathThreeVertices.three_vertex_lists ss hq odd hall identity\n\n#print axioms PrimePathThreeVertices.all_multiplier_words_iff\n#print axioms PrimePathThreeVertices.all_vertex_lists\n#print axioms PrimePathThreeVertices.three_vertices_iff\n#print axioms PrimePathThreeVertices.three_vertex_lists\n",
+  "commands": [
+    {
+      "args": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathThreeVertices.olean",
+        "PrimePathThreeVertices.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathThreeVertices"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathThreeVertices\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "CanonicalAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathThreeVertices.all_multiplier_words_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathThreeVertices.all_vertex_lists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathThreeVertices.three_vertices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathThreeVertices.three_vertex_lists' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "verdict": "passed",
+  "canonical_prerequisites": {
+    "git_commit": "d58efe05541a78805c7ecf6ae1614a503326fe51",
+    "scope": "Fresh compilation of all fourteen transitive canonical prerequisite modules. Declaration bodies are byte-for-byte unchanged. Each staged file begins with an explicit prelude. The exact stock imports for each module are recorded here.",
+    "modules": [
+      {
+        "module": "UnarySupplierPath",
+        "source_sha256": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+        "staged_sha256": "0e65cf94a8d9279bcf9c17ce46709c934936d6c03d49a801c9e6439c985fb981",
+        "object_sha256": "8566855c204c6eeea5ae399e459ec0131bbbba8645ffb090d0cdf1092e0d5810",
+        "imports": [
+          "Init.Data.Nat.Lemmas",
+          "Init.Data.Nat.Dvd",
+          "Init.Data.Int.Pow",
+          "Init.Data.AC",
+          "Init.Data.List.Lemmas",
+          "Init.Data.List.Nat.Range",
+          "Init.Omega",
+          "Init.Tactics"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "UnarySupplierPath.olean",
+          "UnarySupplierPath.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "BranchPathGain",
+        "source_sha256": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a",
+        "staged_sha256": "d456b53c34c37566deccf410ccf7ab82dee0b0030104003a9b8a7ae374a6fc24",
+        "object_sha256": "4ee7317cc42afc158a276b5b0b1533ab00fe89b2f6a93a7e8a0c6c098d039a95",
+        "imports": [
+          "UnarySupplierPath"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathGain.olean",
+          "BranchPathGain.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "BranchMultiplierInterval",
+        "source_sha256": "1f3e63319820f019e867d637751ba960d57352317875148b40929e6793da0e73",
+        "staged_sha256": "57d5566a64c0d66660f327bfddd76165da3d1dbf97ee05f26d2e95d141d1c17a",
+        "object_sha256": "0ac73ff5386d24496d2232614150fcbc7eedf908002dd8e81d205d190795ba48",
+        "imports": [
+          "BranchPathGain"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchMultiplierInterval.olean",
+          "BranchMultiplierInterval.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "BranchPathTail",
+        "source_sha256": "73868600be3352a329d167b866d707dd89b384343d07f02346f378fbed3de4d3",
+        "staged_sha256": "cde1c92450f959d250bf938d03ffdf8e10623512cb292a12113aaaf2966254fb",
+        "object_sha256": "2fdb7aae329b67f2ab82bb0c4a8bfb34fd77a8a2b6bc896c3217c0fc348280fe",
+        "imports": [
+          "BranchPathGain"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathTail.olean",
+          "BranchPathTail.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathBarrier",
+        "source_sha256": "4deada5d2366e64c29353ab2ae59105aa3e47be6485c884252f5013aafdd873e",
+        "staged_sha256": "8c678dba36aa35b8455f0ea1b87fa2e3e01b466b2862e15c791a4e11d3393512",
+        "object_sha256": "3d118ba186fba9d99a442ed1ff1595d2b7c1787dbebebe70ce7a4d3e5022fb7f",
+        "imports": [
+          "BranchMultiplierInterval"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathBarrier.olean",
+          "PrimePathBarrier.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathEulerLoss",
+        "source_sha256": "c03974114a779c4e17a4ba810a4f53470eba3e5b86e18f4e3d029646b67a503b",
+        "staged_sha256": "0dc1b351badf827551c7b09bae225d571e6d5ab530415f61e44c07db26baf413",
+        "object_sha256": "6a3cd3dfec6b6130b3a050685e7bc2de8343c42663128ae8a1594e2e89c11436",
+        "imports": [
+          "BranchPathTail",
+          "BranchMultiplierInterval"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathEulerLoss.olean",
+          "PrimePathEulerLoss.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathFiniteEuler",
+        "source_sha256": "d09b7f6cacbd57332878346b05bbe226b31b5e074546c6530ff79c2c2f1b2220",
+        "staged_sha256": "e48026f37ca02619bc8c6b52df9e4d4698179c1b838ed3b76a3e99477cb4efcf",
+        "object_sha256": "6ee79f6a5ff8203f783e97a76d81b2d3c4cb59e8e5fde53956f1cda53a8f0a0f",
+        "imports": [
+          "BranchPathTail",
+          "Init.Grind",
+          "Init.GrindInstances",
+          "Init.Data.Int.OfNat"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathFiniteEuler.olean",
+          "PrimePathFiniteEuler.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathBound",
+        "source_sha256": "df0556b212dc7cbc2a800aa813ce85b68d8decb54edd12ab136a9549daf7a4b1",
+        "staged_sha256": "44199cf868aa321428b084697f461d7f452ff1a42754a5865d4c19096d453753",
+        "object_sha256": "3059a7496ad787667787f729518dcd2641b2076da4f62f7d253e2a3c3962d0f2",
+        "imports": [
+          "PrimePathBarrier",
+          "PrimePathFiniteEuler",
+          "PrimePathEulerLoss"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathBound.olean",
+          "PrimePathBound.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathCyclotomic",
+        "source_sha256": "2f37a11ba3ba77d5979039503e3fe0e36f4d42c909c5dc56d1c283d80bde3bbe",
+        "staged_sha256": "c70711e1cc280d94a6cafb27471c6acd345b9e5dbbf39b1e46f15720080470d6",
+        "object_sha256": "98947d954e963990b325defb0a39a61da7d6d169599ea4167d6f3f4cfc0b8101",
+        "imports": [
+          "PrimePathBound"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathCyclotomic.olean",
+          "PrimePathCyclotomic.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathSingleTerminal",
+        "source_sha256": "7bcde903f15deef9d32db64adf785f35a3c35d6bf3d993a7e5888586560affa4",
+        "staged_sha256": "3a1f6a8035a5e973069a3fc36c562e8020b056b1200bad10ba5f960ebf579a75",
+        "object_sha256": "154231ec8c81c01e9e5f83431fbbe98a6ba21ac8a7a75f3e36a98ca4c805d6df",
+        "imports": [
+          "PrimePathCyclotomic"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathSingleTerminal.olean",
+          "PrimePathSingleTerminal.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathAllExponents",
+        "source_sha256": "9efd8829a631d22883252916480aad51893d829b93d6891a255b7c5735236b0c",
+        "staged_sha256": "0088ee233ae17ba54c05b66b4bcc71937eee7a0cb3ae4f2acfb6e775fa3b8574",
+        "object_sha256": "a0ba4d4912f44a8140793abdcb17d99824fe0aa26a9e23c5dc2eed42b83d64c8",
+        "imports": [
+          "PrimePathSingleTerminal"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathAllExponents.olean",
+          "PrimePathAllExponents.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathFour",
+        "source_sha256": "b008bec6e8efa392a0827c64dc969cb1f6a2d680b1810b8c5aacfd7b9aa77e90",
+        "staged_sha256": "968f11c13f09ce247101e927b05b0c5dac9d446ccc8fee15edb79c18d84dcc13",
+        "object_sha256": "41d1da37a18d0decf7f8ccb5d92f125515fac6e432d53d8e01fbdbcd065b0607",
+        "imports": [
+          "PrimePathCyclotomic"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathFour.olean",
+          "PrimePathFour.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathTwo",
+        "source_sha256": "383d068a64163ada0e071a3f2ef1e62b2f9b73df9c45176923291f6e208410be",
+        "staged_sha256": "0926faf6f09f3f6064820f37c566730e569d98e36cfb3c31cd22d758dddedcfc",
+        "object_sha256": "8c307e44832e32ba83147b473354ebc3043c24fc02ad96606a24896dfb5e2594",
+        "imports": [
+          "PrimePathCyclotomic"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathTwo.olean",
+          "PrimePathTwo.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "module": "PrimePathClassification",
+        "source_sha256": "03a895680acdf628f42f8656c07fc97a2a59fb3e64dc9d9d840dfdcbc48c8502",
+        "staged_sha256": "4df9d065ddfd9daa11222d5451b1e23f95915834fbd2e69364e65e70aa8785d4",
+        "object_sha256": "b2a5edd914847dacdbe6dbb8b469c7994491d5af54e54d1f1371ef3e1b693260",
+        "imports": [
+          "PrimePathAllExponents",
+          "PrimePathFour",
+          "PrimePathTwo"
+        ],
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathClassification.olean",
+          "PrimePathClassification.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "new_prerequisites": [
+    {
+      "module": "PrimePathEndpointWords",
+      "source_sha256": "1c1fb2f1de361018c902787c88c1c8822961214231e5c628db3b9c878448742c",
+      "object_sha256": "7c1c6b90a29ee8eb2e53817440d6d3d13d19b2d1895fc5982d61c3457b127843"
+    },
+    {
+      "module": "PrimePathWordEuler",
+      "source_sha256": "76105e78564ef57a3d489ea7d3d140ac8a89a906ea5f26ee53d9ebecb7f78e21",
+      "object_sha256": "30031fe5a44d31a26ab154a3bc8351d7d05f47a75b9b21bd41acb7045428549d"
+    },
+    {
+      "module": "PrimePathWordClassification",
+      "source_sha256": "6e99f8b8e39a482b34e1a5093c6314655b5febe7e294243bd863b616be89def1",
+      "object_sha256": "914a0698c95838b062d00dcbabf866eca28cf6c10750a43e3b086874afe58607"
+    },
+    {
+      "module": "PrimePathVertexBridge",
+      "source_sha256": "97e16e6fabaf481919891dd785abd016a495e26e43fd4c32e912ccc6f3d09d69",
+      "object_sha256": "ab19b36a957af45c09f1aecdee454dc2b97f5f49ccf78745c4041ff455001b37"
+    }
+  ]
+}

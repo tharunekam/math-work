@@ -1,4 +1,4 @@
-"""Rebuild the integer-word endpoint and Euler implications using stock Lean 4.33.1."""
+"""Rebuild the four prime-path word and vertex classifications using stock Lean 4.33.1."""
 import argparse
 import hashlib
 import json
@@ -11,14 +11,25 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-MODULES = ("PrimePathEndpointWords", "PrimePathWordEuler", "PrimePathWordClassification")
+MODULES = (
+    "UnarySupplierPath", "BranchPathGain", "BranchMultiplierInterval", "BranchPathTail",
+    "PrimePathBarrier", "PrimePathEulerLoss", "PrimePathFiniteEuler", "PrimePathBound",
+    "PrimePathCyclotomic", "PrimePathSingleTerminal", "PrimePathAllExponents", "PrimePathFour",
+    "PrimePathTwo", "PrimePathClassification", "PrimePathEndpointWords", "PrimePathWordEuler",
+    "PrimePathWordClassification", "PrimePathVertexBridge", "PrimePathThreeVertices",
+)
 VERSION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 THEOREMS = (
     "PrimePathEndpointWords.to_three", "PrimePathEndpointWords.to_eleven",
     "PrimePathEndpointWords.to_fortythree", "PrimePathEndpointWords.to_thirteen",
     "PrimePathWordEuler.at_three", "PrimePathWordEuler.at_five",
     "PrimePathWordEuler.at_seven", "PrimePathWordEuler.from_seven",
-    "PrimePathWordClassification.classify",
+    "PrimePathWordClassification.classify", "PrimePathVertexBridge.all_multiplier_words_iff",
+    "PrimePathVertexBridge.all_vertex_lists",
+)
+CLOSED_THEOREMS = (
+    "PrimePathThreeVertices.all_multiplier_words_iff", "PrimePathThreeVertices.all_vertex_lists",
+    "PrimePathThreeVertices.three_vertices_iff", "PrimePathThreeVertices.three_vertex_lists",
 )
 
 
@@ -51,12 +62,20 @@ def replay(target):
             run("lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "-o", module+".olean", filename)
             run("leanchecker", "--verbose", module)
             hashes[module] = dict(source_sha256=sha(stage/filename), object_sha256=sha(stage/(module+".olean")))
-        shutil.copyfile(HERE/"Audit.lean", stage/"Audit.lean")
-        out = run("lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "Audit.lean")
-        reports = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out))
-        if set(reports) != set(THEOREMS) or any(v!="propext, Quot.sound" for v in reports.values()):
-            raise ValueError(f"Unexpected axiom audit: {out}")
-        data = dict(compiler=version, verdict="passed", modules=hashes, audit_sha256=sha(stage/"Audit.lean"),
+        reports = {}
+        audit_hashes = {}
+        for audit, expected, allowed in (
+            ("Audit.lean", THEOREMS, "propext, Quot.sound"),
+            ("CanonicalAudit.lean", CLOSED_THEOREMS, "propext, Classical.choice, Quot.sound"),
+        ):
+            shutil.copyfile(HERE / audit, stage / audit)
+            out = run("lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", audit)
+            current = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out))
+            if set(current) != set(expected) or any(value != allowed for value in current.values()):
+                raise ValueError(f"Unexpected axiom audit for {audit}: {out}")
+            reports.update(current)
+            audit_hashes[audit] = sha(stage / audit)
+        data = dict(compiler=version, verdict="passed", modules=hashes, audit_sha256=audit_hashes,
                     commands=records, axiom_reports=reports)
         target.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n")
 
