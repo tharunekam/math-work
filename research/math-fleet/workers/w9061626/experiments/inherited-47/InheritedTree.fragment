@@ -1,0 +1,111 @@
+namespace A325480Modular
+open private checkOwnerSeed ownerSeed ownerRemainder siftMask nextMaskStates stateMask
+  from OMAReductions.R_oeis_a325480_R1_H3_R2
+
+namespace AnchorCertificate
+open Owner36Anchor A325480Modular.Cert
+
+private theorem empty_of_sub {a : Nat} (h : Sub a 0) : a=0 := by
+  apply Nat.eq_of_testBit_eq
+  intro j
+  cases ht : a.testBit j with
+  | false => simp
+  | true => have := h j ht; simp at this
+
+private def DoneUnder (N : Nat) (rem : List Nat) (s : State) (upper : Nat) : Prop :=
+  ∀ actual, Sub actual upper → stateMask N s rem actual = 0 ∨
+    siftMask N rem [(s,stateMask N s rem actual)] = []
+
+private theorem expandUnder {N p : Nat} {rem : List Nat} {s : State} {b upper : Nat}
+    (h : ∀ x ∈ offsets N, valid N s x = true → DoneUnder N rem ((p,x) :: s) upper)
+    (hb : Sub b upper) : siftMask N (p :: rem) [(s,b)] = [] := by
+  rw [siftMask_cons,siftMask_split]
+  intro t ht
+  simp only [nextMaskStates,List.flatMap_cons,List.flatMap_nil,List.append_nil,
+    List.mem_filterMap] at ht
+  obtain ⟨x,hx,hx2⟩ := ht
+  split at hx2
+  · rename_i hv
+    split at hx2
+    · cases hx2
+    · rename_i hne
+      cases hx2
+      rcases h x hx hv b hb with zero | done
+      · exact absurd zero hne
+      · exact done
+  · cases hx2
+
+/-- Each five-bit token selects the pivots needed to bound this node. -/
+private def checkUnder (N : Nat) : List Nat → State → Nat → Nat → Option Nat
+  | [], s, upper, stream =>
+    if projected N s [] upper (stream%32)=0 then some (stream/32) else none
+  | p::rem, s, upper, stream =>
+    let bound := projected N s (p::rem) upper (stream%32)
+    if bound=0 then some (stream/32) else
+      chkKids N p (fun child data => checkUnder N rem child bound data) s (offsets N) (stream/32)
+
+private theorem checkUnder_sound (N : Nat) : ∀ (rem : List Nat) (s : State)
+    (upper stream tail : Nat), checkUnder N rem s upper stream = some tail →
+    DoneUnder N rem s upper
+  | [], s, upper, stream, tail, h => by
+    rw [checkUnder] at h
+    split at h
+    · rename_i zero
+      intro actual bound
+      have hb := projected_sound N s [] (stream%32) bound
+      rw [zero] at hb
+      exact Or.inl (empty_of_sub hb)
+    · cases h
+  | p::rem, s, upper, stream, tail, h => by
+    rw [checkUnder] at h
+    dsimp only at h
+    split at h
+    · rename_i zero
+      intro actual bound
+      have hb := projected_sound N s (p::rem) (stream%32) bound
+      rw [zero] at hb
+      exact Or.inl (empty_of_sub hb)
+    · intro actual bound
+      apply Or.inr
+      apply expandUnder _ (projected_sound N s (p::rem) (stream%32) bound)
+      exact chkKids_sound (fun child data tail hchild =>
+        checkUnder_sound N rem child _ data tail hchild) _ _ _ h
+
+private def checkSpan (N p : Nat) (rem : List Nat) (i lo hi c : Nat) : Bool :=
+  (chkKids N p (fun s data => checkUnder N rem s (2^47-1) data) (seedSt N i)
+    ((List.range' lo (hi-lo)).map fun (j : Nat) => (j : Int)-((N-1 : Nat) : Int)) c).isSome
+
+private def span (N p : Nat) (rem : List Nat) (i lo hi : Nat) : Prop :=
+  ∀ j, lo ≤ j → j < hi → valid N (seedSt N i) ((j : Int)-((N-1 : Nat) : Int)) = true →
+    DoneUnder N rem ((p,(j : Int)-((N-1 : Nat) : Int)) :: seedSt N i) (2^47-1)
+
+private theorem span_of {N p : Nat} {rem : List Nat} {i lo hi c : Nat}
+    (h : checkSpan N p rem i lo hi c = true) : span N p rem i lo hi := by
+  intro j lh hh hv
+  obtain ⟨tail,ht⟩ := Option.isSome_iff_exists.mp h
+  exact chkKids_sound (fun s d e he => checkUnder_sound N rem s _ d e he) _ _ _ ht _
+    (List.mem_map.mpr ⟨j,List.mem_range'_1.mpr ⟨lh,by omega⟩,rfl⟩) hv
+
+private theorem span_append {N p : Nat} {rem : List Nat} {i lo mid hi : Nat}
+    (a : span N p rem i lo mid) (b : span N p rem i mid hi) : span N p rem i lo hi := by
+  intro j low high hv
+  by_cases h : j<mid
+  · exact a j low h hv
+  · exact b j (by omega) high hv
+
+private theorem finishSeed {N p : Nat} {rem : List Nat} {i : Nat}
+    (order : ownerRemainder N = p::rem) (all : span N p rem i 0 (2*N-1)) :
+    checkOwnerSeed N i = true := by
+  unfold checkOwnerSeed ownerSeed
+  by_cases zero : (i : Int)-((N-1 : Nat) : Int) = 0
+  · simp only [zero,if_true,siftMask_nil,List.isEmpty_nil]
+  · simp only [zero,if_false]
+    rw [order]
+    have every (x : Int) (hx : x ∈ offsets N) (hv : valid N (seedSt N i) x = true) :
+        DoneUnder N rem ((p,x) :: seedSt N i) (2^47-1) := by
+      obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hx
+      exact all j (Nat.zero_le _) (List.mem_range.mp hj) hv
+    exact List.isEmpty_iff.mpr (expandUnder every (sub_refl _))
+
+end AnchorCertificate
+end A325480Modular
