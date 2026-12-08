@@ -94,7 +94,7 @@ private theorem row4 : sweep (4:Fin 7) 0 4096=true := by decide +kernel
 private theorem row5 : sweep (5:Fin 7) 0 4096=true := by decide +kernel
 private theorem row6 : sweep (6:Fin 7) 0 4096=true := by decide +kernel
 
-theorem always (m : Fin 7) (t : ℕ) (small : t<4096)
+theorem always (m : Fin 7) (t : Nat) (small : t<4096)
     (possible : score (replaced word5483 m t)∈allScores) :
     t∈accepted5483 m.val ∨ t=4095 := by
   have complete : sweep m 0 4096=true := by
