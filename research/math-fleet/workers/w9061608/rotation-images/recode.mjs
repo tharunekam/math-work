@@ -3,8 +3,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const [worker, candidate, output] = process.argv.slice(2);
-if (!worker || !candidate || !output) throw Error('usage: node recode.mjs W402_WORKER REPAIRED_LEAN OUTPUT');
+const [worker, candidate, output, variant] = process.argv.slice(2);
+if (variant && variant !== '--double') throw Error('unknown rotation mode');
+const paired = variant === '--double';
+if (!worker || !candidate || !output) throw Error('usage: node recode.mjs W402_WORKER REPAIRED_LEAN OUTPUT [--double]');
 const here = dirname(fileURLToPath(import.meta.url));
 const base = pathToFileURL(resolve(worker, 'longest-path/complete') + '/');
 const { verifyDirect } = await import(new URL('direct/verify.mjs', base));
@@ -222,7 +224,7 @@ function observe(packet,order,wire,bank,verify) {
   return {score,directCodes};
 }
 
-function transformPackets(source, profiles, ranks) {
+function transformPackets(source, profiles, ranks, pairs = null) {
   const packets = readPackets(source, profiles);
   const sections = source.split(/(?=^namespace W402\.LongestPath\.Fixed\.P\d\d$)/m);
   const audit = [];
@@ -236,7 +238,13 @@ function transformPackets(source, profiles, ranks) {
     const events = original.events.map((event, i) => {
       if (event.op !== 23 || event.map < 2n) return event;
       const direct = row.directCodes[i];
-      const map = direct === undefined ? 2n * event.map - 1n : 2n + 2n * BigInt(direct);
+      let map;
+      if (direct !== undefined) map = 2n + 2n * BigInt(direct);
+      else if (!pairs) map = 2n * event.map - 1n;
+      else {
+        const pair = pairs[original.order - 3].rankMap[i];
+        map = pair === undefined ? 4n * event.map - 3n : 3n + 4n * BigInt(pair);
+      }
       return {...event, map};
     });
     const trees = [...original.trees];
@@ -249,29 +257,30 @@ function transformPackets(source, profiles, ranks) {
       trees.map(x => '0x' + x.toString(16)).join(', ') + '⟩');
     audit.push({order: original.order, originalBits: baseline.length, newBits: updated.length,
       originalPages: baseline.pages.length, newPages: updated.pages.length,
-      direct: row.score.direct, fallback: row.score.fallback});
+      direct: row.score.direct, fallback: pairs ? pairs[original.order-3].score.remaining : row.score.fallback,
+      ...(pairs ? {pairs: pairs[original.order-3].score.matched} : {})});
   }
   return {source: sections.join(''), audit};
 }
 
-function auditImages(old, packed, order, wire, bank, verify) {
+function auditImages(old, packed, order, wire, bank, verify, paired = false) {
   if (old.events.length !== packed.events.length) throw Error('changed number of graph instructions');
   const count = {order, instructions: old.events.length, identity: 0, reversed: 0, rotations: 0, mixed: 0, edgesChecked: 0};
+  if (paired) count.pairs = 0;
   for(let i=0;i<old.events.length;i++) {
     const a=old.events[i], b=packed.events[i];
     if(a.op!==b.op||a.keep!==b.keep||a.old!==b.old||
         (a.paths?.length??0)!==(b.paths?.length??0)||a.paths?.some((p,j)=>p!==b.paths[j])) throw Error('changed graph instruction '+i);
   }
-  function referencePaths(rows) {
-    const path=Array.from({length:order},(_,i)=>i);
+  function referencePaths(rows, path) {
     const right=[],left=[],shifts=[],double=[];
     for(let end=order-3;end>=0;end--) {
-      if(rows[order-1]&(1<<end))right.push(path.slice(0,end+1).concat(path.slice(end+1).reverse()));
+      if(rows[path[order-1]]&(1<<path[end]))right.push(path.slice(0,end+1).concat(path.slice(end+1).reverse()));
     }
     for(let next=2;next<order;next++) {
-      if(rows[0]&(1<<next))left.push(path.slice(0,next).reverse().concat(path.slice(next)));
+      if(rows[path[0]]&(1<<path[next]))left.push(path.slice(0,next).reverse().concat(path.slice(next)));
     }
-    if(rows[0]&(1<<(order-1))) {
+    if(rows[path[0]]&(1<<path[order-1])) {
       for(let k=1;k<order;k++) {
         shifts.push(path.slice(k).concat(path.slice(0,k)));
         double.push(path.slice(0,k).reverse().concat(path.slice(k).reverse()));
@@ -282,8 +291,22 @@ function auditImages(old, packed, order, wire, bank, verify) {
   verify(order,wire,bank,{reuse(event,prior,source,sourceMarks,target,targetMarks,archived){
     const word=packed.events[event].map, baseline=old.events[event].map;
     if(word<2n){if(word!==baseline)throw Error('changed identity/reversal tag');if(word===0n)count.identity++;else count.reversed++;return;}
-    if(word%2n===1n){if((word+1n)/2n!==baseline)throw Error('changed mixed-radix witness');count.mixed++;return;}
-    const chosen=referencePaths(target)[Number((word-2n)/2n)];
+    const twice = paired && word % 4n === 3n;
+    if (word % 2n === 1n && !twice) {
+      const decoded = paired ? (word+3n)/4n : (word+1n)/2n;
+      if(decoded !== baseline) throw Error('changed mixed-radix witness');
+      count.mixed++;
+      return;
+    }
+    const naturalOrder = Array.from({length:order},(_,i)=>i);
+    const options = referencePaths(target, naturalOrder);
+    let chosen;
+    if (twice) {
+      const code = Number((word-3n)/4n);
+      const first = options[code % options.length];
+      if (!first) throw Error('no first rotation');
+      chosen = referencePaths(target, first)[Math.floor(code/options.length)];
+    } else chosen = options[Number((word-2n)/2n)];
     if(!chosen)throw Error('invalid rotation rank');
     const image=source.map((r,i)=>i<order?chosen[i]:i);
     if(image.some((v,i)=>v!==archived[i])||new Set(image).size!==source.length)throw Error('wrong literal vertex map');
@@ -294,9 +317,52 @@ function auditImages(old, packed, order, wire, bank, verify) {
         if(!(target[image[i]]&(1<<image[j])))throw Error('archived edge was lost');
       }
     }
-    count.rotations++;
+    if(twice) count.pairs++; else count.rotations++;
   }});
   return count;
+}
+
+function catalogAt(n, rows, path) {
+  const back = [], front = [], circle = [];
+  const start = path[0], end = path[n-1];
+  for (let cut = n-2; cut >= 1; cut--) if (rows[end] & (1 << path[cut-1])) back.push(cut);
+  for (let cut = 2; cut < n; cut++) if (rows[start] & (1 << path[cut])) front.push(cut);
+  if (rows[start] & (1 << end)) for (let cut=1; cut<n; cut++) circle.push(cut);
+  return [...back.map(k=>[k,1]), ...front.map(k=>[k,2]), ...back.map(k=>[k,6]),
+    ...front.map(k=>[k,5]), ...circle.map(k=>[k,3]), ...circle.map(k=>[k,4])];
+}
+function rankTwice(order, rows, goal) {
+  if (!goal.slice(order).every((v,i)=>v===order+i)) return null;
+  const start = Array.from({length:order}, (_,i)=>i);
+  const options = catalogAt(order, rows, start);
+  let best = null;
+  for (let first=0; first<options.length; first++) {
+    const [k1,f1] = options[first];
+    const path = start.map(i=>rotationVertex(order,k1,f1,i));
+    const next = catalogAt(order,rows,path);
+    for (let second=0; second<next.length; second++) {
+      const code=first+options.length*second;
+      if(best!==null&&code>=best)continue;
+      const [k2,f2]=next[second];
+      if (start.every(i=>path[rotationVertex(order,k2,f2,i)]===goal[i])) best=code;
+    }
+  }
+  return best;
+}
+
+function scan(p,prior,order,wire,bank,verify){
+  const rankMap={},score={order,matched:0,remaining:0,beforeBits:0,afterBits:0,rankCounts:{}};
+  verify(order,wire,bank,{reuse(e,earlier,src,sm,tgt,tm,im){
+    const old=p.events[e].map;
+    if(old<2n||prior.directCodes[e]!==undefined)return;
+    const encoded=rankTwice(order,tgt,im);
+    if(encoded===null){score.remaining++;return}
+    rankMap[e]=encoded;score.matched++;
+    score.beforeBits+=(old+1n).toString(2).length-1;
+    score.afterBits+=Math.floor(Math.log2(encoded+1));
+    score.rankCounts[encoded]=(score.rankCounts[encoded]??0)+1;
+  }});
+  return {rankMap,score};
 }
 
 function data(order) {
@@ -308,23 +374,26 @@ function data(order) {
 
 const packets = readPackets(original, profile);
 const ranks = packets.map(packet => observe(packet, packet.order, ...data(packet.order), verifyDirect));
-const updated = transformPackets(original, profile, ranks);
+const pairs = paired ? packets.map((p, i) => scan(p, ranks[i], p.order, ...data(p.order), verifyDirect)) : null;
+const updated = transformPackets(original, profile, ranks, pairs);
 let candidateText = updated.source;
-for (const [old, replacement] of JSON.parse(readFileSync(join(here, 'decoder-edits.json')))) {
+for (const [old, replacement] of JSON.parse(readFileSync(join(here, paired ? 'paired-edits.json' : 'decoder-edits.json')))) {
   if (candidateText.split(old).length !== 2) throw Error('decoder source does not match');
   candidateText = candidateText.replace(old, replacement);
 }
 const hash = digest(candidateText);
-if (hash !== '867fd84312a827790361dff0d217a98ef21e31abb5d0da0e5ff56e54c84011bb') {
+const expected = paired ? '4612acbe7c1d326e9b83bab71b76cf7418488976f83834c5f4a32ba9c573b71b' : '867fd84312a827790361dff0d217a98ef21e31abb5d0da0e5ff56e54c84011bb';
+if (hash !== expected) {
   throw Error('assembled source hash differs');
 }
 const restored = readPackets(candidateText, profile);
-const verified = packets.map((p, i) => auditImages(p, restored[i], p.order, ...data(p.order), verifyDirect));
+const verified = packets.map((p, i) => auditImages(p, restored[i], p.order, ...data(p.order), verifyDirect, paired));
 const report = {source_sha256: hash, bytes: Buffer.byteLength(candidateText),
   packets: updated.audit, verified};
 mkdirSync(output, {recursive: true});
-writeFileSync(join(output, 'RotationCandidate.lean'), candidateText);
-writeFileSync(join(output, 'replay.json'), JSON.stringify(report, null, 2) + '\n');
+writeFileSync(join(output, paired ? 'TwoRotationCandidate.lean' : 'RotationCandidate.lean'), candidateText);
+writeFileSync(join(output, paired ? 'paired-replay.json' : 'replay.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({source_sha256: hash, bytes: report.bytes,
   direct: verified.reduce((n, row) => n + row.rotations, 0),
+  pairs: verified.reduce((n, row) => n + (row.pairs || 0), 0),
   mixed: verified.reduce((n, row) => n + row.mixed, 0)}));

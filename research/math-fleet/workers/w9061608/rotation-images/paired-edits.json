@@ -1,0 +1,26 @@
+[
+  [
+    "def successors (g : SmallGraph)",
+    "private def rotationCutsAt (g : SmallGraph) (order : Nat) (image : Nat → Nat) : List (Nat × Nat) :=\n  let cuts := List.range order\n  let first := g.row (image 0)\n  let last := g.row (image (order-1))\n  let backCuts := cuts.reverse.filter fun k => decide (0 < k ∧ k+1 < order) && last.testBit (image (k-1))\n  let frontCuts := cuts.filter fun k => decide (2 ≤ k) && first.testBit (image k)\n  let cyclic := if first.testBit (image (order-1)) then cuts.drop 1 else []\n  backCuts.map (fun k => (k,1)) ++ frontCuts.map (fun k => (k,2)) ++\n    backCuts.map (fun k => (k,6)) ++ frontCuts.map (fun k => (k,5)) ++\n    cyclic.map (fun k => (k,3)) ++ cyclic.map (fun k => (k,4))\n\nprivate def rotationMap (order : Nat) (description : Nat × Nat) : Nat → Nat :=\n  let (cut, form) := description\n  fun i =>\n    if order ≤ i then i else\n      let swap := form.testBit 2\n      let low := if swap then decide (order-cut ≤ i) else decide (i < cut)\n      if low then\n        let j := if swap then i-(order-cut) else i\n        if form.testBit 1 then cut-1-j else j\n      else\n        let j := if swap then i else i-cut\n        if form.testBit 0 then order-1-j else cut+j\n\ndef rotationImage (g : SmallGraph) (order rank : Nat) (twice : Bool) : Nat → Nat :=\n  let cuts := rotationCutsAt g order id\n  if twice then\n    let first := rotationMap order (cuts[rank % cuts.length]?.getD (0,0))\n    let next := rotationCutsAt g order first\n    let second := rotationMap order (next[rank / cuts.length]?.getD (0,0))\n    fun i => first (second i)\n  else rotationMap order (cuts[rank]?.getD (0,0))\n\ndef successors (g : SmallGraph)"
+  ],
+  [
+    "      else digit 5 (imageWord (fromBoard previous) (fromBoard current) order code)), after)",
+    "      else if code % 2 = 0 then rotationImage (fromBoard current) order ((code-2)/2) false\n      else if code % 4 = 3 then rotationImage (fromBoard current) order ((code-3)/4) true\n      else digit 5 (imageWord (fromBoard previous) (fromBoard current) order ((code+3)/4))), after)"
+  ],
+  [
+    "open W402.LongestPath.Adaptive (SmallGraph imageWord selectPath absolutePath front)",
+    "open W402.LongestPath.Adaptive (SmallGraph imageWord rotationImage selectPath absolutePath front)"
+  ],
+  [
+    "(if 1 ≤ d then 1 else 0) + (if 2 ≤ d then 32 else 0) +\n        (if 3 ≤ d then 1024 else 0) + (if 4 ≤ d then 32768 else 0) +\n        (if g.marks.testBit v then 1048576 else 0)",
+    "(if 1 ≤ d then 1 else 0) + (if 2 ≤ d then 64 else 0) +\n        (if 3 ≤ d then 4096 else 0) + (if 4 ≤ d then 262144 else 0) +\n        (if g.marks.testBit v then 16777216 else 0)"
+  ],
+  [
+    "  (List.range 5).all fun k => decide ((lower >>> (5*k)) % 32 ≤ (upper >>> (5*k)) % 32)",
+    "  decide (((upper + 0x20820820 - lower) &&& 0x20820820) = 0x20820820)"
+  ],
+  [
+    "def SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=\n  let sd := s.degrees\n  let td := t.degrees\n  let xs := List.range s.rows.length\n  let ys := List.range t.rows.length\n  let ss := xs.map (s.signature sd)\n  let ts := ys.map (t.signature td)\n  xs.map fun i =>\n    let degree := sd[i]?.getD 0\n    let mask := ys.foldl (fun acc j =>\n      if decide ((i < order ↔ j < order) ∧ degree ≤ td[j]?.getD 0) &&\n          (!s.marks.testBit i || t.marks.testBit j) && fits (ss[i]?.getD 0) (ts[j]?.getD 0)\n      then acc ||| 2^j else acc) 0\n    ⟨i, degree, mask, countBits 21 mask⟩\n",
+    "structure Column where\n  vertex : Nat\n  degree : Nat\n  marked : Bool\n  signature : Nat\n  bit : Nat\n\ndef SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=\n  let sd := s.degrees\n  let td := t.degrees\n  let xs := List.range s.rows.length\n  let ys := List.range t.rows.length\n  let ss := xs.map (s.signature sd)\n  let ts := ys.map (t.signature td)\n  let cols : List Column := ys.map fun j =>\n    ⟨j, td[j]?.getD 0, t.marks.testBit j, ts[j]?.getD 0, 2^j⟩\n  xs.map fun i =>\n    let degree := sd[i]?.getD 0\n    let marked := s.marks.testBit i\n    let sig := ss[i]?.getD 0\n    let mask := cols.foldl (fun acc col =>\n      if decide ((i < order ↔ col.vertex < order) ∧ degree ≤ col.degree) &&\n          (!marked || col.marked) && fits sig col.signature\n      then acc ||| col.bit else acc) 0\n    ⟨i, degree, mask, countBits 21 mask⟩\n"
+  ]
+]
