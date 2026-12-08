@@ -55,7 +55,7 @@ private theorem triangular {n : ℕ} (A : Sq n) (d : ℤ)
   apply Eq.trans (Matrix.det_of_isUpperTriangular ?_) prod
   intro i j hij
   have val := congrFun (congrFun e i) j
-  simpa [hij] using val
+  simpa [show j < i from hij] using val
 
 -- Every stored block of row operations is checked entry by entry by the kernel.
 set_option maxRecDepth 32768
