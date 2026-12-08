@@ -188,4 +188,30 @@ theorem criterion {p : ℕ} (hp : p.Prime) (hp5 : 5 < p) :
     obtain ⟨v,hprod,hv⟩ := both_congruences hp hp5 lo hi u hu hd
     exact from_pair hp.pos lo hprod hd hv
 
+/-- Only divisors up to the square root are necessary: the complementary congruence
+supplies the smaller member of each pair. Positivity follows from p*x > 0. -/
+theorem small_criterion {p : ℕ} (hp : p.Prime) (hp5 : 5 < p) :
+    Solution p ↔ ∃ x u : ℕ, p < 5*x ∧ 5*x ≤ 3*p ∧
+      0 < u ∧ u ≤ p*x ∧ u ∣ (p*x)^2 ∧ (5*x-p) ∣ p*x+u := by
+  rw [criterion hp hp5]
+  constructor
+  · rintro ⟨x,u,hlo,hhi,hdiv,hres⟩
+    have hx : 0 < x := by omega
+    have hpX : 0 < p*x := Nat.mul_pos hp.pos hx
+    have hpow : 0 < (p*x)^2 := pow_pos hpX _
+    by_cases hsmall : u ≤ p*x
+    · exact ⟨x,u,hlo,hhi,Nat.pos_of_dvd_of_pos hdiv hpow,hsmall,hdiv,hres⟩
+    · obtain ⟨v,hprod,hv⟩ := both_congruences hp hp5 hlo hhi u hdiv hres
+      have hother : v ∣ (p*x)^2 := ⟨u,by rw [← hprod, Nat.mul_comm]⟩
+      have hvsmall : v ≤ p*x := by
+        by_contra! hn
+        have hu' : p*x < u := by omega
+        have hl := Nat.mul_lt_mul_of_pos_right hu' hpX
+        have hr := Nat.mul_le_mul_left u hn.le
+        have he : (p*x)*(p*x) = u*v := by simpa only [pow_two] using hprod.symm
+        omega
+      exact ⟨x,v,hlo,hhi,Nat.pos_of_dvd_of_pos hother hpow,hvsmall,hother,hv⟩
+  · rintro ⟨x,u,hlo,hhi,_,_,hd,hr⟩
+    exact ⟨x,u,hlo,hhi,hd,hr⟩
+
 end SierpinskiSingleDivisor
