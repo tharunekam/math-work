@@ -1,0 +1,99 @@
+{
+  "name": "Check real weighted apex-deleted bounds 27/800 and 5/128",
+  "on": {
+    "push": {
+      "branches": [
+        "proof/erdos128-apex-two-real-native"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w9061605/verification/apex-two-real-native/**",
+        ".github/workflows/apex-two-real-native.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "apex-two-native-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "native": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 240,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/apex-two-real-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "packets",
+            "ref": "f6edfe5e423b6f486660a3428e1fdd5ad0c0771a",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/certificates"
+          }
+        },
+        {
+          "name": "Generate seven real certificate proofs and both symmetry transfers",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/apex-two-real-native/generate.py packets/research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/certificates apex-sources"
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "prepare",
+            "ref": "1fa9bc3cf8301c5f40433fea6adbbc3c6a24d5ff",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Prepare the pinned native Mathlib environment",
+          "run": "python3 -I prepare/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile the proof and freshly import the two statements",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/apex-two-real-native/native.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "apex-native-sources-and-audit",
+            "path": "apex-sources/*.lean\napex-logs\nresult",
+            "if-no-files-found": "warn"
+          }
+        }
+      ]
+    }
+  }
+}
