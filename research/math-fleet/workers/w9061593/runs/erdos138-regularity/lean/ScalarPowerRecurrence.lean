@@ -382,7 +382,8 @@ private lemma offDiagPhase (f : ℕ → ℝ) {K:ℝ} {D R j k:ℕ}
       have first:1 ≤ m - j ∧ m - j ≤ R := by omega
       have second:1 ≤ m - k ∧ m - k ≤ R := by omega
       have rep:m-j=m-k+d := by omega
-      simp only [a,if_pos first,if_pos second,mul_conj_e,rep]
+      simp only [a,if_pos first,if_pos second,mul_conj_e]
+      rw [rep]
   rw [ident]
   exact (Complex.re_le_norm _).trans hc
 
@@ -582,7 +583,7 @@ theorem extract_phase_derivative (f:ℕ→ℝ) {A R:ℕ} (hA:1≤A) (hAR:8*A^2�
   have mid:(D:ℝ)*(R:ℝ)+(D:ℝ)^2*((R:ℝ)/(4*(A:ℝ)^2))=3*(D:ℝ)*(R:ℝ) := by
     rw [da]
     field_simp [apos.ne']
-    <;> ring
+    ring
   have dr:(D:ℝ)≤(R:ℝ) := by exact_mod_cast hAR
   have sm:((R+D:ℕ):ℝ)≤2*(R:ℝ) := by push_cast;linarith
   rw [lower] at lhs

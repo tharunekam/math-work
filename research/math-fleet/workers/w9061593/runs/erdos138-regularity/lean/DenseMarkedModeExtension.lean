@@ -55,7 +55,7 @@ theorem dense_derivative_mode_extension {G H:Type*}
     calc
       g (anchor s+s)-g (anchor s)=
           (g (anchor s+s)+g x)-g (anchor s)-g x := by abel
-      _ = _ := by rw [eq] <;> abel
+      _ = _ := by rw [eq]; abel
   have hf0:f 0=0 := by simp [f]
   have hf (s t:G) : f (s+t)=f s+f t := by
     obtain ⟨x,hx,hxs,hxst⟩:=dense_triple_translates A dense s t

@@ -28,7 +28,7 @@ theorem single_pair_collision_count {I G:Type*} [Fintype I] [DecidableEq I]
       (if i=j then 1 else 0)+
       (if i=a then (if j=b then 1 else 0) else 0)+
       (if i=b then (if j=a then 1 else 0) else 0) := by
-    split_ifs <;> simp_all [only]
+    split_ifs <;> simp_all
   have box (u v:I) : (∑ i:I,∑ j:I,if i=u then (if j=v then (1:ℂ) else 0) else 0)=1 := by
     calc
       _=∑ i:I,if i=u then (1:ℂ) else 0 := by
