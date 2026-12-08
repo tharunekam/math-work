@@ -19,3 +19,5 @@ node verify-band.mjs 2611 2750
 ```
 
 Existing graph constructions and their attribution are preserved in the [twenty-five ratio proof](../../paired/large-target-sieve/affine-strip/TWENTY-FIVE.md). These results have exact computational verification. The native Lean check of the preceding 116 specific graphs is tracked separately.
+
+The [additional graph witnesses](extra-graphs.json) give individual colorings at targets 2,766, 2,841, 2,917 and 2,994. For these 18 pairs the 512-vertex search in each of the first two classes exhausted its templates. The larger explicit graphs in the table are checked by the same edge-color and prefix-count enumeration. Their 3,792,964 finite edges and 771,988 class-prefix occupancies verify the listed pairs directly.

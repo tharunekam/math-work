@@ -1,5 +1,6 @@
 // Reconstruct the finite certificates from the two established coloring families.
 import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {factorTables, candidate, checkCandidate, mixedCandidate, checkMixed}
@@ -78,7 +79,22 @@ for (let d = 0; d <= 5 && remaining.length; d++) {
   }
   if (prepared.size) throw new Error("A graph obligation disappeared");
 }
-if (remaining.length) throw new Error("Uncovered explicit pairs: "+JSON.stringify(remaining));
+if (remaining.length) {
+  const stored = JSON.parse(readFileSync(new URL("./extra-graphs.json", import.meta.url), "utf8"));
+  const byPair = new Map(stored.map(row => [row[0]+":"+row[1], row]));
+  for (const {target, totals} of remaining) {
+    for (const total of totals) {
+      const row = byPair.get(target+":"+total);
+      if (!row) throw new Error("Uncovered explicit pair: "+target+","+total);
+      const [, , a, b, markers, code] = row;
+      const checked = verifyGraph([target], total, a, b, markers, code);
+      summary.graphEdges += checked.edges;
+      summary.graphPrefixes += checked.patterns;
+      summary.graphs++;
+      record(row);
+    }
+  }
+}
 if (summary.constant+summary.ordered+summary.graphs !== summary.exceptions) throw new Error("Incomplete coverage");
 summary.witnessSha256 = fingerprint.digest("hex");
 console.log(JSON.stringify(summary));
