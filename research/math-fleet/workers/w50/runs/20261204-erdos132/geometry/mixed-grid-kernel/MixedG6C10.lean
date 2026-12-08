@@ -1,0 +1,8 @@
+import MixedGridCore
+namespace Erdos132.MixedGridCore.MixedG6C10
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+def data : Case := ⟨659457, [659712, 0, 1024, 0, 32768, 82432, 32768, 1024, 1, 32, 262276, 0, 1, 0, 32, 524368, 32, 1, 1024, 32769], [1048575, 1048575, 1048575, 1048575, 1048575, 786175, 1048575, 1048575, 1014751, 1014783, 1047807, 1048575, 1048575, 1048575, 1048575, 785663, 1048575, 1048575, 1015775, 1048575], [257, 4097, 131073, 524289, 1028, 32784, 544, 16416, 65568, 32832, 1152, 263168, 557056]⟩
+theorem grade : coreExcluded data = true := by decide +kernel
+#print axioms grade
+end Erdos132.MixedGridCore.MixedG6C10
