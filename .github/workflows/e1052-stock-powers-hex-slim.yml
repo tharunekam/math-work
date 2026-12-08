@@ -1,0 +1,65 @@
+name: Compile all 129 hexadecimal E1052 child power proofs directly
+on:
+  push:
+    branches: [verification/w9061598-stock-hex-powers-slim]
+permissions:
+  contents: read
+jobs:
+  modular:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e823d226a5259a35cfba8ea55ab3b31e69f77ed7
+          path: material
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/AllHexPowers.lean
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+      - name: Restore the authenticated exact Lean 4.33.1 binary and Mathlib ZMod dependency cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c - > results/archive.txt
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean.txt
+          (cd mathlib && lake exe cache get Mathlib.Data.ZMod.Basic) >results/cache.log 2>&1 || { tail -80 results/cache.log; exit 1; }
+      - name: Verify the 129 exponent identities and audit their imported declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C material rev-parse HEAD)" = 'e823d226a5259a35cfba8ea55ab3b31e69f77ed7'
+          test "$(git -C mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(git -C material hash-object 'research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/AllHexPowers.lean')" = 1de4ec3d24661eca5c059e02c3d2d55d9f8369b6
+          cp 'material/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/AllHexPowers.lean' mathlib/AllHexPowers.lean
+          (cd mathlib && lake env lean --root=. -DwarningAsError=true -o .lake/build/lib/lean/AllHexPowers.olean AllHexPowers.lean) 2>&1 | tee results/compile.log
+          python3 -I - <<'PY'
+          from pathlib import Path
+          Path("mathlib/PowerAudit.lean").write_text("import AllHexPowers\n"+"".join(f"#print axioms E1052.HexPowers.power_{i:03d}\n" for i in range(129)))
+          PY
+          (cd mathlib && lake env lean --root=. -DwarningAsError=true PowerAudit.lean) 2>&1 | tee results/axioms.log
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import re
+          text=Path("results/axioms.log").read_text()
+          for i in range(129):
+              name=f"E1052.HexPowers.power_{i:03d}"
+              rows=re.findall("'"+re.escape(name)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",text)
+              assert len(rows)==1 and set(x.strip() for x in rows[0].split(",") if x.strip())<={"Classical.choice","Quot.sound","propext"}
+          print("E1052_KERNEL_HEX_POWERS",129)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1052-native-129-hexadecimal-power-certificates
+          path: results/
