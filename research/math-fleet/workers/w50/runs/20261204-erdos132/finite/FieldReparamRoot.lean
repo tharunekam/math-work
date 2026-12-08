@@ -17,7 +17,7 @@ theorem reduced_eval {m : Modulus} (t : ℝ) {v : V} (closed : Closed m v) :
 /-- Each real root of the original factor gives the normalized coordinate and
 a positive multiplier, with equality of all four evaluated palette entries. -/
 theorem projective_root {r : Change} {m : Model} (checked : r.check=true)
-    (data : matches r m=true) (closed : ∀ v∈m.palette, Closed m.m v)
+    (data : «matches» r m=true) (closed : ∀ v∈m.palette, Closed m.m v)
     {u : ℝ} (original : eval u r.original=0) :
     let t := (u-(r.shift:ℝ))/(r.dilation:ℝ)
     0<(r.divisor:ℝ) ∧ equation m.m t=0 ∧
