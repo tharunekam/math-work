@@ -83,8 +83,9 @@ theorem three_unmatched_maximal_moments (S : Finset Plane) (m : ℕ) (many : 5�
     obtain ⟨zt,maxZ⟩ := mem_filter.mp hz
     have rev := (matching_moment_le_iff T liveT p z).mp (maxZ p pt)
     have upperZ := bound z zt
-    rw [dist_comm O z] at upperZ ⊢
-    exact mem_filter.mpr ⟨ends_subset inside zt,le_antisymm upperZ rev⟩
+    rw [dist_comm O z] at upperZ
+    have radius : dist O z=R := (dist_comm O z).trans (le_antisymm upperZ rev)
+    exact mem_filter.mpr ⟨ends_subset inside zt,radius⟩
   have width := (three_unmatched_outer_shell S m many size D a inside pairs upper scarce O R bound).2
   have le := card_le_card circle
   omega
