@@ -172,11 +172,13 @@ private theorem block (b : Fin 81) (i : ℕ) (inside : i<128) (last : 1+128*b.va
   · exact B77.obstruction ⟨i,inside⟩
   · exact B78.obstruction ⟨i,inside⟩
   · exact B79.obstruction ⟨i,inside⟩
-  · exact B80.obstruction ⟨i,by omega⟩
+  · change 1+128*80+i<10291 at last
+    exact B80.obstruction ⟨i,by omega⟩
 
 theorem all_smaller {d : ℕ} (pos : 0<d) (endpt : d<10291) : Fails d (limit d) := by
   have eq : 1+128*((d-1)/128)+(d-1)%128=d := by omega
-  have z := block ⟨(d-1)/128,by omega⟩ ((d-1)%128) (by omega) (by omega)
+  have z := block ⟨(d-1)/128,by omega⟩ ((d-1)%128) (by omega)
+    (by change 1+128*((d-1)/128)+(d-1)%128<10291; omega)
   change Fails (1+128*((d-1)/128)+(d-1)%128) (limit (1+128*((d-1)/128)+(d-1)%128)) at z
   rwa [eq] at z
 

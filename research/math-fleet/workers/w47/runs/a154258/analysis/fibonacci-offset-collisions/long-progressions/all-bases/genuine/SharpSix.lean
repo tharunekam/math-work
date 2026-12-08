@@ -32,7 +32,7 @@ private theorem same_coordinate {s t v w : ℕ} (a : Cover s t) (b : Cover v w)
   have val := congrArg Fin.val eq
   unfold color at val
   unfold Cover at a b
-  split_ifs at val <;> simp_all <;> omega
+  split_ifs at val <;> simp_all
 
 theorem no_seven (p s t : Fin 7 → ℕ) (si : Function.Injective s) (ti : Function.Injective t)
     (pr : ∀ k, (p k).Prime) (odd : ∀ k, Odd (p k)) (elig : ∀ k, Eligible (s k) (t k))
@@ -45,7 +45,7 @@ theorem no_seven (p s t : Fin 7 → ℕ) (si : Function.Injective s) (ti : Funct
     · exact si h
     · exact ti h
   have impossible := Fintype.card_le_of_injective f inj
-  simpa using impossible
+  simp at impossible
 
 #print axioms six_vertices
 #print axioms no_seven
