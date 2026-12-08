@@ -30,9 +30,9 @@ theorem twelve_punctured_orbit (u : Nat → ℂ) (L H J : ℝ) (positive : 0<L)
     have e8 := periodic 6 (by decide)
     have e9 := periodic 7 (by decide)
     have sum2 : displacement u 2=u 0+u 1 := by simp [displacement]
-    have sum3 : displacement u 3=2*u 0+u 1 := by simp [displacement,e9,e8,e7,e6,e5,e4,e3,e2] <;> ring
-    have sum5 : displacement u 5=3*u 0+2*u 1 := by simp [displacement,e9,e8,e7,e6,e5,e4,e3,e2] <;> ring
-    have sum8 : displacement u 8=4*(u 0+u 1) := by simp [displacement,e9,e8,e7,e6,e5,e4,e3,e2] <;> ring
+    have sum3 : displacement u 3=2*u 0+u 1 := by simp [displacement,e2] <;> ring
+    have sum5 : displacement u 5=3*u 0+2*u 1 := by simp [displacement,e4,e3,e2] <;> ring
+    have sum8 : displacement u 8=4*(u 0+u 1) := by simp [displacement,e7,e6,e5,e4,e3,e2] <;> ring
     have sum10 : displacement u 10=5*(u 0+u 1) := by simp [displacement,e9,e8,e7,e6,e5,e4,e3,e2] <;> ring
     exact no_alternating_metric ((first 0 (by decide)).trans (first 1 (by decide)).symm)
       (sum2 ▸ distinct2) (by rwa [←sum10,←sum3]) (by rwa [←sum8,←sum5])
@@ -48,7 +48,10 @@ theorem twelve_punctured_orbit (u : Nat → ℂ) (L H J : ℝ) (positive : 0<L)
     intro one
     apply no_period
     intro i hi
-    rw [steps (i+2) hi,steps i (by omega),one,one_pow,one_pow]
+    have left := steps (i+2) hi
+    have right := steps i (by omega)
+    rw [one,one_pow,mul_one] at left right
+    exact left.trans right.symm
   have unit : sq q=1 := by
     have same := (first 1 (by decide)).trans (first 0 (by decide)).symm
     have initial := steps 1 (by decide)
