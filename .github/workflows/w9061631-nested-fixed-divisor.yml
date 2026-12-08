@@ -37,7 +37,7 @@ jobs:
           test "$(git hash-object NestedSieveRoots.lean)" = e8560cda3a526bf7c1e372b4d6713125e729c72c
           test "$(git hash-object NestedSieveWheel.lean)" = 8d3745020025a051369f87f876deeb0f16ad80eb
           test "$(git hash-object NestedFixedDivisor.lean)" = cc97f0661abd503be9c98e9c20d206dbc49c419b
-          node verify-fixed-divisor.mjs >"$GITHUB_WORKSPACE/evidence/fixed-divisor.json"
+          node verify-fixed-divisor.mjs "$GITHUB_WORKSPACE/evidence/fixed-divisor.json"
           cmp fixed-divisor.json "$GITHUB_WORKSPACE/evidence/fixed-divisor.json"
           node verify-local.mjs >"$GITHUB_WORKSPACE/evidence/local-replay.json"
           cmp local-replay.json "$GITHUB_WORKSPACE/evidence/local-replay.json"
