@@ -9,6 +9,7 @@ function cell(f,ws,eq,pos){const tests=new Map(),sites=[],count=Array(8).fill(0)
  for(const [r,i,j]of ws){const X=sub(add(f.L[r],[f.D]),f.L[i]),Y=sub(add(f.L[r],f.T),f.L[j]);if(eq(sub(sc(Y,f.D),mul(f.C,X)))||eq(sub(mul(f.T,X),mul(f.C,Y))))continue;const norm=sub(f.metric(X,Y),sc(mul(f.L[r],f.H),4n*f.D));if(!eq(norm)){put(norm);continue;}sites.push({r,X,Y});count[r]++;}
  if(count.reduce((n,x,i)=>n+Math.min(f.cap[i],x),0)<12)return {hit:false,tests,n:sites.length};
  const adj=[];for(let i=0;i<sites.length;i++){adj[i]=[];const a=sites[i];for(let j=0;j<i;j++){const b=sites[j],p=f.metric(sub(a.X,b.X),sub(a.Y,b.Y)),ds=f.L.map(q=>sub(p,sc(mul(q,f.H),4n*f.D)));adj[i][j]=ds.some(eq);if(!adj[i][j])for(const q of ds)put(q);}}
- const N=Array(8).fill(0);function visit(ids,n){if(n>=12)return true;for(let j=0;j<ids.length&&n+ids.length-j>=12;j++){const i=ids[j],r=sites[i].r;if(N[r]>=f.cap[r])continue;N[r]++;const ok=visit(ids.slice(j+1).filter(k=>adj[k][i]),n+1);N[r]--;if(ok)return true;}return false;}return {hit:visit(sites.map((_,i)=>i),0),tests,n:sites.length};}
+ return {hit:require('./incidence.js').clique(f,sites,adj,eq),tests,n:sites.length};}
+
 function restrict(s,l){if(!l.length)return s;const cut=G.section(l),f=p=>G.pull(p,cut);return {...s,D:s.D*cut.D,L:s.L.map(f),T:f(s.T),C:f(s.C),dim:cut.free.length};}
 module.exports={Z,admissible,measurements,words,cell,restrict};
