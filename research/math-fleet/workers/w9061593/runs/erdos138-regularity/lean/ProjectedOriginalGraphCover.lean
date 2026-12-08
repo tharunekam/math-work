@@ -54,4 +54,27 @@ theorem cover_projected_original_graph {X Y : Type*} (P : Finset (X × Y))
           · exact Or.inr ⟨s,List.mem_cons_of_mem _ hs,yes,eq⟩
   exact loop P.card P Subset.rfl rfl
 
+
+theorem cover_original_graph_by_prescribed_selectors {X Y : Type*} [Nonempty Y] (P : Finset (X × Y))
+    (model : Finset X → (X → Y) → Prop) {T u : ℕ} (up : 0<u)
+    (restrict : ∀ (S : Finset X) (f : X → Y), T ≤ S.card → (∀ x ∈ S, (x,f x) ∈ P) →
+      ∃ D ⊆ S, u ≤ D.card ∧ model D f) :
+    ∃ (M : List (Finset X × (X → Y))) (R : Finset (X × Y)), R ⊆ P ∧
+      (R.image Prod.fst).card<T ∧ M.length*u ≤ P.card ∧
+      (∀ s ∈ M, u ≤ s.1.card ∧ model s.1 s.2 ∧ ∀ x ∈ s.1, (x,s.2 x) ∈ P) ∧
+      ∀ x ∈ P, x ∈ R ∨ ∃ s ∈ M, x.1 ∈ s.1 ∧ x.2=s.2 x.1 := by
+  classical
+  apply cover_projected_original_graph P model up
+  intro R sub size
+  let S := R.image Prod.fst
+  have has (x : X) (hx : x ∈ S) : ∃ y, (x,y) ∈ R := by
+    obtain ⟨⟨v,y⟩,hh,e⟩ := mem_image.mp hx
+    change v=x at e
+    exact ⟨y,e ▸ hh⟩
+  let f (x : X) := if h : x ∈ S then (has x h).choose else Classical.choice inferInstance
+  have hit (x : X) (hx : x ∈ S) : (x,f x) ∈ R := by
+    simpa only [f,dif_pos hx] using (has x hx).choose_spec
+  obtain ⟨D,inside,mass,law⟩ := restrict S f size (fun x hx => sub (hit x hx))
+  exact ⟨D,f,mass,law,fun x hx => hit x (inside hx)⟩
+
 end E138Regularity.PhysicalProbeSampling
