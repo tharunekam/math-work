@@ -176,4 +176,7 @@ function projectedSixHigh(N,pins,q){
  return {N,pins,p:String(p),k:String(k),w:String(w),g:String(g),phi,exp,grades};
 }
 
+module.exports={sixSmallHosts,projectedSixHigh};
+if(require.main===module){
 const assert=require('node:assert/strict');const rows=[];for(let k=1;k<=6;k++)rows.push(...circularGapCensus(6,k,8).term);const models=normalizedCircleCharts(rows.filter(x=>x.rays.length<=2),6,0),P=sixSmallHosts(models);const grades=[];for(const {N,pins} of P){const D=new Set();for(const [i,a] of pins.entries())for(const b of pins.slice(i+1)){const d=Math.abs(a-b);D.add(Math.min(d,N-d));}if(D.size>=7)grades.push(projectedSixHigh(N,pins,D.size));}assert.equal(rows.length,1661);assert.equal(P.length,247);assert.equal(grades.length,190);assert.equal(grades.flatMap(v=>v.grades).length,841);assert(grades.every(v=>v.grades.every(g=>g.maximum<=1)));console.log(JSON.stringify({sections:rows.length,hosts:P.length,high:grades.length,grades:841,max:1}));
+}
