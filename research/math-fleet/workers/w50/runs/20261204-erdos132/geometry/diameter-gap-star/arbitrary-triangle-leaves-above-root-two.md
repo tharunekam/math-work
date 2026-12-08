@@ -1,0 +1,21 @@
+# Equilateral diameter triangles with leaves at arbitrary corners
+
+Let the nonisolated diameter graph of a planar set A consist of an equilateral triangle and any number of leaves attached to its corners. If its diameter/second-distance ratio D lies in [√2,φ), its second distance has multiplicity at most n. At φ the same conclusion below holds except in the explicitly identified two-leaf equality pattern, where the separate induced-path pentagon theorem gives the required second rare distance. Above φ a triangle has leaves at at most one hub; the one-hub proof below applies up to √3 and the previous large-gap theorem applies beyond. Normalize the second distance to one.
+
+Let C₀,C₁,C₂ be the corners and R=D/√3 the circumradius. For an isolate z at distance s from their circumcenter, one corner makes an angle at least 120° with its radius vector. The opposite squared site distance is thus at least s²+R²+Rs. All three corner distances are at most 1, so s<1/2: at s=1/2 one already has 1/4+2/3+sqrt(2/3)/2>1. Consequently no isolate pair has length 1. Every isolate is strictly inside the triangle, since its distance to any corner is at most 1 and the opposite altitude is √3 D/2>1. A prescribed pair of corners has at most one common unit neighbor inside the triangle, because the two circle intersections are on opposite sides of the line joining the corners. Giving each of the i isolates a first unit spoke freely, and charging additional spokes to distinct pairs of triangle corners, bounds the number of isolate-to-triangle unit pairs by i+3.
+
+All leaves at a given hub lie in the open 60-degree arc of its diameter circle between the other two corners. A leaf has distance at most 1 from both those corners. Put β=2 arcsin(1/(2D)); one has 30°<β<42° in the stated range. Its angle from either end of that 60-degree arc therefore lies in [60°−β,β]. The interval width is 2β−60°<β, so no two same-hub leaves have distance 1. An isolate cannot be unit to an open-arc leaf: viewed from its hub all these directions, including the two end corners, make acute angular differences from the isolate by the unit disk bounds. The maximum distance along the short arc is achieved strictly at an endpoint. Its two endpoint distances are already ≤1.
+
+## At most two hubs have leaves
+
+Take leaves P,Q at different hubs A,B. Write x=angle BAP and y=angle ABQ, measured into the triangle's 60-degree angle at their respective hubs. The normalized square of their separation is
+
+    |P−Q|²/D² = 3+2cos(x+y)−2cos x−2cos y.
+
+If x+y≤60° this is at least (2cos((x+y)/2)−1)²≥(√3−1)² using the sum-of-cosines identity. But D(√3−1)>1 already at D=√2. Thus x+y>60°. Picking one leaf at each of three different hubs would give three such strict inequalities. At each hub its two measured angles add to 60°, so the sum of their left sides would equal exactly 180°. Hence at most two hubs can have leaves.
+
+For just one active hub, a leaf cannot be unit to both other corners: that requires its arc angle to be 30° and β=30°, whereas β>30° here. There are no other unit leaf incidences, so ℓ leaves contribute at most ℓ, giving m₁≤i+3+ℓ=n. Zero active hubs is included.
+
+For exactly two active hubs A,B let C denote the third corner. No A leaf can be unit to C, since that gives x=60°−β, while every B leaf has y≤β, contradicting x+y>60°. The symmetric statement holds at B. Thus there is at most one unit incidence from the A group to B (x=β) and one from the B group to A. There is at most one cross-leaf unit pair: the displayed squared separation decreases strictly in each angle since its partial derivative in x is 2(sin x−sin(x+y))<0, and similarly for y; here x+y≤2β<84°. Only the two smallest angles can realize its maximum. For ℓ≥3 these three incidences are within the allowance ℓ. If ℓ=2 there is one leaf at each hub. Three unit incidences would force x=y=β and then |P−Q|=D(2cos β−1)=D−1/D<1 when D<φ, a contradiction. In either case m₁≤i+3+ℓ=n. At D=φ the two leaf edges along the hubs form an induced diameter path through A,B and the separate pentagon threshold theorem covers its configuration.
+
+All arguments here are ordinary geometric deductions. The public Lean working branch has selected path and finite arithmetic modules, but no end-to-end kernel grade for this triangle counting result.
