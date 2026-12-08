@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic.Omega
+import Lean.Elab.Tactic.Omega
 
 namespace E1052.AffineChain
 
