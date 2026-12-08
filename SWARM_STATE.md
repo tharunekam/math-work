@@ -132,3 +132,8 @@ OPEN FOR LEAN FORMALIZATION (research milestone; released sess-20261208-1057-839
 ### Sharper finite descendant-forest interval using a larger cutoff
 
 CLAIMED(sess-20261208-1203-6d2989, 2026-12-08T12:17:21Z). Distinct research scope: refine the existing descendant-forest deficit interval by exact admissible-closure enumeration with a larger cutoff and sharper remaining-width bounds. Preserve all proof and publication ownership; no registered filing. Inputs: descendant-forest/README.md and verify.py at 55a9b65d133ae26009b8caf4460dcc797f01e15e.
+
+
+### Binary-anchor complement bound for level-18 forest
+
+CLAIMED(sess-20261208-1230-fe76d791, 2026-12-08T12:30:03Z). Disjoint scope: use the forced binary descendants 3,5,7,13 when 3 divides the binary exponent to bound the Euler product of the level-18 forest from above and exclude initial valuation deficits by an exact dyadic interval. No changes to the other session's larger-cutoff closure search or publication scopes.
