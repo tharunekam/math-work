@@ -1,0 +1,90 @@
+{
+  "problem": "erdos-132",
+  "proofStatus": "Independent computational cross-check of a conditional route",
+  "source": {
+    "repository": "alonamit1729/planar-distance-sets",
+    "commit": "f60293a1805d5574a842e128c09d9d1d884dc78c",
+    "input": "seven-distances/data/L10.json",
+    "inputGitBlob": "b49a49d183e5d6a8187af99674c472ea651765d8",
+    "patterns": 228,
+    "physicalEmbeddings": 282
+  },
+  "work": {
+    "repository": "tharunekam/math-work",
+    "facetChecker": "aa882120f6e7b2c781f352db53d6f35a169a8c4f",
+    "physicalChecker": "7f9ef5662671a0f4fda7a6446788aa034f0c5aed"
+  },
+  "localExecutions": [
+    {
+      "command": "node facet-closure.mjs seven-distances/data/L10.json classes.json > closure.json",
+      "exit": 0,
+      "classesSHA256": "df1c9539c36ec632b3c5719c291660d57455c34ab9da2f7720c49231d4c33b49",
+      "stdoutSHA256": "015309c036375d54e1483ddd30d0da27da6bc116a03c3f1593fa5d29a417c4e5"
+    },
+    {
+      "command": "python -u seven-distances/six/six_distances.py > physical.out",
+      "exit": 0,
+      "stdoutSHA256": "94144247ac58c45f033651b781443130e3cca80c0266c4ad72658e2891608a24",
+      "shapeCounts": {
+        "11,5": 4,
+        "11,6": 64,
+        "12,5": 1,
+        "12,6": 14,
+        "13,6": 3
+      }
+    },
+    {
+      "command": "python -u crosscheck-exact.py seven-distances classes.json > physical-patterns.json",
+      "exit": 0,
+      "stdoutSHA256": "1c42cbb4cce02671132bdea7b00dad32e6ac5e7b5395da28b1d902fe6ea58899",
+      "comparison": "Every abstract pattern agrees up to isomorphism with a pattern rebuilt from exact algebraic coordinates, with zero missing or extra patterns."
+    }
+  ],
+  "counts": [
+    {
+      "n": 11,
+      "patterns": 62,
+      "validExtensionsBeforeIsomorphism": 606,
+      "rareCountHistogram": {
+        "2": 1,
+        "3": 6,
+        "4": 38,
+        "5": 13,
+        "6": 4
+      }
+    },
+    {
+      "n": 12,
+      "patterns": 15,
+      "validExtensionsBeforeIsomorphism": 92,
+      "rareCountHistogram": {
+        "3": 2,
+        "4": 9,
+        "5": 1,
+        "6": 3
+      }
+    },
+    {
+      "n": 13,
+      "patterns": 3,
+      "validExtensionsBeforeIsomorphism": 6,
+      "rareCountHistogram": {
+        "3": 1,
+        "5": 1,
+        "6": 1
+      }
+    },
+    {
+      "n": 14,
+      "patterns": 0,
+      "validExtensionsBeforeIsomorphism": 0,
+      "rareCountHistogram": {}
+    }
+  ],
+  "argument": "Restrict a (k+1)-vertex complete graph first by its last vertex and then by the last old vertex. Both k-facets occur one level below and their (k-1)-vertex intersection admits an isomorphism consistent with the same six-colour palette. All such isomorphisms, colours of the remaining edge, and all other k-facets are checked. The 3 thirteen-site patterns have respectively 3, 5, 6 rare colours. At fourteen sites a one-rare example must have at most six colours after the seven-colour pair-budget equality case is excluded by the unique-diameter theorem.",
+  "remainingKernelDependencies": [
+    "Geometric completeness of the 228 ten-site, at-most-six-distance patterns from the external publication's mixed-Gram exclusion corpus",
+    "Soundness and exhaustive checking of the facet-extension recurrence in Lean",
+    "Canonical planar rare-count transfer and the unique-diameter endpoint at order fourteen"
+  ]
+}
