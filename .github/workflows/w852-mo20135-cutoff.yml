@@ -1,0 +1,131 @@
+name: Check the sharp hereditary graph cutoff
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-mo20135-cutoff.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the frozen cutoff sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d080575bab1891acf60dda189d9db9328b44b831
+          path: sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/research/mo20135-cutoff
+      - name: Check out the exact counting statement and accepted W06 proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f8b07aa54be949b34e070dfe72771aefabf355f2
+          path: donor
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/statements/mo-20135.lean
+            /verification/oma-publication/proofs/mo-20135.lean
+            /verification/oma-publication/receipts/mo-20135.json
+      - name: Check out the registered Lean environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate every source and replay finite counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts formal/OMAStatements
+          target=sources/research/math-fleet/workers/w852/research/mo20135-cutoff
+          donor=donor/verification/oma-publication
+          test "$(git -C sources rev-parse HEAD)" = "d080575bab1891acf60dda189d9db9328b44b831"
+          test "$(git -C donor rev-parse HEAD)" = "f8b07aa54be949b34e070dfe72771aefabf355f2"
+          test "$(git -C formal rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git hash-object "$target/Cutoff.lean")" = "4253f65a2902d5f2791f3109450c96f65ef2fc39"
+          test "$(git hash-object "$target/CutoffConverse.lean")" = "1a17e94c19ae6bbe162725a38b0cb99ce68a857f"
+          test "$(git hash-object "$target/cutoff.md")" = "2fe38ed2599ee3693e4ec16ec92e69b0c4a2dff1"
+          test "$(git hash-object "$target/cutoff-checks.mjs")" = "87c62f80996df80d51844dbb9b03062e014477b0"
+          test "$(git hash-object "$target/cutoff-checks.json")" = "9b0e09084006e5f849ec3761b81baa62b1eec57b"
+          test "$(git hash-object "$donor/statements/mo-20135.lean")" = "529d6d909b077cf45590c65377c1726e94a9b700"
+          test "$(git hash-object "$donor/proofs/mo-20135.lean")" = "4e34364372a2305edbbf3ee029f75f55ae2a5883"
+          echo "ce6ed612268af5ca81ac4530edde24282547c6c03e78b9d8736d6d87e10d5588  $donor/receipts/mo-20135.json" | sha256sum -c -
+          jq -e '.verdict == "accepted" and .theorem == "OMA.solution" and (.errors | length == 0)' "$donor/receipts/mo-20135.json"
+          git -C sources rev-parse HEAD > receipts/source-commit.txt
+          git -C donor rev-parse HEAD > receipts/donor-commit.txt
+          git -C formal rev-parse HEAD > receipts/formal-commit.txt
+          node "$target/cutoff-checks.mjs" | tee receipts/finite-checks.json
+          cmp "$target/cutoff-checks.json" receipts/finite-checks.json
+          cp "$donor/statements/mo-20135.lean" formal/OMAStatements/S_mo_20135.lean
+          cp "$donor/proofs/mo-20135.lean" formal/MO20135Counting.lean
+          cp "$target/Cutoff.lean" "$target/CutoffConverse.lean" formal/
+          cat > formal/CutoffAudit.lean <<'LEAN'
+          import CutoffConverse
+          #print axioms OMA.solution
+          #print axioms MO20135Cutoff.local_card_le
+          #print axioms MO20135Cutoff.uniform_sublinear
+          #print axioms MO20135Cutoff.reconstruct
+          #print axioms MO20135Cutoff.cover_bound
+          #print axioms MO20135Cutoff.block_bound
+          #print axioms MO20135Cutoff.uniform_factorial_cap
+          #print axioms MO20135Cutoff.necessary_sublinear
+          #print axioms MO20135Cutoff.classification
+          LEAN
+      - name: Install exact upstream Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=lean-4.33.1-linux.tar.zst
+          curl --fail --retry 3 -L -o "$RUNNER_TEMP/$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the exact modules and audit all theorem dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipts/lean-version.txt
+          grep -F '819816b2e0a3' receipts/lean-version.txt
+          cd formal
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../receipts/mathlib-commit.txt
+          test "$(cat ../receipts/mathlib-commit.txt)" = "0df444a360eaa60ab8c11dca51a86af692955474"
+          lake env bash -euo pipefail -c '
+          export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+          for mod in OMAStatements/S_mo_20135 MO20135Counting Cutoff CutoffConverse CutoffAudit; do
+            opts=(-j1 -DElab.async=false)
+            case "$mod" in Cutoff*) opts+=(-DwarningAsError=true) ;; esac
+            echo "lean ${opts[*]} -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
+            lean "${opts[@]}" -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/${mod##*/}.log"
+          done
+          '
+          cd ..
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          names = ["OMA.solution","MO20135Cutoff.local_card_le","MO20135Cutoff.uniform_sublinear","MO20135Cutoff.reconstruct","MO20135Cutoff.cover_bound","MO20135Cutoff.block_bound","MO20135Cutoff.uniform_factorial_cap","MO20135Cutoff.necessary_sublinear","MO20135Cutoff.classification"]
+          log = Path("receipts/CutoffAudit.log").read_text()
+          axioms = {}
+          for name in names:
+              pattern = re.escape("'" + name + "'") + r" (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              match = re.search(pattern, log)
+              assert match, (name, log)
+              deps = {x.strip() for x in (match[1] or "").split(",") if x.strip()}
+              assert deps <= {"propext", "Classical.choice", "Quot.sound"}, (name, deps)
+              axioms[name] = sorted(deps)
+          Path("receipts/axioms.json").write_text(json.dumps(axioms, indent=2))
+          PY
+          echo 0 > receipts/exit.txt
+      - name: Preserve commands, compiler output, axiom results and counts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo20135-sharp-cutoff
+          path: receipts/
+          if-no-files-found: error
