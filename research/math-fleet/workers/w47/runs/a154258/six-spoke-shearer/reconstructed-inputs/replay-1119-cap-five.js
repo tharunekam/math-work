@@ -1,0 +1,11 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
+const {jointResidueCensus}=require("./joint-cyclotomic-census.js");
+const {auditStreaming}=require("./audit-streaming-crt.js");
+const degrees=[4,6,7,8,10,12,14,15,16,17,18,20,21,24,30,34,36,40,42,45,48,56,60],base=read("1119-partial-orders.json"),n=BigInt(base.cofactor);
+const rows=degrees.map(d=>read("1119-synchronized-degree-"+d+".json").joint);
+const census=jointResidueCensus(n,base.orders,rows),audit=auditStreaming(n,base.orders,rows,census);
+const expected=read("1119-joint-cap-5.json");
+if(JSON.stringify({degrees,census,audit})!==JSON.stringify(expected)||census.primitive_cap!==5||audit.primitive_cap!==5||String(census.classes)!=="257040"||String(census.modulus).length!==232)throw Error("five-factor receipt");
+console.log("23 synchronized field degrees, 257040 CRT classes, 232-digit modulus, primitive cap five");
