@@ -40,20 +40,6 @@ for name in names:
 fallback = {}
 for path in packet.rglob("*.lean"):
     fallback.setdefault(path.stem, []).append(path)
-upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"
-if mode == "endpoint":
-    provider_dir = build / "fishburn-provider"
-    provider_dir.mkdir()
-    original = provider_dir / "upstream.lean"
-    published = provider_dir / "ConvexRigidityPublished.lean"
-    endpoint = f"repos/lefttosolve2/open-math-agents/contents/proofs/erdos-132.R1.H1.R1.H3.lean?ref={upstream}"
-    with original.open("wb") as destination:
-        subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", endpoint], stdout=destination, check=True)
-    subprocess.run([sys.executable, str(packet / "certificates/near-convex/prepare_provider.py"),
-                    str(original), str(published)], check=True)
-    if hashlib.sha256(published.read_bytes()).hexdigest() != "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72":
-        raise ValueError("canonical Fishburn provider mismatch")
-    local["ConvexRigidityPublished"] = [published]
 ordered = []
 visited = set()
 visiting = set()
@@ -99,7 +85,7 @@ for name, path in ordered:
     records.append(dict(module=name, command=command, source_sha256=sha, exit_status=check.returncode))
     (receipts / "receipt.json").write_text(json.dumps(dict(commit=env["GITHUB_SHA"], lean=version, mathlib=mathlib_sha,
         scope=mode, matching_commit="69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c",
-        fishburn_upstream_commit=upstream, modules=records), indent=2) + "\n")
+        modules=records), indent=2) + "\n")
     check.check_returncode()
     subprocess.run(["python3", str(packet / "checks/audit_lean_log.py"), str(dest), str(log)], check=True)
     if name in targets:

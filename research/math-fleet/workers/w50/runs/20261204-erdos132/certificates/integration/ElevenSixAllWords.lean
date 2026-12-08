@@ -1,6 +1,6 @@
 import ElevenSixMatching
 import FieldCatalogueEmbedding
-import NearPerfectComplete
+import NearPerfectMatching
 
 namespace Erdos132.ElevenSixMaximum
 open Finset Erdos132.PlanarGram (Plane)
@@ -48,8 +48,8 @@ theorem all_words (w : ℕ) : GlobalRootExcluded 6 w := by
   have pos : 0<R 4 := (c.positive 0 (by decide)).trans (c.top 0 (by decide))
   have upper := upper_of_context c
   obtain ⟨f,inside,pairs⟩ := five_pairs A (R 4) pos upper c.size c.rare cap
-  have two := Erdos132.NearPerfectMatching.matching_covers_all_but_two A 5
-    (by rw [c.size]; decide) (by rw [c.size]; decide) (R 4) f inside pairs upper
+  have two := Erdos132.NearPerfectMatching.odd_matching_large A 5 (by decide)
+    (by rw [c.size]; decide) (R 4) f inside pairs upper
   have one := only_diameter_rare c
   omega
 

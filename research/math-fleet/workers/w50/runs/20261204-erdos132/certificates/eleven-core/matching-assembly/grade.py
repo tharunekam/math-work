@@ -59,19 +59,6 @@ fallback = defaultdict(list)
 for path in evidence.rglob("*.lean"):
     if "verification" not in path.relative_to(evidence).parts:
         fallback[path.stem].append(path)
-upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"
-provider_dir = work / "fishburn-provider"
-provider_dir.mkdir()
-original = provider_dir / "upstream.lean"
-published = provider_dir / "ConvexRigidityPublished.lean"
-endpoint = f"repos/lefttosolve2/open-math-agents/contents/proofs/erdos-132.R1.H1.R1.H3.lean?ref={upstream}"
-with original.open("wb") as destination:
-    subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", endpoint], stdout=destination, check=True)
-subprocess.run([sys.executable, str(evidence / "certificates/near-convex/prepare_provider.py"),
-                str(original), str(published)], check=True)
-if hashlib.sha256(published.read_bytes()).hexdigest() != "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72":
-    raise ValueError("canonical Fishburn provider mismatch")
-add("ConvexRigidityPublished", published)
 classifier = provider/"certificates/five-colour/four-colour-amalgamation"
 complete = api("actions/runs/47775313861")
 if complete["conclusion"]=="success":
@@ -153,4 +140,4 @@ if not any("Erdos132.ElevenMatchingAssembly.minimum" in line for line in actual)
 (receipt/"grade.json").write_text(json.dumps({"stock_kernel":leanver,"sources":pins,
     "candidate":git(workspace/"bridge","rev-parse","HEAD"),"seven_provider":classification,
     "small_case_providers":records,"modules_checked_or_restored":len(reports),"targets":new,
-    "official_statement":spec["statement_blob"],"upstream_fishburn_commit":upstream},indent=2)+"\n")
+    "official_statement":spec["statement_blob"]},indent=2)+"\n")
