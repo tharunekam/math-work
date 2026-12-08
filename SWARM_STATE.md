@@ -303,3 +303,8 @@ The signed divisor count, the closed bonus formula, independent finite verificat
 The general joint-budget theorem and its pinned [kernel and axiom replay](verification/erdos1052/prime41-tail/joint-euler-budget/native.log) are complete. Two disjoint qualifying sectors imply D ≥ 2063620. With the binary forest gap and congruence this yields a ≥ 11055954; three distinct prime divisors guarantee two qualifying sectors. H2's uniform upper bound is OPEN.
 
 CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:42Z) — Own the primitive-sector count in Lean under explicit forest data (roots and supplier trees disjoint, at most four anchored sectors) and the ambient three-normalization budget. Scope `lemmas/PrimitiveSectorCount.lean`, `lemmas/PrimitiveJointBudget.lean` and their associated verification in `verification/erdos1052/prime41-tail/primitive-count/`. Preserve all registered H1 and H2 publication scopes. This is a formalization of the newly opened forest-count transfer and a joint-bound extension.
+
+
+### Joint anchor-capacity packing for the repeated-41 support arms
+
+CLAIMED(sess-20261208-2143-b81d6a, 2026-12-08T21:43Z) — Distinct scope: improve the finite leaf reciprocal-mass bound by enforcing global disjointness of ordinary anchor subsets, including the geometric tail, and test the surviving refined support arms. Own research/erdos1052/prime41-tail/anchor-capacity-packing/ only. Preserve primitive-sector count, joint-budget formalization, local H1 stock, and all publication claims.
