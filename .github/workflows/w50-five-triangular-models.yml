@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-five-triangular-models.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/EisensteinChartLinear.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ObservedRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TriangularChartModels.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/classify-triangular-charts.mjs
@@ -75,7 +76,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
-          for layout in incidence/real-metric-orders/ObservedRare finite/PlanarGram incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/TriangularModels finite/LatticeRareExamples incidence/real-metric-orders/TriangularChartModels; do
+          for layout in incidence/real-metric-orders/EisensteinChartLinear incidence/real-metric-orders/ObservedRare finite/PlanarGram incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/TriangularModels finite/LatticeRareExamples incidence/real-metric-orders/TriangularChartModels; do
             name="${layout##*/}"
             cp "$packet/$layout.lean" "$name.lean"
             sha256sum "$name.lean" | tee -a ../results/source-hashes.txt
