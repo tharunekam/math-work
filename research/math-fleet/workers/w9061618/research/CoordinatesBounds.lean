@@ -64,8 +64,8 @@ theorem Coordinates.word_injective (F : Coordinates) (grow : ∀ j,2^(2*j+1)<F.q
   have hr : 0<F.height r := ht ▸ hp
   have enough (h : Nat) (positive : 0<h) : 2^(h*h) < (moduli F.q 0 h).prod := by
     simpa using (modulus_growth F.q grow 0 h).2 positive
-  exact F.word_injective_of_mass pos cop pp rr (ps.trans_lt (enough _ hp))
-    (rs.trans_lt (enough _ hr)) same
+  exact F.word_injective_of_mass pos cop pp rr (Nat.lt_of_le_of_lt ps (enough _ hp))
+    (Nat.lt_of_le_of_lt rs (enough _ hr)) same
 
 end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.Coordinates.word_positive

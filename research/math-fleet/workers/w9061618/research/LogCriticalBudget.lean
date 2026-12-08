@@ -20,8 +20,9 @@ theorem width_step (k : ℕ) : width (k+1) ≤ width k+1 := by
   have grow := Nat.mul_lt_mul_of_pos_right cap (by decide : 0<2)
   have rhs : (2:ℕ)^((k+1).log2+2) = 2^((k+1).log2+1)*2 := Nat.pow_succ _ _
   have step : k+1+1 < 2^((k+1).log2+2) := by rw [rhs]; omega
-  have logstep := (Nat.log2_lt (Nat.succ_ne_zero (k+1))).mpr step
-  unfold width
+  have logstep : (k+1+1).log2 < (k+1).log2+2 :=
+    (Nat.log2_lt (Nat.succ_ne_zero (k+1))).mpr step
+  change (k+1+1).log2+1 ≤ ((k+1).log2+1)+1
   omega
 
 theorem width_gap {i j : ℕ} (h : i≤j) : width j ≤ width i+(j-i) := by
@@ -29,9 +30,8 @@ theorem width_gap {i j : ℕ} (h : i≤j) : width j ≤ width i+(j-i) := by
     induction d with
     | zero => simp
     | succ d ih =>
-      have s := width_step (i+d)
-      rw [Nat.add_succ]
-      omega
+      change width ((i+d)+1) ≤ (width i+d)+1
+      exact Nat.le_trans (width_step (i+d)) (Nat.succ_le_succ ih)
   simpa only [Nat.add_sub_of_le h] using rise (j-i)
 
 noncomputable def labels (k : ℕ) : ℕ := ⌊rate*(k:ℝ)^2-8*(width k:ℝ)⌋₊

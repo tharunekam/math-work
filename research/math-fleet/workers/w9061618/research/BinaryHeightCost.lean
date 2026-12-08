@@ -44,6 +44,9 @@ theorem capacity_product (q : Nat → Nat) (k : Nat) :
     rw [places,ih,places,slots]
     by_cases m : marker k
     · simp [radix,m,Nat.pow_succ,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
+      change q k * (2^k * ((2*2)*(places q k*2^slots k))) =
+        q k * (2*(2*(2^k*(places q k*2^slots k))))
+      ac_rfl
     · simp [radix,m,Nat.pow_succ,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
 
 theorem capacity_le {q : Nat → Nat} {k : Nat} (hk : k≠0) :
