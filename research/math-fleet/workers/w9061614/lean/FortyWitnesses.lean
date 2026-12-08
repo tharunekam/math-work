@@ -1,4 +1,4 @@
-import Std
+import Init
 
 namespace Erdos142Interval90.FortyWitnesses
 /-- No nonconstant four-term progression of chosen indices in the half-open interval. -/
@@ -62,6 +62,12 @@ theorem nodup_of_increasingFrom {lower : Nat} {xs : List Nat}
     rcases List.mem_cons.mp hw with rfl | hw
     · exact hbx
     · exact Nat.lt_trans hbx (bound w hw)
+
+
+theorem all_append_of_true {α : Type} {predicate : α → Bool} {xs ys : List α}
+    (hx : xs.all predicate = true) (hy : ys.all predicate = true) :
+    (xs ++ ys).all predicate = true := by
+  simp only [List.all_append, hx, hy, Bool.and_self]
 
 #print axioms sound
 #print axioms each
