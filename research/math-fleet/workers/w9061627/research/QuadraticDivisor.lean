@@ -83,4 +83,58 @@ theorem solve_root {p d r : ℕ} (hp : p%5=1) (hmem : (d,r) ∈ roots)
   change (p^2+5)%d = (r^2+5)%d at h
   exact h.trans hr
 
+/-- More generally, the residual numerator can be t when x is a multiple of t.
+Given a divisor d of p²+5t with 5t dividing p+d, the other divisor supplies y and
+the third denominator is p*(x/t)*y. -/
+theorem solve_scaled {p d t : ℕ} (hp : p%5=1) (ht : 0<t)
+    (hres : 5*t ∣ p+d) (hdiv : d ∣ p^2+5*t) : Solution p := by
+  obtain ⟨b,hb⟩ := hres
+  obtain ⟨e,he⟩ := hdiv
+  let x := t*b
+  have hx : 5*x = p+d := by
+    dsimp [x]
+    rw [hb]
+    ring
+  have hd5 : d%5=4 := by omega
+  have left : (p^2+5*t)%5=1 := by
+    rw [Nat.add_mul_mod_self_left]
+    exact (show p ≡ 1 [MOD 5] from hp).pow 2
+  have hm : 1=4*(e%5)%5 := by
+    calc
+      1 = (p^2+5*t)%5 := left.symm
+      _ = (d*e)%5 := congrArg (fun n : ℕ => n%5) he
+      _ = 4*(e%5)%5 := by rw [Nat.mul_mod,hd5]
+  have he5 : e%5=4 := by omega
+  let y := (p+e)/5
+  have hy : 5*y = p+e := by dsimp [y]; omega
+  have hxy : 5*x*y=p*(x+y)+t := by
+    have H : (5*x)*(5*y)=(5*x+5*y)*p+5*t := by
+      rw [hx,hy]
+      nlinarith only [he]
+    nlinarith only [H]
+  have hxp : 0<x := by omega
+  have hyp : 0<y := by omega
+  have hbp : 0<b := by
+    by_contra! h
+    rw [show b=0 by omega,Nat.mul_zero] at hb
+    omega
+  let z := p*b*y
+  have hz : 0<z := Nat.mul_pos (Nat.mul_pos (by omega) hbp) hyp
+  refine ⟨x,y,z,hxp,hyp,hz,?_⟩
+  calc
+    5*x*y*z = (p*(x+y)+t)*z := by rw [hxy]
+    _ = p*(y*z+x*z+x*y) := by dsimp [x,z]; ring
+
+theorem solve_registered_progression {k q r t : ℕ} (ht : 0<t)
+    (hbase : 5*t ∣ 278460) (hq : 5*t ∣ q+1)
+    (hr : (r^2+5*t)%q=0) (hc : 278460*k+1 ≡ r [MOD q]) :
+    Solution (278460*k+1) := by
+  apply solve_scaled (d := q) (t := t) (by omega) ht
+  · rw [show 278460*k+1+q=278460*k+(q+1) by omega]
+    exact Nat.dvd_add (dvd_mul_of_dvd_left hbase k) hq
+  · apply Nat.dvd_of_mod_eq_zero
+    have hm : (278460*k+1)^2+5*t ≡ r^2+5*t [MOD q] := (hc.pow 2).add_right _
+    change ((278460*k+1)^2+5*t)%q=(r^2+5*t)%q at hm
+    exact hm.trans hr
+
 end SierpinskiQuadraticDivisor
