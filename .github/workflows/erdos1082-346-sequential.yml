@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: erdos1082-w9061612-346-sequential
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/erdos1082-python"
-          "$RUNNER_TEMP/erdos1082-python/bin/python" -m pip install sympy==1.14.0
+          "$RUNNER_TEMP/erdos1082-python/bin/python" -m pip install sympy==1.14.0 numpy==2.3.5
       - name: Check each word and preserve the first residual
         shell: bash
         run: |
