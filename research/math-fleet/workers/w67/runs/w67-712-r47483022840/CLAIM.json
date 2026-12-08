@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-08T21:16:50Z",
+  "expires_at": "2026-12-08T22:16:50Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-08T19:46:50Z",
+  "updated_at": "2026-12-08T20:50:35Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -509,7 +509,7 @@
       "remaining": "exact density for all k>r>2"
     }
   },
-  "registry_commit": "ea579259ca0a13c67172a6e6f12b6c81c782f915",
+  "registry_commit": "117c1a1b7ef67cba7f7d7e6558029ac7bb1e6d66",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
@@ -2690,6 +2690,202 @@
       }
     ],
     "local": "Lean and Lake not found; curl bootstrap DNS exit 6",
+    "new_core_credit": 0,
+    "prior_core": {
+      "modules": 85,
+      "audits": 522,
+      "total_modules": 93,
+      "total_audits": 624
+    },
+    "root_status": "IN_PROGRESS"
+  },
+  "independent_occupancy_capacity_nine": {
+    "commit": "466f5ea2ba3edaa7b3069f1107b01ae1d519b99b",
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-capacity-nine.md",
+    "replay": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-capacity-nine.js",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-capacity-nine-receipt.json",
+    "receipt_blob": "a00753e77cec96db7c44b404d940855ef5903b1a",
+    "bounds": {
+      "d(10,5)": "6370/6561",
+      "d(10,6)": "56750/59049",
+      "d(10,7)": "55699/59049",
+      "d(10,8)": "1436896/1594323"
+    },
+    "regression": [
+      {
+        "r": 5,
+        "k": 10,
+        "seed_count": 11,
+        "missing_patterns": 99,
+        "occupancies": 43758,
+        "subpattern_tests": 415308,
+        "rank_patterns": 1287,
+        "ordered_word_mass": 59049,
+        "missing_word_mass": 1719,
+        "density": "6370/6561",
+        "coefficient": 191
+      },
+      {
+        "r": 6,
+        "k": 10,
+        "seed_count": 36,
+        "missing_patterns": 312,
+        "occupancies": 43758,
+        "subpattern_tests": 325574,
+        "rank_patterns": 3003,
+        "ordered_word_mass": 531441,
+        "missing_word_mass": 20691,
+        "density": "56750/59049",
+        "coefficient": 2299
+      },
+      {
+        "r": 7,
+        "k": 10,
+        "seed_count": 86,
+        "missing_patterns": 774,
+        "occupancies": 43758,
+        "subpattern_tests": 285732,
+        "rank_patterns": 6435,
+        "ordered_word_mass": 4782969,
+        "missing_word_mass": 271350,
+        "density": "55699/59049",
+        "coefficient": 30150
+      },
+      {
+        "r": 8,
+        "k": 10,
+        "seed_count": 267,
+        "missing_patterns": 2403,
+        "occupancies": 43758,
+        "subpattern_tests": 197470,
+        "rank_patterns": 12870,
+        "ordered_word_mass": 43046721,
+        "missing_word_mass": 4250529,
+        "density": "1436896/1594323",
+        "coefficient": 472281
+      }
+    ],
+    "scope": "Exact lower constructions; rank-five cofinite threshold k>=13, rank-seven cofinite coefficient 33223 for q>=56, rank-eight multiples of nine; no Lean or exact limiting value claim.",
+    "root_status": "IN_PROGRESS"
+  },
+  "independent_native_pinned_core_log_reconciliation": {
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/receipts/hosted-pinned-core-log-reconciliation-20261208-2050.json",
+    "records": [
+      {
+        "run": 47834728075,
+        "job": 146682489628,
+        "artifact": 16115268080,
+        "workflow_head": "965232071032e7bceef607c2b38564968190faa4",
+        "source_commit": "db3623d7a4dc21f4f92881472549fa9ffe8da6b2",
+        "digest": "13336c99cddcb8a284a61eabab4082b6d7ce43acad2a11a127e0f69d7de4c542",
+        "modules": 7,
+        "audits": 13,
+        "live_matched": 7,
+        "live_audits": 13,
+        "failure": {
+          "module": "TenHoleHereditaryBounds",
+          "blob": "0041c72f54bb61d887bd07565673772ebe8a7cf8",
+          "live": "0344f4da8c98e605353043381407c6b4c0fb1216",
+          "diagnostic": "noncomputable List.flatMap; omega and unknown constant; repaired and rechecked in 47947415448"
+        },
+        "upload_log_digest_match": true,
+        "compiler": "Lean 4.33.1 x86_64-apple-darwin24.6.0 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "pass_condition": "compile exit 0; audit exit 0; no unexpected axioms; no missing names; identical live Git blob"
+      },
+      {
+        "run": 47947415448,
+        "job": 147076386777,
+        "artifact": 16132705030,
+        "workflow_head": "1ebbdc63337cc7db40ac635ec4a6ec4690e658a5",
+        "source_commit": "acba2cfb4b01a569681e3f25a0c6c49f71da7e04",
+        "digest": "8a55a822c67c0101b13aff6c0f381d23d04bed7f3001af814ddf6b219fa301ef",
+        "modules": 9,
+        "audits": 39,
+        "live_matched": 9,
+        "live_audits": 39,
+        "failure": {
+          "module": "TenHoleMatchingRoster",
+          "blob": "05972e7394bff740eb150d9f2386ddcee26522f1",
+          "live": "20686d71e013cae55923fb99db7da696904204da",
+          "diagnostic": "noncomputable List.flatMap; superseded"
+        },
+        "upload_log_digest_match": true,
+        "compiler": "Lean 4.33.1 x86_64-apple-darwin24.6.0 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "pass_condition": "compile exit 0; audit exit 0; no unexpected axioms; no missing names; identical live Git blob"
+      },
+      {
+        "run": 47817529454,
+        "job": 146623372659,
+        "artifact": 16101921275,
+        "workflow_head": "74e30b2ea7ad7ee24a567337035540ddbf5c6a60",
+        "source_commit": "859f3b0ad665862f250dbe2545511501965b96dd",
+        "digest": "08a8c725d3c0c679911049be610887432b801d543713440029f160a20a5e22ed",
+        "modules": 15,
+        "audits": 96,
+        "live_matched": 15,
+        "live_audits": 96,
+        "failure": {
+          "module": "OneTypeSix",
+          "blob": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
+          "live": "1cf5d6d4bb1b8b10c5ab8a2b5e85030c4a4bffc5",
+          "diagnostic": "No goals to be solved; superseded"
+        },
+        "upload_log_digest_match": true,
+        "compiler": "Lean 4.33.1 x86_64-apple-darwin24.6.0 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "pass_condition": "compile exit 0; audit exit 0; no unexpected axioms; no missing names; identical live Git blob"
+      }
+    ],
+    "older_run": {
+      "run": 47736836721,
+      "job": 146358735005,
+      "artifact": 16095483518,
+      "workflow_head": "2b314b4d11f191da65ff7ea43e5f12b159096ea8",
+      "digest": "d83e10b3384ee56b4801315b0e920318e89ee662bdceea9faf95bedc9407f331",
+      "upload_log_digest_match": true,
+      "compiler": "Lean 4.33.1 x86_64-unknown-linux-gnu commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "failure_count_confirmed": 1,
+      "diagnostic": "SquareRectangleReal ge_of_tendsto and product neighbourhood type mismatch",
+      "historical_blob": "34ed5051bca92305b8efe254c209a86f44e38cbf",
+      "live_blob": "b3a7bd4c9bc396cbab940597492c96fc866b7d13",
+      "prior_passing_modules": 42,
+      "passing_modules_reauthenticated_from_log": false
+    },
+    "hosted_jobs": [
+      {
+        "run": 48123518813,
+        "job": 147680234239,
+        "status": "queued"
+      },
+      {
+        "run": 48006543099,
+        "job": 147274039420,
+        "status": "queued"
+      },
+      {
+        "run": 47945458140,
+        "job": 147069654111,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "run": 47949270415,
+        "job": 147082752628,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "run": 47945459538,
+        "job": 147069661361,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "run": 47945459538,
+        "job": 147069661854,
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
     "new_core_credit": 0,
     "prior_core": {
       "modules": 85,
