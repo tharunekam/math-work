@@ -1,0 +1,89 @@
+name: Kernel-check the 1,224 additional physical cores for the rank-twelve E142 proof
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-minimum-rank12-right.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  banks:
+    runs-on: windows-2025
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      matrix:
+        bank: [0, 1, 2, 3, 4, 5]
+    steps:
+      - name: Enable genuine long filenames and exact LF source bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-right-minimum/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/partition.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-physical-prefixes/partition.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-live.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-group.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/progression-incidence/recover-group-envelope.py
+      - name: Copy the pinned reader and group manifest directly from the Git object database
+        if: matrix.bank == 0
+        shell: python
+        run: |
+          import pathlib, subprocess
+          for path in ["verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-live.py", "verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-group.json", "verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/progression-incidence/recover-group-envelope.py"]:
+              raw=subprocess.check_output(['git','cat-file','blob','HEAD:'+path])
+              pathlib.Path(pathlib.Path(path).name).write_bytes(raw)
+      - name: Read all four exact paths on the signed ledger and both pending feeds
+        if: matrix.bank == 0
+        continue-on-error: true
+        run: python -I -X utf8 w406-live.py
+      - name: Authenticate every returned public ledger entry and its existing SSH signature
+        if: matrix.bank == 0
+        continue-on-error: true
+        run: python -I -X utf8 recover-group-envelope.py
+      - if: always() && matrix.bank == 0
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-original-four-after-deployed-643
+          path: w406-public/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Recompute both core minima and verify all 1,983 explicit irredundancy witnesses
+        if: matrix.bank == 0
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-right-minimum/recheck-cover.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16215014815'
+          run-id: 48152081282
+          github-token: ${{ github.token }}
+          path: right-base
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify three independent rank-twelve right matching banks
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/native.py twelve-bank ${{ matrix.bank }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-right12-banks-${{ matrix.bank }}
+          path: right13-receipts/TwelveBank*
+          if-no-files-found: warn
+          retention-days: 30
