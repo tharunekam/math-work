@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 // Ring and tangent lift tests for 17 distinct digits and eight actual distances.
 const mod = (x, m) => (x % m + m) % m;
 const points = Array.from({length: 625}, (_, i) => i);
@@ -15,7 +16,7 @@ function build(mode) {
   }
   return points.map(i => Uint8Array.from(points, j => label(i,j)));
 }
-function search(table, mode, palette, condition, stats, size) {
+function search(table, mode, palette, condition, stats, size, uniqueCodes=null) {
   const allowed = new Set(palette);
   const split = new Set([1,2,3,4].filter(h => palette.filter(x => x%5===h).length===2));
   const v = points.filter(x => allowed.has(table[0][x]) && allowed.has(table[1][x]));
@@ -29,7 +30,7 @@ function search(table, mode, palette, condition, stats, size) {
   function triangleAt(x) {
     for (let i=0;i<chosen.length;i++) for (let j=0;j<i;j++) {
       const a=chosen[i], b=chosen[j], h=table[a][x];
-      if (split.has(h%5) && table[b][x]===h && table[a][b]===h) return true;
+      if ((uniqueCodes ? uniqueCodes.has(h) : split.has(h%5)) && table[b][x]===h && table[a][b]===h) return true;
     }
     return false;
   }
@@ -128,6 +129,9 @@ function run(mode,size) {
     throw Error('unexpected screen result');
   return {mode,broad,feasible:survivors,isolation,refined};
 }
-const size=Number(process.argv[2] || 17);
-if (size!==16 && size!==17) throw Error('size must be 16 or 17');
-console.log(JSON.stringify(['ring','tangent'].map(mode=>run(mode,size)),null,2));
+export {build,search};
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const size=Number(process.argv[2] || 17);
+  if (size!==16 && size!==17) throw Error('size must be 16 or 17');
+  console.log(JSON.stringify(['ring','tangent'].map(mode=>run(mode,size)),null,2));
+}
