@@ -1,0 +1,34 @@
+name: Verify the 1119-digit Lucas divisor lattice in distributed orbit classes
+on:
+  push:
+    branches: [verification/w47-quartic-root-divisor-lattice]
+    paths: ['.github/workflows/w47-quartic-root-divisor-lattice.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a69b3314702f231bd1b9a78fb9e429b66ef116b6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-single-orbit-lattice-plan.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/exact-lattice-divisor-exclusion.py
+      - name: Prepare exact integer LLL
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/finite-lattice"
+          "$RUNNER_TEMP/finite-lattice/bin/python" -m pip install --only-binary=:all: python-flint==0.8.0
+      - name: Recover the planted divisor and test spaced representatives of the actual orbit
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/finite-lattice/bin/python" -I research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/exact-lattice-divisor-exclusion.py --start 0 --count 40 --stride 2111 --output audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-Lucas-orbit-lattice
+          path: audit.json
+          retention-days: 90
