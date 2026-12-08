@@ -425,3 +425,134 @@ theorem natural_five_by_five_of_quadratic {a b c d e r s t u A B C : ℚ}
 
 #print axioms natural_five_by_five_of_quadratic
 end SquareAdditive.QuinticCompletion
+
+namespace SquareAdditive.QuinticCompletion
+
+variable {K : Type*} [Field K]
+
+/-- The linear and constant coefficients of the remainder of L² at the three marked rows. -/
+def columnCoeff (s₁ s₂ s₃ u v w : K) : K × K :=
+  (u^2*(s₃-s₁*s₂)-2*u*v*s₂+2*v*w, u^2*s₁*s₃+2*u*v*s₃+w^2)
+
+/-- With this choice of constant term, the quadratic remainder is monic. -/
+theorem monic_parameter (s₁ s₂ u v : ℚ) (hu : u ≠ 0) :
+    (v+u*s₁)^2+2*u*((1-(v+u*s₁)^2+u^2*s₂)/(2*u))-u^2*s₂=1 := by
+  have nonzero : (2:ℚ)*u ≠ 0 := mul_ne_zero (by decide) hu
+  rw [mul_div_cancel₀ _ nonzero]
+  ring
+
+theorem three_column_remainder {s₁ s₂ s₃ u v w : K}
+    (monic : (v+u*s₁)^2+2*u*w-u^2*s₂=1) (x : K) :
+    (quadratic u v w x)^2 =
+      (x^3-s₁*x^2+s₂*x-s₃)*(u^2*x+2*u*v+u^2*s₁) +
+      ((x+ (columnCoeff s₁ s₂ s₃ u v w).1)*x+(columnCoeff s₁ s₂ s₃ u v w).2) := by
+  calc
+    _ = (x^3-s₁*x^2+s₂*x-s₃)*(u^2*x+2*u*v+u^2*s₁) +
+      ((((v+u*s₁)^2+2*u*w-u^2*s₂)*x+(columnCoeff s₁ s₂ s₃ u v w).1)*x+
+        (columnCoeff s₁ s₂ s₃ u v w).2) := by unfold quadratic columnCoeff; ring
+    _ = _ := by rw [monic,one_mul]
+
+private theorem marked_root {r s t x : K} (hx : x ∈ [r,s,t]) :
+    x^3-(r+s+t)*x^2+(r*s+r*t+s*t)*x-r*s*t=0 := by
+  rw [show x^3-(r+s+t)*x^2+(r*s+r*t+s*t)*x-r*s*t=(x-r)*(x-s)*(x-t) by ring]
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hx
+  rcases hx with h|h|h <;> subst x <;> simp
+
+private def residual (p : MonicFive K) (r s t : K) : K × K :=
+  let z := p.k4+(r+s+t)
+  (z,p.k3+(r+s+t)*z-(r*s+r*t+s*t))
+
+/-- Divide a monic quintic vanishing at three distinct marks by their cubic. -/
+private theorem three_row_factor {p : MonicFive K} {r s t : K}
+    (hs : s ≠ r) (ht : t ≠ r) (hts : t ≠ s)
+    (roots : ∀ x ∈ [r,s,t], p.evalAt x=0) (x : K) :
+    p.evalAt x=(x-r)*(x-s)*(x-t)*((x+(residual p r s t).1)*x+(residual p r s t).2) := by
+  let S := r+s+t
+  let T := r*s+r*t+s*t
+  let U := r*s*t
+  let M := (residual p r s t).1
+  let N := (residual p r s t).2
+  let a := p.k2+S*N-T*M+U
+  let b := p.k1-T*N+U*M
+  let c := p.k0+U*N
+  have rem (y : K) :
+      p.evalAt y-(y-r)*(y-s)*(y-t)*((y+M)*y+N)=(a*y+b)*y+c := by
+    dsimp [MonicFive.evalAt,a,b,c,M,N,S,T,U,residual]
+    ring
+  have van (y : K) (hy : y ∈ [r,s,t]) : (a*y+b)*y+c=0 := by
+    rw [← rem, roots _ hy]
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hy
+    rcases hy with h|h|h <;> subst y <;> simp
+  obtain ⟨ha,hb,hc⟩ := quad_zero hs ht hts van
+  apply sub_eq_zero.mp
+  simpa only [ha,hb,hc,zero_mul,add_zero] using rem x
+
+/-- Coefficients of the two residual row labels, with roots given by x² + Bx + C. -/
+def rowCoeff (a b c d e r s t A B C : K) : K × K :=
+  residual (subtractSquare (factors a b c d e) A B C) r s t
+
+/-- Seven additional square tests extend the three-by-three grid when the two
+quadratics split and the tested factors are nonzero. -/
+theorem natural_five_by_five_from_three
+    {a b c d e r s t z u v w A B C : ℚ} (m : ℚ → ℚ)
+    (dist : FourDistinct r s t z) (cols : [a,b,c,d,e].Nodup)
+    (grid : ∀ x ∈ [r,s,t], ∀ k ∈ [a,b,c], Square (x+k))
+    (product : ∀ x ∈ [r,s,t], (m x)^2=(x+a)*(x+b)*(x+c))
+    (monic : (v+u*(r+s+t))^2+2*u*w-u^2*(r*s+r*t+s*t)=1)
+    (splitColumns : columnCoeff (r+s+t) (r*s+r*t+s*t) (r*s*t) u v w=(d+e,d*e))
+    (interpolates : ∀ x ∈ [r,s,t], quadratic A B C x=m x*quadratic u v w x)
+    (rowRoot : (z+(rowCoeff a b c d e r s t A B C).1)*z+
+      (rowCoeff a b c d e r s t A B C).2=0)
+    (fourthCol : ∀ x ∈ [r,s,t], Square (x+d) ∧ x+d ≠ 0)
+    (fourthRow : ∀ k ∈ [a,b,c,d], Square (z+k) ∧ z+k ≠ 0)
+    (fresh : extraRow a b c d e r s t z A ∉ [r,s,t,z]) :
+    ∃ X Y : Finset ℕ, X.card=5 ∧ Y.card=5 ∧ ∀ x ∈ X, ∀ y ∈ Y, IsSquare (x+y) := by
+  have pair (x : ℚ) (hx : x ∈ [r,s,t]) : (quadratic u v w x)^2=(x+d)*(x+e) := by
+    rw [three_column_remainder monic x, marked_root hx, zero_mul, zero_add, splitColumns]
+    dsimp only
+    ring
+  have contact (x : ℚ) (hx : x ∈ [r,s,t]) : (quadratic A B C x)^2=productAt a b c d e x := by
+    rw [interpolates x hx,mul_pow,product x hx,pair x hx]
+    unfold productAt
+    ring
+  let p := subtractSquare (factors a b c d e) A B C
+  have peval (x : ℚ) : p.evalAt x=productAt a b c d e x-(quadratic A B C x)^2 := by
+    rw [show p=subtractSquare (factors a b c d e) A B C from rfl,subtract_eval,factors_eval]
+  have pzero (x : ℚ) (hx : x ∈ [r,s,t]) : p.evalAt x=0 := by
+    rw [peval,contact x hx,sub_self]
+  have zzero := three_row_factor dist.1 dist.2.1 dist.2.2.1 pzero z
+  change (z+(residual p r s t).1)*z+(residual p r s t).2=0 at rowRoot
+  rw [rowRoot,mul_zero,peval] at zzero
+  have zcontact := (sub_eq_zero.mp zzero).symm
+  have lifted (x : ℚ) (hx : x ∈ [r,s,t]) : Square (x+e) := by
+    apply square_from_product (fourthCol x hx).2 (fourthCol x hx).1
+    exact ⟨quadratic u v w x,(mul_comm _ _).trans (pair x hx).symm⟩
+  have xa := fourthRow a (by simp)
+  have xb := fourthRow b (by simp)
+  have xc := fourthRow c (by simp)
+  have xd := fourthRow d (by simp)
+  have ze : Square (z+e) := by
+    apply square_from_product (mul_ne_zero (mul_ne_zero (mul_ne_zero xa.2 xb.2) xc.2) xd.2)
+      (square_product (square_product (square_product xa.1 xb.1) xc.1) xd.1)
+    exact ⟨quadratic A B C z,(mul_comm _ _).trans zcontact.symm⟩
+  refine natural_five_by_five_of_quadratic (B := B) (C := C) dist cols ?_ ?_ fresh
+  · intro x hx
+    by_cases hz : x=z
+    · exact hz ▸ zcontact
+    · apply contact x
+      simpa [hz] using hx
+  · intro x hx k hk
+    by_cases hz : x=z
+    · subst x
+      by_cases he : k=e
+      · exact he ▸ ze
+      · exact (fourthRow k (by simpa [he] using hk)).1
+    · have old : x ∈ [r,s,t] := by simpa [hz] using hx
+      by_cases he : k=e
+      · exact he ▸ lifted x old
+      by_cases hd : k=d
+      · exact hd ▸ (fourthCol x old).1
+      exact grid x old k (by simpa [he,hd] using hk)
+
+#print axioms natural_five_by_five_from_three
+end SquareAdditive.QuinticCompletion
