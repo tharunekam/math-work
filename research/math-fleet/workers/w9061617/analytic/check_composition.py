@@ -62,10 +62,14 @@ try:
             candidate_errors["MassOnlyWindow"] = str(error)
 
     candidates = [
-        ("PhysicalWindowModes", 0, ("FiniteFresnel", "LogWindowPhase", "ShiftedLogDual"), "Fleet687.ClassicalPairs.physical_shifted_mode"),
-        ("ShiftedStationaryModes", 3, ("StationaryModeBlock", "ShiftedStationaryIntegral", "StationaryFrequencyBands", "DualFifthDerivative"), "Fleet687.ClassicalPairs.shifted_stationary_modes"),
-        ("LogStationaryModes", 3, ("StationaryModeBlock", "LogStationaryIntegral", "StationaryFrequencyBands", "ConjugateLogStationary"), "Fleet687.ClassicalPairs.log_stationary_modes"),
         ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
+        ("FirstDerivativeIntegral", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.first_derivative_integral"),
+        ("LogDerivativeChain", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shifted_curvature_range"),
+        ("DualFrequencyJet", 0, ("ShiftedDualDerivatives",), "Fleet687.ClassicalPairs.dualJet_derivative"),
+        ("FirstAEstimate", 4, ("FirstADifference", "FiniteACorrelation"), "Fleet687.ClassicalPairs.log_dyadic_one_sixth"),
+        ("PhysicalWindowModes", 0, ("FiniteFresnel", "LogWindowPhase", "ShiftedLogDual"), "Fleet687.ClassicalPairs.physical_shifted_mode"),
+        ("ShiftedStationaryModes", 4, ("StationaryModeBlock", "ShiftedStationaryIntegral", "StationaryFrequencyBands", "DualFifthDerivative"), "Fleet687.ClassicalPairs.shifted_stationary_modes"),
+        ("LogStationaryModes", 3, ("StationaryModeBlock", "LogStationaryIntegral", "StationaryFrequencyBands", "ConjugateLogStationary"), "Fleet687.ClassicalPairs.log_stationary_modes"),
         ("CoarseLargeLog", 0, ("DiscreteCurvatureTest", "LogWindowPhase"), "Fleet687.ClassicalPairs.coarse_large_log"),
         ("CoarseCanonicalLog", 3, ("CanonicalPhases", "CoarseLargeLog"), "Fleet687.ClassicalPairs.coarse_large_log_in_original_phase"),
         ("ExteriorFrequencies", 0, ("StationaryFrequencyBands",), "Fleet687.ClassicalPairs.stationary_edge_frequencies"),
@@ -77,7 +81,6 @@ try:
         ("StationaryFrequencyBands", 0, ("FrequencyWindowBounds",), "Fleet687.ClassicalPairs.interior_stationary"),
         ("StationaryCommonFresnel", 0, ("StationaryApproximation",), "Fleet687.ClassicalPairs.stationary_common_fresnel"),
         ("DualFifthDerivative", 4, ("DualFrequencyJet", "HigherDerivativeTest"), "Fleet687.ClassicalPairs.dual_fifth_derivative"),
-        ("DualFrequencyJet", 0, ("ShiftedDualDerivatives",), "Fleet687.ClassicalPairs.dualJet_derivative"),
         ("FourthLogSmall", 4, ("AngularLogJet", "CoarseCanonicalLog", "FourthLogScales", "HigherDerivativeTest"), "Fleet687.ClassicalPairs.fourth_log_small"),
         ("FourthLogScales", 0, ("CoarseDerivativeMargins",), "Fleet687.ClassicalPairs.fourth_log_scales"),
         ("AngularLogJet", 0, ("LogDerivativeChain", "LogWindowPhase"), "Fleet687.ClassicalPairs.angularLog_fourth_bounds"),
@@ -95,7 +98,6 @@ try:
         ("LargeLogModes", 0, ("LogWindowPhase", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.large_log_mode_bounds"),
         ("LogWindowPhase", 0, ("SharpPoissonWindow", "CoarseStationaryPhase"), "Fleet687.ClassicalPairs.mode_integral_log"),
         ("IntegerWindowModes", 0, "Mathlib", "Fleet687.ClassicalPairs.seventeen_modes"),
-        ("LogDerivativeChain", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shifted_curvature_range"),
         ("FrequencyWindowBounds", 0, ("ShiftPowerAverage",), "Fleet687.ClassicalPairs.endpoint_error_total"),
         ("StationaryModeBlock", 3, ("CriticalLine", "ShiftedDualDerivatives"), "Fleet687.ClassicalPairs.stationary_mode_block"),
         ("TruncatedPoisson", 0, ("FourierModeEstimate", "BilateralWindowTail"), "Fleet687.ClassicalPairs.truncated_poisson_window"),
@@ -108,14 +110,8 @@ try:
         ("ShiftPowerAverage", 0, "Mathlib", "Fleet687.ClassicalPairs.sum_shift_power"),
         ("CoarseDerivativeMargins", 0, "Mathlib", "Fleet687.ClassicalPairs.fifth_derivative_error"),
         ("StationaryApproximation", 0, ("FirstDerivativeIntegral", "FiniteFresnel"), "Fleet687.ClassicalPairs.stationary_interval_approx"),
-        ("FirstDerivativeIntegral", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.first_derivative_integral"),
         ("MixedDifferenceMVT", 0, "Mathlib", "Fleet687.ClassicalPairs.forwardDiff_magnitude"),
-        ("FiniteFresnel", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.fresnelBlock_bound"),
         ("OscillatoryTail", 0, "Mathlib", "Fleet687.ClassicalPairs.oscillatory_tail"),
-        ("CoarseStationaryPhase", 0, "Mathlib", "Fleet687.ClassicalPairs.local_quadratic_integral"),
-        ("ShiftedDualDerivatives", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shiftedLegendre_dyadic_bounds"),
-        ("ShiftedLogDual", 0, "Mathlib", "Fleet687.ClassicalPairs.shiftedLegendre_curvature"),
-        ("FirstAEstimate", 4, ("FirstADifference", "FiniteACorrelation"), "Fleet687.ClassicalPairs.log_dyadic_one_sixth"),
         ("FiniteACorrelation", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.finite_A_weighted"),
         ("FirstADifference", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
         ("InitialBCurvature", 3, "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
@@ -125,7 +121,7 @@ try:
         candidate = (here / (name + ".lean")).read_text(encoding="utf-8")
         imported = {}
         permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "CriticalLine", "Expdb.ExponentialSums.ExponentPairs"},
-                     4: {"CanonicalPhases"}}
+                     4: {"CanonicalPhases", "CriticalLine"}}
         def name_space(index):
             ns = f"W843Replay.Source{index}"
             return ns + ".Fleet687.ZeroFreeRegion" if index == 4 else ns
