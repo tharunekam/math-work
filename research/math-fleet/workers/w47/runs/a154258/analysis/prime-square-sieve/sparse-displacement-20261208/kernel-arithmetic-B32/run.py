@@ -12,14 +12,19 @@ if any(n.startswith('CoreShell32Row') for n in names):
     import fcntl
     rowlock=(work/'row.lock').open('a')
     fcntl.flock(rowlock,fcntl.LOCK_EX)
+    import re
     expanded=[]
-    for n in names:
-        if n.startswith('CoreShell32Row') and n[-3:].isdigit() and (src/(n+'Data.lean')).exists():
-            expanded.append(n+'Data')
-            for group in sorted(src.glob(n+'Part[0-9].lean')):
-                expanded.extend(z.stem for z in sorted(src.glob(group.stem+'Leaf*.lean')))
-                expanded.append(group.stem)
+    visiting=set()
+    def dependencies(n):
+        if n in expanded: return
+        if n in visiting: raise ValueError('Cyclic source dependency at '+n)
+        visiting.add(n)
+        f=src/(n+'.lean')
+        for child in re.findall(r'^public import (CoreShell32Row[0-9A-Za-z]+)$',f.read_text(),re.M):
+            dependencies(child)
+        visiting.remove(n)
         expanded.append(n)
+    for n in names: dependencies(n)
     names=expanded
 for name in names:
     filename=name+'.lean'
