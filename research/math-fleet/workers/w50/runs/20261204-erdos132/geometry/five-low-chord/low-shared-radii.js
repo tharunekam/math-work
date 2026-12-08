@@ -1,4 +1,5 @@
 'use strict';
+const {groundOfLowBank}=require('./low-seed-positions.js');
 function lowSharedRadii(B) {
  const {K}=B,{O,I,C,add,sub,mul,zero}=K,axes=B.axes.filter(a=>a.bs.length===3),rows=[],seeds=[],sq=a=>mul(a,a);
  for(let i=0;i<axes.length;i++)for(let j=0;j<axes.length;j++){const U=axes[i],V=axes[j];
