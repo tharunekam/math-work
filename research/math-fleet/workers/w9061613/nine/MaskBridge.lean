@@ -12,7 +12,12 @@ theorem testBit_mask (bits : List Nat) (i : Nat) :
     (mask bits).testBit i = true ↔ i ∈ bits := by
   induction bits with
   | nil => simp [mask]
-  | cons x xs ih => simp [mask, Nat.testBit_two_pow, ih, eq_comm]
+  | cons x xs ih =>
+    by_cases same : x = i
+    · subst x
+      simp [mask, Nat.testBit_two_pow]
+    · have different : i ≠ x := Ne.symm same
+      simp [mask, Nat.testBit_two_pow, same, different, ih]
 
 /-- The resolution checker's bit mask agrees with ordinary signed literal
 semantics, including repeated variable indices in an input clause. -/
@@ -44,7 +49,8 @@ theorem horn_clause (v : Valuation) (prem conclusion : List Nat)
   by_cases h : ∀ i ∈ prem, v i = true
   · exact Or.inl (rule h)
   · right
-    by_contra none
+    apply Classical.byContradiction
+    intro none
     apply h
     intro i hi
     cases hv : v i with
