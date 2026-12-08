@@ -5,6 +5,14 @@ import LocalRules
 namespace W9061608.GraphResolution.LongestGeometry
 open SimpleGraph W402.LongestPath W402.LongestPath.Fixed
 
+structure LocalHypotheses {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (a b : V) : Prop where
+  floor : ∀ v, 2 ≤ G.degree v
+  exceptions : ∀ v, G.degree v = 2 → v = a ∨ v = b
+  separated : ∀ x y, G.degree x = 2 → G.degree y = 2 → ¬ G.Adj x y
+  near : ∀ x y, G.degree x = 2 → G.Adj x y → G.degree y ≤ 3
+  independent : ∀ x y, 4 ≤ G.degree x → 4 ≤ G.degree y → ¬ G.Adj x y
+  free : ∀ e : Nat, 2 ≤ e → ¬ cycleGraph (2^e) ⊑ G
+
 inductive Feature where
   | edge (u v : Nat)
   | two (u : Nat)
@@ -112,7 +120,7 @@ private def placed {f : Data} (fail : ¬ Satisfies (values G real z f) f.clause)
     · exact named_edge G real z fail u v extra
   two := fun u hit => labeled_two G real z fail u hit
 
-private theorem degree_lower {a b : V} (rules : Restrictions G a b) {f : Data}
+private theorem degree_lower {a b : V} (rules : LocalHypotheses G a b) {f : Data}
     (fail : ¬ Satisfies (values G real z f) f.clause) (u : Fin n) :
     f.lower u.val ≤ G.degree (real.name u) := by
   unfold Data.lower
@@ -129,7 +137,7 @@ private theorem degree_lower {a b : V} (rules : Restrictions G a b) {f : Data}
     · rw [if_neg ordinary]
       exact rules.floor _
 
-private theorem named_allowed {a b : V} (rules : Restrictions G a b) {f : Data}
+private theorem named_allowed {a b : V} (rules : LocalHypotheses G a b) {f : Data}
     (fail : ¬ Satisfies (values G real z f) f.clause) (u v : Fin n)
     (edge : G.Adj (real.name u) (real.name v)) : v ∈ f.allowed n u := by
   have absent : f.edge true u.val v.val = false := by
@@ -142,7 +150,7 @@ private theorem named_allowed {a b : V} (rules : Restrictions G a b) {f : Data}
   · exact fun same => edge.ne (congrArg real.name same)
   · exact Diagram.real_target_survives_cycles G real z u.isLt rules.free adj
 
-private theorem covered_bound {a b : V} (rules : Restrictions G a b) {f : Data}
+private theorem covered_bound {a b : V} (rules : LocalHypotheses G a b) {f : Data}
     (fail : ¬ Satisfies (values G real z f) f.clause) (u : Fin n)
     (covers : AllNamed G real (real.name u)) :
     G.degree (real.name u) ≤ (f.allowed n u).card := by
@@ -153,25 +161,6 @@ private theorem covered_bound {a b : V} (rules : Restrictions G a b) {f : Data}
     exact Finset.mem_map.mpr ⟨j,named_allowed G real z rules fail u j adj,rfl⟩
   simpa only [card_neighborFinset_eq_degree,Finset.card_map] using Finset.card_le_card sub
 
-private theorem uncovered_bound {a b : V} (rules : Restrictions G a b) {f : Data}
-    (fail : ¬ Satisfies (values G real z f) f.clause) (u : Fin n) :
-    G.degree (real.name u) ≤ (f.allowed n u).card + (21 - n) := by
-  classical
-  let unavailable : Finset V := Finset.univ \ ((Finset.univ : Finset (Fin n)).map real.name)
-  have outside : unavailable.card ≤ 21 - n := by
-    dsimp only [unavailable]
-    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _)]
-    simpa only [Finset.card_univ,Finset.card_map,Fintype.card_fin] using Nat.sub_le_sub_right rules.cap n
-  have sub : G.neighborFinset (real.name u) ⊆ (f.allowed n u).map real.name ∪ unavailable := by
-    intro w member
-    by_cases h : w ∈ (Finset.univ : Finset (Fin n)).map real.name
-    · obtain ⟨j,_,rfl⟩ := Finset.mem_map.mp h
-      exact Finset.mem_union_left _ (Finset.mem_map.mpr
-        ⟨j,named_allowed G real z rules fail u j ((G.mem_neighborFinset _ _).mp member),rfl⟩)
-    · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,h⟩)
-  have card := (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
-  rw [card_neighborFinset_eq_degree, Finset.card_map] at card
-  exact card.trans (Nat.add_le_add_left outside _)
 
 end
 
@@ -196,14 +185,14 @@ def Reason.check {n : Nat} (f : Data) : Reason n → Bool
   | .independent u v => decide (f.seen false (.high u.val) = true ∧ f.seen false (.high v.val) = true ∧
       (f.diagram n).edge u.val v.val = true)
   | .over u => decide (f.upper n u.val < ((f.diagram n).knownRow u).card)
-  | .short u => decide ((f.allowed n u).card + (if f.seen false (.covered u.val) then 0 else 21 - n) < f.lower u.val)
+  | .short u => decide (f.seen false (.covered u.val) = true ∧ (f.allowed n u).card < f.lower u.val)
   | .expose u prefixList => f.seen true (.covered u.val) && (f.diagram n).exposed n u.val [prefixList]
   | .cycle u v => decide ((f.diagram n).edge u.val v.val = true ∧
       (W402.EndpointMasks.forbiddenEndpoints (f.diagram n).neighbors u.val).testBit v.val = true)
 
 theorem reason_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {n : Nat} (real : (pathDiagram n).Real G.Adj (fun v => G.degree v)) (z : V)
-    {a b : V} (rules : Restrictions G a b) (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n)
+    {a b : V} (rules : LocalHypotheses G a b) (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n)
     (f : Data) (r : Reason n) (checked : r.check f = true) :
     Satisfies (values G real z f) f.clause := by
   classical
@@ -249,19 +238,12 @@ theorem reason_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
           simpa only [Fintype.card_fin] using Finset.card_le_univ ((f.diagram n).knownRow u)
         omega
   | short u =>
-    have low : (f.allowed n u).card + (if f.seen false (.covered u.val) then 0 else 21 - n) <
-        f.lower u.val := of_decide_eq_true checked
-    have lower := degree_lower G real z rules fail u
-    cases hit : f.seen false (.covered u.val) with
-    | false =>
-      simp only [hit,Bool.false_eq_true,if_false] at low
-      exact (Nat.not_lt_of_ge lower) ((uncovered_bound G real z rules fail u).trans_lt low)
-    | true =>
-      simp only [hit,if_true,Nat.add_zero] at low
-      have yes := seen_value G real z fail false (.covered u.val) hit
-      have cov : coverage G real (real.name u) = true := by
-        simpa only [observe,Diagram.label,dif_pos u.isLt] using yes
-      exact (Nat.not_lt_of_ge lower) ((covered_bound G real z rules fail u ((coverage_iff G real _).mp cov)).trans_lt low)
+    obtain ⟨hit,low⟩ := of_decide_eq_true checked
+    have yes := seen_value G real z fail false (.covered u.val) hit
+    have cov : coverage G real (real.name u) = true := by
+      simpa only [observe,Diagram.label,dif_pos u.isLt] using yes
+    have bound := covered_bound G real z rules fail u ((coverage_iff G real _).mp cov)
+    exact (Nat.not_lt_of_ge (degree_lower G real z rules fail u)) (bound.trans_lt low)
   | expose u prefixList =>
     obtain ⟨flag,path⟩ := Bool.and_eq_true_iff.mp checked
     have yes : AllNamed G real (real.name u) := by
@@ -286,7 +268,7 @@ def checkBase (n base : Nat) (decode : Nat → Feature) (db : Nat → Clause) (r
 
 theorem exclude_path {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {n : Nat} (real : (pathDiagram n).Real G.Adj (fun v => G.degree v)) (z : V)
-    {a b : V} (rules : Restrictions G a b) (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n)
+    {a b : V} (rules : LocalHypotheses G a b) (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n)
     (decode : Nat → Feature) (db : Nat → Clause) (hints : Nat → List Nat) (reason : Nat → Reason n)
     (base stop : Nat) (empty : db stop = [])
     (geometry : checkBase n base decode db reason = true) (boolean : audit db hints base stop = true) : False := by
@@ -298,6 +280,20 @@ theorem exclude_path {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
 def LongestObstruction (n : Nat) : Prop :=
   ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (real : (pathDiagram n).Real G.Adj (fun v => G.degree v)) (z : V) {a b : V},
-    Restrictions G a b → (∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n) → False
+    LocalHypotheses G a b → (∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ n) → False
+
+theorem force_cycle {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (a b : V) (xs : List V) (longest : Longest G.Adj xs) (obstruction : LongestObstruction xs.length)
+    (floor : ∀ v, 2 ≤ G.degree v) (exceptions : ∀ v, G.degree v = 2 → v = a ∨ v = b)
+    (separated : ∀ x y, G.degree x = 2 → G.degree y = 2 → ¬ G.Adj x y)
+    (near : ∀ x y, G.degree x = 2 → G.Adj x y → G.degree y ≤ 3)
+    (independent : ∀ x y, 4 ≤ G.degree x → 4 ≤ G.degree y → ¬ G.Adj x y) :
+    ∃ e : Nat, 2 ≤ e ∧ cycleGraph (2^e) ⊑ G := by
+  classical
+  by_contra absent
+  obtain ⟨real⟩ := real_pathDiagram (fun v => G.degree v) (fun h => h.symm) longest
+  have rules : LocalHypotheses G a b :=
+    ⟨floor,exceptions,separated,near,independent,fun e lower cycle => absent ⟨e,lower,cycle⟩⟩
+  exact obstruction G real a rules longest.maximal
 
 end W9061608.GraphResolution.LongestGeometry
