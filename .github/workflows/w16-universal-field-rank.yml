@@ -1,0 +1,155 @@
+name: Verify the complete Paley 17 field and modulus rank spectrum
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/**'
+      - '.github/workflows/w16-universal-field-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+      - name: Check integral determinants, spectral number-field norms and the prime 53
+        working-directory: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+        run: |
+          set -euo pipefail
+          node verify-universal-rigidity.js > "$RUNNER_TEMP/universal-rigidity.json"
+          cmp universal-rigidity.json "$RUNNER_TEMP/universal-rigidity.json"
+          sha256sum verify-universal-rigidity.js universal-rigidity.json
+      - name: Replay integral identities and all six triple orbits
+        working-directory: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+        run: |
+          set -euo pipefail
+          node verify-triangle.js universal-rigidity.json > "$RUNNER_TEMP/triangle-certificate.json"
+          cmp triangle-certificate.json "$RUNNER_TEMP/triangle-certificate.json"
+          python3 triangle-census.py > "$RUNNER_TEMP/triangle-census.json"
+          cmp triangle-census.json "$RUNNER_TEMP/triangle-census.json"
+          node verify-smooth-eleven.js > "$RUNNER_TEMP/smooth-eleven.json"
+          cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
+          node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
+          cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-mixed-ramified.js > "$RUNNER_TEMP/mixed-ramified.json"
+          cmp mixed-ramified.json "$RUNNER_TEMP/mixed-ramified.json"
+          node verify-ramified-jets.js > "$RUNNER_TEMP/ramified-jets.json"
+          cmp ramified-jets.json "$RUNNER_TEMP/ramified-jets.json"
+          node verify-ramified-quadrics.js > "$RUNNER_TEMP/ramified-quadrics.json"
+          cmp ramified-quadrics.json "$RUNNER_TEMP/ramified-quadrics.json"
+          node verify-binary-extension.js > "$RUNNER_TEMP/binary-extension.json"
+          cmp binary-extension.json "$RUNNER_TEMP/binary-extension.json"
+          node verify-binary-compounds.js > "$RUNNER_TEMP/binary-compounds.json"
+          cmp binary-compounds.json "$RUNNER_TEMP/binary-compounds.json"
+          node verify-dyadic-smith.js > "$RUNNER_TEMP/dyadic-smith.json"
+          cmp dyadic-smith.json "$RUNNER_TEMP/dyadic-smith.json"
+          node verify-smith-classes.js > "$RUNNER_TEMP/smith-classes.json"
+          cmp smith-classes.json "$RUNNER_TEMP/smith-classes.json"
+          node verify-local-counts.js > "$RUNNER_TEMP/local-counts.json"
+          cmp local-counts.json "$RUNNER_TEMP/local-counts.json"
+          node verify-contrast.js > "$RUNNER_TEMP/contrast-result.json"
+          cmp contrast-result.json "$RUNNER_TEMP/contrast-result.json"
+          node verify-triples.js > "$RUNNER_TEMP/all-triples.json"
+          cmp all-triples.json "$RUNNER_TEMP/all-triples.json"
+      - name: Load the pinned Lean 4.33.1 release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p results
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/version.txt
+      - name: Check the exact common divisor and the alternate window overlaps
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyUniversal.lean"
+          git rev-parse HEAD | tee results/commit.txt
+          sha256sum "$file" | tee results/source.sha256
+          lean -j1 --json -DwarningAsError=true "$file" | tee results/kernel.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          lines = [json.loads(x) for x in Path('results/kernel.jsonl').read_text().splitlines()]
+          assert all(x.get('severity') == 'information' for x in lines), lines
+          names = {'determinant_gcd', 'common_divisor', 'seven_windows_through_every_vertex', 'size_and_one_shift_overlap'}
+          found = set()
+          for x in lines:
+              match = re.fullmatch(r"'Erdos77Universal\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", x['data'])
+              assert match, x
+              deps = {y.strip() for y in (match[2] or '').split(',') if y.strip()}
+              assert deps <= {'propext', 'Classical.choice', 'Quot.sound'}, deps
+              found.add(match[1])
+          assert found == names and len(lines) == 4, (found, lines)
+          Path('results/exit.txt').write_text('0\n')
+          PY
+      - name: Verify the four finite precision theorems
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/RamseyPaleyPrecision.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/precision.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path('results/precision.jsonl').read_text().splitlines()]
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {'two_exceptions', 'third_precision', 'half_precision_of_unit', 'full_precision_of_two_units'}
+          checked = set()
+          for row in rows:
+              assert row['severity'] == 'information', row
+              m = re.fullmatch(r"'Erdos77PaleyPrecision\.(\w+)' depends on axioms: \[([^\]]*)\]", row['data'])
+              assert m and {x.strip() for x in m[2].split(',')} <= allowed, row
+              checked.add(m[1])
+          assert len(rows) == 4 and checked == expected
+          PY
+      - name: Verify the five binary window and dyadic arithmetic theorems
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyBinaryWindows.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/binary-windows.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path('results/binary-windows.jsonl').read_text().splitlines()]
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {'window_cut', 'overlap_impossible', 'exception_double_count', 'dyadic_width', 'even_determinant_threshold'}
+          checked = set()
+          for row in rows:
+              assert row['severity'] == 'information', row
+              m = re.fullmatch(r"'Erdos77PaleyBinary\.(\w+)' depends on axioms: \[([^\]]*)\]", row['data'])
+              assert m and {x.strip() for x in m[2].split(',')} <= allowed, row
+              checked.add(m[1])
+          assert len(rows) == 5 and checked == expected
+          PY
+      - name: Check four characteristic-seventeen deductions
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyRamifiedObstruction.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/ramified.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          expected = {'quadratic_blocks','quadratic_determinant','transverse_half_precision','absorbed_torsion'}
+          rows = [json.loads(s) for s in Path('results/ramified.jsonl').read_text().splitlines()]
+          seen = set()
+          for x in rows:
+              assert x['severity'] == 'information', x
+              m = re.fullmatch(r"'Erdos77PaleyRamified\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", x['data'])
+              assert m, x
+              assert {s.strip() for s in (m[2] or '').split(',') if s.strip()} <= {'propext','Quot.sound','Classical.choice'}
+              seen.add(m[1])
+          assert len(rows) == 4 and seen == expected
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: universal-paley-17-${{ github.event.pull_request.head.sha || github.sha }}
+          path: results/
