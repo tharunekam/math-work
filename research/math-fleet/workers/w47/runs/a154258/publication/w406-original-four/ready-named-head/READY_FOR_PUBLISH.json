@@ -1,0 +1,157 @@
+{
+  "problem": "Erdos1052",
+  "status": "READY_FOR_PUBLISH",
+  "status_time_utc": "2026-12-08T20:59:00Z",
+  "worker_of_record": "W406",
+  "prepared_by": "W9061618 and W47",
+  "base": "d5335117aeca85f886de87219e57803ce60a0e54",
+  "repository": "tharunekam/open-math-agents",
+  "branch": "batch/w406-erdos1052-50488-h1-certificate-chain",
+  "head": "6e887ab0bcd3f2c0c9c6faeff0d6fb034f71fba5",
+  "tree": "abaad1bda62d4cf915d0b4d277e148bb58f47458",
+  "target": "lefttosolve2/open-math-agents:main",
+  "parent": {
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+    "blob": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+    "signed_receipt": 50488,
+    "landing": "a0cd4399618890ee7ff352754a8531cf1659b09d"
+  },
+  "files": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+      "blob": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
+      "sha256": "78dcd5b35fe3022a4f1dea33ae691b3ca3e476079c5d5e630e8f6123f9052bb1",
+      "commit": "f2ca3316317187bcb98c1a81b640133d3be52bff",
+      "prerequisite_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+      "prerequisite_blob": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+      "verdict": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1",
+        "hypotheses": [
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 44 61 1 536870912 {13,19,43,47,61} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 44 103 1 2147483648 {19,31,43,47,103} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 44 113 0 536870912 {13,31,43,47,113} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 44 127 1 34359738368 {13,19,31,43,47,127} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1491.lean:115:6: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA_AUDIT_8c5f00eba2731ab759f2859fe4fac458\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+      "blob": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
+      "sha256": "28500be23e81f3c8fc8748fc4adea16abe929b0e6c12895b19b8a406e90ff26a",
+      "commit": "a056808b78385c472a675741f61be49558040b9a",
+      "prerequisite_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+      "prerequisite_blob": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
+      "verdict": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1",
+        "hypotheses": [
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 43 103 1 4294967296 {19,43,47,61,103} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 43 113 0 1073741824 {13,43,47,61,113} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 43 127 1 68719476736 {13,19,43,47,61,127} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1602.lean:94:6: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA_AUDIT_5365843ee3038bbaf1fea78065581bc0\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+      "blob": "512b1e587343b3b3c0e9f514e57f17aa3b7cd7df",
+      "sha256": "0a2e39e6c9ec6ef7db3f684844843a7f4f17a617a97ad2cb483c294f4541ba6e",
+      "commit": "ac0c6676909133404e5f166367928563a0e308ba",
+      "prerequisite_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+      "prerequisite_blob": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
+      "verdict": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1",
+        "hypotheses": [
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 41 383 0 70368744177664 {13,43,47,61,127,151,383} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 41 191 0 35184372088832 {13,43,47,61,127,151,191} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 41 257 0 1099511627776 {13,47,61,127,151,257} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+          "let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 41 281 0 1099511627776 {13,43,61,127,151,281} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "inset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1639:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1672:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1705:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1738:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1755:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1772:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1837:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1870:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:1922:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2012:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2121:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2154:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2472:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2505:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2576:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2593:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2610:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2627:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2644:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2677:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1713.lean:2694:19: warning: This simp argument is unused:\n  Finset.mem_insert\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Finset.mem_singleton] at member\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMA_AUDIT_fbe939bc7b349b62597a9912f002f707\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean",
+      "blob": "a833864aa611cc9f44c1e353f682fb83a5add19d",
+      "sha256": "b613a6ba25bb626ef58a2fb9fe859e27fddae684596f89381120c0004b77b845",
+      "commit": "6e887ab0bcd3f2c0c9c6faeff0d6fb034f71fba5",
+      "prerequisite_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+      "prerequisite_blob": "512b1e587343b3b3c0e9f514e57f17aa3b7cd7df",
+      "verdict": {
+        "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H4",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1824.lean:13:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1824.lean:45:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1824.lean:120:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1824.lean:159:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA_AUDIT_0bad2c03067289108c6c2b3d30d2070f\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "stock_run": 48143338536,
+  "job": 147750595480,
+  "exit": 0,
+  "artifact": 16212884129,
+  "artifact_sha256": "e789ed0ad4d2ecce73484f617ac834fcd1e05d1969f16d6ed7419a6487ee81f3",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    "OMA_CHECK_GIT_SOURCE=1 OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean /d/a/math-work/math-work/result/0.json",
+    "OMA_CHECK_GIT_SOURCE=1 OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean /d/a/math-work/math-work/result/1.json",
+    "OMA_CHECK_GIT_SOURCE=1 OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean /d/a/math-work/math-work/result/2.json",
+    "OMA_CHECK_GIT_SOURCE=1 OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean /d/a/math-work/math-work/result/3.json"
+  ],
+  "signed_submission": "Awaiting canonical original signer; first-party native reader 48147434303/job147765104347 reported no signed or public rows at 20:56:35Z.",
+  "public_pr": null
+}
