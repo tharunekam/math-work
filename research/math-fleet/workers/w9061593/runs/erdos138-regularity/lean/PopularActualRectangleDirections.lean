@@ -71,4 +71,54 @@ theorem popular_actual_rectangles {G H : Type*} [AddCommGroup G] [Fintype G]
     (0:ℝ)<Fintype.card (Fin m → G))).mp
   simpa [event,Finset.sum_boole] using massOrigin
 
+noncomputable def validOriginalOrigins {G H : Type*} [AddCommGroup G] [Fintype G]
+    {m : ℕ} (A : Finset ((Fin m → G) × H)) (h : Fin m → G) (z : H) : Finset (Fin m → G) := by
+  classical
+  exact univ.filter fun x => ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A
+
+/-- Retain the *total* original origin mass across all heights on every selected
+direction. This allows low-weight atoms to be discarded before selecting heights. -/
+theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype G]
+    [Fintype H] [Nonempty H] (m : ℕ) (A : Finset ((Fin m → G) × H))
+    {d : ℝ} (hd : 0 ≤ d)
+    (density : d ≤ 𝔼 z : H, 𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0) :
+    ∃ T : Finset (Fin m → G), d^(2^m)/2*(Fintype.card (Fin m → G):ℝ) ≤ T.card ∧
+      ∀ h ∈ T, d^(2^m)/2*(Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ) ≤
+        ∑ z : H, ((validOriginalOrigins A h z).card:ℝ) := by
+  classical
+  let row (h : Fin m → G) (z : H) := 𝔼 x : Fin m → G,
+    if ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A then (1:ℝ) else 0
+  let dir (h : Fin m → G) := 𝔼 z : H, row h z
+  have each (h z) : row h z ≤ 1 := by
+    apply le_trans (Finset.expect_le_expect (s := univ) (g := fun _ => (1:ℝ)) ?_) (Fintype.expect_const _).le
+    intro x _
+    split_ifs <;> norm_num
+  have cap (h) : dir h ≤ 1 := by
+    simpa only [dir,Fintype.expect_const] using
+      Finset.expect_le_expect (s := univ) (fun z _ => each h z)
+  have raw := (pow_le_pow_left₀ hd density (2^m)).trans (empirical_original_direction_count m A)
+  have mass : d^(2^m) ≤ 𝔼 h, dir h := by
+    apply raw.trans_eq
+    calc
+      _ = 𝔼 z : H, 𝔼 h : Fin m → G, row h z :=
+        Finset.expect_congr rfl (fun z _ => Finset.expect_comm _ _ _)
+      _ = _ := Finset.expect_comm _ _ _
+  let T := univ.filter fun h => d^(2^m)/2 ≤ dir h
+  refine ⟨T,popular_level dir (pow_nonneg hd _) cap mass,?_⟩
+  intro h hh
+  have one (z : H) : row h z = ((validOriginalOrigins A h z).card:ℝ)/(Fintype.card (Fin m → G):ℝ) := by
+    simp [row,Fintype.expect_eq_sum_div_card,Finset.sum_boole,validOriginalOrigins]
+  have nz : (Fintype.card H:ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have nx : (Fintype.card (Fin m → G):ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have exactCount : dir h*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) =
+      ∑ z : H, ((validOriginalOrigins A h z).card:ℝ) := by
+    dsimp only [dir]
+    simp_rw [one]
+    rw [Fintype.expect_eq_sum_div_card,← Finset.sum_div]
+    field_simp
+  calc
+    _ = d^(2^m)/2*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (mem_filter.mp hh).2 (by positivity)
+    _ = _ := exactCount
+
 end OMA.OriginalRectangleMass
