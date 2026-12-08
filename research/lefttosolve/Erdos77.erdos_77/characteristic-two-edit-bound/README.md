@@ -8,6 +8,12 @@ For every actual critical graph $N=R(k,k)-1$, the Erdős first-moment alteration
 $$2e+N\ge(1/(4e_{\rm Euler})-o(1))N2^{(k-r)/2}.$$
 If $r\to\infty$ the coefficient improves to $1/(2e_{\rm Euler})-o(1)$. This strengthens the characteristic-two specialization of the $k/2-r$ exponent in [the previous all-field edit estimate](https://github.com/tharunekam/math-work/pull/477). The registered Erdős 77 limit remains open.
 
+## Results on the true Ramsey thresholds and on every precision
+
+* [Critical modulus budget](critical-modulus-budget.md) gives one rank-budget master modulus and near-quadratic disagreement bounds on actual maximum-order graphs. At the smallest possible critical rank, [the gcd certificate](critical-gcd-certificate.md) computes that modulus exactly from any saturated clique.
+* [The full-order precision transition](ramsey-precision-transition.md) constructs one Ramsey family with subpolynomial lift rank below sublinear precision and near-full lift rank above linear precision. [The sharp finite lift law](sharp-modular-lift.md) gives the exact dual invariant for a prescribed symmetric residue matrix. [The simultaneous two-adic lift](symmetric-two-adic-lift.md) gives global modular and typical integral agreement in one symmetric matrix.
+* [The critical Paley-17 precision theorem](paley17-precision.md) gives ranks 8,8,9,… at successive powers of two using two explicit determinant pencils. [The radical pairing and exhaustive classification](bockstein-graph-obstructions.md) find the three smallest graph obstructions.
+
 ## Fixed entries and ranks
 
 For linear maps $f,g:X\to Y$ with finite-dimensional target, and $p:Y\to P$, $q:Q\to X$ such that $pf=pg$ and $fq=gq$, one has
@@ -30,7 +36,7 @@ In the graph of wrong unordered pairs, every independent set gives such a clean 
 
 ## Exact distance for the critical Paley graph on 17 vertices
 
-The Paley graph $P(17)$ has 68 edges and clique and independence numbers three; the established $R(4,4)=18$ makes it a true maximum-order avoider. Over every field the minimum errors at rank zero and rank at most one are respectively **68 and 60**. In rank one a directed fit $uv^\top$ can be replaced by the clique on $\mathrm{supp}(u)\cap\mathrm{supp}(v)$ while preserving every previously correct pair. Thus the sparse-split correspondence from [#494](https://github.com/tharunekam/math-work/pull/494) identifies the saving over zero with $\max_S(2e(S)-\binom{|S|}2)$.
+The Paley graph $P(17)$ has 68 edges and clique and independence numbers three; the established $R(4,4)=18$ makes it a true maximum-order avoider. The previously verified [research PR 467](https://github.com/tharunekam/math-work/pull/467) gives the minimum errors at rank at most one as **60**, over every field; at rank zero the answer is 68. The additional finite result here classifies all optimal clique supports. In rank one a directed fit $uv^\top$ can be replaced by the clique on $\mathrm{supp}(u)\cap\mathrm{supp}(v)$ while preserving every previously correct pair. Thus the sparse-split correspondence from [#494](https://github.com/tharunekam/math-work/pull/494) identifies the saving over zero with $\max_S(2e(S)-\binom{|S|}2)$.
 
 For the signed adjacency $C$ (zero diagonal, $+1$ on edges and $-1$ elsewhere), $C\mathbf1=0$ and $C^2=17I-J$. The gain is $w^\top Cw/2$ where $w=\mathbf1_S-(s/17)\mathbf1$, $s=|S|$. It is at most $\sqrt{17}s(1-s/17)/2\le17\sqrt{17}/8<9$. Its integral value is at most eight. The mask 1879 has size eight and 18 edges and achieves eight. Exhaustion of all 131,072 subsets finds exactly 68 maximizing masks, in two orbits of size 34 under square multiplication and translation, with representatives 1879 and 1911 (the latter has size nine and 22 edges). This classifies the optimal clique masks; distinct asymmetric fits can yield the same optimal error count.
 
