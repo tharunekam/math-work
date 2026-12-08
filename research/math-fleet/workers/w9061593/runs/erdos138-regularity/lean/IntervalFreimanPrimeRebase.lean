@@ -7,10 +7,10 @@ private theorem small_representative_sum {p:ℕ} [NeZero p] (s:Multiset (ZMod p)
     (((s.map ZMod.val).sum:ℕ):ZMod p)=s.sum := by
   induction s using Multiset.induction_on with
   | empty=>simp
-  | cons a s ih=>simp [ih,ZMod.natCast_zmod_val]
+  | cons a s ih=>simp [ih]
 
 private theorem sum_interval_cap {p:ℕ} [NeZero p] (s:Multiset (ZMod p))
-    (M:ℕ) (stay:∀ x∈s,x.val≤M) : (s.map ZMod.val).sum≤s.card*M := by
+    (M:ℕ) (stay:∀ x∈s,x.val≤M) : (s.map ZMod.val).sum ≤ s.card*M := by
   induction s using Multiset.induction_on with
   | empty=>simp
   | cons a s ih=>

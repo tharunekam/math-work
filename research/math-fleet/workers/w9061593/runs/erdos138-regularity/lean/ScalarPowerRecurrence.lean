@@ -21,7 +21,7 @@ variable {R : Type*} [CommRing R]
 
 def shiftDiff (d : R) : (R → R) →ₗ[R] (R → R) where
   toFun f := fun x => f (x+d)-f x
-  map_add' f g := by funext x; simp <;> ring
+  map_add' f g := by funext x; simp; ring
   map_smul' c f := by funext x; simp [mul_sub]
 
 noncomputable def differences : List R → (R → R) →ₗ[R] (R → R)
@@ -36,7 +36,7 @@ private theorem shift_pow (d : R) (n : ℕ) :
   change (x+d)^(n+1)-x^(n+1) = _
   rw [add_pow, sum_range_succ]
   simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one,
-    add_sub_cancel_right, sum_apply, Pi.smul_apply, smul_eq_mul]
+    add_sub_cancel_right, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   apply sum_congr rfl
   intro j _
   ring
@@ -85,7 +85,8 @@ private theorem diff_lower_top (ds : List R) :
           rw [map_smul, low j (mem_range.mp hj), smul_zero]
         rw [smalls, zero_add, map_smul, top]
         funext x
-        simp [Nat.factorial_succ] <;> ring
+        simp [Nat.factorial_succ]
+        ring
 
 theorem mixed_power_top (ds : List R) (x : R) :
     differences ds (fun t : R => t^ds.length) x =
@@ -378,8 +379,8 @@ private lemma offDiagPhase (f : ℕ → ℝ) {K:ℝ} {D R j k:ℕ}
       refine ⟨n+k,Finset.mem_Icc.mpr (by omega),by omega⟩
     · intro m hm
       rw [Finset.mem_Icc] at hm
-      have first:1≤m-j ∧ m-j≤R := by omega
-      have second:1≤m-k ∧ m-k≤R := by omega
+      have first:1 ≤ m - j ∧ m - j ≤ R := by omega
+      have second:1 ≤ m - k ∧ m - k ≤ R := by omega
       have rep:m-j=m-k+d := by omega
       simp only [a,if_pos first,if_pos second,mul_conj_e,rep]
   rw [ident]
@@ -578,7 +579,6 @@ theorem extract_phase_derivative (f:ℕ→ℝ) {A R:ℕ} (hA:1≤A) (hAR:8*A^2�
   have lower:((D:ℝ)*((R:ℝ)/(A:ℝ)))^2=8*(D:ℝ)*(R:ℝ)^2 := by
     rw [da]
     field_simp [apos.ne']
-    <;> ring
   have mid:(D:ℝ)*(R:ℝ)+(D:ℝ)^2*((R:ℝ)/(4*(A:ℝ)^2))=3*(D:ℝ)*(R:ℝ) := by
     rw [da]
     field_simp [apos.ne']
@@ -600,7 +600,7 @@ open Finset
 open scoped BigOperators
 
 theorem positive_harmonic_of_recurrence_failure (f:ℕ→ℝ) {Q R:ℕ} (qpos:2≤Q) (rpos:1≤R)
-    (haway:∀ r,1≤r→r≤R→(Q:ℝ)⁻¹≤|f r-(round (f r):ℝ)|) :
+    (haway:∀ r,1 ≤ r → r ≤ R → (Q:ℝ)⁻¹≤|f r-(round (f r):ℝ)|) :
     ∃ h ∈ Icc 1 (Q^2-1), (R:ℝ)/(4*(Q^2:ℕ))≤
       ‖∑ r ∈ Icc 1 R, recurPhase ((h:ℝ)*f r)‖ := by
   set H:ℕ:=Q^2 with hHdef
@@ -798,7 +798,7 @@ private theorem sampled_is_polynomial_difference (ds : List ℕ) (f : ℝ → �
       rw [Nat.cast_add]
 
 private theorem cast_prod_shifts (ds : List ℕ) :
-    (ds.map (fun d=>(d:ℝ))).prod=(ds.prod:ℝ) := by
+    (ds.map (fun d : ℕ => (d:ℝ))).prod=(ds.prod:ℝ) := by
   induction ds with
   | nil => simp
   | cons d ds ih => simp [ih]
@@ -853,8 +853,7 @@ theorem power_recurrence_all_degrees (j : ℕ) (α : ℝ) (Q : ℕ) (q1 : 1≤Q)
       |α*(r:ℝ)^(j+1)-(z:ℝ)|≤(Q:ℝ)⁻¹ := by
   rcases eq_or_lt_of_le q1 with rfl | q2
   · refine ⟨1,round α,le_rfl,?_,?_⟩
-    · unfold powerRecurrenceHorizon
-      omega
+    · exact Nat.succ_pos _
     · have h := abs_sub_round α
       simp only [Nat.cast_one,one_pow,mul_one,inv_one]
       linarith
@@ -1130,7 +1129,7 @@ theorem explicit_all_degree_horizon (j Q : ℕ) (q : 2≤Q) :
     congr 1
     omega
   have q4 : 4*Q^C≤Q^(C+2) := by
-    rw [pow_add,mul_comm (Q^C)]
+    rw [pow_add Q C 2,mul_comm (Q^C)]
     exact Nat.mul_le_mul_right _ f
   change 2*overlapLoss A j+2*V+overlapFinal A j*V^j*Q+1≤_
   calc
@@ -1164,7 +1163,7 @@ theorem phase_budget_power_recurrence (j : ℕ) (α : ℝ) (Q : ℕ) (q : 1≤Q)
     induction i with
     | zero => decide
     | succ i ih =>
-      rw [show i+1+1+2=(i+1+2)+1 by omega,pow_succ]
+      rw [show i+1+1+2=(i+1+2)+1 by omega,pow_succ (2:ℕ) (i+1+2)]
       omega
   exact ⟨r,z,pos,hi.trans ((explicit_all_degree_horizon j Q hq).trans
     (Nat.pow_le_pow_right (by omega) (Nat.pow_le_pow_right (by decide) (exponent j)))),distance⟩

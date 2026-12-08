@@ -1,6 +1,8 @@
 import HigherDerivativeRegistered
 import DerivativeFamilies
 
+set_option maxHeartbeats 3500000
+
 namespace E138Regularity.Higher
 
 open Finset E138Regularity E138Regularity.Cubic OMA.AP4Counting OMA.E138Regularity
@@ -31,7 +33,7 @@ private theorem tuple_row_mass {G : Type*} [Fintype G] [DecidableEq G] {n : ℕ}
   calc
     (∑ t : Fin n → G, ∑ v : G, F (Fin.cons v t)) =
         ∑ v : G, ∑ t : Fin n → G, F (Fin.cons v t) := sum_comm
-    _ = ∑ z : G × (Fin n → G), F (Fin.cons z.1 z.2) := (Fintype.sum_prod_type _).symm
+    _ = ∑ z : G × (Fin n → G), F (Fin.cons z.1 z.2) := (Fintype.sum_prod_type (fun z : G × (Fin n → G) => F (Fin.cons z.1 z.2))).symm
     _ = ∑ w : Fin (n+1) → G, F w := (Fin.consEquiv fun _ : Fin (n+1) => G).sum_comp F
     _ = S.card := by simp [F, Finset.sum_boole]
 
@@ -126,7 +128,7 @@ theorem registered_common_derivative_families {k n M P : ℕ} (hk : 6 ≤ k)
   refine ⟨good, List.Nodup.sublist sub (Finset.nodup_toList _), tcard ▸ size, ?_⟩
   intro t ht
   obtain ⟨V,unique,len,hV⟩ := families t ht
-  refine ⟨V,unique,pcard ▸ len,?_⟩
+  refine ⟨V,unique,pcard.symm.le.trans len,?_⟩
   intro v hv
   obtain ⟨nz,_,model⟩ := hV v hv
   have member : Fin.cons v t ∈ S := of_decide_eq_true model

@@ -39,13 +39,16 @@ theorem genuine_band_fourier_algebra {G : Type*} [Fintype G] [AddCommGroup G] [D
         intro t _
         by_cases a : t ∈ I <;> by_cases b : t+x ∈ I <;> simp [f,a,b]
       _ = ∑ t : G, if t ∈ I then (if t-x ∈ I then (1:ℂ) else 0) else 0 :=
-        Equiv.sum_comp (Equiv.addRight x) _
+        Equiv.sum_comp (Equiv.addRight x) (fun t : G => if t ∈ I then (if t-x ∈ I then (1:ℂ) else 0) else 0)
       _ = _ := by rw [←sum_filter]; simp
   have diag (x : G) : (bandTriangle I x:ℂ)=(c:ℂ)*complexCorrelation f x := by
     rw [complexCorrelation,Fintype.expect_eq_sum_div_card,trace]
     simp only [bandTriangle,c,Complex.ofReal_div,Complex.ofReal_sum,Complex.ofReal_natCast]
     push_cast
     field_simp
+    apply sum_congr rfl
+    intro t _
+    by_cases h : t-x ∈ I <;> simp [h]
   have unit : bandTriangle I 0=1 := by simp [bandTriangle,ip]
   calc
     _ = ‖(c:ℂ)‖*physicalFourierAlgebra (complexCorrelation f) := by
@@ -77,7 +80,10 @@ theorem genuine_affine_equation_test {H G : Type*} [Fintype H] [AddCommGroup H] 
     physicalFourierAlgebra (fun x => if L x=a then (1:ℂ) else 0) ≤ 1 := by
   classical
   have ind (x : H) : (if L x=a then (1:ℂ) else 0)=(bandTriangle ({0}:Finset G) (L x+(-a)):ℂ) := by
-    by_cases yes : L x=a <;> simp [bandTriangle,yes,add_neg_eq_zero,eq_comm]
+    by_cases yes : L x=a
+    · simp [bandTriangle,yes]
+    · have no : L x+(-a)≠0 := by simpa only [sub_eq_add_neg] using (sub_ne_zero.mpr yes)
+      simp [bandTriangle,yes,no,Finset.filter_singleton]
   simp_rw [ind]
   exact (original_fourier_algebra_affine (fun x => (bandTriangle ({0}:Finset G) x:ℂ)) L (-a)).trans_eq
     (genuine_band_fourier_algebra {0} (singleton_nonempty _))

@@ -14,7 +14,7 @@ theorem masks_are_original_corners {G : Type*} [AddCommGroup G] {m : ℕ}
   by_cases hi : i ∈ S <;>
     simp [hi, corner, OMA.OriginalRectangleMass.actualCorner, Pi.add_apply]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 12000000 in
 /-- On many actual directions, a positive family of heights carries one vertical
 Freiman map and a common physical origin. Each height still has at least t^m
 original origins realizing the registered mixed mark on all genuine corners. -/

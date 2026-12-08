@@ -3,6 +3,8 @@ import OriginalNetworkElimination
 open scoped BigOperators
 open Finset Classical
 
+set_option maxHeartbeats 2500000
+
 namespace E138Regularity.PhysicalProbeSampling
 
 abbrev OriginalHalfSite (n : ℕ) := Sum Bool (Fin n × Bool)
@@ -36,7 +38,7 @@ theorem evaluate_original_half_network {V : Type*} [Fintype V] [AddCommGroup V] 
   let Q (v : V) := ∏ j : Fin n, ∑ l : V, left j l*right j (w j+v-l)
   have prod (v : V) :
       (∑ r : Fin n × Bool → V, ∏ j : Fin n, P v j (fun k => r (j,k)))=Q v := by
-    rw [integrate_independent_original_rows]
+    rw [integrate_independent_original_rows (P v)]
     apply prod_congr rfl
     intro j _
     exact contract_actual_pair_sum (left j) (right j) (w j+v)
@@ -61,6 +63,6 @@ theorem average_original_half_network {V Z : Type*} [Fintype V] [AddCommGroup V]
   simp only [exactHalfEvaluation,expect_sum_comm]
   apply sum_congr rfl
   intro v _
-  rw [←mul_expect,←expect_mul,mean_independent_original_summands]
+  rw [←mul_expect,←expect_mul,mean_independent_original_summands (fun j y => ∑ l : V, left j y l*right j y (w j+v-l))]
 
 end E138Regularity.PhysicalProbeSampling

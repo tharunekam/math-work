@@ -17,6 +17,7 @@ theorem cover_by_sized_true_height_pairs {X H : Type*} [Fintype H] [Nonempty H]
         ∃ a ∈ pairs, a.1 ∈ row x ∧ a.2 ∈ row x ∧ a.1 ≠ a.2 := by
   classical
   let hit (x : X) (a : H × H) := a.1 ∈ row x ∧ a.2 ∈ row x ∧ a.1 ≠ a.2
+  letI (x : X) (a : H × H) : Decidable (hit x a) := Classical.propDecidable _
   have degree (x : X) (hx : x ∈ S) :
       h * (h - 1) ≤ (univ.filter (fun a : H × H => hit x a)).card := by
     have same : univ.filter (fun a : H × H => hit x a) = (row x).offDiag := by
