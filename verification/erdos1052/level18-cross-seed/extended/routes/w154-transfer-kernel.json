@@ -1,0 +1,47 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "toolchain": "Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "scope": "The transfer from the two W154 terminal theorem signatures and their path equations to all 263 canonical modular seeds. The real unitary-perfect binding and finite prime-domain result have separate receipts.",
+  "files": {
+    "W154Audit.lean": "97d1c3d6a9e8dcbe8ac79b48c9161cd5404502949d027d19301991e063ab46a0",
+    "Level18W154Transfer.lean": "aab76b528f55b0f8a30a08af33f1dd1c8dc39514c130573b7ff8c07a4c036e45",
+    "Level18W154Transfer.olean": "8b420f6a6e401d12044f7277dbff969e6584e8cc02f5b2a6d641dbc3a436ce7d",
+    "Extended53RouteSeedBridge.olean": "937032b0b900b84545a02466030598ce4d63c9648ce2237480fe460b17aa3b9f",
+    "ExtendedSeed53.olean": "ad535f3252a57a372590e01350f3700a672f5f3c4aabb7a6c492a99ca517e379"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Level18W154Transfer.olean",
+        "Level18W154Transfer.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "Level18W154Transfer"
+      ],
+      "exit_code": 0,
+      "combined_output": "replaying Level18W154Transfer\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "W154Audit.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": "'Level18W154Transfer.exclusions' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ]
+}
