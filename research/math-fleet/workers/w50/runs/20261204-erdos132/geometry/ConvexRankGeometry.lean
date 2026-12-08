@@ -57,6 +57,35 @@ theorem positive_cut {A B x P Q : ℝ} (hA : 0<A) (hB : 0<B)
     (up : 0<A*x+P) (down : 0< -B*x+Q) : 0<B*P+A*Q := by
   nlinarith [mul_pos hB up, mul_pos hA down]
 
+/-- Half-angles express the Euclidean chord square without a square root. -/
+theorem squared_chord_half_angle (a b R : ℝ) :
+    (R*Real.cos (2*a)-R*Real.cos (2*b))^2+(R*Real.sin (2*a)-R*Real.sin (2*b))^2 =
+    (2*R*Real.sin (b-a))^2 := by
+  calc
+    _ = 2*R^2*(1-Real.cos (2*b-2*a)) := by
+      rw [Real.cos_sub]
+      linear_combination R^2*(Real.sin_sq_add_cos_sq (2*a)) + R^2*(Real.sin_sq_add_cos_sq (2*b))
+    _ = _ := by
+      rw [show 2*b-2*a=2*(b-a) by ring, Real.cos_two_mul]
+      linear_combination (-4*R^2)*(Real.sin_sq_add_cos_sq (b-a))
+
+theorem positive_chord_half_angle {a b R : ℝ} (hr : 0<R) (hab : a<b) (hba : b-a<Real.pi) :
+    0<2*R*Real.sin (b-a) := by
+  have hs := Real.sin_pos_of_pos_of_lt_pi (sub_pos.mpr hab) hba
+  positivity
+
+/-- Ptolemy's equation for four circular chords in their cyclic order. -/
+theorem circle_ptolemy (a b c d R : ℝ) :
+    (2*R*Real.sin (c-a))*(2*R*Real.sin (d-b)) =
+    (2*R*Real.sin (b-a))*(2*R*Real.sin (d-c))+
+    (2*R*Real.sin (d-a))*(2*R*Real.sin (c-b)) := by
+  simp only [Real.sin_sub]
+  ring
+
+#print axioms squared_chord_half_angle
+#print axioms positive_chord_half_angle
+#print axioms circle_ptolemy
+
 #print axioms circle_from_three
 #print axioms swapped_spokes_circle
 #print axioms opposite_sides
