@@ -1,8 +1,10 @@
 import UnitarySuccessorParity
 import Mathlib.Algebra.BigOperators.Ring.Nat
 
-/-! An odd contribution by the binary component forces a prime supplier outside
-the odd component for 53.  The progression of that supplier is explicit. -/
+/-! Historical conditional argument. The binary component cannot supply 53
+when 53 is the only repeated odd prime. Its exponent of 53 is therefore zero,
+so the hypothesis named `binary` below cannot occur. See UnitaryBinary53 for
+the stronger exclusion and the resulting unconditional valuation sum. -/
 namespace UnitaryOutsideSupplier
 open scoped BigOperators
 
