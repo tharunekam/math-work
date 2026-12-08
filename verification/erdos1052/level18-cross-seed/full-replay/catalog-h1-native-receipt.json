@@ -1,0 +1,75 @@
+{
+  "kind": "Pinned native Lean replay of the full corrected H1 proof body against extracted exact declarations",
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1",
+  "candidate": {
+    "archive_repo": "tharunekam/math-work",
+    "archive_commit": "d34c949788a71265a8f76534922129fd50b2b6f7",
+    "catalogue_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+    "sha256": "81c7f5a21ac88da24bbb82f23b9878cb9ef63997555e9a8b146beb71aa5ac3be",
+    "git_blob": "12a4ea7c51693bf41038f2a1d49784a50d9287c4",
+    "bytes": 57258
+  },
+  "target": {
+    "name": "OMA.solution",
+    "type": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.H1"
+  },
+  "environment": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "diagnostic_source_sha256": "8d703c02f72a1779547f64826f63de88762f556b02ae0bec0eae2e11c3cc3bba",
+    "axiom_audit_driver_sha256": "e9c1d0802297bff9eb1dce2b8e527f054c78d5eeb56baccf66625f49af400828"
+  },
+  "scope": "The diagnostic preserves the entire canonical candidate body byte for byte. It replaces the umbrella Mathlib import with three pinned Mathlib imports. Proper unitary divisors and unitary perfection keep the original definitions. The ancestors contain the extracted declarations used by the proof and the exact registered H1. The separate stock checker builds the full canonical module chain.",
+  "source_ancestry": {
+    "simple_of_unique_repeated_source_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+    "unitary_divisibility_and_chain_source_blob": "9fe347143a2c68bbd50233f7813a850b3d3ad1c0",
+    "registered_H1_parent_source_blob": "e9f63f3ee38ffb9441b7395ee34580c203fdd0f7",
+    "formal_conjectures_1052_source_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0"
+  },
+  "prebuilt_modules": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.olean": "3d40b6147e7b9b5dc311a6d00be62356f51a5c0054e258fb79b134b7415707d1",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.olean": "e833aff0298f47962c9989adf3d9f041d1d1bb28a9b11a910e17154385eaac42",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.olean": "d578aabc187407b8104c0657c100402007e666146bd785fc010e860c8fae7701",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.olean": "786edca40078edc13fe1602366c54b3c3f0300766a03cec89be8e0c7b1ed386d"
+  },
+  "queued_at": "2026-12-08T07:38:02Z",
+  "slot": "heavy (exclusive flock)",
+  "steps": {
+    "compiler": {
+      "command": "lean -j1 -DwarningAsError=true -o CatalogH1.olean CatalogH1.lean",
+      "exit_code": 0,
+      "started_at": "2026-12-08T07:39:37Z",
+      "ended_at": "2026-12-08T07:58:36Z",
+      "raw_log": "compiler.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    "axiom-audit": {
+      "command": "lean -j1 -DwarningAsError=true Axioms.lean",
+      "exit_code": 0,
+      "started_at": "2026-12-08T07:58:36Z",
+      "ended_at": "2026-12-08T07:58:44Z",
+      "raw_log": "axiom-audit.log",
+      "log_sha256": "f4857a7d89dfd4494d49c1f69005e8e8de589d9e8bd0c4e373819951b66aafb5",
+      "output": [
+        "OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.H1",
+        "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "kernel": {
+      "command": "leanchecker -v CatalogH1",
+      "exit_code": 0,
+      "started_at": "2026-12-08T07:58:44Z",
+      "ended_at": "2026-12-08T07:58:51Z",
+      "raw_log": "kernel.log",
+      "log_sha256": "67a6cf38ac1785c7f0e10c6c2f6f3d503d1507ff2b0dd2d7e6e58b54e4a9315d",
+      "output": [
+        "replaying CatalogH1"
+      ]
+    }
+  },
+  "lock_acquired_at": "2026-12-08T07:39:37Z",
+  "compiled_olean_sha256": "8019bae0d33df4a6c1781bc87bfc16a4c2dac7d653fc5222e4ac881f73a87ddc"
+}
