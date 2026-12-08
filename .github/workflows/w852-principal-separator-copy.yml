@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: 57e8f6214cbe538db68df43a76987097d22749c5
+      PROOF_SHA: 96755301cd9cab507d10e4688dd5068b33777eca
       EVIDENCE_SHA: afa7e89b3793f911f7019be5c2990e51de04e84f
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -146,7 +146,7 @@ jobs:
           test "$(git hash-object "$new/AdaptivePathGame.lean")" = "8b84c605b0b2489c3f9a907f3f1034bf00d95ed3"
           test "$(git hash-object "$new/AdaptivePathGameCore.lean")" = "d18e6be56ca9b68496376297e8782cca4adfad6f"
           cp "$new/AdaptivePathGameCore.lean" "$new/AdaptivePathGame.lean" stage/
-          test "$(git hash-object "$new/PruningRealization.lean")" = "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
+          test "$(git hash-object "$new/PruningRealization.lean")" = "3761e797034e176280c747dbea22ac9f69fc65e2"
           cp "$new/PruningRealization.lean" stage/
           test "$(git hash-object "$new/FirstLimitPathGame.lean")" = "f284f26479e68b1c48dc708410c170cd355d75bf"
           cp "$new/FirstLimitPathGame.lean" stage/
