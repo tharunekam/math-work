@@ -133,6 +133,26 @@ private theorem walk {rows : List (Nat × Nat)} {A m U : Nat}
         Nat.le_min_of_le_of_le (by omega) step
       exact Nat.le_trans restBound (run_mono m rest.length both)
 
+/-- The marked zero row bounds the same positive-row count that drives the cubic walk. -/
+theorem counted_run {rows : List (Nat × Nat)} {m p P : Nat}
+    (factorization : 53^m+1 = 2*(rows.map Prod.fst).prod)
+    (residuals : DonorBudget.LargeResiduals rows) (marked : (p,0) ∈ rows) (lower : P ≤ p) :
+    ∃ t ≤ rows.length-1, m ≤ run m t (m-(rows.map Prod.snd).sum) ∧
+      2*P*2057^t ≤ 53^(m-(rows.map Prod.snd).sum)+1 ∧ (rows.map Prod.snd).sum ≤ m := by
+  obtain ⟨ys, perm, order, budget, sum_le⟩ := prepare factorization residuals marked lower
+  have prods := (perm.map Prod.fst).prod_nat
+  have sums := (perm.map Prod.snd).sum_nat
+  have zero : 0 ∈ ys.map Prod.snd :=
+    List.mem_map.mpr ⟨(p,0), perm.mem_iff.mpr marked, rfl⟩
+  have count := SeedValuationGrowth.count_le_pred_length zero
+  rw [List.length_map, perm.length_eq] at count
+  refine ⟨positiveCount (ys.map Prod.snd), count, ?_, budget, sum_le⟩
+  apply walk (rows := ys) (A := 1) order
+  · simpa [prods] using factorization
+  · exact fun v hv => residuals v (perm.mem_iff.mp hv)
+  · exact fun v hv => row_cap factorization residuals (perm.mem_iff.mp hv)
+  · omega
+
 /-- The real rows satisfy the cubic-capped recurrence with the same positive
 row count as in the marked-row product bound. -/
 theorem from_rows {rows : List (Nat × Nat)} {m p P : Nat}
@@ -140,15 +160,9 @@ theorem from_rows {rows : List (Nat × Nat)} {m p P : Nat}
     (residuals : DonorBudget.LargeResiduals rows) (marked : (p,0) ∈ rows) (lower : P ≤ p) :
     ∃ t, m ≤ run m t (m-(rows.map Prod.snd).sum) ∧
       2*P*2057^t ≤ 53^(m-(rows.map Prod.snd).sum)+1 ∧ (rows.map Prod.snd).sum ≤ m := by
-  obtain ⟨ys, perm, order, budget, sum_le⟩ := prepare factorization residuals marked lower
-  have prods := (perm.map Prod.fst).prod_nat
-  have sums := (perm.map Prod.snd).sum_nat
-  refine ⟨positiveCount (ys.map Prod.snd), ?_, budget, sum_le⟩
-  apply walk (rows := ys) (A := 1) order
-  · simpa [prods] using factorization
-  · exact fun v hv => residuals v (perm.mem_iff.mp hv)
-  · exact fun v hv => row_cap factorization residuals (perm.mem_iff.mp hv)
-  · omega
+  obtain ⟨t, _, walkBound, budget, sumBound⟩ :=
+    counted_run factorization residuals marked lower
+  exact ⟨t, walkBound, budget, sumBound⟩
 
 private theorem excluded {P m t D cap cutoff : Nat}
     (hrun : m ≤ run m t D) (hbudget : 2*P*2057^t ≤ 53^D+1)
