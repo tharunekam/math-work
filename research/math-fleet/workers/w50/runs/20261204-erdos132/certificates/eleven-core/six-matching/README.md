@@ -1,0 +1,9 @@
+# A diameter matching for every maximum six-site core
+
+The eleven-site context has four colours of multiplicity at least twelve and a physical diameter of multiplicity at most seven. Suppose the largest diameter-free core has cardinality six. The following argument ignores the particular four-colour word on the core and covers all 111 catalogue roots of arity six, including all eleven residuals.
+
+There are at most three diameter-isolated sites. Four such sites could be joined to three independent sites from any six of the other seven, using the established planar even-half independence theorem. At least eight sites therefore have positive diameter degree. Their combined degree is at most fourteen, giving a leaf a with its unique neighbour b. The Lean degree argument even tolerates the weaker upper bound fifteen obtained directly from the definition using division.
+
+Removing the diameter endpoints a,b leaves two diameter-free sets by the strict crossing separation theorem. The leaf can be added to each, so their cardinalities are four and five. Write L and R for the two sets, ordered by size. For each T⊆L the set consisting of T, the sites of R outside its neighbourhood, and the leaf a avoids the diameter. Its cardinality is at most six, which is exactly Hall's condition. Four disjoint edges joining L to R, together with ab, supply five disjoint genuine diameter pairs in eleven sites. The near-perfect matching theorem then gives two rare lengths, contradicting the eleven-site context.
+
+Earlier root-by-root artifacts are independent evidence. The stock run for the eleven-site assembly is 47972440656. The separated seven-site gate is 47977726540. Both were queued or pending when this proof began. The source is in progress and the mathematical argument is not yet a native receipt.
