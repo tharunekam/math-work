@@ -23,3 +23,4 @@ jobs:
           c++ -O3 -std=c++17 -Wall -Wextra -Werror unique.cpp -o "$RUNNER_TEMP/unique"
           python3 check.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/unique"
           node replay-deep.mjs
+          python3 check-orientations.py
