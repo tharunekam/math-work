@@ -1,0 +1,43 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "4.33.1 at 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "sources": {
+    "Force8191Wheel.lean": "cdb8650eb6253ec215f1ad82838a509f096f9d973431ddbac2cdfc7abe8117d7",
+    "Force8191WheelForest.lean": "77543b75106d0de1e2cef0852e155adc99e5c09cedbec3329375d772e70292a5"
+  },
+  "deps": {
+    "Force8191Forest": "044b0b8fa83ca5c00beec730309c9c8fa26ecf5b0d28caaf62cd294ed3e277a7",
+    "Force8191ForestSupport": "d4cc9e162a69ce6ea15499a678dceacacf67c25f8ea98046eb88307bb836c6b1",
+    "Force8191Tail": "107300e98d76b148d0eb425889bca6c4958e40b849b808144319043dd941291c"
+  },
+  "checks": [
+    {
+      "command": "lean -j1 -M430 -DElab.async=false -DwarningAsError=true -o Force8191Wheel.olean Force8191Wheel.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh Force8191Wheel",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -M540 -DElab.async=false -DwarningAsError=true -o Force8191WheelForest.olean Force8191WheelForest.lean",
+      "exit": 0,
+      "output": "'Force8191WheelBudget.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "leanchecker Force8191WheelForest",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -M540 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit": 0,
+      "output": "'Force8191Wheel.finite_budget' depends on axioms: [propext, Quot.sound]\n'Force8191Wheel.grid_total' depends on axioms: [propext]\n'Force8191WheelBudget.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191WheelForest.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "dependency_source_recipe": "For each listed existing lemma, replace its leading import with module, prelude, public import of the same dependency, then add @[expose] public section. The mathematical source bodies are inherited from the shared branch. These are public builds of the existing modules.",
+  "additional_attempt": "Full from-empty-environment replay of the entire transitive forest with --fresh was terminated by the OS (137). Module-only kernel replay of the forest and from-empty replay of the finite wheel both exited 0.",
+  "audit_source": "module\nprelude\nimport Force8191WheelForest\n#print axioms Force8191Wheel.finite_budget\n#print axioms Force8191Wheel.grid_total\n#print axioms Force8191WheelBudget.budget_bound\n#print axioms Force8191WheelForest.mass_bound\n"
+}

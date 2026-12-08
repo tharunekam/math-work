@@ -6,7 +6,7 @@ For the prescribed core, the parsed left side is 408490940541387796.
 The intended product of successors is 816837093822038016.
 
 The balance field, the core numerator, and the auxiliary numerator equation all require
-parentheses around the summand in the product binder: `∏ p ∈ s, (p+1)`.
+parentheses around the factor in the product binder: `∏ p ∈ s, (p+1)`.
 These are changes to the candidate; the registered H1 proposition and its parent remain canonical.
 The finite-support no-duplicates proof also has two unused fallback tactics.
 The direct proof is `exact (outside n).nodup_toList`.
