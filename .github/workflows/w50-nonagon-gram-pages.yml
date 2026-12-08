@@ -1,0 +1,59 @@
+name: Kernel-check all nonagon Gram and orbit certificates
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/NonagonCubicData.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/NonagonGramPage*.lean
+      - .github/workflows/w50-nonagon-gram-pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integers:
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 10, 20, 30]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify the certificate identities with stock Lean
+        shell: bash
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          mkdir grade
+          cd grade
+          export LEAN_PATH="$PWD"
+          lean --version | tee lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' lean-version.txt
+          git rev-parse HEAD | tee research-commit.txt
+          cp "../research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/NonagonCubicData.lean" .
+          (set -x; lean -j1 -s 65536 -o NonagonCubicData.olean NonagonCubicData.lean) 2>&1 | tee NonagonCubicData.log
+          for ((i=FIRST; i<FIRST+10; i++)); do
+            suffix=$(printf '%02d' "$i")
+            module="NonagonGramPage$suffix"
+            cp "../research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/$module.lean" .
+            (set -x; lean -j1 -s 65536 -o "$module.olean" "$module.lean") 2>&1 | tee "$module.log"
+            grep -F "'Erdos132.NonagonGram.checked$suffix'" "$module.log"
+            if grep -E 'warning:|sorryAx|Lean.ofReduceBool|Lean.trustCompiler|error:' "$module.log"; then exit 1; fi
+          done
+          sha256sum *.lean *.olean > SHA256SUMS
+          echo 0 > exit-status.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stock-nonagon-gram-pages-${{ matrix.first }}
+          path: grade/
