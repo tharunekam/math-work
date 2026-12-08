@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      BASE: '31cf5bbc8ac315108de32d4fba144bfdefafc642'
+      BASE: '4adc9cf4ecb516b8b64e0c5bdc77c3a653e60fee'
+      PROOF_COMMIT: e76e224248eec988f70c51c6c008fc67f6afbfb2
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       REDUCTION: reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean
@@ -26,9 +27,9 @@ jobs:
             /research/math-fleet/workers/w9061624/candidate/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: lefttosolve2/open-math-agents
+          repository: tharunekam/open-math-agents
           path: canonical
-          ref: ${{ env.BASE }}
+          ref: ${{ env.PROOF_COMMIT }}
           persist-credentials: false
           fetch-depth: 2
           sparse-checkout-cone-mode: false
@@ -44,24 +45,24 @@ jobs:
           ref: ${{ env.FORMAL }}
           persist-credentials: false
           path: formal
-      - name: Stage the exact proof and verify the canonical prerequisites
+      - name: Verify the one-file fork commit and the canonical prerequisites
         run: |
           set -euo pipefail
           mkdir result
           cd canonical
-          test "$(git rev-parse HEAD)" = "$BASE"
-          mkdir -p proofs
-          test ! -e "$PROOF"
-          cp "../harness/research/math-fleet/workers/w9061624/candidate/$PROOF" "$PROOF"
-          git add --sparse -- "$PROOF"
-          git diff --cached --name-status >../result/changed-files.txt
+          test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          git diff --name-status "$BASE" "$PROOF_COMMIT" >../result/changed-files.txt
           diff -u <(printf 'A\t%s\n' "$PROOF") ../result/changed-files.txt
+          cmp "$PROOF" "../harness/research/math-fleet/workers/w9061624/candidate/$PROOF"
+          test "$(git hash-object "$PROOF")" = 7fc697eb378eb7fc81eeef823261c8747ff0a606
           test "$(git hash-object "$REDUCTION")" = 4ba823558859560ac5ebbd104eeb82b2b038e402
           test "$(git hash-object reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.lean)" = 0554d225fabe44df0201372760b1c0de36717496
-          echo "f6a363f4d07db688edcc7ec2c26256fbb12b5dd88d984833eb6e8141da5363c8  $PROOF" | sha256sum -c - | tee ../result/source-digests.txt
-          git rev-parse HEAD >../result/commits.txt
+          echo "92ea983e30eec839de0afa5b639f53af6632eebf199dcffcd9dd229da6630442  $PROOF" | sha256sum -c - | tee ../result/source-digests.txt
+          git rev-parse HEAD HEAD^ >../result/commits.txt
           git -C ../harness rev-parse HEAD >>../result/commits.txt
-          git write-tree >../result/tree.txt
+          git rev-parse HEAD^{tree} >../result/tree.txt
       - name: Install the locked toolchain and Mathlib
         run: |
           set -euo pipefail
