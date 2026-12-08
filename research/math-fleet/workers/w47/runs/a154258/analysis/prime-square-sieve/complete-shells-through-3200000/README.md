@@ -1,0 +1,3 @@
+# Contiguous H2 square-shell certificates
+
+Eleven disjoint blocks begin immediately after the complete range through prime root 2,100,000. They contain 74,404 prime roots and 32,643,919 distinct eligible original offsets. Independent prime counting with the summations over prime roots and admissible shifts interchanged supplies the per-block expected counts. Each shard must pass recursive Lucas primality replay in GMP, all original Fibonacci equalities and parity restrictions, and exact coverage of those counts. The source files are hash-pinned to the preceding verified interval; every completed shard records its raw table hashes and retains compressed full witnesses and prime certificates as native artifacts. Only completed shards contribute to coverage.
