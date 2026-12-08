@@ -1,0 +1,37 @@
+name: W50 sharp disconnected two-star elimination
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-sharp-stars-elimination.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/sharp-stars-all-orders*
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/sharp-stars-generic-rank.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/sharp-stars-low-order.mjs
+permissions: {contents: read}
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star
+      - name: Verify pinned inputs and replay every equality forest
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star
+        run: |
+          set -euo pipefail
+          test "$(git hash-object sharp-stars-generic-rank.mjs)" = 4c34481cc1beba26dc26efe96f40ea5501fb88b9
+          test "$(git hash-object sharp-stars-low-order.mjs)" = 08b2984b72f50949dd2e21adfd0bf955e623b152
+          test "$(git hash-object sharp-stars-all-orders.mjs)" = 79665b557c07d073a32370072c7e2e233054d2dc
+          test "$(git hash-object sharp-stars-all-orders-replay.json)" = 9190b4c3c1d1b926aedb389b69cd58710b6e8993
+          mkdir -p "$RUNNER_TEMP/sharp-stars"
+          node --version > "$RUNNER_TEMP/sharp-stars/node.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sharp-stars/source.txt"
+          node sharp-stars-all-orders.mjs > "$RUNNER_TEMP/sharp-stars/replay.json"
+          diff -u sharp-stars-all-orders-replay.json "$RUNNER_TEMP/sharp-stars/replay.json"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-sharp-stars-elimination-${{ github.run_id }}
+          path: ${{ runner.temp }}/sharp-stars
