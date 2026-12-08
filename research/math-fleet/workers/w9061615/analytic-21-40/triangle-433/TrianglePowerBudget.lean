@@ -46,7 +46,7 @@ theorem budget {m b h T : ℝ} (hm : 100000 ≤ m) (hb : b = m ^ 80 + m ^ 42)
   have hlogb : log b ≤ 81 * m := by
     calc
       _ ≤ log (2 * m ^ 80) := log_le_log hb0 hbhi
-      _ = log 2 + 80 * log m := by rw [log_mul (by norm_num : (2 : ℝ) ≠ 0) (pow_ne_zero 80 hm0.ne'), log_pow]; norm_num
+      _ = log 2 + 80 * log m := by rw [log_mul (by norm_num : (2 : ℝ) ≠ 0) (pow_ne_zero 80 hm0.ne'), log_pow]
       _ ≤ _ := by linarith only [hlogm, hm1, log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
   have hloga : 0 ≤ log T := log_nonneg hT1
   have hlogb0 : 0 ≤ log b := log_nonneg hb1
