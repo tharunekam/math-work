@@ -25,8 +25,12 @@ function boxedGrade(B, stride=10n**22n, options={}){
    });if(opts.some(a=>!a.length))return;
    function rec(i,word,di){
     if(i===7){const nd=word.split('').filter(c=>c==='5').length;if(freshMode&&nd<3||!freshMode&&nd>2)return;
-     const old=rows.get(word);if(old){const px=pos.map((v,j)=>cut(v,old.pos[j])),dc=cut(di,old.di);if(!px.every(Boolean)||!dc){old.empty=true;return;}old.pos=px;old.di=dc;}
-     else rows.set(word,{word,pos,di,empty:false});return;
+     const old=rows.get(word);if(old){
+      if(!options.firstChartOnly){const px=pos.map((v,j)=>cut(v,old.pos[j])),dc=cut(di,old.di);if(!px.every(Boolean)||!dc){old.empty=true;return;}old.pos=px;old.di=dc;}
+     } else {
+      rows.set(word,{word,pos,di,empty:false});
+      if(options.onFirstChart)options.onFirstChart({word,indices:at.slice(),colors:given.slice(),common:freshMode});
+     }return;
     }
     for(const c of opts[i]){const d=c===5?cut(di,vs[i]):di;if(d)rec(i+1,word+c,d);}
    }
