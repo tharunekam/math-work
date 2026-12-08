@@ -1,0 +1,11 @@
+# Twenty-nine whole ordinary-index classes have no prime at any squared index
+
+The same effective lower bound of X^(1−10^(−28)) holds for the more restrictive family of prime roots where, simultaneously, m²+11 has no axis witness anywhere and no prime witness at any squared index t for *any* ordinary index s in the following 29 residue classes modulo 576:
+
+    6, 14, 22, 54, 78, 86, 118, 142, 150, 182, 206, 214, 246, 270, 278, 294, 310, 334, 342, 374, 398, 406, 438, 462, 470, 502, 526, 534, 566.
+
+This rules out a further 29/576 of all ordinary index classes, even when both original coordinates are allowed to change and the competitor may use a completely unrestricted nonaxis displacement. The count concerns roots where all stated restrictions hold simultaneously. It does not assert the existence of a prime in the complement.
+
+The four supplementary prime residues in restricted-roots.json are reduced; their periods all divide the starting period at a3222b0081332ad1c93daf8de350d343d8f0fb49. They are distinct from every future primitive prime because each future prime has period not dividing the current period. Multiplying the fixed seed modulus by these four primes changes its logarithm by a constant, leaving the asymptotic Maynard bound and its effectiveness intact.
+
+For each indicated ordinary index s, m²+11−F_s is in one of three previously classified missing progressions for a prime plus a Fibonacci square. The original catalog is index-obstructions/prime-plus-square/five-odd-modulus-final.json. Here all three utilized missing classes are independently proved again: at every square-index residue t modulo 576, at least one listed prime divides the proposed residual, and its residues also preclude it from equaling any listed prime. The verifier checks the full Fibonacci return for each modulus, every divisor by trial division, each CRT projection and all resulting ordinary residues. The constrained optimization over the 214 historical odd-modulus patterns has exactly 240 reduced assignments that could affect the score, plus irrelevant unlisted choices. Every other choice can only delete satisfied positive requirements. The largest verified union using just this catalog and the preassigned large seed is 290/5760=29/576; 30 assignments attain it. This optimality statement concerns that catalog, not arbitrary coverings.
