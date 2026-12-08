@@ -1,0 +1,144 @@
+name: Prove the 737-prime full Fibonacci axis obstruction with original Nat.Prime witnesses
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-original-large-axis-seed.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE_PIN: 946e1c8c105d1dfd654492d07013ac0b6523c0ee
+jobs:
+  foundation:
+    runs-on: macos-26
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 946e1c8c105d1dfd654492d07013ac0b6523c0ee
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore Lean 4.33.1 and the exact upstream Mathlib revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer=../proof/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 -c 'import hashlib,pathlib,sys; assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+      - name: Compile and audit the exact foundation packet
+        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py foundation
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: axis-seed-kernel-foundation
+          path: compiled/
+          retention-days: 60
+  packet:
+    needs: foundation
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8]
+    runs-on: macos-26
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 946e1c8c105d1dfd654492d07013ac0b6523c0ee
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore Lean 4.33.1 and the exact upstream Mathlib revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer=../proof/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 -c 'import hashlib,pathlib,sys; assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: axis-seed-kernel-foundation
+          path: prior
+          merge-multiple: false
+      - name: Compile and audit the exact packet packet
+        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py packet ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: axis-seed-kernel-packet-${{ matrix.shard }}
+          path: compiled/
+          retention-days: 60
+  aggregate:
+    needs: [foundation, packet]
+    runs-on: macos-26
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 946e1c8c105d1dfd654492d07013ac0b6523c0ee
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore Lean 4.33.1 and the exact upstream Mathlib revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer=../proof/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 -c 'import hashlib,pathlib,sys; assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: axis-seed-kernel-*
+          path: prior
+          merge-multiple: false
+      - name: Compile and audit the exact aggregate packet
+        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/check-seed-stage.py aggregate
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: axis-seed-kernel-final
+          path: compiled/
+          retention-days: 60
