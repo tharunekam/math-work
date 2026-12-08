@@ -43,19 +43,18 @@ def goodLarge (xs : List Site) : Bool := Id.run do
     2 ≤ (m.filter (fun k => k ≤ 9)).length && board.length ≤ 19
 
 /-- Omitting at most four of the sixteen candidates covers all orders ≥17. -/
-def largeSubsets : Nat → List Site → List Site → Bool
-  | _, [], chosen => goodLarge chosen
-  | 0, rest, chosen => goodLarge (chosen ++ rest)
-  | n+1, p::ps, chosen =>
-      largeSubsets (n+1) ps (p::chosen) && largeSubsets n ps chosen
-termination_by _ rest _ => rest.length
+def largeSubsets : List Site → Nat → List Site → Bool
+  | [], _, chosen => goodLarge chosen
+  | p::ps, 0, chosen => goodLarge (chosen ++ (p::ps))
+  | p::ps, n+1, chosen =>
+      largeSubsets ps (n+1) (p::chosen) && largeSubsets ps n chosen
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
 theorem exact_candidate_cover : candidatesCovered = true := by decide +kernel
 
-theorem global_pair_multiplicities : largeSubsets 4 extra [] = true := by decide +kernel
+theorem global_pair_multiplicities : largeSubsets extra 4 [] = true := by decide +kernel
 
 #print axioms real_reconstruction
 #print axioms exact_candidate_cover
