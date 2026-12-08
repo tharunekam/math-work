@@ -1,0 +1,19 @@
+# A regular pentagonal hull, by an all-size elementary argument
+
+Let a finite real planar set have exactly the five vertices of a regular pentagon as the extreme vertices of its convex hull. There are at least two rare distances, with no restriction on the locations or number of noncorners. This proof does not require a classification of small finite sets.
+
+Normalize the pentagon's circumradius to 1 and denote its center by O. Its diagonals give the diameter D. Suppose the second-largest length d is abundant. The general disk-contact count forces t>0 hull pairs at d, so d is the pentagon side: d²=(5−√5)/2<3/2 and t=5. Every noncorner lies in K, the intersection of the five closed d-disks about the hull corners. Write c for the number of noncorners reaching d at a corner, and u for the other noncorners. For x in the covered set the furthest corners are the angularly closest to the direction opposite Ox, as is immediate by the cosine law. Thus there is either one such corner or two consecutive corners; O is uncovered since d>1. Put j equal to the number of double contacts. There is at most one double contact per consecutive corner pair in the pentagon. In particular j≤5. There are no d-edges between noncorners, and the total count is 5+c+j. Since n=5+c+u, abundance gives j≥u+1.
+
+The entire K is inside the open disk of radius 1/3 about O. For a point of radial modulus ρ, a corner lies within angular distance 36° of its opposite direction, and cos 36°=(1+√5)/4>3/4. At ρ≥1/3 that corner has squared distance at least 1+1/9+1/2>3/2>d². All distances inside K are therefore <2/3, whereas every corner-to-noncorner distance is >2/3. If there are no noncorners the two pentagon lengths are rare. Otherwise some corner-to-noncorner distance is smaller than d (otherwise all five equal d would imply the site is O and d=1). The third-largest length e exists, exceeds 2/3 and occurs only between corners and noncorners.
+
+At a double contact the direction Ox is the opposite of the middle direction of two consecutive farthest corners. For a regular pentagon this is exactly the direction of a pentagon corner. The other three corners have relative angles 0,72°,−72° to Ox. All three distances are strictly less than 1, because 0<ρ<1/3 and cos 72°=(√5−1)/4>1/6; equivalently ρ²−2ρcos θ<0. Thus a double contact sees no corner at radius e≥1.
+
+If e>1, every noncorner meets at most two hull corners at e: any three determine their unique circumcenter O and unit circumradius. Each hull corner in turn meets at most two covered sites at e by the [angular pin lemma](https://github.com/tharunekam/math-work/commit/f081c79a139cf4521c0844d75710e23dbcfbbe83). Hence both bounds
+```
+   m_e ≤ 10+2u,        m_e ≤ 2(n−5−j)
+```
+hold. Their average is n+u−j≤n−1.
+
+If e≤1, there are no singly covered sites. Deleting any one vertex leaves four regular-pentagon vertices whose convex hull contains O: their largest gap about O is 144°<180°. For any site w at distance at most 1 from these four vertices, with convex weights λ_i having weighted center O, averaging the four squared distances gives 1+|Ow|²≤1, and hence w=O. A singly covered point would be within distance e of all corners other than its single d contact and therefore could only be O, which has no d contact. The same argument shows that every uncovered site is O. If e=1, only O supplies e-pairs because double contacts supply none, so m_e≤5. If e<1, O cannot be present and all noncorners are double contacts. Each meets at most two corners at e, so m_e≤2j≤5+j=n. In every case e is rare, as is D.
+
+This is a conventional proof of an unrestricted-interior family with five extreme vertices. An arbitrary pentagonal hull is still open outside the [proved unique-diameter family](https://github.com/tharunekam/math-work/commit/031ba41192d0a8a6dc577724eec07d21ba750b78) and the general bounds. The global first conjunct has no complete proof here.
