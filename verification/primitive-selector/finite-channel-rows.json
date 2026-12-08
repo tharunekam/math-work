@@ -1,0 +1,68 @@
+{
+  "module": "lemmas.PrimitiveFiniteChannelRows",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "c49c8444786204ae9ca234cb22d0a2a92d1b681b",
+    "path": "lemmas/PrimitiveFiniteChannelRows.lean",
+    "bytes": 7185,
+    "git_blob": "667cb3d4b0531a87fcf199bcb3246341f587bc04",
+    "sha256": "72b214a7311b990594531b53d39432aeacb0ee56d39b09232fefe8b2299030bd",
+    "imports": {
+      "lemmas/PrimitiveBaseRows.lean": "08c38f8f38cb414ff9b81ef22803b4b032c1de41",
+      "lemmas/PrimitiveEdgeRow.lean": "ab2fbc7585ee4b7b42513f0aa4b19660af432600",
+      "lemmas/PrimitiveChannelModuli.lean": "cd46651b32cbae849a2434513ceffd87ef30049e"
+    }
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "shell_environment": [
+    "export LEAN_PATH=.",
+    "export PATH=/tmp/clean/lean/bin:$PATH"
+  ],
+  "commands": [
+    {
+      "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveFiniteChannelRows.olean lemmas/PrimitiveFiniteChannelRows.lean",
+      "exit_status": 0,
+      "stdout": "'PrimitiveSelector.channelRows_of_interval' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.product_range' depends on axioms: [propext]\n'PrimitiveSelector.selectorRows_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.selectorRows_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.finite_channel_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveFiniteChannelRows",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "object": {
+    "path": "lemmas/PrimitiveFiniteChannelRows.olean",
+    "sha256": "3d45a772d82d8c81f8c465930327b44b69b2cb38dd9f927a94859a646a412487"
+  },
+  "axiom_audit": {
+    "method": "The source prints the axiom dependencies during compilation.",
+    "declarations": {
+      "PrimitiveSelector.channelRows_of_interval": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.product_range": [
+        "propext"
+      ],
+      "PrimitiveSelector.selectorRows_moduli": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.selectorRows_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.finite_channel_coordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "Realize all weighted congruences simultaneously on the actual three base rows and both ascending prime-chain prefixes. The resulting natural coordinates satisfy the exact rectangular CRT bounds, three base residues and ordered forcing rows on both paths at every positive selector depth."
+}
