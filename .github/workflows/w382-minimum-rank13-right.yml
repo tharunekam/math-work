@@ -1,0 +1,185 @@
+name: Verify the minimum 713-core physical certificate for both orientations of E142 rank 13
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-minimum-rank13-right.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  foundations:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - name: Enable genuine long filenames and exact LF source bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-physical-prefixes/partition.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/
+            /verification/oma-publication/evidence/20261208-ready-intake-repair/read.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 879a25a5cd221b713b74b6826c0a7e5de607cc73
+          fetch-depth: 2
+          path: registry
+          persist-credentials: false
+      - name: Exercise the exact canonical POSIX publisher registry and tests
+        id: publisher
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw 'The published MSYS2 POSIX runtime is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          & $bash --noprofile --norc -c 'export PATH=/usr/bin:$PATH; set -eu; if ! /usr/bin/python3 -c "import fcntl" 2>/dev/null || ! test -x /usr/bin/git; then /usr/bin/pacman -Sy --needed --noconfirm python git; fi; cd "$(cygpath -u "$GITHUB_WORKSPACE")"; /usr/bin/python3 -I verification/oma-publication/evidence/20261208-ready-intake-repair/read.py && cd registry && /usr/bin/python3 -m unittest discover -s tests -p "test_oma_publish*.py" -v'
+          if ($LASTEXITCODE -ne 0) { throw 'The exact publisher validation reported failure' }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-production-parser-posix-windows-643
+          path: registered-archive-verdict.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Check the sharp cover and every compressed physical certificate against its original Git blob
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/recheck-cover.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-rank13-common
+          path: left-base
+          run-id: 48136698279
+          github-token: ${{ github.token }}
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify physical matching soundness and the reflected-site transfer
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/native.py base
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-right13-common
+          path: right13-receipts/
+          if-no-files-found: warn
+          retention-days: 30
+  banks:
+    needs: foundations
+    runs-on: windows-2025
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        bank: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Enable genuine long filenames and exact LF source bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-right13-common
+          path: right-base
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify every selected right-side matching certificate assigned to this bank
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/native.py bank ${{ matrix.bank }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-right13-bank-${{ matrix.bank }}
+          path: right13-receipts/RightBank*
+          if-no-files-found: warn
+          retention-days: 30
+  complete:
+    needs: banks
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - name: Enable genuine long filenames and exact LF source bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-right13-common
+          path: right-base
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w382-right13-bank-*
+          path: right-banks
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w382-rank13-physical-*
+          path: left-prefixes
+          run-id: 48136698279
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-complete-rank13-inventory
+          path: left-join
+          run-id: 48136698279
+          github-token: ${{ github.token }}
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Derive the right-half bound for every physical left word in both rank-13 orientations
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/native.py complete
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-rank13-both-orientations
+          path: right13-receipts/CompleteRight13*
+          if-no-files-found: warn
+          retention-days: 30
