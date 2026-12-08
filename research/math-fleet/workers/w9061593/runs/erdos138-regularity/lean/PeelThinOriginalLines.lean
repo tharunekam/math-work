@@ -25,7 +25,7 @@ theorem peel_thin_original_lines {X I : Type*} (S : Finset X) (lines : Finset I)
       intro F size U
       by_cases ready : ∀ i ∈ F, U.filter (on i)=∅ ∨ t ≤ (U.filter (on i)).card
       · exact ⟨U,Subset.rfl,Nat.le_add_right _ _,ready⟩
-      · push_neg at ready
+      · push Not at ready
         obtain ⟨i, hi, _, short⟩ := ready
         let hit := U.filter (on i)
         let rest := U \ hit

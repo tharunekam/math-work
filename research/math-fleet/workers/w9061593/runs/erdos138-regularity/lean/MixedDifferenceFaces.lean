@@ -31,6 +31,7 @@ private theorem vertex_top (a x : ι → X) : vertex univ a x = x := by
   funext i
   simp [vertex]
 
+omit [Fintype ι] in
 private theorem vertex_update {S : Finset ι} {i : ι} (h : i ∉ S)
     (a x : ι → X) (y : X) : vertex S a (Function.update x i y) = vertex S a x := by
   funext j
@@ -102,8 +103,8 @@ theorem reconstruct_two_heights (F : (ι → X) → K → V) (a x : ι → X)
   let l := (z₂-z)/(z₂-z₁)
   let r := (z-z₁)/(z₂-z₁)
   have den : z₂-z₁ ≠ 0 := sub_ne_zero.mpr hne
-  have unit : l+r=1 := by dsimp [l,r]; field_simp [den] <;> ring
-  have linear : l*z₁+r*z₂=z := by dsimp [l,r]; field_simp [den] <;> ring
+  have unit : l+r=1 := by dsimp [l,r]; field_simp [den]; ring
+  have linear : l*z₁+r*z₂=z := by dsimp [l,r]; field_simp [den]; ring
   have row : mixed F a x z = l • mixed F a x z₁ + r • mixed F a x z₂ := by
     rw [hz, h₁, h₂]
     calc

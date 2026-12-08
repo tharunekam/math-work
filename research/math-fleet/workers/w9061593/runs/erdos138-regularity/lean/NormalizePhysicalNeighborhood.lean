@@ -27,8 +27,9 @@ theorem normalize_original_neighborhood {I X : Type*} [Fintype I] [Fintype X]
       _ ≤ ∑ i : I, ∑ x : X, L i*V x := by
         apply sum_le_sum
         intro i _
-        exact sum_le_sum (fun x _ => by simpa only [mul_one] using
-          mul_le_mul_of_nonneg_left (cap i x) (mul_nonneg (nl i) (nv x)))
+        apply sum_le_sum
+        intro x _
+        simpa only [mul_one] using (mul_le_mul_of_nonneg_left (cap i x) (mul_nonneg (nl i) (nv x)))
       _ = _ := by simp_rw [←mul_sum]; rw [←sum_mul]
   have llen : δ*p ≤ l := by
     apply (mul_le_mul_iff_right₀ pp).mp
@@ -36,7 +37,8 @@ theorem normalize_original_neighborhood {I X : Type*} [Fintype I] [Fintype X]
       _ = δ*p^2 := by ring
       _ ≤ W := visible
       _ ≤ l*v := ub
-      _ ≤ _ := mul_le_mul_of_nonneg_left vm l0
+      _ ≤ l*p := mul_le_mul_of_nonneg_left vm l0
+      _ = p*l := mul_comm _ _
   have vlen : δ*p ≤ v := by
     apply (mul_le_mul_iff_right₀ pp).mp
     calc
@@ -44,7 +46,6 @@ theorem normalize_original_neighborhood {I X : Type*} [Fintype I] [Fintype X]
       _ ≤ W := visible
       _ ≤ l*v := ub
       _ ≤ p*v := mul_le_mul_of_nonneg_right lm v0
-      _ = _ := mul_comm _ _
   have lp : 0 < l := (mul_pos dp pp).trans_le llen
   have vp : 0 < v := (mul_pos dp pp).trans_le vlen
   refine ⟨llen,vlen,?_,?_,?_⟩

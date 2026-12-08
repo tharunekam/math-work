@@ -16,8 +16,7 @@ theorem exact_tuple_moment {I : Type*} [Fintype I] (P f : I → ℝ) (t : ℕ) :
     (∑ s : Fin t → I, tupleWeight P s * (∏ j, f (s j))) = (∑ i : I, P i*f i)^t := by
   classical
   simp only [tupleWeight,←prod_mul_distrib]
-  rw [← Fintype.prod_sum]
-  simp
+  simpa using (Fintype.prod_sum (fun (_ : Fin t) (i : I) => P i*f i)).symm
 
 private theorem swap_weighted_sums {I X : Type*} [Fintype I] [Fintype X]
     (P : I → ℝ) (V : X → ℝ) (f : I → X → ℝ) :

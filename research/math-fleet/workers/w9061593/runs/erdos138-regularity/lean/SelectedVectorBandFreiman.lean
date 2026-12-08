@@ -54,7 +54,9 @@ theorem separated_actual_band_projection {n : ℕ} (C S : Finset (G × V)) (sub 
     Set.InjOn Prod.fst (S : Set (G × V)) := by
   intro x hx y hy eq
   let fill := Multiset.replicate n x
-  have fillSub (a : G × V) (ha : a ∈ fill) : a ∈ S := (Multiset.eq_of_mem_replicate ha) ▸ hx
+  have fillSub (a : G × V) (ha : a ∈ fill) : a ∈ S := by
+    rw [Multiset.eq_of_mem_replicate ha]
+    exact hx
   have inside (a : G × V) (ha : a ∈ S) (z : G × V) (hz : z ∈ a ::ₘ fill) : z ∈ S := by
     rcases Multiset.mem_cons.mp hz with rfl | rest
     · exact ha

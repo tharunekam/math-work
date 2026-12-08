@@ -26,6 +26,7 @@ private theorem corner_product_cons {G : Type*} {m : ℕ} (f : (Fin (m+1) → G)
   change (∏ w, F (Fin.cons true w))*(∏ w, F (Fin.cons false w))=_
   simp only [F,corner_cons,if_true,Bool.false_eq_true,if_false]
 
+set_option maxHeartbeats 1600000 in
 /-- The recursive moment is exactly the average product over all actual
 2^m corners of two independently sampled original endpoints. -/
 theorem rectangle_mass_is_actual_corners {G : Type*} [Fintype G] [Nonempty G]
@@ -36,7 +37,7 @@ theorem rectangle_mass_is_actual_corners {G : Type*} [Fintype G] [Nonempty G]
   | zero =>
     have same (v : Fin 0 → Bool) (l r : Fin 0 → G) :
         actualCorner v l r=(fun i : Fin 0 => Fin.elim0 i) := Subsingleton.elim _ _
-    simp [rectangleMass,same,Fintype.card_fun]
+    simp [rectangleMass,same]
   | succ m ih =>
     calc
       _ = 𝔼 a : G, 𝔼 l : Fin m → G, 𝔼 b : G, 𝔼 r : Fin m → G,
@@ -53,12 +54,16 @@ theorem rectangle_mass_is_actual_corners {G : Type*} [Fintype G] [Nonempty G]
         intro a _
         exact Finset.expect_comm _ _ _
       _ = 𝔼 a : G, 𝔼 b : G, rectangleMass m (fun w => f (Fin.cons a w)*f (Fin.cons b w)) := by
-        simp_rw [corner_product_cons]
         apply Finset.expect_congr rfl
         intro a _
         apply Finset.expect_congr rfl
         intro b _
-        exact ih _
+        rw [← ih]
+        apply Finset.expect_congr rfl
+        intro l _
+        apply Finset.expect_congr rfl
+        intro r _
+        exact corner_product_cons f a b l r
       _ = _ := by
         symm
         simpa only [rectangleMass,univ_product_univ] using
@@ -82,7 +87,7 @@ theorem empirical_full_rectangle_count {G H : Type*} [Fintype G] [Nonempty G] [F
     by_cases all : ∀ v : Fin m → Bool, (actualCorner v l r,z) ∈ A
     · simp [f,all]
     · rw [if_neg all]
-      push_neg at all
+      push Not at all
       obtain ⟨v,hv⟩ := all
       exact Finset.prod_eq_zero (mem_univ v) (by simp [f,hv])
   have one (z : H) := genuine_rectangle_lower_bound m (f z) (nonneg z)

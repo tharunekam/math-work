@@ -64,7 +64,7 @@ theorem actual_observed_vertical_defects {Z V : Type*} [Fintype Z] [Fintype V]
     · intro x hx
       exact sub_mem_sub hx ha
     · intro x _ y _ h
-      exact sub_right_inj.mp h
+      simpa only [sub_add_cancel] using congrArg (fun u => u+a) h
   have ratios := normalized_core_ratios pp tp mass' proj
     (by exact_mod_cast (card_image_le : (C.image Prod.fst).card ≤ C.card))
     (by exact_mod_cast size) paths (Nat.cast_nonneg _)

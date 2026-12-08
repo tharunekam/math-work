@@ -33,8 +33,10 @@ theorem pair_sums_probability_cap (p : ℝ) (pp : 0 < p) (μ : K → ℝ)
     refine ⟨div_nonneg (sum_nonneg (fun i _ => mul_nonneg (pos i) (pos _))) pp.le,?_⟩
     apply (div_le_iff₀ pp).mpr
     rw [one_mul]
-    exact (sum_le_sum fun i _ => by simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left (cap (s-i)) (pos i)).trans total
+    apply le_trans _ total
+    apply sum_le_sum
+    intro i _
+    simpa only [mul_one] using (mul_le_mul_of_nonneg_left (cap (s-i)) (pos i))
   · rw [pair_sums_total,div_le_iff₀ pp,pow_two]
     exact mul_le_mul total total massPos pp.le
 
@@ -87,7 +89,7 @@ theorem physical_weighted_neighborhood {p e u : ℝ} (pp : 0 ≤ p) (up : 0 ≤ 
     exact sum_le_sum fun i _ => sum_le_sum fun x _ => by
       simpa only [add_mul] using mul_le_mul_of_nonneg_right (atom i x) (nr _)
   have mass : u*(∑ x, μ x)*(∑ i, R i) ≤ u*p^2 := by
-    rw [pow_two,mul_assoc,mul_assoc]
+    rw [pow_two,mul_assoc]
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul muMass sumMass (sum_nonneg (fun i _ => nr i)) pp) up
   obtain ⟨left,right⟩ := constant_interactions μ R u

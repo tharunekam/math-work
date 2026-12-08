@@ -1,0 +1,194 @@
+Windows job 147221258557
+https://github.com/tharunekam/math-work/actions/runs/47990479296/job/147221258557
+Source 8e581125ec8333dc1475babda218e047c39d97e5
+Workflow 0f4054a879f5dc7c4f2001bb6960975677065ca0
+Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Exact per-module invocation: lean.exe -j2 --root=. -DwarningAsError=true -DautoImplicit=false -o <results/modules/name.olean> name.lean
+MixedDifferenceFaces 1 MixedDifferenceFaces.lean:34:8: error: automatically included section variable(s) unused in theorem `_private.MixedDifferenceFaces.0.OMA.MixedDifferenceFaces.vertex_update`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MixedDifferenceFaces.lean:105:56: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MixedDifferenceFaces.lean:106:64: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ 
+Dependency unavailable: OriginalFaceFreimanLaws
+PeelThinOriginalLines 1 PeelThinOriginalLines.lean:28:8: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.OriginalRectangleMass.nonempty_thick_original_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+Dependency unavailable: OriginalAxisInvariantAtom
+GenuineAllDimensionalRectangleMass 0 'OMA.OriginalRectangleMass.genuine_rectangle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+ActualAllDimensionalRectangleGeometry 1 ActualAllDimensionalRectangleGeometry.lean:55:92: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ActualAllDimensionalRectangleGeometry.lean:39:29: error: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rectangleMass, same]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ActualAllDimensionalRectangleGeometry.lean:85:6: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.OriginalRectangleMass.empirical_original_direction_count' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+Dependency unavailable: PopularActualRectangleDirections
+Dependency unavailable: OriginalMixedLineInvariant
+Dependency unavailable: OriginalModalVerticalFiber
+Dependency unavailable: OriginalModalDensity
+Dependency unavailable: PositiveOriginalModalDensity
+Dependency unavailable: TotalThinOriginalAtoms
+Dependency unavailable: FrequentOriginalModalModels
+Dependency unavailable: GenuineModalQuadrupleEnergy
+OriginalWeightedNeighborhood 1 OriginalWeightedNeighborhood.lean:36:11: error: Function expected at
+  sum_le_sum fun i x => ?m.131
+but this term has type
+  ∑ i ∈ ?m.127, ?m.125 i ≤ ∑ i ∈ ?m.127, ?m.126 i
+
+Note: Expected a function because this term is being applied to the argument
+  (cap (s - i))
+OriginalWeightedNeighborhood.lean:36:36: error: Type mismatch: After simplification, term
+  mul_le_mul_of_nonneg_left
+ has type
+  ?m.140 ≤ ?m.141 → 0 ≤ ?m.139 → ?m.139 * ?m.140 ≤ ?m.139 * ?m.141
+but is expected to have type
+  ?m.125 i ≤ ?m.126 i
+OriginalWeightedNeighborhood.lean:90:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b * ?c
+in the target expression
+  u * ((∑ x, μ x) * ∑ i, R i) ≤ u * (p * p)
+
+K : Type u_1
+inst✝¹ : Fintype K
+inst✝ : AddCommGroup K
+p e u : ℝ
+pp : 0 ≤ p
+up : 0 ≤ u
+μ R : K → ℝ
+np : ∀ (i : K), 0 ≤ μ i
+nr : ∀ (s : K), 0 ≤ R s
+muMass : ∑ i, μ i ≤ p
+sumMass : ∑ s, R s ≤ p
+energy : e * p ^ 2 ≤ interaction μ μ R
+L : K → ℝ := fun i => if u ≤ μ i then μ i else 0
+lifted : ∀ (i : K), 0 ≤ L i
+atom : ∀ (i x : K), μ i * μ x ≤ L i * L x + u * μ x + μ i * u
+addBudget : interaction μ μ R ≤ interaction L L R + interaction (fun x => u) μ R + interaction μ (fun x => u) R
+⊢ u * ((∑ x, μ x) * ∑ i, R i) ≤ u * (p * p)
+'E138Regularity.OriginalWeightedNeighborhood.visible_neighborhood_from_original_energy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+Dependency unavailable: OriginalPairEnergyIdentity
+Dependency unavailable: OriginalGraphWeight
+ActualCommonProbeMoments 1 ActualCommonProbeMoments.lean:19:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∏ i, ?f i (x i)
+in the target expression
+  ∑ s, ∏ x, P (s x) * f (s x) = (∑ i, P i * f i) ^ t
+
+I : Type u_1
+inst✝ : Fintype I
+P f : I → ℝ
+t : ℕ
+⊢ ∑ s, ∏ x, P (s x) * f (s x) = (∑ i, P i * f i) ^ t
+'E138Regularity.PhysicalProbeSampling.common_tuple_first_moment' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'E138Regularity.PhysicalProbeSampling.common_tuple_bad_pair_moment' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+ 
+Dependency unavailable: PositivePhysicalProbeProbability
+Dependency unavailable: SharedPhysicalProbes
+NormalizePhysicalNeighborhood 1 NormalizePhysicalNeighborhood.lean:31:43: error(lean.unknownIdentifier): Unknown identifier `x`
+NormalizePhysicalNeighborhood.lean:31:69: error(lean.unknownIdentifier): Unknown identifier `x`
+NormalizePhysicalNeighborhood.lean:30:40: error: Type mismatch: After simplification, term
+  mul_le_mul_of_nonneg_left
+ has type
+  ?m.300 ≤ ?m.301 → 0 ≤ ?m.299 → ?m.299 * ?m.300 ≤ ?m.299 * ?m.301
+but is expected to have type
+  ∀ i_1 ∈ univ, L i * V i_1 * R i i_1 ≤ L i * V i_1
+NormalizePhysicalNeighborhood.lean:33:25: error: unsolved goals
+case calc.step
+I : Type u_1
+X : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype X
+p δ : ℝ
+pp : 0 < p
+dp : 0 < δ
+L : I → ℝ
+V : X → ℝ
+R : I → X → ℝ
+nl : ∀ (i : I), 0 ≤ L i
+nv : ∀ (x : X), 0 ≤ V x
+cap : ∀ (i : I) (x : X), R i x ≤ 1
+lm : ∑ i, L i ≤ p
+vm : ∑ x, V x ≤ p
+visible : δ * p ^ 2 ≤ ∑ i, ∑ x, L i * V x * R i x
+l : ℝ := ∑ i, L i
+v : ℝ := ∑ x, V x
+W : ℝ := ∑ i, ∑ x, L i * V x * R i x
+l0 : 0 ≤ l
+v0 : 0 ≤ v
+ub : W ≤ l * v
+⊢ l * p ≤ p * l
+NormalizePhysicalNeighborhood.lean:40:25: error: unsolved goals
+case calc.step
+I : Type u_1
+X : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype X
+p δ : ℝ
+pp : 0 < p
+dp : 0 < δ
+L : I → ℝ
+V : X → ℝ
+R : I → X → ℝ
+nl : ∀ (i : I), 0 ≤ L i
+nv : ∀ (x : X), 0 ≤ V x
+cap : ∀ (i : I) (x : X), R i x ≤ 1
+lm : ∑ i, L i ≤ p
+vm : ∑ x, V x ≤ p
+visible : δ * p ^ 2 ≤ ∑ i, ∑ x, L i * V x * R i x
+l : ℝ := ∑ i, L i
+v : ℝ := ∑ x, V x
+W : ℝ := ∑ i, ∑ x, L i * V x * R i x
+l0 : 0 ≤ l
+v0 : 0 ≤ v
+ub : W ≤ l * v
+llen : δ * p ≤ l
+⊢ v * p ≤ p * v
+'E138Regularity.PhysicalProbeSampling.normalize_original_neighborhood' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+
+Final result: one audited accepted module (GenuineAllDimensionalRectangleMass). Six independently blocked source modules and downstream dependencies remain. Overall exit 1.
