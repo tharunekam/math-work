@@ -1,0 +1,10 @@
+"use strict";
+const fs=require("node:fs"), path=require("node:path");
+const input=fs.readFileSync(process.argv[2],"utf8"), fragment=fs.readFileSync(path.join(__dirname,"RightAvailability.leanfrag"),"utf8");
+const start=input.indexOf("def hintedTree (book"),end=input.indexOf("def useHints",start);
+if (start<0||end<0)throw Error("missing decoder section");
+const before=input.slice(start,end),oldProof="    have accepted : verify (rightRow (leftSites e.word)) e.depth (available (leftSites e.word))\n        [] ((available (leftSites e.word)).length - 17) tree = true := by\n      simpa [hintedAccepted, result, wordRow_eq, wordAvailable_eq] using ok\n    exact certified_right free (leftSites e.word) held 17 e.depth tree accepted";
+const newProof="    have accepted : verify (wordRow e.word) e.depth (maskCandidates e.word)\n        [] ((maskCandidates e.word).length - 17) tree = true := by\n      simpa [hintedAccepted, result] using ok\n    exact certified_mask_candidates free e.word held e.depth tree accepted";
+if(!before.includes(oldProof))throw Error("input theorem changed");
+const after=before.replaceAll("let candidateSites := wordAvailable e.word","let candidateSites := maskCandidates e.word").replace(oldProof,newProof);
+fs.writeFileSync(process.argv[3],input.slice(0,start)+fragment+after+input.slice(end));

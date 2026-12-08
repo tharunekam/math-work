@@ -1,0 +1,38 @@
+/-- All 45 right positions are screened together against the occupied 45-site left word. -/
+def maskCandidates (word : Nat) : List Nat :=
+  let banned := _root_.OMA.Erdos142P23Suffix.Erdos142Interval90.PhysicalDecision.forbidden
+    (word % 2^45) 29
+  (physicalSites 45 45).filter (fun j => !(banned.testBit j))
+
+theorem maskCandidates_keeps {s : Nat → Bool} (free : Free s 90)
+    (word : Nat) (held : ∀ j ∈ leftSites word, s j = true) :
+    weight s (maskCandidates word) = weight s (physicalSites 45 45) := by
+  have known : _root_.OMA.Erdos142P23Suffix.Erdos142Interval90.PhysicalDecision.Known
+      s (word % 2^45) := by
+    intro j bit
+    have small : j < 45 ∧ word.testBit j = true := by
+      simpa only [Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq] using bit
+    exact ⟨by omega, held j (List.mem_filter.mpr ⟨List.mem_range.mpr small.1, small.2⟩)⟩
+  unfold maskCandidates
+  apply useful_filter
+  intro j inside on
+  have upper : j < 90 := by
+    have bounds := physicalSites_inside 45 45 inside
+    omega
+  have clear := _root_.OMA.Erdos142P23Suffix.Erdos142Interval90.PhysicalDecision.forbidden_clear
+    free known upper on 29
+  simp only [clear, Bool.not_false]
+
+theorem certified_mask_candidates {s : Nat → Bool} (free : Free s 90)
+    (word : Nat) (held : ∀ j ∈ leftSites word, s j = true) (fuel : Nat) (tree : Tree)
+    (ok : verify (wordRow word) fuel (maskCandidates word) []
+      ((maskCandidates word).length - 17) tree = true) :
+    weight s (physicalSites 45 45) ≤ 17 := by
+  rw [wordRow_eq] at ok
+  have lower := verify_sound (missing := fun j => !(s j)) (rightRow (leftSites word))
+    (rightRow_required free (leftSites word) held) fuel (maskCandidates word) []
+    ((maskCandidates word).length-17) tree (by intro j hj; simp at hj) ok
+  have complementary := complement_weight s (maskCandidates word)
+  have same := maskCandidates_keeps free word held
+  omega
+
