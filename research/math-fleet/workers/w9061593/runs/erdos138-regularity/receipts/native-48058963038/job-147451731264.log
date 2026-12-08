@@ -1,0 +1,1713 @@
+﻿2026-12-08T20:07:25.0811875Z Current runner version: '2.338.2'
+2026-12-08T20:07:25.0837018Z ##[group]Runner Image Provisioner
+2026-12-08T20:07:25.0837830Z Hosted Compute Agent
+2026-12-08T20:07:25.0838380Z Version: 20261111.635
+2026-12-08T20:07:25.0838951Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T20:07:25.0839686Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T20:07:25.0840321Z Worker ID: {47db6f35-01ba-4d37-8090-ac51cea57721}
+2026-12-08T20:07:25.0840996Z Region: westus2
+2026-12-08T20:07:25.0841497Z Cloud: Azure
+2026-12-08T20:07:25.0842005Z ##[endgroup]
+2026-12-08T20:07:25.0843305Z ##[group]Operating System
+2026-12-08T20:07:25.0843917Z Microsoft Windows Server 2025
+2026-12-08T20:07:25.0844521Z 10.0.26100
+2026-12-08T20:07:25.0845011Z Datacenter
+2026-12-08T20:07:25.0845502Z ##[endgroup]
+2026-12-08T20:07:25.0846045Z ##[group]Runner Image
+2026-12-08T20:07:25.0846587Z Image: windows-2025-vs2026
+2026-12-08T20:07:25.0847135Z Version: 20261129.326.1
+2026-12-08T20:07:25.0848911Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T20:07:25.0850858Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T20:07:25.0851807Z ##[endgroup]
+2026-12-08T20:07:25.0852851Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T20:07:25.0854675Z Contents: read
+2026-12-08T20:07:25.0855247Z Metadata: read
+2026-12-08T20:07:25.0855767Z ##[endgroup]
+2026-12-08T20:07:25.0857709Z Secret source: Actions
+2026-12-08T20:07:25.0858614Z Cache mode: write
+2026-12-08T20:07:25.0859296Z Prepare workflow directory
+2026-12-08T20:07:25.1322276Z Prepare all required actions
+2026-12-08T20:07:25.1424121Z Getting action download info
+2026-12-08T20:07:25.4608217Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T20:07:25.5874917Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T20:07:25.9586470Z Complete job name: verify
+2026-12-08T20:07:26.1212182Z ##[group]Run git config --global core.autocrlf false
+2026-12-08T20:07:26.1213090Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-08T20:07:26.1213733Z [36;1mgit config --global core.longpaths true[0m
+2026-12-08T20:07:26.1495852Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T20:07:26.1496860Z env:
+2026-12-08T20:07:26.1497266Z   PYTHONUTF8: 1
+2026-12-08T20:07:26.1497770Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:26.1498329Z ##[endgroup]
+2026-12-08T20:07:27.0748636Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T20:07:27.0750228Z with:
+2026-12-08T20:07:27.0751599Z   ref: afb92e0b0f23fedcd0bd64bde4474660422759da
+2026-12-08T20:07:27.0752836Z   path: harness
+2026-12-08T20:07:27.0753747Z   persist-credentials: false
+2026-12-08T20:07:27.0754822Z   sparse-checkout-cone-mode: false
+2026-12-08T20:07:27.0756810Z   sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/
+2026-12-08T20:07:27.0758799Z   repository: tharunekam/math-work
+2026-12-08T20:07:27.0767783Z   token: ***
+2026-12-08T20:07:27.0768621Z   ssh-strict: true
+2026-12-08T20:07:27.0769469Z   ssh-user: git
+2026-12-08T20:07:27.0770297Z   clean: true
+2026-12-08T20:07:27.0771288Z   fetch-depth: 1
+2026-12-08T20:07:27.0772330Z   fetch-tags: false
+2026-12-08T20:07:27.0773211Z   show-progress: true
+2026-12-08T20:07:27.0774097Z   lfs: false
+2026-12-08T20:07:27.0774901Z   submodules: false
+2026-12-08T20:07:27.0775821Z   set-safe-directory: true
+2026-12-08T20:07:27.0776851Z   allow-unsafe-pr-checkout: false
+2026-12-08T20:07:27.0777883Z env:
+2026-12-08T20:07:27.0778667Z   PYTHONUTF8: 1
+2026-12-08T20:07:27.0779551Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:27.0780503Z ##[endgroup]
+2026-12-08T20:07:27.2282746Z Syncing repository: tharunekam/math-work
+2026-12-08T20:07:27.2285387Z ##[group]Getting Git version info
+2026-12-08T20:07:27.2289372Z Working directory is 'D:\a\math-work\math-work\harness'
+2026-12-08T20:07:27.3039623Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T20:07:27.3403981Z git version 2.56.1.windows.1
+2026-12-08T20:07:27.3454817Z ##[endgroup]
+2026-12-08T20:07:27.3466823Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\dce445db-d3ff-4978-90ac-239c6403c072\.gitconfig'
+2026-12-08T20:07:27.3490170Z Temporarily overriding HOME='D:\a\_temp\dce445db-d3ff-4978-90ac-239c6403c072' before making global git config changes
+2026-12-08T20:07:27.3494583Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:07:27.3502752Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\harness
+2026-12-08T20:07:27.3921268Z ##[group]Initializing the repository
+2026-12-08T20:07:27.3935232Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\harness
+2026-12-08T20:07:27.4765921Z Initialized empty Git repository in D:/a/math-work/math-work/harness/.git/
+2026-12-08T20:07:27.4811617Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-08T20:07:27.5456193Z ##[endgroup]
+2026-12-08T20:07:27.5457785Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:07:27.5464858Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T20:07:27.5841980Z ##[endgroup]
+2026-12-08T20:07:27.5844194Z ##[group]Setting up auth
+2026-12-08T20:07:27.5855819Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:27.6240413Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:28.9604988Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:28.9978822Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:29.5457357Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:29.5848297Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:30.1469862Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T20:07:30.1883905Z ##[endgroup]
+2026-12-08T20:07:30.1884700Z ##[group]Fetching the repository
+2026-12-08T20:07:30.1896162Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin afb92e0b0f23fedcd0bd64bde4474660422759da
+2026-12-08T20:07:31.0837021Z From https://github.com/tharunekam/math-work
+2026-12-08T20:07:31.0837851Z  * branch            afb92e0b0f23fedcd0bd64bde4474660422759da -> FETCH_HEAD
+2026-12-08T20:07:31.0874014Z ##[endgroup]
+2026-12-08T20:07:31.0874383Z ##[group]Determining the checkout info
+2026-12-08T20:07:31.0877550Z ##[endgroup]
+2026-12-08T20:07:31.0878054Z ##[group]Setting up sparse checkout
+2026-12-08T20:07:31.0892666Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-08T20:07:31.1291047Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-08T20:07:31.1670171Z .git/info/sparse-checkout
+2026-12-08T20:07:31.1712856Z ##[endgroup]
+2026-12-08T20:07:31.1713858Z ##[group]Checking out the ref
+2026-12-08T20:07:31.1722318Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force afb92e0b0f23fedcd0bd64bde4474660422759da
+2026-12-08T20:07:31.5712489Z Note: switching to 'afb92e0b0f23fedcd0bd64bde4474660422759da'.
+2026-12-08T20:07:31.5713073Z 
+2026-12-08T20:07:31.5713457Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T20:07:31.5714599Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T20:07:31.5715928Z state without impacting any branches by switching back to a branch.
+2026-12-08T20:07:31.5716441Z 
+2026-12-08T20:07:31.5716752Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T20:07:31.5717548Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T20:07:31.5718010Z 
+2026-12-08T20:07:31.5718228Z   git switch -c <new-branch-name>
+2026-12-08T20:07:31.5718549Z 
+2026-12-08T20:07:31.5718716Z Or undo this operation with:
+2026-12-08T20:07:31.5718975Z 
+2026-12-08T20:07:31.5719123Z   git switch -
+2026-12-08T20:07:31.5719310Z 
+2026-12-08T20:07:31.5719732Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T20:07:31.5720344Z 
+2026-12-08T20:07:31.5720910Z HEAD is now at afb92e0 E138 pin native audit of actual U5 three-dimensional original height interpolation
+2026-12-08T20:07:31.5795359Z ##[endgroup]
+2026-12-08T20:07:31.6252278Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T20:07:31.6598937Z afb92e0b0f23fedcd0bd64bde4474660422759da
+2026-12-08T20:07:31.6639120Z ##[group]Removing auth
+2026-12-08T20:07:31.6647389Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:31.7015447Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:32.2555406Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:32.2879332Z http.https://github.com/.extraheader
+2026-12-08T20:07:32.2920163Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:07:32.3304680Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:32.8690906Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:32.9069636Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:33.4465890Z ##[endgroup]
+2026-12-08T20:07:33.4830771Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T20:07:33.4831189Z with:
+2026-12-08T20:07:33.4831400Z   ref: 33f1a5f59e491fc455190e9f6df4bd78cd171a78
+2026-12-08T20:07:33.4831710Z   path: sources
+2026-12-08T20:07:33.4831906Z   persist-credentials: false
+2026-12-08T20:07:33.4832153Z   sparse-checkout-cone-mode: false
+2026-12-08T20:07:33.4832561Z   sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/
+2026-12-08T20:07:33.4832998Z   repository: tharunekam/math-work
+2026-12-08T20:07:33.4836045Z   token: ***
+2026-12-08T20:07:33.4836230Z   ssh-strict: true
+2026-12-08T20:07:33.4836411Z   ssh-user: git
+2026-12-08T20:07:33.4836575Z   clean: true
+2026-12-08T20:07:33.4836742Z   fetch-depth: 1
+2026-12-08T20:07:33.4836920Z   fetch-tags: false
+2026-12-08T20:07:33.4837115Z   show-progress: true
+2026-12-08T20:07:33.4837297Z   lfs: false
+2026-12-08T20:07:33.4837457Z   submodules: false
+2026-12-08T20:07:33.4837683Z   set-safe-directory: true
+2026-12-08T20:07:33.4837903Z   allow-unsafe-pr-checkout: false
+2026-12-08T20:07:33.4838121Z env:
+2026-12-08T20:07:33.4838271Z   PYTHONUTF8: 1
+2026-12-08T20:07:33.4838450Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:33.4838868Z ##[endgroup]
+2026-12-08T20:07:33.5964257Z Syncing repository: tharunekam/math-work
+2026-12-08T20:07:33.5972767Z ##[group]Getting Git version info
+2026-12-08T20:07:33.5973342Z Working directory is 'D:\a\math-work\math-work\sources'
+2026-12-08T20:07:33.6811575Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T20:07:33.7162606Z git version 2.56.1.windows.1
+2026-12-08T20:07:33.7204685Z ##[endgroup]
+2026-12-08T20:07:33.7216917Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\8d26b2e4-8c6f-44af-b190-a08f1b185da9\.gitconfig'
+2026-12-08T20:07:33.7239205Z Temporarily overriding HOME='D:\a\_temp\8d26b2e4-8c6f-44af-b190-a08f1b185da9' before making global git config changes
+2026-12-08T20:07:33.7240039Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:07:33.7249226Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\sources
+2026-12-08T20:07:33.7623579Z ##[group]Initializing the repository
+2026-12-08T20:07:33.7633241Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\sources
+2026-12-08T20:07:33.8071735Z Initialized empty Git repository in D:/a/math-work/math-work/sources/.git/
+2026-12-08T20:07:33.8117617Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-08T20:07:33.8553913Z ##[endgroup]
+2026-12-08T20:07:33.8554486Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:07:33.8568504Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T20:07:33.8974093Z ##[endgroup]
+2026-12-08T20:07:33.8974686Z ##[group]Setting up auth
+2026-12-08T20:07:33.8988620Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:33.9429699Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:34.5091404Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:34.5493683Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:35.1115149Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:35.1487587Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:35.7241147Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T20:07:35.7630637Z ##[endgroup]
+2026-12-08T20:07:35.7631068Z ##[group]Fetching the repository
+2026-12-08T20:07:35.7643431Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 33f1a5f59e491fc455190e9f6df4bd78cd171a78
+2026-12-08T20:07:36.1611515Z From https://github.com/tharunekam/math-work
+2026-12-08T20:07:36.1612255Z  * branch            33f1a5f59e491fc455190e9f6df4bd78cd171a78 -> FETCH_HEAD
+2026-12-08T20:07:36.1654036Z ##[endgroup]
+2026-12-08T20:07:36.1654595Z ##[group]Determining the checkout info
+2026-12-08T20:07:36.1657220Z ##[endgroup]
+2026-12-08T20:07:36.1657762Z ##[group]Setting up sparse checkout
+2026-12-08T20:07:36.1670851Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-08T20:07:36.2063286Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-08T20:07:36.2396678Z .git/info/sparse-checkout
+2026-12-08T20:07:36.2434260Z ##[endgroup]
+2026-12-08T20:07:36.2435133Z ##[group]Checking out the ref
+2026-12-08T20:07:36.2443849Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 33f1a5f59e491fc455190e9f6df4bd78cd171a78
+2026-12-08T20:07:36.8408528Z Note: switching to '33f1a5f59e491fc455190e9f6df4bd78cd171a78'.
+2026-12-08T20:07:36.8409089Z 
+2026-12-08T20:07:36.8409434Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T20:07:36.8410301Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T20:07:36.8411134Z state without impacting any branches by switching back to a branch.
+2026-12-08T20:07:36.8411642Z 
+2026-12-08T20:07:36.8411965Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T20:07:36.8412767Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T20:07:36.8413218Z 
+2026-12-08T20:07:36.8413377Z   git switch -c <new-branch-name>
+2026-12-08T20:07:36.8413667Z 
+2026-12-08T20:07:36.8413817Z Or undo this operation with:
+2026-12-08T20:07:36.8414108Z 
+2026-12-08T20:07:36.8414213Z   git switch -
+2026-12-08T20:07:36.8414395Z 
+2026-12-08T20:07:36.8415140Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T20:07:36.8415720Z 
+2026-12-08T20:07:36.8416463Z HEAD is now at 33f1a5f E138 derive two distinct full original mixed-height slices and honest 3D interpolation directly from U5 (0 sorry)
+2026-12-08T20:07:36.8468818Z ##[endgroup]
+2026-12-08T20:07:36.8859380Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T20:07:36.9198687Z 33f1a5f59e491fc455190e9f6df4bd78cd171a78
+2026-12-08T20:07:36.9239843Z ##[group]Removing auth
+2026-12-08T20:07:36.9248327Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:36.9620438Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:37.5039021Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:37.5370115Z http.https://github.com/.extraheader
+2026-12-08T20:07:37.5411884Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:07:37.5801289Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:38.1724825Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:38.2104375Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:38.7852248Z ##[endgroup]
+2026-12-08T20:07:38.8184193Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T20:07:38.8184627Z with:
+2026-12-08T20:07:38.8184856Z   repository: google-deepmind/formal-conjectures
+2026-12-08T20:07:38.8185177Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T20:07:38.8185432Z   path: formal
+2026-12-08T20:07:38.8185620Z   persist-credentials: false
+2026-12-08T20:07:38.8188191Z   token: ***
+2026-12-08T20:07:38.8188374Z   ssh-strict: true
+2026-12-08T20:07:38.8188559Z   ssh-user: git
+2026-12-08T20:07:38.8188720Z   clean: true
+2026-12-08T20:07:38.8188899Z   sparse-checkout-cone-mode: true
+2026-12-08T20:07:38.8189127Z   fetch-depth: 1
+2026-12-08T20:07:38.8189298Z   fetch-tags: false
+2026-12-08T20:07:38.8189484Z   show-progress: true
+2026-12-08T20:07:38.8189667Z   lfs: false
+2026-12-08T20:07:38.8189828Z   submodules: false
+2026-12-08T20:07:38.8190011Z   set-safe-directory: true
+2026-12-08T20:07:38.8190230Z   allow-unsafe-pr-checkout: false
+2026-12-08T20:07:38.8191225Z env:
+2026-12-08T20:07:38.8191389Z   PYTHONUTF8: 1
+2026-12-08T20:07:38.8191574Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:38.8191776Z ##[endgroup]
+2026-12-08T20:07:38.9321716Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-08T20:07:38.9330505Z ##[group]Getting Git version info
+2026-12-08T20:07:38.9330928Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-08T20:07:39.0149051Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T20:07:39.0637289Z git version 2.56.1.windows.1
+2026-12-08T20:07:39.0715780Z ##[endgroup]
+2026-12-08T20:07:39.0718022Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\03dbeca8-33f6-4ae6-bbfe-47f4dd9e30de\.gitconfig'
+2026-12-08T20:07:39.0727834Z Temporarily overriding HOME='D:\a\_temp\03dbeca8-33f6-4ae6-bbfe-47f4dd9e30de' before making global git config changes
+2026-12-08T20:07:39.0729122Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:07:39.0740304Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-08T20:07:39.1112659Z ##[group]Initializing the repository
+2026-12-08T20:07:39.1122114Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-08T20:07:39.1550490Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-08T20:07:39.1594107Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-08T20:07:39.1986201Z ##[endgroup]
+2026-12-08T20:07:39.1986590Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:07:39.1996126Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T20:07:39.2366896Z ##[endgroup]
+2026-12-08T20:07:39.2367275Z ##[group]Setting up auth
+2026-12-08T20:07:39.2380165Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:39.2760109Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:39.8318251Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:39.8695948Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:40.4232145Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:40.4605722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:41.0057808Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T20:07:41.0433561Z ##[endgroup]
+2026-12-08T20:07:41.0434027Z ##[group]Fetching the repository
+2026-12-08T20:07:41.0446069Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T20:07:41.5364906Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-08T20:07:41.5365720Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-08T20:07:41.5401566Z ##[endgroup]
+2026-12-08T20:07:41.5402044Z ##[group]Determining the checkout info
+2026-12-08T20:07:41.5404426Z ##[endgroup]
+2026-12-08T20:07:41.5414119Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-08T20:07:41.5915085Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-08T20:07:41.6278459Z ##[group]Checking out the ref
+2026-12-08T20:07:41.6287566Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T20:07:42.3128154Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-08T20:07:42.3128680Z 
+2026-12-08T20:07:42.3129001Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T20:07:42.3129780Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T20:07:42.3130491Z state without impacting any branches by switching back to a branch.
+2026-12-08T20:07:42.3130939Z 
+2026-12-08T20:07:42.3131128Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T20:07:42.3131566Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T20:07:42.3131818Z 
+2026-12-08T20:07:42.3131918Z   git switch -c <new-branch-name>
+2026-12-08T20:07:42.3132091Z 
+2026-12-08T20:07:42.3132182Z Or undo this operation with:
+2026-12-08T20:07:42.3132335Z 
+2026-12-08T20:07:42.3132447Z   git switch -
+2026-12-08T20:07:42.3132563Z 
+2026-12-08T20:07:42.3132765Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T20:07:42.3133064Z 
+2026-12-08T20:07:42.3133380Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-08T20:07:42.3193550Z ##[endgroup]
+2026-12-08T20:07:42.3587971Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T20:07:42.3929556Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T20:07:42.3967714Z ##[group]Removing auth
+2026-12-08T20:07:42.3975479Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:42.4335506Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:42.9868705Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:43.0197057Z http.https://github.com/.extraheader
+2026-12-08T20:07:43.0235330Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:07:43.0600273Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:43.6583688Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:43.6953204Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:44.2552581Z ##[endgroup]
+2026-12-08T20:07:44.2880712Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T20:07:44.2881145Z with:
+2026-12-08T20:07:44.2881357Z   ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-08T20:07:44.2881637Z   path: native-loader
+2026-12-08T20:07:44.2881852Z   persist-credentials: false
+2026-12-08T20:07:44.2882088Z   sparse-checkout-cone-mode: false
+2026-12-08T20:07:44.2882599Z   sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+2026-12-08T20:07:44.2883123Z   repository: tharunekam/math-work
+2026-12-08T20:07:44.2885627Z   token: ***
+2026-12-08T20:07:44.2885809Z   ssh-strict: true
+2026-12-08T20:07:44.2885990Z   ssh-user: git
+2026-12-08T20:07:44.2886164Z   clean: true
+2026-12-08T20:07:44.2886326Z   fetch-depth: 1
+2026-12-08T20:07:44.2886498Z   fetch-tags: false
+2026-12-08T20:07:44.2886677Z   show-progress: true
+2026-12-08T20:07:44.2886856Z   lfs: false
+2026-12-08T20:07:44.2887016Z   submodules: false
+2026-12-08T20:07:44.2887226Z   set-safe-directory: true
+2026-12-08T20:07:44.2887667Z   allow-unsafe-pr-checkout: false
+2026-12-08T20:07:44.2887890Z env:
+2026-12-08T20:07:44.2888044Z   PYTHONUTF8: 1
+2026-12-08T20:07:44.2888227Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:44.2888424Z ##[endgroup]
+2026-12-08T20:07:44.3998480Z Syncing repository: tharunekam/math-work
+2026-12-08T20:07:44.4007517Z ##[group]Getting Git version info
+2026-12-08T20:07:44.4008521Z Working directory is 'D:\a\math-work\math-work\native-loader'
+2026-12-08T20:07:44.4930365Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T20:07:44.5275288Z git version 2.56.1.windows.1
+2026-12-08T20:07:44.5322126Z ##[endgroup]
+2026-12-08T20:07:44.5333532Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\3bbd4242-8c39-4179-9ec3-3266c73a4cd1\.gitconfig'
+2026-12-08T20:07:44.5353880Z Temporarily overriding HOME='D:\a\_temp\3bbd4242-8c39-4179-9ec3-3266c73a4cd1' before making global git config changes
+2026-12-08T20:07:44.5355330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:07:44.5364578Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-08T20:07:44.5722599Z ##[group]Initializing the repository
+2026-12-08T20:07:44.5731760Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\native-loader
+2026-12-08T20:07:44.6146137Z Initialized empty Git repository in D:/a/math-work/math-work/native-loader/.git/
+2026-12-08T20:07:44.6186659Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-08T20:07:44.6557550Z ##[endgroup]
+2026-12-08T20:07:44.6557951Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:07:44.6567198Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T20:07:44.6923750Z ##[endgroup]
+2026-12-08T20:07:44.6924669Z ##[group]Setting up auth
+2026-12-08T20:07:44.6936995Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:44.7471871Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:45.3516949Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:45.3888720Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:45.9293758Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:45.9663501Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:46.5324537Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T20:07:46.5706970Z ##[endgroup]
+2026-12-08T20:07:46.5707353Z ##[group]Fetching the repository
+2026-12-08T20:07:46.5718748Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-08T20:07:46.9230056Z From https://github.com/tharunekam/math-work
+2026-12-08T20:07:46.9230818Z  * branch            4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf -> FETCH_HEAD
+2026-12-08T20:07:46.9264688Z ##[endgroup]
+2026-12-08T20:07:46.9265081Z ##[group]Determining the checkout info
+2026-12-08T20:07:46.9267657Z ##[endgroup]
+2026-12-08T20:07:46.9268237Z ##[group]Setting up sparse checkout
+2026-12-08T20:07:46.9281126Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-08T20:07:46.9658035Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-08T20:07:46.9977770Z .git/info/sparse-checkout
+2026-12-08T20:07:47.0015233Z ##[endgroup]
+2026-12-08T20:07:47.0015620Z ##[group]Checking out the ref
+2026-12-08T20:07:47.0023494Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-08T20:07:47.2903166Z Note: switching to '4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf'.
+2026-12-08T20:07:47.2903699Z 
+2026-12-08T20:07:47.2904033Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T20:07:47.2904844Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T20:07:47.2906113Z state without impacting any branches by switching back to a branch.
+2026-12-08T20:07:47.2906662Z 
+2026-12-08T20:07:47.2906987Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T20:07:47.2907805Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T20:07:47.2908293Z 
+2026-12-08T20:07:47.2908459Z   git switch -c <new-branch-name>
+2026-12-08T20:07:47.2908756Z 
+2026-12-08T20:07:47.2908915Z Or undo this operation with:
+2026-12-08T20:07:47.2909174Z 
+2026-12-08T20:07:47.2909299Z   git switch -
+2026-12-08T20:07:47.2909486Z 
+2026-12-08T20:07:47.2909855Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T20:07:47.2910418Z 
+2026-12-08T20:07:47.2911129Z HEAD is now at 4242bf1 Erdos687 verify unchanged admissible-tuple certificates on pinned native Windows kernel; 0 placeholders
+2026-12-08T20:07:47.2958548Z ##[endgroup]
+2026-12-08T20:07:47.3351745Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T20:07:47.3694655Z 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-08T20:07:47.3734708Z ##[group]Removing auth
+2026-12-08T20:07:47.3743297Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:07:47.4112955Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T20:07:47.9396771Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:07:47.9722261Z http.https://github.com/.extraheader
+2026-12-08T20:07:47.9760704Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:07:48.0122982Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T20:07:48.5890625Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:07:48.6267169Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T20:07:49.1448174Z ##[endgroup]
+2026-12-08T20:07:49.1735386Z ##[group]Run python -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/native.py prepare
+2026-12-08T20:07:49.1736472Z [36;1mpython -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/native.py prepare[0m
+2026-12-08T20:07:49.1807707Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T20:07:49.1808046Z env:
+2026-12-08T20:07:49.1808215Z   PYTHONUTF8: 1
+2026-12-08T20:07:49.1808414Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:07:49.1808629Z ##[endgroup]
+2026-12-08T20:08:14.5643917Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T20:10:29.8127778Z cache.log exit 0 seconds 135.2
+2026-12-08T20:10:30.5145097Z ##[group]Run python -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/two_prime_planar.py harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/genuine-u5-height-slices.json
+2026-12-08T20:10:30.5147994Z [36;1mpython -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/two_prime_planar.py harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/genuine-u5-height-slices.json[0m
+2026-12-08T20:10:30.5241771Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T20:10:30.5242280Z env:
+2026-12-08T20:10:30.5242565Z   PYTHONUTF8: 1
+2026-12-08T20:10:30.5265446Z   PYTHONIOENCODING: utf-8
+2026-12-08T20:10:30.5265939Z   E138_WIN_BIN: D:\a\_temp\w843-lean-48058963038\toolchain\lean-4.33.1-windows\bin
+2026-12-08T20:10:30.5266459Z ##[endgroup]
+2026-12-08T20:10:33.9108254Z Independent targets ['GenuineFifthCubeTwoTrueHeightSlices', 'TwoTrueHeightsOnOriginalMixedBox', 'SelectTwoRichOriginalHeights', 'FreezeTrueMixedOriginalHeights', 'CommonOriginalHeightTranslate', 'GenuineFifthCubeFrozenOriginalDirections', 'ChooseGenuineTrilinearFreezingScales', 'CoverActualMarkedRowsByHeightPairs'] transitive module count 328
+2026-12-08T20:11:02.3221604Z OriginalRemainderDensity 1 28.4 OriginalRemainderDensity.lean:18:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:11:02.3223794Z   ∑ x, ∑ y, ?f (x, y)
+2026-12-08T20:11:02.3224230Z in the target expression
+2026-12-08T20:11:02.3224896Z   ∑ x, ∑ z, (fun t => if t ∈ R then 1 else 0) (x, z) = ↑(#R)
+2026-12-08T20:11:02.3225356Z 
+2026-12-08T20:11:02.3225494Z X : Type u_1
+2026-12-08T20:11:02.3226026Z Z : Type u_2
+2026-12-08T20:11:02.3235229Z inst✝¹ : Fintype X
+2026-12-08T20:11:02.3235629Z inst✝ : Fintype Z
+2026-12-08T20:11:02.3235971Z R : Finset (X × Z)
+2026-12-08T20:11:02.3236433Z ⊢ ∑ x, ∑ z, (fun t => if t ∈ R then 1 else 0) (x, z) = ↑(#R)
+2026-12-08T20:11:02.3236709Z 
+2026-12-08T20:11:25.6853476Z PeelDisjointOriginalChartPackages 0 23.4 
+2026-12-08T20:11:48.7082907Z PeelThinOriginalLines 0 23.0 
+2026-12-08T20:12:12.2361834Z OriginalAxisInvariantAtom 0 23.5 
+2026-12-08T20:12:34.9419720Z TotalThinOriginalAtoms 0 22.7 
+2026-12-08T20:12:58.4870268Z MixedDifferenceFaces 0 23.5 
+2026-12-08T20:13:21.9082887Z OriginalMixedLineInvariant 0 23.4 
+2026-12-08T20:13:44.7385144Z OriginalFaceFreimanLaws 0 22.8 
+2026-12-08T20:14:07.4851736Z OriginalPhysicalIncidence 0 22.8 
+2026-12-08T20:14:30.0526637Z OriginalModalVerticalFiber 0 22.6 
+2026-12-08T20:14:53.3459968Z GenuineAllDimensionalRectangleMass 0 23.3 
+2026-12-08T20:15:16.5594990Z ActualAllDimensionalRectangleGeometry 0 23.2 
+2026-12-08T20:15:41.3191614Z PopularActualRectangleDirections 0 24.8 
+2026-12-08T20:18:14.9730224Z OriginalModalDensity 1 153.6 OriginalModalDensity.lean:67:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+2026-12-08T20:18:14.9730936Z 
+2026-12-08T20:18:14.9731188Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:18:14.9731505Z 
+2026-12-08T20:18:14.9731833Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:18:14.9734028Z OriginalModalDensity.lean:70:6: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1600000) has been reached
+2026-12-08T20:18:14.9734729Z 
+2026-12-08T20:18:14.9735060Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:18:14.9735469Z 
+2026-12-08T20:18:14.9735822Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:18:14.9738588Z OriginalModalDensity.lean:64:58: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1600000) has been reached
+2026-12-08T20:18:14.9739627Z 
+2026-12-08T20:18:14.9742965Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:18:14.9744298Z 
+2026-12-08T20:18:14.9744938Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:18:14.9746497Z OriginalModalDensity.lean:18:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+2026-12-08T20:18:14.9747360Z 
+2026-12-08T20:18:14.9747677Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:18:14.9748205Z 
+2026-12-08T20:18:14.9748808Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:18:14.9749597Z 
+2026-12-08T20:18:14.9749937Z PositiveOriginalModalDensity skipped ['OriginalModalDensity']
+2026-12-08T20:18:14.9750819Z FrequentOriginalModalModels skipped ['PositiveOriginalModalDensity']
+2026-12-08T20:18:14.9751759Z GenuineModalQuadrupleEnergy skipped ['FrequentOriginalModalModels']
+2026-12-08T20:18:38.8917811Z OriginalWeightedNeighborhood 0 23.9 
+2026-12-08T20:19:02.8248170Z OriginalPairEnergyIdentity 0 23.9 
+2026-12-08T20:19:02.8253897Z OriginalGraphWeight skipped ['GenuineModalQuadrupleEnergy']
+2026-12-08T20:19:02.8257288Z AnchorTrueOriginalCharts skipped ['OriginalGraphWeight']
+2026-12-08T20:19:02.8260170Z AnchoredTrueRowDifferences skipped ['AnchorTrueOriginalCharts']
+2026-12-08T20:19:25.8164435Z ProjectedOriginalGraphCover 0 23.0 
+2026-12-08T20:19:48.5790105Z CubeLifting 0 22.8 
+2026-12-08T20:20:11.2441896Z CubeMass 0 22.7 
+2026-12-08T20:20:34.3229746Z Window 0 23.1 
+2026-12-08T20:20:56.7555594Z Good 0 22.4 
+2026-12-08T20:21:54.8537258Z CubicInverseCore 0 58.1 
+2026-12-08T20:22:18.0861451Z CubicParameters 0 23.2 
+2026-12-08T20:23:06.1646591Z OrderTwo 0 48.1 
+2026-12-08T20:23:30.8468589Z CubicTransport 0 24.7 
+2026-12-08T20:23:53.9857741Z CubicStructured 0 23.1 
+2026-12-08T20:24:36.2987728Z TrimHeavyFiber 1 42.3 TrimHeavyFiber.lean:18:47: error: Application type mismatch: The argument
+2026-12-08T20:24:36.2988778Z   H
+2026-12-08T20:24:36.2989139Z has type
+2026-12-08T20:24:36.2989634Z   Finset (ZMod p)
+2026-12-08T20:24:36.2990032Z but is expected to have type
+2026-12-08T20:24:36.2991120Z   ℕ → Fin 2
+2026-12-08T20:24:36.2991420Z in the application
+2026-12-08T20:24:36.2991676Z   density H
+2026-12-08T20:24:36.2992035Z TrimHeavyFiber.lean:24:22: error: Application type mismatch: The argument
+2026-12-08T20:24:36.2992449Z   H
+2026-12-08T20:24:36.2992662Z has type
+2026-12-08T20:24:36.2992888Z   Finset (ZMod p)
+2026-12-08T20:24:36.2993137Z but is expected to have type
+2026-12-08T20:24:36.2993442Z   ℕ → Fin 2
+2026-12-08T20:24:36.2993677Z in the application
+2026-12-08T20:24:36.2993918Z   density H
+2026-12-08T20:24:36.2994372Z TrimHeavyFiber.lean:24:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:24:36.2994963Z   HMul ℝ (ℕ → ℝ) ?m.124
+2026-12-08T20:24:36.2995106Z 
+2026-12-08T20:24:36.2995525Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:24:36.2996281Z TrimHeavyFiber.lean:33:26: error: Application type mismatch: The argument
+2026-12-08T20:24:36.2996709Z   H
+2026-12-08T20:24:36.2996925Z has type
+2026-12-08T20:24:36.2997149Z   Finset (ZMod p)
+2026-12-08T20:24:36.2997399Z but is expected to have type
+2026-12-08T20:24:36.2997695Z   ℕ → Fin 2
+2026-12-08T20:24:36.2997920Z in the application
+2026-12-08T20:24:36.2998170Z   density H
+2026-12-08T20:24:36.2998651Z TrimHeavyFiber.lean:33:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:24:36.2999199Z   HMul ℝ (ℕ → ℝ) ?m.154
+2026-12-08T20:24:36.2999338Z 
+2026-12-08T20:24:36.2999943Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:24:36.3001095Z TrimHeavyFiber.lean:13:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+2026-12-08T20:24:36.3001581Z 
+2026-12-08T20:24:36.3002773Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:24:36.3003362Z 
+2026-12-08T20:24:36.3003856Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:24:36.3004586Z 
+2026-12-08T20:25:15.8175109Z TrimCoordinateDensity 1 39.5 TrimCoordinateDensity.lean:40:38: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+2026-12-08T20:25:15.8176296Z 
+2026-12-08T20:25:15.8176859Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:25:15.8177317Z 
+2026-12-08T20:25:15.8177824Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:25:15.8178571Z TrimCoordinateDensity.lean:64:59: error: mod_cast has type
+2026-12-08T20:25:15.8179228Z   #?m.226 ≤ Fintype.card ?m.224
+2026-12-08T20:25:15.8179542Z but is expected to have type
+2026-12-08T20:25:15.8179942Z   ↑(#(frequencyFiber e A y)) ≤ q
+2026-12-08T20:25:15.8180353Z TrimCoordinateDensity.lean:72:10: error: This simp argument is unused:
+2026-12-08T20:25:15.8180792Z   Finset.sum_boole
+2026-12-08T20:25:15.8180922Z 
+2026-12-08T20:25:15.8181066Z Hint: Omit it from the simp argument list.
+2026-12-08T20:25:15.8181385Z   [apply] simp
+2026-12-08T20:25:15.8181540Z 
+2026-12-08T20:25:15.8181762Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:25:15.8182107Z 
+2026-12-08T20:25:46.8712040Z FixedFrequencyFreiman 1 31.1 FixedFrequencyFreiman.lean:32:62: error: Application type mismatch: The argument
+2026-12-08T20:25:46.8712766Z   D
+2026-12-08T20:25:46.8713027Z has type
+2026-12-08T20:25:46.8713267Z   Finset (ZMod p)
+2026-12-08T20:25:46.8713538Z but is expected to have type
+2026-12-08T20:25:46.8714118Z   ℕ → Fin 2
+2026-12-08T20:25:46.8714383Z in the application
+2026-12-08T20:25:46.8714620Z   density D
+2026-12-08T20:25:46.8715137Z FixedFrequencyFreiman.lean:32:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:25:46.8715758Z   HPow ℝ ℕ (ℕ → ℝ)
+2026-12-08T20:25:46.8715891Z 
+2026-12-08T20:25:46.8716336Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:25:46.8717066Z FixedFrequencyFreiman.lean:42:30: error: Application type mismatch: The argument
+2026-12-08T20:25:46.8717498Z   H
+2026-12-08T20:25:46.8717708Z has type
+2026-12-08T20:25:46.8717937Z   Finset (ZMod p)
+2026-12-08T20:25:46.8718202Z but is expected to have type
+2026-12-08T20:25:46.8718534Z   ℕ → Fin 2
+2026-12-08T20:25:46.8718758Z in the application
+2026-12-08T20:25:46.8718996Z   density H
+2026-12-08T20:25:46.8719474Z FixedFrequencyFreiman.lean:42:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:25:46.8720054Z   HMul ℝ (ℕ → ℝ) ℝ
+2026-12-08T20:25:46.8720201Z 
+2026-12-08T20:25:46.8720583Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:25:46.8721312Z FixedFrequencyFreiman.lean:53:28: error: Application type mismatch: The argument
+2026-12-08T20:25:46.8721741Z   H
+2026-12-08T20:25:46.8721953Z has type
+2026-12-08T20:25:46.8722208Z   Finset (ZMod p)
+2026-12-08T20:25:46.8722455Z but is expected to have type
+2026-12-08T20:25:46.8722744Z   ℕ → Fin 2
+2026-12-08T20:25:46.8722984Z in the application
+2026-12-08T20:25:46.8723210Z   density H
+2026-12-08T20:25:46.8723939Z FixedFrequencyFreiman.lean:53:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:25:46.8724790Z   HMul ℝ (ℕ → ℝ) ℝ
+2026-12-08T20:25:46.8724944Z 
+2026-12-08T20:25:46.8725317Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:25:46.8726094Z FixedFrequencyFreiman.lean:54:36: error(lean.unknownIdentifier): Unknown identifier `hs`
+2026-12-08T20:25:46.8727247Z FixedFrequencyFreiman.lean:64:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+2026-12-08T20:25:46.8728422Z Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+2026-12-08T20:25:46.8728765Z 
+2026-12-08T20:25:46.8728883Z case refine_1
+2026-12-08T20:25:46.8729147Z p : ℕ
+2026-12-08T20:25:46.8729643Z inst✝ : Fact (Nat.Prime p)
+2026-12-08T20:25:46.8731229Z f : ZMod p → ℝ
+2026-12-08T20:25:46.8731732Z hf : ∀ (x : ZMod p), |f x| ≤ 1
+2026-12-08T20:25:46.8732201Z δ : ℝ
+2026-12-08T20:25:46.8732582Z hδ : 0 < δ
+2026-12-08T20:25:46.8732926Z hδ1 : δ ≤ 1
+2026-12-08T20:25:46.8733314Z hE : δ ^ 8 ≤ cubicEnergy f
+2026-12-08T20:25:46.8733809Z φ : ZMod p → AddChar (ZMod p) ℂ
+2026-12-08T20:25:46.8734220Z selector :
+2026-12-08T20:25:46.8734612Z   ∀ (h : ZMod p),
+2026-12-08T20:25:46.8735515Z     (∃ χ, δ ^ 8 / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) χ)) →
+2026-12-08T20:25:46.8736857Z       δ ^ 8 / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) (φ h))
+2026-12-08T20:25:46.8737715Z α : ℝ := δ ^ 8
+2026-12-08T20:25:46.8738106Z hα : 0 ≤ α
+2026-12-08T20:25:46.8738437Z H : Finset (ZMod p)
+2026-12-08T20:25:46.8738966Z hH : α / 2 ≤ OMA.AP4Counting.density H
+2026-12-08T20:25:46.8740033Z hits : ∀ h ∈ H, ∃ χ, α / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) χ)
+2026-12-08T20:25:46.8741567Z hφ : ∀ h ∈ H, α / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) (φ h))
+2026-12-08T20:25:46.8742708Z hsquare : (α / 2) ^ 2 ≤ derivativeSignal f H φ
+2026-12-08T20:25:46.8743390Z hg : (α / 2) ^ 8 ≤ graphQuadEnergy H φ
+2026-12-08T20:25:46.8744036Z hp' : 0 < ↑(Fintype.card (ZMod p))
+2026-12-08T20:25:46.8744830Z hmass : α / 2 * ↑(Fintype.card (ZMod p)) ≤ ↑(#H)
+2026-12-08T20:25:46.8745202Z x✝ :
+2026-12-08T20:25:46.8745471Z   ∃ C ⊆ frequencyGraph H φ,
+2026-12-08T20:25:46.8746125Z     (α / 2) ^ 9 * ↑(Fintype.card (ZMod p)) ≤ 8 * ↑(#C) ∧ (α / 2) ^ 72 * ↑(#(C - C)) ≤ 524288 * ↑(Fintype.card (ZMod p))
+2026-12-08T20:25:46.8746704Z ⊢ HMul ℝ (ℕ → ℝ) ℝ
+2026-12-08T20:25:46.8746903Z 
+2026-12-08T20:26:10.9996387Z HigherDerivative 0 24.1 
+2026-12-08T20:26:37.6172502Z TowerBudget 0 26.6 
+2026-12-08T20:27:00.3267362Z CubicReserves 0 22.7 
+2026-12-08T20:27:25.4486875Z HigherDerivativeScale 0 25.1 
+2026-12-08T20:27:48.8525508Z Trimming 0 23.4 
+2026-12-08T20:28:12.3218252Z CubicStraightening 0 23.5 
+2026-12-08T20:28:35.1740721Z CubicRuns 0 22.8 
+2026-12-08T20:28:58.8783123Z CubicDensityCap 0 23.7 
+2026-12-08T20:29:44.5288459Z CubicFreezing 0 45.7 
+2026-12-08T20:30:07.5416125Z CubicQuadratic 0 23.0 
+2026-12-08T20:30:30.6316417Z CubicPhaseEstimate 0 23.1 
+2026-12-08T20:30:53.8030963Z CubicRunEstimate 0 23.2 
+2026-12-08T20:30:53.8036619Z SharedFrequencySections skipped ['FixedFrequencyFreiman']
+2026-12-08T20:31:16.2053518Z HigherDerivativeRegistered 1 22.4 HigherDerivativeRegistered.lean:42:8: error: mod_cast has type
+2026-12-08T20:31:16.2055010Z   M ≤ P + 1
+2026-12-08T20:31:16.2055318Z but is expected to have type
+2026-12-08T20:31:16.2055748Z   ↑M ≤ ?m.376
+2026-12-08T20:31:16.2056092Z HigherDerivativeRegistered.lean:32:111: error: unsolved goals
+2026-12-08T20:31:16.2056502Z k n M P : ℕ
+2026-12-08T20:31:16.2056757Z hk : 6 ≤ k
+2026-12-08T20:31:16.2056984Z hn : order k = n + 3
+2026-12-08T20:31:16.2057265Z χ : ℕ → Fin 2
+2026-12-08T20:31:16.2057510Z prime : Nat.Prime (P + 1)
+2026-12-08T20:31:16.2057774Z hM : 0 < M
+2026-12-08T20:31:16.2057995Z inside : 2 * M < P + 1
+2026-12-08T20:31:16.2058406Z res : (stepGain k)⁻¹ ≤ stepGain k * ↑M ^ stepGain k
+2026-12-08T20:31:16.2059054Z failure : ¬cyclicMass (order k) P M χ < ↑(P + 1) ^ (order k + 1) * tolerance k ^ 2 ^ order k
+2026-12-08T20:31:16.2059563Z δ : ℝ := derivativeDelta k
+2026-12-08T20:31:16.2059900Z cost : ℝ := 2 ^ 220 * Real.log (3 / δ) ^ 12
+2026-12-08T20:31:16.2060321Z f : ZMod (P + 1) → ℝ := fun x => balanced χ M x.val
+2026-12-08T20:31:16.2060690Z this : Fact (Nat.Prime (P + 1)) := { out := prime }
+2026-12-08T20:31:16.2061370Z hs : n + 3 ≤ k
+2026-12-08T20:31:16.2061934Z delta : 0 < derivativeDelta k ∧ derivativeDelta k ≤ 1 / 2
+2026-12-08T20:31:16.2062337Z ⊢ ∃ S,
+2026-12-08T20:31:16.2062703Z     δ ^ 8 * ↑(Fintype.card (Fin n → ZMod (P + 1))) ≤ ↑(#S) ∧
+2026-12-08T20:31:16.2063074Z       ∀ t ∈ S,
+2026-12-08T20:31:16.2063333Z         ∃ L q A B,
+2026-12-08T20:31:16.2063616Z           q ≠ 0 ∧
+2026-12-08T20:31:16.2063940Z             Real.exp (Real.log ↑(P + 1) / cost) ≤ ↑L ∧
+2026-12-08T20:31:16.2064298Z               L ≤ P + 1 ∧
+2026-12-08T20:31:16.2064667Z                 ↑(P + 1) * ↑L * Real.exp (-cost) ≤
+2026-12-08T20:31:16.2065227Z                   ∑ a, ‖∑ j ∈ range L, ↑(multiDerivative f t (a + j • q)) * quadraticPhase (A a) (B a) j‖
+2026-12-08T20:31:16.2065663Z 
+2026-12-08T20:31:17.2215438Z DerivativeFiberCounts 0 1.0 
+2026-12-08T20:31:18.2240565Z DerivativeFiberScale 0 1.0 
+2026-12-08T20:31:19.1671413Z DerivativeFamilies 0 1.0 
+2026-12-08T20:31:19.1676497Z RegisteredDerivativeFamilies skipped ['HigherDerivativeRegistered']
+2026-12-08T20:31:19.1681174Z CommonFrequencyDomain skipped ['TrimHeavyFiber', 'TrimCoordinateDensity', 'SharedFrequencySections', 'RegisteredDerivativeFamilies']
+2026-12-08T20:31:43.8550243Z OriginalGeneratorFreimanExtraction 0 24.7 
+2026-12-08T20:32:06.8596058Z OriginalTransverseFourierAlgebra 0 23.0 
+2026-12-08T20:32:34.0011969Z RawRectangleProductProperty 0 27.1 
+2026-12-08T20:32:57.2648648Z GenuineGraphFourierPairing 1 23.3 GenuineGraphFourierPairing.lean:20:15: error: Ambiguous term
+2026-12-08T20:32:57.2649806Z   fourierCoeff
+2026-12-08T20:32:57.2650271Z Possible interpretations:
+2026-12-08T20:32:57.2651166Z   _root_.fourierCoeff : (AddCircle ?m.120 → ?m.122) → ℤ → ?m.122
+2026-12-08T20:32:57.2652819Z   
+2026-12-08T20:32:57.2653672Z   OMA.AP4Counting.fourierCoeff : (?m.120 → ℂ) → AddChar ?m.120 ℂ → ℂ
+2026-12-08T20:32:57.2654573Z GenuineGraphFourierPairing.lean:20:4: error: `simp` made no progress
+2026-12-08T20:32:57.2654903Z 
+2026-12-08T20:33:20.3724938Z OriginalNetworkElimination 0 23.1 
+2026-12-08T20:33:20.3730323Z GenuineSelectedGraphMoment skipped ['GenuineGraphFourierPairing']
+2026-12-08T20:33:20.3733446Z TrueWeightedGraphOrthogonality skipped ['GenuineSelectedGraphMoment']
+2026-12-08T20:34:01.5678935Z ActualOriginalHalfContraction 1 41.2 ActualOriginalHalfContraction.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:34:01.5680056Z   ∑ w, ∏ j, ?f j fun k => w (j, k)
+2026-12-08T20:34:01.5680377Z in the target expression
+2026-12-08T20:34:01.5680728Z   (∑ r, ∏ j, P v j fun k => r (j, k)) = Q v
+2026-12-08T20:34:01.5680932Z 
+2026-12-08T20:34:01.5681052Z V : Type u_1
+2026-12-08T20:34:01.5681487Z inst✝¹ : Fintype V
+2026-12-08T20:34:01.5682892Z inst✝ : AddCommGroup V
+2026-12-08T20:34:01.5683562Z n : ℕ
+2026-12-08T20:34:01.5683889Z target : V → ℂ
+2026-12-08T20:34:01.5684344Z left right : Fin n → V → ℂ
+2026-12-08T20:34:01.5684780Z w : Fin n → V
+2026-12-08T20:34:01.5685163Z gate : V → ℂ
+2026-12-08T20:34:01.5685998Z A : (Bool → V) → ℂ := fun d => target (d false) * target (d true) * if d false = d true then 1 else 0
+2026-12-08T20:34:01.5686994Z P : V → Fin n → (Bool → V) → ℂ :=
+2026-12-08T20:34:01.5687657Z   fun v j c => left j (c false) * right j (c true) * if c false + c true = w j + v then 1 else 0
+2026-12-08T20:34:01.5688931Z Q : V → ℂ := fun v => ∏ j, ∑ l, left j l * right j (w j + v - l)
+2026-12-08T20:34:01.5689512Z v : V
+2026-12-08T20:34:01.5689948Z ⊢ (∑ r, ∏ j, P v j fun k => r (j, k)) = Q v
+2026-12-08T20:34:01.5691057Z ActualOriginalHalfContraction.lean:49:57: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+2026-12-08T20:34:01.5692083Z 
+2026-12-08T20:34:01.5692368Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-08T20:34:01.5692849Z 
+2026-12-08T20:34:01.5693472Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-08T20:34:01.5696301Z ActualOriginalHalfContraction.lean:64:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:34:01.5697925Z   𝔼 q, ∏ j, ?f j (q j)
+2026-12-08T20:34:01.5698353Z in the target expression
+2026-12-08T20:34:01.5699172Z   target v ^ 2 * ((𝔼 i, ∏ x, ∑ x_1, left x (i x) x_1 * right x (i x) (w x + v - x_1)) * gate v) =
+2026-12-08T20:34:01.5700203Z     target v ^ 2 * ((∏ x, ∑ j, 𝔼 i, left x i j * right x i (w x + v - j)) * gate v)
+2026-12-08T20:34:01.5700741Z 
+2026-12-08T20:34:01.5700888Z V : Type u_1
+2026-12-08T20:34:01.5701259Z Z : Type u_2
+2026-12-08T20:34:01.5701755Z inst✝² : Fintype V
+2026-12-08T20:34:01.5702231Z inst✝¹ : AddCommGroup V
+2026-12-08T20:34:01.5702710Z inst✝ : Fintype Z
+2026-12-08T20:34:01.5703119Z n : ℕ
+2026-12-08T20:34:01.5703522Z target : V → ℂ
+2026-12-08T20:34:01.5703993Z left right : Fin n → Z → V → ℂ
+2026-12-08T20:34:01.5704492Z w : Fin n → V
+2026-12-08T20:34:01.5704910Z gate : V → ℂ
+2026-12-08T20:34:01.5705256Z v : V
+2026-12-08T20:34:01.5705682Z a✝ : v ∈ univ
+2026-12-08T20:34:01.5706556Z ⊢ target v ^ 2 * ((𝔼 i, ∏ x, ∑ x_1, left x (i x) x_1 * right x (i x) (w x + v - x_1)) * gate v) =
+2026-12-08T20:34:01.5708317Z     target v ^ 2 * ((∏ x, ∑ j, 𝔼 i, left x i j * right x i (w x + v - j)) * gate v)
+2026-12-08T20:34:01.5708872Z 
+2026-12-08T20:34:23.8978743Z OriginalAxisCharacterCorrelation 1 22.3 OriginalAxisCharacterCorrelation.lean:14:8: error: automatically included section variable(s) unused in theorem `_private.OriginalAxisCharacterCorrelation.0.E138Regularity.PhysicalProbeSampling.axis_lower_vertex`:
+2026-12-08T20:34:23.8980202Z   [Fintype J]
+2026-12-08T20:34:23.8980737Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-08T20:34:23.8981321Z   omit [Fintype J] in theorem ...
+2026-12-08T20:34:23.8981533Z 
+2026-12-08T20:34:23.8981770Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-08T20:34:23.8983395Z OriginalAxisCharacterCorrelation.lean:22:8: error: automatically included section variable(s) unused in theorem `_private.OriginalAxisCharacterCorrelation.0.E138Regularity.PhysicalProbeSampling.axis_upper_vertex`:
+2026-12-08T20:34:23.8984556Z   [Fintype J]
+2026-12-08T20:34:23.8985066Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-08T20:34:23.8985645Z   omit [Fintype J] in theorem ...
+2026-12-08T20:34:23.8985818Z 
+2026-12-08T20:34:23.8986084Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-08T20:34:23.8986440Z 
+2026-12-08T20:34:23.8986774Z TrueTransverseMarkCharacter skipped ['OriginalAxisCharacterCorrelation', 'OriginalGraphWeight']
+2026-12-08T20:34:23.8987425Z TrueOriginalMarkNetwork skipped ['TrueTransverseMarkCharacter']
+2026-12-08T20:34:46.7754799Z OriginalBandTriangle 0 22.9 
+2026-12-08T20:35:19.7143068Z GenuineFourierConstraintTests 1 32.9 GenuineFourierConstraintTests.lean:42:8: error: Type mismatch
+2026-12-08T20:35:19.7144274Z   Equiv.sum_comp (Equiv.addRight x) ?m.205
+2026-12-08T20:35:19.7144644Z has type
+2026-12-08T20:35:19.7145326Z   ∑ i, ?m.205 ((Equiv.addRight x) i) = ∑ i, ?m.205 i
+2026-12-08T20:35:19.7145701Z but is expected to have type
+2026-12-08T20:35:19.7146358Z   (∑ t, if t + x ∈ I then if t + x - x ∈ I then 1 else 0 else 0) = ∑ t, if t ∈ I then if t - x ∈ I then 1 else 0 else 0
+2026-12-08T20:35:19.7146977Z GenuineFourierConstraintTests.lean:44:75: error: unsolved goals
+2026-12-08T20:35:19.7147392Z G : Type u_1
+2026-12-08T20:35:19.7147687Z inst✝² : Fintype G
+2026-12-08T20:35:19.7147983Z inst✝¹ : AddCommGroup G
+2026-12-08T20:35:19.7148289Z inst✝ : DecidableEq G
+2026-12-08T20:35:19.7148547Z I : Finset G
+2026-12-08T20:35:19.7148981Z hit : I.Nonempty
+2026-12-08T20:35:19.7149937Z f : G → ℂ := fun t => if t ∈ I then 1 else 0
+2026-12-08T20:35:19.7150437Z c : ℝ := ↑(Fintype.card G) / ↑(#I)
+2026-12-08T20:35:19.7150805Z gc : ↑(Fintype.card G) ≠ 0
+2026-12-08T20:35:19.7151115Z ic : ↑(#I) ≠ 0
+2026-12-08T20:35:19.7152829Z ip : ↑(#I) ≠ 0
+2026-12-08T20:35:19.7153607Z cp : 0 ≤ c
+2026-12-08T20:35:19.7154332Z trace : ∀ (x : G), ∑ t, (starRingEnd ℂ) (f t) * f (t + x) = ∑ t ∈ I, if t - x ∈ I then 1 else 0
+2026-12-08T20:35:19.7154983Z x : G
+2026-12-08T20:35:19.7155552Z ⊢ ∑ i ∈ I, ↑(if i - x ∈ I then 1 else 0) = ∑ t ∈ I, if t - x ∈ I then 1 else 0
+2026-12-08T20:35:19.7156319Z GenuineFourierConstraintTests.lean:79:96: error: unsolved goals
+2026-12-08T20:35:19.7156935Z case neg
+2026-12-08T20:35:19.7157309Z H : Type u_1
+2026-12-08T20:35:19.7157656Z G : Type u_2
+2026-12-08T20:35:19.7158057Z inst✝⁴ : Fintype H
+2026-12-08T20:35:19.7158506Z inst✝³ : AddCommGroup H
+2026-12-08T20:35:19.7158968Z inst✝² : Fintype G
+2026-12-08T20:35:19.7159411Z inst✝¹ : AddCommGroup G
+2026-12-08T20:35:19.7159880Z inst✝ : DecidableEq G
+2026-12-08T20:35:19.7160314Z L : H →+ G
+2026-12-08T20:35:19.7160656Z a : G
+2026-12-08T20:35:19.7160983Z x : H
+2026-12-08T20:35:19.7161382Z yes : ¬L x = a
+2026-12-08T20:35:19.7161901Z ⊢ 0 = ↑(#({x_1 ∈ {0} | 0 = x_1 - (L x + -a)}))
+2026-12-08T20:35:19.7162771Z GenuineFourierConstraintTests.lean:80:52: error: This simp argument is unused:
+2026-12-08T20:35:19.7163544Z   add_neg_eq_zero
+2026-12-08T20:35:19.7163688Z 
+2026-12-08T20:35:19.7163850Z Hint: Omit it from the simp argument list.
+2026-12-08T20:35:19.7164338Z   [apply] simp [bandTriangle, yes, eq_comm]
+2026-12-08T20:35:19.7164635Z 
+2026-12-08T20:35:19.7164894Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:35:19.7165257Z 
+2026-12-08T20:35:19.7165597Z ExpandedOriginalProbeNetwork skipped ['TrueOriginalMarkNetwork', 'GenuineFourierConstraintTests']
+2026-12-08T20:35:19.7166621Z OriginalNetworkFactorization skipped ['ActualOriginalHalfContraction', 'ExpandedOriginalProbeNetwork']
+2026-12-08T20:35:42.3697427Z ObservableMarkedGraph 0 22.7 
+2026-12-08T20:36:05.2895677Z NormalizePhysicalNeighborhood 0 22.9 
+2026-12-08T20:36:28.2196019Z ActualCommonProbeMoments 0 22.9 
+2026-12-08T20:36:52.5327757Z PositivePhysicalProbeProbability 0 24.3 
+2026-12-08T20:37:15.7059762Z SharedPhysicalProbes 0 23.2 
+2026-12-08T20:37:15.7065158Z NormalizedOriginalProbeRow skipped ['OriginalGraphWeight']
+2026-12-08T20:37:39.1160349Z WeightedPoorPartnerCore 1 23.4 WeightedPoorPartnerCore.lean:65:31: error: Variable name `pp` is not explicitly referenced.
+2026-12-08T20:37:39.1161300Z 
+2026-12-08T20:37:39.1162089Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-08T20:37:39.1163761Z   [apply] _pp
+2026-12-08T20:37:39.1164042Z 
+2026-12-08T20:37:39.1164472Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-08T20:37:39.1165033Z 
+2026-12-08T20:37:39.1166152Z WeightedSmallDifferenceCore skipped ['WeightedPoorPartnerCore']
+2026-12-08T20:37:39.1170977Z ObservedOriginalSmallDifference skipped ['NormalizedOriginalProbeRow', 'WeightedSmallDifferenceCore']
+2026-12-08T20:38:03.0742679Z ObservedProjectionGrowth 0 24.0 
+2026-12-08T20:38:27.2326918Z WeightedVerticalDefectCount 0 24.2 
+2026-12-08T20:38:27.2332855Z ActualObservedVerticalDefects skipped ['ObservedOriginalSmallDifference']
+2026-12-08T20:38:51.2660072Z OriginalBandPurity 0 24.0 
+2026-12-08T20:39:15.8350887Z PureTranslatedOriginalRow 0 24.6 
+2026-12-08T20:39:40.2122345Z CommonTranslatedOriginalBand 1 24.4 CommonTranslatedOriginalBand.lean:46:71: error: No goals to be solved
+2026-12-08T20:40:03.1096461Z 
+2026-12-08T20:40:03.1096924Z UniformScalarProbe 0 22.9 
+2026-12-08T20:40:25.8913101Z SmallOriginalScalarWindow 0 22.8 
+2026-12-08T20:40:48.6071106Z ManySeparatingOriginalProbes 0 22.7 
+2026-12-08T20:41:11.5377556Z SelectedVectorBandFreiman 0 22.9 
+2026-12-08T20:41:11.5383054Z CommonOriginalFreimanSixBand skipped ['CommonTranslatedOriginalBand']
+2026-12-08T20:41:34.6971001Z RetainedOriginalBandMass 0 23.2 
+2026-12-08T20:41:34.6977560Z CommonObservedFreimanSixGraphs skipped ['ActualObservedVerticalDefects', 'CommonOriginalFreimanSixBand']
+2026-12-08T20:41:58.2361649Z OriginalMarkEnergyCoefficients 0 23.5 
+2026-12-08T20:41:58.2367271Z OriginalSharedPhysicalProbes skipped ['NormalizedOriginalProbeRow']
+2026-12-08T20:42:21.4250813Z ChooseOriginalScalarWindow 0 23.2 
+2026-12-08T20:42:21.4256580Z TrueOriginalCommonFreimanSix skipped ['CommonObservedFreimanSixGraphs', 'OriginalSharedPhysicalProbes']
+2026-12-08T20:42:45.5369285Z TrueBandDefectGrowthBudget 0 24.1 
+2026-12-08T20:43:09.0026701Z FourDifferenceAffine 0 23.5 
+2026-12-08T20:43:32.6133372Z WeightedOriginalFourierSupport 0 23.6 
+2026-12-08T20:43:56.3873208Z TrueWeightedBohrDictionary 0 23.8 
+2026-12-08T20:44:23.6779909Z ObservedOriginalBohrGenerators 1 27.3 ObservedOriginalBohrGenerators.lean:13:17: error(lean.unknownIdentifier): Unknown identifier `z`
+2026-12-08T20:44:23.6780543Z 
+2026-12-08T20:44:23.6780939Z Note: It is not possible to treat `z` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+2026-12-08T20:44:23.6782198Z ObservedOriginalBohrGenerators.lean:14:9: error: ambiguous term, use fully qualified name, possible interpretations [@_root_.fourierCoeff, @OMA.AP4Counting.fourierCoeff]
+2026-12-08T20:44:23.6783483Z ObservedOriginalBohrGenerators.lean:29:24: error(lean.unknownIdentifier): Unknown identifier `z`
+2026-12-08T20:44:23.6783996Z 
+2026-12-08T20:44:23.6784938Z Note: It is not possible to treat `z` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+2026-12-08T20:44:23.6785710Z 
+2026-12-08T20:44:23.6786047Z ProjectedGenuineBandWeights skipped ['ObservedOriginalBohrGenerators']
+2026-12-08T20:44:23.6788656Z FilteredObservedOriginalPointwise skipped ['ObservedOriginalSmallDifference', 'ProjectedGenuineBandWeights']
+2026-12-08T20:44:47.4120179Z OriginalPurityFourierBudget 0 23.7 
+2026-12-08T20:44:47.4126124Z ObservedOriginalFourDifferenceDictionary skipped ['ProjectedGenuineBandWeights']
+2026-12-08T20:44:47.4129339Z ObservableOriginalLocalFreimanExtension skipped ['ObservedOriginalFourDifferenceDictionary']
+2026-12-08T20:44:47.4133042Z TwoPrimeOriginalScalarBohrCharts skipped ['TrueOriginalCommonFreimanSix', 'FilteredObservedOriginalPointwise', 'ObservableOriginalLocalFreimanExtension']
+2026-12-08T20:44:47.4135592Z TrueOriginalScalarBohrCharts skipped ['TwoPrimeOriginalScalarBohrCharts']
+2026-12-08T20:44:47.4138532Z OriginalHiddenSpectrum skipped ['TrueOriginalScalarBohrCharts']
+2026-12-08T20:44:47.4141712Z TrueOriginalHiddenTransverse skipped ['OriginalNetworkFactorization', 'OriginalHiddenSpectrum']
+2026-12-08T20:44:47.4147042Z TrueOriginalHereditaryGeneratorGraph skipped ['TrueWeightedGraphOrthogonality', 'TrueOriginalHiddenTransverse']
+2026-12-08T20:44:47.4150310Z TrueOriginalLineFreimanSix skipped ['TrueOriginalHereditaryGeneratorGraph']
+2026-12-08T20:44:47.4153617Z TrimTrueOriginalGeneratorAxis skipped ['CommonFrequencyDomain', 'TrueOriginalLineFreimanSix']
+2026-12-08T20:44:47.4156986Z TrimAllTrueOriginalGeneratorAxes skipped ['TrimTrueOriginalGeneratorAxis']
+2026-12-08T20:44:47.4160561Z CoverAllTrueOriginalGeneratorAxes skipped ['TrimAllTrueOriginalGeneratorAxes']
+2026-12-08T20:45:09.6418975Z TrueOriginalDictionaryBudget 1 22.2 TrueOriginalDictionaryBudget.lean:20:74: error: unsolved goals
+2026-12-08T20:45:09.6419735Z X : Type u_1
+2026-12-08T20:45:09.6420015Z Y : Type u_2
+2026-12-08T20:45:09.6421359Z inst✝ : Fintype Y
+2026-12-08T20:45:09.6421628Z B : Finset X
+2026-12-08T20:45:09.6421933Z Λ : X → Finset Y
+2026-12-08T20:45:09.6422444Z ⊢ #({z ∈ B ×ˢ univ | z.2 ∈ Λ z.1}) = ↑(#({z ∈ B ×ˢ univ | z.2 ∈ Λ z.1}))
+2026-12-08T20:45:09.6422719Z 
+2026-12-08T20:45:09.6424504Z AnchorCoveredTrueGeneratorCharts skipped ['AnchoredTrueRowDifferences', 'CoverAllTrueOriginalGeneratorAxes', 'TrueOriginalDictionaryBudget']
+2026-12-08T20:45:09.6428084Z CompleteAnchoredTrueFrequencyModels skipped ['AnchorCoveredTrueGeneratorCharts', 'TrueOriginalScalarBohrCharts']
+2026-12-08T20:45:09.6431357Z OriginalAnchoredPhysicalSites skipped ['AnchorTrueOriginalCharts', 'TrueOriginalDictionaryBudget']
+2026-12-08T20:45:09.6434371Z TruePhysicalChartPackage skipped ['CompleteAnchoredTrueFrequencyModels', 'OriginalAnchoredPhysicalSites']
+2026-12-08T20:45:09.6437211Z DisjointCompleteTruePhysicalPackages skipped ['OriginalRemainderDensity', 'TruePhysicalChartPackage']
+2026-12-08T20:45:09.6440734Z OriginalDenseInputYieldsTruePackage skipped ['DisjointCompleteTruePhysicalPackages']
+2026-12-08T20:45:09.6443325Z RegisteredMultifreiman skipped ['CommonFrequencyDomain']
+2026-12-08T20:45:09.6446344Z IntrinsicFrequencyQuads skipped ['RegisteredMultifreiman']
+2026-12-08T20:45:09.6449124Z FrequencyCubeAgreement skipped ['IntrinsicFrequencyQuads']
+2026-12-08T20:45:10.7777559Z FreimanDensityScale 1 1.1 FreimanDensityScale.lean:41:6: error: Type mismatch
+2026-12-08T20:45:10.7778109Z   Nat.le_refl ?m.361
+2026-12-08T20:45:10.7778369Z has type
+2026-12-08T20:45:10.7778815Z   ?m.361 ≤ ?m.361
+2026-12-08T20:45:10.7779086Z but is expected to have type
+2026-12-08T20:45:10.7779547Z   2048 * (2 ^ (2 * k + 22) * 2 ^ (11 * j)) ≤ 2 ^ (11 + (2 * k + 22 + 11 * j))
+2026-12-08T20:45:10.7780476Z FreimanDensityScale.lean:42:21: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression
+2026-12-08T20:45:10.7781345Z   estimate m
+2026-12-08T20:45:10.7781742Z of type
+2026-12-08T20:45:10.7782148Z   (freimanDensityExponent B m).le (2 ^ (2 * k + 22 + 11 * m))
+2026-12-08T20:45:10.7782420Z 
+2026-12-08T20:45:10.7782724Z RegisteredFrequencyMargin skipped ['RegisteredMultifreiman', 'FreimanDensityScale']
+2026-12-08T20:45:10.7785472Z FrequencyProductProperty skipped ['RegisteredFrequencyMargin']
+2026-12-08T20:45:10.7788403Z DenseParallelogramConfigurations skipped ['FrequencyProductProperty']
+2026-12-08T20:45:10.7791517Z CountingFrequencyCubePairs skipped ['FrequencyCubeAgreement', 'DenseParallelogramConfigurations']
+2026-12-08T20:45:10.7794442Z IndependentFrequencyCubes skipped ['CountingFrequencyCubePairs']
+2026-12-08T20:45:10.7798325Z RegisteredFrequencyCubePairs skipped ['CountingFrequencyCubePairs', 'RegisteredFrequencyMargin']
+2026-12-08T20:45:10.7800960Z AnchoredFrequencyPredictor skipped ['IndependentFrequencyCubes', 'RegisteredFrequencyCubePairs']
+2026-12-08T20:45:10.7803730Z AnchoredFrequencyCocycle skipped ['AnchoredFrequencyPredictor']
+2026-12-08T20:45:10.7806673Z PartialAdditiveFrequencyPredictor skipped ['AnchoredFrequencyCocycle']
+2026-12-08T20:45:10.7809768Z RegisteredPartialAdditivePredictor skipped ['PartialAdditiveFrequencyPredictor']
+2026-12-08T20:45:10.7812541Z CommonAffineFrequencyLines skipped ['CommonFrequencyDomain']
+2026-12-08T20:45:10.7816300Z AnchoredFreimanLines skipped ['RegisteredPartialAdditivePredictor', 'CommonAffineFrequencyLines']
+2026-12-08T20:45:10.7818793Z TranslateTrueGeneratorModels skipped ['AnchoredFreimanLines']
+2026-12-08T20:45:10.7825112Z PoolTruePhysicalFrequencyModels skipped ['TranslateTrueGeneratorModels', 'TruePhysicalChartPackage']
+2026-12-08T20:45:32.8435155Z SharedStepAllTranslates 1 22.1 SharedStepAllTranslates.lean:20:18: error: unexpected token '→'; expected term
+2026-12-08T20:45:32.8435678Z 
+2026-12-08T20:45:32.8440149Z SmallPositiveSharedFreimanStep skipped ['SharedStepAllTranslates']
+2026-12-08T20:45:32.8444238Z QuantitativeSmallStepSharedFreiman skipped ['SmallPositiveSharedFreimanStep']
+2026-12-08T20:45:55.9009376Z OriginalDriftHorizon 1 23.1 OriginalDriftHorizon.lean:43:4: error: omega could not prove the goal:
+2026-12-08T20:45:55.9010455Z a possible counterexample may satisfy the constraints
+2026-12-08T20:45:55.9011357Z   m ≥ 0
+2026-12-08T20:45:55.9011815Z   l ≥ 0
+2026-12-08T20:45:55.9012224Z   k ≥ 0
+2026-12-08T20:45:55.9012735Z   k - l ≥ 1
+2026-12-08T20:45:55.9013415Z   j ≥ 0
+2026-12-08T20:45:55.9013938Z   i ≥ 0
+2026-12-08T20:45:55.9014378Z   g ≥ 0
+2026-12-08T20:45:55.9015203Z   e ≥ 0
+2026-12-08T20:45:55.9015638Z   e - f ≥ 1
+2026-12-08T20:45:55.9016064Z   e - i ≤ 0
+2026-12-08T20:45:55.9016582Z   d ≥ 0
+2026-12-08T20:45:55.9017047Z   c ≥ 0
+2026-12-08T20:45:55.9018718Z   b ≥ 2
+2026-12-08T20:45:55.9019496Z   b - c ≥ 0
+2026-12-08T20:45:55.9019919Z   b - d ≥ 0
+2026-12-08T20:45:55.9021815Z   b - g ≤ -1
+2026-12-08T20:45:55.9022329Z   b - j ≤ -1
+2026-12-08T20:45:55.9022760Z   b - m ≤ -1
+2026-12-08T20:45:55.9023146Z   a ≥ 1
+2026-12-08T20:45:55.9023521Z   a - b ≤ 0
+2026-12-08T20:45:55.9023898Z   4*a - c ≤ 0
+2026-12-08T20:45:55.9024223Z where
+2026-12-08T20:45:55.9024605Z  a := ↑C
+2026-12-08T20:45:55.9024987Z  b := ↑p
+2026-12-08T20:45:55.9025438Z  c := ↑((4 * C) ^ 2)
+2026-12-08T20:45:55.9025865Z  d := ↑C * ↑(H ^ 2)
+2026-12-08T20:45:55.9026297Z  e := ↑((H + 1) ^ 2)
+2026-12-08T20:45:55.9026749Z  f := ↑p / ↑C
+2026-12-08T20:45:55.9027185Z  g := ↑C * ↑((H + 1) ^ 2)
+2026-12-08T20:45:55.9027672Z  i := ↑((2 * H) ^ 2)
+2026-12-08T20:45:55.9028146Z  j := ↑(4 * C) * ↑(H ^ 2)
+2026-12-08T20:45:55.9028620Z  k := ↑p * ↑(H ^ 4)
+2026-12-08T20:45:55.9029026Z  l := ↑p * ↑p
+2026-12-08T20:45:55.9029432Z  m := ↑(H ^ 4)
+2026-12-08T20:45:55.9030148Z OriginalDriftHorizon.lean:60:51: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:45:55.9030903Z 
+2026-12-08T20:45:55.9031371Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:45:55.9031947Z 
+2026-12-08T20:45:55.9032642Z OriginalPrimeSharedAffineRows skipped ['QuantitativeSmallStepSharedFreiman', 'OriginalDriftHorizon']
+2026-12-08T20:46:18.4763220Z FullCyclicGridPartition 1 22.6 FullCyclicGridPartition.lean:92:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:46:18.4764651Z   ↑z.fst * K + ↑z.snd
+2026-12-08T20:46:18.4765093Z in the target expression
+2026-12-08T20:46:18.4765670Z   (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+2026-12-08T20:46:18.4766086Z 
+2026-12-08T20:46:18.4766244Z case refine_2
+2026-12-08T20:46:18.4766681Z p K : ℕ
+2026-12-08T20:46:18.4767148Z inst✝ : Fact (Nat.Prime p)
+2026-12-08T20:46:18.4767585Z kp : 0 < K
+2026-12-08T20:46:18.4768040Z fit : K ≤ p
+2026-12-08T20:46:18.4768856Z a q : ZMod p
+2026-12-08T20:46:18.4769484Z nz : q ≠ 0
+2026-12-08T20:46:18.4769961Z len : Fin (p / K) → ℕ
+2026-12-08T20:46:18.4770690Z size : ∀ (b : Fin (p / K)), K ≤ len b ∧ len b < 2 * K ∧ ↑b * K + len b ≤ p
+2026-12-08T20:46:18.4771590Z inj : Function.Injective fun z => ↑z.fst * K + ↑z.snd
+2026-12-08T20:46:18.4772456Z onto : ∀ t < p, ∃ z, ↑z.fst * K + ↑z.snd = t
+2026-12-08T20:46:18.4773035Z x : ZMod p
+2026-12-08T20:46:18.4773440Z u : ZMod p := (x - a) / q
+2026-12-08T20:46:18.4774066Z z : (b : Fin (p / K)) × Fin (len b)
+2026-12-08T20:46:18.4774679Z hz : ↑z.fst * K + ↑z.snd = u.val
+2026-12-08T20:46:18.4775348Z ⊢ (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+2026-12-08T20:46:18.4775802Z 
+2026-12-08T20:46:18.4776234Z CompleteSharedAffineBlocks skipped ['FullCyclicGridPartition']
+2026-12-08T20:46:18.4777510Z CompleteQuantitativePrimeFreimanCover skipped ['OriginalPrimeSharedAffineRows', 'CompleteSharedAffineBlocks']
+2026-12-08T20:46:42.2118222Z FreimanCoverNumerics 1 23.7 FreimanCoverNumerics.lean:68:40: error: not a positivity goal
+2026-12-08T20:46:42.2118966Z FreimanCoverNumerics.lean:92:23: error: this tactic is never executed
+2026-12-08T20:46:42.2119305Z 
+2026-12-08T20:46:42.2119581Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-08T20:46:42.2120100Z FreimanCoverNumerics.lean:110:15: error: unsolved goals
+2026-12-08T20:46:42.2120654Z η : ℝ
+2026-12-08T20:46:42.2120901Z u t : ℕ
+2026-12-08T20:46:42.2121182Z floor : 1 / 2 ^ t ≤ η
+2026-12-08T20:46:42.2121466Z count : u ≤ 2 ^ t
+2026-12-08T20:46:42.2121775Z T : ℕ := uniformFreimanRank η t
+2026-12-08T20:46:42.2122126Z R : ℝ := max 1 (↑u * ↑T)
+2026-12-08T20:46:42.2122433Z ρ : ℝ := min 1 (η / (8 * max 1 ↑T))
+2026-12-08T20:46:42.2122760Z rank : R ≤ 2 ^ (24 + 6 * t)
+2026-12-08T20:46:42.2123291Z ⊢ 64 * (16777216 * 2 ^ (6 * t)) = 2 ^ (6 + (24 + 6 * t))
+2026-12-08T20:46:42.2123669Z 
+2026-12-08T20:46:42.2124469Z UniformOriginalPrimeCover skipped ['CompleteQuantitativePrimeFreimanCover', 'FreimanCoverNumerics']
+2026-12-08T20:46:42.2127833Z CompleteSparseFamilyPrimeCover skipped ['UniformOriginalPrimeCover']
+2026-12-08T20:46:42.2132957Z StraightenPooledPlanarFrequencies skipped ['PoolTruePhysicalFrequencyModels', 'CompleteSparseFamilyPrimeCover']
+2026-12-08T20:46:42.2136269Z JointHorizontalAndAnchorCover skipped ['CompleteSparseFamilyPrimeCover']
+2026-12-08T20:46:42.2139199Z OriginalAnchorHeightMass skipped ['TruePhysicalChartPackage']
+2026-12-08T20:46:42.2142566Z StraightenTrueFrequenciesAndAnchors skipped ['StraightenPooledPlanarFrequencies', 'JointHorizontalAndAnchorCover', 'OriginalAnchorHeightMass']
+2026-12-08T20:46:42.2145298Z ExtractTruePlanarLineFamilies skipped ['StraightenTrueFrequenciesAndAnchors']
+2026-12-08T20:46:42.2148318Z StraightenManyTruePlanarInputs skipped ['ExtractTruePlanarLineFamilies']
+2026-12-08T20:46:55.0111491Z SelectPositiveOriginalBox 1 12.8 SelectPositiveOriginalBox.lean:23:52: error: This simp argument is unused:
+2026-12-08T20:46:55.0112138Z   Finset.sum_boole
+2026-12-08T20:46:55.0112310Z 
+2026-12-08T20:46:55.0112479Z Hint: Omit it from the simp argument list.
+2026-12-08T20:46:55.0112805Z   [apply] simp [w]
+2026-12-08T20:46:55.0112968Z 
+2026-12-08T20:46:55.0113202Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:46:55.0113561Z 
+2026-12-08T20:46:55.0116746Z ChooseCoarseOriginalPlanarPair skipped ['StraightenManyTruePlanarInputs', 'SelectPositiveOriginalBox']
+2026-12-08T20:46:55.0120347Z PositiveTrueOriginalParentData skipped ['ChooseCoarseOriginalPlanarPair']
+2026-12-08T20:47:17.8383490Z OriginalPairedHeightInterpolation 0 22.8 
+2026-12-08T20:47:40.4970240Z GreedyOriginalCertificateCover 0 22.7 
+2026-12-08T20:48:02.8099296Z OriginalHeightPairCover 1 22.3 OriginalHeightPairCover.lean:28:97: error: Application type mismatch: The argument
+2026-12-08T20:48:02.8100977Z   degree
+2026-12-08T20:48:02.8101453Z has type
+2026-12-08T20:48:02.8102284Z   ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+2026-12-08T20:48:02.8103026Z but is expected to have type
+2026-12-08T20:48:02.8103803Z   ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+2026-12-08T20:48:02.8104419Z in the application
+2026-12-08T20:48:02.8104989Z   sized_bounded_true_cover S hit positive
+2026-12-08T20:48:02.8105686Z     (Eq.mpr
+2026-12-08T20:48:02.8106716Z       (id (congrFun' (congrArg LE.le (congrFun' (congrArg HMul.hMul (Fintype.card_prod H H)) u)) (h * (h - 1) * T)))
+2026-12-08T20:48:02.8108048Z       budget)
+2026-12-08T20:48:02.8108545Z     degree
+2026-12-08T20:48:02.8108802Z 
+2026-12-08T20:48:02.8109438Z CoverActualMarkedRowsByHeightPairs skipped ['OriginalHeightPairCover']
+2026-12-08T20:48:25.2750988Z IntervalFreimanPrimeRebase 1 22.5 IntervalFreimanPrimeRebase.lean:10:26: error: This simp argument is unused:
+2026-12-08T20:48:25.2751653Z   ZMod.natCast_zmod_val
+2026-12-08T20:48:25.2751818Z 
+2026-12-08T20:48:25.2751966Z Hint: Omit it from the simp argument list.
+2026-12-08T20:48:25.2752470Z   [apply] simp [ih]
+2026-12-08T20:48:25.2752652Z 
+2026-12-08T20:48:25.2752916Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:48:25.2753545Z IntervalFreimanPrimeRebase.lean:13:33: error: Application type mismatch: The argument
+2026-12-08T20:48:25.2754034Z   (Multiset.map ZMod.val s).sum
+2026-12-08T20:48:25.2754349Z has type
+2026-12-08T20:48:25.2754728Z   ℕ
+2026-12-08T20:48:25.2754960Z but is expected to have type
+2026-12-08T20:48:25.2755237Z   Graph ?m.10 ?m.11
+2026-12-08T20:48:25.2755493Z in the application
+2026-12-08T20:48:25.2755811Z   Graph.IsSpanningSubgraph (Multiset.map ZMod.val s).sum
+2026-12-08T20:48:25.2756957Z IntervalFreimanPrimeRebase.lean:13:55: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.card` could not be determined
+2026-12-08T20:48:25.2757631Z 
+2026-12-08T20:48:25.2757764Z Hint: Using one of these would be unambiguous:
+2026-12-08T20:48:25.2758137Z   [apply] `AlgHom.card`
+2026-12-08T20:48:25.2758412Z   [apply] `ConjAct.card`
+2026-12-08T20:48:25.2758981Z   [apply] `DihedralGroup.card`
+2026-12-08T20:48:25.2759438Z   [apply] `ENat.card`
+2026-12-08T20:48:25.2759695Z   [apply] `FinEnum.card`
+2026-12-08T20:48:25.2759963Z   [apply] `FiniteField.card`
+2026-12-08T20:48:25.2760228Z   [apply] `card`
+2026-12-08T20:48:25.2760471Z   [apply] `Fintype.card`
+2026-12-08T20:48:25.2761118Z   [apply] `GaloisField.card`
+2026-12-08T20:48:25.2761575Z   [apply] `IsPGroup.card`
+2026-12-08T20:48:25.2761879Z   [apply] `IteratedWreathProduct.card`
+2026-12-08T20:48:25.2762225Z   [apply] `Multiset.card`
+2026-12-08T20:48:25.2762491Z   [apply] `Nat.card`
+2026-12-08T20:48:25.2762745Z   [apply] `OrderType.card`
+2026-12-08T20:48:25.2763022Z   [apply] `Ordinal.card`
+2026-12-08T20:48:25.2763298Z   [apply] `Projectivization.card`
+2026-12-08T20:48:25.2763611Z   [apply] `QuaternionGroup.card`
+2026-12-08T20:48:25.2764043Z   [apply] `RegularWreathProduct.card`
+2026-12-08T20:48:25.2764559Z   [apply] `SemidirectProduct.card`
+2026-12-08T20:48:25.2764862Z   [apply] `Sym2.card`
+2026-12-08T20:48:25.2765142Z   [apply] `TruncatedWittVector.card`
+2026-12-08T20:48:25.2765457Z   [apply] `YoungDiagram.card`
+2026-12-08T20:48:25.2765753Z   [apply] `ZFSet.card`
+2026-12-08T20:48:25.2766000Z   [apply] `ZMod.card`
+2026-12-08T20:48:25.2766276Z   [apply] `AbsoluteValue.IsAdmissible.card`
+2026-12-08T20:48:25.2766608Z   [apply] `AddETransform.card`
+2026-12-08T20:48:25.2766892Z   [apply] `MulETransform.card`
+2026-12-08T20:48:25.2767329Z   [apply] `addDysonETransform.card`
+2026-12-08T20:48:25.2767767Z   [apply] `addETransformLeft.card`
+2026-12-08T20:48:25.2768071Z   [apply] `addETransformRight.card`
+2026-12-08T20:48:25.2768381Z   [apply] `mulDysonETransform.card`
+2026-12-08T20:48:25.2768684Z   [apply] `mulETransformLeft.card`
+2026-12-08T20:48:25.2768987Z   [apply] `mulETransformRight.card`
+2026-12-08T20:48:25.2769333Z   [apply] `Fintype.IsSimpleOrder.card`
+2026-12-08T20:48:25.2769667Z   [apply] `FirstOrder.Language.card`
+2026-12-08T20:48:25.2769987Z   [apply] `NumberField.Embeddings.card`
+2026-12-08T20:48:25.2770541Z   [apply] `Set.powersetCard.card`
+2026-12-08T20:48:25.2771085Z   [apply] `SimpleGraph.IsSRGWith.card`
+2026-12-08T20:48:25.2771415Z   [apply] `Tuple.graph.card`
+2026-12-08T20:48:25.2771729Z   [apply] `Equiv.Perm.VectorsProdEqOne.card`
+2026-12-08T20:48:25.2772145Z IntervalFreimanPrimeRebase.lean:15:9: error: unsolved goals
+2026-12-08T20:48:25.2772759Z case empty
+2026-12-08T20:48:25.2773071Z p : ℕ
+2026-12-08T20:48:25.2773358Z inst✝ : NeZero p
+2026-12-08T20:48:25.2773642Z M : ℕ
+2026-12-08T20:48:25.2774071Z stay : ∀ x ∈ 0, x.val ≤ M
+2026-12-08T20:48:25.2774523Z ⊢ sorry () ≤s sorry () * M
+2026-12-08T20:48:25.2775061Z IntervalFreimanPrimeRebase.lean:41:12: error(lean.unknownIdentifier): Unknown identifier `sum_interval_cap`
+2026-12-08T20:48:25.2775857Z IntervalFreimanPrimeRebase.lean:43:12: error(lean.unknownIdentifier): Unknown identifier `sum_interval_cap`
+2026-12-08T20:48:25.2776315Z 
+2026-12-08T20:48:25.2776717Z StraightenOriginalRebasedHeightPairs skipped ['IntervalFreimanPrimeRebase', 'CompleteSparseFamilyPrimeCover']
+2026-12-08T20:48:25.2777916Z RebaseOriginalMarkedPairDomains skipped ['CoverActualMarkedRowsByHeightPairs', 'StraightenOriginalRebasedHeightPairs']
+2026-12-08T20:48:25.2779042Z StraightenAllRebasedOriginalPairs skipped ['RebaseOriginalMarkedPairDomains']
+2026-12-08T20:48:25.2808025Z OriginalRebasedBiaffineCell skipped ['StraightenAllRebasedOriginalPairs']
+2026-12-08T20:48:25.2809208Z OriginalCompleteBiaffineCellModels skipped ['OriginalRebasedBiaffineCell']
+2026-12-08T20:48:25.2810362Z CompletePlanarOriginalPairStage skipped ['OriginalCompleteBiaffineCellModels']
+2026-12-08T20:48:47.4933391Z JointOriginalOrientationCover 1 22.2 JointOriginalOrientationCover.lean:17:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:48:47.4934601Z   Fintype ((i : I) → Fin (count i))
+2026-12-08T20:48:47.4934825Z 
+2026-12-08T20:48:47.4935650Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:48:47.4936621Z JointOriginalOrientationCover.lean:26:2: error: unsolved goals
+2026-12-08T20:48:47.4937066Z case refine_1
+2026-12-08T20:48:47.4937306Z I : Type u_1
+2026-12-08T20:48:47.4937545Z X : Type u_2
+2026-12-08T20:48:47.4937858Z inst✝ : Fintype I
+2026-12-08T20:48:47.4938184Z S : Finset X
+2026-12-08T20:48:47.4938651Z count : I → ℕ
+2026-12-08T20:48:47.4939031Z exception : I → Finset X
+2026-12-08T20:48:47.4939388Z belongs : ∀ (i : I), exception i ⊆ S
+2026-12-08T20:48:47.4939784Z fits : (i : I) → X → Fin (count i) → Prop
+2026-12-08T20:48:47.4940296Z every : ∀ (i : I), ∀ x ∈ S, x ∉ exception i → ∃ a, fits i x a
+2026-12-08T20:48:47.4940714Z R : Finset X := univ.biUnion exception
+2026-12-08T20:48:47.4941058Z sub : R ⊆ S
+2026-12-08T20:48:47.4941332Z ⊢ sorry () = ∏ i, count i
+2026-12-08T20:48:47.4941793Z JointOriginalOrientationCover.lean:26:10: error: This simp argument is unused:
+2026-12-08T20:48:47.4942491Z   Fintype.card_pi
+2026-12-08T20:48:47.4942771Z 
+2026-12-08T20:48:47.4942969Z Hint: Omit it from the simp argument list.
+2026-12-08T20:48:47.4943913Z   [apply] simp
+2026-12-08T20:48:47.4944189Z 
+2026-12-08T20:48:47.4944593Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:48:47.4945289Z 
+2026-12-08T20:48:47.4945802Z OriginalProjectionExceptionCost skipped ['JointOriginalOrientationCover']
+2026-12-08T20:48:47.4946986Z InheritedRectangleBoundaryLoss skipped ['OriginalProjectionExceptionCost']
+2026-12-08T20:48:47.4948222Z TrimOriginalRebasedHorizontalBoundary skipped ['InheritedRectangleBoundaryLoss']
+2026-12-08T20:48:47.4951653Z OriginalPlanarBoundaryMass skipped ['TrimOriginalRebasedHorizontalBoundary']
+2026-12-08T20:48:47.4954678Z SelectOriginalProductPartition skipped ['SelectPositiveOriginalBox']
+2026-12-08T20:49:10.2579073Z EntireRebasedRectangleLift 0 22.8 
+2026-12-08T20:49:10.7628195Z CoreOriginalIntervalPartition 0 0.5 
+2026-12-08T20:49:11.1638833Z CoreResidueIndexBounds 0 0.4 
+2026-12-08T20:49:11.4384980Z CoreResidueCoordinates 0 0.3 
+2026-12-08T20:49:11.8076076Z CoreInheritedResiduePartition 0 0.4 
+2026-12-08T20:49:12.1930372Z CorePhysicalProgressionGrid 0 0.4 
+2026-12-08T20:49:12.5404236Z CoreRefinePhysicalGrids 0 0.3 
+2026-12-08T20:49:12.8880910Z CoreDisjointFrozenRowCover 0 0.3 
+2026-12-08T20:49:35.0536980Z ComposeOrdinaryAPPartitions 1 22.2 ComposeOrdinaryAPPartitions.lean:56:6: error: Type mismatch: After simplification, term
+2026-12-08T20:49:35.0538134Z   h
+2026-12-08T20:49:35.0538468Z  has type
+2026-12-08T20:49:35.0539244Z   @Eq ℕ (↑z.fst + q * (↑z.snd.fst * J + ↑z.snd.snd)) ↑t
+2026-12-08T20:49:35.0539837Z but is expected to have type
+2026-12-08T20:49:35.0540606Z   @Eq ℕ (↑z.fst + q * (↑(key (key.symm z)).snd.fst * J + ↑(key (key.symm z)).snd.snd)) ↑t
+2026-12-08T20:49:35.0541176Z 
+2026-12-08T20:49:35.4507256Z CoreCompletePartitionTailLengths 0 0.4 
+2026-12-08T20:49:35.4514968Z ChooseActualLiftedPlanarRectangle skipped ['SelectOriginalProductPartition', 'ComposeOrdinaryAPPartitions']
+2026-12-08T20:49:35.4518080Z PositiveOriginalPlanarBiaffineRectangle skipped ['CompletePlanarOriginalPairStage', 'OriginalPlanarBoundaryMass', 'ChooseActualLiftedPlanarRectangle']
+2026-12-08T20:49:58.4683798Z AllOrientedPhysicalModels 0 23.0 
+2026-12-08T20:50:20.9770328Z AffinePhysicalModelCoordinates 1 22.5 AffinePhysicalModelCoordinates.lean:24:30: error(lean.unknownIdentifier): Unknown identifier `i`
+2026-12-08T20:50:20.9771293Z AffinePhysicalModelCoordinates.lean:24:34: error(lean.unknownIdentifier): Unknown identifier `i`
+2026-12-08T20:50:20.9772069Z AffinePhysicalModelCoordinates.lean:50:20: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:50:20.9772521Z 
+2026-12-08T20:50:20.9772769Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:50:20.9773148Z 
+2026-12-08T20:50:43.4397098Z OriginalRectangleToExactCube 1 22.5 OriginalRectangleToExactCube.lean:57:24: error: This simp argument is unused:
+2026-12-08T20:50:43.4398322Z   Fintype.card_fun
+2026-12-08T20:50:43.4398715Z 
+2026-12-08T20:50:43.4398898Z Hint: Omit it from the simp argument list.
+2026-12-08T20:50:43.4399291Z   [apply] simp
+2026-12-08T20:50:43.4399699Z 
+2026-12-08T20:50:43.4400028Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:50:43.4400452Z 
+2026-12-08T20:51:06.0884251Z OriginalModelCellSelection 1 22.7 OriginalModelCellSelection.lean:47:30: error: this tactic is never executed
+2026-12-08T20:51:06.0884775Z 
+2026-12-08T20:51:06.0885056Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-08T20:51:06.0885396Z 
+2026-12-08T20:51:28.9158762Z ProgressionDifferenceDomination 1 22.8 ProgressionDifferenceDomination.lean:55:69: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:51:28.9159437Z 
+2026-12-08T20:51:28.9159703Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:51:28.9160080Z 
+2026-12-08T20:51:28.9164142Z TensorProgressionDomination skipped ['ProgressionDifferenceDomination']
+2026-12-08T20:52:00.6144325Z QuarticFrequencyCorners 1 31.7 QuarticFrequencyCorners.lean:56:79: error: unexpected token 'set_option'; expected 'lemma'
+2026-12-08T20:52:00.6145269Z QuarticFrequencyCorners.lean:61:96: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:52:00.6145725Z 
+2026-12-08T20:52:00.6146019Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:52:00.6146387Z 
+2026-12-08T20:52:00.6150034Z QuarticWindowLocalization skipped ['QuarticFrequencyCorners', 'RegisteredDerivativeFamilies']
+2026-12-08T20:52:23.6202374Z MixedPowerDifferences 1 23.0 MixedPowerDifferences.lean:12:36: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:52:23.6203333Z 
+2026-12-08T20:52:23.6203750Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:52:23.6204674Z MixedPowerDifferences.lean:27:26: error: Ambiguous term
+2026-12-08T20:52:23.6205293Z   sum_apply
+2026-12-08T20:52:23.6205692Z Possible interpretations:
+2026-12-08T20:52:23.6207413Z   _root_.sum_apply : ∀ (s : Finset ?m.113) (f : ?m.113 → ?m.110) (x : ?m.111), (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+2026-12-08T20:52:23.6208312Z   
+2026-12-08T20:52:23.6209089Z   Finset.sum_apply : ∀ (a : ?m.111) (s : Finset ?m.110) (g : ?m.110 → (a : ?m.111) → ?m.112 a),
+2026-12-08T20:52:23.6209916Z     (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+2026-12-08T20:52:23.6210832Z MixedPowerDifferences.lean:28:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+2026-12-08T20:52:23.6211830Z   Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+2026-12-08T20:52:23.6212383Z with the goal
+2026-12-08T20:52:23.6213025Z   ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+2026-12-08T20:52:23.6213985Z     (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+2026-12-08T20:52:23.6214501Z 
+2026-12-08T20:52:23.6214736Z Note: The full type of `sum_congr rfl` is
+2026-12-08T20:52:23.6215559Z   (∀ x ∈ ?m.119, ?m.116 x = ?m.117 x) → Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+2026-12-08T20:52:23.6216083Z 
+2026-12-08T20:52:23.6216289Z R : Type u_1
+2026-12-08T20:52:23.6216709Z inst✝ : CommRing R
+2026-12-08T20:52:23.6217083Z d : R
+2026-12-08T20:52:23.6217428Z n : ℕ
+2026-12-08T20:52:23.6217770Z x : R
+2026-12-08T20:52:23.6218342Z ⊢ ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+2026-12-08T20:52:23.6219234Z     (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+2026-12-08T20:52:23.6220137Z MixedPowerDifferences.lean:27:37: error: This simp argument is unused:
+2026-12-08T20:52:23.6220847Z   Pi.smul_apply
+2026-12-08T20:52:23.6221050Z 
+2026-12-08T20:52:23.6221276Z Hint: Omit it from the simp argument list.
+2026-12-08T20:52:23.6222620Z   [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+2026-12-08T20:52:23.6223770Z     smul_eq_mul]
+2026-12-08T20:52:23.6224013Z 
+2026-12-08T20:52:23.6225339Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:52:23.6226383Z MixedPowerDifferences.lean:27:52: error: This simp argument is unused:
+2026-12-08T20:52:23.6227096Z   smul_eq_mul
+2026-12-08T20:52:23.6227333Z 
+2026-12-08T20:52:23.6227549Z Hint: Omit it from the simp argument list.
+2026-12-08T20:52:23.6228511Z   [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+2026-12-08T20:52:23.6229436Z     Pi.smul_apply]
+2026-12-08T20:52:23.6229653Z 
+2026-12-08T20:52:23.6230059Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:52:23.6231120Z MixedPowerDifferences.lean:76:34: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:52:23.6231886Z 
+2026-12-08T20:52:23.6232298Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:52:23.6232932Z 
+2026-12-08T20:52:23.6233269Z PhysicalCubePolarization skipped ['MixedPowerDifferences']
+2026-12-08T20:52:23.6234111Z OriginalFourierCubeIntegrand skipped ['PhysicalCubePolarization']
+2026-12-08T20:52:23.6234974Z BoxVertexReflection skipped ['RegisteredDerivativeFamilies']
+2026-12-08T20:52:23.6235702Z BoxMeanReflections skipped ['BoxVertexReflection']
+2026-12-08T20:52:23.6236395Z BoxCoordinatePermutation skipped ['BoxMeanReflections']
+2026-12-08T20:52:23.6237400Z OriginalSignedEndpointBox skipped ['OriginalFourierCubeIntegrand', 'BoxCoordinatePermutation']
+2026-12-08T20:52:23.6238951Z PhysicalFourierEndpointAverage skipped ['TensorProgressionDomination', 'QuarticWindowLocalization', 'OriginalSignedEndpointBox']
+2026-12-08T20:52:23.6240310Z AuthenticBoxSamplingLaw skipped ['PhysicalFourierEndpointAverage']
+2026-12-08T20:52:23.6241218Z SignalToPhysicalEndpointBox skipped ['AuthenticBoxSamplingLaw']
+2026-12-08T20:52:23.6242326Z MarkedChartListToOriginalBox skipped ['OriginalModelCellSelection', 'SignalToPhysicalEndpointBox']
+2026-12-08T20:52:23.6243761Z OriginalChartCertificateToPhysicalBox skipped ['MarkedChartListToOriginalBox']
+2026-12-08T20:52:23.6247801Z RegisteredChartFromActualRectangle skipped ['OriginalRectangleToExactCube', 'OriginalChartCertificateToPhysicalBox']
+2026-12-08T20:52:23.6251105Z RegisteredChartFromOriginalIndexModels skipped ['RegisteredChartFromActualRectangle', 'AffinePhysicalModelCoordinates']
+2026-12-08T20:52:23.6254091Z RegisteredOriginalBiaffinePairCell skipped ['AffinePhysicalModelCoordinates', 'RegisteredChartFromOriginalIndexModels']
+2026-12-08T20:52:23.6257745Z RegisteredLiftedPlanarPairMarks skipped ['RegisteredOriginalBiaffinePairCell']
+2026-12-08T20:52:45.6860881Z NestedOriginalPhysicalStep 1 22.1 NestedOriginalPhysicalStep.lean:39:9: error: typeclass instance problem is stuck
+2026-12-08T20:52:45.6861551Z   AddSemigroup ?m.66
+2026-12-08T20:52:45.6861706Z 
+2026-12-08T20:52:45.6862451Z Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddSemigroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+2026-12-08T20:52:45.6863283Z 
+2026-12-08T20:52:45.6864336Z Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+2026-12-08T20:52:45.6867803Z 
+2026-12-08T20:52:45.6868601Z RegisteredOriginalPlanarPhysicalLift skipped ['RegisteredLiftedPlanarPairMarks', 'NestedOriginalPhysicalStep']
+2026-12-08T20:52:45.6870883Z OriginalPlanarRankEnvelope skipped ['FreimanCoverNumerics']
+2026-12-08T20:52:45.6876172Z RegisteredPositiveOriginalPlanarStage skipped ['PositiveOriginalPlanarBiaffineRectangle', 'RegisteredOriginalPlanarPhysicalLift', 'OriginalPlanarRankEnvelope']
+2026-12-08T20:53:10.6010326Z OriginalPlanarPairRounding 0 24.9 
+2026-12-08T20:53:10.6016048Z RoundedRegisteredOriginalPlanarStage skipped ['RegisteredPositiveOriginalPlanarStage']
+2026-12-08T20:53:34.2120542Z SimultaneousLinearRankBound 0 23.6 
+2026-12-08T20:53:56.9312533Z SimultaneousSquareRecurrence 1 22.7 SimultaneousSquareRecurrence.lean:21:23: error: exponent 131073 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+2026-12-08T20:53:56.9314771Z SimultaneousSquareRecurrence.lean:57:83: error: Application type mismatch: The argument
+2026-12-08T20:53:56.9315711Z   sq_nonneg ?m.784
+2026-12-08T20:53:56.9316087Z has type
+2026-12-08T20:53:56.9316779Z   0 ≤ ?m.784 ^ 2
+2026-12-08T20:53:56.9317238Z but is expected to have type
+2026-12-08T20:53:56.9317894Z   0 ≤ a j.succ * ↑b ^ 2 - ↑(old j)
+2026-12-08T20:53:56.9318405Z in the application
+2026-12-08T20:53:56.9318897Z   abs_of_nonneg (sq_nonneg ?m.784)
+2026-12-08T20:53:56.9319275Z 
+2026-12-08T20:53:56.9319676Z SimultaneousAffinePhaseStep skipped ['SimultaneousSquareRecurrence']
+2026-12-08T20:54:19.5164115Z FreezeAffineFrequencyRows 1 22.6 FreezeAffineFrequencyRows.lean:20:25: error: Application type mismatch: The argument
+2026-12-08T20:54:19.5165767Z   add_le_add_left (character_nsmul_distance β q j) ?m.280
+2026-12-08T20:54:19.5166665Z has type
+2026-12-08T20:54:19.5167302Z   ‖β (j • q) - 1‖ + ?m.280 ≤ ↑j * ‖β q - 1‖ + ?m.280
+2026-12-08T20:54:19.5167889Z but is expected to have type
+2026-12-08T20:54:19.5168511Z   ‖α q - 1‖ + ‖β (j • q) - 1‖ ≤ ‖α q - 1‖ + ↑j * ‖β q - 1‖
+2026-12-08T20:54:19.5169114Z in the application
+2026-12-08T20:54:19.5169859Z   LE.le.trans mulBound (add_le_add_left (character_nsmul_distance β q j) ?m.280)
+2026-12-08T20:54:19.5170908Z FreezeAffineFrequencyRows.lean:34:22: error: Application type mismatch: The argument
+2026-12-08T20:54:19.5171980Z   add_le_add_left (mul_le_mul_of_nonneg_right jcap (norm_nonneg ?m.174)) ?m.175
+2026-12-08T20:54:19.5172709Z has type
+2026-12-08T20:54:19.5173205Z   ↑↑j * ‖?m.174‖ + ?m.175 ≤ ↑J * ‖?m.174‖ + ?m.175
+2026-12-08T20:54:19.5173746Z but is expected to have type
+2026-12-08T20:54:19.5174424Z   ‖(α i) q - 1‖ + ↑↑j * ‖(β i) q - 1‖ ≤ ‖(α i) q - 1‖ + ↑J * ‖(β i) q - 1‖
+2026-12-08T20:54:19.5175039Z in the application
+2026-12-08T20:54:19.5175727Z   mul_le_mul kcap (add_le_add_left (mul_le_mul_of_nonneg_right jcap (norm_nonneg ?m.174)) ?m.175)
+2026-12-08T20:54:19.5176403Z 
+2026-12-08T20:54:19.5176994Z PhysicalAffinePhaseStep skipped ['SimultaneousAffinePhaseStep', 'FreezeAffineFrequencyRows']
+2026-12-08T20:54:19.5178084Z SeparatedPhysicalPhaseSteps skipped ['PhysicalAffinePhaseStep']
+2026-12-08T20:54:19.5179035Z FreezeEveryCoarsePlanarBlock skipped ['SeparatedPhysicalPhaseSteps']
+2026-12-08T20:54:19.5181035Z DisjointFrozenPlanarRows skipped ['FreezeEveryCoarsePlanarBlock', 'ComposeOrdinaryAPPartitions']
+2026-12-08T20:54:19.5185847Z SimultaneousInheritedPlanarFreeze skipped ['DisjointFrozenPlanarRows']
+2026-12-08T20:54:19.5189360Z PositiveInheritedFrozenPlanarCell skipped ['SimultaneousInheritedPlanarFreeze', 'SelectPositiveOriginalBox']
+2026-12-08T20:54:43.1667038Z SharedBohrRowCharts 1 23.7 SharedBohrRowCharts.lean:11:33: error: unexpected token '→'; expected term
+2026-12-08T20:54:43.1668261Z SharedBohrRowCharts.lean:37:26: error: Application type mismatch: The argument
+2026-12-08T20:54:43.1669039Z   D
+2026-12-08T20:54:43.1669630Z has type
+2026-12-08T20:54:43.1670033Z   Set G
+2026-12-08T20:54:43.1670425Z but is expected to have type
+2026-12-08T20:54:43.1671252Z   SimpleGraph ?m.39
+2026-12-08T20:54:43.1671702Z in the application
+2026-12-08T20:54:43.1672136Z   SimpleGraph.Hom D
+2026-12-08T20:54:43.1672675Z SharedBohrRowCharts.lean:37:31: error: Type mismatch
+2026-12-08T20:54:43.1673282Z   x + y
+2026-12-08T20:54:43.1673661Z has type
+2026-12-08T20:54:43.1674034Z   G
+2026-12-08T20:54:43.1674424Z but is expected to have type
+2026-12-08T20:54:43.1674972Z   SimpleGraph ?m.40
+2026-12-08T20:54:43.1675976Z SharedBohrRowCharts.lean:37:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:54:43.1677072Z   Membership G (Type (max u_1 ?u.66))
+2026-12-08T20:54:43.1677427Z 
+2026-12-08T20:54:43.1678182Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:54:43.1680029Z SharedBohrRowCharts.lean:37:42: error(lean.unknownIdentifier): Unknown identifier `y`
+2026-12-08T20:54:43.1680629Z 
+2026-12-08T20:54:43.1681030Z Note: It is not possible to treat `y` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+2026-12-08T20:54:43.1681701Z SharedBohrRowCharts.lean:39:60: error: unsolved goals
+2026-12-08T20:54:43.1682048Z G : Type u_1
+2026-12-08T20:54:43.1682280Z H : Type u_2
+2026-12-08T20:54:43.1682678Z inst✝¹ : AddCommGroup G
+2026-12-08T20:54:43.1683054Z inst✝ : AddCommGroup H
+2026-12-08T20:54:43.1683480Z D W S : Set G
+2026-12-08T20:54:43.1683832Z g f : G → H
+2026-12-08T20:54:43.1684074Z center o : G
+2026-12-08T20:54:43.1684386Z ho : o ∈ S
+2026-12-08T20:54:43.1684675Z hoW : o - center ∈ W
+2026-12-08T20:54:43.1684954Z inside : W ⊆ D
+2026-12-08T20:54:43.1685251Z diff : ∀ x ∈ W, ∀ y ∈ W, x - y ∈ D
+2026-12-08T20:54:43.1685591Z hadd : (x : G) → x ∈ D → sorry
+2026-12-08T20:54:43.1685956Z original : ∀ x ∈ S, ∀ y ∈ S, g (x - y) = f x - f y
+2026-12-08T20:54:43.1686287Z x : G
+2026-12-08T20:54:43.1686725Z hx : x ∈ S
+2026-12-08T20:54:43.1687088Z hxW : x - center ∈ W
+2026-12-08T20:54:43.1687364Z de : x - center - (o - center) = x - o
+2026-12-08T20:54:43.1687688Z dx : x - o ∈ D
+2026-12-08T20:54:43.1687937Z add : o - center + (x - o) = x - center
+2026-12-08T20:54:43.1688349Z ⊢ f x = f o - g (o - center) + g (x - center)
+2026-12-08T20:54:43.1688568Z 
+2026-12-08T20:54:43.1688853Z OriginalRowAffineOnCommonStep skipped ['SharedBohrRowCharts']
+2026-12-08T20:54:43.1689538Z LinearizeTruePhysicalRow skipped ['PoolTruePhysicalFrequencyModels', 'OriginalRowAffineOnCommonStep']
+2026-12-08T20:54:43.1690335Z CompleteVariableStepPlanarBoxes skipped ['ComposeOrdinaryAPPartitions', 'FullCyclicGridPartition']
+2026-12-08T20:54:43.1691891Z FrozenOriginalPlanarBoxLaws skipped ['LinearizeTruePhysicalRow', 'DisjointFrozenPlanarRows', 'CompleteVariableStepPlanarBoxes']
+2026-12-08T20:54:43.1693387Z AbsoluteOriginalPlanarRows skipped ['FrozenOriginalPlanarBoxLaws']
+2026-12-08T20:54:43.1694691Z AbsoluteRowsOnInheritedPlanarCells skipped ['AbsoluteOriginalPlanarRows', 'OriginalAnchorHeightMass']
+2026-12-08T20:54:43.1696492Z PositiveInheritedOriginalAffineRows skipped ['PositiveInheritedFrozenPlanarCell', 'AbsoluteRowsOnInheritedPlanarCells']
+2026-12-08T20:54:43.1699139Z BoundedInheritedPlanarStep skipped ['NestedOriginalPhysicalStep']
+2026-12-08T20:54:43.1702740Z RegisterInheritedOriginalPlanarRows skipped ['PositiveInheritedOriginalAffineRows', 'BoundedInheritedPlanarStep', 'RegisteredPositiveOriginalPlanarStage']
+2026-12-08T20:54:43.1706758Z RegisterPositiveTruePlanarPackage skipped ['RoundedRegisteredOriginalPlanarStage', 'RegisterInheritedOriginalPlanarRows']
+2026-12-08T20:55:06.2576565Z AmbientCofactorProjection 0 23.1 
+2026-12-08T20:55:30.2890758Z AmbientIntegerCofactorWitness 1 24.0 AmbientIntegerCofactorWitness.lean:66:31: error: This simp argument is unused:
+2026-12-08T20:55:30.2891933Z   smul_eq_mul
+2026-12-08T20:55:30.2892172Z 
+2026-12-08T20:55:30.2892360Z Hint: Omit it from the simp argument list.
+2026-12-08T20:55:30.2892913Z   [apply] simp [Matrix.one_apply]
+2026-12-08T20:55:30.2893265Z 
+2026-12-08T20:55:30.2893690Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:55:30.2894268Z 
+2026-12-08T20:55:30.2900353Z ChooseIndependentOriginalCofactor skipped ['AmbientIntegerCofactorWitness']
+2026-12-08T20:56:05.4928395Z ScalarPowerRecurrence 1 35.2 ScalarPowerRecurrence.lean:24:36: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:56:05.4929760Z 
+2026-12-08T20:56:05.4930739Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:56:05.4931953Z ScalarPowerRecurrence.lean:39:26: error: Ambiguous term
+2026-12-08T20:56:05.4932752Z   sum_apply
+2026-12-08T20:56:05.4933295Z Possible interpretations:
+2026-12-08T20:56:05.4934825Z   _root_.sum_apply : ∀ (s : Finset ?m.113) (f : ?m.113 → ?m.110) (x : ?m.111), (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+2026-12-08T20:56:05.4935995Z   
+2026-12-08T20:56:05.4937549Z   Finset.sum_apply : ∀ (a : ?m.111) (s : Finset ?m.110) (g : ?m.110 → (a : ?m.111) → ?m.112 a),
+2026-12-08T20:56:05.4938788Z     (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+2026-12-08T20:56:05.4939859Z ScalarPowerRecurrence.lean:40:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+2026-12-08T20:56:05.4940975Z   Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+2026-12-08T20:56:05.4941761Z with the goal
+2026-12-08T20:56:05.4942514Z   ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+2026-12-08T20:56:05.4943431Z     (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+2026-12-08T20:56:05.4943994Z 
+2026-12-08T20:56:05.4944216Z Note: The full type of `sum_congr rfl` is
+2026-12-08T20:56:05.4945118Z   (∀ x ∈ ?m.119, ?m.116 x = ?m.117 x) → Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+2026-12-08T20:56:05.4945646Z 
+2026-12-08T20:56:05.4945816Z R : Type u_1
+2026-12-08T20:56:05.4946225Z inst✝ : CommRing R
+2026-12-08T20:56:05.4946593Z d : R
+2026-12-08T20:56:05.4946955Z n : ℕ
+2026-12-08T20:56:05.4947290Z x : R
+2026-12-08T20:56:05.4947909Z ⊢ ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+2026-12-08T20:56:05.4948819Z     (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+2026-12-08T20:56:05.4950173Z ScalarPowerRecurrence.lean:39:37: error: This simp argument is unused:
+2026-12-08T20:56:05.4951821Z   Pi.smul_apply
+2026-12-08T20:56:05.4952054Z 
+2026-12-08T20:56:05.4952315Z Hint: Omit it from the simp argument list.
+2026-12-08T20:56:05.4953262Z   [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+2026-12-08T20:56:05.4954401Z     smul_eq_mul]
+2026-12-08T20:56:05.4954651Z 
+2026-12-08T20:56:05.4955000Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:56:05.4955912Z ScalarPowerRecurrence.lean:39:52: error: This simp argument is unused:
+2026-12-08T20:56:05.4956578Z   smul_eq_mul
+2026-12-08T20:56:05.4956799Z 
+2026-12-08T20:56:05.4957000Z Hint: Omit it from the simp argument list.
+2026-12-08T20:56:05.4957891Z   [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+2026-12-08T20:56:05.4958806Z     Pi.smul_apply]
+2026-12-08T20:56:05.4959021Z 
+2026-12-08T20:56:05.4959421Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:56:05.4960811Z ScalarPowerRecurrence.lean:88:34: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:56:05.4961777Z 
+2026-12-08T20:56:05.4962197Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:56:05.4963455Z ScalarPowerRecurrence.lean:381:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-08T20:56:05.4964509Z   Neg ℕ
+2026-12-08T20:56:05.4965074Z 
+2026-12-08T20:56:05.4965822Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-08T20:56:05.4967132Z ScalarPowerRecurrence.lean:581:8: error: this tactic is never executed
+2026-12-08T20:56:05.4967687Z 
+2026-12-08T20:56:05.4968134Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-08T20:56:05.4969409Z ScalarPowerRecurrence.lean:603:20: error: unexpected token '≤'; expected term
+2026-12-08T20:56:05.4970335Z ScalarPowerRecurrence.lean:804:17: error: unsolved goals
+2026-12-08T20:56:05.4970948Z case cons
+2026-12-08T20:56:05.4971342Z d : ℕ
+2026-12-08T20:56:05.4971715Z ds : List ℕ
+2026-12-08T20:56:05.4972097Z ih :
+2026-12-08T20:56:05.4972460Z   (List.map (fun d => d) do
+2026-12-08T20:56:05.4972958Z         let a ← ds
+2026-12-08T20:56:05.4973833Z         pure ↑a).prod =
+2026-12-08T20:56:05.4974299Z     ↑ds.prod
+2026-12-08T20:56:05.4975009Z ⊢ (List.flatMap (fun a => [↑a]) ds).prod = (List.map Nat.cast ds).prod ∨ d = 0
+2026-12-08T20:56:05.4975978Z ScalarPowerRecurrence.lean:804:26: error: This simp argument is unused:
+2026-12-08T20:56:05.4976697Z   ih
+2026-12-08T20:56:05.4976901Z 
+2026-12-08T20:56:05.4977090Z Hint: Omit it from the simp argument list.
+2026-12-08T20:56:05.4977611Z   [apply] simp
+2026-12-08T20:56:05.4977857Z 
+2026-12-08T20:56:05.4978283Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:56:05.4979262Z ScalarPowerRecurrence.lean:857:6: error: omega could not prove the goal:
+2026-12-08T20:56:05.4981091Z No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+2026-12-08T20:56:05.4983280Z ScalarPowerRecurrence.lean:871:26: error(lean.unknownIdentifier): Unknown identifier `positive_harmonic_of_recurrence_failure`
+2026-12-08T20:56:05.4985685Z ScalarPowerRecurrence.lean:871:9: error: Tactic `rcases` failed: `x✝ : ?m.262` is not an inductive datatype
+2026-12-08T20:56:05.4987058Z ScalarPowerRecurrence.lean:1133:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:56:05.4988389Z   Q ^ C * ?b
+2026-12-08T20:56:05.4989383Z in the target expression
+2026-12-08T20:56:05.4990023Z   4 * (Q ^ ((3 * j + 4) * D) * Q ^ 1) ≤ Q ^ (C + 2)
+2026-12-08T20:56:05.4990418Z 
+2026-12-08T20:56:05.4990628Z j Q : ℕ
+2026-12-08T20:56:05.4991435Z q : 2 ≤ Q
+2026-12-08T20:56:05.4991852Z A : ℕ := 4 * Q ^ 2
+2026-12-08T20:56:05.4992307Z D : ℕ := 8 ^ (j + 1)
+2026-12-08T20:56:05.4992885Z V : ℕ := (j + 1).factorial * Q ^ 2 * overlapProduct A j
+2026-12-08T20:56:05.4993534Z C : ℕ := (3 * j + 4) * D + 1
+2026-12-08T20:56:05.4993977Z qp : 0 < Q
+2026-12-08T20:56:05.4994408Z d : 8 ≤ D
+2026-12-08T20:56:05.4994805Z f : 4 ≤ Q ^ 2
+2026-12-08T20:56:05.4995209Z a : A ≤ Q ^ 4
+2026-12-08T20:56:05.4995665Z loss : overlapLoss A j ≤ Q ^ D
+2026-12-08T20:56:05.4996225Z prod : overlapProduct A j ≤ Q ^ D
+2026-12-08T20:56:05.4996790Z final : overlapFinal A j ≤ Q ^ D
+2026-12-08T20:56:05.4998803Z eqd : (4 + 4) * 8 ^ j = D
+2026-12-08T20:56:05.4999370Z v : V ≤ Q ^ (3 * D)
+2026-12-08T20:56:05.4999941Z double : ∀ {X a : ℕ}, X ≤ Q ^ a → 2 * X ≤ Q ^ (a + 1)
+2026-12-08T20:56:05.5000574Z jd : 0 ≤ j * D
+2026-12-08T20:56:05.5001026Z l : 2 * overlapLoss A j ≤ Q ^ C
+2026-12-08T20:56:05.5001557Z v' : 2 * V ≤ Q ^ C
+2026-12-08T20:56:05.5002139Z w : overlapFinal A j * V ^ j * Q ≤ Q ^ C
+2026-12-08T20:56:05.5002701Z one : 1 ≤ Q ^ C
+2026-12-08T20:56:05.5003423Z jsmall : j + 4 ≤ D
+2026-12-08T20:56:05.5004113Z expbound : C + 2 ≤ 4 * D ^ 2
+2026-12-08T20:56:05.5004554Z closed : 4 * D ^ 2 = 2 ^ (6 * j + 8)
+2026-12-08T20:56:05.5005553Z ⊢ 4 * (Q ^ ((3 * j + 4) * D) * Q ^ 1) ≤ Q ^ (C + 2)
+2026-12-08T20:56:05.5006383Z ScalarPowerRecurrence.lean:1168:6: error: omega could not prove the goal:
+2026-12-08T20:56:05.5007238Z a possible counterexample may satisfy the constraints
+2026-12-08T20:56:05.5007891Z   f ≥ 0
+2026-12-08T20:56:05.5008273Z   e ≥ 0
+2026-12-08T20:56:05.5008807Z   3*e - f ≥ -6
+2026-12-08T20:56:05.5009265Z   d - 6*e ≥ 8
+2026-12-08T20:56:05.5009662Z   c ≥ 0
+2026-12-08T20:56:05.5010032Z   b ≥ 1
+2026-12-08T20:56:05.5010409Z   b - c ≤ 0
+2026-12-08T20:56:05.5010803Z   a ≥ 2
+2026-12-08T20:56:05.5011490Z where
+2026-12-08T20:56:05.5011916Z  a := ↑Q
+2026-12-08T20:56:05.5012298Z  b := ↑r
+2026-12-08T20:56:05.5012753Z  c := ↑(powerRecurrenceHorizon j Q)
+2026-12-08T20:56:05.5013323Z  d := ↑2 ^ (i + 1 + 2)
+2026-12-08T20:56:05.5013794Z  e := ↑i
+2026-12-08T20:56:05.5014244Z  f := ↑2 ^ (i + 3)
+2026-12-08T20:56:05.5014515Z 
+2026-12-08T20:56:30.2071680Z AmbientFiniteFourierObstruction 1 24.7 AmbientFiniteFourierObstruction.lean:15:23: error: mod_cast has type
+2026-12-08T20:56:30.2073124Z   (0 : ℕ) < Fintype.card ?m.58
+2026-12-08T20:56:30.2073620Z but is expected to have type
+2026-12-08T20:56:30.2074345Z   (0 : ℝ) < n
+2026-12-08T20:56:30.2074552Z 
+2026-12-08T20:56:30.2077739Z ActualOriginalFourierWordWeights skipped ['ScalarPowerRecurrence', 'AmbientFiniteFourierObstruction']
+2026-12-08T20:56:30.2081313Z ActualAmbientFourierWordExpansion skipped ['ActualOriginalFourierWordWeights']
+2026-12-08T20:56:30.2084429Z AmbientProductFourierNullMass skipped ['AmbientFiniteFourierObstruction']
+2026-12-08T20:56:53.1444316Z ActualIncompleteWeylOverlap 0 22.9 
+2026-12-08T20:57:16.8782781Z ManyLargeActualIncompleteWeylShifts 1 23.7 ManyLargeActualIncompleteWeylShifts.lean:29:19: error: unsolved goals
+2026-12-08T20:57:16.8784150Z f : ℕ → ℂ
+2026-12-08T20:57:16.8784571Z N : ℕ
+2026-12-08T20:57:16.8785007Z δ : ℝ
+2026-12-08T20:57:16.8785520Z unit : ∀ (x : ℕ), ‖f x‖ ≤ 1
+2026-12-08T20:57:16.8785981Z dp : 0 < δ
+2026-12-08T20:57:16.8786479Z signal : δ * ↑N ≤ ‖∑ j ∈ range N, f j‖
+2026-12-08T20:57:16.8787009Z zero : N ≤ 0
+2026-12-08T20:57:16.8787365Z n0 : N = 0
+2026-12-08T20:57:16.8787750Z size : 8 ≤ 0
+2026-12-08T20:57:16.8788157Z ⊢ False
+2026-12-08T20:57:16.8788339Z 
+2026-12-08T20:57:16.8788992Z QuadraticWeylOriginalHits skipped ['ManyLargeActualIncompleteWeylShifts', 'ScalarPowerRecurrence']
+2026-12-08T20:57:16.8792671Z ActualAmbientSquaredWordExpansion skipped ['ActualAmbientFourierWordExpansion', 'AmbientProductFourierNullMass', 'QuadraticWeylOriginalHits']
+2026-12-08T20:57:16.8795542Z TrueAmbientDiagonalAndTail skipped ['ActualAmbientSquaredWordExpansion']
+2026-12-08T20:57:16.8798725Z TrueAmbientPowerAlternative skipped ['TrueAmbientDiagonalAndTail']
+2026-12-08T20:57:16.8801761Z TrueAmbientPolynomialTail skipped ['TrueAmbientPowerAlternative']
+2026-12-08T20:57:16.8805141Z PositivePhysicalCofactorStep skipped ['ChooseIndependentOriginalCofactor', 'TrueAmbientPolynomialTail']
+2026-12-08T20:57:16.8807929Z ExtendActualAmbientKernel skipped ['PositivePhysicalCofactorStep']
+2026-12-08T20:57:29.9824872Z PairedOriginalWeylGaps 0 13.1 
+2026-12-08T20:57:54.0667800Z SharpWeylInverse 0 24.1 
+2026-12-08T20:58:17.4488355Z AmplifyOriginalWeylHits 0 23.4 
+2026-12-08T20:58:42.1743580Z DenseOriginalWeylAmplification 0 24.7 
+2026-12-08T20:59:05.3947010Z LocalizeActualWeylHits 1 23.2 LocalizeActualWeylHits.lean:30:63: error: omega could not prove the goal:
+2026-12-08T20:59:05.3948554Z a possible counterexample may satisfy the constraints
+2026-12-08T20:59:05.3949514Z   d ≤ -1
+2026-12-08T20:59:05.3949932Z   c ≥ 0
+2026-12-08T20:59:05.3950319Z   b ≥ 0
+2026-12-08T20:59:05.3950756Z   2*b - c ≥ 0
+2026-12-08T20:59:05.3951172Z   a ≥ 1
+2026-12-08T20:59:05.3951808Z   a - b ≤ 0
+2026-12-08T20:59:05.3952138Z where
+2026-12-08T20:59:05.3952510Z  a := ↑L
+2026-12-08T20:59:05.3953218Z  b := ↑N
+2026-12-08T20:59:05.3953718Z  c := ↑m * ↑L
+2026-12-08T20:59:05.3954607Z  d := ↑N / ↑L
+2026-12-08T20:59:05.3955022Z LocalizeActualWeylHits.lean:47:4: error: omega could not prove the goal:
+2026-12-08T20:59:05.3955527Z a possible counterexample may satisfy the constraints
+2026-12-08T20:59:05.3955911Z   h ≥ 0
+2026-12-08T20:59:05.3956148Z   g ≥ 0
+2026-12-08T20:59:05.3956391Z   g - h ≤ 0
+2026-12-08T20:59:05.3956638Z   f ≥ 0
+2026-12-08T20:59:05.3956874Z   f - g ≥ 0
+2026-12-08T20:59:05.3957126Z   f - h ≤ -1
+2026-12-08T20:59:05.3957372Z   e ≥ 0
+2026-12-08T20:59:05.3957600Z   d ≥ 0
+2026-12-08T20:59:05.3957831Z   c ≥ 0
+2026-12-08T20:59:05.3958058Z   b ≥ 0
+2026-12-08T20:59:05.3958291Z   2*b - c ≥ 0
+2026-12-08T20:59:05.3958560Z   a ≥ 1
+2026-12-08T20:59:05.3958790Z   a - b ≤ 0
+2026-12-08T20:59:05.3959008Z where
+2026-12-08T20:59:05.3959244Z  a := ↑L
+2026-12-08T20:59:05.3959474Z  b := ↑N
+2026-12-08T20:59:05.3959732Z  c := ↑m * ↑L
+2026-12-08T20:59:05.3959974Z  d := ↑i
+2026-12-08T20:59:05.3960292Z  e := ↑((fun x => x - h₀) y)
+2026-12-08T20:59:05.3960600Z  f := ↑x
+2026-12-08T20:59:05.3960851Z  g := ↑(E.min' nonempty)
+2026-12-08T20:59:05.3961122Z  h := ↑y
+2026-12-08T20:59:05.3961255Z 
+2026-12-08T20:59:05.3961622Z SharpQuadraticWeylViaOriginalHits skipped ['QuadraticWeylOriginalHits', 'LocalizeActualWeylHits']
+2026-12-08T20:59:28.8177599Z AmplifyVaryingOriginalWeylDenominators 0 23.4 
+2026-12-08T20:59:28.8183575Z CubicWeylOriginalDenominators skipped ['SharpQuadraticWeylViaOriginalHits']
+2026-12-08T20:59:28.8187281Z SharpCubicWeylIntegerDensity skipped ['CubicWeylOriginalDenominators']
+2026-12-08T20:59:28.8190599Z PositiveSquareCubeScalarInverse skipped ['SharpCubicWeylIntegerDensity', 'TrueAmbientPowerAlternative']
+2026-12-08T20:59:28.8193793Z ActualAmbientSquareCubeStateStep skipped ['ExtendActualAmbientKernel', 'PositiveSquareCubeScalarInverse']
+2026-12-08T20:59:28.8196831Z TrueRankStepCoordinateError skipped ['ActualAmbientSquareCubeStateStep']
+2026-12-08T20:59:28.8199922Z ActualRankInductionPowerReturn skipped ['TrueRankStepCoordinateError']
+2026-12-08T20:59:28.8202953Z SimultaneousOriginalSquareCubeReturn skipped ['ActualRankInductionPowerReturn']
+2026-12-08T20:59:28.8206086Z SharpPhysicalTaylorSteps skipped ['SimultaneousOriginalSquareCubeReturn', 'SeparatedPhysicalPhaseSteps']
+2026-12-08T20:59:28.8209577Z SharpRegisterPositiveTruePlanarPackage skipped ['RegisterPositiveTruePlanarPackage', 'SharpPhysicalTaylorSteps']
+2026-12-08T20:59:28.8212561Z RegisterGenuineGlobalPlanarPackages skipped ['PositiveTrueOriginalParentData', 'SharpRegisterPositiveTruePlanarPackage']
+2026-12-08T20:59:28.8215831Z OriginalPlanarSiteLaws skipped ['OriginalDenseInputYieldsTruePackage', 'RegisterGenuineGlobalPlanarPackages']
+2026-12-08T20:59:28.8224930Z OriginalPlanarNumericBudget skipped ['OriginalPlanarSiteLaws']
+2026-12-08T20:59:28.8227879Z ChooseOriginalPlanarParameters skipped ['OriginalPlanarNumericBudget']
+2026-12-08T20:59:28.8231132Z ExplicitOriginalPlanarHost skipped ['ChooseOriginalPlanarParameters']
+2026-12-08T20:59:51.1608611Z NaturalPolynomialBounds 1 22.3 NaturalPolynomialBounds.lean:33:25: error: Variable name `n` is not explicitly referenced.
+2026-12-08T20:59:51.1609236Z 
+2026-12-08T20:59:51.1609671Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-08T20:59:51.1610311Z   [apply] _n
+2026-12-08T20:59:51.1610474Z 
+2026-12-08T20:59:51.1610751Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-08T20:59:51.1611082Z 
+2026-12-08T20:59:51.1614311Z OriginalPlanarAnalyticFloorPower skipped ['ExplicitOriginalPlanarHost', 'NaturalPolynomialBounds']
+2026-12-08T20:59:51.1618938Z TrueGeneratorDensityPowers skipped ['TrimAllTrueOriginalGeneratorAxes']
+2026-12-08T20:59:51.1622371Z OriginalPlanarExtractionRounding skipped ['TrueGeneratorDensityPowers']
+2026-12-08T20:59:51.1625424Z UniformOriginalPlanarSeed skipped ['OriginalPlanarExtractionRounding']
+2026-12-08T20:59:51.1629088Z UniformOriginalPlanarHost skipped ['ExplicitOriginalPlanarHost', 'UniformOriginalPlanarSeed']
+2026-12-08T20:59:51.1632000Z PolynomialOriginalPlanarHost skipped ['OriginalPlanarAnalyticFloorPower', 'UniformOriginalPlanarHost']
+2026-12-08T20:59:51.1635295Z RegisteredPlanarFromOriginalLaws skipped ['OriginalPlanarNumericBudget']
+2026-12-08T20:59:51.1638473Z UniformOriginalPlanarDensityPowers skipped ['UniformOriginalPlanarSeed']
+2026-12-08T20:59:51.1641943Z UniformRegisteredPlanarChart skipped ['PolynomialOriginalPlanarHost', 'RegisteredPlanarFromOriginalLaws', 'UniformOriginalPlanarDensityPowers']
+2026-12-08T21:00:16.9216047Z FiniteFourierCubeSeed 0 25.8 
+2026-12-08T21:00:41.2843369Z RegisteredFiniteFourierCubeSeed 0 24.4 
+2026-12-08T21:00:41.2848840Z RegisteredScalarPhysicalSelector skipped ['OriginalFourierCubeIntegrand']
+2026-12-08T21:00:41.2853983Z OriginalFourthCubeSeparateHeavySelector skipped ['UniformRegisteredPlanarChart', 'RegisteredScalarPhysicalSelector', 'AnchoredFreimanLines']
+2026-12-08T21:00:41.2857429Z GenuineCubeAllCoordinateHeavySelector skipped ['OriginalFourthCubeSeparateHeavySelector']
+2026-12-08T21:00:41.2861325Z OriginalFifthCubeRectangleInputs skipped ['GenuineCubeAllCoordinateHeavySelector', 'OriginalDenseInputYieldsTruePackage']
+2026-12-08T21:00:41.2864320Z OriginalRectangularExtractionRounding skipped ['OriginalPlanarExtractionRounding']
+2026-12-08T21:00:41.2867475Z UniformOriginalRectangularSeed skipped ['OriginalRectangularExtractionRounding']
+2026-12-08T21:00:41.2870709Z GenuineFifthCubeOriginalRectanglePackage skipped ['OriginalFifthCubeRectangleInputs', 'UniformOriginalRectangularSeed']
+2026-12-08T21:00:49.1436017Z CommonOriginalMembershipClass 1 7.9 CommonOriginalMembershipClass.lean:19:24: error: unknown tactic
+2026-12-08T21:00:49.1437985Z CommonOriginalMembershipClass.lean:12:14: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1438765Z 
+2026-12-08T21:00:49.1439658Z Note: It is not possible to treat `ℝ` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+2026-12-08T21:00:49.1441657Z CommonOriginalMembershipClass.lean:12:20: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1442467Z 
+2026-12-08T21:00:49.1443354Z Note: It is not possible to treat `ℝ` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+2026-12-08T21:00:49.1445102Z CommonOriginalMembershipClass.lean:15:54: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1446286Z CommonOriginalMembershipClass.lean:15:64: error: unsolved goals
+2026-12-08T21:00:49.1447005Z X : Type u_1
+2026-12-08T21:00:49.1447419Z m : ℕ
+2026-12-08T21:00:49.1447735Z S : Finset X
+2026-12-08T21:00:49.1448147Z domains : Fin m → Set X
+2026-12-08T21:00:49.1448804Z mask : X → Finset (Fin m) := fun x => {j | x ∈ domains j}
+2026-12-08T21:00:49.1449508Z ⊢ sorry () = 2 ^ m
+2026-12-08T21:00:49.1450490Z CommonOriginalMembershipClass.lean:16:64: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1452018Z CommonOriginalMembershipClass.lean:16:70: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1453619Z CommonOriginalMembershipClass.lean:16:84: error(lean.unknownIdentifier): Unknown identifier `ℝ`
+2026-12-08T21:00:49.1454769Z CommonOriginalMembershipClass.lean:12:73: error: unsolved goals
+2026-12-08T21:00:49.1455501Z X : Type u_1
+2026-12-08T21:00:49.1455980Z m : ℕ
+2026-12-08T21:00:49.1456383Z S : Finset X
+2026-12-08T21:00:49.1456865Z domains : Fin m → Set X
+2026-12-08T21:00:49.1457436Z mask : X → Finset (Fin m) := fun x => {j | x ∈ domains j}
+2026-12-08T21:00:49.1458008Z count : sorry = 2 ^ m
+2026-12-08T21:00:49.1458448Z total : sorry
+2026-12-08T21:00:49.1459157Z ⊢ ∃ B, ∃ T ⊆ S, sorry ∧ ∀ x ∈ T, ∀ (j : Fin m), j ∈ B ↔ x ∈ domains j
+2026-12-08T21:00:49.1459680Z 
+2026-12-08T21:00:49.1460601Z CommonGenuineTrilinearDictionary skipped ['CommonOriginalMembershipClass', 'AnchoredFreimanLines', 'TruePhysicalChartPackage']
+2026-12-08T21:00:49.1462739Z DenseGenuineOriginalHeightFibers skipped ['TrimCoordinateDensity']
+2026-12-08T21:00:49.1464446Z ThickCommonGenuineTrilinearDictionary skipped ['CommonGenuineTrilinearDictionary', 'DenseGenuineOriginalHeightFibers']
+2026-12-08T21:00:49.1465915Z OriginalVectorPlanarChart skipped ['NestedOriginalPhysicalStep']
+2026-12-08T21:00:49.1467543Z VectorPositiveOriginalPlanarStage skipped ['PositiveOriginalPlanarBiaffineRectangle', 'OriginalVectorPlanarChart', 'OriginalPlanarRankEnvelope']
+2026-12-08T21:00:49.1469353Z RoundedVectorOriginalPlanarStage skipped ['VectorPositiveOriginalPlanarStage']
+2026-12-08T21:00:49.1470950Z VectorTruePlanarPackageOfCurvature skipped ['RoundedVectorOriginalPlanarStage', 'RegisterInheritedOriginalPlanarRows']
+2026-12-08T21:00:49.1472811Z SharpVectorPositiveTruePlanarPackage skipped ['VectorTruePlanarPackageOfCurvature', 'SharpPhysicalTaylorSteps']
+2026-12-08T21:00:49.1474645Z VectorGenuineGlobalPlanarPackages skipped ['PositiveTrueOriginalParentData', 'SharpVectorPositiveTruePlanarPackage']
+2026-12-08T21:00:49.1476118Z VectorOriginalPlanarSiteLaws skipped ['OriginalPlanarSiteLaws']
+2026-12-08T21:00:49.1479478Z VectorSingleOriginalPlanarPackage skipped ['VectorGenuineGlobalPlanarPackages', 'VectorOriginalPlanarSiteLaws', 'OriginalPlanarNumericBudget']
+2026-12-08T21:00:49.1482299Z VectorChartFromOriginalSeparateFreiman skipped ['VectorSingleOriginalPlanarPackage']
+2026-12-08T21:00:49.1485859Z QuantitativePolynomialVectorPlanarChart skipped ['PolynomialOriginalPlanarHost', 'VectorChartFromOriginalSeparateFreiman', 'UniformOriginalRectangularSeed', 'UniformOriginalPlanarDensityPowers']
+2026-12-08T21:00:49.1488828Z GenuineFifthCubeBiaffineDictionary skipped ['GenuineFifthCubeOriginalRectanglePackage', 'ThickCommonGenuineTrilinearDictionary', 'QuantitativePolynomialVectorPlanarChart']
+2026-12-08T21:01:11.9636652Z LocalBilinearRectangleGenerators 0 22.8 
+2026-12-08T21:01:11.9642123Z GenuineNestedBiaffinePrefixBound skipped ['SharpPhysicalTaylorSteps']
+2026-12-08T21:01:11.9647174Z ChooseGenuineTrilinearFreezingScales skipped ['GenuineNestedBiaffinePrefixBound']
+2026-12-08T21:01:11.9650634Z OriginalTrilinearPrefixNumericBudget skipped ['ChooseGenuineTrilinearFreezingScales']
+2026-12-08T21:01:11.9653467Z FreezeGenuineTrilinearDictionaryPrefixes skipped ['OriginalTrilinearPrefixNumericBudget', 'PolynomialOriginalPlanarHost']
+2026-12-08T21:01:11.9657079Z SelectGenuineMarkedRectangleStep skipped ['ComposeOrdinaryAPPartitions', 'SelectOriginalProductPartition']
+2026-12-08T21:01:11.9660017Z ComposeGenuineMarkedRectangleRefinements skipped ['SelectGenuineMarkedRectangleStep']
+2026-12-08T21:01:11.9663363Z PositiveOriginalTrilinearFrozenRectangle skipped ['FreezeGenuineTrilinearDictionaryPrefixes', 'ComposeGenuineMarkedRectangleRefinements']
+2026-12-08T21:01:11.9666027Z OriginalVectorChartSingleModel skipped ['OriginalVectorPlanarChart']
+2026-12-08T21:01:11.9669497Z FreezeActualOriginalDirectionChart skipped ['PositiveOriginalTrilinearFrozenRectangle', 'OriginalVectorChartSingleModel', 'TruePhysicalChartPackage', 'NestedOriginalPhysicalStep']
+2026-12-08T21:01:11.9672128Z GenuineFifthCubeFrozenOriginalDirections skipped ['GenuineFifthCubeBiaffineDictionary', 'FreezeActualOriginalDirectionChart']
+2026-12-08T21:01:11.9675116Z CommonOriginalHeightTranslate skipped ['SelectPositiveOriginalBox']
+2026-12-08T21:01:11.9678452Z FreezeTrueMixedOriginalHeights skipped ['CommonOriginalHeightTranslate', 'FreezeActualOriginalDirectionChart', 'OriginalRowAffineOnCommonStep']
+2026-12-08T21:01:11.9681125Z SelectTwoRichOriginalHeights skipped ['CoverActualMarkedRowsByHeightPairs']
+2026-12-08T21:01:11.9684872Z PhysicalOriginalHeightPairLaw skipped ['FrozenOriginalPlanarBoxLaws']
+2026-12-08T21:01:11.9688132Z TwoTrueHeightsOnOriginalMixedBox skipped ['FreezeTrueMixedOriginalHeights', 'SelectTwoRichOriginalHeights', 'PhysicalOriginalHeightPairLaw']
+2026-12-08T21:01:11.9691543Z GenuineFifthCubeTwoTrueHeightSlices skipped ['GenuineFifthCubeFrozenOriginalDirections', 'TwoTrueHeightsOnOriginalMixedBox']
+2026-12-08T21:01:12.0909719Z ##[error]Process completed with exit code 1.
+2026-12-08T21:01:12.1135483Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T21:01:12.1136008Z with:
+2026-12-08T21:01:12.1136329Z   name: e138-original-physical-height-slices
+2026-12-08T21:01:12.1136743Z   path: results/**/*.log
+results/**/*.json
+results/**/*.txt
+
+2026-12-08T21:01:12.1137108Z   retention-days: 30
+2026-12-08T21:01:12.1137369Z   if-no-files-found: warn
+2026-12-08T21:01:12.1137636Z   compression-level: 6
+2026-12-08T21:01:12.1137906Z   overwrite: false
+2026-12-08T21:01:12.1138167Z   include-hidden-files: false
+2026-12-08T21:01:12.1138447Z env:
+2026-12-08T21:01:12.1138662Z   PYTHONUTF8: 1
+2026-12-08T21:01:12.1138911Z   PYTHONIOENCODING: utf-8
+2026-12-08T21:01:12.1139311Z   E138_WIN_BIN: D:\a\_temp\w843-lean-48058963038\toolchain\lean-4.33.1-windows\bin
+2026-12-08T21:01:12.1139773Z ##[endgroup]
+2026-12-08T21:01:12.8179360Z (node:4928) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T21:01:12.8180277Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T21:01:12.9652555Z With the provided path, there will be 331 files uploaded
+2026-12-08T21:01:12.9659289Z Artifact name is valid!
+2026-12-08T21:01:12.9660617Z Root directory input is valid!
+2026-12-08T21:01:13.5798381Z Beginning upload of artifact content to blob storage
+2026-12-08T21:01:13.9148553Z (node:4928) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T21:01:14.4214255Z Uploaded bytes 165950
+2026-12-08T21:01:14.4972310Z Finished uploading artifact content to blob storage!
+2026-12-08T21:01:14.4974029Z SHA256 digest of uploaded artifact zip is 8e784558939d0b46d1da699cccec60591dcac5272e5518f77c86d42139964307
+2026-12-08T21:01:14.4977008Z Finalizing artifact upload
+2026-12-08T21:01:14.9280869Z Artifact e138-original-physical-height-slices.zip successfully finalized. Artifact ID 16213084892
+2026-12-08T21:01:14.9282909Z Artifact e138-original-physical-height-slices has been successfully uploaded! Final size is 165950 bytes. Artifact ID is 16213084892
+2026-12-08T21:01:14.9298097Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48058963038/artifacts/16213084892
+2026-12-08T21:01:14.9737272Z Post job cleanup.
+2026-12-08T21:01:15.1764097Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:01:15.2279032Z git version 2.56.1.windows.1
+2026-12-08T21:01:15.2358265Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c8ef0a26-6634-4a42-bd7e-a191fb5ca668\.gitconfig'
+2026-12-08T21:01:15.2387121Z Temporarily overriding HOME='D:\a\_temp\c8ef0a26-6634-4a42-bd7e-a191fb5ca668' before making global git config changes
+2026-12-08T21:01:15.2389050Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:01:15.2399944Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-08T21:01:15.2829639Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:01:15.3230970Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:01:15.9449255Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:01:15.9819554Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:01:16.5285816Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:01:16.5659858Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:01:17.1737764Z Post job cleanup.
+2026-12-08T21:01:17.3816503Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:01:17.4168317Z git version 2.56.1.windows.1
+2026-12-08T21:01:17.4226392Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\18e1609d-5562-462f-8c1f-ab6ae9f6fd29\.gitconfig'
+2026-12-08T21:01:17.4248897Z Temporarily overriding HOME='D:\a\_temp\18e1609d-5562-462f-8c1f-ab6ae9f6fd29' before making global git config changes
+2026-12-08T21:01:17.4250070Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:01:17.4259817Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-08T21:01:17.4642387Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:01:17.5021701Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:01:18.0926546Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:01:18.1300390Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:01:18.6817428Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:01:18.7187504Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:01:19.3124330Z Post job cleanup.
+2026-12-08T21:01:19.5147766Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:01:19.5503451Z git version 2.56.1.windows.1
+2026-12-08T21:01:19.5562627Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\73d37132-e242-469f-8f18-029643fb2a60\.gitconfig'
+2026-12-08T21:01:19.5584621Z Temporarily overriding HOME='D:\a\_temp\73d37132-e242-469f-8f18-029643fb2a60' before making global git config changes
+2026-12-08T21:01:19.5585958Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:01:19.5595791Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\sources
+2026-12-08T21:01:19.5986526Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:01:19.6365640Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:01:20.2021796Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:01:20.2400340Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:01:20.7914713Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:01:20.8286014Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:01:21.4293937Z Post job cleanup.
+2026-12-08T21:01:21.6194707Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:01:21.6550609Z git version 2.56.1.windows.1
+2026-12-08T21:01:21.6615822Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\d3e33eef-f12a-4f92-8268-4aa6a85d88b9\.gitconfig'
+2026-12-08T21:01:21.6638494Z Temporarily overriding HOME='D:\a\_temp\d3e33eef-f12a-4f92-8268-4aa6a85d88b9' before making global git config changes
+2026-12-08T21:01:21.6639700Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:01:21.6650112Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\harness
+2026-12-08T21:01:21.7067157Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:01:21.7484140Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:01:22.3161046Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:01:22.3543201Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:01:22.8744089Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:01:22.9116755Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:01:23.4806000Z Cleaning up orphan processes
+2026-12-08T21:01:23.5198692Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
