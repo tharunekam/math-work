@@ -1,0 +1,81 @@
+name: Verify uniform large coprime factors of Fibonacci residuals
+on:
+  push:
+    branches: [verification/w47-coprime-large-parts]
+    paths: ['.github/workflows/w47-coprime-large-parts.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - if: ${{ !cancelled() }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - if: ${{ !cancelled() }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 369b02db9bef5ebf9da3d38e0c13d4d6be04a42f
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result results
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+          cp result/lean-version.txt results/lean-version.txt
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fbb11a8f7dbd58147b80defa9c70907eb3e1c358
+          path: proofs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/CoprimeLargeParts.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd33c0a378a831c45c4d2fffd8171ad0559be1c5
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-coprime-large-parts.py
+      - name: Compile the exact overlap estimates and verify all eight exported constants
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FIBONACCI_NATIVE_LAKE="$(cd formal && "$HOME/.elan/bin/elan" which lake)"
+          python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-coprime-large-parts.py
+      - name: Save compiler output, axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coprime-large-part-exports
+          path: |
+            result/
+            !result/cache.log
+          retention-days: 60
