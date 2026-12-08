@@ -1,0 +1,30 @@
+name: Reconstruct the original Git trees and retain the unbounded two-file fork pack
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths: ['.github/workflows/w9061631-offset19-tree-pack.yml','research/math-fleet/workers/w9061631/claims/offset19-unbounded/materialize_fork.py']
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/claims/offset19-unbounded/
+      - name: Produce the exact native two-file commit and its portable pack
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          python3 'research/math-fleet/workers/w9061631/claims/offset19-unbounded/materialize_fork.py' --thin-pack evidence/offset19.pack | tee evidence/transport.json
+          if test -f evidence/offset19.pack; then sha256sum evidence/offset19.pack | tee evidence/pack.sha256; fi
+          git rev-parse HEAD >evidence/source-commit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stacked-offset19-two-file-pack-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
