@@ -7,7 +7,7 @@ the degree fixed. -/
 private def HasPowerBound (f : ℕ → ℕ) : Prop := ∃ e : ℕ, ∀ Q : ℕ, 2≤Q → f Q≤Q^e
 
 private theorem bound_const (c : ℕ) : HasPowerBound (fun _=>c) := by
-  exact ⟨c,fun Q h => (Nat.lt_two_pow_self (n:=c)).le.trans (Nat.pow_le_pow_left h c)⟩
+  exact ⟨c,fun Q h => (show c<2^c from Nat.lt_two_pow_self).le.trans (Nat.pow_le_pow_left h c)⟩
 
 private theorem bound_id : HasPowerBound (fun Q=>Q) := ⟨1,fun Q _ => by simp⟩
 
