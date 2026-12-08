@@ -1,0 +1,107 @@
+name: A214294 geometric certificate lemmas
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - 'research/math-fleet/workers/w9061613/SixCertificates.lean'
+      - '.github/workflows/w9061613-pentomino-upper.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061613/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 14ebec77f56fa7c0ff364ff67653f77ea794cd93
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a214294.lean
+            /reductions/oeis-a214294.R2.lean
+      - name: Authenticate pinned dependencies and sources
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          sha256sum "evidence/research/math-fleet/workers/w9061613/SixCertificates.lean" > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+      - name: Compile candidate and audit exact axioms
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cp "evidence/research/math-fleet/workers/w9061613/SixCertificates.lean" formal/SixCertificates.lean
+          mkdir -p formal/OMAStatements formal/OMAReductions
+          cp upstream/statements/oeis-a214294.lean formal/OMAStatements/S_oeis_a214294.lean
+          cp upstream/reductions/oeis-a214294.R2.lean formal/OMAReductions/R_oeis_a214294_R2.lean
+          export LEAN_PATH="$GITHUB_WORKSPACE/formal${LEAN_PATH:+:$LEAN_PATH}"
+          (cd formal && lake env lean -o OMAStatements/S_oeis_a214294.olean OMAStatements/S_oeis_a214294.lean) | tee results/statement.log
+          (cd formal && lake env lean -o OMAReductions/R_oeis_a214294_R2.olean OMAReductions/R_oeis_a214294_R2.lean) | tee results/reduction.log
+          printf '%s\n' 'lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean' > results/command.txt
+          git -C upstream rev-parse HEAD > results/upstream-commit.txt
+          rc=0
+          (cd formal && lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean) > results/lean.jsonl 2>&1 || rc=$?
+          printf '%s\n' "$rc" > results/lean.exit
+          python3 - <<'PY'
+          import json, pathlib, re
+          root=pathlib.Path('results')
+          approved={'propext','Classical.choice','Quot.sound'}
+          audits=[]
+          errors=[]
+          for line in (root/'lean.jsonl').read_text().splitlines():
+              try: obj=json.loads(line)
+              except ValueError: continue
+              data=str(obj.get('data',''))
+              if obj.get('severity') in ('error','warning'): errors.append(data)
+              m=re.search(r'depends on axioms: \[([^\]]*)\]',data)
+              if m: audits.append(set(x.strip() for x in m.group(1).split(',') if x.strip()))
+              elif 'does not depend on any axioms' in data: audits.append(set())
+          code=int((root/'lean.exit').read_text())
+          result={'scope':'A214294 area and exact finite side lists; six geometric certificate families outstanding',
+                  'compiler_exit':code,'errors':errors,'axioms':[sorted(a) for a in audits],
+                  'expected_audits':4,'observed_audits':len(audits),
+                  'success':code==0 and not errors and len(audits)==4 and all(a<=approved for a in audits)}
+          (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          if not result['success']: raise SystemExit(1)
+          PY
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061613-pentomino-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
