@@ -45,8 +45,21 @@ theorem cube_transfer (r P D : ℝ) (hr : 0 ≤ r) (hP : 0 ≤ P) (hD : 0 ≤ D)
   have h1 : r * Real.sqrt r ≤ 32 * D := by linarith
   have h2 : 0 ≤ r * Real.sqrt r := mul_nonneg hr (Real.sqrt_nonneg _)
   calc
-    r ^ 3 = (r * Real.sqrt r) ^ 2 := by nlinarith [congrArg (fun x : ℝ => r ^ 2 * x) hs]
+    r ^ 3 = (r * Real.sqrt r) ^ 2 := by rw [mul_pow, hs]; ring
     _ ≤ (32 * D) ^ 2 := by gcongr
     _ = 1024 * D ^ 2 := by ring
+
+/-- Equality of actual integer squared distances makes the chord norm even. -/
+theorem collision_norm_even (ax ay bx b_y cx cy : ℤ)
+    (h : (ax - bx)^2 + (ay - b_y)^2 = (ax - cx)^2 + (ay - cy)^2) :
+    (2 : ℤ) ∣ (bx - cx)^2 + (b_y - cy)^2 := by
+  refine ⟨(ax - cx) * (bx - cx) + (ay - cy) * (b_y - cy), ?_⟩
+  linear_combination h
+
+/-- Both exact two-point fibers in the threshold sharpness construction. -/
+theorem sharpness_two_labels (s q : ℤ) :
+    (s-q)^2 + (-s)^2 = s^2 + (q-s)^2 ∧
+    s^2 + (-s-q)^2 = (s+q)^2+s^2 := by
+  constructor <;> ring
 
 end Fleet661LabelFiber
