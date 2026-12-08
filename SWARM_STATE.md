@@ -349,6 +349,8 @@ OPEN — Finish concrete kernel transfer of the 53791/no-41983 nine-row classifi
 
 ### Canonical native Erdős 1052 build
 
+Four canonical Linux ancestry modules, their original source bindings and genuine Lake traces are available for reuse. A second clean project restored all 28 hashed artifacts and stock Lake reported all 8,991 targets up to date. The fourth source took 33m06s to build and the split-file restoration took 54.76s. [Cache and restore commands](verification/erdos1052/native-4.33.1-bootstrap/registered-cache/README.md) · [Independent restore receipt](verification/erdos1052/native-4.33.1-bootstrap/registered-cache/split-restore-receipt.json).
+
 The exact formal-conjectures and Mathlib imports, including the original Erdős 1052 module, compiled locally. [Pinned bootstrap, direct commands and root receipt](verification/erdos1052/native-4.33.1-bootstrap). All 280 required objects were verified. The protected two-file terminal checkout is now running the upstream checker on that build.
 
 ### Kernel proofs for the 922 rejected abundance-search bases
