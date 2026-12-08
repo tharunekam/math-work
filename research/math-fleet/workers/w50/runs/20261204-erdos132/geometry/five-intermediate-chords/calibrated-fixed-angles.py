@@ -1,0 +1,161 @@
+"""Check one calibrated high-spoke seed on an irreducible real angular phase.
+
+Seven distinct, nonzero marked colors modulo p suffice to deduplicate sites:
+if actual sites collide, their positive distance gives the eighth color
+residue zero. All positive colors then have distinct residues. Three of the
+five noncollinear pins avoid both sites, and recover the coincident sites.
+"""
+from itertools import combinations,product
+from pathlib import Path
+from collections import Counter
+from functools import lru_cache
+import argparse,json,runpy
+from flint import fmpz_poly,nmod_poly,fmpz
+
+def nearby(name):
+    return runpy.run_path(str(Path(__file__).with_name(name)))
+pair=nearby('calibrated-pair-incidences.py')
+core=pair['core']
+prior=nearby('weak-old-fibers.py')
+Residue=prior['Residue']
+ev=prior['ev']
+ONE=fmpz_poly([1])
+
+
+def phases(ledger,generic):
+    assert (ledger['model'],ledger['seed'])==(generic['model'],generic['seed'])
+    polys=[r['p'] for r in ledger['polynomials']]+generic['phaseEvents']
+    ans=set()
+    for co in polys:
+        f=fmpz_poly([int(x) for x in co])
+        assert f.degree()>0
+        for g,_ in f.factor()[1]:
+            q=tuple(map(int,g))
+            if pair['boundary']['has_real_root'](q):
+                ans.add(q)
+    return sorted(ans)
+
+
+def board_grade(pins,S,hues,k,K):
+    p=K.p
+    def dist(x,y):
+        return K.add(K.square(K.sub(x[0],y[0])),K.scale(K.square(K.sub(x[1],y[1])),k))
+    marked=pins+[S]; base=set(hues)
+    assert len(base)==7 and 0 not in base
+    assert {dist(a,b) for a,b in combinations(marked,2)}==base
+    pts=set()
+    def accept(x):
+        if x not in marked and len({dist(x,y) for y in marked}-base)<=1:
+            pts.add(x)
+    accept((0,0))
+    for i,j,l in combinations(range(5),3):
+        x,y=pins[i]
+        A,B=2*(pins[j][0]-x)%p,2*k*(pins[j][1]-y)%p
+        C,F=2*(pins[l][0]-x)%p,2*k*(pins[l][1]-y)%p
+        den=(A*F-B*C)%p
+        if not den:
+            return None
+        iv=pow(den,-1,p)
+        A,B,C,F=(n*iv%p for n in (A,B,C,F))
+        for a,b,c in product(hues,repeat=3):
+            e=K.sub(a,b);f=K.sub(a,c)
+            z=(K.sub(K.scale(e,F),K.scale(f,B)),K.sub(K.scale(f,A),K.scale(e,C)))
+            if z not in pts and dist(z,pins[i])==a:
+                accept(z)
+    P=marked+sorted(pts)
+    edges=[[dist(a,b) for b in P[:i]] for i,a in enumerate(P)]
+    M=len(marked); marked_ids=tuple(range(M))
+    basecounts=Counter(edges[i][j] for j,i in combinations(marked_ids,2))
+    best=M; hist=Counter()
+    def visit(chosen,start,hue):
+        nonlocal best
+        best=max(best,len(chosen))
+        if len(chosen)>=17:
+            freq=Counter(edges[i][j] for j,i in combinations(chosen,2))
+            hist[len(chosen),sum(v<=len(chosen) for v in freq.values())]+=1
+        for i in range(start,len(P)):
+            bound=len(chosen)+len(P)-i
+            if bound<=best and bound<17:
+                break
+            next_hue=hue
+            for j in chosen:
+                d=edges[i][j]
+                if d not in base:
+                    if next_hue is not None and d!=next_hue:
+                        break
+                    next_hue=d
+            else:
+                visit(chosen+(i,),i+1,next_hue)
+    visit(marked_ids,M,None)
+    return dict(extra=len(pts),maximum=best,large=[[a,b,c] for (a,b),c in sorted(hist.items())])
+
+
+def grade_phase(model,S,co):
+    pins,D,old,k,_=core['geometry'](model)
+    f=fmpz_poly(list(co))
+    def zero(g):
+        return not g or g.gcd(f).degree()==f.degree()
+    L=S['L']; Q=S['Q']
+    disc=Q[1]*Q[1]-4*Q[0]*Q[2]
+    truly_double=zero(disc)
+    hue_forms=[(h*L,0*L) for h in old]+S['hues']
+    guards=hue_forms+[(a-c,b-d) for (a,b),(c,d) in combinations(hue_forms,2)]
+    _,i,h,_,_=S['tag']
+    circle=((old[h]-2*D*D)*L+2*(pins[i][0]*S['X'][0]+k*pins[i][1]*S['Y'][0]),
+            2*(pins[i][0]*S['X'][1]+k*pins[i][1]*S['Y'][1]))
+    if zero(L) or zero(Q[2]):
+        raise ValueError('singular frame on selected real phase')
+    @lru_cache(maxsize=None)
+    def ident(a0,b0):
+        a,b=fmpz_poly(list(a0)),fmpz_poly(list(b0))
+        return zero(a),zero(b),zero(Q[0]*b*b-Q[1]*a*b+Q[2]*a*a)
+    def values(g):
+        return tuple(map(int,g))
+    for p in (1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353):
+        if not fmpz(p).is_prime():
+            continue
+        for rt,_ in nmod_poly(list(co),p).roots():
+            u=int(rt); val=lambda g:ev(g,u,p)
+            if val(L)==0 or val(D)==0 or val(Q[2])==0 or (val(disc)==0)!=truly_double:
+                continue
+            pins0=[(val(x),val(y)) for x,y in pins]
+            if any(((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))%p==0 for a,b,c in combinations(pins0,3)):
+                continue
+            K=Residue(p); inv=pow(val(L),-1,p)
+            roots=K.roots(val(Q[2]),val(Q[1]),val(Q[0]))
+            result=[];degenerate=0
+            for r in roots:
+                linear=lambda ab:K.add(val(ab[0]),K.scale(r,val(ab[1])))
+                def true_zero(ab):
+                    if linear(ab)!=0:
+                        return False
+                    a,b=ab
+                    za,zb,zr=ident(values(a),values(b))
+                    if zb:
+                        return za
+                    return val(b)!=0 and zr
+                if true_zero(circle) or any(true_zero(g) for g in guards):
+                    degenerate+=1;continue
+                H=[K.scale(linear(z),inv) for z in hue_forms]
+                if len(set(H))!=7 or 0 in H:
+                    break
+                center=(K.scale(linear(S['X']),inv),K.scale(linear(S['Y']),inv))
+                grade=board_grade(pins0,center,H,k,K)
+                if grade is None or any(z<2 for _,z,_ in grade['large']):
+                    break
+                result.append(dict(seed=r,**grade))
+            else:
+                return dict(phase=co,prime=p,residue=u,degenerate=degenerate,roots=len(roots),grades=result)
+    return dict(phase=co,pending=True)
+
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser()
+    cli.add_argument('ledger');cli.add_argument('generic')
+    cli.add_argument('first',type=int);cli.add_argument('end',type=int)
+    a=cli.parse_args();d=json.loads(Path(a.ledger).read_text());g=json.loads(Path(a.generic).read_text())
+    fs=phases(d,g)
+    S=pair['templates'](d['model'])[d['seed']]
+    result=[grade_phase(d['model'],S,q) for q in fs[a.first:a.end]]
+    print(json.dumps(dict(model=d['model'],seed=d['seed'],factors=len(fs),first=a.first,
+                          end=min(len(fs),a.end),results=result),separators=(',',':')))
