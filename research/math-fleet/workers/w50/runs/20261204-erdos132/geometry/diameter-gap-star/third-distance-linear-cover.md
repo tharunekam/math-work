@@ -4,7 +4,7 @@ Let $D>1$ be the diameter of a finite planar set $A$, after normalizing the seco
 
 $$n\le 7c+h-3\le 8c-3.$$
 
-In particular, every failure of the ordinary Erdős 132 assertion has $h+|Q|\ge\lceil(n+3)/8\rceil$. The assumption of a third distance costs nothing for a failure: with only one or two distances (and $n\ge3$), the usual planar two-distance maximum is five, and the finite small orders have the ordinary assertion. The argument involves the actual three largest distances, with no lower bound on either ratio.
+In particular, every failure of the ordinary Erdős 132 assertion has $h+|Q|\ge\lceil(n+3)/8\rceil$. For $n\ge6$ the existence of a third distance also follows from the planar two-distance maximum of five sites. The argument uses the actual three largest distances and places no lower bound on either ratio.
 
 ## Unit incidences
 
@@ -32,6 +32,8 @@ Taking $m_r\ge n+1$ gives the claimed bound.
 
 If the graph of the top two distances on $E$ contains an odd cycle, no ordinary unit pair is possible. Indeed the line of any ordinary unit pair strictly separates the endpoints of every such edge, by the [half-lens separation](DiameterHalfLens.lean); its endpoints are disjoint from $E$. Taking $Q=\varnothing$ gives $h\ge\lceil(n+3)/8\rceil$. In particular this applies to every nonbipartite diameter graph. More generally, if a top-two odd cycle has $t$ ordinary vertices then its ordinary vertices that possess an ordinary unit mate give an admissible $Q$ of size at most $t$. Otherwise the line of an ordinary unit edge disjoint from the cycle would strictly separate each edge of the cycle, which is impossible. Consequently $h+t\ge\lceil(n+3)/8\rceil$.
 
-A diameter vertex cover of size $k$ among the diameter endpoints satisfies $h\le7k-1$ when the second distance is frequent, by the effective-center count in the [cover and odd-cycle analysis](two-rank-odd-cycle-cover-bound.md). Thus a nonbipartite diameter graph in any failure satisfies $n\le56k-11$. Every diameter odd cycle is itself a vertex cover, since a diameter edge disjoint from it would properly cross every cycle edge. In particular its length is at least $\lceil(n+11)/56\rceil$. For a top-two odd cycle with $t$ ordinary vertices the bound gives $n\le56k+8t-11$.
+A diameter vertex cover of size $k$ among the diameter endpoints satisfies $h\le7k-1$ when the second distance is frequent, by the effective-center count in the [cover and odd-cycle analysis](two-rank-odd-cycle-cover-bound.md). Thus a nonbipartite diameter graph in any failure satisfies $n\le56k-11$. Every diameter odd cycle is itself a vertex cover, since a diameter edge disjoint from it would properly cross every cycle edge. In particular its length is at least $\lceil(n+11)/56\rceil$. For a top-two odd cycle with $t$ ordinary vertices the bound gives $n\le56k+7t-11$.
+
+There is also an unconditional matching consequence. For any vertex cover $T$ of the **union** of the two largest distance graphs, the $f$ members of $T$ lying in $E$ cover all diameter edges. Its $q$ ordinary members incident with an ordinary unit edge cover the ordinary unit graph. Thus $h\le7f-1$ and the preceding theorem gives $n\le 56f+7q-11\le56|T|-11$. The endpoints of any maximal matching form a vertex cover. Every maximal matching of the top-two union in a failure therefore contains at least $\lceil(n+11)/112\rceil$ edges, including when that union is bipartite.
 
 These are paper deductions using the ordinary planar diameter bound, equal-disk boundary excess, angular extremality on a short circle arc, and the supporting-circle theorem. The original unrestricted conjecture remains open.
