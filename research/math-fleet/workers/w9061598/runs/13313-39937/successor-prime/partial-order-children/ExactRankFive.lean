@@ -113,12 +113,12 @@ private theorem prime_10948139 : Nat.Prime 10948139 := by
   · intro q hq hdiv
     have hmem : q ∈ ([23, 29, 29] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self] at h
       rcases h with rfl | rfl
       · norm_num1
       · norm_num1
       ) (show q ∣ ([23, 29, 29] : List ℕ).prod from (by simpa only [show ([23, 29, 29] : List ℕ).prod = 19343 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self] at hmem
     rcases hmem with rfl | rfl
     · refine ⟨(9141595 : ZMod 10948139), ?_⟩
       change ((2051115 : ZMod 10948139) ^ 841 - 1) * 9141595 = 1
@@ -135,12 +135,12 @@ private theorem prime_595163623 : Nat.Prime 595163623 := by
   · intro q hq hdiv
     have hmem : q ∈ ([2, 16069] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl
       · norm_num1
       · norm_num1
       ) (show q ∣ ([2, 16069] : List ℕ).prod from (by simpa only [show ([2, 16069] : List ℕ).prod = 32138 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl | rfl
     · refine ⟨(297581811 : ZMod 595163623), ?_⟩
       change ((351598507 : ZMod 595163623) ^ 16069 - 1) * 297581811 = 1
@@ -157,11 +157,11 @@ private theorem prime_2020468111 : Nat.Prime 2020468111 := by
   · intro q hq hdiv
     have hmem : q ∈ ([1642657] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_1642657
       ) (show q ∣ ([1642657] : List ℕ).prod from (by simpa only [show ([1642657] : List ℕ).prod = 1642657 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(1937787867 : ZMod 2020468111), ?_⟩
       change ((1992014272 : ZMod 2020468111) ^ 1 - 1) * 1937787867 = 1
@@ -196,11 +196,11 @@ private theorem prime_6813678835133 : Nat.Prime 6813678835133 := by
   · intro q hq hdiv
     have hmem : q ∈ ([131032285291] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_131032285291
       ) (show q ∣ ([131032285291] : List ℕ).prod from (by simpa only [show ([131032285291] : List ℕ).prod = 131032285291 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(4479446558932 : ZMod 6813678835133), ?_⟩
       change ((6571596182716 : ZMod 6813678835133) ^ 1 - 1) * 4479446558932 = 1
@@ -213,11 +213,11 @@ private theorem prime_2324748392237119 : Nat.Prime 2324748392237119 := by
   · intro q hq hdiv
     have hmem : q ∈ ([595163623] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_595163623
       ) (show q ∣ ([595163623] : List ℕ).prod from (by simpa only [show ([595163623] : List ℕ).prod = 595163623 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(633359619604186 : ZMod 2324748392237119), ?_⟩
       change ((1891116689477193 : ZMod 2324748392237119) ^ 1 - 1) * 633359619604186 = 1
@@ -230,12 +230,12 @@ private theorem prime_6858383112618019943789085627966716441736433191317 : Nat.Pr
   · intro q hq hdiv
     have hmem : q ∈ ([2020468111, 2324748392237119] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl
       · exact prime_2020468111
       · exact prime_2324748392237119
       ) (show q ∣ ([2020468111, 2324748392237119] : List ℕ).prod from (by simpa only [show ([2020468111, 2324748392237119] : List ℕ).prod = 4697079992613618890012209 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl | rfl
     · refine ⟨(2789996293688610540563117529421574777025564024505 : ZMod 6858383112618019943789085627966716441736433191317), ?_⟩
       change ((5879024806802733918095832479966682723892868226116 : ZMod 6858383112618019943789085627966716441736433191317) ^ 2324748392237119 - 1) * 2789996293688610540563117529421574777025564024505 = 1
@@ -252,11 +252,11 @@ private theorem prime_6130957841 : Nat.Prime 6130957841 := by
   · intro q hq hdiv
     have hmem : q ∈ ([10948139] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_10948139
       ) (show q ∣ ([10948139] : List ℕ).prod from (by simpa only [show ([10948139] : List ℕ).prod = 10948139 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(4885285082 : ZMod 6130957841), ?_⟩
       change ((5120004739 : ZMod 6130957841) ^ 1 - 1) * 4885285082 = 1
@@ -269,11 +269,11 @@ private theorem prime_220714482277 : Nat.Prime 220714482277 := by
   · intro q hq hdiv
     have hmem : q ∈ ([6130957841] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_6130957841
       ) (show q ∣ ([6130957841] : List ℕ).prod from (by simpa only [show ([6130957841] : List ℕ).prod = 6130957841 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(35711267860 : ZMod 220714482277), ?_⟩
       change ((74934897711 : ZMod 220714482277) ^ 1 - 1) * 35711267860 = 1
@@ -286,11 +286,11 @@ private theorem prime_9243081088796207 : Nat.Prime 9243081088796207 := by
   · intro q hq hdiv
     have hmem : q ∈ ([220714482277] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_220714482277
       ) (show q ∣ ([220714482277] : List ℕ).prod from (by simpa only [show ([220714482277] : List ℕ).prod = 220714482277 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(4361103532154624 : ZMod 9243081088796207), ?_⟩
       change ((8281156340241577 : ZMod 9243081088796207) ^ 1 - 1) * 4361103532154624 = 1
@@ -330,11 +330,11 @@ private theorem prime_9346163971535797776916355819960689658405123754163818858028
   · intro q hq hdiv
     have hmem : q ∈ ([1057372046781162536274034354686893329625329] : List ℕ) := prime_mem_factors hq _ (by
       intro p h
-      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl
       · exact prime_1057372046781162536274034354686893329625329
       ) (show q ∣ ([1057372046781162536274034354686893329625329] : List ℕ).prod from (by simpa only [show ([1057372046781162536274034354686893329625329] : List ℕ).prod = 1057372046781162536274034354686893329625329 from by decide +kernel] using hdiv))
-    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self_left] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl
     · refine ⟨(52679644298923803075828997595752654264604779810585611227770272 : ZMod 93461639715357977769163558199606896584051237541638188580280321), ?_⟩
       change ((68100028649975611360377716467323995260385345866945090957664176 : ZMod 93461639715357977769163558199606896584051237541638188580280321) ^ 1 - 1) * 52679644298923803075828997595752654264604779810585611227770272 = 1
