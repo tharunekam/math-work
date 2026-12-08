@@ -48,7 +48,7 @@ jobs:
           if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' ../receipt/cubic-order.log; then exit 1; fi
           sha256sum "$cub" >../receipt/cubic-order-sha256
           failed=0
-          for mod in Elementary CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge QuadraticUnits SmallNormDescent UnitExclusion Coprime82; do
+          for mod in CubicRegularRepresentation Elementary CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge QuadraticUnits SmallNormDescent UnitExclusion Coprime82; do
             cp "../work/research/math-fleet/workers/w9061600/research/$mod.lean" "$mod.lean"
             if ! LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" "$(elan which lean)" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" >"../receipt/$mod.log" 2>&1; then
               echo "$mod failed" >&2
