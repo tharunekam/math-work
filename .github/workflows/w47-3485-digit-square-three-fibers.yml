@@ -1,0 +1,50 @@
+name: Find and prove original prime witnesses beyond the 9000-shift exclusion at the large prime square
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-3485-digit-square-three-fibers.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: ded07bcb160922e064ae604703494d6e205d50fc
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: [3,11,27]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ded07bcb160922e064ae604703494d6e205d50fc
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/prove-one-large-square-fiber.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/prime-square-root.json
+      - name: Install PARI and GMP arithmetic
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends pari-gp python3-gmpy2
+          gp --version
+      - name: Find a positive candidate at disjoint original Fibonacci indices
+        run: /usr/bin/python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/prove-one-large-square-fiber.py search ${{ matrix.offset }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: screened-original-${{ matrix.offset }}
+          path: result/candidate-*.json
+      - name: Generate and bind a partial curve certificate to the exact residual
+        run: /usr/bin/python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/prove-one-large-square-fiber.py partial ${{ matrix.offset }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: partial-original-curves-${{ matrix.offset }}
+          path: result/
+      - name: Finish the full primality chain and verify it in a fresh PARI process
+        run: /usr/bin/python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/prove-one-large-square-fiber.py finish ${{ matrix.offset }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-original-curves-${{ matrix.offset }}
+          path: result/
