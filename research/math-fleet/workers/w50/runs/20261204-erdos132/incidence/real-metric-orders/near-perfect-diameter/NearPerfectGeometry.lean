@@ -2,7 +2,7 @@ import Mathlib
 
 noncomputable section
 namespace Erdos132.NearPerfectGeometry
-open scoped BigOperators
+open scoped Classical BigOperators
 open Finset
 
 /-- A full spectrum reflected about K/2, whose strict submaximum spectrum is
