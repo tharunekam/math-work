@@ -67,47 +67,56 @@ try:
     for name, component, original_module, theorem in candidates:
         candidate = (here / (name + ".lean")).read_text(encoding="utf-8")
         imported = {}
+        permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "CriticalLine", "Expdb.ExponentialSums.ExponentPairs"},
+                     4: {"CanonicalPhases"}}
+        directory = output / f"C{component}"
+        directory.mkdir(exist_ok=True)
+        candidate_namespace = f"W843Replay.Source{component}"
+        if component == 4:
+            candidate_namespace += ".Fleet687.ZeroFreeRegion"
 
-        def assemble(module, permitted_external, ancestry=()):
+        def stage_module(module, ancestry=()):
             if module in ancestry:
                 raise ValueError("Local Lean import cycle: " + " -> ".join((*ancestry, module)))
+            destination = directory / (module + ".lean")
             if module in imported:
-                return ""
+                return destination
             source_bytes = (here / (module + ".lean")).read_bytes()
-            source = source_bytes.decode()
-            header, lines = [], source.splitlines(keepends=True)
+            header, lines = [], source_bytes.decode().splitlines(keepends=True)
             while lines and lines[0].startswith("import "):
                 header.append(lines.pop(0).removeprefix("import ").strip())
             if module == name:
                 expected = original_module if isinstance(original_module, tuple) else (original_module,)
                 assert tuple(header) == expected, (module, header, expected)
-            parents = []
+            imports = [f"import W843Replay.Component{component}" if component else "import Mathlib"]
             for dep in header:
                 if (here / (dep + ".lean")).is_file():
-                    parents.append(assemble(dep, permitted_external, (*ancestry, module)))
-                elif dep not in permitted_external:
+                    stage_module(dep, (*ancestry, module))
+                    imports.append(f"import W843Replay.C{component}.{dep}")
+                elif dep not in permitted[component]:
                     raise ValueError(f"Unexpected external Lean import {dep} in {module}")
             imported[module] = hashlib.sha256(source_bytes).hexdigest()
-            return "\n".join([*parents, "".join(lines)])
+            preamble = "\n".join([*imports, "set_option autoImplicit false", "set_option relaxedAutoImplicit false"]) + "\n"
+            body = "".join(lines)
+            if component:
+                body = f"namespace {candidate_namespace}\n" + body + f"\nend {candidate_namespace}\n"
+            data = (preamble + body).encode()
+            if not destination.exists() or destination.read_bytes() != data:
+                destination.write_bytes(data)
+            return destination
 
-        permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "CriticalLine", "Expdb.ExponentialSums.ExponentPairs"},
-                     4: {"CanonicalPhases"}}
-        body = assemble(name, permitted[component])
-        trial = output / (name + ".lean")
-        candidate_namespace = f"W843Replay.Source{component}"
-        if component == 4:
-            candidate_namespace += ".Fleet687.ZeroFreeRegion"
-        if component:
-            trial.write_bytes((f"import W843Replay.Component{component}\nnamespace {candidate_namespace}\n" +
-                               body + f"\nend {candidate_namespace}\n").encode())
-        else:
-            trial.write_bytes(("import Mathlib\n" + body).encode())
+        trial = stage_module(name)
+        full_name = f"{candidate_namespace}.{theorem}" if component else theorem
+        module_name = f"W843Replay.C{component}.{name}"
         entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem,
                  "local_module_sha256": imported,
                  "compiled_source_sha256": hashlib.sha256(trial.read_bytes()).hexdigest()}
         report["candidate_lemmas"][name] = entry
         try:
-            out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", trial], formal, name)
+            run([lake, "build", module_name], formal, name + "-module")
+            audit = output / f"Audit{name}.lean"
+            audit.write_bytes(f"import {module_name}\n#print axioms {full_name}\n".encode())
+            out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", audit], formal, name)
             print(out, flush=True)
             match = re.search(re.escape(theorem) + r"' depends on axioms:\s*\[([^\]]*)\]", out)
             assert match, out
@@ -115,6 +124,7 @@ try:
             assert set(entry["axioms"]) <= context["kernel"]["ALLOWED"]
             entry["exit_code"] = 0
             if name == "WeakDyadicReuse":
+                (output / "WeakDyadicReuse.lean").write_bytes((f"import {module_name}\n").encode())
                 run([lake, "build", "W843Replay.WeakDyadicReuse"], formal, "weak-dyadic-module")
                 rewrite = runpy.run_path(str(here / "rewrite_weak_dyadic.py"))["rewrite"]
                 raw = (context["upstream"] / "proofs" /
