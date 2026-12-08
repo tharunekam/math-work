@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("SecondDerivativeIntegral", 0, ("FirstDerivativeIntegral",), "Fleet687.ClassicalPairs.second_derivative_integral"),
         ("ShiftPowerAverage", 0, "Mathlib", "Fleet687.ClassicalPairs.sum_shift_power"),
         ("CoarseDerivativeMargins", 0, "Mathlib", "Fleet687.ClassicalPairs.fifth_derivative_error"),
@@ -71,7 +72,7 @@ try:
             imported[module] = hashlib.sha256(source_bytes).hexdigest()
             return "\n".join([*parents, "".join(lines)])
 
-        permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "Expdb.ExponentialSums.ExponentPairs"},
+        permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "CriticalLine", "Expdb.ExponentialSums.ExponentPairs"},
                      4: {"CanonicalPhases"}}
         body = assemble(name, permitted[component])
         trial = output / (name + ".lean")
