@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-joined-four-two-high.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/joined-four-two-high-contacts*
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/joined-four-singleton-high*
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/joined-four-nonsingleton-pencils*
 permissions: {contents: read}
 concurrency:
   group: w50-joined-four-two-high
@@ -27,6 +28,8 @@ jobs:
           test "$(git hash-object joined-four-two-high-contacts.mjs)" = 43d77efaa6c934727dcb3d6892da419e43767fc7
           test "$(git hash-object joined-four-singleton-high-replay.json)" = 1c49fc908198af7de16a9f5feae23c31777b965c
           test "$(git hash-object joined-four-singleton-high.mjs)" = fd3b94be8d72edd756bcdfd57335e47f8c81490b
+          test "$(git hash-object joined-four-nonsingleton-pencils.mjs)" = dc9cdea15f011eb3ec75f10c1a2b3998d99f5ff7
+          test "$(git hash-object joined-four-nonsingleton-pencils-replay.json)" = 2331f3f917b401a96e1a73bc7edd5e87401a0bce
           mkdir -p "$RUNNER_TEMP/joined-four"
           node --version > "$RUNNER_TEMP/joined-four/node.txt"
           git rev-parse HEAD > "$RUNNER_TEMP/joined-four/source.txt"
@@ -34,6 +37,8 @@ jobs:
           diff -u joined-four-two-high-contacts-replay.json "$RUNNER_TEMP/joined-four/replay.json"
           node joined-four-singleton-high.mjs > "$RUNNER_TEMP/joined-four/singleton.json"
           diff -u joined-four-singleton-high-replay.json "$RUNNER_TEMP/joined-four/singleton.json"
+          node joined-four-nonsingleton-pencils.mjs > "$RUNNER_TEMP/joined-four/nonsingleton.json"
+          diff -u joined-four-nonsingleton-pencils-replay.json "$RUNNER_TEMP/joined-four/nonsingleton.json"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

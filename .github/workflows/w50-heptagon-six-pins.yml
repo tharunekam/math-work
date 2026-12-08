@@ -1,0 +1,37 @@
+name: W50 six heptagon pins with an algebraic seed
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-heptagon-six-pins.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/heptagon/six-of-seven-calibrated.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/heptagon/six-of-seven-calibrated-replay.json
+permissions: {contents: read}
+concurrency:
+  group: w50-heptagon-six-pins
+  cancel-in-progress: true
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/heptagon
+      - name: Verify all calibrated populations over the quartic residue field
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/heptagon
+        run: |
+          set -euo pipefail
+          test "$(git hash-object six-of-seven-calibrated-replay.json)" = 6eacce204c2af0f4cdf06487559aecb4cf3c26bf
+          test "$(git hash-object six-of-seven-calibrated.mjs)" = ee5390eed0a6c35a88f396142a35b9ab0a5c35a2
+          mkdir -p "$RUNNER_TEMP/heptagon"
+          node --version > "$RUNNER_TEMP/heptagon/node.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/heptagon/source.txt"
+          node six-of-seven-calibrated.mjs > "$RUNNER_TEMP/heptagon/replay.json"
+          diff -u six-of-seven-calibrated-replay.json "$RUNNER_TEMP/heptagon/replay.json"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-heptagon-six-pins-${{ github.run_id }}
+          path: ${{ runner.temp }}/heptagon
