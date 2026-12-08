@@ -27,7 +27,7 @@ function colourMatrix(order, word) {
 // The twice-Gram matrix anchored at site 0 must be positive semidefinite
 // of rank at most two. With a positive principal 2-by-2 block B, this is
 // equivalent to the vanishing of its entire Schur complement. All operands
-// are integers and every determinant term has magnitude below 24^3.
+// are integers and every determinant term has magnitude below 100,000.
 function admitsPlane(labels, assignment) {
   const d = (i, j) => i === j ? 0 : assignment[labels[i][j]];
   const size = labels.length - 1;
