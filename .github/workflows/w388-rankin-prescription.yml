@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Install pinned ARM release and kernel-check the four modules
         shell: bash
         run: |
@@ -43,7 +43,7 @@ jobs:
           assert "sorryAx" not in p and "Lean.ofReduceBool" not in p
           PY
           sha256sum *.lean results/*.olean results/*.log > results/sha256.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w388-smooth-alphabet-and-pullback
