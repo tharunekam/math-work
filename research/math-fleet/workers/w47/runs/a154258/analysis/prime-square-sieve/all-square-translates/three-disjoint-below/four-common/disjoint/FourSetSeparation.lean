@@ -1,7 +1,7 @@
-import KernelPratt
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.FinCases
 
 namespace A154258.FourSetSeparation
 
