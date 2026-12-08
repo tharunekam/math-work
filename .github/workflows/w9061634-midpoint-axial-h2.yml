@@ -1,4 +1,4 @@
-name: Check the W100 axial H2 proof and retain complete Lean diagnostics
+name: Check the restored W100 axial H2 proof on Windows Server 2022
 on:
   push:
     branches: [research/math-fleet/w9061634]
@@ -10,7 +10,7 @@ permissions:
 jobs:
   stock:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 100
     defaults:
       run:
@@ -103,6 +103,8 @@ jobs:
           cp "$LEAF" "../results/${LEAF##*/}"
           sha256sum "$LEAF" | tee ../results/proof.sha256
           git hash-object "$LEAF" > ../results/proof.gitblob
+          test "$(cat ../results/proof.gitblob)" = eddb87063e0222b6f499cd3bf6ee2d21150ec1c3
+          echo "0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a  $LEAF" | sha256sum -c -
           python3 -X utf8 -I tools/lint.py "$LEAF" data/catalog.json | tee ../results/lint.json
           python3 -X utf8 -I -c 'import json; assert json.load(open("../results/lint.json", encoding="utf-8"))["ok"]'
       - name: Install the previously verified native Windows compiler
