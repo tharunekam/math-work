@@ -1272,6 +1272,88 @@ theorem saturated_spoke_differences (S : Finset Plane) (P Q : Plane)
       saturated_sum palette size _ q (fun i => (allowed (i,c i)).2),sub_self]
   exact ⟨b,cancel b upP upQ,cancel (fun i => !(b i)) downP downQ⟩
 
+
+def dot2 (p q : Point) : ℝ := p.1*q.1+p.2*q.2
+def det2 (p q : Point) : ℝ := p.1*q.2-p.2*q.1
+
+theorem opposite_row_difference (m n v w : Point) :
+    squareDist (m+v) (n+w) + squareDist (m+v) (n-w) -
+      (squareDist (m-v) (n+w) + squareDist (m-v) (n-w)) = 8*dot2 (m-n) v := by
+  dsimp [squareDist,dot2] <;> ring
+
+private theorem orthogonal_norm (z v : Point) :
+    (dot2 z v)^2+(det2 z v)^2 = normSq z*normSq v := by
+  unfold dot2 det2 normSq
+  ring
+
+private theorem projection_sign_axis {z v w : Point} (nz : z ≠ 0)
+    (length : normSq v = normSq w) (level : (dot2 z v)^2 = (dot2 z w)^2)
+    (sign : (0 ≤ dot2 z v*det2 z v) ↔ (0 ≤ dot2 z w*det2 z w)) :
+    det2 v w = 0 := by
+  have a := orthogonal_norm z v
+  have b := orthogonal_norm z w
+  rw [length] at a
+  have cross : (det2 z v)^2 = (det2 z w)^2 := by linarith
+  have product : (dot2 z v*det2 z v)^2 = (dot2 z w*det2 z w)^2 := by
+    rw [mul_pow,mul_pow,level,cross]
+  have signed : dot2 z v*det2 z v = dot2 z w*det2 z w := by
+    rcases sq_equal product with h|h
+    · exact h
+    · by_cases p : 0 ≤ dot2 z v*det2 z v
+      · have q := sign.mp p
+        linarith
+      · have q : ¬ 0 ≤ dot2 z w*det2 z w := fun t => p (sign.mpr t)
+        linarith
+  have zero : (dot2 z v*det2 z w-det2 z v*dot2 z w)^2 = 0 := calc
+    _ = (dot2 z v)^2*(det2 z w)^2 + (det2 z v)^2*(dot2 z w)^2 -
+        2*(dot2 z v*det2 z v)*(dot2 z w*det2 z w) := by ring
+    _ = 0 := by rw [level,cross,signed]; ring
+  have flat : dot2 z v*det2 z w-det2 z v*dot2 z w = 0 := by simpa using zero
+  have d : normSq z*det2 v w = 0 := calc
+    _ = dot2 z v*det2 z w-det2 z v*dot2 z w := by unfold dot2 det2 normSq; ring
+    _ = 0 := flat
+  exact (mul_eq_zero.mp d).resolve_left (ne_of_gt (norm_pos_of_nonzero nz))
+
+/-- Equally long, pairwise nonparallel planar axes have at most two axes per possible
+    squared projection on a fixed nonzero vector. Axis orientation is unrestricted. -/
+theorem axes_le_twice_projection_levels (k : ℕ) (z : Point) (nz : z ≠ 0)
+    (v : Fin k → Point) (length : ∀ i j, normSq (v i) = normSq (v j))
+    (distinct : ∀ i j, det2 (v i) (v j) = 0 → i = j) (levels : Finset ℝ)
+    (allowed : ∀ i, (dot2 z (v i))^2 ∈ levels) : k ≤ 2*levels.card := by
+  classical
+  let code : Fin k → ↥levels × Bool := fun i =>
+    (⟨(dot2 z (v i))^2,allowed i⟩,decide (0 ≤ dot2 z (v i)*det2 z (v i)))
+  have inj : Function.Injective code := by
+    intro i j h
+    have level := congrArg (fun t : ↥levels × Bool => (t.1 : ℝ)) h
+    have sign := congrArg Prod.snd h
+    change decide (0 ≤ dot2 z (v i)*det2 z (v i)) = decide (0 ≤ dot2 z (v j)*det2 z (v j)) at sign
+    apply distinct i j
+    apply projection_sign_axis nz (length i j) level
+    constructor
+    · intro pi
+      by_contra nj
+      simp [pi,nj] at sign
+    · intro pj
+      by_contra ni
+      simp [ni,pj] at sign
+  simpa [Nat.mul_comm] using Fintype.card_le_of_injective code inj
+
+theorem six_axes_of_three_projections (k : ℕ) (z : Point) (nz : z ≠ 0)
+    (v : Fin k → Point) (length : ∀ i j, normSq (v i) = normSq (v j))
+    (distinct : ∀ i j, det2 (v i) (v j) = 0 → i = j) (a b c : ℝ)
+    (allowed : ∀ i, (dot2 z (v i))^2 = a ∨ (dot2 z (v i))^2 = b ∨ (dot2 z (v i))^2 = c) :
+    k ≤ 6 := by
+  classical
+  let levels : Finset ℝ := {a,b,c}
+  have covered (i) : (dot2 z (v i))^2 ∈ levels := by simpa [levels] using allowed i
+  have bound := axes_le_twice_projection_levels k z nz v length distinct levels covered
+  have first := Finset.card_insert_le a ({b,c} : Finset ℝ)
+  have second := Finset.card_insert_le b ({c} : Finset ℝ)
+  simp only [Finset.card_singleton] at second
+  change k ≤ 2*(insert a (insert b ({c} : Finset ℝ))).card at bound
+  omega
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -1289,5 +1371,8 @@ theorem saturated_spoke_differences (S : Finset Plane) (P Q : Plane)
 #print axioms diameter_spokes_injective
 #print axioms diameter_matching_le_spoke_palette
 #print axioms saturated_spoke_differences
+#print axioms opposite_row_difference
+#print axioms axes_le_twice_projection_levels
+#print axioms six_axes_of_three_projections
 
 end Erdos132.TwoRadiusDiameterObservers
