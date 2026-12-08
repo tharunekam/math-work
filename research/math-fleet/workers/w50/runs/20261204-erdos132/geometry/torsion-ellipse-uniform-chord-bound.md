@@ -1,0 +1,15 @@
+# Arbitrarily sparse samples of an affinely regular ellipse
+
+Let T be an invertible real affine map taking the unit circle to a noncircular ellipse, and let H be any finite selection of the images under T of complex roots of unity. Rotation prior to applying the ellipse map is unrestricted. For every fixed positive Euclidean distance, there are at most 88 unordered realizing pairs in H. This is uniform over the ellipse, the root orders, and the selection. In particular, it does not restrict the number of deleted vertices from any containing affine-regular polygon.
+
+In complex plane coordinates write T(z)=c+αz+β conjugate(z). On the unit circle this is c+αz+β/z. Both α and β are nonzero because the ellipse is not circular. Write X=z/w, Y=zw. Direct subtraction and conjugation give
+[
+ |T(z)-T(w)|^2=(2-X-X^{-1})(C+E Y+\bar E Y^{-1}),
+]
+where C=|α|²+|β|² and E=−α conjugate(β). Indeed, T(z)-T(w)=(z-w)(α−β/Y) and |z-w|²=2−X−X^{-1}. Translation drops out.
+
+For a prescribed positive squared length L subtract L from the right hand side and call the resulting Laurent polynomial F. Its Newton polygon is the square [-1,1]²: the four corner coefficients are nonzero because E is nonzero. There is no one-dimensional torsion coset of zeros. Parametrize a putative coset as (X,Y)=(u s^p,v s^q), with u,v roots of unity and (p,q)≠(0,0). If p≠0 one may solve u s^p=1 in the complex torus and F then equals −L. If p=0, either u=1 gives the same contradiction, or the nonzero Laurent coefficient (2−u−1/u)E v of s^q precludes an identical zero. These arguments even exclude arbitrary translated subtori.
+
+The main theorem of F. Beukers and C. J. Smyth, *Cyclotomic points on curves*, §4.1, over complex Laurent polynomials, bounds the number of cyclotomic points by 22 times the Newton polygon area unless the zero set contains a one-dimensional torsion coset. Therefore at most 88 ordered pairs (X,Y) occur. For each, w²=Y/X gives at most two ordered original pairs (z,w), and each unordered positive-length chord corresponds to exactly two ordered pairs. This proves the 88 bound. Reference: https://www.maths.ed.ac.uk/~chris/preprints/beukers_smyth.pdf .
+
+For Erdős 132, allow arbitrary other points inside or on the polygon with precisely H as its corners. With h=|H|, the number t of second-distance hull pairs is ≤88, the number of diameter pairs is ≤88, hence their number a of distinct ends ≤176. If the second distance occurs more than n times the geometric pin bound requires h+1≤t+a≤264. Thus for h≥264 the second distance and the diameter are two rare distances. Independently, any one-rare configuration satisfies 9(n+1)<59h (ac32af92b1954b073154cd993ff4620dfeb53ac7). Consequently every such configuration with n≥1724 has two rare distances: a counterexample would have h≤263 and then 9(n+1)<15517, giving n≤1723. When every site belongs to the ellipse sample, every realized positive distance is already rare for n≥88. The bound 88 is an upper bound, with optimality open here. These are ordinary proofs using the cited algebraic theorem. No unchecked invocation is used as a Lean axiom.
