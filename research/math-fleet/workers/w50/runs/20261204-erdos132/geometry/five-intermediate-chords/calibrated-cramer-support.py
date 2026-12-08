@@ -63,13 +63,16 @@ def project(model, index, seed_only=False):
     def real_factors(coeff):
         return tuple(code(t) for t,_ in P(list(coeff)).factor()[1]
                      if lib['boundary']['has_real_root'](code(t)))
-    def factors(ab):
-        n=ab[0]*ab[0]-free*ab[1]*ab[1] if ab[1] else ab[0]
-        if not n: raise ArithmeticError('zero norm of nonzero element')
+    def norm_poly(ab):
+        return ab[0]*ab[0]-free*ab[1]*ab[1] if ab[1] else ab[0]
+    def eligible_poly(ab):
+        n=norm_poly(ab)
+        if not n:raise ArithmeticError('zero norm of nonzero element')
         n=n//n.gcd(n.derivative())
-        n=n//n.gcd(guard)
-        if n.degree()<1:return ()
-        return real_factors(code(n//n.content()))
+        return n//n.gcd(guard)
+    def real_support(n):
+        return real_factors(code(n//n.content())) if n.degree()>0 else ()
+    def factors(ab):return real_support(eligible_poly(ab))
     def sqdist(x,y):return add(mul(x,x),by(mul(y,y),k))
     phases=set();summaries=[];rows_by_field=defaultdict(set);generic_all=set()
     for root in branches:
@@ -118,7 +121,28 @@ def project(model, index, seed_only=False):
                 ex,ey=sub(X,(d*x,O)),sub(Y,(d*y,O))
                 resid=sub(sqdist(ex,ey),by(hue[a],det*d))
                 if nn(resid):
-                    mark(resid,word);counts[0]+=1;continue
+                    if budget:
+                        mark(resid,word)
+                    else:
+                        # At a true word every remaining pin spoke must be
+                        # named. Subtract its circle equation from that for
+                        # pin i before taking the field norm. Each surviving
+                        # irreducible must divide a member of each group.
+                        support=eligible_poly(resid)
+                        for z in range(5):
+                            if support.degree()<1:break
+                            if z in (i,j,l):continue
+                            dx,dy=x-pins[z][0],y-pins[z][1]
+                            delta=by(add(by(X,dx),by(Y,k*dy)),2)
+                            choices=[add(by(sub(hue[a],h),det),delta) for h in hue]
+                            if any(not nn(t) for t in choices):continue
+                            excluded=support
+                            for t in choices:
+                                excluded=excluded//excluded.gcd(norm_poly(t))
+                                if excluded.degree()<1:break
+                            support=support//excluded
+                        for f0 in real_support(support):events[f0].add(word)
+                    counts[0]+=1;continue
                 pt=(X,Y,d);pkey=key(pt)
                 if pkey in base_keys:continue
                 ds=[dist(pt,z) for z in fixed]
