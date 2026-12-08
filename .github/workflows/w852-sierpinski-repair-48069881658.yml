@@ -1,0 +1,107 @@
+name: Stock-check independent Sierpinski typed congruence repair
+on:
+  push:
+    branches: ['research/math-fleet/w852']
+    paths: ['.github/workflows/w852-sierpinski-repair-48069881658.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env:
+      CLEAN: de75c1f71e1a1c72392ad332342919824509f557
+      BASE: 0ebbb3265c3467ec0be01059e64d7a3db930561d
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      TARGET: reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/verification/sierpinski-repair-48069881658/patch.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CLEAN }}
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Authenticate inputs and apply deterministic candidate repair
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C checker rev-parse HEAD)" = "$CLEAN"
+          test "$(git -C checker rev-parse HEAD^)" = "$BASE"
+          test "$(git -C checker diff --name-only HEAD^ HEAD)" = "$TARGET"
+          test "$(git -C checker hash-object "$TARGET")" = 0ed88d94dae994dc7fb867012a7b843dbe92821d
+          test "$(git -C checker hash-object reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean)" = 4ba823558859560ac5ebbd104eeb82b2b038e402
+          test "$(git -C checker hash-object reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.lean)" = 0554d225fabe44df0201372760b1c0de36717496
+          test "$(git -C checker hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C checker hash-object tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          python3 "worker/research/math-fleet/workers/w852/verification/sierpinski-repair-48069881658/patch.py"
+          test "$(git -C checker diff --name-only)" = "$TARGET"
+          git -C checker hash-object "$TARGET" | tee evidence/source-blob.txt
+          sha256sum "checker/$TARGET" | tee evidence/source-sha256.txt
+          cp "checker/$TARGET" evidence/candidate.lean
+      - name: Install authenticated native Linux Lean
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Execute original lint and stock checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          export EVIDENCE="$PWD/evidence"
+          cd checker
+          set +e
+          python3 -I tools/lint.py "$TARGET" data/catalog.json > "$EVIDENCE/lint.json" 2>"$EVIDENCE/lint.stderr"
+          rc=$?
+          echo "$rc" > "$EVIDENCE/lint.exit"
+          cat "$EVIDENCE/lint.json" "$EVIDENCE/lint.stderr"
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          bash tools/check.sh "$TARGET" "$EVIDENCE/verdict.json" > "$EVIDENCE/stock.stdout" 2>"$EVIDENCE/stock.stderr"
+          rc=$?
+          echo "$rc" > "$EVIDENCE/stock.exit"
+          cat "$EVIDENCE/stock.stdout" "$EVIDENCE/stock.stderr" "$EVIDENCE/verdict.json"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-typed-congruence-repair-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
