@@ -1,6 +1,6 @@
 # General squareclass-star obstruction
 
-The six exceptional F27 split palettes are all in a single nonzero squareclass. The cyclic replay also shows every allowed step is odd. This exposes a general field theorem, independent of the finite F27 census.
+The six entries of the exceptional F27 split palette representative are all in a single nonzero squareclass. Its 26 scalar/Frobenius images each lie in a single nonzero squareclass as well. The cyclic replay also shows every allowed step is odd. This exposes a general field theorem, independent of the finite F27 census.
 
 Let K be any field of characteristic not two, with binary form Q(x,y)=Ax²+2Bxy+Cy² and determinant δ=AC−B². Suppose three distinct spokes p,p+u,p+v have common nonzero norm D. Put a=Q(u), b=Q(v), c=B_Q(u,v), W=Q(u−v) where B_Q is the polar bilinear form. Equal norms imply 2B_Q(p,u)=−a and 2B_Q(p,v)=−b. The rank-two three-vector Gram determinant, multiplied by four to avoid divisions, gives 4D(ab−c²)=ab(a+b−2c)=abW. The two-vector Gram identity is ab−c²=δ det(u,v)². Therefore
 
