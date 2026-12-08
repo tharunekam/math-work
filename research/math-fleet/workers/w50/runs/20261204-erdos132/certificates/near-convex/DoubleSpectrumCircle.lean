@@ -1,4 +1,5 @@
 import NearConvexDiameterSites
+import CirclePinsAll
 
 noncomputable section
 namespace Erdos132.NearConvex
@@ -9,36 +10,18 @@ open TwoRingGeometry (spectrum)
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 
-/-- Every noncentral site is incident to every ambient distance whenever a
-circle contains at least twice as many sites as the whole set has distances. -/
 theorem pins_all_of_double_spectrum {A B : Finset Plane} {o : Plane} {r : ℝ}
     (sub : B ⊆ A) (circle : ∀ p ∈ B, dist p o = r)
     (many : 2 * (spectrum A).card ≤ B.card) {x : Plane} (xa : x ∈ A) (xo : x ≠ o)
     {d : ℝ} (seen : d ∈ spectrum A) : ∃ y ∈ B, x ≠ y ∧ dist x y = d := by
   classical
-  by_contra! absent
-  have cover : (B.erase x).card ≤ 2 * ((spectrum A).erase d).card := by
-    refine card_le_mul_card_image_of_maps_to (f := fun y => dist y x) ?_ 2 ?_
-    · intro y hy
-      obtain ⟨yx,yb⟩ := mem_erase.mp hy
-      refine mem_erase.mpr ⟨?_,mem_image.mpr ⟨(y,x),mem_offDiag.mpr ⟨sub yb,xa,yx⟩,rfl⟩⟩
-      intro h
-      exact absent y yb yx.symm ((dist_comm x y).trans h)
-    · intro s _
-      let C : Sphere Plane := ⟨o,r⟩
-      let T : Sphere Plane := ⟨x,s⟩
-      have distinct : C ≠ T := fun eq => xo (congrArg Sphere.center eq).symm
-      refine (card_le_card (t := sitesOn B C ∩ sitesOn B T) ?_).trans
-        (CircleIncidence.overlap_le_two B distinct)
-      intro y hy
-      obtain ⟨ye,distEq⟩ := mem_filter.mp hy
-      have yb := (mem_erase.mp ye).2
-      exact mem_inter.mpr ⟨mem_filter.mpr ⟨yb,circle y yb⟩,mem_filter.mpr ⟨yb,distEq⟩⟩
-  have erased := card_erase_add_one seen
+  have pos : 0 < (spectrum A).card := card_pos.mpr ⟨d,seen⟩
+  apply Erdos132.CirclePins.pins_all sub circle xa xo _ seen
+  change 2*((spectrum A).card-1) < (B.erase x).card
   by_cases xb : x ∈ B
-  · have xb' := card_erase_add_one xb
+  · have removed := card_erase_add_one xb
     omega
-  · rw [erase_eq_of_notMem xb] at cover
+  · rw [erase_eq_of_notMem xb]
     omega
 
 /-- The number of distinct distances is the threshold parameter, independent
