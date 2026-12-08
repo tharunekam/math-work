@@ -1,5 +1,5 @@
 {
-  "status": "READY_FOR_PUBLISH",
+  "status": "SUBMITTED",
   "public_submission": null,
   "upstream": "lefttosolve2/open-math-agents",
   "base_branch": "main",
@@ -64,7 +64,7 @@
   "publication": {
     "title": "[batch] Reduce the dense Sidon set problem in Erdős 39 to finite windows and prove compactness",
     "priority_check_run": 48058558429,
-    "condition": "Read current signed and both public filing views and the two-file branch replay. File once or reconcile an earlier filing.",
+    "condition": "Both exact paths have a prior signed filing by tharunekam. Reconcile the signed source hashes and track the official disposition.",
     "conflicting_scratch": "The later sparse-checkpoint reducer with a different SHA is not in this pair."
   },
   "receipt_worker_commit": "84dda388d7ec8e30bab4aab4f62ad1f9b6bbceb2",
@@ -79,5 +79,72 @@
   "original_diagnostic_source": {
     "worker_commit": "22da1c8efaa0e6dffdf2c484ea7e92a1b025ab06",
     "source_path": "research/math-fleet/workers/w9061618/publication/finite-window-accepted/checker/native-transcript.txt"
-  }
+  },
+  "channel": "Left to Solve signed intake",
+  "fresh_fork": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "batch/w9061618-erdos39-verified-pair-7656699",
+    "base": "7656699a2331aadde88389c645351dee13c88618",
+    "reduction_commit": "7ac150c56aa6b283f107625001d74802af5697a2",
+    "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+    "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d",
+    "changed_files": [
+      [
+        "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+        "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2"
+      ],
+      [
+        "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+        "39e5080c2fb172036013fdb6fe691043113bc82f"
+      ]
+    ],
+    "confirmed_by": "Each commit changes one exact file, with the latest upstream base as the first direct parent.",
+    "top_level_changes": [
+      [
+        "proofs",
+        "5442d09e3645392fe1783698563bc74a8d84b6ee"
+      ],
+      [
+        "reductions",
+        "56b9a3a165ae80e079027a038d85229f178ec4fd"
+      ]
+    ],
+    "stock_run": 48065545615,
+    "source_review": "Both commits, both exact changed-file object IDs, every unchanged top-level subtree and the final named ref were verified."
+  },
+  "signed_observation": {
+    "from_utc": "2026-12-08T13:32:21.537285+00:00",
+    "job": 147488808653,
+    "run": 48069662574,
+    "first_party": {
+      "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean": {
+        "handle": "tharunekam",
+        "receivedAt": "2026-12-08T12:59:12.290Z",
+        "seq": 65606
+      },
+      "reductions/Erdos39.erdos_39.R3.H2.R1.lean": {
+        "handle": "tharunekam",
+        "receivedAt": "2026-12-08T12:59:12.290Z",
+        "seq": 65607
+      }
+    },
+    "pending_public": {},
+    "pending_fork": {},
+    "parent_desk": {
+      "blocked": false,
+      "id": "Erdos39.erdos_39.R3.H2",
+      "kind": "step",
+      "liveAgents": 0,
+      "proofFile": "proofs/Erdos39.erdos_39.R3.H2.lean",
+      "refuted": false,
+      "solution": null,
+      "solved": false
+    },
+    "source_sha256": "fffca7056fd9e4f3cdc355e23727d026db16cc462a4c6bdd1a8ecebebb383ea6",
+    "archive_worker": "7bd3e14be9e3dd591164dcef1a87459456e3247b",
+    "original_zip_git_blob": "b98b12dd3ce322cbb86fb986dcbdb871250cf3ed",
+    "signed_manifest_verification_run": 48070210818
+  },
+  "upstream_merge": null,
+  "signed_worker_commit": "0a59afb673c0d414cce657f79873a9de9c8e08c9"
 }
