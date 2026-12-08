@@ -1,0 +1,101 @@
+name: Verify the full fixed-divisor residue criterion and exact local cardinality
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-nested-fixed-divisor.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96c69ea0d0bf3b8bfff4d8d3371125ac062c17ed
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nested-sieve/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate the originals and exhaustively compare 45,180,100 raw fixed-divisor incidence tests
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 96c69ea0d0bf3b8bfff4d8d3371125ac062c17ed
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git hash-object NestedSieveRoots.lean)" = e8560cda3a526bf7c1e372b4d6713125e729c72c
+          test "$(git hash-object NestedSieveWheel.lean)" = 8d3745020025a051369f87f876deeb0f16ad80eb
+          test "$(git hash-object NestedFixedDivisor.lean)" = cc97f0661abd503be9c98e9c20d206dbc49c419b
+          node verify-fixed-divisor.mjs >"$GITHUB_WORKSPACE/evidence/fixed-divisor.json"
+          cmp fixed-divisor.json "$GITHUB_WORKSPACE/evidence/fixed-divisor.json"
+          node verify-local.mjs >"$GITHUB_WORKSPACE/evidence/local-replay.json"
+          cmp local-replay.json "$GITHUB_WORKSPACE/evidence/local-replay.json"
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Verify the pinned CRT prerequisites and all three new fixed-divisor theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/NestedSieveRoots.lean mathlib/NestedSieveRoots.lean
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/NestedSieveWheel.lean mathlib/NestedSieveWheel.lean
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/NestedFixedDivisor.lean mathlib/NestedFixedDivisor.lean
+          cd mathlib
+          lake exe cache get Mathlib/Algebra/Field/ZMod.lean Mathlib/Tactic.lean Mathlib/NumberTheory/Divisors.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          import os
+          base=pathlib.Path.cwd()
+          env=os.environ.copy()
+          env["LEAN_PATH"]=str(base)+os.pathsep+subprocess.check_output(["lake","env","printenv","LEAN_PATH"],text=True).strip()
+          def call(label,cmd):
+              start=time.monotonic()
+              r=subprocess.run(cmd,env=env,capture_output=True,timeout=2400)
+              (out/(label+".stdout")).write_bytes(r.stdout)
+              (out/(label+".stderr")).write_bytes(r.stderr)
+              z={"sourceCommit":"96c69ea0d0bf3b8bfff4d8d3371125ac062c17ed","command":cmd,"exit":r.returncode,"seconds":round(time.monotonic()-start,3)}
+              (out/(label+".json")).write_text(json.dumps(z,indent=2)+"\n")
+              print(z,(r.stdout+r.stderr).decode(errors="replace"),flush=True)
+              if r.returncode:raise SystemExit(r.returncode)
+              return (r.stdout+r.stderr).decode(errors="replace")
+          assert subprocess.check_output(["git","hash-object","NestedSieveRoots.lean"],text=True).strip()=="e8560cda3a526bf7c1e372b4d6713125e729c72c"
+          assert subprocess.check_output(["git","hash-object","NestedSieveWheel.lean"],text=True).strip()=="8d3745020025a051369f87f876deeb0f16ad80eb"
+          call("prerequisite",["lean","-DwarningAsError=true","-o","NestedSieveRoots.olean","NestedSieveRoots.lean"])
+          call("wheel",["lean","-DwarningAsError=true","-o","NestedSieveWheel.olean","NestedSieveWheel.lean"])
+          assert subprocess.check_output(["git","hash-object","NestedFixedDivisor.lean"],text=True).strip()=="cc97f0661abd503be9c98e9c20d206dbc49c419b"
+          call("candidate",["lean","-DwarningAsError=true","-o","NestedFixedDivisor.olean","NestedFixedDivisor.lean"])
+          names=["SierpinskiNestedSieve."+x for x in ["fixedWitness_iff","allFixedResidues_card","fixedWheel_card"]]
+          pathlib.Path("Audit.lean").write_text("import NestedFixedDivisor\n"+"".join("#print axioms "+n+"\n" for n in names))
+          txt=call("audit",["lean","-DwarningAsError=true","Audit.lean"])
+          assert all(n in txt for n in names) and not any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nested-fixed-divisor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
