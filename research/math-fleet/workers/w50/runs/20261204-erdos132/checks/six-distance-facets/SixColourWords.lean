@@ -126,7 +126,7 @@ theorem check14 : words14.length = 0 ∧
   decide
 
 theorem thirteen_counts :
-    (words13.map (rareCount 13)).mergeSort = [3, 5, 6] := by decide
+    (words13.map (rareCount 13)) = [3, 5, 6] := by decide
 
 end Erdos132.SixColourFacets
 
