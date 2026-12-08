@@ -1,7 +1,8 @@
 'use strict';
 const P=require('./projection.js'),A=require('./one-old-axial.js');
 const {C,T,add,sub,mul,prim,quo,gcd,without,seed,data}=P;
-const {banned,branches,drop,restrict,squarefree,rowEquations}=A;
+const {banned,branches,squarefree,rowEquations}=A;
+const {drop,restrict}=require('./coprime-filter.js');
 
 function lowOrder(chart){
   const n=chart===0?10:4,ts=[C(2),T],out=[];
@@ -35,7 +36,8 @@ function exact(D,S,b){
     let F=drop(radial(),ban);
     if(F.length===1)continue;
     for(const f of pins){
-      F=restrict(F,f().map(v=>drop(v,ban)));
+      const alternatives=f();
+      F=restrict(F,F.length?alternatives:alternatives.map(v=>drop(v,ban)));
       if(F.length===1)break;
     }
     if(F.length!==1)rows.push({tuple:[a,j,k],p:squarefree(F).join(',')});
