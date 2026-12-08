@@ -1,5 +1,8 @@
 import TwoSquareGaps
 
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
 namespace A154258.TwoSquareGaps
 
 def Edge (m h d : ℕ) : Prop :=
@@ -73,9 +76,10 @@ theorem eight_exact_minima (k : Fin 8) :
   obtain ⟨pr,odd,cap,small,code⟩ := positive k
   refine ⟨pr,(profile_iff_numeric odd cap k).mpr code,?_⟩
   intro m lo hi prime facts
-  have v := negative k ⟨m,by omega⟩ lo hi prime
-  have bound := Nat.pow_le_pow_left lo 2
-  exact v.2 ((profile_iff_numeric v.1 (by omega) k).mp facts)
+  have v : Odd m ∧ ¬Numeric m k := negative k ⟨m,by omega⟩ lo hi prime
+  have bound : 17^2≤m^2 := Nat.pow_le_pow_left lo 2
+  have capm : 54≤m^2 := by omega
+  exact v.2 ((profile_iff_numeric v.1 capm k).mp facts)
 
 #print axioms profile_iff_numeric
 #print axioms eight_exact_minima
