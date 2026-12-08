@@ -52,8 +52,13 @@ function generate(c, mode="sparse") {
         for(let j=chosen.length-1;j>=0;j--){
           const y=x|chosen[j];let proof;
           if(pop(y)>r)proof="(.budget (by decide))";
-          else{proof=refsByMask.get(y);assert(proof!==undefined,"missing union")}
-          take=`(consAll ${proof} ${take})`;
+          else{
+            proof=refsByMask.get(y);assert(proof!==undefined,"missing union");
+            // Lean elaboration need not reduce a large Nat bitwise-or during defeq.
+            // Transport each existing certificate across an explicit kernel-decided equality.
+            if(proof.startsWith("node")) proof=`(Eq.mpr (congrArg (fun z : Nat => Judg ${r} suffix${i+1} ${n-1} z) (show (${x} ||| ${chosen[j]} : Nat) = ${y} from by decide)) ${proof})`;
+          }
+          take=`(consAll (x := ${chosen[j]}) ${proof} ${take})`;
         }
         if(mode==="sparse")take=`(takeSparse (kept := ${list(kept)}) (by decide) ${take})`;
         body=`.branch ${skip} ${take}`;
