@@ -42,7 +42,7 @@ theorem original_trilinear_prefix_numeric_budget (K T A S E : ℕ) (kp : 0<K)
     exact_mod_cast original_mixed_phase_weight_le ht hx hy hs he hf
   have positive (n : ℕ) : 0≤2*Real.pi*(n:ℝ)⁻¹ := by positivity
   have total := add_le_add
-    (add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_right xcap (positive v)))
+    (add_le_add (add_le_add (show 2*Real.pi*(u:ℝ)⁻¹≤2*Real.pi*(u:ℝ)⁻¹ from le_rfl) (mul_le_mul_of_nonneg_right xcap (positive v)))
       (mul_le_mul_of_nonneg_right ycap (positive v))) (mul_le_mul_of_nonneg_right wcap (positive w))
   apply (mul_le_mul kcap total (by positivity) kr.le).trans
   calc
