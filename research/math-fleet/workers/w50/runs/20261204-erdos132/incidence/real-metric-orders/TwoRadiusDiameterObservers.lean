@@ -669,6 +669,149 @@ private theorem mixed_axis_edges {r s : ℝ} {p q a b : Point}
   have strict := mul_pos wpos (show 0 < 1-width by linarith)
   nlinarith
 
+
+private theorem off_in_two {r s : ℝ} {a q b : Point}
+    (pa : Palette r s a) (pq : Palette r s q) (pb : Palette r s b)
+    (ax : a.1 ≠ 0) (qx : q.1 ≠ 0) (bx : b.1 ≠ 0)
+    (ay : 0 < a.2) (qy : 0 < q.2) (byPos : 0 < b.2)
+    (distinct : q ≠ b) : a = q ∨ a = b := by
+  obtain ⟨aq,aqy⟩ := off_point_heights pa pq ax qx ay qy
+  obtain ⟨ab,aby⟩ := off_point_heights pa pb ax bx ay byPos
+  rcases aq with h|h
+  · exact Or.inl (Prod.ext h aqy)
+  · rcases ab with k|k
+    · exact Or.inr (Prod.ext k aby)
+    · exact (distinct (Prod.ext (by linarith) (aqy.symm.trans aby))).elim
+
+private theorem pos_square_one {x : ℝ} (positive : 0 < x) (h : x^2 = 1) : x = 1 := by
+  have eq : x^2 = (1:ℝ)^2 := by simpa using h
+  rcases sq_equal eq with e|e <;> linarith
+
+private theorem square_double {p q : Point} (n : normSq p = normSq q) :
+    sumSq p q ≤ 4*normSq p := by
+  unfold normSq at n ⊢
+  unfold sumSq
+  nlinarith [sq_nonneg (p.1-q.1),sq_nonneg (p.2-q.2)]
+
+private theorem sumSq_self (p : Point) : sumSq p p = 4*normSq p := by
+  unfold sumSq normSq
+  ring
+
+private theorem upper_axis_impossible {r s : ℝ} {p a q b : Point}
+    (pp : Palette r s p) (pa : Palette r s a) (pq : Palette r s q) (pb : Palette r s b)
+    (py : 0 < p.2) (ay : 0 < a.2) (qy : 0 < q.2) (byPos : 0 < b.2)
+    (iQ : -1/2 < q.1 ∧ q.1 < 1/2) (px : p.1 = 0) (uNe : column p ≠ column a)
+    (vNe : column q ≠ column b) (first : sumSq p q = 1) (second : sumSq a b = 1)
+    (PB : sumSq p b ≤ 1) (AQ : sumSq a q ≤ 1) : False := by
+  have ax : a.1 ≠ 0 := fun e => uNe (((column_axis p).mpr px).trans ((column_axis a).mpr e).symm)
+  by_cases qx : q.1 = 0
+  · have bx : b.1 ≠ 0 := fun e => vNe (((column_axis q).mpr qx).trans ((column_axis b).mpr e).symm)
+    have first' := first
+    unfold sumSq at first'
+    rw [px,qx] at first'
+    have height : p.2+q.2 = 1 := pos_square_one (by linarith) (by nlinarith)
+    obtain ⟨xx,yy⟩ := off_point_heights pa pb ax bx ay byPos
+    rcases xx with x|x
+    · have ab : a = b := Prod.ext x yy
+      rw [← ab,sumSq_self] at second
+      have n := (off_axis pa ax).2
+      have rs : r+s=1 := by linarith
+      have collapse := axis_collapse rs height (axis_radius pp px) (axis_radius pq qx)
+      have bad := (off_axis pa ax).1
+      rw [collapse] at bad
+      exact ax (by simpa using bad)
+    · unfold sumSq at second
+      rw [x,yy] at second
+      have twice : 2*b.2 = 1 := pos_square_one (by linarith) (by nlinarith)
+      have half : b.2 = 1/2 := by linarith
+      have bb : 0 < b.1^2 := by positivity
+      have aa : 0 < a.1^2 := by positivity
+      by_cases high : 1/2 ≤ p.2
+      · have rise := sq_monotone (show (0:ℝ) ≤ 1 by norm_num)
+          (show (1:ℝ) ≤ p.2+b.2 by linarith)
+        unfold sumSq at PB
+        rw [px] at PB
+        nlinarith
+      · have rise := sq_monotone (show (0:ℝ) ≤ 1 by norm_num)
+          (show (1:ℝ) ≤ a.2+q.2 by linarith)
+        unfold sumSq at AQ
+        rw [qx] at AQ
+        nlinarith
+  · by_cases bx : b.1 = 0
+    · exact mixed_axis_edges pp pq pa px bx qx ax py qy ay byPos iQ first second PB AQ
+    · have ne : q ≠ b := fun e => vNe (congrArg column e)
+      have eqs := off_in_two pa pq pb ax qx bx ay qy byPos ne
+      have nAB := (off_axis pa ax).2.trans (off_axis pb bx).2.symm
+      have upper : 4*normSq a ≤ 1 := by
+        rcases eqs with eq|eq
+        · rw [← eq,sumSq_self] at AQ
+          exact AQ
+        · rw [← eq,sumSq_self] at second
+          exact second.le
+      have lower := (square_double nAB)
+      rw [second] at lower
+      have sameNorm := (off_axis pq qx).2.trans (off_axis pa ax).2.symm
+      have n : normSq q = 1/4 := by linarith
+      exact axis_no_circular_edge pp pq px qx qy n first
+
+private theorem two_oriented_off {r s : ℝ} {u v : Fin 2 → Point}
+    (ui : Function.Injective u) (vi : Function.Injective v)
+    (uy : ∀ i, 0 < (u i).2) (vy : ∀ i, 0 < (v i).2)
+    (vx : ∀ i, -1/2 < (v i).1 ∧ (v i).1 < 1/2)
+    (pu : ∀ i, Palette r s (u i)) (pv : ∀ i, Palette r s (v i))
+    (edge : ∀ i, sumSq (u i) (v i) = 1) (cap : ∀ i j, sumSq (u i) (v j) ≤ 1) :
+    ∀ i, (u i).1 ≠ 0 := by
+  have uc := column_injective ui uy vy pu edge cap
+  have vc := column_injective vi vy uy pv
+    (fun i => (sumSq_comm _ _).trans (edge i))
+    (fun i j => (sumSq_comm _ _).le.trans (cap j i))
+  intro i px
+  obtain ⟨j,ij⟩ : ∃ j : Fin 2, i ≠ j := by fin_cases i <;> decide
+  exact upper_axis_impossible (pu i) (pu j) (pv i) (pv j) (uy i) (uy j) (vy i) (vy j)
+    (vx i) px (fun e => ij (uc e)) (fun e => ij (vc e)) (edge i) (edge j) (cap i j) (cap j i)
+
+/-- Two disjoint additional diameter edges in one two-radius bank are both antipodal
+    about the midpoint of the pins. Their two squared spoke lengths sum to one. -/
+theorem two_oriented_rigidity {r s : ℝ} {u v : Fin 2 → Point}
+    (ui : Function.Injective u) (vi : Function.Injective v)
+    (uy : ∀ i, 0 < (u i).2) (vy : ∀ i, 0 < (v i).2)
+    (ux : ∀ i, -1/2 < (u i).1 ∧ (u i).1 < 1/2)
+    (vx : ∀ i, -1/2 < (v i).1 ∧ (v i).1 < 1/2)
+    (pu : ∀ i, Palette r s (u i)) (pv : ∀ i, Palette r s (v i))
+    (edge : ∀ i, sumSq (u i) (v i) = 1) (cap : ∀ i j, sumSq (u i) (v j) ≤ 1) :
+    r+s=1 ∧ ∀ i, u i = v i := by
+  have uOff := two_oriented_off ui vi uy vy vx pu pv edge cap
+  have vOff := two_oriented_off vi ui vy uy ux pv pu
+    (fun i => (sumSq_comm _ _).trans (edge i))
+    (fun i j => (sumSq_comm _ _).le.trans (cap j i))
+  have neq : v 0 ≠ v 1 := fun e => (by decide : (0 : Fin 2) ≠ 1) (vi e)
+  have radius (i : Fin 2) : normSq (u i) = 1/4 := by
+    have upper : 4*normSq (u i) ≤ 1 := by
+      rcases off_in_two (pu i) (pv 0) (pv 1) (uOff i) (vOff 0) (vOff 1)
+          (uy i) (vy 0) (vy 1) neq with eq|eq
+      · have bound := cap i 0
+        rw [← eq,sumSq_self] at bound
+        exact bound
+      · have bound := cap i 1
+        rw [← eq,sumSq_self] at bound
+        exact bound
+    have same := (off_axis (pu i) (uOff i)).2.trans (off_axis (pv i) (vOff i)).2.symm
+    have lower := square_double same
+    rw [edge i] at lower
+    linarith
+  constructor
+  · have n := (off_axis (pu 0) (uOff 0)).2
+    linarith [radius 0]
+  · intro i
+    have n := radius i
+    have m := (off_axis (pv i) (vOff i)).2.trans (off_axis (pu i) (uOff i)).2.symm
+    have e := edge i
+    apply zero_squareDist
+    unfold normSq at n m
+    unfold sumSq at e
+    unfold squareDist
+    nlinarith
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -680,5 +823,6 @@ private theorem mixed_axis_edges {r s : ℝ} {p q a b : Point}
 #print axioms common_midpoint_coordinates
 #print axioms common_midpoint_of_opposite_cross_distances
 #print axioms common_midpoint_of_diametral_cross_distances
+#print axioms two_oriented_rigidity
 
 end Erdos132.TwoRadiusDiameterObservers
