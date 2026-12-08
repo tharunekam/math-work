@@ -1,0 +1,119 @@
+name: Native E1052 signed cofactors and semiprime enclosures
+on:
+  push:
+    branches: [verification/w9061598-signed-cofactor-semiprime-kernel]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15-intel
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e29d36e962ab0f1ddc7e3b1644a6be86ad326067
+          path: math
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/SignedCofactor.lean
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/SemiprimeEnclosure.lean
+      - name: Install the stock checker's GNU commands
+        run: |
+          set -euo pipefail
+          for formula in coreutils zstd jq; do
+            brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
+          done
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          test "$(uname -m)" = x86_64
+          sw_vers
+      - name: Initialize the native cache receipt directory
+        run: mkdir -p results
+      - name: Restore and verify the pinned native compiler and formal workspace
+        id: restored
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst -o "$archive"
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | sha256sum -c - | tee results/archive.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          toolchain="$RUNNER_TEMP/lean-4.33.1-darwin"
+          test -x "$toolchain/bin/lean"
+          export PATH="$toolchain/bin:$PATH"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          df -h "$RUNNER_TEMP" | tee results/disk.txt
+          success=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get Mathlib.Data.Nat.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring) >>results/cache.log 2>&1; then success=1; break; fi
+            tail -20 results/cache.log
+            sleep 10
+          done
+          test "$success" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile both new original E1052 modules and audit their six declarations
+        shell: python
+        run: |
+          from hashlib import sha1,sha256
+          from pathlib import Path
+          import json,os,re,subprocess,sys
+          root=Path.cwd()
+          formal=root/"formal"
+          save=root/"results"/"theorems"
+          save.mkdir()
+          obj=save/"modules"
+          obj.mkdir()
+          default=subprocess.check_output(["lake","env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],cwd=formal,text=True).strip().split(os.pathsep)
+          env={**os.environ,"LEAN_PATH":os.pathsep.join([str(obj),*[str((formal/z).resolve()) for z in default if z]])}
+          sourcepin="e29d36e962ab0f1ddc7e3b1644a6be86ad326067"
+          specs=[("SignedCofactor","math","research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/SignedCofactor.lean",sourcepin,"0a717e7f1ad33bb3552ce29041da7b1f64990625",["E1052.SignedCofactor.spare_successor_dvd","E1052.SignedCofactor.first_profile","E1052.SignedCofactor.second_profile"]),("SemiprimeEnclosure","math","research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/SemiprimeEnclosure.lean",sourcepin,"3253b2cc5e5f3bd1c2b264f4837f0a976e68f251",["E1052.Semiprime.shifted_product_upper","E1052.Semiprime.shifted_product_lower","E1052.Semiprime.terminal_enclosure"])]
+          all_ok=True
+          for mod,checkout,path,pin,oid,names in specs:
+              assert subprocess.check_output(["git","-C",checkout,"rev-parse","HEAD"],text=True).strip()==pin
+              raw=(root/checkout/path).read_bytes()
+              assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid
+              assert not re.search(rb"\b(?:sorry|admit|unsafe|axiom|native_decide|implemented_by)\b",raw)
+              area=save/mod
+              area.mkdir()
+              (area/(mod+".lean")).write_bytes(raw)
+              (area/"Audit.lean").write_text("import "+mod+"\n"+"".join("#print axioms "+n+"\n" for n in names))
+              rec={"source":pin,"path":path,"blob":oid,"sha256":sha256(raw).hexdigest(),"version":(root/"results/lean-version.txt").read_text().strip(),"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","checks":[],"axioms":{},"accepted":False}
+              for stage,args in [("compile",["-o",str(obj/(mod+".olean")),mod+".lean"]),("axioms",["Audit.lean"])]:
+                  cmd=["lean","--root=.","-DwarningAsError=true",*args]
+                  proc=subprocess.run(cmd,cwd=area,env=env,capture_output=True,timeout=1900)
+                  (area/(stage+".stdout")).write_bytes(proc.stdout)
+                  (area/(stage+".stderr")).write_bytes(proc.stderr)
+                  out=(proc.stdout+proc.stderr).decode("utf-8")
+                  print(mod,stage,"exit",proc.returncode,out,flush=True)
+                  rec["checks"].append({"cmd":cmd,"exit":proc.returncode})
+                  if proc.returncode: break
+                  if stage=="axioms":
+                      for n in names:
+                          hit=re.findall("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",out)
+                          if len(hit)==1:
+                              values=[a.strip() for a in hit[0].split(",") if a.strip()]
+                              if set(values)<={"Classical.choice","propext","Quot.sound"}:rec["axioms"][n]=values
+                      rec["accepted"]=len(rec["axioms"])==len(names)
+              (area/"receipt.json").write_text(json.dumps(rec,indent=2)+"\n")
+              print("ORIGINAL_KERNEL_RECEIPT",json.dumps(rec),flush=True)
+              all_ok=all_ok and rec["accepted"]
+          if not all_ok: raise SystemExit(1)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e1052-signed-and-semiprime-native-verdicts
+          path: |
+            results/
+            !results/theorems/**/*.olean
