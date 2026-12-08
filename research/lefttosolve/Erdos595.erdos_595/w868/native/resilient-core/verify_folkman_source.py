@@ -42,6 +42,13 @@ def main():
     suffix = meta["bridge"]
     bridge = read(args.evidence / suffix["path"], suffix["sha256"])
     expected = construction.replace(old, new, 1) + bridge
+    if expected.count(b"/-!") != 2:
+        raise SystemExit("unexpected number of old module comments")
+    expected = expected.replace(b"/-!", b"/-")
+    anchor = b"import Mathlib.Combinatorics.Pigeonhole\n"
+    if expected.count(anchor) != 1:
+        raise SystemExit("unexpected import header")
+    expected = expected.replace(anchor, anchor + b"\n/-! Finite Folkman construction and its application to triangle-free covers. -/\n", 1)
     out = meta["ordinary_source"]
     original = read(args.evidence / out["path"], out["sha256"])
     if expected != original:
