@@ -1,0 +1,72 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T06:52:44.292680+00:00",
+  "source": {
+    "path": "DensityProduct.lean",
+    "size_bytes": 2749,
+    "sha256": "bbcc183ee0b4aa66be8b33c07c24db4274d53af833d7b728e3af42bc9c3ffb75",
+    "git_blob": "f27aa60cc806a814cf43e49e863c3e46da920e0c"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityProduct.olean",
+        "DensityProduct.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.floor_product_bound' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.step_of_floor_cover' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "DensityProduct"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityProduct.olean",
+    "sha256": "39c021de419f8f00f14d21333c3e4689d73e8cce979e7e6c3e9ce67eb94832b9"
+  },
+  "imports": [
+    "Init"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.floor_product_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.step_of_floor_cover": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}

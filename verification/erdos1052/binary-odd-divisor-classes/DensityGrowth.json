@@ -1,0 +1,79 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T06:50:32.536156+00:00",
+  "source": {
+    "path": "DensityGrowth.lean",
+    "size_bytes": 3361,
+    "sha256": "a27d35f4dcd891631144ed2ee24b8b8af87c185d36a397db99184247d8530f9c",
+    "git_blob": "4ac0a1b6baf457958ed4695e88b25a3a8888e0e5"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityGrowth.olean",
+        "DensityGrowth.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.reciprocal_growth' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.count_bound' depends on axioms: [propext]\n'BinaryCofactorDensity.zero_density_of_bounds' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.zero_density_of_sieve' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "DensityGrowth"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityGrowth.olean",
+    "sha256": "053099b9b033c051ccdc72188a38aab3ff466d7c8fb1f085ad1ef5e014731320"
+  },
+  "imports": [
+    "Init"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.reciprocal_growth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.count_bound": [
+      "propext"
+    ],
+    "BinaryCofactorDensity.zero_density_of_bounds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.zero_density_of_sieve": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}
