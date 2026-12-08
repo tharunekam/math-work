@@ -1,0 +1,26 @@
+{
+  "scope": "Conditional disjoint-plane theorem, line cardinalities 5 through 500, no bound on plane size. Not the registered existential theorem or a Lean verdict.",
+  "mathematical_commit": "c95c05aed88c72172dd5580b7aec4a6eacf4fbf2",
+  "python": {
+    "commit": "9ccaf687ac95a4b169a08cf02b86108949875238",
+    "git_blob": "5af9650e74d8428d4a7f2c8032075fc1912240e7",
+    "sha256": "ecdc1c5b4ef45cf87b044ba7007434442b41192dc2dbe1ce2d3593f171d73fba",
+    "version": "Python 3.13.5",
+    "command": "python verify.py 500",
+    "exit_code": 0,
+    "stdout": "100 {'interval_points': 647170, 'modular_survivors': 77281}\n200 {'interval_points': 5254370, 'modular_survivors': 645051}\n300 {'interval_points': 17821570, 'modular_survivors': 2150074}\n400 {'interval_points': 42348770, 'modular_survivors': 5119364}\n500 {'interval_points': 82835970, 'modular_survivors': 10067940}\nK= 500 counts= {'interval_points': 82835970, 'modular_survivors': 10067940} roots= []\n",
+    "stdout_sha256": "ba9461065ff81e1cf827b2afabe8e2175ca2738151b01e596e98a426c9f30540"
+  },
+  "cpp": {
+    "commit": "ec7165dc78bbc3447dd0876f2006ee9664f2cc49",
+    "git_blob": "46684cd9adbb9f7d55553ff09cf41a653d89bcf6",
+    "sha256": "3d4508db2797dd2e0d287ab5f92c3be0e8b7296a36003d61a7aa4dd427482211",
+    "version": "g++ (Debian 14.2.0-19) 14.2.0",
+    "command": "g++ -O3 -std=c++17 replay.cpp -o /tmp/disjoint-replay && /tmp/disjoint-replay 500",
+    "exit_code": 0,
+    "stdout": "100 tested=647170 squares=0 integral=0 roots=0\n200 tested=5254370 squares=0 integral=0 roots=0\n300 tested=17821570 squares=0 integral=0 roots=0\n400 tested=42348770 squares=0 integral=0 roots=0\n500 tested=82835970 squares=0 integral=0 roots=0\nK=500 tested=82835970 squares=0 integral=0 roots=0\n",
+    "stdout_sha256": "8471354e3d2e610fceac154cd597f2e6d60ceb28bf7daac9b12550c7201a8207"
+  },
+  "verification": "Both published file contents were read back at their commits, and both reported Git blobs match git hash-object on the locally executed source files. The Python and C++ interval counts agree at every recorded checkpoint; no square discriminant was found. Initial C++ publication encountered a concurrent branch-head 409; confirmed the file did not exist before retrying successfully.",
+  "root_status": "OPEN; no upstream filing."
+}
