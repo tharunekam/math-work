@@ -1,0 +1,213 @@
+name: Check both endpoint obstructions in the original unitary-perfect problem
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-endpoint-unitary-exclusions.yml
+      - verification/erdos1052/direct-return-bounds/session-2237/unitary/UnitaryEndpointExclusions.lean
+      - verification/erdos1052/direct-return-bounds/session-2237/**/IntermediatePrimes.lean
+permissions:
+  contents: read
+jobs:
+  original-unitary:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 150
+    env:
+      CLEAN_CASE: unitary
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/direct-return-bounds/session-2237
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 69023e111cd1c1d849f9a9a0682a599400293085
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/clean-stock-windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 688c48fe95ba7b37479061ef2a411c9549fb66c4
+          path: canonical-sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 5ac73b6a294a623955f97388b24001959d7b0e46
+          path: w154-sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53
+      - name: Restore the exact Lean and Mathlib releases
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import json, runpy
+          area = Path('harness/research/math-fleet/workers/w852/publication/clean-stock-windows')
+          contract = {
+              'formal': '9097e2f90e66d2f6244209cb1c07f7120d17ec53',
+              'mathlib': '0df444a360eaa60ab8c11dca51a86af692955474',
+              'kernel': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
+          }
+          (area / 'unitary.json').write_text(json.dumps(contract),encoding='utf-8')
+          runpy.run_path(str(area / 'prepare.py'))['prepare_formal']()
+      - name: Compile original reductions and verify six endpoint conclusions
+        shell: python {0}
+        run: |
+          """Build the complete original sources and audit the two endpoint exclusions."""
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import runpy
+          import shutil
+          import subprocess
+          import sys
+          import time
+
+          root = Path.cwd()
+          formal = root / 'formal'
+          canonical = root / 'canonical-sources'
+          research = root / 'evidence'
+          support = root / 'w154-sources'
+          work = root / 'proof'
+          result = root / 'result'
+          area = research / 'verification/erdos1052/direct-return-bounds/session-2237'
+          work.mkdir()
+          result.mkdir(exist_ok=True)
+          lean = Path(os.environ['CLEAN_LEAN_BIN']) / 'lean.exe'
+          lake = lean.with_name('lake.exe')
+          os.environ['PATH'] = str(lean.parent) + os.pathsep + os.environ['PATH']
+
+          def git(repo, *args):
+              return subprocess.check_output(['git','-C', str(repo),*args], text=True).strip()
+
+          pins = {formal:'9097e2f90e66d2f6244209cb1c07f7120d17ec53',
+                  canonical:'688c48fe95ba7b37479061ef2a411c9549fb66c4',
+                  support:'5ac73b6a294a623955f97388b24001959d7b0e46'}
+          for repo, pin in pins.items():
+              assert git(repo, 'rev-parse', 'HEAD') == pin, str(repo)
+
+          receipt = {'heads':{repo.name:pin for repo,pin in pins.items()},
+                     'research':git(research,'rev-parse','HEAD'), 'sources':{},'checks':{},'axioms':{}}
+          def save():
+              (result/'endpoint-unitary.json').write_text(json.dumps(receipt,indent=2)+'\n', encoding='utf-8')
+          def stage(repo, path, module, expected_blob=None, expected_sha=None):
+              data = (repo / path).read_bytes()
+              blob = git(repo,'rev-parse','HEAD:'+path.as_posix())
+              actual_blob = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              sha = hashlib.sha256(data).hexdigest()
+              assert blob == actual_blob and (expected_blob is None or blob==expected_blob), str(path)
+              assert expected_sha is None or sha==expected_sha, str(path)
+              target = work / (module.replace('.','/')+'.lean')
+              target.parent.mkdir(exist_ok=True,parents=True)
+              target.write_bytes(data)
+              receipt['sources'][module] = {'repository':repo.name,'path':path.as_posix(),'blob':blob,'sha256':sha}
+              return module
+
+          def check(label, command, directory, env=None):
+              begin=time.monotonic()
+              print('Running',label,flush=True)
+              log=result/(label+'.log')
+              with log.open('wb') as stream:
+                  proc = subprocess.run(command,cwd=directory,env=env,stdout=stream,stderr=subprocess.STDOUT)
+              receipt['checks'][label]={'exit_code':proc.returncode,'seconds':round(time.monotonic()-begin,2),'command':[str(x) for x in command]}
+              save()
+              if proc.returncode:
+                  print(log.read_bytes()[-12000:].decode('utf-8',errors='replace'),flush=True)
+              proc.check_returncode()
+              return log
+
+          core_names = {
+              'DirectReturnBounds':'868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef',
+              'EndpointSieve':'41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e',
+              'PowerResidues':'06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f',
+              'FiniteCapacity':'a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b',
+              'DyadicOrder':'da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073',
+              'EndpointDyadicPrimes':'e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918',
+              'ReturnPower':'7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8',
+              'ReturnTimes':'b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf',
+              'OrderDivisors':'c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0',
+              'SeedReturns':'805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735',
+              'IntermediatePrimes':'5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b'}
+          core = []
+          for name, sha in core_names.items():
+              if name == 'DirectReturnBounds':
+                  src = research/'lemmas/DirectReturnBounds.lean'
+              else:
+                  src = next(p for p in sorted(area.rglob(name+'.lean')) if hashlib.sha256(p.read_bytes()).hexdigest()==sha)
+              core.append(stage(research,src.relative_to(research),name,expected_sha=sha))
+
+          blobs=['10c01c7ff558c9e08596993653aaa0a764ad4189','9a775dfe13dc1cb9b6a25ce9198272af8b55f882',
+                 'dd8a4a6af2d243cac340f70e7afbbe40cb9192bb','f8a45ed409ecd994fdd0ad3d387956387a3cb379',
+                 '0a2e3b5208481e186185403d3f0e0d54d7153ff3','7885ea4e851a51301696a46a1d26ab7d98a96fcd',
+                 '4f6cc7dbbdf54a51b57dec67a0dc192362615a97','88323f9cd9a6987c53dad2f7a221112ff7cd4c5f',
+                 'd4d484f850bae90c8f1949b38ccec57ce7ac4281']
+          chain = ['','H2.R1','H1.R1','H2.R1','H4.R1','H4.R1','H2.R1','H2.R3','H4.R1']
+          code='Erdos1052.erdos_1052.R1'
+          ancestors=[]
+          for extension, blob in zip(chain,blobs,strict=True):
+              if extension: code += '.'+extension
+              module='OMAReductions.R_'+code.replace('.','_')
+              ancestors.append(stage(canonical,Path('reductions')/(code+'.lean'),module,expected_blob=blob))
+          w154=[]
+          for name,blob in [('Repeated53Levels','95456554e3cf51df74272fadec2e7688e4425dea'),
+                            ('UnitaryOrdinaryPaths','855c2f0c7be3cdf31ec796dff1ef3de647ed7880'),
+                            ('Unitary53OddPaths','4a71bdadf27bfcc00e11ef37cb21642f421c043b')]:
+              w154.append(stage(support,Path('research/math-fleet/workers/w154/valuation53')/(name+'.lean'),name,expected_blob=blob))
+          app='UnitaryEndpointExclusions'
+          stage(research,(area/'unitary'/(app+'.lean')).relative_to(research),app)
+          problem=Path('FormalConjectures/ErdosProblems/1052.lean')
+          assert git(formal,'hash-object',str(formal/problem))=='8bf54d338ce698892379cac20cec50c8daa6f5c0'
+          save()
+          check('formal-1052',[lake,'build','FormalConjectures.ErdosProblems.1052'],formal)
+          path=subprocess.check_output([lake,'env',sys.executable,'-c',
+              'import os,json; print(json.dumps(os.environ["LEAN_PATH"]))'],cwd=formal,text=True)
+          env={**os.environ,'LEAN_PATH':os.pathsep.join([str(work),*[str((formal/p).resolve()) for p in json.loads(path).split(os.pathsep) if p]])}
+          for module in core+ancestors+w154+[app]:
+              source=module.replace('.','/')
+              check(module,[lean,'-j1','-DElab.async=false',*(['-DwarningAsError=true'] if module in core+[app] else []),
+                            '-o',source+'.olean',source+'.lean'],work,env)
+          check('fresh-kernel',[lean.with_name('leanchecker.exe'),'--fresh','-v',app],work,env)
+          names=[app+'.'+name for name in ['endpoint18_absent','endpoint24_absent','excluded18','excluded24','multiplier18','multiplier24']]
+          (work/'Audit.lean').write_text('import '+app+'\n'+''.join('#print axioms '+n+'\n' for n in names),encoding='utf-8')
+          audit=check('axioms',[lean,'-j1','-DwarningAsError=true','Audit.lean'],work,env).read_text(encoding='utf-8')
+          api=runpy.run_path(str(root/'native-loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py'))
+          for declaration in names:
+              receipt['axioms'][declaration]=api['axioms'](audit,declaration)
+          save()
+          print(audit,flush=True)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-unitary-endpoints-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
