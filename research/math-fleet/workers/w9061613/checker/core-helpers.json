@@ -1,0 +1,33 @@
+{
+  "authoritative_toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "linux_x86_64_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_against": "Exact source bytes identified by SHA-256 below in this commit",
+  "full_H2": false,
+  "checks": [
+    {
+      "file": "Counter.lean",
+      "sha256": "b9d621baabcc90245d52b94beb6217166732705698f2b7379bd091c1fc99424a",
+      "command": "lean -j1 -DwarningAsError=true Counter.lean",
+      "exit": 0,
+      "stdout": "'PentominoCounter.counter_assignment' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SideRanges.lean",
+      "sha256": "2078d07083c632299837ae6601d94ef546f543c6bedca9fba4592d8180a98dd6",
+      "command": "lean -j1 -DwarningAsError=true SideRanges.lean",
+      "exit": 0,
+      "stdout": "'PentominoHoleExclusions.nine_small_sides' depends on axioms: [propext, Quot.sound]\n'PentominoHoleExclusions.ten_small_sides' depends on axioms: [propext, Quot.sound]\n'PentominoHoleExclusions.eleven_small_sides' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "NineHoles.lean",
+      "sha256": "eacd9ec0645f01c2f16a6b4b7fcee1227add1f946229fb948a753fbae6d0fbc6",
+      "command": "lean -j1 -DwarningAsError=true NineHoles.lean",
+      "exit": 0,
+      "stdout": "'PentominoNineHoles.clean_double_corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PentominoNineHoles.all_widths' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

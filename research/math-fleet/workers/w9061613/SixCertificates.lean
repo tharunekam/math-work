@@ -1,4 +1,5 @@
 import OMAReductions.R_oeis_a214294_R2
+import SideRanges
 
 open OMA.S_oeis_a214294
 
@@ -53,24 +54,6 @@ theorem area {n : ℕ} {F : Finset (Finset (ℕ × ℕ))} (h : IsPacking n F) :
   have e := Finset.card_sdiff_add_card_eq_card sub
   simpa [unused,covered,board,pow_two] using e
 
-/-- Every small side requiring a nine-hole physical certificate. -/
-theorem nine_small_sides (n tiles : ℕ) (hn : 17 ≤ n) (small : n < 30)
-    (area_eq : 9 + 5 * tiles = n ^ 2) :
-    n ∈ ([17, 18, 22, 23, 27, 28] : List ℕ) := by
-  interval_cases n <;> norm_num at * <;> omega
-
-/-- Every small side requiring a ten-hole physical certificate. -/
-theorem ten_small_sides (n tiles : ℕ) (hn : 17 ≤ n) (small : n < 50)
-    (area_eq : 10 + 5 * tiles = n ^ 2) :
-    n ∈ ([20, 25, 30, 35, 40, 45] : List ℕ) := by
-  interval_cases n <;> norm_num at * <;> omega
-
-/-- Every small side requiring an eleven-hole physical certificate. -/
-theorem eleven_small_sides (n tiles : ℕ) (hn : 17 ≤ n) (small : n < 68)
-    (area_eq : 11 + 5 * tiles = n ^ 2) :
-    n ∈ ([19, 21, 24, 26, 29, 31, 34, 36, 39, 41, 44, 46, 49, 51, 54, 56, 59, 61, 64, 66] : List ℕ) := by
-  interval_cases n <;> norm_num at * <;> omega
-
 abbrev HoleCount (n : ℕ) (F : Finset (Finset (ℕ × ℕ))) :=
   (((Finset.range n) ×ˢ (Finset.range n)) \ F.biUnion id).card
 
@@ -107,7 +90,4 @@ theorem of_six_certificates
 
 end PentominoHoleExclusions
 
-#print axioms PentominoHoleExclusions.nine_small_sides
-#print axioms PentominoHoleExclusions.ten_small_sides
-#print axioms PentominoHoleExclusions.eleven_small_sides
 #print axioms PentominoHoleExclusions.of_six_certificates
