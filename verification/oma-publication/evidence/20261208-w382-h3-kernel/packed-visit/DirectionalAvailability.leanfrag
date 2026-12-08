@@ -42,10 +42,11 @@ theorem prefix_shape {i n a d m : Nat} (below : i < n) (query : i = a+m*d)
     (inside : ∀ j : Nat, j < 4 → j ≠ m → n ≤ a+j*d ∧ a+j*d < 22) :
     m = 0 ∧ d ≤ 7 := by
   have first : m = 0 := by
-    by_contra h
-    have h0 := (inside 0 (by decide) (Ne.symm h)).1
-    simp only [Nat.zero_mul,Nat.add_zero] at h0
-    omega
+    by_cases h : m = 0
+    · exact h
+    · have h0 := (inside 0 (by decide) (Ne.symm h)).1
+      simp only [Nat.zero_mul,Nat.add_zero] at h0
+      omega
   subst m
   have h3 := (inside 3 (by decide) (by decide)).2
   exact ⟨rfl,by omega⟩
@@ -56,10 +57,11 @@ theorem right_shape {i a d m : Nat} (side : 45 ≤ i) (place : m < 4) (query : i
     (inside : ∀ j : Nat, j < 4 → j ≠ m → a+j*d < 45) :
     m = 3 ∧ d ≤ 22 := by
   have last : m = 3 := by
-    by_contra h
-    have h3 := inside 3 (by decide) (Ne.symm h)
-    have compared : m*d ≤ 3*d := Nat.mul_le_mul_right d (by omega)
-    omega
+    by_cases h : m = 3
+    · exact h
+    · have h3 := inside 3 (by decide) (Ne.symm h)
+      have compared : m*d ≤ 3*d := Nat.mul_le_mul_right d (by omega)
+      omega
   subst m
   have h2 := inside 2 (by decide) (by decide)
   exact ⟨rfl,by omega⟩
