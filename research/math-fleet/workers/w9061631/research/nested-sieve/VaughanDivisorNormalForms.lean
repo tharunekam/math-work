@@ -238,7 +238,10 @@ theorem first_five_power_iff (e : ℕ) : branch (5^e) 1 ↔ 2≤e := by
       refine ⟨6,2,3,?_⟩
       decide
     have out := branch_scale_same (by positivity : 0<5^j) base
-    have form : 5^e=5^j*25 := by rw [split,pow_add]; norm_num
+    have form : 5^e=5^j*25 := calc
+      5^e = 5^(j+2) := congrArg (fun z : ℕ => (5:ℕ)^z) split
+      _ = 5^j*5^2 := pow_add _ _ _
+      _ = _ := by norm_num
     simpa only [form] using out
 
 end SierpinskiNormalForms
