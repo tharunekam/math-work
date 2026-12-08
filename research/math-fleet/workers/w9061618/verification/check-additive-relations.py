@@ -14,7 +14,7 @@ stage = root / "src"
 stage.mkdir(parents=True, exist_ok=True)
 env = {**os.environ, "LEAN_PATH": str(stage)}
 sources = {}
-modules = "SparseHeightTags BinaryHeightMaximum" if binary else "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CollisionWitness CollisionCoordinates SparseHeightTags SparseHeightRelations"
+modules = "SparseHeightTags BinaryHeightMaximum BinaryHeightPair" if binary else "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CollisionWitness CollisionCoordinates SparseHeightTags SparseHeightRelations"
 for module in modules.split():
     filename = module + ".lean"
     location = source + "/" + filename
@@ -33,9 +33,11 @@ for module in modules.split():
     result.check_returncode()
     if b"sorryAx" in result.stdout or b"sorryAx" in result.stderr:
         raise ValueError(module + " failed axiom audit")
-    if module == modules.split()[-1]:
+    if module in ("SparseHeightRelations", "BinaryHeightMaximum", "BinaryHeightPair"):
         messages = [json.loads(line)["data"] for line in result.stdout.splitlines() if line.strip()]
-        namespace, names = ("BinaryHeight", ["max_height", "half_word"]) if binary else ("HeightTags", ["collision_reflects", "collision_iff"])
+        namespace, names = {"BinaryHeightMaximum": ("BinaryHeight", ["max_height", "half_word"]),
+                            "BinaryHeightPair": ("BinaryHeight", ["pair_iff"]),
+                            "SparseHeightRelations": ("HeightTags", ["collision_reflects", "collision_iff"])}[module]
         for theorem in names:
             relevant = [line for line in messages if namespace + "." + theorem + "'" in line]
             assert len(relevant) == 1, (theorem, relevant)

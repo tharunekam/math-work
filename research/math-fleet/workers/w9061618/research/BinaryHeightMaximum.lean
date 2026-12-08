@@ -95,7 +95,7 @@ theorem half_word {q u : Nat → Nat} {h : Nat} (pos : ∀ j, 0<q j)
     have upper: u k<q k := (hv.1 k (by omega)).2
     have cap:=radix_lower q k
     have room:=Nat.mul_le_mul_left v (show (u k+1)*2 ≤ radix q k by omega)
-    rw [←Nat.mul_assoc,Nat.mul_succ] at room
+    rw [←Nat.mul_assoc,Nat.mul_succ v (u k)] at room
     change 2*(prefix (radix q) (packed q u (k+1)) k+v*packed q u (k+1) k)<v*radix q k
     simp only [packed,top,Nat.mul_zero,Nat.add_zero]
     change prefix (radix q) (packed q u (k+1)) k<v at low
