@@ -28,13 +28,13 @@ def H2 : Prop :=
       a ∣ x ∧ b ∣ x ∧ ((5*x-p) ∣ a+b ∨ (5*x-p) ∣ a+p*b)
 
 theorem main : H1 → H2 → OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1.H2 := by
-  intro mixed remaining k prime base low h4 h9 h14 adaptive nested masks
-  let p := 1260*k+1
+  intro mixed remaining k p prime base low h4 h9 h14 adaptive nested masks
   by_cases factors : ∃ c a : ℕ, c*a ∣ (p+19)/20 ∧ (c%19=7 ∨ c%19=11) ∧
       a%19≠1 ∧ a%19≠7 ∧ a%19≠11
   · obtain ⟨c,a,hca,hc,ha⟩ := factors
-    have base20 : p%20=1 := by dsimp [p]; omega
-    exact mixed p c a base20 (by dsimp [p]; omega) hca hc ha
+    have base20 : p%20=1 := by
+      rw [←Nat.mod_mod_of_dvd p (by decide : 20∣278460),base]
+    exact mixed p c a base20 (by omega) hca hc ha
   · exact remaining k prime base low h4 h9 h14 adaptive nested masks factors
 
 end OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1_H2_R1

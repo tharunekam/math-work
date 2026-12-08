@@ -26,9 +26,9 @@ def H2 : Prop :=
       a ∣ x ∧ b ∣ x ∧ ((5*x-p) ∣ a+b ∨ (5*x-p) ∣ a+p*b)
 
 theorem main : H1 → H2 → OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.H2 := by
-  intro finite tail k prime base low h4 h9 h14 hadaptive hnested masks
-  by_cases small : 1260*k+1 ≤ 100000000000000000
-  · exact finite (1260*k+1) low small base masks
-  · exact tail k prime base (by omega) h4 h9 h14 hadaptive hnested masks
+  intro finite tail k p hp base low h4 h9 h14 hadaptive hnested masks
+  by_cases small : p ≤ 100000000000000000
+  · exact finite p low small base masks
+  · exact tail k hp base (Nat.lt_of_not_ge small) h4 h9 h14 hadaptive hnested masks
 
 end OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1
