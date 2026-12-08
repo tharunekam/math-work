@@ -33,6 +33,22 @@ noncomputable def jointOriginalProbeTest {n : ℕ} {V K : Type*} [AddCommGroup V
     (∏ j : Fin n, if pairForm s j w=0 then (1:ℂ) else 0)*
     (bandTriangle I (a (w (targetProbeSite s false))-b):ℂ))
 
+
+theorem joint_original_probe_test_values {n : ℕ} {V K : Type*} [AddCommGroup V] [AddCommGroup K]
+    [DecidableEq K] (a : V →+ K) (b : K) (I : Finset K) (w : HiddenProbeSite n → V) :
+    jointOriginalProbeTest a b I w =
+      ∏ s : Bool, ((if w (targetProbeSite s false)=w (targetProbeSite s true) then (1:ℂ) else 0)*
+        (∏ j : Fin n, if w (pairProbeSite s j false)+w (pairProbeSite s j true)=
+          w (sharedProbeSite j)+w (targetProbeSite s false) then (1:ℂ) else 0)*
+        (bandTriangle I (a (w (targetProbeSite s false))-b):ℂ)) := by
+  classical
+  have dupl (s : Bool) : duplicateForm s w=0 ↔ w (targetProbeSite s false)=w (targetProbeSite s true) := sub_eq_zero
+  have law (s : Bool) (j : Fin n) : pairForm s j w=0 ↔
+      w (pairProbeSite s j false)+w (pairProbeSite s j true)=w (sharedProbeSite j)+w (targetProbeSite s false) := by
+    change _-w (sharedProbeSite j)-w (targetProbeSite s false)=0 ↔ _
+    rw [sub_eq_zero,sub_eq_iff_eq_add,add_comm (w (targetProbeSite s false))]
+  simp only [jointOriginalProbeTest,dupl,law]
+
 /-- The whole repeated-label test for both ends of the physical correlation
 costs one unit of Fourier algebra, including the shared probes and all pair sums. -/
 theorem joint_original_probe_test_algebra {n : ℕ} {V K : Type*} [Fintype V] [AddCommGroup V]
