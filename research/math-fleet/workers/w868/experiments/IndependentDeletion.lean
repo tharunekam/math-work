@@ -2,6 +2,9 @@ module
 prelude
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! # Independent vertex deletion and the finite edge budget -/
 
 public section
 

@@ -1,5 +1,9 @@
 import W868Draft.SquareListExtension
 import W868Draft.FourCycleAtFourteen
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import Mathlib.Data.Fin.VecNotation
+
+/-! # Four-colour extension across a low-degree four-cycle -/
 
 namespace W868.CriticalBlocks
 open SimpleGraph Finset W868.SquareListExtension
@@ -39,7 +43,9 @@ private theorem glue_square (G : SimpleGraph V) (t : Fin 4 ↪ V) (c : V → Fin
     exact ⟨i,e⟩
   let d (x : V) : Fin 4 := if h : x ∈ U then p (Classical.choose (index h)) else c x
   have assigned (i) : d (t i) = p i := by
-    simp [d, mem i]
+    change (if h : t i ∈ U then p (Classical.choose (index h)) else c (t i)) = p i
+    rw [dif_pos (mem i)]
+    exact congrArg p (t.injective (Classical.choose_spec (index (mem i))))
   have cross (i) {y : V} (hy : y ∉ U) (edge : G.Adj (t i) y) : p i ≠ c y := by
     intro eq
     have h := pal i
