@@ -37,7 +37,7 @@ theorem true_row_fourth_between_density_powers {p : ℕ} [Fact p.Prime] (D : Fin
         Finset.expect_congr rfl (fun x _ => real_expect_pair (fun y z => f x*f y*f z))
       _ = _ := by
         simp only [← Finset.mul_expect,← Finset.expect_mul]
-        change ((density D)*(density D))*(density D)=(density D)^3
+        dsimp only [density,f]
         ring
 
 /-- A practically checkable hypothesis only on the number of holes in the
