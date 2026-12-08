@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "lemmas/SunDistinctObstructions.lean": "8cec3060b6be421c6257247be925595ea91fa3191329cc1710103cac2304bd5e"
+  },
+  "audit_source": "module\nprelude\nimport lemmas.SunDistinctObstructions\n#print axioms SunDistinctObstructions.paired_injection\n#print axioms SunDistinctObstructions.counted\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.092
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunDistinctObstructions.olean",
+        "lemmas/SunDistinctObstructions.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.282
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunDistinctObstructions"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunDistinctObstructions\n",
+      "stderr": "",
+      "seconds": 0.264
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunDistinctObstructions.paired_injection' depends on axioms: [Classical.choice]\n'SunDistinctObstructions.counted' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.092
+    }
+  ]
+}

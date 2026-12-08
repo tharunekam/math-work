@@ -23,7 +23,7 @@ If an odd residual 1 modulo 4 is preferred on every input, take respectively (4,
 
 ### Good primes in increasing order
 
-Maintain five offsets α9^(b+j)+β25ᵈ, for j from zero through four. Start with b≥2. Process the ordinary primes in increasing order, preserving residues at previously processed prime cubes. Let m be the least common multiple of their totients, initially 1. Every factor of m is smaller than the next prime p, so p∤m.
+Maintain five offsets α9^(b+j)+β25ᵈ, for j from zero through four. Start with b≥2. Process the ordinary primes in increasing order, preserving residues at previously processed prime cubes. Let m be the least common multiple of their totients, initially 1. Every prime divisor of m is smaller than the next prime p, so p∤m.
 
 For a unit base g with g^(p−1)≢1 mod p² put H=m(p−1). The element w=g^H is 1 modulo p and different from 1 modulo p². Indeed, raising 1+pu with p∤u to m gives 1+mpu modulo p². Its powers run through every residue equal to 1 modulo p, taken modulo p³. To see this, w^p is 1+p²u' modulo p³ with p∤u' by the binomial theorem for odd p. The order of w modulo p³ is p². This proves the assertion since the subgroup has p² elements.
 
