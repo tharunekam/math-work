@@ -52,7 +52,7 @@ theorem volume_step (k : ℕ) : volume k + (k+1) ≤ volume (k+1) ∧
 theorem volume_bounds (k : ℕ) :
     k*(k+1) ≤ 2*volume k ∧ 2*volume k ≤ k*(k+3) := by
   induction k with
-  | zero => norm_num [volume,mass]
+  | zero => decide
   | succ k ih =>
     obtain ⟨lo,hi⟩ := volume_step k
     change (k+1)*(k+1+1) ≤ 2*volume (k+1) ∧ 2*volume (k+1) ≤ (k+1)*(k+1+3)

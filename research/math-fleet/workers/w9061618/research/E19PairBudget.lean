@@ -31,7 +31,7 @@ theorem total_pairs {n : ℕ} (L : Finset (Finset (Fin n)))
       obtain ⟨i,j,ne,rfl⟩ := Finset.card_eq_two.mp two
       obtain ⟨b,hb,hi,hj⟩ := cover i j ne
       apply Finset.mem_biUnion.mpr
-      exact ⟨b,hb,Finset.mem_powersetCard.mpr ⟨by simpa using And.intro hi hj,two⟩⟩
+      exact ⟨b,hb,Finset.mem_powersetCard.mpr ⟨Finset.insert_subset_iff.mpr ⟨hi,Finset.singleton_subset_iff.mpr hj⟩,two⟩⟩
   have count := congrArg Finset.card allPairs
   simpa only [Finset.card_biUnion disjoint,Finset.card_powersetCard,Finset.card_univ,Fintype.card_fin] using count
 

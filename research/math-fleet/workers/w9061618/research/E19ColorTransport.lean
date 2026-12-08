@@ -45,7 +45,7 @@ theorem completion_large {L : Family}
     obtain ⟨b,hb,hi,hj⟩ := cover i j ne
     have sub : a ⊆ b := by
       rw [eq]
-      simpa using And.intro hi hj
+      exact Finset.insert_subset_iff.mpr ⟨hi,Finset.singleton_subset_iff.mpr hj⟩
     by_cases big : 3 ≤ b.card
     · exact False.elim (free b (mem_large.mpr ⟨hb,big⟩) sub)
     · have same : a = b := Finset.eq_of_subset_of_card_le sub (by omega)

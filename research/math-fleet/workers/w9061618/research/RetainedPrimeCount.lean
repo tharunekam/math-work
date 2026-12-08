@@ -29,12 +29,11 @@ theorem retained {word : ℕ → ℕ} {survives : ℕ → Prop} (erased : List �
       exact ⟨⟨wpos,wbound⟩,p,safe,rfl⟩
     · intro p hp r hr eq
       exact injective (info hp).1 (info hr).1 eq
-    · exact (Set.finite_Icc _ _).subset Set.inter_subset_left
   have pcount := (Finset.card_le_card_sdiff_add_card (s:=Nat.primesLE n) (t:=Finset.range (2^B)))
   rw [Nat.primesLE_card_eq_primeCounting,Finset.card_range] at pcount
   change Nat.primeCounting n ≤ U.card+2^B at pcount
   have deletion : U.card≤S.card+D.card := Finset.card_le_card_sdiff_add_card
-  have dcount : D.card≤erased.length := List.toFinset_card_le
+  have dcount : D.card≤erased.length := List.toFinset_card_le erased
   exact le_trans pcount (Nat.add_le_add_right (le_trans deletion (Nat.add_le_add captured dcount)) _)
 
 /-- The prime numerator survives whenever the erased labels and the initial
