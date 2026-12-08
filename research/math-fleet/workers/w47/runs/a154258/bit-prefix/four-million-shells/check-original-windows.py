@@ -16,6 +16,8 @@ version=read_cmd(formal,["lean","--version"])
 root=proof/"research/math-fleet/workers/w47/runs/a154258/bit-prefix/"
 targets=["FourMExact","FourMThreeOriginals"]
 sources={p.stem:p for folder in [root,root/"four-million-shells"] for p in folder.glob("*.lean")}
+# DivisorBasis imports this certificate from the sibling source directory.
+sources["GeometricMask"] = root.parent / "prime-mask" / "GeometricMask.lean"
 deps={}
 def discover(name):
     if name in deps:
