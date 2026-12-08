@@ -1,5 +1,5 @@
 import OriginalFrequentCyclicEnergy
-import PackedOriginalWindows
+import CyclicGridIndexLaw
 
 namespace E138Regularity.Higher
 open Finset Complex Polynomial OMA.PhysicalPolarization
@@ -28,12 +28,7 @@ theorem genuine_disjoint_progression_grid {p K:ℕ} [Fact p.Prime]
       (Fintype.card (ZMod p):ℝ)*(∑ j:Fin (p/K),score (shift j a)) at wm
     rw [mark] at wm
     simpa [score,Finset.sum_boole,ZMod.card] using wm
-  have quotient : 1≤p/K := by exact (Nat.le_div_iff_mul_le length).mpr (by simpa using fit)
-  have remainder:=Nat.mod_lt p length
-  have euclid:=Nat.mod_add_div p K
-  have halfN:p≤2*(K*(p/K)) := by
-    have kl:K≤K*(p/K):=by simpa using Nat.mul_le_mul_left K quotient
-    omega
+  have halfN:=true_grid_half_cover length fit
   have half:(p:ℝ)≤2*((K:ℝ)*((p/K:ℕ):ℝ)):=by exact_mod_cast halfN
   have scale:=mul_le_mul_of_nonneg_left mass (by positivity : 0≤2*(K:ℝ))
   have left:=mul_le_mul_of_nonneg_right half (by positivity : 0≤(V.card:ℝ))
@@ -43,17 +38,6 @@ theorem genuine_disjoint_progression_grid {p K:ℕ} [Fact p.Prime]
     have strict:=mul_lt_mul_of_pos_left bad hp
     nlinarith only [strict,left,scale]
   refine ⟨a,J,cover,fun j hj=>(mem_filter.mp hj).2,?_⟩
-  rintro ⟨i,u⟩ ⟨j,v⟩ he
-  change a+q*((i.val*K+u.val:ℕ):ZMod p)=a+q*((j.val*K+v.val:ℕ):ZMod p) at he
-  have cancel:=mul_left_cancel₀ nonzero (add_left_cancel he)
-  have below (j:Fin (p/K)) (v:Fin K) : j.val*K+v.val<p := by
-    calc
-      _ < (j.val+1)*K := by rw [Nat.succ_mul];exact Nat.add_lt_add_left v.isLt _
-      _ ≤ (p/K)*K := Nat.mul_le_mul_right K j.isLt
-      _ ≤ _ := Nat.div_mul_le_self p K
-  have indices:=congrArg ZMod.val cancel
-  rw [ZMod.val_natCast_of_lt (below i u),ZMod.val_natCast_of_lt (below j v)] at indices
-  obtain ⟨sameJ,sameU⟩:=short_grid_index_unique K i.val j.val u.val v.val u.isLt v.isLt indices
-  exact Prod.ext (Fin.ext sameJ) (Fin.ext sameU)
+  exact original_grid_index_injective a q nonzero
 
 end E138Regularity.Higher
