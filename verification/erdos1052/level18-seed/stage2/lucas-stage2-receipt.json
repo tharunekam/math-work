@@ -1,0 +1,28 @@
+{
+  "program": "lucas-stage2.cpp",
+  "source_sha256": "822465ff41f3e3497aa7c0193bf1f17367be123ad86514523c2814d332390912",
+  "stage_one_trace_file": "lucas4096.hex",
+  "stage_one_trace_text_sha256": "189fe2a399e12a8505200e9bf7aa8674644af0ff78d4be164f5150e8576fabce",
+  "trace_mod_1000000007": 360706173,
+  "build": {
+    "command": "c++ -O3 -std=c++17 -Wall -Wextra -Werror lucas-stage2.cpp -lgmpxx -lgmp -o lucas-stage2",
+    "exit_code": 0
+  },
+  "environment": {
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "gmp": "6.3.0"
+  },
+  "self_test": {
+    "command": "./lucas-stage2 --self-test",
+    "exit_code": 0,
+    "stdout": "controls=passed positive_factors=29,47 direct_trace_checks=passed whole_modulus=recognized\n",
+    "stderr": ""
+  },
+  "full": {
+    "command": "./lucas-stage2 lucas4096.hex",
+    "exit_code": 0,
+    "stdout": "trace_mod_1000000007=360706173 B1=4096 B2=16384 stride=210 batch=64\nbatch=1 differences=64 gcd=1\nbatch=2 differences=64 gcd=1\nbatch=3 differences=64 gcd=1\nbatch=4 differences=64 gcd=1\nbatch=5 differences=64 gcd=1\nbatch=6 differences=64 gcd=1\nbatch=7 differences=64 gcd=1\nbatch=8 differences=64 gcd=1\nbatch=9 differences=64 gcd=1\nbatch=10 differences=64 gcd=1\nbatch=11 differences=64 gcd=1\nbatch=12 differences=64 gcd=1\nbatch=13 differences=64 gcd=1\nbatch=14 differences=64 gcd=1\nbatch=15 differences=64 gcd=1\nbatch=16 differences=54 gcd=1\nprimes=1336 differences=1014 batches=16 nonunit_intersections=0\n",
+    "stderr": "",
+    "elapsed_seconds": 27.99
+  }
+}

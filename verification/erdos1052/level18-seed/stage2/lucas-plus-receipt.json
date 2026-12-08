@@ -1,0 +1,104 @@
+{
+  "modulus": "(53^262144+1)/2",
+  "P": 51,
+  "Q": 1,
+  "discriminant": 2597,
+  "exponent": "lcm(1,...,B)",
+  "source": "lucas-plus.cpp",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "build": {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "lucas-plus.cpp",
+      "-lgmpxx",
+      "-lgmp",
+      "-o",
+      "lucas-plus"
+    ],
+    "exit_code": 0
+  },
+  "checkpoints": [
+    {
+      "B": 64,
+      "lcm_bit_length": 90,
+      "lcm_mod_1000000007": 722682648,
+      "trace_mod_1000000007": 11335602,
+      "gcd": 1
+    },
+    {
+      "B": 256,
+      "lcm_bit_length": 363,
+      "lcm_mod_1000000007": 133775269,
+      "trace_mod_1000000007": 489880061,
+      "gcd": 1
+    },
+    {
+      "B": 1024,
+      "lcm_bit_length": 1479,
+      "lcm_mod_1000000007": 47403918,
+      "trace_mod_1000000007": 867894305,
+      "gcd": 1
+    },
+    {
+      "B": 4096,
+      "lcm_bit_length": 5925,
+      "lcm_mod_1000000007": 438502120,
+      "trace_mod_1000000007": 360706173,
+      "gcd": 1
+    }
+  ],
+  "full_modulus_cross_check": "At B=64, binary powering in (Z/NZ)[T]/(T^2-51*T+1) independently matched the entire GMP residue, not just its small fingerprint.",
+  "independent_companion_matrix_source": "from math import gcd, lcm\n\ndef product(x, y, n):\n    a, b, c, d = x\n    e, f, g, h = y\n    return ((a*e+b*g)%n, (a*f+b*h)%n, (c*e+d*g)%n, (c*f+d*h)%n)\n\ndef trace(index, n):\n    r = (1, 0, 0, 1)\n    p = (51, -1, 1, 0)\n    while index:\n        if index & 1:\n            r = product(r, p, n)\n        p = product(p, p, n)\n        index //= 2\n    return (r[0] + r[3]) % n\n\nfor p, bound in ((167, 64), (1307, 256)):\n    n = p*8423\n    e = lcm(*range(1, bound + 1))\n    assert pow(2597, (p-1)//2, p) == p-1\n    assert e % (p+1) == 0\n    assert pow(2, e, p) != 1\n    assert gcd(trace(e,n)-2,n) == p\n    print(f'B={bound} nonresidue_control={p} lucas_gcd={p} base2_stage1_misses=True')\nn = 8423*32843\ne = lcm(*range(1, 4097))\nassert gcd(trace(e,n)-2,n) == 1\nprint('B=4096 negative_control_gcd=1')\n",
+  "independent_companion_matrix_controls": {
+    "command": [
+      "python3",
+      "-c",
+      "<independent_companion_matrix_source>"
+    ],
+    "exit_code": 0,
+    "stdout": "B=64 nonresidue_control=167 lucas_gcd=167 base2_stage1_misses=True\nB=256 nonresidue_control=1307 lucas_gcd=1307 base2_stage1_misses=True\nB=4096 negative_control_gcd=1\n",
+    "stderr": ""
+  },
+  "source_sha256": "ef8e5eb2ba0f2ad7d8caa5f5be777ae4d4b96da655550fc02ae2be8ac2469785",
+  "initial_run": {
+    "source_sha256": "3f30441f3c0a224993d4f44f72695e1753555b368eecfb2f21577b00c7c8608d",
+    "receipt_sha256": "f5aa588bbec381425441a9de7959ab966c49b933bdd92bc1eafc189153e37dc7",
+    "command": [
+      "./lucas-plus"
+    ],
+    "exit_code": 0,
+    "stdout": "GMP=6.3.0 P=51 Q=1 D=2597 gcd_D_N=1 N_bits=1501539\nB=64 exponent_bits=90 trace_mod_1000000007=11335602 gcd=1 independent_quadratic_trace=matched\nB=256 exponent_bits=363 trace_mod_1000000007=489880061 gcd=1\nB=1024 exponent_bits=1479 trace_mod_1000000007=867894305 gcd=1\nB=4096 exponent_bits=5925 trace_mod_1000000007=360706173 gcd=1\n"
+  },
+  "self_test": {
+    "command": [
+      "./lucas-plus",
+      "--self-test"
+    ],
+    "exit_code": 0,
+    "stdout": "linear_and_quadratic_controls=2525 positive_B64=19 transition_B64=1 transition_B256=347 negative_B4096=1\n"
+  },
+  "run": {
+    "command": [
+      "./lucas-plus",
+      "--export-stage1",
+      "check-only/lucas4096-cli.hex"
+    ],
+    "exit_code": 0,
+    "stdout": "GMP=6.3.0 P=51 Q=1 D=2597 gcd_D_N=1 N_bits=1501539\nB=64 exponent_bits=90 trace_mod_1000000007=11335602 gcd=1 independent_quadratic_trace=matched\nB=256 exponent_bits=363 trace_mod_1000000007=489880061 gcd=1\nB=1024 exponent_bits=1479 trace_mod_1000000007=867894305 gcd=1\nB=4096 exponent_bits=5925 trace_mod_1000000007=360706173 gcd=1\n"
+  },
+  "export": {
+    "format": "canonical lowercase hexadecimal without prefix followed by one LF",
+    "file_bytes": 375385,
+    "hex_digits": 375384,
+    "sha256": "189fe2a399e12a8505200e9bf7aa8674644af0ff78d4be164f5150e8576fabce",
+    "integer_bit_length": 1501535,
+    "residue_mod_1000000007": 360706173,
+    "residue_mod_1000000009": 937027562,
+    "independent_direct_index_check": "With E=lcm(1..4096), one call lucas(51,E,N) produced byte-for-byte the same trace export as the staged V_increment(V_previous(51)) replay."
+  }
+}
