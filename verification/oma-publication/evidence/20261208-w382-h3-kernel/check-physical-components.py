@@ -80,7 +80,18 @@ def main():
     pinned = git("rev-parse", "HEAD")
     output = Path("physical-kernel-receipts").resolve()
     outcomes = []
-    for src, prefix in FILES.items():
+    requested = sys.argv[2:]
+    if requested:
+        allowed = {
+            "rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean",
+            "rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean",
+        }
+        if len(set(requested)) != len(requested) or not set(requested) <= allowed:
+            raise ValueError("unexpected translated-certificate module selection")
+        modules = [(src, "") for src in requested]
+    else:
+        modules = FILES.items()
+    for src, prefix in modules:
         try:
             outcomes.append(check(compiler, version, pinned, BASE / src, prefix, output))
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
