@@ -1,4 +1,5 @@
 'use strict';
+function rangeSecant(p,D,l,h){let a=0n,b=0n,c=0n,d=0n,k=D;for(let i=p.length-1;i>=0;i--){const na=k*p[i]+(a<0n?h:l)*a,nb=k*p[i]+(b<0n?l:h)*b,nc=a+(c<0n?h:l)*c,nd=b+(d<0n?l:h)*d;a=na;b=nb;c=nc;d=nd;k*=D;}return [c,d];}
 function rootCorridors(polys,bits=112){
  const S=1n<<BigInt(bits),abs=a=>a<0n?-a:a,g=(a,b)=>b?g(b,a%b):abs(a),sg=a=>a<0n?-1n:a>0n?1n:0n,mx=(a,b)=>a>b?a:b;
  const trim=p=>{while(p.length&&!p.at(-1))p.pop();return p;},primitive=(p,lead=false)=>{trim(p);if(!p.length)return p;const d=p.reduce(g,0n)*(lead?sg(p.at(-1)):1n);return p.map(x=>x/d);};
@@ -25,6 +26,7 @@ function rootCorridors(polys,bits=112){
     const n=G.length-1;let low=0n,high=0n;
     for(let i=1;i<=n;i++){const c=BigInt(i)*G[i]*S**BigInt(n-i),a=l**BigInt(i-1),b=r**BigInt(i-1);low+=c*(c>=0n?a:b);high+=c*(c>=0n?b:a);}
     if(low<=0n&&high>=0n)throw Error('uncertified unique root in corridor');
+    const horner=rangeSecant(G,S,l,r);if(horner[0]<=0n&&horner[1]>=0n)throw Error('uncertified Horner secant');
     const signs=F.map(f=>pos(homogeneous(f,[l,r],[S,S])));boxes.push({l:String(l),r:String(r),slope:low>0n?1:-1,excludedSigns:signs});}
  exclude(before,end);
  return {bits,carrier:G.map(String),quotients:multipliers.map(p=>p.map(String)),segments,boxes,tail:[String(end),pos(homogeneous(G,[end,1n],[S]))]};
