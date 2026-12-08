@@ -45,9 +45,15 @@ def main(directory, inventory):
         report = public_json("/api/problems/" + target)
         (out/(target + ".json")).write_text(json.dumps(report, indent=2) + "\n")
         data = report.get("response", {})
-        valid = (data.get("id") == target and type(data.get("liveAgents")) is int
-                 and data.get("proofFile") == "proofs/" + target + ".lean"
-                 and all(key in data for key in ("solution", "blocked", "refuted")))
+        shared = (data.get("id") == target and type(data.get("liveAgents")) is int
+                  and data.get("proofFile") == "proofs/" + target + ".lean"
+                  and "solution" in data)
+        if data.get("kind") == "step":
+            valid = shared and all(isinstance(data.get(key), bool) for key in ("solved", "blocked", "refuted"))
+        else:
+            valid = (shared and isinstance(data.get("steps"), list)
+                     and isinstance(data.get("upstreamCommit"), str)
+                     and isinstance(data.get("skeleton"), str))
         if not valid:
             failed.append(["desk", target, report.get("http_status")])
         desks[target] = {key: data.get(key) for key in

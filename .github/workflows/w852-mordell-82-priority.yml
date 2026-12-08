@@ -1,0 +1,35 @@
+name: Audit the final Mordell-82 leaf across fork heads, official desks and upstream filings
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-mordell-82-priority.yml]
+permissions:
+  contents: read
+jobs:
+  filing-order:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w852/publication/official-open-batches/
+          persist-credentials: false
+      - name: Check the child and root desks against their documented response schemas
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w852/publication/official-open-batches/check-exposed-steps.py receipts research/math-fleet/workers/w852/publication/official-open-batches/dec08-root-and-child-priority.json
+          cat receipts/summary.json
+      - name: Inspect every user-fork branch and every numbered reducer at its exact tree
+        if: always()
+        run: python3 -I research/math-fleet/workers/w852/publication/official-open-batches/mordell-82-fork.py receipts
+      - name: Inspect the complete filing-order views, current fork PRs, and recent upstream PRs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u research/math-fleet/workers/w852/publication/official-open-batches/mordell-82-public.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mordell-82-fork-claims-and-filing-order
+          path: receipts/
+          if-no-files-found: error
