@@ -30,7 +30,7 @@ def PackedOriginalQuadraticCorrelations {p : ℕ} [Fact p.Prime] (p' L : ℕ) (p
 /-- The ordinary fourth-cube mass itself suffices for a positive packed
 family of terminal quadratic windows. The new prime is selected after the
 original physical box, with change of scale at most a factor of two. -/
-theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) :
+theorem quantitative_fourth_cube_packed_rebased_windows (α : ℝ) (ap : 0<α) (a : ℕ) (a₁ : 1≤a) (a₂ : a≤2) :
     ∃ β : ℝ, 0<β ∧ β≤1 ∧ (α≤1 → (α/2)^938402940405061582≤β) ∧ ∃ C E B₀ : ℕ, 0<C ∧ 0<E ∧
       ∀ (B p : ℕ) [Fact p.Prime], C*(max B B₀+1)^E≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
@@ -38,7 +38,7 @@ theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) 
         ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0)) →
       ∃ (L p' : ℕ) (b : Fin 2 → ZMod p) (q : ZMod p),
         B≤L ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
-        ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
+        ∃ pr : p'.Prime, a*(3*(2*L))<p' ∧ p'≤2*(a*(3*(2*L))) ∧
           PackedOriginalQuadraticCorrelations p' L pr f b q β := by
   classical
   obtain ⟨γ,gp,gain,C,E,cp,ep,all⟩ := quantitative_polynomial_fourth_cube_original_endpoint α ap
@@ -53,8 +53,10 @@ theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) 
   intro B p inst room f hf mass
   letI : Fact p.Prime := inst
   obtain ⟨L,b,q,c,wide,side,qn,oldFit,drift,signal,_⟩ := all (max B B₀) p room f hf mass
-  obtain ⟨p',pr,lower,upper⟩ := Nat.exists_prime_lt_and_le_two_mul (3*(2*L)) (by omega)
+  obtain ⟨p',pr,lower,upper⟩ := Nat.exists_prime_lt_and_le_two_mul (a*(3*(2*L))) (Nat.mul_ne_zero (by omega) (by omega))
   letI : Fact p'.Prime := ⟨pr⟩
+  have minHost : 3*(2*L)≤a*(3*(2*L)) := by simpa only [one_mul] using Nat.mul_le_mul_right (3*(2*L)) a₁
+  have maxHost : a*(3*(2*L))≤2*(3*(2*L)) := Nat.mul_le_mul_right _ a₂
   have near : B₀≤p' := by
     have small : B₀≤L := (le_max_right _ _).trans wide
     omega
@@ -62,8 +64,20 @@ theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) 
   have logRoom : S≤Real.log (p':ℝ) := by
     simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos S) expRoom
   refine ⟨L,p',b,q,(le_max_left _ _).trans wide,side,qn,oldFit,drift,pr,lower,upper,?_⟩
-  exact biaffine_packed_terminal_inverse (by omega) side oldFit lower.le (by omega)
+  exact biaffine_packed_terminal_inverse (by omega) side oldFit (minHost.trans lower.le) (by omega)
     c f hf ZMod.stdAddChar b q qn bp bu logRoom ((min_le_right 1 γ).trans signal)
+
+theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) :
+    ∃ β : ℝ, 0<β ∧ β≤1 ∧ (α≤1 → (α/2)^938402940405061582≤β) ∧ ∃ C E B₀ : ℕ, 0<C ∧ 0<E ∧
+      ∀ (B p : ℕ) [Fact p.Prime], C*(max B B₀+1)^E≤p →
+      ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
+      (α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
+        ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0)) →
+      ∃ (L p' : ℕ) (b : Fin 2 → ZMod p) (q : ZMod p),
+        B≤L ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
+        ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
+          PackedOriginalQuadraticCorrelations p' L pr f b q β := by
+  simpa only [one_mul] using quantitative_fourth_cube_packed_rebased_windows α ap 1 le_rfl (by decide)
 
 /-- Positive-density packed terminal statement without recording the explicit input power. -/
 theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
