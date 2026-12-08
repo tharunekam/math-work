@@ -534,3 +534,7 @@ theorem rank_covers {s : Nat → Bool} (free : Free s 90) (left : count s 0 45 =
 end Erdos142Interval90.LeftTwentyThree
 
 end OMA.Erdos142P23Suffix
+
+#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.DirectionalAvailability.supports
+#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.LeftTwentyThree.choose_sound
+#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.LeftTwentyThree.rank_covers

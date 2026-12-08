@@ -45,7 +45,7 @@ for path,oid in refs:
     if name+".olean" not in restored: records[name],_=check(name,original(oid))
     else: records[name]={"original_object_sha256":restored[name+".olean"],"supplier_source":oid}
 info=json.loads(pathlib.Path("verification/oma-publication/evidence/20261208-w382-h1-outer-classifier/partition.json").read_bytes())
-src=original("bd82436fcd4ce05eafde2fa088ef1ae7cc90c955");records["OuterTail14"],output=check("OuterTail14",src)
+src=original("b7f2a3164aabf6495690a3276613a4a6ff537a6c");records["OuterTail14"],output=check("OuterTail14",src)
 axioms=dict(re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]",output,re.M))
 assert set(axioms)=={"FourTermInterval.OuterTwenty.fourteen_covers","FourTermInterval.OuterTwenty.fourteen_weight"}
 assert all(set(v.split(", "))<={"propext","Classical.choice","Quot.sound"} for v in axioms.values())
