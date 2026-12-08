@@ -25,7 +25,7 @@ function bank(chart){const {h,H}=chart;if(![1,2,4].includes(h))throw Error('unex
  const comps=new Map();const put=(x,y,j)=>{const g=gg(x,y);if(!g)return;x/=g;y/=g;if(x<0||x===0&&y<0){x=-x;y=-y;j=-j;}
  const [p,q]=intBez(x,y);if(x*p+y*q!==1)throw Error('bezout');for(let k=0;k<g;k++){const n=h*g,z=md(-j+h*k,n),a=gg(n,z),order=n/a,kp=z/a;const key=[x,y,kp,order].join();comps.set(key,{x,y,p,q,kp,order});}};
  for(let i=0;i<H.length;i++){const a=H[i];put(...a);for(let j=0;j<i;j++)for(const sig of [-1,1])put(...a.map((t,k)=>t+sig*H[j][k]));}
- return {G,comps:[...comps.values()]};}
+ return {G,comps:[...comps.values()],L,M,merge,mult,addM};}
 function multiplicity(F,c,h){const {x,y,p,q,kp,order}=c,n=h*order/gg(h,order),groups=new Map();for(const [u,v,j,a] of F){const alpha=u*p+v*q,beta=-u*y+v*x,phase=alpha*kp*(n/order)+j*(n/h);if(!groups.has(beta))groups.set(beta,[]);groups.get(beta).push([alpha,phase,a]);}
  let mult=0;for(;;){let all=true;for(const rows of groups.values()){if(!torsionZero(rows.map(([b,k,v])=>[k,BigInt(v)*(BigInt(b)**BigInt(mult))]),n)){all=false;break;}}if(!all)return mult;if(++mult>60)throw Error('multiplicity overflow');}}
 function specialize(F,s,swap,h){if(!F.length)return [];const ix=swap?0:1,iy=1-ix,lo=Math.min(...F.map(q=>q[iy])),hi=Math.max(...F.map(q=>q[iy])),v=Array(hi-lo+1).fill(0);for(const a of F)v[a[iy]-lo]=modp(v[a[iy]-lo]+a[3]*modp(ofroot(a[2],h)*pow(s,a[ix])));if(!v[0]||!v.at(-1))throw Error('bad specialization degree');return v;}
@@ -38,4 +38,4 @@ function scan(chart,s,swap,anchors=[0,1]){const {G,comps}=bank(chart),h=chart.h,
  if(one.length>1)unresolved.push({anchor:a,word:i,degree:one.length-1});}
  return {Fcount,factors,systems,unresolved};}
 
-module.exports={bank,scan};
+module.exports={bank,scan,multiplicity,specialize,rootCut,pg,pl,pd,pm,pp,mon,modp,inv,pow,ofroot,dec};
