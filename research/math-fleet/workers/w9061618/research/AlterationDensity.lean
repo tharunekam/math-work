@@ -15,19 +15,20 @@ theorem total_deletion_room (k : Nat) (hk : 4000≤k) :
   rw [←Nat.pow_add] at base
   exact Nat.le_trans base (Nat.pow_le_pow_right (by decide) (by omega))
 
+set_option exponentiation.threshold 600 in
 /-- Pass from all dyadic primes to surviving labels at exponent 7/17, after
 discarding the fixed initial range and the two-dimensional deletion table. -/
 theorem altered_prime_supply {M count D k : Nat} (hk : 4000≤k) (L : Nat)
     (hL : L=7*(k*k)/17) (est : 2^(L-1) ≤ (L-1)*count+L)
-    (total : count≤M+D+2^50) (deletions : D≤(k+1)*(k+1)*2^(2*(k*k)/5+2)) :
+    (total : count≤M+D+2^500) (deletions : D≤(k+1)*(k+1)*2^(2*(k*k)/5+2)) :
     2^(L-4*k) ≤ M := by
   let t:=L-4*k
   have sq := Nat.mul_le_mul_right k hk
-  have large : 52≤t := by dsimp [t]; omega
+  have large : 502≤t := by dsimp [t]; omega
   have room := Nat.le_trans deletions (total_deletion_room k hk)
   rw [←hL] at room
   have powerroom : 2^(t-2) ≤ 2^t := Nat.pow_le_pow_right (by decide) (by omega)
-  have cutoff : 2^50 ≤ 2^t := Nat.pow_le_pow_right (by decide) (by omega)
+  have cutoff : 2^500 ≤ 2^t := Nat.pow_le_pow_right (by decide) (by omega)
   have nz : 0<2^t := Nat.pow_pos (by decide)
   have kb : k ≤ 2^k := Nat.le_of_lt Nat.lt_two_pow_self
   have s := Nat.mul_le_mul kb kb
@@ -41,12 +42,13 @@ theorem altered_prime_supply {M count D k : Nat} (hk : 4000≤k) (L : Nat)
     have cap := Nat.mul_le_mul Lbound (show 3*2^t+1≤4*2^t by omega)
     have big : 2^(L-1) ≤ 2^(k+k)*(4*2^t) :=
       Nat.le_trans est (Nat.le_trans (Nat.add_le_add_right product L) (re ▸ cap))
-    have id : 2^(k+k)*(4*2^t) = 2^(k+k+2+t) := by rw [Nat.pow_add,Nat.pow_add,Nat.mul_assoc]
+    have id : 2^(k+k)*(4*2^t) = 2^(k+k+2+t) := by
+      rw [Nat.pow_add 2 (k+k+2) t,Nat.pow_add 2 (k+k) 2,Nat.mul_assoc]
     rw [id] at big
     have exponent : k+k+2+t<L-1 := by dsimp [t] at *; omega
     have strict := Nat.pow_lt_pow_right (by decide : 1<2) exponent
-    omega
-  · omega
+    exact False.elim ((Nat.not_lt_of_ge big) strict)
+  · exact Nat.le_of_not_gt bad
 
 theorem altered_stage_density {k M N : Nat} (hk : 4000≤k)
     (upper : N ≤ stageCutoff (k+1)) (lower : 2^(7*(k*k)/17-4*k) ≤ M) :
