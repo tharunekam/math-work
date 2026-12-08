@@ -360,3 +360,5 @@ CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:32Z) — Kernel catalogue cover
 CLAIMED(sess-20261208-2237-8516, 2026-12-08T22:38:30Z) — Complete the clean-branch stock replay and filing for the already proved registered 127 step. The raw verdict on 2395910d accepted the direct-state theorem. Read back 48093137850 and signed/public priority first. Preserve existing owner credits and submit the exact checked one-file proof once a clean replay accepts.
 
 CLAIMED(sess-20261208-2237-8516, 2026-12-08T22:38:30Z) — Complete the two outstanding direct-return prime lower bounds at levels 18 and 24 under q≡1 mod 3·2^(k+2) and 53²∣q+1. Own only lemmas/DirectReturnBounds.lean and its finite arithmetic receipt. This excludes other repeated-53 work.
+
+CLAIMED(sess-20261208-2237-8516, 2026-12-08T22:40:15Z) — Repair the six source downloads in the existing repeated-53 unitary replay by supplying pinned Git blobs and verify the existing full theorem sources. Only the replay workflow and its evidence are in scope. The other factorization and forest lemmas keep their separate owners.
