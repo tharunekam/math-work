@@ -1,0 +1,69 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "Repeated41TailPrattData",
+  "utc": "2026-12-08T17:07:52.787653+00:00",
+  "source_sha256": "ad54665fea8375dcdc75d3a672107cd770e2675cadd6d06a57ad2f5cdf85f707",
+  "source_git_blob": "b307b4dcd40993c00da8b66c3193e97cc95859c0",
+  "input_rows_sha256": "318f84cea96d2e218d38e29eb935f5d5799fa40051f661804f8b388703098580",
+  "imports_sha256": {
+    "Repeated41TailPratt": "36059d89e2b1076f3ddcb54ebcb4e13f21fcccdbdd55c7ceb727a0b258c4a5cc"
+  },
+  "object_sha256": "dec2e15040a1e12af0917f58930b92a39da0ff30637f4c470746b031253e6d74",
+  "object_bytes": 916728,
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.074
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/74af0096e8dc/lean-runtime/row-kernel-b0s72ma5/objects/Repeated41TailPrattData.olean",
+        "Repeated41TailPrattData.lean"
+      ],
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 14.751
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41TailPrattData"
+      ],
+      "stdin": "",
+      "stdout": "replaying Repeated41TailPrattData\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 11.892
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import Repeated41TailPrattData\n#print axioms Repeated41TailPrattData.nodes_checked\n#print axioms Repeated41TailPrattData.numbers_checked\n",
+      "stdout": "'Repeated41TailPrattData.nodes_checked' does not depend on any axioms\n'Repeated41TailPrattData.numbers_checked' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.496
+    }
+  ]
+}

@@ -43,7 +43,7 @@ def rec(known,anchors,absent,do_record=True):
             if do_record:rows.append({'anchors':c,'units':units,'overshoot':blocks,'divisors':divisors})
     upper=finite+ceil(scale*tail.numerator,tail.denominator)
     low=scale*required.numerator//required.denominator
-    return {'known':known,'remaining_anchors':anchors,'assumed_absent':absent,'necessary_strict_lower_units':low,'upper_units':upper,'finite_upper_units':finite,'contradiction':upper<low,'rows':rows}
+    return {'known':known,'remaining_anchors':anchors,'assumed_absent':absent,'necessary_strict_lower_units':low,'upper_units':upper,'finite_upper_units':finite,'fixed_euler_excess':ratio>=2,'contradiction':upper<low,'rows':rows}
 
 if __name__=='__main__':
     initial=[([26407],[1303,3361,8191,26407],[131071]),

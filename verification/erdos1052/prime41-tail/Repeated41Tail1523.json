@@ -1,0 +1,69 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "Repeated41Tail1523",
+  "utc": "2026-12-08T17:09:36.499438+00:00",
+  "source_sha256": "8f83bacd22b4dcf47f8e386fe85b544a64ed4539c4e4131cfc5b1b0e14bbf3d5",
+  "source_git_blob": "adb100e479ec5430ad5ef7975f337363ceac089a",
+  "input_rows_sha256": "318f84cea96d2e218d38e29eb935f5d5799fa40051f661804f8b388703098580",
+  "imports_sha256": {
+    "Repeated41TailPrattData": "ad54665fea8375dcdc75d3a672107cd770e2675cadd6d06a57ad2f5cdf85f707"
+  },
+  "object_sha256": "03ebef1d57e1dce25845005f15fd1d7c2a30592e3590ac3e910f0d7eabaa0d81",
+  "object_bytes": 1373784,
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.077
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/74af0096e8dc/lean-runtime/row-kernel-k8v4q78m/objects/Repeated41Tail1523.olean",
+        "Repeated41Tail1523.lean"
+      ],
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 15.953
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41Tail1523"
+      ],
+      "stdin": "",
+      "stdout": "replaying Repeated41Tail1523\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 16.134
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import Repeated41Tail1523\n#print axioms Repeated41Tail1523.rows_checked\n#print axioms Repeated41Tail1523.divisor_lower\n#print axioms Repeated41Tail1523.exponent_lower\n",
+      "stdout": "'Repeated41Tail1523.rows_checked' depends on axioms: [propext, Quot.sound]\n'Repeated41Tail1523.divisor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41Tail1523.exponent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.661
+    }
+  ]
+}
