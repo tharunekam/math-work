@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "056774ed2a6a30f68c5fd77bac8008251a6f3d6a",
-  "generation": 19,
+  "modern_claim": "7e106f32c33251e1e3401ed8862722e2c97d315e",
+  "generation": 20,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "8bad5b421d4bda448bc2b6a6c281f9f5a2ee8052",
+  "previous_worker": "974f249346f7699f75bb1fa0d2180910ffc35a08",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Investigate arbitrary scalar codes with the mixed-projection rank-cluster criterion: seek dichotomy between adaptive projected rank-list bounds with small linear kernel defect and a vertex restriction/alternative nonzero-curvature obstruction. Root remains open.",
+  "next_work": "Prove quantitative dichotomy for shifted rank balls without near-coisotropic affine flats: a large projected rank-list entropy deficit or alternative inexpensive restriction. Mean-rank compression eliminates entire low-rank affine flats, not arbitrary low-rank-generated spans.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -2239,5 +2239,65 @@
     "lean_status": "Four helper candidates, pending pinned hosted CI; analytic theorem, no stock root checker",
     "originality": "unconfirmed",
     "full_root_proved": false
+  },
+  "list_fiber_repair_handoff": {
+    "commit": "443c979b327b842185a665237740a47af4594e6b",
+    "integrated": true,
+    "hosted_run": 48134627039,
+    "status": "queued at current inspection; full analytic theorem"
+  },
+  "mean_rank_compression": {
+    "problem_id": "Erdos161.erdos_161.parts.i",
+    "generation": 20,
+    "claim": "7e106f32c33251e1e3401ed8862722e2c97d315e",
+    "status": "ANALYTIC_RESEARCH",
+    "root_proved": false,
+    "prior_handoff_integrated": "443c979b327b842185a665237740a47af4594e6b",
+    "research": "098011f632dff5dc879d2a8e5c91486d096f3a23",
+    "source_blobs": {
+      "RESEARCH.md": "c05887ef77defdc87cc8cce0cf59a2c713dd581c",
+      "audit.cjs": "364dd5aca703fbf982254b20e3575091ecb2115b",
+      "audit.stdout": "299998f1241195c0ee0b7278ff465dc946bacf82",
+      "MeanRankCompression.lean": "25e3164bf02eb99c7c0e2c3fe886421b61fb8531"
+    },
+    "result": "For any finite-field affine family of alternating forms of mean rank mu, common isotropic codimension <= floor(2 mu), via exact radical rank-sum inequality. For a coisotropic affine flat in a shifted rank ball B_T, graph-scale monochromatic clique Omega(m), even when every projected list deficit fails. Near-coisotropic flat with residual quotient O(sqrt(m)) also gives Omega(sqrt(m)); improves basis-sum pruning with no feature-dimension factor.",
+    "audit": {
+      "commit": "18dfc9a4522ab847086449dd408b543f5ff33415",
+      "command": "ECMAScript audit() equivalent to node audit.cjs; original source matched immutable GitHub readback byte for byte; second invocation of identical function produced identical results",
+      "executions": 2,
+      "counts": {
+        "exhaustivePairs": 4165,
+        "randomPairs": 10000,
+        "strictPairs": 11973,
+        "affineFamilies": 600,
+        "linearFamilies": 600,
+        "compressionSteps": 1191,
+        "potentialChecks": 1191,
+        "finalForms": 25168,
+        "nontrivialSavings": 352
+      }
+    },
+    "lean": {
+      "run": 48141700674,
+      "workflow_commit": "af256b2c2bd1b1f7ce4803b2d0f08303708324d2",
+      "status": "queued; four helper candidates only; no local Lean; full analytic rank theorem not formalized"
+    },
+    "prior_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "prior_candidate_observations": {
+      "48134627039": "queued",
+      "48118796730": "queued",
+      "48095023041": "queued",
+      "48098105793": "queued",
+      "48072556149": "queued"
+    },
+    "site": "2026-12-08 exact public root open and 0 agents; Brave requires originating browser context; W72 receipt endpoints and solved-elsewhere API inaccessible. Prior W72 reconciliation and W99 exclusions preserved.",
+    "originality": "unconfirmed",
+    "publication": "none; no root checker or READY_FOR_PUBLISH",
+    "next": "Prove quantitative dichotomy for shifted rank balls without near-coisotropic affine flats: a large projected rank-list entropy deficit or alternative inexpensive restriction. Mean-rank compression eliminates entire low-rank affine flats, not arbitrary low-rank-generated spans.",
+    "handoff_commit": "c881c40090d6f46962acfd11924d78048a52edb9"
   }
 }
