@@ -28,9 +28,17 @@ assert m==int(root["k"])*2**root["a"]+1 and 0<int(root["k"])<2**root["a"] and po
 f=[0,1]
 while f[-1]<=sq:f.append(f[-1]+f[-2])
 
-screen=read(HERE/"partial-B128-two-coordinate/complete-one-coordinate-screens.json")
+# Windows checkout may expand the single terminal LF to CRLF. Accept only
+# the exact pinned SHA256 after reversing that specific transport conversion.
+# Do not hash a reserialized JSON value or bypass the source identity check.
 summary=read(HERE/"partial-B128-two-coordinate/complete-one-coordinate-summary.json")
-assert sha256((HERE/"partial-B128-two-coordinate/complete-one-coordinate-screens.json").read_bytes()).hexdigest()==summary["compact_axes_sha256"]
+screen_bytes=(HERE/"partial-B128-two-coordinate/complete-one-coordinate-screens.json").read_bytes()
+expected=summary["compact_axes_sha256"]
+if sha256(screen_bytes).hexdigest()!=expected:
+    assert b"\r\n" in screen_bytes, "unexpected screen digest without CRLF"
+    screen_bytes=screen_bytes.replace(b"\r\n",b"\n")
+assert sha256(screen_bytes).hexdigest()==expected, "screen bytes do not match pinned LF source"
+screen=json.loads(screen_bytes)
 plan=[]
 for i,s,_ in screen["ordinary"]["rows"]:
     if s==0:continue
