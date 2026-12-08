@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "generation": 20,
+  "scope": "Exact finite counts on 8192 selected wheel classes intersected with the disjoint new upper unsigned-64-bit plateau, not all integers in the enclosing band. No root solution.",
+  "interval": [
+    "17000000000000001024",
+    "18446744073709551614"
+  ],
+  "modulus": "614889782588491410",
+  "classes": 8192,
+  "targets": 18922,
+  "shifts": 3301,
+  "indexed_pairs": 3310,
+  "survivor_range": [
+    131,
+    269
+  ],
+  "beam_width_per_parity": 4096,
+  "distinct_prime_occurrences": 629720,
+  "indexed_representations": 631446,
+  "min_distinct": 9,
+  "min_indexed": 9,
+  "minimizers": [
+    "17522092817220617275",
+    "17470107153326966515",
+    "17716642464690297505"
+  ],
+  "independent_residual_tests": 3867768,
+  "zero_counts": 0,
+  "commands": [
+    "python select.py > selection.json",
+    "g++ -std=c++17 -O3 -fopenmp census.cpp -o census",
+    "g++ -std=c++17 -O3 -fopenmp verify.cpp -o verify",
+    "OMP_NUM_THREADS=4 ./census > census.log",
+    "OMP_NUM_THREADS=4 ./verify > verify.log"
+  ],
+  "wall_seconds": {
+    "select": 18.5,
+    "census": 2.4,
+    "verify": 11.1
+  },
+  "resource_note": "Initial width 16384 per parity selection exceeded execution limit before output; no counts credited. Reduced width 4096 completed; full independent verifier reconstructs shifts and wheel survivor lists, proves counts against deterministic first 12 prime-base MR in this bounded domain. Primary seven bases and separate exponentiation. All histogram totals and weighted sums checked; zero absent.",
+  "prior_art": "Generation 19 census and verifier; expanded wheel through 47, new band above previous 10^19–1.1*10^19 band. Sorenson–Webster, Math. Comp. 86 (2017), 985–1003.",
+  "git_blobs": {
+    "select.py": "a02a9efc0edf7cfcdc03f1ea6704136ce40742f3",
+    "census.cpp": "8c552fbe2a8d7aa77a99b0c4967c2f13fe64a61a",
+    "verify.cpp": "5dc521d9f838b4ce4e536a2e7069f83460c06f2a",
+    "selection.json": "fcf9b9529b986466e9595c7c2e654897f8958d10",
+    "census.log": "f56e988eb7b14abf1578c70de430424537bd4526",
+    "verify.log": "b94727e0cad72a5d6c6bd0ed9c49316ba017b3d7"
+  },
+  "sha256": {
+    "select.py": "48307c0885479133101d80993673d5f3b931552bf501ab5953b33a245a5bd707",
+    "census.cpp": "c1ba86e51245d69a8adf8bb7ec792f151b1eaf93bd313f9e231324c52900d70c",
+    "verify.cpp": "8df0e0f7c00f1ab2ca22980fc3974529a7d4a1b91786d4e758b8373c42fa497f",
+    "selection.json": "538cf99ef8be1bc624d163f805b3af64e3158dc2bcaef42834db0648716cf85e",
+    "input.txt": "55685d71eda0f8e9dcb5cdb8559b9e9857533da99e299a919d1e6469795cfc98",
+    "counts.bin": "93981ade85152fcc7efb051f8e05083c0c4b53cdd7d82a7b0617dd28bc8ebfc8",
+    "census.log": "1e724eda858ee6bf045748eef8e1dbe8687c70ddfcbc466aeaa975900f26f2cb",
+    "verify.log": "53bac1225b25bb1a6a9da551e447974046f7b0e4fdc7c5fe8f711d496a83eded"
+  },
+  "input_bytes": 22746699,
+  "counts_bytes": 1335128,
+  "binary_evidence": "Reproducible from exact committed inputs; original local binary streams packaged separately, not Git-archived in this commit.",
+  "root_proved": false
+}
