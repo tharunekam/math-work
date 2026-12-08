@@ -1,0 +1,118 @@
+{
+  "scope": "Supplemental source-exact replay with the root reduction balance theorem as a verified original proof-body slice plus only the literal H2 declaration from the nine-level upstream ancestor. The unmodified stock checker is tracked separately.",
+  "upstream": "bd86bdee34a2c77d42485717c46a7efcc55367c3",
+  "parent_source_blob": "5d9e0e75c84af1a36f2391af649e301d25a35a2f",
+  "parent_H2_bytes_sha256": "4b7bfcf441b792ca0d4e23dd26ae19cd305b4e3cee9f636791a736dfd308ef04",
+  "temporary_interface": "import OMAReductions.R_Erdos1052_erdos_1052_R1\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\ndef H2 : Prop :=\n  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 → padicValNat 2 n ≤ A\n\nend OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\n",
+  "sources": {
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1": {
+      "hash": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+      "blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52"
+    },
+    "CheckedOddTable": {
+      "hash": "25948e8fdd09e3b51d9cc8c62c96b2615e158365636ace7b2254991e32a5b7a1",
+      "blob": "ad814e807c8376b8722dd38d527f9d7c496d65fa"
+    }
+  },
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.331
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.olean",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 139.535
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.olean",
+        "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 516.721
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CheckedOddTable.olean",
+        "CheckedOddTable.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3377.664
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+        "CheckedOddTable"
+      ],
+      "exit": 0,
+      "stdout": "replaying CheckedOddTable\nreplaying OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1\nreplaying OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3\n",
+      "stderr": "",
+      "seconds": 226.864
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "seconds": 256.754
+    }
+  ],
+  "audit": "import CheckedOddTable\nexample : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1 := OMA.solution\nexample : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2 := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main\n#print axioms OMA.solution\n#print axioms OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main\n",
+  "status": "passed",
+  "axioms": {
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_stock_status": "pending",
+  "source_provenance_receipt": "reduction-diagnostic.json",
+  "source_reproduction": "python replay-source-slice.py CANONICAL FORMAL EMPTY_OUTPUT",
+  "intermediate_child_olean_sha256": "7297ba364377f945949f135d2e2a4f1a62d3e5c79f1a89b9a5b15db769b170a2"
+}
