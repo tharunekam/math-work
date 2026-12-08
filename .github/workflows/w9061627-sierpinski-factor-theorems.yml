@@ -1,0 +1,66 @@
+name: Check the Sierpiński single-divisor and quadratic-factor theorems
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths:
+      - '.github/workflows/w9061627-sierpinski-factor-theorems.yml'
+      - 'research/math-fleet/workers/w9061627/verification/factor-theorems.py'
+      - 'research/math-fleet/workers/w9061627/research/SingleDivisor.lean'
+      - 'research/math-fleet/workers/w9061627/research/ReciprocalShift.lean'
+      - 'research/math-fleet/workers/w9061627/research/QuadraticDivisor.lean'
+      - 'research/math-fleet/workers/w9061627/research/QuadraticResidueTable.lean'
+      - 'research/math-fleet/workers/w9061627/research/CompositeFactorProducts.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-26-intel
+    timeout-minutes: 65
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      WORKER: research/math-fleet/workers/w9061627
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061627
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate the exact Mathlib release with its official cache
+        shell: bash
+        working-directory: mathlib
+        run: lake exe cache get
+      - name: Compile five independent files and print all original theorem axioms
+        run: python3 "worker/$WORKER/verification/factor-theorems.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-factor-theorems-${{ github.run_id }}
+          path: evidence
+          retention-days: 30

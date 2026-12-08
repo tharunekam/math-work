@@ -1,4 +1,3 @@
-import OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R1_H2_R2
 import Mathlib
 
 namespace SierpinskiCompositeFactorProducts
