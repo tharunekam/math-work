@@ -12,7 +12,8 @@ import sys
 OMA = "29bbc75a258897458ffe4845d25150294293815c"
 FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 ROOT = "Erdos687.erdos_687.parts.iii.R3"
-TARGET = "Fleet687.TranslatedPrimeStrip.right_strip"
+NAMESPACE = "Fleet687.TranslatedPrimeStrip"
+TARGETS = [f"{NAMESPACE}.{name}" for name in ("right_strip_exact", "right_strip", "left_strip_exact")]
 
 
 def git(path, *args):
@@ -35,7 +36,7 @@ def main():
     env = os.environ.copy()
     env["LEAN_PATH"] = os.pathsep.join(filter(None, [str(objects), env.get("LEAN_PATH")]))
     receipt = {"worker_commit": hash_source, "canonical_commit": OMA, "formal_conjectures_commit": FC,
-               "lean_version": version, "target": TARGET, "modules": []}
+               "lean_version": version, "targets": TARGETS, "modules": []}
     deps = [
         (canonical / "reductions" / (ROOT + ".lean"), "f4a910c71de93d91c9e57afcedd98fec9236aa67",
          objects / "OMAReductions" / ("R_" + ROOT.replace(".", "_") + ".lean")),
@@ -65,13 +66,15 @@ def main():
         (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         if run.returncode or "sorryAx" in stdout or "uses 'sorry'" in stdout:
             raise SystemExit(run.returncode or 1)
-    report = re.findall("'" + re.escape(TARGET) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", stdout)
-    if len(report) != 1:
-        raise ValueError("missing or repeated axiom report")
-    axioms = sorted(a.strip() for a in report[0].split(",") if a.strip())
-    if set(axioms) - {"Classical.choice", "propext", "Quot.sound"}:
-        raise ValueError(f"unexpected axioms: {axioms}")
-    receipt["axioms"] = axioms
+    receipt["axioms"] = {}
+    for target in TARGETS:
+        report = re.findall("'" + re.escape(target) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", stdout)
+        if len(report) != 1:
+            raise ValueError(f"missing or repeated axiom report: {target}")
+        axioms = sorted(a.strip() for a in report[0].split(",") if a.strip())
+        if set(axioms) - {"Classical.choice", "propext", "Quot.sound"}:
+            raise ValueError(f"unexpected axioms: {axioms}")
+        receipt["axioms"][target] = axioms
     receipt["verified"] = True
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 

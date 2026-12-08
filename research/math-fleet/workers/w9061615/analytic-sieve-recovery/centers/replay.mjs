@@ -66,4 +66,51 @@ function verify() {
   return { blocks, gapHypothesis, farFromCenter, firstHalfLarge, leftEndpointUnit, extreme };
 }
 
-console.log(JSON.stringify(verify(), (_, n) => typeof n === "bigint" ? n.toString() : n, 2));
+
+// Exercise the additional multiplier contributed by a carry into the last
+// index and check the exact shift-by-one formula on the reflected block.
+function verifyExact() {
+  let eligible = 0, primeGap = 0, carryOnly = 0, reflected = 0, reflectedCarryOnly = 0;
+  let carryExample = null;
+  for (const x of [7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n]) {
+    const P = primorial(x);
+    for (const d of [2n, 3n, 5n, 6n, 7n, 10n, 15n, 21n, 30n]) {
+      if (P % d !== 0n) continue;
+      const c = P / d;
+      for (const y of [3n*x, 5n*x, 8n*x, 13n*x]) {
+        const short = y / d;
+        for (let t = x; t*t <= (short+1n)**3n; t++) {
+          const q = primeAfter(t);
+          for (let r = 0n; r < d; r++) {
+            const b = c + d*t + r, u = (b+y-c) / d;
+            if (t*t > (u-t)**3n) continue;
+            eligible++;
+            if ((q-t)**3n > t*t) continue;
+            primeGap++;
+            const site = c+d*q, m = site-b, extra = t*t > short**3n;
+            if (!(t < q && q <= u && 1n <= m && m <= y && gcd(site, P) === 1n)) {
+              throw Error("exact right strip");
+            }
+            if (extra) carryOnly++;
+            if (b+y >= P) continue;
+            const left = P-b-y-1n, center = P-c, offset = y+1n-m;
+            const low = (center-left-y-1n)/d, high = (center-left-1n)/d;
+            if (!(P/gcd(P,center) === d && center > left+y && t === low && u === high &&
+                1n <= offset && offset <= y && left+offset === P-site && gcd(left+offset,P) === 1n)) {
+              throw Error("exact reflected strip");
+            }
+            reflected++;
+            if (extra) {
+              reflectedCarryOnly++;
+              if (!carryExample) carryExample = { x, d, y, t, r, u, q, m, left, center, offset };
+            }
+          }
+        }
+      }
+    }
+  }
+  return { eligible, primeGap, carryOnly, reflected, reflectedCarryOnly, carryExample };
+}
+
+console.log(JSON.stringify({ conservative: verify(), exact: verifyExact() },
+  (_, n) => typeof n === "bigint" ? n.toString() : n, 2));
