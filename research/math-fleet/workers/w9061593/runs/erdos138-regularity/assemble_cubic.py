@@ -70,8 +70,7 @@ theorem OMA.solution : OMA.{module}.{hyp} := by
   classical
   intro k hk
   dsimp only
-  intro M P floor reserve prime inside upper ψ
-  intro fail
+  intro M P floor reserve prime inside upper ψ fail
   have pos : 0 < M :=
     lt_of_lt_of_le (by positivity : 0 < 2^500)
       ((le_max_left (2^500) (1024*k*2^k)).trans floor)
