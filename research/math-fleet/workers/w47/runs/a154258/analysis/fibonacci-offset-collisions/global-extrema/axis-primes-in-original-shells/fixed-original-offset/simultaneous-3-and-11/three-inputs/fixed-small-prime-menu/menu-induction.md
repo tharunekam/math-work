@@ -1,0 +1,7 @@
+# Twenty-eight fixed candidates in the three original Fibonacci fibers
+
+Within 2 ≤ F_s+F_t² < 9000, applying all 1,648 seed fields to odd residuals in the original three inputs leaves exactly 28 nonzero displacements. Six belong to h=3, eleven to h=11 and eleven to h=27. Their 29 original pairs include the two different labels at displacement −48 for h=11. Each of the 28 survives all future levels of the doubling induction: at a new primitive divisor q, an obstruction would require q to divide one of d−4, 5d−94, 5d−6, 5d−14, 5d−246. For this complete menu every such integer is nonzero and its absolute value is at most 42,846. The smallest new rank is 49,152 and divides q±1. This precludes a divisibility obstruction. The check through every small prime of order at most 2·28+1 also supplies a nonzero square leaving all 28 residuals coprime.
+
+The next argument imposes a common reduced square class modulo all integers up to a growing logarithmic threshold, any subset of 28 distinct least prime factors strictly above that threshold, and the old disjoint, axis-free spectra. The one-prime existence argument on linear translates of this class is separate from the actual prime-square conclusion. The complete finite menu and proof of indefinite survivability here underpin both.
+
+Run `node construct-menu.cjs ../periodic/eight-stream-seed.json` to recompute the output. The initial field and CRT primalities were verified in ff77f1bda49fe7d7cbb489a0d9497557766f3bde.
