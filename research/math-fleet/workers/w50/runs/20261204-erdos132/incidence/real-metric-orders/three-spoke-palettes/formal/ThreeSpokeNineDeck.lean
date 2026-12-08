@@ -3,7 +3,7 @@ import ThreeSpokeSixSlots
 namespace Erdos132.ThreeSpokeSixSlots
 open Finset Erdos132.QuadraticPalette Erdos132.ThreeSpokeProfiles
 
-def pool (h : Shape) (q : Bool) : Finset Code := univ.filter (eligible h q)
+def pool (h : Shape) (q : Bool) : Finset Code := univ.filter (fun p=>eligible h q p=true)
 def complete (h : Shape) (q : Bool) (T : Finset Code) : Bool :=
   decide (T.offDiag.filter (fun p=>adjacent h q p.1 p.2=false)=∅)
 
