@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {enumerateDoubles} from './eight-double-second-differences.mjs';
 import {cyclicScreen} from './shared-cyclic-order.mjs';
 // Test doubled digit supports against compatible first and mixed physical differences.
@@ -13,7 +14,7 @@ const transforms=H.flatMap(h=>[V.map(x=>mul(h,x)),V.map(x=>mul(h,cj(x)))]);
 const pop=v=>{v-=(v>>>1)&0x55555555;v=(v&0x33333333)+((v>>>2)&0x33333333);return ((v+(v>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
 
 
-function examineAll(groups,s,kTotal,richCounts){
+export function examineAll(groups,s,kTotal,richCounts,menusOnly=false){
  const results=[];
  for(const group of groups){const t=group.t,c=s-t,u=s-2*t;
   const stats={t,c,assignments:0,budgets:0,menus:0,eligible:0,sets:0,passing:0},examples=[];
@@ -30,6 +31,7 @@ function examineAll(groups,s,kTotal,richCounts){
       const P=[0,p1,p2,p3,p4];stats.menus++;const eligible=V.filter(x=>!T.includes(x)&&T.every((y,i)=>{
        const h=norms[y][x],p=dot(sub(x,y),A[i]);return B[h]===3||!p||(B[h]===2&&(p===P[h]||p===mod(-P[h])));}));
       if(eligible.length<u)continue;stats.eligible++;
+      if(menusOnly){examples.push({T,A,B,P,eligible});continue;}
       function rec(start,S){if(S.length===u){
        stats.sets++;const C=[...T,...S];
        for(let i=0;i<C.length;i++)for(let j=0;j<i;j++){const h=norms[C[i]][C[j]];if(B[h]===1)
@@ -44,7 +46,9 @@ function examineAll(groups,s,kTotal,richCounts){
   results.push({stats,examples});
  }return results;
 }
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const all=cyclicScreen([3,4,5].map(t=>enumerateDoubles(0,t)));
 const eight=examineAll(all,18,8,false), nine=examineAll(all.filter(g=>g.t>=4),20,9,false);
 if(eight.some(r=>r.stats.passing!==0)||nine.reduce((n,r)=>n+r.stats.passing,0)!==4)throw Error('unexpected survivors');
 console.log(JSON.stringify({initial:all.map(r=>({t:r.t,input:r.input,configs:r.configs})),eight,nine},null,2));
+}
