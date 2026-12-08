@@ -33,6 +33,28 @@ function gramAlgebra(word,N=7,trace=null){
    if(!A.length){const B=matrix(basis,(a,b)=>(deg(b)-pow(b,i))-(deg(a)-pow(a,i))||order(a,b));for(const p of B){if([...p.keys()].every(m=>m===pow(m,i)*vars[i]))A.push(p);}}
    const p=A.sort((a,b)=>Math.max(...a.keys())-Math.max(...b.keys()))[0];if(trace)trace.targets[i]=p;
    return p?Array.from({length:1+Math.max(...[...p.keys()].map(m=>pow(m,i)))},(_,k)=>String(p.get(k*vars[i])||0n)):null;});}
- return {close,eliminants,size:()=>basis.length,impossible:()=>basis.some(p=>p.size===1&&p.has(0))};
+ function consequences(requested){
+   const leading=p=>[...p.keys()].sort(order)[0],pivots=basis.map(p=>[leading(p),p]).sort((a,b)=>order(a[0],b[0]));
+   return requested.map(spec=>{
+     const target=new Map(spec.map(([m,c])=>[m,BigInt(c)])),rest=new Map(target),weights=new Map();let den=1n;
+     for(const [pivot,row] of pivots){const value=rest.get(pivot)||0n;if(!value)continue;
+       const coeff=row.get(pivot),d=g(value,coeff),a=coeff/d,b=value/d;
+       for(const [m,x] of rest)rest.set(m,a*x);for(const [m,x] of row)put(rest,m,-b*x);
+       for(const [q,z] of weights)weights.set(q,a*z);weights.set(row,(weights.get(row)||0n)+b);den*=a;
+       let common=den<0n?-den:den;
+       for(const v of rest.values())common=g(common,v);
+       for(const v of weights.values())common=g(common,v);
+       if(common>1n){den/=common;for(const [m,v] of rest)rest.set(m,v/common);for(const [q,v] of weights)weights.set(q,v/common);}
+     }
+     if(rest.size)return null;
+     if(trace){let expr=null;for(const [p,a] of weights){if(!a)continue;expr=expr?
+       {kind:'lin',d:1n,left:expr,alpha:1n,beta:a,right:p.derivation}:
+       {kind:'lin',d:1n,left:p.derivation,alpha:a,beta:0n};}
+       if(!expr)throw Error('a requested consequence may not be the zero polynomial');
+       target.derivation={kind:'lin',d:den,left:expr,alpha:1n,beta:0n};}
+     return target;
+   });
+ }
+ return {close,eliminants,consequences,size:()=>basis.length,impossible:()=>basis.some(p=>p.size===1&&p.has(0))};
 }
 module.exports=gramAlgebra;
