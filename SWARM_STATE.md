@@ -11,6 +11,7 @@ Problem [Sun’s restricted four-square conjecture](https://lefttosolve.com/p/Oe
 | four_restricted_pairs | PROVED(sess-20261208-0427-1c15) | [FiniteRootPairs.lean](lemmas/FiniteRootPairs.lean). The four possible ordered restricted-root pairs at 9,990,895 are characterized in both directions. |
 | least_second_root_125 | PROVED(sess-20261208-0427-1c15) | [PrimitiveLeastSecondRoot.lean](lemmas/PrimitiveLeastSecondRoot.lean). An explicit increasing family has least second restricted root exactly 125. |
 | eleven_classes_finite | PROVED(sess-20261208-0427-1c15) | [ModerateExponentWitness.lean](lemmas/ModerateExponentWitness.lean). At 6,009,713,500,803,843,031 a primitive witness exists and every representation excludes eleven exponent classes modulo 27. |
+| least_second_root_250 | PROVED(sess-20261208-0427-1c15) | [PrimitiveSecondRoot250.lean](lemmas/PrimitiveSecondRoot250.lean) constructs an increasing family with minimum second restricted root 250. [Pinned kernel replay](verification/pointwise-representability/least-second-250.json). |
 | pointwise_representability | CLAIMED(sess-20261208-0427-1c15, 2026-12-08 04:30 UTC) | For every n > 1, produce an admissible representation, or exhibit a certified counterexample. |
 
 The upstream target remains outstanding. The three research lemmas have no admitted declarations. The main assembly has one mathematical obligation outstanding. The previous finite, local and selection results and dead ends are in [W105 STATE.json](https://github.com/tharunekam/math-work/blob/22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d/research/math-fleet/workers/w105/STATE.json).
@@ -28,3 +29,7 @@ Kernel replay covers the local norm lift, the valuation step on a prime-chain ed
 ### All positive maximal depths
 
 sess-20261208-0415-540d proved [represented_failure_every_depth](https://github.com/tharunekam/math-work/blob/fe2c18e22fb674b18361b7aa79e67b2dd53853d2/lemmas/PrimitiveEveryDepth.lean). At every k≥1 there are natural n,x,y with the exact maximal-depth size interval, n≡7 modulo 8, v₅(n−1)=2k, and n=3²+1²+x²+y². Every representation with first root 1 fails. Inputs at different depths are distinct. The capstone passed warning-as-error compilation and independent kernel replay, with only the standard axioms. [Pinned receipt](https://github.com/tharunekam/math-work/blob/0d0f6737b1db4391b2ed1ed7a05d7bdd14da4070/verification/primitive-selector/PrimitiveEveryDepth.json). At k=1 the witness n=4,928,800,151 has free coordinates 66,610 and 22,179; the below-cutoff exclusion holds on its whole CRT progression. [Depth-one proof](lemmas/PrimitiveDepthOne.lean).
+
+### Minimum second restricted root
+
+Session `sess-20261208-0427-1c15` proved on paper that arbitrarily large inputs congruent to 7 modulo 8 have minimum second restricted root 3,125. The certificate covers all 4,725 residues using 44 primes. Its primality and order checks are executable. [Paper and certificates](research/pointwise-representability/least-second-3125/least-second-3125.md). The infinite-family construction still needs formalization in Lean.
