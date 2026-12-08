@@ -1,0 +1,151 @@
+{
+  "target": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1",
+  "base_helpers": "f3c4a89dee1fbd8806331b998ae5e8e5f9484ed7",
+  "recovered_source_revision": "2c971c9363b3fd5d5938455caaab600232a9e107",
+  "source": [
+    {
+      "path": "H1WindowSplit.lean",
+      "git_blob": "dee9ba0aa4e95ff754c9ef62ad38f4f62b0db894",
+      "sha256": "712d7b21387afc4c701d7593fbbaf5e0f52c8f876ff401485abe28b9365b3068"
+    },
+    {
+      "path": "H1RankExamples.lean",
+      "git_blob": "830ba06404e848d35dc675ea06083a844d7a713d",
+      "sha256": "34c9a5052d28886d1a75c3f063fed19213fd9b24edf81fcef847822579dd844b"
+    }
+  ],
+  "lean": "4.33.1",
+  "scope": "Partial research verification. The covering theorem is conditional on every applicable cell returning true. The seven samples exercise one nonempty cell per rank and do not close any whole rank.",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_runs_before_executor_replacement": [
+    {
+      "module": "H1WindowSplit.lean",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1350",
+        "-o",
+        "H1WindowSplit.olean",
+        "H1WindowSplit.lean"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 43.677,
+      "peak_rss_kib": 691688,
+      "audited": [
+        "SuffixWindow.pool_contains",
+        "WindowFront.join",
+        "SuffixWindow.opposite_of_cells"
+      ]
+    },
+    {
+      "module": "H1SevenPilot.lean",
+      "imports": [
+        "H1WindowCore",
+        "H1Front"
+      ],
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1150",
+        "-o",
+        "H1SevenPilot.olean",
+        "H1SevenPilot.lean"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 175.79,
+      "peak_rss_kib": 871592,
+      "audited": [
+        "SuffixWindow.accepted8",
+        "SuffixWindow.accepted9",
+        "SuffixWindow.accepted10",
+        "SuffixWindow.accepted11",
+        "SuffixWindow.accepted12",
+        "SuffixWindow.accepted13",
+        "SuffixWindow.accepted14"
+      ]
+    },
+    {
+      "module": "H1Representative.lean",
+      "rank": 11,
+      "word": 20275356308366,
+      "suffix_low_bits": 4,
+      "suffix_high_bits": 302126,
+      "front_depth": 16,
+      "front_path": 29221,
+      "argv": [
+        "lean",
+        "-j1",
+        "-M950",
+        "-o",
+        "H1Representative.olean",
+        "H1Representative.lean"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 25.53,
+      "peak_rss_kib": 891608
+    }
+  ],
+  "physical_samples": [
+    {
+      "rank": 8,
+      "suffix": 3874828,
+      "front": 3729755,
+      "word": 16252210309467,
+      "hi": 484353,
+      "path": 435655
+    },
+    {
+      "rank": 9,
+      "suffix": 4837473,
+      "front": 3041335,
+      "word": 20289835395127,
+      "hi": 604684,
+      "path": 722333
+    },
+    {
+      "rank": 10,
+      "suffix": 3487242,
+      "front": 967963,
+      "word": 14626554037531,
+      "hi": 435905,
+      "path": 403676
+    },
+    {
+      "rank": 11,
+      "suffix": 6761486,
+      "front": 1594525,
+      "word": 28359729370269,
+      "hi": 845185,
+      "path": 936582
+    },
+    {
+      "rank": 12,
+      "suffix": 3588411,
+      "front": 1575539,
+      "word": 15050888186483,
+      "hi": 448551,
+      "path": 234502
+    },
+    {
+      "rank": 13,
+      "suffix": 5096167,
+      "front": 2967,
+      "word": 21374873635735,
+      "hi": 637020,
+      "path": 685056
+    },
+    {
+      "rank": 14,
+      "suffix": 7562603,
+      "front": 65947,
+      "word": 31719856079259,
+      "hi": 945325,
+      "path": 417824
+    }
+  ],
+  "reconstruction": "The local integrated module and split-module examples passed before the executor was replaced. These two source files were recovered from their construction commands and read back at the two listed Git blobs. The replacement interrupted the original replay of the examples with the integrated import. Verify the committed bytes after generating H1Test from the pinned helper source."
+}
