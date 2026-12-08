@@ -1,0 +1,54 @@
+{
+  "problem": "Erdos1052.erdos_1052",
+  "session": "sess-20261208-0423-d839",
+  "kind": "Finite native arithmetic search",
+  "scanner_sha256": "5d0877a50eabca018818ce8b5f9926c9921e13b3c8948390f238d24c01483545",
+  "base": 53,
+  "k": 18,
+  "stride": 524288,
+  "compile": "c++ -std=c++17 -O3 -Wall -Wextra -Werror scan.cpp -o scan",
+  "ranges": [
+    {
+      "command": "./scan 1 4194304",
+      "stdout": "first_j=1 last_j=4194304 tested_after_sieve=423487 candidate_hits=0\n",
+      "exit_code": 0
+    },
+    {
+      "command": "./scan 4194305 1073741824",
+      "stdout": "first_j=4194305 last_j=1073741824 tested_after_sieve=108886434 candidate_hits=0\n",
+      "exit_code": 0
+    },
+    {
+      "command": "./scan 1073741825 1500000000",
+      "stdout": "first_j=1073741825 last_j=1500000000 tested_after_sieve=43266616 candidate_hits=0\n",
+      "exit_code": 0
+    }
+  ],
+  "last_candidate_modulus": 786432000000001,
+  "independent_final_interval": {
+    "first_j": 1073741825,
+    "last_j": 1500000000,
+    "prime_candidates": 24971813,
+    "prime_candidates_with_j_multiple_of_3": 12484932,
+    "pure_hits": 0,
+    "triple_only_hits": 0
+  },
+  "positive_controls": [
+    {
+      "j": 11,
+      "q": 5767169,
+      "base": 177147,
+      "d": 1,
+      "output": "candidate j=11 q=5767169 d=1\nfirst_j=11 last_j=11 tested_after_sieve=1 candidate_hits=1"
+    },
+    {
+      "j": 27,
+      "q": 14155777,
+      "base": 12042053,
+      "d": 3,
+      "output": "candidate j=27 q=14155777 d=3\nfirst_j=27 last_j=27 tested_after_sieve=1 candidate_hits=1"
+    }
+  ],
+  "control_method": "In a temporary copy of scan.cpp, replace the initial value 53 with the listed base. Run the single-index interval in each row. Both reported moduli are prime by independent trial division.",
+  "registered_status": "open"
+}
