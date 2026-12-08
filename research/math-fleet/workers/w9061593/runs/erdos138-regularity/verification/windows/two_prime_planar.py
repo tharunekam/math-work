@@ -29,6 +29,10 @@ audits = {
         "E138Regularity.PhysicalProbeSampling.register_positive_true_planar_package"
     ]
 }
+if len(sys.argv) == 2:
+    request = json.loads(Path(sys.argv[1]).read_bytes())
+    source_sha = request['source']
+    audits = request['audits']
 root = Path.cwd()
 formal = root / 'formal'
 sources = root / 'sources'
