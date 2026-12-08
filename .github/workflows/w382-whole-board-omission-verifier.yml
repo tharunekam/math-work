@@ -1,0 +1,60 @@
+name: Verify the full E142 AP archive and the reflected physical Lean checker
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-whole-board-omission-verifier.yml]
+permissions:
+  contents: read
+jobs:
+  physical-ap:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 277f271fc430667fd490cc3f1a8821a2d6664569
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/enumerate-free-halves.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/packed-tree.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/verify-omissions.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/all-rank23/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/verify-rank23.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/PhysicalOmissionExamples.lean
+      - name: Independently verify all 2892 physical integer proof trees
+        shell: bash
+        run: |
+          mkdir exact
+          node evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/verify-rank23.cjs | tee exact/all-rank23.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: W382-all-rank23-pure-AP-source-replay
+          path: exact/
+          if-no-files-found: warn
+          retention-days: 45
+      - name: Install the official hash-pinned Linux release
+        id: compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          test "$(stat -c %s lean.tar.zst)" = 570405234
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean.tar.zst
+      - name: Kernel-check the reflected checker and three physical implications
+        run: |
+          mkdir kernel
+          cd kernel
+          python3 -I ../evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" rank22-cores/punctured-interval/whole-board/PhysicalOmissionExamples.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: W382-physical-omission-verifier-kernel-receipt
+          path: kernel/physical-kernel-receipts/
+          if-no-files-found: warn
+          retention-days: 45
