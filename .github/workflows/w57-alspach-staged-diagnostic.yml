@@ -70,7 +70,7 @@ jobs:
           sha256sum "evidence/$PACKET/experiments/staged/$FILE" > results/staged-source.sha256
           printf '%s  %s\n' d9f4f9f7c916380285060c2ac9c01df810517f165f5f3217c9911c530fec4883 "upstream/$FILE" | sha256sum --strict --check
           python3 -I upstream/tools/prooflen.py "upstream/$FILE" "evidence/$PACKET/experiments/staged/$FILE" | tee results/prooflen.txt
-          grep -E '^shorter [0-9]+ 453705
+          grep -E '^shorter [0-9]+ 453705$' results/prooflen.txt
           cp "evidence/$PACKET/experiments/staged/$FILE" "upstream/$FILE"
           git -C upstream diff --name-only > results/changed-files.txt
           test "$(cat results/changed-files.txt)" = "$FILE"
@@ -136,61 +136,4 @@ jobs:
           name: alspach-staged-final-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
-          retention-days: 30
- results/prooflen.txt
-          cp "evidence/$PACKET/experiments/staged/$FILE" "upstream/$FILE"
-          git -C upstream diff --name-only > results/changed-files.txt
-          test "$(cat results/changed-files.txt)" = "$FILE"
-          (cd upstream && python3 -I tools/lint.py "$FILE" data/catalog.json) | tee results/lint.json
-          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
-          printf '%s\n' "$UPSTREAM" > results/checker-commit.txt
-          printf '%s\n' "$FORMAL" > results/formal-conjectures-commit.txt
-          sha256sum "upstream/$FILE" > results/proof.sha256
-          git -C upstream hash-object "$FILE" > results/proof-blob.txt
-
-      - name: Install the pinned Lean toolchain and Mathlib objects
-        working-directory: formal
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="$GITHUB_WORKSPACE/results"
-          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --strict --check
-          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
-          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
-          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$release" | sha256sum --strict --check
-          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
-          rm "$release"
-          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
-          echo "$bin" >> "$GITHUB_PATH"
-          export PATH="$bin:$PATH"
-          lean --version | tee "$out/lean-version.txt"
-          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$out/lean-version.txt"
-          lake exe cache get > "$out/cache.log" 2>&1
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-
-      - name: Check the exact statement and audit its axioms
-        working-directory: upstream
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="$GITHUB_WORKSPACE/results"
-          export OMA_FC="$GITHUB_WORKSPACE/formal"
-          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$FILE" "$out/verdict.json" > "$out/command.txt"
-          rc=0
-          bash tools/check.sh "$FILE" "$out/verdict.json" > "$out/stdout.log" 2> "$out/stderr.log" || rc=$?
-          printf '%s\n' "$rc" | tee "$out/exit.txt"
-          cat "$out/stdout.log" "$out/stderr.log"
-          cat "$out/verdict.json"
-          test "$rc" = 0
-          jq -e '.ok and .verdict == "accepted" and .polarity == "proof" and .theorem == "OMA.solution" and .errors == [] and .target == "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1.H2"' "$out/verdict.json"
-
-      - name: Preserve checker receipt and logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: alspach-pr181010-${{ github.sha }}-${{ github.run_attempt }}
-          path: results/
-          if-no-files-found: warn
           retention-days: 30
