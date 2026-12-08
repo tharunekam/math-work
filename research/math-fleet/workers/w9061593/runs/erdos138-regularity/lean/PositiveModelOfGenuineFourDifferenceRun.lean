@@ -65,7 +65,7 @@ theorem positive_original_model_of_common_four_difference_run {n p L : ℕ} [Fac
     obtain ⟨φ,zero,add,diff⟩ := freiman_local_extension R nonempty f (law i (site u) (sub (original u hu)))
     have prefix (j : ℕ) (hj : j<L) : j•q∈secondDifference R := by
       obtain ⟨x,eq⟩ := run (site u) (original u hu) i j hj
-      exact eq ▸ subrow_quad_in_original_second_difference (Finset.Subset.rfl : R⊆R) x
+      exact eq ▸ subrow_quad_in_original_second_difference (show R⊆R from fun _ h => h) x
     have step : q∈secondDifference R := by simpa using prefix 1 (by omega)
     obtain ⟨a,linear⟩ := original_row_affine_on_common_step L (base i) q I f φ
       (secondDifference R : Set (ZMod p)) zero step prefix add

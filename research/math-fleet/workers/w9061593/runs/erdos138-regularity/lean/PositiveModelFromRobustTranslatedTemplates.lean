@@ -32,7 +32,7 @@ theorem positive_model_from_robust_translated_templates {n p : ℕ} [Fact p.Prim
   have card : (K.card:ℝ)≤R := (by
     exact_mod_cast (Finset.card_biUnion_le : K.card≤∑ j,(physicalTemplateChars (D j)).card) :
       (K.card:ℝ)≤((∑ j,(physicalTemplateChars (D j)).card:ℕ):ℝ)).trans rank
-  obtain ⟨m,L,mp,lp,bins,width,scale,large⟩ := exists_quantitative_bohr_parameters (H:ℝ) R (1/4) K.card
+  obtain ⟨m,L,mp,_lp,bins,width,scale,large⟩ := exists_quantitative_bohr_parameters (H:ℝ) R (1/4) K.card
     (by exact_mod_cast hh) rp card (by norm_num) (by norm_num) reserve
   have slots : (m+1)^(2*K.card)≤H := (by exact_mod_cast bins : (m+1)^(2*K.card)<H).le
   obtain ⟨q,qp,qH,qnz,inK⟩ := small_positive_original_bohr_step K mp hp slots
