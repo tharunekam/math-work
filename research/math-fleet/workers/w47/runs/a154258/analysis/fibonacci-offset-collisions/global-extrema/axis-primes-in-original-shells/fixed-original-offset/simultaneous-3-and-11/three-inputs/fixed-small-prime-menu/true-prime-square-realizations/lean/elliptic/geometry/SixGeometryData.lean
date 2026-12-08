@@ -1112,7 +1112,7 @@ theorem large_square : high<(Nat.fib 184)^2 := by
 
 def RowOK (h code i j : ℕ) : Prop :=
   let p := center+h-(fibValue i+(fibValue j)^2)
-  1<i → 1<j → 2<p → p%2=1 →
+  1<i → 1<j → i<366 → 2<p → p%2=1 →
   owner p=code ∨ p=center ∨
   (1<Nat.gcd p smallDivisors ∧ Nat.gcd p smallDivisors<p) ∨ ShortProfile.Negative p 2
 
