@@ -1,7 +1,7 @@
 name: Verify Sidon power endpoint density
 on:
   push:
-    branches: [research/math-fleet/w9061565]
+    branches: [research/math-fleet/w9061565, research/support-w9061565-audit-repair-20261207]
     paths:
       - .github/workflows/w9061565-power.yml
       - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointScales.lean
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w9061565-power
+  group: w9061565-power-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
