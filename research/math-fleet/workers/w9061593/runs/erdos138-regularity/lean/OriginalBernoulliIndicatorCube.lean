@@ -33,14 +33,14 @@ private theorem product_on_actual_sites {X : Type*} [Fintype X] [DecidableEq X]
 
 /-- A finite nonnegative probability distribution on all actual Boolean
 sets with the desired independent site means. -/
-theorem original_indicator_weight_total {X : Type*} [Fintype X] (F : X → ℝ) :
+theorem original_indicator_weight_total {X : Type*} [Fintype X] [DecidableEq X] (F : X → ℝ) :
     (∑ z : X → Bool, ∏ x, siteWeight (F x) (z x)) = 1 := by
   classical
   rw [← Fintype.prod_sum]
   simp [site_weight_total]
 
 /-- The exact moment on any finite set of distinct genuine sites. -/
-theorem original_indicator_joint_moment {X : Type*} [Fintype X] (F : X → ℝ) (S : Finset X) :
+theorem original_indicator_joint_moment {X : Type*} [Fintype X] [DecidableEq X] (F : X → ℝ) (S : Finset X) :
     (∑ z : X → Bool, (∏ x, siteWeight (F x) (z x)) *
         ∏ x ∈ S, measuredSign (z x)) = ∏ x ∈ S, F x := by
   classical
@@ -62,7 +62,7 @@ theorem original_indicator_joint_moment {X : Type*} [Fintype X] (F : X → ℝ) 
 
 /-- In particular the product on a physical cube with no repeated
 corner has expectation exactly the corresponding bounded-function product. -/
-theorem original_indicator_injective_corner_moment {X K : Type*} [Fintype X] [Fintype K]
+theorem original_indicator_injective_corner_moment {X K : Type*} [Fintype X] [DecidableEq X] [Fintype K]
     (F : X → ℝ) (v : K → X) (injective : Function.Injective v) :
     (∑ z : X → Bool, (∏ x, siteWeight (F x) (z x)) *
         ∏ j, measuredSign (z (v j))) = ∏ j, F (v j) := by
