@@ -45,3 +45,17 @@ Each local mass is at most $S^2/y<1$. Select primes until the total mass $\lambd
    X\exp(-c_0(\log z)^2)+\exp(C_0(\log z)^3).
 \]
 Taking $z=\exp(\eta(\log X)^{1/3})$ with sufficiently small fixed $\eta>0$ proves the theorem. It also gives the same shape for the fraction of exceptional primes, with a smaller positive constant in the exponent. [Bombieri–Vinogradov in prime-counting form](https://pub.math.leidenuniv.nl/~evertsejh/Chapter%2011.pdf)
+
+## Size of the first denominator
+
+Let $d=5x-n$. The same transfer gives a sharp exact identity:
+\[
+            qd=n+5s^2t,\qquad q=5rst-1.
+\]
+Indeed $rd=s+k$ and $qk=rn+s$, so $qrd=rn+(q+1)s$. Since $r\ge1$ and $s\le S$, the correction $5s^2t=(q+1)s/r$ is at most $(q+1)S$. Therefore $qd\le2n$ as soon as $n\ge(q+1)S$. The two identities and this bound are included in the Lean file.
+
+More generally, fix any real $0<\theta<1$. Put $\beta=\min(2\theta,1-\theta)$. There are constants $c_1,c_2>0$ such that, apart from $O(X\exp(-c_1(\log X)^\beta))$ integers $n\le X$, there are positive witnesses $x,s,k$ satisfying the sharpened target above and
+\[
+              0<5x-n\le n\exp(-c_2(\log n)^\theta).
+\]
+To see this, take $\log z=\eta(\log X)^\theta$ and retain a subset of the available primes with reciprocal mass $\lambda\asymp(\log X)^\beta$. The mass is available because $\beta\le2\theta$; the constant implicit in the choice of $\lambda$ may be chosen small. The Bonferroni order is $O(\lambda)$, so the total CRT error has logarithm $O(\lambda\log z)\le \tfrac12\log X$ after choosing constants, using $\beta+\theta\le1$. The main sieve bound is $O(Xe^{-\lambda})$. The integers $n<\sqrt X$ fit within the exceptional bound. For all larger $n$, $n\ge(q+1)S$ holds uniformly for $q\le z$, since $z^{17/16}=X^{o(1)}$. Now $q>\sqrt z$ gives $d\le2n/\sqrt z$. Taking $\theta=1/3$ gives a relative first-denominator precision of order $\exp(-c_2(\log n)^{1/3})$ alongside the $2/3$ exceptional exponent.
