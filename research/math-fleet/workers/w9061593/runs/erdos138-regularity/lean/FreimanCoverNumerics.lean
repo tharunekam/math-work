@@ -69,4 +69,74 @@ theorem dyadic_total_original_rank {η : ℝ} {u t : ℕ}
     exact_mod_cast pos
   · exact_mod_cast raw
 
+
+/-- The same dyadic density range gives a usable uniform original chord
+radius of at least 2^(-(27+6t)). -/
+theorem dyadic_original_chord_radius {η : ℝ} {t : ℕ} (floor : 1/(2:ℝ)^t ≤ η) :
+    1/(2:ℝ)^(27+6*t) ≤ min 1 (η/(8*max 1 (uniformFreimanRank η t : ℝ))) := by
+  let T := uniformFreimanRank η t
+  have rp : (T:ℝ) ≤ (2:ℝ)^(24+5*t) := by exact_mod_cast dyadic_original_freiman_rank t floor
+  have one : (1:ℝ) ≤ (2:ℝ)^(24+5*t) := one_le_pow₀ (by norm_num)
+  have size : max 1 (T:ℝ) ≤ (2:ℝ)^(24+5*t) := max_le one rp
+  have factor : (2:ℝ)^(27+6*t)=(2:ℝ)^t*(8*(2:ℝ)^(24+5*t)) := by
+    rw [show 27+6*t=t+(3+(24+5*t)) by omega,pow_add,pow_add]
+    norm_num
+  apply le_min
+  · exact (div_le_iff₀ (by positivity)).mpr (by simpa using
+      (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) : (1:ℝ) ≤ 2^(27+6*t)))
+  · apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+    rw [one_mul, factor]
+    calc
+      8*max 1 (T:ℝ) ≤ 8*(2:ℝ)^(24+5*t) := mul_le_mul_of_nonneg_left size (by positivity)
+      _ = (1/(2:ℝ)^t)*((2:ℝ)^t*(8*(2:ℝ)^(24+5*t))) := by
+        field_simp <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right floor (by positivity)
+
+/-- An explicit sufficient binary host threshold for the prime-cover
+base. Both the logarithmic host threshold and reciprocal power
+denominator have logarithms that are affine in the input log-density. -/
+theorem dyadic_original_prime_threshold {η : ℝ} {u t : ℕ}
+    (floor : 1/(2:ℝ)^t ≤ η) (count : u ≤ 2^t) :
+    let T := uniformFreimanRank η t
+    let R := max 1 ((u:ℝ)*(T:ℝ))
+    let ρ := min 1 (η/(8*max 1 (T:ℝ)))
+    64*R ≤ (2:ℝ)^(30+6*t) ∧
+    64*R*Real.log (64/ρ) ≤ (2:ℝ)^(36+7*t) := by
+  intro T R ρ
+  have rank : R ≤ (2:ℝ)^(24+6*t) := dyadic_total_original_rank floor count
+  have denom : 64*R ≤ (2:ℝ)^(30+6*t) := by
+    calc
+      _ ≤ 64*(2:ℝ)^(24+6*t) := mul_le_mul_of_nonneg_left rank (by norm_num)
+      _ = _ := by rw [show 30+6*t=6+(24+6*t) by omega,pow_add]; norm_num
+  refine ⟨denom, ?_⟩
+  have chord : 1/(2:ℝ)^(27+6*t) ≤ ρ := dyadic_original_chord_radius floor
+  have pos : 0 < ρ := (by positivity : (0:ℝ) < 1/2^(27+6*t)).trans_le chord
+  have prod : (1:ℝ) ≤ ρ*2^(27+6*t) := (div_le_iff₀ (by positivity)).mp chord
+  have ratio : 64/ρ ≤ (2:ℝ)^(33+6*t) := by
+    apply (div_le_iff₀ pos).mpr
+    rw [show 33+6*t=6+(27+6*t) by omega,pow_add]
+    norm_num
+    linarith only [prod]
+  have logTwo : Real.log 2 ≤ 1 := by
+    simpa only [show (2:ℝ)-1=1 by norm_num] using
+      Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)
+  have logBound : Real.log (64/ρ) ≤ ((33+6*t : ℕ) : ℝ) := by
+    calc
+      _ ≤ Real.log ((2:ℝ)^(33+6*t)) := Real.log_le_log (by positivity) ratio
+      _ = ((33+6*t : ℕ) : ℝ)*Real.log 2 := Real.log_pow _ _
+      _ ≤ ((33+6*t : ℕ) : ℝ)*1 := mul_le_mul_of_nonneg_left logTwo (by positivity)
+      _ = _ := mul_one _
+  have factor : 33+6*t ≤ (2:ℕ)^(6+t) := by
+    have raw := linear_le_dyadic t
+    have nonempty : 0 < (2:ℕ)^t := by positivity
+    rw [pow_add]
+    norm_num
+    omega
+  have room : Real.log (64/ρ) ≤ (2:ℝ)^(6+t) := logBound.trans (by exact_mod_cast factor)
+  have rpos : 0 ≤ R := zero_le_one.trans (le_max_left _ _)
+  calc
+    _ ≤ 64*R*(2:ℝ)^(6+t) := mul_le_mul_of_nonneg_left room (by positivity)
+    _ ≤ (2:ℝ)^(30+6*t)*2^(6+t) := mul_le_mul_of_nonneg_right denom (by positivity)
+    _ = _ := by rw [← pow_add,show 30+6*t+(6+t)=36+7*t by omega]
+
 end E138Regularity.Higher
