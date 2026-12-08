@@ -12,10 +12,10 @@ open CoverBudget SunChannel3125 PrimitiveSelector
 private noncomputable def constraint (z : Index) : Nat × Nat :=
   (entryModulus z, MovingCover.target z.1 z.2)
 
-private noncomputable def constraints (E : Nat) : List (Nat × Nat) :=
+noncomputable def constraints (E : Nat) : List (Nat × Nat) :=
   (M,C) :: (121,62500+9^4+11) :: (indices E).map constraint
 
-private theorem constraint_moduli (E : Nat) :
+theorem constraint_moduli (E : Nat) :
     ((constraints E).map Prod.fst) = moduli E := by
   simp only [constraints,moduli,List.map_cons,List.map_map]
   rfl
@@ -50,12 +50,12 @@ private theorem all_local (E : Nat) {c : Nat × Nat} (hc : c ∈ constraints E) 
   · exact ⟨0,12,by decide⟩
   · exact local_coordinates r i
 
-/-- For every sufficiently large E there is a witness in the explicit
-exponential interval, with first root 1 and least second root 3125. -/
-theorem every_large_cutoff :
-    ∃ E₀ : Nat, ∀ E ≥ E₀, ∃ x y : Nat,
-      4^E ≤ T+x^2+y^2 ∧ T+x^2+y^2 < 9^E ∧
-      (T+x^2+y^2)%8=7 ∧ IsLeastSecond (T+x^2+y^2) 3125 := by
+/-- All the actual congruences and their cutoffs are realized at once. -/
+theorem eventual_controls :
+    ∃ E₀ : Nat, ∀ E ≥ E₀,
+      (∀ r : ActiveRow, Budget.Stops (rowChain r) E (Budget.cutoff (rowChain r) E)) ∧
+      ∃ x y : Nat, 4^E ≤ T+x^2+y^2 ∧ T+x^2+y^2 < 9^E ∧
+        ∀ c ∈ constraints E, (T+x^2+y^2)%c.1=c.2%c.1 := by
   obtain ⟨start,ready⟩ := actual_cutoffs_budget 1
   refine ⟨max start 12, ?_⟩
   intro E large
@@ -70,9 +70,15 @@ theorem every_large_cutoff :
     (fun c hc => all_positive E hc)
     (by rw [constraint_moduli]; exact moduli_pairwise E)
     (fun c hc => all_local E hc) size (by omega) atOffset
+  exact ⟨h.1,x,y,lo,hi,all⟩
+
+theorem least_from_constraints (E x y : Nat) (hi : T+x^2+y^2 < 9^E)
+    (stops : ∀ r : ActiveRow, Budget.Stops (rowChain r) E (Budget.cutoff (rowChain r) E))
+    (all : ∀ c ∈ constraints E, (T+x^2+y^2)%c.1=c.2%c.1) :
+    (T+x^2+y^2)%8=7 ∧ IsLeastSecond (T+x^2+y^2) 3125 := by
   have base := all (M,C) (by simp [constraints])
   have fixed := all (121,62500+9^4+11) (by simp [constraints])
-  refine ⟨x,y,lo,hi,Minimum.of_coordinates E x y hi base fixed h.1 ?_⟩
+  apply Minimum.of_coordinates E x y hi base fixed stops
   intro r i bound
   have mem : (r,i) ∈ indices E := by
     apply List.mem_flatMap.mpr
@@ -81,6 +87,18 @@ theorem every_large_cutoff :
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map.mpr ⟨(r,i),mem,rfl⟩)))
   change _ % entryModulus (r,i) = _ % entryModulus (r,i) at chosen
   simpa only [constraint,same_power] using chosen
+
+/-- For every sufficiently large E there is a witness in the explicit
+exponential interval, with first root 1 and least second root 3125. -/
+theorem every_large_cutoff :
+    ∃ E₀ : Nat, ∀ E ≥ E₀, ∃ x y : Nat,
+      4^E ≤ T+x^2+y^2 ∧ T+x^2+y^2 < 9^E ∧
+      (T+x^2+y^2)%8=7 ∧ IsLeastSecond (T+x^2+y^2) 3125 := by
+  obtain ⟨E₀,h⟩ := eventual_controls
+  refine ⟨E₀, ?_⟩
+  intro E large
+  obtain ⟨stops,x,y,lo,hi,all⟩ := h E large
+  exact ⟨x,y,lo,hi,least_from_constraints E x y hi stops all⟩
 
 /-- The minimum 3125 occurs at arbitrarily large represented inputs. -/
 theorem unbounded_minimum_3125 (K : Nat) :
