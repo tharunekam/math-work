@@ -1,0 +1,83 @@
+name: Replay the direct forced-127 proof from the fork cache
+on:
+  push:
+    branches: [verify/cache-force127-sess-20261208-0528-208f]
+    paths: [.github/workflows/verify-force127.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 68
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      OMA_CHECK_GIT_SOURCE: '1'
+      SOURCE: c3e29104b3974a8f25fc5fa6e3973cbbf666a4a0
+      BASE: f375e8523687d2cdeed653cba81a10d9228a38b9
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      TARGET: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Check the exact one-file candidate and its catalogue entry
+        run: |
+          set -euo pipefail
+          mkdir -p evidence proofs
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git diff --name-status HEAD^ HEAD | tee evidence/changes.txt
+          test "$(git diff --name-only HEAD^ HEAD)" = "$TARGET"
+          git show "HEAD:$TARGET" > "$TARGET"
+          echo "e0c679f04d87f6d2b7b99b0a6c4aa316f3044f350007318ec44e1bc0655c7278  $TARGET" | sha256sum -c -
+          sha256sum "$TARGET" > evidence/source.sha256
+          python3 -I tools/proof_checkout.py "$TARGET"
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee evidence/lint.json
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$FORMAL"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ env.FORMAL }}
+          fail-on-cache-miss: true
+      - name: Verify the pinned toolchain and dependency tree
+        working-directory: /mnt/oma/fc
+        run: |
+          set -euo pipefail
+          test "${{ steps.cache.outputs.cache-hit }}" = true
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/evidence/lean-version.txt"
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$GITHUB_WORKSPACE/evidence/lean-version.txt"
+      - name: Compile using the unchanged official checker
+        run: |
+          set -euo pipefail
+          rc=0
+          bash tools/check.sh "$TARGET" "$GITHUB_WORKSPACE/evidence/verdict.json" > evidence/check.log 2>&1 || rc=$?
+          echo "$rc" > evidence/exit-code.txt
+          cat evidence/check.log
+          cat evidence/verdict.json
+          test "$rc" = 0
+          jq -e '.ok and (.verdict == "accepted") and (.theorem == "OMA.solution")' evidence/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: forced-127-direct-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
