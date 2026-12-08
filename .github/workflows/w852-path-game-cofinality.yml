@@ -1,4 +1,4 @@
-name: Check prescribed horizon fibers and the countable rayless example
+name: Check the exact cofinality threshold for rayless horizon multiplicities
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: cf53b918963f377116345d84d7fb8b4fb4991ed3
+          ref: fc39be18dd3a86baf4c67f8db90bd88ce860a191
           path: sources
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w852/research/degree-pruning-spectrum
@@ -32,11 +32,11 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Compile all nine source files without the ordinal partition-relation donor
+      - name: Compile eleven source files without the ordinal partition-relation donor
         run: |
           set -euo pipefail
           mkdir -p receipt
-          test "$(git -C sources rev-parse HEAD)" = "cf53b918963f377116345d84d7fb8b4fb4991ed3"
+          test "$(git -C sources rev-parse HEAD)" = "fc39be18dd3a86baf4c67f8db90bd88ce860a191"
           git -C sources rev-parse HEAD >receipt/source-commit
           echo "ac040d710c06088aca8667c5c89e3394cbb455772e3518ab043dc4c6bdcaed80  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/DegreePruning.lean" | sha256sum -c -
           cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/DegreePruning.lean" "formal/DegreePruning.lean"
@@ -54,8 +54,12 @@ jobs:
           cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/ThinAtRoot.lean" "formal/ThinAtRoot.lean"
           echo "8a39952b8e2b417714cb4bd06b3a88250ebb4b453e6a09196dab327c795059cf  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/PrescribedHorizons.lean" | sha256sum -c -
           cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/PrescribedHorizons.lean" "formal/PrescribedHorizons.lean"
-          echo "cd3d26b24bc8cad7d7be50e889017f39801ea1aab27f89a9c3125af09d3f8300  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/CountableHorizonExample.lean" | sha256sum -c -
+          echo "57bff3deb3faf011efd02c87d96517bc09cdcf5defec1b6af2dc425a475b4fea  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/CountableHorizonExample.lean" | sha256sum -c -
           cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/CountableHorizonExample.lean" "formal/CountableHorizonExample.lean"
+          echo "5ab724628efc40d141ae1a054d4867dc91d816305c9fc4d13354a618d2e63886  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/HorizonCardinalProfiles.lean" | sha256sum -c -
+          cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/HorizonCardinalProfiles.lean" "formal/HorizonCardinalProfiles.lean"
+          echo "fb271e8df2b7f638c484e58612f77fcb800cc63713755a3dbbbd49766a33b7d9  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/CountableCofinalityHorizons.lean" | sha256sum -c -
+          cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/CountableCofinalityHorizons.lean" "formal/CountableCofinalityHorizons.lean"
           install=foundation/research/lefttosolve/oeis-a271648/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $install" | sha256sum -c -
           bash "$install" -y --no-modify-path --default-toolchain none
@@ -69,7 +73,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           compiler="$(elan which lean)"
-          for mod in DegreePruning Ray FiniteNeighbors AdaptivePathGameCore FiniteHorizonMultiplicity PruningRealization ThinAtRoot PrescribedHorizons CountableHorizonExample; do
+          for mod in DegreePruning Ray FiniteNeighbors AdaptivePathGameCore FiniteHorizonMultiplicity PruningRealization ThinAtRoot PrescribedHorizons HorizonCardinalProfiles CountableHorizonExample CountableCofinalityHorizons; do
             printf 'lean -j1 -DElab.async=false -o %s.olean %s.lean\n' "$mod" "$mod" | tee -a ../receipt/commands.txt
             "$compiler" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipt/$mod.log"
             test -s "$mod.olean"
@@ -93,11 +97,13 @@ jobs:
           for mod,decls in {
               "ThinAtRoot":["thinAtRoot_layer_off_root","thinAtRoot_wins_succ"],
               "PrescribedHorizons":["exact_horizon_after_root_thinning","realize_selected_horizon_fibers"],
+              "HorizonCardinalProfiles":["rayless_realizes_horizon_cardinals"],
+              "CountableCofinalityHorizons":["small_exact_fibers_of_countable_cofinality","uncountable_cofinality_iff_large_exact_horizons"],
               "CountableHorizonExample":["countable_threshold_one_neighbor_per_horizon"],
           }.items():
               log=(root/(mod+".log")).read_text()
               for decl in decls: assert "'DegreePruning."+decl+"' depends on axioms:" in log,decl
-          print("nine source files compiled and nine target declarations axiom-audited",audited)
+          print("eleven source files compiled and twelve target declarations axiom-audited",audited)
           PY
           echo 0 >../receipt/exit-status
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
