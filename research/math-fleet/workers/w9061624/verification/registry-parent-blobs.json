@@ -1,0 +1,21 @@
+{
+  "reason": "The GitHub connector returned CONTROL.json contents directly at the file endpoint. Three earlier writes preserved the Git parent commit and every assignment but omitted the redundant previous_control field. These immutable parent tree entries recover every omitted pointer.",
+  "records": [
+    {
+      "claim_commit": "f6c82ba18fd64e1c8972225bb243d30ada2b8ae7",
+      "actual_parent": "cc1b92969cd0606b9bfb2ba7d74e7cd7b58aba50",
+      "actual_parent_control_blob": "9e4a18840e137feeae5ab7958e0fb6414f676062"
+    },
+    {
+      "claim_commit": "c006a7a98a84b641e218af3516053f4c83033359",
+      "actual_parent": "d9ded758cf6e01ba7426ef909acb1558827e6450",
+      "actual_parent_control_blob": "721a923b2fc98a57db7fb9079b0828708aa63733"
+    },
+    {
+      "claim_commit": "e3eb582db4696bd964e02e4b2900772a13a8cb70",
+      "actual_parent": "dc2afeaf40286b3331d05e39405e9761184a12be",
+      "actual_parent_control_blob": "39bd14e879569492bd8dbfcec0a85fa7b1066acc"
+    }
+  ],
+  "repair": "Read the prior CONTROL.json blob address from its immutable Git tree on every future registry transition."
+}
