@@ -1,0 +1,38 @@
+namespace Erdos142Interval90.DirectionalAvailability
+
+open FourTermInterval FourTermInterval.AvailabilityCatalogue Erdos142Interval90.PhysicalDecision
+
+/-- With the next site smallest (or largest), just one of the four AP positions can be missing. -/
+def triple (first : Bool) (word d : Nat) : Nat :=
+  if first then ((word >>> d) &&& (word >>> (2*d))) &&& (word >>> (3*d))
+  else ((word <<< (3*d)) &&& (word <<< (2*d))) &&& (word <<< d)
+
+def excluded (first : Bool) (word : Nat) : Nat → Nat
+  | 0 => 0
+  | d+1 => triple first word (d+1) ||| excluded first word d
+
+def allowed (first : Bool) (limit word : Nat) : Nat := available 90 (excluded first word limit)
+
+private theorem triple_clear {s : Nat → Bool} (free : Free s 90) {word : Nat} (held : Known s word)
+    (first : Bool) (i d : Nat) (inside : i < 90) (positive : 0 < d) (occupied : s i = true) :
+    (triple first word d).testBit i = false := by
+  apply Bool.eq_false_iff.mpr
+  intro hit
+  have total : (forced word d).testBit i = true := by
+    simp only [forced,Nat.testBit_or,Bool.or_eq_true]
+    cases first with
+    | false => exact Or.inr hit
+    | true => exact Or.inl (Or.inl (Or.inl hit))
+  exact Bool.noConfusion (total.symm.trans (forced_clear free held i d inside positive occupied))
+
+theorem supports {s : Nat → Bool} (free : Free s 90) {word : Nat} (held : Known s word)
+    (first : Bool) (limit : Nat) : ImplicitTwelve.Supports s (allowed first limit word) := by
+  intro i inside occupied
+  apply bit_of_clear inside
+  induction limit with
+  | zero => simp [excluded]
+  | succ k ih =>
+    simp only [excluded,Nat.testBit_or,triple_clear free held first i (k+1) inside
+      (Nat.zero_lt_succ k) occupied,ih,Bool.or_self]
+
+end Erdos142Interval90.DirectionalAvailability
