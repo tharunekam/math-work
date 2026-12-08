@@ -1,0 +1,100 @@
+{
+  "core_module": "NonDonorCore",
+  "mathlib_module": "NonDonorPrime",
+  "pinned_mathlib_tag": "v4.33.1",
+  "pinned_mathlib_git": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "core_subset_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "source_sha256": {
+    "NonDonorCore.lean": "3ef1a5f4c97f61bd1a7f7949150a5e62042cacae3c9b05ed7382c95caf9a760c",
+    "NonDonorPrime.lean": "e1eb722f7fca12c5869654540d73dcd9fbbd4507ed00dacbce76a4a839938e2a",
+    "SeedOrder.lean": "91fb9269d5c499a96909d4d4a9608b738ea1fd239e2a741ae9b191439612caac",
+    "SeedExponent.lean": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
+    "SeedResidues.lean": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee"
+  },
+  "core_olean_sha256": "416560d36fb558b2e88884c047719785e5896d01227bcd2a9655a872ec17cfe6",
+  "audit_source": "import NonDonorCore\n#print axioms NonDonorCore.square_forces_next_residue\n#print axioms NonDonorCore.no_fermat_square\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "NonDonorCore.olean",
+        "NonDonorCore.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "NonDonorCore"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'NonDonorCore.square_forces_next_residue' depends on axioms: [propext, Quot.sound]\n'NonDonorCore.no_fermat_square' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "NonDonorPrime.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "NonDonorPrime.lean:1:0: error: unknown module prefix 'Mathlib'\n\nNo directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:\n/workspace/scratch/74af0096e8dc/compute-stage2\n/workspace/scratch/74af0096e8dc/lean-runtime/individual-9yg2gp8c/lib/lean\n/workspace/scratch/74af0096e8dc/lean-runtime/individual-9yg2gp8c/lib/lean\n",
+      "stderr": ""
+    }
+  ],
+  "verification_scope": "Local pinned core elaboration, fresh kernel validation, and axiom audit apply to NonDonorCore. NonDonorPrime imports Mathlib; complete canonical elaboration and kernel validation are pending.",
+  "canonical_check": {
+    "status": "pending",
+    "runtime": "leanprover/lean4:v4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "cache_modules": [
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity"
+    ],
+    "compile_order": [
+      "SeedResidues",
+      "SeedExponent",
+      "SeedOrder",
+      "NonDonorCore",
+      "NonDonorPrime"
+    ],
+    "compiler_options": [
+      "-j1",
+      "-DwarningAsError=true"
+    ],
+    "kernel_target": "NonDonorPrime",
+    "audit_declarations": [
+      "NonDonorPrime.base_nonsquare",
+      "NonDonorPrime.prime_nonsquare_mod53",
+      "NonDonorPrime.successor_not_dvd",
+      "NonDonorPrime.valuation_zero"
+    ]
+  }
+}

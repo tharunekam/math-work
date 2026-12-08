@@ -1,0 +1,77 @@
+name: Check zero contribution of the distinguished level-18 prime
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/level18-seed/stage2/SeedResidues.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedExponent.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedOrder.lean'
+      - 'verification/erdos1052/level18-seed/stage2/NonDonorPrime.lean'
+      - 'verification/erdos1052/level18-seed/stage2/NonDonorCore.lean'
+      - '.github/workflows/swarm-non-donor-prime.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: verification/erdos1052/level18-seed/stage2
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Restore the pinned toolchain and the required Mathlib modules
+        working-directory: mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+      - name: Check the exact prime's congruence and valuation
+        working-directory: mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C ../evidence rev-parse HEAD
+          cp ../evidence/verification/erdos1052/level18-seed/stage2/{SeedResidues,SeedExponent,SeedOrder,NonDonorCore,NonDonorPrime}.lean .
+          mkdir -p SeedObjects
+          lake env bash -euo pipefail -c '
+            export LEAN_PATH="$PWD/SeedObjects:$LEAN_PATH"
+            for module in SeedResidues SeedExponent SeedOrder NonDonorCore NonDonorPrime; do
+              sha256sum "$module.lean"
+              lean -j1 -DwarningAsError=true -o "SeedObjects/$module.olean" "$module.lean"
+            done
+            leanchecker NonDonorPrime
+            echo "import NonDonorPrime" > PrimeAudit.lean
+            for name in base_nonsquare prime_nonsquare_mod53 successor_not_dvd valuation_zero; do
+              echo "#print axioms NonDonorPrime.$name" >> PrimeAudit.lean
+            done
+            lean -j1 -DwarningAsError=true PrimeAudit.lean | tee PrimeAxioms.txt
+          '
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {"base_nonsquare", "prime_nonsquare_mod53", "successor_not_dvd", "valuation_zero"}
+          seen = set()
+          for line in Path("PrimeAxioms.txt").read_text().splitlines():
+              match = re.fullmatch(r"'NonDonorPrime\.([a-z_0-9]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", line)
+              assert match and (not match[2] or set(match[2].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}), line
+              seen.add(match[1])
+          assert seen == expected, (seen, expected)
+          PY
