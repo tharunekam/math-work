@@ -1,5 +1,5 @@
 import CoverActualMarkedRowsByHeightPairs
-import IntervalFreimanPrimeRebase
+import StraightenOriginalRebasedHeightPairs
 
 open Finset Classical OMA.AP4Counting
 open scoped BigOperators
