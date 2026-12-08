@@ -69,7 +69,7 @@ int main(int argc, char** argv) {
     if (std::find(cover.begin()+1,cover.end(),false)!=cover.end()) return 1;
     std::set<int> known;
     for (int missing : {2,3,5,7,11,13,17}) {
-      if (missing==17 && k!=44) continue;
+      if (missing==17 && k>46) continue;
       int w = missing==2 ? 2*m+1 : m, slots = missing==2 ? k : k-1;
       std::set<int> force=known;
       force.erase(2);
