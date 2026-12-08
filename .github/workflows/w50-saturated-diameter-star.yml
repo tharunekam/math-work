@@ -1,10 +1,11 @@
-name: W50 physical saturation of a diameter star
+name: W50 physical saturation and quantitative stability of diameter stars
 on:
   push:
     branches: ['research/w50-rational-gram-anchors-20261205']
     paths:
       - '.github/workflows/w50-saturated-diameter-star.yml'
-      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/SaturatedStar*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/SaturatedStarPhysical.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/SaturatedStarStabilityPhysical.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,7 +58,7 @@ jobs:
           sha256sum TwoRadiusDiameterObservers.lean SaturatedStar*.lean
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
-          for m in TwoRadiusDiameterObservers SaturatedStarOrder SaturatedStarRanks SaturatedStarMidpoints SaturatedStarPhysical; do
+          for m in TwoRadiusDiameterObservers SaturatedStarOrder SaturatedStarRanks SaturatedStarMidpoints SaturatedStarPhysical SaturatedStarError SaturatedStarFiniteRanks SaturatedStarStability SaturatedStarStabilityPhysical; do
             echo "lean -o $m.olean $m.lean"
             lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
             echo "$m exit=0"
