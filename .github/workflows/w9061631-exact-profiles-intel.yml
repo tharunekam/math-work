@@ -69,7 +69,7 @@ jobs:
             shasum -a 256 "$src/$mod.lean" >>evidence/source-sha256.txt
           done
           printf '\n#print axioms Sierpinski.ExactRows.classification\n' >>formal/ExactRowCore.lean
-          printf '\n#print axioms Sierpinski.ExactRows.registered_prime_factor_profiles\n' >>formal/ExactRowProfiles.lean
+          printf '\n#print axioms Sierpinski.ExactRows.registered_prime_factor_profiles_strong\n' >>formal/ExactRowProfiles.lean
           cd formal
           lake env bash -c '
             set -euo pipefail

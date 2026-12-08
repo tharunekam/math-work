@@ -218,55 +218,92 @@ private theorem steps : ∀ (i : Fin 145) (q : Fin 19),
       rowPossible (cell i).row ((q.val*(code i q-145))%19)=false := by
   decide +kernel
 
+private theorem realizeAll {row : Nat} (hrow : row∈([1,2,7,8,10,11,12] : List Nat))
+    (L : List Nat) (hall : ∀ d : Nat, d∣product L → rowPossible row (d%19)=true) : ∀ T : List Nat, product T ∣ product L →
+    ∃ i : Fin 145, (cell i).row=row ∧ product T%19=(cell i).total ∧
+      pure T=(cell i).pure ∧ ((cell i).tag≠0 → signature T=(cell i).tag) ∧
+      ∀ a∈(cell i).residues, ∃ d : Nat, d∣product T ∧ d%19=a := by
+  intro T
+  induction T with
+  | nil =>
+    intro _
+    obtain ⟨i,hi,ht,hg,hp,hs⟩ := initial row hrow
+    refine ⟨i,hi,ht.symm,hp.symm,fun _ => hg.symm,?_⟩
+    intro a ha
+    exact ⟨1,Nat.one_dvd _,(hs a ha).symm⟩
+  | cons q T ih =>
+    intro hqt
+    have hT : product T∣q*product T := ⟨q,Nat.mul_comm _ _⟩
+    obtain ⟨i,hi,ht,hp,hg,realize⟩ := ih (Nat.dvd_trans hT hqt)
+    let v : Fin 19 := ⟨q%19,Nat.mod_lt _ (by decide)⟩
+    have modmul (d a : Nat) (he : d%19=a) : (q*d)%19=(v.val*a)%19 :=
+      (Nat.mul_mod _ _ _).trans (congrArg (fun u => (v.val*u)%19) he)
+    have step := steps i v
+    by_cases hs : code i v<145
+    · rw [if_pos hs] at step
+      obtain ⟨hrow',ht',hp',hg',hcover⟩ := step
+      refine ⟨nextCell i v,hrow'.trans hi,(modmul _ _ ht).trans ht'.symm,
+        (congrArg (fun b => cube v.val && b) hp).trans hp'.symm,?_,?_⟩
+      · intro nz
+        obtain ⟨old,eq⟩ := hg' nz
+        exact (congrArg (fun g => label v.val*g) (hg old)).trans eq.symm
+      · intro a ha
+        rcases hcover a ha with h | ⟨b,hb,he⟩
+        · obtain ⟨d,hd,he⟩ := realize a h
+          exact ⟨d,Nat.dvd_trans hd hT,he⟩
+        · obtain ⟨d,hd,hb'⟩ := realize b hb
+          exact ⟨q*d,Nat.mul_dvd_mul_left q hd,(modmul d b hb').trans he.symm⟩
+    · rw [if_neg hs] at step
+      obtain ⟨hm,hbad⟩ := step
+      obtain ⟨d,hd,he⟩ := realize _ hm
+      have hgood := hall (q*d) (Nat.dvd_trans (Nat.mul_dvd_mul_left q hd) hqt)
+      rw [←hi,modmul d _ he] at hgood
+      exact ((by decide : (false : Bool)≠true) (hbad.symm.trans hgood)).elim
+
 /-- At most 41 non-cubic profiles in total occur at the seven possible
 endpoints; the all-cubic alternative may have arbitrarily many factors. -/
 theorem classification {row : Nat} (hrow : row∈([1,2,7,8,10,11,12] : List Nat))
     (L : List Nat) (hprod : product L%19=row)
     (hall : ∀ d : Nat, d∣product L → rowPossible row (d%19)=true) :
     pure L=true ∨ signature L∈patterns row := by
-  have build : ∀ T : List Nat, product T ∣ product L →
-      ∃ i : Fin 145, (cell i).row=row ∧ product T%19=(cell i).total ∧
-        pure T=(cell i).pure ∧ ((cell i).tag≠0 → signature T=(cell i).tag) ∧
-        ∀ a∈(cell i).residues, ∃ d : Nat, d∣product T ∧ d%19=a := by
-    intro T
-    induction T with
-    | nil =>
-      intro _
-      obtain ⟨i,hi,ht,hg,hp,hs⟩ := initial row hrow
-      refine ⟨i,hi,ht.symm,hp.symm,fun _ => hg.symm,?_⟩
-      intro a ha
-      exact ⟨1,Nat.one_dvd _,(hs a ha).symm⟩
-    | cons q T ih =>
-      intro hqt
-      have hT : product T∣q*product T := ⟨q,Nat.mul_comm _ _⟩
-      obtain ⟨i,hi,ht,hp,hg,realize⟩ := ih (Nat.dvd_trans hT hqt)
-      let v : Fin 19 := ⟨q%19,Nat.mod_lt _ (by decide)⟩
-      have modmul (d a : Nat) (he : d%19=a) : (q*d)%19=(v.val*a)%19 :=
-        (Nat.mul_mod _ _ _).trans (congrArg (fun u => (v.val*u)%19) he)
-      have step := steps i v
-      by_cases hs : code i v<145
-      · rw [if_pos hs] at step
-        obtain ⟨hrow',ht',hp',hg',hcover⟩ := step
-        refine ⟨nextCell i v,hrow'.trans hi,(modmul _ _ ht).trans ht'.symm,
-          (congrArg (fun b => cube v.val && b) hp).trans hp'.symm,?_,?_⟩
-        · intro nz
-          obtain ⟨old,eq⟩ := hg' nz
-          exact (congrArg (fun g => label v.val*g) (hg old)).trans eq.symm
-        · intro a ha
-          rcases hcover a ha with h | ⟨b,hb,he⟩
-          · obtain ⟨d,hd,he⟩ := realize a h
-            exact ⟨d,Nat.dvd_trans hd hT,he⟩
-          · obtain ⟨d,hd,hb'⟩ := realize b hb
-            exact ⟨q*d,Nat.mul_dvd_mul_left q hd,(modmul d b hb').trans he.symm⟩
-      · rw [if_neg hs] at step
-        obtain ⟨hm,hbad⟩ := step
-        obtain ⟨d,hd,he⟩ := realize _ hm
-        have hgood := hall (q*d) (Nat.dvd_trans (Nat.mul_dvd_mul_left q hd) hqt)
-        rw [←hi,modmul d _ he] at hgood
-        exact ((by decide : (false : Bool)≠true) (hbad.symm.trans hgood)).elim
-  obtain ⟨i,hi,ht,hp,hg,_⟩ := build L (Nat.dvd_refl _)
+  obtain ⟨i,hi,ht,hp,hg,_⟩ := realizeAll hrow L hall L (Nat.dvd_refl _)
   rcases endpoints i ((hi.trans hprod.symm).trans ht) with only | ⟨nz,member⟩
   · exact Or.inl (hp.trans only)
   · exact Or.inr (by simpa only [hg nz,hi] using member)
+
+/-- Three profiles pass all single-factor/complement tests but have a pair of
+divisors with sum divisible by 19. Their prime-label signatures are
+7*19^2, 11^2*17, and 11^2*19^2. -/
+def remainingPatterns (row : Nat) : List Nat :=
+  (patterns row).filter (fun s => !(row==1 && [2527,2057,43681].contains s))
+
+private theorem small_scale : ∀ s∈([1,2,4] : List Nat), s∣4 := by decide +kernel
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 2000000 in
+private theorem refined_endpoints : ∀ i : Fin 145, (cell i).row=(cell i).total →
+    (cell i).pure=true ∨ ((cell i).tag≠0 ∧ (cell i).tag∈remainingPatterns (cell i).row) ∨
+    ∃ a∈(cell i).residues, ∃ b∈(cell i).residues,
+      ∃ s∈([1,2,4] : List Nat), ∃ t∈([1,2,4] : List Nat), (s*a+t*b)%19=0 := by
+  decide +kernel
+
+/-- For each of the three extra profiles the finite table returns an actual
+pair of original divisors, retaining 38 possible non-cubic profiles. -/
+theorem classification_with_pair {row : Nat} (hrow : row∈([1,2,7,8,10,11,12] : List Nat))
+    (L : List Nat) (hprod : product L%19=row)
+    (hall : ∀ d : Nat, d∣product L → rowPossible row (d%19)=true) :
+    pure L=true ∨ signature L∈remainingPatterns row ∨
+    ∃ s t d e : Nat, s∣4 ∧ t∣4 ∧ d∣product L ∧ e∣product L ∧
+      (s*(d%19)+t*(e%19))%19=0 := by
+  obtain ⟨i,hi,ht,hp,hg,real⟩ := realizeAll hrow L hall L (Nat.dvd_refl _)
+  rcases refined_endpoints i ((hi.trans hprod.symm).trans ht) with only | htag | found
+  · exact Or.inl (hp.trans only)
+  · obtain ⟨nz,member⟩ := htag
+    exact Or.inr (Or.inl (by simpa only [hg nz,hi] using member))
+  · obtain ⟨a,ha,b,hb,s,hs,t,htt,eq⟩ := found
+    obtain ⟨d,hd,da⟩ := real a ha
+    obtain ⟨e,he,eb⟩ := real b hb
+    exact Or.inr (Or.inr ⟨s,t,d,e,small_scale s hs,small_scale t htt,hd,he,
+      by simpa only [da,eb] using eq⟩)
 
 end Sierpinski.ExactRows
