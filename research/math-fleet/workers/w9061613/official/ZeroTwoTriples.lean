@@ -5,12 +5,12 @@ namespace PentominoPhysicalZones
 open OMA.S_oeis_a214294
 open PentominoHoleExclusions PentominoPhysical PentominoShallowDiagonal
 
-private theorem as_triple {n i : Nat} (iv : i<576) {F : Finset (Finset Cell)} {s t : Bool}
+theorem zero_triple_match {n i : Nat} (iv : i<576) {F : Finset (Finset Cell)} {s t : Bool}
     (nearby : ∀ x<15,∀ y<15,defect (n:=n) F (frame n s t (x,y)) ↔ (x,y)∈triple i) :
     PentominoZeroEdge.matches (n:=n) F s t i := by
   simpa only [PentominoZeroEdge.matches,PentominoZeroEdge.catalogue,iv,if_true] using nearby
 
-private theorem as_pair {n i : Nat} (iv : i<4) {F : Finset (Finset Cell)} {s t : Bool} (nearby : matches (n:=n) F s t i) :
+theorem zero_pair_match {n i : Nat} (iv : i<4) {F : Finset (Finset Cell)} {s t : Bool} (nearby : matches (n:=n) F s t i) :
     PentominoZeroEdge.matches (n:=n) F s t (576+i) := by
   intro x hx y hy
   have no : ¬576+i<576 := by omega
@@ -69,7 +69,7 @@ theorem zero_opposite {n : Nat} (sides : n=60 ∨ (90≤n ∧ n%6=0))
   rw [phase] at nflags sflags
   have hit := PentominoZeroEdge.diagonal_blocked av tv bv cv nflags sflags (by simpa [physicalBoard] using signed)
   exact PentominoZeroEdge.square_clear sides (by omega) (by omega) (by omega) (by omega)
-    PentominoZeroEdge.all_groups pack (as_triple av A) (as_pair bv B) (as_pair cv C) (as_triple tv T)
+    PentominoZeroEdge.all_groups pack (zero_triple_match av A) (zero_pair_match bv B) (zero_pair_match cv C) (zero_triple_match tv T)
     west east north south hit
 
 theorem zero_adjacent {n : Nat} (sides : n=60 ∨ (90≤n ∧ n%6=0))
@@ -131,7 +131,7 @@ theorem zero_adjacent {n : Nat} (sides : n=60 ∨ (90≤n ∧ n%6=0))
   rw [residue_list large L small,phase] at signed
   have hit := PentominoZeroEdge.adjacent_blocked av uv bv dv ax.1 ux.1 bd (by simpa [physicalBoard,L] using signed)
   exact PentominoZeroEdge.square_clear sides (by omega) (by omega) (by omega) (by omega)
-    PentominoZeroEdge.all_groups pack (as_triple av A) (as_triple uv U) (as_pair bv B) (as_pair dv D)
+    PentominoZeroEdge.all_groups pack (zero_triple_match av A) (zero_triple_match uv U) (zero_pair_match bv B) (zero_pair_match dv D)
     west east north south hit
 
 end PentominoPhysicalZones
