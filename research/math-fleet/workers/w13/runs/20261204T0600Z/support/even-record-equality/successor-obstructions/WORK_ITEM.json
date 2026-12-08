@@ -925,15 +925,38 @@
     "next": "Owner-scoped pinned kernel verification, exceptional prime parameters and arbitrary divisor-count structures. No root submission or claim release."
   },
   "odd_prime_power_two_state": {
-    "status": "ACTIVE",
+    "status": "CHECKPOINTED_FOR_CONTINUATION",
     "support_run_id": "w13-support-odd-prime-power-two-state-20261208t1243z",
     "generation": 1,
-    "expires_at": "2026-12-08T14:13:21Z",
+    "expires_at": null,
     "registered_owner": "w49-auto-20261205t0027z-g4",
     "registered_generation": 4,
     "scope": "Odd attaining indices tau(r)=ell^d, ell=1 mod W; exact two-state all-base successor exclusion, support-budget projection and all-degree local limit; distinct from previous even q fixed shift and odd smooth-exponent work.",
     "root_solved": false,
     "claim_release": false,
-    "initial_result": "For p>13 with p-1 dividing W, n mod p is ell^d-1 if p not dividing B and ell^d-2 if p dividing B, r=B^(ell-1). Both states can fail at different small shifts (e.g. ell^d=3 mod17 forces shift1 or2). Exact support projection over all 60 primes, not an endpoint scan."
+    "initial_result": "For p>13 with p-1 dividing W, n mod p is ell^d-1 if p not dividing B and ell^d-2 if p dividing B, r=B^(ell-1). Both states can fail at different small shifts (e.g. ell^d=3 mod17 forces shift1 or2). Exact support projection over all 60 primes, not an endpoint scan.",
+    "checkpoint_commit": "751244eee1316dffdaff83f75145d9f0b400b9f5",
+    "proof": "odd-prime-power-two-state/README.md",
+    "lean": "odd-prime-power-two-state/TwoState.lean",
+    "receipt": "odd-prime-power-two-state/RECEIPT.json",
+    "ci_request": "odd-prime-power-two-state/CI_REQUEST.json",
+    "kernel_checked": false,
+    "owner_unchanged": true,
+    "source_git_blobs": {
+      "README.md": "f05925fd7cb20845c9207d36aa6d971615f37e8e",
+      "TwoState.lean": "cf46de3ad9a86769141240947e4e4d0ccc6f9036",
+      "replay.py": "417a884524c268971ead0e09c46ad0538b1e0958",
+      "independent.js": "9bea1d171062b54f477583390313366fc3d98a9b",
+      "python.stdout.json": "6343314c524b0147007c99a918b0c1104dbf85ff",
+      "javascript.stdout.json": "6343314c524b0147007c99a918b0c1104dbf85ff",
+      "lean.stdout.log": "2235fe894ad98f0bd07760a41cc466cbd0740da0",
+      "lean.exit": "c75acbe2ff1053360e76c0ff6012517cbd1dec9b",
+      "RECEIPT.json": "6881e701acb1ea0ac19199b1d8610dccee20ab7d",
+      "CI_REQUEST.json": "73599de3c5504e4582061e62ced27338d8b962cc"
+    },
+    "readback": "10/10 exact authored artifacts, 6/6 local execution artifacts Git blob match; Python 3.13.5 and Node v22.16.0; seed prime trial division through 5881",
+    "new_result": "All odd attaining indices with tau(r)=ell^d for any fixed d admit a nonvacuous reduced prime progression forcing actual successor failure at shift 1 or 2 uniformly over every base, by elementary polynomial prime divisor + CRT/Dirichlet (no Chebotarev or support budget). Same two-state method for even q=2,3,5,7,11,13,17,19,23. Exact 75-prime projection for odd branch ell=1 mod720720: double-state and support-budget exclusion formulas for all d; d=1..16 independently replayed, total excluded 97.096–99.814% across these degrees, exact local survivor construction. Explicit prime seed 34594561. Not joint sieve or full root.",
+    "blockers": "lake absent exit127, Git DNS failure, current toolchain pins unconfirmed (upstream lean-toolchain 404), no push workflow on new support commit; authenticated site claim unavailable; no callable subagent",
+    "next": "Owner-scoped kernel compilation of accumulated drafts; seek exceptional parameter coverage beyond individual Wp sieve, and general attaining indices. No root submission or claim release."
   }
 }
