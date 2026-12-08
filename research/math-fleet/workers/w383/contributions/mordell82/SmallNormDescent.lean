@@ -71,12 +71,12 @@ private theorem box_coefficients (A b : ℤ) (E T : Quad)
     calc
       boxRe b E.re E.im = (E*(⟨b,1⟩ : Quad)^3).re := by
         simp [boxRe,pow_succ,Zsqrtd.re_mul,Zsqrtd.im_mul] <;> ring
-      _ = A^3*T.re := by rw [he]; simp [Zsqrtd.re_mul,Zsqrtd.intCast_val]
+      _ = A^3*T.re := by rw [he]; simp only [Zsqrtd.re_mul,Zsqrtd.re_intCast,Zsqrtd.im_intCast,mul_zero,zero_mul,add_zero]
   · refine ⟨T.im, ?_⟩
     calc
       boxIm b E.re E.im = (E*(⟨b,1⟩ : Quad)^3).im := by
         simp [boxIm,pow_succ,Zsqrtd.re_mul,Zsqrtd.im_mul] <;> ring
-      _ = A^3*T.im := by rw [he]; simp [Zsqrtd.im_mul,Zsqrtd.intCast_val]
+      _ = A^3*T.im := by rw [he]; simp only [Zsqrtd.im_mul,Zsqrtd.re_intCast,Zsqrtd.im_intCast,zero_mul,add_zero]
 
 /-- Descent by the norm-minus-one units 9 ± √82 reduces every admissible
 leading coefficient to the finite reduced-form box. -/
