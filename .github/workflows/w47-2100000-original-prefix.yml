@@ -1,0 +1,73 @@
+name: Extend the original verified prefix with 100000 exact prime witnesses
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-2100000-original-prefix.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [extension, combined]
+    runs-on: windows-2025
+    timeout-minutes: 280
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9c23b2485883e90acd90f0e7cbf753071f73a9a8
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the pinned compiled Mathlib imports
+        working-directory: formal
+        run: lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Factorial.Basic Mathlib.Algebra.Ring.Parity Mathlib.Tactic.FinCases
+      - name: Verify the full original assertion and every encoded Fibonacci representation
+        shell: bash
+        env:
+          SOURCE_PIN: '9c23b2485883e90acd90f0e7cbf753071f73a9a8'
+          PREFIX_TARGET: ${{ matrix.target }}
+          PYTHONUTF8: 1
+        run: |
+          set -euo pipefail
+          python -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/replay.py' > independent-witnesses.txt
+          python -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/check.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-next-100000-${{ matrix.target }}
+          path: |
+            independent-witnesses.txt
+            results/
+          retention-days: 30
