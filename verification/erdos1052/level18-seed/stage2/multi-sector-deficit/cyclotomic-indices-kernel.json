@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "The indices of the cyclotomic factors have total degree d, count τ(d), and are precisely twice the divisors of odd d. Each index is greater than one and each individual degree is at most d.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Pinned Mathlib, the stated Lean version, and the local Lean source imports listed below",
+  "git_blob": "9ae086593076258467aae27d2fe461db7322365c",
+  "sha256": "7c631830107b06171774982e4938c609008f997472ded7faa12528589abcc2e2",
+  "bytes": 2528,
+  "audit_source": "import SplitForestCyclotomicIndices\n#print axioms Erdos1052.SplitForestDyadic.extraDegrees\n#print axioms Erdos1052.SplitForestDyadic.extraDivisorsOdd\n#print axioms Erdos1052.SplitForestDyadic.extraCount\n#print axioms Erdos1052.SplitForestDyadic.extraDegreeBound\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.119
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-math-1409/SplitForestCyclotomicIndices.olean",
+        "SplitForestCyclotomicIndices.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 88.442
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestCyclotomicIndices"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestCyclotomicIndices\n",
+      "stderr": "",
+      "seconds": 128.965
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestCyclotomicIndicesAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.extraDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.extraDivisorsOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.extraCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.extraDegreeBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 124.932
+    }
+  ],
+  "source_imports": {},
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verified_at": "2026-12-08T17:03:24.497920+00:00",
+  "source_commit": "2bccc2872541dec0e057208fbad985c2c3cd1e37"
+}
