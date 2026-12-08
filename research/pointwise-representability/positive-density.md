@@ -2,7 +2,7 @@
 
 Write a Sun representation as $n=u^2+v^2+x^2+y^2$ with $u=2^a3^b$ and $v=2^c5^d$. All six exponents and coordinates are nonnegative integers.
 
-Two consequences of a sumset theorem give families of inputs to the remaining pointwise conjecture.
+The following applications of a sumset theorem give families of inputs to the remaining pointwise conjecture.
 
 * Fix $r\ge2$, an odd prime $p$, an integer $s\ge0$, and a residue $h$ modulo $L=2^r p^s$ with $4\nmid h$. For every sufficiently large $X$, at least $cX$ distinct integers $n\le X$ in this residue class have at least $c'\sqrt{\log X}$ distinct possible **second restricted roots**, with the same first root for the whole class. The constants may depend on the fixed progression.
 * For every sufficiently large $X$, at least $cX$ distinct $n\le X$ have **least possible second restricted root exactly 250**. Each of these integers has at least $c'\sqrt{\log X}$ distinct possible **first restricted roots** at that minimum. These integers are all 7 modulo 8. The constants in this assertion apply to one fixed, very sparse progression.
@@ -23,6 +23,8 @@ Choose a first root $u$ from $\{2,6\}$ when $h\equiv1\bmod4$, and from $\{1,3\}$
 
 Apply the analytic input to $A=S'_\delta$. For every resulting $m=a+G^j$, set $n=m+u^2$. Writing $a=x^2+y^2$ yields $n=u^2+(2^{Tj})^2+x^2+y^2$ or $n=u^2+(5^{Tj})^2+x^2+y^2$. All these $n$ lie in the desired class; different $j$ give different second roots. Translating the cutoff by the fixed $u^2$ preserves both bounds after adjusting their constants. No distribution of the exponents across residue classes is assumed.
 
+The same proof allows additional prime-power factors at any primes congruent to 1 modulo 4. Keep at most one distinct odd prime congruent to 3 modulo 4 in the modulus, and use the two choices of $u$ to avoid that prime. Take the least nonnegative representative $\delta$ and put $d=\gcd(\delta,L)$. Its prime factors are all 1 modulo 4. Then $d\equiv1\bmod4$, the reduced class $\delta/d$ is a unit modulo $L/d$, and $dS'_{\delta/d\bmod L/d}\subseteq S'_{\delta\bmod L}$. This gives the needed lower order after a fixed scaling. The upper and pair bounds still follow by inclusion in $S'$.
+
 ## Positive density at exact minimum 250
 
 Use the branch's fixed $C,M$ and its theorem that, for every $n=C+Mt$ with $t\ge0$, any representation with second root below 3125 must have that root equal to 250. Thus it suffices to construct many representations at 250 on the same progression. [Constants](https://github.com/tharunekam/math-work/blob/703d005b0262e78985c9c88cf4a7da6a52d02eb3/lemmas/Channel3125Offsets.lean) · [Uniform exclusion](https://github.com/tharunekam/math-work/blob/703d005b0262e78985c9c88cf4a7da6a52d02eb3/lemmas/Channel3125.lean)
@@ -33,7 +35,7 @@ Take the increasing sequence
 \[
 A=\{Dk:k\ge1,\ r+Qk\in S'\}.
 \]
-The preceding progression argument with modulus $Q$ gives $A(X)\asymp X/\sqrt{\log X}$ and $A(X/2)\gg A(X)$. For a positive shift $d$ not divisible by $D$ there are no pairs. For $D\mid d$, the shift between the underlying elements of $S'$ is $Qd/D=9d/2$. The range for the first member is $O(X)$ with fixed constants. The only prime this change can introduce is 3, so $(9d/2)/\varphi(9d/2)\le(3/2)d/\varphi(d)$. The pair bound required for $A$ follows from the one for $S'$.
+In counting-function notation, $A(X)=S'_r(r+Q\lfloor X/D\rfloor)-S'_r(r)$. The preceding progression argument with modulus $Q$ therefore gives $A(X)\asymp X/\sqrt{\log X}$ and $A(X/2)\gg A(X)$. For a positive shift $d$ not divisible by $D$ there are no pairs. For $D\mid d$, the shift between the underlying elements of $S'$ is $Qd/D=9d/2$. The range for the first member is $O(X)$ with fixed constants. The only prime this change can introduce is 3, so $(9d/2)/\varphi(9d/2)\le(3/2)d/\varphi(d)$. The pair bound required for $A$ follows from the one for $S'$.
 
 Radomskii now gives many $m=Dk+G^j$ with many such indices $j$. Send each $m$ to
 \[
@@ -42,3 +44,9 @@ Radomskii now gives many $m=Dk+G^j$ with many such indices $j$. Send each $m$ to
 This injective affine map preserves positive lower density, with constants allowed to change. Because $m\equiv1\bmod D$, its output lies in the required progression $C+M\mathbb N$. If $r+Qk=x^2+y^2$, the identity $18(x^2+y^2)=[3(x+y)]^2+[3|x-y|]^2$ produces the two free coordinates. The first root is $3^{2+Tj}$ and the second is 250. Distinct $j$ give distinct first roots, while the uniform exclusion proves minimality of 250. Applying the source estimate at $X/162$ for all sufficiently large $X$ keeps the constructed $n$ below $X$ and preserves the order $\sqrt{\log X}$.
 
 The analytic estimates in this argument come from the cited literature. The Lean files and kernel receipts in the branch record which finite arithmetic and witness implications have been checked.
+
+## A transfer using the Pan–Zhang theorem
+
+Pan and Zhang's Theorem 1.4 gives positive lower density for $m=x^2+y^2+2^{t^2}$. For every such $m$ with $t^2=2h$, the integer $4m+1$ has restricted roots $1,2^{h+1}$ and free roots $2x,2y$. If $t^2=2h+1$, use $2m+1$ with restricted roots $1,2^{h+1}$ and free roots $x+y,|x-y|$. Each affine map is injective. On any finite set of inputs, one map therefore gives a family of size at least half the number of inputs. The output is at most $4m+1$. [Pan and Zhang, Theorem 1.4](https://www.ams.org/mcom/2011-80-275/S0025-5718-2011-02445-2/S0025-5718-2011-02445-2.pdf)
+
+Multiplying the three coordinates other than the initial 1 by $2^r$ and replacing that 1 by $3^b$ puts all the outputs in the class $9^b\bmod 2^r$. The residue classes $1\bmod8$ are precisely the powers of 9 at each precision $2^r$ for $r\ge3$. This gives a positive lower density in every such class with an explicitly fixed first root and a pure power of two for the second root. [Witness transformations](../../lemmas/SunDensityMap.lean) · [Finite counts and density implication](../../lemmas/SunDensityCount.lean) · [Dyadic generators](../../lemmas/SunDyadicClasses.lean)

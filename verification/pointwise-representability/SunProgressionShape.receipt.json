@@ -1,0 +1,60 @@
+{
+  "module": "SunProgressionShape",
+  "source_sha256": "81df814f452004947005ae3dd3b2e220e728d8fe054ef14f1296c346a347e654",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:33:41.152413+00:00",
+  "imports_sha256": {
+    "SunIdempotentPower": "1389a07a471273b77f63c927693cd96dad8f3644e381545a2df84c43b851dd69",
+    "SunProgressionWitnesses": "35b96097e2fb7cb78619bba292ffb43ebe41fb01ef2bb7d23e05fb9fdbaae81b"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunProgressionShape\n#print axioms SunProgressionShape.choose_roots\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 19.84
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunProgressionShape.olean",
+        "SunProgressionShape.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.64
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunProgressionShape"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 22.6
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunProgressionShape.choose_roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 17.94
+    }
+  ],
+  "olean_sha256": "106c5cae6d7f932d99d51c01a2b2340b7fc5c6fa3c06d07d98d64f4ee001063c"
+}
