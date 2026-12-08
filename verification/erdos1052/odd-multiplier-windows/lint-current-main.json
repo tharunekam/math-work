@@ -1,0 +1,91 @@
+{
+  "canonical_repo": "lefttosolve2/open-math-agents",
+  "canonical_base": "bd86bdee34a2c77d42485717c46a7efcc55367c3",
+  "rechecked_canonical_head": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "unchanged_inputs": [
+    "data/catalog.json",
+    "tools/check.sh",
+    "tools/oma_stage.lean",
+    "tools/lint.py",
+    "tools/proof_checkout.py",
+    "reductions/Erdos1052.erdos_1052.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean"
+  ],
+  "eligible_original_parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2",
+  "filtered_publication": "No filing until stock checker acceptance",
+  "stock_runner": {
+    "native_reduction_commit": "48650d95300db8f321020a5c1b31d4bf7310a77d",
+    "hosted_run": "https://github.com/tharunekam/math-work/actions/runs/48081462171",
+    "hosted_job": 147530345509
+  },
+  "lint": [
+    {
+      "kind": "reduction",
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "data/catalog.json"
+      ],
+      "expected_source_git_blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+      "source_sha256": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+      "tool_exit": 0,
+      "stdout": {
+        "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1",
+        "hypotheses": [
+          "∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    ∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d",
+          "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    (∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d) → padicValNat 2 n ≤ A"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3"
+      }
+    },
+    {
+      "kind": "proof",
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "data/catalog.json"
+      ],
+      "expected_source_git_blob": "ad814e807c8376b8722dd38d527f9d7c496d65fa",
+      "source_sha256": "25948e8fdd09e3b51d9cc8c62c96b2615e158365636ace7b2254991e32a5b7a1",
+      "tool_exit": 0,
+      "stdout": {
+        "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1"
+      }
+    }
+  ]
+}
