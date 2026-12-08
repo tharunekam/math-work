@@ -1,0 +1,37 @@
+name: Reproduce all rank-24 Jacobsthal maximizing supports
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths:
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/**'
+      - '.github/workflows/w388-rank24-supports.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced
+      - name: Enumerate the balanced residue functions
+        working-directory: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced
+        run: |
+          node enumerate-balanced.mjs > "$RUNNER_TEMP/balanced-exact.json"
+          python3 - "$RUNNER_TEMP/balanced-exact.json" <<'PY'
+          import json, pathlib, sys
+          actual = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          expected = json.loads(pathlib.Path('balanced-census.json').read_text())
+          assert actual == expected['caseData']
+          print('Complete independent replay:', len(actual), 'supports,', sum(c['searchNodes'] for c in actual), 'nodes,', sum(len(c['covers']) for c in actual), 'balanced covers.')
+          PY
+      - name: Independent 56-support relaxed search
+        working-directory: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced
+        run: python3 exclude-without-79.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-24-balanced-census
+          path: ${{ runner.temp }}/balanced-exact.json
