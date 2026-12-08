@@ -1,0 +1,193 @@
+name: Check the grouped 23-point Erdős 142 proof and every physical certificate
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-grouped-registered-h3.yml'
+      - 'research/math-fleet/workers/w382/finset-package/grouped-h3/*.lean'
+      - 'research/math-fleet/workers/w382/finset-package/grouped-h3/*.py'
+      - 'research/math-fleet/workers/w382/finset-package/grouped-h3/core.sh'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      PARENT: 755ff3f025a719213e19e8e4b0c920e986f2f7bb
+      WORK: research/math-fleet/workers/w382/finset-package/grouped-h3
+      ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/finset-package/portable-h3
+            research/math-fleet/workers/w382/finset-package/numeric-h3
+            research/math-fleet/workers/w382/finset-package/grouped-h3
+            research/math-fleet/workers/w382/finset-package/reductions
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: 755ff3f025a719213e19e8e4b0c920e986f2f7bb
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos142.erdos_142.variants.lower.R1*.lean
+      - name: Rebuild the complete source and lint against the registered child
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$PARENT"
+          mkdir receipt
+          old="worker/$WORK/../portable-h3/$ID.lean"
+          first="worker/$WORK/../numeric-h3/$ID.lean"
+          python3 -I "worker/$WORK/reconstruct.py" "$old" "$first" receipt/rebuilt.lean grouped
+          cmp receipt/rebuilt.lean "worker/$WORK/$ID.lean"
+          parent="${ID%.*}.lean"
+          reduction="worker/$WORK/../reductions/$parent"
+          test "$(git hash-object "$reduction")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          if test -e "canonical/reductions/$parent"; then
+            cmp "$reduction" "canonical/reductions/$parent"
+          else
+            cp "$reduction" "canonical/reductions/$parent"
+          fi
+          mkdir -p canonical/proofs
+          cp "worker/$WORK/$ID.lean" "canonical/proofs/$ID.lean"
+          cd canonical
+          python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json | tee ../receipt/lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Pin Lean and restore the matching Mathlib cache
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC_REV"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lake exe cache get > ../receipt/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the original checker on the full one-file proof
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          python3 -I "worker/$WORK/../portable-h3/check.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dense23-grouped-stock-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: warn
+
+  foundations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      WORK: research/math-fleet/workers/w382/finset-package/grouped-h3
+      ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/grouped-h3
+      - name: Restore the original Lean compiler
+        run: bash "$WORK/core.sh" lean
+      - run: python3 -I "$WORK/verify.py" "$WORK/$ID.lean" lean/bin/lean build foundations --memory 6096
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-physical-foundations-${{ github.sha }}
+          path: |
+            build/KernelFoundations.lean
+            build/KernelFoundations.olean
+            build/foundations.json
+          if-no-files-found: error
+          retention-days: 30
+
+  groups:
+    needs: foundations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    env:
+      WORK: research/math-fleet/workers/w382/finset-package/grouped-h3
+      ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/grouped-h3
+      - name: Restore the original Lean compiler
+        run: bash "$WORK/core.sh" lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: h3-physical-foundations-${{ github.sha }}
+          path: build
+      - run: python3 -I "$WORK/verify.py" "$WORK/$ID.lean" lean/bin/lean build groups --shard "$SHARD" --shards 24 --memory 6096
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h3-physical-groups-${{ matrix.shard }}-${{ github.sha }}
+          path: |
+            build/Group*.lean
+            build/Group*.olean
+            build/Group*.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  join:
+    needs: groups
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      WORK: research/math-fleet/workers/w382/finset-package/grouped-h3
+      ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/grouped-h3
+      - name: Restore the original Lean compiler
+        run: bash "$WORK/core.sh" lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: h3-physical-foundations-${{ github.sha }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: h3-physical-groups-*-${{ github.sha }}
+          path: build
+          merge-multiple: true
+      - run: python3 -I "$WORK/verify.py" "$WORK/$ID.lean" lean/bin/lean build join --memory 6096
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h3-physical-all-certificates-${{ github.sha }}
+          path: |
+            build/CompleteCatalogue.lean
+            build/CompleteCatalogue.olean
+            build/complete.json
+          if-no-files-found: warn
+          retention-days: 30
