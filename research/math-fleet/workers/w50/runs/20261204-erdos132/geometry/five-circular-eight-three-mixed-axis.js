@@ -10,7 +10,7 @@ function mixedAxisObservers(){const K=modelZeroPencil({H:[[2,0],[0,2],[1,1],[1,-
  const den=mul(k,L1),R=sub(mul(J0,L1),mul(J1,L0)),I=sub(mul(I0,L1),mul(I1,L0)),hues=A.map((a,i)=>sub(mul(two,den),add(mul(R,B[i]),mul(I,a)))),forbidden=[k,L0,L1];for(let i=0;i<4;i++){forbidden.push(hues[i]);for(const dh of K.D)forbidden.push(sub(hues[i],mul(den,dh)));for(let j=0;j<i;j++)forbidden.push(sub(hues[i],hues[j]));}
  return {r:res(f),off:sub(mul(sq(L0),b),sq(L1)),central:one,forbidden,options:[all,g.map(join)],exception:{r:L1.size?L1:L0,off:one,central:one,forbidden:[k],options:L1.size?[[L0],all]:[all]}};}
  function build(word){const [part,...w]=word,z=systems(w);if(part===1)return z.exception;return z;}const grouped=records,bankRecords=grouped.flatMap(({word})=>word[0]===2?[{word:[0,...word]}]:[{word:[0,...word]},{word:[1,...word]}]);
- function seed(id){const z=build(bankRecords[id].word),ex=[z.off,...z.forbidden,...disc];if(ex.some(t=>!t.size))return [];if(!z.r.size)return null;return onlyNondegenerate(K.rect(z.r),ex.map(K.rect));}
+ function seed(id){const z=build(bankRecords[id].word),ex=[z.off,...z.forbidden,...disc];if(ex.some(t=>!t.size))return [];if(!z.r.size)return null;return onlyNondegenerate(K.rect(z.r),ex.slice().sort((a,b)=>a.size-b.size).map(K.rect));}
  function project(id){const g=seed(id);if(g===null)return {id,wild:true};if(!g.length)return {id,polys:[]};const z=build(bankRecords[id].word),p=commonProjection(g,z.options.filter(a=>a.every(v=>v.size)).map(a=>a.map(K.rect)),[1,2,4],true);return p===null?{id,wild:true}:{id,polys:p};}
  return {K,build,systems,records:bankRecords,grouped,seed,project};}
 module.exports={mixedAxisObservers};
