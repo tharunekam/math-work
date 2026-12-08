@@ -42,18 +42,19 @@ def board_grade(pins,S,hues,k,K,words=None):
     def dist(x,y):
         return K.add(K.square(K.sub(x[0],y[0])),K.scale(K.square(K.sub(x[1],y[1])),k))
     marked=pins+[S]; base=set(hues)
-    assert len(base)==7 and 0 not in base
+    assert len(base) in (7,8) and 0 not in base
+    room=8-len(base)
     assert {dist(a,b) for a,b in combinations(marked,2)}==base
     pts=set()
     def accept(x):
-        if x not in marked and len({dist(x,y) for y in marked}-base)<=1:
+        if x not in marked and len({dist(x,y) for y in marked}-base)<=room:
             pts.add(x)
     accept((0,0))
-    triples=list(combinations(range(5),3))
+    triples=list(combinations(range(5),3)) if room else [(0,1,2)]
     subset=[[] for _ in triples]
     if words is not None:
         for word in sorted(set(words)):
-            tr,c=divmod(word,7);tr,b=divmod(tr,7);tr,a=divmod(tr,7)
+            tr,c=divmod(word,len(hues));tr,b=divmod(tr,len(hues));tr,a=divmod(tr,len(hues))
             assert 0<=tr<len(triples)
             subset[tr].append((hues[a],hues[b],hues[c]))
     for tr,(i,j,l) in enumerate(triples):
@@ -88,7 +89,7 @@ def board_grade(pins,S,hues,k,K,words=None):
             for j in chosen:
                 d=edges[i][j]
                 if d not in base:
-                    if next_hue is not None and d!=next_hue:
+                    if not room or (next_hue is not None and d!=next_hue):
                         break
                     next_hue=d
             else:
@@ -154,7 +155,7 @@ def rich_screen(pins,S,hues,possible,bank,val,K,k,threshold):
 
 
 def grade_phase(model,S,co,possible=None,bank=None,words=None):
-    pins,D,old,k,_=core['geometry'](model)
+    pins,D,old,k,_=pair['geometry_model'](model)
     f=fmpz_poly(list(co))
     def zero(g):
         return not g or g.gcd(f).degree()==f.degree()
@@ -204,7 +205,7 @@ def grade_phase(model,S,co,possible=None,bank=None,words=None):
                 if true_zero(circle) or any(true_zero(g) for g in guards):
                     degenerate+=1;continue
                 H=[K.scale(linear(z),inv) for z in hue_forms]
-                if len(set(H))!=7 or 0 in H:
+                if len(set(H))!=len(old)+3 or 0 in H:
                     break
                 center=(K.scale(linear(S['X']),inv),K.scale(linear(S['Y']),inv))
                 if possible is not None and model=='ap':
