@@ -52,7 +52,7 @@ function fullProfile(support,mode,p){
   phases.push({phase:j,side:[a,b],joint:t,witness,frontier:hull(F)});
  }return {support,mode,prime:String(p),D,phases,ordered_pairs_per_method:12*D*D};
 }
-module.exports={fullProfile};
+module.exports={fullProfile,ordinaryAndSquared,exactPacked,hull};
 if(require.main===module){const fs=require("node:fs"),path=require("node:path");
  for(const f of process.argv.slice(2)){const z=JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
  if(JSON.stringify(fullProfile(z.support,z.mode,Number(z.prime)))!==JSON.stringify(z))throw Error("profile replay");console.log(z.prime,z.ordered_pairs_per_method);}}
