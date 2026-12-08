@@ -1,0 +1,3 @@
+# Binary supplier divisibility in Lean
+
+BinaryIndex gives the general odd-multiple lemma and three concretely registered 13² layer inputs. BinaryIndexSurvey builds each of the 33 modular witnesses by repeated squaring and a single modular multiplication on each one-bit. Its certificate structure binds each index, half-order, divisor and proof of the required terminal congruence. The absence of candidate repeats is established in the separate exact-arithmetic dossier. These live source candidates have independent native checker jobs; a raw zero-exit receipt is required before treating them as checked. Both files use the Lean core libraries alone.
