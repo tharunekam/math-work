@@ -1,6 +1,6 @@
 'use strict';
 const {integerPolynomials}=require('./verify_eight_seven_chords.js');
-function fullTriangleSeedKernel(poly,tag,sign){
+function fullTriangleSeedKernel(poly,tag,sign,contextOnly=false){
  const {add:A,sub:U,mul:M,gcd,quo,prim}=poly,c=k=>k?[BigInt(k)]:[],sc=(f,k)=>M(f,c(k)),D=[1n,0n,3n],a=[D,[]],u=[[1n,-2n,-3n],[0n,4n]],rot=([x,y])=>[sc(A(x,y),-1),x],P=[a,rot(a),rot(rot(a)),u,rot(u),rot(rot(u))];
  const norm=(x,y)=>A(A(M(x,x),M(x,y)),M(y,y)),pn=P.map(([x,y])=>[A(sc(x,2),y),A(x,sc(y,2))]),L=[sc(D,3),...P.slice(3).map(([x,y])=>U(sc(D,2),A(sc(x,2),y)))];
  const baseGcd=gcd,smallPrime=65521;
@@ -13,7 +13,9 @@ function fullTriangleSeedKernel(poly,tag,sign){
  const [X,Y]=P[pr].map((x,k)=>elt(A(M(v2,x),M(gap,normal[k])),dir[k]));
  const K=L.map(f=>Q(M(f,M(v2,G)))),sp=P.map(([x,y])=>N(sub(X,Q(M(v2,x))),sub(Y,Q(M(v2,y)))));
  for(const e of sp)if(!K.some(d=>!normE(sub(e,d)).length))K.push(e);
- if(K.length!==8||!normE(sub(N(X,Y),Q(G2))).length)return null;
+ if(!normE(sub(N(X,Y),Q(G2))).length)return null;
+ if(contextOnly)return {P,pn,D,v,G,G2,X,Y,K,delta,split,add,sub,scale,mul,N,Q,normE,quickGcd};
+ if(K.length!==8)return null;
  const sf=f=>f.length<2?prim(f):quo(prim(f),gcd(f,f.slice(1).map((x,i)=>x*BigInt(i+1)))),unique=arr=>[...new Map(arr.filter(f=>f.length>1).map(f=>[pk(f),f])).values()];
  const need=(L,eq)=>{if(eq.some(f=>!f.length))return L;if(L!==null)return unique(L.flatMap(f=>eq.map(e=>quickGcd(f,e))));return unique(eq.map(f=>sf(poly.without(f,M(D,v)))));},avoid=(v,b)=>!b.length?[]:v===null?null:unique(v.map(f=>quo(f,quickGcd(f,b))));
  const zeroAtBoth=q=>q[1].length?gcd(q[0],q[1]):q[0];
