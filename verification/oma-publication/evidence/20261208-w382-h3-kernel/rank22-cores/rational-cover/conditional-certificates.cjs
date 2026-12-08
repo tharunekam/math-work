@@ -1,4 +1,4 @@
-function conditionalCover(word,caps,yes=[],no=[],denominator=1000) {
+function conditionalCover(word,caps,yes=[],no=[],denominator=1000,maximumWindow=45) {
   const forced=new Set();
   for(let i=0;i<45;i++)if(Math.floor(word/2**i)%2)forced.add(i);
   const fixed=new Set(yes), negative=new Set(no);
@@ -32,7 +32,7 @@ function conditionalCover(word,caps,yes=[],no=[],denominator=1000) {
   const strongest=new Map();
   for(let step=1;step<=29;step++)for(let a=0;a<90;a++){
     let leftCount=0;const right=[];
-    for(let len=1;len<=45;len++){
+    for(let len=1;len<=maximumWindow;len++){
       const x=a+(len-1)*step;
       if(x>=90)break;
       if(forced.has(x))leftCount++;
@@ -86,16 +86,16 @@ function conditionalCover(word,caps,yes=[],no=[],denominator=1000) {
     rows:rows.flatMap((row,i)=>weights[i]?[{...row,w:weights[i]}]:[])};
 }
 
-function solveWord(word, caps, limit=400) {
+function solveWord(word, caps, limit=400, target=17, maximumWindow=45) {
  const full=[];let maxDepth=0;
  function visit(yes,no){
   if(full.length>=limit)throw Error("search node limit");
-  const row=conditionalCover(word,caps,yes,no);
+  const row=conditionalCover(word,caps,yes,no,1000,maximumWindow);
   const depth=yes.length+no.length;maxDepth=Math.max(depth,maxDepth);
   const pos=full.length;
   const rec={yes:[...yes],no:[...no],bound:row.bound};full.push(rec);
   if(row.closed){rec.closed=row.reason;return pos;}
-  if(row.bound<=17){rec.cert=row;return pos;}
+  if(row.bound<=target){rec.cert=row;return pos;}
   const candidates=row.primal.filter(([s,x])=>x>1e-7&&x<1-1e-7)
        .sort((a,b)=>Math.abs(a[1]-.5)-Math.abs(b[1]-.5)||a[0]-b[0]);
   if(!candidates.length)throw Error("integral uncapped assignment at "+word);
@@ -108,10 +108,10 @@ function solveWord(word, caps, limit=400) {
  visit([],[]);return {word,full,maxDepth};
 }
 
-function verifyConditionalTree(search,caps) {
+function verifyConditionalTree(search,caps,rank=23,target=17,maximumWindow=45) {
  const all=search.full,word=search.word;
  const left=new Set(Array.from({length:45},(_,i)=>i).filter(i=>Math.floor(word/2**i)%2));
- if(left.size!==23)throw Error("rank");
+ if(left.size!==rank)throw Error("rank");
  for(const a of left)for(let d=1;a+3*d<45;d++)if([1,2,3].every(j=>left.has(a+j*d)))throw Error("left AP");
  const reached=new Set(),D=1000;
  function branch(pos,yes,no){
@@ -129,7 +129,7 @@ function verifyConditionalTree(search,caps) {
   if(entry.closed){
    const row=entry.closed,n=row.kind==="progression"?4:row.len;
    const positions=Array.from({length:n},(_,k)=>row.a+k*row.step);
-   if(row.step<=0||row.a<0||positions.at(-1)>=90||n<1||n>45||positions.filter(x=>plus.has(x)).length<=caps[n])throw Error("invalid conflict");
+   if(row.step<=0||row.a<0||positions.at(-1)>=90||n<1||n>maximumWindow||positions.filter(x=>plus.has(x)).length<=caps[n])throw Error("invalid conflict");
    return [2,row.a,row.step,n];
   }
   const cert=entry.cert;if(!cert||cert.denominator!==D)throw Error("missing terminal proof");
@@ -153,7 +153,7 @@ function verifyConditionalTree(search,caps) {
    }else{
      const n=row.kind==="progression"?4:row.len;
      const positions=Array.from({length:n},(_,k)=>row.a+k*row.step);
-     if(row.step<1||row.a<0||positions.at(-1)>=90||n<1||n>45)throw Error("window");
+     if(row.step<1||row.a<0||positions.at(-1)>=90||n<1||n>maximumWindow)throw Error("window");
      supported=positions.filter(x=>live.has(x));
      b=caps[n]-positions.filter(x=>plus.has(x)).length;
      tag=[1,row.a,row.step,n,w];
@@ -161,7 +161,7 @@ function verifyConditionalTree(search,caps) {
    if(b<0||row.b!==b||row.p.join(",")!==supported.map(x=>x-45).join(","))throw Error("affine capacity row");
    for(const x of supported)cover[x]+=w;total+=b*w;receipt.push(tag);
   }
-  if([...live].some(x=>cover[x]<D)||cert.numerator!==total||entry.bound!==yes.length+Math.floor(total/D)||entry.bound>17)throw Error("terminal does not prove seventeen");
+  if([...live].some(x=>cover[x]<D)||cert.numerator!==total||entry.bound!==yes.length+Math.floor(total/D)||entry.bound>target)throw Error("terminal does not prove requested bound");
   return [0,total,receipt];
  }
  const compact=branch(0,[],[]);

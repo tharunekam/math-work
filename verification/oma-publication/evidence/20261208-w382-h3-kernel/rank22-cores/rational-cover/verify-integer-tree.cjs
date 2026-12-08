@@ -1,10 +1,10 @@
 "use strict";
 
 // Verify a packed rational-cover tree without loading simplex, branching heuristics or generated row lists.
-function verifyPacked(word, certificate, capacities, target, maximumWindow) {
+function verifyPacked(word, certificate, capacities, target, maximumWindow, rank=23) {
   const left=new Set();
   for(let i=0;i<45;i++) if(Math.floor(word / 2**i)%2===1) left.add(i);
-  if(!Number.isSafeInteger(word)||word<0||word>=2**45||left.size!==23)throw Error("invalid left word");
+  if(!Number.isSafeInteger(word)||word<0||word>=2**45||left.size!==rank)throw Error("invalid left word");
   const allAP=[];
   for(let a=0;a<90;a++)for(let d=1;a+3*d<90;d++)allAP.push([a,a+d,a+2*d,a+3*d]);
   if(allAP.some(row=>row.every(x=>left.has(x))))throw Error("left half contains a progression");

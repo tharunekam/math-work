@@ -1,0 +1,24 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {fastEnumerateHalf} = require("../../enumerate-free-halves.cjs");
+const {verifyPacked} = require("../verify-integer-tree.cjs");
+const receipt = require("./result.json");
+const cap = [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,19,20,20,21,22,22,23,23,24,24,25,25,26,26,27];
+const rows = fs.readFileSync(path.join(__dirname,"certificates.jsonl"),"utf8").trim().split("\n").map(line=>JSON.parse(line));
+const certificates = new Map(rows);
+assert.equal(certificates.size,rows.length);
+const totals={count:0,nodes:0,leaves:0,rows:0,maxDepth:0,maxWidth:0,rootLeaves:0};
+const traversal=fastEnumerateHalf(45,22,cap,word=>{
+  assert(certificates.has(word));
+  const tree=certificates.get(word);
+  certificates.delete(word);
+  const check=verifyPacked(word,tree,cap,18,29,22);
+  totals.count++;totals.nodes+=check.nodes;totals.leaves+=check.leaves;totals.rows+=check.rows;
+  totals.maxDepth=Math.max(totals.maxDepth,check.depth);totals.maxWidth=Math.max(totals.maxWidth,check.largestWindow);
+  totals.rootLeaves+=Number(tree[0]===0);
+},{prefixWidth:receipt.prefix_width,prefixBits:receipt.prefix_value});
+assert.equal(certificates.size,0);
+assert.deepEqual(totals,receipt.certificates);
+console.log(JSON.stringify({traversal,totals},null,2));
