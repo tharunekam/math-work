@@ -42,7 +42,7 @@ if cutoff["original_source_sha256"] != "3d7989b2d5f7bffa27da4e2b5b02400f71606216
     raise ValueError("incorrect cutoff receipt")
 if text("hash-object", str(root / worker / "resolution/Resolution.lean")) != "a80892e329dab202ffa95ff5ccd7c17def33ae55":
     raise ValueError("incorrect resolution kernel")
-if text("hash-object", str(root / "tools/agent_claims.py")) != "03eace2012e8420453fafd4702a0f93d5927b545":
+if text("hash-object", str(root / "tools/agent_claims.py")) != "542477b7681c3b2c082689038e4fd6d59bc5a66b":
     raise ValueError("unexpected official planner version")
 os.environ["GIT_INDEX_FILE"] = str(root / ".git" / "pentomino-checkpoint-index")
 git("config", "--local", "core.sparseCheckout", "false")
