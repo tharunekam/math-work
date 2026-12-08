@@ -1,4 +1,4 @@
-name: Check finite outsider links and the canonical eight-site root exclusions
+name: Grade all fourteen canonical eight-site maximal root exclusions
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -10,6 +10,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenOutsideMeasured.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenEightLinkGeometry.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenRoot5517PairBins.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenEightPhysicalFrequency.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenEightAtlas.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenEightRoots.lean
       - .github/workflows/w50-maximal-root-signatures.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_eleven.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/BalancedDiameter.lean
@@ -123,10 +126,11 @@ jobs:
           shutil.copytree(Path('../evidence')/root/'checks', work/'checks')
           PY
           git -C ../bridge rev-parse HEAD > ../results/candidate-commit.txt
-          lake env python3 ../sources/checks/check_physical_eleven.py ../sources ../sources ../results ElevenOutsideWords ElevenEightWordBlock ElevenEightRootLinks ElevenOutsideMeasured ElevenEightLinkGeometry ElevenRoot5517PairBins
+          lake env python3 ../sources/checks/check_physical_eleven.py ../sources ../sources ../results ElevenEightRootLinks ElevenRoot5517PairBins ElevenEightRoots
           grep -F "'Erdos132.ElevenEightWords.block_5510_5514' depends on axioms:" ../results/ElevenEightWordBlock.log
           grep -F "'Erdos132.ElevenEightWords.extra_5516' depends on axioms:" ../results/ElevenEightWordBlock.log
           grep -F "'Erdos132.ElevenRoot5517.excluded_5517' depends on axioms:" ../results/ElevenRoot5517PairBins.log
+          grep -F "'Erdos132.ElevenEightRoots.all_eight' depends on axioms:" ../results/ElevenEightRoots.log
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
