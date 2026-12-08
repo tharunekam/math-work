@@ -1,0 +1,3 @@
+import LowestCoefficient
+#print axioms LowestCoefficient.tail_product
+#print axioms LowestCoefficient.unique_minimum_obstruction

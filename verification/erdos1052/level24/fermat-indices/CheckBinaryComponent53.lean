@@ -1,0 +1,2 @@
+import BinaryComponent53
+#print axioms BinaryComponent53.equation_iff
