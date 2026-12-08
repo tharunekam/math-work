@@ -10,8 +10,10 @@ theorem split_original_label_blocks {J L V : Type*} [Fintype J] [Fintype L] [Fin
     (∑ w : J ⊕ L → V, f (fun j => w (Sum.inl j)) (fun k => w (Sum.inr k))) =
       ∑ s : J → V, ∑ t : L → V, f s t := by
   classical
-  rw [←Fintype.sum_prod_type]
-  exact Fintype.sum_equiv (Equiv.sumArrowEquivProdArrow J L V) _ _ (fun _ => rfl)
+  let g (z : (J → V) × (L → V)) := f z.1 z.2
+  calc
+    _ = ∑ z, g z := Fintype.sum_equiv (Equiv.sumArrowEquivProdArrow J L V) _ g (fun _ => rfl)
+    _ = _ := Fintype.sum_prod_type g
 
 theorem integrate_independent_original_rows {J L V : Type*} [Fintype J] [Fintype L] [Fintype V]
     (f : J → (L → V) → ℂ) :
@@ -23,8 +25,10 @@ theorem integrate_independent_original_rows {J L V : Type*} [Fintype J] [Fintype
 theorem split_boolean_original_marks {V : Type*} [Fintype V] (f : V → V → ℂ) :
     (∑ w : Bool → V, f (w false) (w true))=∑ a : V, ∑ b : V, f a b := by
   classical
-  rw [←Fintype.sum_prod_type]
-  exact Fintype.sum_equiv (Equiv.boolArrowEquivProd V) _ _ (fun _ => rfl)
+  let g (z : V × V) := f z.1 z.2
+  calc
+    _ = ∑ z, g z := Fintype.sum_equiv (Equiv.boolArrowEquivProd V) _ g (fun _ => rfl)
+    _ = _ := Fintype.sum_prod_type g
 
 /-- Each duplicated physical target uses two independently sampled
 rectangles but only coincident output labels contribute to the retained mass. -/
