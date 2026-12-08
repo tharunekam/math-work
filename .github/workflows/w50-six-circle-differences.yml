@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-six-circle-differences.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SmallAngleDifference.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/EquilateralSpokes.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_six_high_generic.js
 permissions:
   contents: read
@@ -75,4 +76,7 @@ jobs:
           lean --version
           Copy-Item '../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SmallAngleDifference.lean' 'SmallAngleDifference.lean'
           lake env lean -DwarningAsError=true SmallAngleDifference.lean
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item '../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/EquilateralSpokes.lean' 'EquilateralSpokes.lean'
+          lake env lean -DwarningAsError=true EquilateralSpokes.lean
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
