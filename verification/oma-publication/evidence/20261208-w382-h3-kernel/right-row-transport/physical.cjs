@@ -120,3 +120,29 @@ for(const [label,group] of [["all",words],["rank_13",physical(rank13)]]) {
   console.log(label,JSON.stringify({words:group.length, originally_forced:fixed.size, additional:additions.length,
     optimal:selected.size, oriented_incidence:group.reduce((sum,w)=>sum+covered.get(w).size,0)}));
 }
+
+// Three sites in [0,44] force a singleton only at right coordinates 0 through 21:
+// if a+2d <= 44 then d <= 22 and a+3d <= 66.  Thus every transported
+// singleton of a legitimate target must fit in some cyclic interval of 22 sites.
+const expectedSpans = [[1,14],[2,27],[4,30],[7,29],[8,33],[11,25],[13,32],[14,30],[16,32],[17,34],[19,32],[22,25]];
+for (const [unit,minimum] of expectedSpans) {
+  let best = 46;
+  for (const core of cores) {
+    const source = relations(core.word).closure;
+    const moved = [];
+    for (let j=0;j<45;j++) if (source[single[j]]) {
+      if(j>21)throw Error("Singleton outside the physical forcing interval");
+      moved.push(unit*j%45);
+    }
+    moved.sort((a,b)=>a-b);
+    let largestGap=0;
+    for(let i=0;i<moved.length;i++) {
+      const next=moved[(i+1)%moved.length];
+      largestGap=Math.max(largestGap,(next+45-moved[i])%45);
+    }
+    best=Math.min(best,46-largestGap);
+  }
+  if(best!==minimum)throw Error("Unexpected affine singleton width for unit "+unit);
+}
+console.log("AFFINE_EXHAUSTION",JSON.stringify({units_up_to_sign:12,affine_permutations:1080,
+  surviving_slopes:[1,44],remaining_maps:90,other_slope_minimal_widths:expectedSpans.slice(1)}));
