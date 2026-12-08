@@ -1,0 +1,860 @@
+﻿2026-12-07T23:51:51.4349674Z Current runner version: '2.338.2'
+2026-12-07T23:51:51.4569288Z ##[group]Runner Image Provisioner
+2026-12-07T23:51:51.4570197Z Hosted Compute Agent
+2026-12-07T23:51:51.4570786Z Version: 20261111.635
+2026-12-07T23:51:51.4571393Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T23:51:51.4572090Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T23:51:51.4572760Z Worker ID: {03be4985-8e0c-4b3c-a8ef-90db4fa42fff}
+2026-12-07T23:51:51.4573441Z Region: northcentralus
+2026-12-07T23:51:51.4573989Z Cloud: Azure
+2026-12-07T23:51:51.4574514Z ##[endgroup]
+2026-12-07T23:51:51.4575924Z ##[group]Operating System
+2026-12-07T23:51:51.4576636Z Microsoft Windows Server 2025
+2026-12-07T23:51:51.4577235Z 10.0.26100
+2026-12-07T23:51:51.4577750Z Datacenter
+2026-12-07T23:51:51.4578255Z ##[endgroup]
+2026-12-07T23:51:51.4578794Z ##[group]Runner Image
+2026-12-07T23:51:51.4579715Z Image: windows-2025-vs2026
+2026-12-07T23:51:51.4580367Z Version: 20261129.326.1
+2026-12-07T23:51:51.4582160Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-07T23:51:51.4583835Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-07T23:51:51.4584800Z ##[endgroup]
+2026-12-07T23:51:51.4585995Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T23:51:51.4587923Z Contents: read
+2026-12-07T23:51:51.4588552Z Metadata: read
+2026-12-07T23:51:51.4589069Z ##[endgroup]
+2026-12-07T23:51:51.4591252Z Secret source: Actions
+2026-12-07T23:51:51.4592158Z Cache mode: write
+2026-12-07T23:51:51.4592937Z Prepare workflow directory
+2026-12-07T23:51:51.5555420Z Prepare all required actions
+2026-12-07T23:51:51.5626963Z Getting action download info
+2026-12-07T23:51:51.7919736Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T23:51:52.0303773Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T23:51:52.9058857Z Complete job name: stock
+2026-12-07T23:51:53.4878777Z ##[group]Run git config --global core.autocrlf false
+2026-12-07T23:51:53.4880121Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-07T23:51:53.4881606Z [36;1mgit config --global core.longpaths true[0m
+2026-12-07T23:51:53.5597317Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T23:51:53.5598375Z env:
+2026-12-07T23:51:53.5598797Z   PYTHONUTF8: 1
+2026-12-07T23:51:53.5599241Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:51:53.5599713Z ##[endgroup]
+2026-12-07T23:51:55.3740866Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T23:51:55.3742487Z with:
+2026-12-07T23:51:55.3743301Z   path: harness
+2026-12-07T23:51:55.3744290Z   ref: 8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4
+2026-12-07T23:51:55.3745552Z   persist-credentials: false
+2026-12-07T23:51:55.3746649Z   sparse-checkout-cone-mode: false
+2026-12-07T23:51:55.3748316Z   sparse-checkout: /research/math-fleet/workers/w402/checker/subcubic-ordinary/
+
+2026-12-07T23:51:55.3750042Z   repository: tharunekam/math-work
+2026-12-07T23:51:55.3759661Z   token: ***
+2026-12-07T23:51:55.3760924Z   ssh-strict: true
+2026-12-07T23:51:55.3761788Z   ssh-user: git
+2026-12-07T23:51:55.3762615Z   clean: true
+2026-12-07T23:51:55.3763449Z   fetch-depth: 1
+2026-12-07T23:51:55.3764283Z   fetch-tags: false
+2026-12-07T23:51:55.3765144Z   show-progress: true
+2026-12-07T23:51:55.3766014Z   lfs: false
+2026-12-07T23:51:55.3766811Z   submodules: false
+2026-12-07T23:51:55.3767740Z   set-safe-directory: true
+2026-12-07T23:51:55.3768752Z   allow-unsafe-pr-checkout: false
+2026-12-07T23:51:55.3769834Z env:
+2026-12-07T23:51:55.3770612Z   PYTHONUTF8: 1
+2026-12-07T23:51:55.3771506Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:51:55.3772442Z ##[endgroup]
+2026-12-07T23:51:55.5315738Z Syncing repository: tharunekam/math-work
+2026-12-07T23:51:55.5318460Z ##[group]Getting Git version info
+2026-12-07T23:51:55.5322588Z Working directory is 'D:\a\math-work\math-work\harness'
+2026-12-07T23:51:55.6135391Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:51:55.6499890Z git version 2.56.1.windows.1
+2026-12-07T23:51:55.6554771Z ##[endgroup]
+2026-12-07T23:51:55.6567198Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\f5f86b3c-4d3d-4e72-9b58-71bbe89fd503\.gitconfig'
+2026-12-07T23:51:55.6589617Z Temporarily overriding HOME='D:\a\_temp\f5f86b3c-4d3d-4e72-9b58-71bbe89fd503' before making global git config changes
+2026-12-07T23:51:55.6592430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:51:55.6599762Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\harness
+2026-12-07T23:51:55.6997422Z ##[group]Initializing the repository
+2026-12-07T23:51:55.7009216Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\harness
+2026-12-07T23:51:55.7864538Z Initialized empty Git repository in D:/a/math-work/math-work/harness/.git/
+2026-12-07T23:51:55.7914572Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T23:51:56.0523219Z ##[endgroup]
+2026-12-07T23:51:56.0523924Z ##[group]Disabling automatic garbage collection
+2026-12-07T23:51:56.0534496Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T23:51:56.1029555Z ##[endgroup]
+2026-12-07T23:51:56.1030228Z ##[group]Setting up auth
+2026-12-07T23:51:56.1043350Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:51:56.1520764Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:51:58.2010066Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:51:58.2434450Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:51:58.8162869Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:51:58.8551736Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:51:59.4287445Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T23:51:59.4698620Z ##[endgroup]
+2026-12-07T23:51:59.4699646Z ##[group]Fetching the repository
+2026-12-07T23:51:59.4711215Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4
+2026-12-07T23:52:00.3530390Z From https://github.com/tharunekam/math-work
+2026-12-07T23:52:00.3531293Z  * branch            8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4 -> FETCH_HEAD
+2026-12-07T23:52:00.3576290Z ##[endgroup]
+2026-12-07T23:52:00.3576687Z ##[group]Determining the checkout info
+2026-12-07T23:52:00.3579409Z ##[endgroup]
+2026-12-07T23:52:00.3581058Z ##[group]Setting up sparse checkout
+2026-12-07T23:52:00.3594752Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-07T23:52:00.3999493Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-07T23:52:00.4521744Z .git/info/sparse-checkout
+2026-12-07T23:52:00.4568055Z ##[endgroup]
+2026-12-07T23:52:00.4576578Z ##[group]Checking out the ref
+2026-12-07T23:52:00.4577915Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4
+2026-12-07T23:52:00.8394147Z Note: switching to '8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4'.
+2026-12-07T23:52:00.8394736Z 
+2026-12-07T23:52:00.8395374Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T23:52:00.8396294Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T23:52:00.8397139Z state without impacting any branches by switching back to a branch.
+2026-12-07T23:52:00.8397602Z 
+2026-12-07T23:52:00.8397909Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T23:52:00.8398715Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T23:52:00.8399209Z 
+2026-12-07T23:52:00.8399441Z   git switch -c <new-branch-name>
+2026-12-07T23:52:00.8399775Z 
+2026-12-07T23:52:00.8399951Z Or undo this operation with:
+2026-12-07T23:52:00.8400227Z 
+2026-12-07T23:52:00.8400367Z   git switch -
+2026-12-07T23:52:00.8400620Z 
+2026-12-07T23:52:00.8401017Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T23:52:00.8401671Z 
+2026-12-07T23:52:00.8402369Z HEAD is now at 8cabb7a W402 check the subcubic order theorem and 16270-node finite proof on Lean 4.33.1; 0 admissions
+2026-12-07T23:52:00.8472875Z ##[endgroup]
+2026-12-07T23:52:00.8948373Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T23:52:00.9298811Z 8cabb7a70cfb8cd891ec4c6b32a0ac8b865e6ad4
+2026-12-07T23:52:00.9348533Z ##[group]Removing auth
+2026-12-07T23:52:00.9357802Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:00.9763661Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:01.5864366Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:01.6211360Z http.https://github.com/.extraheader
+2026-12-07T23:52:01.6263710Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T23:52:01.6665499Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:02.2635711Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:02.3058879Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:02.9037347Z ##[endgroup]
+2026-12-07T23:52:02.9401474Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T23:52:02.9402020Z with:
+2026-12-07T23:52:02.9402245Z   path: evidence
+2026-12-07T23:52:02.9402566Z   ref: ed853ec98f8291a32ae67b3f865a76ed34620998
+2026-12-07T23:52:02.9402934Z   persist-credentials: false
+2026-12-07T23:52:02.9403241Z   sparse-checkout-cone-mode: false
+2026-12-07T23:52:02.9404190Z   sparse-checkout: /research/math-fleet/workers/w402/unseeded-pair/degree-star/
+/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/antichain/candidate.lean
+
+2026-12-07T23:52:02.9405079Z   repository: tharunekam/math-work
+2026-12-07T23:52:02.9408400Z   token: ***
+2026-12-07T23:52:02.9408599Z   ssh-strict: true
+2026-12-07T23:52:02.9408801Z   ssh-user: git
+2026-12-07T23:52:02.9408994Z   clean: true
+2026-12-07T23:52:02.9409182Z   fetch-depth: 1
+2026-12-07T23:52:02.9409380Z   fetch-tags: false
+2026-12-07T23:52:02.9409586Z   show-progress: true
+2026-12-07T23:52:02.9409827Z   lfs: false
+2026-12-07T23:52:02.9410011Z   submodules: false
+2026-12-07T23:52:02.9410219Z   set-safe-directory: true
+2026-12-07T23:52:02.9410471Z   allow-unsafe-pr-checkout: false
+2026-12-07T23:52:02.9410733Z env:
+2026-12-07T23:52:02.9411122Z   PYTHONUTF8: 1
+2026-12-07T23:52:02.9411327Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:52:02.9411557Z ##[endgroup]
+2026-12-07T23:52:03.0591247Z Syncing repository: tharunekam/math-work
+2026-12-07T23:52:03.0599954Z ##[group]Getting Git version info
+2026-12-07T23:52:03.0600739Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-07T23:52:03.1524914Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:52:03.1881408Z git version 2.56.1.windows.1
+2026-12-07T23:52:03.1938192Z ##[endgroup]
+2026-12-07T23:52:03.1951103Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c361d80f-dbfe-46f8-8207-1fa8d335110e\.gitconfig'
+2026-12-07T23:52:03.1973174Z Temporarily overriding HOME='D:\a\_temp\c361d80f-dbfe-46f8-8207-1fa8d335110e' before making global git config changes
+2026-12-07T23:52:03.1974487Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:52:03.1984705Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-07T23:52:03.2375326Z ##[group]Initializing the repository
+2026-12-07T23:52:03.2384976Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-07T23:52:03.2823513Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-07T23:52:03.2875897Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T23:52:03.3275923Z ##[endgroup]
+2026-12-07T23:52:03.3276333Z ##[group]Disabling automatic garbage collection
+2026-12-07T23:52:03.3285970Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T23:52:03.3678271Z ##[endgroup]
+2026-12-07T23:52:03.3678634Z ##[group]Setting up auth
+2026-12-07T23:52:03.3691374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:03.4180386Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:04.0079402Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:04.0500806Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:04.6659285Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:04.7057896Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:05.2841700Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T23:52:05.3244107Z ##[endgroup]
+2026-12-07T23:52:05.3245168Z ##[group]Fetching the repository
+2026-12-07T23:52:05.3257427Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin ed853ec98f8291a32ae67b3f865a76ed34620998
+2026-12-07T23:52:05.6684030Z From https://github.com/tharunekam/math-work
+2026-12-07T23:52:05.6685369Z  * branch            ed853ec98f8291a32ae67b3f865a76ed34620998 -> FETCH_HEAD
+2026-12-07T23:52:05.6728176Z ##[endgroup]
+2026-12-07T23:52:05.6728879Z ##[group]Determining the checkout info
+2026-12-07T23:52:05.6731024Z ##[endgroup]
+2026-12-07T23:52:05.6731707Z ##[group]Setting up sparse checkout
+2026-12-07T23:52:05.6740314Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-07T23:52:05.7143118Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-07T23:52:05.7486638Z .git/info/sparse-checkout
+2026-12-07T23:52:05.7534190Z ##[endgroup]
+2026-12-07T23:52:05.7535338Z ##[group]Checking out the ref
+2026-12-07T23:52:05.7543932Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force ed853ec98f8291a32ae67b3f865a76ed34620998
+2026-12-07T23:52:06.1769068Z Note: switching to 'ed853ec98f8291a32ae67b3f865a76ed34620998'.
+2026-12-07T23:52:06.1770347Z 
+2026-12-07T23:52:06.1770633Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T23:52:06.1771125Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T23:52:06.1771590Z state without impacting any branches by switching back to a branch.
+2026-12-07T23:52:06.1771860Z 
+2026-12-07T23:52:06.1772064Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T23:52:06.1772493Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T23:52:06.1772732Z 
+2026-12-07T23:52:06.1772826Z   git switch -c <new-branch-name>
+2026-12-07T23:52:06.1772996Z 
+2026-12-07T23:52:06.1773084Z Or undo this operation with:
+2026-12-07T23:52:06.1773225Z 
+2026-12-07T23:52:06.1773302Z   git switch -
+2026-12-07T23:52:06.1773416Z 
+2026-12-07T23:52:06.1773613Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T23:52:06.1773909Z 
+2026-12-07T23:52:06.1774268Z HEAD is now at ed853ec W402 close all 74874 subcubic graph cases with a 16270-node verified finite certificate; 0 admissions
+2026-12-07T23:52:06.1835491Z ##[endgroup]
+2026-12-07T23:52:06.2266917Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T23:52:06.2626123Z ed853ec98f8291a32ae67b3f865a76ed34620998
+2026-12-07T23:52:06.2685697Z ##[group]Removing auth
+2026-12-07T23:52:06.2694044Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:06.3100031Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:06.8867083Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:06.9206883Z http.https://github.com/.extraheader
+2026-12-07T23:52:06.9256708Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T23:52:06.9661159Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:07.5427881Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:07.5816633Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:08.2069590Z ##[endgroup]
+2026-12-07T23:52:08.2416163Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T23:52:08.2416591Z with:
+2026-12-07T23:52:08.2416765Z   path: formal
+2026-12-07T23:52:08.2416974Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T23:52:08.2417282Z   repository: google-deepmind/formal-conjectures
+2026-12-07T23:52:08.2417574Z   persist-credentials: false
+2026-12-07T23:52:08.2420361Z   token: ***
+2026-12-07T23:52:08.2420541Z   ssh-strict: true
+2026-12-07T23:52:08.2420716Z   ssh-user: git
+2026-12-07T23:52:08.2420878Z   clean: true
+2026-12-07T23:52:08.2421064Z   sparse-checkout-cone-mode: true
+2026-12-07T23:52:08.2421294Z   fetch-depth: 1
+2026-12-07T23:52:08.2421467Z   fetch-tags: false
+2026-12-07T23:52:08.2421649Z   show-progress: true
+2026-12-07T23:52:08.2421841Z   lfs: false
+2026-12-07T23:52:08.2422004Z   submodules: false
+2026-12-07T23:52:08.2422192Z   set-safe-directory: true
+2026-12-07T23:52:08.2423436Z   allow-unsafe-pr-checkout: false
+2026-12-07T23:52:08.2423703Z env:
+2026-12-07T23:52:08.2423867Z   PYTHONUTF8: 1
+2026-12-07T23:52:08.2424265Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:52:08.2424473Z ##[endgroup]
+2026-12-07T23:52:08.3648213Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-07T23:52:08.3657705Z ##[group]Getting Git version info
+2026-12-07T23:52:08.3679944Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-07T23:52:08.4504825Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:52:08.4863769Z git version 2.56.1.windows.1
+2026-12-07T23:52:08.4920775Z ##[endgroup]
+2026-12-07T23:52:08.4932891Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\1a018faa-6532-4d52-8bbd-1ced1a517ca5\.gitconfig'
+2026-12-07T23:52:08.4955441Z Temporarily overriding HOME='D:\a\_temp\1a018faa-6532-4d52-8bbd-1ced1a517ca5' before making global git config changes
+2026-12-07T23:52:08.4956915Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:52:08.4966473Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-07T23:52:08.5359919Z ##[group]Initializing the repository
+2026-12-07T23:52:08.5370314Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-07T23:52:08.5813654Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-07T23:52:08.5866561Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-07T23:52:08.6277411Z ##[endgroup]
+2026-12-07T23:52:08.6277795Z ##[group]Disabling automatic garbage collection
+2026-12-07T23:52:08.6287723Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T23:52:08.6768785Z ##[endgroup]
+2026-12-07T23:52:08.6769270Z ##[group]Setting up auth
+2026-12-07T23:52:08.6788368Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:08.7249423Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:09.3647567Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:09.4112592Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:10.0268111Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:10.0683669Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:10.7876913Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T23:52:10.8472715Z ##[endgroup]
+2026-12-07T23:52:10.8473341Z ##[group]Fetching the repository
+2026-12-07T23:52:10.8487994Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T23:52:11.3734076Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-07T23:52:11.3734780Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-07T23:52:11.3781296Z ##[endgroup]
+2026-12-07T23:52:11.3781855Z ##[group]Determining the checkout info
+2026-12-07T23:52:11.3784545Z ##[endgroup]
+2026-12-07T23:52:11.3794285Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-07T23:52:11.4319954Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-07T23:52:11.4726991Z ##[group]Checking out the ref
+2026-12-07T23:52:11.4742358Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T23:52:12.1428764Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-07T23:52:12.1429272Z 
+2026-12-07T23:52:12.1429595Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T23:52:12.1430393Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T23:52:12.1431106Z state without impacting any branches by switching back to a branch.
+2026-12-07T23:52:12.1431542Z 
+2026-12-07T23:52:12.1431842Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T23:52:12.1432300Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T23:52:12.1432546Z 
+2026-12-07T23:52:12.1432646Z   git switch -c <new-branch-name>
+2026-12-07T23:52:12.1432813Z 
+2026-12-07T23:52:12.1432909Z Or undo this operation with:
+2026-12-07T23:52:12.1433099Z 
+2026-12-07T23:52:12.1433194Z   git switch -
+2026-12-07T23:52:12.1433315Z 
+2026-12-07T23:52:12.1433513Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T23:52:12.1433814Z 
+2026-12-07T23:52:12.1434132Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-07T23:52:12.1506186Z ##[endgroup]
+2026-12-07T23:52:12.1971072Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T23:52:12.2346270Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T23:52:12.2395644Z ##[group]Removing auth
+2026-12-07T23:52:12.2404071Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:12.2810355Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:12.9852710Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:13.0209792Z http.https://github.com/.extraheader
+2026-12-07T23:52:13.0260524Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T23:52:13.0659272Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:13.7749149Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:13.8187420Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:14.5447149Z ##[endgroup]
+2026-12-07T23:52:14.6261090Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T23:52:14.6262138Z with:
+2026-12-07T23:52:14.6262465Z   path: native-loader
+2026-12-07T23:52:14.6262882Z   ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T23:52:14.6263382Z   persist-credentials: false
+2026-12-07T23:52:14.6264250Z   sparse-checkout-cone-mode: false
+2026-12-07T23:52:14.6264994Z   sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+
+2026-12-07T23:52:14.6265922Z   repository: tharunekam/math-work
+2026-12-07T23:52:14.6276680Z   token: ***
+2026-12-07T23:52:14.6277020Z   ssh-strict: true
+2026-12-07T23:52:14.6277271Z   ssh-user: git
+2026-12-07T23:52:14.6277448Z   clean: true
+2026-12-07T23:52:14.6277622Z   fetch-depth: 1
+2026-12-07T23:52:14.6277808Z   fetch-tags: false
+2026-12-07T23:52:14.6278008Z   show-progress: true
+2026-12-07T23:52:14.6278203Z   lfs: false
+2026-12-07T23:52:14.6278376Z   submodules: false
+2026-12-07T23:52:14.6278934Z   set-safe-directory: true
+2026-12-07T23:52:14.6279168Z   allow-unsafe-pr-checkout: false
+2026-12-07T23:52:14.6279407Z env:
+2026-12-07T23:52:14.6279568Z   PYTHONUTF8: 1
+2026-12-07T23:52:14.6279756Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:52:14.6279962Z ##[endgroup]
+2026-12-07T23:52:14.7614325Z Syncing repository: tharunekam/math-work
+2026-12-07T23:52:14.7622677Z ##[group]Getting Git version info
+2026-12-07T23:52:14.7623626Z Working directory is 'D:\a\math-work\math-work\native-loader'
+2026-12-07T23:52:14.8818083Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:52:14.9376945Z git version 2.56.1.windows.1
+2026-12-07T23:52:14.9458264Z ##[endgroup]
+2026-12-07T23:52:14.9472670Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\ea7e7d5a-fc1a-46bc-89e0-1c9c59c2aacf\.gitconfig'
+2026-12-07T23:52:14.9499689Z Temporarily overriding HOME='D:\a\_temp\ea7e7d5a-fc1a-46bc-89e0-1c9c59c2aacf' before making global git config changes
+2026-12-07T23:52:14.9500986Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:52:14.9513675Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-07T23:52:15.0189726Z ##[group]Initializing the repository
+2026-12-07T23:52:15.0195702Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\native-loader
+2026-12-07T23:52:15.0974846Z Initialized empty Git repository in D:/a/math-work/math-work/native-loader/.git/
+2026-12-07T23:52:15.1067461Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T23:52:15.1775489Z ##[endgroup]
+2026-12-07T23:52:15.1775881Z ##[group]Disabling automatic garbage collection
+2026-12-07T23:52:15.1785440Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T23:52:15.2429460Z ##[endgroup]
+2026-12-07T23:52:15.2429815Z ##[group]Setting up auth
+2026-12-07T23:52:15.2442730Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:15.2978370Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:16.0797350Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:16.1226680Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:16.8354405Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:16.8751129Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:17.4568339Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T23:52:17.4970909Z ##[endgroup]
+2026-12-07T23:52:17.4971482Z ##[group]Fetching the repository
+2026-12-07T23:52:17.4983557Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T23:52:17.8151867Z From https://github.com/tharunekam/math-work
+2026-12-07T23:52:17.8152396Z  * branch            4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf -> FETCH_HEAD
+2026-12-07T23:52:17.8195351Z ##[endgroup]
+2026-12-07T23:52:17.8196523Z ##[group]Determining the checkout info
+2026-12-07T23:52:17.8199210Z ##[endgroup]
+2026-12-07T23:52:17.8199788Z ##[group]Setting up sparse checkout
+2026-12-07T23:52:17.8208728Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-07T23:52:17.8625175Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-07T23:52:17.8973778Z .git/info/sparse-checkout
+2026-12-07T23:52:17.9020297Z ##[endgroup]
+2026-12-07T23:52:17.9020689Z ##[group]Checking out the ref
+2026-12-07T23:52:17.9028839Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T23:52:18.2380452Z Note: switching to '4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf'.
+2026-12-07T23:52:18.2381017Z 
+2026-12-07T23:52:18.2381395Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T23:52:18.2382265Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T23:52:18.2383528Z state without impacting any branches by switching back to a branch.
+2026-12-07T23:52:18.2384045Z 
+2026-12-07T23:52:18.2384367Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T23:52:18.2385187Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T23:52:18.2385626Z 
+2026-12-07T23:52:18.2385788Z   git switch -c <new-branch-name>
+2026-12-07T23:52:18.2386075Z 
+2026-12-07T23:52:18.2386226Z Or undo this operation with:
+2026-12-07T23:52:18.2386495Z 
+2026-12-07T23:52:18.2386627Z   git switch -
+2026-12-07T23:52:18.2386822Z 
+2026-12-07T23:52:18.2387192Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T23:52:18.2387761Z 
+2026-12-07T23:52:18.2388480Z HEAD is now at 4242bf1 Erdos687 verify unchanged admissible-tuple certificates on pinned native Windows kernel; 0 placeholders
+2026-12-07T23:52:18.2449691Z ##[endgroup]
+2026-12-07T23:52:18.2871020Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T23:52:18.3236630Z 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T23:52:18.3285551Z ##[group]Removing auth
+2026-12-07T23:52:18.3294141Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:52:18.3698781Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:52:18.9652936Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:52:19.0006992Z http.https://github.com/.extraheader
+2026-12-07T23:52:19.0058724Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T23:52:19.0462376Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:52:19.6465845Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:52:19.6851378Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:52:20.2729076Z ##[endgroup]
+2026-12-07T23:52:20.3039058Z ##[group]Run python -X utf8 -I harness/research/math-fleet/workers/w402/checker/subcubic-ordinary/check.py
+2026-12-07T23:52:20.3039906Z [36;1mpython -X utf8 -I harness/research/math-fleet/workers/w402/checker/subcubic-ordinary/check.py[0m
+2026-12-07T23:52:20.3112905Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T23:52:20.3113248Z env:
+2026-12-07T23:52:20.3113422Z   PYTHONUTF8: 1
+2026-12-07T23:52:20.3113626Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:52:20.3113835Z ##[endgroup]
+2026-12-07T23:56:24.9256494Z {"module": "SubcubicKernel", "command": ["D:\\a\\_temp\\w843-lean-47842901640\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-DwarningAsError=true", "-o", "SubcubicKernel.olean", "SubcubicKernel.lean"], "exit": 1, "elapsed_seconds": 80.844, "passed": false, "source_sha256": "ed8972035c44bb6f6116531243cded25045258568130f13bc746796ea228024f", "input_commit": "ed853ec98f8291a32ae67b3f865a76ed34620998", "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "expected": ["W402.DegreeStar.subcubic_order", "W402.DegreeStar.subcubic_or_four_neighbors", "W402.MemoProof.Program.filterChildren", "W402.MemoProof.Program.filtered_check_sound", "W402.DegreeStar.named_degree_le", "W402.DegreeStar.placement_fits", "W402.DegreeStar.restricted_impossible", "W402.DegreeStar.no_marked_high"], "axioms": {"W402.DegreeStar.subcubic_order": ["propext", "sorryAx", "Classical.choice", "Quot.sound"], "W402.DegreeStar.subcubic_or_four_neighbors": ["propext", "sorryAx", "Classical.choice", "Quot.sound"], "W402.MemoProof.Program.filterChildren": ["propext"], "W402.MemoProof.Program.filtered_check_sound": ["propext"], "W402.DegreeStar.named_degree_le": ["propext", "Classical.choice", "Quot.sound"], "W402.DegreeStar.placement_fits": ["propext", "Classical.choice", "Quot.sound"], "W402.DegreeStar.restricted_impossible": ["propext", "sorryAx", "Classical.choice", "Quot.sound", "W402.EndpointMasks.pruneRowCycles_removed"], "W402.DegreeStar.no_marked_high": ["propext", "Classical.choice", "Quot.sound"]}, "olean_sha256": null}
+2026-12-07T23:56:24.9399829Z  prefix the name with `_` to silence this warning:
+2026-12-07T23:56:24.9400454Z   [apply] _j
+2026-12-07T23:56:24.9400710Z 
+2026-12-07T23:56:24.9401148Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:56:24.9402684Z SubcubicKernel.lean:848:8: error: automatically included section variable(s) unused in theorem `_private.SubcubicKernel.0.W402.GrowthProgram.realize_named`:
+2026-12-07T23:56:24.9404077Z   [Fintype V]
+2026-12-07T23:56:24.9404462Z   [DecidableRel G.Adj]
+2026-12-07T23:56:24.9405274Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T23:56:24.9405944Z   omit [Fintype V] [DecidableRel G.Adj] in theorem ...
+2026-12-07T23:56:24.9406214Z 
+2026-12-07T23:56:24.9406466Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T23:56:24.9408374Z SubcubicKernel.lean:1363:4: error: Unused tactic linter: `change _ ∈ (bundles groups capacity (chosen + needed - chosen)).map _` does nothing
+2026-12-07T23:56:24.9408952Z 
+2026-12-07T23:56:24.9409176Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-07T23:56:24.9409735Z SubcubicKernel.lean:1937:21: error: This simp argument is unused:
+2026-12-07T23:56:24.9410141Z   Bool.and_eq_true_iff
+2026-12-07T23:56:24.9410284Z 
+2026-12-07T23:56:24.9410426Z Hint: Omit it from the simp argument list.
+2026-12-07T23:56:24.9410769Z   [apply] simp [branchLabels, and_assoc]
+2026-12-07T23:56:24.9410961Z 
+2026-12-07T23:56:24.9411212Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T23:56:24.9411730Z SubcubicKernel.lean:2019:6: error: Function expected at
+2026-12-07T23:56:24.9412089Z   List.nodup_range
+2026-12-07T23:56:24.9412337Z but this term has type
+2026-12-07T23:56:24.9414883Z   (List.range ?m.83).Nodup
+2026-12-07T23:56:24.9415176Z 
+2026-12-07T23:56:24.9415451Z Note: Expected a function because this term is being applied to the argument
+2026-12-07T23:56:24.9415890Z   board.size
+2026-12-07T23:56:24.9416272Z SubcubicKernel.lean:2262:8: error: Type mismatch: After simplification, term
+2026-12-07T23:56:24.9416710Z   removed
+2026-12-07T23:56:24.9416937Z  has type
+2026-12-07T23:56:24.9417156Z   @Eq Bool
+2026-12-07T23:56:24.9417931Z Traceback (most recent call last):
+2026-12-07T23:56:24.9418570Z   File "D:\a\math-work\math-work\harness\research\math-fleet\workers\w402\checker\subcubic-ordinary\check.py", line 114, in <module>
+2026-12-07T23:56:24.9419306Z     main()
+2026-12-07T23:56:24.9419645Z     ((if True then withoutBits targets (withoutBits (rows start) used)
+2026-12-07T23:56:24.9420493Z         else scanRow (fun w pending => eraseTarget pending w) 22 (withoutBits (rows start) used) targets).testBit
+2026-12-07T23:56:24.9421323Z       last)
+2026-12-07T23:56:24.9421951Z     false
+2026-12-07T23:56:24.9422328Z but is expected to have type
+2026-12-07T23:56:24.9422904Z   @Eq Bool ((withoutBits targets (withoutBits (rows start) used)).testBit last) false
+2026-12-07T23:56:24.9424160Z SubcubicKernel.lean:2289:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+2026-12-07T23:56:24.9424931Z SubcubicKernel.lean:2351:23: error: This simp argument is unused:
+2026-12-07T23:56:24.9425353Z   Bool.and_eq_true_iff
+2026-12-07T23:56:24.9425528Z 
+2026-12-07T23:56:24.9425710Z Hint: Omit it from the simp argument list.
+2026-12-07T23:56:24.9426056Z   [apply] simp [initialLabels, and_assoc]
+2026-12-07T23:56:24.9450949Z 
+2026-12-07T23:56:24.9451406Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T23:56:24.9452758Z SubcubicKernel.lean:2369:0: error: automatically included section variable(s) unused in theorem `W402.GrowthProgram.Placement.prune_using`:
+2026-12-07T23:56:24.9453866Z   [Fintype V]
+2026-12-07T23:56:24.9454321Z   [DecidableRel G.Adj]
+2026-12-07T23:56:24.9455176Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T23:56:24.9455868Z   omit [Fintype V] [DecidableRel G.Adj] in theorem ...
+2026-12-07T23:56:24.9456115Z 
+2026-12-07T23:56:24.9456388Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T23:56:24.9457282Z SubcubicKernel.lean:2432:0: error: automatically included section variable(s) unused in theorem `W402.GrowthProgram.Placement.ordinary_neighbor_of_marked`:
+2026-12-07T23:56:24.9458416Z   [Fintype V]
+2026-12-07T23:56:24.9458674Z   [DecidableRel G.Adj]
+2026-12-07T23:56:24.9459195Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T23:56:24.9459815Z   omit [Fintype V] [DecidableRel G.Adj] in theorem ...
+2026-12-07T23:56:24.9460073Z 
+2026-12-07T23:56:24.9460333Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T23:56:24.9460835Z SubcubicKernel.lean:2460:7: error: Function expected at
+2026-12-07T23:56:24.9461193Z   List.nodup_range
+2026-12-07T23:56:24.9461445Z but this term has type
+2026-12-07T23:56:24.9461693Z   (List.range ?m.91).Nodup
+2026-12-07T23:56:24.9461875Z 
+2026-12-07T23:56:24.9462097Z Note: Expected a function because this term is being applied to the argument
+2026-12-07T23:56:24.9462517Z   board.size
+2026-12-07T23:56:24.9462791Z SubcubicKernel.lean:3213:9: error: unsolved goals
+2026-12-07T23:56:24.9463119Z case none
+2026-12-07T23:56:24.9463503Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9463823Z board : Board
+2026-12-07T23:56:24.9464089Z position offset after : ℕ
+2026-12-07T23:56:24.9464366Z children : List Board
+2026-12-07T23:56:24.9464636Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9465017Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = none
+2026-12-07T23:56:24.9466211Z checked : none = some (Action.split children, after)
+2026-12-07T23:56:24.9466954Z ⊢ branch pivotWord board (Cursor.decode offset) = some (Action.split children, after)
+2026-12-07T23:56:24.9467659Z SubcubicKernel.lean:3227:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T23:56:24.9468297Z   if position = cursor.previousReference + delta then ?m.176 else ?m.177
+2026-12-07T23:56:24.9468750Z in the target expression
+2026-12-07T23:56:24.9469046Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9469408Z     | none => none
+2026-12-07T23:56:24.9469665Z     | some (delta, next) =>
+2026-12-07T23:56:24.9469993Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9470344Z         Option.map
+2026-12-07T23:56:24.9470735Z           (fun earlier =>
+2026-12-07T23:56:24.9471062Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9471551Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9472016Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9472413Z           (reference referenceWord position next)
+2026-12-07T23:56:24.9472764Z       else branch pivotWord board cursor) =
+2026-12-07T23:56:24.9473097Z     some (Action.split children, after)
+2026-12-07T23:56:24.9473285Z 
+2026-12-07T23:56:24.9473400Z case pos
+2026-12-07T23:56:24.9473693Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9473982Z board : Board
+2026-12-07T23:56:24.9474243Z position offset after : ℕ
+2026-12-07T23:56:24.9474513Z children : List Board
+2026-12-07T23:56:24.9474781Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9475099Z delta afterDelta : ℕ
+2026-12-07T23:56:24.9475491Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = some (delta, afterDelta)
+2026-12-07T23:56:24.9475963Z checked :
+2026-12-07T23:56:24.9476201Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9476484Z     | none => none
+2026-12-07T23:56:24.9476734Z     | some (delta, next) =>
+2026-12-07T23:56:24.9477073Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9477423Z         Option.map
+2026-12-07T23:56:24.9477664Z           (fun earlier =>
+2026-12-07T23:56:24.9478458Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9478988Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9479457Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9479827Z           (reference referenceWord position next)
+2026-12-07T23:56:24.9480177Z       else branch pivotWord board cursor) =
+2026-12-07T23:56:24.9480506Z     some (Action.split children, after)
+2026-12-07T23:56:24.9480859Z reused : position = cursor.previousReference + delta
+2026-12-07T23:56:24.9481445Z ⊢ branch pivotWord board (Cursor.decode offset) = some (Action.split children, after)
+2026-12-07T23:56:24.9482119Z SubcubicKernel.lean:3234:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T23:56:24.9482768Z   if position = cursor.previousReference + delta then ?m.181 else ?m.182
+2026-12-07T23:56:24.9483191Z in the target expression
+2026-12-07T23:56:24.9483472Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9483768Z     | none => none
+2026-12-07T23:56:24.9484009Z     | some (delta, next) =>
+2026-12-07T23:56:24.9484336Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9484674Z         Option.map
+2026-12-07T23:56:24.9484921Z           (fun earlier =>
+2026-12-07T23:56:24.9485260Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9485749Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9486240Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9486613Z           (reference referenceWord position next)
+2026-12-07T23:56:24.9487081Z       else branch pivotWord board cursor) =
+2026-12-07T23:56:24.9487433Z     some (Action.split children, after)
+2026-12-07T23:56:24.9487619Z 
+2026-12-07T23:56:24.9487720Z case neg
+2026-12-07T23:56:24.9488007Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9488292Z board : Board
+2026-12-07T23:56:24.9488562Z position offset after : ℕ
+2026-12-07T23:56:24.9488837Z children : List Board
+2026-12-07T23:56:24.9489113Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9489461Z delta afterDelta : ℕ
+2026-12-07T23:56:24.9489851Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = some (delta, afterDelta)
+2026-12-07T23:56:24.9490291Z checked :
+2026-12-07T23:56:24.9490533Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9490831Z     | none => none
+2026-12-07T23:56:24.9491168Z     | some (delta, next) =>
+2026-12-07T23:56:24.9491496Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9491862Z         Option.map
+2026-12-07T23:56:24.9492117Z           (fun earlier =>
+2026-12-07T23:56:24.9492467Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9492965Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9493447Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9493813Z           (reference referenceWord position next)
+2026-12-07T23:56:24.9494158Z       else branch pivotWord board cursor) =
+2026-12-07T23:56:24.9494481Z     some (Action.split children, after)
+2026-12-07T23:56:24.9495233Z reused : ¬position = cursor.previousReference + delta
+2026-12-07T23:56:24.9495803Z ⊢ branch pivotWord board (Cursor.decode offset) = some (Action.split children, after)
+2026-12-07T23:56:24.9496309Z SubcubicKernel.lean:3551:9: error: unsolved goals
+2026-12-07T23:56:24.9496643Z case none
+2026-12-07T23:56:24.9496907Z includeLong : ℕ → Bool
+2026-12-07T23:56:24.9497239Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9497514Z board : Board
+2026-12-07T23:56:24.9497761Z position offset after : ℕ
+2026-12-07T23:56:24.9498011Z children : List Board
+2026-12-07T23:56:24.9498677Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9499075Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = none
+2026-12-07T23:56:24.9499508Z checked : none = some (Action.split children, after)
+2026-12-07T23:56:24.9500175Z ⊢ branch pivotWord board (Cursor.decode offset) (includeLong position) = some (Action.split children, after)
+2026-12-07T23:56:24.9500927Z SubcubicKernel.lean:3565:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T23:56:24.9501543Z   if position = cursor.previousReference + delta then ?m.176 else ?m.177
+2026-12-07T23:56:24.9501990Z in the target expression
+2026-12-07T23:56:24.9502293Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9502595Z     | none => none
+2026-12-07T23:56:24.9502838Z     | some (delta, next) =>
+2026-12-07T23:56:24.9503170Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9503507Z         Option.map
+2026-12-07T23:56:24.9503744Z           (fun earlier =>
+2026-12-07T23:56:24.9504070Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9504565Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9505071Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9505475Z           (readReference referenceWord board.size position next)
+2026-12-07T23:56:24.9505909Z       else branch pivotWord board cursor (includeLong position)) =
+2026-12-07T23:56:24.9506310Z     some (Action.split children, after)
+2026-12-07T23:56:24.9506500Z 
+2026-12-07T23:56:24.9506616Z case pos
+2026-12-07T23:56:24.9506885Z includeLong : ℕ → Bool
+2026-12-07T23:56:24.9507190Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9507452Z board : Board
+2026-12-07T23:56:24.9507712Z position offset after : ℕ
+2026-12-07T23:56:24.9507955Z children : List Board
+2026-12-07T23:56:24.9508330Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9508676Z delta afterDelta : ℕ
+2026-12-07T23:56:24.9509070Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = some (delta, afterDelta)
+2026-12-07T23:56:24.9509540Z checked :
+2026-12-07T23:56:24.9509786Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9510073Z     | none => none
+2026-12-07T23:56:24.9510315Z     | some (delta, next) =>
+2026-12-07T23:56:24.9510637Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9510996Z         Option.map
+2026-12-07T23:56:24.9511215Z           (fun earlier =>
+2026-12-07T23:56:24.9511546Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9512033Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9512565Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9512903Z           (readReference referenceWord board.size position next)
+2026-12-07T23:56:24.9513340Z       else branch pivotWord board cursor (includeLong position)) =
+2026-12-07T23:56:24.9513736Z     some (Action.split children, after)
+2026-12-07T23:56:24.9514089Z reused : position = cursor.previousReference + delta
+2026-12-07T23:56:24.9514744Z ⊢ branch pivotWord board (Cursor.decode offset) (includeLong position) = some (Action.split children, after)
+2026-12-07T23:56:24.9515482Z SubcubicKernel.lean:3572:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T23:56:24.9516101Z   if position = cursor.previousReference + delta then ?m.181 else ?m.182
+2026-12-07T23:56:24.9516513Z in the target expression
+2026-12-07T23:56:24.9516798Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9517123Z     | none => none
+2026-12-07T23:56:24.9517329Z     | some (delta, next) =>
+2026-12-07T23:56:24.9517575Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9517887Z         Option.map
+2026-12-07T23:56:24.9518095Z           (fun earlier =>
+2026-12-07T23:56:24.9518796Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9519275Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9519718Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9520120Z           (readReference referenceWord board.size position next)
+2026-12-07T23:56:24.9520598Z       else branch pivotWord board cursor (includeLong position)) =
+2026-12-07T23:56:24.9520992Z     some (Action.split children, after)
+2026-12-07T23:56:24.9521180Z 
+2026-12-07T23:56:24.9521296Z case neg
+2026-12-07T23:56:24.9521530Z includeLong : ℕ → Bool
+2026-12-07T23:56:24.9521775Z pivotWord referenceWord : ℕ → ℕ
+2026-12-07T23:56:24.9522029Z board : Board
+2026-12-07T23:56:24.9522272Z position offset after : ℕ
+2026-12-07T23:56:24.9522498Z children : List Board
+2026-12-07T23:56:24.9522769Z cursor : Cursor := Cursor.decode offset
+2026-12-07T23:56:24.9523119Z delta afterDelta : ℕ
+2026-12-07T23:56:24.9523506Z tag : varint referenceWord 10 (cursor.referenceByte + 2) = some (delta, afterDelta)
+2026-12-07T23:56:24.9523932Z checked :
+2026-12-07T23:56:24.9524157Z   (match some (delta, afterDelta) with
+2026-12-07T23:56:24.9524443Z     | none => none
+2026-12-07T23:56:24.9524678Z     | some (delta, next) =>
+2026-12-07T23:56:24.9525000Z       if position = cursor.previousReference + delta then
+2026-12-07T23:56:24.9525375Z         Option.map
+2026-12-07T23:56:24.9525592Z           (fun earlier =>
+2026-12-07T23:56:24.9525931Z             (Action.reuse earlier.source (image earlier.permutation),
+2026-12-07T23:56:24.9526426Z               { pivotBit := cursor.pivotBit, referenceByte := earlier.nextByte - 2,
+2026-12-07T23:56:24.9526888Z                   previousReference := position }.encode))
+2026-12-07T23:56:24.9527290Z           (readReference referenceWord board.size position next)
+2026-12-07T23:56:24.9528334Z       else branch pivotWord board cursor (includeLong position)) =
+2026-12-07T23:56:24.9528821Z     some (Action.split children, after)
+2026-12-07T23:56:24.9529264Z reused : ¬position = cursor.previousReference + delta
+2026-12-07T23:56:24.9529927Z ⊢ branch pivotWord board (Cursor.decode offset) (includeLong position) = some (Action.split children, after)
+2026-12-07T23:56:24.9531087Z SubcubicKernel.lean:3638:22: error(lean.invalidField): Invalid field `eitherCopy`: The environment does not contain `Nonempty.eitherCopy`, so it is not possible to project the field `eitherCopy` from an expression
+2026-12-07T23:56:24.9531975Z   placement
+2026-12-07T23:56:24.9532194Z of type
+2026-12-07T23:56:24.9532434Z   Nonempty (Placement G.Adj a b next)
+2026-12-07T23:56:24.9533315Z SubcubicKernel.lean:3639:23: error(lean.invalidField): Invalid field `eitherCopy`: The environment does not contain `Nonempty.eitherCopy`, so it is not possible to project the field `eitherCopy` from an expression
+2026-12-07T23:56:24.9534330Z   placement
+2026-12-07T23:56:24.9534548Z of type
+2026-12-07T23:56:24.9534787Z   Nonempty (Placement G.Adj b a next)
+2026-12-07T23:56:24.9535180Z SubcubicKernel.lean:3667:6: error: omega could not prove the goal:
+2026-12-07T23:56:24.9536139Z No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+2026-12-07T23:56:24.9537090Z SubcubicKernel.lean:3673:8: error: omega could not prove the goal:
+2026-12-07T23:56:24.9538032Z No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+2026-12-07T23:56:24.9539449Z SubcubicKernel.lean:3664:17: error: This simp argument is unused:
+2026-12-07T23:56:24.9539848Z   if_pos rfl
+2026-12-07T23:56:24.9539969Z 
+2026-12-07T23:56:24.9540109Z Hint: Omit it from the simp argument list.
+2026-12-07T23:56:24.9540464Z   [apply] simp only [if_neg distinct, Nat.add_zero]
+2026-12-07T23:56:24.9540686Z 
+2026-12-07T23:56:24.9540949Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T23:56:24.9541473Z SubcubicKernel.lean:3670:35: error: This simp argument is unused:
+2026-12-07T23:56:24.9541865Z   if_pos rfl
+2026-12-07T23:56:24.9542012Z 
+2026-12-07T23:56:24.9542124Z Hint: Omit it from the simp argument list.
+2026-12-07T23:56:24.9542481Z   [apply] simp only [if_neg atFirst, Nat.add_zero]
+2026-12-07T23:56:24.9542730Z 
+2026-12-07T23:56:24.9542977Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T23:56:24.9543601Z SubcubicKernel.lean:3699:2: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T23:56:24.9544270Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T23:56:24.9544731Z ```
+2026-12-07T23:56:24.9544964Z open Lean.Parser.Tactic in
+2026-12-07T23:56:24.9545303Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T23:56:24.9545695Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T23:56:24.9546012Z ```
+2026-12-07T23:56:24.9546437Z 'W402.DegreeStar.subcubic_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-07T23:56:24.9547227Z 'W402.DegreeStar.subcubic_or_four_neighbors' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-07T23:56:24.9547916Z SubcubicKernel.lean:3769:40: error: Unused tactic linter: `exact source` does nothing
+2026-12-07T23:56:24.9548249Z 
+2026-12-07T23:56:24.9548484Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-07T23:56:24.9549016Z 'W402.MemoProof.Program.filterChildren' depends on axioms: [propext]
+2026-12-07T23:56:24.9549545Z 'W402.MemoProof.Program.filtered_check_sound' depends on axioms: [propext]
+2026-12-07T23:56:24.9550029Z SubcubicKernel.lean:3837:68: error: Function expected at
+2026-12-07T23:56:24.9550503Z   Stable
+2026-12-07T23:56:24.9550746Z but this term has type
+2026-12-07T23:56:24.9551020Z   ?m.1
+2026-12-07T23:56:24.9551127Z 
+2026-12-07T23:56:24.9551359Z Note: Expected a function because this term is being applied to the argument
+2026-12-07T23:56:24.9551759Z   root
+2026-12-07T23:56:24.9551862Z 
+2026-12-07T23:56:24.9553098Z Hint: The identifier `Stable` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+2026-12-07T23:56:24.9555021Z SubcubicKernel.lean:3844:27: error: Application type mismatch: The argument
+2026-12-07T23:56:24.9555620Z   placement
+2026-12-07T23:56:24.9555864Z has type
+2026-12-07T23:56:24.9556093Z   Nonempty (Placement G.Adj a b board)
+2026-12-07T23:56:24.9556429Z of sort `Prop` but is expected to have type
+2026-12-07T23:56:24.9556766Z   Placement (Adj ?m.57) ?m.59 ?m.60 board
+2026-12-07T23:56:24.9557084Z of sort `Type ?u.65` in the application
+2026-12-07T23:56:24.9557399Z   placement_fits placement
+2026-12-07T23:56:24.9557793Z SubcubicKernel.lean:3845:27: error: Application type mismatch: The argument
+2026-12-07T23:56:24.9558208Z   placement
+2026-12-07T23:56:24.9558432Z has type
+2026-12-07T23:56:24.9558669Z   Nonempty (Placement G.Adj b a board)
+2026-12-07T23:56:24.9559010Z of sort `Prop` but is expected to have type
+2026-12-07T23:56:24.9559328Z   Placement (Adj ?m.64) ?m.66 ?m.67 board
+2026-12-07T23:56:24.9559647Z of sort `Type ?u.66` in the application
+2026-12-07T23:56:24.9559966Z   placement_fits placement
+2026-12-07T23:56:24.9560298Z SubcubicKernel.lean:3847:15: error: Function expected at
+2026-12-07T23:56:24.9560653Z   Stable
+2026-12-07T23:56:24.9560877Z but this term has type
+2026-12-07T23:56:24.9561163Z   x✝
+2026-12-07T23:56:24.9561300Z 
+2026-12-07T23:56:24.9561518Z Note: Expected a function because this term is being applied to the argument
+2026-12-07T23:56:24.9561933Z   board
+2026-12-07T23:56:24.9562770Z SubcubicKernel.lean:3863:22: error(lean.invalidField): Invalid field `eitherCopy`: The environment does not contain `Nonempty.eitherCopy`, so it is not possible to project the field `eitherCopy` from an expression
+2026-12-07T23:56:24.9563649Z   placement
+2026-12-07T23:56:24.9563866Z of type
+2026-12-07T23:56:24.9564115Z   Nonempty (Placement G.Adj a b next)
+2026-12-07T23:56:24.9564994Z SubcubicKernel.lean:3864:23: error(lean.invalidField): Invalid field `eitherCopy`: The environment does not contain `Nonempty.eitherCopy`, so it is not possible to project the field `eitherCopy` from an expression
+2026-12-07T23:56:24.9565856Z   placement
+2026-12-07T23:56:24.9566074Z of type
+2026-12-07T23:56:24.9566306Z   Nonempty (Placement G.Adj b a next)
+2026-12-07T23:56:24.9566717Z SubcubicKernel.lean:3866:14: error: Application type mismatch: The argument
+2026-12-07T23:56:24.9567163Z   Stable
+2026-12-07T23:56:24.9567378Z has type
+2026-12-07T23:56:24.9567604Z   x✝
+2026-12-07T23:56:24.9567854Z of sort `Sort u_2` but is expected to have type
+2026-12-07T23:56:24.9568207Z   Board → Prop
+2026-12-07T23:56:24.9568457Z of sort `Type` in the application
+2026-12-07T23:56:24.9568987Z   Program.filtered_check_sound (orientedProgram retain includeLong pivotWord referenceWord) fits real Stable
+2026-12-07T23:56:24.9569760Z 'W402.DegreeStar.named_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:56:24.9570417Z 'W402.DegreeStar.placement_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:56:24.9570996Z 'W402.DegreeStar.restricted_impossible' depends on axioms: [propext,
+2026-12-07T23:56:24.9571408Z  sorryAx,
+2026-12-07T23:56:24.9571639Z  Classical.choice,
+2026-12-07T23:56:24.9571877Z  Quot.sound,
+2026-12-07T23:56:24.9572135Z  W402.EndpointMasks.pruneRowCycles_removed]
+2026-12-07T23:56:24.9572721Z 'W402.DegreeStar.no_marked_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:56:24.9573114Z 
+2026-12-07T23:56:24.9573519Z   File "D:\a\math-work\math-work\harness\research\math-fleet\workers\w402\checker\subcubic-ordinary\check.py", line 110, in main
+2026-12-07T23:56:24.9574540Z     raise RuntimeError(module+" did not pass")
+2026-12-07T23:56:24.9574899Z RuntimeError: SubcubicKernel did not pass
+2026-12-07T23:56:25.2924760Z ##[error]Process completed with exit code 1.
+2026-12-07T23:56:25.3260005Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T23:56:25.3260514Z with:
+2026-12-07T23:56:25.3260731Z   name: w402-subcubic-original-47842901640
+2026-12-07T23:56:25.3261006Z   path: result/
+2026-12-07T23:56:25.3261207Z   if-no-files-found: error
+2026-12-07T23:56:25.3261634Z   retention-days: 30
+2026-12-07T23:56:25.3261834Z   compression-level: 6
+2026-12-07T23:56:25.3262033Z   overwrite: false
+2026-12-07T23:56:25.3262237Z   include-hidden-files: false
+2026-12-07T23:56:25.3262472Z env:
+2026-12-07T23:56:25.3262638Z   PYTHONUTF8: 1
+2026-12-07T23:56:25.3262825Z   PYTHONIOENCODING: utf-8
+2026-12-07T23:56:25.3263032Z ##[endgroup]
+2026-12-07T23:56:26.0596594Z (node:6300) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T23:56:26.0597871Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T23:56:26.0764478Z With the provided path, there will be 7 files uploaded
+2026-12-07T23:56:26.0771063Z Artifact name is valid!
+2026-12-07T23:56:26.0773393Z Root directory input is valid!
+2026-12-07T23:56:26.3856151Z Beginning upload of artifact content to blob storage
+2026-12-07T23:56:26.4477623Z (node:6300) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T23:56:26.6105361Z Uploaded bytes 48274
+2026-12-07T23:56:26.6473828Z Finished uploading artifact content to blob storage!
+2026-12-07T23:56:26.6475143Z SHA256 digest of uploaded artifact zip is 4a549a1f03c5097b863df2017fda44e145c1a3f56f5d217fca38cd1a7af8ab52
+2026-12-07T23:56:26.6477401Z Finalizing artifact upload
+2026-12-07T23:56:26.9678821Z Artifact w402-subcubic-original-47842901640.zip successfully finalized. Artifact ID 16117662214
+2026-12-07T23:56:26.9680510Z Artifact w402-subcubic-original-47842901640 has been successfully uploaded! Final size is 48274 bytes. Artifact ID is 16117662214
+2026-12-07T23:56:26.9695974Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47842901640/artifacts/16117662214
+2026-12-07T23:56:27.0110650Z Post job cleanup.
+2026-12-07T23:56:27.2098586Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:56:27.2475951Z git version 2.56.1.windows.1
+2026-12-07T23:56:27.2537909Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\748c6686-6dce-4734-8144-ce0717bd08a8\.gitconfig'
+2026-12-07T23:56:27.2564559Z Temporarily overriding HOME='D:\a\_temp\748c6686-6dce-4734-8144-ce0717bd08a8' before making global git config changes
+2026-12-07T23:56:27.2566301Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:56:27.2575648Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-07T23:56:27.2966480Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:56:27.3356213Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:56:27.9598750Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:56:27.9987200Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:56:28.5693364Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:56:28.6087931Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:56:29.1646708Z Post job cleanup.
+2026-12-07T23:56:29.3534038Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:56:29.3891862Z git version 2.56.1.windows.1
+2026-12-07T23:56:29.3959231Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5b645b8a-404e-4d7f-a6dc-8bc9c4aff26c\.gitconfig'
+2026-12-07T23:56:29.3981973Z Temporarily overriding HOME='D:\a\_temp\5b645b8a-404e-4d7f-a6dc-8bc9c4aff26c' before making global git config changes
+2026-12-07T23:56:29.3983163Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:56:29.3993750Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-07T23:56:29.4389011Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:56:29.4779855Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:56:30.0354113Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:56:30.0730344Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:56:30.6449046Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:56:30.6819253Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:56:31.2514711Z Post job cleanup.
+2026-12-07T23:56:31.4451149Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:56:31.4801674Z git version 2.56.1.windows.1
+2026-12-07T23:56:31.4859838Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\fb977e4c-a1d7-426b-bf84-2e2b0e545e90\.gitconfig'
+2026-12-07T23:56:31.4881346Z Temporarily overriding HOME='D:\a\_temp\fb977e4c-a1d7-426b-bf84-2e2b0e545e90' before making global git config changes
+2026-12-07T23:56:31.4882437Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:56:31.4893467Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-07T23:56:31.5291861Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:56:31.5697108Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:56:32.1305519Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:56:32.1677228Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:56:32.7244169Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:56:32.7612532Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:56:33.3308367Z Post job cleanup.
+2026-12-07T23:56:33.5290208Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T23:56:33.5660136Z git version 2.56.1.windows.1
+2026-12-07T23:56:33.5721929Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9a0ddff5-b581-457d-80a5-ecf50481b29b\.gitconfig'
+2026-12-07T23:56:33.5742825Z Temporarily overriding HOME='D:\a\_temp\9a0ddff5-b581-457d-80a5-ecf50481b29b' before making global git config changes
+2026-12-07T23:56:33.5744625Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:56:33.5753829Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\harness
+2026-12-07T23:56:33.6145532Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:56:33.6525028Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T23:56:34.2093861Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:56:34.2472417Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T23:56:34.8040802Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:56:34.8408538Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T23:56:35.4154229Z Cleaning up orphan processes
+2026-12-07T23:56:35.4655835Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
