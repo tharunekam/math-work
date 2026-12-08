@@ -1,0 +1,89 @@
+name: Locate Mordell proof diagnostics in the canonical source
+on:
+  push:
+    branches: [research/math-fleet/w9061600]
+    paths:
+      - '.github/workflows/w9061600-mordell82-parts.yml'
+      - 'research/math-fleet/workers/w9061600/verification/diagnostic-parts.mjs'
+      - 'research/math-fleet/workers/w9061600/submission/*.lean'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [arch, modular, forms, box]
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061600/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the registered compiler and dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p receipt
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version.txt
+          lake exe cache get Mathlib >../receipt/cache.log 2>&1 || { tail -45 ../receipt/cache.log; exit 1; }
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../receipt/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < ../receipt/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile exact declarations and stream diagnostics in canonical coordinates
+        working-directory: formal
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w9061600/"
+          out="$GITHUB_WORKSPACE/receipt"
+          node "$root/verification/diagnostic-parts.mjs" "$root" "$GROUP"
+          cp map.json "$out/map.json"
+          cat map.json
+          git -C "$GITHUB_WORKSPACE/work" rev-parse HEAD | tee "$out/worker-commit"
+          sha256sum "$root/submission/oeis-a075788.R1.H3.R1.H2.lean" | tee "$out/submission.sha256"
+          cat >"$RUNNER_TEMP/map.py" <<'PY'
+          import json,sys
+          ranges=json.load(open('map.json'))
+          for line in sys.stdin:
+              msg=json.loads(line)
+              if msg.get('severity')!='error': continue
+              n=msg['pos']['line']
+              m=next((s for s in ranges if s['debugFirst']<=n<s['debugFirst']+s['lines']), None)
+              if m:
+                  n=m['submitFirst']+n-m['debugFirst']
+                  print(f"{m['name']} submitted line {n}:{msg['pos']['column']} {msg['data']}",flush=True)
+              else:
+                  print(msg,flush=True)
+          PY
+          rc=0
+          lake env lean -j1 --json Part.lean 2>"$out/compiler.stderr" | tee "$out/diagnostics.jsonl" | python3 -u "$RUNNER_TEMP/map.py" || rc=$?
+          cat "$out/compiler.stderr"
+          echo "$rc" | tee "$out/compiler.exit"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-mordell82-parts-${{ matrix.group }}-${{ github.sha }}
+          path: receipt/
