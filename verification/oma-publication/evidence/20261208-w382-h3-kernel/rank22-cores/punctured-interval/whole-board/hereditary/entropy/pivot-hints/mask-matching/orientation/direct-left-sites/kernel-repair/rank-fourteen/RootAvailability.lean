@@ -1,6 +1,6 @@
 module
 prelude
-public import LeftCoverage
+public import PhysicalBase
 public section
 
 namespace OMA.Erdos142.Omission

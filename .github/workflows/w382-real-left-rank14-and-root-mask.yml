@@ -1,0 +1,66 @@
+name: Prove the E142 31-board rank-fourteen inventory and whole-right-mask support
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-real-left-rank14-and-root-mask.yml]
+permissions:
+  contents: read
+jobs:
+  native-left:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/rank-fourteen/
+      - name: Install the official pinned Apple silicon kernel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          test "$(stat -f %z "$archive")" = 556491708
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          echo "E142_KERNEL=$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" >> "$GITHUB_ENV"
+      - name: Prove exact support preservation for the 29 simultaneous masks
+        id: support
+        continue-on-error: true
+        run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/rank-fourteen/native.py "$E142_KERNEL" support
+      - name: Kernel-check actual left coverage, tail and cap declarations
+        id: coverage
+        continue-on-error: true
+        run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/rank-fourteen/native.py "$E142_KERNEL" coverage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w382-left-and-whole-mask-early
+          path: |
+            native-left/*.lean
+            native-left/*.log
+            native-left/*.json
+          retention-days: 30
+      - name: Check every physically occurring rank-fourteen word against the 31 entries
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
+        run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/rank-fourteen/native.py "$E142_KERNEL" rank
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w382-rank-fourteen-finite-coverage
+          path: |
+            native-left/*.lean
+            native-left/*.log
+            native-left/*.json
+          retention-days: 30
+      - name: Require actual verified component results
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          import json,pathlib
+          for n in ('PhysicalBase','RootAvailability','LeftCoverage','RankFourteen'):
+              assert json.loads(pathlib.Path('native-left',n+'.json').read_text())['accepted'],n
+          PY
