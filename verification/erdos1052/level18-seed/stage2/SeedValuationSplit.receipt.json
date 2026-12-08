@@ -1,0 +1,49 @@
+{
+  "source": "SeedValuationSplit.lean",
+  "source_sha256": "78f24a8f2d543c2ca672dc2b9aa2fd4d8cd35494c4e39b8a4c6998dcb94771a8",
+  "official_lean_4_33_1_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SeedValuationSplit\n#print axioms SeedValuationSplit.product_parity\n#print axioms SeedValuationSplit.product_sign\n#print axioms SeedValuationSplit.sign_bound\n#print axioms SeedValuationSplit.row_bounds\n#print axioms SeedValuationSplit.valuation_product\n#print axioms SeedValuationSplit.complement_bound\n#print axioms SeedValuationSplit.split_min_bound\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedValuationSplit.olean",
+        "SeedValuationSplit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "start_utc": "2026-12-08T07:24:08.042229+00:00",
+      "elapsed_s_including_shared_queue": 13.06
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedValuationSplit.product_parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedValuationSplit.product_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedValuationSplit.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedValuationSplit.row_bounds' depends on axioms: [propext, Quot.sound]\n'SeedValuationSplit.valuation_product' depends on axioms: [propext]\n'SeedValuationSplit.complement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedValuationSplit.split_min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "start_utc": "2026-12-08T07:24:21.104952+00:00",
+      "elapsed_s_including_shared_queue": 11.44
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedValuationSplit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "start_utc": "2026-12-08T07:24:32.545791+00:00",
+      "elapsed_s_including_shared_queue": 14.17
+    }
+  ],
+  "olean_sha256": "95f7404c2d6c8aed5418ad475e6fa26da8228f83f38b83a1f73f7d71a08babd4"
+}
