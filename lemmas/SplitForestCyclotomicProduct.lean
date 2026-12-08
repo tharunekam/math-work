@@ -17,7 +17,7 @@ open scoped BigOperators
 
 def extraIndices (d : Nat) : Finset Nat := (2 * d).divisors \ d.divisors
 
-def cycloValue (A j : Nat) : Nat := ((cyclotomic j ℤ).eval (A : ℤ)).natAbs
+noncomputable def cycloValue (A j : Nat) : Nat := ((cyclotomic j ℤ).eval (A : ℤ)).natAbs
 
 /-- The product uses precisely the cyclotomic factors left after cancellation
 of X^d−1 from X^(2d)−1. -/
