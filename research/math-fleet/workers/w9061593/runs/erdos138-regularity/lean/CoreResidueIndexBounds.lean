@@ -1,3 +1,11 @@
+module
+prelude
+public import Init.Data.Nat.Lemmas
+public import Init.Omega
+public import Init.RCases
+
+public section
+
 namespace E138Regularity.PhysicalProbeSampling
 
 theorem core_index_in_chain {N q e k : Nat} (qp : 0<q) (er : e<q) :

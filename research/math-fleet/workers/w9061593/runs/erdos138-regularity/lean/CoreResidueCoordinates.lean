@@ -1,3 +1,9 @@
+module
+prelude
+public import Init.Data.Nat.Lemmas
+
+public section
+
 namespace E138Regularity.PhysicalProbeSampling
 
 /-- Congruence recovers the unique original residue and then cancellation

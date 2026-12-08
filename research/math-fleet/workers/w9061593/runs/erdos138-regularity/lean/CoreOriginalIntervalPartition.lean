@@ -1,3 +1,12 @@
+module
+prelude
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Omega
+public import Init.ByCases
+
+public section
+
 namespace E138Regularity.PhysicalProbeSampling
 
 /-- Split the entire interval [0,N) into actual contiguous cells of
