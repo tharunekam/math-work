@@ -1,0 +1,27 @@
+# Independent audit of the regular-hexagon reduction
+
+For any planar set of at least 17 sites determining at most eight positive distances and containing a regular hexagon, the ordinary reduction gives an order of 17, 18, or 19. Each qualifying configuration has exactly four realized distances with multiplicity at most its order. Seven concyclic pins force the regular 17-gon by the existing ordinary theorem 9386509873074b3d9e8ad2eefce202387255f6ca. That theorem applies to all sets of the indicated order and palette size. A seventh site on the regular hexagon's circumcircle would give an antipodal pair on a regular odd polygon, which is impossible.
+
+The seven original verifiers were replayed independently in V8. The same immutable source blobs are pinned for a stock Node 22.14.0 check at a84468bff83a37430563d15e3dc8d593957108bd.
+
+## Initial orbit inventory
+
+Run `node audit_hexagon_initial_orbits.js` under geometry. It enumerates every old-circle pair and every axial/old-circle intersection with no filter on the palette size. In triangular coordinates let D=|V|², g=D+r−s and B=(-Vx−2Vy,2Vx+Vy). The two-circle coordinates are A+(3gV±√(3(4Dr−g²))B)/(6D). A repeated pair is on one of the six enumerated axes. Only the origin and unit-circle sites are removed. Every counted dihedral orbit is checked to equal the full orbit of its representative.
+
+There are 30 rational points in four orbits and 126 irrational points in fifteen orbits. For rational known-palette sizes 4,5,6,7 the orbit sizes are 6,6,6,12. For irrational known-palette sizes 5,6,7 there are five six-element orbits, four six-element orbits, and six twelve-element orbits. Consequently the rational verifier's grouping by known palette loses no orbit, and no additional irrational orbit is suppressed by the old lower cutoff of five known lengths.
+
+## Axial equality, boundary, and frequency decisions
+
+Run `node audit_hexagon_axial_sturm.js`. The independent checker uses outward brackets at 320 bits. Every enumerated coordinate is individually identified by an integer polynomial and an inclusive squarefree Sturm root count. A coincident root is proved by polynomial GCD and a Sturm count on the actual overlap. If the discriminant bracket hits zero, the polynomial discriminant is proved zero at the selected primary root. Old-spoke, unit-circle and seed-collision exclusions likewise have exact polynomial equality checks. At a large survivor, the tentative sixth-integer is proved equal to the true coordinate by evaluating the defining polynomial at the exact rational value in its isolating interval. This avoids a global height argument for all these decisions.
+
+For primary t satisfying At²+Bt+C=0 and a secondary u satisfying Eu²+bu=Dt²+ct, set V=A(Eu²+bu)+DC and H=Ac−DB. If H≠0 the secondary satisfies AV²+BHV+CH²=0. If H=0 it satisfies V=0. A linear primary is handled by direct substitution. Interval unions can overestimate squared-distance equality while enumerating site subsets. Once the survivors have exact sixth-integer coordinates the checker counts every unordered pair at its true positive squared distance and verifies the pair-count sum n(n−1)/2.
+
+The independent pass certified 1,662 individually isolated roots, 170 equal-root mergers, 12 exact zero endpoints, eight tangencies, nine old-spoke exclusions, one unit-circle exclusion, 33 seed collisions and 5,980 sixth-coordinate identities. It found the same 66, 12 and 1 configurations of orders 17,18,19 for each of the four qualifying normalized seeds. Every displayed spectrum in hexagon-axial-sturm-v8.json has exactly four entries between 1 and n inclusive. The four representative counts are not summed across seeds.
+
+## Remaining algebraic branches
+
+For rational representatives (1,1), (2,0), (2,1), (0,3) the finite calibrated configurations have respective order-17/18/19 counts 418/68/5, 330/54/4, 165/27/2, 88/14/1. Every nonempty histogram entry has four rare distances. The two exceptional free-observer closures have maximum orders 16 and 13. Irrational seven-known-label branches have maximum 9, six-label branches have maximum 10, and five-label branches are bounded by 16 after the additional axial cases. The three single-old charts have maxima 14,13,13, with no generic triple. The missing parametrization point at infinity A₀−V is a hexagon vertex or the center in every chart.
+
+For the quadratic modular argument, use a single prime above the displayed Proth prime in the common number field of an actual finite configuration. An individual competing pair of candidate points lies in the compositum of two quadratic extensions of the same quadratic field. Its degree over the rationals is at most eight. The conjugate and denominator estimates in hexagon-quadratic-seeds.md bound the norm of a nonzero cleared coordinate difference by 2²²⁴. This is below the Proth prime. The single-point unit-circle and forced-palette numerator tests occur in fields of degree at most four. Their corresponding norms are below the same prime. Thus a realized site cannot disappear through an unintended residue collision, and additional congruences may only weaken the upper bound.
+
+The original seven-check stock run and the independent two-check run have distinct scopes. The two independent exact sources are at 5c433b3eea03c06d38c19af3b16fcbcfbc6ec14c and 2785252646f5cc188b760235b3de5a99a513cb0c. Native statuses are tracked from Actions separately. These ordinary certificates do not provide the unrestricted canonical Lean theorem.
