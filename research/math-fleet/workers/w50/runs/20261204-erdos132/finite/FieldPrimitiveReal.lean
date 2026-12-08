@@ -16,7 +16,7 @@ theorem primitive_eval {h : Primitive} {r : Change} (checked : h.check r=true) (
 The 93 nonmonic factors require the leading multiplier before the affine shift. -/
 theorem normalize_primitive_root {h : Primitive} {r : Change} {m : Model}
     (raw : h.check r=true) (changed : r.check=true)
-    (data : matches r m=true) (closed : ∀ v∈m.palette, Closed m.m v)
+    (data : «matches» r m=true) (closed : ∀ v∈m.palette, Closed m.m v)
     {u : ℝ} (original : eval u h.factor=0) :
     let Y := (h.leading:ℝ)*u
     let t := (Y-(r.shift:ℝ))/(r.dilation:ℝ)
