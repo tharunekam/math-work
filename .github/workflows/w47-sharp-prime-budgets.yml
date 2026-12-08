@@ -1,0 +1,62 @@
+name: Prove all 18 sharp finite prime-budget obstructions on the original Fibonacci problem
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-sharp-prime-budgets.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f573cc65a45c11ee8b44e6fe9bff6faf3173a862
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/sharp-extrema/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Compile the 19 complete modules and audit their exported axioms
+        env:
+          SOURCE_PIN: 'f573cc65a45c11ee8b44e6fe9bff6faf3173a862'
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          python3 -I 'proof/research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/sharp-extrema/verify-extrema.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w47-sharp-prime-budget-receipt
+          path: results/
+          retention-days: 30
