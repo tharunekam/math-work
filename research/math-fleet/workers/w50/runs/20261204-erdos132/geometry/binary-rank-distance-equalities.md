@@ -1,0 +1,12 @@
+# Binary linear obstructions in a distance-equality pattern
+
+Label n≥3 sites by coordinates of F₂ⁿ. For every equality dist(i,j)=dist(k,l) impose the linear equation z_i+z_j=z_k+z_l over F₂. The solution space H of all colorings always contains the constant colorings. Write r=dim H−1. If r>0 the planar set has at least two rare distances. More quantitatively let X be its set of joint evaluation vectors in F₂^r, using a basis for H modulo constants and fixing its values at one base site to zero. Then
+[
+ R \ge |X+X|-1+\mathbf 1_{\{ |X|<n\}}
+ \ge r(r+1)/2+\mathbf 1_{\{ |X|<n\}}.
+]
+Thus a one-rare configuration must have rank exactly n−1 for the matrix of these four-index relations over F₂. This exact criterion depends only on equality of lengths, including equalities with a shared pin. It is an ordinary proof; the two-label Boolean case has its canonical Lean transfer in BinarySeparated.lean.
+
+For each h∈X+X different from zero, pairs of sites with label-difference h consist of a union of disjoint complete bipartite graphs between fibers t and t+h, since translation by h is a fixed-point-free involution. Choose the largest Euclidean length realized by all such pairs. Every occurrence is in these blocks since every coloring in H has its endpoint sum determined by the distance. In each block attaining this length its occurrences are bounded by the total size of that block by the two-color diameter theorem. Sum over the disjoint blocks to obtain a globally rare length. Distinct h give distinct rare lengths. If any fiber has at least two sites, the largest positive within-fiber length supplies one further rare length by the ordinary diameter bound summed over all fibers. Finally joint evaluations affinely span F₂^r, since any affine linear relation on their values would be a linear dependence of the selected basis modulo constants. Choose an affine basis 0,e₁,…,e_r from the image after translation and a change of coordinates. Its nonzero pair-sums give r+binom(r,2) distinct nonzero elements of X+X. For r=1 and n≥3 some fiber is repeated. For r≥2 the numeric bound already exceeds one. The relation matrix has row sums zero, so quotient dimension zero is exactly rank n−1.
+
+This also gives an entirely finite first filter for enumerating candidate equality partitions at any cardinality: if the binary rank is less than n−1, exact geometry cannot rescue that partition as a counterexample. Rank deficiency only uses one-way equalities; a necessary relation proof can be built by Gaussian elimination on the physical equality labels.
