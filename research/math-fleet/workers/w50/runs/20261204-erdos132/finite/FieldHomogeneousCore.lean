@@ -12,7 +12,7 @@ open Erdos132.FieldQuota.PairIndices (offset)
 ordered distance representation. The two polynomial premises are homogeneous
 equations in the original, unnormalized squared radii of the measured core. -/
 theorem realizes_from_homogeneous_core {h : Primitive} {r : Change} {m : Model}
-    (raw : h.check r=true) (changed : r.check=true) (data : matches r m=true)
+    (raw : h.check r=true) (changed : r.check=true) (data : «matches» r m=true)
     (closed : ∀ v∈m.palette, Closed m.m v) (indexed : FieldQuota.PairIndices.paletteOK m=true)
     (four : m.palette.length=4) (x : Nat → Plane) (q : Nat → ℝ) (Z : ℝ)
     (positive : 0<q 0) (N : Nat)
