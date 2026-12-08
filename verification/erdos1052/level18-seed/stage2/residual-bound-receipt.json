@@ -1,0 +1,40 @@
+{
+  "source_commit": "f4de9d8c2934534d3c9e94a38afdc6c917cf3d2f",
+  "lean_version": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), x86_64-unknown-linux-gnu, Release",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "ResidualTable.lean": "2e57bab682a4c1ab3a80a2258476ca938779910557f11acf844ab9584d6f750f",
+    "ResidualTable.olean": "0a37b322374017562ac0c4e3a3650c14e5767f7eef63221cff147bcf7700dedb",
+    "ResidualBound.lean": "be257e20ae03b067f5c12839c65182f6ed5aa4232d0776e3318c62a651ad26b6",
+    "ResidualBound.olean": "7c1fbf0a79909ff3236de01cc9939a77dc13e6b76cdb89a8776440879a1f7334"
+  },
+  "audit_source": "import ResidualBound\n#print axioms ResidualTable.through257\n#print axioms ResidualTable.entry\n#print axioms ResidualBound.exceeds257\n",
+  "commands": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o ResidualTable.olean ResidualTable.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o ResidualBound.olean ResidualBound.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh ResidualTable",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh ResidualBound",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true check-only/ResidualBoundAudit.lean",
+      "exit_code": 0,
+      "output": "'ResidualTable.through257' does not depend on any axioms\n'ResidualTable.entry' depends on axioms: [propext, Quot.sound]\n'ResidualBound.exceeds257' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "coverage": "Each of the 65 integers from 1 to 257 congruent to 1 modulo 4. The gcd table is evaluated by the Lean kernel and has no axioms. The combined divisor theorem uses propext and Quot.sound."
+}

@@ -62,7 +62,7 @@ Let $U=53^{786432}+1$. For any divisor $q>1$ of $U$ with $q\equiv1\pmod{524288}$
 
 Two GMP programs checked all 257 integers $c\equiv1\pmod4$ from 1 to 1,025. One used modular exponentiation. The other formed each full integer power before reducing. All 33 batch gcds were 1 and the batch fingerprints agreed. Therefore **$c>1025$**. The result bounds the product left after removing 2 and the chosen power of 53. If the product is composite, its individual prime factors can be smaller. [Modular source](cofactor-residual.cpp) · [Direct source](check-only/direct-cofactor.cpp) · [Exact commands, controls and output](cofactor-residual.json)
 
-Lean separately evaluated the 65 gcds through 257 in its kernel. The numerical table uses no axioms. The theorem combining the table with the modular argument gives $c>257$ under the stated hypotheses. [Kernel table](ResidualTable.lean) · [Combined theorem](ResidualBound.lean)
+Lean separately evaluated the 65 gcds through 257 in its kernel. The numerical table uses no axioms. The theorem combining the table with the modular argument gives $c>257$ under the stated hypotheses. [Kernel table](ResidualTable.lean) · [Combined theorem](ResidualBound.lean) · [Source-pinned kernel replay](residual-bound-receipt.json)
 
 ## Lean verification
 
