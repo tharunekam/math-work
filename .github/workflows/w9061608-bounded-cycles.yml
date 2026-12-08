@@ -1,4 +1,4 @@
-name: Check the complete Erdős 64 graph proof using byte degree counts and Hamilton-walk embeddings
+name: Check the complete Erdős 64 graph proof with sparse neighbor rows and cached degree counts
 on:
   push:
     branches: [research/w9061608-stock-window-pruned-20261208]
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: d70740b7ba2bfc56c6960bfd683125e545704ab7
+          ref: 6805e1ce128b7a5d95f8b3e5c13b626186f01631
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -51,12 +51,12 @@ jobs:
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
       - name: Reconstruct the clean proof and restore the locked Lean project
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/checker/prepare.py
-      - name: Verify the byte population-count theorem and nine graph declarations on the exact candidate prefix
+      - name: Verify the sparse-label, direct-row, population-count and graph theorems on the exact candidate prefix
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/checker/verify_path_helpers.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: byte-degree-mathematics-${{ github.run_id }}
+          name: sparse-rows-mathematics-${{ github.run_id }}
           path: |
             result/GuardedPathHelpers.*
             result/platform.json
@@ -90,7 +90,7 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Check the full byte-degree graph submission with the official verifier
+      - name: Check the complete sparse-row graph submission with the official verifier
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
