@@ -1,4 +1,5 @@
-import FullInheritedResiduePartition
+import CoreInheritedResiduePartition
+import Mathlib
 
 namespace E138Regularity.Higher
 
@@ -20,7 +21,7 @@ short tails into the last block of their respective residue classes. -/
 theorem exists_ordinary_ap_partition {N q J : ℕ} (qp : 0<q) (jp : 0<J) (room : q*J≤N) :
     ∃ P : OrdinaryAPPartition N, ∀ i, P.stride i=q ∧ J≤P.length i ∧ P.length i<2*J := by
   classical
-  obtain ⟨len,shape,inside,inj,onto⟩ := full_inherited_residue_partition qp jp room
+  obtain ⟨len,shape,inside,inj,onto⟩ := E138Regularity.PhysicalProbeSampling.core_inherited_residue_partition N q J qp jp room
   let chain (e : Fin q) := N/q+(if e.val<N%q then 1 else 0)
   let I := (e : Fin q) × Fin (chain e/J)
   let size (i : I) := len i.1 i.2
@@ -32,7 +33,7 @@ theorem exists_ordinary_ap_partition {N q J : ℕ} (qp : 0<q) (jp : 0<J) (room :
   have bij : Function.Bijective position := by
     constructor
     · intro a b h
-      exact key.injective (inj (congrArg Fin.val h))
+      exact key.injective (inj _ _ (congrArg Fin.val h))
     · intro t
       obtain ⟨z,h⟩ := onto t.val t.isLt
       refine ⟨key.symm z,Fin.ext ?_⟩

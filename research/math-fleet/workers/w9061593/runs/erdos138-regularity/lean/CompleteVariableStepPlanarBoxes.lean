@@ -1,4 +1,5 @@
 import ComposeOrdinaryAPPartitions
+import FullCyclicGridPartition
 
 open E138Regularity.Higher
 
