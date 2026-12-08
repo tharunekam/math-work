@@ -83,13 +83,9 @@ theorem freeze_actual_original_direction_chart {I : Type*} {p out J B : ℕ} [Fa
   let coeff := AddChar.zmodAddEquiv.symm χ
   have normeq : ‖χ (k • step)-1‖=originalPhaseDisplacement ZMod.stdAddChar ((k:ZMod p)*((t:ZMod p)*Γ.q)*coeff) := by
     calc
-      _ = ‖AddChar.zmodAddEquiv coeff (k • step)-1‖ := by rw [AddEquiv.apply_symm_apply]
+      _ = ‖AddChar.zmodAddEquiv coeff (k • step)-1‖ := by simp only [coeff,AddEquiv.apply_symm_apply]
       _ = _ := by
-        rw [zmod_character_eq_standard]
-        unfold originalPhaseDisplacement
-        congr 2
-        simp only [step,nsmul_eq_mul]
-        ring
+        simp only [zmod_character_eq_standard,originalPhaseDisplacement,step,nsmul_eq_mul,mul_assoc,mul_comm,mul_left_comm]
   rw [normeq]
   change originalPhaseDisplacement ZMod.stdAddChar ((k:ZMod p)*((t:ZMod p)*Γ.q)*AddChar.zmodAddEquiv.symm χ)≤1
   rw [tag]
