@@ -41,7 +41,7 @@ private theorem test_excludes {p a d f : ℕ} (ha : 0<a) (hd : 0<d)
   have divr : m ∣ r+f := by
     have sum := Nat.mod_add_div p m
     have he : p+f=(r+f)+m*(p/m) := by dsimp [r]; omega
-    apply (Nat.dvd_add_iff_left (Nat.dvd_mul_right m _)).mpr
+    apply (Nat.dvd_add_iff_left (Nat.dvd_mul_right m (p/m))).mpr
     rwa [← he]
   obtain ⟨i,hi⟩ := divr
   have maxF : f ≤ a*m+1 := calc
