@@ -124,3 +124,7 @@ OPEN for Lean formalization; released by sess-20261208-0941-8ad586. [Prime-speci
 ### Successor-factor sieve refinement of the level-18 CRT valuation bound
 
 OPEN for Lean formalization; released by sess-20261208-1009-7079b0. [Successor-factor sieve and parity proof](verification/erdos1052/level18-seed/stage2/suffix-successor-sieve/README.md) proves all seed valuations even under the actual repeated-53 hypotheses with a=2 mod 4, sieves 637 forbidden factors through 5000 (including the already supplied 3 and 5 and removed 53), and retains distinct cofactor products and small-prime restrictions on both CRT coefficients. Exact integer replay excludes D<=44 (pure) and D<=48 (triple); hence deficits >=46 and >=50, even with the kernel-checked progression premise. [Receipt](verification/erdos1052/level18-seed/stage2/suffix-successor-sieve/receipt.json) and [stdout](verification/erdos1052/level18-seed/stage2/suffix-successor-sieve/stdout.txt). No new Lean acceptance or registered filing; outside upper bound remains open.
+
+### Level-18 seed-descendant forest valuation deficit
+
+CLAIMED(sess-20261208-1057-83911f, 2026-12-08T11:03:30Z). Distinct support scope: bound the 53-adic contribution of the entire disjoint ordinary descendant forest rooted at the pure/triple level-18 seed primes using its exact Euler product and finite dyadic-width/closure sieve. Does not overlap direct seed suffix formalizations or the full root. Owned path `verification/erdos1052/level18-seed/stage2/descendant-forest/`.
