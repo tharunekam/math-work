@@ -16,9 +16,10 @@ def AxisFree (d : ℕ) : Prop :=
 def Witness (n p : ℕ) : Prop := p.Prime ∧ Odd p ∧ ∃ u, Off u ∧ p+u=n
 
 /-- A shared deficit across any off-axis gap has an effective finite representation. -/
-theorem shared_bounded {d K u : ℕ} (hK : 6≤K) (hB : d<Nat.fib (K-3))
+theorem both_bounded {d K u : ℕ} (hK : 6≤K) (hB : d<Nat.fib (K-3))
     (clean : AxisFree d) (a : Off u) (b : Off (u+d)) :
-    ∃ i j : ℕ, Eligible i j ∧ i≤2*K ∧ j≤K ∧ shift i j=u := by
+    (∃ i j : ℕ, Eligible i j ∧ i≤2*K ∧ j≤K ∧ shift i j=u) ∧
+    (∃ i j : ℕ, Eligible i j ∧ i≤2*K ∧ j≤K ∧ shift i j=u+d) := by
   classical
   let gap (k : Fin 2) := if k=0 then 0 else d
   have rows (k : Fin 2) : Off (u+gap k) := by fin_cases k <;> simp [gap,a,b]
@@ -47,7 +48,14 @@ theorem shared_bounded {d K u : ℕ} (hK : 6≤K) (hB : d<Nat.fib (K-3))
   · obtain ⟨i,si,fi⟩ := f 0
     obtain ⟨j,sj,fj⟩ := f 1
     exact False.elim (clean.2 i j si sj (by omega : (Nat.fib i)^2+d=(Nat.fib j)^2))
-  · exact ⟨s 0,t 0,ok 0,(rect 0).1,(rect 0).2,first⟩
+  · exact ⟨⟨s 0,t 0,ok 0,(rect 0).1,(rect 0).2,first⟩,
+      ⟨s 1,t 1,ok 1,(rect 1).1,(rect 1).2,second⟩⟩
+
+/-- A shared deficit across any off-axis gap has an effective finite representation. -/
+theorem shared_bounded {d K u : ℕ} (hK : 6≤K) (hB : d<Nat.fib (K-3))
+    (clean : AxisFree d) (a : Off u) (b : Off (u+d)) :
+    ∃ i j : ℕ, Eligible i j ∧ i≤2*K ∧ j≤K ∧ shift i j=u := by
+  exact (both_bounded hK hB clean a b).1
 
 /-- Any shared prime is a translate from the rectangle of bounded original indices. -/
 theorem prime_in_finite_menu {n p d K : ℕ} (hK : 6≤K) (hB : d<Nat.fib (K-3))
