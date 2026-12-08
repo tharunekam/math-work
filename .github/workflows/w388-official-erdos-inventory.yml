@@ -1,0 +1,25 @@
+name: Inventory registered children for 49 prize-linked Erdős families
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: [.github/workflows/w388-official-erdos-inventory.yml]
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w388/publication/cash-prize-leaves-20261208
+          persist-credentials: false
+      - name: Load canonical file names and selected reducer sources
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents.git /tmp/oma
+          git -C /tmp/oma read-tree HEAD
+          python3 -I research/math-fleet/workers/w388/publication/cash-prize-leaves-20261208/inventory.py /tmp/oma results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-erdos-prize-children
+          path: results/
