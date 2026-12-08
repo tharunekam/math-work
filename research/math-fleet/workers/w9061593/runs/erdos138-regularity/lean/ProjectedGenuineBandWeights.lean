@@ -55,7 +55,6 @@ theorem actual_projected_fourier_loss {G V : Type*} [Fintype G] [Fintype V] [Add
   classical
   apply (observed_fourier_loss (physicalMarkMarginal w) (restrictedMarkMarginal w S)
     (fun z => (restricted_mark_marginal_range w S wp z).2) χ).trans_eq
-  rw [Finset.expect,card_univ,actual_projected_missing_mass]
-  simp [div_eq_inv_mul]
+  rw [Fintype.expect_eq_sum_div_card,actual_projected_missing_mass]
 
 end E138Regularity.PhysicalProbeSampling
