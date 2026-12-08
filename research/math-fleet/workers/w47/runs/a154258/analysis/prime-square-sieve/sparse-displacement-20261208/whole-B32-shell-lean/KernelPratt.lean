@@ -21,7 +21,7 @@ theorem modPow_cast (n a : ℕ) (bs : List Bool) :
   | cons b bs ih =>
     cases b
     · simp only [modPow, value, ZMod.natCast_mod, Nat.cast_mul, ih, pow_mul, pow_two]
-    · simp only [modPow, value, ZMod.natCast_mod, Nat.cast_mul, ih, pow_succ, pow_mul, pow_two]
+    · simp only [modPow, value, ZMod.natCast_mod, Nat.cast_mul, ih, pow_succ, pow_mul, pow_zero, one_mul]
 
 theorem power_one {n a e : ℕ} (bs : List Bool) (size : value bs = e)
     (check : modPow n a bs = 1) : (a : ZMod n) ^ e = 1 := by

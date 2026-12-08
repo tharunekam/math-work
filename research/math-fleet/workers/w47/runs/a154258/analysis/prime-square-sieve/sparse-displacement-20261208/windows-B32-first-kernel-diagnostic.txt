@@ -1,0 +1,17 @@
+Run 48002661573, job 147261303809, exact source c2aa9fbecbc801ac84c0d799cd22b21d6bfa99af. Native compiler diagnostics, CI 2026-12-08.
+KernelPratt exit 1 KernelPratt.lean:24:4: error: unsolved goals
+2026-12-08T07:29:03.5938051Z case cons.true
+2026-12-08T07:29:03.5938792Z n a : ℕ
+2026-12-08T07:29:03.5939119Z bs : List Bool
+2026-12-08T07:29:03.5939367Z ih : ↑(modPow n a bs) = ↑a ^ value bs
+2026-12-08T07:29:03.5945341Z ⊢ ↑a ^ value bs * ↑a ^ value bs * ↑a = (↑a ^ value bs) ^ 0 * ↑a ^ value bs * ↑a ^ value bs * ↑a
+2026-12-08T07:29:03.5945747Z KernelPratt.lean:24:87: error: This simp argument is unused:
+2026-12-08T07:29:03.5945991Z   pow_two
+2026-12-08T07:29:03.5946096Z 
+2026-12-08T07:29:03.5946185Z Hint: Omit it from the simp argument list.
+2026-12-08T07:29:03.5946515Z   [apply] simp only [modPow, value, ZMod.natCast_mod, Nat.cast_mul, ih, pow_succ, pow_mul]
+2026-12-08T07:29:03.5946747Z 
+2026-12-08T07:29:03.5946911Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T07:29:03.5947526Z 'A154258.KernelPratt.prime_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T07:29:03.5947769Z 
+2026-12-08T07:29:03.6032734Z 
