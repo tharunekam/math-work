@@ -7,3 +7,9 @@ Runbo Li's preprint *The number of primes in short intervals and numerical calcu
 Write `k = floor(log₂(n)/40)`, take `h = 2^(21*k)`, and apply the supplied hypothesis at `n+h`. For `k ≥ 107`, the strict inequality `13*(40*k+41) < 25*21*k` leaves enough room to place the witness strictly beyond `n`. The inequality `2^(40*k) ≤ n` gives the required unit coefficient.
 
 The stock checker runs `lean -j1 -DwarningAsError=true -o ForwardPrimeWindow.olean ForwardPrimeWindow.lean` with Lean 4.33.1. Only `Init` is imported. The module prints the theorem's axioms.
+
+## Analytic sources
+
+Baker, Harman and Pintz, *The difference between consecutive primes, II*, Proc. London Math. Soc. 83 (2001), 532–562, state a backward interval in Theorem 1 on p. 532. Their final displayed inequality on p. 562 explicitly bounds the forward difference `π(x+x^0.525)−π(x)` from below by `(9/100) x^0.525/log x` for sufficiently large x. Positivity supplies the forward prime needed by the registered statement directly. Formalizing this analytic inequality would be a separate result. [Original paper, p. 562](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31)
+
+The alternate premise of this module comes from [Li's arXiv version 8](https://arxiv.org/abs/2308.04458v8), dated 16 October 2025. The abstract states a backward interval with exponent 0.52. The [withdrawn version 2](https://arxiv.org/abs/2308.04458v2) concerned a different Goldbach-representation manuscript under the same arXiv identifier. The current preprint records an arXiv DOI. A journal publication or independent formal proof of its 0.52 result was not identified in this check.
