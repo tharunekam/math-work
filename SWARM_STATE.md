@@ -350,6 +350,10 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:04:00Z) — Short-horizon direct row proofs for bases 2657, 2677, 2713, 2741, 2789, 2801, 2833, 2837, 2861, 2917, 2953 and 2969. Each base is counted only after its individual kernel replay.
+
+The original search at 11621 closes by kernel reduction from the base alone. The proof and its independent replay took 22.3 and 21.6 seconds. [Source and receipt](verification/erdos1052/witeg-forest/rejected-d425/zero-witness-11621-receipt.json). The complete 55-source cold replay for 2633 also passed. [Replay](verification/erdos1052/witeg-forest/rejected-d425/row-2633-cold-replay.json).
+
 Lean independently checked the short-lookahead pruning theorem and the alternative that closes an expanded node through its children regardless of either pruning test. Across the 922 numerical traces, the sufficient distinct slab evaluations fall from 1,825,128 to 1,009,017. This is an optimization bound. Only rows listed with individual kernel receipts count as verified. [Pruning theorem](lemmas/WitegRejectedShortPrune.lean) · [Complete numerical census](verification/erdos1052/witeg-forest/rejected-d425/adaptive-lookahead.json).
 
 [Hosted run 48180152540](https://github.com/tharunekam/math-work/actions/runs/48180152540) is pinned to ef3678a7. The source-bound hosted replay covers all 922 bases in 64 shards, with four simultaneous checks. Only rows with kernel receipts count as complete. [Workflow](.github/workflows/erdos1052-h3-direct-dispatch.yml) · [Runner](verification/erdos1052/witeg-forest/direct-dispatch).
