@@ -2,8 +2,26 @@
 #include "asymmetric_graph.hpp"
 #include <cassert>
 #include <limits>
+#ifdef DIRECT_GMP
+#include <gmpxx.h>
+#endif
 
-struct GapChart { int id; std::array<Label,3> s; };
+struct GapChart { int id; std::array<Label,3> s; bool wide=false; };
+
+bool exact_cell(const GapChart& chart,Label s,u64 n,i128 n2,u64 qq) {
+#ifdef DIRECT_GMP
+    if(chart.wide) {
+        mpz_class top=n;
+        top*=n; top*=s.q; top*=s.q;
+        mpz_class term=static_cast<long>(s.top);
+        term*=qq; top+=term;
+        return top>=0 && mpz_perfect_square_p(top.get_mpz_t());
+    }
+#else
+    (void)chart; (void)n;
+#endif
+    return square(n2*s.q*s.q+s.top*qq);
+}
 struct ResidueChart {
     int prime;
     std::vector<int> inverse;
@@ -90,11 +108,11 @@ Counters run_group(u64 D,const std::vector<GapChart>& charts,int lo,int hi,const
                 const int p=filter_primes[k];
                 if(inv[k])active &=sieve[k].mask[(n%p)*inv[k]%p];
             }
-            const i128 n2=i128(n)*n;
+            const i128 n2=n>(u64(1)<<63) ? 0 : i128(n)*n;
             while(active){
                 const int j=__builtin_ctzll(active);active&=active-1;++counts.possible;
                 bool ok=true;
-                for(auto s:charts[j].s)if(!square(n2*s.q*s.q+s.top*qq)){ok=false;break;}
+                for(auto s:charts[j].s)if(!exact_cell(charts[j],s,n,n2,qq)){ok=false;break;}
                 if(ok){++counts.hit;std::cout<<"hit "<<charts[j].id<<" "<<n<<" "<<q<<std::endl;}
             }
         }
@@ -110,14 +128,20 @@ int main(int argc,char**argv) {
     int id;u64 D;
     std::map<u64,std::vector<GapChart>> groups;
     while(std::cin>>id>>D){
-        if(D==0 || D>100000)return 4;
+        if(D==0 || D>std::numeric_limits<u64>::max()/(u64(hi)*hi))return 4;
         GapChart c;c.id=id;
         for(auto& s:c.s){
             std::int64_t a;int z;std::cin>>a>>z;
-            if(z<1||z>1000||!std::cin)return 5;
+            if(z<1||!std::cin)return 5;
             // Every evaluated integer fits a signed 128-bit word under these bounds.
             const long double limit=std::ldexp(1.0L,126),mx=(long double)D*hi*hi;
-            if(mx*mx*z*z+std::abs((long double)a)*hi*hi>limit)return 6;
+            if(mx*mx*z*z+std::abs((long double)a)*hi*hi>limit) {
+#ifdef DIRECT_GMP
+                c.wide=true;
+#else
+                return 6;
+#endif
+            }
             s={a,z};
         }
         groups[D].push_back(c);

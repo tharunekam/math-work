@@ -6,6 +6,7 @@ from functools import reduce
 from hashlib import sha256
 from itertools import combinations
 import json
+import subprocess
 from math import isqrt
 from pathlib import Path
 
@@ -111,6 +112,37 @@ def parse_run(path, proofs, bound, inner):
     return totals,survivors
 
 
+def positive_control(work,proofs):
+    for chart,(g,h,_,_),pts in parse_charts(work/"all-generators.in"):
+        if not proofs[chart]: continue
+        i=next(iter(proofs[chart]))
+        chosen=pts[:4]+[pts[i]]
+        # Repeated target labels make all finite abscissas into five square entries.
+        fixture=" ".join(map(str,(chart,g,h,0,g,5)))+"\n"+"".join(f"{x} {y}\n" for x,y in chosen)
+        one=work/"coset-control-witness.log"
+        one.write_text(f"outside {chart} 4\n")
+        out=subprocess.run([str((work/"certified_cosets").resolve()),str(one),"1"],
+            input=fixture,text=True,capture_output=True,check=True).stdout
+        codes=set()
+        for line in out.splitlines():
+            if line.startswith("candidate "):
+                _,j,k,code=line.split()
+                assert int(j)==chart and int(k)==4
+                codes.add(int(code))
+        assert codes==set(range(81))
+        for code in range(81):
+            digits=[]
+            for _ in range(4):
+                code,v=divmod(code,3)
+                digits.insert(0,v-1)
+            t=reduce(lambda a,b:add(a,b,g,h),[scale(t,e,g,h) for t,e in zip(pts,digits)],chosen[-1])
+            assert t is not None
+            assert all(root(t[0]+shift) is not None for shift in (0,g,h,0,g))
+        return dict(type="repeated last two labels; exercises positive modular exits and rational group law",chart=chart,index=i,
+            bound=1,returned_codes=len(codes),independently_checked_rational_points=81,stdout_sha256=sha256(out.encode()).hexdigest())
+    raise ValueError("No outside point available for the control")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seeds",type=Path)
@@ -173,7 +205,7 @@ def main():
             ("all-generators.in","outside.log","cosets-8.log","cosets-15.log")}
     report=dict(seed_source_sha256=sha256(args.seeds.read_bytes()).hexdigest(),audit=audit,
         coset_runs={b:dict(stats) for b,(stats,_) in runs.items()},full_matches=full,examples=examples,
-        sha256=hashes)
+        sha256=hashes,positive_control=positive_control(work,proofs))
     (work/"coset-receipt.json").write_text(json.dumps(report,indent=2)+"\n")
     print(audit,report["coset_runs"],len(full))
 

@@ -1,0 +1,25 @@
+# Pairwise square means and asymmetric completions of a symmetric triple
+
+For five distinct positive rational numbers zᵢ, put aᵢ = 2zᵢ². The square-additive condition on A=B={aᵢ} amounts to the ten square-average conditions (zᵢ²+zⱼ²)/2 being rational squares. Clearing a common square denominator produces natural labels. The diagonal roots are 2zᵢ.
+
+## Exhaustive pair graphs
+
+Divide two integer roots by their gcd. Both coprime roots x<y must be odd because x²+y²=2s². The legs (y+x)/2 and (y−x)/2 form a primitive Pythagorean triangle, giving the unordered pair x=|u²−v²−2uv|, y=u²−v²+2uv for coprime u>v of opposite parity. This enumerates each primitive pair once. If a family with at least two roots is normalized to common gcd one, all its roots are odd: every compatible pair has the same 2-adic valuation. Thus odd integer multiples of primitive edges suffice in the integer graph.
+
+Integer roots at most 2,000,000 give 1,692,320 edges, 252,587 primitive edges and 234 primitive triangles. No four-clique occurs there. In the independently normalized rational graph the largest root is scaled to one. Every neighbor of one has the form x/y above. Taking y≤500,000 gives 63,154 neighbors, which may have unrelated denominators. The second program tests their mutual compatibility using the integer square condition ((ad)²+(bc)²)/2 for fractions a/b and c/d. It treats the point at infinity over each test field separately. After 19 preliminary prime filters the program tests 55,699 exact integer squares and finds 641 triangles, no four-cliques and no five-cliques. At y≤1,500 the program also compares its modularly filtered edges with all rational pairs directly.
+
+## Allowing different extensions on the two axes
+
+For each of the 641 triangles, scale the three roots to primitive integers and set S={2z₁²,2z₂²,2z₃²}. The cubic Y²=∏(X+s) has three marked rational points with abscissas s∈S. Generate their signed sums with all coefficients in [−4,4]. After removing the three marked abscissas and the identity, there were 231,401 tested abscissas over the 641 curves. All three translates of every one were independently checked as exact rational squares. On each individual curve, join x and y whenever x+y is a rational square, allowing x=y. If two extra rows and two extra columns have all four such incidences, they complete a square-additive five-by-five. The search checked 40,080 sum tests exactly after modular elimination and found no edge on these extra vertices. This covers only the tested coefficient box on the marked subgroup.
+
+Compile both C++ programs with C++17. Run mean_cliques 2000000 and anchored_means 500000 triangles-500k.txt. Run symmetric_completion.py with --triangles triangles-500k.txt --bound 4 --output symmetric-b4.json. The routine imports the exact chord law from the sibling row-extension/search_lattice.py. The archived compressed results use gzip with zero timestamp.
+
+## Additional row generators and the first asymmetric edge
+
+On 601 of the 641 primitive triples, two roots share a gcd giving a manageable integer gap in the direct scan. In the chosen coordinates, enumerating every reduced root denominator from 1 through 2,048 tested 151,017,441 factor-pair candidates and returned 3,147 points, including 1,548 extra points beyond the marked coordinates. For each triple the search adjoined each extra point, and its translates by the original three generators with coefficients from −2 through 2. It checked 72,385 distinct rational abscissas across the 601 curves, obtaining one edge between two extra vertices.
+
+The primitive triangle was (217,2231,12719). Its three symmetric labels 2zᵢ² have two additional compatible row labels u=56430017/64 and v=515128033/36 with u+v a rational square. They furnish a four-by-four with three common labels on its two axes. No additional neighbor of either endpoint appeared under the three signed four-cycle conditions on its corresponding four-label set.
+
+The selected integer gap is 592800 after dividing the roots by 23. Extending the direct enumeration through denominator 1,000,000 produced a total of 26 rational abscissas in the union of the two disjoint intervals. All 23 abscissas outside the three original marks were used as further elliptic generators. Form every sum of at most three signed extra generators, then translate by all three original generators with coefficients from −24 through 24. The first operation had 1,789 distinct centers, and the second tested 210,474,061 translates. On either endpoint a finite-good-prime sieve retained precisely those candidates for which the square condition survived all 28 primes, separately for that endpoint. Exact rational evaluation of the survivors recovered the three known marks and the opposite endpoint, and gave no additional neighbor.
+
+The independent small-box test uses a separate rational chord law and no modular elimination. Its 1,269 translates gave 177 abscissas, all 531 base square tests passed, and both endpoint neighbor sets agreed with the modular search exactly. The four-neighbor result is specific to this generator domain.

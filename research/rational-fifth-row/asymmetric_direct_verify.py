@@ -25,7 +25,9 @@ def verify(charts,raw,lo,hi):
         kind,*fields=line.split()
         if kind=='group':
             gap,first,n,ncan,nposs,nhit=map(int,fields)
-            ids=list(range(first,first+n))
+            ordered=[j for j,rec in enumerate(records) if rec[0]==gap]
+            place=ordered.index(first); ids=ordered[place:place+n]
+            assert len(ids)==n
             assert all(i not in done_ids and records[i][0]==gap for i in ids)
             assert sum(len(all_results[i]) for i in ids)==nhit
             done_ids.update(ids)

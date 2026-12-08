@@ -53,7 +53,7 @@ Graph make_graph(const Core& core,int qmax){
 
 void print_label(Label v){std::cout<<" "<<decimal(v.top)<<"/"<<v.q*v.q;}
 
-bool rectangles(const Core& core,const Graph& g,bool reverse,u64& count,u64& old_integral){
+bool rectangles(const Core& core,const Graph& g,bool reverse,int old_denominator,u64& count,u64& old_integral){
     const auto& rows=reverse?g.cols:g.rows;
     const auto& cols=reverse?g.rows:g.cols;
     const auto& adjacency=reverse?g.col_edges:g.row_edges;
@@ -70,6 +70,7 @@ bool rectangles(const Core& core,const Graph& g,bool reverse,u64& count,u64& old
                 const bool mixed=rows[a].q>1||rows[b].q>1||rows[c].q>1
                                  ||cols[cc.first].q>1||cols[cc.second].q>1;
                 if(!mixed){++old_integral;continue;}
+                if(std::max({rows[a].q,rows[b].q,rows[c].q,cols[cc.first].q,cols[cc.second].q})<=old_denominator)continue;
                 const auto& ba=adjacency[a];const auto& bb=adjacency[b];const auto& bc=adjacency[c];
                 int third=-1;
                 for(int z:ba)if(z!=cc.first && z!=cc.second
@@ -88,15 +89,17 @@ bool rectangles(const Core& core,const Graph& g,bool reverse,u64& count,u64& old
 }
 
 int main(int argc,char**argv){
-    if(argc!=2)return 2;
+    if(argc!=2 && argc!=3)return 2;
     int qmax=std::stoi(argv[1]);if(qmax<1||qmax>3000)return 3;
+    const int previous=argc==3?std::stoi(argv[2]):0;
+    if(previous<0||previous>=qmax)return 3;
     Core c;
     while(std::cin>>c.a>>c.b>>c.c>>c.d){
         if(c.a<1 || !(c.a<c.b && c.b<c.c && c.c<c.d) || c.d>2000
             || c.a*c.a+c.d*c.d!=c.b*c.b+c.c*c.c || std::gcd(std::gcd(c.a,c.b),std::gcd(c.c,c.d))!=1)return 4;
         Graph g=make_graph(c,qmax);
         u64 n=0,old=0;
-        if(rectangles(c,g,false,n,old)||rectangles(c,g,true,n,old))return 0;
+        if(rectangles(c,g,false,previous,n,old)||rectangles(c,g,true,previous,n,old))return 0;
         std::cout<<"core "<<c.a<<" "<<c.b<<" "<<c.c<<" "<<c.d<<" "<<g.rows.size()<<" "<<g.cols.size()
                  <<" "<<g.survived<<" "<<g.edges<<" "<<n<<" "<<old<<std::endl;
     }

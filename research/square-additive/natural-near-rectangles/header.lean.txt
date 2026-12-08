@@ -1,0 +1,39 @@
+import Init
+
+namespace SquareAdditiveCertificates
+
+structure NearGrid where
+  rows : List Nat
+  cols : List Nat
+  floorRoots : List (List Nat)
+  missingRow : Nat
+  missingCol : Nat
+
+def cell (g : NearGrid) (i j : Fin 5) : Nat :=
+  g.rows[i.val]! + g.cols[j.val]!
+
+def displayedRoot (g : NearGrid) (i j : Fin 5) : Nat :=
+  g.floorRoots[i.val]![j.val]!
+
+/-- The marked cell lies strictly between consecutive squares. All other cells
+equal the square of the displayed natural witness. -/
+def Certified (g : NearGrid) : Prop :=
+  g.rows.length = 5 ∧ g.cols.length = 5 ∧ g.rows.Nodup ∧ g.cols.Nodup ∧
+  g.missingRow < 5 ∧ g.missingCol < 5 ∧
+  ∀ i j : Fin 5,
+    let s := displayedRoot g i j
+    if i.val = g.missingRow ∧ j.val = g.missingCol then
+      s*s < cell g i j ∧ cell g i j < (s+1)*(s+1)
+    else cell g i j = s*s
+
+instance (g : NearGrid) : Decidable (Certified g) := by
+  unfold Certified
+  infer_instance
+
+theorem noSquareBetween (n k : Nat) (low : k*k < n) (high : n < (k+1)*(k+1)) :
+    ¬ ∃ z : Nat, z*z = n := by
+  rintro ⟨z, rfl⟩
+  by_cases h : z ≤ k
+  · exact (Nat.not_lt_of_ge (Nat.mul_le_mul h h)) low
+  · have h' : k+1 ≤ z := Nat.lt_of_not_ge h
+    exact (Nat.not_lt_of_ge (Nat.mul_le_mul h' h')) high
