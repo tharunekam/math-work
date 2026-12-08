@@ -4,7 +4,7 @@ import W57NearFacePlane
 import W57DefectCoverSix
 import W57NearUnitQuantization
 
-open Finset Set Metric
+open Finset Set Metric EuclideanGeometry
 open scoped Classical
 namespace W57.DefectCoverOptimizer
 

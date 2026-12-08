@@ -3,7 +3,7 @@ import W57LatticeThreshold
 /-! The triangular-lattice comparison for the canonical Erdős 99 minimizer,
 in the area normalization used by the short-edge bound. -/
 
-open Set Metric
+open Set Metric EuclideanGeometry
 
 namespace W57.NearUnitLens
 

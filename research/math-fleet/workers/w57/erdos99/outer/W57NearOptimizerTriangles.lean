@@ -1,7 +1,7 @@
 import W57NearUnitTriangles
 import W57OptimizerDiskDensity
 
-open Metric Set
+open Metric Set EuclideanGeometry
 namespace W57.NearUnitTriangles
 
 /-- Every canonical optimizer of diameter at least 160 contains more than one

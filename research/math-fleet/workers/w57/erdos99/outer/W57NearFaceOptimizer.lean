@@ -2,7 +2,7 @@ import W57NearTriangleThreshold
 import W57NearFaceGraph
 import W57NearFacePlane
 
-open Finset Set Metric
+open Finset Set Metric EuclideanGeometry
 open scoped Classical
 namespace W57.NearFaceOptimizer
 

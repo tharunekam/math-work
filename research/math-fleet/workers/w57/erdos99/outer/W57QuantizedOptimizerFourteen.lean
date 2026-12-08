@@ -1,7 +1,7 @@
 import W57NearFaceOptimizer
 import W57QuantizedPackingFourteen
 
-open Set Metric
+open Set Metric EuclideanGeometry
 open scoped Classical
 namespace W57.NearUnitQuantization
 

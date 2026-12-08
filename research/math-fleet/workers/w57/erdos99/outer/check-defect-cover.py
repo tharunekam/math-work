@@ -5,7 +5,7 @@ from w57_native_replay import ReplaySpec, main
 
 CONTRACTS = """import W57DefectCoverIntegration
 import Lean
-open Set Metric
+open Set Metric EuclideanGeometry
 
 private def optimal (n : ℕ) (A : Finset ℝ²) : Prop :=
   IsMinOn (fun B : Finset ℝ² => diam (B : Set ℝ²))

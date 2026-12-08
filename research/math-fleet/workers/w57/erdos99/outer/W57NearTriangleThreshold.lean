@@ -1,7 +1,7 @@
 import W57NearOptimizerTriangles
 import Reduction.DensityBound
 
-open Metric Set
+open Metric Set EuclideanGeometry
 namespace W57.NearUnitTriangles
 
 /-- The finite packing upper bound forces a diameter of at least 160 from 23,801 sites. -/

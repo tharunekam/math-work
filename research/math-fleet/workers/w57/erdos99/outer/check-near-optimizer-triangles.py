@@ -10,7 +10,7 @@ DECLARATIONS = (NAMESPACE+"optimizer_many_near_unit_triangles", NAMESPACE+"optim
 CONTRACTS = """import W57NearTriangleThreshold
 import Lean
 
-open Set Metric
+open Set Metric EuclideanGeometry
 
 private def expectedNearFamily (n : ℕ) (A : Finset ℝ²) : Prop :=
   ∃ ts : List (Finset ℝ²), ts.Pairwise Disjoint ∧

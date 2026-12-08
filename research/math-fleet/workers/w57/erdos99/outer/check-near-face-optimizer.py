@@ -8,7 +8,7 @@ from w57_native_replay import ReplaySpec, main
 CONTRACTS = """import W57NearFaceOptimizer
 import Lean
 
-open Set Metric
+open Set Metric EuclideanGeometry
 
 private def expectedFaceFamily (n : ℕ) (A : Finset ℝ²) : Prop :=
   ∃ ts : List (Finset ℝ²), ts.Pairwise Disjoint ∧
