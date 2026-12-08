@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <iterator>
 #include <limits>
 #include <stdexcept>
 #include <string>
@@ -173,7 +174,7 @@ int main(int argc,char**argv){
     if(argc!=5&&argc!=6)throw std::runtime_error("first-k count k-step block [control]");
     const U64 first=std::stoull(argv[1]),n=std::stoull(argv[2]),ks=std::stoull(argv[3]);
     const size_t block=std::stoul(argv[4]);const bool control=argc==6;
-    if(n==0||ks==0||first>(std::numeric_limits<U64>::max)()-(n-1)*ks)
+    if(n==0||ks==0||n-1>((std::numeric_limits<U64>::max)()-first)/ks)
       throw std::runtime_error("invalid range");
     const Integer a=13313+39936*from64(first),step=39936*from64(ks);
     if(control&&n>2000000)throw std::runtime_error("direct control too large");
