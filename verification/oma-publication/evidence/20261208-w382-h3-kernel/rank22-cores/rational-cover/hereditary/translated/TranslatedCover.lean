@@ -121,7 +121,7 @@ theorem left_shift_bound (s : Nat → Bool) (a limit cap : Nat) (small : a ≤ 4
 /-- For a right shift, pay for the omitted original right prefix. -/
 theorem right_shift_bound (s : Nat → Bool) (a limit cap : Nat) (small : a ≤ 45)
     (virtual : count (cropped s a) 45 45 ≤ limit)
-    (prefix : count s 45 a ≤ cap) : count s 45 45 ≤ limit + cap := by
+    (prefixBound : count s 45 a ≤ cap) : count s 45 45 ≤ limit + cap := by
   have shorter := count_append (cropped s a) 45 (45-a) a
   have original := count_append s 45 a (45-a)
   have e1 : (45-a)+a = 45 := by omega

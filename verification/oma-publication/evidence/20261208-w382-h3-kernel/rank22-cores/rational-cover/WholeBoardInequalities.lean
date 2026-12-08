@@ -32,7 +32,7 @@ theorem total_mono {f g : Nat → Nat} (n : Nat) (h : ∀ i < n, f i ≤ g i) :
   induction n with
   | zero => simp [total]
   | succ n ih =>
-    have prefix := ih (fun i hi => h i (by omega))
+    have earlierTotal := ih (fun i hi => h i (by omega))
     have last := h n (by omega)
     simp only [total]
     omega

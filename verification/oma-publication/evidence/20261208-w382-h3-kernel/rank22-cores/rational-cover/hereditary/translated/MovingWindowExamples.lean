@@ -551,7 +551,7 @@ theorem cropped_count (s : Nat → Bool) (a i n : Nat) (inside : i+n+a ≤ 90) :
 
 theorem right_shift_bound (s : Nat → Bool) (a limit cap : Nat) (small : a ≤ 45)
     (virtual : count (cropped s a) 45 45 ≤ limit)
-    (prefix : count s 45 a ≤ cap) : count s 45 45 ≤ limit + cap := by
+    (prefixBound : count s 45 a ≤ cap) : count s 45 45 ≤ limit + cap := by
   have shorter := count_append (cropped s a) 45 (45-a) a
   have original := count_append s 45 a (45-a)
   have e1 : (45-a)+a = 45 := by omega
@@ -587,14 +587,14 @@ theorem one_step {s : Nat → Bool} {word k : Nat} (free : Free s 90) (held : Kn
   cases h : s 45 with
   | false =>
     have virtual := clear _ legal known
-    have prefix : count s 45 1 ≤ 0 := by simp [count,h]
-    have bound := right_shift_bound s 1 (k+1) 0 (by decide) virtual prefix
+    have prefixBound : count s 45 1 ≤ 0 := by simp [count,h]
+    have bound := right_shift_bound s 1 (k+1) 0 (by decide) virtual prefixBound
     simpa using bound
   | true =>
     have sat : cropped s 1 44 = true := by simpa [cropped] using h
     have virtual := marked _ legal (known_insert known (by decide) sat)
-    have prefix : count s 45 1 ≤ 1 := count_le s 45 1
-    exact right_shift_bound s 1 k 1 (by decide) virtual prefix
+    have prefixBound : count s 45 1 ≤ 1 := count_le s 45 1
+    exact right_shift_bound s 1 k 1 (by decide) virtual prefixBound
 
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
