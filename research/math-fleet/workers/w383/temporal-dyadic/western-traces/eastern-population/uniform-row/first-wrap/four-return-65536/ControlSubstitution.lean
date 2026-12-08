@@ -1,3 +1,4 @@
+prelude
 import ControlShearSemantics
 
 namespace Rule30Control
@@ -42,7 +43,7 @@ private theorem set_pivot (a b c : Bool) :
 theorem impact_semantics : ∀ (m : Support) (i : Nat) (s : Support),
     i+1+s.length=m.length → ∀ x,
     value m (lowerShear i s x) ⊻ value m x = optionalValue (impact m i s) x
-  | [], _, _, h, _ => by simp at h
+  | [], _, _, _, _ => rfl
   | false::m, 0, s, _, x => by
     change value m (tail x) ⊻ value m (tail x) = false
     cases value m (tail x) <;> rfl

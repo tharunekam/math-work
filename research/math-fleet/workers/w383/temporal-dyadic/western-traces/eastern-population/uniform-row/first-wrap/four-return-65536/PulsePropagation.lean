@@ -1,3 +1,4 @@
+prelude
 import ControlCharacter
 import ControlSpan
 
@@ -58,7 +59,9 @@ private theorem past (s : Nat) (odd : Bool) (n : Nat) (hn : n ≤ s) :
     have prev := ih (by omega)
     intro j
     match j with
-    | 0 => simp only [root_step, prev, pulseP, pulseQ, h, decide_true, decide_false]; rfl
+    | 0 =>
+      rw [root_step,root_step,prev,show pulseP s n=true from decide_eq_true h,
+        show pulseQ s odd n=false by simp [pulseQ,h]]
     | 1 => simp only [second_step, prev, pulseQ, h, decide_false]; rfl
     | 2 => simp only [third_step,prev]
     | j+3 => simp only [higher_step,prev]
@@ -76,10 +79,10 @@ theorem one_pulse (s : Nat) (odd : Bool) :
     cases odd <;> cases coefficient baseP (fun _ => false) s 1 <;> simp
   | 2 =>
     simp only [delta,third_step,prev]
-    cases odd <;> simp [atom]
+    cases odd <;> simp [atom] <;> omega
   | j+3 =>
     simp only [delta,higher_step,prev]
-    cases odd <;> simp [atom]
+    cases odd <;> simp [atom] <;> omega
 
 theorem propagated_pulse (s k : Nat) (odd : Bool) :
     delta (pulseP s) (pulseQ s odd) baseP baseQ ((s+1)+k) =
