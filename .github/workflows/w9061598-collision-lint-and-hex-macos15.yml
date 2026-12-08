@@ -1,0 +1,130 @@
+name: Check the repaired collision theorem and all 129 certified modular powers on Intel
+on:
+  push:
+    branches: [verification/w9061598-collision-lint-and-hex-macos15]
+    paths: ['.github/workflows/w9061598-collision-lint-and-hex-macos15.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: macos-15-intel
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e823d226a5259a35cfba8ea55ab3b31e69f77ed7
+          path: math
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/AllHexPowers.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 802838e674b845c683718ffb9c1a2daf350161e5
+          path: fibonacci
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/support/a154258-collision-index-bounds/
+      - name: Install the stock checker's GNU commands
+        run: |
+          set -euo pipefail
+          for formula in coreutils zstd jq; do
+            brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
+          done
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          test "$(uname -m)" = x86_64
+          sw_vers
+      - name: Initialize the native cache receipt directory
+        run: mkdir -p results
+      - name: Restore and verify the pinned native compiler and formal workspace
+        id: restored
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst -o "$archive"
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | sha256sum -c - | tee results/archive.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          toolchain="$RUNNER_TEMP/lean-4.33.1-darwin"
+          test -x "$toolchain/bin/lean"
+          export PATH="$toolchain/bin:$PATH"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          df -h "$RUNNER_TEMP" | tee results/disk.txt
+          success=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Linarith Mathlib.Data.ZMod.Basic) >>results/cache.log 2>&1; then success=1; break; fi
+            tail -20 results/cache.log
+            sleep 10
+          done
+          test "$success" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the original files and check each downstream axiom list
+        shell: python
+        run: |
+          from hashlib import sha1,sha256
+          from pathlib import Path
+          import json,os,re,subprocess,sys
+          root=Path.cwd()
+          formal=root/"formal"
+          save=root/"results"/"theorems"
+          save.mkdir()
+          obj=save/"modules"
+          obj.mkdir()
+          default=subprocess.check_output(["lake","env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],cwd=formal,text=True).strip().split(os.pathsep)
+          env={**os.environ,"LEAN_PATH":os.pathsep.join([str(obj),*[str((formal/z).resolve()) for z in default if z]])}
+          sourcepin="e823d226a5259a35cfba8ea55ab3b31e69f77ed7"
+          fibpin="802838e674b845c683718ffb9c1a2daf350161e5"
+          specs=[["CollisionIndexBounds","fibonacci","research/math-fleet/workers/w9061598/support/a154258-collision-index-bounds/CollisionIndexBounds.lean","802838e674b845c683718ffb9c1a2daf350161e5","39eefef7ebd56f96f4e88f7340c3c702f10f62de",["A154258.CollisionIndexBounds.collision_index_window"]],["AllHexPowers","math","research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/AllHexPowers.lean","e823d226a5259a35cfba8ea55ab3b31e69f77ed7","1de4ec3d24661eca5c059e02c3d2d55d9f8369b6",["E1052.HexPowers.power_000","E1052.HexPowers.power_001","E1052.HexPowers.power_002","E1052.HexPowers.power_003","E1052.HexPowers.power_004","E1052.HexPowers.power_005","E1052.HexPowers.power_006","E1052.HexPowers.power_007","E1052.HexPowers.power_008","E1052.HexPowers.power_009","E1052.HexPowers.power_010","E1052.HexPowers.power_011","E1052.HexPowers.power_012","E1052.HexPowers.power_013","E1052.HexPowers.power_014","E1052.HexPowers.power_015","E1052.HexPowers.power_016","E1052.HexPowers.power_017","E1052.HexPowers.power_018","E1052.HexPowers.power_019","E1052.HexPowers.power_020","E1052.HexPowers.power_021","E1052.HexPowers.power_022","E1052.HexPowers.power_023","E1052.HexPowers.power_024","E1052.HexPowers.power_025","E1052.HexPowers.power_026","E1052.HexPowers.power_027","E1052.HexPowers.power_028","E1052.HexPowers.power_029","E1052.HexPowers.power_030","E1052.HexPowers.power_031","E1052.HexPowers.power_032","E1052.HexPowers.power_033","E1052.HexPowers.power_034","E1052.HexPowers.power_035","E1052.HexPowers.power_036","E1052.HexPowers.power_037","E1052.HexPowers.power_038","E1052.HexPowers.power_039","E1052.HexPowers.power_040","E1052.HexPowers.power_041","E1052.HexPowers.power_042","E1052.HexPowers.power_043","E1052.HexPowers.power_044","E1052.HexPowers.power_045","E1052.HexPowers.power_046","E1052.HexPowers.power_047","E1052.HexPowers.power_048","E1052.HexPowers.power_049","E1052.HexPowers.power_050","E1052.HexPowers.power_051","E1052.HexPowers.power_052","E1052.HexPowers.power_053","E1052.HexPowers.power_054","E1052.HexPowers.power_055","E1052.HexPowers.power_056","E1052.HexPowers.power_057","E1052.HexPowers.power_058","E1052.HexPowers.power_059","E1052.HexPowers.power_060","E1052.HexPowers.power_061","E1052.HexPowers.power_062","E1052.HexPowers.power_063","E1052.HexPowers.power_064","E1052.HexPowers.power_065","E1052.HexPowers.power_066","E1052.HexPowers.power_067","E1052.HexPowers.power_068","E1052.HexPowers.power_069","E1052.HexPowers.power_070","E1052.HexPowers.power_071","E1052.HexPowers.power_072","E1052.HexPowers.power_073","E1052.HexPowers.power_074","E1052.HexPowers.power_075","E1052.HexPowers.power_076","E1052.HexPowers.power_077","E1052.HexPowers.power_078","E1052.HexPowers.power_079","E1052.HexPowers.power_080","E1052.HexPowers.power_081","E1052.HexPowers.power_082","E1052.HexPowers.power_083","E1052.HexPowers.power_084","E1052.HexPowers.power_085","E1052.HexPowers.power_086","E1052.HexPowers.power_087","E1052.HexPowers.power_088","E1052.HexPowers.power_089","E1052.HexPowers.power_090","E1052.HexPowers.power_091","E1052.HexPowers.power_092","E1052.HexPowers.power_093","E1052.HexPowers.power_094","E1052.HexPowers.power_095","E1052.HexPowers.power_096","E1052.HexPowers.power_097","E1052.HexPowers.power_098","E1052.HexPowers.power_099","E1052.HexPowers.power_100","E1052.HexPowers.power_101","E1052.HexPowers.power_102","E1052.HexPowers.power_103","E1052.HexPowers.power_104","E1052.HexPowers.power_105","E1052.HexPowers.power_106","E1052.HexPowers.power_107","E1052.HexPowers.power_108","E1052.HexPowers.power_109","E1052.HexPowers.power_110","E1052.HexPowers.power_111","E1052.HexPowers.power_112","E1052.HexPowers.power_113","E1052.HexPowers.power_114","E1052.HexPowers.power_115","E1052.HexPowers.power_116","E1052.HexPowers.power_117","E1052.HexPowers.power_118","E1052.HexPowers.power_119","E1052.HexPowers.power_120","E1052.HexPowers.power_121","E1052.HexPowers.power_122","E1052.HexPowers.power_123","E1052.HexPowers.power_124","E1052.HexPowers.power_125","E1052.HexPowers.power_126","E1052.HexPowers.power_127","E1052.HexPowers.power_128"]]]
+          all_ok=True
+          for mod,checkout,path,pin,oid,names in specs:
+              assert subprocess.check_output(["git","-C",checkout,"rev-parse","HEAD"],text=True).strip()==pin
+              raw=(root/checkout/path).read_bytes()
+              assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid
+              assert not re.search(rb"\b(?:sorry|admit|unsafe|axiom|native_decide|implemented_by)\b",raw)
+              area=save/mod
+              area.mkdir()
+              (area/(mod+".lean")).write_bytes(raw)
+              (area/"Audit.lean").write_text("import "+mod+"\n"+"".join("#print axioms "+n+"\n" for n in names))
+              rec={"source":pin,"path":path,"blob":oid,"sha256":sha256(raw).hexdigest(),"version":(root/"results/lean-version.txt").read_text().strip(),"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","checks":[],"axioms":{},"accepted":False}
+              for stage,args in [("compile",["-o",str(obj/(mod+".olean")),mod+".lean"]),("axioms",["Audit.lean"])]:
+                  cmd=["lean","--root=.","-DwarningAsError=true",*args]
+                  proc=subprocess.run(cmd,cwd=area,env=env,capture_output=True,timeout=1900)
+                  (area/(stage+".stdout")).write_bytes(proc.stdout)
+                  (area/(stage+".stderr")).write_bytes(proc.stderr)
+                  out=(proc.stdout+proc.stderr).decode("utf-8")
+                  print(mod,stage,"exit",proc.returncode,out,flush=True)
+                  rec["checks"].append({"cmd":cmd,"exit":proc.returncode})
+                  if proc.returncode: break
+                  if stage=="axioms":
+                      for n in names:
+                          hit=re.findall("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",out)
+                          if len(hit)==1:
+                              values=[a.strip() for a in hit[0].split(",") if a.strip()]
+                              if set(values)<={"Classical.choice","propext","Quot.sound"}:rec["axioms"][n]=values
+                      rec["accepted"]=len(rec["axioms"])==len(names)
+              (area/"receipt.json").write_text(json.dumps(rec,indent=2)+"\n")
+              print("ORIGINAL_KERNEL_RECEIPT",json.dumps(rec),flush=True)
+              all_ok=all_ok and rec["accepted"]
+          if not all_ok: raise SystemExit(1)
+      - name: Preserve immediately usable theorem diagnostics and original kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061598-corrected-coarse-collision-and-129-hex-receipts
+          path: |
+            results/theorems/
+            results/lean-version.txt
+            !results/theorems/**/*.olean
+          retention-days: 60
