@@ -22,6 +22,11 @@ def main():
     spec = importlib.util.spec_from_file_location("stock_driver", path)
     driver = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(driver)
+    target, _, _, _, parent = driver.CASES["h1"]
+    driver.CASES = {"h1": (target, "research/erdos1052/prime41-8191/repaired-input",
+                           "f59730e31d5fc80704af93ec3f6da6da4e7a0e44",
+                           "051af7a9e1d0bf1e3877fd8060103ad16918b3acec00e2d11daaba052409827b",
+                           parent)}
     driver.BASE = base
     return driver.main()
 
