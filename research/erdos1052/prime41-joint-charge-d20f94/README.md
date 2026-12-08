@@ -16,13 +16,13 @@ The coefficient of `v` has inverse 2794 modulo 3317. Therefore `v ≡ 1570 (mod 
 
 | Sector | Factor of five | Numerator shift | 41-exponent | Denominator shift | Ordinary factor |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| First | 1 | 0 | 1,029,055 | 5,513,218 | 35,701 / 35,700 |
-| Second | 1 | 0 | 1,035,689 | 5,548,760 | 36,901 / 36,900 |
+| First | 1 | 0 | 1,029,055 | 5,513,218 | 35,748 / 35,747 |
+| Second | 1 | 0 | 1,035,689 | 5,548,760 | 36,998 / 36,997 |
 
-Lean checks each row's positivity and inequalities and the original shared Euler-product bound. Together the rows attain `D = 2064744`, `b = 11061974`, and `a = 11061978`. The witness establishes sharpness in this precise sector model. A solution of the parent number-theoretic problem would also need the underlying multiplicative and support constraints.
+The ordinary factors have the form (p + 1)/p for the distinct primes 35,747 and 36,997. The two primality proofs establish the complete positive-divisor characterization. Lean checks each row's positivity and inequalities and the original shared Euler-product bound. Together the rows attain `D = 2064744`, `b = 11061974`, and `a = 11061978`. The witness establishes sharpness in this precise sector model. A solution of the parent number-theoretic problem would also need the underlying multiplicative and support constraints.
 
 ## Replay
 
-Install the official Lean 4.33.1 release and run `bash replay.sh` in this directory. The script compiles the dependency closure and invokes the independent kernel checker. The three new proof files are `Prime41JointChargeCongruence.lean`, `Prime41JointChargeAttained.lean`, and `Prime41JointBinaryAttained.lean`. The first provides the universal bounds, the second provides the rows, and the third proves the binary bracket and simultaneous attainment. The `receipts` directory records successful strict compiler and kernel runs. The numerical bracket has no axiom dependencies. The existence proofs use only `propext`. The two lower-bound theorems use `propext`, `Classical.choice`, and `Quot.sound`.
+Install the official Lean 4.33.1 release and run `bash replay.sh` in this directory. The script compiles the dependency closure and invokes the independent kernel checker. The three new proof files are `Prime41JointChargeCongruence.lean`, `Prime41JointChargeAttained.lean`, and `Prime41JointBinaryAttained.lean`. The first provides the universal bounds, the second provides the rows, and the third proves the binary bracket and simultaneous attainment. The `receipts` directory records successful strict compiler and kernel runs. The numerical bracket has no axiom dependencies. The strengthened prime-factor existence proofs use `propext` and `Quot.sound`. The two lower-bound theorems use `propext`, `Classical.choice`, and `Quot.sound`.
 
 The six earlier dependency blobs are pinned in `dependency-blobs.txt`. The shared problem commit for the new universal bounds is ac809115bc5f48140e494f0adf53bf5cffa35784. Session `sess-20261208-2247-d20f94`.
