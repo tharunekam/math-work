@@ -1,0 +1,29 @@
+# Explicit dimension reduction for two or three genuinely nonaffine axes
+
+Take a prescribed separately sixth-Freiman output g on an original domain S⊂F_p^n of density d>0. A bad row is an original occupied row on which no scalar-input affine formula agrees everywhere. For b=2 or 3, n≥b, suppose at least d p^n/2 genuine points have at most b bad axes. The actual identities on the remaining rows, with no density floor on them, suffice to lift the existing vector-valued b-dimensional physical theorem to a common-step n-box. Let x=log₂(2/d).
+
+* For b=2 one obtains relative true agreement β with log₂(1/β)≤2^(3n+35)x. The side is ≥p^σ with log₂(1/σ)≤2^(3n+63)x. It suffices that log₂ log₂ p≥2^(3n+65)x. In particular the loss in reciprocal original density is only linear in x after taking one binary logarithm, in every dimension.
+* For b=3 the corresponding bounds for log₂(1/β), log₂(1/σ) and the sufficient log₂ log₂ p are respectively 2^(30n+582)x^10, 2^(30n+660)x^10 and 2^(30n+670)x^10.
+* In either case the output of the lifted model is exactly g at the counted true marks. In particular a genuine original derivative-spectrum threshold, including the choice of a maximizing coefficient, survives without any reduction in amplitude.
+
+These are written consequences of the vector-valued planar extraction in notes/polynomial-density-biaffine-extraction.md and trilinear extraction in notes/hybrid-trilinear-explicit-losses.md. They do not certify a native solution of the all-k analytic child.
+
+## Shared original anchors and weighted physical transfer
+
+Assign each eligible mark to a particular b-tuple of axes containing every bad axis at that point. Some fixed tuple gives an orientation V of density δ≥d/(2 binom(n,b)). Write (h,z)∈F_p^a×F_p^b with a=n−b. All true h-rows occupied by V admit an affine formula on their V-sites, because they inherit it from their original rows.
+
+As in one-nonaffine-direction-and-joint-true-spectra.md choose one nondegenerate 2^a horizontal anchor grid. The set T of targets whose full horizontal 3^a stencil is contained in V has ambient density ≥λ=δ^(3^a)/2, once p≥2a/δ^(3^a). For a=0 use the empty anchor tuple and T=V, which also meets this bound. Remove z for which T_z has density <λ/2 in F_p^a. At most λ/2 of ambient mass is removed, so the surviving z-projection D has density ≥λ/2 and EVERY z∈D retains ≥(λ/2)p^a real horizontal targets.
+
+Form the genuine vector v(z) of the 2^a original corner values at these fixed anchors. Its actual b-coordinate fibers retain all original sixth-Freiman laws by restriction and evaluation at each physical corner. No independence between these corners and the thick T_z is assumed. Set u=λ/4. In dimension two the cited extraction gives one genuine common-step z-square of side ≥p^(u^(2^60)) with v matched by one biaffine vector at a fraction ≥u^(2^31) of all its sites, provided log₂ p≥u^(−2^62). Its characteristic is p itself. Every such z carries a horizontal target set of density ≥λ/2 on which tensor interpolation from the same corners agrees with g. Choose uniform independent horizontal translates of the SAME low-dimensional physical q-progression and of the SAME side length in all a coordinates. Averaging over translates and the actual retained z values yields one whole n-box with relative agreement ≥(λ/2)u^(2^31)≥u^(2^31+1). The interpolated vector values are biaffine in z and their horizontal Lagrange weights are separately affine in h, so the result is one physical multiaffine polynomial.
+
+For b=3, let x_z=log₂(1/u), which bounds log₂(2/density(D)). Apply the cited trilinear theorem without changing the vector v or its marks. Before horizontal averaging it bounds the three logs by 2^550 x_z^10, 2^630 x_z^10 and 2^640 x_z^10. Horizontal averaging loses only a further factor λ/2 in agreement and leaves the width and host unchanged.
+
+In either case x_z≤3^a log₂(2 binom(n,b)/d)+3≤2^(3n+3)x, using binom(n,b)≤2^n, 3^a≤2^(2n), n+1≤2^n and x≥1. This yields the advertised rounded constants. The host floor also pays the simple nondegenerate-grid condition. In dimension two the width bound is a direct power of the input density for every n, which is useful for higher-order iteration.
+
+## Unconditional concentration on several real nonaffine rows
+
+If the indicated positive local-model conclusion fails, more than d p^n/2 actual sites have at least b+1 different original nonaffine axes. Delete sites on any row of density <t=d/(4n), losing ≤d p^n/4 in total. For n≥b+1 choose one set I of b+1 distinct axes occurring at points of ambient density ≥d/[4 binom(n,b+1)]. On the SAME marked points, all those original directional rows are nonaffine with density ≥t. Writing E_i for the nonzero eighth membership-spectrum moment on the original i-row at the given basepoint gives the quantitative joint bound
+  E_x 1_S(x) ∏_{i∈I} E_i(x_without_i) ≥ d t^(8(b+1)) / [4·3^(b+1) binom(n,b+1)].
+Each also has its true nontrivial membership character and original row progression increment from the earlier four-difference argument. In dimensions n=b the exceptional multi-axis case is empty. This reduces the remaining bad configurations from one fluctuating row to at least three, or respectively four, simultaneously nonaffine genuine physical directions.
+
+This residual case is attainable on real registered inputs. For the actual maximizing family in genuine-maximizing-frequencies-defeat-polynomial-bohr-charts.md, fix any axis and any transverse context. Any scalar affine formula, including agreement with either sign of K independently, matches on at most O_n(M+B) of the original sites of that row. Thus all marks on affine rows in that axis number at most O_n(p^(n−1)(M+B))=o(p^n), uniformly in sign choices. Across n fixed axes all but o(p^n) of that positive family of genuine marks therefore lie on n simultaneous nonaffine rows. The independent explicit power boxes of that same family remain a positive local solution there.
