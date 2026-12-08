@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 function field7(){
  const p=7,n=49,mod=x=>(x%7+7)%7,pack=(x,y)=>mod(x)+7*mod(y),x=u=>u%7,y=u=>Math.floor(u/7),add=(u,v)=>pack(x(u)+x(v),y(u)+y(v)),neg=u=>pack(-x(u),-y(u)),sub=(u,v)=>add(u,neg(v)),mul=(u,v)=>pack(x(u)*x(v)-y(u)*y(v),x(u)*y(v)+y(u)*x(v)),norm=u=>mod(x(u)**2+y(u)**2),conj=u=>pack(x(u),-y(u)),dot=(u,v)=>mod(x(u)*x(v)+y(u)*y(v)),inv=u=>{for(let j=1;j<49;j++)if(mul(u,j)===1)return j;throw Error()};
  return {mod,n,pack,x,y,add,neg,sub,mul,norm,conj,dot,inv};
@@ -13,4 +14,8 @@ function check(E){const queries=coefficients.map(H=>H.map((c,j)=>(j===0?4*n:0)-4
 return {check,n,one:A.length,numPair:two.size,shift,min,max,T}}
 function possibleSpectra19(U,S){let profiles=[];for(let d=1;d<=6;d++){const E=[0,...[1,2,3,4,5,6].map(h=>20*(U.includes(h)?1:2)-(h===d?15:0))];
  function go(i,k){if(i===6){E[i]+=k;const q=S.check(E);if(q.ok)profiles.push({E:E.slice(),d});E[i]-=k;return}for(let j=0;j<=k;j++){E[i]+=j;go(i+1,k-j);E[i]-=j}}go(1,6)}return profiles}
+export {field7,fourProjection};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const tabs=fourProjection(19),cases={};for(const U of [[1,2,3],[1,2,4],[1,3,4],[2,3,4]])cases[U.join('')]=possibleSpectra19(U,tabs);if([cases['123'].length,cases['124'].length,cases['134'].length,cases['234'].length].join(',')!=='0,0,36,0'||cases['134'].some(q=>q.d!==6))throw Error('count');console.log(JSON.stringify({rowProfiles:tabs.one,twoRowProfiles:tabs.numPair,cases},null,2));
+
+}
