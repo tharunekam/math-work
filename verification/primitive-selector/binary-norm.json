@@ -1,0 +1,46 @@
+{
+  "module": "lemmas.PrimitiveBinaryNorm",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "982b67b524f8d2d0bf9d65f183438729bc923006",
+    "path": "lemmas/PrimitiveBinaryNorm.lean",
+    "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+    "sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983"
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "shell_environment": [
+    "export LEAN_PATH=.",
+    "export PATH=\"$PWD/lean/bin:$PATH\""
+  ],
+  "commands": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o lemmas/PrimitiveBinaryNorm.olean lemmas/PrimitiveBinaryNorm.lean >guide.log 2>&1",
+      "exit_status": 0
+    },
+    {
+      "command": "leanchecker lemmas.PrimitiveBinaryNorm >>guide.log 2>&1",
+      "exit_status": 0
+    }
+  ],
+  "combined_stdout_stderr": "",
+  "object": {
+    "path": "lemmas/PrimitiveBinaryNorm.olean",
+    "sha256": "46e57d35c3b1c738f6b198ad4036c901d158e895e06e86dbac1a824102015550"
+  },
+  "axiom_audit": {
+    "command": "lean --stdin",
+    "input": "import lemmas.PrimitiveBinaryNorm\n#print axioms PrimitiveSelector.binaryNormEvenStep\n#print axioms PrimitiveSelector.oddExactExcludesBinaryNorm\n",
+    "declarations": {
+      "PrimitiveSelector.binaryNormEvenStep": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.oddExactExcludesBinaryNorm": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "Internal helper for the primitive selector. A residue-anisotropic q greater than 1 cannot divide a binary square norm to an exact odd order."
+}
