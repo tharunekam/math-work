@@ -1,11 +1,11 @@
 // Full-support stable-F25 screens at n=64..69, using the corrected rhombus angle theorem.
 import {execFileSync} from "node:child_process";
-import {fileURLToPath} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
 const points=Array.from({length:25},(_,i)=>i);
 const mod5=x=>(x%5+5)%5;
 const h=(a,b)=>mod5((a%5-b%5)**2+2*((a/5|0)-(b/5|0))**2);
 const pop=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4))&0x0f0f0f0f)*0x01010101>>>24;};
-function maximum(banks,limit) {
+export function maximum(banks,limit) {
  const adj=points.map(i=>points.reduce((mask,j)=>banks.includes(h(i,j))?mask|1<<j:mask,0));
  let largest=0,witness=0;
  for(let mask=1;mask<1<<25;mask+=2){
@@ -23,6 +23,7 @@ function maximum(banks,limit) {
  }
  return {banks,limit,largest,witness};
 }
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const bounds=[maximum([1],1),maximum([1],3),maximum([1,2],3),maximum([1,4],3),maximum([1,2,3],3)];
 if(bounds.map(b=>b.largest).join()!=="7,10,7,7,4")throw Error("component bound");
 const program=fileURLToPath(new URL("./inner-diameter-cover.mjs",import.meta.url));
@@ -48,3 +49,4 @@ for(let n=64;n<=69;n++){
  all.push(counts);
 }
 console.log(JSON.stringify({bounds,all},null,2));
+}
