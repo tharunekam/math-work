@@ -83,7 +83,7 @@ theorem two_unmatched_clean (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2) (
   · exact two_unmatched_clean_large S m large size D a inside pairs upper i clean
   by_cases small : S.card≤8
   · exact Erdos132.SmallCardinalities.five_through_eight S many small
-  · exact Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)
+  · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
 
 /-- The clean pair exists whenever at most two actual diameters lie outside the
     prescribed matching. In particular this includes the pure diameter matching. -/
@@ -97,7 +97,7 @@ theorem two_unmatched_few_diameters (S : Finset Plane) (m : ℕ) (size : S.card=
     exact two_unmatched_clean_large S m large size D a inside pairs upper i clean
   by_cases small : S.card≤8
   · exact Erdos132.SmallCardinalities.five_through_eight S many small
-  · exact Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)
+  · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
 
 end Erdos132.NearPerfectMatching
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_clean_large
