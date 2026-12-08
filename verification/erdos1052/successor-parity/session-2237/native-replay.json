@@ -1,0 +1,55 @@
+{
+  "session": "sess-20261208-2237-8516",
+  "date_utc": "2026-12-08",
+  "source_workflow_commit": "64656f7c07fdd970824664fe7912524dd13b48f9",
+  "inputs_receipt": "offline-inputs.json",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": "Read-only union of three checked native package trees and the pinned Lean release including its verified IR files. The working directory was isolated and writable. Both git pins were checked inside the namespace before invoking the unchanged driver.",
+  "verification": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": {
+      "ModThreeElementary": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+      "ModThreeRigidity": "03e68b671034591eea4bc6192422e8809c66198f754aeb3e1db9205288ce0d12",
+      "ModThreeComponents": "0d6596d41caa6f3d69b618f59a0080d24916ad9b9fc1c17e6b2270503417683d",
+      "SuccessorParity": "46915e24a32367cf6d0c12409d802cc32ff4f1feedb35133a83aa0beaff6b55f",
+      "BinaryReservation": "e11447e1c6c5528492a58bdbb64409a85b18be67421bc3bc7aff4d9d1480e3bc",
+      "UnitarySuccessorParity": "cd10ded722ee33bac7a40c5e4d142911b979b3950b488c8d2ed69eaf3ccf5358",
+      "FiveSuccessorExclusions": "a13889eb72914040a600e2bc777432fbbcefaadad092d0ae9de862233210d5f4",
+      "Binary26Supplier": "494479f894ca9b56d47054828d906b8c001f8ed2e8ee65a6348a4691652c95a5",
+      "UnitaryBinary53": "0ddeda454f6006cb8ff1204df2ce468d7285b2e83ee54fbcd1e5b2abca19aa99"
+    },
+    "checks": {
+      "L18Imports": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "L18Imports.olean",
+          "L18Imports.lean"
+        ],
+        "exit_code": -9,
+        "output": ""
+      }
+    }
+  },
+  "narrow_probe": {
+    "module": "Mathlib.Algebra.Ring.GeomSum",
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-o",
+      "GeomProbe.olean",
+      "GeomProbe.lean"
+    ],
+    "exit_code": 137,
+    "output": "",
+    "source": "import Mathlib.Algebra.Ring.GeomSum\n#check geom_sum_mul\n"
+  },
+  "result": "The complete six-input staging and source extraction succeeded. The kernel process received SIGKILL during compilation of the first imports-only module. No application theorem had been reached. The hosted Windows verifier retains its ordinary compiler and independent checker schedule.",
+  "hosted_run": 48179147718,
+  "hosted_job": 147877110858
+}
