@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-slim
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -36,6 +36,10 @@ jobs:
           cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
           node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
           cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-local-counts.js > "$RUNNER_TEMP/local-counts.json"
+          cmp local-counts.json "$RUNNER_TEMP/local-counts.json"
+          node verify-contrast.js > "$RUNNER_TEMP/contrast-result.json"
+          cmp contrast-result.json "$RUNNER_TEMP/contrast-result.json"
           node verify-triples.js > "$RUNNER_TEMP/all-triples.json"
           cmp all-triples.json "$RUNNER_TEMP/all-triples.json"
       - name: Load the pinned Lean 4.33.1 release
