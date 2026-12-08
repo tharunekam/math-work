@@ -67,7 +67,9 @@ theorem point_sum (bs : List Nat) (c : Nat → Fin 11) (p : Nat) :
   by_cases h : b.testBit p
   · simp only [bit,h,if_true]
     exact unique_color (c b)
-  · simp only [bit,h,if_false,ite_self,mass_zero]
+  · have z : bit b p = 0 := if_neg h
+    rw [z]
+    simp only [ite_self,mass_zero]
 
 theorem even_rest (bs : List Nat) (f : Nat → Nat)
     (he : ∀ b∈bs,f b=0 ∨ f b=2) : ∃ q, mass bs f=2*q := by
@@ -90,34 +92,37 @@ theorem odd_transversal_forces_twelve (tips rows : List Nat) (B : Nat)
   rintro ⟨c,proper⟩
   have cover (p : Nat) (hp : p∈tips) : atColor (B::rows) c p (c B)=1 := by
     have hi := proper p hp (c B)
-    by_contra ne
-    have zero : atColor (B::rows) c p (c B)=0 := by omega
-    have outside : bit B p=0 := by
-      change (if c B=c B then bit B p else 0)+_=0 at zero
-      simp only [if_true] at zero
+    by_cases ne : atColor (B::rows) c p (c B)=1
+    · exact ne
+    · exfalso
+      have zero : atColor (B::rows) c p (c B)=0 := by omega
+      have outside : bit B p=0 := by
+        change (if c B=c B then bit B p else 0)+_=0 at zero
+        simp at zero
+        omega
+      have count := eleven p hp outside
+      have cap := mass_mono (List.finRange 11) (atColor (B::rows) c p)
+        (fun k => if c B=k then 0 else 1) (by
+          intro k _
+          by_cases eq : c B=k
+          · subst k; simp [zero]
+          · simpa only [if_neg eq] using proper p hp k)
+      rw [point_sum,count,other_colors] at cap
       omega
-    have count := eleven p hp outside
-    have cap := mass_mono (List.finRange 11) (atColor (B::rows) c p)
-      (fun k => if c B=k then 0 else 1) (by
-        intro k _
-        by_cases eq : c B=k
-        · subst k; simp only [if_true,zero,Nat.le_refl]
-        · simpa only [if_neg eq] using proper p hp k)
-    rw [point_sum,count,other_colors] at cap
-    omega
   have all := mass_congr tips (fun p => atColor (B::rows) c p (c B)) (fun _ => 1) cover
   rw [mass_one,twelve] at all
   unfold atColor at all
   rw [swap] at all
   change mass tips (fun p => if c B=c B then bit B p else 0) +
     mass rows (fun a => mass tips (fun p => if c a=c B then bit a p else 0))=12 at all
-  simp only [if_true] at all
+  simp at all
   obtain ⟨q,eq⟩ := even_rest rows
     (fun a => mass tips (fun p => if c a=c B then bit a p else 0)) (by
       intro a ha
       by_cases matched : c a=c B
       · exact Or.inr (by simpa only [if_pos matched] using two a ha)
       · exact Or.inl (by simp only [if_neg matched,mass_zero]))
+  rw [eq] at all
   omega
 
 
