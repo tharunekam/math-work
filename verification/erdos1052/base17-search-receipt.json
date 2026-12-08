@@ -1,0 +1,645 @@
+{
+  "session": "sess-20261208-0520-6bdc",
+  "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H3.R2.H1.R1.H1.R1",
+  "targets": [
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H3.R2.H1.R1.H1.R1.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H3.R2.H1.R1.H1.R1.H2"
+  ],
+  "canonical_snapshot": "a7c5c7981afb733c759706e30dc268616e5aa6a9",
+  "status": "OPEN",
+  "result": "No qualifying factor found. Each catalog statement still requires an existence proof.",
+  "known_factor_lookup": {
+    "512": {
+      "id": 1000000000046520536,
+      "url": "https://factordb.com/api?query=17%5E512%2B1",
+      "status": "CF",
+      "known_factor": 2,
+      "composite_odd_cofactor_decimal_digits": 630
+    },
+    "1024": {
+      "id": 1000000000046521048,
+      "url": "https://factordb.com/api?query=17%5E1024%2B1",
+      "status": "CF",
+      "known_factor": 2,
+      "composite_odd_cofactor_decimal_digits": 1260
+    }
+  },
+  "extended_cunningham_table": {
+    "archive": "https://maths-people.anu.edu.au/~brent/ftp/factors/factors.gz",
+    "archive_sha256": "1adcc3d76c8fdb54c7ce49fda4e6ef7759b7599de08146538e8885712a8bc00d",
+    "entries": 385251,
+    "direct_rows": [],
+    "gcd_of_factor_product": {
+      "512": "1",
+      "1024": "1"
+    }
+  },
+  "extended_table_check": "Parse the three columns in every decompressed line, multiply all third-column integers modulo the product of the two odd cofactors, then take the gcd with each cofactor.",
+  "gmp_ecm": {
+    "program": "GMP-ECM 7.0.6, compiled for GMP 6.3.0",
+    "input": "(17^e + 1) / 2",
+    "input_sha256": {
+      "512": "41fbbdf95cbf6acfcd04319e3e4b0fa47b8ff9021f24215d0b90395a426b67d1",
+      "1024": "82ede2fc052c1af74d35084de832b7cce676848032ff9267a10aa3ed905fdfd7"
+    },
+    "runs": [
+      {
+        "e": 1024,
+        "name": "Pplus1-high-seed16",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "16",
+          "-maxmem",
+          "64",
+          "-save",
+          "./1024-Pplus1-high-seed16.residue",
+          "2000000",
+          "8500000000"
+        ],
+        "start": "2026-12-08T05:42:32.950056+00:00",
+        "end": "2026-12-08T05:44:53.106904+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=2000000, B2=8546266506, polynomial x^1, x0=16",
+        "stages": [
+          "Step 1 took 25205ms",
+          "Step 2 took 29716ms"
+        ],
+        "log_sha256": "09a3499d40b5b9e15c3b7d3ba05eeeceb23350119eb3f8f235fb3abef4264e27"
+      },
+      {
+        "e": 1024,
+        "name": "Pplus1-high-seed4",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "4",
+          "-maxmem",
+          "64",
+          "-save",
+          "./1024-Pplus1-high-seed4.residue",
+          "2000000",
+          "8500000000"
+        ],
+        "start": "2026-12-08T05:46:12.470035+00:00",
+        "end": "2026-12-08T05:50:30.637530+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=2000000, B2=8546266506, polynomial x^1, x0=4",
+        "stages": [
+          "Step 1 took 26114ms",
+          "Step 2 took 30472ms"
+        ],
+        "log_sha256": "a139e097bda9616a4990a175f9338d782620917141480578bf224f56bb7023f3"
+      },
+      {
+        "e": 1024,
+        "name": "ecm-sigma20261208",
+        "command": [
+          "ecm",
+          "-sigma",
+          "0:20261208",
+          "-maxmem",
+          "48",
+          "-save",
+          "./1024-ecm-sigma20261208.residue",
+          "1000000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:39:19.355476+00:00",
+        "end": "2026-12-08T05:43:06.181551+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=1000000, B2=125000000, polynomial Dickson(3), sigma=0:20261208",
+        "stages": [
+          "Step 1 took 68639ms",
+          "Step 2 took 4194ms"
+        ],
+        "log_sha256": "10d094a16dd050fe5be7bd81c67f714cb809a268e4d196c55ec0ce30d3f0b0e6"
+      },
+      {
+        "e": 1024,
+        "name": "lucas-D11",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "20",
+          "-maxmem",
+          "36",
+          "-save",
+          "./1024-lucas-D11.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:43:16.784028+00:00",
+        "end": "2026-12-08T05:43:25.115178+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=20",
+        "stages": [
+          "Step 1 took 3271ms",
+          "Step 2 took 1579ms"
+        ],
+        "log_sha256": "f7237d5d5e5438ac8b5c481dc1c74cee21a4a8959121a0f7819511444fd99559"
+      },
+      {
+        "e": 1024,
+        "name": "lucas-D3",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "4",
+          "-maxmem",
+          "36",
+          "-save",
+          "./1024-lucas-D3.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:37:26.100820+00:00",
+        "end": "2026-12-08T05:37:38.487039+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=4",
+        "stages": [
+          "Step 1 took 3122ms",
+          "Step 2 took 1598ms"
+        ],
+        "log_sha256": "3a9b9938346bfa5e7df836d8cd8c55f3bcc77792f66f9f35d27e4be890b160db"
+      },
+      {
+        "e": 1024,
+        "name": "lucas-D31",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "3040",
+          "-maxmem",
+          "36",
+          "-save",
+          "./1024-lucas-D31.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:43:25.115445+00:00",
+        "end": "2026-12-08T05:43:36.000618+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=3040",
+        "stages": [
+          "Step 1 took 3223ms",
+          "Step 2 took 1583ms"
+        ],
+        "log_sha256": "fdd48a74e9c47b4f54dd4e6d40bfc0756c759ad9c157feaeb1dc3aab97331abb"
+      },
+      {
+        "e": 1024,
+        "name": "lucas-D7-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "1024-lucas-D7.residue",
+          "-maxmem",
+          "48",
+          "250000",
+          "170973773-2600000000"
+        ],
+        "start": "2026-12-08T05:43:17.312074+00:00",
+        "end": "2026-12-08T05:43:50.655474+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000-250000, B2=170847974-2965305046, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 11892ms"
+        ],
+        "log_sha256": "7c98b846ea7d722fb797e5dd513e5c3970ef22414ba7e92d5437c5e1e87050ee"
+      },
+      {
+        "e": 1024,
+        "name": "lucas-D7",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "16",
+          "-maxmem",
+          "36",
+          "-save",
+          "./1024-lucas-D7.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:43:06.181809+00:00",
+        "end": "2026-12-08T05:43:16.776082+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=16",
+        "stages": [
+          "Step 1 took 3122ms",
+          "Step 2 took 1513ms"
+        ],
+        "log_sha256": "9025beba62438cc9830025a79b51e07d8ad7286df496e4157196291b81fb4aca"
+      },
+      {
+        "e": 1024,
+        "name": "pminus1-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "1024-pminus1.residue",
+          "-maxmem",
+          "48",
+          "4500000",
+          "430695631-5200000000"
+        ],
+        "start": "2026-12-08T05:39:55.579825+00:00",
+        "end": "2026-12-08T05:40:41.859391+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=4500000-4500000, B2=430572828-5832003492, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 10051ms"
+        ],
+        "log_sha256": "dd1e8b6ca492f8622c703b7c657eea7dd41fad608c23c9058f537ef37581edda"
+      },
+      {
+        "e": 1024,
+        "name": "pminus1",
+        "command": [
+          "ecm",
+          "-pm1",
+          "-x0",
+          "11",
+          "-go",
+          "2048",
+          "-maxmem",
+          "48",
+          "-save",
+          "./1024-pminus1.residue",
+          "4500000",
+          "400000000"
+        ],
+        "start": "2026-12-08T05:37:38.487367+00:00",
+        "end": "2026-12-08T05:39:19.355237+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=4500000, B2=430695630, polynomial x^1, x0=11",
+        "stages": [
+          "Step 1 took 36166ms",
+          "Step 2 took 1960ms"
+        ],
+        "log_sha256": "3ca96ea4ee48f17604b4fc74ceadd9e3ec63ed320671de7ad51726a2ff0b12ca"
+      },
+      {
+        "e": 512,
+        "name": "Pplus1-high-seed16",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "16",
+          "-maxmem",
+          "64",
+          "-save",
+          "./512-Pplus1-high-seed16.residue",
+          "2000000",
+          "8500000000"
+        ],
+        "start": "2026-12-08T05:41:43.964896+00:00",
+        "end": "2026-12-08T05:42:32.949796+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=2000000, B2=8885403598, polynomial x^1, x0=16",
+        "stages": [
+          "Step 1 took 7938ms",
+          "Step 2 took 7031ms"
+        ],
+        "log_sha256": "421fb746b0b169ac9b9ce15b3a82a29d59ff5639aba5c68f8e1014099245e630"
+      },
+      {
+        "e": 512,
+        "name": "Pplus1-high-seed4",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "4",
+          "-maxmem",
+          "64",
+          "-save",
+          "./512-Pplus1-high-seed4.residue",
+          "2000000",
+          "8500000000"
+        ],
+        "start": "2026-12-08T05:44:53.107559+00:00",
+        "end": "2026-12-08T05:46:12.468577+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=2000000, B2=8885403598, polynomial x^1, x0=4",
+        "stages": [
+          "Step 1 took 8484ms",
+          "Step 2 took 7478ms"
+        ],
+        "log_sha256": "f1f34eace4899e9a43fb842b2e78447ae2ab16d1fbd771c063f7af7b3265e6aa"
+      },
+      {
+        "e": 512,
+        "name": "ecm-sigma20261208",
+        "command": [
+          "ecm",
+          "-sigma",
+          "0:20261208",
+          "-maxmem",
+          "48",
+          "-save",
+          "./512-ecm-sigma20261208.residue",
+          "1000000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:38:20.652281+00:00",
+        "end": "2026-12-08T05:39:21.215121+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=1000000, B2=125000000, polynomial Dickson(3), sigma=0:20261208",
+        "stages": [
+          "Step 1 took 22996ms",
+          "Step 2 took 1490ms"
+        ],
+        "log_sha256": "2a4e60ff0a8e81bbb1ddfea02e55a728ee87e5447f25f1ec980cfeb4242388e5"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D11-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "512-lucas-D11.residue",
+          "-maxmem",
+          "48",
+          "250000",
+          "170973773-2600000000"
+        ],
+        "start": "2026-12-08T05:40:50.313406+00:00",
+        "end": "2026-12-08T05:40:59.516387+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000-250000, B2=170883104-2928212896, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 2947ms"
+        ],
+        "log_sha256": "f25e3b069efd07531a4168af8c72b9c3b1b683a894f29c03f306e2abf9d5a247"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D11",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "20",
+          "-maxmem",
+          "36",
+          "-save",
+          "./512-lucas-D11.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:39:25.140493+00:00",
+        "end": "2026-12-08T05:39:31.052099+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=20",
+        "stages": [
+          "Step 1 took 982ms",
+          "Step 2 took 712ms"
+        ],
+        "log_sha256": "008ecf1f9c8afe957e7a18fa4a830213dad40b494a5a72bde214df8bb259d298"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D3",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "4",
+          "-maxmem",
+          "36",
+          "-save",
+          "./512-lucas-D3.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:37:26.100091+00:00",
+        "end": "2026-12-08T05:37:32.934935+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=4",
+        "stages": [
+          "Step 1 took 1061ms",
+          "Step 2 took 742ms"
+        ],
+        "log_sha256": "0a7369c2e5fb8856c2c9494ed1dddbfc3f47c3a7d59eeebe7f3de94b0694c99f"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D31-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "512-lucas-D31.residue",
+          "-maxmem",
+          "48",
+          "250000",
+          "170973773-2600000000"
+        ],
+        "start": "2026-12-08T05:40:59.521079+00:00",
+        "end": "2026-12-08T05:41:10.080427+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000-250000, B2=170883104-2928212896, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 3485ms"
+        ],
+        "log_sha256": "c53ea13c6267c264ecf452aed9807c265cd184c5a1736a5c15d1c5dd2d658726"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D31",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "3040",
+          "-maxmem",
+          "36",
+          "-save",
+          "./512-lucas-D31.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:39:31.052354+00:00",
+        "end": "2026-12-08T05:39:35.567844+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=3040",
+        "stages": [
+          "Step 1 took 1036ms",
+          "Step 2 took 629ms"
+        ],
+        "log_sha256": "bfebdd5b1c8b3c45b0b011232dbac6d3447eee002e71d52daea23137d9dd5ceb"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D7-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "512-lucas-D7.residue",
+          "-maxmem",
+          "48",
+          "250000",
+          "170973773-2600000000"
+        ],
+        "start": "2026-12-08T05:40:41.862024+00:00",
+        "end": "2026-12-08T05:40:50.308459+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000-250000, B2=170883104-2928212896, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 3128ms"
+        ],
+        "log_sha256": "2a26904adc0ceda560aac5c2c9a9a43ea42d725c397d64e5c04d78ea99a22535"
+      },
+      {
+        "e": 512,
+        "name": "lucas-D7",
+        "command": [
+          "ecm",
+          "-pp1",
+          "-x0",
+          "16",
+          "-maxmem",
+          "36",
+          "-save",
+          "./512-lucas-D7.residue",
+          "250000",
+          "125000000"
+        ],
+        "start": "2026-12-08T05:39:21.215436+00:00",
+        "end": "2026-12-08T05:39:25.140205+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=250000, B2=170973772, polynomial x^1, x0=16",
+        "stages": [
+          "Step 1 took 994ms",
+          "Step 2 took 710ms"
+        ],
+        "log_sha256": "843d306ef51a53fc5b96bd0a574c048a153f8b40c90407d7b1cc4b95d33e688b"
+      },
+      {
+        "e": 512,
+        "name": "pminus1",
+        "command": [
+          "ecm",
+          "-pm1",
+          "-x0",
+          "11",
+          "-go",
+          "1024",
+          "-maxmem",
+          "48",
+          "-save",
+          "./512-pminus1.residue",
+          "4500000",
+          "400000000"
+        ],
+        "start": "2026-12-08T05:37:32.935211+00:00",
+        "end": "2026-12-08T05:38:20.651994+00:00",
+        "returncode": 0,
+        "factors": [],
+        "parameters_reported": "Using B1=4500000, B2=430695630, polynomial x^1, x0=11",
+        "stages": [
+          "Step 1 took 9348ms",
+          "Step 2 took 756ms"
+        ],
+        "log_sha256": "16bee6c0ab3f625a02a4ee9eea1fd989551ffeea0ca27fea784adb94774fb696"
+      },
+      {
+        "e": 512,
+        "name": "pminus1-stage2",
+        "command": [
+          "ecm",
+          "-resume",
+          "512-pminus1.residue",
+          "-maxmem",
+          "48",
+          "4500000",
+          "430695631-5200000000"
+        ],
+        "parameters_reported": "Using B1=4500000-4500000, B2=430487354-6020857546, polynomial x^1",
+        "stages": [
+          "Step 1 took 0ms",
+          "Step 2 took 2732ms"
+        ],
+        "log_sha256": "e928eb60c776806ed8a93cb111d81a02eafe87d3c5a7008bd60f0690a1c22919",
+        "returncode": 0,
+        "factors": []
+      }
+    ]
+  },
+  "quintic_trace": {
+    "source": "verification/erdos1052/base17-quintic-trace.cpp",
+    "source_sha256": "7c79e77e4727b7b47fdb013818e60db3ee2bb677fa30df15a367c08beeb45f61",
+    "build": "g++ -O2 -std=c++17 base17-quintic-trace.cpp -lgmpxx -lgmp -o quintic_trace",
+    "derivation": "For a primitive fifth root z and s=z+1/z, s^2=1-s. The trace of (2+z)/(2+1/z) is (15+s)/11. At primes l congruent to 4 modulo 5, Frobenius inverts z and the quotient, so its order divides l+1. The code performs Lucas powering in the real quadratic algebra and takes norms to test divisibility.",
+    "positive_controls": [
+      {
+        "command": "./quintic_trace 0 300 2000",
+        "modulus": "59*1000003",
+        "detected_factor": 59,
+        "stage": 1
+      },
+      {
+        "command": "./quintic_trace 1 300 2000",
+        "modulus": "20219*1000003",
+        "detected_factor": 20219,
+        "stage": 2
+      }
+    ],
+    "runs": [
+      {
+        "command": "./quintic_trace 512 20000 2000000",
+        "output": "exponent=512 B1=20000 B2=2000000\nstage1 prime_powers=2262 gcd=1\nstage2 distinct_pairs=122969 gcd=1\n",
+        "exit_code": 0
+      },
+      {
+        "command": "./quintic_trace 1024 20000 2000000",
+        "output": "exponent=1024 B1=20000 B2=2000000\nstage1 prime_powers=2262 gcd=1\nstage2 distinct_pairs=122969 gcd=1\n",
+        "exit_code": 0
+      },
+      {
+        "command": "./quintic_trace 512 1200000 60000000",
+        "output": "exponent=512 B1=1200000 B2=60000000\nstage1 prime_powers=92938 gcd=1\nstage2 distinct_pairs=3023137 gcd=1\n",
+        "exit_code": 0
+      },
+      {
+        "command": "./quintic_trace 1024 700000 30000000",
+        "output": "exponent=1024 B1=700000 B2=30000000\nstage1 prime_powers=56543 gcd=1\nstage2 distinct_pairs=1559853 gcd=1\n",
+        "exit_code": 0
+      }
+    ]
+  },
+  "handoff": "Further work could use independent larger ECM curves, a larger prime-factor search, or a new mathematical constraint. Review existing bounds and residues before repeating a run."
+}
