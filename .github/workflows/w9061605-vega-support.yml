@@ -1,0 +1,90 @@
+{
+  "name": "Verify the Vega16 real-weight support adapter for 59 maps",
+  "on": {
+    "push": {
+      "branches": [
+        "research/math-fleet/w9061605"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w9061605/verification/support-920/sources.json",
+        "research/math-fleet/workers/w160/vega16/ten/registered-supports-920/TenSupportTable.lean",
+        ".github/workflows/w9061605-vega-support.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "actions": "read",
+    "contents": "read"
+  },
+  "jobs": {
+    "native": {
+      "name": "Check real-weight lifting, 59 homomorphisms and the 920-support census",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 150,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "candidate",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean\n/research/math-fleet/workers/w160/vega16/W160Mask.lean\n/research/math-fleet/workers/w9061605/verification/support-920/SupportLift.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean\n/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/TenSupportHom.lean\n/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/TenSupportTable.lean\n/research/math-fleet/workers/w9061605/verification/support-920/\n/research/math-fleet/workers/w160/vega16/graph-audit.json\n/research/math-fleet/workers/w160/vega16/support-homomorphisms.json\n/research/math-fleet/workers/w160/vega16/nine/support-extension.json\n/research/math-fleet/workers/w160/vega16/ten/support-extension.json\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/cases.json\n/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/sources.json\n/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/verify.mjs"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Reproduce the original 920-support enumeration",
+          "run": "node candidate/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/verify.mjs candidate"
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile the original real-weight adapter and fresh-import all three theorems",
+          "run": "python3 -I candidate/research/math-fleet/workers/w9061605/verification/support-920/check.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "vega16-support-920-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "warn"
+          }
+        }
+      ]
+    }
+  }
+}

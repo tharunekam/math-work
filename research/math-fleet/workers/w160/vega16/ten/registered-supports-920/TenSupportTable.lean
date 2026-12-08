@@ -15,7 +15,7 @@ private def images : Array ℕ := #[2834576781538825222, 3911202074781549911, 39
 def active (k : Fin 59) (v : V) : Bool := (masks[k.val]!).testBit (labels v)
 
 def image (k : Fin 59) (v : V) : X :=
-  ⟨(((images[k.val]! >>> (4*labels v)) % 16) % 10, Nat.mod_lt _ (by decide)⟩
+  ⟨((images[k.val]! >>> (4*labels v)) % 16) % 10, Nat.mod_lt _ (by decide)⟩
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 0 in
