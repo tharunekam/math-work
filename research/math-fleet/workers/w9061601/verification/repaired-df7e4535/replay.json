@@ -1,0 +1,62 @@
+{
+  "target": "oeis-a075788.R1.H3.R1.H2",
+  "proof_sha256": "df7e4535709434354516e94bc1a2884f61b70cfc53f47c509c305d6baa7b32ea",
+  "proof_git_blob": "2f2e4e8a4fd6a86e3ea8a8d2221e71d2c351603d",
+  "input_commit": "4a1b87777d16a783834d2138ef9467f3dc379d12",
+  "checker_commit": "3631d249884d7a850448a8bce812991e15ab9f21",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker_exit": 1,
+  "verdict": "rejected",
+  "reason": "does not compile",
+  "lint_ok": true,
+  "start_utc": "2026-12-08T04:01:26Z",
+  "finish_utc": "2026-12-08T04:02:37Z",
+  "error_count": 5,
+  "errors": [
+    {
+      "line": 599,
+      "column": 53,
+      "message": "Application type mismatch: The argument\n  e\nhas type\n  h ^ 2 = 82 * 0 ^ 2 - 8\nbut is expected to have type\n  h ^ 2 = -8\nin the application\n  no_square_mod 5 (-8) h ?m.296 e"
+    },
+    {
+      "line": 618,
+      "column": 64,
+      "message": "Application type mismatch: The argument\n  e\nhas type\n  h ^ 2 = 82 * 0 ^ 2 - 729\nbut is expected to have type\n  h ^ 2 = -729\nin the application\n  no_square_mod 4 (-729) h ?m.332 e"
+    },
+    {
+      "line": 620,
+      "column": 64,
+      "message": "Application type mismatch: The argument\n  e\nhas type\n  h ^ 2 = 82 * 1 ^ 2 - 729\nbut is expected to have type\n  h ^ 2 = -647\nin the application\n  no_square_mod 5 (-647) h ?m.350 e"
+    },
+    {
+      "line": 622,
+      "column": 64,
+      "message": "Application type mismatch: The argument\n  e\nhas type\n  h ^ 2 = 82 * 2 ^ 2 - 729\nbut is expected to have type\n  h ^ 2 = -401\nin the application\n  no_square_mod 4 (-401) h ?m.368 e"
+    },
+    {
+      "line": 967,
+      "column": 4,
+      "message": "Type mismatch: After simplification, term\n  hn\n has type\n  -1 \u2264 a * a - 82 * (b * b) \u2227 a * a - 82 * (b * b) \u2264 1\nbut is expected to have type\n  -1 \u2264 |a| * |a| - 82 * (|b| * |b|) \u2227 |a| * |a| - 82 * (|b| * |b|) \u2264 1"
+    }
+  ],
+  "warnings": 16,
+  "log_contains_complete_diagnostics": true,
+  "audit_axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "timing": "check times: lint=0.72 prepare=0.16 stage=1.19 build=9.35 lean=60.07 audit=0.08 total=71.57",
+  "sha256": {
+    "check.stderr": "37aedb41367bf707842bb978e406d2a51a51fff9654d255e7e21cbb575d2909a",
+    "check.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checker-diagnostics.txt": "1b0ee294775f6c9609023c8b016275fd9e8d14c16170dd679f1407b42694ec2c",
+    "exit-status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "finished-at-utc.txt": "4fc7df348afd19d00e369664eacea9a5291152f17a49551c0b462c75a951b90d",
+    "lint.stdout": "28135f206e48a69fb12ed800c7d54204f83f4afdd918b513af1144b084d0bdce",
+    "started-at-utc.txt": "2331de373512e773e32d7939ac7bb607e454e727a027e7ff271d5f31795ef381",
+    "toolchain.json": "a91948ec2901fc5dc51d58c79dde0f7cb35743fb3ea1f65312daa5eedff5c36a",
+    "verdict.json": "d2260210ed4a02f068a2dbd0187725c8c07b70f9abb117efa139585932c6991c"
+  }
+}
