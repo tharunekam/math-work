@@ -1,0 +1,120 @@
+name: Sierpinski classification of the seven prime-compatible Type-I avoidance periods
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-seven-periods.yml]
+permissions:
+  contents: read
+jobs:
+  classification:
+    runs-on: macos-26
+    timeout-minutes: 200
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      ARCHIVE_SUM: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b3249a302dec5343749568f28c74518627fb5694
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period/
+            /research/math-fleet/workers/w9061631/research/finite-1e19/families-1e19.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate three Lean sources and replay the seven exact small-cover certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          evidence="$PWD/evidence"
+          test "$(git -C worker rev-parse HEAD)" = b3249a302dec5343749568f28c74518627fb5694
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period
+          test "$(git hash-object SharpPeriod.lean)" = 457db10d91ec3fa53435a4ce72d006a498c62f15
+          test "$(git hash-object PrimeCompatible.lean)" = dbf22b28be3ebdda5b7589957c899edf5aea9bc1
+          test "$(git hash-object UnmaskedClassification.lean)" = f26d4ae42abc70ce36e274c2c094c780185f186c
+          test "$(git hash-object prime-starts.json)" = a189d568f2e146e8bd2dc5f3a7d2db6d43ccf290
+          test "$(git hash-object seven-periods.json)" = deedc15969d3c82b350fdd03a9f8423a80f523c8
+          test "$(git hash-object verify-prime-starts.mjs)" = ee103c7ca67e29a3bd152a3c558bc6724ef92142
+          test "$(git hash-object verify-seven.mjs)" = 78a7c635431a19a5cd3b0846913d933cfdcf3a02
+          shasum -a 256 SharpPeriod.lean PrimeCompatible.lean UnmaskedClassification.lean > "$evidence/source.sha256"
+          bank="../../finite-1e19/families-1e19.json"
+          node verify-seven.mjs "$bank" seven-periods.json | tee "$evidence/complete-integer-classification.json"
+          node verify-prime-starts.mjs "$bank" seven-periods.json prime-starts.json | tee "$evidence/prime-refinements.json"
+      - name: Install the official Lean 4.33.1 arm64 binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin arm64"
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "$ARCHIVE_SUM  $archive" | shasum -a 256 -c - | tee evidence/archive.sha256
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib for Dirichlet and the exact tactic closure
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib/NumberTheory/LSeries/PrimesInAP.lean Mathlib/Tactic.lean
+      - name: Check public bank definitions and both complete classification modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period"
+          cp "$source_dir/PrimeCompatible.lean" "$source_dir/UnmaskedClassification.lean" mathlib/
+          python3 -I - "$source_dir/SharpPeriod.lean" <<'PY'
+          import pathlib,sys
+          src=pathlib.Path(sys.argv[1]).read_bytes()
+          boundary=b"private def familyWitnesses :"
+          assert src.count(boundary)==1
+          prefix=src.split(boundary)[0]+b"\nend SierpinskiBlindPeriod\n"
+          pathlib.Path("mathlib/SharpPeriod.lean").write_bytes(prefix)
+          pathlib.Path("evidence/imported-bank-source.lean").write_bytes(prefix)
+          PY
+          cd mathlib
+          lake env python3 -I - <<'PY'
+          import json, os, pathlib, subprocess, time
+          directory=pathlib.Path.cwd()
+          out=directory.parent/"evidence"
+          env=dict(os.environ)
+          env["LEAN_PATH"]=str(directory)+os.pathsep+env.get("LEAN_PATH","")
+          modules=["SharpPeriod","PrimeCompatible","UnmaskedClassification"]
+          names=["SierpinskiPrimePeriods.witness_valid","SierpinskiPrimePeriods.refine_period","SierpinskiPrimePeriods.all_seven_prime_refinements","SierpinskiPeriodClassification.necessary","SierpinskiPeriodClassification.prime_periods_iff","SierpinskiPeriodClassification.integer_periods_iff"]
+          (directory/"AuditSeven.lean").write_text("import UnmaskedClassification\n"+"".join("#print axioms "+n+"\n" for n in names))
+          for module in modules+["AuditSeven"]:
+              cmd=["lean","-DwarningAsError=true","-o",module+".olean",module+".lean"]
+              start=time.monotonic()
+              try:
+                  run=subprocess.run(cmd,env=env,capture_output=True,timeout=6500)
+                  code,stdout,stderr=run.returncode,run.stdout,run.stderr
+              except subprocess.TimeoutExpired as exc:
+                  code,stdout,stderr=124,exc.stdout or b"",exc.stderr or b""
+              (out/(module+".stdout")).write_bytes(stdout)
+              (out/(module+".stderr")).write_bytes(stderr)
+              text=(stdout+stderr).decode(errors="replace")
+              receipt={"commit":"b3249a302dec5343749568f28c74518627fb5694","module":module,"command":cmd,"exit":code,"seconds":round(time.monotonic()-start,3)}
+              print(json.dumps(receipt),flush=True)
+              print(text,flush=True)
+              (out/(module+".json")).write_text(json.dumps(receipt,indent=2)+"\n")
+              if code or any(x in text for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"]) or (module=="AuditSeven" and any(n not in text for n in names)):
+                  raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-seven-periods-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
