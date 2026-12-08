@@ -54,7 +54,7 @@ function wideEngine(data) {
     return {count:profiles.length,maximum,largestRaw,recomputed,above,witness,rawWitness,remaining};
   };
 }
-function exactWide(data,profile,minimum=0,limit=1000000){
+function exactWide(data,profile,minimum=0,limit=1000000,cutoff=2**52-1){
  const base=[3,5,7,19,31,223,607],names=[{p:223,support:[]},{p:607,support:[]},...data].sort((a,b)=>a.p-b.p),idx=new Map(names.map((r,i)=>[r.p,i])),N=names.length;
  function v2(x){let n=0;while(x%2===0){n++;x/=2}return n}
  const supp=names.map(r=>r.support.map(t=>idx.get(t)??-1)),w=names.map(r=>(BigInt(r.p)**64n).toString(2).length+64*v2(r.p+1));
@@ -66,7 +66,7 @@ function exactWide(data,profile,minimum=0,limit=1000000){
  const freq=new Int32Array(N);for(const j of pool)for(const t of supp[j])freq[t]++;
  const parents=[0,1,2,3].map(mode=>{const pp=new Int32Array(N);for(const j of pool){const a=supp[j];pp[j]=!a.length?-1:mode===0?a.at(-1):mode===1?a[0]:a.reduce((x,y)=>(mode===2?freq[x]>=freq[y]:freq[x]<=freq[y])?x:y)}return pp});
  let nodes=0,pruned=0,largestClear=0,exceeded=false,witness=null,limitHit=false;
- const T=4503599627370495n, lo=2n**43n;
+ const T=BigInt(cutoff), lo=2n**43n;
  const cFactors=[2n**64n,13313n**6n,39937n**6n,lo**2n,lo**2n,lo**2n];
  const cNum=cFactors.reduce((a,b)=>a*(b+1n),(T+1n)**11n),cDen=cFactors.reduce((a,b)=>a*b,T**11n);
  const initialNumer=profile.reduce((s,q)=>s*(BigInt(q)+1n),4194304n),initialDenom=profile.reduce((s,q)=>s*BigInt(q),4196191n);
@@ -94,7 +94,7 @@ function exactWide(data,profile,minimum=0,limit=1000000){
  visit(0,startTips,[],0,initialNumer,initialDenom);
  return {nodes,pruned,overAbundance,underAbundance,largestClear,potential:pool.length,exceeded,limitHit,witness};
 }
-function seedReceipt(i,model,seeds,packed,scan){const z=model.boundedExtension(seeds.slice(i,i+1),23,2**50-1);function group(profiles,minimum){const summary=scan(profiles,minimum);summary.resolved=summary.remaining.map(q=>({profile:q.profile,minimum:q.minimum,initialUpper:q.bound,...exactWide(packed,q.profile,minimum)}));delete summary.remaining;return summary}return {seed:i,full:group(z.fullRows,0),short:group(z.survivors,2**50-2)};}
+function seedReceipt(i,model,seeds,packed,scan,cutoff=2**52-1){const z=model.boundedExtension(seeds.slice(i,i+1),23,2**50-1);function group(profiles,minimum){const summary=scan(profiles,minimum);summary.resolved=summary.remaining.map(q=>({profile:q.profile,minimum:q.minimum,initialUpper:q.bound,...exactWide(packed,q.profile,minimum,1000000,cutoff)}));delete summary.remaining;return summary}return {seed:i,full:group(z.fullRows,0),short:group(z.survivors,2**50-2)};}
 const dat=packingData(JSON.parse(fs.readFileSync(path.join(__dirname,"../pool-52.json"),"utf8")).labels).rows;
 const scan=wideEngine(dat);
 if(require.main===module)for(const f of fs.readdirSync(__dirname).filter(x=>/^seeds-\d+-\d+\.json$/.test(x))){for(const row of JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8")))assert.deepEqual(seedReceipt(row.seed,extended,seed.kept,dat,scan),row);console.log(f);}
