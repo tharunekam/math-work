@@ -1,0 +1,13 @@
+# How frequently the two exact prime-witness intersections can occur
+
+Write W_h(m) for the set of all genuine original prime witnesses of m²+h, allowing all eligible Fibonacci indices. On every odd root, W₂∩W₁₁ consists exactly of the primes m²−24 and m²−54, and W₂∩W₂₇ consists exactly of the prime m²−8, whenever these values are prime. The three-way intersection is empty. The upstream-pinned Lean proof is recorded in verified-TwoSquareGaps.json (native 48132661340).
+
+## Effective fixed classes
+
+If m²≡29 modulo 35 and m≥13, the first two possible residuals are divisible by 5 and the third by 7. Each exceeds the indicated divisor. Consequently both intersections are empty. The four reduced root classes are 8,13,22,27 modulo 35. The prime number theorem in arithmetic progressions gives exactly 4/φ(35)=1/6 of the prime roots in this explicit certificate. Among all moduli built from fixed proper divisors and reduced root classes, 35 is the least modulus capable of covering all three residuals in one class. Indeed a prime dividing the modulus which rules out a candidate must divide m²−d for a reduced root m. Neither 2 nor 3 can rule out any of the three for odd roots prime to 3. No one odd prime divides all three values because it would divide gcd(24−8,54−24)=2. Two distinct eligible primes therefore cost at least 5·7, and the four classes attain it.
+
+## Density one among all prime roots
+
+For each fixed d in {8,24,54}, consider primes ℓ≡1 (mod 24). Both 2 and 3 are quadratic residues modulo ℓ, so d has exactly two nonzero square roots modulo ℓ. For any finite choice S of such primes, all sufficiently large prime m with m²−d prime must avoid both roots at every ℓ∈S. The exceptional equalities m²−d=ℓ contribute only finitely many m for that fixed S. Relative to all prime roots, the asymptotic density of permitted classes modulo the product is exactly the product over S of (1−2/(ℓ−1)), by CRT and the PNT in fixed arithmetic progressions. The sum of reciprocals of primes in 1 modulo 24 diverges. Letting S grow makes the upper density zero. The finite union over the three true quadratic candidates still has relative density zero. Thus at relative density one of all actual prime roots, W₂ is disjoint from both W₁₁ and W₂₇. This statement allows W₁₁ and W₂₇ themselves to intersect, and leaves individual existence open.
+
+No interchange of a growing modulus with the PNT is needed. First take the upper limit in the prime-root count for one fixed finite S, and then let S grow. The explicit modulus-35 assertion has a separate Lean source. The asymptotic deduction here uses the classical prime number theorem for fixed arithmetic progressions.
