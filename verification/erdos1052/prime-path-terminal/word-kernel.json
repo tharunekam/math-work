@@ -1,0 +1,47 @@
+{
+  "module": "PrimePathWordUnique",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_sha256": "ccf1120b7bf3e87fb9566cd0c242d94fdb879181e4dc0e922124c839df541bdd",
+  "olean_sha256": "3ebd5ead1fad54b91ba4215737edb38a5ab4598f728e3c58a0107c9476880512",
+  "audit_input": "import PrimePathWordUnique\n#print axioms PrimePathWordUnique.word_unique\n#print axioms PrimePathWordUnique.vertices_of_word_eq\n#print axioms PrimePathWordUnique.vertices_unique\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1024",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathWordUnique.olean",
+        "PrimePathWordUnique.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PrimePathWordUnique"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathWordUnique\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "PrimePathWordAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathWordUnique.word_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathWordUnique.vertices_of_word_eq' depends on axioms: [propext]\n'PrimePathWordUnique.vertices_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,47 @@
+{
+  "module": "PrimePathCanonicalWord",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_sha256": "d8d5d34edcb8de98213367599b91761a7b458aa386b6ef01acb2732e910e469e",
+  "olean_sha256": "86d5b344cfa25d9e098489682a62e287ecb48a9b6d29bd538665f5d080609107",
+  "audit_input": "import PrimePathCanonicalWord\n\nopen BranchPathGain BranchMultiplierInterval PrimePathCanonicalWord\n#print axioms PrimePathCanonicalWord.canonical_powerWord\n#print axioms PrimePathCanonicalWord.canonical_endpoint\n#print axioms PrimePathCanonicalWord.canonical_total\n\nexample : (canonical 2 1).map factor = [2, 8, 2] := by decide\nexample : endpoint 7 (canonical 2 1) = 205 := by decide\nexample : total (canonical 2 1) = 32 := by decide\nexample : (canonical 3 2).map factor = [2, 2, 16, 2, 2, 16, 2, 2] := by decide\nexample : endpoint 15 (canonical 3 2) = 233017 := by decide\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1024",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathCanonicalWord.olean",
+        "PrimePathCanonicalWord.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PrimePathCanonicalWord"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathCanonicalWord\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "PrimePathCanonicalAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathCanonicalWord.canonical_powerWord' depends on axioms: [propext]\n'PrimePathCanonicalWord.canonical_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathCanonicalWord.canonical_total' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}
