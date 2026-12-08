@@ -10,7 +10,9 @@ theorem odd_step_phases {m θ : ℝ} (angle : (2*m+1)*θ=π) :
     sin (m*θ)=cos (θ/2) ∧ sin ((m-1)*θ)=cos (3*θ/2) := by
   have first : m*θ = π/2 - θ/2 := by nlinarith [angle]
   have second : (m-1)*θ = π/2 - 3*θ/2 := by nlinarith [angle]
-  simp only [first,second,sin_pi_div_two_sub,and_self]
+  constructor
+  · rw [first,sin_pi_div_two_sub]
+  · rw [second,sin_pi_div_two_sub]
 
 /-- Literal odd step factors from the regular (2m+1)-gon, after an arbitrary
 invertible diagonal stretch with the two maximal outer directions tied. -/
@@ -32,7 +34,9 @@ theorem even_step_phases {m θ : ℝ} (angle : m*θ=π/2) :
     sin ((m-2)*θ)=cos (2*θ) ∧ sin ((m-1)*θ)=cos θ := by
   have first : (m-2)*θ = π/2 - 2*θ := by nlinarith [angle]
   have second : (m-1)*θ = π/2 - θ := by nlinarith [angle]
-  simp only [first,second,sin_pi_div_two_sub,and_self]
+  constructor
+  · rw [first,sin_pi_div_two_sub]
+  · rw [second,sin_pi_div_two_sub]
 
 /-- Actual (m−2) and (m−1) chord factors in a regularly sampled linear image. -/
 theorem even_step_chord_comparison {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
@@ -52,7 +56,7 @@ theorem even_step_chord_comparison {E : Type*} [SeminormedAddCommGroup E] [Norme
 theorem tied_hexagon_rectangle {A B d : ℝ} (long : sqrt 3*A=d) (short : 2*B=d) :
     sqrt 3/2*A=d/2 ∧ B/2=d/4 ∧ B=d/2 := by
   constructor
-  · linarith only [long]
+  · nlinarith only [long]
   constructor <;> linarith only [short]
 
 end Erdos132.AffineHull
