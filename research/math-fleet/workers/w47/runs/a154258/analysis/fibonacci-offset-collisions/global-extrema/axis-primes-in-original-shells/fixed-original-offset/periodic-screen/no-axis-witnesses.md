@@ -1,0 +1,11 @@
+# Unconditional zero axis witnesses up to the 1081076th Fibonacci number
+
+In each of the 2^60 reduced classes defined by the index screen in 7447df0fd62499572675d9547418fe4aaa4b5655, every odd prime witness at an axis displacement for the original input m²+11 has s≡±3 (mod 2162160) on the ordinary line or t≡±4 (mod 1081080) on the squared line. This now holds without a small-prime exception, for all prime roots in these classes, even those above the bound below.
+
+Consequently every such prime root 23≤m<F_1081076 has **no** axis prime witness anywhere in the permitted, unrestricted alternative-index domain. F_1081076 has 225932 decimal digits, begins 1488284243319066214737354070, and ends 2433774306727022166643334957. The full period argument simultaneously handles both infinite families and all five off-line exceptions. This is a uniform arithmetic progression theorem over an explicit very large finite window. The general unbounded assertion for all roots within these same progressions is the stated congruence restriction.
+
+The ordinary survivor s=3 and the squared survivor t=4 both give m². Every other surviving ordinary index is at least 2162157, and every other surviving square index is at least 1081076. Writing k=1081076, F_(2162157)>F_(2k)≥F_k² by the doubling identity F_(2k)=F_k(F_(k−1)+F_(k+1)). If m<F_k, then m²+2−F_(2162157)<3 and m²+9−F_k²<3 (the latter follows immediately from m≤F_k−1 and F_k≥5).
+
+To exclude the possibility that a divisor from the screen equals the witness itself, use the single divisor U=255255 of M, larger than all sixty selected primes (the largest is 90481). Reduce the two line polynomials and the five extras modulo U. The exact set of all possible residues is disjoint from the full set of sixty primes. A recurrence of length 2162160 with exact modular products verifies this and returns to (0,1). This uses only m² modulo U, valid for every independent choice of sign modulo each q. Hence every divisibility by a selected prime certifies compositeness whenever a positive prime was sought. There are no assumptions on character sums, densities, or primality probabilities.
+
+The root-list construction and the occurrence of an actual nonaxis prime for an arbitrary original input are separate questions.
