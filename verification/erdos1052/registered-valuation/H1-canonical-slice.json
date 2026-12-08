@@ -1,0 +1,58 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lake_packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "session": "sess-20261208-0555-bf1e",
+  "scope": "Pinned Lean replay against a canonical dependency slice, including the authentic FC definitions, R2 ancestor proof bodies, and actual registered target definition. Upstream stock verification is separate.",
+  "claim": "ac492886c5216706afbdb98633cc81a5c7461178",
+  "upstream_snapshot": "b26f9127a1019249aca190d12f3df3173cf9466a",
+  "target": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H1.R4.H2.R1.H1.lean",
+  "source_sha256": "534f7b4200c72f05abb30a1e7d044d37fc8a6edba5e55711cc3e533114eb2205",
+  "target_definition": {
+    "name": "H1",
+    "path": "reductions/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H1.R4.H2.R1.lean",
+    "blob": "61ec1e3f3c0a356591da6e491d88771a795d82fb"
+  },
+  "ancestor": {
+    "path": "reductions/Erdos1052.erdos_1052.R2.lean",
+    "blob": "c5f40fc45e3bbb0fe864d5dab587d9088818cec6",
+    "lemmas": [
+      "sum_udiv_of_isUnitaryPerfect",
+      "sum_udiv_eq_prod"
+    ]
+  },
+  "slice": {
+    "path": "OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R4_H2_R1.lean",
+    "source": "import Mathlib.Data.Nat.Totient\nimport Mathlib.Data.Nat.Factorization.Basic\nimport Mathlib.Data.Nat.Factors\nimport Mathlib.NumberTheory.Divisors\nimport Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Tactic.Ring\n\nnamespace Erdos1052\ndef properUnitaryDivisors (n : ℕ) : Finset ℕ :=\n  {d ∈ Finset.Ico 1 n | d ∣ n ∧ d.Coprime (n / d)}\n\n/-- A number $n > 0$ is a unitary perfect number if it is the sum of its proper unitary divisors. -/\ndef IsUnitaryPerfect (n : ℕ) : Prop :=\n  ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n\n\n\nend Erdos1052\n\nnamespace OMA.R_Erdos1052_erdos_1052_R2\ntheorem mem_udiv {n d : ℕ} :\n    d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors ↔ d ∣ n ∧ n ≠ 0 ∧ d.Coprime (n / d) := by\n  simp [and_assoc]\n\ntheorem self_mem_udiv {n : ℕ} (hn : n ≠ 0) :\n    n ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors := by\n  rw [mem_udiv, Nat.div_self (Nat.pos_of_ne_zero hn)]\n  exact ⟨dvd_rfl, hn, Nat.coprime_one_right n⟩\n\ntheorem proper_eq_erase (n : ℕ) :\n    Erdos1052.properUnitaryDivisors n = (Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors).erase n := by\n  ext d\n  simp only [Erdos1052.properUnitaryDivisors, Finset.mem_filter, Finset.mem_Ico, Finset.mem_erase,\n    Nat.mem_divisors]\n  constructor\n  · rintro ⟨⟨h1, h2⟩, hd, hc⟩\n    exact ⟨h2.ne, ⟨hd, by omega⟩, hc⟩\n  · rintro ⟨hne, ⟨hd, hn⟩, hc⟩\n    have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)\n    exact ⟨⟨Nat.pos_of_ne_zero hd0,\n      lt_of_le_of_ne (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hd) hne⟩, hd, hc⟩\n\ntheorem sum_udiv_eq_sum_proper_add {n : ℕ} (hn : n ≠ 0) :\n    ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d =\n      (∑ i ∈ Erdos1052.properUnitaryDivisors n, i) + n := by\n  rw [proper_eq_erase, Finset.sum_erase_add _ _ (self_mem_udiv hn)]\n\n-- A unitary perfect number is positive and its unitary divisor sum equals 2 * n.\ntheorem sum_udiv_of_isUnitaryPerfect {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n) :\n    0 < n ∧ ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d = 2 * n := by\n  obtain ⟨hs, hpos⟩ := h\n  refine ⟨hpos, ?_⟩\n  rw [sum_udiv_eq_sum_proper_add hpos.ne', hs]\n  ring\n\ntheorem factorization_of_mem_udiv {n d : ℕ}\n    (h : d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors) (p : ℕ) :\n    d.factorization p = if p ∈ d.primeFactors then n.factorization p else 0 := by\n  obtain ⟨hd, hn, hc⟩ := mem_udiv.mp h\n  have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)\n  have hq : n / d ≠ 0 :=\n    (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hd) (Nat.pos_of_ne_zero hd0)).ne'\n  have hmul : n = d * (n / d) := (Nat.mul_div_cancel' hd).symm\n  split_ifs with hp\n  · have hpp := Nat.prime_of_mem_primeFactors hp\n    have hpd := Nat.dvd_of_mem_primeFactors hp\n    have hnd : ¬ p ∣ n / d := by\n      intro h'\n      have := Nat.dvd_gcd hpd h'\n      rw [hc.gcd_eq_one] at this\n      exact hpp.not_dvd_one this\n    conv_rhs => rw [hmul]\n    rw [Nat.factorization_mul hd0 hq, Finsupp.add_apply,\n      Nat.factorization_eq_zero_of_not_dvd hnd, add_zero]\n  · by_contra h'\n    exact hp (Nat.support_factorization d ▸ Finsupp.mem_support_iff.mpr h')\n\ntheorem ppart_ne_zero {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :\n    ∏ p ∈ S, p ^ n.factorization p ≠ 0 :=\n  Finset.prod_ne_zero_iff.mpr fun _p hp =>\n    pow_ne_zero _ (Nat.prime_of_mem_primeFactors (hS hp)).ne_zero\n\ntheorem factorization_ppart {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) (q : ℕ) :\n    (∏ p ∈ S, p ^ n.factorization p).factorization q = if q ∈ S then n.factorization q else 0 := by\n  rw [Nat.factorization_prod (fun p hp =>\n    pow_ne_zero _ (Nat.prime_of_mem_primeFactors (hS hp)).ne_zero), Finsupp.finsetSum_apply]\n  rw [Finset.sum_congr rfl (fun p hp => by\n    rw [(Nat.prime_of_mem_primeFactors (hS hp)).factorization_pow, Finsupp.single_apply])]\n  exact Finset.sum_ite_eq' S q _\n\ntheorem primeFactors_ppart {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :\n    (∏ p ∈ S, p ^ n.factorization p).primeFactors = S := by\n  ext q\n  rw [← Nat.support_factorization, Finsupp.mem_support_iff, factorization_ppart hS]\n  split_ifs with h\n  · simp only [h, iff_true]\n    exact Finsupp.mem_support_iff.mp (by rw [Nat.support_factorization]; exact hS h)\n  · simp [h]\n\ntheorem ppart_mem_udiv {n : ℕ} (hn : n ≠ 0) {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :\n    (∏ p ∈ S, p ^ n.factorization p) ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors := by\n  have h0 := ppart_ne_zero hS\n  have hdvd : (∏ p ∈ S, p ^ n.factorization p) ∣ n := by\n    rw [← Nat.factorization_le_iff_dvd h0 hn]\n    intro q\n    rw [factorization_ppart hS]\n    split_ifs <;> simp\n  refine mem_udiv.mpr ⟨hdvd, hn, Nat.coprime_of_dvd fun p hp h1 h2 => ?_⟩\n  have hq : n / (∏ p ∈ S, p ^ n.factorization p) ≠ 0 :=\n    (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hdvd) (Nat.pos_of_ne_zero h0)).ne'\n  have e1 := (hp.dvd_iff_one_le_factorization h0).mp h1\n  have e2 := (hp.dvd_iff_one_le_factorization hq).mp h2\n  rw [factorization_ppart hS] at e1\n  rw [Nat.factorization_div hdvd, Finsupp.tsub_apply, factorization_ppart hS] at e2\n  split_ifs at e1 e2 <;> omega\n\ntheorem eq_ppart_of_mem_udiv {n d : ℕ}\n    (h : d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors) :\n    d = ∏ p ∈ d.primeFactors, p ^ n.factorization p := by\n  obtain ⟨hd, hn, -⟩ := mem_udiv.mp h\n  have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)\n  have hsub := Nat.primeFactors_mono hd hn\n  exact Nat.eq_of_factorization_eq hd0 (ppart_ne_zero hsub) fun q => by\n    rw [factorization_of_mem_udiv h, factorization_ppart hsub]\n\n-- Product formula: the unitary divisor sum of n is the product of (1 + p^a) over p^a || n.\ntheorem sum_udiv_eq_prod {n : ℕ} (hn : n ≠ 0) :\n    ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d =\n      ∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) := by\n  rw [Finset.prod_one_add]\n  exact Finset.sum_nbij' (fun d => d.primeFactors) (fun S => ∏ p ∈ S, p ^ n.factorization p)\n    (fun d hd => Finset.mem_powerset.mpr (Nat.primeFactors_mono (mem_udiv.mp hd).1 hn))\n    (fun S hS => ppart_mem_udiv hn (Finset.mem_powerset.mp hS))\n    (fun d hd => (eq_ppart_of_mem_udiv hd).symm)\n    (fun S hS => primeFactors_ppart (Finset.mem_powerset.mp hS))\n    (fun d hd => eq_ppart_of_mem_udiv hd)\n\n\nend OMA.R_Erdos1052_erdos_1052_R2\nnamespace OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R4_H2_R1\ndef H1 : Prop :=\n  ∀ n p : ℕ, Erdos1052.IsUnitaryPerfect n → p.Prime → p ≠ 2 →\n    (n.primeFactors.filter (fun q => q ≠ p ∧\n      p ∣ 1 + q ^ (n.factorization q % (p - 1)))).card ≤ n.factorization p\n\n\nend OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R4_H2_R1\n",
+    "sha256": "98855e5728bbede904d174696393b7045b04f53f248bdfcff62943d5306a1cb6"
+  },
+  "audit": "import CheckedSolution\n#print axioms OMA.solution\n",
+  "commands": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R4_H2_R1.olean OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R4_H2_R1.lean",
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o CheckedSolution.olean Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H1.R4.H2.R1.H1.lean",
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout_stderr": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "replay_environment": "Use the first command inside the directory containing the slice. Make that directory, the candidate directory, and the pinned Mathlib package artifacts available on LEAN_PATH for the candidate and audit commands."
+}
