@@ -1,0 +1,55 @@
+{
+  "lean_version": "4.33.1 (release commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "source_commits": [
+    "c80408f87b6374f7a777e1ef0fd68009708b64b9",
+    "43fb798da6ba7b2d0d62a60e01b4b023a32915bd"
+  ],
+  "sha256": {
+    "SeedProductResidue.lean": "1df55737742dc45b47d8bfd42939f00ca0e5f6258633e0d8fa96fb4a1b5ddc26",
+    "SeedProductResidue.olean": "ac50d38fb407f2de93cbb1ac49aca05e16aac7cdb8e00bffef3ef3ffb7a53fef",
+    "SeedProductBudget.lean": "95d0e7e3a0f42e14278cec7fb2ecac12018d0a2cb2a0d0b717215c40bc744ece",
+    "SeedProductBudget.olean": "f1ea3a039bf0a438633e316e4ae52bb0ed339864405e8f808611fd78236d25af",
+    "SeedChildResidues.lean": "614c1c2e7634e7e78ca0a5dc86942e64bd7278e42faef454db0a5ce0a85a3cec",
+    "SeedChildResidues.olean": "c12c7ecfc6a74e4f751de888a2033ecae1bfb3ce7858d69386f7468b468d597d"
+  },
+  "commands": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o SeedProductResidue.olean SeedProductResidue.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o SeedProductBudget.olean SeedProductBudget.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o SeedChildResidues.olean SeedChildResidues.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker SeedProductResidue",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker SeedProductBudget",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker SeedChildResidues",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true check-only/SeedBudgetAudit.lean",
+      "exit_code": 0,
+      "output": "'SeedProductResidue.signs' depends on axioms: [propext]\n'SeedProductResidue.residue' depends on axioms: [propext, Quot.sound]\n'SeedProductResidue.off_signs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedProductResidue.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedProductBudget.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedChildResidues.count_mod' depends on axioms: [propext, Quot.sound]\n'SeedChildResidues.seed_class' depends on axioms: [propext, Quot.sound]\n'SeedChildResidues.zero_of_class50' depends on axioms: [propext, Quot.sound]\n'SeedChildResidues.child_or_three' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "import SeedChildResidues\nimport SeedProductBudget\n#print axioms SeedProductResidue.signs\n#print axioms SeedProductResidue.residue\n#print axioms SeedProductResidue.off_signs\n#print axioms SeedProductResidue.zero_row\n#print axioms SeedProductBudget.outside\n#print axioms SeedChildResidues.count_mod\n#print axioms SeedChildResidues.seed_class\n#print axioms SeedChildResidues.zero_of_class50\n#print axioms SeedChildResidues.child_or_three\n",
+  "scope": "Ordinary kernel replay of each compiled module using the verified Lean distribution. The modular proof and seed count use pure Init. See the ResidualFull receipt for the full gcd-table dependency."
+}
