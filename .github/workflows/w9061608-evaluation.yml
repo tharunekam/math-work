@@ -1,0 +1,63 @@
+name: Check call-by-value proofs of the first time-limited graph equation
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-evaluation.yml'
+      - 'research/math-fleet/workers/w9061608/evaluation/compare.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 55
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact Lean bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Read the original checksum-pinned archive and verify all nineteen native receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/evaluation/compare.py archive
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-graph-receipts-${{ github.run_id }}
+          path: result/original-receipts/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Benchmark the standard proof-producing evaluator through graph order thirteen
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/evaluation/compare.py compare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cbv-graph-equations-${{ github.run_id }}
+          path: |
+            result/comparison/*.json
+            result/comparison/*.stdout
+            result/comparison/*.stderr
+            result/comparison/*.lean
+          if-no-files-found: warn
+          retention-days: 30
