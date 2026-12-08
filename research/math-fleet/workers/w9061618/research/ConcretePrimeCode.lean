@@ -17,7 +17,7 @@ theorem primeModulus_spec (j : ℕ) :
     (primeModulus j).Prime ∧ 2^(2*j+1) < primeModulus j ∧ primeModulus j ≤ 2^(2*j+2) :=
   Classical.choose_spec (modulus_exists j)
 
-private theorem coprime_modulus (i j : ℕ) (h : j<i) : Nat.Coprime (primeModulus i) (primeModulus j) := by
+private theorem coprime_modulus (i j : ℕ) (h : j < i) : Nat.Coprime (primeModulus i) (primeModulus j) := by
   have hi := primeModulus_spec i
   have hj := primeModulus_spec j
   have lt : primeModulus j < primeModulus i :=

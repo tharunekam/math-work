@@ -55,6 +55,7 @@ theorem before_height {p j : ℕ} (hj : j < height p) : 2^(labels j) < p := by
   have h := height_le bad
   omega
 
+set_option exponentiation.threshold 70000 in
 theorem height_large {p : ℕ} (hp : 2^70000 ≤ p) : 256 ≤ height p := by
   by_contra! bad
   have cap := height_cap p
@@ -67,6 +68,7 @@ theorem previous_cap {p : ℕ} (hp : 2^70000 ≤ p) : 2^(labels (height p-1)) �
   have h := height_large hp
   exact (before_height (p:=p) (j:=height p-1) (by omega)).le
 
+set_option exponentiation.threshold 70000 in
 theorem modulus_lt {p j q : ℕ} (hp : 2^70000 ≤ p) (hj : j < height p)
     (hm : q ≤ 2^(2*j+2)) : q < p := by
   by_cases h : 32 ≤ j

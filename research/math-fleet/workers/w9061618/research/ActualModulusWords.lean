@@ -48,7 +48,7 @@ theorem grows (j : ℕ) : 2^(2*j+1)<coords.q j := (primeModulus_spec j).2.1
 
 theorem upper (j : ℕ) : coords.q j≤2^(2*j+2) := (primeModulus_spec j).2.2
 
-theorem coprime (i j : ℕ) (ji : j<i) : Nat.Coprime (coords.q i) (coords.q j) :=
+theorem coprime (i j : ℕ) (ji : j < i) : Nat.Coprime (coords.q i) (coords.q j) :=
   concreteCode.coprime i j ji
 
 

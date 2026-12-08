@@ -58,7 +58,7 @@ theorem word_injective {F : Coordinates} (mod : F.q = modulus) {p r : ℕ}
     (rs : r ≤ 2^(OneWidth.labels volume (F.height r)))
     (eq : F.word p=F.word r) : p=r := by
   have qpos (j : ℕ) : 0 < F.q j := by rw [mod]; exact (modulus_spec j).1.pos
-  have independent (i j : ℕ) (h : j<i) : Nat.Coprime (F.q i) (F.q j) := by
+  have independent (i j : ℕ) (h : j < i) : Nat.Coprime (F.q i) (F.q j) := by
     rw [mod]
     exact (coprime h).symm
   apply F.word_injective_of_mass qpos independent pp rr _ _ eq
