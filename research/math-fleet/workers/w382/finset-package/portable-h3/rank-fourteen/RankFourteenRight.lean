@@ -1418,7 +1418,27 @@ private def suffix14Core964 : ProvedWord := checkedHints ⟨29501471862094, 7, 0
 
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
+private def suffix14Core1024 : ProvedWord := checkedHints ⟨29903985267559, 9, 0x20069b0b33522b0e26698058e0007c8ac2c2d75d6abcef5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1308 : ProvedWord := checkedHints ⟨31259315884903, 10, 0x194c5660a40526052f49a3572d0001e93547585faaced8e875⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1289 : ProvedWord := checkedHints ⟨31227103630183, 9, 0x1b484fbf1369bbb5db758065406b38001fa2b254756775743abf5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1215 : ProvedWord := checkedHints ⟨30357909810413, 9, 0x100cc071b12c2a2d8b5499aa4b0b0bc9610001ec2fce2605eedfdec75⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
 private def suffix14Core530 : ProvedWord := checkedHints ⟨25179493254971, 7, 0x40269a9a90458d8f63512052c1c49183d8dc90cf8001f63513cd5daef5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1356 : ProvedWord := checkedHints ⟨31295286236007, 9, 0x40caa2375d606b546a08d7b991b0ca80d670003f4564a3565d3e43abf5⟩ (by decide +kernel)
 
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
@@ -1426,8 +1446,180 @@ private def suffix14Core967 : ProvedWord := checkedHints ⟨29501488639207, 8, 0
 
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
+private def suffix14Core1094 : ProvedWord := checkedHints ⟨30178594739047, 9, 0x1315158c1dbbf75342f6cacd361666a4561c4cc20003d8706b0a8d5976ba935⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
 private def suffix14Core969 : ProvedWord := checkedHints ⟨29501488639431, 8, 0x12266ddf0594b51e4facd5516cbf1d58aabe9f2f9768001f2d4fafc49ab2eb35⟩ (by decide +kernel)
 
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core985 : ProvedWord := checkedHints ⟨29508580369771, 8, 0x246639d56d9d5bb59e5c7739bd39d8cdf77ad3184634530a96c70003cc6b0e6f6127ca35⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1917 : ProvedWord := checkedHints ⟨32676252788903, 7, 0x7eaeb25d872bd5c73a8665eff02eb497a36532fdd68d6bf780c2b8e0007b0a7694de1de9d⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core891 : ProvedWord := checkedHints ⟨29096262980455, 10, 0x2031610772c21d75aa3591bd6c1798c2c1b8914f0b01b1f0680007e0dc4b0a3565daea7c935⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core316 : ProvedWord := checkedHints ⟨21382770152295, 8, 0xe280a4d4a759266b93228a585e260c974742ed839a647cefc5214571c000f14f2706e243aeb5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core199 : ProvedWord := checkedHints ⟨15902123447143, 9, 0x1069e46a0d3b95446c3ac02aa3cb761d6a8d646ecac9f308a249008407847b0a3565d3e6ba935⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1297 : ProvedWord := checkedHints ⟨31252873433959, 9, 0x89de13bcdd6b909f61bbbeb21b0052c1d9b5930d939f49b0d606b38001e93547585675fa875b1d⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core515 : ProvedWord := checkedHints ⟨25179253335403, 8, 0x833f0058d1ab09ee5da8cdd9606cca7edb766f8d5b1b1b3767d4fd0a2b8e357730001e354524976b6d4f9⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core892 : ProvedWord := checkedHints ⟨29096263509355, 10, 0x201330fa35aebabddad8aec0f2e3b90ea42a3519b39db1006118d14c2a5b1c000f31ac30946b5d4853e579⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1516 : ProvedWord := checkedHints ⟨31776322573159, 9, 0x108ae86a8d6d769bb89b6eb027e46a8dbb991b3e7299b3dc957158d584efa329bf8520000f86ac28d4050ebbcbf5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1517 : ProvedWord := checkedHints ⟨31776323102059, 9, 0x806973f5016da802c61ab6d5fa80bdcbb519b007eb2bebb5c1ba16c4126290615c71abb98000f1aac202bf576b6d4f9⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1357 : ProvedWord := checkedHints ⟨31295286764843, 11, 0x212f4ffef9c98ce885ee5790eaed466cf98001d4855e5daa8bc1b49f828b4be018571c000f6125d6eabc90aed43adb539d⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core413 : ProvedWord := checkedHints ⟨24698216998251, 10, 0x807971dc8752157946a33673b35b23541b11b0eb024d834577b5bb2c014b070068e38a428ae38001e2924bb5b6abc90b5d4f9⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core984 : ProvedWord := checkedHints ⟨29508579840871, 9, 0xcb1d6f8309ed30f728d646cf99adea92755ce5511b00a1617a75a756d52cb4be8922be733b0e0d806c761c20003d871342a35aea4d779⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1184 : ProvedWord := checkedHints ⟨30333213561703, 10, 0xa3446f8abf957f1735d606f6b62bb6a82b9eed88d814542c2f4eb4eacd3145b8b6c76161601e658e29c20003d8685c4a35aea4d5eaef5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core1078 : ProvedWord := checkedHints ⟨30170273239911, 9, 0x38ab6c1be0d46970b00b1f1229891890ffec8bbcc051115c0167d8ec2c2e25a7e97328bf76a0b60e2980110b68e2e0054f03d87138343aeb5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core310 : ProvedWord := checkedHints ⟨20777984039483, 9, 0x823b3ef8534299167e7665fce14d0b89b9d83359345322e85dc9aa62e1671179367591f8680dab8e31c490134e0509cf8a5fe978a71309014a7779⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core200 : ProvedWord := checkedHints ⟨15902123976043, 11, 0x4005e7db5e7dd5ea8bc1bb6b27ff854575f6d8a80cb0ff5541a9575a8aeecb5d7cebedbe0b9c8d466ce7606094f8c714de40438001fc2c2ed4f901daea42af309⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core412 : ProvedWord := checkedHints ⟨24698216469351, 11, 0x20d773eca32c7cc5569db2ec01928d6b911baebb2c04b5e9bcb703cb75dfa2946bdcc8d836704cec939305afbb2617b6567561c5d83d2f62994df4fea638a02e7649b2f34e2e62aa232e31600152f2a78a5fe97b251a9f21d75a935⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core303 : ProvedWord := checkedHints ⟨19184283767655, 10, 0x10614376237ddbaeb1a81b348b99439379b49856bf341a82be0456facfc9c1ac2e8b0c97470ceba3b37454d47cfa7f60cbe045963f33f26458648a99cf9c7d8e1f59cf952167d8fc982da5f0dcea67c90759d1c7e8e112015a88f9a7f2585c1b1d75a875⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core514 : ProvedWord := checkedHints ⟨25179252806503, 11, 0x87d1d5b5da6ee26dbadfaeca13ef858c67df11a8d7b991b3e76381935c84fb11b0e34e6b5f400a9e00f17c35b1a75b65675671b37c38bb0786b4bd8a6005c165c00e738e356316dce44d45d1ce3c351f300054f8678d580110b68e2e0054f03e1ad8d64a350ebbc935⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core335 : ProvedWord := checkedHints ⟨22499730084711, 11, 0x1006ffc1d626a3530a26c9569db2ef57668d8bd5c9d511b0ddd7594be034564c2f6cad1aceace9456852d6863e6500e49d0c7b8fa2d2f759a2b99afcd42e3cc57fec5f2bfe2672bfe2ae22b742beb381d325ca844a1c48fcd5f4f8ce7480867049002a5e54f5a78920269c0a139f14bfd2f13f7d1592b3add43aeb5⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core320 : ProvedWord := checkedHints ⟨21499538545211, 14, 0x272e9ef816fdad7347d589853c9a1713b5bbcff6f0edd549b8eb01174574b7f6fdbceeca77ed61c4faf99fec6eea6c66e46d1761692919f9f612dfe5d53fff6f0ea1f62bbdad812f419eaefef677c3b03ce313ecf8a7a7b090a21a4e9ec2627b89001ae9e88b09267d33ee9ec2627a63d1eec1852df742ea40c8738a3e483a491c714864ba3a176c1cd323e77e29fdf4a4195497cc2239c63dc7002216d1c5c00a9e078a7938984ff6fef4faef375405⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core323 : ProvedWord := checkedHints ⟨21563963050537, 14, 0x128646ff4f8caa17f5a0a1713bced6ff6f0e94ee8da4dc75802ba8ba5bfbceedfb667f653b25f38f0cf577f603be1d875543edc77b5b15dccf2cbe7723372368bb03ce313ecf8a7a7b090a21a4e9ec2627b89001ae9e88b09267d33ee9ec2627a63d1eeca942667b116c2f240347c97efa2903eac1cd296d0b1c53c9a160c8738a3e483a491c714864ba3a176c1cd323e77e29fdf4a4195497cc2239c63dc7002216d1c5c00a9e078a79309c4ff6ef27d7f7b75405⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core305 : ProvedWord := checkedHints ⟨19575393196603, 15, 0x3b3c01898185a14eaff694ef0ea4ddcee3ac97d5dc1d4e7f677f73bb073f9b3ffda4bda1467abbfbd9dfef64cfbfb73bbbab7ed94ec06bb2f849ff033d76d0a0576d0b13d616a4000339d684d0e7033ab5a15850a20eb4a224ff756b42b0b13de9e8f7673d85769393a7ebb4eb4eae738c2d8534bf51d9ba22f2273f9203a3ac700d28726e6758fc96155a96fb0323e5fe8e19d6c7e49d599ec45be713991314ceabe9d686354571f92006d3d57d3adaed3ab01a4e7d62e195125df3014868e71fa3c16d2f86e7533e483ace8e3f47fdf4a2ca8da24a7149aceb0be901b2fe9709a00b3006a5eb4f88f9a7f255ab0b42ff6fb5e1d01779⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def suffix14Core300 : ProvedWord := checkedHints ⟨18613320522299, 14, 0x2fdd33e99f18da02dd5e776fdbf6b01ba9d6d95ab5c742b56bfa07f666f3301ace23e96fb82bb3ead5e6ccf7f9d1d0d262c857d67c9b42b753aa93773b03da7cdd1e8b63afdf667b2df7859aa66ed1764d916049aa3e4d8159b83518ce1b9ca5bd96e22d0a07f55accd81d238e11cc97d63b3743a8193733ac7c9aad4b7dc8b2933df0c9a75a25ccf7c3269d6d76d959d581d40cf95047333fb1c59e67bc9b00023ba5a4a14b128c0e7f29004e8b2fb17c88d20c25a702dc6a000c1d8ae1ce00073b15fa39c728b2a368929c526b3ac2fa406cbfa5c26802cc01a97ad3e23e69e7a723e01744bd2e0000a5f11f34ffdf71155ad0add40529d19d⟩ (by decide +kernel)
+
+set_option maxRecDepth 131072 in
+private def allFourteenMembers : List WordMember := [
+  ⟨15902123447143, suffix14Core199⟩,
+  ⟨15902123976043, suffix14Core200⟩,
+  ⟨18613320522299, suffix14Core300⟩,
+  ⟨19184283767655, suffix14Core303⟩,
+  ⟨19575393196603, suffix14Core305⟩,
+  ⟨20777984039483, suffix14Core310⟩,
+  ⟨21382770152295, suffix14Core316⟩,
+  ⟨21499538545211, suffix14Core320⟩,
+  ⟨21563963054651, suffix14Core323⟩,
+  ⟨22499730084711, suffix14Core335⟩,
+  ⟨24698216469351, suffix14Core412⟩,
+  ⟨24698216998251, suffix14Core413⟩,
+  ⟨25179252806503, suffix14Core514⟩,
+  ⟨25179253335403, suffix14Core515⟩,
+  ⟨25179493254971, suffix14Core530⟩,
+  ⟨29096262980455, suffix14Core891⟩,
+  ⟨29096263509355, suffix14Core892⟩,
+  ⟨29501488639207, suffix14Core967⟩,
+  ⟨29501488639213, suffix14Core968⟩,
+  ⟨29501488639339, suffix14Core963⟩,
+  ⟨29501488639431, suffix14Core969⟩,
+  ⟨29501488639435, suffix14Core963⟩,
+  ⟨29501488639437, suffix14Core970⟩,
+  ⟨29501488639438, suffix14Core964⟩,
+  ⟨29508579840871, suffix14Core984⟩,
+  ⟨29508580369771, suffix14Core985⟩,
+  ⟨29903985267559, suffix14Core1024⟩,
+  ⟨30170273239911, suffix14Core1078⟩,
+  ⟨30178594739047, suffix14Core1094⟩,
+  ⟨30284808480569, suffix14Core1126⟩,
+  ⟨30284808484073, suffix14Core1127⟩,
+  ⟨30284808484409, suffix14Core1126⟩,
+  ⟨30284808484465, suffix14Core1127⟩,
+  ⟨30284808484577, suffix14Core1127⟩,
+  ⟨30333213561703, suffix14Core1184⟩,
+  ⟨30357909810413, suffix14Core1215⟩,
+  ⟨31227103630183, suffix14Core1289⟩,
+  ⟨31252873433959, suffix14Core1297⟩,
+  ⟨31259315884903, suffix14Core1308⟩,
+  ⟨31295286236007, suffix14Core1356⟩,
+  ⟨31295286764907, suffix14Core1357⟩,
+  ⟨31719856024027, suffix14Core1452⟩,
+  ⟨31719856024807, suffix14Core1453⟩,
+  ⟨31719856024813, suffix14Core1453⟩,
+  ⟨31719856024891, suffix14Core1441⟩,
+  ⟨31719856024939, suffix14Core1441⟩,
+  ⟨31719856025031, suffix14Core1453⟩,
+  ⟨31719856025035, suffix14Core1454⟩,
+  ⟨31719856025037, suffix14Core1453⟩,
+  ⟨31719856025038, suffix14Core1451⟩,
+  ⟨31719856049863, suffix14Core1455⟩,
+  ⟨31719856056007, suffix14Core1451⟩,
+  ⟨31719856057543, suffix14Core1453⟩,
+  ⟨31719856057797, suffix14Core1453⟩,
+  ⟨31719856087515, suffix14Core1452⟩,
+  ⟨31719856089499, suffix14Core1452⟩,
+  ⟨31719856089561, suffix14Core1408⟩,
+  ⟨31719856122321, suffix14Core1408⟩,
+  ⟨31776322573159, suffix14Core1516⟩,
+  ⟨31776323102059, suffix14Core1517⟩,
+  ⟨32588899156919, suffix14Core1852⟩,
+  ⟨32676252858551, suffix14Core1917⟩
+]
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 131072 in
+def allFourteen : Dictionary := inheritedBucket allFourteenMembers (by decide +kernel)
 set_option maxRecDepth 131072 in
 private def suffix14Members : List WordMember := [
   ⟨25179493254971, suffix14Core530⟩,
@@ -1472,6 +1664,122 @@ set_option maxHeartbeats 0 in
 theorem suffix14Catalogue : _root_.OMA.Erdos142P23Suffix.Erdos142Interval90.PhysicalRank14.words.all suffix14Dictionary.has = true := by decide +kernel
 end OMA.Erdos142.Omission
 
+namespace OMA.Erdos142P23Suffix
+namespace FourTermInterval
+
+/-- Reflect the first 45 sites. The padded selection stays progression-free
+on the entire interval, so the original left-word classifier applies. -/
+def halfMirror (s : Nat → Bool) (i : Nat) : Bool :=
+  if i < 45 then s (44-i) else false
+
+theorem halfMirror_free {s : Nat → Bool} (free : Free s 90) : Free (halfMirror s) 90 := by
+  intro a d positive room h0 h1 h2 h3
+  have pull (j : Nat) (chosen : halfMirror s j = true) : j < 45 ∧ s (44-j) = true := by
+    by_cases inside : j < 45
+    · exact ⟨inside, by simpa only [halfMirror, if_pos inside] using chosen⟩
+    · simp [halfMirror, inside] at chosen
+  have endInside := (pull _ h3).1
+  have e0 : 44-(a+3*d)+3*d = 44-a := by omega
+  have e1 : 44-(a+3*d)+2*d = 44-(a+d) := by omega
+  have e2 : 44-(a+3*d)+d = 44-(a+2*d) := by omega
+  exact free (44-(a+3*d)) d positive (by omega) (pull _ h3).2
+    (by simpa only [e2] using (pull _ h2).2)
+    (by simpa only [e1] using (pull _ h1).2)
+    (by simpa only [e0] using (pull _ h0).2)
+
+theorem halfMirror_count (s : Nat → Bool) (i n : Nat) (within : i+n ≤ 45) :
+    count (halfMirror s) i n = count s (45-i-n) n := by
+  induction n generalizing i with
+  | zero => rfl
+  | succ n ih =>
+    have rest := ih (i+1) (by omega)
+    have base : 45-(i+1)-n = 45-i-(n+1) := by omega
+    have last : 45-i-(n+1)+n = 44-i := by omega
+    have append : count s (45-i-(n+1)) (n+1) =
+        count s (45-i-(n+1)) n + (if s (44-i) then 1 else 0) := by
+      rw [count_append, last]
+      simp only [count, Nat.add_zero]
+    have current : halfMirror s i = s (44-i) := by
+      simp only [halfMirror, if_pos (show i < 45 by omega)]
+    rw [count, rest, base, append, current]
+    exact Nat.add_comm _ _
+
+/-- The two 23-site end intervals cover the whole 45-site support. -/
+theorem otherEnd_has_twelve {s : Nat → Bool} (left : count s 0 45 = 23)
+    (low : ¬ 12 ≤ count s 22 23) : 12 ≤ count s 0 23 := by
+  have whole := count_append s 0 22 23
+  change count s 0 45 = count s 0 22 + count s 22 23 at whole
+  have first := count_append s 0 22 1
+  change count s 0 23 = count s 0 22 + count s 22 1 at first
+  omega
+
+theorem rank_orientation {s : Nat → Bool} (free : Free s 90) (left : count s 0 45 = 23) :
+    12 ≤ count s 22 23 ∨
+      (Free (halfMirror s) 90 ∧ count (halfMirror s) 0 45 = 23 ∧
+        12 ≤ count (halfMirror s) 22 23) := by
+  by_cases high : 12 ≤ count s 22 23
+  · exact Or.inl high
+  · right
+    have full : count (halfMirror s) 0 45 = count s 0 45 := halfMirror_count s 0 45 (by decide)
+    have tail : count (halfMirror s) 22 23 = count s 0 23 := halfMirror_count s 22 23 (by decide)
+    refine ⟨halfMirror_free free, full.trans left, ?_⟩
+    rw [tail]
+    exact otherEnd_has_twelve left high
+
+end FourTermInterval
+
+namespace Erdos142Interval90.WholeRight23
+open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.PhysicalDecision
+
+def reverseWord (w : Nat) : Nat := mask (fun j => w.testBit (44-j)) 0 45
+
+theorem reflected_sites {s : Nat → Bool} {w : Nat} (held : Known (halfMirror s) w) :
+    ∀ j ∈ _root_.OMA.Erdos142.Omission.leftSites (reverseWord w), s j = true := by
+  intro j member
+  have part := List.mem_filter.mp member
+  have inside : j < 45 := List.mem_range.mp part.1
+  have bit : w.testBit (44-j) = true := by
+    have physical := mask_testBit (fun k => w.testBit (44-k)) 0 45 j inside
+    calc
+      w.testBit (44-j) = (reverseWord w).testBit j := by
+        simpa only [reverseWord, Nat.zero_add] using physical.symm
+      _ = true := part.2
+  have same : 44-(44-j) = j := by omega
+  have other : 44-j < 45 := by omega
+  simpa only [halfMirror, if_pos other, same] using (held (44-j) bit).2
+
+end Erdos142Interval90.WholeRight23
+
+
+namespace Erdos142Interval90.WholeRight23
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+theorem bothInCatalogue : Erdos142Interval90.PhysicalRank14.words.all (fun w =>
+  _root_.OMA.Erdos142.Omission.allFourteen.has w && _root_.OMA.Erdos142.Omission.allFourteen.has (reverseWord w)) = true := by decide +kernel
+end Erdos142Interval90.WholeRight23
+namespace FourTermInterval
+/-- Both orientations of all 31 exact rank-fourteen words satisfy the right bound. -/
+theorem opposite23_at_either_fourteen {s : Nat → Bool} (free : Free s 90)
+    (left : count s 0 45 = 23) (suffix : count s 22 23 = 14 ∨ count (halfMirror s) 22 23 = 14) : count s 45 45 ≤ 17 := by
+  rcases suffix with direct | mirrored
+  · obtain ⟨w, member, held⟩ := Erdos142Interval90.PhysicalRank14.all_words free left direct
+    have both := List.all_eq_true.mp Erdos142Interval90.WholeRight23.bothInCatalogue w member
+    have accepted := (_root_.OMA.Erdos142.Omission.andParts both).1
+    exact _root_.OMA.Erdos142.Omission.allFourteen.sound w accepted s free
+      (fun j hj => (held j (List.mem_filter.mp hj).2).2)
+  · have mirrorLeft : count (halfMirror s) 0 45 = 23 := by
+      simpa using (halfMirror_count s 0 45 (by decide)).trans left
+    obtain ⟨w, member, held⟩ := Erdos142Interval90.PhysicalRank14.all_words (halfMirror_free free) mirrorLeft mirrored
+    have both := List.all_eq_true.mp Erdos142Interval90.WholeRight23.bothInCatalogue w member
+    have accepted := (_root_.OMA.Erdos142.Omission.andParts both).2
+    exact _root_.OMA.Erdos142.Omission.allFourteen.sound (Erdos142Interval90.WholeRight23.reverseWord w) accepted s free
+      (Erdos142Interval90.WholeRight23.reflected_sites held)
+end FourTermInterval
+end OMA.Erdos142P23Suffix
+#print axioms OMA.Erdos142.Omission.hintedSound
+#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.WholeRight23.bothInCatalogue
+#print axioms OMA.Erdos142P23Suffix.FourTermInterval.opposite23_at_either_fourteen
+
 namespace OMA.Erdos142P23Suffix.FourTermInterval
 /-- The oriented rank-14 case of the exact 23+17 physical interval bound. -/
 theorem opposite23_at_fourteen {s : Nat → Bool} (free : Free s 90)
@@ -1481,6 +1789,6 @@ theorem opposite23_at_fourteen {s : Nat → Bool} (free : Free s 90)
   exact _root_.OMA.Erdos142.Omission.suffix14Dictionary.sound w known s free
     (fun j hj => (held j (List.mem_filter.mp hj).2).2)
 end OMA.Erdos142P23Suffix.FourTermInterval
-#print axioms OMA.Erdos142.Omission.hintedSound
+
 #print axioms OMA.Erdos142.Omission.suffix14Catalogue
 #print axioms OMA.Erdos142P23Suffix.FourTermInterval.opposite23_at_fourteen
