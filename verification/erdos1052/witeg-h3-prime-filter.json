@@ -1,0 +1,47 @@
+{
+  "session": "sess-20261208-0424-f271",
+  "scope": "Supporting lemmas for the registered Erd\u0151s 1052 H3 finite-abundance filter",
+  "source_files": {
+    "lemmas/WitegDonorFilter.lean": {
+      "sha256": "bad46370925786b5a8f8ce457e6b89d0c3faa18e1f1f690bd14fb3af56e3d19e",
+      "git_blob": "d1e550030588995b56c73e85506a1a1b84072090"
+    },
+    "lemmas/WitegPrimeFilter.lean": {
+      "sha256": "2c19432f163ca7ce4f15280f6708305140709cad2f4a703db59c851c0d096abf",
+      "git_blob": "4ed2d0995a376b591fbe6ed96f09b46560ccb2e2"
+    }
+  },
+  "official_toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": "Fresh working directory containing exactly the sources above and the generated Audit.lean. LEAN_PATH contains that directory and the compiled package libraries of the pinned formal-conjectures checkout.",
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o WitegDonorFilter.olean WitegDonorFilter.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o WitegPrimeFilter.olean WitegPrimeFilter.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'WitegDonorFilter.powStep_spec' depends on axioms: [propext, Quot.sound]\n'WitegDonorFilter.powMod_spec' depends on axioms: [propext, Quot.sound]\n'WitegDonorFilter.permitted_of_tests' depends on axioms: [propext, Quot.sound]\n'WitegDonorFilter.terminal_even_exponent' depends on axioms: [propext, Quot.sound]\n'WitegDonorFilter.large_z_donor' depends on axioms: [propext, Quot.sound]\n'WitegPrimeFilter.permitted_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import WitegDonorFilter\nimport WitegPrimeFilter\n#print axioms WitegDonorFilter.powStep_spec\n#print axioms WitegDonorFilter.powMod_spec\n#print axioms WitegDonorFilter.permitted_of_tests\n#print axioms WitegDonorFilter.terminal_even_exponent\n#print axioms WitegDonorFilter.large_z_donor\n#print axioms WitegPrimeFilter.permitted_prime\n",
+  "public_theorems_checked": 6,
+  "registered_child_status": "open"
+}
