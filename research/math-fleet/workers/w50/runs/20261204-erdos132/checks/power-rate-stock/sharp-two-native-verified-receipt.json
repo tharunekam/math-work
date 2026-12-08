@@ -1,0 +1,204 @@
+{
+  "problem": "erdos-132",
+  "scope": "One-cardinality-conjunct consequence at the explicit cutoff(2,2)",
+  "checked_theorem": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), Erdos132W50.Cutoff.cutoff 2 2 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card",
+  "cutoff_decimal_digits": 648342,
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47998880618",
+  "job": {
+    "id": 147248846004,
+    "status": "success"
+  },
+  "artifact": {
+    "id": 16145347319,
+    "name": "w50-canonical-two-rare-cutoff",
+    "size_in_bytes": 3693,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16145347319",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16145347319/zip",
+    "expired": false,
+    "created_at": "2026-12-08T07:29:20Z",
+    "expires_at": "2027-03-08T06:02:00Z",
+    "updated_at": "2026-12-08T07:29:20Z",
+    "digest": "sha256:5bd5c9dc123e38259657e447c74f0ef95bcd3a183cf36e64254e7b4c978fb20d",
+    "workflow_run": {
+      "id": 47998880618,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w50",
+      "head_sha": "84cb70e010227f6452ea35f75143567bf2905b4b"
+    }
+  },
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "canonical_source_git_blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "official_lean_windows_archive_sha256": "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d"
+  },
+  "independent_validation": "Downloaded the original GitHub Actions ZIP. Locally recomputed the published archive SHA-256 and checked every one of the nine module stdout files, including the empty logs, against the manifest. All nine checker exit statuses equal zero. Final declaration audits precisely propext, Classical.choice and Quot.sound. The upstream full-problem placeholder warning and factory deprecation warnings are fully retained below.",
+  "result": {
+    "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "catalogue_base": "f375e8523687d2cdeed653cba81a10d9228a38b9",
+    "rank_one_source": "8fa3e63f98ed7995e7c934904498bb5b8eba3677",
+    "commit": "84cb70e010227f6452ea35f75143567bf2905b4b",
+    "theorem": "Erdos132W50.Cutoff.two_rare_explicit",
+    "exit_status": 0
+  },
+  "modules": {
+    "OMAStatements/S_erdos_132": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "OMAStatements/S_erdos_132.olean",
+        "OMAStatements/S_erdos_132.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+      "olean_sha256": "4fa760fc73cd06526adfc2413e99a54fb118d65573103aa8f4b50ffa314e48dc",
+      "axioms": {},
+      "stdout_sha256": "4de0df8ddd58321479ad1b3b8adf7707467c72faa360e6f8a419187f562a0e25",
+      "stdout": "OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`\n"
+    },
+    "OMAReductions/R_erdos_132_R1": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "OMAReductions/R_erdos_132_R1.olean",
+        "OMAReductions/R_erdos_132_R1.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "deaa976b81b40616f982732a2da9b56fb3d39d191571ffd44203966879c4aeea",
+      "olean_sha256": "f54b12ad031d33dc5a30a7a38e64de89c33ec9d627c9f5254860f77031f4d245",
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    "factory": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "factory.olean",
+        "factory.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "0b2e2319655e460e55a0ee0a5f55aa3a9c1635a3dbe36b5c74363b5509b26f97",
+      "olean_sha256": "c3f991a8393bb576eaf44da9ecc77a7edb1b38d3e37864a457c8590a55ba3727",
+      "axioms": {},
+      "stdout_sha256": "c88381938843c536dc684264c2f18d67c06da08af6c0d55c67024d1e36aef82b",
+      "stdout": "factory.lean:2013:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:2136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:2171:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:2174:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:4437:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:4443:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:4449:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:4662:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:4868:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:5060:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:5076:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nfactory.lean:5283:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n"
+    },
+    "OMAReductions/R_erdos_132_R2": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "OMAReductions/R_erdos_132_R2.olean",
+        "OMAReductions/R_erdos_132_R2.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477",
+      "olean_sha256": "1c586f0573b64dcdaefea56fcb0bfc9ef6b47767214efc9b342aa00bda8cfb16",
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    "OMAReductions/R_erdos_132_R2_H1_R1": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "OMAReductions/R_erdos_132_R2_H1_R1.olean",
+        "OMAReductions/R_erdos_132_R2_H1_R1.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "1922f40110ba8a48674dfeeb78c38243242756bc2a26a1e1186694d9bd85e110",
+      "olean_sha256": "b0e54a2f0e1fc18e1b81ea3ac5f92bc5ab44314d951dcfd33634b9377197428d",
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    "RankOneW50": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "RankOneW50.olean",
+        "RankOneW50.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "1e1d0925c9d3731ca4f4ccf2b8777173bc4b1d68650d0cb8f87d1627c5bcad14",
+      "olean_sha256": "12201061e446b11e46ca1a074ee3191a373c736f0d7544c03bc951268503cf8b",
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    "TwoRareCutoff": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "TwoRareCutoff.olean",
+        "TwoRareCutoff.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "30422b91130b9c9565f78b3cfca581c8d799e269fd44e5f200b56ae56f8780de",
+      "olean_sha256": "217c33b80ef8bd927043d68daed90cecae023f9bd637c4d0e3d2316565f0708c",
+      "axioms": {
+        "Erdos132W50.Cutoff.two_rare_above_cutoff": "propext, Classical.choice, Quot.sound"
+      },
+      "stdout_sha256": "4cf2217be096a0772654ced85612cb24ed980852ad0eaa59b7faf39d7b8b5ad7",
+      "stdout": "'Erdos132W50.Cutoff.two_rare_above_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "SharpTwoLayer": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "SharpTwoLayer.olean",
+        "SharpTwoLayer.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "6f3f89450c4f58fc809e4d5c7a9fe1466326ef60610b9e8dc795759014ea60d6",
+      "olean_sha256": "2939d3be70e10fee0033e137993656714d6f31ac4f329503bb506da5c1abb53b",
+      "axioms": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    "SharpTwoJoined": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "SharpTwoJoined.olean",
+        "SharpTwoJoined.lean"
+      ],
+      "exit_status": 0,
+      "source_sha256": "0eab36bfa77c355fbf1bd52b23b818699a4530d3743615eb5576314fcfa28f98",
+      "olean_sha256": "f193f4366a063b59bcaf010c6221932cd072adaeb94343ecf3cb70c351c2f601",
+      "axioms": {
+        "Erdos132W50.Cutoff.two_rare_explicit": "propext, Classical.choice, Quot.sound"
+      },
+      "stdout_sha256": "43dc586e9f7f053ecea5591343d1f8191db7ebbc71d1af1db5ced7a5d98910f0",
+      "stdout": "'Erdos132W50.Cutoff.two_rare_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  }
+}
