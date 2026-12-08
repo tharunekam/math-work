@@ -38,12 +38,28 @@ function startup(limit) {
   }
   return same
 }
+
+function recordRestrictions() {
+  const ranks=[39,40,42,46,49,53,55,56,57]
+  return [3,5,9,17,33].map(length=>{
+    const radius=Math.floor(Math.log2(length-1)),allowed=[]
+    for (let v=34;v<=57;v++) if (!ranks.some(r=>v<=r && r<=v+radius)) allowed.push(v)
+    return {length,allowedHalfStepValuationsThrough57:allowed,allLargerValuations:'at least 58'}
+  })
+}
+
 function verify() {
   const a=differences(phase31,2**31),b=differences(phase34,2**34)
-  const small=startup(82)
+  const small=startup(138)
+  const startupRecordBits=[91,93,103,111,119,127,133,135,137].map(e=>{
+    let front=1n
+    for(let t=0;t<4+(e-1)/2;t++) front^=(front<<1n)|(front<<2n)
+    return Number((front>>BigInt(e))&1n)
+  })
+  if(startupRecordBits.some(Boolean)) throw Error("small surviving half-size fails a published gate")
   if (String(small)!=='8' || a.orderedNonzeroDifferences!==72 || a.multiplicities[1]!==72 ||
       b.orderedNonzeroDifferences!==100 || b.threeTermProgressions.length!==0 ||
       b.multiplicities[1]!==92 || b.multiplicities[2]!==6 || b.multiplicities[3]!==2) throw Error('census')
-  return {rank31:a,rank34:b,positiveAgreementThrough82:small}
+  return {rank31:a,rank34:b,positiveAgreementThrough138:small,startupRecordBits,recordRestrictions:recordRestrictions()}
 }
 if (typeof module!=='undefined' && require.main===module) console.log(JSON.stringify(verify(),null,2))
