@@ -1,0 +1,111 @@
+name: Erdős 1052 valuation proofs
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: ['verification/erdos1052/registered-valuation/check-request.json']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+      REQUEST: verification/erdos1052/registered-valuation/check-request.json
+    steps:
+      - name: Check out the proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: verification/erdos1052/registered-valuation
+      - name: Read proof and checker revisions
+        id: pins
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          request = json.loads((Path('work')/os.environ['REQUEST']).read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', request['upstream'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as outputs:
+              print('upstream='+request['upstream'], file=outputs)
+          PY
+      - name: Check out the stock checker and catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.upstream }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+      - name: Read the formal-conjectures pin
+        id: fc
+        run: |
+          python3 -c 'import json; print("revision="+json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])' >> "$GITHUB_OUTPUT"
+      - name: Check out the upstream formal project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.fc.outputs.revision }}
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          url=https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 "$url" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Prepare complete official imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build FormalConjecturesUtil FormalConjecturesForMathlib 'FormalConjectures.ErdosProblems.«1052»'
+      - name: Run the unmodified proof checker on each exact source
+        working-directory: checker
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          work = Path('../work')
+          request = json.loads((work/os.environ['REQUEST']).read_text())
+          folder = (work/os.environ['REQUEST']).parent
+          results = Path('../results')
+          results.mkdir()
+          Path('proofs').mkdir(exist_ok=True)
+          failures = []
+          for proof in request['proofs']:
+              name = proof['id']
+              assert re.fullmatch(r'Erdos1052\.erdos_1052(?:\.R[0-9]+\.H[1-4])+', name)
+              data = (folder/'proofs'/(name+'.lean')).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == proof['sha256']
+              target = Path('proofs')/(name+'.lean')
+              target.write_bytes(data)
+              verdict = results/(name+'.json')
+              with (results/(name+'.log')).open('w') as log:
+                  checked = subprocess.run(['bash','tools/check.sh',str(target),str(verdict.resolve())],stdout=log,stderr=subprocess.STDOUT)
+              if checked.returncode or not verdict.exists() or json.loads(verdict.read_text()).get('verdict') != 'accepted':
+                  failures.append(name)
+          (results/'request.json').write_text(json.dumps(request, indent=2)+'\n')
+          if failures:
+              raise SystemExit('Failed: '+', '.join(failures))
+          PY
+      - name: Save raw stock-checker verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-valuation-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+
