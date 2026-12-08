@@ -1,0 +1,3 @@
+# More E220-derived marked E272/15 families through E334 and E484
+
+This archive extends the two cyclic E272 classes archived under computations/cyclic-restored-334/. The 54 distinct parent indices tested here have no E484/c13 extension along the nested E334/c11 deletion route. E272 words have the marked pair at 0,1. The binary and ternary complete link branches agree on every physical link. A candidate surviving the terminal colour inequalities, including any bounded-search exhaustion, would remain open. There were no such cases in this packet. The program verifies every recorded per-parent output and deduplicates the complete rank-sixteen roster across paths. Run node verify.cjs.
