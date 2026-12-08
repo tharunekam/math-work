@@ -1,0 +1,137 @@
+name: Check the named force-127 submission-fork commit
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-force127-named-fork.yml
+      - verification/erdos1052/force127/windows-named-fork-1407/prepare.py
+      - verification/erdos1052/force127/windows-named-fork-1407/source-bindings.json
+      - verification/erdos1052/force127/proof-direct.lean
+concurrency:
+  group: force127-named-78d5f36c888d0d57afb12e9c9e76d28c08ab8dff
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 240
+    env:
+      PACKET: stock-packet
+      HELPERS: drivers/verification/erdos1052/session-a091-terminals
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Preserve exact proof bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the recording driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/force127/windows-named-fork-1407/
+            /verification/erdos1052/force127/proof-direct.lean
+      - name: Check out the pinned clean-commit recording driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: recorder
+          ref: 35c1c632b20fce3eca73812fef2f4f007b37fa58
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/registered83-5382
+      - name: Check out the exact independently accepted platform tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: drivers
+          ref: a4c5852c7f9e68e9bda290ea26514e3007cf6735
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-a091-terminals
+      - name: Check out the named submission-fork commit and all twelve registered ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 78d5f36c888d0d57afb12e9c9e76d28c08ab8dff
+          path: checker
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - name: Verify the actual fork commit, its one-byte edit and all canonical sources
+        run: python -X utf8 -I research/verification/erdos1052/force127/windows-named-fork-1407/prepare.py
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out pinned native toolchain loader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore the exact native Lean release and pinned Mathlib
+        run: python -X utf8 -I "$env:HELPERS/windows_setup.py"
+      - name: Install the POSIX tools used by stock check.sh
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prebuild the full import chain and invoke the unchanged canonical checker
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc "$env:HELPERS/windows_stock.sh"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify the exact proof, kernel verdict and axiom audit
+        shell: python {0}
+        run: |
+          import hashlib, json
+          from pathlib import Path
+          root = Path('results')
+          binding = json.loads((root / 'source-bindings.json').read_bytes())
+          target = Path(binding['proof_path']).stem
+          folder = root / target
+          receipt = json.loads((folder / 'verdict.json').read_bytes())
+          invocation = json.loads((folder / 'checker-command.json').read_bytes())
+          provenance = json.loads((folder / 'provenance.json').read_bytes())
+          assert receipt['verdict'] == 'accepted' and receipt['ok'] and receipt['errors'] == []
+          assert receipt['theorem'] == 'OMA.solution' and receipt['target'] == binding['target']
+          assert receipt['reason'] == 'kernel accepted; axioms within propext, Classical.choice, Quot.sound'
+          assert invocation['exit'] == 0 and invocation['command'][:3] == ['bash', 'tools/check.sh', binding['proof_path']]
+          assert provenance['commit'] == binding['candidate'] and provenance['base'] == binding['base']
+          assert provenance['sha256'] == hashlib.sha256((folder / 'submitted.lean').read_bytes()).hexdigest() == binding['sha256']
+          assert provenance['accepted'] is True
+          assert 'warning:' not in receipt.get('log', '').lower()
+      - name: Preserve exact inputs, diagnostics and stock verdicts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: force127-named-fork-clean-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
