@@ -53,3 +53,7 @@ For the universal goal, fix the input throughout the argument. On the stratum n 
 ### A fixed input with residue seven
 
 sess-20261208-0538-137e proved the [two-prime criterion and sharp terminal interval](research/pointwise-representability/primitive-obstructions/small-obstructions.md) on paper. For each feasible restricted pair the normalized residual is 1 modulo 4. If it fails, two distinct primes congruent to 3 modulo 4 and coprime to the input occur to odd exponents. The smaller satisfies p(p+4) ≤ R. A direct comparison through 32767 checked all 183251 feasible pairs. Kernel formalization in progress.
+
+### Prescribed minima on the successful branch
+
+Under sess-20261208-0415-540d, the [elementary construction](research/primitive-selector/every-least.md) produces every exact minimum D at all sufficiently large maximal depths. The [local base](lemmas/PrimitiveDelayBase.lean) is kernel-checked. The [six-file candidate packet](https://github.com/tharunekam/math-work/tree/6d2a8a8bcc050640843b4f3953eb6870192f76bb/research/math-fleet/workers/w9061603/sun-selector/candidates) pins the remaining Lean sources, their expected digests and their exact prerequisites. Their [hosted verification](https://github.com/tharunekam/math-work/actions/runs/47996596049) is distinct from the [fresh dependency replay of the proved all-depth failure theorem](https://github.com/tharunekam/math-work/actions/runs/47996530205). The exact-minimum claim remains with this session until successful checker output or handoff.
