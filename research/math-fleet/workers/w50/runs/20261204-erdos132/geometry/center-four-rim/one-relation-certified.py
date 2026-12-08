@@ -16,7 +16,7 @@ trial=runpy.run_path(str(Path(__file__).with_name('one-relation-trial.py')))
 ctx=fmpz_mpoly_ctx.get(('x','y','w'));x,y,w=ctx.gens();O=ctx.constant(0);I=ctx.constant(1)
 rel=w*w-w+1
 def check(model,p,alpha,beta):
-    zeta=int(sorted(a for a,b in nmod_poly([1,-1,1],p).roots())[0])
+    zeta=min(int(a) for a,b in nmod_poly([1,-1,1],p).roots())
     D=x*y
     if model=='radius': rim=[(D,D),(D*w,D*(1-w)),(D*x,y),(D*y,x)]
     if model=='isosceles':rim=[(D,D),(D*x,y),(y,D*x),(D*y,x)]
