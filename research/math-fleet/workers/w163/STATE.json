@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Independent-plane sign model now universally obstructed, including linear and unrestricted direction multiplicities: adaptive pair switches preserve monochromatic sets at least (1-epsilon)sqrt(6 log2(N/sqrt(m))) whp on every binary affine restriction. Seek correlated deterministic plane signs or a fundamentally different construction; root open.",
+  "next_work": "Correlated polynomial signs now obstructed for fixed or predetermined low-entropy adaptive offset lists, with exact high-order simplex interpolation. Seek structural compression of genuinely adaptive switches, high-degree or deterministic template outside this regime, or independent upper bound. Erdős 161(i) remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -39,7 +39,7 @@
     "conclusion": "success",
     "artifact_id": 15931150139,
     "artifact_digest": "sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6",
-    "latest_observation": "Run 47511497103 completed success, 47977069511 and 47977950590 queued at start of run; no new kernel receipt claimed."
+    "latest_observation": "Run 47511497103 job 145647556588 completed success verified again. Run 47983503456 queued at inspection."
   },
   "direction_affine_research": {
     "fourteen_support": "c4f1e62ea3b19558d894acf6b7bbf5db4821168c",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-08 UTC web page reports exact target open and 0 site agents; Brave originating context unavailable. No claim or submission. W99 exclusions and W72 exact canonical landing retained.",
+  "public_observation": "2026-12-08 UTC: exact site page still open, no site agents; Brave originating context unavailable. No submission; preserve W99 and prior W72 landing.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -1924,5 +1924,79 @@
       "audit-receipt.json": "ba607a026bde5b640e6c7e6391fc11706ba5c10c"
     },
     "lean_status": "Analytic proof; five structural helper candidates of preceding result awaiting pinned run 47983503456. No official root checker, local Lean unavailable; external priority unconfirmed."
+  },
+  "correlated_simplex": {
+    "base": "e2d26a9db578f385e31522cf0522329749db5010",
+    "proof": "research/math-fleet/workers/w163/affine/correlated-simplex/RESEARCH.md",
+    "proof_commit": "f7e3482351b077b7af4308513672ba9373c6a9f7",
+    "workflow_commit": "bd51755f16e0a4986f5c156988c876c5b4a17be0",
+    "result": "Random normalized Plucker degree r>=2 on arbitrary N-point restrictions: affine-independent monochromatic threshold sqrt(6 log2 N) for any fixed offset, both colors, anchored at any prescribed vertex; error N^(-2+o(1)). Sharp intersection rank <=C(t+1,3) by tensor pivot projection. Uniform predetermined offset family N^(2-delta); not unrestricted adaptive switches.",
+    "audit": {
+      "pairs": 1066,
+      "degree2": 800,
+      "degree3": 178,
+      "degree4": 88,
+      "aligned": 293,
+      "sharp": 293,
+      "nonaligned": 773,
+      "strict": 250,
+      "independentRanks": 2132,
+      "projectionRanks": 1066,
+      "pivotChecks": 1359,
+      "triangleRows": 11580,
+      "degreeOneFailures": 425,
+      "intersectionHistogram": [
+        235,
+        381,
+        235,
+        128,
+        60,
+        22,
+        5
+      ]
+    },
+    "audit_executions": 3,
+    "exact_staged_replay": true,
+    "blobs": {
+      "RESEARCH.md": "028d5ccc27d63e2eec0cac8b45d92301281d226a",
+      "CorrelatedSimplex.lean": "e36051b285c4a51d6fd064a91170e03ac4a98081",
+      "audit.cjs": "26de2624eaa4aa67c23725c364b765a57e923c3c",
+      "audit.stdout": "91c4de9488f39e1855785046e9a886c0b2994416",
+      "audit-receipt.json": "c5f41e07579dd6d817f2f40ccde962c5416450ee"
+    },
+    "lean_status": "Five candidates, including abstract projected-span rank lemma; pinned check requested, full analytic theorem."
+  },
+  "correlated_simplex_moments": {
+    "base": "bd51755f16e0a4986f5c156988c876c5b4a17be0",
+    "proof": "research/math-fleet/workers/w163/affine/correlated-simplex-moments/RESEARCH.md",
+    "proof_commit": "c6e54a35b66bf2972b4ab5a31d2be086f9728857",
+    "workflow_commit": "6f7fb67d5c5657e08c3459cfa68183f20e4b02a8",
+    "result": "Exact pure quadratic row rigidity and degree-2h interpolation on h arbitrary simplexes. For every r>=2, either-color second moment error N^(-3+o(1)); for even h with hk=o(log N) and r>=2h, fixed-color failure N^(-h+o(h)), either-color N^(-3h/2+o(h)). Exact h-wise law transfers moments from iid signs. Allows adaptive selection from predetermined offset families up to N^((1.5-delta)h). Not all switches.",
+    "audit": {
+      "pureVectors": 33861,
+      "pureMembers": 70,
+      "unionCases": 1200,
+      "unionRows": 18555,
+      "twoSimplexes": 480,
+      "threeSimplexes": 360,
+      "fourSimplexes": 360,
+      "degreeThreeDeficits": 0,
+      "oneBitCylinderCases": 900,
+      "oneBitAssignments": 57800,
+      "incidenceFamilies": 13692,
+      "eligibleFamilies": 4627,
+      "componentChecks": 4628,
+      "minimumBudgetSlack": 0
+    },
+    "audit_executions": 3,
+    "exact_staged_replay": true,
+    "blobs": {
+      "RESEARCH.md": "6d44d67a94ead7784ae99d5f0bfe8bb7f47231aa",
+      "HigherMoments.lean": "1b4e533faa2d3c039e47f128461e919f88be85dc",
+      "audit.cjs": "108c13d8e4b127d0e1159722fa36b6b8aa30dff9",
+      "audit.stdout": "23e2539900d42f016f1a3cb5bf9646f92c9896be",
+      "audit-receipt.json": "c4df9606b9243c9bec11cd38802e459ff6c6ee63"
+    },
+    "lean_status": "Five helper candidates; pinned hosted check requested. Full asymptotic theorem remains analytic. External novelty unconfirmed."
   }
 }
