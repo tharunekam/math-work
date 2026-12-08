@@ -1,0 +1,7 @@
+import SevenSmallData
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.MaximumCommonPrime.Small
+theorem block_9 : ∀ a : Fin 7, ∀ j : Fin 46, Entry (63+a.val) j.val := by decide +kernel
+#print axioms block_9
+end A154258.MaximumCommonPrime.Small
