@@ -22,6 +22,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/MetricPrimePlace.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/EighteenClebsch.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/eighteen-clebsch.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/NineteenProjection.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/clebsch-digits.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/nineteen-projections.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,6 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           node five-roots-sixteen/eighteen-clebsch.mjs
+          node five-roots-sixteen/nineteen-projections.mjs
           node eight-site-trace-replay.mjs
           node two-phase-five-site.mjs
           node quadratic-equilateral-census.mjs
@@ -72,7 +76,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           failed=0
-          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch; do
+          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch NineteenProjection; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/$mod.lean" "$mod.lean"
             sha256sum "$mod.lean" | tee -a ../receipts/sources.txt
             echo "lake env lean -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
@@ -88,7 +92,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4)]:
+          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4),('NineteenProjection',4)]:
               assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',Path(mod+'.lean').read_text())
               rows=[l for l in Path('../receipts',mod+'.stdout').read_text().splitlines() if 'axioms' in l]
               assert len(rows)==expected,rows
