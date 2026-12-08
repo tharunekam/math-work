@@ -1,0 +1,97 @@
+name: Stock-check W103's regular-factor proof on its clean submission fork
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-erdos552-factor-fork.yml']
+permissions:
+  contents: read
+env:
+  TARGET: proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean
+jobs:
+  stock:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 878c190ff7109b364f1088b735b0b9b4eb0208de
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos552.erdos_552.parts.ii.R2.lean
+            /reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.lean
+            /reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean
+            /proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd880de4237f5fb4c5bcabd40358eeb6a18584aa
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean
+            /verification/oma-publication/receipts/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.json
+            /verification/oma-publication/reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean
+      - name: Bind the single added source, its landed prerequisite and its original accepted verdict
+        run: |
+          set -euo pipefail
+          mkdir receipt
+          test "$(git -C canonical rev-list --parents -n 1 HEAD)" = "878c190ff7109b364f1088b735b0b9b4eb0208de 8bde40409aeb892d50fd8e83bbc9b64067f7de02"
+          test "$(git -C canonical diff-tree --no-commit-id --name-status -r HEAD)" = "$(printf 'A\t%s' "$TARGET")"
+          test "$(git -C canonical rev-parse "HEAD:$TARGET")" = "756fbf60b77412f8c7f06880bc99f839bb5edef1"
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean)" = "85dabc01ee22d333069987f3206526bf4604fbbd"
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = "811104a5e4640936c6756b6af84cebb84c13f9bc"
+          test -z "$(git -C canonical status --porcelain --untracked-files=no)"
+          cmp "canonical/$TARGET" "archive/verification/oma-publication/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean"
+          cmp "canonical/reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean" "archive/verification/oma-publication/reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean"
+          echo "85cdd9c1be8d9f0d3ae6a8d46707b74de9517d3de35362007d2fee42abdf5a07  canonical/$TARGET" | sha256sum -c -
+          echo "1cc1be2e0d79e537325adb90d661a532616dfee0df60755cf5b67f43334bc9d3  archive/verification/oma-publication/receipts/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.json" | sha256sum -c -
+          jq -e '.ok and .verdict=="accepted" and .theorem=="OMA.solution"' "archive/verification/oma-publication/receipts/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.json"
+          git -C canonical rev-parse HEAD >receipt/fork-commit
+          git -C canonical rev-parse HEAD^ >receipt/canonical-base
+          git -C canonical diff-tree --no-commit-id --name-status -r HEAD > receipt/one-file-diff.tsv
+          cp "archive/verification/oma-publication/receipts/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.json" receipt/original-verdict.json
+          cp "canonical/$TARGET" receipt/Solution.lean
+          cd canonical
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../receipt/current-lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact compiler and reproduce the original stock checker
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version.txt
+          lake exe cache get >../receipt/cache.log 2>&1 || { tail -45 ../receipt/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cd ../canonical
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/receipt"
+          echo "bash tools/check.sh $TARGET $out/verdict.json" | tee "$out/command.txt"
+          rc=0
+          bash tools/check.sh "$TARGET" "$out/verdict.json" >"$out/checker.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/exit-status.txt"
+          cat "$out/checker.log" "$out/verdict.json"
+          test "$rc" -eq 0
+          jq -e '.ok and .verdict == "accepted" and (.errors|length)==0 and .theorem=="OMA.solution"' "$out/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos552-regular-factor-clean-stock
+          path: receipt/
