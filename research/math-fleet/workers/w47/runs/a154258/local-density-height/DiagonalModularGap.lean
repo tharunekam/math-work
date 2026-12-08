@@ -24,7 +24,6 @@ theorem omitted_diagonal_residue (p c : ℕ) [Fact p.Prime] (hp : 5<p)
   have e := diagonal_conic t c
   rw [ht] at e
   have mapped := congrArg (fun v : ℤ => (v : ZMod p)) e
-  dsimp only at mapped
   push_cast at mapped
   rw [he] at mapped
   exact hh _ mapped
