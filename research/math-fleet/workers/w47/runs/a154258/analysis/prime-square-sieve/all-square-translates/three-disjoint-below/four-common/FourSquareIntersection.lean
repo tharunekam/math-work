@@ -1,7 +1,8 @@
 import PatternReduction
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.FinCases
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
