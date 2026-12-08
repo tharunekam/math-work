@@ -72,8 +72,8 @@ theorem named_spokes_or_equidistant {C : Type} (spoke : Pin → C) (named : C �
   cases three_or_three (fun i => Classical.em (named (spoke i))) with
   | inl h => exact .inl h
   | inr h =>
-    obtain ⟨i,j,k,ij,ik,jk,hi,hj,hk⟩ := h
-    exact .inr ⟨spoke i,i,j,k,ij,ik,jk,rfl,one j i hj hi,one k i hk hi⟩
+    exact match h with
+    | ⟨i,j,k,ij,ik,jk,hi,hj,hk⟩ => .inr ⟨spoke i,i,j,k,ij,ik,jk,rfl,one j i hj hi,one k i hk hi⟩
 
 /-- Three distinct probe locations cannot all be among two excluded endpoints. -/
 private theorem three_not_two {A : Type} {a b c x y : A}
@@ -110,8 +110,8 @@ theorem three_unaffected {A : Type} (pin : Pin → A)
   cases three_or_three cover with
   | inl h => exact h
   | inr h =>
-    obtain ⟨i,j,k,ij,ik,jk,hi,hj,hk⟩ := h
-    exact False.elim (three_not_two (fun e => ij (inj i j e)) (fun e => ik (inj i k e))
+    exact match h with
+    | ⟨i,j,k,ij,ik,jk,hi,hj,hk⟩ => False.elim (three_not_two (fun e => ij (inj i j e)) (fun e => ik (inj i k e))
       (fun e => jk (inj j k e)) hi hj hk)
 
 #print axioms three_or_three
