@@ -1,0 +1,55 @@
+name: Read current filing, fork and worker records for three registered targets
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - 'research/math-fleet/workers/w9061624/research/multi-target-intake.py'
+      - '.github/workflows/w9061624-multi-target-intake.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/multi-target-intake.py
+          persist-credentials: false
+      - name: Read desk status, earliest signed filings, and public pending paths
+        id: site
+        continue-on-error: true
+        run: python3 'research/math-fleet/workers/w9061624/research/multi-target-intake.py' site
+      - name: Inspect the original arXiv contributor's named branches
+        id: original
+        continue-on-error: true
+        run: python3 'research/math-fleet/workers/w9061624/research/multi-target-intake.py' original-author
+      - name: Read all submission-fork branch trees and current canonical main
+        id: fork
+        continue-on-error: true
+        run: python3 'research/math-fleet/workers/w9061624/research/multi-target-intake.py' fork
+      - name: Archive current numbered-worker claims and both control registries
+        id: worker
+        continue-on-error: true
+        run: python3 'research/math-fleet/workers/w9061624/research/multi-target-intake.py' worker
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-target-priority-and-worker-records-${{ github.run_id }}
+          path: result
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check inventory coverage
+        if: always()
+        shell: bash
+        env:
+          SITE: ${{ steps.site.outcome }}
+          ORIGINAL: ${{ steps.original.outcome }}
+          FORK: ${{ steps.fork.outcome }}
+          WORKER: ${{ steps.worker.outcome }}
+        run: |
+          for outcome in "$SITE" "$ORIGINAL" "$FORK" "$WORKER"; do
+            [[ "$outcome" == success ]] || exit 1
+          done
