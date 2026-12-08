@@ -10,7 +10,7 @@ def bit (m : Mask) (i : Fin 5) : Nat := if m.val.testBit i.val then 1 else 0
 def five (f : Fin 5 → Nat) := f 0 + f 1 + f 2 + f 3 + f 4
 def edge (m : Mask) (i : Fin 5) := bit m i * bit m (i + 1)
 def noDiagonal (m : Mask) := ∀ i : Fin 5, bit m i * bit m (i + 2) = 0
-instance (m : Mask) : Decidable (noDiagonal m) := inferInstanceAs (Decidable (∀ i : Fin 5, _))
+instance (m : Mask) : Decidable (noDiagonal m) := inferInstanceAs (Decidable (∀ _i : Fin 5, _))
 def present (m : Mask) : Nat := if m = 0 then 0 else 1
 def inside (m : Mask) (n : Nat) := if m = 0 then 0 else n
 def occupied (p : Site) : Nat := if p.1 = 0 ∧ p.2 = 0 then 0 else 1
@@ -76,7 +76,7 @@ theorem support_le_eleven (s : List Site)
       (fun p => inside p.1 (bit p.2 j) + inside p.1 (bit p.2 j))
       (fun p hp => hit_bound p.1 (p.2.val.testBit j.val) (cycle p hp))
     rw [five_total,add] at cap
-    unfold five at cap
+    simp only [five] at cap
     have h0 := join 0 j
     have h1 := join 1 j
     have h2 := join 2 j
@@ -86,7 +86,7 @@ theorem support_le_eleven (s : List Site)
   have bound := mono s (fun p => occupied p + five (fun j => inside p.1 (bit p.2 j)))
     (fun p => present p.1 + five (bit p.2)) (fun p _ => union_bound p.1 p.2)
   rw [add,add,five_total,support] at bound
-  unfold five at bound
+  simp only [five] at bound budget
   have h0 := three 0
   have h1 := three 1
   have h2 := three 2
