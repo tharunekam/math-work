@@ -8,8 +8,8 @@ P=Path(__file__).parent;T=runpy.run_path(str(P/'trace-intersections.py'));C=T['C
 def frame(raw):
     a=min(i for z in raw for i,j,c in z);b=min(j for z in raw for i,j,c in z)
     return [C.from_dict({(i-a,j-b):int(c) for i,j,c in z}) for z in raw]
-def dimension_one(model,index,swap=False):
-    bank=json.loads((P/('factors-%d.json'%model)).read_text())['factors'];d=json.loads((P/('generic-%d.json'%model)).read_text());row=bank[index]
+def dimension_one(model,index,swap=False,coordinates=None):
+    bank=json.loads((P/('factors-%d.json'%model)).read_text())['factors'];d=json.loads((coordinates if coordinates is not None else P/('generic-%d.json'%model)).read_text());row=bank[index]
     if swap:
         row={**row,'poly':[[b,a,c] for a,b,c in row['poly']]}
         d['pins']=[[b,a] for a,b in d['pins']]
