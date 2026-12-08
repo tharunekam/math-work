@@ -1,7 +1,7 @@
 name: Check W877 Erdős 159 research lemmas
 'on':
   push:
-    branches: [research/math-fleet/w877]
+    branches: [research/math-fleet/w877, support/w877-affine-receipt-47718268470]
     paths:
       - .github/workflows/w877-check.yml
       - research/math-fleet/workers/w877/lean/PentagonCorona.lean
@@ -309,7 +309,19 @@ jobs:
                       raise ValueError("historical module digest mismatch")
                   target = formal / source.name
                   shutil.copyfile(source, target)
-                  (check / "source.sha256").write_text(f"{expected_sha}  {target.name}\n")
+                  # Keep the immutable W41 input and the exact compiler input distinct.
+                  # The pinned Mathlib adds on the right in add_le_add_left.
+                  if name == "C4PentagonPackingPower":
+                      old = "  exact ⟨P,hp,hreal.le.trans (add_le_add_left hb _)⟩"
+                      new = "  exact ⟨P,hp,by linarith only [hreal, hb]⟩"
+                      original_text = source.read_text()
+                      if original_text.count(old) != 1:
+                          raise ValueError("W41 compatibility patch anchor mismatch")
+                      target.write_text(original_text.replace(old, new, 1))
+                      shutil.copyfile(source, check / "original.lean")
+                      shutil.copyfile(target, check / "compiled.lean")
+                      (check / "original.sha256").write_text(f"{expected_sha}  {source.name}\n")
+                  (check / "source.sha256").write_text(f"{digest(target)}  {target.name}\n")
                   olean = lean_lib / (name + ".olean")
                   status = execute(label, ["lake", "env", "lean", "-DwarningAsError=true",
                                            "-o", str(olean.relative_to(formal)), target.name])
@@ -330,7 +342,7 @@ jobs:
               "Erdos159Research.pentagon_remainder_le_three_halves",
           ]
           prior = formal / (prior_name + ".lean")
-          prior.write_text("import C4EdgeBound\nimport C4PentagonDeletion\nimport C4PentagonPackingPower\n\n"
+          prior.write_text("import C4EdgeBound\nimport C4PentagonDeletion\nimport C4PentagonPackingPower\n\n/-! Audit the inherited W41 bounds used by W877. -/\n\n"
                            + "".join("#print axioms " + n + "\n" for n in required_names[prior_name]))
           try:
               label = receipt / prior_name
