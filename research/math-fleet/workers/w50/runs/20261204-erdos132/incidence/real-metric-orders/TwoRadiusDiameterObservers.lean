@@ -529,6 +529,50 @@ theorem common_midpoint_of_opposite_cross_distances (m n v w : Plane)
   · exact congrArg Prod.fst eq
   · exact congrArg Prod.snd eq
 
+
+private theorem zero_squareDist {p q : Point} (h : squareDist p q = 0) : p = q := by
+  unfold squareDist at h
+  have xx : (p.1-q.1)^2 = 0 := by nlinarith [sq_nonneg (p.1-q.1),sq_nonneg (p.2-q.2)]
+  have yy : (p.2-q.2)^2 = 0 := by nlinarith [sq_nonneg (p.1-q.1),sq_nonneg (p.2-q.2)]
+  exact Prod.ext (sub_eq_zero.mp (by simpa using xx)) (sub_eq_zero.mp (by simpa using yy))
+
+private theorem parallel_equal_norm {v w : Point} (equal : normSq v = normSq w)
+    (parallel : v.1*w.2-v.2*w.1 = 0) : w = v ∨ w = -v := by
+  have factor : squareDist w v * squareDist w (-v) =
+      (normSq v-normSq w)^2 + 4*(v.1*w.2-v.2*w.1)^2 := by
+    dsimp [squareDist,normSq] <;> ring
+  rw [equal,parallel] at factor
+  have zero : squareDist w v * squareDist w (-v) = 0 := by simpa using factor
+  exact (mul_eq_zero.mp zero).imp zero_squareDist zero_squareDist
+
+private theorem opposite_caps {m n v : Point}
+    (cap : squareDist (m+v) (n-v) ≤ 4*normSq v)
+    (cap' : squareDist (m-v) (n+v) ≤ 4*normSq v) : m = n := by
+  change ((m.1+v.1)-(n.1-v.1))^2 + ((m.2+v.2)-(n.2-v.2))^2 ≤
+    4*(v.1^2+v.2^2) at cap
+  change ((m.1-v.1)-(n.1+v.1))^2 + ((m.2-v.2)-(n.2+v.2))^2 ≤
+    4*(v.1^2+v.2^2) at cap'
+  apply zero_squareDist
+  unfold squareDist
+  nlinarith [sq_nonneg (m.1-n.1),sq_nonneg (m.2-n.2)]
+
+/-- For genuine diameters, parallel directions are handled by the cross-distance bounds.
+    The two inequalities for the other endpoints follow from the opposite equalities. -/
+theorem common_midpoint_of_diametral_cross_distances (m n v w : Point)
+    (equal : normSq v = normSq w)
+    (same : squareDist (m+v) (n+w) = squareDist (m-v) (n-w))
+    (other : squareDist (m+v) (n-w) = squareDist (m-v) (n+w))
+    (cap : squareDist (m+v) (n+w) ≤ 4*normSq v)
+    (cap' : squareDist (m+v) (n-w) ≤ 4*normSq v) : m = n := by
+  by_cases h : v.1*w.2-v.2*w.1 = 0
+  · rcases parallel_equal_norm equal h with eq|eq
+    · subst w
+      exact opposite_caps cap' (other.ge.trans cap')
+    · rw [eq,add_neg_eq_sub,sub_neg_eq_add] at same
+      rw [eq,add_neg_eq_sub] at cap
+      exact opposite_caps cap (same.ge.trans cap)
+  · exact common_midpoint_coordinates m n v w h same other
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -539,5 +583,6 @@ theorem common_midpoint_of_opposite_cross_distances (m n v w : Plane)
 #print axioms no_three_at_diameter_pins
 #print axioms common_midpoint_coordinates
 #print axioms common_midpoint_of_opposite_cross_distances
+#print axioms common_midpoint_of_diametral_cross_distances
 
 end Erdos132.TwoRadiusDiameterObservers
