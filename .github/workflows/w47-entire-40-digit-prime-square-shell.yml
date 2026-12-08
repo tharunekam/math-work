@@ -1,0 +1,44 @@
+name: Close the entire 16,349-input H2 shell above a 40-digit prime square
+on:
+  push:
+    branches: [verification/w47-entire-40-digit-prime-square-shell]
+    paths: ['.github/workflows/w47-entire-40-digit-prime-square-shell.yml']
+permissions:
+  contents: write
+jobs:
+  prove:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 055b8a5474b63d8c28e41823b681303af9bad548
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-whole-prime-square-shell.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certify-competing-residuals.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/complete-prime-square-B16-candidates.json
+      - name: Install PARI to construct elliptic proofs
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends pari-gp pari-seadata
+      - name: Prove each terminal and independently verify every eligible original input
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_PIN: 055b8a5474b63d8c28e41823b681303af9bad548
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_PIN"
+          mkdir -p receipt
+          gp --version >receipt/pari-version.txt 2>&1
+          python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-whole-prime-square-shell.py produce | tee receipt/native.log
+          test -s receipt/whole-shell-B16-receipt.json
+      - name: Preserve every certificate and numerical witness receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-40-digit-prime-square-shell
+          path: receipt/
+          retention-days: 90
