@@ -27,8 +27,8 @@ theorem total_and_loss (ds : List Nat) (h : ∀ d, d ∈ ds → d ≤ 5) :
   induction ds with
   | nil => decide
   | cons d ds ih =>
-    have hd : d ≤ 5 := h d (by simp)
-    have hds : ∀ e, e ∈ ds → e ≤ 5 := fun e he => h e (by simp [he])
+    have hd : d ≤ 5 := h d (List.Mem.head ds)
+    have hds : ∀ e, e ∈ ds → e ≤ 5 := fun e he => h e (List.Mem.tail d he)
     obtain ⟨sum, tail⟩ := ih hds
     obtain ⟨cap, row⟩ := small_row d hd
     simp only [smallerForks, losses, List.length_cons]
