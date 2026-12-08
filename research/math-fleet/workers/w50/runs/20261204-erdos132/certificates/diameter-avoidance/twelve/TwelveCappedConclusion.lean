@@ -171,16 +171,18 @@ theorem twelve_of_capped_roots
     have exactSpectrum : spectrum B = (spectrum A).erase D := sp
     have sixA : (spectrum A).card=6 := six
     have five : (spectrum B).card=5 := by rw [exactSpectrum,card_erase_of_mem used,sixA]
-    have missing : D∉spectrum B := by rw [exactSpectrum]; simp
+    have missing : D∉spectrum B := by simp [exactSpectrum]
     have capped (r : ℝ) : pairMultiplicity B r≤13 := by
       by_cases hr : r∈spectrum B
       · have short : r∈(spectrum A).erase D := exactSpectrum ▸ hr
         exact (Erdos132.DiameterSeparation.multiplicity_mono sub r).trans (freq r short).le
       · have empty : B.offDiag.filter (fun p => dist p.1 p.2=r)=∅ := by
-          apply eq_empty_iff_forall_notMem.mpr
-          intro p hp
-          obtain ⟨hp,eq⟩ := mem_filter.mp hp
-          exact hr (mem_image.mpr ⟨p,hp,eq⟩)
+          ext p
+          constructor
+          · intro hp
+            obtain ⟨off,eq⟩ := mem_filter.mp hp
+            exact False.elim (hr (mem_image.mpr ⟨p,off,eq⟩))
+          · simp
         simp [pairMultiplicity,empty]
     obtain ⟨d,bd,_,bu⟩ := diameter_data (A:=B) (by omega)
     obtain ⟨H,subH,szH,safeH⟩ := Erdos132.TwelveReduction.seven_in_deletion
