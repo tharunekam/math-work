@@ -52,6 +52,11 @@ for spec in sources:
         assert len(axiom_lists) == 3, entry
         for theorem in ("not_P_of_avoiding", "registered_gap_family", "registered_gap405000000"):
             assert f"'Erickson.EnumeratedPalette.{theorem}' depends on axioms:" in entry["stdout"], theorem
+    if name == "RegisteredRepairs":
+        expected = {"registered_four_bands_780971", "registered_rectangle_780972"}
+        assert len(axiom_lists) == len(expected), entry
+        for theorem in expected:
+            assert f"'Erickson.EnumeratedPalette.{theorem}' depends on axioms:" in entry["stdout"], theorem
     entry["olean_sha256"] = digest((PROJECT / (name + ".olean")).read_bytes())
 receipt["passed"] = True
 (RESULT / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
