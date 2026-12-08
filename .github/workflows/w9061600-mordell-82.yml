@@ -1,0 +1,56 @@
+name: Verify the first Mordell 82 descent lemmas
+on:
+  push:
+    branches: [research/math-fleet/w9061600]
+    paths:
+      - 'research/math-fleet/workers/w9061600/research/**/*.lean'
+      - '.github/workflows/w9061600-mordell-82.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061600/research/
+            research/lefttosolve/oeis-a271648/checker/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile the committed Lean lemmas and audit their axioms
+        run: |
+          set -euo pipefail
+          mkdir receipt
+          inst=work/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $inst" | sha256sum -c -
+          bash "$inst" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/version
+          lake exe cache get Mathlib >../receipt/cache.log 2>&1 || { tail -50 ../receipt/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          src=../work/research/math-fleet/workers/w9061600/research/Elementary.lean
+          sha256sum "$src" | tee ../receipt/source
+          cp "$src" Elementary.lean
+          for name in residues common_divisor_eq_one coprime_coordinates unweighted_cube positive_unit_coefficient negative_unit_coefficient negative_integral_point; do
+            echo "#print axioms Mordell82.$name" >> Elementary.lean
+          done
+          lake env lean -j1 -DElab.async=false Elementary.lean 2>&1 | tee ../receipt/lean.log
+          test "$(grep -c 'depends on axioms:\|does not depend on any axioms' ../receipt/lean.log)" = 7
+          if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' ../receipt/lean.log; then exit 1; fi
+          git -C ../work rev-parse HEAD >../receipt/commit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: elementary-mordell-82
+          path: receipt/
