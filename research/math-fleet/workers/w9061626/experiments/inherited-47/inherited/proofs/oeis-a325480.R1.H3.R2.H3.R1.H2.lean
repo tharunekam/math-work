@@ -337,7 +337,7 @@ private def rankFit (T : Nat) (ranks : List (Nat × Nat)) (point : Nat × Nat) :
   ranks.all fun (t,r) => point.1 % T.gcd t == r % T.gcd t
 
 private def residue (state : State) (pivot : Nat × Int) (u : Nat) (point : Nat × Nat) : Nat :=
-  ((((point.2*((knownPart state pivot*u)%47) : Nat) : Int)-pivot.2) % 47 |>.toNat
+  (((point.2 * (knownPart state pivot * u % 47) : Nat) : Int) - pivot.2) % 47 |>.toNat
 
 private def listsAt (N : Nat) (state : State) (pivot : Nat × Int) (unknown : List Nat) :=
   unknown.map (anchorGroup
