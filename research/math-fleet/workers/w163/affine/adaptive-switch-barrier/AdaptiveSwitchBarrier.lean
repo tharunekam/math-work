@@ -43,4 +43,21 @@ theorem sharedLabelBudget {L A B : Type*} [Fintype L] [Fintype A] [Fintype B]
 #print axioms splitInjective
 #print axioms sharedLabelBudget
 
+-- Exact polynomial division needed for the witness-triple geometric sum.
+theorem cubicFactor (v : ℤ) :
+    v*(v-1)*(v-2) = 6+(v-3)*(v^2+2) := by ring
+
+theorem cubicUpper (v k : ℤ) (hv : 3 ≤ v) (hk : v ≤ k) :
+    v*(v-1)*(v-2) ≤ 6+(v-3)*(k^2+2) := by
+  have ha : 0 ≤ k-v := by omega
+  have hb : 0 ≤ k+v := by omega
+  have hc : v^2 ≤ k^2 := by nlinarith [mul_nonneg ha hb]
+  have hd : 0 ≤ v-3 := by omega
+  have he : v^2+2 ≤ k^2+2 := by omega
+  rw [cubicFactor]
+  exact add_le_add_left (mul_le_mul_of_nonneg_left he hd) 6
+
+#print axioms cubicFactor
+#print axioms cubicUpper
+
 end W163.AdaptiveSwitchBarrier
