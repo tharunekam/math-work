@@ -11,6 +11,9 @@ HERE = Path(__file__).resolve().parent
 PROJECT = Path("formal").resolve()
 RESULT = Path("result").resolve()
 RESULT.mkdir(exist_ok=True)
+if "W842_NATIVE_LEAN" in os.environ:
+    os.environ["PATH"] = str(Path(os.environ["W842_NATIVE_LEAN"]).parent) + os.pathsep + os.environ["PATH"]
+    os.environ["LEAN_PATH"] = os.environ["W842_LEAN_PATH"]
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -19,7 +22,7 @@ def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 def check(command, entry):
-    result = subprocess.run(command, cwd=PROJECT, text=True, capture_output=True)
+    result = subprocess.run(command, cwd=PROJECT, text=True, encoding="utf-8", capture_output=True, timeout=1100)
     entry.update(command=command, exit_status=result.returncode, stdout=result.stdout, stderr=result.stderr)
     print("+", *command, flush=True)
     print(result.stdout, end="", flush=True)
@@ -41,8 +44,12 @@ for spec in sources:
     (PROJECT / (name + ".lean")).write_bytes(data)
     entry = dict(spec, sha256=digest(data))
     receipt["modules"].append(entry)
-    check(["lake", "env", "bash", "-c", 'export LEAN_PATH=".:$LEAN_PATH"; exec lean -o "$1.olean" "$1.lean"',
-           "_", name], entry)
+    if "W842_NATIVE_LEAN" in os.environ:
+        lean = Path(os.environ["W842_NATIVE_LEAN"])
+        command = [str(lean), "-j2", "--root=.", "-o", name+".olean", name+".lean"]
+    else:
+        command = ["lake", "env", "bash", "-c", 'export LEAN_PATH=".:$LEAN_PATH"; exec lean -o "$1.olean" "$1.lean"', "_", name]
+    check(command, entry)
     axiom_lists = re.findall(r"depends on axioms: \[([^\]]*)\]", entry["stdout"])
     for axioms in axiom_lists:
         assert set(axioms.split(", ")) <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
