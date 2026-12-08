@@ -27,6 +27,7 @@ def measure(source_zip, object_zip, directory):
     if hashes != EXPECTED:
         raise ValueError("W843 archives differ from the immutable native run")
     with zipfile.ZipFile(source_zip) as sources, zipfile.ZipFile(object_zip) as objects:
+        from physical_context import alias_context
         dependencies = defaultdict(set)
         for row in json.loads(objects.read("analysis/declarations.json")):
             dependencies[row["name"]].update(row["dependencies"])
@@ -51,7 +52,8 @@ def measure(source_zip, object_zip, directory):
             for name, indices in sorted(lines.items()):
                 buf = sources.read(name.replace(".", "/") + ".lean").splitlines(keepends=True)
                 sizes[name] = sum(len(buf[i]) for i in indices)
-            result[kind] = {"original_span_union": sum(sizes.values()), "original_modules": sizes}
+            result[kind] = {"original_span_union": sum(sizes.values()), "original_modules": sizes,
+                            "original_global_renaming_context": alias_context(sources, lines)}
         original = sources.read("DensityTail.lean")
     from mass_projection import DIRECT_ROOT, mass_projection
     from rewrite_weak_dyadic import EDITS, rewrite
@@ -71,7 +73,8 @@ def measure(source_zip, object_zip, directory):
         size = entry["original_span_union"] + sum(map(len, files.values())) + caller_delta + window_delta
         joined = size - sum(map(len, files.values())) + len(before) + len(after)
         entry.update(raw_source_inventory=size, remaining_before_context_or_missing_material=524288-size,
-                     joined_source_inventory=joined, joined_remaining_before_context_or_missing_material=524288-joined)
+                     joined_source_inventory=joined, joined_remaining_before_context_or_missing_material=524288-joined,
+                     joined_plus_global_renamings=joined+entry["original_global_renaming_context"]["bytes"])
     return {"ordered_new_sources_before_the_dyadic_estimate": source_order,
             "new_fragment_bytes": [len(before), len(after)],
             "new_fragment_sha256": [hashlib.sha256(data).hexdigest() for data in (before, after)],
