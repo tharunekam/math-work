@@ -11,6 +11,7 @@ BLOBS = (
     "0bd838f93913b711aeafb071827763229acdb325",
     "32548b70f6d43840966d134c91b5f1ae5d2d7e27",
 )
+GAP = "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1.H1"
 MASS = "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1.H1"
 
 def stage(fork, bridge, output):
@@ -42,6 +43,12 @@ def stage(fork, bridge, output):
         "    W843Replay.Source3.OMA.solution W843Replay.Source4.OMA.solution\n\n"
         "#print axioms W843Replay.registered_mass\n")
     (output / "RegisteredMass.lean").write_bytes(proof.encode())
+    gap_imports = "\n".join(imports[:4])
+    reduction = "OMA.R_" + PARENT.replace(".", "_") + ".main"
+    children = " ".join(f"W843Replay.Source{i}.OMA.solution" for i in range(1, 5))
+    gap = (gap_imports + f"\n\ntheorem W843Replay.registered_gap : {GAP} :=\n"
+           + f"  {reduction} {children}\n\n#print axioms W843Replay.registered_gap\n")
+    (output / "RegisteredGap.lean").write_bytes(gap.encode())
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

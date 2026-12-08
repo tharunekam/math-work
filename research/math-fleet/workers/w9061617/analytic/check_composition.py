@@ -39,6 +39,15 @@ try:
         assert set(report["unconditional_axioms"]) <= context["kernel"]["ALLOWED"]
         report["unconditional_type"] = staging["MASS"]
         report["unconditional_exit"] = 0
+        gap = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredGap.lean"],
+                  formal, "unconditional-registered-gap")
+        print(gap, flush=True)
+        gap_audit = re.search(r"W843Replay.registered_gap' depends on axioms:\s*\[([^\]]*)\]", gap)
+        assert gap_audit, gap
+        gap_axioms = sorted(x.strip() for x in gap_audit[1].split(","))
+        assert set(gap_axioms) <= context["kernel"]["ALLOWED"]
+        report["unconditional_gap"] = {"type": staging["GAP"], "axioms": gap_axioms, "exit": 0}
+
         try:
             projection = runpy.run_path(str(here / "mass_projection.py"))
             native_archive = Path("original-objects/research/math-fleet/workers/w843/verification"
