@@ -1,0 +1,19 @@
+{
+  "sha256": "03d35fdca492bbcf70adc65d625e3c4f2d8e0c2eef048150b492b2c1c13ec9f1",
+  "errors": {
+    "band_square": [
+      {
+        "line": 829,
+        "column": 37,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  n ^ (i + 1 + ?n)\nin the target expression\n  count S (4 ^ (n + (i + 1))) - count S (4 ^ (n + i)) = count S (4 ^ n * 4 ^ (i + 1)) - count S (4 ^ n * 4 ^ i)\n\nS : Finset ℕ\nsid : IsSidon ↑S\npos : 0 ∉ S\nn : ℕ\nH : ℕ := 4 ^ n\nhH : 0 < H\np : count S (H * H) ^ 2 ≤ 4 * (H * H)\nbound : count S (H * H) ≤ 2 * H\ncap : H ^ 2 * (H * count S H ^ 2 + mass (increment S H) n) ≤ H * (H + H) * (H * count S (H * H) + H ^ 2)\nhs : mass (increment S H) n ≤ 6 * H ^ 2\ni : ℕ\n⊢ count S (4 ^ (n + (i + 1))) - count S (4 ^ (n + i)) = count S (4 ^ n * 4 ^ (i + 1)) - count S (4 ^ n * 4 ^ i)"
+      }
+    ],
+    "weight_sum_bound": [
+      {
+        "line": 938,
+        "column": 4,
+        "message": "linarith failed to find a contradiction\ncase succ\nS : Finset ℕ\nk j : ℕ\nih : j ≤ k → ∑ x ∈ S with x ≤ 4 ^ j, weight (4 ^ k) x ≤ 2 ^ k * count S 1 + 2 * 2 ^ (k - j) * band S 0 j\nhj : j + 1 ≤ k\nU : Finset ℕ := {x ∈ S | x ≤ 4 ^ j}\nV : Finset ℕ := {x ∈ S | x ≤ 4 ^ (j + 1)}\nuv : U ⊆ V\nhigh : ∀ x ∈ V \\ U, 4 ^ j ≤ x + 1\nhsum : ∑ i ∈ V \\ U, weight (4 ^ k) i ≤ ∑ i ∈ V \\ U, 2 ^ (k - j)\ncard : #(V \\ U) = shell S j\ntail : ∑ x ∈ V \\ U, weight (4 ^ k) x ≤ 2 ^ (k - j) * shell S j\nprev : ∑ x ∈ S with x ≤ 4 ^ j, weight (4 ^ k) x ≤ 2 ^ k * count S 1 + 2 * 2 ^ (k - j) * band S 0 j\njoined :\n  ∑ x ∈ V, weight (4 ^ k) x ≤\n    2 * 2 ^ (k - (j + 1)) * shell S j + (2 ^ k * count S 1 + 2 * (2 * 2 ^ (k - (j + 1))) * band S 0 j)\nband_succ : band S 0 (j + 1) = 2 * band S 0 j + shell S j\npw : 2 ^ (k - j) = 2 * 2 ^ (k - (j + 1))\na✝ :\n  2 ^ k * count S 1 + 2 * 2 ^ (k - (j + 1)) * (2 * band S 0 j + shell S j) <\n    ∑ x ∈ S with x ≤ 4 ^ (j + 1), weight (4 ^ k) x\n⊢ False\nfailed"
+      }
+    ]
+  }
+}

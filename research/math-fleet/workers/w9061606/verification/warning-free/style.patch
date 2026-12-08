@@ -1,0 +1,42 @@
+--- verified-0767024d.lean
++++ polished-c19239da.lean
+@@ -476,5 +476,5 @@
+ theorem mem_marks {A : Set ℕ} {X x : ℕ} :
+     x∈marks A X ↔ x∈A ∧ x≤X := by
+-  simp [marks,Nat.lt_succ_iff,and_comm]
++  simp [marks, and_comm]
+ 
+ def pairs (A : Set ℕ) (X N : ℕ) : Finset (ℕ × ℕ) :=
+@@ -674,5 +674,5 @@
+     apply endpoint_square_root
+     calc
+-      (V^2)^2 = 2^(16*k) := by dsimp [V]; rw [← pow_mul, ← pow_mul]; congr 1 <;> omega
++      (V^2)^2 = 2^(16*k) := by dsimp [V]; rw [← pow_mul, ← pow_mul]; congr 1; omega
+       _ ≤ d*(16*k)*M^2 := dense
+       _ = d*((16*k)*M^2) := by ring
+@@ -713,9 +713,9 @@
+       apply endpoint_square_root
+       calc
+-        (2^(8*k+u))^2 = 2^(16*k)*2^(2*u) := by rw [← pow_mul, ← pow_add]; congr 1 <;> omega
++        (2^(8*k+u))^2 = 2^(16*k)*2^(2*u) := by rw [← pow_mul, ← pow_add]; congr 1; omega
+         _ ≤ (d*(16*k)*M^2)*(16*d*k*(C (2*u))^2) := Nat.mul_le_mul big little
+         _ = _ := by ring
+     calc
+-      _ = 2^(8*k+u)*2^(6*k+i) := by rw [← pow_add]; congr 1 <;> dsimp [u] <;> omega
++      _ = 2^(8*k+u)*2^(6*k+i) := by rw [← pow_add]; congr 1; dsimp [u]; omega
+       _ ≤ (16*d*k*M*C (2*u))*2^(6*k+i) := Nat.mul_le_mul_right _ root
+       _ = _ := by dsimp [f,u]; ring
+@@ -786,5 +786,5 @@
+ 
+ private theorem two_sq (i : ℕ) : ((2:ℕ)^i)^2=4^i := by
+-  rw [← pow_mul, Nat.mul_comm, pow_mul] <;> rfl
++  rw [← pow_mul, Nat.mul_comm, pow_mul]; rfl
+ 
+ def shell (S : Finset ℕ) (i : ℕ) := count S (4^(i+1))-count S (4^i)
+@@ -1061,5 +1061,5 @@
+   calc
+     weighted A N = ∑ p ∈ pairs A N N, Nat.sqrt (N / b (p.2-p.1)) := by
+-      exact sum_congr rfl (fun p hp => by rw [lab p hp] <;> rfl)
++      exact sum_congr rfl (fun p hp => by rw [lab p hp]; rfl)
+     _ = ∑ i ∈ observed A N N, Nat.sqrt (N / b i) := by
+       unfold observed
