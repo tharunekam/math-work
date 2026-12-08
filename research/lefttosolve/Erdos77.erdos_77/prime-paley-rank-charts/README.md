@@ -6,7 +6,7 @@ Let $p\equiv1\pmod4$ be prime, $a=(p-1)/2$, and let $A$ be the ordinary adjacenc
 $$p\ge4s+9.$$
 In this range the special-fibre transverse algebra has length $s+3$, with a square-zero maximal ideal of dimension $s+2$. Integrally over $\mathbb Z_{(p)}$ the local algebra consists of the horizontal spectral double cover $z^2=p/4$ and a square-zero module of rank $s+1$ over its ramification locus, killed by $p$ and $z$. In particular the theorem applies to infinitely many actual Paley graphs and to arbitrarily many changed sites.
 
-These statements concern local schemes near the specified spectral points. They make no assumption that arbitrary diagonals of rank at most $r$ are globally classified. The modular Paley rank is classical. Brouwer and van Eijl discuss the polynomial-rank method and the ranks of the Paley family. The first-order census below uses the classical finite-field Hankel rank count. [Brouwer–van Eijl, 1992](https://doi.org/10.1023/A:1022438616684) · [Dwivedi–Grinberg, 2022](https://arxiv.org/abs/2109.05415)
+The independent displacement proof identifies every rank-at-most-$r$ diagonal globally in the sharp range: it differs from the scalar $1/2$ at at most $s$ sites. It also proves an unbounded real–rational fitting-rank gap for the same graphs. [Global support and field separation](field-separation.md) The modular Paley rank is classical. Brouwer and van Eijl discuss the polynomial-rank method and the ranks of the Paley family. The first-order census below uses the classical finite-field Hankel rank count. [Brouwer–van Eijl, 1992](https://doi.org/10.1023/A:1022438616684) · [Dwivedi–Grinberg, 2022](https://arxiv.org/abs/2109.05415)
 
 ## The residue rank and the linear equations
 
