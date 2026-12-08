@@ -1,0 +1,136 @@
+name: Audit forced Type-I growth, explicit Lucas prime, and the Erdős first-moment upper bound
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-lucas-obstruction-erdos-upper.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    env:
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sierpinski
+          ref: 079e1b4fbc2e4e8090ddf5d3b8e7e4cde8b4cd04
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/FiniteFamilyObstruction.lean
+            /research/math-fleet/workers/w9061631/research/type-i-obstruction/ExplicitBankMiss.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: erdos
+          ref: 78506cd1719c5e28d259d0dfb8ee26aa10406865
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean
+            /research/math-fleet/workers/w9061630/research/PrimeBlockUpper.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Authenticate four theorem sources
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C sierpinski hash-object research/math-fleet/workers/w9061631/research/FiniteFamilyObstruction.lean)" = 1f8d335c3ad0b373e9fcc9f3ee39352ea277ff47
+          test "$(git -C sierpinski hash-object research/math-fleet/workers/w9061631/research/type-i-obstruction/ExplicitBankMiss.lean)" = c065c73f581ca6015c2e0ce6b3775cefd241e30f
+          test "$(git -C erdos hash-object research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean)" = 465cc437c595b5dc28862545e0bd63ea583c1ecc
+          test "$(git -C erdos hash-object research/math-fleet/workers/w9061630/research/PrimeBlockUpper.lean)" = 668bed33ecbc9db7796ad4b204c67e7f7e0b211b
+          sha256sum sierpinski/research/math-fleet/workers/w9061631/research/FiniteFamilyObstruction.lean sierpinski/research/math-fleet/workers/w9061631/research/type-i-obstruction/ExplicitBankMiss.lean erdos/research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean erdos/research/math-fleet/workers/w9061630/research/PrimeBlockUpper.lean | tee result/inputs.sha256
+      - name: Preserve the complete original signed Erdős 39 archive
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import base64,hashlib,io,subprocess,zipfile
+          z=subprocess.check_output(["gh","api","repos/tharunekam/math-work/actions/artifacts/16183061643/zip"])
+          assert len(z)==133859 and hashlib.sha256(z).hexdigest()=="904f9a6331d89aa4ec3843a9fead747dbde21593ed333dd07122efb699742938"
+          with zipfile.ZipFile(io.BytesIO(z)) as a:
+              assert a.testzip() is None
+              print("E39_FULL_ORIGINAL_ZIP",len(z),len(a.infolist()),a.namelist())
+          code=base64.b64encode(z).decode("ascii")
+          for i in range(0,len(code),3000): print("E39_FULL_ZIP_CHUNK",i,code[i:i+3000])
+          PY
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Elaborate all four modules and audit each original result
+        run: |
+          set -euo pipefail
+          cp sierpinski/research/math-fleet/workers/w9061631/research/FiniteFamilyObstruction.lean formal/FiniteFamilyObstruction.lean
+          cp sierpinski/research/math-fleet/workers/w9061631/research/type-i-obstruction/ExplicitBankMiss.lean formal/ExplicitBankMiss.lean
+          cp erdos/research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean erdos/research/math-fleet/workers/w9061630/research/PrimeBlockUpper.lean formal/
+          cd formal
+          lake env python3 -I - <<'PY'
+          import json,os,pathlib,re,subprocess,time
+          out=pathlib.Path("../result")
+          output=pathlib.Path(".lake/build/lib/lean").resolve()
+          output.mkdir(parents=True,exist_ok=True)
+          os.environ["LEAN_PATH"]=str(output)+os.pathsep+os.environ.get("LEAN_PATH","")
+          modules=[
+            ("FiniteFamilyObstruction",["SierpinskiFiniteFamilyObstruction.cannot_fit_one","SierpinskiFiniteFamilyObstruction.prime_forces_large_product","SierpinskiFiniteFamilyObstruction.masks_of_one","SierpinskiFiniteFamilyObstruction.arbitrarily_large_masked_primes"]),
+            ("ExplicitBankMiss",["SierpinskiBankMiss.candidate_prime","SierpinskiBankMiss.explicit_survivor"]),
+            ("PrimeBlockInjection",["Erdos358PrimeBlocks.sum_div_le_card"]),
+            ("PrimeBlockUpper",["Erdos358PrimeBlocks.odd_prime_gap","Erdos358PrimeBlocks.odd_prime_span","Erdos358PrimeBlocks.block_weight_lower","Erdos358PrimeBlocks.card_le_odd_prime_counting_sum","Erdos358PrimeBlocks.card_le_prime_counting_sum"])]
+          failed=False
+          for module,names in modules:
+              path=pathlib.Path(module+".lean")
+              with path.open("a",encoding="utf-8",newline="\n") as src:
+                  for name in names: src.write("\n#print axioms "+name+"\n")
+              cmd=["lean","-DwarningAsError=true","-o",str(output/(module+".olean")),str(path)]
+              before=time.monotonic()
+              with (out/(module+".stdout")).open("wb") as so,(out/(module+".stderr")).open("wb") as se:
+                  res=subprocess.run(cmd,stdout=so,stderr=se)
+              duration=time.monotonic()-before
+              data=(out/(module+".stdout")).read_text()+(out/(module+".stderr")).read_text()
+              receipt={"module":module,"command":cmd,"exit":res.returncode,"seconds":round(duration,3)}
+              print("AUTHENTIC_MODULE_RESULT",json.dumps(receipt),flush=True);print(data,flush=True)
+              (out/(module+".json")).write_text(json.dumps(receipt,indent=2)+"\n")
+              if res.returncode or any(name not in data for name in names) or any(t in data for t in ("sorryAx","Lean.trustCompiler","Lean.ofReduceBool")): failed=True
+              for m in re.finditer(r"depends on axioms: \[([^\]]*)\]",data):
+                  if not set(map(str.strip,m[1].split(",")))<={"propext","Classical.choice","Quot.sound"}: failed=True
+          raise SystemExit(int(failed))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-lucas-erdos-upper-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
