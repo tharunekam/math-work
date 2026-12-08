@@ -48,7 +48,30 @@ function remainingRegion(support,freeSize,remaining,known,screen){
  }
  return {side,joint};
 }
-module.exports={smallEventPrimes,torusScreen,cubeFloor,torusLimit,remainingRegion};
+function exactOrderHits(group){
+ const D=group.support.reduce((a,b)=>a*b,1);
+ return {...group,modes:group.modes.map(m=>{const n=m.mode*D,ds=m.mode===3?[3,...group.support]:group.support;
+  return {...m,hits:m.hits.filter(p=>ds.every(q=>fibonacciLucas(n/q,BigInt(p))!==0n))};
+ })};
+}
+function symmetricCap(D,d,mode,phase,prime,joint){
+ const ambient=joint&&mode===3?3*D:D,xlarge=2*mode*D;
+ let a=Math.min(torusLimit(ambient,d,prime),Math.floor(torusLimit(xlarge,d,prime)/2));
+ if(mode===3&&phase%3!==0)a=Math.min(a,Math.floor(torusLimit(ambient,3*D,prime)/2),Math.floor(torusLimit(xlarge,3*D,prime)/4));
+ return Math.min(d,a);
+}
+function symmetricRegion(support,d,remaining,known,screen,phase){
+ const D=support.reduce((a,b)=>a*b,1);let side=0,joint=0;
+ for(const [i,m] of screen.modes.entries()){
+  const mode=m.mode,r=remaining[i],used=new Set(known.filter(z=>z.mode===mode).map(z=>String(z.prime))),small=m.hits.filter(p=>!used.has(String(p)));
+  function estimate(isJoint){const cap=p=>isJoint&&mode===1?2*symmetricCap(D,d,mode,phase,p,false):symmetricCap(D,d,mode,phase,p,isJoint),
+    bulk=cap(m.lower),extra=small.map(p=>Math.max(0,cap(p)-bulk)).sort((a,b)=>b-a).slice(0,r);
+   return r*bulk+extra.reduce((a,b)=>a+b,0);}
+  const single=estimate(false);side+=single;joint+=Math.min(estimate(true),2*single);
+ }
+ return {side,joint};
+}
+module.exports={smallEventPrimes,torusScreen,cubeFloor,torusLimit,remainingRegion,exactOrderHits,symmetricCap,symmetricRegion};
 if(require.main===module){const fs=require("node:fs"),path=require("node:path"),read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
  const z=read("torus-small-event-primes.json"),R=read("mixed-model-inputs.json").data.R;
  if(JSON.stringify(torusScreen(R,z.multiplier))!==JSON.stringify(z.groups))throw Error("exceptional prime replay");console.log(z.groups.length,z.multiplier);}
