@@ -41,7 +41,7 @@ private theorem adjacent {a : ℕ} (x : extended a) (y : extended (a+1)) : a ≤
     have bad := Nat.fib_mono (by omega : j ≤ i)
     omega
   have gap : 2 ≤ Nat.fib (i-1) := Nat.fib_mono (show 3 ≤ i-1 by omega)
-  have rec : Nat.fib (i+1) = Nat.fib (i-1) + Nat.fib i := by
+  have recurrence : Nat.fib (i+1) = Nat.fib (i-1) + Nat.fib i := by
     simpa only [show i-1+2 = i+1 by omega, show i-1+1 = i by omega] using
       (Nat.fib_add_two (n := i-1))
   have next := Nat.fib_mono later
