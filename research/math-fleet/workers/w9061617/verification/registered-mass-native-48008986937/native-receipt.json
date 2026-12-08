@@ -1,0 +1,329 @@
+{
+  "sha256": "d7845aaada8bcde838e1a87eae0422c1ea85d2ae8d111611a3d88a52a35e7335",
+  "worker": "c59e45a66ddc0f47f37e7eba0d36b80043f782c6",
+  "fork": "ff993226cdfcdc5ee5390c16a973e897a2eb673d",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "conditional": true,
+  "steps": [
+    {
+      "name": "lean-version",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "fork-head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "formal-head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "mathlib-cache",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "exe",
+        "cache",
+        "get"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "registered-reductions",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "mass-bridge",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\work\\research\\math-fleet\\workers\\w9061617\\analytic\\MassFromSignedReduction.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-component-3",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "W843Replay.Component3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-component-4",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "W843Replay.Component4"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "DirectTrivialPair",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\DirectTrivialPair.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "CoarseStationaryPhase",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\CoarseStationaryPhase.lean"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "ShiftedDualDerivatives",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\ShiftedDualDerivatives.lean"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "ShiftedLogDual",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\ShiftedLogDual.lean"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "FirstAEstimate",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\FirstAEstimate.lean"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "FiniteACorrelation",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\FiniteACorrelation.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "FirstADifference",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\FirstADifference.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "InitialBCurvature",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\InitialBCurvature.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-component-1",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "W843Replay.Component1"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-component-2",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "W843Replay.Component2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "bridge-module",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "W843Replay.MassBridge"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "unconditional-registered-mass",
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48008986937\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "D:\\a\\math-work\\math-work\\formal\\W843Replay\\RegisteredMass.lean"
+      ],
+      "exit": 0
+    }
+  ],
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "staged": {
+    "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2": {
+      "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+      "sha256": "7bc180ef7c9a51bdaa8c9cdb8df80011370f6d9c5b0dae8edbb66e15cc0e8490"
+    },
+    "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1": {
+      "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean",
+      "sha256": "8724c1eb0730c1369c13469ee913d6553faf52a4e82efc0dcd8112ee83eebc9b"
+    },
+    "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3": {
+      "file": "reductions/Erdos687.erdos_687.parts.iii.R3.lean",
+      "sha256": "27728f764f1fabb145721e0e2759df114c0cb6b03e01bf2fd2b3e27b3b93e756"
+    },
+    "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1": {
+      "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.lean",
+      "sha256": "cb2043f20e81584c8f504968926487a953be91c3ce5ff47feec7c9c9579e66e8"
+    }
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "phase": "four-source unconditional composition",
+  "relocated_sources": {
+    "Component1.lean": "6a6ba70a7d1bb4d5521f9d083bcff6f9705f8f8b914e9c0d73dfdec470b84dcd",
+    "Component2.lean": "4802598046baeeba18d4dccbcc84c904031f454dcd18e8dbbdaec336bad0b81c",
+    "Component3.lean": "f5b6f1fa2d22fc63cb1f5c0d2c733853cec9b1466c4dd5bdefb84efdc61952b6",
+    "Component4.lean": "b72225bceb628ada1fc76018f2d868d3972f5c4b16b885e138a0cb43d0aafdfe",
+    "MassBridge.lean": "d7845aaada8bcde838e1a87eae0422c1ea85d2ae8d111611a3d88a52a35e7335",
+    "RegisteredMass.lean": "b233365cf3dfd035ec18b2542051dbb5d6d845a74fdb2c1316a14fdc1acd9570"
+  },
+  "input_blobs": [
+    "3818e521f3020643138b22193a0210face07fe30",
+    "1d07b183165b2eea4a24f12d8e2353ec90e48775",
+    "0bd838f93913b711aeafb071827763229acdb325",
+    "32548b70f6d43840966d134c91b5f1ae5d2d7e27"
+  ],
+  "candidate_lemmas": {
+    "DirectTrivialPair": {
+      "sha256": "07105143da52694d8965b8248d8823816d6632eebdf842581c88218411c27cd9",
+      "theorem": "Expdb.direct_zero_one_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exit_code": 0
+    },
+    "CoarseStationaryPhase": {
+      "sha256": "ebd6e858b25c60cabcac32ba3ce0718ed226d339a4cdd1ccd6ed8502b3014818",
+      "theorem": "Fleet687.ClassicalPairs.local_quadratic_integral",
+      "failure": "Command '['D:\\\\a\\\\_temp\\\\w843-lean-48008986937\\\\toolchain\\\\lean-4.33.1-windows\\\\bin\\\\lake.exe', 'env', 'lean', '-j1', '-DautoImplicit=false', 'D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\W843Replay\\\\CoarseStationaryPhase.lean']' returned non-zero exit status 1."
+    },
+    "ShiftedDualDerivatives": {
+      "sha256": "d4b1750b169865990cffd40a480973b8e5971b22baaa4cb059907c9ec4bb6849",
+      "theorem": "Fleet687.ClassicalPairs.shiftedLegendre_dyadic_bounds",
+      "failure": "Command '['D:\\\\a\\\\_temp\\\\w843-lean-48008986937\\\\toolchain\\\\lean-4.33.1-windows\\\\bin\\\\lake.exe', 'env', 'lean', '-j1', '-DautoImplicit=false', 'D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\W843Replay\\\\ShiftedDualDerivatives.lean']' returned non-zero exit status 1."
+    },
+    "ShiftedLogDual": {
+      "sha256": "2f754c0a61b57424fd51c4423d2e6507c670dbbfcd1f22a978da39dbb7e65bb3",
+      "theorem": "Fleet687.ClassicalPairs.shiftedLegendre_curvature",
+      "failure": "Command '['D:\\\\a\\\\_temp\\\\w843-lean-48008986937\\\\toolchain\\\\lean-4.33.1-windows\\\\bin\\\\lake.exe', 'env', 'lean', '-j1', '-DautoImplicit=false', 'D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\W843Replay\\\\ShiftedLogDual.lean']' returned non-zero exit status 1."
+    },
+    "FirstAEstimate": {
+      "sha256": "d79a763972c09a10c4c5824b111614b420d14ff9d426c581a3220b8989b3308e",
+      "theorem": "Fleet687.ClassicalPairs.log_dyadic_one_sixth",
+      "failure": "Command '['D:\\\\a\\\\_temp\\\\w843-lean-48008986937\\\\toolchain\\\\lean-4.33.1-windows\\\\bin\\\\lake.exe', 'env', 'lean', '-j1', '-DautoImplicit=false', 'D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\W843Replay\\\\FirstAEstimate.lean']' returned non-zero exit status 1."
+    },
+    "FiniteACorrelation": {
+      "sha256": "212958908f5346538a67c59b5ea61f92cecea5c8ade0b7a66a1403b80a2a817e",
+      "theorem": "Fleet687.ClassicalPairs.finite_A_of_correlations",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exit_code": 0
+    },
+    "FirstADifference": {
+      "sha256": "1b3f0ec5547eecb524588428ccce6b696a3bb62324e4f4a9049ee6539ab1b9d7",
+      "theorem": "Fleet687.ClassicalPairs.log_correlation_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exit_code": 0
+    },
+    "InitialBCurvature": {
+      "sha256": "e80b693ebe5d4fd0720d5ad15edbeccbb17280912c17ad851cea5f5a45c7ef12",
+      "theorem": "Fleet687.ClassicalPairs.sqrt_height_of_second_difference",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exit_code": 0
+    }
+  },
+  "unconditional_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unconditional_type": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1.H1",
+  "unconditional_exit": 0
+}
