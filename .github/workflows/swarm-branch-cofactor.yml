@@ -1,0 +1,58 @@
+name: Check the Erdős 1052 branching cofactor
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/BranchCofactor.lean'
+      - 'lemmas/UnarySupplierPath.lean'
+      - '.github/workflows/swarm-branch-cofactor.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: lemmas
+          persist-credentials: false
+      - name: Restore pinned Lean and replay the two modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/lemmas"
+          export LEAN_PATH="$PWD"
+          set -x
+          git rev-parse HEAD
+          lean --version
+          sha256sum UnarySupplierPath.lean BranchCofactor.lean
+          for module in UnarySupplierPath BranchCofactor; do
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean"
+            leanchecker "$module"
+          done
+          set +x
+          echo 'import BranchCofactor' > Audit.lean
+          for declaration in recover_product residue_test child_factor_iff proper_factor_of_split level18_split level18_forced_width; do
+            echo "#print axioms BranchCofactor.$declaration" >> Audit.lean
+          done
+          lean -j1 -DwarningAsError=true Audit.lean > axioms.txt
+          cat axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {line.split()[-1] for line in Path("Audit.lean").read_text().splitlines() if line.startswith("#print")}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = set()
+          for line in Path("axioms.txt").read_text().splitlines():
+              match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", line)
+              assert match is not None, line
+              found.add(match[1])
+              assert not match[2] or set(match[2].split(", ")) <= allowed, line
+          assert found == expected, (found, expected)
+          PY
