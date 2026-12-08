@@ -54,6 +54,7 @@ def project(model, index):
     def canonical(v):
         g=O
         for a in v: g=g.gcd(a)
+        if v[-1].leading_coefficient()<0:g=-g
         return tuple(code(a//g) for a in v)
     @lru_cache(maxsize=None)
     def real_factors(coeff):
@@ -67,7 +68,7 @@ def project(model, index):
         if n.degree()<1:return ()
         return real_factors(code(n//n.content()))
     def sqdist(x,y):return add(mul(x,x),by(mul(y,y),k))
-    phases=set();summaries=[]
+    phases=set();summaries=[];rows_by_field=defaultdict(set);generic_all=set()
     for root in branches:
         den=2*q2*L
         def seedval(ab):
@@ -76,9 +77,9 @@ def project(model, index):
             return (z,w) if root is None else (z+root*w,O)
         seed=[seedval(v) for v in (S['X'],S['Y'])]
         hue=[(h*den,O) for h in old]+[seedval(v) for v in S['hues']]
-        pu=[(a,O) for h in (*seed,*hue) for a in h]
         g=den
-        for a,_ in pu: g=g.gcd(a)
+        for h in (*seed,*hue):
+            for t in h:g=g.gcd(t)
         den=den//g;seed=[(a//g,b//g) for a,b in seed];hue=[(a//g,b//g) for a,b in hue]
         def dist(a,b):
             x,y,d=a;u,v,e=b
@@ -128,36 +129,50 @@ def project(model, index):
                 counts[2]+=1
         pts=fixed+[center]+[x for x,_ in generic.values()]
         generic_ids=[word for _,word in generic.values()]
-        cap=len(pts)
+        generic_all.update(generic_ids)
         palette_cut=set();visits=0
+        edges=[[dist(p,q) for q in pts[:i]] for i,p in enumerate(pts)]
+        def extend(actual,chosen,i):
+            hs=actual.copy()
+            for j in chosen:
+                v=edges[i][j]
+                if not any(equiv(v,h) for h in hs):hs.append(v)
+                if len(hs)==9:break
+            return hs
+        cap=6
+        def maximum(chosen,start,actual):
+            nonlocal cap
+            cap=max(cap,len(chosen))
+            for i in range(start,len(pts)):
+                if len(chosen)+len(pts)-i<=cap:break
+                hs=extend(actual,chosen,i)
+                if len(hs)<=8:maximum(chosen+[i],i+1,hs)
+        maximum(list(range(6)),6,hp)
         if cap>=17:
-            edges=[[dist(p,q) for q in pts[:i]] for i,p in enumerate(pts)]
-            def walk(chosen,start,actual):
-                nonlocal visits
-                visits+=1
-                if len(chosen)>=17:
-                    raise ArithmeticError('generic 17-point seven-marked-color graph needs a multiplicity check')
-                for i in range(start,len(pts)):
-                    if len(chosen)+len(pts)-i<17:break
-                    next_hs=actual.copy()
-                    for j in chosen:
-                        v=edges[i][j]
-                        if not any(equiv(v,h) for h in next_hs):next_hs.append(v)
-                        if len(next_hs)==9:break
-                    if len(next_hs)<=8:walk(chosen+[i],i+1,next_hs)
-                    else:
-                        for u,v in combinations(next_hs,2):
-                            palette_cut.update(factors(hue_delta(u,v)))
-            walk(list(range(6)),6,hp)
-        # Distinct non-generic sites choose distinct word IDs on each admitted
-        # finite branch because Cramer's reconstruction for a word is unique.
+            raise ArithmeticError('generic 17-point graph needs a multiplicity check')
+        def cut(chosen,start,actual):
+            nonlocal visits
+            visits+=1
+            for i in range(start,len(pts)):
+                if len(chosen)+len(pts)-i<=cap:break
+                hs=extend(actual,chosen,i)
+                if len(hs)<=8:cut(chosen+[i],i+1,hs)
+                else:
+                    for u,v in combinations(hs,2):palette_cut.update(factors(hue_delta(u,v)))
+        cut(list(range(6)),6,hp)
+        # All generic identities persist under specialization. Outside these
+        # collision fields their maximum is cap. Every other extra site
+        # must choose a different Cramer word which is possible at this phase.
         keep={f for f,ids in events.items() if cap+len(ids)>=17}
-        phases.update(keep|palette_cut)
+        retained=keep|palette_cut
+        phases.update(retained)
+        for f,ids in events.items():
+            rows_by_field[f].update(ids)
         summaries.append(dict(root=root,valid=True,rows=counts,generic_words=generic_ids,
-            generic_including_six_and_center=cap,raw_fields=len(events),
+            generic_bank=len(pts),generic_maximum=cap,raw_fields=len(events),
             retained_fields=len(keep),palette_walk=visits,collision_fields=len(palette_cut)))
     return dict(model=model,seed=index,triples=10,words_per_triple=343,branches=summaries,
-                phases=[list(t) for t in sorted(phases)])
+                generic_words=sorted(generic_all),phases=[dict(phase=list(t),words=sorted(rows_by_field[t])) for t in sorted(phases)])
 
 if __name__=='__main__':
     ans=project(sys.argv[1],int(sys.argv[2]))
