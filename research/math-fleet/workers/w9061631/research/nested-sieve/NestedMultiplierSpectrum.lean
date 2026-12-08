@@ -31,7 +31,11 @@ theorem fourWitness_iff {n s : ℕ} (base : n%20=1) :
       _ ↔ s ∣ (n+4)/5 := mul_dvd_mul_iff_left (by decide : (5:ℕ)≠0)
   unfold fourWitness
   rw [first,second]
-  omega
+  constructor
+  · rintro ⟨_,hit,dvd⟩
+    exact ⟨by omega,dvd⟩
+  · rintro ⟨res,dvd⟩
+    exact ⟨by omega,by omega,dvd⟩
 
 private theorem prime_factor_three :
     ∀ n : ℕ, n%4=3 → ∃ q : ℕ, q.Prime ∧ q%4=3 ∧ q ∣ n := by
@@ -58,7 +62,7 @@ theorem leastFourWitness_prime {n s : ℕ} (base : n%20=1) (least : leastFourWit
   have small := minimum q ((fourWitness_iff base).mpr ⟨qr,qd.trans sd⟩)
   have reverse := Nat.le_of_dvd valid.1 qd
   have eqn : s=q := by omega
-  exact ⟨eqn ▸ qp,sr⟩
+  exact ⟨by simpa only [eqn] using qp,sr⟩
 
 /-- Each eligible value occurs above every prescribed prime bound, and every
 value occurring at all is a prime in the required class. -/
@@ -68,7 +72,10 @@ theorem leastFourWitness_spectrum {q : ℕ} (large : 127<q) (L : ℕ) :
       q.Prime ∧ q%4=3 := by
   constructor
   · rintro ⟨p,_,_,base,_,least⟩
-    have mod20 : p%20=1 := by omega
+    have mod20 : p%20=1 := by
+      calc
+        p%20 = (p%278460)%20 := (Nat.mod_mod_of_dvd p (by decide : 20∣278460)).symm
+        _ = 1 := by rw [base]; decide
     exact leastFourWitness_prime mod20 least
   · rintro ⟨prime,residue⟩
     obtain ⟨p,pp,pl,pb,pm,fw,rv,least⟩ := exact_least_multipliers prime large residue L
