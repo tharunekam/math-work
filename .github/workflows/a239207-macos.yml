@@ -1,0 +1,94 @@
+name: A239207 macOS stock and partition proofs
+
+on:
+  push:
+    branches: [swarm/problem-oeis-a239207]
+    paths:
+      - '.github/workflows/a239207-macos.yml'
+      - 'verification/partition-tail/9570/darwin/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 345
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      LEAN_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/partition-tail/9570/darwin/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 05f9da0fc5dd66545667fa0dc84187ca9a998b27
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a239207.lean
+            /reductions/oeis-a239207.R1.lean
+            /proofs/oeis-a239207.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native compiler and Mathlib cache
+        id: setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          brew install elan-init coreutils gnu-sed bash zstd
+          if ! command -v elan >/dev/null; then
+            elan-init -y --default-toolchain none --no-modify-path
+          fi
+          export PATH="$HOME/.elan/bin:$(brew --prefix coreutils)/libexec/gnubin:$(brew --prefix gnu-sed)/libexec/gnubin:$(brew --prefix bash)/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          toolbin="$(dirname "$(elan which lean)")"
+          export PATH="$toolbin:$PATH"
+          lean --version | tee ../result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          printf '%s\n' "$HOME/.elan/bin" "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix gnu-sed)/libexec/gnubin" "$(brew --prefix bash)/bin" "$toolbin" >> "$GITHUB_PATH"
+          printf 'GRAPH_LEAN_BIN=%s\n' "$toolbin" >> "$GITHUB_ENV"
+          lake exe cache get > ../result/cache.log 2>&1 || { tail -80 ../result/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Verify the original H1 fork with the unchanged stock checker
+        id: finite
+        continue-on-error: true
+        shell: bash
+        run: bash harness/verification/partition-tail/9570/darwin/check_h1.sh
+      - name: Check the registered interval and prime progression theorems
+        id: tail
+        continue-on-error: true
+        shell: bash
+        run: python3 harness/verification/partition-tail/9570/darwin/check_research.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a239207-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require both verdicts
+        if: always()
+        shell: bash
+        env:
+          FINITE: ${{ steps.finite.outcome }}
+          TAIL: ${{ steps.tail.outcome }}
+        run: test "$FINITE" = success && test "$TAIL" = success
