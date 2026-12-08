@@ -1,0 +1,70 @@
+name: W50 original twelve-site conic theorem with generic Cramer and all-real exceptional branches
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-conic-nonrigid-original.yml
+permissions:
+  contents: read
+jobs:
+  grade:
+    concurrency:
+      group: w50-conic-nonrigid-original
+      cancel-in-progress: false
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Get all exact positive conic packets and their original Euclidean specialization
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Enable the long project paths used by Mathlib
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - name: Check out the exact catalogue environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official Lean 4.33.1 Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean release digest mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -LiteralPath $archive
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append
+          & (Join-Path $bin 'lean.exe') --version
+      - name: Load the pinned Mathlib build
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content 'lean-toolchain' -Raw).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Wrong Lean toolchain' }
+          lake exe cache get
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
+      - name: Grade the original twelve-site conjunction and its full transitive Euclidean dependencies
+        shell: pwsh
+        run: |
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-conic-nonrigid-original.py' formal "$env:RUNNER_TEMP/physicalconics" receipts
+          exit $LASTEXITCODE
+      - name: Preserve version, source blobs, actual stdout and stock Lean objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-conic-nonrigid-original
+          path: receipts/
