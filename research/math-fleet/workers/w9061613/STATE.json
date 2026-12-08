@@ -21,7 +21,7 @@
   "mathematical_scope": "Prove that a V-pentomino packing of an n by n square, n at least 17, cannot have nine, ten, or eleven holes under the registered corner assumptions.",
   "source": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072",
   "credit": "lania980 for the independently checkable combinatorial upper bound; previous W30 through W9061558 workers for the existing kernel bridge.",
-  "remaining": "Verify the Lean helper modules, connect the finite DIMACS encoder to Lean LRAT soundness, certify four double-corner patterns and the complete strip relation, then handle the remaining finite and infinite ten- and eleven-hole cases. No accepted H2 proof.",
+  "remaining": "Replay the concrete corner DAGs in the kernel and prove that every legal physical packing satisfies their active input clauses. The strip frontier checks and finite and infinite ten- and eleven-hole cases remain open.",
   "central_claim": {
     "generation": 15,
     "commit": "d003a16963e6b0c494f3f2655e52f965344e29e3",
@@ -55,7 +55,12 @@
       "derived": 183717,
       "positive_hints": 25239914,
       "checker_exit": 0,
-      "lean_kernel_verified": false
+      "lean_kernel_verified": false,
+      "lean_runtime": {
+        "source": "98c6472cbb9a543884915ec2a685896186db44fd",
+        "trimmed_actions": 163184,
+        "accepted": true
+      }
     },
     "large9": {
       "receipt": "nine/replay.json",
@@ -65,20 +70,64 @@
         55,
         61
       ],
-      "joint_corner_obstructions_tested": 31
+      "joint_corner_obstructions_tested": 31,
+      "corner_classification": {
+        "commit": "71e59ccccb4594e228f114d0a84f301cbf07c859",
+        "feasible": [
+          46,
+          4
+        ],
+        "native_search_nodes": [
+          50581,
+          7441
+        ],
+        "lean_runtime_receipt": "78f74419c16d3ef651f68ab30c52a6f51b5f025b"
+      },
+      "resolution": {
+        "soundness": "75bba257def693f4c93e78538d69d7294b867282",
+        "hosted_commit": "3a732c79b5dd89db15b2d6c3d38e68b1796d7889",
+        "workflow": "https://github.com/tharunekam/math-work/actions/runs/47997394693",
+        "status": "QUEUED",
+        "original_derived_parents_9": [
+          3017,
+          601,
+          18421
+        ],
+        "original_derived_parents_15": [
+          6248,
+          1655,
+          62915
+        ]
+      }
     },
     "kernel": {
-      "most_recent_submitted": "https://github.com/tharunekam/math-work/actions/runs/47989246017",
-      "job_id": 147217181407,
+      "most_recent_submitted": "https://github.com/tharunekam/math-work/actions/runs/47990490213",
+      "job_id": 147221293989,
       "status": "QUEUED",
       "covers": [
-        "SixCertificates.lean",
         "Physical.lean",
         "Counter.lean",
+        "SideRanges.lean",
+        "SixCertificates.lean",
         "NineHoles.lean",
-        "Gap.lean"
+        "Gap.lean",
+        "CornerCertificate.lean"
       ]
+    },
+    "geometric_helpers": {
+      "exact_side_ranges_and_nine_hole_budget": "2901d72a24d0ded7857b5b81cee0f12b57e8f89e",
+      "search_rejection_soundness": "1370c66b3b48706afdb3ec8a64c7da5bcec1715f",
+      "local_obstructions": "00d485118d5e3589775247c9e7ec8f8faed5bac1",
+      "nine_zone_prior_receipt": "1e9c1b665227f4d9b551b2e40ed4b51bff055d35",
+      "nine_zone_reconstruction": "ac6123829532c3c7e9b0d4acb8bb56a7293ef865",
+      "nine_zone_reconstruction_verified": false
+    },
+    "color_support": {
+      "verified_tile_receipt": "54049903667ffddf0460ad553ddf967c548527c3",
+      "board_bridge": "f2f8747037603a445517f377f1258c084b7f65c7",
+      "workflow": "https://github.com/tharunekam/math-work/actions/runs/47997314614",
+      "status": "QUEUED"
     }
   },
-  "updated_at": "2026-12-08 04:51:25 UTC"
+  "updated_at": "2026-12-08 05:51:54 UTC"
 }
