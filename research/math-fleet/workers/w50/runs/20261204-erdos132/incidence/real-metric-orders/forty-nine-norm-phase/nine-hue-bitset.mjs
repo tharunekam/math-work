@@ -11,8 +11,9 @@ export function localGraph(mode){
  for(const x of V)bins[table[x][0]*Q+table[x][1]].push(x);
  return {P,Q,V,digit,moved,table,bins};
 }
-export function fastPalettes(mode,span,size,U,only=null,onHit=null){
- const {table,bins,moved}=localGraph(mode),Q=49,H=[1,2,3,4,5,6],split=H.filter(x=>!U.includes(x)),opt=split.map(h=>Array.from({length:7},(_,i)=>Array.from({length:6-i},(_,j)=>[h+7*i,h+7*(i+j+1)])).flat());
+export function searchCapacities(mode,span,size,B,only=null,onHit=null){
+ if(B.length!==7||B[1]!==1||B.slice(1).some(n=>!Number.isInteger(n)||n<1||n>7))throw Error("expected six nonempty banks and an anchored singleton norm one");
+ const {table,bins,moved}=localGraph(mode),Q=49,H=[1,2,3,4,5,6],U=H.filter(h=>B[h]===1);
  const stats={mode,span,size,U,palettes:0,cores:0,nodes:0,passing:0,maxVertices:0},examples=[],good=new Uint8Array(49),degree=new Int16Array(2401),active=new Uint8Array(2401),queue=new Uint16Array(2401),vs=new Uint16Array(2401);
  let cap=0,W=0,A,alive,ordered,bounds,rest,avail,next;const chosen=[];let currentPalette;
  const pop=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;};
@@ -20,7 +21,7 @@ export function fastPalettes(mode,span,size,U,only=null,onHit=null){
  function prepare(n){if(n<=cap)return;cap=Math.max(32,2**Math.ceil(Math.log2(n)));W=Math.ceil(cap/32);A=new Uint32Array(cap*W);alive=new Uint32Array(W);
   const make=ctor=>Array.from({length:size},()=>new ctor(W));rest=make(Uint32Array);avail=make(Uint32Array);next=make(Uint32Array);
   ordered=Array.from({length:size},()=>new Uint16Array(cap));bounds=Array.from({length:size},()=>new Uint16Array(cap));}
- // Each color is independent. At most one vertex of it can extend a clique.
+ // Each greedy color is independent, so its prefix bounds every extending clique.
  function clique(mask,need,depth){
   stats.nodes++;if(need===0){if(onHit){onHit(currentPalette,[0,1,...chosen.map(i=>vs[i])]);return false;}return true;}let count=0;for(let w=0;w<W;w++)count+=pop(mask[w]);if(count<need)return false;
   const r=rest[depth],a=avail[depth],ids=ordered[depth],cnum=bounds[depth],child=next[depth];r.set(mask);
@@ -43,11 +44,16 @@ export function fastPalettes(mode,span,size,U,only=null,onHit=null){
  if(ok){const points=[0,1,...chosen.map(i=>vs[i])];if(points.length!==size||points.some((v,j)=>points.slice(0,j).some(w=>!good[table[v][w]])))throw Error('invalid witness');stats.passing++;examples.push({palette:P,points});}
  }
  if(only){for(const P of only)test(P);return {stats,examples};}
- // Normalize the first nonzero singleton tangent correction, or the split-code tuple if both vanish.
- for(let f=span[0];f<span[1];f++){const u=f%7,v=f/7|0;if(mode==='tangent'&&(u?u!==1:v>1))continue;
- const c=U[1]+7*u,d=U[2]+7*v;for(const b of opt[0])for(const e of opt[1])for(const g of opt[2]){if(mode==='tangent'&&!u&&!v){
- const values=[...b,...e,...g].map(t=>t/7|0),key=values.join('');
- if(H.some(k=>[0,2,4].flatMap(j=>values.slice(j,j+2).map(x=>x*k%7).sort((a,b)=>a-b)).join('')<key))continue;
- }test([1,c,d,...b,...e,...g]);}}
+ const rows=H.map(h=>{const r=[];function pick(v,i){if(v.length===B[h]){r.push(v);return;}for(let j=i;j<=7-(B[h]-v.length);j++)pick([...v,h+7*j],j+1);}pick([],0);return r;});
+ const singles=H.filter(h=>B[h]===1&&h!==1),splits=H.filter(h=>B[h]>1);
+ const canon=(P)=>{const raw=P.slice(1+singles.length).map(x=>(x/7)|0),key=raw.join('');
+ for(let k=2;k<7;k++){let s=0,out=[];for(const h of splits){out.push(...raw.slice(s,s+B[h]).map(x=>k*x%7).sort((a,b)=>a-b));s+=B[h];}if(out.join('')<key)return false;}return true;};
+ for(let p=span[0];p<span[1];p++){let t=p,sc=[],first=0;for(const h of singles){const x=t%7;t=t/7|0;sc.push(h+7*x);if(!first&&x)first=x;}if(mode==='tangent'&&first>1)continue;
+ const prefix=[1,...sc];function visit(i){if(i===splits.length){if(mode!=='tangent'||first||canon(prefix))test(prefix.slice());return;}const h=splits[i];for(const xs of rows[h-1]){prefix.push(...xs);visit(i+1);prefix.length-=xs.length;}}visit(0);}
  return {stats,examples};
+}
+// The original three-singleton / three-binary API retains its enumeration order.
+export function fastPalettes(mode,span,size,U,only=null,onHit=null){
+ const B=[0,...[1,2,3,4,5,6].map(h=>U.includes(h)?1:2)];
+ return searchCapacities(mode,span,size,B,only,onHit);
 }
