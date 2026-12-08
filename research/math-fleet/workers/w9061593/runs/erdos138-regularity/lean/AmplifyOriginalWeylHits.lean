@@ -41,7 +41,8 @@ theorem amplify_original_weyl_hits (S : Finset ℕ) (N B K : ℕ) (β ε : ℝ)
   have one : 1≤(N:ℝ) := by exact_mod_cast (show 1≤N by omega)
   have top : (k:ℝ)≤N := by exact_mod_cast cap
   have epos : 0≤2*ε := by positivity
-  have smallErr : 2*ε<1/2 := (by simpa using mul_le_mul_of_nonneg_right one epos).trans_lt noWrap
+  have unitErr : 2*ε≤(N:ℝ)*(2*ε) := by simpa only [one_mul] using mul_le_mul_of_nonneg_right one epos
+  have smallErr : 2*ε<1/2 := unitErr.trans_lt noWrap
   have accuracy : |(k:ℝ)*(θ-((z₁-z₀:ℤ):ℝ))|<1/2 := by
     rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
     exact (mul_le_mul top near (abs_nonneg _) (Nat.cast_nonneg _)).trans_lt noWrap
