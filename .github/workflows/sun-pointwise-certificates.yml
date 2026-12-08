@@ -1,0 +1,47 @@
+name: Check Sun pointwise certificates with stock Lean
+on:
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - '.github/workflows/sun-pointwise-certificates.yml'
+      - 'research/pointwise-representability/hosted-check/**'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve repository bytes on Windows
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/
+            /research/pointwise-representability/hosted-check/
+            /research/pointwise-representability/primitive-terminals/winning-certificate/
+            /research/pointwise-representability/parity-compatible-sieve/kernel/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Compile certificates, replay kernel declarations, and audit axioms
+        run: python -X utf8 -I harness/research/pointwise-representability/hosted-check/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sun-pointwise-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
