@@ -41,8 +41,8 @@ function rec(P){if(++nodes>limit){capped=true;return true}const c=C.length;if(c>
  for(let i=order.length-1;i>=0;i--){if(c+bounds[i]<goal)return false;let v=order[i],u=add(v);if(u<0)continue;let R=order.slice(0,i).filter(test);if(rec(R))return true;base.remove(u)}return false}
 add(0);add(1);rec(Array.from({length:47},(_,i)=>i+2).filter(test));return {B,goal,nodes,tests,passed,capped,witness}
 }
-const limits = [[3,6],[4,9],[5,10]];
-const claims = [];
+const limits = [[3,6],[4,9],[5,10],[6,10],[7,13]];
+const claims=[];
 for (const [k,goal] of limits) for (const B of smallBanks(k,goal)) {
   const row=smallCheck(B,goal);
   if (row.witness || row.capped) throw Error(JSON.stringify(row));
