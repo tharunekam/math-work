@@ -69,7 +69,7 @@ function verifyRadius(data,baseline){
  if(selected.size!==all.size||all.size!==baseline.targets)throw Error("incomplete target coverage");
  return {radius:baseline.B,count:selected.size,residuals:audits.length,elliptic_links:audits.reduce((n,q)=>n+q.elliptic_links,0),affine_steps:audits.reduce((n,q)=>n+q.affine_additions+q.affine_doublings,0)};
 }
-module.exports={verify,verifyRadius};
+module.exports={verify,verifyRadius,verifyCurveChain};
 if(require.main===module){
  const data=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
  const roots=JSON.parse(fs.readFileSync(path.join(__dirname,"proth-simultaneous.json"),"utf8"));
