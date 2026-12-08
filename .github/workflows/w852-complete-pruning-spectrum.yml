@@ -14,7 +14,7 @@ jobs:
       - name: Check out the frozen research files
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e076c6f3e27cc6e402587e79c2ad184d46f8b20f
+          ref: 099cf0108eefdb61a0c85ae982579b92f0a79f94
           path: sources
           sparse-checkout: research/math-fleet/workers/w852/research/degree-pruning-spectrum
           persist-credentials: false
@@ -40,23 +40,23 @@ jobs:
           target=sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum
           git -C sources rev-parse HEAD | tee receipts/source-commit.txt
           git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
-          test "$(cat receipts/source-commit.txt)" = "e076c6f3e27cc6e402587e79c2ad184d46f8b20f"
+          test "$(cat receipts/source-commit.txt)" = "099cf0108eefdb61a0c85ae982579b92f0a79f94"
           test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
           test "$(git hash-object "$target/DegreePruning.lean")" = "57480f4f797037fb8fc960a7068439ea338c2055"
-          test "$(git hash-object "$target/PruningRealization.lean")" = "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
-          test "$(git hash-object "$target/README.md")" = "4c7862e99ee2ef722804a13b9f06139243544a42"
+          test "$(git hash-object "$target/PruningRealization.lean")" = "3761e797034e176280c747dbea22ac9f69fc65e2"
+          test "$(git hash-object "$target/README.md")" = "da5ba7b6be849119d1d1ab44f99ef86409363560"
           test "$(git hash-object "$target/pruning.mjs")" = "1adda15869f1c5c9f16ca1d67db62b5c6337a51f"
           test "$(git hash-object "$target/finite-checks.json")" = "1e37b64c730f43fd3458e68dbe26f1e9e5da3f16"
-          test "$(git hash-object "$target/RaylessDegreeBounds.lean")" = "149b3ab009d95d38d30e76745d0ba9328c48280d"
-          test "$(git hash-object "$target/PruningSpectrum.lean")" = "98fbe30f721d9d383808cbde88e5fcc1e27fc3f7"
+          test "$(git hash-object "$target/RaylessDegreeBounds.lean")" = "91bd2dc221c9b490e5974b14d66112608f1450bc"
+          test "$(git hash-object "$target/PruningSpectrum.lean")" = "94808d2f81cf1c408b11b0df5be23e962c998ea0"
           test "$(git hash-object earlier/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean)" = "c19fee7218726ad7c8bcade1ba41d29f5d1e26b4"
           cp earlier/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean formal/
           test "$(git hash-object earlier/research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean)" = "1201a49be303becbc45bb9cf0335b1d42ba294d9"
           cp earlier/research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean formal/
           node "$target/pruning.mjs" | tee receipts/pruning.json
           cmp "$target/finite-checks.json" receipts/pruning.json
-          test "$(git hash-object "$target/FiniteSeparatorPruning.lean")" = "dd2594f799e62ad6dad1e36dfff91b824f9e75f3"
+          test "$(git hash-object "$target/FiniteSeparatorPruning.lean")" = "112731bc24d366cb35d40cea129ec3b21057bcb2"
           cp "$target"/*.lean formal/
           cat > formal/PruningAudit.lean <<'LEAN'
           import PruningSpectrum
