@@ -58,7 +58,7 @@ theorem three_hops (x a b y : Point) :
   have h:=add_le_add (scalar_three (x.1-a.1) (a.1-b.1) (b.1-y.1))
       (scalar_three (x.2-a.2) (a.2-b.2) (b.2-y.2))
   unfold dist2
-  linarith only [h]
+  nlinarith only [h]
 
 theorem nine_old (x a b y : Point) (U : ℝ)
     (xa : dist2 x a≤U) (ab : dist2 a b≤U) (byy : dist2 b y≤U) : dist2 x y≤9*U := by
