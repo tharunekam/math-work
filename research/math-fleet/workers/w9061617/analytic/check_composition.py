@@ -25,6 +25,18 @@ try:
         config.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
     for i in (3, 4):
         run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
+    for i in (1, 2):
+        run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
+    run([lake, "build", "W843Replay.MassBridge"], formal, "bridge-module")
+    out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredMass.lean"],
+              formal, "unconditional-registered-mass")
+    print(out, flush=True)
+    match = re.search(r"W843Replay.registered_mass' depends on axioms:\s*\[([^\]]*)\]", out)
+    assert match, out
+    report["unconditional_axioms"] = sorted(x.strip() for x in match[1].split(","))
+    assert set(report["unconditional_axioms"]) <= context["kernel"]["ALLOWED"]
+    report["unconditional_type"] = staging["MASS"]
+    report["unconditional_exit"] = 0
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
@@ -96,21 +108,26 @@ try:
             entry["axioms"] = sorted(x.strip() for x in match[1].split(","))
             assert set(entry["axioms"]) <= context["kernel"]["ALLOWED"]
             entry["exit_code"] = 0
+            if name == "WeakDyadicReuse":
+                run([lake, "build", "W843Replay.WeakDyadicReuse"], formal, "weak-dyadic-module")
+                rewrite = runpy.run_path(str(here / "rewrite_weak_dyadic.py"))["rewrite"]
+                raw = (context["upstream"] / "proofs" /
+                       "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean").read_bytes()
+                reused = output / "ReusableZeroFree.lean"
+                reused.write_bytes(rewrite(raw, "signed"))
+                checked = run([lake, "env", "lean", "-j1", "-DautoImplicit=true",
+                               "-DrelaxedAutoImplicit=true", reused], formal, "reused-unconditional-zero-free")
+                print(checked, flush=True)
+                theorem = "W843Replay.Reused.Fleet687.ZeroFreeRegion.Ì.ao5"
+                receipt = re.search(re.escape(theorem) + r"' depends on axioms:\s*\[([^\]]*)\]", checked)
+                assert receipt, checked
+                axioms = sorted(x.strip() for x in receipt[1].split(","))
+                assert set(axioms) <= context["kernel"]["ALLOWED"]
+                report["reused_zero_free"] = {"theorem": theorem, "axioms": axioms, "exit_code": 0,
+                                              "source_sha256": hashlib.sha256(reused.read_bytes()).hexdigest()}
         except (subprocess.CalledProcessError, AssertionError) as error:
             candidate_errors[name] = str(error)
             entry["failure"] = str(error)
-    for i in (1, 2):
-        run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
-    run([lake, "build", "W843Replay.MassBridge"], formal, "bridge-module")
-    out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredMass.lean"],
-              formal, "unconditional-registered-mass")
-    print(out, flush=True)
-    match = re.search(r"W843Replay.registered_mass' depends on axioms:\s*\[([^\]]*)\]", out)
-    assert match, out
-    report["unconditional_axioms"] = sorted(x.strip() for x in match[1].split(","))
-    assert set(report["unconditional_axioms"]) <= context["kernel"]["ALLOWED"]
-    report["unconditional_type"] = staging["MASS"]
-    report["unconditional_exit"] = 0
     if candidate_errors:
         raise RuntimeError("Auxiliary candidate diagnostics: " + json.dumps(candidate_errors))
 finally:
