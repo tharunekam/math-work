@@ -1,0 +1,69 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "scope": "Residual abundance from the prime-pool divisibility and the successor decomposition. Only stripped-cost-one donors pay endpoint caps. No assignment, permutation, local edge bounds, or positive-cost hypothesis is assumed.",
+  "source": {
+    "path": "lemmas/WitegAllocatedMass.lean",
+    "sha256": "74b1b451da02bb25f068b6ddc9845ddb76819ed075d761b97cdec942e1850c6e",
+    "git_blob": "ed611bbbb3cb0d2dc28f0184bdbdd0a25e7a4d8e",
+    "bytes": 2918
+  },
+  "dependencies": [
+    {
+      "path": "lemmas/WitegLeastDonor.lean",
+      "sha256": "9dda6be5a69bb931b5220adba0eac60fafa8307c8348c038bf5683d6ecd750c0",
+      "git_blob": "b229061981f9422860c88e2ffbdf8fe1975978b9",
+      "bytes": 10706
+    },
+    {
+      "path": "lemmas/WitegResidualDonors.lean",
+      "sha256": "5f97523740b8f38e3c3800ce876a9eac4f6f6be0da478613701333752c7af4d2",
+      "git_blob": "128596f32fc31e91a00e617077ed3434ee441b13",
+      "bytes": 7113
+    },
+    {
+      "path": "lemmas/WitegFiniteAbundance.lean",
+      "sha256": "450e72c85e9a05db1e578d968c86e92a259b9af6018c4629438c42e15edcd800",
+      "git_blob": "351aa65498d0a0fcab3afaf71dd9672582e8097e",
+      "bytes": 11853
+    },
+    {
+      "path": "lemmas/WitegSixSlabFloor.lean",
+      "sha256": "50ab222d6d7559ba079cbee7b3a8c6fae3858ed31a00a797b3190d524a7e3b24",
+      "git_blob": "3073cde96be749f66a0847c9034c116c12d426ef",
+      "bytes": 7446
+    },
+    {
+      "path": "lemmas/WitegRefinedTagMass.lean",
+      "sha256": "e69c6308bfd876126e29618b1e03d20da1e497698568be1565ee6de91fdb0bcd",
+      "git_blob": "9ac7086a22e86cdbad28899f8f3e7fa0cdbda545",
+      "bytes": 5838
+    },
+    {
+      "path": "lemmas/TagCancellation.lean",
+      "sha256": "0bc122cbc5c012e522213ed178a42793504f7ff291179a82d96367542d0ad558",
+      "git_blob": "dacd38aaed87bf8c98ca3c61e538e19faa831077",
+      "bytes": 5103
+    }
+  ],
+  "audit_source": "import WitegAllocatedMass\n#print axioms WitegAllocatedMass.residual_abundance\n",
+  "commands": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegRefinedTagMass.olean WitegRefinedTagMass.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegAllocatedMass.olean WitegAllocatedMass.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true MassAudit.lean",
+      "exit_code": 0,
+      "output": "'WitegAllocatedMass.residual_abundance' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "recorded_utc": "2026-12-08T06:24:06.006924+00:00"
+}

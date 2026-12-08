@@ -1,0 +1,80 @@
+{
+  "scope": "Lean runtime evaluation of all nodes in five finite trees. This receipt records VM computation, not a kernel proof of any complete tree.",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "algorithm_credit": "witeg4/open-math-agents@034fdec6eba2c93598a0d676314e1681242430b4/research/erdos1052-cross-suppliers/even_abundance.py",
+  "computational_modes": {
+    "ordinary": "no subtraction; stop at L >= Z",
+    "parity": "subtract 4/(3Z); extended cutoff",
+    "sixHoles": "subtract 1365/(1024Z); extended cutoff"
+  },
+  "integrated_body_sha256": "77a8cb85ab346296ceed640e1cb7b5a7969bef642c90697730fe2d894e5f5f6b",
+  "integrated_source_sha256": "c80d95198a79cf17fc50a797880dd1f392227551563af80aa9940cc5fe622eda",
+  "tested_sources": {
+    "Lookup.lean": "03657d8aa7ff0e874b785778b0a91cfa255183e0e9e66e6316add9909f83f3b0",
+    "WitegTagConsume.lean": "6be1a9c24db15e274bf0eb31b9eaf3c942139c07f3672b93008c8b18de6e9451",
+    "WitegTreeTraversal.lean": "ce1259379e3faca5b1ab340cde786e7db256594d546e909cac470c9d18fee983",
+    "FinalForest.lean": "9d6706a65fe70fbdd8d0b1d0c52704b68a44bdb6e6816ae6e7e3c12959e01322",
+    "FinalEval.lean": "33a2d052331453720e22b415d11a271139fa6e05673c16b75b9e297ac5e2744c"
+  },
+  "selected_cases": [
+    {
+      "w": 5849,
+      "Z_exp": 50,
+      "mode": "ordinary",
+      "visited": 130,
+      "lower": 8,
+      "upper": 71,
+      "unresolved": 0
+    },
+    {
+      "w": 5849,
+      "Z_exp": 53,
+      "mode": "ordinary",
+      "visited": 130,
+      "lower": 8,
+      "upper": 71,
+      "unresolved": 0
+    },
+    {
+      "w": 7873,
+      "Z_exp": 53,
+      "mode": "sixHoles",
+      "visited": 649,
+      "lower": 69,
+      "upper": 368,
+      "unresolved": 0
+    },
+    {
+      "w": 12917,
+      "Z_exp": 50,
+      "mode": "parity",
+      "visited": 272,
+      "lower": 21,
+      "upper": 143,
+      "unresolved": 0
+    },
+    {
+      "w": 14449,
+      "Z_exp": 53,
+      "mode": "sixHoles",
+      "visited": 202,
+      "lower": 11,
+      "upper": 114,
+      "unresolved": 0
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "./run -o FinalForest.olean FinalForest.lean",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "cmd": "./run FinalEval.lean",
+      "exit_code": 0,
+      "stdout": "{ visited := 130, lower := 8, upper := 71, unresolved := 0 }\n{ visited := 130, lower := 8, upper := 71, unresolved := 0 }\n{ visited := 649, lower := 69, upper := 368, unresolved := 0 }\n{ visited := 272, lower := 21, upper := 143, unresolved := 0 }\n{ visited := 202, lower := 11, upper := 114, unresolved := 0 }\n"
+    }
+  ],
+  "dependency_note": "FinalForest uses the full checked modules WitegTagConsume and WitegTreeTraversal. Lookup.lean extracts only the unchanged executable declarations from WitegFiniteAbundance, WitegDonorFilter and WitegSlabJump for module-mode evaluation; the production module imports the corresponding proof-bearing files. Both algorithm bodies are byte-identical from the initial module documentation comment onward."
+}
