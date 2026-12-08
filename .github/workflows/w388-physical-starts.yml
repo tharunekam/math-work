@@ -1,0 +1,26 @@
+name: Verify 102 physical Jacobsthal start cylinders
+on:
+  push:
+    branches: [research/w388-physical-maximal-gap-starts]
+    paths: ['.github/workflows/w388-physical-starts.yml', 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/**']
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/
+          persist-credentials: false
+      - name: Recompute all projected states and exact rational densities
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/
+        run: |
+          set -euo pipefail
+          python3 physical_starts.py | tee "$RUNNER_TEMP/physical-starts.log"
+          sha256sum physical-starts.json physical_starts.py replay.py balanced-input.json > "$RUNNER_TEMP/physical-starts.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-start-census
+          path: ${{ runner.temp }}/physical-starts.*
