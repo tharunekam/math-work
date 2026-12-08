@@ -103,7 +103,8 @@ theorem red_singleton_of_short_length {M s : ℕ} (χ : ℕ → Fin 2) (hm : 0<M
   have ahi : a≤1 := density_le_one χ M
   have support := integer_cube_le_empirical_absolute_mass (s:=s) χ hm inside
   have up : ((P+1:ℕ):ℝ)≤4*(M:ℝ) := by exact_mod_cast (show P+1 ≤ 4*M by omega)
-  have atom : 0≤2*(M:ℝ)*a*(1-a) := by positivity
+  have atom : 0≤2*(M:ℝ)*a*(1-a) :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr.le) alo) (sub_nonneg.mpr ahi)
   have hpwr := pow_le_pow_left₀ (by positivity : 0≤((P+1:ℕ):ℝ)) up s
   have bound : (M:ℝ)^(s+1)*τ ≤ (M:ℝ)^(s+1)*(2*(4:ℝ)^s*a*(1-a)) := by
     calc
