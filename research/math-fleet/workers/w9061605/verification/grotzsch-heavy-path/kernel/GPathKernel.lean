@@ -3,6 +3,7 @@ import Init
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
+noncomputable section
 namespace GPathKernel
 
 structure Capacity where
