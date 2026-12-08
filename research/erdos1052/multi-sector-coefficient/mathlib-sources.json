@@ -1,0 +1,138 @@
+{
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "scope": "Source signatures supporting the canonical estimates and normalized Mobius formula. Full-import compilation and independent kernel replay must be recorded separately.",
+  "files": [
+    {
+      "path": "Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean",
+      "blob": "91c2afa5a82764ad1b7248a308bde7409a7058f1",
+      "signatures": [
+        {
+          "line": 338,
+          "text": "theorem prod_cyclotomic_eq_X_pow_sub_one {n : ℕ} (hpos : 0 < n) (R : Type*) [CommRing R] :\n    ∏ i ∈ Nat.divisors n, cyclotomic i R = X ^ n - 1 := by"
+        },
+        {
+          "line": 424,
+          "text": "theorem cyclotomic_eq_prod_X_pow_sub_one_pow_moebius {n : ℕ} (R : Type*) [CommRing R]\n    [IsDomain R] : algebraMap _ (RatFunc R) (cyclotomic n R) =\n      ∏ i ∈ n.divisorsAntidiagonal, algebraMap R[X] _ (X ^ i.snd - 1) ^ μ i.fst := by"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/RingTheory/Polynomial/Cyclotomic/Eval.lean",
+      "blob": "8171fbd7afb2dedbb1c38a4e7587301f36b616ce",
+      "signatures": [
+        {
+          "line": 126,
+          "text": "theorem cyclotomic_pos' (n : ℕ) {R}\n    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {x : R} (hx : 1 < x) :\n    0 < eval x (cyclotomic n R) :=\n  (cyclotomic_pos_and_nonneg n x).1 hx"
+        },
+        {
+          "line": 217,
+          "text": "theorem sub_one_pow_totient_le_cyclotomic_eval {q : ℝ} (hq' : 1 < q) :\n    ∀ n, (q - 1) ^ totient n ≤ (cyclotomic n ℝ).eval q\n  | 0 => by simp only [totient_zero, _root_.pow_zero, cyclotomic_zero, eval_one, le_refl]\n  | 1 => by simp only [totient_one, pow_one, cyclotomic_one, eval_sub, eval_X, eval_one, le_refl]"
+        },
+        {
+          "line": 286,
+          "text": "theorem cyclotomic_eval_le_add_one_pow_totient {q : ℝ} (hq' : 1 < q) :\n    ∀ n, (cyclotomic n ℝ).eval q ≤ (q + 1) ^ totient n\n  | 0 => by simp\n  | 1 => by simp [add_assoc, zero_le_one]"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/RingTheory/Polynomial/Cyclotomic/Expand.lean",
+      "blob": "d821b02c6576c141a604536738865113ad236b99",
+      "signatures": [
+        {
+          "line": 38,
+          "text": "theorem cyclotomic_expand_eq_cyclotomic_mul {p n : ℕ} (hp : Nat.Prime p) (hdiv : ¬p ∣ n)\n    (R : Type*) [CommRing R] :\n    expand R p (cyclotomic n R) = cyclotomic (n * p) R * cyclotomic n R := by"
+        },
+        {
+          "line": 87,
+          "text": "theorem cyclotomic_expand_eq_cyclotomic {p n : ℕ} (hp : Nat.Prime p) (hdiv : p ∣ n) (R : Type*)\n    [CommRing R] : expand R p (cyclotomic n R) = cyclotomic (n * p) R := by\n  rcases n.eq_zero_or_pos with (rfl | hzero)"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Algebra/Polynomial/Expand.lean",
+      "blob": "4f64e2f5a600f9a2233a002f13f55258212c0cd1",
+      "signatures": [
+        {
+          "line": 174,
+          "text": "theorem expand_eval (p : ℕ) (P : R[X]) (r : R) : eval r (expand R p P) = eval (r ^ p) P := by"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Data/Nat/Totient.lean",
+      "blob": "59083f41358979b2042f20736a072de5f7bcc87d",
+      "signatures": [
+        {
+          "line": 163,
+          "text": "theorem sum_totient (n : ℕ) : n.divisors.sum φ = n := by"
+        },
+        {
+          "line": 380,
+          "text": "theorem totient_two_mul_of_odd {n : ℕ} (hn : Odd n) : (2 * n).totient = n.totient := by"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/NumberTheory/ArithmeticFunction/Moebius.lean",
+      "blob": "9e6355da4e175f7ff3e135958b96c592633d47bd",
+      "signatures": [
+        {
+          "line": 335,
+          "text": "theorem prod_eq_iff_prod_pow_moebius_eq_on_of_nonzero [CommGroupWithZero R]\n    (s : Set ℕ) (hs : ∀ m n, m ∣ n → n ∈ s → m ∈ s) {f g : ℕ → R}\n    (hf : ∀ n > 0, f n ≠ 0) (hg : ∀ n > 0, g n ≠ 0) :\n    (∀ n > 0, n ∈ s → (∏ i ∈ n.divisors, f i) = g n) ↔\n      ∀ n > 0, n ∈ s → (∏ x ∈ n.divisorsAntidiagonal, g x.snd ^ μ x.fst) = f n := by\n  refine"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Algebra/Order/Ring/Pow.lean",
+      "blob": "58962a3427fc786d906bf79c4e8a6542872d3506",
+      "signatures": [
+        {
+          "line": 100,
+          "text": "lemma one_add_mul_le_pow (H : -2 ≤ a) (n : ℕ) : 1 + n * a ≤ (1 + a) ^ n :="
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Algebra/Order/GroupWithZero/Basic.lean",
+      "blob": "1003ca665170b581f1d63bb09a6245aea0d445d1",
+      "signatures": [
+        {
+          "line": 443,
+          "text": "lemma one_lt_pow₀ [ZeroLEOneClass M₀] [PosMulMono M₀] (ha : 1 < a) : ∀ {n : ℕ}, n ≠ 0 → 1 < a ^ n"
+        },
+        {
+          "line": 470,
+          "text": "theorem pow_le_pow_left₀ [PosMulMono M₀] [MulPosMono M₀]\n    (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n, a ^ n ≤ b ^ n"
+        },
+        {
+          "line": 1166,
+          "text": "lemma div_lt_one₀ (hb : 0 < b) : a / b < 1 ↔ a < b := by rw [div_lt_iff₀ hb, one_mul]"
+        },
+        {
+          "line": 1434,
+          "text": "lemma le_div_iff₀' (hc : 0 < c) : a ≤ b / c ↔ c * a ≤ b := by"
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Algebra/Polynomial/Eval/Defs.lean",
+      "blob": "c42ff574f952192ec1f14d4e4c4091432ab0aec7",
+      "signatures": [
+        {
+          "line": 675,
+          "text": "theorem eval_prod {ι : Type*} (s : Finset ι) (p : ι → R[X]) (x : R) :\n    eval x (∏ j ∈ s, p j) = ∏ j ∈ s, eval x (p j) :="
+        }
+      ]
+    },
+    {
+      "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "blob": "b7faa997208659115d93cbefa5faca923d861a09",
+      "signatures": [
+        {
+          "line": 648,
+          "text": "lemma prod_pow_eq_pow_sum (s : Finset ι) (f : ι → ℕ) (a : M) :\n    ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i :="
+        }
+      ]
+    }
+  ]
+}
