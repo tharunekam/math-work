@@ -1,0 +1,11 @@
+# Finite occupancy sum and interval comparison
+
+Disjoint cleanup scope: 8ea7bc1cc8291ab6e32451c846116a9df857f0f0. This is a formalization support packet, not a new coverage range, registered theorem proof, or public solve. Original coloring ideas and quantitative work retain the attribution to Stacey, Weidl, Ranđelović, @ordinarybob and the W842 contributors.
+
+The preceding pointwise theorem Erickson.Occupancy.step has a successful native compile and fresh-import run 47994818747 on 081bb7e8a0ea3fc46200f155772c2c1d2d48c5db. Both original axiom lines are preserved in occupancy-step-receipt.json. The verified predecessor is unchanged.
+
+Fix the extra label count E and sample size r. Write D(q)=(6q+E falling r)^3. For a fixed finite list of admissible role-occupancy patterns K, let A(q)=sum_K w_K prod_{k in K} ((q-E) falling k), where weights w_K are fixed nonnegative integers. This accommodates the factorial and special-label factors after common denominators have been cleared. Each k<=r and each pattern has sum<=2r. If E+r<q0 and 10E+9r<=3q0, the original step holds at every q>=q0. Multiply the pointwise inequalities by w_K and sum; distributivity gives A(q+1)D(q)<=A(q)D(q+1). All D(q)>0 since 6q+E>=r. To telescope, multiply the inequality for q+1 by D(q0), use the induction inequality A(q)D(q0)<=A(q0)D(q), then cancel the positive D(q). Thus for every t>=0,
+A(q0+t)D(q0)<=A(q0)D(q0+t).
+This removes the need to justify separately each extension to an arbitrarily large order in the formalization of the restricted four-role count. It applies only when the list of patterns and coefficients is independent of q; it does not by itself formalize the probability model, the residue estimates or the graph construction.
+
+The native Python regression checked 225423 weighted pattern inequalities, 243 whole-sum adjacent inequalities and 1215 interval inequalities, including r=0 and t=0. It is a finite smoke test, not a general proof. The algebraic proof above is general. OccupancySum.lean is an unverified Lean candidate, with a pinned hosted native compile and fresh-import workflow. Do not integrate the new module or claim its axioms until the hosted check succeeds and independent review is complete. No statement review or upstream filing is part of this packet.

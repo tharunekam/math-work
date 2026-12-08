@@ -1,0 +1,43 @@
+name: Verify Erickson weighted occupancy interval
+on:
+  push:
+    branches: [research/erickson-occupancy-sum-20261208]
+    paths:
+      - research/math-fleet/workers/w842/support/far-ratio-audit/OccupancySum.lean
+      - research/math-fleet/workers/w842/support/far-ratio-audit/windows_occupancy_sum.py
+      - .github/workflows/erickson-occupancy-sum.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 70
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Keep committed source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/far-ratio-audit
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check exact arithmetic regression
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w842/support/far-ratio-audit/check_occupancy_sum.py
+      - name: Authenticate, compile and freshly import both modules
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w842/support/far-ratio-audit/windows_occupancy_sum.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erickson-occupancy-sum-${{ github.sha }}
+          path: |
+            result/receipt.json
+            result/sum-receipt.json
