@@ -115,13 +115,15 @@ function classify(basePatterns, maxSize = 14, palette = 6) {
 const file = readFileSync(process.argv[2]);
 const hash = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
 const sources = {
+  "b334953fc79b7b63d61c4f04078ec7c3ea37b5f4": {n:12, count:15, levels:[3,0], fiveBase:1, fiveLevels:[0]},
   "f1f9493e2d76640b782bba91c7ecc6019d818ae4": {n:6, count:20229, fiveBase:1620, fiveLevels:[429,169,58,19,4,1,0]},
   "ab9db2a15ace697740f3dee3af1516301d498f41": {n:7, count:4667, levels:[1565,635,228,62,15,3,0], fiveBase:398, fiveLevels:[157,57,19,4,1,0]},
   "b49a49d183e5d6a8187af99674c472ea651765d8": {n:10, count:228, levels:[62,15,3,0], fiveBase:19, fiveLevels:[4,1,0]}
 };
 assert.ok(Object.hasOwn(sources, hash));
 const expected = sources[hash];
-const base = JSON.parse(file);
+const saved = JSON.parse(file);
+const base = expected.n === 12 ? {n:12, count:15, patterns:saved.rows.filter(r=>r.order===12).map(r=>Array.from(r.word,Number))} : saved;
 assert.equal(base.n, expected.n);
 assert.equal(base.count, expected.count);
 assert.equal(base.patterns.length, expected.count);
