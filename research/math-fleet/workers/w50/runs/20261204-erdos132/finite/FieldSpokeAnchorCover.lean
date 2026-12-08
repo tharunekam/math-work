@@ -11,7 +11,7 @@ def isClosed (m : Modulus) (v : V) : Bool :=
   | .quartic _ _ _ _ => true
 
 theorem closed_of_true {m : Modulus} {v : V} (h : isClosed m v=true) : Closed m v := by
-  cases m <;> simpa [isClosed,Closed] using h
+  cases m <;> simp_all [isClosed,Closed]
 
 def avoids (r : Model) (i j : Nat) (t : Triple) : Bool :=
   let (a,b,c) := t
