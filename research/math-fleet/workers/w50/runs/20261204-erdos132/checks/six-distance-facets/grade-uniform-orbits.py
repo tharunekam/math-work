@@ -25,6 +25,10 @@ env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[work,project/".lake/build
     *sorted((project/".lake/packages").glob("*/.lake/build/lib/lean"))])))
 orig={
     "SixColourWords":(packet,"62de72515a5fee71d15c97d18b82cf06be9b14d4"),
+    "ElevenTemplateBudget":(finite,"60a238582afafe079d1e5d8bec1f877a00213e28"),
+    "ElevenAssignments":(finite,"05d7ba50da1cb538bd1fffc26ab2d9e7f2230d58"),
+    "ElevenWordExtension":(finite,"99db6cd0435ad3f1f90af55d4f7c2fd1daf3fee2"),
+    "ElevenCappedDeck":(finite,"98f1190fff9a2bd889b71abf88780c4efa4b657b"),
     "CircleChordProgressions":(finite,"b4761aaab8e7ed116eb4a8cc7660d05efdb3813c"),
 }
 ds={
@@ -37,14 +41,20 @@ ds={
     "OddClosedWalk":["PuncturedWalkSteps","WalkDisplacement"],
     "OddClosedSites":["OddClosedWalk"],
     "CyclicSmallWords":["OddClosedSites","SixColourWords"],
+    "ElevenRimWord":["CyclicSmallWords"],
+    "ElevenTemplateBudget":[],
+    "ElevenAssignments":["ElevenTemplateBudget"],
+    "ElevenWordExtension":["ElevenAssignments"],
+    "ElevenCappedDeck":["ElevenWordExtension"],
+    "ExactCappedWord":["ElevenCappedDeck"],
 }
 record={"lean":version,"mathlib":mathlib,"formal":formal,"worker_head":git(packet,"rev-parse","HEAD"),"modules":{}}
 okay=set()
 for name,deps in ds.items():
     directory,pin=orig.get(name,(packet,None))
     src=directory/(name+".lean")
-    raw=src.read_bytes()
     expected=git(directory,"rev-parse","HEAD:./"+src.name)
+    raw=subprocess.check_output(["git","-C",str(directory),"cat-file","blob",expected])
     assert blob(raw)==expected and (pin is None or pin==expected)
     target=work/src.name
     target.write_bytes(raw)
