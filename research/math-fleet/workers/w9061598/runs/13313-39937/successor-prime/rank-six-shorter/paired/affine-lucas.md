@@ -1,0 +1,7 @@
+# Double-symbol absorption by a residual successor
+
+Assume C=r^a s has a unique simple prime s and that s+1 has no new simple prime beyond the existing named lows and the two possible unknowns. The older 589-name exponent already contains the admissible repeated powers and any simple q=jr−1 that divides s+1. It likewise contains each sibling Q=j₂r−1. Distinct simple primes dividing a product can be included simultaneously.
+
+For a descendant Q=dq−1 we have (jd)r=Q+(d+1). Hence if Q divides s+1, then Q divides (jd)^a C+(d+1)^a, by reducing r^a s=C modulo Q. There are five (j,d) pairs, and a must be odd with 1≤a≤59. The product of their 150 possible factors is the additional 480753-bit multiplier. Its product with the prior exponent has 1137390 bits. The source in SymbolicPairs.lean formalizes the abstract divisibility implication.
+
+The independent scalar and quadratic-algebra recurrence implementations compute each lifted Lucas residue from an earlier 656638-bit certificate. If all twenty resulting gcds are one, the existing 20-character CRT sieve applies directly to each of the ten intervals, which are enclosed by its old parameter bounds. This is a separate conditional method for the no-new-C-successor case. A full verdict requires every trace; the direct native divisor sweep handles the intervals without this structural assumption. Run `node affine-lucas.cjs 5` for one discriminant, or omit the arguments for all twenty.
