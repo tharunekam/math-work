@@ -1,0 +1,87 @@
+name: Check Erdős 358 cutoff, predecessor, and reciprocal-floor bounds in Lean
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths:
+      - 'research/math-fleet/workers/w9061630/research/CutoffBounds.lean'
+      - '.github/workflows/w9061630-cutoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 65
+    env:
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/research/CutoffBounds.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile the exact cutoff module and audit its main declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/result"
+          cp source/research/math-fleet/workers/w9061630/research/CutoffBounds.lean formal/CutoffBounds.lean
+          cd formal
+          sha256sum CutoffBounds.lean > "$out/source.sha256"
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=false -o .lake/build/lib/lean/CutoffBounds.olean CutoffBounds.lean 2>&1 | tee "$out/compiler.log"
+          cat > CutoffAudit.lean <<'LEAN'
+          import CutoffBounds
+          #print axioms Erdos358Cutoff.exists_cutoff
+          #print axioms Erdos358Cutoff.block_length_le
+          #print axioms Erdos358Cutoff.prime_count_lower
+          #print axioms Erdos358Cutoff.window_predecessors
+          #print axioms Erdos358Cutoff.upper_prime_lt
+          #print axioms Erdos358Cutoff.reciprocal_to_floor
+          #print axioms Erdos358Cutoff.window_floor_mass
+          LEAN
+          lake env lean CutoffAudit.lean 2>&1 | tee "$out/audits.log"
+          ! grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' "$out/audits.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-cutoff-${{ github.run_id }}
+          path: result/
+          retention-days: 30
