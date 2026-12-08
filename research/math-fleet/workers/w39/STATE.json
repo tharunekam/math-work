@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261207t2345z",
+  "run_id": "w39-recovery-20261208t0054z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-07T23:50:33Z",
+  "updated_at": "2026-12-08T00:57:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 18,
-  "operations_claim_commit": "c46f6eb898b8e07260cccc4771d0cd4f24db956a",
+  "operations_generation": 19,
+  "operations_claim_commit": "bd6cc6d33cae0f73be5bab327ce289d52bee1633",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue disjoint search for a certified zero or a full-target proof; investigate central support threshold and nonconcentrated tails. Do not repeat the contiguous seven-witness range.",
+  "next_action": "Continue proof/counterexample work in disjoint ranges; do not repeat generation 19 interval.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 17 six-witness interval recovered; generation 18 new disjoint 33,554,432-target interval has seven distinct prime witnesses, with two algorithms and exact bounded-MR fallback audit. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 19: 67,108,864 newly verified consecutive integers with at least eight distinct odd prime summands. Two exhaustive algorithms and bounded deterministic MR fallback audit. Full conjecture unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -1234,6 +1234,27 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/short-fibonacci-prefix/generation18-cross-column/RECEIPT.json",
     "status": "written deduction, exact finite regression passed; not independently analytically reviewed or Lean",
     "scope": "cross-Fibonacci exponential tail and cross moment O(X K^2 J^2 Delta/L^2); common-index simultaneous central strata, dominant column for K=o(u), exclusive column if KJ/L=o(1)",
+    "root_proved": false
+  },
+  "recovery_generation19": {
+    "claim_commit": "bd6cc6d33cae0f73be5bab327ce289d52bee1633",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "expected_head": "3a0f56bf82a79815ff84b47c2f7b9c417a456f5a",
+    "expected_blob": "62f7c20eee432df9e3d1783806a901b90cb36c09",
+    "legacy_head": "e75707bbfd2e3181564366b1d6b23a42e8cdd36a",
+    "legacy_blob": "dc5aaa2767f7e41ea322520ac005380ab502a030",
+    "proposal_blob": "5ba0ef5177d381b3f59ee9539a643c85221546ac",
+    "method": "Original Python planner from artifact 16101399571 run on exact hash-verified reconstructed snapshots; proposal blob matched, CAS and remote readback passed."
+  },
+  "generation19_contiguous_eight": {
+    "lower": 50014159970305,
+    "upper": 50014227079168,
+    "count": 67108864,
+    "minimum_distinct_prime_summands": 8,
+    "deterministic_bounded_mr_occurrences": 623712,
+    "distinct_audited_residuals": 336825,
+    "zero_below_eight": 0,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-eight-20261208-g19/RECEIPT.json",
     "root_proved": false
   }
 }
