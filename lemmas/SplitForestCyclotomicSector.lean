@@ -20,7 +20,7 @@ theorem cyclotomicIntegerUpper {A j L : Nat} (big : 1 < A) (degree : j.totient �
   have bridge : (((cyclotomic j ℤ).eval (A : ℤ) : ℤ) : ℝ) = (cyclotomic j ℝ).eval (A : ℝ) := by
     simpa using (cyclotomic.eval_apply (A : ℤ) j (algebraMap ℤ ℝ)).symm
   have value : (((cyclotomic j ℤ).eval (A : ℤ)).natAbs : ℝ) = (cyclotomic j ℝ).eval (A : ℝ) := by
-    rw [Nat.cast_natAbs, bridge, abs_of_nonneg (cyclotomic_nonneg j (by exact_mod_cast big.le))]
+    rw [Nat.cast_natAbs, Int.cast_abs, bridge, abs_of_nonneg (cyclotomic_nonneg j (by exact_mod_cast big.le))]
   rw [← value, pow_succ, mul_comm ((A : ℝ) ^ j.totient)] at cmp
   exact_mod_cast cmp
 
@@ -44,7 +44,7 @@ private theorem scaledImprovement {B V m h R E D : Nat} (pos : 0 < R) (increase 
       (Nat.mul_pos (Nat.mul_pos (Nat.pow_pos (by decide)) pos) (Nat.pow_pos (by decide)))
     _ = (2 ^ h * 53 ^ (m - V)) * (R * E) := by ac_rfl
     _ = (2 ^ h * 53 ^ (m - V)) * (2 ^ B * 53 ^ V * D) := by rw [cancel]
-    _ = _ := by rw [← join, Nat.pow_add 2 B h]; ac_rfl
+    _ = _ := by rw [← join, Nat.pow_add 2 B h]; ring
 
 /-- For the actual (possibly halved) cyclotomic root product, every nonempty
 ordinary sector has a positive deficit. A small deficit gives a strict power gap. -/
