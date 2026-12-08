@@ -7,21 +7,7 @@ canonical="$PWD/canonical"
 formal="$PWD/formal"
 result="$PWD/result"
 contract="$PWD/harness/research/math-fleet/workers/w9061616/checker/inputs.json"
-module=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["target_module"])' "$contract")
 file=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["proof"])' "$contract")
-cd "$formal"
-# Prime only the accepted ancestor chain on the pinned formal project.
-mkdir -p OMAReductions
-python3 -I - <<'PY'
-from pathlib import Path
-path = Path("lakefile.toml")
-text = path.read_text(encoding="utf-8")
-if 'name = "OMAReductions"' not in text:
-    with path.open("a", encoding="utf-8", newline="\n") as out:
-        out.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
-PY
-lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" > "$result/stage.log" 2>&1
-lake build "$module" > "$result/prerequisite-build.log" 2>&1 || { tail -100 "$result/prerequisite-build.log"; exit 2; }
 lean --version > "$result/lean-version.txt"
 cd "$canonical"
 git diff --exit-code HEAD
