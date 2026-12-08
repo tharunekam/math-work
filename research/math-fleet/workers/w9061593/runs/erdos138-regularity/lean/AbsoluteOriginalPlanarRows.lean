@@ -22,7 +22,7 @@ theorem original_one_axis_difference {G V : Type*} [AddCommGroup G] [AddCommGrou
     abel
   unfold mixed
   rw [all,split_signed_corner_sum ∅ 0 (notMem_empty _)]
-  simpa only [powerset_empty,sum_singleton,card_empty,Nat.sub_zero,pow_zero,one_zsmul,low,high]
+  simp only [powerset_empty,sum_singleton,card_empty,Nat.sub_zero,pow_zero,one_zsmul,low,high]
 
 /-- A true anchored difference row and its genuine anchor row give one
 affine formula for the original F on all its retained heights. Anchor

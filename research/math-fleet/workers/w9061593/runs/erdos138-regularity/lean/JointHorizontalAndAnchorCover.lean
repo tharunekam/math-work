@@ -9,7 +9,7 @@ horizontal scalar frequencies and all original vector-valued height
 anchors. Subsequent horizontal and vertical cells can inherit its single
 ordinary step without resampling either family. -/
 theorem joint_horizontal_and_anchor_cover {p m n : ℕ} [Fact p.Prime]
-    {V : Fin n → Type*} [∀ j, AddCommGroup (V j)]
+    {V : Fin n → Type} [∀ j, AddCommGroup (V j)]
     (D : Fin m → Finset (ZMod p)) (f : Fin m → ZMod p → ZMod p)
     (A : Fin n → Finset (ZMod p)) (g : ∀ j, ZMod p → V j)
     (lx : ∀ i, IsAddFreimanHom 6 (D i : Set (ZMod p)) Set.univ (f i))
@@ -30,7 +30,7 @@ theorem joint_horizontal_and_anchor_cover {p m n : ℕ} [Fact p.Prime]
         let x := (q:ZMod p)*((b.val*K+t.val:ℕ):ZMod p)
         x ∈ A j → g j x=a+t.val • slope) := by
   classical
-  let W : Fin m ⊕ Fin n → Type _ := Sum.elim (fun _ => ZMod p) V
+  let W : Fin m ⊕ Fin n → Type := Sum.elim (fun _ => ZMod p) V
   letI : ∀ i, AddCommGroup (W i) := by
     intro i
     cases i with
