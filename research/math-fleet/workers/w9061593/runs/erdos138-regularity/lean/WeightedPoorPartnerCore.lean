@@ -90,6 +90,6 @@ theorem popular_original_common_neighbors {I : Type*} [Fintype I]
   have size : (∑ i : I, if i ∈ H then (1:ℝ) else 0)=(H.card:ℝ) := by simp
   rw [size] at both
   change τ*p/2 ≤ (H.card:ℝ)
-  linarith [mul_nonneg tp pp.le]
+  linarith [mul_nonneg tp _pp.le]
 
 end E138Regularity.PhysicalProbeSampling
