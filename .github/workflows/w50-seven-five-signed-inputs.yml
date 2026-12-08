@@ -1,0 +1,49 @@
+name: W50 signed completeness of seven-pin five-hue inputs
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-seven-five-signed-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        level: [5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          persist-credentials: false
+          path: upstream-models
+          sparse-checkout: seven-distances
+      - name: Verify the release hash, all relevant integer identities, and candidate generation
+        env:
+          LEVEL: ${{ matrix.level }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/signed-inputs"
+          mkdir -p "$work"
+          src="$GITHUB_WORKSPACE/upstream-models/seven-distances/certificates"
+          python3 -m venv "$RUNNER_TEMP/five-pin-env"
+          py="$RUNNER_TEMP/five-pin-env/bin/python"
+          "$py" -m pip install sympy==1.14.0
+          if [[ "$LEVEL" != 5 ]]; then
+            curl -fsSL --retry 3 -o "$src/level$LEVEL.jsonl.gz" "https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level$LEVEL.jsonl.gz"
+          fi
+          git rev-parse HEAD | tee "$work/head"
+          git -C upstream-models rev-parse HEAD | tee "$work/external-head"
+          "$py" -u "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-seven-five-signed-inputs.py" "$src" "$work" "$LEVEL" | tee "$work/stdout"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-seven-signed-inputs-${{ github.run_id }}-${{ matrix.level }}
+          path: ${{ runner.temp }}/signed-inputs
