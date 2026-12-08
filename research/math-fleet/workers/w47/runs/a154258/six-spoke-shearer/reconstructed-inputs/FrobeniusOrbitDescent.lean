@@ -4,7 +4,7 @@ namespace A154258.FrobeniusOrbits
 
 open Polynomial
 
-def orbitPolynomial {K : Type*} [Field K] (b : K) (N : ℕ) (S : Finset ℕ) : K[X] :=
+noncomputable def orbitPolynomial {K : Type*} [Field K] (b : K) (N : ℕ) (S : Finset ℕ) : K[X] :=
   ∏ j ∈ S, (X - C (b^(N^j)))
 
 theorem orbit_root_iff {K : Type*} [Field K] (b z : K) (N : ℕ) (S : Finset ℕ) :
