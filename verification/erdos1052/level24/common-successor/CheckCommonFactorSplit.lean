@@ -1,0 +1,2 @@
+import CommonFactorSplit
+#print axioms CommonFactorSplit.common_factor_not_prime

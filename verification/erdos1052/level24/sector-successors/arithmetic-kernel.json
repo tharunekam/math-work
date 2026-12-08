@@ -1,0 +1,47 @@
+{
+  "source_sha256": "075849d9d9d7edeb091c95cb0aaaf6db669f26238b43028b8d9503f70292be81",
+  "audit_sha256": "0293205e0639187a093f8c04a436b53f3dda844d8516ed3efd95876a8d710bbc",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "SmallSectorDivisor.olean",
+        "SmallSectorDivisor.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "CheckSmallSectorDivisor.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SmallSectorDivisor.reduce_sum' depends on axioms: [propext, Quot.sound]\n'SmallSectorDivisor.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SmallSectorDivisor.small_sector' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "SmallSectorDivisor"
+      ],
+      "exit": 0,
+      "stdout": "replaying SmallSectorDivisor\n",
+      "stderr": ""
+    }
+  ],
+  "session_id": "sess-20261208-0639-2008e8",
+  "claim_commit": "d8a2a1f4d"
+}
