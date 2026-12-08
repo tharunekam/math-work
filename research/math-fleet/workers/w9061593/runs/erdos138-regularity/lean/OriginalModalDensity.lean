@@ -17,21 +17,21 @@ theorem masks_are_original_corners {G : Type*} [AddCommGroup G] {m : ℕ}
 /-- On many actual directions, a positive family of heights carries one vertical
 Freiman map and a common physical origin. Each height still has at least t^m
 original origins realizing the registered mixed mark on all genuine corners. -/
-theorem dense_original_modal_vertical_models {G Z V : Type*}
+theorem dense_original_modal_vertical_models {G Z V : Type*} {q : ℕ}
     [AddCommGroup G] [Fintype G] [DecidableEq G] [AddCommGroup Z] [Fintype Z]
     [DecidableEq Z] [AddCommGroup V] (m t : ℕ)
     (A : Finset ((Fin m → G) × Z)) (F : (Fin m → G) → Z → V) {d : ℝ} (hd : 0 ≤ d)
     (density : d ≤ 𝔼 z : Z, 𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0)
     (horizontal : ∀ z i w, IsAddFreimanHom 2 {u | (Function.update w i u,z) ∈ A}
       Set.univ (fun u => F (Function.update w i u) z))
-    (vertical : ∀ w, IsAddFreimanHom 2 {z | (w,z) ∈ A} Set.univ (F w))
+    (vertical : ∀ w, IsAddFreimanHom q {z | (w,z) ∈ A} Set.univ (F w))
     (surplus : ((m * (Fintype.card G)^(m-1) * (t-1) : ℕ) : ℝ) <
       d^(2^m)/4 * (Fintype.card (Fin m → G) : ℝ)) :
     ∃ T : Finset (Fin m → G), d^(2^m)/2 * (Fintype.card (Fin m → G) : ℝ) ≤ T.card ∧
       ∀ h ∈ T, ∃ (a : Fin m → G) (B : Finset Z) (tag : Z → V) (C : Z → Finset (Fin m → G)),
         d^(2^m)/4 * (Fintype.card Z : ℝ) * (t^m : ℕ) ≤
           (Fintype.card (Fin m → G) : ℝ) * B.card ∧
-        IsAddFreimanHom 2 (B : Set Z) Set.univ tag ∧
+        IsAddFreimanHom q (B : Set Z) Set.univ tag ∧
         ∀ z ∈ B, a ∈ C z ∧ t^m ≤ (C z).card ∧
           ∀ x ∈ C z, (∀ S, (corner x h S,z) ∈ A) ∧
             OMA.MixedDifferenceFaces.mixed F x (x+h) z = tag z := by

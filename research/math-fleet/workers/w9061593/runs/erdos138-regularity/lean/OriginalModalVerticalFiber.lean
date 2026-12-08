@@ -1,4 +1,5 @@
 import OriginalMixedLineInvariant
+import OriginalFaceFreimanLaws
 
 open scoped BigOperators
 open Finset
@@ -32,36 +33,38 @@ variable {I G Z V : Type*} [Fintype I] [DecidableEq I]
 
 /-- The actual mixed difference at a fixed physical origin preserves the original
 vertical Freiman law wherever all corners are genuine. -/
-theorem fixed_origin_vertical_freiman (A : Set ((I → G) × Z))
+theorem fixed_origin_vertical_freiman {q : ℕ} (A : Set ((I → G) × Z))
     (F : (I → G) → Z → V)
-    (hvertical : ∀ w, IsAddFreimanHom 2 {z | (w, z) ∈ A} Set.univ (F w))
+    (hvertical : ∀ w, IsAddFreimanHom q {z | (w, z) ∈ A} Set.univ (F w))
     (x h : I → G) (H : Set Z) (tag : Z → V)
     (hA : ∀ z ∈ H, ∀ S, (corner x h S, z) ∈ A)
     (htag : ∀ z ∈ H, mixed (fun w => F w z) x h = tag z) :
-    IsAddFreimanHom 2 H Set.univ tag := by
-  classical
-  refine isAddFreimanHom_two.mpr ⟨fun _ _ => Set.mem_univ _, ?_⟩
-  intro a ha b hb c hc d hd he
-  rw [← htag a ha, ← htag b hb, ← htag c hc, ← htag d hd]
-  simp only [mixed, signedCornerSum, ← Finset.sum_add_distrib, ← smul_add]
-  apply Finset.sum_congr rfl
-  intro S _
-  exact congrArg (fun v : V => (-1 : ℤ) ^ (Fintype.card I - S.card) • v)
-    ((hvertical (corner x h S)).add_eq_add
-      (hA a ha S) (hA b hb S) (hA c hc S) (hA d hd S) he)
+    IsAddFreimanHom q H Set.univ tag := by
+  let g := fun u => OMA.MixedDifferenceFaces.mixed F x (x+h) u
+  have law : IsAddFreimanHom q H Set.univ g :=
+    (OMA.MixedDifferenceFaces.original_vertical_face_laws A F hvertical H x (x+h)
+      (fun u hu S => hA u hu S)).1
+  have agrees (u : Z) (hu : u ∈ H) : g u = tag u :=
+    (mixed_eq_original_faces F x h u).symm.trans (htag u hu)
+  refine ⟨fun _ _ => Set.mem_univ _, ?_⟩
+  intro s t hs ht sc tc bal
+  have ls : s.map g = s.map tag := Multiset.map_congr rfl (fun u hu => agrees u (hs hu))
+  have lt' : t.map g = t.map tag := Multiset.map_congr rfl (fun u hu => agrees u (ht hu))
+  rw [← ls, ← lt']
+  exact law.map_sum_eq_map_sum hs ht sc tc bal
 
 /-- A shared physical basepoint transfers the vertical law to the actual modal tag.
 The full popular origin fiber remains available for every retained height. -/
-theorem popular_modal_vertical_fiber [Fintype G] [DecidableEq G]
+theorem popular_modal_vertical_fiber {q : ℕ} [Fintype G] [DecidableEq G]
     (A : Set ((I → G) × Z)) (F : (I → G) → Z → V)
-    (hvertical : ∀ w, IsAddFreimanHom 2 {z | (w, z) ∈ A} Set.univ (F w))
+    (hvertical : ∀ w, IsAddFreimanHom q {z | (w, z) ∈ A} Set.univ (F w))
     (h : I → G) (H : Finset Z) (C : Z → Finset (I → G))
     (tag : Z → V) (r : ℕ) (hr : ∀ z ∈ H, r ≤ (C z).card)
     (hv : ∀ z ∈ H, ∀ a ∈ C z,
       (∀ S, (corner a h S, z) ∈ A) ∧ mixed (fun w => F w z) a h = tag z) :
     ∃ (a : I → G) (B : Finset Z), B ⊆ H ∧
       H.card * r ≤ Fintype.card (I → G) * B.card ∧
-      IsAddFreimanHom 2 (B : Set Z) Set.univ tag ∧
+      IsAddFreimanHom q (B : Set Z) Set.univ tag ∧
       ∀ z ∈ B, a ∈ C z ∧ r ≤ (C z).card ∧
         (∀ S, (corner a h S, z) ∈ A) ∧ mixed (fun w => F w z) a h = tag z := by
   classical
