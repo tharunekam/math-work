@@ -43,6 +43,12 @@ def grade(data):
     norm=decode(data["norm"])
     guards=list(map(decode,data["guards"]))
     groups=[list(map(decode,g)) for g in data["groups"]]
+    return project_polynomials(norm, guards, groups)
+
+def project_polynomials(norm, guards, groups, filter_phase=phase_support):
+    if any(not guard for guard in guards):
+        return set(),False
+    groups=[group for group in groups if all(group)]
     seeds=[norm] if norm else min(groups,key=len) if groups else []
     if not seeds:
         return set(),True
@@ -54,7 +60,7 @@ def grade(data):
             if any(g%f==0 for g in guards):
                 continue
             if f.degrees()[1]==0:
-                q=phase_support(f)
+                q=filter_phase(f)
             else:
                 q=None
                 for group in groups:
@@ -62,7 +68,7 @@ def grade(data):
                         continue
                     part=ONE
                     for h in group:
-                        result=phase_support(f.resultant(h,1))
+                        result=filter_phase(f.resultant(h,1))
                         if q is not None:
                             result=q.gcd(result)
                         part=safe_lcm(part,result)
