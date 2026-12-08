@@ -11,11 +11,46 @@ on:
       - 'research/math-fleet/workers/w9061617/verification/joint-exponent-pair-cuts.json'
 permissions:
   contents: read
-concurrency:
-  group: w9061617-source-and-lineage
-  cancel-in-progress: false
 jobs:
+  windows-monitor:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 15
+    concurrency:
+      group: w9061617-signed-queue-windows
+      cancel-in-progress: false
+    steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061617/verification
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1*.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1*.lean
+            /proofs/oeis-a075788.R1.H3.R1.H2.lean
+      - name: Replay the signed monitor from a Windows cp1252 console
+        shell: pwsh
+        run: |
+          python -I -c "import runpy,sys; sys.stdout.reconfigure(encoding='cp1252'); sys.stderr.reconfigure(encoding='cp1252'); runpy.run_path('work/research/math-fleet/workers/w9061617/verification/inspect_lineage.py', run_name='__main__')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-queue-windows-utf8
+          path: evidence/
+          if-no-files-found: error
   inspect:
+    concurrency:
+      group: w9061617-source-and-lineage
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
