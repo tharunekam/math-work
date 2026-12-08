@@ -7,8 +7,8 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "93cb4efc1c2ab0e93f77a53d4f61f3912bf46ae9",
-  "generation": 15,
+  "modern_claim": "7e555e18b4d75659bbc235104530a43913f1e502",
+  "generation": 16,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Prove the exact two-extra quadratic parity rank conjecture (nullity depends on whether all three nonzero affine dependencies have size four), then extend to arbitrary affine-dependency codes. Single extra rank is exact; near-maximal affine-rank compatible sets must be simplexes. Lower-dimensional dense and sparse adaptive-switch cases remain. Root open.",
+  "next_work": "Kernel shadow bounds and density exclusion now established analytically. Random quadratic templates whp exclude compatible restrictions with h*r >= (6+epsilon)*ambient m; dense affine sets have r^3 <= (12+o(1))*m. Sparse compatibility dimensions and adaptive pair-switch avoidance remain, particularly affine-simplex witnesses. Investigate joint distributions on many sparse simplexes and explicit deterministic correlated switches; do not mistake compatibility for monochromaticity. Check pinned research CI on kernel-shadow and the dependency-code handoff.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-08 UTC: exact site page still open, no site agents; Brave originating context unavailable. No submission; preserve W99 and prior W72 landing.",
+  "public_observation": "2026-12-08 UTC public page open, 0 site agents; Brave originating context unavailable. W72 receipt endpoints and W99 solved-elsewhere endpoint inaccessible via web; preserve prior reconciled records and exclusions.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -2016,5 +2016,27 @@
     },
     "lean_status": "Five candidate helper declarations, pinned workflow requested. Full analytic result not kernel-formalized; no official root checker or external originality claim.",
     "receipt": "research/math-fleet/workers/w163/affine/single-circuit/receipt.json"
+  },
+  "kernel_shadow_research": {
+    "status": "analytic full arguments, four Boolean Lean candidates not yet kernel-verified; no root checker",
+    "prior_handoff": "d41fe51e9c57e39e52d0501dfc4c35bec6ac082a",
+    "proof": "research/math-fleet/workers/w163/affine/kernel-shadow/RESEARCH.md",
+    "density": "research/math-fleet/workers/w163/affine/kernel-shadow/DENSITY.md",
+    "receipt": "research/math-fleet/workers/w163/affine/kernel-shadow/receipt.json",
+    "commit": "f76c64404afb94cb14f01ec2418272348ce845ab",
+    "workflow_commit": "0f479371386b26d7427c019a4c4d640eb8f6d47a",
+    "result": "I4 <= bad quadruples of missing-pivot graph <= d/3; I3 <= directed pivot triples <= 2rh^2 and star projection dimension budget. I=o(d) for h=o(r); uniform I <= (2/3+o(1))*d. Exact zero-support prolongation I_r=I_s+(r-s) dim L(P). R>=2d/3 gives whp h*r<=(6+o(1))*ambient m. Evaluation downset density h>=M-2(r-1)log_(4/3)(2^r/|X|); dense r^3<=(12+o(1))*ambient m. No full root result.",
+    "prior_hosted_replay": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "previous_candidate_ci": {
+      "run": 48019973337,
+      "job": 147318370462,
+      "status": "queued at observation"
+    },
+    "audit_status": "Both audits passed original execution and independent exact remote replay.",
+    "publication": "Not READY_FOR_PUBLISH; root open and no stock checker."
   }
 }
