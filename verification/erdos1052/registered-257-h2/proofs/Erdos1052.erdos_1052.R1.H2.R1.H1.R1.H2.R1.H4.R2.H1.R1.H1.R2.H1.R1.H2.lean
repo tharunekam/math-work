@@ -20,7 +20,7 @@ private theorem unique_repeated_seven_or_ninetyseven {n z : ℕ}
       97 ∣ 2 ^ 24 + 1 := by decide
       _ ∣ 2 ^ a + 1 := by
         conv_rhs => rw [ha, pow_mul]
-        simpa using hodd.nat_add_dvd_pow_add_pow (2 ^ 24) 1
+        simpa only [one_pow] using hodd.nat_add_dvd_pow_add_pow ((2 : ℕ) ^ (24 : ℕ)) 1
   have hexp : n.factorization 2 = a := Nat.factorization_def n Nat.prime_two
   have h2 : 2 ∈ n.primeFactors := by
     rw [← Nat.support_factorization, Finsupp.mem_support_iff]
@@ -31,7 +31,7 @@ private theorem unique_repeated_seven_or_ninetyseven {n z : ℕ}
   have hbin := hfactor h2
   rw [hexp, Nat.add_comm] at hbin
   have hd97 : 97 ∣ n := (by decide : Nat.Coprime 97 2).dvd_of_dvd_mul_left (hseed.trans hbin)
-  have hm97 := Nat.mem_primeFactors.mpr ⟨by decide : Nat.Prime 97, hd97, hn.2.ne'⟩
+  have hm97 : 97 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨by decide, hd97, hn.2.ne'⟩
   have he97 := (simple_of_unique_repeated hn.2.ne' hu).2 97 hm97 (by decide) (Ne.symm h97)
   have h98 := hfactor hm97
   rw [he97, pow_one] at h98
