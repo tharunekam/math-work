@@ -1,0 +1,51 @@
+name: Verify source ownership after the dependent Sierpinski claim and refresh both accepted filing paths
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths: ['research/math-fleet/workers/w9061631/claims/offset19-unbounded/refresh-priority.py', '.github/workflows/w9061631-offset19-priority-delta.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fresh:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/claims/offset19-unbounded/refresh-priority.py
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: w27
+          ref: 0d473a3cee1adf803bfa35ccd6de8874ee1358b0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061627/verification/clean-priority.py
+          persist-credentials: false
+      - name: Check each just-accepted W27 file and all W31 nested paths with production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 'w27/research/math-fleet/workers/w9061627/verification/clean-priority.py'
+          python3 'research/math-fleet/workers/w9061631/claims/offset19-unbounded/refresh-priority.py' canonical
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 16198610414
+          run-id: 48117891527
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - name: Reuse the original 326 physical head checks and inspect every changed Git tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 'research/math-fleet/workers/w9061631/claims/offset19-unbounded/refresh-priority.py' fork-delta
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-sierpinski-filing-delta-${{ github.run_id }}
+          path: |
+            evidence
+            result
+          retention-days: 30
