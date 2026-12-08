@@ -1,0 +1,113 @@
+name: Certify all 1249 ordinary-coordinate residuals at the fourth prime square
+on:
+  push:
+    branches: [verification/w47-native-next-prime-shells]
+    paths: ['.github/workflows/w47-native-fourth-ordinary.yml']
+permissions:
+  contents: write
+env:
+  SOURCE_PIN: e56cd360707d2b5918477fe0313f259a6d6a8985
+  PYTHONUTF8: '1'
+jobs:
+  build_axes:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - { index: 0, host: windows-2025-vs2026 }
+          - { index: 1, host: windows-2025-vs2026 }
+          - { index: 2, host: windows-2025-vs2026 }
+          - { index: 3, host: windows-2025-vs2026 }
+          - { index: 4, host: windows-2025-vs2026 }
+          - { index: 5, host: windows-2025-vs2026 }
+          - { index: 6, host: windows-2025-vs2026 }
+          - { index: 7, host: windows-2025-vs2026 }
+          - { index: 8, host: windows-2025-vs2026 }
+          - { index: 9, host: windows-2025-vs2026 }
+          - { index: 10, host: windows-2025-vs2026 }
+          - { index: 11, host: windows-2025-vs2026 }
+          - { index: 12, host: windows-2025-vs2026 }
+          - { index: 13, host: windows-2025-vs2026 }
+          - { index: 14, host: windows-2025-vs2026 }
+          - { index: 15, host: windows-2025-vs2026 }
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e56cd360707d2b5918477fe0313f259a6d6a8985
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certify-competing-residuals.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-whole-prime-square-shell.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/native-fourth-ordinary-certificates.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/proth-simultaneous.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/complete-one-coordinate-*.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-shell-B128-native/shell-B128-block-*.json
+      - name: Install the official UCRT64 PARI package and elliptic data
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:MSYSTEM = 'UCRT64'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-pari mingw-w64-ucrt-x86_64-pari-seadata; /ucrt64/bin/gp --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_PATH -Value 'C:\msys64\ucrt64\bin' -Encoding utf8
+      - name: Install native PARI and elliptic data
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends pari-gp pari-seadata
+          gp --version
+      - name: Prove each assigned prime and persist complete checked blocks
+        shell: python
+        env:
+          SLOT: ${{ matrix.index }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import os, subprocess, sys
+          subprocess.run([sys.executable,"-X","utf8","-I","research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/native-fourth-ordinary-certificates.py","build",os.environ["SLOT"],"16"],check=True)
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fourth-ordinary-axis-${{ matrix.index }}
+          path: receipt/axis-B128-ordinary-block-*.json
+          retention-days: 60
+  join_axes:
+    needs: build_axes
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e56cd360707d2b5918477fe0313f259a6d6a8985
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certify-competing-residuals.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-whole-prime-square-shell.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/native-fourth-ordinary-certificates.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/proth-simultaneous.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/complete-one-coordinate-*.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-shell-B128-native/shell-B128-block-*.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fourth-ordinary-axis-*
+          merge-multiple: true
+          path: verified
+      - name: Independently verify the full original-index witness arithmetic and prime certificates
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import subprocess, sys
+          subprocess.run([sys.executable,"-X","utf8","-I","research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/native-fourth-ordinary-certificates.py","join","verified"],check=True)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-fourth-axis-shell
+          path: receipt/fourth-ordinary-axis-verified.json
+          retention-days: 60
