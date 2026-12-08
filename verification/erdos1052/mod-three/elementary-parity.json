@@ -1,0 +1,89 @@
+{
+  "proof_scope": "Arithmetic of natural-number factors and residues modulo three, including the cofactor parity equivalence and its prime-divisor consequence.",
+  "session": "sess-20261208-0528-208f",
+  "sources": {
+    "lemmas/ModThreeElementary.lean": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+    "lemmas/ModThreeElementaryParity.lean": "da543fd0a6fa95cd5ea091fa3691695a69d779476adaa252564fd81a59cdd8ae"
+  },
+  "audit_input": "module\nprelude\npublic import ModThreeElementaryParity\n\n#print axioms ModThreeElementary.exists_prime_two\n#print axioms ModThreeElementary.rigid_of_one\n#print axioms ModThreeElementaryParity.cofactor_residue\n#print axioms ModThreeElementaryParity.even_forces_prime\n#print axioms ModThreeElementaryParity.odd_of_clean_cofactor\n#print axioms ModThreeElementaryParity.even_exponent_at_single_two\n",
+  "working_directory": "directory holding both Lean sources and ParityAudit.lean, included in LEAN_PATH",
+  "release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ModThreeElementary.olean",
+        "ModThreeElementary.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ModThreeElementaryParity.olean",
+        "ModThreeElementaryParity.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "ParityAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'ModThreeElementary.exists_prime_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ModThreeElementary.rigid_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ModThreeElementaryParity.cofactor_residue' depends on axioms: [propext, Quot.sound]\n'ModThreeElementaryParity.even_forces_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ModThreeElementaryParity.odd_of_clean_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ModThreeElementaryParity.even_exponent_at_single_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "ModThreeElementary"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying ModThreeElementary with --fresh\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "ModThreeElementaryParity"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying ModThreeElementaryParity with --fresh\n",
+      "stderr": ""
+    }
+  ],
+  "objects_sha256": {
+    "ModThreeElementary.olean": "ed5a70ea92f3e76144aa2f1148132c39f17df8ce131556a5b72273de34c60429",
+    "ModThreeElementaryParity.olean": "6b379eaceb8e582e41f50b55794d63d8d9c0539af4216718d1c8ec2a0e34cd08"
+  },
+  "source_commit": "48bdb33bd77d5d6a3648ae5297c76002608125ac"
+}
