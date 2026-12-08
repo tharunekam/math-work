@@ -1,0 +1,3 @@
+# Refined twentieth-prime intervals
+
+Each strict tail comparison was sharpened using the existing named-candidate binary search and at most fourteen additional midpoint evaluations. Every resulting cutoff has a stored strict upper-versus-lower certificate. The wider interval is retained when a refinement cannot establish a new strict inequality. The refined lists for the 2,508 nineteen-name profiles comprise 6,264 named occurrences over 268 labels (previously 8,737 over 305), and 174 symbolic intervals on 76 profiles. There are 142 distinct intervals when row labels are ignored. No candidate with multiplier 3568 survives. The remaining even multipliers are 4, 16, 64, 256, 892 and 1024. The 51 previously empty continuations remain empty.
