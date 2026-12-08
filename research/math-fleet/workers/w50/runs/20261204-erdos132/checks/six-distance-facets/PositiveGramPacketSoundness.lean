@@ -1,6 +1,6 @@
 import PositiveGramPacket
 import GramConsequenceSoundness
-import ReflectedGramSoundness
+import MixedGram
 import Mathlib.Tactic.LinearCombination
 
 namespace Erdos132.PositiveGramPacket
@@ -8,17 +8,16 @@ open Erdos132.ReflectedSparse
 open Erdos132.GramConsequence
 open Erdos132.PlanarGram (Plane sqDist)
 open Erdos132.MixedGram (det3 entry minor_zero)
-open Erdos132.ReflectedPattern (minor vertex eval_determinant)
+open Erdos132.ReflectedPattern (minor vertex)
 
 private theorem scaled_minor_zero (X : Nat → ℝ) (d : Nat → Nat → Poly)
     (p : Nat → Plane) (s : ℝ)
     (edge : ∀ i j, eval X (d i j) = s * sqDist (p i) (p j)) (code : Nat) :
     eval X (minor d code) = 0 := by
-  rw [minor,eval_determinant]
   have det := minor_zero (p (vertex code 0)) (fun i => p (vertex code (i.val+1)))
     (fun j => p (vertex code (j.val+4)))
   simp only [det3,entry] at det
-  simp only [det3,eval_sub,eval_add,edge]
+  simp only [minor,determinant,eval_sub,eval_add,eval_mul,edge]
   linear_combination s^3 * det
 
 /-- All recorded univariate goals specialize to zero for any labelled physical
