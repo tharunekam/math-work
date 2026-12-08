@@ -50,7 +50,9 @@ theorem physical_coordinates (F : Family) (C : Diagram) (packet : ready F C)
   have sv : (F.scale:ℝ)≠0 := by exact_mod_cast (ne_of_gt spos)
   have qc : val t C.common=F.scale*denominator F t := by
     simpa only [val_scale,val_denom] using val_agree t _ _ common
-  have qn : val t C.common≠0:=qc ▸ mul_ne_zero sv den
+  have qn : val t C.common≠0 := by
+    rw [qc]
+    exact mul_ne_zero sv den
   have hrow (k : Nat) (hk : k<5) : val t (hue C k)=val t C.common*(r k/s) := by
     obtain ⟨klt,orig,agr⟩:=palette ⟨k,hk⟩
     have row:=aff (invHue C k) klt
