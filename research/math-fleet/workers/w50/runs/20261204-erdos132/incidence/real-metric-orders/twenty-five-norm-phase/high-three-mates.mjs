@@ -65,11 +65,11 @@ function additionalPairs(counts, hues, threshold) {
   return distribute(0, hues);
 }
 
-function verify(size, mode) {
+function verify(size, mode, budget) {
   const table = build(mode);
-  const padding = cohort([0,3,3,3,3], size, mode);
+  const padding = cohort(budget, size, mode);
   const stats = {nodes: 0};
-  const receipt = {size, mode, portfolios: padding.broad.palettes, portfolioNodes: padding.broad.nodes,
+  const receipt = {size, mode, budget, portfolios: padding.broad.palettes, portfolioNodes: padding.broad.nodes,
     feasible: padding.feasible.length, visits: 0, coarseSurvivors: 0,
     impossibleByRank: 0, impossibleByPlacement: 0, survivors: 0, minSufficientRank: null};
   const threshold = size + 4;
@@ -82,9 +82,9 @@ function verify(size, mode) {
       frequencies[table[points[i]][points[j]]]++;
     }
     const banks = [1,2,3,4].map(h => [h,h+5,h+10,h+15,h+20].filter(k => frequencies[k]));
-    const costs = banks.map(codes => {
+    const costs = banks.map((codes,h) => {
       const counts = codes.map(k => frequencies[k]);
-      return [additionalPairs(counts,2,threshold),additionalPairs(counts,3,threshold)];
+      return [additionalPairs(counts,2,threshold),budget[h+1] === 3 ? additionalPairs(counts,3,threshold) : Infinity];
     });
     if (costs.some(([two,three]) => Math.min(two,three) > extraLimit) ||
         costs.every(([,three]) => three > extraLimit)) return;
@@ -120,12 +120,13 @@ function verify(size, mode) {
   const condition = mode === "ring" ? "any" : "nonaffine";
   for (const {palette} of padding.feasible) search(table,mode,palette,condition,stats,size,null,null,inspect);
   receipt.cliqueNodes = stats.nodes;
-  if (receipt.portfolios !== 6000 || receipt.visits === 0) throw Error("Incomplete chart census");
+  if (receipt.portfolios !== 6000 || (size >= 23 && receipt.visits === 0)) throw Error("Incomplete chart census");
   return receipt;
 }
 const size = Number(process.argv[2]), mode = process.argv[3];
-if (![23,24,25].includes(size) || !["ring","tangent"].includes(mode))
-  throw Error("Specify the distinct digit count (23, 24, or 25) and chart (ring or tangent)");
-const receipt = verify(size,mode);
+if (!Number.isInteger(size) || size < 19 || size > 25 || !["ring","tangent"].includes(mode))
+  throw Error("Specify 19 through 25 distinct digits and a ring or tangent chart");
+const budget = size <= 22 ? [0,3,2,2,2] : [0,3,3,3,3];
+const receipt = verify(size,mode,budget);
 console.log(JSON.stringify(receipt,null,2));
 if (receipt.survivors) process.exitCode = 1;
