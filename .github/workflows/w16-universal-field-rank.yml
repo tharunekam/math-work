@@ -36,6 +36,8 @@ jobs:
           cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
           node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
           cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-mixed-ramified.js > "$RUNNER_TEMP/mixed-ramified.json"
+          cmp mixed-ramified.json "$RUNNER_TEMP/mixed-ramified.json"
           node verify-ramified-jets.js > "$RUNNER_TEMP/ramified-jets.json"
           cmp ramified-jets.json "$RUNNER_TEMP/ramified-jets.json"
           node verify-ramified-quadrics.js > "$RUNNER_TEMP/ramified-quadrics.json"
@@ -126,6 +128,25 @@ jobs:
               assert m and {x.strip() for x in m[2].split(',')} <= allowed, row
               checked.add(m[1])
           assert len(rows) == 5 and checked == expected
+          PY
+      - name: Check four characteristic-seventeen deductions
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyRamifiedObstruction.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/ramified.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          expected = {'quadratic_blocks','quadratic_determinant','transverse_half_precision','absorbed_torsion'}
+          rows = [json.loads(s) for s in Path('results/ramified.jsonl').read_text().splitlines()]
+          seen = set()
+          for x in rows:
+              assert x['severity'] == 'information', x
+              m = re.fullmatch(r"'Erdos77PaleyRamified\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", x['data'])
+              assert m, x
+              assert {s.strip() for s in (m[2] or '').split(',') if s.strip()} <= {'propext','Quot.sound','Classical.choice'}
+              seen.add(m[1])
+          assert len(rows) == 4 and seen == expected
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
