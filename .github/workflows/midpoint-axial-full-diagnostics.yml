@@ -1,4 +1,4 @@
-name: Replay W100 axial H2 with complete compiler diagnostics
+name: Check the corrected W100 final axial proof
 on:
   push:
     branches: ['swarm/problem-arxiv-2609.07551']
@@ -18,7 +18,7 @@ jobs:
       PYTHONUTF8: '1'
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
-      PATCH_PATH: research/math-fleet/workers/w9061603/midpoint-axial-h2/max-rec-depth.patch
+      PROOF_PATH: lemmas/MidpointAxialCompilerRepair.lean
       LEAF: proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
     steps:
       - name: Preserve exact source newlines
@@ -27,14 +27,14 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read the scoped repair at the triggering commit
+      - name: Read the byte-pinned corrected final proof
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9f709e0db51e5cb2ac73e062552592f5d7bcfcf9
+          ref: e3d771bdfb496cccb880e80993fa79b8777498db
           path: repair
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w9061603/midpoint-axial-h2/max-rec-depth.patch
+          sparse-checkout: /lemmas/MidpointAxialCompilerRepair.lean
       - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 2f511ae984b753d70a9237a782dc5d59c05b5bbf
+          ref: bd86bdee34a2c77d42485717c46a7efcc55367c3
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -68,15 +68,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Reconstruct the exact W100 source tree and apply the one-line repair
+      - name: Reconstruct the W100 prerequisites and verify the corrected leaf
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
           for tree in canonical formal work repair; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
           test "$(cat results/work.sha)" = fd11a92d9388a55b54110bf1876f67a6f83ed84c
-          test "$(cat results/canonical.sha)" = 2f511ae984b753d70a9237a782dc5d59c05b5bbf
+          test "$(cat results/canonical.sha)" = bd86bdee34a2c77d42485717c46a7efcc55367c3
           test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(cat results/repair.sha)" = 9f709e0db51e5cb2ac73e062552592f5d7bcfcf9
+          test "$(cat results/repair.sha)" = e3d771bdfb496cccb880e80993fa79b8777498db
           python3 -X utf8 -I - <<'PYTHON'
           import hashlib, json, os, pathlib, shutil
           source = pathlib.Path("work") / os.environ["PACK"]
@@ -94,14 +94,15 @@ jobs:
               pathlib.Path("canonical", *path.parts).write_bytes(data)
           shutil.copyfile(manifest_file, "results/w100-source-manifest.json")
           PYTHON
-          cp "repair/$PATCH_PATH" results/change.patch
           cd canonical
           echo "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a  tools/check.sh" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           echo "bb1d2a01f99eecffd383dc85acc23747aad3b8287ec90252d82a91d0e4b4b2f1  $LEAF" | sha256sum -c -
-          git apply --check ../results/change.patch
-          git apply ../results/change.patch
-          echo "e9e936a6d96692f4e26f8141013a67d005c0d766dd86ece1bdd3036bd1334405  $LEAF" | sha256sum -c -
+          cp "$LEAF" ../results/original-W100.lean
+          cp "../repair/$PROOF_PATH" "$LEAF"
+          echo "0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a  $LEAF" | sha256sum -c -
+          test "$(git hash-object "$LEAF")" = eddb87063e0222b6f499cd3bf6ee2d21150ec1c3
+          git diff --no-index -- ../results/original-W100.lean "$LEAF" > ../results/change.patch || test "$?" -eq 1
           git diff --exit-code -- tools data statements
           cp "$LEAF" "../results/${LEAF##*/}"
           sha256sum "$LEAF" | tee ../results/proof.sha256
