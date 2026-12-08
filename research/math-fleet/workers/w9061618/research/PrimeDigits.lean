@@ -12,8 +12,8 @@ between the modulus and its double for every nonzero residue. -/
 theorem exists_digit_base (q : ℕ) (hq : q.Prime) :
     ∃ g : ℕ, g < q ∧ ∀ a : ℕ, a % q ≠ 0 →
       ∃ e : ℕ, q < e ∧ e < 2 * q ∧ a % q = g ^ e % q := by
-  letI : Fact q.Prime := ⟨hq⟩
-  letI : NeZero q := ⟨hq.ne_zero⟩
+  let _ : Fact q.Prime := ⟨hq⟩
+  let _ : NeZero q := ⟨hq.ne_zero⟩
   obtain ⟨g, hg⟩ := IsCyclic.exists_monoid_generator (α := (ZMod q)ˣ)
   have hc : Fintype.card (ZMod q)ˣ = q - 1 := by
     rw [ZMod.card_units_eq_totient, Nat.totient_prime hq]
@@ -25,6 +25,7 @@ theorem exists_digit_base (q : ℕ) (hq : q.Prime) :
     exact ((ZMod.natCast_eq_natCast_iff' a 0 q).mp (by simpa using h)).trans (Nat.zero_mod q)
   let u : (ZMod q)ˣ := Units.mk0 (a : ZMod q) haz
   obtain ⟨n, hn⟩ := hg ((g ^ (q + 1))⁻¹ * u)
+  change g ^ n = (g ^ (q+1))⁻¹ * u at hn
   have hr : g ^ (n % (q - 1)) = g ^ n := by
     rw [← hc]
     exact pow_mod_card g n

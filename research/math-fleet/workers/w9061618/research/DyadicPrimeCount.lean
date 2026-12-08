@@ -20,7 +20,6 @@ theorem dyadic (L : ℕ) :
     _ = n ^ n.primeCounting := by
       rw [Finset.prod_const, Nat.primesLE_card_eq_primeCounting]
   have hnext : n + 1 ≤ 2 ^ (L + 1) := by
-    change n + 1 ≤ 2 ^ (L + 1)
     rw [pow_succ]
     change n + 1 ≤ n * 2
     omega
