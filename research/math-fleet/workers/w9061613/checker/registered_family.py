@@ -78,7 +78,7 @@ compile_one(upstream / "reductions/oeis-a214294.R2.lean", "OMAReductions/R_oeis_
 
 folders = [worker,worker/"official",worker/"nine",worker/"nine/direct",worker/"nine/envelope",
            worker/"nine/envelope/pages",worker/"ten/direct",worker/"ten/direct/triples/lean",
-           worker/"ten/odd",worker/"ten/odd/checks",worker/"ten/odd/short",external,external/"balance",external/"finite18",worker/"finite/side17",external/"finite17",external/"small-nine",external/"small-ten",worker/"finite/sector",worker/"finite/side29",worker/"finite/side30"]
+           worker/"ten/odd",worker/"ten/odd/checks",worker/"ten/odd/short",external,external/"balance",external/"finite18",worker/"finite/side17",external/"finite17",external/"small-nine",external/"small-ten",worker/"finite/sector",worker/"finite/side29",worker/"finite/side30",worker/"ten/zero"]
 imports = re.compile(r"^import\s+([^\n]+)$", re.MULTILINE)
 indexed = {}
 for folder in folders:
@@ -107,7 +107,8 @@ def build(name):
     compile_one(source,name)
     active.remove(name)
     completed.add(name)
-targets = {"small10":("RegisteredSmallTen","PentominoPhysicalZones.registered_small_ten"),
+targets = {"two_zero":("UniqueTripleZero","PentominoPhysicalZones.unique_triple_zero"),
+           "small10":("RegisteredSmallTen","PentominoPhysicalZones.registered_small_ten"),
            "side30":("ThirtyRegistered","PentominoThirty.registered_ten30"),
            "side29":("TwentyNineRegistered","PentominoTwentyNine.registered_eleven29"),
            "nine":("RegisteredNineAll","PentominoPhysicalZones.registered_nine"),
