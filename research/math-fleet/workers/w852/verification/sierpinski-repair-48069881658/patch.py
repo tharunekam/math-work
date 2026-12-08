@@ -3,9 +3,9 @@ import os
 p = Path("checker") / os.environ["TARGET"]
 s = p.read_text(encoding="utf-8")
 changes = [
-("""    have hclass : p % 278460 = 1 :=
+("""  · have hclass : p % 278460 = 1 :=
       (Nat.modEq_and_modEq_iff_modEq_mul (by decide : (16380 : ℕ).Coprime 17)).mp ⟨hbase, h17⟩""",
-"""    have hb : p ≡ 1 [MOD 16380] := by
+"""  · have hb : p ≡ 1 [MOD 16380] := by
       change p % 16380 = 1
       exact hbase
     have hs : p ≡ 1 [MOD 17] := by
