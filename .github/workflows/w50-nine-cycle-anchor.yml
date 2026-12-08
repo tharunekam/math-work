@@ -1,0 +1,124 @@
+name: W50 nine-cycle geometry and seven-anchor exclusion
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-nine-cycle-anchor.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-nine-cycle-cover.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/NineCycleCoverCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/NineCyclePhysical.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/NineCycleGramCertificates.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/make-nine-cycle-coverage.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/check-eleven-from-seven-rigid.mjs
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    concurrency:
+      group: w50-nine-cycle-cover
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Reproduce the exact cyclotomic extension test on all 44 seven-site sets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p receipts
+          gh api 'repos/alonamit1729/affinemess-applets/git/blobs/dc3e71e5fc21b7f642ce1b6d9db2b485ee0e78c5' > "$RUNNER_TEMP/anchor-blob.json"
+          python -c 'import base64,json,sys; d=json.load(open(sys.argv[1])); assert d["sha"]=="dc3e71e5fc21b7f642ce1b6d9db2b485ee0e78c5"; open(sys.argv[2],"wb").write(base64.b64decode(d["content"]))' "$RUNNER_TEMP/anchor-blob.json" "$RUNNER_TEMP/seven-site-models.json"
+          node 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/check-eleven-from-seven-rigid.mjs' "$RUNNER_TEMP/seven-site-models.json" > receipts/rigid-exact.json
+          python -c 'import json; print(json.load(open("receipts/rigid-exact.json"))["total_by_order_7_through_11"])'
+      - name: Install the stock Linux compiler and check its official release digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name='lean-4.33.1-linux.tar.zst'
+          gh api 'repos/leanprover/lean4/releases/tags/v4.33.1' --jq '.assets[] | select(.name == "lean-4.33.1-linux.tar.zst") | .digest' > "$RUNNER_TEMP/lean-release-digest"
+          digest=$(cat "$RUNNER_TEMP/lean-release-digest")
+          test "${#digest}" -eq 71
+          curl --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/$name" -o "$RUNNER_TEMP/$name"
+          cd "$RUNNER_TEMP"
+          echo "${digest#sha256:}  $name" | sha256sum --check
+          tar --zstd --exclude='*.a' --exclude='*.ilean' --exclude='*/src/*' --exclude='*/include/*' -xf "$name"
+          rm "$name"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Compile the 64 coverage pages, the joined theorem and six cubic identities
+        run: |
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-nine-cycle-cover.py' coverage . "$RUNNER_TEMP/nine-coverage" receipts
+      - name: Preserve all checked sources, native Lean objects, logs and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nine-cycle-complete-coverage
+          path: receipts/
+  geometry:
+    concurrency:
+      group: w50-nine-cycle-geometry
+      cancel-in-progress: true
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 320
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out the six planar obstruction proofs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Enable the long project paths used by Mathlib
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - name: Check out the exact catalogue environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official Lean 4.33.1 Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean release digest mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -LiteralPath $archive
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append
+          & (Join-Path $bin 'lean.exe') --version
+      - name: Load the pinned Mathlib build
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content 'lean-toolchain' -Raw).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Wrong Lean toolchain' }
+          lake exe cache get
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
+      - name: Verify the six cubic obstructions directly in the Euclidean plane
+        shell: pwsh
+        run: |
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-nine-cycle-cover.py' 'geometry' 'formal' "$env:RUNNER_TEMP/nine-cycle-geometry" 'receipts'
+          exit $LASTEXITCODE
+      - name: Preserve native objects, sources and complete theorem-by-theorem logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nine-cycle-physical-geometry
+          path: receipts/
