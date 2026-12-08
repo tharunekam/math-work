@@ -56,8 +56,7 @@ theorem sum_deleting_multiplicity (A : Finset Plane) (d : ℝ) :
           intro v _
           rw [ThirteenFrequency.twice_frequency, deletion]
     _ = (A.card - 2) * F.card := by
-          convert sum_deleting_edges A F (filter_subset _ _) using 1 <;>
-            first | rfl | (apply sum_congr rfl; intro v hv; congr 1; ext p; simp only [mem_filter])
+          convert sum_deleting_edges A F (filter_subset _ _) using 1
     _ = (A.card - 2) * (2 * pairMultiplicity A d) := by rw [ThirteenFrequency.twice_frequency]
     _ = 2 * ((A.card - 2) * pairMultiplicity A d) := Nat.mul_left_comm _ _ _
   omega
