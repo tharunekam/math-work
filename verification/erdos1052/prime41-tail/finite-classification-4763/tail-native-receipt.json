@@ -1,0 +1,43 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": {
+    "Support53791TailGeometry.lean": "932cece22936e8149f6ded8ac19622005e6ce48fe487fab34dc2db98178c755b",
+    "Support53791Tail.lean": "e223b9f327a3f6a2a3a69da94bab6ecaec8d2a73cc7c85eed69bba9e740df740",
+    "Support53791TailBridge.lean": "a429d2dccb30f4737b5248db596b472f77bb20c4e3d6b3eb039c8d3370e2f908",
+    "TailTransferAudit.lean": "ae34add1aad0905f07689258fec682a2a7907d478203029f39e9ab6686e46b33"
+  },
+  "compile": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o Support53791TailGeometry.olean Support53791TailGeometry.lean",
+      "exit": 0
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o Support53791Tail.olean Support53791Tail.lean",
+      "exit": 0
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o Support53791TailBridge.olean Support53791TailBridge.lean",
+      "exit": 0
+    }
+  ],
+  "replay": {
+    "command": "leanchecker -v Support53791TailGeometry Support53791Tail Support53791TailBridge",
+    "exit": 0,
+    "output": [
+      "replaying Support53791TailBridge",
+      "replaying Support53791Tail",
+      "replaying Support53791TailGeometry"
+    ]
+  },
+  "audit": {
+    "command": "lean -j1 -DwarningAsError=true TailTransferAudit.lean",
+    "exit": 0,
+    "output": [
+      "'Erdos1052.Support53791.Tail.geometric' depends on axioms: [propext, Quot.sound]",
+      "'Erdos1052.Support53791.Tail.chain_root' depends on axioms: [propext, Quot.sound]",
+      "'Erdos1052.Support53791.Tail.unrounded' depends on axioms: [propext, Quot.sound]",
+      "'Erdos1052.Support53791.Tail.Legal.of_supplier_links' depends on axioms: [propext, Quot.sound]",
+      "'Erdos1052.Support53791.physical_of_partition' depends on axioms: [propext, Quot.sound]"
+    ]
+  }
+}
