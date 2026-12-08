@@ -10,7 +10,9 @@
 // n-1 facets against the level below. This induction never needs coordinates.
 // The input catalogue's geometric completeness is a separate proof obligation.
 //
-// Usage: node facet-closure.mjs path/to/seven-distances/data/L10.json [output.json]
+// Start at the seven-site catalogue to reconstruct all later levels without
+// geometric calculations, or at the ten-site catalogue for the short run.
+// Usage: node facet-closure.mjs path/to/L7.json-or-L10.json [output.json]
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -113,11 +115,16 @@ function classify(basePatterns, maxSize = 14) {
 
 const file = readFileSync(process.argv[2]);
 const hash = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
-assert.equal(hash, "b49a49d183e5d6a8187af99674c472ea651765d8");
+const sources = {
+  "ab9db2a15ace697740f3dee3af1516301d498f41": {n:7, count:4667, levels:[1565,635,228,62,15,3,0]},
+  "b49a49d183e5d6a8187af99674c472ea651765d8": {n:10, count:228, levels:[62,15,3,0]}
+};
+assert.ok(Object.hasOwn(sources, hash));
+const expected = sources[hash];
 const base = JSON.parse(file);
-assert.equal(base.n, 10);
-assert.equal(base.count, 228);
-assert.equal(base.patterns.length, 228);
+assert.equal(base.n, expected.n);
+assert.equal(base.count, expected.count);
+assert.equal(base.patterns.length, expected.count);
 const levels = classify(base.patterns);
 const report = levels.map(({n,labelledExtensions,patterns}) => {
   const table = {};
@@ -128,10 +135,10 @@ const report = levels.map(({n,labelledExtensions,patterns}) => {
     const rare = spectrum.filter(x => 0 < x && x <= n).length;
     const key = [distances,rare].join(",");
     table[key] = (table[key] || 0) + 1;
-    assert.ok(rare >= 2);
+    if (n >= 11) assert.ok(rare >= 2);
   }
   return {n, survivors:patterns.length, labelledExtensions, histogramByDistancesAndRare:table};
 });
-assert.deepEqual(report.map(r => r.survivors), [62,15,3,0]);
+assert.deepEqual(report.map(r => r.survivors), expected.levels);
 console.log(JSON.stringify(report, null, 2));
 if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(levels) + "\n");
