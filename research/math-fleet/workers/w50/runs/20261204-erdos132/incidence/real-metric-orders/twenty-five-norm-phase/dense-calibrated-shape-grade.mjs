@@ -95,14 +95,17 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
      let e=0;for(let b=marked;b;b&=b-1){const i=31-Math.clz32(b&-b);e+=bits(near[i][h]&marked);}e/=2;
      if(W[h]-9*e<Math.max(0,L-3*e)+3*Math.max(0,L-2*e))return false;
     }
+   let ordinaryImpossible=0;
    for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)){
- let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){const a=1<<i,b=1<<j,wi=R&a?4:triples&a?3:T2&a?2:1,wj=R&b?4:triples&b?3:T2&b?2:1;
+ let cap=0,mixedPairs=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){const a=1<<i,b=1<<j,wi=R&a?4:triples&a?3:T2&a?2:1,wj=R&b?4:triples&b?3:T2&b?2:1;
+  if(((marked&a)&&(R&b))||((marked&b)&&(R&a)))mixedPairs++;
   if((marked&a)&&(marked&b))cap++;
   else if(marked&a)cap+=Math.min(2,wj);else if(marked&b)cap+=Math.min(2,wi);
   else if(R&a)cap+=Math.min(4,2*wj);else if(R&b)cap+=Math.min(4,2*wi);else cap+=wi*wj;
- }if(cap<L)return false;
+ }if(cap<L)return false;if(cap-mixedPairs<L)ordinaryImpossible|=1<<h;
 }let allowed=0;
     for(let sig=0;sig<2;sig++)for(let special=0;special<=4;special++){
+     const nonmedian=sig===0?12:18;if((ordinaryImpossible&~nonmedian)||(ordinaryImpossible&~(1<<special)))continue;
      let good=true;
      for(let Rleft=R;Rleft;Rleft&=Rleft-1){
       const i=31-Math.clz32(Rleft&-Rleft);let can=false;
@@ -157,7 +160,7 @@ for(let h=1;h<=4;h++){
   for(let m=R;m;m&=m-1)tag+=Math.max(...bonus[31-Math.clz32(m&-m)]);
   if(tag<2*L)impossibleNonmedian|=1<<h;
  }
-}if((impossibleNonmedian&18)&&(impossibleNonmedian&12))return false;
+}if(impossibleNonmedian&12)allowed&=~31;if(impossibleNonmedian&18)allowed&=31;if(!allowed)return false;
 
    
 for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)){
