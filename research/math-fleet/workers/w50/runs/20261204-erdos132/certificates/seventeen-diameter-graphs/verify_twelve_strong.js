@@ -226,8 +226,8 @@ function congruentFrames(base,cap){
    }
  };
 }
-function strengthenedTwelve(roots,bits,limit,useFrames=false){
-  const rank=ordinal(bits,96,radial),base=useFrames?congruentFrames(rank,8):rank,geometry=makeDistanceInequalityTest(),ptolemy=new Map(),cache=new Map();
+function strengthenedTwelve(roots,bits,limit,frameCap=0){
+  const rank=ordinal(bits,96,radial),base=frameCap?congruentFrames(rank,frameCap):rank,geometry=makeDistanceInequalityTest(),ptolemy=new Map(),cache=new Map();
   const primary=testPrincipal(perimeter(13));
   function prop(arg){const v=base(arg);if(!v.ok)return v;const term=circlePtolemyCheck(12,v.domains,v.circles,ptolemy);return term?{ok:false,rule:term}:v;}
   function check(m,d,c,g){return mixed(m,d,c,primary,g)??(geometry(m,d)?"crossing-perimeter":null);}
@@ -245,13 +245,13 @@ module.exports={radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congrue
 if(require.main===module){
 const fs=require("node:fs");
 const [offset=0,shards=1,limit=3000]=process.argv.slice(2,5).map(Number);
-const useFrames=process.argv[5]==="frames";
+const frameCap=process.argv[5]==="frames7"?7:process.argv[5]==="frames"?8:0;
 if(!Number.isInteger(offset)||!Number.isInteger(shards)||offset<0||offset>=shards)throw Error("bad shard");
 const graphs=JSON.parse(fs.readFileSync("twelve-orbits.json","utf8"));
 const bits=fs.readFileSync("thirteen-absolute-quartets.hex","utf8").trim();
 let seen=0,closed=0;
 for(let i=offset;i<graphs.length;i+=shards){
-  const row=strengthenedTwelve([graphs[i]],bits,limit,useFrames)[0];seen++;if(row.closed)closed++;
+  const row=strengthenedTwelve([graphs[i]],bits,limit,frameCap)[0];seen++;if(row.closed)closed++;
   console.log(JSON.stringify({i,...row}));
 }
 console.log(JSON.stringify({offset,shards,limit,seen,closed,remaining:seen-closed}));
