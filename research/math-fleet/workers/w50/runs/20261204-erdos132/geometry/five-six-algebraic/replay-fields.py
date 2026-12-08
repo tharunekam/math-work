@@ -59,7 +59,7 @@ def main():
         grade = runpy.run_path(str(BASE/'terminal-first-batch.py'))['grade']
         qualifiers = {tuple(r['h']):r for r in parts('qualified')}
         for rec in parts('terminal')[span]:
-            raw=rec['result']; out=grade(m,qualifiers[tuple(raw['h'])])
+            raw=rec['result']; out=grade(m,qualifiers[tuple(raw['h'])],signed_guards=raw.get('signedGuards',False))
             assert out == raw
             assert out['unresolved'] == 0
             print(m, rec['i'], raw['h'], 'terminal')
