@@ -2,10 +2,11 @@
 // or the full eight squared distances from the 19-site lattice hexagon (any two anchors).
 import {I,add,sub,mul,div,sqrt} from "./matched-small-fixed-spectra.mjs";
 const mode=process.argv[2],limit=Number(process.argv[3]||14),maxD=Number(process.argv[4]||11);
-if(!["regular","hexagon"].includes(mode))throw Error("expected regular or hexagon");
+if(!["regular","hexagon","hexagon-nine","hexagon-nine-21"].includes(mode))throw Error("expected regular or hexagon");
 const combined=process.argv[5]==="--combined",maxTwelve=process.argv[5]==="--max-twelve";
-if((combined||maxTwelve)&&mode!=="hexagon")throw Error("combined mass uses the full fixed eight-colour palette");
-const weight=k=>Number(maxTwelve?k===5:k===0||combined&&k===7);
+const nineHexagon=mode==="hexagon-nine"||mode==="hexagon-nine-21";
+if((combined||maxTwelve)&&mode!=="hexagon"&&!nineHexagon)throw Error("combined mass uses the full fixed eight-colour palette");
+const weight=k=>Number(maxTwelve?k===5:k===0||combined&&k===(nineHexagon?8:7));
 const sq=x=>(x[0]<=0n&&x[1]>=0n?[0n,mul(x,x)[1]]:mul(x,x)),neg=x=>[-x[1],-x[0]],intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 let palette;
 if(mode==="regular"){
@@ -13,7 +14,7 @@ if(mode==="regular"){
  const c24=div(add(c36,mul(sqrt(I(3)),s36)),I(2)),twoc=mul(I(2),c24),cos=[I(1),c24];
  for(let i=2;i<=7;i++)cos.push(sub(mul(twoc,cos.at(-1)),cos.at(-2)));
  const base=sub(I(2),twoc);palette=cos.slice(1).map((u,i)=>i?div(sub(I(2),mul(I(2),u)),base):I(1));
-}else palette=[1,3,4,7,9,12,13,16].map(I);
+}else palette=(nineHexagon?[1,3,4,7,9,12,13,16,mode==="hexagon-nine-21"?21:19]:[1,3,4,7,9,12,13,16]).map(I);
 const results={};
 function expose(ai){
  const A=palette[ai],den=mul(I(4),A),X=[];
