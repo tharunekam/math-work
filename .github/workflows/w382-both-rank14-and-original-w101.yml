@@ -1,0 +1,79 @@
+name: Verify both E142 rank-fourteen orientations and W101’s existing public signature
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-both-rank14-and-original-w101.yml]
+permissions:
+  contents: read
+jobs:
+  finite-bound:
+    runs-on: windows-2025
+    timeout-minutes: 80
+    steps:
+      - name: Enable long Git paths
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify all 62 physical boards using precisely 48 indispensable hereditary certificates
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/native.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-both-orientations-of-rank14
+          path: right14-verified/
+          retention-days: 30
+          if-no-files-found: warn
+
+  w101-existing-signed-receipt:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: b549c4d87465589a00cc98dd141a2b18822072c3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w101-signed-64361/verify.py
+      - name: Read canonical Git objects from the current upstream main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/mo-314229.R1.lean
+            /reductions/mo-314229.R1.H2.R2.lean
+            /proofs/mo-314229.R1.H2.R2.H1.lean
+      - name: Verify the signed parent and read the stock-green child’s live priority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 evidence/verification/oma-publication/evidence/20261208-w101-signed-64361/verify.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-signed-64361-original-child-priority
+          path: signed-64361/
+          if-no-files-found: warn
+          retention-days: 30
