@@ -1,6 +1,14 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H1_R1_H1_R1
 import BinaryOddDivisorClasses
 
+/-!
+# Density of realized binary half-exponents
+
+For unitary-perfect numbers with unique repeated odd prime 53 and binary
+valuation congruent to 2 modulo 4, the canonical divisor restrictions imply
+that their realized odd half-exponents form a set of natural density zero.
+-/
+
 namespace BinaryCofactorDensity
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
