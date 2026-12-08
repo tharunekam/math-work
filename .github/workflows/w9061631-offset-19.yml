@@ -62,7 +62,7 @@ jobs:
           git -C worker rev-parse HEAD | tee evidence/worker-commit.txt
           sha256sum "$src" | tee evidence/source.sha256
           cp "$src" formal/OffsetNineteen.lean
-          printf '\n#print axioms Sierpinski.OffsetNineteen.registered_witness\n' >> formal/OffsetNineteen.lean
+          printf '\n#print axioms Sierpinski.OffsetNineteen.registered_witness\n#print axioms Sierpinski.OffsetNineteen.residual\n#print axioms Sierpinski.OffsetNineteen.factor_list_bound\n' >> formal/OffsetNineteen.lean
           cd formal
           set +e
           lake env lean -DwarningAsError=true OffsetNineteen.lean 2>&1 | tee ../evidence/lean.log
