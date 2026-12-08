@@ -1,0 +1,140 @@
+import Mathlib
+
+/-! Pulling an explicit coloring of a canonical block family back to a finite linear space. -/
+namespace E19Certificate
+
+abbrev Point := Fin 13
+abbrev Block := Finset Point
+abbrev Family := Finset Block
+
+def large (L : Family) : Family := L.filter fun b => 3 ≤ b.card
+
+/-- Add every two-point block that is not covered by a large line. -/
+def completion (S : Family) : Family :=
+  S ∪ Finset.univ.filter (fun b : Block => b.card = 2 ∧ ∀ a ∈ S, ¬ b ⊆ a)
+
+private theorem mem_large {L : Family} {a : Block} :
+    a ∈ large L ↔ a ∈ L ∧ 3 ≤ a.card := Finset.mem_filter
+
+private theorem clash {L : Family}
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    {a b : Block} (ha : a ∈ L) (hb : b ∈ L) (two : a.card = 2)
+    (big : 3 ≤ b.card) : ¬ a ⊆ b := by
+  intro sub
+  have ne : a ≠ b := by
+    intro eq
+    rw [eq] at two
+    omega
+  have bound := linear a ha b hb ne
+  rw [Finset.inter_eq_left.mpr sub,two] at bound
+  omega
+
+theorem completion_large {L : Family}
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b) :
+    completion (large L) = L := by
+  classical
+  ext a
+  constructor
+  · intro ha
+    rcases Finset.mem_union.mp ha with h | h
+    · exact (mem_large.mp h).1
+    obtain ⟨two,free⟩ := (Finset.mem_filter.mp h).2
+    obtain ⟨i,j,ne,eq⟩ := Finset.card_eq_two.mp two
+    obtain ⟨b,hb,hi,hj⟩ := cover i j ne
+    have sub : a ⊆ b := by
+      rw [eq]
+      simpa using And.intro hi hj
+    by_cases big : 3 ≤ b.card
+    · exact False.elim (free b (mem_large.mpr ⟨hb,big⟩) sub)
+    · have same : a = b := Finset.eq_of_subset_of_card_le sub (by omega)
+      exact same.symm ▸ hb
+  · intro ha
+    by_cases big : 3 ≤ a.card
+    · exact Finset.mem_union_left _ (mem_large.mpr ⟨ha,big⟩)
+    · have lo := minimum a ha
+      have two : a.card = 2 := by omega
+      apply Finset.mem_union_right
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,fun b hb =>
+        clash linear ha (mem_large.mp hb).1 two (mem_large.mp hb).2⟩
+
+private theorem reflects_subset (e : Point ↪ Point) {a b : Block}
+    (h : a.map e ⊆ b.map e) : a ⊆ b := by
+  intro v hv
+  have image : e v ∈ b.map e := h (Finset.mem_map.mpr ⟨v,hv,rfl⟩)
+  obtain ⟨w,hw,eq⟩ := Finset.mem_map.mp image
+  exact e.injective eq ▸ hw
+
+theorem mapped_mem (e : Point ↪ Point) {L S : Family}
+    (form : (large L).image (fun b => b.map e) = S)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    {a : Block} (ha : a ∈ L) : a.map e ∈ completion S := by
+  classical
+  subst S
+  by_cases big : 3 ≤ a.card
+  · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨a,mem_large.mpr ⟨ha,big⟩,rfl⟩)
+  · have lo := minimum a ha
+    have two : a.card = 2 := by omega
+    apply Finset.mem_union_right
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,?_⟩
+    · simpa using two
+    · intro u hu sub
+      obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hu
+      exact clash linear ha (mem_large.mp hv).1 two (mem_large.mp hv).2 (reflects_subset e sub)
+
+def decode (mask : ℕ) : Block := Finset.univ.filter fun v : Point => mask.testBit v.val
+
+/-- Coverage is tested only on the supplied large lines and at most 78 unordered pairs. -/
+theorem cover_completion {k : ℕ} {S : Family} (rows : Finset (ℕ × Fin k))
+    (big : ∀ b ∈ S, ∃ t ∈ rows, decode t.1 = b)
+    (pairs : ∀ i j : Point, i < j → (∀ a ∈ S, ¬ ({i,j} : Block) ⊆ a) →
+      ∃ t ∈ rows, decode t.1 = {i,j}) :
+    ∀ b ∈ completion S, ∃ t ∈ rows, decode t.1 = b := by
+  intro b hb
+  rcases Finset.mem_union.mp hb with h | h
+  · exact big b h
+  obtain ⟨two,free⟩ := (Finset.mem_filter.mp h).2
+  obtain ⟨i,j,ne,rfl⟩ := Finset.card_eq_two.mp two
+  rcases lt_or_gt_of_ne ne with lt | gt
+  · exact pairs i j lt free
+  · have swap : ({j,i} : Block) = {i,j} := Finset.pair_comm _ _
+    obtain ⟨t,ht,eq⟩ := pairs j i gt (by rwa [swap])
+    exact ⟨t,ht,eq.trans swap⟩
+
+/-- The table need only cover each block; the proof never assumes that masks or rows are unique. -/
+theorem color_of_table {k : ℕ} (e : Point ↪ Point) {L S : Family}
+    (form : (large L).image (fun b => b.map e) = S)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (rows : Finset (ℕ × Fin k))
+    (covered : ∀ b ∈ completion S, ∃ t ∈ rows, decode t.1 = b)
+    (sound : ∀ t ∈ rows, ∀ u ∈ rows, t.2 = u.2 → t.1 ≠ u.1 →
+      Disjoint (decode t.1) (decode u.1)) :
+    ∃ c : L → Fin k, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  classical
+  have rep (A : L) := covered (A.val.map e) (mapped_mem e form minimum linear A.property)
+  let row (A : L) := Classical.choose (rep A)
+  have spec (A : L) : row A ∈ rows ∧ decode (row A).1 = A.val.map e :=
+    Classical.choose_spec (rep A)
+  refine ⟨fun A => (row A).2,?_⟩
+  intro A B different meet sameColor
+  have differentKeys : (row A).1 ≠ (row B).1 := by
+    intro eq
+    have sameMap := (spec A).2.symm.trans ((congrArg decode eq).trans (spec B).2)
+    exact different (Subtype.ext (le_antisymm
+      (reflects_subset e sameMap.le) (reflects_subset e sameMap.ge)))
+  have dis := sound _ (spec A).1 _ (spec B).1 sameColor differentKeys
+  rw [(spec A).2,(spec B).2] at dis
+  obtain ⟨v,hv⟩ := meet
+  obtain ⟨ha,hb⟩ := Finset.mem_inter.mp hv
+  exact Finset.disjoint_left.mp dis (Finset.mem_map.mpr ⟨v,ha,rfl⟩)
+    (Finset.mem_map.mpr ⟨v,hb,rfl⟩)
+
+end E19Certificate
+
+#print axioms E19Certificate.completion_large
+#print axioms E19Certificate.cover_completion
+#print axioms E19Certificate.mapped_mem
+#print axioms E19Certificate.color_of_table
