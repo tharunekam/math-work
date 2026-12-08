@@ -76,6 +76,38 @@ for(let candidates of blocks){
 }
 counts.plantedCells=cells.length;
 assert(counts.crossBaseEdges>0&&counts.equalSumEdges>0&&counts.rejections>0,"positive regression");
+
+    // Separate small genuine donor with nonadjacent cross-base cells at the same offset.
+    // All six old roles differ, so reuse is allowed, but explicit load caps still bind.
+    const pool2=Array.from({length:6},()=>Array.from({length:3},basis));
+    const words2=Array.from({length:3},(_,i)=>pool2.map(p=>p[i]));
+    const zCommon=basis(), offsets2=words2.map(w=>zCommon-w.reduce((s,v)=>s+v,0n));
+    assert(new Set(offsets2.map(String)).size===3,"distinct bases");
+    const A2=pool2.flat(), R2=[];
+    for(let i=0;i<3;i++){
+      let a=basis(),b=basis(),l=basis(),d=a+l-b-zCommon;
+      assert(d>0n,"second donor positive"); R2.push([a,l,b,d]);A2.push(a,l,b,d);
+    }
+    checkB3(A2);
+    counts.recordCapRejections=0;counts.siteCapRejections=0;
+    for(let [siteCap,recCap] of [[3,2],[2,3]]){
+      let sl=new Map(),rl=Array(R2.length).fill(0);
+      for(let w of words2){
+        let chosen=-1;
+        for(let i=0;i<R2.length;i++){
+          if(rl[i]>=recCap){counts.recordCapRejections++;continue;}
+          if(R2[i].some(v=>(sl.get(v)||0)>=siteCap)){counts.siteCapRejections++;continue;}
+          chosen=i;break;
+        }
+        assert(chosen>=0,"cap assignment");
+        if(rl[chosen])counts.recordReuse++;
+        rl[chosen]++;
+        for(let v of R2[chosen]){if(sl.has(v))counts.siteReuse++;sl.set(v,(sl.get(v)||0)+1);}
+      }
+      assert(Math.max(...rl)<=recCap&&Math.max(...sl.values())<=siteCap,"cap bound");
+    }
+    assert(counts.recordCapRejections>0&&counts.siteCapRejections>0&&counts.recordReuse>0,"positive reuse and saturation");
+
 return counts;
 };
 console.log(JSON.stringify(main()));
