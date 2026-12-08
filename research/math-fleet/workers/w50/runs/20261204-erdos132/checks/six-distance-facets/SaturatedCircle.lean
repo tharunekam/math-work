@@ -1,4 +1,4 @@
-import CanonicalOddDeck
+import ThirteenFrequency
 import CircleFibers
 import DiameterHull
 import Mathlib.Analysis.InnerProductSpace.Convex
@@ -111,12 +111,45 @@ theorem centered_radius (H : Finset Plane) {k : Nat} {o : Plane} {R : ℝ}
   have lower : H.card≤2*pairMultiplicity H R := by
     rw [ThirteenFrequency.twice_frequency]
     exact (card_le_card all).trans card_image_le
-  have radial : (CanonicalOddDeck.neighbors (insert o H) o R)=H := by
-    ext x
-    simp only [CanonicalOddDeck.neighbors,erase_insert fresh,mem_filter]
-    exact ⟨And.left,fun hx => ⟨hx,(dist_comm o x).trans (circle x hx)⟩⟩
-  have sum := CanonicalOddDeck.erase_add_degree (insert o H) (mem_insert_self o H) R
-  rw [erase_insert fresh,radial,size] at sum
+  let L := ({o} : Finset Plane) ×ˢ H
+  let T := H ×ˢ ({o} : Finset Plane)
+  let F := (insert o H).offDiag.filter (fun e => dist e.1 e.2=R)
+  have disL : Disjoint E L := by
+    apply disjoint_left.mpr
+    rintro ⟨a,b⟩ he hl
+    have old := (mem_offDiag.mp (mem_filter.mp he).1).1
+    have eq : a=o := mem_singleton.mp (mem_product.mp hl).1
+    exact fresh (eq ▸ old)
+  have disT : Disjoint (E∪L) T := by
+    apply disjoint_left.mpr
+    rintro ⟨a,b⟩ he ht
+    have eq : b=o := mem_singleton.mp (mem_product.mp ht).2
+    rcases mem_union.mp he with he|hl
+    · have old := (mem_offDiag.mp (mem_filter.mp he).1).2.1
+      exact fresh (eq ▸ old)
+    · exact fresh (eq ▸ (mem_product.mp hl).2)
+  have within : (E∪L)∪T ⊆ F := by
+    rintro ⟨a,b⟩ h
+    rcases mem_union.mp h with u|ht
+    · rcases mem_union.mp u with he|hl
+      · obtain ⟨edge,d⟩ := mem_filter.mp he
+        obtain ⟨ah,bh,ne⟩ := mem_offDiag.mp edge
+        exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨mem_insert_of_mem ah,mem_insert_of_mem bh,ne⟩,d⟩
+      · obtain ⟨ao,bh⟩ := mem_product.mp hl
+        obtain rfl := mem_singleton.mp ao
+        exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨mem_insert_self _ _,mem_insert_of_mem bh,
+          fun eq => fresh (eq.symm ▸ bh)⟩,(dist_comm _ _).trans (circle b bh)⟩
+    · obtain ⟨ah,bo⟩ := mem_product.mp ht
+      obtain rfl := mem_singleton.mp bo
+      exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨mem_insert_of_mem ah,mem_insert_self _ _,
+        fun eq => fresh (eq ▸ ah)⟩,circle a ah⟩
+  have count := card_le_card within
+  rw [card_union_of_disjoint disT,card_union_of_disjoint disL] at count
+  have lc : L.card=H.card := by simp [L]
+  have tc : T.card=H.card := by simp [T]
+  have big : F.card=2*pairMultiplicity (insert o H) R := (ThirteenFrequency.twice_frequency _ _).symm
+  have small : E.card=2*pairMultiplicity H R := (ThirteenFrequency.twice_frequency _ _).symm
+  rw [lc,tc,big,small] at count
   omega
 
 theorem interior_violates_cap (H : Finset Plane) {k : Nat} {o q : Plane} {R : ℝ}
