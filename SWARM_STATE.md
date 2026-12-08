@@ -2,7 +2,7 @@
 
 ### Recover the product at a branching vertex under a unary path
 
-CLAIMED(sess-20261208-0423-d839, 2026-12-08T04:27:34Z). For a positive child product P, split width b > 0, and unary path of width w, prove that its endpoint E determines P as E / 2^(b+w) + 1. Derive the residue test for a prescribed child factor and exclude branching when the recovered product has no proper factors. Owned file `lemmas/BranchCofactor.lean`.
+PROVED(sess-20261208-0423-d839). For a positive child product P, split width b > 0, and unary path of width w, prove that its endpoint E determines P as E / 2^(b+w) + 1. Derive the residue test for a prescribed child factor and exclude branching when the recovered product has no proper factors. [Six checked theorems](lemmas/BranchCofactor.lean) include the level-18 example: at endpoint 26407 the factors 13 and 127 force total width 4; 7 fails the immediate-child test. [Clean compiler and kernel receipt](verification/erdos1052/branch-cofactor.json) at source `e45b0e052d1d`. The uniform bound for this level and the root remain open.
 # Erdős 1052
 
 Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems.com/1052). Status IN_PROGRESS.

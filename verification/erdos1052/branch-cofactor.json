@@ -1,0 +1,106 @@
+{
+  "problem": "Erdos1052.erdos_1052",
+  "session": "sess-20261208-0423-d839",
+  "scope": "Recover the product at a branching vertex and identify the forced width at 26407 in the level-18 support. The finiteness theorem remains open.",
+  "source_commit": "e45b0e052d1d6d16a26cb3da999c977f3bbc756e",
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "audit_source": "import BranchCofactor\n#print axioms BranchCofactor.recover_product\n#print axioms BranchCofactor.residue_test\n#print axioms BranchCofactor.child_factor_iff\n#print axioms BranchCofactor.proper_factor_of_split\n#print axioms BranchCofactor.level18_split\n#print axioms BranchCofactor.level18_forced_width\n",
+  "sources": {
+    "lemmas/UnarySupplierPath.lean": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+    "lemmas/BranchCofactor.lean": "3f9e557c556b117938a75dcc33244d7e64389a7e8410d12a1060743702ade72f"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "UnarySupplierPath.olean",
+        "UnarySupplierPath.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "UnarySupplierPath"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchCofactor.olean",
+        "BranchCofactor.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "BranchCofactor"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'BranchCofactor.recover_product' depends on axioms: [propext, Quot.sound]\n'BranchCofactor.residue_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchCofactor.child_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchCofactor.proper_factor_of_split' depends on axioms: [propext, Quot.sound]\n'BranchCofactor.level18_split' does not depend on any axioms\n'BranchCofactor.level18_forced_width' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "recover_product": [
+      "propext",
+      "Quot.sound"
+    ],
+    "residue_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "child_factor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proper_factor_of_split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "level18_split": [],
+    "level18_forced_width": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}
