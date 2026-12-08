@@ -46,6 +46,7 @@ Let $P=s+1$ and let $G$ count the pairs in which every seed has seven prime halv
 ## Extensions and verification
 
 - [Component residues for every odd index](ComponentSpectrum.md) and [the direct residue check](verify_component_spectrum.py).
+- [Exact count of active components at fixed odd multiplier](DivisorCounts.md) and [its independent check](verify_divisor_counts.py).
 - [Uniform exclusion of pure 53-power halves at depths one through nine](alllevels/README.md), with complete finite receipts for every remaining level.
 - [Level-24 restrictions on the possible mixed cofactor](powers.md) and [primality certificates for the local examples](verify_powers.py).
-- [Lean source for the finite modulo 11 and conditional prime-prefix arguments](../../../../../lemmas/Level24PrimeHalves.lean). The separate kernel job targets the ten named declarations in this module. The broader unitary-perfect and cyclotomic deductions above are mathematical arguments.
+- [Lean source for the finite modulo 11 and conditional prime-prefix arguments](../../../../lemmas/Level24PrimeHalves.lean). The separate kernel job targets the ten named declarations in this module. The broader unitary-perfect and cyclotomic deductions above are mathematical arguments.
