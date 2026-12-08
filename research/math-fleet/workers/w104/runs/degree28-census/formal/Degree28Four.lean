@@ -26,6 +26,7 @@ theorem excludes_ambient {d : ℕ} (hd : d≠0) (h : diffUnif 28 d=4) : d%15∉l
     exact (by decide : 0∉linearResidues) dmem
   have sub := diffUnif_subfield_mod_le (by decide : 4≠0) (by decide : 28≠0)
     (by decide : 4∣28) d hd h0
+  change diffUnif 4 (d % 15) ≤ diffUnif 28 d at sub
   have low := lower_four dmem
   omega
 

@@ -81,13 +81,15 @@ for name,expected in [("Degree28NormalizationArithmetic",3),("Degree28NegativeIn
     cmd=["lean","-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false",*opts,p.name]
     child=subprocess.run(cmd,cwd=src,env=env,capture_output=True,text=True)
     log=child.stdout+child.stderr;(out/(name+".log")).write_text(log)
-    audits=[l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+    matches=re.findall(r"(?m)^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log)
+    audits=[dict(theorem=t,axioms=[a.strip() for a in ax.split(",") if a.strip()]) for t,ax in matches]
+    allowed={"propext","Classical.choice","Quot.sound"}
     ok=child.returncode==0 and len(audits)==expected and not any(t in log for t in ["error:","warning:","sorryAx"])
-    ok=ok and all("does not depend" in l or set(l.split("[")[-1].rstrip("]").split(", "))<={"propext","Classical.choice","Quot.sound"} for l in audits)
+    ok=ok and len({r["theorem"] for r in audits})==len(audits) and all(len(r["axioms"])==len(set(r["axioms"])) and set(r["axioms"])<=allowed for r in audits)
     if name in ["Degree28Exact","FreshExact"]:
-        ok=ok and "'MathFleet.W104.Degree28.dimension_twenty_eight_exact' depends on axioms: [propext, Classical.choice, Quot.sound]" in audits
+        ok=ok and len(audits)==1 and audits[0]["theorem"]=="MathFleet.W104.Degree28.dimension_twenty_eight_exact" and set(audits[0]["axioms"])==allowed
     if name=="FreshExact":
-        ok=ok and "MathFleet.W104.Degree28.dimension_twenty_eight_exact : OMA.S_oeis_a401119.a 28 = 3" in log
+        ok=ok and "MathFleet.W104.Degree28.dimension_twenty_eight_exact : OMA.S_oeis_a401119.a 28 = 3" in " ".join(log.split())
     record=dict(accepted=ok,source_sha256=digest(p.read_bytes()),exit_code=child.returncode,audits=audits)
     if ok and opts: record["olean_sha256"]=digest(p.with_suffix(".olean").read_bytes())
     reports[name]=record

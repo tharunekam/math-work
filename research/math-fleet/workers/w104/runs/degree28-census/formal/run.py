@@ -6,7 +6,7 @@ import json,os,re,shutil,subprocess,sys,zipfile
 
 workspace=Path(os.environ["GITHUB_WORKSPACE"]);packet=Path(__file__).resolve().parent
 w23=workspace/"evidence/research/math-fleet/workers/w23/runs/20261204-a401119/formal"
-cache=workspace/"original-objects";source=workspace/"degree28-ground";out=workspace/"results"
+source=workspace/"degree28-ground";cache=source;out=workspace/"results"
 for p in (cache,source,out): p.mkdir(parents=True,exist_ok=True)
 archive=workspace/"census-archive.zip"
 def digest(v):return sha256(v).hexdigest()
@@ -31,19 +31,21 @@ if digest((cache/"OMAStatements/S_oeis_a401119.lean").read_bytes())!="dffcc6259e
     raise ValueError("incorrect registered definition")
 subprocess.run([sys.executable,"-I",str(packet/"ground.py"),str(source)],check=True)
 for mod in ["Degree28Four","Degree28NamedLower"]:shutil.copyfile(packet/(mod+".lean"),source/(mod+".lean"))
-env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(source),str(cache),os.environ.get("LEAN_PATH","")]))
+env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(source),os.environ.get("LEAN_PATH","")]))
 reports={}
 def check(name):
     p=Path(name.replace(".","/")+".lean");file=source/p;obj=file.with_suffix(".olean")
     args=["lean","-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false","-o",str(p.with_suffix(".olean")),str(p)]
     proc=subprocess.run(args,cwd=source,env=env,capture_output=True,text=True)
     log=proc.stdout+proc.stderr;(out/(name+".log")).write_text(log)
-    audits=[l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+    matches=re.findall(r"(?m)^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log)
+    audits=[dict(theorem=t,axioms=[a.strip() for a in ax.split(",") if a.strip()]) for t,ax in matches]
+    allowed={"propext","Classical.choice","Quot.sound"}
     ok=proc.returncode==0 and obj.is_file() and not any(t in log for t in ["warning:","error:","sorryAx"])
-    ok=ok and all("does not depend" in l or set(l.split("[")[-1].rstrip("]").split(", "))<={"propext","Classical.choice","Quot.sound"} for l in audits)
+    ok=ok and len({r["theorem"] for r in audits})==len(audits) and all(len(r["axioms"])==len(set(r["axioms"])) and set(r["axioms"])<=allowed for r in audits)
     if name in {"Degree28Four","BaseFourteen"}:ok=ok and len(audits)==2
     if name=="Degree28NamedLower":
-        ok=ok and "'MathFleet.W104.Degree28.canonical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]" in audits
+        ok=ok and len(audits)==1 and audits[0]["theorem"]=="MathFleet.W104.Degree28.canonical_lower" and set(audits[0]["axioms"])==allowed
     reports[name]=dict(accepted=ok,exit_code=proc.returncode,source_sha256=digest(file.read_bytes()),audits=audits)
     if ok:reports[name]["olean_sha256"]=digest(obj.read_bytes())
     print(name,reports[name],flush=True)
