@@ -1,8 +1,8 @@
 import {binary,three,four,five,pentagonCenter} from "./classified-inner-spectra.mjs";
-const [totalSites,quota,diameterCap,ordinaryCap]=process.argv.slice(2).map(Number);
-if(![totalSites,quota,diameterCap,ordinaryCap].every(Number.isInteger)||totalSites<20)throw Error("expected site count, minimum ordinary mass, maximum diameter mass and maximum ordinary mass");
+const [totalSites,quota,diameterCap,ordinaryCap,totalHues=9]=process.argv.slice(2).map(Number);
+if(![totalSites,quota,diameterCap,ordinaryCap].every(Number.isInteger)||totalSites<20||![8,9].includes(totalHues))throw Error("expected site count, minimum ordinary mass, maximum diameter mass and maximum ordinary mass");
 const two=m=>m*(m-1)/2, total=two(totalSites),unitTable=[0,0,1,3,5,7,9,12,14,18,20,23,27,30,33,37,41,43,46,50,54,57],
- unit=m=>unitTable[m]??two(m),g=[1,3,5,7,9,12,13,16,19],
+ unit=m=>unitTable[m]??two(m),g=[1,3,5,7,9,12,13,16,33],
  minimum=m=>{const i=g.findIndex(max=>m<=max);return i<0?9:i;},
  bank=n=>n>=8?4:n>=6?3:n>=4?2:n>=2?1:0;
 let scalar=0,classified=0;const remaining=[];
@@ -51,12 +51,12 @@ function visit(w,left,first){
  const s=w.length,M=w.at(-1);
  if(s<2||s>=16||M===1)return;
  const E=w.reduce((a,m)=>a+two(m),0),U=w.reduce((a,m)=>a+unit(m),0),second=w.reduce((a,m)=>a+Math.min(unit(m),Math.floor(3*m/2)),0);
- for(let k=minimum(M);k<=9-minimum(s);k++){
-  const c=9-k,reserve=w.reduce((a,m)=>a+Math.max(0,Number(minimum(m)>=k),two(m)-(k-1)*unit(m),m-g[k-1]),0);
-  if(c<1||reserve>diameterCap||E<reserve+(k-1)*quota||E>(k-1)*ordinaryCap+diameterCap||total-E<c*quota||total-E>c*ordinaryCap||k>1&&(U<quota||second<quota))continue;
+ for(let k=minimum(M);k<=totalHues-minimum(s);k++){
+  const c=totalHues-k,reserve=w.reduce((a,m)=>a+Math.max(0,Number(minimum(m)>=k),two(m)-(k-1)*unit(m),m-g[k-1]),0);
+  if(c<1||(c===1&&M>2*k+1)||reserve>diameterCap||E<Math.max(1,reserve)+(k-1)*quota||E>(k-1)*ordinaryCap+diameterCap||total-E<c*quota||total-E>c*ordinaryCap||k>1&&(U<quota||second<quota))continue;
   scalar++;if(!canPay(k,w,fixedPool(k,M)))continue;
   classified++;if(!manyTriangles(w,k,c,E))remaining.push({w,k,c,E});
  }
 }
 visit([],totalSites,1);
-console.log(JSON.stringify({totalSites,quota,diameterCap,ordinaryCap,scalar,classified,remaining},null,2));
+console.log(JSON.stringify({totalSites,totalHues,quota,diameterCap,ordinaryCap,scalar,classified,remaining},null,2));
