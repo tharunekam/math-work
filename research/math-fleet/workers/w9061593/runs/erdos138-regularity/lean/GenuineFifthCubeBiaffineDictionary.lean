@@ -12,7 +12,7 @@ and its entire physical Bohr generator set is covered by the coordinates
 of a single jointly biaffine vector alternative at that direction. All
 losses and the polynomial host bound are uniform for fixed cube mass. -/
 theorem genuine_fifth_cube_biaffine_original_dictionary (α : ℝ) (ap : 0<α) :
-    ∃ δ η r₀ : ℝ, 0<δ ∧ 0<η ∧ 0<r₀ ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧
+    ∃ δ η r₀ : ℝ, 0<δ ∧ 0<η ∧ 0<r₀ ∧ ∃ C E m₀ : ℕ, 0<C ∧ 0<E ∧
       ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
       (α≤𝔼 x : ZMod p, 𝔼 h : Fin 5 → ZMod p,
@@ -20,10 +20,13 @@ theorem genuine_fifth_cube_biaffine_original_dictionary (α : ℝ) (ap : 0<α) :
       ∃ (D : Finset ((Fin 2 → ZMod p) × ZMod p)) (g : (Fin 3 → ZMod p) → ZMod p)
         (c : TruePhysicalChartPackage 1 p Unit) (v : ℕ) (r : ℝ)
         (M : Finset (Fin c.models.length)) (H : Finset (Fin 2 → ZMod p)),
-        r₀≤r ∧ c.genuine D (fun w z (_ : Unit) => g (Fin.cons z w))
+        r₀≤r ∧ c.models.length≤m₀ ∧ c.genuine D (fun w z (_ : Unit) => g (Fin.cons z w))
           [Equiv.swap (0 : Fin 2) 0,Equiv.swap (0 : Fin 2) 1] v r ∧
         (∀ w z, (w,z) ∈ D → α/2≤Complex.normSq
           (𝔼 x : ZMod p, frequencyIntegrand f (g (Fin.cons z w)) ZMod.stdAddChar (Fin.cons z w) x)) ∧
+        (∀ z i w, IsAddFreimanHom 6 {t | (Function.update w i t,z) ∈ D}
+          Set.univ (fun t (_ : Unit) => g (Fin.cons z (Function.update w i t)))) ∧
+        (∀ w, IsAddFreimanHom 6 {z | (w,z) ∈ D} Set.univ (fun z (_ : Unit) => g (Fin.cons z w))) ∧
         H ⊆ c.directions ∧ δ/2*(p:ℝ)^2≤H.card ∧
         (∀ h ∈ H, δ/2*(p:ℝ)≤(c.heights h).card) ∧
         (∀ h ∈ H, ∀ χ ∈ c.generators h, ∃ j : M, χ=(c.models.get j.1).2 h) ∧
@@ -38,7 +41,7 @@ theorem genuine_fifth_cube_biaffine_original_dictionary (α : ℝ) (ap : 0<α) :
   have du : δ≤1 := min_le_left _ _
   obtain ⟨η,ep,_,C,E,cp,ei,planar⟩ := quantitative_polynomial_vector_planar_chart
     (δ/2) (by positivity) (by linarith only [du])
-  refine ⟨δ,η,r₀,dp,ep,rp,C+p₀,E,by omega,ei,?_⟩
+  refine ⟨δ,η,r₀,dp,ep,rp,C+p₀,E,M₀,by omega,ei,?_⟩
   intro B p inst room f hf high
   letI : Fact p.Prime := inst
   have scale : 1≤(B+1)^E := Nat.succ_le_of_lt (pow_pos (by omega : 0<B+1) E)
@@ -47,7 +50,7 @@ theorem genuine_fifth_cube_biaffine_original_dictionary (α : ℝ) (ap : 0<α) :
       simpa only [Nat.mul_one] using Nat.mul_le_mul_left (C+p₀) scale
     omega
   have pRoom : C*(B+1)^E≤p := (Nat.mul_le_mul_right _ (by omega : C≤C+p₀)).trans room
-  obtain ⟨D,g,c,v,r,rad,_,mass,_,num,genu,_,_,heavy⟩ := pack p host f hf high
+  obtain ⟨D,g,c,v,r,rad,_,mass,_,num,genu,horig,vorig,heavy⟩ := pack p host f hf high
   have card : c.models.length≤M₀ := by
     have h : (c.models.length:ℝ)≤1024/(λ₀*r₀^2) := (le_div_iff₀ (by positivity)).mpr
       (by simpa only [mul_assoc] using num)
@@ -77,6 +80,6 @@ theorem genuine_fifth_cube_biaffine_original_dictionary (α : ℝ) (ap : 0<α) :
     simpa only [update,ξ] using laws 1 ![x,0]
   obtain ⟨Γ,weight⟩ := planar M B p p le_rfl pRoom H ξ
     (by simpa only [pow_two,mul_assoc] using hden) horizontal vertical
-  exact ⟨D,g,c,v,r,M,H,rad,genu,heavy,inside,hden,heights,cover,Γ,weight⟩
+  exact ⟨D,g,c,v,r,M,H,rad,card,genu,heavy,horig,vorig,inside,hden,heights,cover,Γ,weight⟩
 
 end E138Regularity.PhysicalProbeSampling
