@@ -1,0 +1,11 @@
+# Native Grötzsch reflection certificate
+
+The integral certificate at `966ec6d223a969e9d941e9232535dccb730faa03` passed two full exact replays. Regeneration matched the complete uncompressed SHA-256, `a1c5dfc5edcfff4fb06374338af3e2e3811b76e3a98a9fb7073be944fb3b9f0d`. The graph is the Mycielskian of the five-cycle. The result covers any weighting fixed by the reflection with vertex classes `{0,1}`, `{2,4}`, `{3}`, `{7,9}`, `{5,6}`, `{8}`, `{10}`, under nonnegativity, total one and maximum independent weight at most 2/5.
+
+The staged ordinary Lean proof has separate geometric and arithmetic inputs. Fourteen coverage modules adapt the existing `IntegerNode` and `RouterFinal` proofs to the 17 inequalities on the seven orbit masses. The exact router has 84 face nodes, 714 facet-dual decompositions and 64 original simplices. Every primitive corner and every interpolating selection is integral in units of 1/23040. `ReflectionHalf.lean` applies `W160Interpolation.simplex_half` at a terminal simplex and `W160Subdivision.midpoint_covers` at a split. The cell emitter produces 3,752 source modules across the 64 roots from the same compressed packet. The concluding theorem connects the simplex order and all lifted vertex weights to the geometric cover. Its statement requires only the weighting hypotheses.
+
+The native workflow compiles the coverage router, finite checker and one refinement tree before starting the complete eight-part replay. Once all roots compile it imports their objects in a fresh process and audits `W9061605Reflection.reflection_sparse_half`. The submitted sources await native verification. The exact 16-vertex Vega16 heavy-core theorem remains open.
+
+In the separate ten-class work, the 991 independently reconciled simplices are at `270eabbd23888ace436a420d13f48c1b3749b476`. The full native archives, 882 source hashes, 19 original split roots, 932 split modules and 9,910 checked vertex identities are indexed by `18232b1132aaeebaea1f95ba934a20bfc2c2288e`. The independent 920-support adapter is at `1b97140ea8c6194920eb031d33c0964d9e7d5cb7`.
+
+The separate asymmetric apex-deleted 14-vertex literal-core proof on its 11/31 band is at `6472dcb964e5b735abc0d4543ddd012283c4dee7`, native run `47986420742`.

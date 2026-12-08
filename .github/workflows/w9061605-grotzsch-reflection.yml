@@ -1,0 +1,267 @@
+{
+  "name": "Verify sparse halves for the entire reflection-fixed Gr\u00f6tzsch domain",
+  "on": {
+    "push": {
+      "branches": [
+        "research/math-fleet/w9061605"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w9061605/verification/reflection-lean/**",
+        ".github/workflows/w9061605-grotzsch-reflection.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "preflight": {
+      "name": "Check the 84-node coverage proof, interpolation bridge and a native tree",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 350,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "candidate",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w9061605/verification/reflection-lean/\n/research/math-fleet/workers/w9061605/verification/grotzsch-reflection/certificate.json.xz\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "historical",
+            "persist-credentials": false,
+            "ref": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile and audit the exact modules",
+          "run": "python3 -I candidate/research/math-fleet/workers/w9061605/verification/reflection-lean/native.py smoke"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "reflection-smoke-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "warn"
+          }
+        }
+      ]
+    },
+    "roots": {
+      "name": "Verify half-vectors and midpoint refinements in part ${{ matrix.group }}",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 350,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "candidate",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w9061605/verification/reflection-lean/\n/research/math-fleet/workers/w9061605/verification/grotzsch-reflection/certificate.json.xz\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "historical",
+            "persist-credentials": false,
+            "ref": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile and audit the exact modules",
+          "run": "python3 -I candidate/research/math-fleet/workers/w9061605/verification/reflection-lean/native.py shard ${{ matrix.group }}"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "reflection-shard-${{ matrix.group }}-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "warn"
+          }
+        }
+      ],
+      "needs": "preflight",
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 4,
+        "matrix": {
+          "group": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "join": {
+      "name": "Import all 64 root objects and audit the final theorem",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 350,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "candidate",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w9061605/verification/reflection-lean/\n/research/math-fleet/workers/w9061605/verification/grotzsch-reflection/certificate.json.xz\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "historical",
+            "persist-credentials": false,
+            "ref": "376dc5f7d10f9d7cdb8e7e48f3d3ce55ee921a01",
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Read the exact Formal Conjectures source and package lock",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Authenticate and prepare the original compiler and pinned mathlib dependencies",
+          "run": "python3 -I control/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "pattern": "reflection-shard-*",
+            "path": "downloads"
+          }
+        },
+        {
+          "name": "Compile and audit the exact modules",
+          "run": "python3 -I candidate/research/math-fleet/workers/w9061605/verification/reflection-lean/native.py join"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "reflection-join-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "warn"
+          }
+        }
+      ],
+      "needs": "roots"
+    }
+  }
+}
