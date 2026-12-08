@@ -1,0 +1,100 @@
+import Mathlib
+
+/-! A single divisibility test for the prime-denominator case of Sierpiński's equation.
+The admissible first denominator can be chosen as the minimum of the three denominators.
+The complementary factor automatically satisfies its congruence. -/
+
+namespace SierpinskiSingleDivisor
+
+theorem complement {r D u v : ℕ} (hc : r.Coprime D)
+    (hprod : u*v = D^2) (hd : r ∣ D+u) : r ∣ D+v := by
+  apply hc.dvd_of_dvd_mul_left
+  have he : D*(D+v) = v*(D+u) := by
+    calc
+      D*(D+v) = D^2+D*v := by ring
+      _ = v*(D+u) := by rw [← hprod]; ring
+  rw [he]
+  exact dvd_mul_of_dvd_right hd v
+
+theorem coprime_remainder {p x : ℕ} (hp : p.Prime) (hp5 : 5 < p)
+    (lo : p < 5*x) (hi : 5*x ≤ 3*p) : (5*x-p).Coprime (p*x) := by
+  have hx : 0 < x := by omega
+  have hxlt : x < p := by omega
+  have hpx : p.Coprime x := Nat.coprime_of_lt_prime hx.ne' hxlt hp
+  have hp5' : p.Coprime 5 := Nat.coprime_of_lt_prime (by decide) hp5 hp
+  apply Nat.Coprime.mul_right
+  · exact (Nat.coprime_sub_self_left lo.le).mpr (hp5'.mul_right hpx).symm
+  · apply Nat.coprime_of_dvd
+    intro q hq hqr hqx
+    have hsum : q ∣ (5*x-p)+p := by
+      rw [Nat.sub_add_cancel lo.le]
+      exact dvd_mul_of_dvd_right hqx 5
+    have hqp : q ∣ p := (Nat.dvd_add_iff_right hqr).mpr hsum
+    have hone := Nat.eq_one_of_dvd_coprimes hpx hqp hqx
+    exact hq.ne_one hone
+
+/-- A single admissible divisor certifies both factors appearing in the bounded search. -/
+theorem both_congruences {p x : ℕ} (hp : p.Prime) (hp5 : 5 < p)
+    (lo : p < 5*x) (hi : 5*x ≤ 3*p) (u : ℕ) (hu : u ∣ (p*x)^2)
+    (hd : 5*x-p ∣ p*x+u) :
+    ∃ v : ℕ, u*v = (p*x)^2 ∧ (5*x-p) ∣ p*x+v := by
+  obtain ⟨v, hv⟩ := hu
+  exact ⟨v, hv.symm, complement (coprime_remainder hp hp5 lo hi) hv.symm hd⟩
+
+/-- An ordered solution produces a divisor of the exact square using its first denominator. -/
+theorem divisor_of_least {p x y z : ℕ} (hp : 0 < p) (hx : 0 < x)
+    (hy : 0 < y) (hz : 0 < z) (hxy : x ≤ y) (hxz : x ≤ z)
+    (h : 5*x*y*z = p*(y*z+x*z+x*y)) :
+    p < 5*x ∧ 5*x ≤ 3*p ∧
+      ∃ u : ℕ, u ∣ (p*x)^2 ∧ (5*x-p) ∣ p*x+u := by
+  let r := 5*x-p
+  let D := p*x
+  have hyz : 0 < y*z := Nat.mul_pos hy hz
+  have hpos : 0 < x*z := Nat.mul_pos hx hz
+  have hs : y*z < y*z+x*z+x*y := by omega
+  have hlo : p < 5*x := by
+    have hn := Nat.mul_lt_mul_of_pos_left hs hp
+    rw [← h] at hn
+    exact Nat.lt_of_mul_lt_mul_right (show p*(y*z) < 5*x*(y*z) by
+      simpa only [Nat.mul_assoc] using hn)
+  have hsum : y*z+x*z+x*y ≤ 3*(y*z) := by
+    have hxz' := Nat.mul_le_mul_right z hxy
+    have hxy' : x*y ≤ y*z := by
+      rw [Nat.mul_comm x y]
+      exact Nat.mul_le_mul_left y hxz
+    omega
+  have hhi : 5*x ≤ 3*p := by
+    apply Nat.le_of_mul_le_mul_right (c := y*z) _ hyz
+    calc
+      5*x*(y*z) = p*(y*z+x*z+x*y) := by simpa only [Nat.mul_assoc] using h
+      _ ≤ p*(3*(y*z)) := Nat.mul_le_mul_left p hsum
+      _ = 3*p*(y*z) := by ring
+  have hadd : p+r = 5*x := by dsimp [r]; omega
+  have hrprod : r*y*z = D*(y+z) := by
+    have hh : (p+r)*y*z = p*(y*z+x*z+x*y) := by rw [hadd]; exact h
+    dsimp [D]
+    nlinarith only [hh]
+  have hDy : D ≤ r*y := by
+    by_contra! hn
+    have hlt := Nat.mul_lt_mul_of_pos_right hn hz
+    have hle : D*z ≤ D*(y+z) := Nat.mul_le_mul_left D (by omega)
+    omega
+  have hDz : D ≤ r*z := by
+    by_contra! hn
+    have hlt := Nat.mul_lt_mul_of_pos_right hn hy
+    have hle : D*y ≤ D*(y+z) := Nat.mul_le_mul_left D (by omega)
+    have hs' : r*z*y = D*(y+z) := by rw [← hrprod]; ring
+    omega
+  let u := r*y-D
+  let v := r*z-D
+  have huy : D+u = r*y := by dsimp [u]; omega
+  have hvz : D+v = r*z := by dsimp [v]; omega
+  have he : (D+u)*(D+v) = D*((D+u)+(D+v)) := by
+    rw [huy, hvz]
+    calc
+      (r*y)*(r*z) = r*(r*y*z) := by ring
+      _ = D*(r*y+r*z) := by rw [hrprod]; ring
+  have huv : D^2 = u*v := by nlinarith only [he]
+  exact ⟨hlo, hhi, u, ⟨v, huv⟩, ⟨y, huy⟩⟩
+
+end SierpinskiSingleDivisor
