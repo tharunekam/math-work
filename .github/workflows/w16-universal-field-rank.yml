@@ -36,6 +36,8 @@ jobs:
           cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
           node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
           cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-smith-classes.js > "$RUNNER_TEMP/smith-classes.json"
+          cmp smith-classes.json "$RUNNER_TEMP/smith-classes.json"
           node verify-local-counts.js > "$RUNNER_TEMP/local-counts.json"
           cmp local-counts.json "$RUNNER_TEMP/local-counts.json"
           node verify-contrast.js > "$RUNNER_TEMP/contrast-result.json"
