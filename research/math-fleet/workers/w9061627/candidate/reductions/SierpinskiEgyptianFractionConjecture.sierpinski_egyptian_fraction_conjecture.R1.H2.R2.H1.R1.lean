@@ -9,88 +9,184 @@ smallest unit denominator x leaves (5x-p)/(px). Two complementary divisors of (p
 with the specified divisibility recover the other two denominators.
 -/
 
-/- A self-contained certificate for the sixteen nonexceptional lifts modulo 17.
-   One line checks each polynomial identity coefficient by coefficient. -/
+/- The sixteen explicit triples are positive and satisfy the integer equation as polynomial identities. -/
 namespace SierpinskiResidue17
 
-def add : List Nat → List Nat → List Nat
-  | [], q => q
-  | p, [] => p
-  | a :: p, b :: q => (a+b) :: add p q
+private theorem class1 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+16381)*(y*z+x*z+x*y) := by
+  let x := 3283 + t*(55692)
+  let y := 1582406 + t*(53731314 + t*(456117480))
+  let z := 3703056098 + t*(188687061342 + t*(3204811733760 + t*(18144353354400)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-def mul : List Nat → List Nat → List Nat
-  | [], _ => []
-  | a :: p, q => add (q.map (a * ·)) (0 :: mul p q)
+private theorem class2 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+32761)*(y*z+x*z+x*y) := by
+  let x := 6562 + t*(55692)
+  let y := 4388820 + t*(74551932 + t*(316599192))
+  let z := 12664747380 + t*(215294077908 + t*(914971664880))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-def valid (r : Nat) (x y z : List Nat) : Bool :=
-  decide (0 < x.headD 0 ∧ 0 < y.headD 0 ∧ 0 < z.headD 0) &&
-    decide (mul [5] (mul x (mul y z)) = mul [r, 278460] (add (mul y z) (add (mul x z) (mul x y))))
+private theorem class3 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+49141)*(y*z+x*z+x*y) := by
+  let x := 9852 + t*(55692)
+  let y := 4068876 + t*(46054476 + t*(130319280))
+  let z := 33324772586 + t*(566030369346 + t*(3204724854240 + t*(6048117784800)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem class1 : valid 16381 [3283, 55692] [1582406, 53731314, 456117480] [3703056098, 188687061342, 3204811733760, 18144353354400] = true := by decide +kernel
-theorem class2 : valid 32761 [6562, 55692] [4388820, 74551932, 316599192] [12664747380, 215294077908, 914971664880] = true := by decide +kernel
-theorem class3 : valid 49141 [9852, 55692] [4068876, 46054476, 130319280] [33324772586, 566030369346, 3204724854240, 6048117784800] = true := by decide +kernel
-theorem class4 : valid 65521 [13107, 55692] [61341882, 521340768, 1107713880] [20253522211454, 344267325036960, 2194434057442536, 6216800975723520, 6604544621001600] = true := by decide +kernel
-theorem class5 : valid 81901 [16387, 55692] [39476282, 268371558, 456117480] [646897833134, 6596317818090, 22420545952896, 25402094696160] = true := by decide +kernel
-theorem class6 : valid 98281 [19663, 55692] [56838215, 322024248, 456117480] [15691401553037735, 177803324553195432, 755525768823411768, 1426842916824648960, 1010495327013244800] = true := by decide +kernel
-theorem class7 : valid 114661 [22939, 55692] [77359079, 375685128, 456117480] [29067217283606663, 282322938729063960, 1028300719412119608, 1664606523180706560, 1010495327013244800] = true := by decide +kernel
-theorem class8 : valid 131041 [26214, 55692] [118465692, 503419644, 534820104] [1026870298332, 4364165408148, 4636890301680] = true := by decide +kernel
-theorem class9 : valid 147421 [29508, 55692] [36560408, 138051108, 130319280] [269706129816, 1527433584300, 2883450905244, 1814435335440] = true := by decide +kernel
-theorem class10 : valid 163801 [32946, 55692] [5809478, 19696404, 16694496] [75126182043, 255427403868, 217111920480] = true := by decide +kernel
-theorem class11 : valid 180181 [36040, 55692] [343785560, 1062547668, 821011464] [58437383006, 180623580228, 139571948880] = true := by decide +kernel
-theorem class12 : valid 196561 [39372, 55692] [25885932, 73287396, 51872184] [224090154294, 634918817988, 449731835280] = true := by decide +kernel
-theorem class13 : valid 212941 [42595, 55692] [266772485, 697652046, 456117480] [56806799728385, 222844190500386, 291394301037840, 127010473480800] = true := by decide +kernel
-theorem class14 : valid 229321 [45866, 55692] [1168671076, 2838132752, 1723110480] [4556013936929732, 16596617006953984, 20152681696602000, 8156894852433600] = true := by decide +kernel
-theorem class15 : valid 245701 [57812, 65520] [491402, 556920] [982804, 1113840] = true := by decide +kernel
-theorem class16 : valid 262081 [52428, 55692] [232968444, 495000324, 262938312] [673127267914, 1430389930788, 759891721680] = true := by decide +kernel
+private theorem class4 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+65521)*(y*z+x*z+x*y) := by
+  let x := 13107 + t*(55692)
+  let y := 61341882 + t*(521340768 + t*(1107713880))
+  let z := 20253522211454 + t*(344267325036960 + t*(2194434057442536 + t*(6216800975723520 + t*(6604544621001600))))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-def eval (p : List Nat) (t : Nat) : Nat :=
-  match p with
-  | [] => 0
-  | a :: ps => a + t * eval ps t
+private theorem class5 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+81901)*(y*z+x*z+x*y) := by
+  let x := 16387 + t*(55692)
+  let y := 39476282 + t*(268371558 + t*(456117480))
+  let z := 646897833134 + t*(6596317818090 + t*(22420545952896 + t*(25402094696160)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem eval_add (p q : List Nat) (t : Nat) : eval (add p q) t = eval p t + eval q t := by
-  induction p generalizing q with
-  | nil => simp [add, eval]
-  | cons a ps ih =>
-    cases q with
-    | nil => simp [add, eval]
-    | cons b qs =>
-      simp [add, eval, ih, Nat.mul_add, Nat.add_assoc, Nat.add_left_comm]
+private theorem class6 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+98281)*(y*z+x*z+x*y) := by
+  let x := 19663 + t*(55692)
+  let y := 56838215 + t*(322024248 + t*(456117480))
+  let z := 15691401553037735 + t*(177803324553195432 + t*(755525768823411768 + t*(1426842916824648960 + t*(1010495327013244800))))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem eval_scale (a t : Nat) (p : List Nat) : eval (p.map (a * ·)) t = a * eval p t := by
-  induction p with
-  | nil => simp [eval]
-  | cons b ps ih =>
-    simp [eval, ih, Nat.mul_add, Nat.mul_left_comm]
+private theorem class7 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+114661)*(y*z+x*z+x*y) := by
+  let x := 22939 + t*(55692)
+  let y := 77359079 + t*(375685128 + t*(456117480))
+  let z := 29067217283606663 + t*(282322938729063960 + t*(1028300719412119608 + t*(1664606523180706560 + t*(1010495327013244800))))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem eval_mul (p q : List Nat) (t : Nat) : eval (mul p q) t = eval p t * eval q t := by
-  induction p with
-  | nil => simp [mul, eval]
-  | cons a ps ih =>
-    simp [mul, eval_add, eval_scale, eval, ih, Nat.add_mul, Nat.mul_assoc]
+private theorem class8 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+131041)*(y*z+x*z+x*y) := by
+  let x := 26214 + t*(55692)
+  let y := 118465692 + t*(503419644 + t*(534820104))
+  let z := 1026870298332 + t*(4364165408148 + t*(4636890301680))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem eval_pos (p : List Nat) (t : Nat) (h : 0 < p.headD 0) : 0 < eval p t := by
-  cases p with
-  | nil => simp at h
-  | cons a ps =>
-    have h' : 0 < a := by simpa using h
-    exact Nat.lt_of_lt_of_le h' (Nat.le_add_right _ _)
+private theorem class9 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+147421)*(y*z+x*z+x*y) := by
+  let x := 29508 + t*(55692)
+  let y := 36560408 + t*(138051108 + t*(130319280))
+  let z := 269706129816 + t*(1527433584300 + t*(2883450905244 + t*(1814435335440)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-def Decomposes (n : Nat) : Prop :=
-  ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ 5*x*y*z = n * (y*z+x*z+x*y)
+private theorem class10 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+163801)*(y*z+x*z+x*y) := by
+  let x := 32946 + t*(55692)
+  let y := 5809478 + t*(19696404 + t*(16694496))
+  let z := 75126182043 + t*(255427403868 + t*(217111920480))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
-theorem build (r t : Nat) (x y z : List Nat) (h : valid r x y z = true) :
-    Decomposes (278460 * t + r) := by
-  have hg := Bool.and_eq_true_iff.mp h
-  have hp : 0 < x.headD 0 ∧ 0 < y.headD 0 ∧ 0 < z.headD 0 := of_decide_eq_true hg.1
-  have eq : mul [5] (mul x (mul y z)) = mul [r, 278460] (add (mul y z) (add (mul x z) (mul x y))) :=
-    of_decide_eq_true hg.2
-  refine ⟨eval x t, eval y t, eval z t, eval_pos _ _ hp.1, eval_pos _ _ hp.2.1,
-    eval_pos _ _ hp.2.2, ?_⟩
-  have eq' := congrArg (fun a => eval a t) eq
-  have h5 : eval [5] t = 5 := by simp [eval]
-  have hr : eval [r, 278460] t = 278460*t+r := by simp [eval, Nat.add_comm, Nat.mul_comm]
-  simpa only [eval_mul, eval_add, h5, hr, Nat.mul_assoc, Nat.add_assoc] using eq'
+private theorem class11 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+180181)*(y*z+x*z+x*y) := by
+  let x := 36040 + t*(55692)
+  let y := 343785560 + t*(1062547668 + t*(821011464))
+  let z := 58437383006 + t*(180623580228 + t*(139571948880))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
+
+private theorem class12 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+196561)*(y*z+x*z+x*y) := by
+  let x := 39372 + t*(55692)
+  let y := 25885932 + t*(73287396 + t*(51872184))
+  let z := 224090154294 + t*(634918817988 + t*(449731835280))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
+
+private theorem class13 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+212941)*(y*z+x*z+x*y) := by
+  let x := 42595 + t*(55692)
+  let y := 266772485 + t*(697652046 + t*(456117480))
+  let z := 56806799728385 + t*(222844190500386 + t*(291394301037840 + t*(127010473480800)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
+
+private theorem class14 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+229321)*(y*z+x*z+x*y) := by
+  let x := 45866 + t*(55692)
+  let y := 1168671076 + t*(2838132752 + t*(1723110480))
+  let z := 4556013936929732 + t*(16596617006953984 + t*(20152681696602000 + t*(8156894852433600)))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
+
+private theorem class15 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+245701)*(y*z+x*z+x*y) := by
+  let x := 57812 + t*(65520)
+  let y := 491402 + t*(556920)
+  let z := 982804 + t*(1113840)
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
+
+private theorem class16 (t : ℕ) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(278460*t+262081)*(y*z+x*z+x*y) := by
+  let x := 52428 + t*(55692)
+  let y := 232968444 + t*(495000324 + t*(262938312))
+  let z := 673127267914 + t*(1430389930788 + t*(759891721680))
+  refine ⟨x,y,z,?_,?_,?_,?_⟩
+  · dsimp [x]; positivity
+  · dsimp [y]; positivity
+  · dsimp [z]; positivity
+  · dsimp [x,y,z]; ring
 
 private theorem residue_formula (p : Nat) (h : p % 16380 = 1) :
     p = 278460 * (p/16380/17) + 16380 * (p/16380%17) + 1 := by
@@ -116,7 +212,8 @@ private theorem mod_seventeen (t v : Nat) :
 private theorem possibilities (a : Fin 17) : a.val = 0 ∨ a.val = 1 ∨ a.val = 2 ∨ a.val = 3 ∨ a.val = 4 ∨ a.val = 5 ∨ a.val = 6 ∨ a.val = 7 ∨ a.val = 8 ∨ a.val = 9 ∨ a.val = 10 ∨ a.val = 11 ∨ a.val = 12 ∨ a.val = 13 ∨ a.val = 14 ∨ a.val = 15 ∨ a.val = 16 := by
   exact (by decide +kernel : ∀ a : Fin 17, a.val = 0 ∨ a.val = 1 ∨ a.val = 2 ∨ a.val = 3 ∨ a.val = 4 ∨ a.val = 5 ∨ a.val = 6 ∨ a.val = 7 ∨ a.val = 8 ∨ a.val = 9 ∨ a.val = 10 ∨ a.val = 11 ∨ a.val = 12 ∨ a.val = 13 ∨ a.val = 14 ∨ a.val = 15 ∨ a.val = 16) a
 
-theorem cover (p : Nat) (h : p % 16380 = 1) (hex : p % 17 ≠ 1) : Decomposes p := by
+theorem cover (p : Nat) (h : p % 16380 = 1) (hex : p % 17 ≠ 1) :
+    ∃ x y z : ℕ, 0<x ∧ 0<y ∧ 0<z ∧ 5*x*y*z=(p)*(y*z+x*z+x*y) := by
   let k := p/16380
   let t := k/17
   have hf : p = 278460*t + 16380*(k%17)+1 := residue_formula p h
@@ -128,52 +225,52 @@ theorem cover (p : Nat) (h : p % 16380 = 1) (hex : p % 17 ≠ 1) : Decomposes p 
   · exact (hex (by simpa only [hr] using hm)).elim
   · have hp : p = 278460*t+16381 := by simpa only [hr] using hf
     rw [hp]
-    exact build 16381 t _ _ _ class1
+    exact class1 t
   · have hp : p = 278460*t+32761 := by simpa only [hr] using hf
     rw [hp]
-    exact build 32761 t _ _ _ class2
+    exact class2 t
   · have hp : p = 278460*t+49141 := by simpa only [hr] using hf
     rw [hp]
-    exact build 49141 t _ _ _ class3
+    exact class3 t
   · have hp : p = 278460*t+65521 := by simpa only [hr] using hf
     rw [hp]
-    exact build 65521 t _ _ _ class4
+    exact class4 t
   · have hp : p = 278460*t+81901 := by simpa only [hr] using hf
     rw [hp]
-    exact build 81901 t _ _ _ class5
+    exact class5 t
   · have hp : p = 278460*t+98281 := by simpa only [hr] using hf
     rw [hp]
-    exact build 98281 t _ _ _ class6
+    exact class6 t
   · have hp : p = 278460*t+114661 := by simpa only [hr] using hf
     rw [hp]
-    exact build 114661 t _ _ _ class7
+    exact class7 t
   · have hp : p = 278460*t+131041 := by simpa only [hr] using hf
     rw [hp]
-    exact build 131041 t _ _ _ class8
+    exact class8 t
   · have hp : p = 278460*t+147421 := by simpa only [hr] using hf
     rw [hp]
-    exact build 147421 t _ _ _ class9
+    exact class9 t
   · have hp : p = 278460*t+163801 := by simpa only [hr] using hf
     rw [hp]
-    exact build 163801 t _ _ _ class10
+    exact class10 t
   · have hp : p = 278460*t+180181 := by simpa only [hr] using hf
     rw [hp]
-    exact build 180181 t _ _ _ class11
+    exact class11 t
   · have hp : p = 278460*t+196561 := by simpa only [hr] using hf
     rw [hp]
-    exact build 196561 t _ _ _ class12
+    exact class12 t
   · have hp : p = 278460*t+212941 := by simpa only [hr] using hf
     rw [hp]
-    exact build 212941 t _ _ _ class13
+    exact class13 t
   · have hp : p = 278460*t+229321 := by simpa only [hr] using hf
     rw [hp]
-    exact build 229321 t _ _ _ class14
+    exact class14 t
   · have hp : p = 278460*t+245701 := by simpa only [hr] using hf
     rw [hp]
-    exact build 245701 t _ _ _ class15
+    exact class15 t
   · have hp : p = 278460*t+262081 := by simpa only [hr] using hf
     rw [hp]
-    exact build 262081 t _ _ _ class16
+    exact class16 t
 
 end SierpinskiResidue17
 
