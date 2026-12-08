@@ -1,10 +1,12 @@
 name: Check the Erdős 64 two-defect proof against its canonical reduction
 on:
+  workflow_dispatch:
   push:
     branches: [research/math-fleet/w9061608]
     paths:
-      - '.github/workflows/w9061608-bounded-cycles.yml'
-      - 'research/math-fleet/workers/w9061608/checker/**'
+      - 'research/math-fleet/workers/w9061608/checker/inputs.json'
+      - 'research/math-fleet/workers/w9061608/checker/prepare.py'
+      - 'research/math-fleet/workers/w9061608/checker/check.sh'
       - 'research/math-fleet/workers/w9061608/proofs/**'
 permissions:
   contents: read

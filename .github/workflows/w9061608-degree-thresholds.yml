@@ -1,0 +1,80 @@
+name: Check the finite graph degree thresholds and all physical quota decisions
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-degree-thresholds.yml'
+      - 'research/math-fleet/workers/w9061608/degree-thresholds/**'
+permissions: {}
+jobs:
+  retire-old-replay:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061608'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    timeout-minutes: 2
+    steps:
+      - name: Retire the archived candidate retriggered by a checkpoint-only change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          endpoint="repos/tharunekam/math-work/actions/runs/47995560938"
+          archived_sha=$(gh api "$endpoint" --jq .head_sha)
+          test "$archived_sha" = 754b8cdd688b771999c380928e0dfba2631eeb47
+          if [ "$(gh api "$endpoint" --jq .status)" != completed ]; then
+            gh api --method POST "$endpoint/cancel"
+          fi
+  verify:
+    runs-on: windows-2025-vs2026
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact file bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reference
+          ref: 25234fbeb2169391cf595b16f03a057935e085fb
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/longest-path/complete/direct
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Reproduce the exact 19-order incidence profile
+        run: |
+          $area = 'harness/research/math-fleet/workers/w9061608/degree-thresholds'
+          New-Item -ItemType Directory -Path result -Force | Out-Null
+          node "$area/replay.mjs" reference/research/math-fleet/workers/w402 > result/profile.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json,pathlib; actual=json.loads(pathlib.Path('result/profile.json').read_text(encoding='utf-8-sig')); expected=json.loads(pathlib.Path('$area/profile.json').read_bytes()); assert actual==expected"
+      - name: Audit the three threshold and intersection declarations
+        if: ${{ !cancelled() }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/degree-thresholds/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: degree-thresholds-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
