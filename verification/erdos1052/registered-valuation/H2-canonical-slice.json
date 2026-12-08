@@ -1,0 +1,50 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lake_packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "session": "sess-20261208-0555-bf1e",
+  "scope": "Pinned Lean replay against the exact native balance H2 statement copied from its canonical reduction. This leaf depends only on Mathlib. Full ancestor compilation and stock verification are separate.",
+  "claim": "feba95b2fe426157a0e8bed65b46eb49569a0028",
+  "upstream_snapshot": "b26f9127a1019249aca190d12f3df3173cf9466a",
+  "target": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R1.H1.R2.H1.R2.H2.lean",
+  "source_sha256": "e7e914f1f6f1297e8c12c119ef80f2352407ec0ed80e36a933de69bae36469d6",
+  "target_definition": {
+    "name": "H2",
+    "path": "reductions/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R1.H1.R2.H1.R2.lean",
+    "blob": "72b72efe04e61430baf46b9e46b9468c4c2f76b5"
+  },
+  "slice": {
+    "path": "OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1_H2_R2_H1_R1_H1_R2_H1_R2.lean",
+    "source": "import Mathlib.Data.Nat.Factorization.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.ModEq\n\nnamespace OMA.R_Erdos1052_erdos_1052_R2_H1_R1_H2_R2_H1_R1_H1_R2_H1_R2\n\ndef H2 : Prop :=\n  ∀ n : ℕ, 0 < n → ∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) = 2 * n →\n    (∑ p ∈ n.primeFactors.erase 2, (1 + p ^ n.factorization p).factorization 2 = n.factorization 2 + 1) ∧\n    (∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ 2 →\n      (n.primeFactors.filter (fun p => p ^ n.factorization p % ℓ = ℓ - 1)).card ≤ n.factorization ℓ)\n\nend OMA.R_Erdos1052_erdos_1052_R2_H1_R1_H2_R2_H1_R1_H1_R2_H1_R2\n",
+    "sha256": "0aa48fd185f47348ff3d3e051bf63e488665dd066f17c073f16cfb216211ee6c"
+  },
+  "audit": "import CheckedSolution\n#print axioms OMA.solution\n",
+  "commands": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1_H2_R2_H1_R1_H1_R2_H1_R2.olean OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1_H2_R2_H1_R1_H1_R2_H1_R2.lean",
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o CheckedSolution.olean Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R1.H1.R2.H1.R2.H2.lean",
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout_stderr": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "replay_environment": "Use the first command inside the directory containing the slice. Make that directory, the candidate directory, and the pinned Mathlib package artifacts available on LEAN_PATH for the candidate and audit commands."
+}
