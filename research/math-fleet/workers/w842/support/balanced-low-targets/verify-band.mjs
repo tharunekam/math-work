@@ -1,5 +1,6 @@
 // Reconstruct the finite certificates from the two established coloring families.
 import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {factorTables, candidate, checkCandidate, mixedCandidate, checkMixed}
@@ -54,6 +55,22 @@ for (const {target,totals} of jobs) {
     }
   }
   if (uncovered.length) remaining.push({target,totals:uncovered});
+}
+// Repaint published large graphs before searching the smaller class sizes.
+if (remaining.length) {
+  const saved = JSON.parse(readFileSync(new URL("./extra-graphs.json", import.meta.url), "utf8"));
+  const requested = new Map(remaining.map(({target, totals}) => [target, new Set(totals)]));
+  for (const row of saved) {
+    const [target, total, a, b, markers, code] = row;
+    if (!requested.get(target)?.delete(total)) continue;
+    const checked = verifyGraph([target], total, a, b, markers, code);
+    summary.graphEdges += checked.edges;
+    summary.graphPrefixes += checked.patterns;
+    summary.graphs++;
+    record(row);
+  }
+  remaining = Array.from(requested, ([target, totals]) => ({target, totals: [...totals]}))
+    .filter(item => item.totals.length);
 }
 for (let d = 0; d <= 5 && remaining.length; d++) {
   const prepared = new Set(remaining.flatMap(({target,totals}) => totals.map(c => target+":"+c)));

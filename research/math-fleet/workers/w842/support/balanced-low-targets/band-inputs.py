@@ -22,6 +22,9 @@ while k * (k - 1) // 2 - 8 <= last:
     left = -8 if k >= 33 else (-2 if k >= 5 else 0)
     prior.update(range(t + left, t + 4))
     k += 1
-jobs = [{"target": m, "totals": sorted(verify["exceptions"](m))}
-        for m in range(first, last + 1) if m not in prior]
+jobs = []
+for m in range(first, last + 1):
+    if m not in prior:
+        jobs.append({"target": m, "totals": sorted(verify["exceptions"](m))})
+        verify["choose"].cache_clear()
 print(json.dumps(jobs, separators=(",", ":")))
