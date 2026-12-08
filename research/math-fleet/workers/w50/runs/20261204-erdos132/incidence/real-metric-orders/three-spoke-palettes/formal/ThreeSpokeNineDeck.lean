@@ -5,7 +5,7 @@ open Finset Erdos132.QuadraticPalette Erdos132.ThreeSpokeProfiles
 
 def pool (h : Shape) (q : Bool) : Finset Code := univ.filter (eligible h q)
 def complete (h : Shape) (q : Bool) (T : Finset Code) : Bool :=
-  T.offDiag.all (fun p=>adjacent h q p.1 p.2)
+  decide (T.offDiag.filter (fun p=>adjacent h q p.1 p.2=false)=∅)
 
 def hit (h : Shape) (q : Bool) (p z : Code) (d : K) : Bool :=
   decide (form h q (U h q p-U h q z) (V h q p-V h q z)=det h q*d)
@@ -24,8 +24,8 @@ def publishedRows (q : Bool) : List (List ℕ) :=
   if q then [[6,18,6,6,0]] else [[16,9,4,7,0],[15,9,6,6,0],[14,8,8,5,1]]
 
 def validates (h : Shape) (q : Bool) : Bool :=
-  ((pool h q).powersetCard 6).all (fun T=>
-    !(complete h q T) || (publishedRows q).contains (edgeHistogram h q T))
+  decide (((pool h q).powersetCard 6).filter (fun T=>
+    complete h q T=true ∧ edgeHistogram h q T∉publishedRows q)=∅)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 32768 in
@@ -39,12 +39,21 @@ theorem exact_profile (h : Shape) (q : Bool) (T : Finset Code) (sz : T.card=6)
   have incl : T⊆pool h q := fun p hp=>mem_filter.mpr ⟨mem_univ _,allowed p hp⟩
   have subset : T∈(pool h q).powersetCard 6 := mem_powersetCard.mpr ⟨incl,sz⟩
   have yes : complete h q T=true := by
-    apply Finset.all_eq_true.mpr
+    apply decide_eq_true
+    apply eq_empty_iff_forall_notMem.mpr
     intro e he
-    obtain ⟨p,z,ne⟩ := mem_offDiag.mp he
-    exact compat _ p _ z ne
-  have row := Finset.all_eq_true.mp (accepted h q) T subset
-  simpa [yes] using row
+    obtain ⟨mem,bad⟩ := mem_filter.mp he
+    obtain ⟨p,z,ne⟩ := mem_offDiag.mp mem
+    have good := compat _ p _ z ne
+    rw [good] at bad
+    contradiction
+  by_contra no
+  have emp := of_decide_eq_true (accepted h q)
+  have bad : T∈((pool h q).powersetCard 6).filter
+      (fun W=>complete h q W=true ∧ edgeHistogram h q W∉publishedRows q) :=
+    mem_filter.mpr ⟨subset,yes,no⟩
+  rw [emp] at bad
+  exact (notMem_empty T) bad
 
 #print axioms accepted
 #print axioms exact_profile
