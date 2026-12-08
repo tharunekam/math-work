@@ -1,0 +1,116 @@
+name: Check the registered Erdős 1052 exponent-257 proof
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-registered-257-stock.yml
+      - verification/erdos1052/registered-257-h2/proofs/**
+      - verification/erdos1052/registered-257-h2/request.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    env:
+      PACKET: research/verification/erdos1052/registered-257-h2
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out the submitted sources and their verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            verification/erdos1052/registered-257-h2
+            verification/erdos1052/session-a091-terminals
+          persist-credentials: false
+
+      - name: Read the requested upstream and formal-conjectures revisions
+        id: pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          packet = Path(os.environ["PACKET"])
+          request = json.loads((packet / "request.json").read_bytes())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              for key in ("base", "formal"):
+                  value = request[key]
+                  if not re.fullmatch(r"[0-9a-f]{40}", value):
+                      raise ValueError(f"Invalid {key} revision")
+                  print(f"{key}={value}", file=output)
+          Path("results/request.json").write_bytes((packet / "request.json").read_bytes())
+          PY
+
+      - name: Check out unmodified upstream tools and catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.base }}
+          path: checker
+          sparse-checkout: |
+            tools
+            data
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pins.outputs.formal }}
+          path: formal
+          persist-credentials: false
+
+      - name: Verify the compiler and restore the project dependencies
+        shell: bash
+        env:
+          EXPECTED_BASE: ${{ steps.pins.outputs.base }}
+          EXPECTED_FORMAL: ${{ steps.pins.outputs.formal }}
+        run: |
+          set -euo pipefail
+          test "$(git -C checker rev-parse HEAD)" = "$EXPECTED_BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$EXPECTED_FORMAL"
+          test "$(python3 -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')" = "$EXPECTED_FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check | tee results/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/$release/bin:$PATH"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          (cd formal && lake exe cache get) >results/cache.stdout 2>results/cache.stderr || {
+            tail -50 results/cache.stderr
+            exit 1
+          }
+
+      - name: Build the exact shared Formal Conjectures prerequisite
+        working-directory: formal
+        run: lake build FormalConjectures.ErdosProblems.1052
+
+      - name: Check the registered 257 theorem and audit its axioms
+        run: python3 research/verification/erdos1052/session-a091-terminals/check_batch.py
+
+      - name: Save submitted sources, lint output and raw checker verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-registered-257-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
