@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+const [dir,outFile] = process.argv.slice(2);const fixture=JSON.parse(readFileSync(join(dir,'fixture.json'),'utf8'));
+const pop=v=>BigInt(v).toString(2).replaceAll('0','').length;
+const heads=[23,43,29,19,47];
+const tail=fixture.masks.filter(m=>!heads.includes(m.m)).sort((a,b)=>pop(a.mask)/a.m-pop(b.mask)/b.m||a.m-b.m).map(r=>r.m);
+let gen=readFileSync(join(dir,'emit-66.mjs'),'utf8').replace('wm=[23,43,29,19,59]','wm=[23,43,29,19,47]').replace(/const tail=\[[0-9,]+\],patterns=/,'const tail=['+tail.join(',')+'],patterns=').replace('Conductor bitsets leave 191 positive indices and 66 of these use literal witnesses.','A five-prime wheel and conductor bitsets isolate the 66 literal witness rows.');
+if(!gen.includes('wm=[23,43,29,19,47]')||!gen.includes('const tail=['+tail.join(',')+']'))throw Error('template mismatched');
+writeFileSync(join(dir,'wheel47-driver.mjs'),gen);execFileSync(process.execPath,[join(dir,'wheel47-driver.mjs'),dir,outFile],{stdio:'inherit'});
