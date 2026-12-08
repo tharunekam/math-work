@@ -1,0 +1,3 @@
+import PrimitiveSectorCount
+#print axioms Erdos1052.PrimitiveSectorCount.mass_subset
+#print axioms Erdos1052.PrimitiveSectorCount.forest_bound
