@@ -77,6 +77,41 @@ theorem three_cycle_impossible {F : Type*} [Field F] (h3 : (3:F)=0)
     linear_combination hca+a^2*h3
   exact hbc (sub_eq_zero.mp ((mul_eq_zero.mp hmb).resolve_left ha))
 
+theorem trace_no_repeat {F : Type*} [Field F] (h3 : (3:F)=0)
+    (r x z : F) (hr : r≠0) (h1 : r≠1) (hn : r≠ -1)
+    (hx : x=1 ∨ x=r ∨ x=1-r) (hz : z=1 ∨ z=r ∨ z=1-r)
+    (hs : x+x+z = -1) : False := by
+  rcases hx with rfl | rfl | rfl <;> rcases hz with rfl | rfl | rfl
+  · exact one_ne_zero (show (1:F)=0 by linear_combination hs-h3)
+  · exact hr (by linear_combination hs-h3)
+  · exact h1 (by linear_combination -hs+h3)
+  · exact hn (by linear_combination -hs+(r+1)*h3)
+  · exact one_ne_zero (show (1:F)=0 by linear_combination hs-r*h3)
+  · exact h1 (by linear_combination hs-h3)
+  · exact hn (by linear_combination hs+(r-1)*h3)
+  · exact hr (by linear_combination -hs+h3)
+  · exact one_ne_zero (show (1:F)=0 by linear_combination hs+(r-1)*h3)
+
+theorem cycle_choice {F : Type*} [Field F] (h3 : (3:F)=0)
+    (a b c : F) (ha : a≠0) (hb : b≠0) (hc : c≠0)
+    (hab : a≠b) (hac : a≠c) (hbc : b≠c)
+    (hA : a*(b-c)=b^2 ∨ a*(c-b)=c^2)
+    (hB : b*(a-c)=a^2 ∨ b*(c-a)=c^2)
+    (hC : c*(a-b)=a^2 ∨ c*(b-a)=b^2) :
+    (c=a+b ∧ a^2+b^2=0) ∨ (b=a+c ∧ a^2+c^2=0) ∨
+      (a=b+c ∧ b^2+c^2=0) := by
+  rcases hA with hA | hA
+  · rcases hB with hB | hB
+    · exact Or.inl (two_cycle a b c hab hA hB)
+    · rcases hC with hC | hC
+      · exact False.elim (three_cycle_impossible h3 a b c ha hb hbc hA hB hC)
+      · exact Or.inr (Or.inr (two_cycle b c a hbc hB hC))
+  · rcases hC with hC | hC
+    · exact Or.inr (Or.inl (two_cycle a c b hac hA hC))
+    · rcases hB with hB | hB
+      · exact False.elim (three_cycle_impossible h3 a c b ha hc hbc.symm hA hC hB)
+      · exact Or.inr (Or.inr (two_cycle b c a hbc hB hC))
+
 end Erdos132.ThreePaletteStar
 
 #print axioms Erdos132.ThreePaletteStar.antipode
@@ -86,3 +121,6 @@ end Erdos132.ThreePaletteStar
 #print axioms Erdos132.ThreePaletteStar.triangle_trace
 #print axioms Erdos132.ThreePaletteStar.two_cycle
 #print axioms Erdos132.ThreePaletteStar.three_cycle_impossible
+
+#print axioms Erdos132.ThreePaletteStar.trace_no_repeat
+#print axioms Erdos132.ThreePaletteStar.cycle_choice

@@ -49,7 +49,7 @@ jobs:
           cp "$packet/incidence/ThreePaletteStar.lean" .
           lean -j1 -o ThreePaletteStar.olean ThreePaletteStar.lean 2>&1 | tee ../results/ThreePaletteStar.log
           python "$packet/checks/audit_lean_log.py" ThreePaletteStar.lean ../results/ThreePaletteStar.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/ThreePaletteStar.log)" = 7
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/ThreePaletteStar.log)" = 9
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
