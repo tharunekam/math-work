@@ -1,0 +1,66 @@
+{
+  "checkpoint": 43,
+  "predecessor_checkpoint": "518366d0410c340ec571267c265b11f9c9ca4a47",
+  "public_target": "Erdos1082.erdos_1082.parts.i",
+  "registry_task": "JSP-000899",
+  "worker": "w9061612",
+  "case": {
+    "number_of_sites": 18,
+    "diameter_endpoints": 13,
+    "word": "0110100110110",
+    "marked": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mask": 19,
+    "arity": 1
+  },
+  "result": "All four surviving assignments of the first CP40 unary word are impossible for an 18-point configuration with at most eight distance ranks.",
+  "assignments_excluded": 4,
+  "assignments_eliminated_before_extension": 3,
+  "exceptional_six_anchor_model": {
+    "anchors": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9
+    ],
+    "first_three_noncollinear": true,
+    "ordered_distance_triples_tested": 512,
+    "possible_distinct_points_outside_six_anchors_at_most": 11,
+    "total_points_at_most": 17
+  },
+  "counts_after_this_word_in_cp40_input": {
+    "incumbent_words_left": 10,
+    "incumbent_rank_assignments_left": 22,
+    "untested_ternary_words": 30
+  },
+  "receipt": {
+    "checker_path": "research/math-fleet/workers/w9061612/cp43/verify_unary.py",
+    "checker_sha256": "a7550a02cf6f7f329a2c6c0120f62688e0d3cd267ce8f6764fd9a367ebf19ebf",
+    "inputs": [
+      {
+        "path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261206/w05-hosted-47666021395-1/new-word-results40.json",
+        "git_blob": "50fed7264de8a6dd8985d4d4b846573fe3a55b0a"
+      },
+      {
+        "path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261205/guarded_256_33/audit_256.py",
+        "git_blob": "c45d375119571d8437c64384377a27fd10604e4f"
+      }
+    ],
+    "command": "python3 research/math-fleet/workers/w9061612/cp43/verify_unary.py research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261206/w05-hosted-47666021395-1/new-word-results40.json research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261205/guarded_256_33/audit_256.py",
+    "python": "3.12.16",
+    "sympy": "1.14.0",
+    "exit_code": 0,
+    "stdout_path": "research/math-fleet/workers/w9061612/cp43/certificate.json",
+    "stdout_sha256": "1c422fcc6d95247c4d964fe8d8d7dda9a2a209ca6b14352678fe3d98e21875f5"
+  },
+  "provenance": "Uses W05’s graph, rank intervals and squared-distance forms. W9061612 supplies the six-anchor affine enumeration and the independent exterior-point bound. A separate one-assignment Gram certificate and a regular-17 obstruction are recorded on this worker branch.",
+  "lean_kernel_checked": false,
+  "upstream_filing": false
+}
