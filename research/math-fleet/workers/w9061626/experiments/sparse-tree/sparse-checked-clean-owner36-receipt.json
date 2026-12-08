@@ -1,0 +1,80 @@
+{
+  "phase": "owner36",
+  "candidate_sha256": "b14999c417730bac63aeef9b30ed329e217679d42b763a979dd4f854b99087d4",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 16384,
+    "at_peak_rss_bytes": {
+      "RssAnon": 16384,
+      "RssFile": 0,
+      "RssShmem": 0
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Factorization.Basic",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Int.ModEq"
+  ],
+  "modules": [
+    {
+      "module": "Owner36SparseCheckedSample",
+      "sha256": "b14999c417730bac63aeef9b30ed329e217679d42b763a979dd4f854b99087d4",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "5800",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "Owner36SparseCheckedSample.olean",
+          "Owner36SparseCheckedSample.lean"
+        ],
+        "elapsed_seconds": 17.858,
+        "exit": 0,
+        "max_sampled_rss_bytes": 2771542016,
+        "at_peak_rss_bytes": {
+          "RssAnon": 1070555136,
+          "RssFile": 897024,
+          "RssShmem": 1700089856
+        },
+        "memory_guard": null,
+        "stdout": [
+          "'A325480Modular.AnchorCertificate.checkedSample' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "9343a2c0b826b57857f4ae06e2b962db402c50ecd1d7f9b73413c514a9ed1acc",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "Owner36SparseCheckedSample"
+        ],
+        "elapsed_seconds": 9.032,
+        "exit": 0,
+        "max_sampled_rss_bytes": 2398785536,
+        "at_peak_rss_bytes": {
+          "RssAnon": 915218432,
+          "RssFile": 929792,
+          "RssShmem": 1482637312
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}
