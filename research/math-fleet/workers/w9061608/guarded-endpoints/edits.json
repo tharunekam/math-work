@@ -1,0 +1,26 @@
+[
+  [
+    "namespace W402.SlotMemo\n",
+    "/-! Finite graph certificates for the bounded two-defect dyadic cycle theorem. -/\n\nnamespace W402.SlotMemo\n"
+  ],
+  [
+    "def PackedBoard.bitSurvivors (b : PackedBoard)",
+    "/-- Test the side of the longest path before asking for an endpoint witness. -/\nprivate def Diagram.guardedPre (d : Diagram) (order : Nat) (u : Fin d.size)\n    (flag : Nat → Bool) : Nat → Bool :=\n  let atPivot := flag u.val\n  fun j =>\n    if h : j < d.size then\n      let v : Fin d.size := ⟨j, h⟩\n      decide (u ≠ v ∧ d.edge u.val j = false ∧ d.quotaRejects u v = false ∧\n        (j < order ∨ atPivot = false) ∧ (u.val < order ∨ flag j = false))\n    else false\n\nprivate theorem Diagram.guardedPre_eq (d : Diagram) (order : Nat) (u : Fin d.size) (flag : Nat → Bool) :\n    d.guardedPre order u flag = d.precheck order u flag := by\n  funext j\n  by_cases h : j < d.size\n  · simp only [Diagram.guardedPre, Diagram.precheck, Diagram.geometricOld, dif_pos h]\n    cases hp : flag u.val <;> cases hv : flag j <;> simp_all\n  · simp [Diagram.guardedPre, Diagram.precheck, h]\n\n/-- Reuse the exposed-pivot decision in the old-vertex and fresh-vertex branches. -/\nprivate def storedPivot (u : Nat) (flag : Nat → Bool) : Nat → Bool :=\n  let value := flag u\n  fun j => if j = u then value else flag j\n\nprivate theorem storedPivot_eq (u : Nat) (flag : Nat → Bool) : storedPivot u flag = flag := by\n  funext j\n  by_cases h : j = u <;> simp [storedPivot, h]\n\ndef PackedBoard.bitSurvivors (b : PackedBoard)"
+  ],
+  [
+    "    (b.diagram.namedMask (b.diagram.precheck order u flag))",
+    "    (b.diagram.namedMask (b.diagram.guardedPre order u flag))"
+  ],
+  [
+    "    b.bitSurvivors order u flag = b.diagram.cachedSurvivors order u flag := by\n",
+    "    b.bitSurvivors order u flag = b.diagram.cachedSurvivors order u flag := by\n  unfold PackedBoard.bitSurvivors\n  rw [b.diagram.guardedPre_eq]\n"
+  ],
+  [
+    "  let d := b.diagram\n  let flag := fun j => d.exposed order j (fronts j)\n  let keep := b.bitSurvivors",
+    "  let d := b.diagram\n  let flag := storedPivot u.val fun j => d.exposed order j (fronts j)\n  let keep := b.bitSurvivors"
+  ],
+  [
+    "    (fronts : Nat → List (List Nat)) : b.fastChildren order u fronts = b.children order u fronts := by\n",
+    "    (fronts : Nat → List (List Nat)) : b.fastChildren order u fronts = b.children order u fronts := by\n  unfold PackedBoard.fastChildren PackedBoard.fastChoices\n  rw [storedPivot_eq]\n"
+  ]
+]
