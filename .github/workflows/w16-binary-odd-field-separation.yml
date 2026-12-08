@@ -1,0 +1,118 @@
+name: Binary and odd-field rank separation in Ramsey graphs
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/**'
+      - '.github/workflows/w16-binary-odd-field-separation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w16-binary-odd-field-separation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve compiler input bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results staged
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: patch
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e4cfbabe508737e9c80d89604e8714f1dd7354f
+          path: originals
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check all finite Ramsey, Walsh minor, and rational integral certificates
+        working-directory: patch/research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/
+        run: |
+          node walsh_sampling_audit.js > "$RUNNER_TEMP/sampling.json"
+          diff --strip-trailing-cr -u walsh-sampling-audit.json "$RUNNER_TEMP/sampling.json"
+          node dyadic_minor_audit.js > "$RUNNER_TEMP/dyadic.json"
+          diff --strip-trailing-cr -u dyadic-minor-audit.json "$RUNNER_TEMP/dyadic.json"
+          node tensor_root_audit.js > "$RUNNER_TEMP/roots.json"
+          diff --strip-trailing-cr -u tensor-root-audit.json "$RUNNER_TEMP/roots.json"
+          node layered_rank_audit.js > "$RUNNER_TEMP/layers.json"
+          diff --strip-trailing-cr -u layered-rank-audit.json "$RUNNER_TEMP/layers.json"
+          node dense_layer_audit.js > "$RUNNER_TEMP/dense.json"
+          diff --strip-trailing-cr -u dense-layer-audit.json "$RUNNER_TEMP/dense.json"
+          node two_key_audit.js > "$RUNNER_TEMP/keys.json"
+          diff --strip-trailing-cr -u two-key-audit.json "$RUNNER_TEMP/keys.json"
+          node local_statistics_audit.js > "$RUNNER_TEMP/local-patterns.json"
+          diff --strip-trailing-cr -u local-statistics-audit.json "$RUNNER_TEMP/local-patterns.json"
+          node anchor_statistics_audit.js > "$RUNNER_TEMP/anchor-statistics.json"
+          diff --strip-trailing-cr -u anchor-statistics-audit.json "$RUNNER_TEMP/anchor-statistics.json"
+          node rank_profile_audit.js > "$RUNNER_TEMP/rank-approximation.json"
+          diff --strip-trailing-cr -u rank-profile-audit.json "$RUNNER_TEMP/rank-approximation.json"
+      - name: Install the hash-pinned Windows Lean release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          test -f "$bin/lean.exe"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+          "$bin/lean.exe" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Restore source-pinned Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
+      - name: Verify twenty-six orbit, matrix, dyadic, layer, key and induced-pattern declarations
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyWalshOrbit.lean > ../staged/RamseyWalshOrbit.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyWalshMatrices.lean > ../staged/RamseyWalshMatrices.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyWalshDyadic.lean > ../staged/RamseyWalshDyadic.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyWalshLayers.lean > ../staged/RamseyWalshLayers.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyWalshPartition.lean > ../staged/RamseyWalshPartition.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyTwoKeyWalsh.lean > ../staged/RamseyTwoKeyWalsh.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyTwoKeyKernel.lean > ../staged/RamseyTwoKeyKernel.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/RamseyPatternCounts.lean > ../staged/RamseyPatternCounts.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/binary-odd-field-separation/sources.json > ../staged/spencer-sources.json
+          python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-binary-odd-field-separation-${{ env.SOURCE_SHA }}
+          path: |
+            results/toolchain.txt
+            results/native/verdict.json
+            results/native/logs/
+          if-no-files-found: warn

@@ -1,0 +1,11 @@
+# An edit lower bound from the actual path connectors
+
+For the almost-full-rank graphs in the preceding note one also obtains an absolute deterministic edit lower bound on their adjacent layer pairs. In any odd-characteristic or characteristic-zero field, an arbitrary (possibly directed) matrix of rank $r$ disagrees with the ordinary adjacency on at least
+$$\frac{(b-1)t^2}{32(r+1)}$$
+unordered pairs whenever $2(r+1)\le 2^{D-1}$ and $t=2^D-1$. This statement uses neither randomness nor the entries on nonconsecutive layer pairs.
+
+Let $s=2^\ell$ be the least power of two with $s\ge2(r+1)$. Split the labels of a connector into the cosets of the first $\ell$ binary coordinates. Omit the coset containing zero on each side. The remaining $q=2^{D-\ell}-1$ cosets on each side are complete, each has $s$ labels, and $q\ge2^{D-\ell}/2\ge t/(2s)$. For each of the $q^2$ ordered choices of one left and one right coset, the signed dot product character matrix is the full $s$-by-$s$ Sylvester Walsh table up to an overall sign: the outer dot product contributes a constant. Its product with its transpose is $sI$, so it is invertible in all stated fields. The Boolean adjacency block on the same tile has rank at least $s-1$, since the signed block is the all-ones matrix minus twice the Boolean block.
+
+A rank-$r$ proposed fit has rank at most $r$ on the tile. An erroneous directed entry changes rank by at most one. The tile therefore has at least $s-1-r\ge s/2$ errors in the left-to-right orientation. Distinct tiles on the same or different consecutive pairs give disjoint unordered vertex pairs, regardless of the independent permutations of the connector labels. Summing gives at least $(b-1)t^2/(8s)\ge(b-1)t^2/[32(r+1)]$. For higher ranks, the full-rank argument gives the additional bound of at least $[(b-1)t-b^2 2^d-r]/2$ unordered errors whenever its numerator is positive: changing both directed entries of one erroneous pair costs at most two ranks; the comparison can keep the approximate fit's arbitrary diagonal.
+
+This rigidity estimate concerns the actual almost-full-rank construction at graph order $2^{(\sqrt2-1+o(1))k}$. The near-first-moment graph with its different order and rank fraction has a separate all-tiling result in the original multiscale note.
