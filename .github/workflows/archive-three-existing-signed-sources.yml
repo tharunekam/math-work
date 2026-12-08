@@ -1,0 +1,72 @@
+name: Authenticate W01’s existing signed receipt and preserve all three signed records
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/archive-three-existing-signed-sources.yml
+      - verification/oma-publication/evidence/20261208-signed-filing-reconciliation/a390799-signed.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  authenticate:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/evidence/20261208-signed-filing-reconciliation/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4604be1399538efbaf821bfef86bd73d2369c1e3
+          path: helper
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w141/cert/signed_receipt.py
+      - name: Verify the exact A390799 stock source against receipt 62976 and the registered public SSH key
+        shell: bash
+        run: |
+          set -euo pipefail
+          verifier=research/math-fleet/workers/w141/cert/signed_receipt.py
+          test "$(git -C helper rev-parse HEAD:"$verifier")" = badbf58dd5aee3d40802d306b0ef4c31fb945325
+          python3 -I audit/verification/oma-publication/evidence/20261208-signed-filing-reconciliation/verify_envelopes.py "helper/$verifier" audit/verification/oma-publication/evidence/20261208-signed-filing-reconciliation/a390799-signed.json new
+      - name: Reuse the immutable two-envelope receipt and expose its original public bytes with hashes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16124004235/zip > previous.zip
+          echo '43508dbe20793aa30c2f4363ee23c4b7dc2fd99dd7c4449fccaaad59c4da8815  previous.zip' | sha256sum --check
+          mkdir previous
+          python3 -I -m zipfile -e previous.zip previous
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          for seq, folder in [(62866, Path("previous/62866")), (61614, Path("previous/61614")), (62976, Path("new/62976"))]:
+              path = folder / "verified.json"
+              if not path.exists() and seq == 62976:
+                  continue
+              row = json.loads(path.read_bytes())
+              assert row["sequence"] == seq and row["status"] == "SUBMITTED"
+              for filename, expected in [("receipt.json", row["receipt_sha256"]), ("envelope.json", row["submission_sha256"])]:
+                  raw = (folder / filename).read_bytes()
+                  assert hashlib.sha256(raw).hexdigest() == expected
+                  if len(raw) > 131072:
+                      print("SIGNED_PUBLIC_ARCHIVE", seq, filename, len(raw), expected, "retained in artifact")
+                      continue
+                  encoded = base64.b64encode(raw).decode("ascii")
+                  pieces = [encoded[i:i+4096] for i in range(0, len(encoded), 4096)]
+                  for i, chunk in enumerate(pieces):
+                      print("SIGNED_PUBLIC_CHUNK " + json.dumps(dict(seq=seq, file=filename, sha256=expected, part=i, count=len(pieces), base64=chunk)), flush=True)
+          PY
+      - name: Save the third source-bound signed receipt and public SSH verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a390799-existing-signed-envelope
+          path: new/
