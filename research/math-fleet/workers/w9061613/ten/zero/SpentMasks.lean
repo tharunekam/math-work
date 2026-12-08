@@ -19,7 +19,7 @@ def masks : Array (Array Nat) := #[
   #[0,0,0,0,0,0],
   #[0,0,0,0,0,0],
   #[0,0,0,0,0,0]]
-def accepts (p q r y : Nat) := (((masks[4*p+q]?).getD #[])[r]?).getD 0 |>.testBit y
+def accepts (p q r y : Nat) := ((((masks[4*p+q]?).getD #[])[r]?).getD 0).testBit y
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
