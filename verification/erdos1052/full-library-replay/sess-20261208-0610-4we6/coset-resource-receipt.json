@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "attempt": "stock FC prerequisite with bounded concurrency and allocator tuning",
+  "recordedUTC": "2026-12-08T07:46:18.788817+00:00",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonicalCheckerBase": "1889dc6edefcdd499d75b6f34ff5d5cd84b6a090",
+  "candidateSHA256": "f3a058ee1350d33500da25b07f24165b1bf93e59924cbf6ad4382a71c7edaab0",
+  "source": "FormalConjecturesForMathlib/Combinatorics/Additive/Coset.lean",
+  "sourceSHA256": "711dbbbf380dc98db33f598ec69e7e233d398d562ab7de668be95aea8a989737",
+  "sourceGitBlob": "3653a349bd7e97ba16b9a1d9841ca4de4c55e9b3",
+  "setupSHA256": "f3e76536aca717f6ed173683fd275f3a60e802992781f2084dea0255b430cbb8",
+  "setupImportRecords": 8690,
+  "settings": [
+    "export LEAN_NUM_THREADS=1",
+    "export MIMALLOC_ARENA_RESERVE=64MiB",
+    "export MIMALLOC_ARENA_EAGER_COMMIT=0",
+    "export MIMALLOC_EAGER_COMMIT=0",
+    "export MIMALLOC_PURGE_DELAY=0",
+    "export MIMALLOC_ALLOW_LARGE_OS_PAGES=0"
+  ],
+  "admissionLog": [
+    "2026-12-08T07:29:26Z initial availability 3264276 KiB",
+    "2026-12-08T07:30:22Z begin stock Lake with 4412688 KiB",
+    "2026-12-08T07:34:56Z approved with 5416300 KiB MemAvailable at lock acquisition"
+  ],
+  "stockLakeExit": 1,
+  "stockLeanExit": 137,
+  "lakeReportedSeconds": 430,
+  "compilerSourceDiagnostics": [],
+  "peakReportedRSSKiB": 1293100,
+  "peakSampledRSSKiB": 807524,
+  "peakSampledAnonRSSKiB": 204700,
+  "lastSample": {
+    "sec": "525",
+    "pid": "128",
+    "command": "lean",
+    "module": "Coset.lean",
+    "state": "S",
+    "cpuTicks": "8396",
+    "majorFaults": "404102",
+    "rssKiB": "276360",
+    "peakKiB": "1293100",
+    "anonKiB": "204700",
+    "fileKiB": "71660",
+    "readBytes": "103866892288",
+    "availableKiB": "1707180"
+  },
+  "oomCounter": {
+    "firstRecordedAfterExit": {
+      "UTC": "2026-12-08T07:41:03.869340+00:00",
+      "value": 187
+    },
+    "laterSample": {
+      "UTC": "2026-12-08T07:46:18.788817+00:00",
+      "value": 189
+    },
+    "preEventCounterAvailable": false,
+    "attribution": "System-wide Linux OOM kills continued after this process exited. The kernel victim log and cgroup event files were unavailable."
+  },
+  "limits": {
+    "procSelfLimits": "resident set, address space and data size unlimited",
+    "cgroupMemoryLimit": "not exposed by this filesystem",
+    "differentiateFixedProcessLimit": false
+  },
+  "loader": {
+    "launchMode": "module, non-server, exported level",
+    "serverParts": "Lake supplied paths; non-server exported imports skip them unless a private part requires them",
+    "sampledMappedHeaders": 4,
+    "allSampledRegionsMemoryMapped": true,
+    "sourceCode": [
+      "src/Lean/Elab/Import.lean:149",
+      "src/Lean/Setup.lean:95",
+      "src/Lean/Environment.lean:2231",
+      "src/library/module.cpp:509",
+      "src/runtime/compact.cpp:644"
+    ],
+    "optionFinding": "Stock Lean automatically attempts a fixed-address private file mapping and uses buffered allocation only on mapping failure. No documented user-facing switch for lazier complete CLI imports appeared in the pinned compiler or CLI help.",
+    "privateOLeansInSetup": false
+  },
+  "files": {
+    "coset-admission.log": "f4adb64658a0d35962955f67ebd72ba67185e354f9a96a50136f6c0bfc6778f5",
+    "coset-tuned.log": "522023b67d801e0f7e7e63372af699d929dae661a072b43f205626e206fcbdf4",
+    "coset-tuned-resources.tsv": "1c7695a21d9684ebeb90f0206e31fc94cf6f79a67e07d903596c2a62a4e8b224",
+    "vmstat-after-coset.txt": "c1fb30e34bbea088fd4c853a0be4f1929c797b0886273710cb5089c5f2f7b879",
+    "olean-mmap-probe.tsv": "3304006d1cc6fe9327434f7ef77325bea5ca4b2c2f3580eeea9142d20326ddc4",
+    "source.sha256": "71980ac7ec2d96441248fcede299387cda414a1a295d88daef0ef6787f70b6f6",
+    "lint.json": "37326cba4667b9439c98e9e52819feaafde1d727221217e33e1b8993d112b105"
+  }
+}
