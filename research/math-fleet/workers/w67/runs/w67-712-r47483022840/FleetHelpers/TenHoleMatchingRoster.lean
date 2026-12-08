@@ -62,14 +62,19 @@ def choices : Array Matching := #[
 def chargeOf (mask : Nat) : Nat :=
   ((List.range 6).filter fun i => (mask &&& 2^i) != 0).foldl (fun s i => s+8^i) 0
 
+private def concatMap {α β : Type} (f : α → List β) : List α → List β
+  | [] => []
+  | x :: xs => f x ++ concatMap f xs
+
 def pairs : List Nat :=
-  (List.range 6).flatMap fun j => (List.range j).map fun i => 2^i+2^j
+  concatMap (fun j => (List.range j).map fun i => 2^i+2^j) (List.range 6)
 
 def generated : List Matching :=
-  pairs.flatMap fun e => (pairs.filter fun f => e<f && (e &&& f)==0).map fun f =>
-    ⟨e,f,chargeOf (e+f)⟩
+  concatMap (fun e => (pairs.filter fun f => e<f && (e &&& f)==0).map fun f =>
+    ⟨e,f,chargeOf (e+f)⟩) pairs
 
-theorem exhaustiveChoices : generated.toArray = choices := by decide
+theorem exhaustiveChoices : generated.toArray = choices := by
+  rfl
 
 def atIndex (i : Nat) : Matching := choices[i]?.getD ⟨0,0,0⟩
 
@@ -86,14 +91,14 @@ def fromIndex (a : Nat) : List Nat := (List.range 45).drop a
 
 def candidates (a : Nat) : List (List Nat) :=
   let A := atIndex a
-  (fromIndex a).flatMap fun b =>
+  concatMap (fun b =>
     let B := atIndex b
-    (fromIndex b).flatMap fun c =>
+    concatMap (fun c =>
       let C := atIndex c
       let partialCharge := A.charge+B.charge+C.charge
       (fromIndex c).filterMap fun d =>
         let D := atIndex d
-        if partialCharge+D.charge=target then some (configuration A B C D) else none
+        if partialCharge+D.charge=target then some (configuration A B C D) else none) (fromIndex b)) (fromIndex a)
 
 def digit (p i : Nat) : Nat := (p/16^i)%16
 

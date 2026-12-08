@@ -1,0 +1,421 @@
+{
+  "run": 47947415448,
+  "job": 147076386777,
+  "conclusion": "failure",
+  "job_exit": 1,
+  "source_commit": "acba2cfb4b01a569681e3f25a0c6c49f71da7e04",
+  "source_manifest_blob": "e761526f17b62a2bb163f9acbf0aeed9fc879e9a",
+  "compiler": {
+    "argv": [
+      "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+      "--version"
+    ],
+    "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+    "stdout": "Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "exit": 0
+  },
+  "artifact_id": 16132705030,
+  "artifact_sha256": "8a55a822c67c0101b13aff6c0f381d23d04bed7f3001af814ddf6b219fa301ef",
+  "artifact_digest_verified_locally": true,
+  "artifact_stream_and_receipt_equal": true,
+  "live_head": "c696e11a4d42bace1b42b701c0088f2aab5aedf6",
+  "live_manifest_blob": "a4f8b21cd05897ed17a3d1eb4235632abe7c8f4b",
+  "verified_modules": 9,
+  "verified_named_audits": 39,
+  "additional_over_47913603969": {
+    "modules": [
+      "TenHoleHereditaryBounds",
+      "TenHoleOrdinaryBounds"
+    ],
+    "audits": 26
+  },
+  "failed": [
+    "TenHoleMatchingRoster"
+  ],
+  "blocked": [
+    "TenHoleMatchingExclusion"
+  ],
+  "records": [
+    {
+      "name": "WordSampling",
+      "source": "FleetHelpers/WordSampling.lean",
+      "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+      "started": "2026-12-08T03:26:03.582976+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/WordSampling.olean",
+          "FleetHelpers/WordSampling.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.marginal' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.transfer' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.WordSampling\n#print axioms FleetHelpers.WordSampling.total_add\n#print axioms FleetHelpers.WordSampling.total_scale\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.WordSampling.total_add' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordSampling.total_scale' depends on axioms: [propext]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:05.018688+00:00"
+    },
+    {
+      "name": "IntegerBoxCertificate",
+      "source": "FleetHelpers/IntegerBoxCertificate.lean",
+      "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+      "started": "2026-12-08T03:26:05.020155+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/IntegerBoxCertificate.olean",
+          "FleetHelpers/IntegerBoxCertificate.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.IntegerBoxCertificate.weighted_sum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.IntegerBoxCertificate.excludes' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.IntegerBoxCertificate\n#print axioms FleetHelpers.IntegerBoxCertificate.weighted_sum\n#print axioms FleetHelpers.IntegerBoxCertificate.excludes\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.IntegerBoxCertificate.weighted_sum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.IntegerBoxCertificate.excludes' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:06.017997+00:00"
+    },
+    {
+      "name": "TenHoleSubsetCertificate",
+      "source": "FleetHelpers/TenHoleSubsetCertificate.lean",
+      "blob": "f4525b5435f7020f8da5c1d6472b32f9c1ce92eb",
+      "started": "2026-12-08T03:26:06.020173+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleSubsetCertificate.olean",
+          "FleetHelpers/TenHoleSubsetCertificate.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleSubsetCertificate\n#print axioms FleetHelpers.TenHoleSubsetCertificate.impossible\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleSubsetCertificate.impossible' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:06.854630+00:00"
+    },
+    {
+      "name": "TenHoleOrbit1",
+      "source": "FleetHelpers/TenHoleOrbit1.lean",
+      "blob": "964cef9ee727a7f3d270dfdd1e08d092dcf125f5",
+      "started": "2026-12-08T03:26:06.856200+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleOrbit1.olean",
+          "FleetHelpers/TenHoleOrbit1.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleOrbit1\n#print axioms FleetHelpers.TenHoleOrbit1.strictCertificate\n#print axioms FleetHelpers.TenHoleOrbit1.impossible\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleOrbit1.strictCertificate' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit1.impossible' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:10.298577+00:00"
+    },
+    {
+      "name": "TenHoleOrbit2",
+      "source": "FleetHelpers/TenHoleOrbit2.lean",
+      "blob": "9de14642c33babce5e0ccb6d9b9f5c9174e5874f",
+      "started": "2026-12-08T03:26:10.300265+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleOrbit2.olean",
+          "FleetHelpers/TenHoleOrbit2.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleOrbit2\n#print axioms FleetHelpers.TenHoleOrbit2.strictCertificate\n#print axioms FleetHelpers.TenHoleOrbit2.impossible\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleOrbit2.strictCertificate' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit2.impossible' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:12.786304+00:00"
+    },
+    {
+      "name": "TenHoleOrbit3",
+      "source": "FleetHelpers/TenHoleOrbit3.lean",
+      "blob": "42d4b38eb4597d787a03a172242142f4d5d6f052",
+      "started": "2026-12-08T03:26:12.787904+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleOrbit3.olean",
+          "FleetHelpers/TenHoleOrbit3.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleOrbit3\n#print axioms FleetHelpers.TenHoleOrbit3.strictCertificate\n#print axioms FleetHelpers.TenHoleOrbit3.impossible\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleOrbit3.strictCertificate' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit3.impossible' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:16.537998+00:00"
+    },
+    {
+      "name": "TenHoleOrbit4",
+      "source": "FleetHelpers/TenHoleOrbit4.lean",
+      "blob": "98150cdfa4c0468ff4ac69640613041bf1b0d5bb",
+      "started": "2026-12-08T03:26:16.543465+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleOrbit4.olean",
+          "FleetHelpers/TenHoleOrbit4.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleOrbit4\n#print axioms FleetHelpers.TenHoleOrbit4.strictCertificate\n#print axioms FleetHelpers.TenHoleOrbit4.impossible\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleOrbit4.strictCertificate' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit4.impossible' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:26:21.307669+00:00"
+    },
+    {
+      "name": "TenHoleHereditaryBounds",
+      "source": "FleetHelpers/TenHoleHereditaryBounds.lean",
+      "blob": "0344f4da8c98e605353043381407c6b4c0fb1216",
+      "started": "2026-12-08T03:26:21.309757+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleHereditaryBounds.olean",
+          "FleetHelpers/TenHoleHereditaryBounds.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "FleetHelpers/TenHoleHereditaryBounds.lean:80:12: warning: This simp argument is unused:\n  List.filter_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [total, inside, entry, hu, hm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleHereditaryBounds\n#print axioms FleetHelpers.TenHoleSubsetBounds.subsetSum\n#print axioms FleetHelpers.TenHoleSubsetBounds.rowSound\n#print axioms FleetHelpers.TenHoleSubsetBounds.excludes\n#print axioms FleetHelpers.TenHoleOrbit1.checkedSubsets\n#print axioms FleetHelpers.TenHoleOrbit1.excludedBySignedBounds\n#print axioms FleetHelpers.TenHoleOrbit2.checkedSubsets\n#print axioms FleetHelpers.TenHoleOrbit2.excludedBySignedBounds\n#print axioms FleetHelpers.TenHoleOrbit3.checkedSubsets\n#print axioms FleetHelpers.TenHoleOrbit3.excludedBySignedBounds\n#print axioms FleetHelpers.TenHoleOrbit4.checkedSubsets\n#print axioms FleetHelpers.TenHoleOrbit4.excludedBySignedBounds\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleSubsetBounds.subsetSum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleSubsetBounds.rowSound' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleSubsetBounds.excludes' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit1.checkedSubsets' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit1.excludedBySignedBounds' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit2.checkedSubsets' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit2.excludedBySignedBounds' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit3.checkedSubsets' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit3.excludedBySignedBounds' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit4.checkedSubsets' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit4.excludedBySignedBounds' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:27:23.800893+00:00"
+    },
+    {
+      "name": "TenHoleOrdinaryBounds",
+      "source": "FleetHelpers/TenHoleOrdinaryBounds.lean",
+      "blob": "155d68c5c879fa9cecad853695b5ed005a360917",
+      "started": "2026-12-08T03:27:23.802989+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleOrdinaryBounds.olean",
+          "FleetHelpers/TenHoleOrdinaryBounds.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.TenHoleOrdinaryBounds\n#print axioms FleetHelpers.TenHoleIncidence.selectedSum\n#print axioms FleetHelpers.TenHoleIncidence.rowSound\n#print axioms FleetHelpers.TenHoleIncidence.excludes\n#print axioms FleetHelpers.TenHoleOrbit1.validIncidenceRows\n#print axioms FleetHelpers.TenHoleOrbit1.strictIncidence\n#print axioms FleetHelpers.TenHoleOrbit1.excludedByOrdinaryCounts\n#print axioms FleetHelpers.TenHoleOrbit2.validIncidenceRows\n#print axioms FleetHelpers.TenHoleOrbit2.strictIncidence\n#print axioms FleetHelpers.TenHoleOrbit2.excludedByOrdinaryCounts\n#print axioms FleetHelpers.TenHoleOrbit3.validIncidenceRows\n#print axioms FleetHelpers.TenHoleOrbit3.strictIncidence\n#print axioms FleetHelpers.TenHoleOrbit3.excludedByOrdinaryCounts\n#print axioms FleetHelpers.TenHoleOrbit4.validIncidenceRows\n#print axioms FleetHelpers.TenHoleOrbit4.strictIncidence\n#print axioms FleetHelpers.TenHoleOrbit4.excludedByOrdinaryCounts\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.TenHoleIncidence.selectedSum' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleIncidence.rowSound' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleIncidence.excludes' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit1.validIncidenceRows' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit1.strictIncidence' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit1.excludedByOrdinaryCounts' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit2.validIncidenceRows' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit2.strictIncidence' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit2.excludedByOrdinaryCounts' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit3.validIncidenceRows' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit3.strictIncidence' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit3.excludedByOrdinaryCounts' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.TenHoleOrbit4.validIncidenceRows' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit4.strictIncidence' depends on axioms: [propext]\n'FleetHelpers.TenHoleOrbit4.excludedByOrdinaryCounts' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-08T03:29:58.723860+00:00"
+    },
+    {
+      "name": "TenHoleMatchingRoster",
+      "source": "FleetHelpers/TenHoleMatchingRoster.lean",
+      "blob": "05972e7394bff740eb150d9f2386ddcee26522f1",
+      "started": "2026-12-08T03:29:58.726003+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp5ubnp2bc/FleetHelpers/TenHoleMatchingRoster.olean",
+          "FleetHelpers/TenHoleMatchingRoster.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "FleetHelpers/TenHoleMatchingRoster.lean:65:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'List.flatMap', which is 'noncomputable'\nFleetHelpers/TenHoleMatchingRoster.lean:68:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'List.flatMap', which is 'noncomputable'\nFleetHelpers/TenHoleMatchingRoster.lean:72:62: error: failed to synthesize\n  Decidable (generated.toArray = choices)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nFleetHelpers/TenHoleMatchingRoster.lean:87:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'List.flatMap', which is 'noncomputable'\n",
+        "exit": 1
+      },
+      "finished": "2026-12-08T03:32:03.543267+00:00"
+    },
+    {
+      "name": "TenHoleMatchingExclusion",
+      "source": "FleetHelpers/TenHoleMatchingExclusion.lean",
+      "blob": "1ea623d42df6021e1f8792bf01517a86f85327c5",
+      "started": "2026-12-08T03:32:03.627220+00:00",
+      "status": "BLOCKED",
+      "blocked_by": [
+        "TenHoleMatchingRoster"
+      ],
+      "finished": "2026-12-08T03:32:03.627238+00:00"
+    }
+  ],
+  "repair": {
+    "old_blob": "05972e7394bff740eb150d9f2386ddcee26522f1",
+    "new_blob": "68cb6147fa919d0c2b82e023c79c06722d045a2d",
+    "new_manifest": "822de0861d024f656db1009b8189371250bf6d09",
+    "status": "candidate only; no compiler verdict",
+    "roster_native_arithmetic_check": 45
+  },
+  "root_status": "IN_PROGRESS"
+}
