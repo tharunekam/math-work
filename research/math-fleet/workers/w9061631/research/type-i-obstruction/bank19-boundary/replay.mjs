@@ -78,4 +78,6 @@ function isSmallPrime(q){if(q<2)return false;for(let d=2;d*d<=q;d++)if(q%d===0)r
 const factors=facts.pMinusOneFactors;if(!factors.every(isSmallPrime)||factors.reduce((m,q)=>m*BigInt(q),1n)!==p-1n)throw Error('Incomplete factorization');
 const g=BigInt(facts.lucasBase);if(pow(g,p-1n)!==1n||[...new Set(factors)].some(q=>pow(g,(p-1n)/BigInt(q))===1n))throw Error('Lucas verification failed');
 checkWeightedOrdered(p,facts.verifiedNewTypeI.slice(1,4));
-console.log(JSON.stringify({prime:String(p),priorSurvivors:hits,families:bank.length,orderedIndexLinesSHA256:hash(list.join('\\n')+'\\n'),newFamily:facts.verifiedNewTypeI}));
+const indexDigest=hash(list.join('\n')+'\n');
+if(indexDigest!==facts.survivingIndexLinesSHA256)throw Error('Ordered index digest mismatch');
+console.log(JSON.stringify({prime:String(p),priorSurvivors:hits,families:bank.length,orderedIndexLinesSHA256:indexDigest,newFamily:facts.verifiedNewTypeI}));
