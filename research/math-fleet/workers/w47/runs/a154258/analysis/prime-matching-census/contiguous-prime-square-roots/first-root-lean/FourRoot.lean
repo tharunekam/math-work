@@ -38,19 +38,19 @@ namespace A154258.FourShell
 
 theorem prime_root : Nat.Prime 2100001 := fp2100001
 
-theorem four_for_every_input (i j : ℕ) (hi : 1<i) (hj : 1<j)
-    (par : Nat.fib i%2=1 ∨ Nat.fib j%2=1)
+theorem four_for_every_input (i j : ℕ) (hi : 1 < i) (hj : 1 < j)
+    (par : Nat.fib i % 2 = 1 ∨ Nat.fib j % 2 = 1)
     (cap : 2100001^2 + Nat.fib i + Nat.fib j^2 < (2100001+1)^2) :
     HasFour 2100001 (2100001^2 + Nat.fib i + Nat.fib j^2) i j := by
   have budget : Nat.fib i + Nat.fib j^2 ≤ 4200002 := by
     change 4410004200001 + Nat.fib i + Nat.fib j^2 < 4410008400004 at cap
     omega
-  have ib : i<34 := by
+  have ib : i < 34 := by
     by_contra! bad
     have monot := Nat.fib_mono bad
     have large : Nat.fib 34 = 5702887 := by decide +kernel
     omega
-  have jb : j<18 := by
+  have jb : j < 18 := by
     by_contra! bad
     have monot := Nat.pow_le_pow_left (Nat.fib_mono bad) 2
     have large : Nat.fib 18 ^ 2 = 6677056 := by decide +kernel
@@ -154,14 +154,14 @@ theorem four_for_every_input (i j : ℕ) (hi : 1<i) (hj : 1<j)
   omega
 
 theorem registered_H2_at_2100001 (n i j : ℕ) (_large : 450 < n)
-    (_prime : Nat.Prime 2100001) (cap : n < (2100001+1)^2) (hi : 1<i) (hj : 1<j)
+    (_prime : Nat.Prime 2100001) (cap : n < (2100001+1)^2) (hi : 1 < i) (hj : 1 < j)
     (par : Odd (Nat.fib i) ∨ Odd (Nat.fib j))
     (eqn : 2100001^2 + Nat.fib i + Nat.fib j^2 = n) :
     ∃ r s t : ℕ, r ≠ 2100001^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧
       (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧
       ∀ d : ℕ, 1 < d → d < r → d ∣ r → 2100001 ≤ d := by
   subst n
-  have parity : Nat.fib i%2=1 ∨ Nat.fib j%2=1 := by
+  have parity : Nat.fib i % 2 = 1 ∨ Nat.fib j % 2 = 1 := by
     rcases par with ⟨k,hk⟩ | ⟨k,hk⟩
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
