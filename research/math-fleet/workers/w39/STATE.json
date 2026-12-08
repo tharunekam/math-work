@@ -2,14 +2,14 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261208t0323z",
+  "run_id": "w39-recovery-20261208t1038z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-08T03:36:00Z",
+  "updated_at": "2026-12-08T10:51:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 20,
+  "operations_generation": 21,
   "operations_claim_commit": "f6c2279995a93afbda057669cf3b59390d66e799",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full original target. Investigate local row-admissibility nonemptiness/infinitude for arbitrary fixed moduli; distinguish progression obstruction from individual exception. Do not repeat generation 20 upper64 targeted census or previous verified ranges. Review new deduction.",
+  "next_action": "Continue from generation21-weighted-wheel: strengthen full-inventory wheel bound or pursue structural obstruction and complete counterexample/proof. Do not repeat completed ECPP stitching or already certified finite search. Full target remains open.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -1317,5 +1317,18 @@
     "scope": "Fixed even modulus; positive lower relative density iff a locally admissible Catalan row exists, diverging distinct-prime multiplicity on positive relative fraction iff infinitely many admissible rows; not universal positivity.",
     "status": "Written deduction; finite regression passed; not Lean or independently analytically reviewed.",
     "root_proved": false
+  },
+  "generation21_weighted_wheel": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation21-weighted-wheel",
+    "claim_commit": "e033004e4e47ffb87350f245c7580a47f23c7d86",
+    "heartbeat_commit": "29687ec098395c42c38e65b8da6c9d0c113aefc8",
+    "certificate_sha256": "a8d5086444de7f33ac029214dbbb663761ab7e3d6db7ac28ff54657526b6ab13",
+    "odd_R_minimum_odd_primes_if_finite_A": 19,
+    "even_R_minimum_odd_primes_if_finite_A": 28,
+    "exact_bounds": [
+      "85652041/28579408",
+      "1956599947/660595078"
+    ],
+    "status": "written argument and exact certificate, two arithmetic implementations; not Lean or full target"
   }
 }
