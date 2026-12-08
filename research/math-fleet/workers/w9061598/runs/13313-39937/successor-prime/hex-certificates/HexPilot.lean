@@ -23,7 +23,7 @@ private theorem hexOK_sound (m b target result : ℕ) (steps : List (ℕ × ℕ)
     intro e r checked invariant
     have both : decide ((r ^ 16 * b ^ digit) % m = next) = true ∧
         hexOK m b target result tail (16 * e + digit) next = true :=
-      Bool.and_eq_true.mp checked
+      Bool.and_eq_true_iff.mp checked
     have step : (r ^ 16 * b ^ digit) % m = next := of_decide_eq_true both.1
     apply ih (16 * e + digit) next both.2
     calc
