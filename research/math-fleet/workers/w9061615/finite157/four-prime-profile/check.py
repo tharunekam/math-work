@@ -50,17 +50,21 @@ def transport(row):
     return sites
 
 
-def check(old, current):
+def check(old, current, phase=LABEL, new_root=None):
+    if new_root is None:
+        new_root = LABEL + "-5"
     four = pinned(old / "plan-seven.json", A)
     five = pinned(old / "plan-eleven.json", B)
     stock = pinned(old / "progress.json", P)["weighted_certificates"]
+    if phase not in four["representatives"]:
+        raise ValueError("the requested four-prime phase has no pinned representative")
     sources = set(five["representatives"])
     moves = {row["target"]: row for row in five["transports"]}
     checked, arms = {}, []
     sites = 0
     with TemporaryDirectory() as temp:
         for r in range(11):
-            label = f"{LABEL}-{r}"
+            label = f"{phase}-{r}"
             row = moves.get(label)
             source = label if row is None else row["source"]
             if source not in sources:
@@ -78,11 +82,11 @@ def check(old, current):
                     path.write_bytes(zlib.compress(data))
                 checked[source] = verify(path)
             arms.append({"residue": r, "source": source, "transport": row})
-    new_images = [row for row in five["transports"] if row["source"] == LABEL + "-5"]
+    new_images = [row for row in five["transports"] if new_root and row["source"] == new_root]
     image_checks = sum(transport(row) for row in new_images) * len(PRIMES)
-    phases = [LABEL]
+    phases = [phase]
     for row in four["transports"]:
-        if row["source"] == LABEL:
+        if row["source"] == phase:
             sites += transport(row)
             phases.append(row["target"])
     return {"cutoff": PRIMES[-1], "width": WIDTH, "fixed_primes": PRIMES[:4],
@@ -99,5 +103,7 @@ def check(old, current):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predecessor", type=Path)
+    parser.add_argument("--phase", default=LABEL)
+    parser.add_argument("--new-root", default=None)
     args = parser.parse_args()
-    print(json.dumps(check(args.predecessor, Path(__file__).resolve().parents[1]), indent=2, sort_keys=True))
+    print(json.dumps(check(args.predecessor, Path(__file__).resolve().parents[1], args.phase, args.new_root), indent=2, sort_keys=True))
