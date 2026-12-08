@@ -11,7 +11,7 @@ permissions:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 275
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -53,6 +53,12 @@ jobs:
           path: diameter
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 503839f7e9f6e21c3e974ed40c065cb310a3411b
+          path: provider
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/
       - name: Verify the exact three numerical producer jobs and archive digests
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,9 +91,11 @@ jobs:
           lean --version
           node ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/sharp-nine.mjs > witness.json
           cmp witness.json ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/sharp-nine.json
+          mkdir -p long-frame-generated
+          python ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/long-frame/specialize.py ../provider long-frame-generated
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
-          python ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/check-physical.py --shards ../producers --root ThreeSpokeRichCell --root ThreeSpokeFourLengths --root ThreeSpokeNineRarity --root ThreeSpokeSharpNine
+          python ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/check-physical.py --generated long-frame-generated --shards ../producers --root ThreeSpokeRichCell --root ThreeSpokeFourLengths --root ThreeSpokeNineRarity --root ThreeSpokeSharpNine --root ThreeSpokeDiameterFree
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -95,5 +103,6 @@ jobs:
           path: |
             formal/three-spoke-logs/
             formal/witness.json
+            formal/long-frame-generated/long-frame-sources.json
             three-spoke-full.log
             producer-*.json

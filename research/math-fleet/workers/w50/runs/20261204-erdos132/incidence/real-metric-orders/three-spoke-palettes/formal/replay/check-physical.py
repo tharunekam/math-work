@@ -11,6 +11,7 @@ import sys
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--conditional", action="store_true")
+parser.add_argument("--generated",type=Path,help="directory of checked-in-provider specialized fourth-frame modules")
 parser.add_argument("--shards", type=Path, help="original stock producer artifact directories for the nine finite row modules")
 parser.add_argument("--root", dest="targets", action="append", required=True)
 args = parser.parse_args()
@@ -43,6 +44,11 @@ for base in [old, evidence]:
 sources["PlanarGram"]=initial/"finite/PlanarGram.lean"
 sources["ThirdGradeKernel"]=initial/"incidence/real-metric-orders/ThirdGradeKernel.lean"
 sources["DiameterSeparation"]=old/"seven/DiameterSeparation.lean"
+if args.generated:
+    for file in sorted(args.generated.glob("ThreeSpokeLong*.lean")):
+        if file.stem in sources:
+            raise RuntimeError("generated module collides with a manually maintained module: "+file.stem)
+        sources[file.stem]=file
 sources[osm]=canonical
 sources["AllDiameter"]=old/"diameter/AllDiameter.lean"
 shards={}
@@ -157,6 +163,9 @@ if args.shards:
         "ThreeSpokeNineRarity":"Erdos132.ThreeSpokeSixSlots.three_rare_of_histogram",
         "ThreeSpokeSharpNine":"Erdos132.ThreeSpokeSharpNine.witness",
     }
+    if args.generated:
+        targets["ThreeSpokeDiameterFree"]="Erdos132.ThreeSpokeDiameterFree.four_cross_distances"
+        targets["ThreeSpokeLongExclusion"]="Erdos132.ThreeSpokeLongExclusion.no_unit_pair"
     for module in targets:
         if module not in done:
             raise RuntimeError("expected physical module missing: "+module)
