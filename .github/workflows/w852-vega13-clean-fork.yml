@@ -1,0 +1,132 @@
+name: Stock-check both Vega13 replacements on the exact clean fork head
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-vega13-clean-fork.yml']
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        leaf: [H3, H4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          sparse-checkout: research/math-fleet/workers/w852/publication/vega-replacements
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: archive
+          ref: bd880de4237f5fb4c5bcabd40358eeb6a18584aa
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean
+            /verification/oma-publication/receipts/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.json
+            /verification/oma-publication/proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean
+            /verification/oma-publication/receipts/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.json
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 3c4e803c5caab535f4c57567041140f19f1d6505
+          fetch-depth: 2
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean
+          persist-credentials: false
+      - name: Verify archived verdict and measure the incumbent and replacement with the canonical comparator
+        env:
+          LEAF: ${{ matrix.leaf }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          python3 -I - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          m=json.loads(Path("control/research/math-fleet/workers/w852/publication/vega-replacements/filing.json").read_bytes())
+          r=next(r for r in m["rows"] if r["path"].endswith("."+os.environ["LEAF"]+".lean"))
+          def git(repo,*args):
+              return subprocess.check_output(["git","-C",repo,*args],text=True).strip()
+          assert git("canonical","rev-parse","HEAD")=="3c4e803c5caab535f4c57567041140f19f1d6505"
+          assert git("canonical","rev-list","--parents","-n","1","HEAD").split()==["3c4e803c5caab535f4c57567041140f19f1d6505","2f511ae984b753d70a9237a782dc5d59c05b5bbf"]
+          files=git("canonical","diff-tree","--no-commit-id","--name-status","-r","HEAD").splitlines()
+          assert sorted(files)==sorted("M\t"+r["path"] for r in m["rows"]),files
+          assert all(git("canonical","rev-parse","HEAD:"+r["path"])==r["source_blob"] for r in m["rows"])
+          assert not git("canonical","status","--porcelain","--untracked-files=no")
+          assert git("archive","rev-parse","HEAD")==m["archive"]
+          for path,blob in [(m["parent"],m["parent_blob"]),("tools/prooflen.py",m["comparator"]),(r["path"],r["incumbent"])]:
+              assert git("canonical","rev-parse","HEAD^:"+path)==blob
+          assert git("archive","rev-parse","HEAD:"+r["archived"])==r["source_blob"]
+          candidate=Path("archive")/r["archived"]
+          previous=(Path("archive")/r["receipt"]).read_bytes()
+          assert hashlib.sha256(candidate.read_bytes()).hexdigest()==r["source_sha256"]
+          assert hashlib.sha256(previous).hexdigest()==r["receipt_sha256"]
+          verdict=json.loads(previous)
+          assert verdict["ok"] and verdict["file"]==r["path"] and verdict["verdict"]=="accepted"
+          target=Path("canonical")/r["path"]
+          incumbent=Path("receipt/larger-original.lean")
+          incumbent.write_bytes(subprocess.check_output(["git","-C","canonical","show","HEAD^:"+r["path"]]))
+          assert target.read_bytes()==candidate.read_bytes()
+          measure=subprocess.check_output(["python3","-I","canonical/tools/prooflen.py",str(incumbent),str(target)],text=True).strip()
+          assert measure==f'shorter {r["new_length"]} {r["old_length"]}',measure
+          print("VEGA_COMPARATOR",r["path"],measure,flush=True)
+          Path("receipt/fork-commit").write_text("3c4e803c5caab535f4c57567041140f19f1d6505\n")
+          Path("receipt/measure.txt").write_text(measure+"\n")
+          Path("receipt/input.json").write_text(json.dumps(dict(r,canonical="2f511ae984b753d70a9237a782dc5d59c05b5bbf",fork="3c4e803c5caab535f4c57567041140f19f1d6505",archive=m["archive"]),indent=2)+"\n")
+          Path("receipt/original-verdict.json").write_bytes(previous)
+          with open(os.environ["GITHUB_ENV"],"a") as f: print("TARGET="+r["path"],file=f)
+          PY
+          TARGET="$(jq -r .path receipt/input.json)"
+          cd canonical
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../receipt/current-lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact compiler and reproduce the original stock checker
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version.txt
+          lake exe cache get >../receipt/cache.log 2>&1 || { tail -45 ../receipt/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cd ../canonical
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/receipt"
+          echo "bash tools/check.sh $TARGET $out/verdict.json" | tee "$out/command.txt"
+          rc=0
+          bash tools/check.sh "$TARGET" "$out/verdict.json" >"$out/checker.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/exit-status.txt"
+          cat "$out/checker.log" "$out/verdict.json"
+          test "$rc" -eq 0
+          jq -e '.ok and .verdict == "accepted" and (.errors|length)==0 and .theorem=="OMA.solution"' "$out/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vega13-clean-fork-shorter-${{ matrix.leaf }}
+          path: receipt/
