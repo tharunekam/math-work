@@ -1,0 +1,43 @@
+{
+  "lean": "4.33.1",
+  "version_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "native_build": {
+    "module": "ResidualClosedBound",
+    "source_sha256": "3f98f18d8c554bcc18ca7a3f16ae8ca41d051cc9671f0ea912b9c8c11190ddcb",
+    "command": [
+      "lean",
+      "-j1",
+      "-M1024",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "ResidualClosedBound.olean",
+      "ResidualClosedBound.lean"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "olean_sha256": "6f22b20a28d8e280535cb4d49c58949bcdffaa5f6a099ed9705cc37202bf6715"
+  },
+  "commands": [
+    [
+      "leanchecker",
+      "ResidualClosedBound"
+    ],
+    [
+      "lean",
+      "-j1",
+      "-M1024",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "ClosedEnvelopeAudit.lean"
+    ]
+  ],
+  "exit_code": 0,
+  "output": [
+    "'ResidualEffectiveBound.scaled_envelope' depends on axioms: [propext, Quot.sound]",
+    "'ResidualEffectiveBound.closed_parameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    ""
+  ],
+  "audit_source": "import ResidualClosedBound\n#print axioms ResidualEffectiveBound.scaled_envelope\n#print axioms ResidualEffectiveBound.closed_parameter_bound\n",
+  "prior_dependency_evidence": "effective-kernel.json"
+}
