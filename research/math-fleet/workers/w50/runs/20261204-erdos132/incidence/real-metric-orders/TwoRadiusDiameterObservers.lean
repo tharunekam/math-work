@@ -228,10 +228,8 @@ theorem no_three_oriented {r s : ℝ} {u v : Fin 3 → Point}
   have vc := column_injective vi vy uy pv
     (fun i => (sumSq_comm _ _).trans (edge i))
     (fun i j => (sumSq_comm _ _).le.trans (cap j i))
-  have ucovers : Function.Surjective (fun i => column (u i)) := by
-    first | exact Finite.surjective_of_injective uc | exact Finite.injective_iff_surjective.mp uc
-  have vcovers : Function.Surjective (fun i => column (v i)) := by
-    first | exact Finite.surjective_of_injective vc | exact Finite.injective_iff_surjective.mp vc
+  have ucovers : Function.Surjective (fun i => column (u i)) := Finite.surjective_of_injective uc
+  have vcovers : Function.Surjective (fun i => column (v i)) := Finite.surjective_of_injective vc
   obtain ⟨a,ha⟩ := ucovers 0
   obtain ⟨b,hb⟩ := vcovers 0
   have ax := ne_of_lt ((column_negative (u a)).mp ha)
@@ -299,8 +297,7 @@ private theorem turn_injective : Function.Injective turn := by
   exact Prod.ext (by linarith) (by linarith)
 
 private theorem sumSq_turn (p q : Point) : sumSq p (turn q) = squareDist p q := by
-  dsimp [sumSq,turn,squareDist]
-  ring
+  dsimp [sumSq,turn,squareDist] <;> ring
 
 /-- The six endpoints are encoded by an embedding, so the three edges are pairwise disjoint. -/
 theorem no_three_coordinate (S : Finset Point) (Pmem : leftPin ∈ S) (Qmem : rightPin ∈ S)
@@ -346,23 +343,16 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 private def xy (p : Plane) : Point := (p 0,p 1)
 
-private theorem xy_injective : Function.Injective xy := by
-  intro p q h
-  ext i
-  fin_cases i
-  · exact congrArg Prod.fst h
-  · exact congrArg Prod.snd h
-
 private theorem squareDist_xy (p q : Plane) : squareDist (xy p) (xy q) = dist p q ^ 2 := by
   simp [squareDist,xy,EuclideanSpace.dist_sq_eq,Fin.sum_univ_two,Real.dist_eq,sq_abs]
 
 private theorem squared_options {x r s : ℝ} (h : x = r ∨ x = s) :
     x^2 = r^2 ∨ x^2 = s^2 := h.imp (congrArg (fun z : ℝ => z^2)) (congrArg (fun z : ℝ => z^2))
 
-/-- In a unit-diameter Euclidean set with the two normalized diameter pins, neighbors
-    observing one common pair of radii admit no matching of three further diameter edges. -/
-theorem no_three_two_radius_diameters (S : Finset Plane) (P Q : Plane)
-    (Px : P 0 = -1/2) (Py : P 1 = 0) (Qx : Q 0 = 1/2) (Qy : Q 1 = 0)
+
+private theorem transport_euclidean (S : Finset Plane) (P Q : Plane) (f : Plane → Point)
+    (point_dist : ∀ x y, squareDist (f x) (f y) = dist x y ^ 2)
+    (fp : f P = leftPin) (fq : f Q = rightPin)
     (Pmem : P ∈ S) (Qmem : Q ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ 1)
     (r s : ℝ) (a : (Fin 3 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
     (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
@@ -370,35 +360,84 @@ theorem no_three_two_radius_diameters (S : Finset Plane) (P Q : Plane)
       (dist (a k) Q = r ∨ dist (a k) Q = s))
     (edge : ∀ i, dist (a (i,false)) (a (i,true)) = 1) : False := by
   classical
-  let T := S.image xy
-  let A : (Fin 3 × Bool) ↪ Point := a.trans ⟨xy,xy_injective⟩
-  have pxy : xy P = leftPin := Prod.ext Px Py
-  have qxy : xy Q = rightPin := Prod.ext Qx Qy
-  have mem {p : Plane} (hp : p ∈ S) : xy p ∈ T := Finset.mem_image.mpr ⟨p,hp,rfl⟩
+  have inj : Function.Injective f := by
+    intro x y eq
+    have d := (point_dist x y).symm
+    rw [eq] at d
+    have h : dist x y ^ 2 = 0 := by simpa [squareDist] using d
+    exact dist_eq_zero.mp (by simpa using h)
+  let T := S.image f
+  let A : (Fin 3 × Bool) ↪ Point := a.trans ⟨f,inj⟩
+  have mem {p : Plane} (hp : p ∈ S) : f p ∈ T := Finset.mem_image.mpr ⟨p,hp,rfl⟩
   have bounded : ∀ p ∈ T, ∀ q ∈ T, squareDist p q ≤ 1 := by
     intro p hp q hq
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hp
     obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hq
-    rw [squareDist_xy]
+    rw [point_dist]
     have d := diam x hx y hy
     nlinarith [mul_nonneg (sub_nonneg.mpr d) (show 0 ≤ 1+dist x y by positivity)]
   apply no_three_coordinate T (r := r^2) (s := s^2) (a := A)
-  · rw [← pxy]; exact mem Pmem
-  · rw [← qxy]; exact mem Qmem
+  · rw [← fp]; exact mem Pmem
+  · rw [← fq]; exact mem Qmem
   · exact bounded
   · exact fun k => mem (inside k)
   · intro k
-    exact ⟨fun h => (pins k).1 (xy_injective (h.trans pxy.symm)),
-      fun h => (pins k).2 (xy_injective (h.trans qxy.symm))⟩
+    exact ⟨fun h => (pins k).1 (inj (h.trans fp.symm)),
+      fun h => (pins k).2 (inj (h.trans fq.symm))⟩
   · intro k
-    change Palette (r^2) (s^2) (xy (a k))
+    change Palette (r^2) (s^2) (f (a k))
     unfold Palette
-    simp only [← pxy,← qxy,squareDist_xy]
+    simp only [← fp,← fq,point_dist]
     exact ⟨squared_options (pal k).1,squared_options (pal k).2⟩
   · intro i
-    change squareDist (xy (a (i,false))) (xy (a (i,true))) = 1
-    rw [squareDist_xy,edge i]
-    norm_num
+    change squareDist (f (a (i,false))) (f (a (i,true))) = 1
+    rw [point_dist,edge i] <;> norm_num
+
+/-- The fixed-coordinate form of the Euclidean observer obstruction. -/
+theorem no_three_two_radius_diameters (S : Finset Plane) (P Q : Plane)
+    (Px : P 0 = -1/2) (Py : P 1 = 0) (Qx : Q 0 = 1/2) (Qy : Q 1 = 0)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ 1)
+    (r s : ℝ) (a : (Fin 3 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = 1) : False :=
+  transport_euclidean S P Q xy squareDist_xy (Prod.ext Px Py) (Prod.ext Qx Qy)
+    Pmem Qmem diam r s a inside pins pal edge
+
+private def normalize (p q x : Point) : Point :=
+  ((x.1-p.1)*(q.1-p.1) + (x.2-p.2)*(q.2-p.2) - 1/2,
+   (q.1-p.1)*(x.2-p.2) - (q.2-p.2)*(x.1-p.1))
+
+private theorem normalize_square (p q x y : Point) :
+    squareDist (normalize p q x) (normalize p q y) = squareDist p q * squareDist x y := by
+  dsimp [squareDist,normalize] <;> ring
+
+private theorem normalize_left (p q : Point) : normalize p q p = leftPin := by
+  apply Prod.ext <;> dsimp [normalize,leftPin] <;> ring
+
+private theorem normalize_right {p q : Point} (d : squareDist p q = 1) :
+    normalize p q q = rightPin := by
+  unfold squareDist at d
+  apply Prod.ext <;> dsimp [normalize,rightPin] <;> nlinarith
+
+/-- For any two unit-distance pins in any Euclidean finset of diameter at most one, observers
+    whose distances to both pins lie in a common pair of radii cannot cover three disjoint
+    unit edges. The coordinates of every site and both pins are unrestricted. -/
+theorem no_three_at_unit_pins (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (unit : dist P Q = 1)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ 1) (r s : ℝ) (a : (Fin 3 × Bool) ↪ Plane)
+    (inside : ∀ k, a k ∈ S) (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = 1) : False := by
+  have unitSq : squareDist (xy P) (xy Q) = 1 := by rw [squareDist_xy,unit] <;> norm_num
+  let f := fun x : Plane => normalize (xy P) (xy Q) (xy x)
+  have preserved (x y : Plane) : squareDist (f x) (f y) = dist x y ^ 2 := by
+    change squareDist (normalize (xy P) (xy Q) (xy x)) (normalize (xy P) (xy Q) (xy y)) = _
+    rw [normalize_square,unitSq,one_mul,squareDist_xy]
+  exact transport_euclidean S P Q f preserved (normalize_left _ _) (normalize_right unitSq)
+    Pmem Qmem diam r s a inside pins pal edge
 
 
 #print axioms interior
@@ -407,5 +446,6 @@ theorem no_three_two_radius_diameters (S : Finset Plane) (P Q : Plane)
 #print axioms no_three_oriented
 #print axioms no_three_coordinate
 #print axioms no_three_two_radius_diameters
+#print axioms no_three_at_unit_pins
 
 end Erdos132.TwoRadiusDiameterObservers
