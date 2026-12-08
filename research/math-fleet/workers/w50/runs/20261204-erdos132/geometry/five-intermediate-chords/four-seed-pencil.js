@@ -4,9 +4,9 @@ const {onlyNondegenerate}=require('../six-higher-model-three-step-projection.js'
 const {primitiveMat}=require('../six-higher-model-nine-projection.js');
 const {pg,pd,pm,pl,modp}=require('../six-higher-eight-pin-curve-sieve.js');
 const {modularFactors}=require('../five-circular-seven-ap-supports.js');
-function fourSeedPencil(model,index){
+function fourSeedPencil(model,index,swap=false){
  if(model.h!==1||model.d!==1||model.H.length!==4)throw Error('rational AP5 only');
- const K=modelZeroPencil(),{m,add,sub,mul,one,rect}=K,cross=(a,b,c,d)=>sub(mul(a,d),mul(b,c));
+ const K=modelZeroPencil(),m=swap?(a,b)=>K.m(b,a):K.m,{add,sub,mul,one,rect}=K,cross=(a,b,c,d)=>sub(mul(a,d),mul(b,c));
  const pins=model.P.map(([a])=>[m(a,0),m(-a,0)]),old=[],axes=[],D0=(p,q)=>mul(sub(p[0],q[0]),sub(p[1],q[1]));
  for(let i=0;i<5;i++)for(let j=0;j<i;j++){const h=D0(pins[i],pins[j]);if(!old.some(q=>!sub(q.h,h).size))old.push({h,x:mul(pins[i][0],pins[j][1]),y:mul(pins[i][1],pins[j][0])});const t=mul(pins[i][0],pins[j][0]);if(!axes.some(s=>!sub(t,s).size))axes.push(t);}
  const i=Math.floor(index/4),j=index%4,v=m(0,1),iv=m(0,-1);
