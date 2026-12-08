@@ -23,8 +23,8 @@ theorem residual_hits {removed : List Nat} {edge : List Nat} {rows : Rows}
   have different : w ≠ v := by
     intro same
     subst w
-    have included : e.contains v = true := List.contains_iff_mem.mpr member
-    simp [included] at untouched
+    have denied : v ∉ e := by simpa using untouched
+    exact denied member
   exact ⟨w, member, (List.mem_erase_of_ne different).mpr deleted⟩
 
 /-- Branch on deleting one of the vertices of an unhit constraint. The callback
@@ -51,7 +51,8 @@ theorem reject_sound {State : Type} (remove : State → Nat → State)
     (holds : Hits removed rows) : False := by
   induction budget generalizing state rows removed with
   | zero =>
-    rcases Bool.or_eq_true.mp proof with close | nonempty
+    simp only [reject, Bool.or_eq_true] at proof
+    rcases proof with close | nonempty
     · exact cutoff_sound state 0 rows removed close short valid holds
     · have empty : removed = [] := List.length_eq_zero_iff.mp (by omega)
       cases rows with
@@ -63,7 +64,8 @@ theorem reject_sound {State : Type} (remove : State → Nat → State)
     cases rows with
     | nil => exact cutoff_sound state (k+1) [] removed proof short valid holds
     | cons edge rows =>
-      rcases Bool.or_eq_true.mp proof with close | descend
+      simp only [reject, Bool.or_eq_true] at proof
+      rcases proof with close | descend
       · exact cutoff_sound state (k+1) _ removed close short valid holds
       · obtain ⟨v, incident, used⟩ := holds edge List.mem_cons_self
         have smaller : (removed.erase v).length ≤ k := by

@@ -26,7 +26,7 @@ private theorem count_filter_of_allowed (chosen keep : Nat → Bool) (xs : List 
   | cons a xs ih =>
     have tail := ih (fun j hj on => held j (List.mem_cons_of_mem a hj) on)
     cases h : keep a with
-    | true => simp [List.filter_cons, h, List.countP_cons, tail]
+    | true => simp [h, List.countP_cons, tail]
     | false =>
       have absent : chosen a = false := by
         cases c : chosen a with
@@ -34,7 +34,7 @@ private theorem count_filter_of_allowed (chosen keep : Nat → Bool) (xs : List 
         | true =>
           have contradiction := held a (List.mem_cons_self) c
           simp [h] at contradiction
-      simp [List.filter_cons, h, List.countP_cons, absent, tail]
+      simp [h, absent, tail]
 
 /-- A physical completion with enough selected positions reaches a checked leaf.
     Filtering after an insertion can discard only positions that the genuine
