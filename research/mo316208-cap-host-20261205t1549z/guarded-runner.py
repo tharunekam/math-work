@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="a731ba418622e8d6890e644be2bda0b1fe2f6837"
+BASE="0f400efef3475a62abdeee8e6f4c303c64aa77f9"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261207t0034z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261208t0817z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261208t0817z-projection-closure"
+RUN="mo316208-cap-auto-20261208t2334z-exact-row-channel"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,7 +81,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=15 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=16 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -172,9 +172,9 @@ with tempfile.TemporaryDirectory() as work:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
     # Reconcile the four actual unfixed solver receipts and exact model bytes.
-    failed=root/"cap-search/successor-20261207t0034z"
+    failed=root/"cap-search/successor-20261208t0817z"
     previous_results=json.loads((failed/"results.json").read_text())
-    assert len(previous_results)==4
+    assert len(previous_results)==3
     for r in previous_results:
         assert r["mask"]==0 and r["status"]=="UNKNOWN"
         stem=failed/f'unfixed-C{r["C"]}-core{r["core_id"]}'
@@ -190,7 +190,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261208t0817z"
+        out=root/"cap-search"/"successor-20261208t2334z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -388,9 +388,53 @@ with tempfile.TemporaryDirectory() as work:
         cov=[sum(single_cycle(W,V) for V in V_family) for W in itertools.permutations(range(5))]
         assert min(cov)>0
         (out/"projection-controls.json").write_text(json.dumps(dict(exact_product_assignments=checks,closure_family=V_family,coverage_histogram=dict(collections.Counter(cov))),indent=2)+"\n")
-        chosen=[dict(C=106,shift=20,sink=30,core_id=k) for k in (5,1)]
-        chosen.append(dict(C=110,shift=20,sink=30,core_id=5))
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="modular support + direct small exact pole rows + bounded congruences + 12 universal closures"),indent=2)+"\n")
+        # Exact neutral rows are computed by meet-in-the-middle on span
+        # groups. A group chooses none or one orientation, never both.
+        # The complete zero-sum join is used only if both products and the
+        # complete output fit bounded sizes. Otherwise retain the original
+        # exact equations with NO row restriction or arc deletion.
+        # Channel row choice to the same literal physical arc variables,
+        # allowing degree and circuit constraints to propagate across poles.
+        def complete_rows(groups,product_limit=100000,row_limit=3000):
+            opts=[[(None,0)]+g for g in groups]
+            # Balance products to avoid a skewed split with one-sided spans.
+            sides=[[],[]]; sizes=[1,1]
+            for g in sorted(opts,key=len,reverse=True):
+                j=0 if sizes[0]<=sizes[1] else 1
+                sides[j].append(g);sizes[j]*=len(g)
+            if max(sizes)>product_limit:return None
+            def choices(side):
+                for row in itertools.product(*side):
+                    yield sum(w for i,w in row),tuple(i for i,w in row if i is not None)
+            by=collections.defaultdict(list)
+            for w,row in choices(sides[0]):by[w].append(row)
+            result=[]
+            for w,row in choices(sides[1]):
+                match=by.get(-w,())
+                if len(result)+len(match)>row_limit:return None
+                result.extend(tuple(sorted(a+row)) for a in match)
+            assert len(result)==len(set(result)) and () in result
+            return sorted(result)
+        table_checks=0
+        for t in range(160):
+            gs=[];idx=0
+            for j in range(rng.randint(1,7)):
+                w=rng.randint(1,30);g=[]
+                for sign in ((1,-1) if rng.randrange(2)==0 else (rng.choice((-1,1)),)):
+                    g.append((idx,sign*w));idx+=1
+                gs.append(g)
+            expect=set()
+            for choice in itertools.product(*[[(None,0)]+g for g in gs]):
+                if sum(w for _,w in choice)==0:
+                    expect.add(tuple(sorted(i for i,w in choice if i is not None)))
+                table_checks+=1
+            assert set(complete_rows(gs))==expect
+            assert complete_rows(gs,product_limit=0) is None
+            assert complete_rows(gs,row_limit=0) is None
+        (out/"row-channel-controls.json").write_text(json.dumps(dict(brute_assignments=table_checks,seed=316208,product_limit=100000,row_limit=3000),indent=2)+"\n")
+        chosen=[dict(C=106,shift=20,sink=30,core_id=5),
+                dict(C=114,shift=20,sink=30,core_id=5)]
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete bounded exact neutral-row selector channel + previous exact integer/carry constraints and universal closures; oversized rows use unrestricted literal fallback"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -399,7 +443,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT exact integer/carry rows with modular support, congruences and universal closure cuts",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT exact neutral row selector channels with unrestricted exact integer/carry fallback and universal closure cuts",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -427,10 +471,25 @@ with tempfile.TemporaryDirectory() as work:
                 # Every pole has exact integer weights, regardless of LCM size.
                 # Each row has coefficients in [-16,16]; no big-integer value
                 # ever enters the solver's machine-integer coefficient fields.
-                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0
+                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0;channel_poles=0;channel_rows=0;channel_records=[]
                 for S,ix in sorted(poles.items()):
                     L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
                     w=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
+                    groups=collections.defaultdict(list)
+                    for i,q in zip(ix,w):groups[abs(arcs[i][1]-arcs[i][0])].append((i,q))
+                    rows=complete_rows(list(groups.values()))
+                    if rows is not None:
+                        weight=dict(zip(ix,w))
+                        assert all(sum(weight[i] for i in row)==0 and len({abs(arcs[i][1]-arcs[i][0]) for i in row})==len(row) for row in rows)
+                        ys=[model.new_bool_var(f"row{S}_{j}") for j in range(len(rows))]
+                        model.add_exactly_one(ys)
+                        support=collections.defaultdict(list)
+                        for row,y in zip(rows,ys):
+                            for i in row:support[i].append(y)
+                        for i in ix:model.add(vs[i]==sum(support[i]))
+                        channel_poles+=1;channel_rows+=len(rows)
+                        channel_records.append(dict(S=S,indices=ix,rows=rows))
+                    if channel_poles%10==0:renew_if_due()
                     k=n_digits(w);ds=[digits(q,k) for q in w]
                     assert all(sum(v*base_digit**j for j,v in enumerate(d))==q for q,d in zip(w,ds))
                     # Use direct exact integer equalities whenever aggregate
@@ -457,6 +516,10 @@ with tempfile.TemporaryDirectory() as work:
                         model.add(sum(vs[i]*r for i,r in zip(ix,rr) if r)==m*z)
                         cuts.append(m);congruence_count+=1
                     pole_desc.append(dict(S=S,indices=ix,lcm=str(L),weights=list(map(str,w)),digits=k,direct=direct,moduli=cuts))
+                channel_file=dest.with_suffix(".row-channels.json")
+                channel_file.write_text(json.dumps(channel_records,separators=(",",":"))+"\n")
+                info.update(channel_poles=channel_poles,channel_rows=channel_rows,channel_sha256=sha(channel_file.read_bytes()),fallback_poles=len(poles)-channel_poles)
+                assert channel_poles>0
                 # Contract the fixed neutral forest. A single circuit using
                 # exactly five end-to-start virtual arcs forbids isolated
                 # physical cycles, and is possible for any five disjoint paths
@@ -547,11 +610,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_modular_projection_results"]="cap-search/successor-20261208t0817z/results.json"
+        state["latest_exact_row_channel_results"]="cap-search/successor-20261208t2334z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review actual modular-support and universal-closure receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
+        state["next"]="Review actual exact-row channel and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Modular projection support and universal physical closures\n\nPinned predecessor "+BASE+" contains four actual UNKNOWN unfixed all-arc models. Reconciled individual receipt, model, description, pruning and source hashes. The successor retains all potentially usable arcs: group opposite orientations by span, compute exact reachable residue sets modulo prime powers and small pairwise products of coprime prime powers, and discard an orientation only if its prefix/suffix supports cannot give zero. Exact integer equality is retained (direct when safe, signed carries otherwise); redundant congruences expose additional propagation. The twelve reviewed virtual closure permutations preserve every physical wiring, confirmed on all 120 possibilities. Independent small exhaustive controls compare the modular support against explicit orientation products. This is a distinct strengthened candidate model, not a proof of nonexistence.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Exact neutral-row selector channels with unrestricted fallback\n\nPinned predecessor "+BASE+" contains three actual UNKNOWN modular-projection models. Reconciled each receipt, model, description, pruning and source hash. This model uses a complete meet-in-the-middle join of exact integer weights by pole wherever the bounded product and output sizes permit it. Each exact neutral row receives a selector, with exactly one selector per pole, and physical arc literals equal the sums of selectors containing those arcs. Oversized joins are discarded entirely and use the previous unrestricted exact integer/carry model, not a truncated row catalogue. Degree and physical circuit constraints are retained. Independent small controls compare the entire exact join against explicit orientation products and verify fallback. This is a new propagation model, not an exclusion certificate.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -573,7 +636,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Strengthen unfixed cap search with exact modular support and universal closures")
+        git(research,"commit","-q","-m","Channel exact neutral pole rows into unrestricted physical cap model")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
