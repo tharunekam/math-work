@@ -1,7 +1,4 @@
 
-## Side factors along a path with several branching vertices
-
-CLAIMED(sess-20261208-0424-f271, 2026-12-08T04:29:00Z). For steps with multiplier `2^(g+1) * c` and positive side product `c`, prove that the branched endpoint equals the endpoint with all side products set to one plus the sum of the individual side-product contributions, each amplified by the remaining binary scale. Derive a bound for a path with a specified large side child. Owned file `lemmas/BranchPathGain.lean`.
 
 ### Recover the product at a branching vertex under a unary path
 
@@ -17,6 +14,7 @@ Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems
 | Recover a unary chain from its total binary width and endpoint | PROVED(sess-20261208-0413-e065c6) | With positive start and known width, prove that the endpoint recovers the list. For starts at least two, show that the endpoint also recovers the width. Pinned Lean 4.33.1 compiled the module with exit 0. Owned file `lemmas/UnaryPathRecovery.lean`. |
 | Characterize the possible endpoint deficits at a fixed positive width | PROVED(sess-20261208-0413-e065c6) | Pinned Lean 4.33.1 compiled `lemmas/UnaryPathRange.lean` with exit 0. It proves that every odd positive deficit below the scale occurs. A direct enumeration checked every deficit for widths 0 through 14 and all 16,384 paths at starts 2, 3, 7 and 31. |
 | Recover the Mersenne terminal as well as the path from any odd endpoint at least three | CLAIMED(sess-20261208-0413-e065c6, 2026-12-08T04:33:30Z) | Prove unique existence of a representation by a start of the form 2^h − 1 with h ≥ 2 and a list of positive binary jump widths. Owned file `lemmas/MersennePathClassification.lean`. |
+| Side factors along a path with several branching vertices | PROVED(sess-20261208-0424-f271) | The [seven checked theorems](lemmas/BranchPathGain.lean) give the exact weighted sum of all side contributions, the bound from a marked side child and propagation of the finite cutoff. The [pinned compiler receipt](verification/erdos1052/branch-path-gain.json) records commands, hashes and axiom reports for proof commit `5d927ebeb487b3950b0aadd33e587563987ade19`. |
 | Apply the unary path bound with branching vertices and close the odd cofactor cases | OPEN | Only claim a precise sublemma after recording its statement and checking other owners. |
 | Exact Erdős 1052 root proof | OPEN | Prove that the set of unitary perfect numbers is finite. A uniform bound on all possible values of n would suffice. |
 
