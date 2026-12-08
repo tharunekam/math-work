@@ -1,0 +1,7 @@
+# Eighteen extra sites on every stable F25 support
+
+Let a normalized finite planar set at a conjugation-stable F25 place with Frobenius conjugation occupy s digits and have s+18 sites. At least two distinct distances have multiplicity at most s+18, for every support size and every digit multiplicity pattern.
+
+The pure diameter matching is covered by matched-joint-orders.json. For all other patterns use `node inner-diameter-cover.mjs --profiles 18 18 > profiles.txt` followed by `node low-support-cross-spectra.mjs profiles.txt 500 > placements.json`. The diameter-cover stage leaves supports 2 through 11. The weighted support and pin-direction census examines 58,409,888 placements. It leaves 201 candidates, all at supports 3, 4 and 5 and representing ten complete multiplicity patterns.
+
+Run `node classified-inner-spectra.mjs placements.json`. Each of the ten patterns has just one possible count of distinct inner lengths, three or four. The internal-edge diameter reserve removes five patterns. The common hexagon spectrum removes the four profiles (4,4,7,7), (1,3,5,7,7), (1,4,4,7,7) and (1,5,5,5,7). The remaining (3,9,9) profile uses the four-color stable triangular-lattice spectrum with squared distances 1,3,4,7 up to scale. Direct matching of shared color masses leaves no combination supplying every required abundant color. The geometric sources and place restrictions are in SMALL-STABLE-DIGIT-SPECTRA.md. The per-support counts and the ten explicit row checks are in eighteen-extra-receipt.json. This is an ordinary finite and geometric proof.
