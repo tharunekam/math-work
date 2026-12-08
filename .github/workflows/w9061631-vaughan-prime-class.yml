@@ -1,0 +1,103 @@
+name: Verify three exact weighted prime reductions and all prime minima through 100 million
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-vaughan-prime-class.yml]
+permissions:
+  contents: read
+jobs:
+  normalization:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3ceaf4fb2a157eec2ee44706a95be0b08caf848d
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanDivisorNormalForms.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanNormalForms.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanWeighted.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanPrimeClass.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-prime-class*.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/prime-class-*.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate sources and independently reconstruct both minimum-offset histograms for all 5,761,455 primes
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 3ceaf4fb2a157eec2ee44706a95be0b08caf848d
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git hash-object VaughanWeighted.lean)" = 21a488d23963544795062ff7bfe47d5db4e8cdbd
+          node verify-prime-class.mjs >"$GITHUB_WORKSPACE/evidence/prime-class-replay.json"
+          node verify-prime-class-independent.mjs >"$GITHUB_WORKSPACE/evidence/prime-class-independent.json"
+          cmp prime-class-replay.json "$GITHUB_WORKSPACE/evidence/prime-class-replay.json"
+          cmp prime-class-independent.json "$GITHUB_WORKSPACE/evidence/prime-class-independent.json"
+          python3 -I - <<'PY'
+          import json
+          a,b=[json.load(open(f)) for f in ("prime-class-replay.json","prime-class-independent.json")]
+          assert all(a[k]==b[k] for k in ("primes","testedOffsets","histogram","negative"))
+          print(a["primes"],a["testedOffsets"],a["maximum"],a["negative"])
+          PY
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Elaborate the four exact modules and audit all three equivalences
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/Vaughan{Weighted,NormalForms,DivisorNormalForms,PrimeClass}.lean mathlib/
+          cd mathlib
+          lake exe cache get Mathlib/Algebra/Field/ZMod.lean Mathlib/Data/Nat/GCD/Basic.lean Mathlib/Data/Nat/Prime/Basic.lean Mathlib/Tactic.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          names=["SierpinskiNormalForms."+x for x in ["first_window","first_small_obstructions","first_of_divisor","second_of_divisor","weighted_iff_branches","weighted_of_divisor","both_of_prime_residue","global_first_iff_prime_class","global_second_iff_prime_class","global_either_iff_prime_class"]]
+          blobs={"VaughanWeighted":"21a488d23963544795062ff7bfe47d5db4e8cdbd","VaughanNormalForms":"5dc25270a8f4a59233da587e4461a8301cf03719","VaughanDivisorNormalForms":"0d365e0876b7d75ea05ba43b989f669de930f441","VaughanPrimeClass":"7683fb2f9306320a4dd5d8e0f7457d18e49b2689"}
+          for mod,sha in blobs.items():
+              assert subprocess.check_output(["git","hash-object",mod+".lean"],text=True).strip()==sha
+          pathlib.Path("AuditNormalForms.lean").write_text("import VaughanPrimeClass\n"+"".join("#print axioms "+n+"\n" for n in names))
+          output=pathlib.Path(".lake/build/lib/lean")
+          output.mkdir(parents=True,exist_ok=True)
+          for mod in [*blobs,"AuditNormalForms"]:
+              cmd=["lake","env","lean","-DwarningAsError=true"]
+              if mod in blobs:cmd+=["-o",str(output/(mod+".olean"))]
+              cmd.append(mod+".lean")
+              start=time.monotonic();run=subprocess.run(cmd,capture_output=True,timeout=2300)
+              (out/(mod+".stdout")).write_bytes(run.stdout);(out/(mod+".stderr")).write_bytes(run.stderr)
+              txt=(run.stdout+run.stderr).decode(errors="replace")
+              rec={"worker":"3ceaf4fb2a157eec2ee44706a95be0b08caf848d","blob":blobs.get(mod),"command":cmd,"exit":run.returncode,"seconds":round(time.monotonic()-start,3)}
+              (out/(mod+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              print(json.dumps(rec),flush=True);print(txt,flush=True)
+              if run.returncode or (mod=="AuditNormalForms" and (not all(n in txt for n in names) or any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"]))):raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vaughan-prime-class-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
