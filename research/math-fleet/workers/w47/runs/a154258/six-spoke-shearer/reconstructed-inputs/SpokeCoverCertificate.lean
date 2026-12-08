@@ -101,7 +101,6 @@ theorem finite_avoidance_bound {α ι : Type*} [DecidableEq α] [DecidableEq ι]
           ((event e ∩ avoiding grid event (far T e)).card : ℚ) := by
       exact_mod_cast deletion_card grid event T (far T e) e (far_subset T e)
     have h' := small T e he
-    dsimp only
     linarith
   · simp [avoiding, initial]
 
@@ -334,13 +333,19 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in
 theorem six_keys :
     (sixRows.map fun r => 6*r.mask + r.phase).mergeSort =
-      expectedKeys (· == 6) 6 := by decide
+      expectedKeys (· == 6) 6 := by
+  refine (List.mergeSort_of_pairwise ?_).trans ?_
+  · decide
+  · decide
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 8000000 in
 theorem matching_keys :
     (matchingRows.map fun r => 2*r.mask + r.parity).mergeSort =
-      expectedKeys (fun n => n == 7 || n == 8) 2 := by decide
+      expectedKeys (fun n => n == 7 || n == 8) 2 := by
+  refine (List.mergeSort_of_pairwise ?_).trans ?_
+  · decide
+  · decide
 
 def unionValid (r : UnionRow) : Bool :=
   decide (r.lower + r.upper = r.grid ∧ 0 < r.lower ∧ r.parity ≤ 1 ∧ r.phase < 6)

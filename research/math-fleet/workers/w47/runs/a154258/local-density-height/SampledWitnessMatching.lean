@@ -11,7 +11,7 @@ private theorem sq_as_degree (d : ℕ) : d^2 = d + d*(d-1) := by
   cases d with
   | zero => decide
   | succ d =>
-    simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]
+    simp only [Nat.succ_sub_one]
     ring
 
 theorem occupied_rows {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordinary : τ → σ) :
@@ -22,6 +22,7 @@ theorem occupied_rows {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordinary
   have energy : (∑ s ∈ T.image ordinary, (degree s)^2) = T.card + collisions T ordinary := by
     simp_rw [sq_as_degree]
     rw [Finset.sum_add_distrib, ← mass]
+    rfl
   have c := Finset.sum_mul_sq_le_sq_mul_sq (T.image ordinary) (fun _ => (1:ℕ)) degree
   simpa [← mass, energy] using c
 
