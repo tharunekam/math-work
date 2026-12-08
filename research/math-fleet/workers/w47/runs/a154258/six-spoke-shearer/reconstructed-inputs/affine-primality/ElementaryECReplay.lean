@@ -125,10 +125,11 @@ theorem addWithInverse_spec {n x₁ y₁ x₂ d v : Nat}
       rcases h with ⟨rfl, rfl⟩
       exact ⟨u, rfl, hu.1, hu.2, rfl⟩
     · have hbool : (u < n && d * u % n == 1) = false := by
-        apply Bool.eq_false_of_ne_true
-        intro htrue
-        simp only [Bool.and_eq_true, decide_eq_true_iff, beq_iff_eq] at htrue
-        exact hu htrue
+        cases hcase : (u < n && d * u % n == 1) with
+        | false => rfl
+        | true =>
+          simp only [Bool.and_eq_true, decide_eq_true_iff, beq_iff_eq] at hcase
+          exact (hu hcase).elim
       simp [addWithInverse, hbool] at h
 
 
@@ -310,7 +311,7 @@ theorem shortCurve_elliptic {p n a b inv : ℕ} (prime : p.Prime)
     (hp3 : 3 < p) (hp : p ∣ n)
     (h : ((4 * a * a * a + 27 * b * b) * inv) % n = 1) :
     (shortCurve p a b).toAffine.IsElliptic := by
-  letI : Fact p.Prime := ⟨prime⟩
+  let : Fact p.Prime := ⟨prime⟩
   have hcast := congrArg (fun t : ℕ => (t : ZMod p)) h
   simp only [cast_mod hp, Nat.cast_mul, Nat.cast_add, Nat.cast_one] at hcast
   have hfactor : (4 * (a : ZMod p) ^ 3 + 27 * (b : ZMod p) ^ 2) * inv = 1 := by
@@ -353,8 +354,8 @@ theorem startingPoint_rep {p n a b x y inv : ℕ} (prime : p.Prime)
     (hcurve : onCurve n a b x y = true) :
     ∃ P : (shortCurve p a b).toAffine.Point,
       (Point.affine x y).Rep p a b P ∧ P ≠ 0 := by
-  letI : Fact p.Prime := ⟨prime⟩
-  letI : (shortCurve p a b).toAffine.IsElliptic :=
+  let : Fact p.Prime := ⟨prime⟩
+  let : (shortCurve p a b).toAffine.IsElliptic :=
     shortCurve_elliptic prime hp3 hp hdisc
   have heq := onCurve_reduced hp hcurve
   have hnon : (shortCurve p a b).toAffine.Nonsingular (x : ZMod p) (y : ZMod p) :=
@@ -369,7 +370,7 @@ theorem secant_slope {p n a b x₁ y₁ x₂ y₂ : ℕ} [Fact p.Prime]
     (shortCurve p a b).toAffine.slope x₁ x₂ y₁ y₂ =
       ((modSub n y₂ y₁ : ℕ) : ZMod p) /
         ((modSub n x₂ x₁ : ℕ) : ZMod p) := by
-  rw [WeierstrassCurve.Affine.slope, ite_eq_right hne,
+  rw [WeierstrassCurve.Affine.slope, if_neg hne,
     cast_modSub hp hn, cast_modSub hp hn]
   have hy : (y₁ : ZMod p) - y₂ = -((y₂ : ZMod p) - y₁) := by ring
   have hx : (x₁ : ZMod p) - x₂ = -((x₂ : ZMod p) - x₁) := by ring
@@ -398,7 +399,7 @@ theorem tangent_slope {p n a b x y u : ℕ} [Fact p.Prime]
       nth_rw 1 [hy]
       exact neg_add_cancel _
     simpa only [two_mul] using hsum
-  rw [WeierstrassCurve.Affine.slope, ite_eq_left rfl, ite_eq_right hne,
+  rw [WeierstrassCurve.Affine.slope, if_pos rfl, if_neg hne,
     cast_mod hp, cast_mod hp]
   simp only [WeierstrassCurve.Affine.negY, shortCurve, zero_mul,
     sub_zero, Nat.cast_add, Nat.cast_mul]
@@ -636,7 +637,7 @@ theorem natPrime_of_elementaryStep {n q a b x y discrInv : ℕ} {ws : List ℕ}
   obtain ⟨⟨⟨⟨⟨hn, hmod⟩, hsize⟩, hcurve⟩, hdisc⟩, hrep⟩ := h
   apply A154258.ElementaryEC.prime_of_reduced_points n q a b hn hq hsize
   intro p hp hdiv _
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hp3 := prime_divisor_gt_three hp hdiv hmod
   obtain ⟨P, represents, nonzero⟩ := startingPoint_rep hp hp3 hdiv hdisc hcurve
   exact ⟨P, nonzero, replay_zero hdiv (by omega) _ P represents
