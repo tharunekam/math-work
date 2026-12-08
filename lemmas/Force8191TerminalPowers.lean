@@ -14,7 +14,7 @@ public section
 namespace Force8191TerminalPowers
 
 /-- A natural prime, specified by its positive divisors. -/
-def PrimeByDivisors (p : Nat) : Prop :=
+@[expose] def PrimeByDivisors (p : Nat) : Prop :=
   1 < p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 
 private theorem existsPrimeDivisor (m : Nat) (hm : 1 < m) :
@@ -82,7 +82,7 @@ private theorem splitSimple (q m : Nat) (hm : 0 < m) (simple : ¬ q*q ∣ m) :
       exact Nat.mul_dvd_mul (Nat.dvd_refl _) h
   · exact ⟨1,m,Or.inl rfl,by simp,hm,hd⟩
 
-def caps : List Nat :=
+@[expose] def caps : List Nat :=
   [1,1303,3301,3361,1303*3301,1303*3361,3301*3361,1303*3301*3361]
 
 /-- All possible terminal factors of an outside leaf, with positive binary exponent.

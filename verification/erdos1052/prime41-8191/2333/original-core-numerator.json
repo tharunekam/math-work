@@ -1,0 +1,19 @@
+{
+  "peak_rss_kib": 875276,
+  "command": [
+    "lean",
+    "-j1",
+    "-M1600",
+    "--setup=FinalAdapter.setup.json",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "FinalAdapter.olean",
+    "FinalAdapter.lean"
+  ],
+  "elapsed": 6.36,
+  "exit": 1,
+  "stdout": "FinalAdapter.lean:17:2: error: Tactic `decide` proved that the proposition\n  \u220f p \u2208 Force8191Supply.core, p + 1 = Force8191Euler.eulerNum Force8191Euler.core\nis false\nFinalAdapter.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u220f p \u2208 Force8191Supply.core, p + 1\nin the target expression\n  \u220f p \u2208 Force8191Supply.P n, (p + 1) =\n    (\u220f p \u2208 Force8191Supply.core, (p + 1)) * (List.map (fun p => p + 1) (Force8191Supply.outside n).toList).prod\n\nn : \u2115\ns : Force8191Supply.OutsideData n\nV : List \u2115 := (Force8191Supply.outside n).toList\nh :\n  \u220f p \u2208 Force8191Supply.P n, (p + 1) =\n    (\u220f p \u2208 Force8191Supply.core, (p + 1)) * (List.map (fun p => p + 1) (Force8191Supply.outside n).toList).prod\n\u22a2 \u220f p \u2208 Force8191Supply.P n, p + 1 = Force8191Euler.eulerNum Force8191Euler.core * Force8191Euler.eulerNum V\n'Force8191Registered.forced' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "sha256": "a6c474f83a62d81a5b7137a3c2e8673a70e3b2da6dcc7d4a6997dba1226ccea7"
+}
