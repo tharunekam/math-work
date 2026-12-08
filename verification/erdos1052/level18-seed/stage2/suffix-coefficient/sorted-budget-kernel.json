@@ -1,0 +1,25 @@
+{
+  "session": "sess-20261208-1407-e5e9",
+  "source_sha256": "12d32bb0ebf283650f64cf817c6b5cc32bb38a6c37547df40d5dfb465083d59d",
+  "lean": "4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "commands": [
+    [
+      "LEAN_PATH=. lean -DwarningAsError=true -o SeedSuffixBudget.olean SeedSuffixBudget.lean",
+      0,
+      "",
+      ""
+    ],
+    [
+      "LEAN_PATH=. leanchecker SeedSuffixBudget",
+      0,
+      "",
+      ""
+    ],
+    [
+      "LEAN_PATH=. lean -DwarningAsError=true AuditSuffixBudget.lean",
+      0,
+      "'SeedSuffixBudget.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      ""
+    ]
+  ]
+}
