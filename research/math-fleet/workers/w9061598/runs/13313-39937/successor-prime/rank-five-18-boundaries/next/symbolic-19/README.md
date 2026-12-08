@@ -1,0 +1,7 @@
+# A twentieth low prime is forced on all 115 symbolic nineteenth-prime intervals
+
+Write q=jr−1 and r=13313+39936k. For the eighteen named simple primes, ordinary multiplicative abundance first places a strict lower bound on q. For the remaining range use the upper correction A/B for the known primes and the six major prime powers. The relative shortfall after q is ((B−A)q−A)/(Bq). At most thirteen simple primes remain at support 45. If every one were at least M, their total shortfall would be at most 13/M.
+
+With M=2^74−1 this inequality gives a cutoff except at 22 closed initial regions. Their 85 disjoint worker partitions contain 2,987,196,114 case-parameters. For all primes up to 8,191 the sieve removes only parameters for which r or q has an explicit proper prime divisor. Exactly 108,396,310 pairs survive that sieve. Direct exact division finds no r dividing C among them. Thus every genuine original interval now forces the twentieth prime below 2^74.
+
+At that size, neither r², q² nor rq can divide the next prime plus one. The next prime must be a fully named number, a sibling j₂r−1, or a descendant d q−1. The multipliers cover the repeated factors and the squarefree tips still unoccupied after q. Each surviving interval obeys the original strict budget and its two endpoints certify the exact finite bound. The first pass has 2,149 named, 481 sibling, and 422 descendant occurrences. These are necessary possibilities. The proof does not count them as resolved.
