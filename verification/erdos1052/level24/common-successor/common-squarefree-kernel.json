@@ -1,0 +1,56 @@
+{
+  "session_id": "sess-20261208-0639-2008e8",
+  "claim_commit": "adc2e39",
+  "checked_utc": "2026-12-08T07:46:17.013918+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CommonSquarefree.olean",
+        "CommonSquarefree.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditCommonSquarefree.lean"
+      ],
+      "exit": 0,
+      "stdout": "'CommonSquarefree.squarefree_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CommonSquarefree.distinct_prime_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CommonSquarefree.common_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CommonSquarefree.common_distinct_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "CommonSquarefree"
+      ],
+      "exit": 0,
+      "stdout": "replaying CommonSquarefree\n",
+      "stderr": ""
+    }
+  ],
+  "sources_sha256": {
+    "CommonSquarefree.lean": "999c0dd59b82a32dc9e2e246719d3686fe301ac6a23a7ab84bd92c4be85018c1",
+    "AuditCommonSquarefree.lean": "4b5bf19a13e4dd7f29606eaefe60efae2a208563e6f45cef601c3e1b8f27bc22",
+    "OutsidePrimeBalance.lean": "ba5cc41b0c2000861c9653d16d960a013801b09a45b76bf22009ad0bd863bbf2"
+  },
+  "olean_sha256": "3dff575119932edabacdb95446508371337674cc84e589e6d2418b777a8e52e6"
+}

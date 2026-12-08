@@ -1,0 +1,6 @@
+import CommonSquarefree
+
+#print axioms CommonSquarefree.squarefree_divisor
+#print axioms CommonSquarefree.distinct_prime_divisors
+#print axioms CommonSquarefree.common_squarefree
+#print axioms CommonSquarefree.common_distinct_primes
