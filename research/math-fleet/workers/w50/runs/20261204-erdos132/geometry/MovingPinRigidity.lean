@@ -9,7 +9,9 @@ theorem unit_amplitudes {x y : ℝ} (hs : x + y = 2) (hp : x * y = 1) :
   have hy : y = 2 - x := by linarith
   rw [hy] at hp
   have hsq : (x - 1) ^ 2 = 0 := by nlinarith [hp]
-  have hx : x = 1 := by nlinarith [hsq, sq_nonneg (x - 1)]
+  have hz : (x - 1) * (x - 1) = 0 := by simpa [pow_two] using hsq
+  have hd : x - 1 = 0 := (mul_eq_zero.mp hz).elim id id
+  have hx : x = 1 := by linarith
   exact ⟨hx, by linarith⟩
 
 /-- The quadratic Laurent coefficients of the two squared distances
