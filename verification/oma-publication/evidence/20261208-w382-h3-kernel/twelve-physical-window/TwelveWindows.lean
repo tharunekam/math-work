@@ -550,26 +550,354 @@ def checkRow (word : Nat) : Bool :=
   (!legal word || decide (count word.testBit 0 12 ≤ capacity word)) &&
     (List.range 12).all fun j => decide (capacity word ≤ capacity (word ||| 2^j))
 
+private def checkPage (p : Nat) : Bool := (List.range 64).all fun j => checkRow (64*p+j)
+
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
-private theorem verified : (List.range 4096).all checkRow = true := by decide +kernel
+private theorem page0 : checkPage 0 = true := by decide +kernel
 
-private theorem checked (word : Nat) (h : word < 4096) : checkRow word = true :=
-  List.all_eq_true.mp verified word (List.mem_range.mpr h)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page1 : checkPage 1 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page2 : checkPage 2 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page3 : checkPage 3 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page4 : checkPage 4 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page5 : checkPage 5 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page6 : checkPage 6 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page7 : checkPage 7 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page8 : checkPage 8 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page9 : checkPage 9 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page10 : checkPage 10 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page11 : checkPage 11 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page12 : checkPage 12 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page13 : checkPage 13 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page14 : checkPage 14 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page15 : checkPage 15 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page16 : checkPage 16 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page17 : checkPage 17 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page18 : checkPage 18 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page19 : checkPage 19 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page20 : checkPage 20 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page21 : checkPage 21 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page22 : checkPage 22 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page23 : checkPage 23 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page24 : checkPage 24 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page25 : checkPage 25 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page26 : checkPage 26 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page27 : checkPage 27 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page28 : checkPage 28 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page29 : checkPage 29 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page30 : checkPage 30 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page31 : checkPage 31 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page32 : checkPage 32 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page33 : checkPage 33 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page34 : checkPage 34 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page35 : checkPage 35 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page36 : checkPage 36 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page37 : checkPage 37 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page38 : checkPage 38 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page39 : checkPage 39 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page40 : checkPage 40 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page41 : checkPage 41 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page42 : checkPage 42 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page43 : checkPage 43 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page44 : checkPage 44 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page45 : checkPage 45 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page46 : checkPage 46 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page47 : checkPage 47 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page48 : checkPage 48 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page49 : checkPage 49 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page50 : checkPage 50 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page51 : checkPage 51 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page52 : checkPage 52 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page53 : checkPage 53 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page54 : checkPage 54 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page55 : checkPage 55 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page56 : checkPage 56 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page57 : checkPage 57 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page58 : checkPage 58 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page59 : checkPage 59 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page60 : checkPage 60 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page61 : checkPage 61 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page62 : checkPage 62 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem page63 : checkPage 63 = true := by decide +kernel
+
+set_option maxRecDepth 131072 in
+private theorem checkedPage (p : Nat) (bound : p < 64) : checkPage p = true := by
+  have member := List.mem_range.mpr bound
+  change p ∈ [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63] at member
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact page0
+  · exact page1
+  · exact page2
+  · exact page3
+  · exact page4
+  · exact page5
+  · exact page6
+  · exact page7
+  · exact page8
+  · exact page9
+  · exact page10
+  · exact page11
+  · exact page12
+  · exact page13
+  · exact page14
+  · exact page15
+  · exact page16
+  · exact page17
+  · exact page18
+  · exact page19
+  · exact page20
+  · exact page21
+  · exact page22
+  · exact page23
+  · exact page24
+  · exact page25
+  · exact page26
+  · exact page27
+  · exact page28
+  · exact page29
+  · exact page30
+  · exact page31
+  · exact page32
+  · exact page33
+  · exact page34
+  · exact page35
+  · exact page36
+  · exact page37
+  · exact page38
+  · exact page39
+  · exact page40
+  · exact page41
+  · exact page42
+  · exact page43
+  · exact page44
+  · exact page45
+  · exact page46
+  · exact page47
+  · exact page48
+  · exact page49
+  · exact page50
+  · exact page51
+  · exact page52
+  · exact page53
+  · exact page54
+  · exact page55
+  · exact page56
+  · exact page57
+  · exact page58
+  · exact page59
+  · exact page60
+  · exact page61
+  · exact page62
+  · exact page63
+
+private theorem checked (word : Nat) (h : word < 4096) : checkRow word = true := by
+  have part := checkedPage (word/64) (by omega)
+  have row := List.all_eq_true.mp (show (List.range 64).all (fun j => checkRow (64*(word/64)+j)) = true from part)
+    (word%64) (List.mem_range.mpr (Nat.mod_lt word (by decide : 0<64)))
+  simpa only [show 64*(word/64)+word%64=word by omega] using row
 
 private theorem full_upper (word : Nat) (h : word < 4096) (ok : legal word = true) :
     count word.testBit 0 12 ≤ capacity word := by
   have hr := checked word h
   unfold checkRow at hr
-  have row := (Bool.and_eq_true.mp hr).1
-  simpa [ok] using row
+  simp only [Bool.and_eq_true] at hr
+  simpa [ok] using hr.1
 
 private theorem add_site (word j : Nat) (h : word < 4096) (i : j < 12) :
     capacity word ≤ capacity (word ||| 2^j) := by
   have hr := checked word h
   unfold checkRow at hr
-  have row := (Bool.and_eq_true.mp hr).2
-  exact decide_eq_true_eq.mp (List.all_eq_true.mp row j (List.mem_range.mpr i))
+  simp only [Bool.and_eq_true] at hr
+  exact decide_eq_true_eq.mp (List.all_eq_true.mp hr.2 j (List.mem_range.mpr i))
 
 private def fill (available occupied : Nat) : Nat → Nat
   | 0 => occupied
@@ -656,7 +984,7 @@ private theorem mask_legal {f : Nat → Bool} (free : Free f 12) :
   intro a _
   apply List.all_eq_true.mpr
   intro d _
-  apply Bool.not_eq_true'.mpr
+  simp only [Bool.not_eq_true']
   apply Bool.eq_false_iff.mpr
   intro hit
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hit
