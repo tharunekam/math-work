@@ -119,7 +119,7 @@ def application():
         run_logged(["lake","env","lean","-j1","-DwarningAsError=true","-o",".lake/build/lib/lean/"+name+".olean",name+".lean"],formal,out,name+".compile")
         run_logged(["lake","env","leanchecker","-v",name],formal,out,name+".replay")
     names=["BinaryCofactorDensity.allowed_half_exponent","BinaryCofactorDensity.realized_half_density_zero"]
-    audits="import ErdosHalfExponentDensity\n"+"".join("#print axioms "+n+"\n" for n in names)
+    audits="import ErdosHalfExponentDensity\n\n/-! # Named density axiom audit -/\n\n"+"".join("#print axioms "+n+"\n" for n in names)
     (formal/"A091DensityAudit.lean").write_text(audits,encoding="utf-8")
     (out/"Audit.lean").write_text(audits,encoding="utf-8")
     output=run_logged(["lake","env","lean","-j1","-DwarningAsError=true","A091DensityAudit.lean"],formal,out,"named-axioms")

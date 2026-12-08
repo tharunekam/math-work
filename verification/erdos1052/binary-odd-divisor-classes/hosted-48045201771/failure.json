@@ -1,0 +1,153 @@
+{
+  "run": 48045201771,
+  "job": 147404494799,
+  "source_commit": "7ebf61f68c21bf7d4624bedf2a3e92ffd8f488e6",
+  "canonical": "29bbc75a258897458ffe4845d25150294293815c",
+  "application_blob": "02fc432e6b58a465cb8b51fd98ca5a6596be4bb6",
+  "driver_blob": "771b130895d75747c88b3f5b4f72124d212fc3fd",
+  "artifact": {
+    "id": 16194687778,
+    "name": "registered11-and-density-48045201771-1",
+    "bytes": 84126,
+    "digest_reported_by_api": "sha256:91a20e011ddd3c52405a7ff3dbc2e44ff88cbbfbc32fc131f68bda60d83a398e",
+    "download_status": "not independently downloaded or extracted in this session"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Preserve exact proof bytes and long paths",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify three proof hashes and restore pinned native Lean",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Install the upstream checker's POSIX tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Build the common pinned Formal Conjectures project",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Run each terminal through the original stock checker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Compile and independently replay the density application",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Require both independent verification outcomes",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 14
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 24
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29
+    }
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "A091DensityAudit.lean"
+  ],
+  "exit_code": 1,
+  "diagnostic": "A091DensityAudit.lean:2:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.",
+  "named_axiom_lines": [
+    "2026-12-08T17:47:08.1653281Z 'BinaryCofactorDensity.allowed_half_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T17:47:08.1657147Z 'BinaryCofactorDensity.realized_half_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "The driver reaches the named audit only after every module's compile and leanchecker calls have returned zero. This is inferred from the frozen driver and actual logs; individual archived receipts have not been extracted. No accepted.json or final independent audit verdict claimed.",
+  "repair": "Insert a module docstring into generated audit only; keep warningAsError and allowlist unchanged; push-triggered pinned workflow repeats verification."
+}
