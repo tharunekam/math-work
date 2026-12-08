@@ -1,0 +1,17 @@
+# Fixed first-phase saturation before reduction
+
+Fix an irreducible first-trace polynomial $h$ with a specified root $x\in(-2,2)$. Write $x=u+u^{-1}$. The reciprocal lift $U(X)=X^{\deg h}h(X+X^{-1})$ is irreducible over the rationals: at the real embedding of $\mathbf Q(x)$ the polynomial $X^2-xX+1$ has negative discriminant. An integral Laurent polynomial in $u$ is therefore zero exactly when its shifted ordinary polynomial has zero remainder modulo $U$ over the rationals. The checker uses integer pseudo-remainders and removes integer content.
+
+Let $z_i$ be the five formal pin phases. Each old chord has character $z_i/z_j$ up to inversion. If a chord character is $1$, two pins coincide. If the quotient or product of two distinct chord characters is $1$, their squared lengths coincide. The hypothesis of six nonzero, distinct formal chord lengths excludes each of these equalities. For each proposed linear root $v=\epsilon u^t$, $-4\le t\le4$ and $\epsilon=\pm1$, the checker tests whether a forbidden character becomes $1$ in the actual first-phase field. It keeps a root only after that identity is proved, and removes duplicate roots by the same exact test. This finite list may omit other forbidden roots without affecting the exclusion.
+
+At a record factor $F(u,v)$, the coefficient of $(v-r)^e$ at $r=\epsilon u^t$ is
+$$
+ \sum_{i,\,j\ge e} c_{ij}\binom je\epsilon^{j-e}u^{i+t(j-e)},
+$$
+where $i$ runs over all first exponents and $j\ge e$. The first nonzero coefficient gives the exact removable multiplicity. A factor identically zero as a polynomial in the second phase at this $u$ is conservatively counted on every projective second phase. Otherwise the physical second phase must annihilate the polynomial after the certified, forbidden linear factors have been divided out.
+
+At a selected split residue $u_0$ modulo an odd prime $p$, divide the specialized integer coefficients by the same monic linear factors with the same multiplicities. The factorization is an identity over $\mathbf Z[u,u^{-1}]$ in the first-phase field: division by $v-r$ is monic and preserves that coefficient ring. Thus it survives at every valuation extending the chosen residue. Distinct forbidden roots that coincide modulo $p$ retain their summed multiplicity. Each division in the replay checks its constant remainder explicitly. An artificially high recorded degree, for example after cancellation of the leading coefficient in the first-phase field, only permits additional points at infinity in the projective check.
+
+The previously established record groups are necessary alternatives for the entire set of calibrated observers. For each alternative the remaining row factors undergo the ordinary projective population test, with zero, infinity, identically zero fibers and singular Cramer denominators all retained. A single split prime closes a first trace if every alternative has population strictly below 17. Replays check primality, the first-trace equation at the selected unit residue, all exact character cancellations, all monic divisions, and each projective population.
+
+For the adjacent host at $h(x)=x^7+4x^6+3x^5-4x^4-6x^3-3x^2+2x+1$, twelve surviving signed norm components each lose a certified linear factor. At $p=10007$, $u_0=1638$, neither of the two prior record groups has any remaining finite second-phase component with the required six calibrated records. The zero and infinite second-phase fibers also contain too few records.
