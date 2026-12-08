@@ -35,18 +35,16 @@ private theorem heptRowSum (R : Nat → ℝ) (i : Fin 7) :
     (∑ j : Fin 7, heptValue R (heptTag i j)) = 2*((R 0)^2+(R 1)^2+(R 2)^2) := by
   fin_cases i <;> simp [Fin.sum_univ_succ,heptValue,heptTag] <;> ring
 
-/-- Every observer with at most three radii to the seven root sites is their
-centroid. The four exterior sites of a capped deletion cannot all be that point. -/
-theorem hept_excludes_of_three_radii {A : Finset Plane} {x : Nat → Plane} {R : Nat → ℝ}
+/-- The physical heptagon has the same squared-distance moment at each vertex. -/
+theorem hept_equal_moments {A : Finset Plane} {x : Nat → Plane} {R : Nat → ℝ}
     (ctx : Context A 7 x R)
     (core : ∀ i j : Fin 7, i < j →
-      sqDist (x i.val) (x j.val) = (R (colour (k:=4) 0x101021148a04a440 i j).val)^2)
-    (few : ∀ p ∈ A \ physicalCore 7 x, ((physicalCore 7 x).image (dist p)).card ≤ 3) :
-    False := by
+      sqDist (x i.val) (x j.val) = (R (colour (k:=4) 0x101021148a04a440 i j).val)^2) :
+    ∀ a ∈ physicalCore 7 x, ∀ b ∈ physicalCore 7 x,
+      moment (physicalCore 7 x) a = moment (physicalCore 7 x) b := by
   classical
   let site (i : Fin 7) := x i.val
   let B := physicalCore 7 x
-  let O := A \ B
   have inj : Function.Injective site := by
     intro i j h
     apply Fin.ext
@@ -85,6 +83,41 @@ theorem hept_excludes_of_three_radii {A : Finset Plane} {x : Nat → Plane} {R :
     obtain ⟨i,_,rfl⟩ := mem_image.mp ha
     obtain ⟨j,_,rfl⟩ := mem_image.mp hb
     exact (row i).trans (row j).symm
+  exact regular
+
+/-- The centroid is a physical circumcenter, for any numbering of the core.
+Taking the observer chart's permutation preserves the same witness. -/
+theorem hept_center_reindexed {A : Finset Plane} {x : Nat → Plane} {R : Nat → ℝ}
+    (ctx : Context A 7 x R)
+    (core : ∀ i j : Fin 7, i < j →
+      sqDist (x i.val) (x j.val) = (R (colour (k:=4) 0x101021148a04a440 i j).val)^2)
+    (order : Fin 7 → Fin 7) :
+    ∃ o : Plane, ∀ i j : Fin 7,
+      sqDist o (x (order i).val) = sqDist o (x (order j).val) := by
+  classical
+  let B := physicalCore 7 x
+  have here (i : Fin 7) : x i.val ∈ B := mem_physicalCore.mpr ⟨i.val,i.isLt,rfl⟩
+  have present : B.Nonempty := ⟨x 0,here 0⟩
+  refine ⟨center B,?_⟩
+  intro i j
+  have same := (Erdos132.ConstantDistanceMoment.moment_iff B present
+    (x (order i).val) (x (order j).val)).mp
+    (hept_equal_moments ctx core _ (here (order i)) _ (here (order j)))
+  exact congrArg (fun d : ℝ => d^2)
+    ((dist_comm _ _).trans (same.trans (dist_comm _ _)))
+
+/-- Every observer with at most three radii to the seven root sites is their
+centroid. The four exterior sites of a capped deletion cannot all be that point. -/
+theorem hept_excludes_of_three_radii {A : Finset Plane} {x : Nat → Plane} {R : Nat → ℝ}
+    (ctx : Context A 7 x R)
+    (core : ∀ i j : Fin 7, i < j →
+      sqDist (x i.val) (x j.val) = (R (colour (k:=4) 0x101021148a04a440 i j).val)^2)
+    (few : ∀ p ∈ A \ physicalCore 7 x, ((physicalCore 7 x).image (dist p)).card ≤ 3) :
+    False := by
+  classical
+  let B := physicalCore 7 x
+  let O := A \ B
+  have regular : ∀ a ∈ B, ∀ b ∈ B, moment B a = moment B b := hept_equal_moments ctx core
   have size : B.card = 7 := core_card ctx
   have present : B.Nonempty := card_pos.mp (by omega)
   have shared (p : Plane) (hp : p ∈ O) : p = center B := by
@@ -103,5 +136,7 @@ theorem hept_excludes_of_three_radii {A : Finset Plane} {x : Nat → Plane} {R :
   rw [card_singleton,cardO] at contra
   omega
 
+#print axioms Erdos132.CappedEleven.hept_equal_moments
+#print axioms Erdos132.CappedEleven.hept_center_reindexed
 #print axioms Erdos132.CappedEleven.hept_excludes_of_three_radii
 end Erdos132.CappedEleven
