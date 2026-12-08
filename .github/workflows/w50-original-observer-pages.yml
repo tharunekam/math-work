@@ -1,0 +1,170 @@
+name: Verify all 72 capped observer pages and the physical no-star theorem
+on:
+  push:
+    branches: [evidence/w50-capped-kernel-20261208]
+    paths:
+      - .github/workflows/w50-original-observer-pages.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/check_original_star.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/pages/*.lean
+permissions:
+  contents: read
+  actions: read
+jobs:
+  core:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 340
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: own
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: fields
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - name: Install the pinned Lean compiler and matching Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=own/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Run the original core proofs and record their complete diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/check_original_star.py core
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: star-core
+          path: receipts
+  shard:
+    needs: core
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11]
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 340
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: own
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: fields
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - name: Install the pinned Lean compiler and matching Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=own/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: star-core
+          path: inputs
+      - name: Run the original shard proofs and record their complete diagnostics
+        env:
+          SHARD: ${{ matrix.part }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/check_original_star.py shard --shard "$SHARD"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: star-pages-${{ matrix.part }}
+          path: receipts
+  archive:
+    needs: [core,shard]
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 340
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: own
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: fields
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - name: Install the pinned Lean compiler and matching Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=own/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: star-*
+          path: inputs
+      - name: Run the original archive proofs and record their complete diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/check_original_star.py archive
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: star-archive
+          path: receipts
