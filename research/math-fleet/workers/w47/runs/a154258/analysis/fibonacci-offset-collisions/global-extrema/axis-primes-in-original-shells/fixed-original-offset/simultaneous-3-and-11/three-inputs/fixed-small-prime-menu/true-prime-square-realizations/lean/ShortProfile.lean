@@ -40,8 +40,8 @@ instance (a : Profile) : Decidable (Checked a) := by unfold Checked; infer_insta
 
 theorem square_composite {r : ℕ} (big : 1<r) : ¬ (r^2).Prime := by
   have divides : r ∣ r^2 := ⟨r,by ring⟩
-  have small : r < r^2 := by nlinarith [Nat.sub_add_cancel (show 1≤r by omega),
-    Nat.zero_le ((r-1)*(r-1))]
+  have small : r < r^2 := by
+    simpa only [pow_two,Nat.mul_one] using Nat.mul_lt_mul_of_pos_left big (show 0<r by omega)
   intro prime
   rcases prime.eq_one_or_self_of_dvd r divides with one|self <;> omega
 
