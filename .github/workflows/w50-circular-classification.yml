@@ -13,6 +13,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_nine_circular_families.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_regular_hosts.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_progression.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_seven_chords.js
 permissions:
   contents: read
 jobs:
@@ -37,7 +38,7 @@ jobs:
               printf '%s\n' "python3 $program"
               python3 "$program"
             done
-            for program in verify_ten_pentagons.js verify_nonagon_extensions.js verify_nine_circular_families.js verify_eight_regular_hosts.js verify_eight_progression.js; do
+            for program in verify_ten_pentagons.js verify_nonagon_extensions.js verify_nine_circular_families.js verify_eight_regular_hosts.js verify_eight_progression.js verify_eight_seven_chords.js; do
               printf '%s\n' "node $program"
               node "$program"
             done
