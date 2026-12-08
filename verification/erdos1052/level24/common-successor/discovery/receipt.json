@@ -1,0 +1,58 @@
+{
+  "session_id": "sess-20261208-0639-2008e8",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "search.cpp": "1214f549d4aab6abefaa52ded5fc88a8c143e3e0de6055f5d6ce0e93d426825f",
+    "extended.cpp": "7e66370bcc74334d92acf0abac79ec161b8026256355a007f6b5587b6c83a366"
+  },
+  "build_commands": [
+    [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "search.cpp",
+      "-o",
+      "search"
+    ],
+    [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "extended.cpp",
+      "-o",
+      "extended"
+    ]
+  ],
+  "runs": [
+    {
+      "argv": [
+        "./search"
+      ],
+      "stdout": "7\nchecked odd primes 50847533\n",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "./extended",
+        "1000000001",
+        "10000000000"
+      ],
+      "stdout": "bounds 1000000001 10000000000\nprimes_1_mod_6 202100410\nhits 0\n",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "./extended",
+        "10000000001",
+        "100000000000"
+      ],
+      "stdout": "factor 22083602683\nbounds 10000000001 100000000000\nprimes_1_mod_6 1831495545\nhits 1\n",
+      "exit": 0
+    }
+  ],
+  "coverage_note": "The first run checks all odd primes through 10^9. The two segmented runs check all primes congruent to 1 modulo 6 in the remaining disjoint intervals. For an odd prime p dividing X+3 (X=53^(2^24)), p differs from 3, and ((53^(2^23)-1)/2 mod p) is a nontrivial cube root of unity because its square plus itself plus one is zero. Hence p is 1 modulo 6. Both 7 and 22083602683 survive, and these are the only odd prime factors of X+3 through 10^11."
+}
