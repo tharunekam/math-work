@@ -1,0 +1,116 @@
+name: Check single-split optimality and sharp twin-class ratios
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-twin-single-split.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - name: Check out the frozen research files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2d88ea4434519ac5011dcdac0810d79c0c3ed2c1
+          path: sources
+          sparse-checkout: research/math-fleet/workers/w852/research/near-critical-ramsey
+          persist-credentials: false
+      - name: Check out the pinned registered conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate exact files and exercise the finite models
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          target=sources/research/math-fleet/workers/w852/research/near-critical-ramsey
+          git -C sources rev-parse HEAD | tee receipts/source-commit.txt
+          git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
+          test "$(cat receipts/source-commit.txt)" = "2d88ea4434519ac5011dcdac0810d79c0c3ed2c1"
+          test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git hash-object "$target/single-split.md")" = "94827ef9788757af32220352c1718e608cb57822"
+          test "$(git hash-object "$target/single-split.mjs")" = "450c3377645c216e796e9baafc82b2319c51f4a3"
+          test "$(git hash-object "$target/single-split-checks.json")" = "ba3619a085e850c567a52020eb9b260aba4bf846"
+          test "$(git hash-object "$target/TwinSingleSplit.lean")" = "e037e3b664652407a3976d0c0eaf964e5954c705"
+          node "$target/single-split.mjs" | tee receipts/single-split.json
+          cmp "$target/single-split-checks.json" receipts/single-split.json
+          cp "$target/TwinSingleSplit.lean" formal/
+          cat > formal/TwinSingleSplitAudit.lean <<'LEAN'
+          import TwinSingleSplit
+          #print axioms TwinSingleSplit.add_delta
+          #print axioms TwinSingleSplit.delete_delta
+          #print axioms TwinSingleSplit.interior_score
+          #print axioms TwinSingleSplit.displacement
+          #print axioms TwinSingleSplit.joined_pair_improves
+          #print axioms TwinSingleSplit.nonedge_transfer
+          #print axioms TwinSingleSplit.lower_rounding_cost
+          #print axioms TwinSingleSplit.upper_rounding_cost
+          #print axioms TwinSingleSplit.lower_cross_difference
+          #print axioms TwinSingleSplit.ratio_low_slack
+          #print axioms TwinSingleSplit.ratio_high_slack
+          #print axioms TwinSingleSplit.sharp_numerator
+          #print axioms TwinSingleSplit.sharp_ratio
+          #print axioms TwinSingleSplit.equality_parameter
+          #print axioms TwinSingleSplit.second_ratio
+          #print axioms TwinSingleSplit.unit_split_second_ratio
+          LEAN
+      - name: Install the exact Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=lean-4.33.1-linux_aarch64.tar.zst
+          curl --fail --retry 3 -L -o "$RUNNER_TEMP/$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07'"  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Compile the exact module and audit all 16 theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipts/lean-version.txt
+          grep -F '819816b2e0a3' receipts/lean-version.txt
+          cd formal
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "0df444a360eaa60ab8c11dca51a86af692955474"
+          lake env bash -euo pipefail -c '
+          export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+          for mod in TwinSingleSplit TwinSingleSplitAudit; do
+            echo "lean -j1 -DElab.async=false -DwarningAsError=true -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
+            lean -j1 -DElab.async=false -DwarningAsError=true -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.log"
+          done
+          '
+          cd ..
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          expected = ["TwinSingleSplit.add_delta","TwinSingleSplit.delete_delta","TwinSingleSplit.interior_score","TwinSingleSplit.displacement","TwinSingleSplit.joined_pair_improves","TwinSingleSplit.nonedge_transfer","TwinSingleSplit.lower_rounding_cost","TwinSingleSplit.upper_rounding_cost","TwinSingleSplit.lower_cross_difference","TwinSingleSplit.ratio_low_slack","TwinSingleSplit.ratio_high_slack","TwinSingleSplit.sharp_numerator","TwinSingleSplit.sharp_ratio","TwinSingleSplit.equality_parameter","TwinSingleSplit.second_ratio","TwinSingleSplit.unit_split_second_ratio"]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = {}
+          for name in expected:
+              module = "TwinSingleSplitAudit"
+              log = Path("receipts", module + ".log").read_text()
+              pattern = re.escape(chr(39) + name + chr(39)) + r" (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              match = re.search(pattern, log)
+              assert match, (name, log)
+              axioms = {x.strip() for x in (match.group(1) or "").split(",") if x.strip()}
+              assert axioms <= allowed, (name, axioms)
+              reports[name] = sorted(axioms)
+          Path("receipts/axioms.json").write_text(json.dumps(reports, indent=2))
+          PY
+          echo 0 > receipts/exit.txt
+      - name: Save command, native stdout, proof hashes and finite checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: single-split-and-sharp-rounding
+          path: receipts/
+          if-no-files-found: error
