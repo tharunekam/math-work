@@ -13,7 +13,7 @@ jobs:
     runs-on: windows-2025-vs2026
     timeout-minutes: 355
     env:
-      W50_OBSERVER_MODULES: 'FourCoefficientReal ReflectedGramSoundness Heptagon5483 TwelveAxialMetric RhombusPolarization FieldReparamReal FieldQuotaSites ObserverChordCriterion'
+      W50_OBSERVER_MODULES: 'FourCoefficientReal ReflectedGramSoundness Heptagon5483 TwelveAxialMetric RhombusPolarization FieldReparamReal FieldQuotaSites ObserverChordCriterion FieldQuotaGeometry SmallFieldPullback'
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
     steps:
@@ -37,6 +37,12 @@ jobs:
           path: canonical
           persist-credentials: false
           ref: 226d2a5d3e680b67ea2c3a18ffacc8b31b426df7
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: repairs
+          ref: 10491af4eaab79c6427ff24b24fd81dac9c7c41d
+          persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

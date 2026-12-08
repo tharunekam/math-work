@@ -112,7 +112,7 @@ def prepare(args,lock,here,work):
 OBJECT_SUFFIXES=(".olean",".olean.private",".olean.server",".ir",".ir.sig",".ilean")
 
 
-def restore_objects(cache,work,name,files):
+def restore_objects(cache,work,name,files,folder="objects"):
     stem=local(name).as_posix()
     main=stem+".olean"
     allowed={stem+suffix for suffix in OBJECT_SUFFIXES}
@@ -121,7 +121,7 @@ def restore_objects(cache,work,name,files):
     staged={}
     for path,digest in files.items():
         try:
-            data=(cache/"objects"/path).read_bytes()
+            data=(cache/folder/path).read_bytes()
         except OSError:
             return False
         if sha(data)!=digest:
@@ -179,7 +179,29 @@ def main():
         else:
             locked=previous.get("commit") in {"d2fb2fd55c110c19b178d727ef5f3ee6f5953592","39a8edddaebe202143d51f8f0767ec7b92bfb71b","e3cb5eaa894da2a7241c1a3a5e23dc23124dc3a5","5e8ae51344a1a1a547af6b3cd3cf9f052dbfb6b3","f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60","6fbe6965928e2db04a1d03c8437e8d4af09bc8ce"}
         if locked:
-            caches.append((directory,previous["modules"]))
+            caches.append((directory,previous["modules"],"objects"))
+        elif (directory/"grade-run.json").is_file():
+            grade=json.loads((directory/"grade-run.json").read_bytes())
+            producers={"48019401431":"f41958c82e5714ff0c03ebd3baa1ad864f3adb1b",
+                       "48019095981":"ff2d43140ef82d750464aec0c2acdb2a2ed16aa4",
+                       "48024236027":"49bc56df365d9cdfdb071343cb7bd92acce1c8e0"}
+            if (grade.get("harness")!=producers.get(str(grade.get("run"))) or not grade.get("harness")
+                    or grade.get("lean")!=version or previous.get("formal")!=FORMAL or previous.get("mathlib")!=MATHLIB):
+                continue
+            bank={}
+            for module,record in previous["modules"].items():
+                if module not in sources or not record.get("accepted"):
+                    continue
+                stem=local(module).as_posix()
+                main=directory/"build"/(stem+".olean")
+                if not main.is_file() or sha(main.read_bytes())!=record.get("olean_sha256"):
+                    continue
+                if not set(record.get("axioms",[]))<=ALLOWED:
+                    continue
+                files={stem+s:sha(p.read_bytes()) for s in OBJECT_SUFFIXES
+                       if (p:=directory/"build"/(stem+s)).is_file()}
+                bank[module]={**record,"objects":files}
+            caches.append((directory,bank,"build"))
     reports={}
     columns={"lean":version,"formal":FORMAL,"mathlib":MATHLIB,"lock_sha256":metadata["lock_sha256"],"modules":reports}
     requested=os.environ.get("W50_OBSERVER_MODULES","").split()
@@ -204,13 +226,13 @@ def main():
         for suffix in OBJECT_SUFFIXES:
             (work/(str(local(name))+suffix)).unlink(missing_ok=True)
         restored=False
-        for cache,bank in caches:
+        for cache,bank,folder in caches:
             old=bank.get(name,{})
             if not old.get("accepted") or old.get("source_sha256",old.get("sha256"))!=source["sha256"]:continue
             if any(bank.get(d,{}).get("objects",{}).get(local(d).as_posix()+".olean")!=reports[d]["olean_sha256"]
                    for d in source["imports"]):continue
             files=old.get("objects",{})
-            if not restore_objects(cache,work,name,files):continue
+            if not restore_objects(cache,work,name,files,folder):continue
             row.update(accepted=True,from_cache=str(cache),olean_sha256=files[local(name).as_posix()+".olean"],
                        declarations=old.get("declarations",[]),axioms=old.get("axioms",[]))
             restored=True

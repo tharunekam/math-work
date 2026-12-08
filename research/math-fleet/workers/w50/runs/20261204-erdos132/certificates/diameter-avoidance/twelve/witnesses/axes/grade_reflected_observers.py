@@ -183,7 +183,7 @@ def main():
             locked=previous.get("commit") in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60","6fbe6965928e2db04a1d03c8437e8d4af09bc8ce"}
         if locked:
             caches.append((directory,previous["modules"],"objects"))
-        elif lock["target"]=="Capped52FieldRoots" and (directory/"grade-run.json").is_file():
+        elif (directory/"grade-run.json").is_file():
             grade=json.loads((directory/"grade-run.json").read_bytes())
             producers={"48019401431":"f41958c82e5714ff0c03ebd3baa1ad864f3adb1b",
                        "48019095981":"ff2d43140ef82d750464aec0c2acdb2a2ed16aa4",
