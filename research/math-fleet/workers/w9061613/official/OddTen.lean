@@ -17,8 +17,8 @@ theorem odd_normalized {n : Nat} (large : 50≤n) (odd : n%2=1)
   obtain ⟨c,cv,C⟩ := classified_corner (by omega) pack true false (each true false) sw2
   have first := corner_flags large av cv bv pack false false A C B west north
   have second := corner_flags large tv bv cv pack true true T B C east south
-  have nflags : nw (n%6) a b c=true := by simpa only [nw,Bool.and_eq_true] using first
-  have sflags : se (n%6) t b c=true := by simpa only [se,Bool.and_eq_true] using second
+  have nflags : nw (n%6) a b c=true := by simpa only [nw,Bool.and_eq_true_iff] using first
+  have sflags : se (n%6) t b c=true := by simpa only [se,Bool.and_eq_true_iff] using second
   have exacts := exact_four (F:=F) (by omega) total av bv cv tv
     (fun p hp => by
       have small := (point_bounds.1 ⟨a,av⟩).2.2 p hp
