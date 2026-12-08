@@ -24,6 +24,9 @@ set_option maxRecDepth 100000 in
 theorem walk_injective : Function.Injective walk := by decide
 
 set_option maxRecDepth 100000 in
+theorem walk_covers : ∀ a : Fin 12, ∃ i : Fin 12, walk i=a := by decide
+
+set_option maxRecDepth 100000 in
 theorem lag_table : ∀ a b : Fin 12, a<b →
     hue (walk b) (walk a)=lag (b.val-a.val) := by decide
 
@@ -112,8 +115,33 @@ theorem from_word (site : Fin 12 → ℂ) (hinj : Function.Injective site) (valu
   rw [partial] at e
   linear_combination e
 
+/-- The orbit coordinates parametrize every original site, in both directions. -/
+theorem site_range (site : Fin 12 → ℂ) (hinj : Function.Injective site) (value : Nat → ℝ)
+    (observed : ∀ a b, a≠b → sq (site a-site b)=value (hue a b)) :
+    ∃ C W q : ℂ, W≠0 ∧ q^13=1 ∧ q≠1 ∧
+      Set.range site=Set.range (fun i : Fin 12 => C+W*q^i.val) := by
+  obtain ⟨W,q,hW,hq,h1,shape⟩ := from_word site hinj value observed
+  let C := point site 0-W
+  have at_index (i : Fin 12) : site (walk i)=C+W*q^i.val := by
+    have coord := shape i.val (by omega)
+    have index : reduce i.val=i := Fin.ext (Nat.mod_eq_of_lt i.isLt)
+    change site (walk (reduce i.val))=point site 0+W*(q^i.val-1) at coord
+    rw [index] at coord
+    dsimp [C]
+    linear_combination coord
+  refine ⟨C,W,q,hW,hq,h1,?_⟩
+  ext x
+  constructor
+  · rintro ⟨a,rfl⟩
+    obtain ⟨i,hi⟩ := walk_covers a
+    exact ⟨i,(at_index i).symm.trans (congrArg site hi)⟩
+  · rintro ⟨i,rfl⟩
+    exact ⟨walk i,at_index i⟩
+
 end Erdos132.PuncturedWord
 #print axioms Erdos132.PuncturedWord.same_catalogue_word
 #print axioms Erdos132.PuncturedWord.walk_injective
+#print axioms Erdos132.PuncturedWord.walk_covers
+#print axioms Erdos132.PuncturedWord.site_range
 #print axioms Erdos132.PuncturedWord.lag_table
 #print axioms Erdos132.PuncturedWord.from_word
