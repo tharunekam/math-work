@@ -4,6 +4,10 @@ For the prescribed off-diagonal adjacency of P(17), every field has minimum rank
 
 For every field of characteristic other than two, including zero, every fit of rank ≤11 is a constant spectral diagonal with at most two actual changes. A spectral value is a root of X²−X−4. The resulting rank is exactly 9+s for s≤2 changes. The separate characteristic-seventeen proof uses the repeated root. This packet proves the assertion in every other odd characteristic by integral determinants with a single alternate window.
 
+Over every field of characteristic two, rank at most eleven occurs exactly within three changes of the zero diagonal or two changes of the all-ones diagonal. The ranks are eight or nine respectively plus the number of changes. A seven-window determinant calculation handles arbitrary exceptional values in extension fields. [Proof and complete binary calculation](binary-extension.md)
+
+Over the split integer base with only 17 inverted, the complete twelve-minor scheme has 272 horizontal coordinate two-planes and 1,360 vertical three-planes over copies of ℤ/4. At each prime above two the fibre is reduced, and the integral family has explicit square-zero base torsion. [Integral ideal and primary decomposition](integral-binary-scheme.md)
+
 ## The integral determinant certificate
 
 In the cyclic window W=(0,1,2,3,4,5,6), the 126 complementary five-set partitions of the ten other sites yield 126 integer 12×12 minor polynomials in seven variable diagonal coordinates. Let X₀,…,X₆ be ordinary affine coordinates. For each partition and each subset of the seven variables, the square-free coefficient is the signed 0/1 determinant obtained by deleting the corresponding variable positions from both index lists. All variable positions come first and in the same order, so these coefficient signs are positive. Entries of the resulting raw coefficient matrix have absolute value ≤768.
