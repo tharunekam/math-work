@@ -11,7 +11,7 @@ noncomputable def originalWindowSignal {p n:ℕ}
   let x:=t+(∑i∈U,Option.elim i 0 b)+q*(j:ZMod p)
   orientVertex v ((f x:ℂ)*χ ((P U).eval x))
 
-private theorem original_window_unit {p n:ℕ} [Fact p.Prime]
+theorem original_window_unit {p n:ℕ} [Fact p.Prime]
     (P:Finset (Option (Fin n))→(ZMod p)[X]) (f:ZMod p→ℝ) (hf:∀ x,|f x|≤1)
     (χ:AddChar (ZMod p) ℂ) (q t:ZMod p) (b:Fin n→ZMod p)
     (v:Fin (n+1)→Bool) (j:ℕ) : ‖originalWindowSignal P f χ q t b v j‖≤1 := by
