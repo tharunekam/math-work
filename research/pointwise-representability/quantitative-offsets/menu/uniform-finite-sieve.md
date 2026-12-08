@@ -1,0 +1,12 @@
+# A bounded list of obstructing primes may depend on the input
+
+Session `sess-20261208-2234-4020`. The [ten-offset local sieve](README.md) has a threshold depending on the actual primes. The bound here depends only on their **number** and on the desired number of survivors. In particular the list can be chosen adversarially after seeing n.
+
+Let k≥0 and s≥1 be integers. There is an effective N(k,s) such that for every n>N(k,s) with 4∤n, and every set P of at most k primes congruent to 3 modulo 4 with at most nine simultaneous base-3/base-5 Wieferich primes coprime to n, there are at least s distinct positive residuals R=n−S arising from restricted offsets and having even valuation at every p in P. They have acceptable two-adic class. The conclusion is unconditional for any k≤9, and for arbitrarily large fixed k under the stated property of the particular list.
+
+Take t=⌈√(k+s)⌉, U₀=547 and define
+`Uᵢ₊₁=32·9^(2+3t(Uᵢ!)³)` for i=0,…,k. Take N(k,s)=Uₖ₊₁. Of the k+1 pairwise disjoint bands (Uᵢ,Uᵢ₊₁] at least one contains no prime of P. Write F={p∈P : p≤Uᵢ}. Use the ten-position construction for F with its fixed prefix. Its final common exponent period M divides (Uᵢ!)³: each ordinary prime cube contributes p²(p−1), whose three factors separately divide Uᵢ!, and each exceptional period p−1 does also. Exceptional primes dividing n may simply be dropped, since every residual of the constructed shape is a unit there.
+
+Use the fixed-input exponent boxes in the [size calculation](../lifting/README.md) with D=2; all the coefficients are at most 16, and α9²≥β. They give t² distinct offsets of size at most 2α9^(2+3tM−1)<Uᵢ₊₁, passing all primes of F. Each is strictly below n. Every remaining p in P is greater than Uᵢ₊₁. It can divide at most one of the distinct residuals, since their nonzero pairwise differences have absolute value below p. Deleting at most k residuals leaves at least s. This completes the quantifier-uniform statement without a prime-distribution assumption.
+
+Consequently, for each fixed k, a hypothetical counterexample beyond N(k,1) cannot have all its feasible offsets ruled out by a list of at most k ordinary inert primes, even if different lists are proposed for different inputs. Any covering list of size at most k would require at least ten distinct exceptional primes coprime to that input. The factorial recursion is intentionally coarse. It is a proof of uniformity and produces no realistic testing range.

@@ -1,0 +1,56 @@
+{
+  "source_sha256": {
+    "SunTenOffset.lean": "1ffc695a833540d68ef69e8b5a8cd5107e51e0c14c80933ec85dad73ddfb3905"
+  },
+  "audit_source": "module\nprelude\nimport SunTenOffset\n#print axioms SunTenOffset.actual_gaps\n#print axioms SunTenOffset.factor_products\n#print axioms SunTenOffset.small_rotation\n#print axioms SunTenOffset.repeated_547\n#print axioms SunTenOffset.prefix_powers\n#print axioms SunTenOffset.orbit_order\n#print axioms SunTenOffset.final_rotation\n#print axioms SunTenOffset.final_singleton\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.121
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunTenOffset.olean",
+        "SunTenOffset.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 90.442
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "SunTenOffset"
+      ],
+      "exit": 0,
+      "stdout": "replaying SunTenOffset\n",
+      "stderr": "",
+      "seconds": 11.623
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunTenOffset.actual_gaps' does not depend on any axioms\n'SunTenOffset.factor_products' does not depend on any axioms\n'SunTenOffset.small_rotation' depends on axioms: [propext, Quot.sound]\n'SunTenOffset.repeated_547' depends on axioms: [propext, Quot.sound]\n'SunTenOffset.prefix_powers' depends on axioms: [propext]\n'SunTenOffset.orbit_order' does not depend on any axioms\n'SunTenOffset.final_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunTenOffset.final_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.212
+    }
+  ],
+  "status": "passed"
+}
