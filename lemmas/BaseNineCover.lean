@@ -66,6 +66,7 @@ def Source (r : Row) : Prop :=
 
 instance (r : Row) : Decidable (Source r) := by unfold Source; infer_instance
 
+set_option exponentiation.threshold 1575 in
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
 theorem source_data : ∀ r ∈ rows, Source r := by decide

@@ -1,0 +1,63 @@
+{
+  "original_source_commit": "270cc32c49e687b22684fbf10478c18538d176e9",
+  "session": "sess-20261208-0441-98cb4b",
+  "started_at": "2026-12-08T05:39:30.296777+00:00",
+  "verified": true,
+  "module": "lemmas.BaseNineCover",
+  "source_blob": "4375db919f9d7917d0a6dbba0b7e7f4f3467c57f",
+  "source_sha256": "05ecaf4e035fc8704827fc26d90fe0d75205a0b394467b3f07ce2bff7f170411",
+  "toolchain": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audit_input": "import lemmas.BaseNineCover\n#print axioms SunBaseNineCover.source_data\n#print axioms SunBaseNineCover.covers\n",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.04
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/BaseNineCover.olean",
+        "lemmas/BaseNineCover.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'SunBaseNineCover.source_data' depends on axioms: [propext]\n'SunBaseNineCover.covers' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 2.4
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "lemmas.BaseNineCover"
+      ],
+      "exit_status": 0,
+      "stdout": "replaying lemmas.BaseNineCover\n",
+      "stderr": "",
+      "seconds": 5.23
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "lemmas.BaseNineCoverAudit.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'SunBaseNineCover.source_data' depends on axioms: [propext]\n'SunBaseNineCover.covers' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.73
+    }
+  ],
+  "finished_at": "2026-12-08T05:39:38.708281+00:00"
+}
