@@ -13,6 +13,31 @@ bool prime(int n) {
   return true;
 }
 
+#include "rank44-weights.hpp"
+
+bool certified_weighted_phase(const std::vector<int>& sites, int a, int mirror,
+                              const std::set<int>& forced, int slots) {
+  for (const auto& proof : rank44_weights) {
+    if (proof.representative != std::min(a, mirror)) continue;
+    auto weights = proof.weights;
+    if (a > mirror) std::reverse(weights.begin(), weights.end());
+    if (weights.size() != sites.size()) throw std::runtime_error("weighted stock length");
+    for (int weight : weights)
+      if (weight < 0 || weight > proof.scale) throw std::runtime_error("invalid site weight");
+    int deficit = std::accumulate(weights.begin(), weights.end(), -slots * proof.scale);
+    for (int p = 3; p < 307; p += 2) {
+      if (!prime(p) || p == 19 || forced.count(p)) continue;
+      std::vector<int> histogram(p);
+      for (unsigned j = 0; j < sites.size(); ++j) histogram[sites[j] % p] += weights[j];
+      const int maximum = *std::max_element(histogram.begin(), histogram.end());
+      deficit -= std::max(0, maximum - proof.scale);
+    }
+    if (deficit != proof.margin || deficit <= 0) throw std::runtime_error("invalid weighted deficit");
+    return true;
+  }
+  return false;
+}
+
 class Exclusion {
   std::vector<int> available;
 public:
@@ -68,8 +93,8 @@ int main(int argc, char** argv) {
     }
     if (std::find(cover.begin()+1,cover.end(),false)!=cover.end()) return 1;
     std::set<int> known;
-    for (int missing : {2,3,5,7,11,13,17}) {
-      if (missing==17 && k>46) continue;
+    for (int missing : {2,3,5,7,11,13,17,19}) {
+      if ((missing==17 && k>46) || (missing==19 && k!=44)) continue;
       int w = missing==2 ? 2*m+1 : m, slots = missing==2 ? k : k-1;
       std::set<int> force=known;
       force.erase(2);
@@ -81,7 +106,11 @@ int main(int argc, char** argv) {
         for (int t=1; t<=w; ++t)
           if (std::gcd(a+t,period)==1) left.push_back(t);
         const auto before = search.nodes;
-        if (!search.impossible(left,0,slots-static_cast<int>(force.size()))) {
+        const int rest = slots - static_cast<int>(force.size());
+        const int mirror = (period - (a+w+1)%period)%period;
+        if (missing==19 && certified_weighted_phase(left, a, mirror, force, rest)) {
+          ++search.nodes;
+        } else if (!search.impossible(left,0,rest)) {
           std::cerr<<"surviving permutation "<<k<<" "<<missing<<" "<<a<<"\n";
           return 1;
         }
