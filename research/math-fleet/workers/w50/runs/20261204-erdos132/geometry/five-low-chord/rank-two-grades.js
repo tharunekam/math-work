@@ -11,8 +11,8 @@ function fixedLowChordSeed(M,x,y) {
  }
  return {x,y,words};
 }
-function rankTwoSlice(order,gap,start,stop,H,solve,model,clique) {
- const K=H(order,gap),mods=new Map(),cache=new Map(),out={start,stop,counts:{},fieldProbes:{},max:0,open:[]};
+function finiteLowChordTransfer(order,gap,K,model,clique) {
+ const mods=new Map(),cache=new Map();
  const primes=[1009,2017,2521,2689,2857,3361,3697,4159,4201,4999,5293,6553,7057,7561,8191,8737,9241,9829,10081];
  function chart(p) {
   if(mods.has(p))return mods.get(p);
@@ -34,11 +34,15 @@ function rankTwoSlice(order,gap,start,stop,H,solve,model,clique) {
   }
   return worst;
  }
+ return r=>{for(const p of primes){const n=probe(r,p);if(n!==null)return {p,n};}return null;};
+}
+function rankTwoSlice(order,gap,start,stop,H,solve,model,clique) {
+ const K=H(order,gap),grade=finiteLowChordTransfer(order,gap,K,model,clique);
+ const out={start,stop,counts:{},fieldProbes:{},max:0,open:[]};
  for(let w=start;w<stop;w++){const r=solve(K,K.tables[0][w>>3],K.tables[1][(w>>6)*8+(w&7)],w);
   out.counts[r.type]=(out.counts[r.type]||0)+1;if(r.type!=='finite')continue;
-  let done=false;for(const p of primes){const n=probe(r,p);if(n===null)continue;out.fieldProbes[p]=(out.fieldProbes[p]||0)+1;out.max=Math.max(out.max,n);done=true;break;}
-  if(!done)out.open.push(w);
+  const z=grade(r);if(z){out.fieldProbes[z.p]=(out.fieldProbes[z.p]||0)+1;out.max=Math.max(out.max,z.n);}else out.open.push(w);
  }
  return out;
 }
-module.exports={fixedLowChordSeed,rankTwoSlice};
+module.exports={fixedLowChordSeed,finiteLowChordTransfer,rankTwoSlice};
