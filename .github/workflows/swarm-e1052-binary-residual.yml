@@ -179,6 +179,7 @@ jobs:
           cat > TripleAudit.lean <<'LEAN'
           import BinaryFourPrimeFiniteBound
           #print axioms BinaryFourPrimeFiniteBound.prime_gt_4096
+          #print axioms BinaryLeastPrime53.finite_alternatives_unconditional
           #print axioms BinaryResidualTripleExclusions.excludes_7971_of_support
           #print axioms BinaryResidualTripleExclusions.excludes_11283_of_support
           #print axioms BinaryResidualFiniteBound.prime_gt_4096
@@ -187,7 +188,7 @@ jobs:
           #print axioms BinaryResidualTripleExclusions.exclusions
           LEAN
           lean -j1 -DwarningAsError=true TripleAudit.lean | tee "$root/results/triple-axioms.txt"
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt")" = 7
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt")" = 8
           leanchecker BinaryResidualFiniteBound 2>&1 | tee "$root/results/finite-kernel.log"
           leanchecker BinaryFourPrimeFiniteBound 2>&1 | tee "$root/results/four-prime-kernel.log"
           sha256sum BinaryFourPrimeFiniteBound.lean BinaryResidualFiniteBound.lean BinaryLeastPrimeCertificates.lean BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"

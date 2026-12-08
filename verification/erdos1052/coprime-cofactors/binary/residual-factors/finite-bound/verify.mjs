@@ -64,7 +64,8 @@ function verify(source) {
     }
     requireThat(hasSeed, "missing binary seed "+listed[i]);
   }
-  const expectedEdges = source.includes("theorem excludes_four ") ? 398 : 394;
+  const expectedEdges = source.includes("theorem excludes_unconditional ") ? 412 :
+    source.includes("theorem excludes_four ") ? 398 : 394;
   requireThat(primes.size === 285 && orderChecks === 906 && edges === expectedEdges && cases.length === 131 && candidates.length === 133, "coverage totals");
   return {recursiveLucasCertificates:primes.size, LucasOrderChecks:orderChecks, literalDivisibilityChecks:edges,
     ordinaryPaths:cases.length, primesOneModuloEightThrough4096:candidates.length, remainingBeforeTripleTheorem:missing};
