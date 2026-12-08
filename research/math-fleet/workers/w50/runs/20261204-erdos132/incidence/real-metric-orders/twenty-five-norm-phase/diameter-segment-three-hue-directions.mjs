@@ -26,32 +26,33 @@ const F=(x,y)=>pack(x,y);
 const integerSlope=(z)=>{const x=z%5,y=z/5|0;return x===0?5:mod(y*[0,1,3,2,4][x]);};
 const dot=(a,b)=>mod((a%5)*(b%5)+2*(a/5|0)*(b/5|0));
 const negative=z=>F(-z%5,-(z/5|0));
-function gradeDiameter(U,upper,budgetOnly=false){
- const s=U.length;
- for(const scale of [1,2]){
-  const states=V.filter(u=>u&&norm(0,u)===scale&&u<negative(u));if(states.length!==3)throw Error("three unoriented unit vectors expected");
-  const table=Array.from({length:s},()=>Array(s));
-  for(let i=0;i<s;i++)for(let j=0;j<i;j++){
-   const d=F(U[i]%5-U[j]%5,(U[i]/5|0)-(U[j]/5|0)),h=norm(0,d),q=upper[h];
-   const M=states.map((u,index)=>states.reduce((b,v,jnd)=>{
-    const a=dot(d,u),c=dot(d,v);
-    const tags=new Set([mod(a+c),mod(a-c),mod(-a+c),mod(-a-c)]).size;
-    let ok=q>=4||q===3&&tags<=3||q===2&&!a&&!c;
-    if(ok&&q===3&&index===jnd&&a&&integerSlope(u)!==integerSlope(d))ok=false;
-    return b|(ok?1<<jnd:0);
-   },0));table[i][j]=table[j][i]=M;
-  }
-  const all=Array(s).fill(7);
+const tables=Array.from({length:2},(_,l)=>{
+ const scale=l+1,states=V.filter(u=>u&&norm(0,u)===scale&&u<negative(u));
+ return V.map(d=>[0,1,2,3,4].map(q=>{
+  const M=states.map((u,i)=>states.reduce((z,v,j)=>{
+   const a=dot(d,u),c=dot(d,v),tags=new Set([mod(a+c),mod(a-c),mod(-a+c),mod(-a-c)]).size;
+   let ok=q>=4||q===3&&tags<=3||q===2&&!a&&!c;
+   if(ok&&q===3&&i===j&&a&&integerSlope(u)!==integerSlope(d))ok=false;
+   return z|(ok?1<<j:0);
+  },0)),lookup=new Uint8Array(64);
+  for(let u=1;u<8;u++)for(let v=1;v<8;v++){let x=0,y=0;for(let j=0;j<3;j++)if(u&(1<<j)){const z=M[j]&v;if(z){x|=1<<j;y|=z;}}lookup[8*u+v]=8*x+y;}
+  return lookup;
+ }));
+});
+const cacheGraph=new WeakMap();
+function gradeDiameter(U,upper){
+ let edges=cacheGraph.get(U);if(!edges){edges=[];for(let i=0;i<U.length;i++)for(let j=0;j<i;j++){
+  const d=F(U[i]%5-U[j]%5,(U[i]/5|0)-(U[j]/5|0));edges.push([i,j,d,norm(0,d)]);
+ }cacheGraph.set(U,edges);}
+ for(const byD of tables){
+  const tests=edges.filter(e=>upper[e[3]]<4).map(([i,j,d,h])=>[i,j,byD[d][upper[h]]]);
   function assign(dom){
-   let change=true;while(change){change=false;for(let i=0;i<s;i++)for(let j=0;j<i;j++){const M=table[i][j];let x=0,y=0;
-    for(let a=0;a<3;a++)if(dom[i]&(1<<a)){const v=M[a]&dom[j];if(v){x|=1<<a;y|=v;}}
-    if(!x||!y)return false;if(dom[i]!==x||dom[j]!==y){dom[i]=x;dom[j]=y;change=true;}
+   for(let change=true;change;){change=false;for(const [i,j,T]of tests){const z=T[8*dom[i]+dom[j]];if(!z)return false;
+    const x=z>>3,y=z&7;if(dom[i]!==x||dom[j]!==y){dom[i]=x;dom[j]=y;change=true;}
    }}
    let i=dom.findIndex(z=>bits(z)===2);if(i<0)i=dom.findIndex(z=>bits(z)===3);
-   if(i<0)return true;
-   for(let b=dom[i];b;b&=b-1){const copy=[...dom];copy[i]=b&-b;if(assign(copy))return true;}
-   return false;
-  }if(assign(all))return true;
+   if(i<0)return true;for(let b=dom[i];b;b&=b-1){const a=[...dom];a[i]=b&-b;if(assign(a))return true;}return false;
+  }if(assign(Array(U.length).fill(7)))return true;
  }return false;
 }
 
