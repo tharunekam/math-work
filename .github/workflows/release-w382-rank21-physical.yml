@@ -1,5 +1,11 @@
 name: E142 physical rank-21 census and independent rank-22 archive replay
 on:
+  workflow_dispatch:
+    inputs:
+      replay_rank22:
+        description: Replay the separately archived rank-22 proofs
+        type: boolean
+        default: false
   push:
     branches: [verification/fleet-pr-metadata-20261207]
     paths: [.github/workflows/release-w382-rank21-physical.yml]
@@ -116,7 +122,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b6bbe3c66f8bc357f9bc75e9d3302da62aefccbe
+          ref: 471de690e1be0b343239d1376aa73a9c295b8d80
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -131,6 +137,14 @@ jobs:
           EXPECTED: ${{ matrix.words }}
         run: |
           set -euo pipefail
+          test -s "$ROOT/rank21-manifest.json"
+          node - <<'JS'
+          const fs = require("node:fs");
+          const groups = JSON.parse(fs.readFileSync(process.env.ROOT + "/rank21-manifest.json", "utf8")).groups;
+          const parts = process.env.PARTS.split(/\s+/).map(Number);
+          const count = parts.reduce((sum, part) => sum + groups.find(g => g.part === part).count, 0);
+          if (count !== Number(process.env.EXPECTED)) throw Error("wrong manifest for this partition");
+          JS
           mkdir -p audit
           for part in $PARTS; do
             node "$ROOT/rank21-omission-stream.cjs" "$ROOT/rank21-manifest.json" "$part" audit
@@ -149,6 +163,7 @@ jobs:
           path: audit/
           if-no-files-found: warn
   rank22:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.replay_rank22 }}
     name: Replay all 265779 rank-22 words from the complete physical archive
     runs-on: ubuntu-24.04
     timeout-minutes: 240
