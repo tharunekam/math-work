@@ -1,0 +1,84 @@
+{
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "modules": [
+    {
+      "name": "lemmas.SunBaseNineDisjoint",
+      "source": "lemmas/SunBaseNineDisjoint.lean",
+      "git_blob": "c4607b37b6d9811293c744fe8ed78722551d1eaf",
+      "sha256": "a5b84a7622817c6ec1af738682937691074631599e5dbc77f641e160d24b2b9b",
+      "imports": [
+        "lemmas.BaseNineCover",
+        "lemmas.PrimitiveInertFactor"
+      ],
+      "compile": {
+        "exit": 0,
+        "stdout": "'SunBaseNineDisjoint.unique_parent' depends on axioms: [propext]\n'SunBaseNineDisjoint.source_not_child' depends on axioms: [propext, Quot.sound]\n'SunBaseNineDisjoint.chains_disjoint' depends on axioms: [propext, Quot.sound]\n'SunBaseNineDisjoint.blocker_avoids_plus_one' depends on axioms: [propext, Quot.sound]\n'SunBaseNineDisjoint.chain_avoids_blockers' depends on axioms: [propext, Quot.sound]\n"
+      },
+      "kernel": {
+        "exit": 0,
+        "stdout": "replaying lemmas.SunBaseNineDisjoint\n"
+      }
+    },
+    {
+      "name": "lemmas.SunBaseNineForest",
+      "source": "lemmas/SunBaseNineForest.lean",
+      "git_blob": "571cb0229e7b256fbbfbb935278a89b034253d10",
+      "sha256": "2cf89b0c1714535a4da9de4bcfd5312ce257051f46f64e6c746ba142c28c1b81",
+      "imports": [
+        "lemmas.SunBaseNineSuccessor",
+        "lemmas.SunBaseNineDisjoint",
+        "lemmas.SunBaseNineSourcePrimes"
+      ],
+      "compile": {
+        "exit": 0,
+        "stdout": "'SunBaseNineForest.distinct_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.avoids_blockers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.depth_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.vertex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.coprime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.exponentModulus_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.period_divides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.predecessor_divides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineForest.current_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "kernel": {
+        "exit": 0,
+        "stdout": "replaying lemmas.SunBaseNineForest\n"
+      }
+    },
+    {
+      "name": "lemmas.SunBaseNineFixed",
+      "source": "lemmas/SunBaseNineFixed.lean",
+      "git_blob": "85a497abdfe395f75267af1eabca4fa8ef0548dd",
+      "sha256": "80e8d78acade179ff7e78f6ef6bb1540e6c3e4fd974c7a675ef0a9313c363afb",
+      "imports": [
+        "lemmas.SunBaseNineForest",
+        "lemmas.Channel3125Offsets"
+      ],
+      "compile": {
+        "exit": 0,
+        "stdout": "'SunBaseNineFixed.blocker_prime' depends on axioms: [propext, Quot.sound]\n'SunBaseNineFixed.fixed_factorization' does not depend on any axioms\n'SunBaseNineFixed.vertex_coprime_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineFixed.vertex_ne_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineFixed.vertex_coprime_121' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNineFixed.fixed_coprime_121' does not depend on any axioms\n"
+      },
+      "kernel": {
+        "exit": 0,
+        "stdout": "replaying lemmas.SunBaseNineFixed\n"
+      }
+    },
+    {
+      "name": "lemmas.SunBaseNineCoverCoprime",
+      "source": "lemmas/SunBaseNineCoverCoprime.lean",
+      "git_blob": "b0421a20cedf2c46a2dff7087073cef530095042",
+      "sha256": "4475f91dfc392100a4e5ea8d15f8db45415f5cd2814877833e323b548c82910f",
+      "imports": [
+        "lemmas.SunBaseNineCoverModuli",
+        "lemmas.SunBaseNineFixed"
+      ],
+      "compile": {
+        "exit": 0,
+        "stdout": "'SunBaseNine.CoverBudget.indices_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNine.CoverBudget.entry_coprime_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNine.CoverBudget.entry_coprime_121' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNine.CoverBudget.entries_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNine.CoverBudget.moduli_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunBaseNine.CoverBudget.moduli_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "kernel": {
+        "exit": 0,
+        "stdout": "replaying lemmas.SunBaseNineCoverCoprime\n"
+      }
+    }
+  ],
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

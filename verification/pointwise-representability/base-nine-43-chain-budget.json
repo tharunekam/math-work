@@ -1,0 +1,96 @@
+{
+  "session_id": "sess-20261208-0557-b482",
+  "claim_commit": "7879b15600f6729f8ad73049ccb707f7ef7c4fcf",
+  "research_target": "OeisA308734.conjecture",
+  "scope": "The actual 43 nonstationary rows of the minimum-3125 construction admit simultaneous first crossings, with their specified finite coordinate modulus eventually satisfying M(E)^D < 2^E for every natural D. The explicit CRT entries have exactly this product.",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "checker_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "modules": [
+    {
+      "source_path": "lemmas/SunBaseNineBudget.lean",
+      "source_git_blob": "e06e0b513547898cb141f75f05eb38f9578bc813",
+      "source_sha256": "439c0ee85bd185c0fe3f763e27f649921d4e09f5e3e20089dccd8f727bbef752",
+      "object_sha256": "23f00cf0bf0cece2da6a38a7872112cc276b2afcee85ea40427fb832ff03450c",
+      "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+      "compile": {
+        "command": "lean -j1 -M 550 -DwarningAsError=true -o lemmas/SunBaseNineBudget.olean lemmas/SunBaseNineBudget.lean",
+        "exit": 0,
+        "stdout": [
+          "'SunBaseNine.Budget.cover_cutoffs_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.Budget.cutoff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.Budget.penultimate_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.Budget.simultaneous_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.Budget.activeRows_length' does not depend on any axioms",
+          "'SunBaseNine.Budget.cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "kernel_replay": {
+        "command": "leanchecker lemmas.SunBaseNineBudget",
+        "exit": 0,
+        "stdout": [],
+        "stderr": []
+      },
+      "verify_utc": "2026-12-08T06:31:03.698587+00:00",
+      "imports": {
+        "lemmas.PrimitiveChainTruncation": "c58813f1b44f0069eca05fd42c70cbc703d6ab39",
+        "lemmas.BaseNineCover": "4375db919f9d7917d0a6dbba0b7e7f4f3467c57f",
+        "lemmas.Channel3125Offsets": "8efd48305cd4695d86b754534a1e679f61772409"
+      }
+    },
+    {
+      "source_path": "lemmas/SunBaseNineCoverBudget.lean",
+      "source_git_blob": "a73ef6f91dab85484d5d0d7981b03872706d6af7",
+      "source_sha256": "f377c9ba52b4c8d2929d0c25b838c888acc0eece9e65810ebe324706b7687819",
+      "object_sha256": "3440087e3db2446f205b5a6259c05d3f0e63ad4c88c4e339c731a25e22fa9e9a",
+      "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+      "compile": {
+        "command": "lean -j1 -M 550 -DwarningAsError=true -o lemmas/SunBaseNineCoverBudget.olean lemmas/SunBaseNineCoverBudget.lean",
+        "exit": 0,
+        "stdout": [
+          "'SunBaseNine.CoverBudget.valuation_spec' depends on axioms: [Classical.choice]",
+          "'SunBaseNine.CoverBudget.forest_length' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.CoverBudget.progression_modulus_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.CoverBudget.actual_cutoffs_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.CoverBudget.actual_modulus_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "kernel_replay": {
+        "command": "leanchecker lemmas.SunBaseNineCoverBudget",
+        "exit": 0,
+        "stdout": [],
+        "stderr": []
+      },
+      "verify_utc": "2026-12-08T06:31:11.755114+00:00",
+      "imports": {
+        "lemmas.SunBaseNineBudget": "e06e0b513547898cb141f75f05eb38f9578bc813",
+        "lemmas.SunBaseNineSuccessor": "b7a2c703dc223e9d8e1a1c265f24e8947c444a68",
+        "lemmas.SunBaseNineSourcePrimes": "ae44e9cd90972060f03a08057c6fcc1d9df9d43f"
+      }
+    },
+    {
+      "source_path": "lemmas/SunBaseNineCoverModuli.lean",
+      "source_git_blob": "f38d009b64f1ffec9109f6f29561d0a45a5b225b",
+      "source_sha256": "6a2d4002a6abda85d72726836a56e69eb4f79a05259e419c94e7970979774b59",
+      "object_sha256": "0d120368e68bab9c52a3da7c56db5b40058c3d49b7b035544f42e38c583e36c7",
+      "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+      "compile": {
+        "command": "lean -j1 -M 550 -DwarningAsError=true -o lemmas/SunBaseNineCoverModuli.olean lemmas/SunBaseNineCoverModuli.lean",
+        "exit": 0,
+        "stdout": [
+          "'SunBaseNine.CoverBudget.entryModulus_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunBaseNine.CoverBudget.moduli_product' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "kernel_replay": {
+        "command": "leanchecker lemmas.SunBaseNineCoverModuli",
+        "exit": 0,
+        "stdout": [],
+        "stderr": []
+      },
+      "verify_utc": "2026-12-08T06:31:31.538937+00:00",
+      "imports": {
+        "lemmas.SunBaseNineCoverBudget": "a73ef6f91dab85484d5d0d7981b03872706d6af7"
+      }
+    }
+  ]
+}
