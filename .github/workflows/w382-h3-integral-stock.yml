@@ -1,0 +1,175 @@
+name: Stock-check the 258852-byte integral E142 H3 continuation
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-h3-integral-stock.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 125
+    env:
+      BASE: 81543352574933f1564a409a2cf44ba4b974a58d
+      PARENT_PATH: reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the pinned native compiler installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b0d74516eff034d8c0d4d6e2247601add15e1863
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Bind the actual signed predecessor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 20154c3879c725cd774fef1c24e310d2a128ba5e
+          path: signed
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean
+      - name: Read the complete integral-cover H3 alternative
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 670a3efb26a7d50d299a30e5fc5bc7ec6127f131
+          path: repair
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/integral-cover/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean
+      - name: Read the pinned upstream checker and all canonical E142 prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 81543352574933f1564a409a2cf44ba4b974a58d
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Erdos142.erdos_142*.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1*.lean
+            /proofs/Erdos142.erdos_142.variants.lower.R1*.lean
+      - name: Obtain the original locked Formal Conjectures tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind source hashes, the signed parent and the current upstream checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean)" = ffe387a2847c98ca4565cea7325f28a89b393824
+          test "$(git -C signed rev-parse HEAD:"$PARENT_PATH")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          test "$(git -C canonical hash-object -w "$PWD/signed/$PARENT_PATH")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          idx="$RUNNER_TEMP/signed-parent-index"
+          GIT_INDEX_FILE="$idx" git -C canonical read-tree "$BASE"
+          GIT_INDEX_FILE="$idx" git -C canonical update-index --add --cacheinfo "100644,3b59b346475abbc0aa7ffd69e3e9ae0b82904893,$PARENT_PATH"
+          tree=$(GIT_INDEX_FILE="$idx" git -C canonical write-tree)
+          on_parent=$(git -C canonical -c user.name=checker -c user.email=checker@localhost commit-tree "$tree" -p "$BASE" -m 'Check the source of submitted receipt 61614')
+          git -C canonical reset -q --hard "$on_parent"
+          test "$(git -C canonical diff --name-only "$BASE" "$on_parent")" = "$PARENT_PATH"
+          printf '%s\n' "$on_parent" > result/parent-tip.txt
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+          wc -c "repair/verification/oma-publication/evidence/20261208-w382-h3-kernel/integral-cover/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean" | tee result/source-size.txt
+          sha256sum "repair/verification/oma-publication/evidence/20261208-w382-h3-kernel/integral-cover/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean" | tee result/source-sha256.txt
+          test "$(git -C repair rev-parse HEAD)" = 670a3efb26a7d50d299a30e5fc5bc7ec6127f131
+          test "$(git -C repair hash-object "verification/oma-publication/evidence/20261208-w382-h3-kernel/integral-cover/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean")" = ab3709ee63212acca6b5bb6c52422b5c5d0a98c1
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the unmodified stock checker on the integral-cover H3 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w382-children-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w382-children-rootfs:local >/dev/null
+          on_parent=$(cat result/parent-tip.txt)
+          failed=0
+          while IFS='|' read -r key input file blob target; do
+            out="$PWD/result/$key"
+            mkdir -p "$out"
+            test "$(git -C canonical hash-object -w "$PWD/$input")" = "$blob"
+            idx="$RUNNER_TEMP/child-$key"
+            GIT_INDEX_FILE="$idx" git -C canonical read-tree "$on_parent"
+            GIT_INDEX_FILE="$idx" git -C canonical update-index --add --cacheinfo "100644,$blob,$file"
+            tree=$(GIT_INDEX_FILE="$idx" git -C canonical write-tree)
+            child=$(git -C canonical -c user.name=checker -c user.email=checker@localhost commit-tree "$tree" -p "$on_parent" -m "Check $file")
+            git -C canonical reset -q --hard "$child"
+            test "$(git -C canonical diff --name-only "$on_parent" "$child")" = "$file"
+            printf '%s %s %s %s\n' "$BASE" "$on_parent" "$child" "$blob" > "$out/commit-binding.txt"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$out/command.txt"
+            rc=0
+            timeout -k 20 3000 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e OMA_CHECK_GIT_SOURCE=1 -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w382-children-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              > "$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$out/exit.txt"
+            cat "$out/checker.log"
+            if test -f "$out/verdict.json"; then
+              python3 -I - "$out/verdict.json" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          raw = Path(sys.argv[1]).read_bytes()
+          v = json.loads(raw)
+          print("W382_CURRENT_STOCK_RESULT", json.dumps({k: v.get(k) for k in
+              ("file", "target", "theorem", "verdict", "ok", "reason", "errors")}))
+          print("W382_CURRENT_VERDICT_SHA256", hashlib.sha256(raw).hexdigest())
+          for line in (v.get("log") or "").splitlines():
+              print(line[:800])
+          PY
+            fi
+            if ! test "$rc" -eq 0 || ! jq -e --arg f "$file" --arg t "$target" '.file == $f and .target == $t and .verdict == "accepted" and .ok and .errors == []' "$out/verdict.json"; then failed=1; else :; fi
+
+          done <<'CANDIDATES'
+          H3|repair/verification/oma-publication/evidence/20261208-w382-h3-kernel/integral-cover/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean|proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean|ab3709ee63212acca6b5bb6c52422b5c5d0a98c1|OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H3
+          CANDIDATES
+          exit "$failed"
+      - name: Preserve each source binding, complete transcript and raw stock verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-integral-H3-unmodified-stock
+          path: |
+            result/
+            !result/*/objects/
+            !result/reproduced.lean
+          retention-days: 30
