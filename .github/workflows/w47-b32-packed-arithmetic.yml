@@ -1,0 +1,199 @@
+name: Verify all second-shell Fibonacci witnesses and fifteen genuine disjoint prime representations
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-b32-packed-arithmetic.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: 7beffe9d23cc4598fb932081b6f9a75180949a6b
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+jobs:
+  matching:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Preserve proof bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: 7beffe9d23cc4598fb932081b6f9a75180949a6b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/input-groups/
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-matching-census/exact-fifteen/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Check matching with the native Lean kernel
+        run: python -X utf8 -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/check-hosted-shell-and-matching.py matching
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fifteen-nat-prime-receipts
+          path: |
+            result/
+            !result/cache.log
+          retention-days: 60
+
+  base:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Preserve proof bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: 7beffe9d23cc4598fb932081b6f9a75180949a6b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/input-groups/
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-matching-census/exact-fifteen/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check base with the native Lean kernel
+        run: python -X utf8 -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/check-hosted-shell-and-matching.py base
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: packed-base-objects
+          path: export/
+          retention-days: 60
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: packed-base-receipts
+          path: |
+            result/
+            !result/cache.log
+          retention-days: 60
+
+  row-groups:
+    needs: base
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slot: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Preserve proof bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: 7beffe9d23cc4598fb932081b6f9a75180949a6b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/input-groups/
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-matching-census/exact-fifteen/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: packed-base-objects
+          path: incoming/
+          merge-multiple: true
+      - name: Check rows with the native Lean kernel
+        run: python -X utf8 -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/check-hosted-shell-and-matching.py rows ${{ matrix.slot }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: packed-rows-${{ matrix.slot }}-objects
+          path: export/
+          retention-days: 60
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: packed-rows-${{ matrix.slot }}-receipts
+          path: |
+            result/
+            !result/cache.log
+          retention-days: 60
+
+  join:
+    needs: row-groups
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Preserve proof bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: 7beffe9d23cc4598fb932081b6f9a75180949a6b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/input-groups/
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-matching-census/exact-fifteen/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: packed-*-objects
+          path: incoming/
+          merge-multiple: true
+      - name: Check join with the native Lean kernel
+        run: python -X utf8 -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/kernel-arithmetic-B32/check-hosted-shell-and-matching.py join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: packed-final-receipts
+          path: |
+            result/
+            !result/cache.log
+          retention-days: 60
+
