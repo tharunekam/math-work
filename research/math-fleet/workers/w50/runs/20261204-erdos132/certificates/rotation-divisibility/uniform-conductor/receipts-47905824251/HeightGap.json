@@ -1,0 +1,26 @@
+{
+  "repository": "tharunekam/math-work",
+  "source_commit": "9eebb663abe20eb8f6ca3aac50077ad9dba63a46",
+  "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/uniform-conductor/HeightGap.lean",
+  "source_sha256": "d1c5ae33bdd118cd201aed8d18624f9b1df1b83999515d2d82bfd01891c5be85",
+  "project": "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "run": 47905824251,
+  "job": 146929941404,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47905824251/job/146929941404",
+  "commands": [
+    {
+      "command": "lake env lean -DwarningAsError=true -o HeightGap.olean HeightGap.lean",
+      "exit_status": 0,
+      "stdout": ""
+    },
+    {
+      "command": "LEAN_PATH=\"$PWD:$LEAN_PATH\" lean HeightAudit.lean | tee height-axioms.txt",
+      "exit_status": 0,
+      "stdout": "'Erdos132.RotationHeight.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RotationHeight.span_of_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "import HeightGap\n#print axioms Erdos132.RotationHeight.weighted_gap\n#print axioms Erdos132.RotationHeight.span_of_gaps\n",
+  "step": "Compile the height inequalities and audit their axioms",
+  "conclusion": "success"
+}
