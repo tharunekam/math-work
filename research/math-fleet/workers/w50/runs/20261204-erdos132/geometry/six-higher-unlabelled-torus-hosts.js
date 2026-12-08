@@ -12,9 +12,9 @@ function canonicalHost(chart) {
       const sites=P.map(([x,y,z],index)=>{
         const m=((x-A[0])*C[1]-(y-A[1])*C[0])/det;
         const n=(B[0]*(y-A[1])-B[1]*(x-A[0]))/det;
-        return {site:[m,n,mod(sign*(z-A[2]-m*B[2]-n*C[2]))],index};
+        return {site:[m,n,(4/h)*mod(sign*(z-A[2]-m*B[2]-n*C[2]))],index};
       }).sort((a,b)=>cmp(a.site,b.site));
-      const candidate=JSON.stringify([h,...sites.map(q=>q.site)]);
+      const candidate=JSON.stringify([4,...sites.map(q=>q.site)]);
       if(key===null||candidate<key){key=candidate;frame={origin:i,first:j,second:k,sign,permutation:sites.map(q=>q.index)};}
     }
   }
