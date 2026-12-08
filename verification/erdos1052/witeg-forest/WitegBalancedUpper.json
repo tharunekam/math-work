@@ -1,0 +1,51 @@
+{
+  "module": "WitegBalancedUpper",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "fc2863bdb1898ab9dae2fbbcdcea085429c161709869cf17132d41cb5ea9b755",
+  "olean_sha256": "e3f96a1044cc05e81922edee6e4d4bd405dc59f3e21a7808b3c8a186611c65c5",
+  "olean_bytes": 52920,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegBalancedUpper.olean",
+    "WitegBalancedUpper.lean"
+  ],
+  "audit_source": "import WitegBalancedUpper\n#print axioms WitegBalance.rational_balance\n#print axioms WitegBalance.excludes_upper\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegBalancedUpperCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegBalance.rational_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegBalance.excludes_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegBalancedUpper"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegBalancedUpper\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}

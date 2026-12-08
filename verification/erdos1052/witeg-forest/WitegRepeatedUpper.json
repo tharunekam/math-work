@@ -1,0 +1,51 @@
+{
+  "module": "WitegRepeatedUpper",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "37533d18a62a3e7fd404f8f3b17c53211bfa9cd744ad4b3bff14903d213e5b00",
+  "olean_sha256": "069da9e49294a14461c84ef4f7e14e82716ff18949c8a6935545e79e779c6458",
+  "olean_bytes": 65416,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegRepeatedUpper.olean",
+    "WitegRepeatedUpper.lean"
+  ],
+  "audit_source": "import WitegRepeatedUpper\n#print axioms WitegForest.factor_antitone\n#print axioms WitegForest.actual_repeated_le_base\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegRepeatedUpperCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegForest.factor_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegForest.actual_repeated_le_base' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegRepeatedUpper"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegRepeatedUpper\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}

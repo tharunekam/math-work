@@ -5,6 +5,9 @@ on:
     paths:
       - lemmas/WitegTerminalBudgetFormula.lean
       - lemmas/WitegTerminalLeaf.lean
+      - lemmas/WitegRepeatedInputs.lean
+      - lemmas/WitegRepeatedUpper.lean
+      - lemmas/WitegBaseValue.lean
       - lemmas/WitegTerminalMass.lean
       - lemmas/WitegTerminalCoverage.lean
       - lemmas/WitegTerminalCap.lean
@@ -25,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [WitegTerminalBudgetFormula, WitegTerminalLeaf]
+        target: [WitegTerminalBudgetFormula, WitegTerminalLeaf, WitegRepeatedInputs]
     env:
       TARGET: ${{ matrix.target }}
     timeout-minutes: 120
