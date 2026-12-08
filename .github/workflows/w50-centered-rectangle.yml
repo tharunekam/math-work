@@ -23,15 +23,13 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-rectangle
       - name: Replay the square and both rectangle angle sectors
         working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-rectangle
-            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-square
-            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-rectangle
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/progression"
           git rev-parse HEAD > "$RUNNER_TEMP/progression/source.txt"
           node --version > "$RUNNER_TEMP/progression/node.txt"
           node verify.js --recompute > "$RUNNER_TEMP/progression/high.json"
-          node -e 'const assert=require("node:assert/strict"),base="../centered-square/"; for(const [mod,fn,out] of [["full-seed","fullSeed","full-seed"],["quadratic-sections","pairs","two-radius"],["two-variable-sections","run","two-variable"],["remaining-sections","run","remaining-verified"]])assert.deepEqual(require(base+mod+".js")[fn](),require(base+out+".json"))'
+          node -e 'const assert=require("node:assert/strict"),base="../centered-square/"; for(const [mod,fn,out] of [["full-seed","fullSeed","full-seed"],["quadratic-sections","pairs","two-radius"],["two-variable-sections","run","two-variable"],["remaining-sections","run","remaining-verified"]])assert.deepEqual(require(base+mod+".js")[fn](require(base+"two-variable.json")),require(base+out+".json"))'
           diff -u verified.json "$RUNNER_TEMP/progression/high.json" || node -e 'const a=require("./verified.json"), b=require(process.argv[1]); require("node:assert/strict").deepEqual(a,b)' "$RUNNER_TEMP/progression/high.json"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
