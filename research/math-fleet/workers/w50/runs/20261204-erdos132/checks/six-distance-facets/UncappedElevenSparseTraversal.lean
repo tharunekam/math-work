@@ -16,7 +16,7 @@ theorem covered {b : Bank} {u : Nat} {r : Row} (ok : valid b u r=true)
   obtain ⟨inside,cmp⟩:=List.mem_filter.mp he
   obtain ⟨first,last⟩:=of_decide_eq_true cmp
   have seen:=List.all_eq_true.mp ok e inside
-  have member : (s,c)∈r := by simpa [first,last,eq] using seen
+  have member : (s,c)∈r := List.contains_iff_mem.mp (by simpa [first,last,eq] using seen)
   exact List.mem_map.mpr ⟨(s,c),List.mem_filter.mpr ⟨member,by simp⟩,rfl⟩
 
 inductive Rows (b : Bank) : List Nat → List Row → Prop
