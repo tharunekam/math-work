@@ -1,0 +1,57 @@
+{
+  "scope": "Independent stock lint on the existing endpoint transport H1 proof only",
+  "canonical_base": "755ff3f025a719213e19e8e4b0c920e986f2f7bb",
+  "parent_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+  "parent_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+  "stock_lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "command": [
+    "python3",
+    "-I",
+    "tools/lint.py",
+    "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+    "data/catalog.json"
+  ],
+  "original": {
+    "source": "614b1fee57a0b1418ac42fece047264e48568634",
+    "sha256": "847d2053f6e4ea19af975578838e21c4344d5d022a121f5c2c4f1e91b636ab77",
+    "exit": 1,
+    "verdict": {
+      "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+      "ok": false,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+      "errors": [
+        "forbidden: 'prefix'"
+      ],
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+      "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1"
+    }
+  },
+  "corrected": {
+    "source": "0fb846f02be4c3532ad6d799795b31613888f3b0",
+    "sha256": "c17e10040cef1b91770eab97f6cf1985e104500f2f8cc7453291847009a40fda",
+    "exit": 0,
+    "verdict": {
+      "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H1",
+      "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1"
+    }
+  },
+  "change": "One local variable was renamed at its declaration and two uses, with identical mathematical text and attribution elsewhere.",
+  "native_run": "https://github.com/tharunekam/math-work/actions/runs/47984758444",
+  "native_verdict": null
+}
