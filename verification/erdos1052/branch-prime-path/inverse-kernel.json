@@ -1,0 +1,238 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "fe7b86b7777324387c7b67f01d7d66849eaa1926",
+    "directory": "lemmas",
+    "validation": "All five source files fetched directly at the stated commit. Git object hash verified for every file."
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "working_directory": "isolated directory containing only the five modules and generated audit",
+  "environment": {
+    "LEAN_PATH": "absolute path to working directory",
+    "PATH": "prefix installed lean-4.33.1-linux/bin",
+    "LEAN_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "files": {
+    "UnarySupplierPath.lean": {
+      "git_blob": "0c40ced67ca76fe5ba7ed18125e1469f2ff8596f",
+      "sha256": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+      "bytes": 3817
+    },
+    "BranchPathGain.lean": {
+      "git_blob": "72ce326db5eff625efb86a30b0c00cd4c146cc6d",
+      "sha256": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a",
+      "bytes": 7496
+    },
+    "BranchMultiplierInterval.lean": {
+      "git_blob": "fa8c2a048b08d3ab3dc289561a997066451d417f",
+      "sha256": "1f3e63319820f019e867d637751ba960d57352317875148b40929e6793da0e73",
+      "bytes": 5965
+    },
+    "BranchReverseDecoder.lean": {
+      "git_blob": "2c2638021bfae2715164c273dd9303d3fa951d75",
+      "sha256": "ef40647337203e89f2ade1e5b3e89e0f36cfd2a1b721224bf01c3dd448df0bf1",
+      "bytes": 3881
+    },
+    "BranchMultiplierInverse.lean": {
+      "git_blob": "8f089158cfc9a8566576abd19d9bb84b4747f35d",
+      "sha256": "0b89e6fc4b06d66e06aa4251d66ede12468a84ee50b001086c5ab1f3229b4a79",
+      "bytes": 6878
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "wall_seconds": 0.891,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "UnarySupplierPath.olean",
+        "UnarySupplierPath.lean"
+      ],
+      "wall_seconds": 41.81,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchPathGain.olean",
+        "BranchPathGain.lean"
+      ],
+      "wall_seconds": 133.234,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchMultiplierInterval.olean",
+        "BranchMultiplierInterval.lean"
+      ],
+      "wall_seconds": 54.667,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchReverseDecoder.olean",
+        "BranchReverseDecoder.lean"
+      ],
+      "wall_seconds": 120.619,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchMultiplierInverse.olean",
+        "BranchMultiplierInverse.lean"
+      ],
+      "wall_seconds": 666.185,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "BranchReverseDecoder"
+      ],
+      "wall_seconds": 186.731,
+      "exit_code": 0,
+      "stdout": "replaying BranchReverseDecoder\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "BranchMultiplierInverse"
+      ],
+      "wall_seconds": 0.719,
+      "exit_code": 0,
+      "stdout": "replaying BranchMultiplierInverse\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Axioms.lean"
+      ],
+      "wall_seconds": 0.335,
+      "exit_code": 0,
+      "stdout": "'BranchReverseDecoder.decode_complete' depends on axioms: [propext, Quot.sound]\n'BranchReverseDecoder.two_pow_length_dvd_prod' depends on axioms: [propext]\n'BranchReverseDecoder.length_lt_of_pow_not_dvd' depends on axioms: [propext]\n'BranchMultiplierInverse.word_prod' depends on axioms: [propext]\n'BranchMultiplierInverse.word_defect' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInverse.word_admissible' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInverse.total_length_lower' depends on axioms: [propext]\n'BranchMultiplierInverse.word_mem_decode' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInverse.seed_word_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInverse.seed_words_realized' depends on axioms: [propext]\n'BranchMultiplierInverse.seed_word_of_three_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInverse.seed_word_of_irreducible_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audited_theorems": [
+    "BranchReverseDecoder.decode_complete",
+    "BranchReverseDecoder.two_pow_length_dvd_prod",
+    "BranchReverseDecoder.length_lt_of_pow_not_dvd",
+    "BranchMultiplierInverse.word_prod",
+    "BranchMultiplierInverse.word_defect",
+    "BranchMultiplierInverse.word_admissible",
+    "BranchMultiplierInverse.total_length_lower",
+    "BranchMultiplierInverse.word_mem_decode",
+    "BranchMultiplierInverse.seed_word_cases",
+    "BranchMultiplierInverse.seed_words_realized",
+    "BranchMultiplierInverse.seed_word_of_three_exclusions",
+    "BranchMultiplierInverse.seed_word_of_irreducible_first"
+  ],
+  "audit_input": "import BranchReverseDecoder\nimport BranchMultiplierInverse\n#print axioms BranchReverseDecoder.decode_complete\n#print axioms BranchReverseDecoder.two_pow_length_dvd_prod\n#print axioms BranchReverseDecoder.length_lt_of_pow_not_dvd\n#print axioms BranchMultiplierInverse.word_prod\n#print axioms BranchMultiplierInverse.word_defect\n#print axioms BranchMultiplierInverse.word_admissible\n#print axioms BranchMultiplierInverse.total_length_lower\n#print axioms BranchMultiplierInverse.word_mem_decode\n#print axioms BranchMultiplierInverse.seed_word_cases\n#print axioms BranchMultiplierInverse.seed_words_realized\n#print axioms BranchMultiplierInverse.seed_word_of_three_exclusions\n#print axioms BranchMultiplierInverse.seed_word_of_irreducible_first\n",
+  "compiled_object_sha256": {
+    "UnarySupplierPath.olean": "163e3098167e2d123df8c0283f758644ed1e8ecef5220c7a85dff38f88dfb435",
+    "BranchPathGain.olean": "27dcc99b2e7b2bb7f670d7fd08981b8becdeb5ccf9bad54e3387315d6a4c7153",
+    "BranchMultiplierInterval.olean": "d9820a2afa645e34858b9cf724ff5557843e2926d4903c02b4c9c5acb8eb9f84",
+    "BranchReverseDecoder.olean": "205262eb732c85b2f08091edb0a25cd96146c17b8e9a6d97994e53e6e4f0ab54",
+    "BranchMultiplierInverse.olean": "20869c1326489a1b154176034f70ab46d0749e550d983f11eb12e1b1de09c254"
+  },
+  "replay_environment": {
+    "LEAN_PATH": "/workspace/scratch/6a9c5f33a3f9/toolchain-dec8/inverse-kernel",
+    "LEAN_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "compiler_bin": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin"
+  },
+  "named_axioms": {
+    "BranchReverseDecoder.decode_complete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BranchReverseDecoder.two_pow_length_dvd_prod": [
+      "propext"
+    ],
+    "BranchReverseDecoder.length_lt_of_pow_not_dvd": [
+      "propext"
+    ],
+    "BranchMultiplierInverse.word_prod": [
+      "propext"
+    ],
+    "BranchMultiplierInverse.word_defect": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BranchMultiplierInverse.word_admissible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BranchMultiplierInverse.total_length_lower": [
+      "propext"
+    ],
+    "BranchMultiplierInverse.word_mem_decode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BranchMultiplierInverse.seed_word_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BranchMultiplierInverse.seed_words_realized": [
+      "propext"
+    ],
+    "BranchMultiplierInverse.seed_word_of_three_exclusions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BranchMultiplierInverse.seed_word_of_irreducible_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified": true,
+  "verified_at_utc": "2026-12-08T05:33:47.046881+00:00"
+}

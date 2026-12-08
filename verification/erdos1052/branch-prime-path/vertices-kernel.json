@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "started_at": "2026-12-08T05:34:19.707466+00:00",
+  "verified": true,
+  "module": "BranchPrimePath",
+  "source_blob": "30b3f8964fd44126c7ce2e29224e0e94a3786e63",
+  "source_sha256": "df065e25ced9b800b05ca29c1fd8f6846d22745a5abc606ca23acc27fbf13ca6",
+  "toolchain": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audit_input": "import BranchPrimePath\n#print axioms BranchPrimePath.unique_from_first_prime\n#print axioms BranchPrimePath.existsUnique_prime_vertices\n",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.14
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchPrimePath.olean",
+        "BranchPrimePath.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 6.28
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "BranchPrimePath"
+      ],
+      "exit_status": 0,
+      "stdout": "replaying BranchPrimePath\n",
+      "stderr": "",
+      "seconds": 10.43
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "BranchPrimePathAudit.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'BranchPrimePath.unique_from_first_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchPrimePath.existsUnique_prime_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 8.56
+    }
+  ],
+  "finished_at": "2026-12-08T05:34:45.125012+00:00"
+}
