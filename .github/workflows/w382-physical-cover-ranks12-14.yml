@@ -1,0 +1,40 @@
+name: Check the physical prefix and suffix coverage for Erdős 142
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths: ['.github/workflows/w382-physical-cover-ranks12-14.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9def2b0bc5b31dd1f5987b34bec4182e9668da99
+          path: worker
+          persist-credentials: false
+          sparse-checkout: 'research/math-fleet/workers/w382/finset-package/population21-repair'
+      - name: Install the official Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.zst' | sha256sum -c -
+          tar --zstd -xf lean.zst
+          rm lean.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the new finite coverage proofs and inspect their axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = '9def2b0bc5b31dd1f5987b34bec4182e9668da99'
+          python3 -I 'worker/research/math-fleet/workers/w382/finset-package/population21-repair/suffix-fourteen/physical-cover/replay.py' 'worker/research/math-fleet/workers/w382/finset-package/population21-repair'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: physical-cover-kernel-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
