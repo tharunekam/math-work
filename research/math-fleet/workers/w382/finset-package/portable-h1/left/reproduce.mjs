@@ -1,5 +1,6 @@
 /** Regenerate the 21-point physical catalogue directly from the interval rows. */
 import {createHash} from "node:crypto";
+import {pathToFileURL} from "node:url";
 const room=[0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13];
 function popcount(x){let n=0;for(;x;x&=x-1)n++;return n;}
 function tailPool(k) {
@@ -12,7 +13,7 @@ function tailPool(k) {
   }
   return words;
 }
-function generateRank(k,output,population=21) {
+export function generateRank(k,output,population=21) {
   const words=tailPool(k),len=words.length,goal=population-k;
   const buckets=Array.from({length:23},()=>new Uint32Array(Math.ceil(len/32)));
   for(let i=0;i<len;i++){
@@ -76,28 +77,30 @@ function checkPhysical(w) {
         (firstHigh & (firstHigh >>> (2*d)))) throw Error("Arithmetic progression in " + w);
   }
 }
-const expected = [3563,275020,1605908,3055630,2454034,806873,80480];
-const digest = "f0b861b586df0e271086aed0f92bb4b5bd34e02949e756e36405c21ae0223087";
-const selected = new Float64Array(8281508), output = {push(w) {
-  if (index >= selected.length) throw Error("Too many physical words");
-  checkPhysical(w);
-  selected[index++] = w;
-}};
-let index = 0;
-const rank = [];
-for (let k=14; k>=8; k--) {
-  const result = generateRank(k,output);
-  if (result.physical_words !== expected[14-k]) throw Error("Rank mismatch: " + k);
-  rank.push(result);
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const expected = [3563,275020,1605908,3055630,2454034,806873,80480];
+  const digest = "f0b861b586df0e271086aed0f92bb4b5bd34e02949e756e36405c21ae0223087";
+  const selected = new Float64Array(8281508), output = {push(w) {
+    if (index >= selected.length) throw Error("Too many physical words");
+    checkPhysical(w);
+    selected[index++] = w;
+  }};
+  let index = 0;
+  const rank = [];
+  for (let k=14; k>=8; k--) {
+    const result = generateRank(k,output);
+    if (result.physical_words !== expected[14-k]) throw Error("Rank mismatch: " + k);
+    rank.push(result);
+  }
+  if (index !== selected.length) throw Error("Wrong total");
+  selected.sort();
+  const bytes = Buffer.alloc(selected.length * 8);
+  for (let i=0; i<selected.length; i++) {
+    if (i && selected[i] === selected[i-1]) throw Error("Duplicate word: " + selected[i]);
+    bytes.writeUInt32LE(selected[i] >>> 0,8*i);
+    bytes.writeUInt32LE(Math.floor(selected[i] / 2**32),8*i+4);
+  }
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (sha256 !== digest) throw Error("Wrong left catalogue digest");
+  console.log(JSON.stringify({population:21,width:45,words:index,encoding:"sorted u64le",sha256,duplicates:0,rank},null,2));
 }
-if (index !== selected.length) throw Error("Wrong total");
-selected.sort();
-const bytes = Buffer.alloc(selected.length * 8);
-for (let i=0; i<selected.length; i++) {
-  if (i && selected[i] === selected[i-1]) throw Error("Duplicate word: " + selected[i]);
-  bytes.writeUInt32LE(selected[i] >>> 0,8*i);
-  bytes.writeUInt32LE(Math.floor(selected[i] / 2**32),8*i+4);
-}
-const sha256 = createHash("sha256").update(bytes).digest("hex");
-if (sha256 !== digest) throw Error("Wrong left catalogue digest");
-console.log(JSON.stringify({population:21,width:45,words:index,encoding:"sorted u64le",sha256,duplicates:0,rank},null,2));

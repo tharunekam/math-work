@@ -1,0 +1,11 @@
+# Mandatory sites in a saturated right half
+
+A positive physical cutoff bounds the right population. Suppose a larger right population exists and deleting an available site makes the cutoff positive. Every such counterexample must contain that site. Several compulsory sites can be added simultaneously. If the union with the previously known sites contains a four-term progression, the search branch closes. Otherwise the union is known and all of its forbidden sites can be removed from the support passed to the continuation.
+
+`MandatoryPhysical.lean` is the isolated stock module. It includes the original physical progression definitions, the local single-site theorem `required`, global deletion certification, and `certified_step`. It imports only `Std`. The production adapter `MandatoryNineteen.lean` takes the original H1 three-partition cutoff, a proposed marker, and a continuation using an incremental history. It reconstructs a valid history for the union after propagation.
+
+`MandatoryPhysicalPilot.lean` checks one four-site board. Sites 5 and 25 are known and the only available right sites are 45 and 65. If two right sites were needed, both would be compulsory. The four sites form a progression of step 20. A second proof on the same board forces just 45, recomputes the forbidden sites, and derives that 65 is unavailable. Both routes prove the right population is at most one.
+
+The complete 21-versus-20 native traversal uses the two contiguous partitions and the parity partition. On a split whose upper bounds sum to 20, a local site is compulsory if deleting it reduces the local capacity. For every physical coordinate, the low binary score digit changes precisely at those deletions. `generate23.mjs` builds the scores from the physical constraints, transposes these derivative planes, and verifies all 96,468,992 one-site deletions. `replay.mjs` checks each proposed new site against the full original cutoff and then either closes on a physical progression or passes the reduced support to the next search step.
+
+Run `node replay.mjs 14` for the smallest complete suffix rank or `node replay.mjs` for all seven. Numerical traversal of all 8,281,508 left words is separate from the ordinary-kernel proofs in the small pilot. Source hashes and compiler provenance are in `manifest.json`.
