@@ -92,7 +92,10 @@ if(require.main===module){
  const args=process.argv.slice(2),only=args.find(a=>/^\d+$/.test(a)),all=[];
  for(const f of fspec.filter(f=>!only||f.idx===Number(only))){
   const c=charts.find(z=>z.idx===f.idx&&!z.vertical),packet=generate(f,c);
-  all.push({idx:f.idx,...packet.stats,pool:packet.pool.length,simplifications:packet.simplifications.length,bezouts:packet.bezouts.length});
+  const bank=expected.find(e=>e.idx===f.idx),historical=new Map(c.stars.map(e=>[e.word,e.p]));
+  if(packet.stars.length!==bank.complete||new Set(packet.stars.map(e=>e.word)).size!==bank.complete)throw Error("physical star count");
+  for(const w of packet.stars)if(!historical.has(w.word)||JSON.stringify(historical.get(w.word))!==JSON.stringify(w.p))throw Error("leaf parameter mismatch");
+  all.push({idx:f.idx,...packet.stats,pool:packet.pool.length,simplifications:packet.simplifications.length,bezouts:packet.bezouts.length,bytes:JSON.stringify(packet).length});
   if(args.includes('--full'))console.log(JSON.stringify(packet));
  }
  if(!args.includes('--full'))console.log(JSON.stringify(all));
