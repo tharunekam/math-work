@@ -67,7 +67,7 @@ Choose the real root θ∈[2,9/4]. For an element a+br+cr² let R=a+bθ+cθ², U
 
     N(a+br+cr²)=R[U²+(3+3θ²/4)D²].
 
-Thus R>0 for every norm-one element. The real value V of v lies between 1 and 22,500 and the real value of e is 1/V. Multiplication by a suitable nonnegative power of e or v places R in [1/150,150]. Now |U|≤13 and |D|≤5. From 6c(θ²+1)=2R−2U−3θD follows |c|≤12. Then |b−2c|≤8, |b|≤32, and the identity 2(a−5c−b)=2U+(θ−2)b+(θ²−4)c gives |a−5c−b|≤25. Checking the 25·17·51=21,675 possible triples leaves the identity as the sole norm-one element in that box. Hence every norm-one element is a nonnegative power of e or v.
+Thus R>0 for every norm-one element. The real value V of v lies between 1 and 22,500 and the real value of e is 1/V. Multiplication by a suitable nonnegative power of e or v places R in [1/150,150]. Use the element or its integral inverse so that 1 ≤ R ≤ 150. For a norm-one element the inverse has coordinates ((a−3c)²−18bc+3b², −ab+18c², b²−ac+3c²), as direct multiplication verifies. Its real value is the reciprocal. The root equation and θ≤9/4 give 5≤θ²≤81/16. The norm identity now yields |U|≤1 and |D|≤2/5. The identity 6c(θ²+1)=2R−2U−3θD forces 0≤c≤8 by integrality. From b−2c=D+c(θ−2) one obtains 0≤b−2c≤2. Finally 2(a−8c)=2U+2c(θ²−5)+θD gives |a−8c|≤1. Only 9·3·3=81 integer triples remain. The norm polynomial equals 1 solely at (a,b,c)=(1,0,0). The inverse of the identity is itself, so the result holds on both sides of the original window. Hence every norm-one element is a nonnegative power of e or v.
 
 It remains to determine which powers have zero coefficient of r². Modulo 29 the r² coefficients of eⁱ for 0≤i<24 are
 

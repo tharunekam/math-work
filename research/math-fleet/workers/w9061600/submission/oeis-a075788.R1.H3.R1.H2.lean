@@ -54,9 +54,15 @@ structure Cubic where
 namespace Cubic
 
 theorem coord_ext {x y : Cubic} (ha : x.a = y.a) (hb : x.b = y.b) (hc : x.c = y.c) : x = y := by
-  cases x
-  cases y
-  congr
+  rcases x with ⟨xa, xb, xc⟩
+  rcases y with ⟨ya, yb, yc⟩
+  change xa = ya at ha
+  change xb = yb at hb
+  change xc = yc at hc
+  cases ha
+  cases hb
+  cases hc
+  rfl
 
 def product (x y : Cubic) : Cubic :=
   ⟨x.a * y.a + 18 * (x.b * y.c + x.c * y.b),
@@ -167,40 +173,47 @@ private theorem arch_identity (a b c t : ℝ) (ht : t^3+3*t=18) :
     4*(a^3-6*a^2*c+3*a*b^2-54*a*b*c+9*a*c^2+18*b^3+54*b*c^2+324*c^3) := by
   linear_combination (4*c^3*t^3+12*c^3*t-12*a*b*c+4*b^3+12*b*c^2+72*c^3)*ht
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem singleton_box :
-    ∀ i : Fin 25, ∀ j : Fin 17, ∀ h : Fin 51,
-      let c : ℤ := (i.val : ℤ)-12
-      let k : ℤ := (j.val : ℤ)-8
-      let l : ℤ := (h.val : ℤ)-25
-      let b := 2*c+k
-      let a := 5*c+b+l
+/-- On the upper half of the reduced window, only 81 integral triples remain. -/
+private theorem singleton_upper_box :
+    ∀ i : Fin 9, ∀ j : Fin 3, ∀ h : Fin 3,
+      let c : ℤ := i.val
+      let b : ℤ := 2*c+(j.val : ℤ)
+      let a : ℤ := 8*c+(h.val : ℤ)-1
       norm ⟨a,b,c⟩ = 1 → (⟨a,b,c⟩ : Cubic) = 1 := by
   decide +kernel
 
-private theorem bounded_box {a b c : ℤ} (hn : norm ⟨a,b,c⟩ = 1)
-    (hc : |c| ≤ 12) (hk : |b-2*c| ≤ 8) (hl : |a-5*c-b| ≤ 25) :
-    (⟨a,b,c⟩ : Cubic)=1 := by
-  rw [abs_le] at hc hk hl
-  let i : Fin 25 := ⟨(c+12).toNat, by omega⟩
-  let j : Fin 17 := ⟨(b-2*c+8).toNat, by omega⟩
-  let h : Fin 51 := ⟨(a-5*c-b+25).toNat, by omega⟩
-  have hi : (i.val:ℤ)-12=c := by dsimp [i]; omega
-  have hj : (j.val:ℤ)-8=b-2*c := by dsimp [j]; omega
-  have hh : (h.val:ℤ)-25=a-5*c-b := by dsimp [h]; omega
-  have r := singleton_box i j h
-  dsimp only at r
-  rw [hi, hj, hh] at r
-  rw [show 2*c+(b-2*c)=b by ring, show 5*c+b+(a-5*c-b)=a by ring] at r
-  exact r hn
+private theorem upper_box {a b c : ℤ} (hn : norm ⟨a,b,c⟩ = 1)
+    (hc0 : 0 ≤ c) (hc8 : c ≤ 8) (hk0 : 0 ≤ b-2*c) (hk2 : b-2*c ≤ 2)
+    (hl0 : -1 ≤ a-8*c) (hl1 : a-8*c ≤ 1) : (⟨a,b,c⟩ : Cubic) = 1 := by
+  let i : Fin 9 := ⟨c.toNat, by omega⟩
+  let j : Fin 3 := ⟨(b-2*c).toNat, by omega⟩
+  let h : Fin 3 := ⟨(a-8*c+1).toNat, by omega⟩
+  have hi : (i.val : ℤ) = c := by dsimp [i]; omega
+  have hj : (j.val : ℤ) = b-2*c := by dsimp [j]; omega
+  have hh : (h.val : ℤ) = a-8*c+1 := by dsimp [h]; omega
+  have test := singleton_upper_box i j h
+  dsimp only at test
+  rw [hi, hj, hh, show 2*c+(b-2*c)=b by ring,
+    show 8*c+(a-8*c+1)-1=a by ring] at test
+  exact test hn
 
-private theorem sub_bound (x y : ℝ) : |x-y| ≤ |x|+|y| := by
-  simpa only [sub_eq_add_neg, abs_neg] using (abs_add_le x (-y))
+private def adjugate (z : Cubic) : Cubic :=
+  ⟨(z.a-3*z.c)^2-18*z.b*z.c+3*z.b^2,
+   -z.a*z.b+18*z.c^2, z.b^2-z.a*z.c+3*z.c^2⟩
 
-private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
+private theorem mul_adjugate {z : Cubic} (hn : norm z = 1) : z*adjugate z = 1 := by
+  apply Cubic.coord_ext
+  · rw [mul_a, one_a, ← hn]
+    simp only [adjugate,norm]
+    ring
+  · simp only [mul_b, one_b, adjugate]
+    ring
+  · simp only [mul_c, one_c, adjugate]
+    ring
+
+private theorem upper_reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
     (ht1 : t ≤ 9/4) (z : Cubic) (hn : norm z = 1)
-    (lo : 1/150 ≤ value t z) (hi : value t z ≤ 150) : z = 1 := by
+    (lo : 1 ≤ value t z) (hi : value t z ≤ 150) : z = 1 := by
   obtain ⟨A,B,C⟩ := z
   let a : ℝ := A
   let b : ℝ := B
@@ -208,7 +221,7 @@ private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
   let R := a+b*t+c*t^2
   let X := (2*a-b*t-c*(t^2+6))/2
   let T := b-c*t
-  change 1/150 ≤ R at lo
+  change 1 ≤ R at lo
   change R ≤ 150 at hi
   have hn' : a^3-6*a^2*c+3*a*b^2-54*a*b*c+9*a*c^2+
       18*b^3+54*b*c^2+324*c^3=1 := by
@@ -219,69 +232,85 @@ private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
   have hid : R*(4*X^2+(3*t^2+12)*T^2)=4 := by
     dsimp [R,X,T]
     rw [show 4*((2*a-b*t-c*(t^2+6))/2)^2=(2*a-b*t-c*(t^2+6))^2 by ring,
-      arch_identity a b c t ht, hn']
-    norm_num
-  have ht2 : 4 ≤ t^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr ht0) (by linarith : 0 ≤ t+2)]
+      arch_identity a b c t ht, hn'] <;> norm_num
+  have ht2 : 5 ≤ t^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr ht1) (show 0 ≤ t^2+3 by positivity)]
   have ht2' : t^2 ≤ (9/4:ℝ)^2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr ht1) (by linarith : 0 ≤ 9/4+t)]
+    nlinarith [mul_nonneg (sub_nonneg.mpr ht1) (show 0 ≤ 9/4+t by linarith)]
   have hQ : 0 ≤ 4*X^2+(3*t^2+12)*T^2 := by positivity
-  have hQ' : 4*X^2+(3*t^2+12)*T^2 ≤ 600 := by
+  have hQ' : 4*X^2+(3*t^2+12)*T^2 ≤ 4 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr lo) hQ]
-  have hXT : 4*X^2+24*T^2 ≤ 600 := by
-    nlinarith [mul_nonneg (show 0 ≤ 3*t^2-12 by linarith) (sq_nonneg T)]
-  have hX : |X| ≤ 13 := by
-    nlinarith [sq_abs X, abs_nonneg X, sq_nonneg T,
-      mul_self_nonneg (|X|-13)]
-  have hT : |T| ≤ 5 := by
-    by_contra! hh
-    have := mul_pos (sub_pos.mpr hh) (show 0 < |T|+5 by positivity)
+  have hXT : 4*X^2+27*T^2 ≤ 4 := by
+    nlinarith [mul_nonneg (show 0 ≤ 3*t^2-15 by linarith) (sq_nonneg T)]
+  have hX : |X| ≤ 1 := by
+    by_contra! bad
+    have pos := mul_pos (sub_pos.mpr bad) (show 0 < |X|+1 by positivity)
+    nlinarith [sq_abs X, sq_nonneg T]
+  have hT : |T| ≤ 2/5 := by
+    by_contra! bad
+    have pos := mul_pos (sub_pos.mpr bad) (show 0 < |T|+2/5 by positivity)
     nlinarith [sq_abs T, sq_nonneg X]
-  have htA : |t| ≤ 9/4 := by rw [abs_of_nonneg (by linarith)]; exact ht1
-  have hRA : |R| ≤ 150 := by rw [abs_of_nonneg (by linarith)]; exact hi
-  have hCeq : (6*c)*(t^2+1)=2*R-2*X-3*t*T := by dsimp [R,X,T]; ring
-  have hCprod : |(6*c)*(t^2+1)| ≤ 2*150+2*13+3*(9/4:ℝ)*5 := by
-    rw [hCeq]
+  obtain ⟨hXm,hXp⟩ := abs_le.mp hX
+  obtain ⟨hTm,hTp⟩ := abs_le.mp hT
+  have htp : |t*T| ≤ 9/10 := by
+    rw [abs_mul, abs_of_nonneg (show 0 ≤ t by linarith)]
     calc
-      _ ≤ |2*R-2*X|+|3*t*T| := sub_bound _ _
-      _ ≤ (|2*R|+|2*X|)+|3*t*T| := by gcongr; exact sub_bound _ _
-      _ ≤ _ := by
-        simp only [abs_mul, abs_of_nonneg (by norm_num : 0 ≤ (2:ℝ)),
-          abs_of_nonneg (by norm_num : 0 ≤ (3:ℝ))]
-        gcongr
-  have hC : |c| ≤ 12 := by
-    rw [abs_mul, abs_mul, abs_of_nonneg (show 0 ≤ t^2+1 by positivity)] at hCprod
-    norm_num at hCprod
-    nlinarith [mul_nonneg (abs_nonneg c) (sub_nonneg.mpr ht2)]
-  have htd : |t-2| ≤ 1/4 := by rw [abs_of_nonneg (by linarith)]; linarith
-  have htd2 : |t^2-4| ≤ 17/16 := by rw [abs_of_nonneg (by linarith)]; linarith
-  have hK : |b-2*c| ≤ 8 := by
-    rw [show b-2*c=T+c*(t-2) by dsimp [T]; ring]
-    calc
-      _ ≤ |T|+|c*(t-2)| := abs_add_le _ _
-      _ ≤ 5+12*(1/4:ℝ) := by rw [abs_mul]; gcongr
-      _ = 8 := by norm_num
-  have hB : |b| ≤ 32 := by
-    calc
-      _ = |2*c+(b-2*c)| := by ring_nf
-      _ ≤ |2*c|+|b-2*c| := abs_add_le _ _
-      _ ≤ 2*12+8 := by rw [abs_mul, abs_of_nonneg (by norm_num : 0 ≤ (2:ℝ))]; gcongr
+      t*|T| ≤ (9/4:ℝ)*(2/5) := mul_le_mul ht1 hT (abs_nonneg T) (by norm_num)
       _ = _ := by norm_num
-  have hLeq : 2*(a-5*c-b)=2*X+(t-2)*b+(t^2-4)*c := by dsimp [X]; ring
-  have hL : |a-5*c-b| ≤ 25 := by
-    have hprod : |2*(a-5*c-b)| ≤ 2*13+(1/4:ℝ)*32+(17/16:ℝ)*12 := by
-      rw [hLeq]
-      calc
-        _ ≤ |2*X+(t-2)*b|+|(t^2-4)*c| := abs_add_le _ _
-        _ ≤ (|2*X|+|(t-2)*b|)+|(t^2-4)*c| := by gcongr; exact abs_add_le _ _
-        _ ≤ _ := by simp only [abs_mul, abs_of_nonneg (by norm_num : 0 ≤ (2:ℝ))]; gcongr
-    rw [abs_mul] at hprod
-    norm_num at hprod
-    linarith
-  apply bounded_box hn
-  · exact_mod_cast hC
-  · exact_mod_cast hK
-  · exact_mod_cast hL
+  obtain ⟨htm,htp'⟩ := abs_le.mp htp
+  have hCeq : (6*c)*(t^2+1)=2*R-2*X-3*(t*T) := by dsimp [R,X,T]; ring
+  have hcneg : -1 < c := by
+    by_contra! bad
+    nlinarith [mul_nonneg (show 0 ≤ -1-c by linarith) (show 0 ≤ t^2+1 by positivity)]
+  have hcup : c < 9 := by
+    by_contra! bad
+    nlinarith [mul_nonneg (show 0 ≤ c-9 by linarith) (show 0 ≤ t^2+1 by positivity)]
+  have hci0 : (-1:ℤ) < C := by exact_mod_cast hcneg
+  have hci1 : C < (9:ℤ) := by exact_mod_cast hcup
+  have ci0 : 0 ≤ C := by omega
+  have ci8 : C ≤ 8 := by omega
+  have cr0 : 0 ≤ c := by exact_mod_cast ci0
+  have cr8 : c ≤ 8 := by exact_mod_cast ci8
+  have hkt : c*(t-2) ≤ 2 := by
+    calc
+      _ ≤ 8*(1/4:ℝ) := mul_le_mul cr8 (by linarith) (by linarith) (by norm_num)
+      _ = _ := by norm_num
+  have hkt0 : 0 ≤ c*(t-2) := mul_nonneg cr0 (sub_nonneg.mpr ht0)
+  have hkeq : b-2*c=T+c*(t-2) := by dsimp [T]; ring
+  have ki0 : (-1:ℤ) < B-2*C := by exact_mod_cast (show -1 < b-2*c by linarith)
+  have ki2 : B-2*C < (3:ℤ) := by exact_mod_cast (show b-2*c < 3 by linarith)
+  have hlt : c*(t^2-5) ≤ 1/2 := by
+    calc
+      _ ≤ 8*(1/16:ℝ) := mul_le_mul cr8 (by linarith) (sub_nonneg.mpr ht2) (by norm_num)
+      _ = _ := by norm_num
+  have hlt0 : 0 ≤ c*(t^2-5) := mul_nonneg cr0 (sub_nonneg.mpr ht2)
+  have hleq : 2*(a-8*c)=2*X+2*(c*(t^2-5))+t*T := by dsimp [X,T]; ring
+  have li0 : (-2:ℤ) < A-8*C := by exact_mod_cast (show -2 < a-8*c by linarith)
+  have li1 : A-8*C < (2:ℤ) := by exact_mod_cast (show a-8*c < 2 by linarith)
+  exact upper_box hn ci0 ci8 (by omega) (by omega) (by omega) (by omega)
 
+private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
+    (ht1 : t ≤ 9/4) (z : Cubic) (hn : norm z = 1)
+    (lo : 1/150 ≤ value t z) (hi : value t z ≤ 150) : z = 1 := by
+  by_cases large : 1 ≤ value t z
+  · exact upper_reduced_window t ht ht0 ht1 z hn large hi
+  have hinv := mul_adjugate hn
+  have hnorm : norm (adjugate z) = 1 := by
+    have h := congrArg norm hinv
+    simpa only [norm_mul, hn, one_mul, norm_one] using h
+  have hr : value t z * value t (adjugate z) = 1 := by
+    rw [← value_mul t ht, hinv, value_one]
+  have hz : 0 < value t z := by linarith
+  have hadj0 : 0 < value t (adjugate z) := by
+    by_contra! bad
+    have := mul_nonpos_of_nonneg_of_nonpos hz.le bad
+    linarith
+  have low' : 1 ≤ value t (adjugate z) := by
+    nlinarith [mul_nonneg (show 0 ≤ 1-value t z by linarith) hadj0.le]
+  have high' : value t (adjugate z) ≤ 150 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr lo) hadj0.le]
+  have ha := upper_reduced_window t ht ht0 ht1 (adjugate z) hnorm low' high'
+  simpa only [ha,mul_one] using hinv
 
 private theorem norm_pos_under_embedding (t : ℝ) (ht : t^3+3*t=18)
     (z : Cubic) (hz : norm z = 1) : 0 < value t z := by
@@ -515,19 +544,97 @@ def boxRe (b h k : ℤ) : ℤ :=
 def boxIm (b h k : ℤ) : ℤ :=
   h * (3 * b ^ 2 + 82) + k * (b ^ 3 + 246 * b)
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem box_checked : ∀ ai : Fin 19, ∀ bi : Fin 9,
+private theorem box_shape : ∀ ai : Fin 19, ∀ bi : Fin 9,
     let a : ℤ := (ai.val : ℤ) - 9
     let b : ℤ := (bi.val : ℤ) - 4
     a ≠ 0 → 2 * |b| ≤ |a| → a ∣ b ^ 2 - 82 →
-    (a = 1 ∨ a = -1) ∨
-      ∀ ki : Fin 13, ∀ hi : Fin 123,
-        let k : ℤ := (ki.val : ℤ) - 6
-        let h : ℤ := (hi.val : ℤ) - 61
-        ¬ (|h ^ 2 - 82 * k ^ 2| = |a ^ 3| ∧
-          a ^ 3 ∣ boxRe b h k ∧ a ^ 3 ∣ boxIm b h k) := by
+    (a = 1 ∨ a = -1) ∨ |a| = 2 ∨ |a| = 3 ∨ |a| = 6 ∨
+      (|a| = 9 ∧ (b = 1 ∨ b = -1)) := by
   decide +kernel
+
+private theorem no_square_mod (m : ℕ) [NeZero m] (n h : ℤ)
+    (obs : ∀ u : ZMod m, u ^ 2 ≠ (n : ZMod m)) (e : h ^ 2 = n) : False := by
+  apply obs (h : ZMod m)
+  simpa only [Int.cast_pow] using congrArg (fun z : ℤ => (z : ZMod m)) e
+
+private theorem no_three (h k : ℤ)
+    (e : h ^ 2 = 82 * k ^ 2 + 27 ∨ h ^ 2 = 82 * k ^ 2 - 27) : False := by
+  have obs : ∀ u v : ZMod 8, u ^ 2 ≠ 82 * v ^ 2 + 27 ∧ u ^ 2 ≠ 82 * v ^ 2 - 27 := by
+    decide +kernel
+  rcases e with e | e
+  · apply (obs (h : ZMod 8) (k : ZMod 8)).1
+    simpa only [Int.cast_pow, Int.cast_add, Int.cast_mul, Int.cast_ofNat] using
+      congrArg (fun z : ℤ => (z : ZMod 8)) e
+  · apply (obs (h : ZMod 8) (k : ZMod 8)).2
+    simpa only [Int.cast_pow, Int.cast_sub, Int.cast_mul, Int.cast_ofNat] using
+      congrArg (fun z : ℤ => (z : ZMod 8)) e
+
+private theorem no_six (h k : ℤ)
+    (e : h ^ 2 = 82 * k ^ 2 + 216 ∨ h ^ 2 = 82 * k ^ 2 - 216) : False := by
+  have obs : ∀ u : ZMod 41, u ^ 2 ≠ 216 ∧ u ^ 2 ≠ -216 := by decide +kernel
+  have hz : (82 : ZMod 41) = 0 := by decide +kernel
+  rcases e with e | e
+  · apply (obs (h : ZMod 41)).1
+    simpa only [Int.cast_pow, Int.cast_add, Int.cast_mul, Int.cast_ofNat, hz, zero_mul, zero_add]
+      using congrArg (fun z : ℤ => (z : ZMod 41)) e
+  · apply (obs (h : ZMod 41)).2
+    simpa only [Int.cast_pow, Int.cast_sub, Int.cast_mul, Int.cast_ofNat, hz, zero_mul, zero_sub]
+      using congrArg (fun z : ℤ => (z : ZMod 41)) e
+
+private theorem no_two (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
+    (e : h ^ 2 = 82 * K ^ 2 + 8 ∨ h ^ 2 = 82 * K ^ 2 - 8) : False := by
+  interval_cases K <;> rcases e with e | e
+  · exact no_square_mod 3 (8) h (by decide +kernel) e
+  · exact no_square_mod 5 (-8) h (by decide +kernel) e
+  · exact no_square_mod 4 (90) h (by decide +kernel) e
+  · exact no_square_mod 3 (74) h (by decide +kernel) e
+  · exact no_square_mod 9 (336) h (by decide +kernel) e
+  · exact no_square_mod 3 (320) h (by decide +kernel) e
+  · exact no_square_mod 3 (746) h (by decide +kernel) e
+  · exact no_square_mod 4 (730) h (by decide +kernel) e
+  · exact no_square_mod 9 (1320) h (by decide +kernel) e
+  · exact no_square_mod 3 (1304) h (by decide +kernel) e
+  · exact no_square_mod 4 (2058) h (by decide +kernel) e
+  · exact no_square_mod 3 (2042) h (by decide +kernel) e
+  · exact no_square_mod 3 (2960) h (by decide +kernel) e
+  · exact no_square_mod 11 (2944) h (by decide +kernel) e
+
+private theorem nine_norm (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
+    (e : h ^ 2 = 82 * K ^ 2 + 729 ∨ h ^ 2 = 82 * K ^ 2 - 729) :
+    (K = 0 ∧ h ^ 2 = 729) ∨ (K = 3 ∧ h ^ 2 = 9) := by
+  interval_cases K <;> rcases e with e | e
+  · exact Or.inl ⟨rfl, e⟩
+  · exfalso; exact no_square_mod 4 (-729) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (811) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 5 (-647) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 5 (1057) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (-401) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (1467) h (by decide +kernel) e
+  · exact Or.inr ⟨rfl, e⟩
+  · exfalso; exact no_square_mod 11 (2041) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (583) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (2779) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 7 (1321) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 7 (3681) h (by decide +kernel) e
+  · exfalso; exact no_square_mod 4 (2223) h (by decide +kernel) e
+
+private theorem signs {z t : ℤ} (e : |z| = t) : z = t ∨ z = -t := by
+  rcases le_or_gt 0 z with hz | hz
+  · exact Or.inl ((abs_of_nonneg hz).symm.trans e)
+  · rw [abs_of_neg hz] at e
+    exact Or.inr (by omega)
+
+private theorem square_signs {z t : ℤ} (e : z ^ 2 = t ^ 2) : z = t ∨ z = -t := by
+  have hz : (z - t) * (z + t) = 0 := by nlinarith only [e]
+  rcases mul_eq_zero.mp hz with eqn | eqn <;> omega
+
+private theorem nine_divisor (a b h k : ℤ) (ha : a = 9 ∨ a = -9) (hb : b = 1 ∨ b = -1)
+    (hs : (k = 0 ∧ (h = 27 ∨ h = -27)) ∨
+          ((k = 3 ∨ k = -3) ∧ (h = 3 ∨ h = -3)))
+    (hi : a ^ 3 ∣ boxIm b h k) : False := by
+  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
+    rcases hs with ⟨rfl, rfl | rfl⟩ | ⟨rfl | rfl, rfl | rfl⟩ <;>
+    revert hi <;> decide +kernel
 
 theorem reduced_form_box (a b h k : ℤ)
     (ha : a ≠ 0) (ha9 : |a| ≤ 9) (hb : 2 * |b| ≤ |a|)
@@ -535,28 +642,43 @@ theorem reduced_form_box (a b h k : ℤ)
     (hn : |h ^ 2 - 82 * k ^ 2| = |a ^ 3|)
     (hr : a ^ 3 ∣ boxRe b h k) (hi : a ^ 3 ∣ boxIm b h k) :
     a = 1 ∨ a = -1 := by
+  clear hh hr
   have ba := abs_le.mp ha9
   have bb : |b| ≤ 4 := by omega
   have bb' := abs_le.mp bb
-  have bk := abs_le.mp hk
-  have bh := abs_le.mp hh
   let ai : Fin 19 := ⟨(a + 9).toNat, by omega⟩
   let bi : Fin 9 := ⟨(b + 4).toNat, by omega⟩
-  let ki : Fin 13 := ⟨(k + 6).toNat, by omega⟩
-  let hi' : Fin 123 := ⟨(h + 61).toNat, by omega⟩
   have ea : (ai.val : ℤ) - 9 = a := by dsimp [ai]; omega
   have eb : (bi.val : ℤ) - 4 = b := by dsimp [bi]; omega
-  have ek : (ki.val : ℤ) - 6 = k := by dsimp [ki]; omega
-  have eh : (hi'.val : ℤ) - 61 = h := by dsimp [hi']; omega
-  have cert := box_checked ai bi
-  dsimp only at cert
-  rw [ea, eb] at cert
-  rcases cert ha hb hd with pos | neg
-  · exact pos
-  · have bad := neg ki hi'
-    dsimp only at bad
-    rw [ek, eh] at bad
-    exact (bad ⟨hn, hr, hi⟩).elim
+  have shape := box_shape ai bi
+  dsimp only at shape
+  rw [ea, eb] at shape
+  have hN : h ^ 2 = 82 * |k| ^ 2 + |a| ^ 3 ∨ h ^ 2 = 82 * |k| ^ 2 - |a| ^ 3 := by
+    simp only [sq_abs]
+    rw [abs_pow] at hn
+    rcases signs hn with e | e
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  rcases shape ha hb hd with yes | h₂ | h₃ | h₆ | ⟨h₉, hb₉⟩
+  · exact yes
+  · exfalso
+    apply no_two h |k| (abs_nonneg _) hk
+    simpa only [h₂, show (2 : ℤ) ^ 3 = 8 by decide] using hN
+  · exfalso
+    apply no_three h |k|
+    simpa only [h₃, show (3 : ℤ) ^ 3 = 27 by decide] using hN
+  · exfalso
+    apply no_six h |k|
+    simpa only [h₆, show (6 : ℤ) ^ 3 = 216 by decide] using hN
+  · exfalso
+    have e := nine_norm h |k| (abs_nonneg _) hk (by
+      simpa only [h₉, show (9 : ℤ) ^ 3 = 729 by decide] using hN)
+    apply nine_divisor a b h k (signs h₉) hb₉ _ hi
+    rcases e with ⟨eK, eH⟩ | ⟨eK, eH⟩
+    · exact Or.inl ⟨by rcases signs eK with v | v <;> omega,
+        square_signs (t := 27) eH⟩
+    · exact Or.inr ⟨signs eK,
+        square_signs (t := 3) eH⟩
 
 end Mordell82
 
