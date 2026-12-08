@@ -29,7 +29,7 @@ Indeed the ratio of the corresponding factors at a prime $p$ is $(1-p^{-2})^{-1}
  \ \ll\ H\left(1+\sum_{\substack{d>1\\(d,G)=1}}
  \frac{\mu^2(d)}{d\,\operatorname{ord}_d(G)}\right)\ll_G H .
 \]
-There are at most $H$ pairs of indices for each difference $h$. The pair-count bound for $A$ therefore gives $\sum R(m)^2\ll_G X\log X$. For a sufficiently small fixed $\epsilon>0$, terms with $R(m)<\epsilon\sqrt{\log X}$ contribute at most half the first moment. Cauchy–Schwarz on the remaining terms gives at least $cX$ distinct integers with the stated multiplicity. [Gugg and Ledoan, Lemma 1 and its use in Theorem 1](https://math.colgate.edu/~integers/u63/u63.pdf) · [Primitive-norm counting and shift bounds](https://arxiv.org/pdf/2504.09954v7)
+There are at most $H$ pairs of indices for each difference $h$. The pair-count bound for $A$ therefore gives $\sum R(m)^2\ll_G X\log X$. For a sufficiently small fixed $\epsilon>0$, terms with $R(m)<\epsilon\sqrt{\log X}$ contribute at most half the first moment. Cauchy–Schwarz on the remaining terms gives at least $cX$ distinct integers with the stated multiplicity. The [finite moment bound](../../lemmas/SunFiniteMoments.lean) checks this last counting inequality for a list of counts. [Gugg and Ledoan, Lemma 1 and its use in Theorem 1](https://math.colgate.edu/~integers/u63/u63.pdf) · [Primitive-norm counting and shift bounds](https://arxiv.org/pdf/2504.09954v7)
 
 ## Every primitive class modulo a power of two and an odd prime power
 
@@ -57,7 +57,7 @@ Take a positive representative $r_0$ of $\delta\bmod L$. Its common prime diviso
 \[
  A=\{Lk:k\ge1,\ r_0+\lambda Lk\in S'\}
 \]
-has the required counting order. A pair at shift $v$ embeds into a pair of $S'$ with shift $\lambda v$, whose totient ratio increases by at most the fixed factor $\lambda/\varphi(\lambda)$. Hence the pair bound holds as well. For each $m=Lk+G^j$ obtained from the sumset theorem, the output $n=u^2+r_0+\lambda m$ is in the prescribed class, has fixed first root $u$, and has second root $2^e5^{d+Tj}$. The fixed affine map preserves positivity of the lower density and the number of different roots.
+has the required counting order. A pair at shift $v$ embeds into a pair of $S'$ with shift $\lambda v$, whose totient ratio increases by at most the fixed factor $\lambda/\varphi(\lambda)$. Hence the pair bound holds as well. For each $m=Lk+G^j$ obtained from the sumset theorem, the output $n=u^2+r_0+\lambda m$ is in the prescribed class, has fixed first root $u$, and has second root $2^e5^{d+Tj}$. The fixed affine map preserves positivity of the lower density and the number of different roots. The [finite covering lemma](../../lemmas/SunFifteenAvoidance.lean) formalizes the two counting cases. For the seven-mod-eight case, the [fifteen-offset assembly](../../lemmas/SunFifteenOffsets.lean) checks the prime divisors of all the differences used here.
 
 ## Positive density at exact minimum 250
 

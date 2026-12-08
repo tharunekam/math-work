@@ -1,0 +1,69 @@
+{
+  "source": "SunFifteenOffsets.lean",
+  "source_sha256": "c592e7f875faed24cc29cd85e2583922c59a012d92bbec9ad56d356af5bc6575",
+  "description": "At every fixed seven-mod-eight n at least 9+25^14 any four inert primes miss a selected residual. Either one of the fifteen residuals is clear or at least nine distinct primes have an exact odd valuation among them.",
+  "session_id": "sess-20261208-1409-cf2b",
+  "source_imports": [
+    "SunSevenObstructions",
+    "SunFifteenAvoidance"
+  ],
+  "dependencies_sha256": {
+    "SunSevenObstructions": "97137f0ff92b28f16739d0b6b801aa874b8d944e7be0c17a79cf595e05b8e782",
+    "SunFifteenAvoidance": "095122e70f8beeee9a308417b0214e037dcc4c498af0d9fbd56f17ccec57f73f"
+  },
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "runtime_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SunFifteenOffsets\n#print axioms SunFifteenOffsets.residual_facts\n#print axioms SunFifteenOffsets.separation\n#print axioms SunFifteenOffsets.exception_class\n#print axioms SunFifteenOffsets.avoid_four\n#print axioms SunFifteenOffsets.nine_if_two_hits\n#print axioms SunFifteenOffsets.nine_prime_alternative\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-08T14:46:46.858791+00:00",
+      "seconds_including_queue": 8.069,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunFifteenOffsets.olean",
+        "SunFifteenOffsets.lean"
+      ],
+      "start_utc": "2026-12-08T14:46:54.927575+00:00",
+      "seconds_including_queue": 13.487,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunFifteenOffsets"
+      ],
+      "start_utc": "2026-12-08T14:47:08.414905+00:00",
+      "seconds_including_queue": 6.393,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T14:47:14.807474+00:00",
+      "seconds_including_queue": 5.039,
+      "exit_code": 0,
+      "stdout": "'SunFifteenOffsets.residual_facts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenOffsets.separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenOffsets.exception_class' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenOffsets.avoid_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenOffsets.nine_if_two_hits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenOffsets.nine_prime_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "object_sha256": "85f02d08ca25d365cca032e2620c0c5d8c28f6fc646ec3bf3ccec98933f055d5"
+}
