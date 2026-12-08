@@ -6,12 +6,12 @@ namespace PentominoCornerPairs
 The anchor of the reflected three-row bounding square is n-3-i. -/
 theorem reflect_row {n i j a b r c : Nat} (hi : i+2 < n) (ha : a ≤ 1) (hr : r < n) :
     Hits (n-3-i) j (1-a) b (n-1-r,c) ↔ Hits i j a b (r,c) := by
-  simp only [Hits, Prod.fst, Prod.snd]
+  simp only [Hits]
   omega
 
 theorem reflect_col {n i j a b r c : Nat} (hj : j+2 < n) (hb : b ≤ 1) (hc : c < n) :
     Hits i (n-3-j) a (1-b) (r,n-1-c) ↔ Hits i j a b (r,c) := by
-  simp only [Hits, Prod.fst, Prod.snd]
+  simp only [Hits]
   omega
 
 /-- Reflecting both axes gives the opposite corner with the same footprint incidence. -/
@@ -22,7 +22,7 @@ theorem reflect_both {n i j a b r c : Nat} (hi : i+2 < n) (hj : j+2 < n)
 
 theorem transpose_hits (i j a b r c : Nat) :
     Hits j i b a (c,r) ↔ Hits i j a b (r,c) := by
-  simp only [Hits, Prod.fst, Prod.snd, or_comm]
+  exact or_comm
 
 theorem flip_cell_involution {n r : Nat} (hr : r < n) : n-1-(n-1-r) = r := by omega
 
