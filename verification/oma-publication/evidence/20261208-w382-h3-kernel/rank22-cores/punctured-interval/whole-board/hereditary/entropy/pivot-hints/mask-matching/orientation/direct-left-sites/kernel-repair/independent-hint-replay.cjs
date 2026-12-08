@@ -236,7 +236,7 @@ const report={source_blob:blob,source_sha256:sourceHash,bytes:raw.length,by_spli
   left_words:exact.words.length,nodes,aps,sites,depth,inherited,used:used.size,rank};
 console.log(JSON.stringify(report,null,2));
 if(report.left_words!==2892||report.cores!==1983||report.used!==1983||report.nodes!==102024||
-   report.aps!==360963||report.sites!==1443852||report.source_sha256!=="05acd290d4be547c35480132a58f7189614e3c994909033699d84265740424a2"||
+   report.aps!==360963||report.sites!==1443852||report.source_sha256!=="e779a0e35095edb2c02edd875ffe1d1fba4380a65218f7fc675cc7b5f83d2d5a"||
    report.trees_sha256!=="5dc1eea85558ebea64e62b3687a82f760181f4c753cd51115fc3e0f76facfc03")process.exitCode=1;
 
 function reverseBoard(w){

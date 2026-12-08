@@ -26,7 +26,7 @@ jobs:
           echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
           if ! command -v zstd >/dev/null; then brew install zstd; fi
           zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
-      - name: Check the complete shared soundness declarations and trace every failure
+      - name: Check the repaired definitional filter equality and every shared soundness declaration
         run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/check-core.py "$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean" helpers
       - name: Archive shared helper verdict before the expensive physical computations
         if: always()

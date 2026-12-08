@@ -1731,7 +1731,7 @@ def wordAvailable (word : Nat) : List Nat :=
       d == 0 || !(wordSite word (i-d) && wordSite word (i-2*d) && wordSite word (i-3*d))
 
 theorem wordAvailable_eq (word : Nat) : wordAvailable word = available (leftSites word) := by
-  simp only [wordAvailable, available, allowed, wordSite_eq]
+  simp only [wordAvailable, available, wordSite_eq] <;> rfl
 
 def hintedTree (book : HintAlphabet) (keys : List Nat) (e : Entry) : Option Tree := do
   let (hint, ending) ← readHints book e.depth e.encoded

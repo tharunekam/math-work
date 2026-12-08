@@ -32,7 +32,7 @@ base = smoke.split(SCOPED + "def physicalHintExample1915", 1)
 assert len(base) == 2
 assert "Bool.and_eq_true.mp" not in base[0]
 assert not re.search(r"\buniverse\b",base[0])
-prefix = base[0]
+prefix = "\n".join(line for line in base[0].split("\n") if not line.startswith("#print axioms "))
 end = "end OMA.Erdos142.Omission\n"
 
 def run(name, input_file, expected_names, seconds):
