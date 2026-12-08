@@ -94,6 +94,19 @@ function classify(U,w,t,initialRare){
    if(noPerpendicular && w[i]>Q[norm(U[i],U[j])])possible=false;
    if(alwaysNonparallel&&w[i]*forks(Q[norm(U[i],U[j])],w[j])>two(w[j]))possible=false;
   }
+  // A repeated-distance pair at digit j has an actual bisector through its midpoint.
+  // Its outside anchors therefore all lie on one residue line through j.
+  for(let j=0;j<s&&possible;j++)if(w[j]>=2){
+   const byLine=new Map();
+   for(let i=0;i<s;i++)if(i!==j){
+    const dx=mod(U[i]%5-U[j]%5),dy=mod((U[i]/5|0)-(U[j]/5|0));
+    const representative=dx?mod(dy*[0,1,3,2,4][dx]):5;
+    const atMostOne=choices[i].every(v=>mod(dx*(v/5|0)-dy*(v%5))!==0);
+    const demand=(atMostOne?w[i]:1)*forks(Q[norm(U[i],U[j])],w[j]);
+    byLine.set(representative,Math.max(byLine.get(representative)||0,demand));
+   }
+   if([...byLine.values()].reduce((a,b)=>a+b,0)>two(w[j]))possible=false;
+  }
   if(possible){
    const innerE=w.reduce((z,m)=>z+two(m),0),innerMax=1+Math.floor((innerE-1)/(n+1));
    if(innerMax===2 && w.some(m=>m>=4)){
