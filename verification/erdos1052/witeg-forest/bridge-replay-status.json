@@ -1,0 +1,101 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "lean": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checked_prerequisites": [
+    {
+      "path": "lemmas/WitegResidualDonors.lean",
+      "sha256": "5f97523740b8f38e3c3800ce876a9eac4f6f6be0da478613701333752c7af4d2",
+      "git_blob": "128596f32fc31e91a00e617077ed3434ee441b13",
+      "receipt": "residual-donors.json"
+    },
+    {
+      "path": "lemmas/WitegLeastDonor.lean",
+      "sha256": "9dda6be5a69bb931b5220adba0eac60fafa8307c8348c038bf5683d6ecd750c0",
+      "git_blob": "b229061981f9422860c88e2ffbdf8fe1975978b9",
+      "receipt": "least-donors.json"
+    },
+    {
+      "path": "lemmas/WitegAllocatedMass.lean",
+      "sha256": "74b1b451da02bb25f068b6ddc9845ddb76819ed075d761b97cdec942e1850c6e",
+      "git_blob": "ed611bbbb3cb0d2dc28f0184bdbdd0a25e7a4d8e",
+      "receipt": "allocated-mass.json"
+    }
+  ],
+  "new_modules": [
+    {
+      "path": "lemmas/WitegStripSupport.lean",
+      "sha256": "2fbcb8c070f336d579aebc1941d52c4c7604e33bc12cf337d85f464823344ab6",
+      "git_blob": "5283a522100dd3308fdaacd2b5507cbb6a10958b",
+      "declarations": [
+        "WitegStripSupport.residual_one_iff",
+        "WitegStripSupport.split_successor"
+      ],
+      "mathematical_scope": "Successive ordCompl removes all and only supported prime powers. For an even p+1, its original valuations at distinct 2,w,z give a positive binary exponent and an odd residual factor.",
+      "native_status": "The unconfigured stock import and two reduced-import attempts ended with SIGKILL before Lean printed any source diagnostics.",
+      "hosted_run": "https://github.com/tharunekam/math-work/actions/runs/48003631652"
+    },
+    {
+      "path": "lemmas/WitegOrdinaryCapacity.lean",
+      "sha256": "40b6b48c400b0a235705457ee20015e0deda483c09141aba91b283277e45b45c",
+      "git_blob": "b917b3e6e8df230256a29615088ec5f1e575149c",
+      "declarations": [
+        "WitegOrdinaryCapacity.stripped_iff_terminal",
+        "WitegOrdinaryCapacity.ordinary_abundance"
+      ],
+      "mathematical_scope": "The actual OrdinaryProduct.strip has cost one exactly for WitegTerminalCoverage.terminal, and the six-slab upper bound charges precisely those endpoints.",
+      "native_status": "Awaiting native compilation of this Mathlib bridge and its prerequisites.",
+      "hosted_run": "https://github.com/tharunekam/math-work/actions/runs/48003631652"
+    },
+    {
+      "path": "lemmas/WitegRegisteredStart.lean",
+      "sha256": "5e8420067c0027819c9ba7d6e10bd5d3afff4ff7f87104896c6a6477b984b550",
+      "git_blob": "a7133514efdcbacaa9b53f76d41a4c032e74dc0a",
+      "declarations": [
+        "WitegRegisteredStart.initial_state"
+      ],
+      "mathematical_scope": "Under the registered H3 hypotheses the sorted residual is increasing, the resource pool is distinct and prime, the residual product divides the pool product, and all pending donors exceed the initial cutoff and satisfy the program predicate.",
+      "native_status": "Awaiting native compilation of this registered-H3 bridge and its prerequisites.",
+      "hosted_run": "https://github.com/tharunekam/math-work/actions/runs/48003906238"
+    }
+  ],
+  "independent_finite_check": {
+    "meaning": "Finite integer fixture for the ordCompl statements only.",
+    "ordered_bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      31,
+      223,
+      607
+    ],
+    "positive_inputs_through": 30000,
+    "ordered_pairs_of_primes": 64,
+    "support_comparisons": 1920000,
+    "even_decompositions_for_distinct_bases": 630000,
+    "positive_z_exponents": 72474
+  },
+  "hosted_state": "Both workflows were observed queued. This document records no hosted success.",
+  "scope": "Source candidates and their dependencies; no H3 closure, full finite traversal, or upstream theorem follows from this status.",
+  "recorded_utc": "2026-12-08T06:41:01.984159+00:00",
+  "import_attempts": [
+    {
+      "approach": "Direct exact release executable, standard full pinned package paths",
+      "exit_code": 137
+    },
+    {
+      "approach": "Genuine Lake-generated public import map from the FormalConjecturesForMathlib module with identical imports; stock release paths",
+      "exit_code": 137
+    },
+    {
+      "approach": "Diagnostic reduced import map with cached published parts and signatures; separate monitored attempt",
+      "signal": 9,
+      "last_observed_vm_kib": 4784564,
+      "last_observed_rss_kib": 175740,
+      "source_diagnostics": []
+    }
+  ]
+}

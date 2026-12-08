@@ -1,0 +1,47 @@
+{
+  "lean_version": "4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "lean_source_sha256": {
+    "Lookup.lean": "03657d8aa7ff0e874b785778b0a91cfa255183e0e9e66e6316add9909f83f3b0",
+    "WitegTagConsume.lean": "6be1a9c24db15e274bf0eb31b9eaf3c942139c07f3672b93008c8b18de6e9451",
+    "WitegTreeTraversal.lean": "ce1259379e3faca5b1ab340cde786e7db256594d546e909cac470c9d18fee983",
+    "FinalForest.lean": "9d6706a65fe70fbdd8d0b1d0c52704b68a44bdb6e6816ae6e7e3c12959e01322",
+    "NativeRow.lean": "527db074670c65a070eb9d311dff059caa0e68f06e0fd9a0b0787e868b4215a0"
+  },
+  "generated_c_sha256": {
+    "Lookup.c": "f6b52cc421cd1e9539135d38fda6394e24621458b2628d8e402eebbfeb7378ff",
+    "WitegTagConsume.c": "a731ec548324218589a13b6bcdea62628c0c4e76137b111b7e32c10c116fb0a1",
+    "WitegTreeTraversal.c": "ef34a1c66054bfeb07efabcb195cd68663af16a977cd80c6ec29d43ecf31928e",
+    "FinalForest.c": "4fad44414c139894cb3b06af3af1b5d55063e515e17c7f06359e48ffce51450a",
+    "NativeRow.c": "d7d46bda19b616b83adc20649f257558d058054d17bba825b771a1b9297ba51f"
+  },
+  "c_header_sha256": {
+    "config.h": "496691a9edcf54acc2567cc24c3876f89a8db93cb3c13c91169823844843ab8f",
+    "version.h": "68a9333a8ac641da027927f019629ccf2909dcd3438ebd08c7b6d413662bc6a7",
+    "mimalloc.h": "833d07cd1463f8de26d9dc2749e7d3068a61230944ca89e9f963d358878a93ab",
+    "lean.h": "d511279fd994a7c807d528378aae1a3e09f5639d62a48104e9ab565d988ac44d"
+  },
+  "native_driver_sha256": "225fe17a17e7bb49d6d6804a9db87e12010812761d90f55dd5ea9beb18899be5",
+  "native_executable_sha256": "54e70df47498fe38384d716d465d13e1d0f4d65cacf70201a1f60d2247c821da",
+  "official_runtime_sha256": "23d636cac1cadcba37beac30eff9b9b20d66cee726cf5defb4ae39f1284a3e5a",
+  "commands": [
+    "./run -c native/Lookup.c Lookup.lean",
+    "./run -c native/WitegTagConsume.c WitegTagConsume.lean",
+    "./run -c native/WitegTreeTraversal.c WitegTreeTraversal.lean",
+    "./run -c native/FinalForest.c FinalForest.lean",
+    "./run -c native/NativeRow.c NativeRow.lean",
+    "cc -O2 -DNDEBUG -Iinclude -Wl,-rpath,/tmp/oma-official-4.33.1-libs -L/tmp/oma-official-4.33.1-libs Lookup.c WitegTagConsume.c WitegTreeTraversal.c FinalForest.c NativeRow.c driver.c -lleanshared -o replay-native"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "native_crosscheck_input": "5849 53 0\n7873 53 2\n",
+  "native_crosscheck_output": "5849 130 8 71 0\n7873 649 69 368 0\n",
+  "native_crosscheck_exit": 0,
+  "expected_reference_sha256": "00320688e86106c9bf246c087ca6a625a72f3d36c7fd45788f55ef4eca33f58e",
+  "scope": "Numerical evaluation of stock Lean-compiled code. Compiler output uses the release runtime with mimalloc. The C driver supplies integer inputs and prints all four native Lean counters. It performs no branching or pruning for the search."
+}
