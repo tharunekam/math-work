@@ -42,7 +42,7 @@
     "density_fragment": "k=3,4,5,6 with constant one for one increasing-union set; exact all-k existence remains open.",
     "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "normalization": "A bound for 2k absorbs the constants for k; dyadic cutoff suffices for any nondecreasing profile.",
-    "reduction": "The earlier ordinary-window submission failed its first full stock proof check in 48005993196. The source diagnostics and exact fixes are in original_protocol_replay. The preferred sparse fork has the explicit decidability and cardinality fixes; its clean two-file stock checks are pending.",
+    "reduction": "Ordinary finite-window reducer and compactness child passed the original stock checker in 48024098965. First-party signed paths 65606 and 65607 are submitted. The independently stronger sparse alternative is research-only.",
     "stock_run": "https://github.com/tharunekam/math-work/actions/runs/48006979266",
     "mixed_radix": {
       "source": "research/PrimeCodeSidon.lean",
@@ -77,26 +77,35 @@
     },
     "stock_windows": "https://github.com/tharunekam/math-work/actions/runs/48005993196",
     "submission": {
-      "branch": "batch/w9061618-erdos39-finite-window-compactness",
-      "base": "0aa280e36f1e529f6643d245454d6a81b5050795",
-      "head": "0ed230c3bf938c4fc8db1a3e846fdffc040d6a2f",
-      "tree": "3345ea679299bd03d0a683f22872003eac584863",
-      "files": [
-        {
-          "path": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
-          "blob": "8651496cf8ec8516c3b955575e1d87f0608a3ea6",
-          "sha256": "f996af2b71e81656455d44e75c6632d0b5fa67a6a27d9459382c1fd21c8532e9"
-        },
-        {
-          "path": "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
-          "blob": "39e5080c2fb172036013fdb6fe691043113bc82f",
-          "sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2"
-        }
+      "repository": "tharunekam/open-math-agents",
+      "branch": "batch/w9061618-erdos39-verified-pair-7656699",
+      "base": "7656699a2331aadde88389c645351dee13c88618",
+      "reduction_commit": "7ac150c56aa6b283f107625001d74802af5697a2",
+      "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+      "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d",
+      "changed_files": [
+        [
+          "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+          "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2"
+        ],
+        [
+          "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+          "39e5080c2fb172036013fdb6fe691043113bc82f"
+        ]
       ],
-      "diff": [
-        "A\tproofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
-        "A\treductions/Erdos39.erdos_39.R3.H2.R1.lean"
-      ]
+      "confirmed_by": "Each commit changes one exact file, with the latest upstream base as the first direct parent.",
+      "top_level_changes": [
+        [
+          "proofs",
+          "5442d09e3645392fe1783698563bc74a8d84b6ee"
+        ],
+        [
+          "reductions",
+          "56b9a3a165ae80e079027a038d85229f178ec4fd"
+        ]
+      ],
+      "stock_run": 48065545615,
+      "source_review": "Both commits, both exact changed-file object IDs, every unchanged top-level subtree and the final named ref were verified."
     },
     "cofinal": {
       "commit": "9251356d7ae94785212710ef379dd50ba7cea812",
@@ -208,7 +217,8 @@
     "original_head_retired": "0ed230c3bf938c4fc8db1a3e846fdffc040d6a2f",
     "same_target_paths": true,
     "preferred_sparse_fork": "batch/w9061618-erdos39-checkpoint-reduction",
-    "preferred_clean_stock": 48020199302
+    "preferred_clean_stock": 48020199302,
+    "preferred_for_publication": "The signed finite-window pair. Keep the alternative sparse fork for research."
   },
   "finite_certificates": {
     "five": {
@@ -419,7 +429,7 @@
     "status": "AWAITING_STOCK"
   },
   "finite_window_publication": {
-    "status": "READY_FOR_PUBLISH",
+    "status": "SUBMITTED",
     "kind": "paired reduction and completed compactness child",
     "verified_utc": "2026-12-08T12:33:36Z",
     "source_packet": "84dda388d7ec8e30bab4aab4f62ad1f9b6bbceb2",
@@ -467,6 +477,23 @@
     "publisher_intake": "https://github.com/tharunekam/math-work/pull/616",
     "intake_merge": "22ba650d803df77dbb5a6ea12507c0311739e338",
     "official_pr": null,
-    "residual": "Finite Sidon sets on every horizon satisfying every prescribed earlier counting inequality."
+    "residual": "Finite Sidon sets on every horizon satisfying every prescribed earlier counting inequality.",
+    "signed_receipts": {
+      "child": 65606,
+      "reduction": 65607,
+      "received_utc": "2026-12-08T12:59:12.290Z",
+      "handle": "tharunekam"
+    },
+    "fresh_fork": {
+      "b": "batch/w9061618-erdos39-verified-pair-7656699",
+      "base": "7656699a2331aadde88389c645351dee13c88618",
+      "r": "7ac150c56aa6b283f107625001d74802af5697a2",
+      "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+      "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d"
+    },
+    "complete_native_archive_commit": "7bd3e14be9e3dd591164dcef1a87459456e3247b",
+    "signed_observation_run": 48069662574,
+    "public_pr": null,
+    "central_commit": "4e5d50c3a540f3e0788d4f4497bbb7ea356a4549"
   }
 }
