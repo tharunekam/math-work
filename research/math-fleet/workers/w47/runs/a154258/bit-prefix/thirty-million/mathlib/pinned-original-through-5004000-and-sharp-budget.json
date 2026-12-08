@@ -1,0 +1,2378 @@
+{
+  "status": "passed",
+  "source_pin": "56c15f81d9942d46b6a981ed49e1cd341c487fb8",
+  "source_tree": "9ab0a9c3be302b4b21ea3959b2a00ddc040db626",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_statement": {
+    "commit": "bcd226ac2a0961b3ed6bb53a76fd9364398260ce",
+    "path": "statements/oeis-a154258.lean",
+    "git_blob": "33fca29d443114e8d288877b7fe346463c0fdd16",
+    "statement": "∀ n : ℕ, 5 ≤ n → ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t ^ 2 = n"
+  },
+  "theorems": {
+    "original_through_4104000": "Every n from 5 through 4,104,000 satisfies the registered prime/Fibonacci formula.",
+    "original_through_5004000": "Every n from 5 through 5,004,000 satisfies the same registered formula.",
+    "least_original_shift": "At n=17,582,216 every representation using a prime and eligible indices s,t has Fibonacci contribution at least 196,443.",
+    "original_budget_17582216": "At n=17,582,216 an original witness with contribution at most cap exists if and only if cap≥196,443."
+  },
+  "attainment": {
+    "prime": 17385773,
+    "s": 27,
+    "t": 5,
+    "F_s": 196418,
+    "F_t": 5,
+    "contribution": 196443
+  },
+  "six_endpoint_module_checks": [
+    {
+      "module": "ExactRepresentation",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1800",
+        "-DwarningAsError=true",
+        "-o",
+        "ExactRepresentation.olean",
+        "ExactRepresentation.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:28:13.031750+00:00",
+      "elapsed_seconds": 3.99,
+      "exit_status": 0,
+      "source_sha256": "84c70786843e272dc8a67cb5abff313adceb2cbeec5348c50fc5f24d1d806267",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.original_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.original_of_certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "OriginalIntervalGlue",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1800",
+        "-DwarningAsError=true",
+        "-o",
+        "OriginalIntervalGlue.olean",
+        "OriginalIntervalGlue.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:28:17.021775+00:00",
+      "elapsed_seconds": 4.79,
+      "exit_status": 0,
+      "source_sha256": "7a090595672082a1927142967944ef2af729cea91a668f438f5d7e7c40512c10",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.original_from_four_million' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.original_from_four_million": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "SharpOriginalLower",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1200",
+        "-DwarningAsError=true",
+        "-o",
+        "SharpOriginalLower.olean",
+        "SharpOriginalLower.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:29:47.371247+00:00",
+      "elapsed_seconds": 4.03,
+      "exit_status": 0,
+      "source_sha256": "2918ca4deb577307d6e74833d8a3277bcb13d3b53663e3492c6bd83e37417395",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.least_original_shift' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.least_original_shift": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "SharpOriginalBudget",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1200",
+        "-DwarningAsError=true",
+        "-o",
+        "SharpOriginalBudget.olean",
+        "SharpOriginalBudget.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:29:51.405250+00:00",
+      "elapsed_seconds": 1.53,
+      "exit_status": 0,
+      "source_sha256": "dd3376f553651f6cc5d3f9ec0968d7679b8682f58784895c30dd2c6313f51f50",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.least_original_shift' depends on axioms: [propext, Quot.sound]\n'A154258.SegmentedPrimeCover.original_budget_17582216' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.least_original_shift": [
+          "propext",
+          "Quot.sound"
+        ],
+        "A154258.SegmentedPrimeCover.original_budget_17582216": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "Original4104000",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1200",
+        "-DwarningAsError=true",
+        "-o",
+        "Original4104000.olean",
+        "Original4104000.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:29:43.050727+00:00",
+      "elapsed_seconds": 4.32,
+      "exit_status": 0,
+      "source_sha256": "dd2cdaec87e8466b9e897a2ab0627b5b8ebdbdb6aa003e8c24c44520f211d05f",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.original_through_4104000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.original_through_4104000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "Original5004000",
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M1200",
+        "-DwarningAsError=true",
+        "-o",
+        "Original5004000.olean",
+        "Original5004000.lean"
+      ],
+      "workdir": "/tmp/w47-original30m",
+      "lean_path": "/tmp/w47-original30m:/tmp/w47-public30m:/tmp/w47-fourm-core:/home/agent/.cache/w47-sun-replay/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/Qq/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/aesop/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/batteries/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/importGraph/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/plausible/.lake/build/lib/lean:/home/agent/.cache/w47-sun-replay/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "start_utc": "2026-12-08T22:29:52.934179+00:00",
+      "elapsed_seconds": 1.33,
+      "exit_status": 0,
+      "source_sha256": "085d9aad766527e18d35116764f1f751514340212ced5c6311b5e48504203653",
+      "stdout_stderr": "'A154258.SegmentedPrimeCover.original_through_5004000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "A154258.SegmentedPrimeCover.original_through_5004000": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "checked_source_tree_dependency_count": 313,
+  "dependency_manifest": {
+    "ExactRepresentation": {
+      "module": "ExactRepresentation",
+      "source_sha256": "84c70786843e272dc8a67cb5abff313adceb2cbeec5348c50fc5f24d1d806267",
+      "git_blob": "587bad2bcc08534babbd5f4daaafbde60c368d23",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/ExactRepresentation.lean"
+    },
+    "CoreMathlib": {
+      "module": "CoreMathlib",
+      "source_sha256": "262e418111fbcd4d40b6e2cf65111a57315a24ab56c8c6bab683a737f2b321b8",
+      "git_blob": "7904e74f1e3b90966f1de2cc464b26ce1f995c16",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/CoreMathlib.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "CorePrefix": {
+      "module": "CorePrefix",
+      "source_sha256": "92b5316e659b0dc11cf437285a51dbeb597cec60bcf082af91bc7fa4c9e4d7cb",
+      "git_blob": "c76e0f6e2a08ae534fd21958a787f4cc39756ff8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/CorePrefix.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "BitFactors": {
+      "module": "BitFactors",
+      "source_sha256": "ed84dbe658d70ca6bf064aabf49d5e518276e99f7eb3b5d2332d2705c7a9fceb",
+      "git_blob": "ddfb832fe2666561d8e36eebcded82726b27fc17",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/BitFactors.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "BitSieveData": {
+      "module": "BitSieveData",
+      "source_sha256": "43356b0c772f49ba4a977ec24b271b3f6364eade4ffd1f9d18a0ec5e9e435050",
+      "git_blob": "8e0c455796eb908fbaf2705d3011671bfb120af4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/BitSieveData.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "ShiftBits": {
+      "module": "ShiftBits",
+      "source_sha256": "49f3569533605cad30e994e25704cb78663affd42e6db048dce8ad97e8f16865",
+      "git_blob": "c8430bbd313d118990e91e93f5be92a386904c23",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/ShiftBits.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "PeriodicMask": {
+      "module": "PeriodicMask",
+      "source_sha256": "34aca0c6e30524f20177e41d31deab0a2754042eb1658946cca128ce5a4ee1eb",
+      "git_blob": "3801549599db98f11ca226a89409fbb7a950c0d8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/PeriodicMask.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "TranslatedCore": {
+      "module": "TranslatedCore",
+      "source_sha256": "5d5d7d1387513b1a54707dd21c309726ffb0edd8f73cb447ae21105541cada9b",
+      "git_blob": "19136bf09cc48a8b4222799254e55c1e3bc809b6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TranslatedCore.lean",
+      "log_sha256": "30ed82aaf612c87a5c4b4a2da300bf4fd8c93d6a031fe01dfe4fbe004594ba47"
+    },
+    "CertifiedRange": {
+      "module": "CertifiedRange",
+      "source_sha256": "f3f65b8594a912baac6643d9602d7770671ffbca1eac4e2dc5466975baeb63a0",
+      "git_blob": "0b008c9d0bba2a18f688060c2b6c29595eceba37",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/CertifiedRange.lean",
+      "local_public_receipt_identity": "1be1b135ddba3e859b51aae21f86f2a8a0f789559609e8939a95d3c6f9d81f82",
+      "log_sha256": "78bd4d5351237d19d856269bf375c5e150363e11877066f2b4dfd549415e63de"
+    },
+    "SegmentSieveCore": {
+      "module": "SegmentSieveCore",
+      "source_sha256": "8e4ed89dbf638ca415faf010aebbad5b14862c5fd033705b6907c7159522c16d",
+      "git_blob": "b12fef34492ff3df3c4e6ce1992e1119d5c6d182",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/SegmentSieveCore.lean",
+      "local_public_receipt_identity": "e5adc4918342966faaf9202532c714f6e64ed2dca534050d95effca77334e665",
+      "log_sha256": "c7fb8dca95a10c23a190a204f33465a0e6fffce346b4b8fe2ae14d671d54221b"
+    },
+    "GeometricMask": {
+      "module": "GeometricMask",
+      "source_sha256": "ce57774e408a938e718223e519e66675aed4c85cb342f7c323d3aa7aaf0aaa34",
+      "git_blob": "db95ff2d094d44b328e4b095e67ecf1ea3e83135",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/prime-mask/GeometricMask.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "OriginalIntervalGlue": {
+      "module": "OriginalIntervalGlue",
+      "source_sha256": "7a090595672082a1927142967944ef2af729cea91a668f438f5d7e7c40512c10",
+      "git_blob": "c405e722261065f8e2178f0340c71fbed123dedf",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/OriginalIntervalGlue.lean"
+    },
+    "FourMExact": {
+      "module": "FourMExact",
+      "source_sha256": "ec0a33069554adedd0f7e72f6063057d54150365b2bbeda4429fcba6cad00fd2",
+      "git_blob": "78d3fe9206ef2b9b1499ee853275ee07feecae17",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMExact.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMCore": {
+      "module": "FourMCore",
+      "source_sha256": "1154867ba1d4424aced6ebf0f67590cab70e28ab0e2eb0af7b8827bd494e6d5c",
+      "git_blob": "fb707a5de9d515cae7e8568946ea03d970754ce8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMCore.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMFactorCheck": {
+      "module": "FourMFactorCheck",
+      "source_sha256": "cf1f0a3dbdc306921101054d75b5386037141adeff5bf9e0686394b171cef379",
+      "git_blob": "7511db34d03ea37d3829fc79e9746ac49e647b12",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMFactorCheck.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMAggregate": {
+      "module": "FourMAggregate",
+      "source_sha256": "01ae1f108a4575ea914b106ac19ef409122ce0d7e2624f45c7851f155551be50",
+      "git_blob": "6be6c5c605f95268437946f2c83970975fa0faa3",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMAggregate.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMBasis": {
+      "module": "FourMBasis",
+      "source_sha256": "298b1b4c2c68e1c22dc8ef38fb59d1d6899164aa385a78dccb95e8af66c79648",
+      "git_blob": "6fc8125e112be4a36b4372512d88b40d8544d8ea",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMBasis.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "DivisorBasis": {
+      "module": "DivisorBasis",
+      "source_sha256": "470c8212fa368f0e5d8d8598a658d332137b003caf4df8f8a61c4cbf1fdd6652",
+      "git_blob": "05e2c8c173ebf7b4ee075cdb996542b35451f1dd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/DivisorBasis.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial00": {
+      "module": "FourMTrial00",
+      "source_sha256": "0d51a93086fe64e92e63aa037ab973a752ad899d09c04a07db99304fcf46d9ab",
+      "git_blob": "84c161a4eba536117bf40731b3b3ce63df99f134",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial00.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWords": {
+      "module": "FourMWords",
+      "source_sha256": "36018fd84baf63c026fad32eda15f253c227b2d636e515d3e183dcd8f531d9fd",
+      "git_blob": "22267eed29a3aa3b9539cb3bdb937c21cc84167a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWords.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord00": {
+      "module": "FourMWord00",
+      "source_sha256": "e02b0e34432f26035b1096faa1b6a207b371a57b9d9f7d8086c7091070e46093",
+      "git_blob": "3f221d96082676e7306d89f820a004ab2b95a0f8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord00.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord01": {
+      "module": "FourMWord01",
+      "source_sha256": "94eb83a962e05907afa3c5a582aeae71ece7360b2cfac49c354ae47f87769813",
+      "git_blob": "007ddd4c262ae753af0f66999881911245e3b306",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord01.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord02": {
+      "module": "FourMWord02",
+      "source_sha256": "6a4305adf31f42dd92135112ca3fffa39c4d550a28f522d53e27fd7df2ed39aa",
+      "git_blob": "569eeea77c44bad3ce55bfef16a0234c9118622b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord02.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord03": {
+      "module": "FourMWord03",
+      "source_sha256": "860770fb1525a6cd82a6b3561d1fb4b203fcc667e4637afa31fa4e35905556b3",
+      "git_blob": "c0dbacb7f2cdc51a520367bfa12d405b5d832c43",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord03.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord04": {
+      "module": "FourMWord04",
+      "source_sha256": "8adeae6711d95295cea3a8ffef4841b9e566a18462e62b7762b99c0e2f52f5c5",
+      "git_blob": "1a0d10f3ef7527cba928ef3f29386f5ee8680726",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord04.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord05": {
+      "module": "FourMWord05",
+      "source_sha256": "77c54604af434418dc7cf53396268e057d33b672c38f545e4214725d50c664e5",
+      "git_blob": "364804ca51d03f1e8e1df1c4f9c8cd09aebcce02",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord05.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord06": {
+      "module": "FourMWord06",
+      "source_sha256": "237b3275707a192a6102bcda519c2ecfd0e01ce8042fc49ba0f3783e9e73e840",
+      "git_blob": "6bb0f82e9cc8b0846feeea821976ed13db6eded1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord06.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord07": {
+      "module": "FourMWord07",
+      "source_sha256": "96a92573c8e2290002368516411d975e7d557d77dc1ad797739b7fd376cbb4bd",
+      "git_blob": "3e77ec78b5fc0b7c068dfea48452cab10cef3cfd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord07.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord08": {
+      "module": "FourMWord08",
+      "source_sha256": "959f3abb1c5900eb816bad3ac2f1a707411f88c5fd597a1e752d59ddb6312065",
+      "git_blob": "953e61ffa0ac96f636e98f7cf2e56c12bcc9fb38",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord08.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord09": {
+      "module": "FourMWord09",
+      "source_sha256": "46b570358baf74d333fc2aa836bdd67dc54daee00feb09e6d25ac4fabaf937d1",
+      "git_blob": "7d0a966994e54ae80ef4d7afdaa0bb5820e06488",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord09.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord10": {
+      "module": "FourMWord10",
+      "source_sha256": "274dfbf749b3a7ecb936b29e81aed6f3a4c2de7300f2583d791ac936c935ae50",
+      "git_blob": "a8a47fbb25c4a085d87112325f1de85819d325c4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord10.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord11": {
+      "module": "FourMWord11",
+      "source_sha256": "4ce5121fa9bc8a24d26ad6cc25c3d453c5ecffe167a0ad8d37ab9838f37b59a7",
+      "git_blob": "5f19e82c8780f177e29deb3f82a00b18e449b66f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord11.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord12": {
+      "module": "FourMWord12",
+      "source_sha256": "220cfdc0bb6bf62807f83c1630bab90a8e4d9094c0255ebc587cc70382ec73ba",
+      "git_blob": "97ddf4b5d61171e29ff77c82dff0b73bd0ed0112",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord12.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord13": {
+      "module": "FourMWord13",
+      "source_sha256": "6f6e0ed4aaa9ba3042fb4aee9503bbd72fd88d6f43d9033a472d578ba1759120",
+      "git_blob": "486a34422593e8a5980205ecaac06ad7b2037711",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord13.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord14": {
+      "module": "FourMWord14",
+      "source_sha256": "73cfd78b9c89ede64e103d678b221f60af29907572a196b49f6055b95500bc0e",
+      "git_blob": "8ca5fbe95b4bce1e149fd9a38b518b6083358e29",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord14.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord15": {
+      "module": "FourMWord15",
+      "source_sha256": "d05cfed7b0e42d91702b531398dcb0254543403ab52bee6e3ca52d01fea84562",
+      "git_blob": "c29d31a0097c89a2c7a474aaf8d2d9e490a74856",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord15.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord16": {
+      "module": "FourMWord16",
+      "source_sha256": "9bae509b0c325faec0288b8f2cba585e0a302eb2528c1ec6c98d166d22a20f11",
+      "git_blob": "987ee9193719b9ab45f7a21c04acccbb6e685a8d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord16.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord17": {
+      "module": "FourMWord17",
+      "source_sha256": "d77a3cf293453d342fb158fbf99a2f3c05e1d82cce279f1d3ff5374acc44e321",
+      "git_blob": "b16d36dca662cb9b2f8b03cb3b720e2a993f6751",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord17.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord18": {
+      "module": "FourMWord18",
+      "source_sha256": "2335a3e1d0462a2e6690efb6333489694396265638e92df8b0f4bb5cdb072d18",
+      "git_blob": "e1d26b9f62f5479e56381661a7bf3911dccad5b7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord18.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord19": {
+      "module": "FourMWord19",
+      "source_sha256": "e5b4436c7a97c4978b4a25420c4083eb05b8ed1defe5c15176a2b1e31dc37551",
+      "git_blob": "4bc2632c0f070b7c8198c8f4c44f7857f896def7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord19.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord20": {
+      "module": "FourMWord20",
+      "source_sha256": "9af1b12d7342a26096a8b5e26e89eb5af08618dd416dcef5b66be5b9a544c948",
+      "git_blob": "8f5deef546f44acebe112d32d2c09c8b8822a6aa",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord20.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord21": {
+      "module": "FourMWord21",
+      "source_sha256": "a15cea041b348b2db72b1074d43d86b8b98533d1ad6660e3b2d1afa5798c887f",
+      "git_blob": "336b8137552b3c6c6882670e1fc52e759f85435c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord21.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord22": {
+      "module": "FourMWord22",
+      "source_sha256": "0f7cc16ec44235c1000d2f005e8b37fca1414ab9d5eec40a3ba8739690042457",
+      "git_blob": "04a09f55ed3381d88772eb741888dc86ad0f5fbb",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord22.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord23": {
+      "module": "FourMWord23",
+      "source_sha256": "0627e3dfa744c9428ed1f79979b83a40459d6989260c0639355cd8bad51c519f",
+      "git_blob": "1665fa180550fc175e358abecc55c649d38ec7f7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord23.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord24": {
+      "module": "FourMWord24",
+      "source_sha256": "cede26d6ab9ac880556141588ca031f52ee0addd65cbc2cc8c8e95fc2173cbb8",
+      "git_blob": "10017ffd00028e8b339b30985203b9810e7b0ef6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord24.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord25": {
+      "module": "FourMWord25",
+      "source_sha256": "274d524882cc109b538c583647f247b07a55f0752c849d1451cae371c43c6cb1",
+      "git_blob": "ef3292fddb31efe14978ee34c1a924caedf2dd93",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord25.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord26": {
+      "module": "FourMWord26",
+      "source_sha256": "4ced83b0dce051668d57e30a391b3589c4dea317841ad5cd95a378c6764369bc",
+      "git_blob": "3dfdf7a6949ae228a3b59b2d4bdcfb54d1ce22f6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord26.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord27": {
+      "module": "FourMWord27",
+      "source_sha256": "6ce5d7b2c1d8e14afe68831c19664cf24082313085babf58826908da3ad7dc06",
+      "git_blob": "2d981966d00c9f7cb29ce39829ea42ee052a1844",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord27.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord28": {
+      "module": "FourMWord28",
+      "source_sha256": "a7270d89f77662ec74ceec8c44bd179a7e40ef54f83e8a9f5a3900d41b9458f0",
+      "git_blob": "84a1d2eaae1033d405bf64d8ac13c64a164e047d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord28.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord29": {
+      "module": "FourMWord29",
+      "source_sha256": "a7860e6931d484deb7a3f6e1a0b93f1294af977e718045f1cdd061e110ef6faf",
+      "git_blob": "a2ea94d4c9507fe652911d126cf323dcf345f676",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord29.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord30": {
+      "module": "FourMWord30",
+      "source_sha256": "82b54e9b1ab1d542f98d28d1d5d99ff739ae38918eab4dfa4e9271ab3f550132",
+      "git_blob": "e936653987f5a37f828728c6c4c4f69fd9f12ce1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord30.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord31": {
+      "module": "FourMWord31",
+      "source_sha256": "fb177a365dd38200966edef5a50c23f489d534579f1ca1be63df99d3f4ee9250",
+      "git_blob": "011ca1f29a949e69e4f3e2844d7b2af8022d527b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord31.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord32": {
+      "module": "FourMWord32",
+      "source_sha256": "c90b77feed3567455a91782296738703d1cb83cf7b1fe34d87c219cc942179da",
+      "git_blob": "3b533eaab6aa8dfaa0aa2b91c5eaecc06893b402",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord32.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord33": {
+      "module": "FourMWord33",
+      "source_sha256": "d1e2fc494b5a1fe7f9ce719e52bfe3562fc1469ab5c3a41ae61d3a037a4af90c",
+      "git_blob": "8b287d1242ea201a0c0f5c612a99eb9020e9e0b5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord33.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord34": {
+      "module": "FourMWord34",
+      "source_sha256": "63f309e12a57ca513c9a9d7caaf494397f1ae2708e634b30b20050495723a785",
+      "git_blob": "e7af8122af0100c078b474fefdc893b8c58f5704",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord34.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord35": {
+      "module": "FourMWord35",
+      "source_sha256": "edeffc71990232e7b07939bc04a76e0268226716b182e4b8e22bd70e5f7d85b8",
+      "git_blob": "90b8b3839a4b747701ac6843f98c66addee0a7b4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord35.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord36": {
+      "module": "FourMWord36",
+      "source_sha256": "f60fb670c72706e51117c067b5c48f1cbe7ac3d19c7836a336ee3b380906d59d",
+      "git_blob": "1925333064283dd12cf6492516d669a35b3e6635",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord36.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord37": {
+      "module": "FourMWord37",
+      "source_sha256": "38577041dc5166ba7a2c169c92145bb4b1c677beec228ebbb770add0585d4897",
+      "git_blob": "59e554c16069863927a486228898156fd7aa4dcd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord37.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord38": {
+      "module": "FourMWord38",
+      "source_sha256": "b809fea7fd57fa72850078f09aca9df945ad9b2bff2d1ccd199793777aa2b4a5",
+      "git_blob": "f7584080bbef225da0725b9c432a816236792de9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord38.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord39": {
+      "module": "FourMWord39",
+      "source_sha256": "34d9f7bd4591708bcab5b0d0f130f7f242f2b40b7f659d843193f5384809b6dc",
+      "git_blob": "28632879978e7f37ec25c218e5cc78038c311d9f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord39.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord40": {
+      "module": "FourMWord40",
+      "source_sha256": "8efbdf18055c910f9d31c59709d51df8a3fdd102843d7b3fed144fc139683721",
+      "git_blob": "1a2612fc4987016423be0c6a8b8027156003b1d7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord40.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord41": {
+      "module": "FourMWord41",
+      "source_sha256": "5497452552796b1ab34ad7757f392c6546b76d6ac164c9fdf56b74d0ddb96f25",
+      "git_blob": "221e5f04d1bf136ccf7cc1eb4df49c4c09018a4a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord41.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord42": {
+      "module": "FourMWord42",
+      "source_sha256": "e153c7466b71a56e88ee0eaf0e55a64c7df029562c7b52805442920230174627",
+      "git_blob": "d4ba7d8b9f59627d9b0f2ea6aa0c35d57af23892",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord42.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord43": {
+      "module": "FourMWord43",
+      "source_sha256": "5eccc9dde67fddf6fbb10380f6320f411884d0070673e483043b740e49d1bbed",
+      "git_blob": "e6014a20a4b38e12b6e551809ea966ce77666649",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord43.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord44": {
+      "module": "FourMWord44",
+      "source_sha256": "417e263c908dadf35f9241519899b7ed41c336fdc07f4b6fdb437e7881498be5",
+      "git_blob": "a568b8120cfd9a2a64f4bf7eab6ed756b05c7003",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord44.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord45": {
+      "module": "FourMWord45",
+      "source_sha256": "75f16f24b145ff0b0008d9dd094efaf62a4ef4c1862c8e5e18e5da04d1997579",
+      "git_blob": "a3e536a8f60a1b39f114f967b57502a78fe7be1a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord45.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord46": {
+      "module": "FourMWord46",
+      "source_sha256": "7f569f5164ed1d9d907f9726a1134018e5342aa707ade5f29fd5cea7878af98d",
+      "git_blob": "5079f905ec1460c1573dec5449adf67eb6316302",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord46.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord47": {
+      "module": "FourMWord47",
+      "source_sha256": "cf22c2cb68b0549f80a9c22967a91ec5e5b4f877b48e258634e8f913b626a670",
+      "git_blob": "02f23825364b6b84632f6164e8187080371d6661",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord47.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord48": {
+      "module": "FourMWord48",
+      "source_sha256": "9455d1ba5f8e0e817c774b9a9c0c5ecb79c30c5c54f3023195a56f67250827b0",
+      "git_blob": "a08d24b56f4a00598db33242769c05a86807c5b1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord48.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord49": {
+      "module": "FourMWord49",
+      "source_sha256": "02d76d91bac34be49226b9e64483994bf4b65e6433609941f7af9231f6471b67",
+      "git_blob": "8a49f127d8081fa91487f815c7908a9ad1ec35dc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord49.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord50": {
+      "module": "FourMWord50",
+      "source_sha256": "52491f39337888b7c240f59617a999acfd61b9a9c6a925a3a0762d4135a44247",
+      "git_blob": "bdff62df7a2c2b15264e30fe2873aac994e87c02",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord50.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord51": {
+      "module": "FourMWord51",
+      "source_sha256": "33c7f7566c953f55938d408366041858b1f4d299edd0a0931944a9eed9381802",
+      "git_blob": "4ac984b2d07356807b7ada6b1887bbe977694d4e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord51.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord52": {
+      "module": "FourMWord52",
+      "source_sha256": "f781cb2676982aa03b018fd202cfddfc29551f152e6c3e07cc4bc4fab66d0d18",
+      "git_blob": "2c28e696052778bad876549810da43c6a732113a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord52.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord53": {
+      "module": "FourMWord53",
+      "source_sha256": "b29fb6871375e6ee73ef3a527b1ab8467746885ef9a31c312544fee06bac00fd",
+      "git_blob": "fa372861755a0d728b8e3c6f439711557bc95cb9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord53.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord54": {
+      "module": "FourMWord54",
+      "source_sha256": "55d8cd5e00c26fb3b4885145489f23774dccf122c44dfd4c511281d2f21874ff",
+      "git_blob": "102fde7742c603dcf37929ef6e44c46a2645a226",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord54.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord55": {
+      "module": "FourMWord55",
+      "source_sha256": "e7aef34f68d3ce5ed35a5b3481a94451bccfd56301a0567f5c12ff0208d3af63",
+      "git_blob": "2bd75ede24f9380aa3f9aee434cdf6eaee2f3f37",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord55.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord56": {
+      "module": "FourMWord56",
+      "source_sha256": "1f0c094177346e38c3a7258a51aea9a8dd70396fcae3b58b64595ba0b16d6410",
+      "git_blob": "78763ef64f303bf0e77823c7f49b1ca0970816ba",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord56.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord57": {
+      "module": "FourMWord57",
+      "source_sha256": "4545b0e268763b47ab139d80af774721337193c3e2f1b4968fed873922b7ff17",
+      "git_blob": "e001141e896778646053cd07aa54c2802eee81fc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord57.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord58": {
+      "module": "FourMWord58",
+      "source_sha256": "08bbfd548f0e418e3b8ac0c0cb0a3320ef7befc4afa1a2fb47eeab00a65accdb",
+      "git_blob": "a2f949d893a6f7b6a1dbbbd81673424f55125aa3",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord58.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord59": {
+      "module": "FourMWord59",
+      "source_sha256": "44c93435361178c6381d46f3232a28fd1e3585e30912b2d7fb395f9db77cdf9b",
+      "git_blob": "04d84641c20d6fe175111a0922ba2b62e1c0c971",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord59.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord60": {
+      "module": "FourMWord60",
+      "source_sha256": "d6dcfc7a4105a94d8041c987f4cf746640358082be5c92790582bd4199821901",
+      "git_blob": "f94435cad90f4263ff1177f1d9b011554d9e10ad",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord60.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMWord61": {
+      "module": "FourMWord61",
+      "source_sha256": "8c90abd45d5739f5b4db0ee01c659115ef98542270a4d989d76de4fe7cd98f01",
+      "git_blob": "075f126820913657c2e250ff09f20aaa578329ca",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMWord61.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial01": {
+      "module": "FourMTrial01",
+      "source_sha256": "e58a3115dea2da4166e58b73cf345a4bb2c9dd928091bb021c9de1c2808bb37b",
+      "git_blob": "bb2ddea17d4f01bb74bd4578e1ef0e22cd233480",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial01.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial02": {
+      "module": "FourMTrial02",
+      "source_sha256": "320ed4f5eee7ccc1c95cc3a8aff80cb382f74ad4bcd5ed673a07f0333975f85b",
+      "git_blob": "0cdb27a51fae5a93e49b8e77b57cf0965a23539a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial02.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial03": {
+      "module": "FourMTrial03",
+      "source_sha256": "79bf9e592d868d9db38d61d69c94f9a8795a9751c74603ebae57a065335c8ba1",
+      "git_blob": "5572bc9a7b6c7054dc02ef6af97c8b1773f3e09b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial03.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial04": {
+      "module": "FourMTrial04",
+      "source_sha256": "b1440de18e5f92bdeabf2fce8f33ee63ef7be98f961a455ca5f0cd5f9aaf53ba",
+      "git_blob": "92be22f73f94d720e3f9146710782b7d492932e0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial04.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial05": {
+      "module": "FourMTrial05",
+      "source_sha256": "4b43d2ec17fc1093a19303e89848a127e7f3ecf4db8008c619f27b1cd0a7e612",
+      "git_blob": "22bfa853b0f8b6d27dcf1715b39d909d3178a922",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial05.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial06": {
+      "module": "FourMTrial06",
+      "source_sha256": "218f98b9586ac10f06f74aa55684fa615ccb88b566f1807265006c131208469d",
+      "git_blob": "84eb44ab3e01d5427e67c9db6b96791cd5953c10",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial06.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial07": {
+      "module": "FourMTrial07",
+      "source_sha256": "1bbef7719efea700924f4a8676f6acc60c1a915f76caed9faff0efe55a6c3333",
+      "git_blob": "522ccd7788bdd4a47154c3ab4a42d241fb2dc5de",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial07.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial08": {
+      "module": "FourMTrial08",
+      "source_sha256": "fba40584b6703e6056b93aaf0b356bcee5f0569b94ba9ad2350491a023fe2b49",
+      "git_blob": "2d1ee4ab0cd1d89b5020aec9c5e7c3c544d1f23c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial08.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial09": {
+      "module": "FourMTrial09",
+      "source_sha256": "53cc96c9477f8ce95f40a6ebb5f80cdf1da106d45b752e49b8f026aed4b77eee",
+      "git_blob": "93380aa65aa3fb889da08cea8dd3eb25c40451bc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial09.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial10": {
+      "module": "FourMTrial10",
+      "source_sha256": "d196c334dff7caa09ff2439bc7cb6dd00dbb00e1d10e3ca8624f050506f72f23",
+      "git_blob": "939c9b1f35e16070c7cd13d410ad9ced1c5f4f4c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial10.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial11": {
+      "module": "FourMTrial11",
+      "source_sha256": "0f0b6795c56931218ca963f3a75416276ee4322600e4a33434b9bf29faf64439",
+      "git_blob": "22a5d360b702080ae58de6b85b6fc7e3709bd032",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial11.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial12": {
+      "module": "FourMTrial12",
+      "source_sha256": "86bb78a08272bcbe64c3463a3b7ae26c6f4a14403f7ad673d91cd14ffdf5fbdb",
+      "git_blob": "fe3aa79cffc3b3a7acc66a5d4fa87d064aa29c7a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial12.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial13": {
+      "module": "FourMTrial13",
+      "source_sha256": "bfc2f24ccbc0f744972dd1cb6ea6cba6591e0568d44b165d33b23d5931ed9779",
+      "git_blob": "e09a2b6b624dfcee1471fa45cdbef3aba935d79e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial13.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial14": {
+      "module": "FourMTrial14",
+      "source_sha256": "998983130b8bf4c04d88dcc3bb69e075fa2b24462ab5532c4619630d0abbd30a",
+      "git_blob": "24c2ee4dc73d9e6f89131bd4d78e2b662f27ac1c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial14.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial15": {
+      "module": "FourMTrial15",
+      "source_sha256": "986c31bfd105705c09d81cb5dcd774daaf18ba42d5a00f572fbba295f49f37d8",
+      "git_blob": "32ecafbeff985cbd4d66da2052e41caaa32e3cd4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial15.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial16": {
+      "module": "FourMTrial16",
+      "source_sha256": "372273e7b9aed466da973e210c64d8641b76cacbd08557984035a75a019d3645",
+      "git_blob": "6ebd199975a045724d37fefa3d550337aee4ca79",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial16.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial17": {
+      "module": "FourMTrial17",
+      "source_sha256": "ec1ccf27d1b2d930be1adc5eda89f3ecd8711ec59809dbb48e9836005898cd93",
+      "git_blob": "83fc2736146b5b7168317dd6fb08775d6a381ce0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial17.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial18": {
+      "module": "FourMTrial18",
+      "source_sha256": "0e45abb3a5a43ca1930aa920b91ba9d495b77651dae27c23ea77fe987dc069ee",
+      "git_blob": "5ea0f1b733609afb13e16a3935937a69185ec6f0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial18.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial19": {
+      "module": "FourMTrial19",
+      "source_sha256": "bde63701734f74dd2a830a015ed045c4d0f6ef84781ef6cf2445603f14b7e031",
+      "git_blob": "84b8411871e96aeb57af138789882b066ab1b36c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial19.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial20": {
+      "module": "FourMTrial20",
+      "source_sha256": "0a3276edb9916cc77a794aaaf24ece43d0c528956fa4149d81e66abc9dd9f402",
+      "git_blob": "3eb4de4f73515df5f52c0a7599b9145321c1aafc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial20.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial21": {
+      "module": "FourMTrial21",
+      "source_sha256": "37469b61314b014e0fac9235c31ad8d5cf2ebb60b288ffea8d0e7b183b8679a3",
+      "git_blob": "8008e31f958d5898415b14961840b2360e8e0033",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial21.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial22": {
+      "module": "FourMTrial22",
+      "source_sha256": "324449eb2fde8db955cb7b958f3a48cf68246daac62e67c1ca97f336db28a4c6",
+      "git_blob": "2f79770d35378e7aa6f36427f0d0bafea263a4f2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial22.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial23": {
+      "module": "FourMTrial23",
+      "source_sha256": "61ea7aa3dc60069d6772629141fe9703a5cb8bc1eb0f42d941444e6e12b5e8d0",
+      "git_blob": "87d06eafe0af5db762e9dd53e385d49abc9722e8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial23.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial24": {
+      "module": "FourMTrial24",
+      "source_sha256": "b7ab8981d78a89e26a7e5e7a28bc0d975b2f13ebeb7a72b1a532f7e6bd868246",
+      "git_blob": "bed98c26fe0190c25f23cd444a87d7dbb9c2e9ab",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial24.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial25": {
+      "module": "FourMTrial25",
+      "source_sha256": "c5b098ace4c47f356c4a8f8d48866cf1ed60f48ab98f9aee74fd6d05f0700021",
+      "git_blob": "b8c30bd80140e20e72b88c0e4f82ce8ca4f1c6e9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial25.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial26": {
+      "module": "FourMTrial26",
+      "source_sha256": "c1dae3bd143bcff3a1f5bee6ff7ab0f61aeb9f1ac4938eeab343995cd2acef31",
+      "git_blob": "2de3728f6edb68dc425a23b5696891829a2be445",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial26.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial27": {
+      "module": "FourMTrial27",
+      "source_sha256": "179ebf7288e722b5444f8caa78f3bcfe11f98305db5398539fb8d82ceac84918",
+      "git_blob": "4d82ebb8395d2e41548a57ffbd2ae95c8663d085",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial27.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial28": {
+      "module": "FourMTrial28",
+      "source_sha256": "d32b8774b34a91a84b1817eee94eb5cc26ad9eca0bf9765049a064f13a97ae83",
+      "git_blob": "0e24d7a1e180c268001c06cbfc9f952279fe7a38",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial28.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial29": {
+      "module": "FourMTrial29",
+      "source_sha256": "e1a850b36bce9e4d771d528c62e265c2894abba7856dfb301b485c0ffd9f136f",
+      "git_blob": "d0832afcc283476d99fdb8f2a64520db3e0ae422",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial29.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial30": {
+      "module": "FourMTrial30",
+      "source_sha256": "69c21c1cb265b1b124bac1ee96b95c0044e2e999333d44e9f3d106cac299e92a",
+      "git_blob": "8148cb1a7e1fdeec53eaf01c3e4b2df0f7c98ddd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial30.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial31": {
+      "module": "FourMTrial31",
+      "source_sha256": "60e38ef50d3ce5ac2be4c40cbafae6c2edb3047dfd8403a7be7867a1e20ccb5f",
+      "git_blob": "de0109afd766ba7144c5ddfa97491440b8fb57f6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial31.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial32": {
+      "module": "FourMTrial32",
+      "source_sha256": "cfbea25fee12d0603aba58398464bc8a6ed9ff3fc0eea30db13f11a97e257aa0",
+      "git_blob": "753793725c14bfb15bd247114062ada8d34f8c32",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial32.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial33": {
+      "module": "FourMTrial33",
+      "source_sha256": "30486a355310f9368fe4ce296064276de5d21205a7caf2c582eca736b4b47f82",
+      "git_blob": "c8a1051483f1da00a11f38ecebb12ef9196a9ee7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial33.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial34": {
+      "module": "FourMTrial34",
+      "source_sha256": "a07cf7fadd328ea38343c39610c359ccb2ab9c3ef42c363ec80fdeafa1739007",
+      "git_blob": "9188efaa3842e16bed0d17e7e3d2c61b044c4660",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial34.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial35": {
+      "module": "FourMTrial35",
+      "source_sha256": "8e4479bab4e34e1e90ef0494607d454df91f5a3c063f4117e776c0684a8edc0c",
+      "git_blob": "21bf62b23696939a8763ced4f08e947aea8f8e1b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial35.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial36": {
+      "module": "FourMTrial36",
+      "source_sha256": "7a404c58a658a45d0c71fe4539eae32d258a042ae8957b17e033b23b162cc4a7",
+      "git_blob": "ca08fb6ce5053a28a18f5cae4c382e5b808b620c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial36.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMTrial37": {
+      "module": "FourMTrial37",
+      "source_sha256": "cbf9ce8c0405702be625cdf705bcfcee7faffb74895151c311bf9c12844dd7ca",
+      "git_blob": "fd80e1d59dea280c01d01a465f6967c69fdf86ad",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMTrial37.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange00": {
+      "module": "FourMRange00",
+      "source_sha256": "ba97f72d2af99b19f7b4ab8a52cb215fa0a75f071dd921a8dd96c9d39739728e",
+      "git_blob": "aa9646b2402828ca05852173bc1443b47921bc28",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange00.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange01": {
+      "module": "FourMRange01",
+      "source_sha256": "273a513ae4ea42e774726fc2a4bf0f52fc2b2aad627df6b56c28106321ddac02",
+      "git_blob": "f05ebd363708d774739ea1f991aec53dffa8e43b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange01.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange02": {
+      "module": "FourMRange02",
+      "source_sha256": "d0e03c543e7fffa92fe241e00f8facbf9c7fa2313ce161964f7915958ce2c715",
+      "git_blob": "cd794bed15a02c8b931ce7a308962d3a8deb7cef",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange02.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange03": {
+      "module": "FourMRange03",
+      "source_sha256": "26f551cb7b2741377db4db94c2ded705a91b7ee2bfd9b2807ff4c67352aa16b3",
+      "git_blob": "71b2e206efff33b90646208e5c06efa9f35e3e2d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange03.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange04": {
+      "module": "FourMRange04",
+      "source_sha256": "4a86543b516f097841403c47cab7e284ab731ee8605339069d7a595483623870",
+      "git_blob": "34ab757081b7dcea7227a4c89abc9fccb7f7d53e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange04.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange05": {
+      "module": "FourMRange05",
+      "source_sha256": "007c67d19878eaf80de5fd9f3475620c566e3a8b16da7c30e847ac8338c057ba",
+      "git_blob": "7c96016291318de1f73781cdb990f06c1ddd2a4f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange05.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange06": {
+      "module": "FourMRange06",
+      "source_sha256": "61d16f7984b0138b509871a3b76427f530bbcdfa7ca57feee5a1cf72a6384005",
+      "git_blob": "60bef6f6b8778bedbe4d5c66347aae44dad8ee4c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange06.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange07": {
+      "module": "FourMRange07",
+      "source_sha256": "c40ba50e63b4ab8c740f71ca4db6d4358da5805a301832f01547a232baa45ebc",
+      "git_blob": "05e7788da1cf1081ca98ac31477f4c7c2abd2198",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange07.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange08": {
+      "module": "FourMRange08",
+      "source_sha256": "fe90acaed987a6c5372fc6b76176096f8b1ab0a951ee69e5f0f414b13670a290",
+      "git_blob": "82d7c650caa4d63f0917c8ed56eaf501c6b9cc5b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange08.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange09": {
+      "module": "FourMRange09",
+      "source_sha256": "318de7611f988b375baaffc490bfcd064c316644a302949fb7b24c338808d313",
+      "git_blob": "1345656dbf87aa1ba981ba49586e0725d5c33c92",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange09.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange10": {
+      "module": "FourMRange10",
+      "source_sha256": "0e736cbdea203a8c2a7a3149790e09d015c9cd7ea8c136a140090ae11c8bb5c4",
+      "git_blob": "a6dc8f857023f938389961318805b1f1646dd293",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange10.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange11": {
+      "module": "FourMRange11",
+      "source_sha256": "a70d2929ab103f5d8716031c8a89a5c1c65bc5fc6b92bdfd4d247533509beda6",
+      "git_blob": "b3ed773bbbed701680adff835ca405d5e68774f6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange11.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange12": {
+      "module": "FourMRange12",
+      "source_sha256": "26eed47c21904a013a20188facd47018f67f2b2bc671bc3500263bd289b22ccd",
+      "git_blob": "a8552797dff4cea1441cf078ad8fad2c940ac63e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange12.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange13": {
+      "module": "FourMRange13",
+      "source_sha256": "7adcd9f066c31b5c2e1103fcb70507163e7cc8008811037c506b55f098d3f1a5",
+      "git_blob": "84a4459f94c3004fe0f58c0bf9ca224a28039699",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange13.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange14": {
+      "module": "FourMRange14",
+      "source_sha256": "90ab7c1e8c76eaf02fa81ec3de370b3670b89badf1753aefd609576dae37c5c7",
+      "git_blob": "ab2f990f67f6cd7fbafcac3fc03184d925f1db94",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange14.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange15": {
+      "module": "FourMRange15",
+      "source_sha256": "f0e688893a400f237fab0abf4334dc70ad5a41ee4d6693db229bceacaa59b0e8",
+      "git_blob": "bc24d9513593dc2aca2f3d5414f1d99bc809da9a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange15.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange16": {
+      "module": "FourMRange16",
+      "source_sha256": "f4dbb1a436b89ea1aa1ac6327d0c2f7146db30c3b3787cb8f4458c44def7cf9b",
+      "git_blob": "0d172dd516b083ca91922b245be956251f90f7cc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange16.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange17": {
+      "module": "FourMRange17",
+      "source_sha256": "253f814f218007a38d4500c5c4d0d1c82a5b5d3418d8db8bd66e462424f770bb",
+      "git_blob": "ff97b694a3d2c294c8c241c98fe17df89b98d66d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange17.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange18": {
+      "module": "FourMRange18",
+      "source_sha256": "95dd204a9a306746934ccb43c52987cef27b24cc91c3d9b779eb4b85dfc7f9ff",
+      "git_blob": "0532c597f26a34326c989adc5f4f19c7046e9540",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange18.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange19": {
+      "module": "FourMRange19",
+      "source_sha256": "c797ade2ddd410ad57bbc6f0d30924fe1bcd21bdc9dbee103d5bc4288741b8fc",
+      "git_blob": "84860974efe7082ee3fc83352dfa41300ab38909",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange19.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange20": {
+      "module": "FourMRange20",
+      "source_sha256": "ed7622cb1b1b3492f3aa1c568130e6cee1e62bdb2758b33f0bedb70b805cfb69",
+      "git_blob": "490a7606feb23f33b34889c83f77c3b1416d2311",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange20.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange21": {
+      "module": "FourMRange21",
+      "source_sha256": "f9fee101f049d460092e371b190cdbbf4ee5eb990bdfcac9f224840ddc57e6aa",
+      "git_blob": "015cf899b30fbe5d8523b70b831b7d4b9b5a5194",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange21.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange22": {
+      "module": "FourMRange22",
+      "source_sha256": "df8655301bfdf408338e0d173a0e1c6e83c30175828933b5a16703c241403087",
+      "git_blob": "fab122ac6fa7992d354b86732aafaa1462c65ed2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange22.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange23": {
+      "module": "FourMRange23",
+      "source_sha256": "82eba34aa53ee8139f36a92996ad0d29759a00acb797ea44f0f7db517521e289",
+      "git_blob": "81b41f39a4bb65e700d8b05370dcc6cc5dc7579e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange23.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange24": {
+      "module": "FourMRange24",
+      "source_sha256": "b11d5d98e9bde6a9868332b72b1bf0bd4a11e8768eadb4e452b4d994bcc74387",
+      "git_blob": "55fb1c19398f5ebecad527f1d7d074e8391c28cc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange24.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange25": {
+      "module": "FourMRange25",
+      "source_sha256": "7bcfedbe1d9e42201b2f0c7706e11af7ca187ad9c1ffcbed7b7e78851ec21ca3",
+      "git_blob": "c2b5a13b58d1932853d77f11e5b1540840c29d98",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange25.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange26": {
+      "module": "FourMRange26",
+      "source_sha256": "2b7f5512fd64c7e930f3cb51cf3b80959f9e9c28903a2644b573387ecd81b0c2",
+      "git_blob": "2a2384e63d5e84b3aacc0e18555eb944da0e502e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange26.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange27": {
+      "module": "FourMRange27",
+      "source_sha256": "a66cea0aad085ec8519bf1305e50c16cd417b2c4b5d361f58f374341fd58b4ea",
+      "git_blob": "1749a810344b4fd15e5407cbc393c1f91668032b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange27.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange28": {
+      "module": "FourMRange28",
+      "source_sha256": "bb3f1c107338d19563d819e424e411dbcba35bf5e2244441dc63b80d3c57b3a8",
+      "git_blob": "b24eeb072c55692c868662d1db2a599eb0dff251",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange28.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange29": {
+      "module": "FourMRange29",
+      "source_sha256": "341fd09fc94dd928bb5d1fbd56e96b22c9f93f28258698f502ac6daf77b079fe",
+      "git_blob": "6ce0b01ed18a23ed5ca551b1ad8cc2817f0ee81c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange29.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange30": {
+      "module": "FourMRange30",
+      "source_sha256": "0d83808e5345e4b30967a2379ed6700f3419934d9cb5529c86a2d0bee4926449",
+      "git_blob": "8c4c36d22a0f0d5e1eb71dac2f68dc7ac7b61f42",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange30.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange31": {
+      "module": "FourMRange31",
+      "source_sha256": "2b519aa3773d8a697e158d9612fb1bb6e76b65c55abc996d4986aaf87303a1db",
+      "git_blob": "76c9517734cd599a8aae01343500bd01228f601b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange31.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange32": {
+      "module": "FourMRange32",
+      "source_sha256": "c6e0be5937d2fc8324e13c01789d58df95989ced1ce839c75e9e6b04d332fd0c",
+      "git_blob": "2f989d7347bdc5039225bc760cc9bf42d839bb47",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange32.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange33": {
+      "module": "FourMRange33",
+      "source_sha256": "406f023c423da8501179ea6011fbee9f73ebd82072dab00b2f6564fd31e95c36",
+      "git_blob": "2b9da062460c6e0140d25dc496552ced8d2b1d8d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange33.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange34": {
+      "module": "FourMRange34",
+      "source_sha256": "ed360ee05e1c584465ed28aee153b0de7be05b71628948ee21ba4018d47267b3",
+      "git_blob": "8dc15cb5eb43e626db16c5996b74f0cb7f561720",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange34.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange35": {
+      "module": "FourMRange35",
+      "source_sha256": "6d37ff6f2d5402f0f915e4242319884ee572dbaea55d3bd919684c614823d599",
+      "git_blob": "9c93f8cc5d5952f54968e29636a8e12c7764bf31",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange35.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange36": {
+      "module": "FourMRange36",
+      "source_sha256": "38926ef54a3385f260f27ac51607919f2d48065ba12da79899a1c68f591c1530",
+      "git_blob": "cbee0eaa7bc3a1807a1df6989f23210da7ad0a1c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange36.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange37": {
+      "module": "FourMRange37",
+      "source_sha256": "5d6998d19441444eb86cb0d2a8795828eccf93f8672b72e8416b60311401da64",
+      "git_blob": "905fdb818e5f3cf164dce5f85370aa85e38f2e90",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange37.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange38": {
+      "module": "FourMRange38",
+      "source_sha256": "b6fea6ff5df2bc640d1c75adad83eb91955f11508240d95f00e78e60acc0e0f4",
+      "git_blob": "0debfb9e7d26fca4907fe5672d8c82bdb527bba5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange38.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange39": {
+      "module": "FourMRange39",
+      "source_sha256": "5753655af2b71e57e95638f8c7210dd9dd87788e2a60dc28bbefc3231e08c91a",
+      "git_blob": "99eeb9f19f0e5226736a4c38a4510eca0c7c6db8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange39.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange40": {
+      "module": "FourMRange40",
+      "source_sha256": "531fe683334363d17d2354f37a059ac0623bbc6b0f565c7d45034d30fb78ccd3",
+      "git_blob": "832bff886ac92c0b83541a4544010ce7df3d9259",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange40.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange41": {
+      "module": "FourMRange41",
+      "source_sha256": "80fdf674cdc3415788c366dadb371affa46d83d2d48999cf5b729388c2424abb",
+      "git_blob": "050e31fac5c5bb033c5ad6f7b3b7ad9b09ed7cd9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange41.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange42": {
+      "module": "FourMRange42",
+      "source_sha256": "f018dbdb018ab930ffe62834a5387778adabf5158afd08374b4ffcee50edb6db",
+      "git_blob": "f0db1bb4f1b9bfcac4fc41ee25230a80ac345fc2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange42.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange43": {
+      "module": "FourMRange43",
+      "source_sha256": "985addd1ced898705c76d23c9e2b9ab9fc947f937c829931de5d185f5ade9925",
+      "git_blob": "1f63e651243787908d591f6e203f7596053dd214",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange43.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange44": {
+      "module": "FourMRange44",
+      "source_sha256": "a459b93d40d7c49c83c52f958fbde82fda3ab4928fc93a90c0bee3753e8bcf41",
+      "git_blob": "70b59fd759632d29f7b5551b6847d53663f1d1f8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange44.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange45": {
+      "module": "FourMRange45",
+      "source_sha256": "252c0b9e3b7ca061b9bfdced6e3a6b5d2c3c84d22b7e8c5d8c84c8652c4a6dc1",
+      "git_blob": "f2a794862fc6243ad762fecca62203d9c0b596f9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange45.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange46": {
+      "module": "FourMRange46",
+      "source_sha256": "4433fb3c53c0ef1a8f93b63de31e275fc08d1eff68cf4108329794be42893c2a",
+      "git_blob": "aabfaa9f091b5edb7ca2d8f4836fed25f07b9c2a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange46.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange47": {
+      "module": "FourMRange47",
+      "source_sha256": "25243c2d1e33eb82e8555ad13305ed4d38ad38edf40fe918b9204675216fc671",
+      "git_blob": "d86a6d48f4ec0d52ca210bdd75de92ef028c0ffa",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange47.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange48": {
+      "module": "FourMRange48",
+      "source_sha256": "6f80a13ef500c29660e092fde4ad54a77a41f835a42e1a496fbef9c8fb192db6",
+      "git_blob": "fb3b5fe2562afbcd1250d52278b79056a8af978b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange48.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange49": {
+      "module": "FourMRange49",
+      "source_sha256": "37a35857df838c87a9af885cb335a274eaf3f2211dd3639e06a15790edcfe5d6",
+      "git_blob": "982dc6d162833870ba6a790919c4b1f2799800e7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange49.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange50": {
+      "module": "FourMRange50",
+      "source_sha256": "568faf16c77ad39b92045f5b092db757e5a3f6a8e6c86f39e7dab12df611d3dc",
+      "git_blob": "d90302ebc03df025b09f620083be72377224f171",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange50.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange51": {
+      "module": "FourMRange51",
+      "source_sha256": "46b58376edf24a0e6494b26bfd8a98bca7b5c196f2883986d03496f919cc2459",
+      "git_blob": "363aac8746000b5f78b9ecd82b745baacf74ea78",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange51.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange52": {
+      "module": "FourMRange52",
+      "source_sha256": "e37118cc9ac8ba44097b62623cc848cfbaa55378d0a51c2f8bcdd389e23db44d",
+      "git_blob": "4cd6c74c112bb6c01b79cacea52d4d7b6f8d680e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange52.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange53": {
+      "module": "FourMRange53",
+      "source_sha256": "40c787619ce2aa9896375d5ac75d6435417f739d3e0971f47f4f935d10bea801",
+      "git_blob": "17b884f1d5848a975b2ee0ca8ccf62c088956e7e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange53.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange54": {
+      "module": "FourMRange54",
+      "source_sha256": "4b569c4f1d7eab2e05f8b389f64f0b00ad3ce560bad901f82d96ad580b827b9c",
+      "git_blob": "8193404c6aaafe733e6e021de521db051e9d4224",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange54.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange55": {
+      "module": "FourMRange55",
+      "source_sha256": "e36b2fee347e06b817fca610378755da5026d8437da7d4fbffba5bdbaa88bf8e",
+      "git_blob": "ce2743a329abc9ec24b0d4756cebc7af92d00b2e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange55.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange56": {
+      "module": "FourMRange56",
+      "source_sha256": "56852fb4fa3c2374af9c6672c189a58de05155f9311b1813e8c144f9c4412d55",
+      "git_blob": "a90105d332f2eda7127dff97c1c9b04722dcf6b6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange56.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange57": {
+      "module": "FourMRange57",
+      "source_sha256": "c4ffa634f52add0e01f534fb964541a58f892cf0311844b79498caf2f057719d",
+      "git_blob": "4f852ab628290d71731766ad1cb66b02ddbd6fb1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange57.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange58": {
+      "module": "FourMRange58",
+      "source_sha256": "812649d1a28d2ce4b9a286cbf2d65c73a07a4bc308f29524625b89616bc1a42a",
+      "git_blob": "083303c386fdcf31ac559c979c2f9554df2b31a7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange58.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange59": {
+      "module": "FourMRange59",
+      "source_sha256": "8af681d47f5e9a6161f55228e79f3cf3e28b272d22a570b94c4364a81fb43294",
+      "git_blob": "67feda2c5a52ebdb13687752f38a0efff3c6fb53",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange59.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange60": {
+      "module": "FourMRange60",
+      "source_sha256": "ff38df631c2e9f97117bfbc40e9e5c02ba7fba2ff174d470f6e2bd7e839eb9e0",
+      "git_blob": "45a9c9b1f893f44ba85654e310528a72f230e8d1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange60.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange61": {
+      "module": "FourMRange61",
+      "source_sha256": "cdb2bff21d0836c0f3156c7d37a0468e1ba8911fadd0e727ac92b62f0d2f8af1",
+      "git_blob": "76761bbcc997dfe12f8d01ac2523b8159ea040bb",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange61.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMRange62": {
+      "module": "FourMRange62",
+      "source_sha256": "a40b1bf4a7bd5469a6fcbb12dcabeb36c826842cc40fe13799cb78946980f46f",
+      "git_blob": "e77ebfa568cead415089ad6a7f9ad006e06a8e04",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMRange62.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "FourMCover": {
+      "module": "FourMCover",
+      "source_sha256": "08dfe4e72e6981b853cbea3fa1cc442d40ff55f2d109c36e6c67468f4351f80c",
+      "git_blob": "bd4844de47fa518a6b75349acefec4cc53506b51",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/four-million-shells/FourMCover.lean",
+      "verification_receipt": "3b72024501443f9f61e703e514672d330094f432"
+    },
+    "SharpOriginalLower": {
+      "module": "SharpOriginalLower",
+      "source_sha256": "2918ca4deb577307d6e74833d8a3277bcb13d3b53663e3492c6bd83e37417395",
+      "git_blob": "77b28bb7b2019f96ec7a5527c120827fddcce402",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/SharpOriginalLower.lean"
+    },
+    "SharpLower": {
+      "module": "SharpLower",
+      "source_sha256": "8b452ce310207b68542dff3ab7c92343016b72e0ab46ac34b7ecc8c0b84a6747",
+      "git_blob": "6b42a29964e2664f22230fdf8ef7440ce26faf8c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpLower.lean",
+      "log_sha256": "a01e1153f8539900e6c70f783dafb3ce5ed61880d1078e35ff31afd3864d6e0a"
+    },
+    "SharpRows00": {
+      "module": "SharpRows00",
+      "source_sha256": "47617b1e6ba704d0b0f387d0a20f4e7b65b49d000263130b34c0799084f274ec",
+      "git_blob": "e536f0e37651b7b06b4e508b05e4ad8c684fc3c5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows00.lean",
+      "log_sha256": "7c094219af08a08f3cfaed643f928298cb0a8cf7be46109e9e21cd869f312611"
+    },
+    "SharpTable": {
+      "module": "SharpTable",
+      "source_sha256": "edfc980631311ed31c13d30118af8c2751caa3fd8bd41bbf1ebc9784c61a1885",
+      "git_blob": "3aa3dde821f02accf6213cd0e42ae6a6ce7ae80a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpTable.lean",
+      "log_sha256": "96b69d13358d3eb281edbc09c8631aad479ef6bc7ac775a95f5c5f924b8c8a4d"
+    },
+    "SharpRows02": {
+      "module": "SharpRows02",
+      "source_sha256": "03925f69a553be7efa9ad51d8249bc34f55ad36d06fd44df20b411c60b7b62ec",
+      "git_blob": "72c30daafb9ef5da91ec28f43e7a6ebe2258e3c2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows02.lean",
+      "log_sha256": "1dcc2fa5b5ad3a604ae0de3c1c3f0861a81a0b1bd6325359d9d16ff84676a5c6"
+    },
+    "SharpRows04": {
+      "module": "SharpRows04",
+      "source_sha256": "781930012b5da3f107c98524ec930a09fc4d6e1917b02d1c2d2d4364e853d5d1",
+      "git_blob": "60713833d72ade20627459e7a4d6bd49dbfbe7bf",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows04.lean",
+      "log_sha256": "932451c1899d12fafd24c60400d4318abb9607681934fa2397263217e53db621"
+    },
+    "SharpRows06": {
+      "module": "SharpRows06",
+      "source_sha256": "bb61f3c1d0181658638bbedf77e0001cac038b4a82dd7bb21d6db8f3b8c59fd9",
+      "git_blob": "029f6c9b0c0b2ad52b6e951e3d01588fd499e079",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows06.lean",
+      "log_sha256": "af2fd7f0abbfb8eb4d3280d2e8016d6177b9f5fafc0e113583b0e9caf5053d25"
+    },
+    "SharpRows08": {
+      "module": "SharpRows08",
+      "source_sha256": "b80f83eba7ff7e6b0bd5494679d1cad413250682dd460f05ee026b734e974428",
+      "git_blob": "f6aad4641c832696e3f34ae952292044bca8ec49",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows08.lean",
+      "log_sha256": "aa6a22f9bb73a3011208042b87135bb04f8140a7c321c086790c8d465a978c4f"
+    },
+    "SharpRows10": {
+      "module": "SharpRows10",
+      "source_sha256": "96397f5c93c21a20bcef89dd5709a3c77fbca92b76fbf427594abdfdd3a72ad5",
+      "git_blob": "9c4186c3666877ced024134cd320d935739c130e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows10.lean",
+      "log_sha256": "8accd0d1d481363a1c592914e3ca614f424b134489bb5947352f305eeaf20afb"
+    },
+    "SharpRows12": {
+      "module": "SharpRows12",
+      "source_sha256": "9396851873019a00e3ad564abf94ebf98723697f7d1cb19e68e395ab903501ca",
+      "git_blob": "21034bfbbe49301c47212ac5c23c677153703541",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows12.lean",
+      "log_sha256": "d4ed83fce18e7f7b7cd92ecbe51eebd1b6a251a26b917ab6973d9a2cbade5911"
+    },
+    "SharpRows14": {
+      "module": "SharpRows14",
+      "source_sha256": "ecdbd89b1b4b986d4785890f18fada55397f8d57f776350c2fe4dd1c7ef9c702",
+      "git_blob": "f7debf3c074e47a08fcdba2c83b240cc0b0ced21",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows14.lean",
+      "log_sha256": "5b29be4844e9352f09566f032e0d7f33caadd72404c77aebe4f07fd456e284aa"
+    },
+    "SharpRows16": {
+      "module": "SharpRows16",
+      "source_sha256": "187f13a6480d63cb8d1c4c703b127fdec4f972b0d464fe0d8827519dbd5380cb",
+      "git_blob": "15145a131dfdb76aa774201960b4677604fc06d6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows16.lean",
+      "log_sha256": "ee8b398d85d05f1db99b3a82f2ea745bf0d35f3f5ddc73447760ba4f3436d946"
+    },
+    "SharpRows18": {
+      "module": "SharpRows18",
+      "source_sha256": "41d6f398f1e90652e90e642b8edd2184833358a00a71bfb39fe8b0b947ee6224",
+      "git_blob": "c446d19675e50e63ee2d749685692a9bb117dd52",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows18.lean",
+      "log_sha256": "f47735fbf029f0eda5d7442169cb2fd268ed683ef065c1b80e51d7d87c08b54c"
+    },
+    "SharpRows20": {
+      "module": "SharpRows20",
+      "source_sha256": "0209bed67e0c13f08753bf7482bf4e715b4d3343549ca5e06580384a758bd410",
+      "git_blob": "31e16a55cc45b74a21a5d6e62f2b6f97b5baae0c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows20.lean",
+      "log_sha256": "eaac280dfe6170808f4a3d2205e0551d7323d056cffcdb380a913c61cc75d888"
+    },
+    "SharpRows22": {
+      "module": "SharpRows22",
+      "source_sha256": "194a5fa254d517aa85e8b358cb024c14db2b6c3ea8e62cc022baa692b96f2eb2",
+      "git_blob": "6b5848aadd097777a1523457c4e8d5208392b421",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows22.lean",
+      "log_sha256": "028fae61f17cb7f15da959b9529e48bb4d5f3c8e39d5eba6a008596b109acef1"
+    },
+    "SharpRows24": {
+      "module": "SharpRows24",
+      "source_sha256": "6dbc11d297cb474b5fc1d4d9edfc2c95884b974120632962f6563c1451a9c4fc",
+      "git_blob": "8d4061362b54485bf7369dc9ec9c7ba44e78bb55",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows24.lean",
+      "log_sha256": "1390f68befb4a3bf6f220c6e0b00d840522c56b86ead2bcfa073f216c70af4fc"
+    },
+    "SharpRows26": {
+      "module": "SharpRows26",
+      "source_sha256": "d46173c32643b458537c893f8ffd0650c19e6ccba9ec4cf7475a2d29c62887a3",
+      "git_blob": "2effd63bfed8ffb7d6c5b1c080b79bbbefa8299e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpRows26.lean",
+      "log_sha256": "6727a381eba30028f672665ae2619466324524c04795a03f5c58a2e26f3e3267"
+    },
+    "SharpOriginalBudget": {
+      "module": "SharpOriginalBudget",
+      "source_sha256": "dd3376f553651f6cc5d3f9ec0968d7679b8682f58784895c30dd2c6313f51f50",
+      "git_blob": "de477f13a7a7f770ee554f3e914885be148f75ed",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/SharpOriginalBudget.lean"
+    },
+    "SharpWitness": {
+      "module": "SharpWitness",
+      "source_sha256": "dc914c3b7a28f0984207a53c9142a06ac738df8d124379d4bcf20347048c3a78",
+      "git_blob": "4bb0fc8f68a3a232ddf198d1c5836951b860db9e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/sharp-replay/SharpWitness.lean",
+      "log_sha256": "b2f1093b744f25d094955839f3afe089d6f9c58dcdd7eab7a0d29a0a7f736ae7"
+    },
+    "Checked17504001": {
+      "module": "Checked17504001",
+      "source_sha256": "df475e88d2f8ead6225c729cec162107f4ba6c172f249a21de03aa990aff3cf0",
+      "git_blob": "0166e3347b138b7594ce9e5ff406b1e7c2123a88",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked17504001.lean",
+      "local_public_receipt_identity": "b8ab3a7e860b2c18fac78a489fc44f1e4e89d5b2fcfdb822e14255ca8e3e2d3f"
+    },
+    "Segment17504001Part00": {
+      "module": "Segment17504001Part00",
+      "source_sha256": "c9627e36b9b0785e8be75c62d4ae23c7652092ff5c0159d3d07006892b6aea01",
+      "git_blob": "e2e9ffc13f848d69d31ee42c90718be5a8bcc151",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part00.lean",
+      "local_public_receipt_identity": "5d1775c4ad8c38f0432e36038e7a1ac91a49adecb2cf03891d3bbaf36f310ff7"
+    },
+    "Segment17504001Data": {
+      "module": "Segment17504001Data",
+      "source_sha256": "a235edff00be445cd2f2db97e2408c40e83a2ec279e6cf431d9e4ad723d2d9e1",
+      "git_blob": "1dc41f5959a919dab17f1729c0d2e5dbee201339",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Data.lean",
+      "local_public_receipt_identity": "76f799e82b3304ea079ba3d2ab9c6b3f894e996bf9a0a83c2c756deadf76398f"
+    },
+    "BudgetShiftRows": {
+      "module": "BudgetShiftRows",
+      "source_sha256": "d29be1b07aafad15dc2d4e3fa4f0d88c9ca34866bced77e7f34023c2008c31a6",
+      "git_blob": "e371c9d62a8097fe4f92fa930e5b31b05398d172",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/BudgetShiftRows.lean",
+      "local_public_receipt_identity": "7de546ae83fc4590dcab4bcf34d3d7822f2b7dde423ac89a330cb22989915e4f"
+    },
+    "TrialDivisors": {
+      "module": "TrialDivisors",
+      "source_sha256": "bbfd01a703d9aff6b8d90df4bfcf06c46f16bc2d6050fdd7bdda85dda520fc44",
+      "git_blob": "b5c148d5e33f8876313acdf78d83ec1d86f68e44",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialDivisors.lean",
+      "local_public_receipt_identity": "627a05b041d3f8ec60c8f4a439268368ddf877b53cb4f1d93395905f2f88c26f"
+    },
+    "TrialGroup00": {
+      "module": "TrialGroup00",
+      "source_sha256": "4e911429c024166fee36581d4f2d1b65ffb322a44e05376ae50d614ce408fb00",
+      "git_blob": "15e6c8569df66b7dbd4fb5bcad9bad3ce700b4d1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup00.lean",
+      "local_public_receipt_identity": "6672c98b5e7001f80a485810bc8dbe0b9421071dafbe5012e61cb2830f59f8d8"
+    },
+    "DivisorPages": {
+      "module": "DivisorPages",
+      "source_sha256": "c4885c9d04e648400317d7ed8d8a07d2cb8c3c097b63468758311381294ab886",
+      "git_blob": "f16b06ccc21140a125570070a222eed6080348c1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/DivisorPages.lean",
+      "local_public_receipt_identity": "7283a988d14990be5c84ea529788b0e4a6b6ea11e90829ef0c53e179f9a40ef4",
+      "log_sha256": "f27ecb21a2384b44114ded8a36a53c2a3da022b4f612268eb580fc50c389d289"
+    },
+    "TrialGroup03": {
+      "module": "TrialGroup03",
+      "source_sha256": "48ed4a7750c1327a97ee068fbc630ea4f35dd3c421d99f52bbb5d6592f9e4ee2",
+      "git_blob": "faca3c57c644895f505ce54c8c9af4f73a7a7e19",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup03.lean",
+      "local_public_receipt_identity": "b4387b63fffa4fab5178fe8bc5c6bc2323e486d1d633e6423a8bdb14fae3dc8e"
+    },
+    "TrialGroup06": {
+      "module": "TrialGroup06",
+      "source_sha256": "805cc40fe979fe549589fc82855533b0c45d40ae41ca5586f4f2d9b48dccf123",
+      "git_blob": "23b855459ee2528d966a5deaee63f80ee70b6e8a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup06.lean",
+      "local_public_receipt_identity": "1b99eec7d43e2eb9525a33d5fd176b421f9cbcdfe370cb4ac6db77ddf6ea489d"
+    },
+    "TrialGroup09": {
+      "module": "TrialGroup09",
+      "source_sha256": "f6a0816b9416657de2f25723cb07c35fbfd2583075549b008fd360be997befff",
+      "git_blob": "5b4da7d9c65d3feb83d157acc573ddfd4ace8a21",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup09.lean",
+      "local_public_receipt_identity": "3ef06743fd1563651e3c86f55293bdfa8b521b8787ac0d119c7bd2919bc5924d"
+    },
+    "TrialGroup12": {
+      "module": "TrialGroup12",
+      "source_sha256": "4d00fe26e985c077979b31d7f4e4fe1af79ebb4f4d9ec6216312f44b511c7b64",
+      "git_blob": "5af95256a13ba7772e30f6758eaa8ef72cd23bcd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup12.lean",
+      "local_public_receipt_identity": "205eda83bc774e7062bd31f1eee500073e5cb30fc7b4eec6ef113de47fb14814"
+    },
+    "TrialGroup15": {
+      "module": "TrialGroup15",
+      "source_sha256": "2dc1aa63da7ea1337ebd1fb24e4c66cc7d717f5c04a4dbf4f808cdee97593371",
+      "git_blob": "1ff2a3eb73939f664d2f896915aa1c57013a68c9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup15.lean",
+      "local_public_receipt_identity": "0829eb9e0956480b2263913a96138974e932641bd786ccbe475112ba43987b09"
+    },
+    "TrialGroup18": {
+      "module": "TrialGroup18",
+      "source_sha256": "e70ad079c7d655f1e33d39fc072009e49aa0371bef7730a58f93e02cd01ccbd9",
+      "git_blob": "77c161e2b01146275efdf6381aebeb996100f014",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup18.lean",
+      "local_public_receipt_identity": "e2a33bc46097fe68ea386e4ea0da8699cea217860f5b7ec0a73197c327c253d2"
+    },
+    "TrialGroup21": {
+      "module": "TrialGroup21",
+      "source_sha256": "d7152ef7b6cd740f9dd2f39bb5e9b8a473af962bcb2aaf80c3a645e64a64fcd0",
+      "git_blob": "c1a97c75c7b09ee8229fdafd79b715f2182c32c5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup21.lean",
+      "local_public_receipt_identity": "02557f104845e8195ff24861b3a969fb6fe92e2b36e99a24522e170b1e27404b"
+    },
+    "TrialGroup24": {
+      "module": "TrialGroup24",
+      "source_sha256": "55d9ff9c8cbb11945565c56d188bc897daf95c2a6f63c0ed8dd6bd48af3bdef9",
+      "git_blob": "076d9c5f6f665ad03748d2ab879bdf287321e4b0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup24.lean",
+      "local_public_receipt_identity": "12c5366520587d664ec181bb31c7e49908ab26344ae7f2af0457f99b8a444d74"
+    },
+    "TrialGroup27": {
+      "module": "TrialGroup27",
+      "source_sha256": "0a40d5fc59cf64cac4a7a6f3357dc5c506c09e24e46593423be16e04ff0c7917",
+      "git_blob": "e3cc126ec242173a709a87720ebb0609ae369f9b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup27.lean",
+      "local_public_receipt_identity": "c26e24920958c68485ce8a8081fd3871d90221a2020812a52211a10811eecf5b"
+    },
+    "TrialGroup30": {
+      "module": "TrialGroup30",
+      "source_sha256": "911e25d7eefe0a5773c86485ff9c9f75cb8883138ee067b2bdd43eb86438789b",
+      "git_blob": "b06cb629d4914378746d8fb55bcb12c712a52446",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup30.lean",
+      "local_public_receipt_identity": "ade567088e871c067981ca39eed5c0d22b49d617aaee18a6f78b07c9011c6789"
+    },
+    "TrialGroup33": {
+      "module": "TrialGroup33",
+      "source_sha256": "00b8370087e6e00b00ceb2a2e7aab05b541131709d9776da9c85735160cb8103",
+      "git_blob": "b5f6906b46f53467c7321348ef5cb97dc8992111",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup33.lean",
+      "local_public_receipt_identity": "0531881838e0cf951db19dbd252737841ddc989ad130b2815ccacb962d9a7172"
+    },
+    "TrialGroup36": {
+      "module": "TrialGroup36",
+      "source_sha256": "eea52772a07e7ddd47ee79c3b953e02d4d48609cf9787aeae699109ed1c6b651",
+      "git_blob": "8c5fd2e0d49138663278ae6457e629924b74d517",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup36.lean",
+      "local_public_receipt_identity": "e2e3b8d70e0ab3df1b6c3a4c58e5b9e5ca897efe151dee1b7476230e4882d77f"
+    },
+    "TrialGroup39": {
+      "module": "TrialGroup39",
+      "source_sha256": "82e7b1e85174ec831906b4023006b22de71d60b68b6dec34b0609f5d1430e07f",
+      "git_blob": "88d47ff843cb621dc937b636282f0bc8b67f4028",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup39.lean",
+      "local_public_receipt_identity": "336654bf86611ebd295553852a5e4ea09007842f7b81fb45655e7cf50b74dece"
+    },
+    "TrialGroup42": {
+      "module": "TrialGroup42",
+      "source_sha256": "9cc85bcffdf09566ffd14a0610aac10c4d40d03aea3c2e6fbefe84aa29345adf",
+      "git_blob": "939c1fce64dfc9f1d4f5210ff8c0e6b8b919cd99",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/TrialGroup42.lean",
+      "local_public_receipt_identity": "4f42bb45ea5d39dd90defab387f8829a09c26ab741856c049752dba8bcb8d63c"
+    },
+    "Segment17504001Part02": {
+      "module": "Segment17504001Part02",
+      "source_sha256": "a7dcc2273a9bc731d1cc2315db07a71a71951e258fae6ae769ffabef642e5b76",
+      "git_blob": "c650c02d472fa8f4bf3cc7aaaeafc6afb1a16b94",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part02.lean",
+      "local_public_receipt_identity": "8ab2205228793c24827d918c1ad841395e803ea6424578e559bd87f417d09610"
+    },
+    "Segment17504001Part04": {
+      "module": "Segment17504001Part04",
+      "source_sha256": "2643aff48cac544f0fe043191f2b5a78912d57bc0a52293e4c04191b9ebce3c1",
+      "git_blob": "d7f262b1eadbd7551ac9e36a6ed7949ebded2915",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part04.lean",
+      "local_public_receipt_identity": "e52f31dc1beb9631bd72d685a1b419712d3de69e4d301c79e46a59fb1c43ae2b"
+    },
+    "Segment17504001Part06": {
+      "module": "Segment17504001Part06",
+      "source_sha256": "015339f0558303cc5823929d93f1a06e9fbc3dff5a40b5b700521948f226756a",
+      "git_blob": "cd737a11b5cf27cf329da86a01b3a5470f447648",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part06.lean",
+      "local_public_receipt_identity": "88e7341b43af8e5d9e18b0367db3ad0a69083cf32155de36965c381e151f2e33"
+    },
+    "Segment17504001Part08": {
+      "module": "Segment17504001Part08",
+      "source_sha256": "648fb42d308f7c98ea319338681b3c6197fb4d056c75cf9a5d191781aa726822",
+      "git_blob": "af161c966cb570214173c88d9d459a754c8b5a6c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part08.lean",
+      "local_public_receipt_identity": "f4d40ea8e516d40a1ba381f98add9bddb3eab4a06552c2b7fc6dad0352e3db10"
+    },
+    "Segment17504001Part10": {
+      "module": "Segment17504001Part10",
+      "source_sha256": "7b02fc190f779f8d5804a443da13b7a2723478edb858acd3981c8538aca3c0c5",
+      "git_blob": "0c641448ab56a5a15dcd6616be9d077f83026518",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part10.lean",
+      "local_public_receipt_identity": "111f17cd802ce221a94666dfa7e485624b57ce293aa3c4991381a0b6dd7d58eb"
+    },
+    "Segment17504001Part12": {
+      "module": "Segment17504001Part12",
+      "source_sha256": "e25a940625e6529254bad77bf75526d3ad1a132f285bb8c79ac8f030cd519675",
+      "git_blob": "19d59c31686e05a8e97cec015c9579b249c68d5f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part12.lean",
+      "local_public_receipt_identity": "0dc9351faa7cd0e657543cc09bb913ed1c6446ae1ce77cf4950cab862680f3d4"
+    },
+    "Segment17504001Part14": {
+      "module": "Segment17504001Part14",
+      "source_sha256": "3b77d997c1eea345dafc2c729542ca8da11c5c18e47443bd600f47777418cd29",
+      "git_blob": "d011f2046cd2d00906d6e07d2b6ac03ec61f5a27",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part14.lean",
+      "local_public_receipt_identity": "c0f8e32b72e8cf1c82f5679502e6a3f767c0c78f6cd512e1f506f621f23a7ff1"
+    },
+    "Segment17504001Part16": {
+      "module": "Segment17504001Part16",
+      "source_sha256": "c7810a3b751a9c58065e29283403e301888899d476f323c7305c49c64ee56e2c",
+      "git_blob": "262b05f35c1abdb40ffdb064c50c59d0e7d44d07",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part16.lean",
+      "local_public_receipt_identity": "7469095a136cea67736219f0fdc3d3e60bfa2fe78927732030afd128674be428"
+    },
+    "Segment17504001Part18": {
+      "module": "Segment17504001Part18",
+      "source_sha256": "4a3c35028338903f69b92f6a65a0678df318e3ef54ab7502ac38c1703a5fa73b",
+      "git_blob": "d4dc84a6c327fa2260a2d195aaeaefd42ea78359",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part18.lean",
+      "local_public_receipt_identity": "569fa000b8fcb6c5a01519a6fb31de1f74f88c52d27bea1803b33fa8483d90ad"
+    },
+    "Segment17504001Part20": {
+      "module": "Segment17504001Part20",
+      "source_sha256": "24a46cbda8d15d4185fe1adf77a3babb3cc8bd0bd84821f7bab7263d24aa3c19",
+      "git_blob": "2201334c599774bb66b38222ecb708548404a500",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part20.lean",
+      "local_public_receipt_identity": "08ed4e97214ed71aa4df474f1b1286777b94c398e3b1b02b8a6a384174ec2513"
+    },
+    "Segment17504001Part22": {
+      "module": "Segment17504001Part22",
+      "source_sha256": "6b9c092a1dc82869a46e524aff4eccbe345c907412dba2baf453453cbf7616c5",
+      "git_blob": "58028982f08642dd3e241c5f14aa4dd77bfd31b4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part22.lean",
+      "local_public_receipt_identity": "68b25964799043f6d7890ed885284106476c285c527f4bbf2f0624c56f6abfca"
+    },
+    "Segment17504001Part24": {
+      "module": "Segment17504001Part24",
+      "source_sha256": "60ab8b0863fd00b809a90558133f4249482f6e14999f22f48bc88334a14ba14f",
+      "git_blob": "818b79355a41e53c60fde9fcbe17be15d4a99b44",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part24.lean",
+      "local_public_receipt_identity": "fca9ff2914bad29849a4fa73b09904be6905eac35afadefcadf530fb61d6578a"
+    },
+    "Segment17504001Part26": {
+      "module": "Segment17504001Part26",
+      "source_sha256": "40d97d7e180c173f4227f8ba483a909fffae42698cc951b5256bf39b14c18d06",
+      "git_blob": "a96c25885d05cda2dde8cf9a967b1007d73b46cd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part26.lean",
+      "local_public_receipt_identity": "7dea7ed0053328d13941501fcce440705dfa478caab11ba2c1e138d24f074480"
+    },
+    "Segment17504001Part28": {
+      "module": "Segment17504001Part28",
+      "source_sha256": "8cdfb68cf0c6b6e3dcb3f3572be04f58448cdfdb8848bc7f82f66fa6b968b971",
+      "git_blob": "8b2a42381d5f7f9d741efe383266a7e09aa73390",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part28.lean",
+      "local_public_receipt_identity": "d7298e93f60cfad356fa75f8db237403d019614d4fbb5d4f62923f1cdc26d25f"
+    },
+    "Segment17504001Part30": {
+      "module": "Segment17504001Part30",
+      "source_sha256": "45ae2727f6808449064a1b3e23b8cb4c63a7b68592c007605e844e59f8e20805",
+      "git_blob": "d44ba5cb40be40084dff5240e222487759bb274d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part30.lean",
+      "local_public_receipt_identity": "1e5be9f1b5ed0891ae790594ff231255a7c98b98bb835297a06f205c0a4a8c33"
+    },
+    "Segment17504001Part32": {
+      "module": "Segment17504001Part32",
+      "source_sha256": "7f2255ecbc3176884a61d74f1a9733dfbfae1e7c6f65e6fbc1749a44c563bc77",
+      "git_blob": "8908269d2e7414ddaa842b63e241cc082ebf3e04",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment17504001Part32.lean",
+      "local_public_receipt_identity": "e8d5308d01dbb1a9486222de39c6fa1e9a2396acd2f6a6ce45f95fda55385de0"
+    },
+    "Original4104000": {
+      "module": "Original4104000",
+      "source_sha256": "dd2cdaec87e8466b9e897a2ab0627b5b8ebdbdb6aa003e8c24c44520f211d05f",
+      "git_blob": "1ac4a052265d45f33815884b4218647bf04625e3",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/Original4104000.lean"
+    },
+    "Checked4004001": {
+      "module": "Checked4004001",
+      "source_sha256": "8d0a7c48d64701072de44ba86defcaa0f1c470d227452b514c526e789730b48d",
+      "git_blob": "322f86a7f138e55a7fc164173141f393bd6e5e9f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4004001.lean",
+      "local_public_receipt_identity": "ad7bff3bfb480d1f377694fa8d853a1aa2a0a58702a04675212c57a24e6882bb"
+    },
+    "Segment4004001Part00": {
+      "module": "Segment4004001Part00",
+      "source_sha256": "baa1ac5f2352bfe63f12bb51fa6bd8af2086637c33bf40398e426a7e18f9d841",
+      "git_blob": "9836eda106bb90a7e4d7c34e4479f6fe90921d86",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4004001Part00.lean",
+      "local_public_receipt_identity": "80c7bf834336a079c52f8370658aa02edfe24b981bdd2dd0d42753c8aa25861f"
+    },
+    "Segment4004001Data": {
+      "module": "Segment4004001Data",
+      "source_sha256": "fe94823acefe5cac2b2f553a30fc37777064335059353f8a9c17a2b1eee69c0a",
+      "git_blob": "5b3309bb643b1c80cd8e1472127f1e51dd4bef10",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4004001Data.lean",
+      "local_public_receipt_identity": "fc25294a01ae1ed365a02650768ed97c3690428436f2b3bb88969013c8e80a50"
+    },
+    "Segment4004001Part04": {
+      "module": "Segment4004001Part04",
+      "source_sha256": "72ba855cc449abe2921a06b26014c523a45a089cc6eb3789db960a7b00161968",
+      "git_blob": "64f261ce309ec71c5c14ce58be7a755c1d623e87",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4004001Part04.lean",
+      "local_public_receipt_identity": "79dc9c9d1d85e6d809faa414dc4a993ed0ded8f99a38dc04d4378858af7671b1"
+    },
+    "Segment4004001Part08": {
+      "module": "Segment4004001Part08",
+      "source_sha256": "41577d476cf712b33d6750935b14fd79d1e6e82eb0dca865d994111baa608c1f",
+      "git_blob": "98e68ea422195a6fb1d4cc909deba501355e9c1b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4004001Part08.lean",
+      "local_public_receipt_identity": "7c0a5dd76c32a5a348e5bdc698e8ee00a745ad5a8200d85011fd80d1626a69c4"
+    },
+    "Segment4004001Part12": {
+      "module": "Segment4004001Part12",
+      "source_sha256": "2a6ee9a53cae3b3ef65e716b6a1b53a656925537c3f1d8e2ec60385e9e14ef9c",
+      "git_blob": "9e4acd5b1dc9fddb14d32089d0fb264a0a79b929",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4004001Part12.lean",
+      "local_public_receipt_identity": "8648dbd1d50b1f95b80ac5588fe52f55b5fc15c5ddb3cc54188e061905920c5e"
+    },
+    "Original5004000": {
+      "module": "Original5004000",
+      "source_sha256": "085d9aad766527e18d35116764f1f751514340212ced5c6311b5e48504203653",
+      "git_blob": "6c3f7f187517af2dadbec0be33a87354af130f3e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/mathlib/Original5004000.lean"
+    },
+    "Join4004001To5004000": {
+      "module": "Join4004001To5004000",
+      "source_sha256": "1808d59e3e1732e82aa365ef4ebf8872353fd4f6b3a3447192f1aa3c7badf5bb",
+      "git_blob": "59a969d943b451588d92d5d20f672ede94128fd5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Join4004001To5004000.lean"
+    },
+    "Join4004001To4804000": {
+      "module": "Join4004001To4804000",
+      "source_sha256": "908cc1f024c2c91d0b15588c3ae9269a156ef89c9adbc35310d0bfa6df55b3c7",
+      "git_blob": "d4d3b0db7f14eb944284156663407c106e47cfe2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Join4004001To4804000.lean"
+    },
+    "Checked4104001": {
+      "module": "Checked4104001",
+      "source_sha256": "79ab9b547870eef326f7ac5691817267a1552718880271fb407111a5f8be8585",
+      "git_blob": "b5047153323c3ebafae22a12aaa79758c841a2db",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4104001.lean",
+      "local_public_receipt_identity": "a840367c204fba15f6aa636d012f89b300c1a73101a90248674176e8dd7cc543"
+    },
+    "Segment4104001Part00": {
+      "module": "Segment4104001Part00",
+      "source_sha256": "711698f31ef99e094a41dfd51c0dba18a3c4cd969ebf7846bb8eb69f2d41f768",
+      "git_blob": "05d1c7e41740653297801cb1eb8011250a4f74c1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Part00.lean",
+      "local_public_receipt_identity": "2eb614148d9788073b6caf48234c9b5bfded4a1287ab7b6e4e9dcfa47c7d1404"
+    },
+    "Segment4104001Data": {
+      "module": "Segment4104001Data",
+      "source_sha256": "3614100b46700d5ac2d45e3134bc417dda0b89304d0930bba58dd24d80b27441",
+      "git_blob": "4792f13b394bdf75b2f73f898070b0254a33a166",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Data.lean",
+      "local_public_receipt_identity": "9f9eec7c041ce10bca51e764f6b9eaf087fb62d5a5c0e3a37ff9171876523d6d"
+    },
+    "Segment4104001Part04": {
+      "module": "Segment4104001Part04",
+      "source_sha256": "ee1e579d5b88ae252de45a31c69f02107631783d7e9e64ba85853f991de179f7",
+      "git_blob": "10830aebe5ddd68b5bb019cdbe0d0fe9cfe7a92a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Part04.lean",
+      "local_public_receipt_identity": "e8447bf6a9c6b3878994ef30f98b05e786afb94dd7b809494d81b67218afe538"
+    },
+    "Segment4104001Part08": {
+      "module": "Segment4104001Part08",
+      "source_sha256": "eeafcfad2f2a5bec5f8b16608d5a7e2e5f2b6c8c9e4c7727e1b7c1be2d8c1ca0",
+      "git_blob": "54af49e8c180abaebe1299f7b3fb810a624a98f6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Part08.lean",
+      "local_public_receipt_identity": "7f5e84c97fc0aa4c56cfae2aa0f926de07b8edd75a3e5b0d6c3e7e8faaa65ddd"
+    },
+    "Segment4104001Part12": {
+      "module": "Segment4104001Part12",
+      "source_sha256": "2e14e1d0a07e99fc97015bb8d1196872f55debf1a2e2d64d835b792f21921ecb",
+      "git_blob": "cc8fbd07a77f2a8f493fe4cf41894299b9937784",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Part12.lean",
+      "local_public_receipt_identity": "19fc127a65657e27b441679d87ca62fb7cf6fb7f19bc9256e2f3d3f8d48d3cc8"
+    },
+    "Segment4104001Part16": {
+      "module": "Segment4104001Part16",
+      "source_sha256": "bccafd74824730d3e00233abc206e4e97f1856ee22326f61d9c92d58d4e3ad7d",
+      "git_blob": "460253291c9e147c7f10865405cdfe094e8e81b2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4104001Part16.lean",
+      "local_public_receipt_identity": "cf97e43feef838ab4809e0826cc953dce82ca0a2221c9c33f77fb52dc0716b65"
+    },
+    "Checked4204001": {
+      "module": "Checked4204001",
+      "source_sha256": "d0c51b1877d2718ad8fdc73e793a87bbb0cbb2e911fe8bf89c6f1fb353eb39e9",
+      "git_blob": "2115b7678ff998094df646178b87c1aba0aba4e5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4204001.lean",
+      "local_public_receipt_identity": "b70b55f6bde06538d9934d47d3935d3b862e53e31b4228715413a83ac0697fa8"
+    },
+    "Segment4204001Part00": {
+      "module": "Segment4204001Part00",
+      "source_sha256": "00625aa1f623c4aad7512001822bdea152d373e9eec7f6c42ab6fc6e04bddaeb",
+      "git_blob": "98d05894b26056c009d6ad1cf2cde9cd83d56056",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Part00.lean",
+      "local_public_receipt_identity": "23fdaed642d96cdcfd5f6d9caa25ad571b27b54fc1060e7cf2b4a39b8c97b1da"
+    },
+    "Segment4204001Data": {
+      "module": "Segment4204001Data",
+      "source_sha256": "3fbad5b265de9a20c4cbe36fc659b92aba9ce0d0ed459e2538eb4caaf7b8e8e2",
+      "git_blob": "4dd79415164fcfa8f6e60de3e793673a5a62d05f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Data.lean",
+      "local_public_receipt_identity": "75eaca509eb5745ca49c4152988ab06b4597c8511d219b850b3de84d70f0c682"
+    },
+    "Segment4204001Part04": {
+      "module": "Segment4204001Part04",
+      "source_sha256": "14000ff20a942f077f496b6620752c2c1750c3c9c5270ca88ac3a574a14e5cda",
+      "git_blob": "4fcd2c98261a31e1b3c8db00d6aa8e2abbd0b21c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Part04.lean",
+      "local_public_receipt_identity": "1c7d37a9170f08396e5a4f45b3378e87b0c8698bb6dfe082e58f8801f8922132"
+    },
+    "Segment4204001Part08": {
+      "module": "Segment4204001Part08",
+      "source_sha256": "d837dc057491cb6c834d1a6adfee715aa7027a325a676ac429a8d483beec1ef9",
+      "git_blob": "615bfadb1f03cb80f3d60dd9976a9f4cdf59dc11",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Part08.lean",
+      "local_public_receipt_identity": "a97f6ed080ba9e7f333d4397a50bced86811bffffc4301bdb112ae739dd8e41e"
+    },
+    "Segment4204001Part12": {
+      "module": "Segment4204001Part12",
+      "source_sha256": "75bc3106705ce1db627830c4a790fc872790fb5c4cfffe59cea5a1defb8f9ce0",
+      "git_blob": "37e9b19531de53b4f85c9de1728a0142207bf5f4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Part12.lean",
+      "local_public_receipt_identity": "b269e7b07f453e9e931ca724848e6831c6af4cc3301dedbbdd70672ede8a89d5"
+    },
+    "Segment4204001Part16": {
+      "module": "Segment4204001Part16",
+      "source_sha256": "fda5bc42a111af9924ea45874c55377206b9c7c70d2f3fe96461f028568c2ef0",
+      "git_blob": "e6c2f362d0e20c4da8242623afd67e2196c26800",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4204001Part16.lean",
+      "local_public_receipt_identity": "f5ed61dc8b97318c527aa9f29a9e1d0deb6be930d226908976d305836becb305"
+    },
+    "Checked4304001": {
+      "module": "Checked4304001",
+      "source_sha256": "73892eba8d19c2fb7f5185a15ad33b5ce3a84637f4effb7e58e7dda610ae324d",
+      "git_blob": "4dd5f21251f7ba12f1ceac7237e5f471fcef15b9",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4304001.lean",
+      "local_public_receipt_identity": "b8d023d9c3eedcc10764f8f2a21853c7c8fed78b5af070aaed9f76e83ff19000"
+    },
+    "Segment4304001Part00": {
+      "module": "Segment4304001Part00",
+      "source_sha256": "25ac81c982d115c737507dbc5d2591a3532fa2f69b74d93134903d1333e549bf",
+      "git_blob": "628ca3bbaf570fbdee8e8af87faaf13f4036fe81",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Part00.lean",
+      "local_public_receipt_identity": "40d9c0ed423e9f07ef087cd8011557f09bfc7a2d083e49eca88dbdefa9316a19"
+    },
+    "Segment4304001Data": {
+      "module": "Segment4304001Data",
+      "source_sha256": "cf021e9fb31b0b49e5eda2190a504ffc76a20f4810da4bc872420148f558206a",
+      "git_blob": "23e05084dfe735fbbc9f076d05e4e574d3634e11",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Data.lean",
+      "local_public_receipt_identity": "7f869199da426b708b80fc0735b193ab2aef5d2249362112716d76d48918d347"
+    },
+    "Segment4304001Part04": {
+      "module": "Segment4304001Part04",
+      "source_sha256": "8b0525d0a90a18fea74a62d1fcb22ac6a36f0fc1b45ecb1e06195f0469a8b8b5",
+      "git_blob": "0bead17dd2d9d08ced8ee8d7362790fe176e87bc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Part04.lean",
+      "local_public_receipt_identity": "dfb7d20d6d2838af0b9839e88cdc332415ebc8c920e0b8b0798c40b8c8772202"
+    },
+    "Segment4304001Part08": {
+      "module": "Segment4304001Part08",
+      "source_sha256": "e5e1d20d2a079badb1380b81ff077f69ce2b409b2bc408f97f6a19b69a99285f",
+      "git_blob": "0cf28e8106792468cdc17decba37f84d11cb23d4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Part08.lean",
+      "local_public_receipt_identity": "67ead96d12187a995a76eaf95696c89183ab4b1aeb2ef6f7acf6e582f29abcd3"
+    },
+    "Segment4304001Part12": {
+      "module": "Segment4304001Part12",
+      "source_sha256": "410b88ca1acfe4d7b871462f807318669bb76881e1dcc4d2a3463913a3cfdd34",
+      "git_blob": "a1f378ce59722b73a5124bfbf2f015cf04033baf",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Part12.lean",
+      "local_public_receipt_identity": "11fe25e8725d22918b8d91102173b4617aaf1effa3e7333d52e0754d47659f03"
+    },
+    "Segment4304001Part16": {
+      "module": "Segment4304001Part16",
+      "source_sha256": "4106918d946614f0bf7cd7147b6ecf86a5f7a054f34cf6f94cd430fd33e28701",
+      "git_blob": "1feed8bc63de9ed9d2019dc74d1372209904fa89",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4304001Part16.lean",
+      "local_public_receipt_identity": "4f812bdfaa95479414232c8798c97e5e2d47d084c347bc7436026131b6bb53b2"
+    },
+    "Checked4404001": {
+      "module": "Checked4404001",
+      "source_sha256": "aa2d16df21de437ee055c13128aae1124f66c3abe54ee80bc103d2e2e76c28e6",
+      "git_blob": "883e0fcbf95657e350ad67ab55a3ea4529414e91",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4404001.lean",
+      "local_public_receipt_identity": "40b3ca41e61c48b37de4077b53c93f8a3a33f2dddaca862a5453f89bb729f363"
+    },
+    "Segment4404001Part00": {
+      "module": "Segment4404001Part00",
+      "source_sha256": "44b190cda8040350e73757dc715f3d33734af364336b886bd20ff7d2ff9b7f20",
+      "git_blob": "89845aa58b99e0365183f9671b3e6e0f005dd4d0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Part00.lean",
+      "local_public_receipt_identity": "3e6bb1f8c27cea6920fea8634cf5bec61e4872a0d918d80bb4848a1f04adfe3c"
+    },
+    "Segment4404001Data": {
+      "module": "Segment4404001Data",
+      "source_sha256": "e97e65a819beafb2c095e20acd7ecd2ddc9c39dc2fa3e33bfcf4c6bce69e6c6a",
+      "git_blob": "2cc2570b3787a97d50debf1ccec9ae1981308341",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Data.lean",
+      "local_public_receipt_identity": "fd7d1749c2dad4fc36d572fa1c4f060892f89e9803c6d185aa891ff7daae1214"
+    },
+    "Segment4404001Part04": {
+      "module": "Segment4404001Part04",
+      "source_sha256": "f87adfe8405f7afb3a04281ebcfc289c05c7b383fc479cab209a421ab8287117",
+      "git_blob": "c8d6c6d44ee7601cbd1b9e74acad187a356b41e6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Part04.lean",
+      "local_public_receipt_identity": "01f197af3bbf858cad51a9fbc659d555585ca343b4f5919cae1547454144778c"
+    },
+    "Segment4404001Part08": {
+      "module": "Segment4404001Part08",
+      "source_sha256": "d906796a0cad8e8242b42d7b732385281346cf0e865800229fc54fbc59a3b0d2",
+      "git_blob": "6595f3801f3bd872e48984d02428571d43a332cc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Part08.lean",
+      "local_public_receipt_identity": "b5aeb1bab9f528c579cbbc9e127863821927dbe157aa797e51e4a285ed18f1a2"
+    },
+    "Segment4404001Part12": {
+      "module": "Segment4404001Part12",
+      "source_sha256": "0a9c6f8bafd9c0ec3c29efd95ad72bb96a077618cdd2043e1e8516d6201bd753",
+      "git_blob": "8de4fd20f3dd8d817e6bec3bc68122b11d633dfa",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Part12.lean",
+      "local_public_receipt_identity": "5ff755e5224e86433af3879639469edc8c55cb089098b02a6cc3429f7ce11067"
+    },
+    "Segment4404001Part16": {
+      "module": "Segment4404001Part16",
+      "source_sha256": "b06f7143437454b406290cd921e378998b685527bd63e9442ec2944d6818afd0",
+      "git_blob": "04129293160ee6875a475e8f7de1f51e94feec4f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4404001Part16.lean",
+      "local_public_receipt_identity": "15c0934a368965dc8a8f7a5ebc77b85ce5d33c94ceecb2315d5c411022c76886"
+    },
+    "Checked4504001": {
+      "module": "Checked4504001",
+      "source_sha256": "0565e6a39bd664ac2f093407657bbc542150e3c6e2ca360e9cc5759bbe0a0b94",
+      "git_blob": "660ebd079c028a053f9e9d6fc28bec9ed1e7337d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4504001.lean",
+      "local_public_receipt_identity": "2df2003e416a963d6de33d3708575dd48a841acbce6515f19b4f4085756adf3f"
+    },
+    "Segment4504001Part00": {
+      "module": "Segment4504001Part00",
+      "source_sha256": "e104744de654b75cf788caa632d1aca41fd4c8a80938daf52178ee6cc3ae8c10",
+      "git_blob": "033cdb8b0aa0368f6f47f4812b989c2e11c897da",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Part00.lean",
+      "local_public_receipt_identity": "970f22a32fc316ac0cfdb1687b3d856fb1ce85b32b5070f740c48067b18fc509"
+    },
+    "Segment4504001Data": {
+      "module": "Segment4504001Data",
+      "source_sha256": "399c9e8218a19e211d96434c32b1c21521aacafe1ee4fef9ea717cac1891ceef",
+      "git_blob": "8d4349c894cd9e0e334c2f2d0cd392b1f8ae16e0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Data.lean",
+      "local_public_receipt_identity": "f316af17e7b5909116dd5c8e67dddf451254b6431a38710fef5b907d6dc3fff1"
+    },
+    "Segment4504001Part04": {
+      "module": "Segment4504001Part04",
+      "source_sha256": "18a0fabe06bed71dda09640dd34dfea4a2a96e6f15c5e62e88885e0811b640d0",
+      "git_blob": "f3bf0ea4216b64e9f4523140ff7eff2fc5e289e1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Part04.lean",
+      "local_public_receipt_identity": "6590f6b7f19a3365efacef205199440f3fd07c6ae461f6cd045137ccb5529c1d"
+    },
+    "Segment4504001Part08": {
+      "module": "Segment4504001Part08",
+      "source_sha256": "9c7e096391c7a860db4516f28b9b9e8e7b848db439099a4357bfb295439c3207",
+      "git_blob": "22f5bfc621c43d700c5c86fb6e0f39f01b687265",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Part08.lean",
+      "local_public_receipt_identity": "fad61a24bad21ea9aa5e4f78aa211755551ceb989886502bf6508fdd046a1ff0"
+    },
+    "Segment4504001Part12": {
+      "module": "Segment4504001Part12",
+      "source_sha256": "3b30a8afb67ddec15d103c7959e7ec94637c45e28d720c42a6e959af4fdfb981",
+      "git_blob": "297f2fc984f0bb326fe1ecf7423d656e3ddf2435",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Part12.lean",
+      "local_public_receipt_identity": "a4751a4eaf2e03c72742f67c24fb834a3220c198d92b3cbc19e96944ea6ec036"
+    },
+    "Segment4504001Part16": {
+      "module": "Segment4504001Part16",
+      "source_sha256": "79e82bba9127adfd8851d6b22cdcfa1872f3dc45d61e88e35d37f97e170c5f38",
+      "git_blob": "fa0122ddaea7a338e9ed850d51649aa5230aea76",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4504001Part16.lean",
+      "local_public_receipt_identity": "a4ec93e02ad877ffd5e4a8089fc503f3e78c64453dbfec01b4b944ff6908ae92"
+    },
+    "Checked4604001": {
+      "module": "Checked4604001",
+      "source_sha256": "be92b64564f32e6026afb1eeca8da8ce68638d8089c1a1b9f1a9aaf0e72a8218",
+      "git_blob": "cafa9ef78c2ab9831c3c6a674b23d2384f4602b5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4604001.lean",
+      "local_public_receipt_identity": "6d2f2dbba498d95012eb3da60bd7f23a8190b0607e24af8199de61d610e2649a"
+    },
+    "Segment4604001Part00": {
+      "module": "Segment4604001Part00",
+      "source_sha256": "f3e326c22804b50051425425ebfe8a65e45290e7035a7548837d36fbf92699b5",
+      "git_blob": "29ff6501c1da78bb071b35de837dd6ff87ab0507",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Part00.lean",
+      "local_public_receipt_identity": "aadda4eb9ed5850346928ce79fb97ef38f3fc95705409aef0b094f59cfa0e981"
+    },
+    "Segment4604001Data": {
+      "module": "Segment4604001Data",
+      "source_sha256": "6cf22902864746ec59ffd8a421888648564b461098ecb719958b16c64abc5844",
+      "git_blob": "1a0eb5cb1d07394a28f1bc44e7cb8def8eb6ca03",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Data.lean",
+      "local_public_receipt_identity": "c7bc53ceda31c86223e6d3b8d23287bbf6044398bf9ba13573b485b575e59a49"
+    },
+    "Segment4604001Part04": {
+      "module": "Segment4604001Part04",
+      "source_sha256": "3ac40faaa43318701a90663e5cecd39404974d894e2ca0eb74d8bd0650cb31fb",
+      "git_blob": "db0b4a5a46b7b3424a3b1e2dcf2b22e47741db5d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Part04.lean",
+      "local_public_receipt_identity": "be939efaa75ab1a1357c3fa7427a78e25d97274fb1cb9afff51316feb22a97f3"
+    },
+    "Segment4604001Part08": {
+      "module": "Segment4604001Part08",
+      "source_sha256": "2f42338c8dfb8c6caf7aede9c3fd403014f390459949de57fc5c2adb4ac38b62",
+      "git_blob": "e271c1a65186f3e40ffc6df2bfcb6875bb857e97",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Part08.lean",
+      "local_public_receipt_identity": "a10ddc2da5dab28377072d35cbf557c9fc9f559574b69eb458938682b85ba737"
+    },
+    "Segment4604001Part12": {
+      "module": "Segment4604001Part12",
+      "source_sha256": "fbea6f38028d0bc7e27757ffb5219849d98e7c7ce8e18884bbb16e00a232baaf",
+      "git_blob": "594208e729502625b779c15127b2985e614393a7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Part12.lean",
+      "local_public_receipt_identity": "ab581898bbf4009479e2fab3b15a49389d2bb193fa682c4178263db464aad74f"
+    },
+    "Segment4604001Part16": {
+      "module": "Segment4604001Part16",
+      "source_sha256": "2f130140c1e5088b97d98c31cbd22c148fd5ba9d2ec98062abf532a8a84ed5fa",
+      "git_blob": "a494d6a0171256ab4fc1419f1aafc709379a0799",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4604001Part16.lean",
+      "local_public_receipt_identity": "cc1f1f7d00bdb732d2b12b8392e9ab1d8ff15d1d86ab1665b33de5a6f95fda18"
+    },
+    "Checked4704001": {
+      "module": "Checked4704001",
+      "source_sha256": "13cb2da2b66d2cd965ca4e310be690b59ed798610306565c77d3b2c1a9c32698",
+      "git_blob": "24117445305888c4f51b0c0e186403a8eca7857c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4704001.lean",
+      "local_public_receipt_identity": "acd5ea77c49e05c646d0a8c8da87fbed0de096f7a8f0964f7f2967877392a5af"
+    },
+    "Segment4704001Part00": {
+      "module": "Segment4704001Part00",
+      "source_sha256": "0a58b59a0299d070bf910aab1602368ad4ec0a115e439b40cce36afa7f631c7c",
+      "git_blob": "cce0021646f458ad8cf024c7a683735c0a394077",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Part00.lean",
+      "local_public_receipt_identity": "aa6637c99b2e62ab16594d494eb6c6c0a46bfa6aa7560c8cb313cbcc52e43888"
+    },
+    "Segment4704001Data": {
+      "module": "Segment4704001Data",
+      "source_sha256": "28aa2552b82858f682901afbc8f375f0ee63ff3310ed3264b65f7ed5c3409712",
+      "git_blob": "f5da71aea99dc297c8899dbea54fd724db5408e5",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Data.lean",
+      "local_public_receipt_identity": "b78d2cce37b68cbb9e5aeccc771175db312785ea93167dcaff4d0088dd069356"
+    },
+    "Segment4704001Part04": {
+      "module": "Segment4704001Part04",
+      "source_sha256": "a0308b8990f24f369f1e0d2e489da8ebc3b6d8ffdcafca54216352f1165fa43f",
+      "git_blob": "249f5f46e13c0b8021ee6bcbee8065ab090e1ad1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Part04.lean",
+      "local_public_receipt_identity": "00a00b2aa380021982ca64ae6fe86621b94956da973a4a32249e3553ef19263f"
+    },
+    "Segment4704001Part08": {
+      "module": "Segment4704001Part08",
+      "source_sha256": "595e33cde9f94717950aa944c5758986aae97b0d0870fc8431856f581569feed",
+      "git_blob": "a9ea1b3c337ed5a721b2b7ede5534803cd018885",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Part08.lean",
+      "local_public_receipt_identity": "41366807c98387e84be31523db44cd47b5007532f80bbd6d6c9b54bb1b9bfec7"
+    },
+    "Segment4704001Part12": {
+      "module": "Segment4704001Part12",
+      "source_sha256": "041c1f583f30d40161ab70b7ed0babbab92d936e0284865c8edfcca6aa84e3b3",
+      "git_blob": "47c507851ea18e6c4621d4fea92485a488db2919",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Part12.lean",
+      "local_public_receipt_identity": "e61c9d6ee1147db2be16139cb002c2a32d50584474baabe9d8db2dc1c707ccd0"
+    },
+    "Segment4704001Part16": {
+      "module": "Segment4704001Part16",
+      "source_sha256": "2f5abc671ccde1072b8eb28dc4131998baec2fa32bc01eed285008e9c01aad89",
+      "git_blob": "b08712660fc9504109e8342f68bae3da01955813",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4704001Part16.lean",
+      "local_public_receipt_identity": "4973e006c0600ba4c3e87e8c07299b3b2df65cdb044a7fb3056f9a32e2900751"
+    },
+    "Join4804001To5004000": {
+      "module": "Join4804001To5004000",
+      "source_sha256": "ffe66206a4e6a3dda307ef57ad76651d2960261ccada1be68b5394ea51b9c157",
+      "git_blob": "f7424ddc74b09f06ab92f844472b415b75042f80",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Join4804001To5004000.lean"
+    },
+    "Checked4804001": {
+      "module": "Checked4804001",
+      "source_sha256": "9df0642defe24c2bd7484f4b88bc5959c2bbe43f11b912a7e45b47c78fae5a21",
+      "git_blob": "513e39645b1197ccfaf3e5e53d859a9ef65088e4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4804001.lean",
+      "local_public_receipt_identity": "1c8793ee273a01dd0dbda51679bce745d20458e0f5a1740c6b9a3b19762f7052"
+    },
+    "Segment4804001Part00": {
+      "module": "Segment4804001Part00",
+      "source_sha256": "9e1304c7fb07702ab79e1d57ea602e5ccc2d45576af27febb077f620021f06cf",
+      "git_blob": "4d1365c3fd1944dec8ebed6a38b8718bf3c846b0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Part00.lean",
+      "local_public_receipt_identity": "a5e17b4e366459ab06eae2bc1fec5582c5d6cd83ae10b29a07a7662307972a21"
+    },
+    "Segment4804001Data": {
+      "module": "Segment4804001Data",
+      "source_sha256": "4b447591d47b74396939296230c7226a7dfd9fc498b106642ea4ec4fbc352997",
+      "git_blob": "c35221e52209e37d9ff13995db48f43c4ea6ad22",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Data.lean",
+      "local_public_receipt_identity": "8b7d67fe8b0208f2a818784d9016aa49c1431f51a3bd318a8a66dda6ff45ff65"
+    },
+    "Segment4804001Part04": {
+      "module": "Segment4804001Part04",
+      "source_sha256": "19fb6e477f558de39fc217f8c651b84ea9b14f83f6bc94421dc9d651d1098cfa",
+      "git_blob": "9ea3af213b8475ff1daad27d828e50bff3d599a8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Part04.lean",
+      "local_public_receipt_identity": "9fecfe410ca6a0b14aa7f330410fa91316698390321a8c35e8bfa18024e72147"
+    },
+    "Segment4804001Part08": {
+      "module": "Segment4804001Part08",
+      "source_sha256": "53afe823ab5ec166e485abee1ace0e0e677f45bb4f6427f775edd21aefc46798",
+      "git_blob": "dc5e42fce089c91b3086384fcc1163e7f336ead2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Part08.lean",
+      "local_public_receipt_identity": "6e43c6831e88453be915b65051d67cb0ecc44fc2b87ede6d0572d738dbb727c2"
+    },
+    "Segment4804001Part12": {
+      "module": "Segment4804001Part12",
+      "source_sha256": "92a6a27f0ce25041903dd43a3b02d8112df7915aa4563b3eb7c580699f270c26",
+      "git_blob": "e8845eae6e6315baa339a7b68af2a0b88ede5b96",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Part12.lean",
+      "local_public_receipt_identity": "4f49e94e5b00d200c98cfcbda4f84b210766173385e0d8a33476053ff0002140"
+    },
+    "Segment4804001Part16": {
+      "module": "Segment4804001Part16",
+      "source_sha256": "af66010a17518a5e656d0823f2cba6f988a6d507fae40044064b164177a37526",
+      "git_blob": "d6698b50f2460687ea0d943c3ee0d7a1deff0795",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4804001Part16.lean",
+      "local_public_receipt_identity": "6b2618d554db491c6112354c0b1fdffd52c465093f27ed7584c030e98b7d2be4"
+    },
+    "Checked4904001": {
+      "module": "Checked4904001",
+      "source_sha256": "80707adfb88dfb1a845a27fddf6b7eb62b367bf647c141dde691444ec3379b22",
+      "git_blob": "baf10e55ae454b0bdea727e7f54add853377e128",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Checked4904001.lean",
+      "local_public_receipt_identity": "a85193e182cf8b15aea2173bf0e5f51bdd47909bd3cc605c2b3012dddf9b5092"
+    },
+    "Segment4904001Part00": {
+      "module": "Segment4904001Part00",
+      "source_sha256": "76ec62f3431417a18e70599b973775626bf89fb0813ccbd4dc7d08a2f3fdc800",
+      "git_blob": "34483cab59f2f18b2d53a6b2f3a0b7acccb340b6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Part00.lean",
+      "local_public_receipt_identity": "666257ef7bd8dbe17683479676a0eb15d29ac39651f20f0bfdcd94f987e7b989"
+    },
+    "Segment4904001Data": {
+      "module": "Segment4904001Data",
+      "source_sha256": "5a9f84b97b318717ad0713840500e0cafdbdd680aa6e581985b85a40b684719a",
+      "git_blob": "0150cf5872e56222344fce75b394c586df54fd75",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Data.lean",
+      "local_public_receipt_identity": "f0d8e4964fd3b966f4b1654301be0e47d1e973bc6f79a30c945297beabcf3f7d"
+    },
+    "Segment4904001Part04": {
+      "module": "Segment4904001Part04",
+      "source_sha256": "7122433acb0615b52ae6e6db86c11f251bdfef2355fbddc049b0928d8f4a66ea",
+      "git_blob": "08cea0201593ac5fa3d169ab48e0a5f4790ca27d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Part04.lean",
+      "local_public_receipt_identity": "7c7575deed82b2815d9fdd0cd4845150a09df48c3e1850b77e38269b5c1fe3c2"
+    },
+    "Segment4904001Part08": {
+      "module": "Segment4904001Part08",
+      "source_sha256": "8091eb2238155c64ae643a7000e75ae8cb24d5f48e6073f60e939c1b6089f556",
+      "git_blob": "5ab2e1ebda2e4a87ca9e8ebeb8492147c3c7f895",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Part08.lean",
+      "local_public_receipt_identity": "fb65ab1797f253e1bb23c439b9c28c220e879588f797f18141bbbc4d2732f174"
+    },
+    "Segment4904001Part12": {
+      "module": "Segment4904001Part12",
+      "source_sha256": "77cd42ea7cda0a846de4e6c9560e406f26f5a857137247d0ce871c08c51b17f2",
+      "git_blob": "0213f6b5190ff624e0aec17ad12fc6acd0796bc2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Part12.lean",
+      "local_public_receipt_identity": "0f0b631f8248925a1f6c1041b14565c909e0874ddfcd93fec4a40eadcb3eda33"
+    },
+    "Segment4904001Part16": {
+      "module": "Segment4904001Part16",
+      "source_sha256": "53c0acf2ab83b90fe2cecc218919369100cbfcbb6697a58b85c8715af6b9a0aa",
+      "git_blob": "65707ba2bb3842db2137d486fe327403d6df3fa8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million/public/Segment4904001Part16.lean",
+      "local_public_receipt_identity": "835e80e1e29a65f1e7d3169fe6390c06f9b7247ab930dde4d47fb1489c32f9d5"
+    }
+  },
+  "prior_root_receipt_commit": "3b72024501443f9f61e703e514672d330094f432"
+}
