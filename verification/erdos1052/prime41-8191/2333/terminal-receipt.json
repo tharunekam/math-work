@@ -1,0 +1,25 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "source": "lemmas/Force8191TerminalPowers.lean",
+  "sha256": "c94723160d97b36748ae1fd0444320f8dce6108335abed85ec3fd9ad39aa173b",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "command": "lean -j1 -M430 -DElab.async=false -DwarningAsError=true -o Force8191TerminalPowers.olean Force8191TerminalPowers.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh Force8191TerminalPowers",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -M430 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit": 0,
+      "output": "'Force8191TerminalPowers.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "import Force8191TerminalPowers\n#print axioms Force8191TerminalPowers.classify\n",
+  "scope": "Portable classification for a positive even successor with specified prime support and squarefree terminal factors. The registered H1 checker is separate."
+}
