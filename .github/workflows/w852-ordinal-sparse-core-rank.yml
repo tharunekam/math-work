@@ -1,0 +1,111 @@
+name: Native audit of ordinal sparse core ranks
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-ordinal-sparse-core-rank.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    env:
+      SOURCE: 8b9dcceb88dc06c4486da9f840faeaed3b31478a
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      CANONICAL: 31cf5bbc8ac315108de32d4fba144bfdefafc642
+    steps:
+      - name: Read exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/research/degree-pruning-spectrum
+      - name: Read existing pinned compiler installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: afa7e89b3793f911f7019be5c2990e51de04e84f
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Read canonical catalog pin
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+      - name: Read registered Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install exact compiler and cached Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C worker rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          printf '%s\n' "$SOURCE" "$FORMAL" "$MATHLIB" "$CANONICAL" >result/pins.txt
+      - name: Strictly compile both exact modules and check all four named axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          dir=worker/research/math-fleet/workers/w852/research/degree-pruning-spectrum
+          test "$(git hash-object "$dir/DegreePruning.lean")" = 57480f4f797037fb8fc960a7068439ea338c2055
+          test "$(git hash-object "$dir/OrdinalSparseCoreRank.lean")" = 45ebb1ef2d74c406c8c72de536fa673e49f97d84
+          cp "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" formal/
+          sha256sum "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" >result/source-sha256.txt
+          for module in DegreePruning OrdinalSparseCoreRank; do
+            set +e
+            (cd formal && lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j1 -DElab.async=false -DwarningAsError=true -o "$1.olean" "$1.lean"' bash "$module") >"result/$module.log" 2>&1
+            rc=$?
+            set -e
+            echo "$rc" >"result/$module.exit"
+            cat "result/$module.log"
+            test "$rc" = 0
+            sha256sum "formal/$module.olean" >>result/object-sha256.txt
+          done
+          python3 - <<'PY'
+          import re,json,pathlib
+          log=pathlib.Path("result/OrdinalSparseCoreRank.log").read_text()
+          names={"DegreePruning."+x for x in ["core_in_all_layers","layer_subset_of_core_sparse","core_is_layer_at_rank_bound","least_core_sparse_rank"]}
+          got={}
+          for m in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log):
+              got[m[1]]=sorted(x.strip() for x in (m[2] or "").split(",") if x.strip())
+          assert set(got)==names,got
+          assert all(set(v)<={"propext","Classical.choice","Quot.sound"} for v in got.values()),got
+          pathlib.Path("result/axioms.json").write_text(json.dumps(got,indent=2)+"\n")
+          PY
+      - name: Reproduce exhaustive finite regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 worker/research/math-fleet/workers/w852/research/degree-pruning-spectrum/ordinal-sparse-core-rank.py | tee result/finite-regression.txt
+      - name: Preserve actual output and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ordinal-sparse-core-rank-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45
