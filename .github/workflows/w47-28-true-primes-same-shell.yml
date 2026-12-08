@@ -1,0 +1,35 @@
+name: Prove all 28 large primes and their exact fibers inside one true prime-square shell
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-28-true-primes-same-shell.yml']
+permissions:
+  contents: read
+jobs:
+  cubic:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 77ccc283a17949d47f5b3e5d4007e4b1917510f8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/same-shell/find-and-certify.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/same-shell/progressions.json
+      - name: Install native GMP arithmetic
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends python3-gmpy2
+      - name: Sieve, prove primality, verify the full menu and certify unrestricted geometry
+        run: /usr/bin/python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/explicit-local-companions/same-shell/find-and-certify.py ${{ matrix.group }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cubic-proof-and-original-fibers-${{ matrix.group }}
+          path: result/
