@@ -1,0 +1,93 @@
+name: Check both primitive normalization converses and the all-prime equivalence
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-vaughan-primitive.yml]
+permissions:
+  contents: read
+jobs:
+  normalization:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fa0a1d1b671cad2e96d72192e32f3f7b1d0fc8f0
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanNormalForms.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanWeighted.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-primitive.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/primitive-replay.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate the originals and check all 4,939,275 primitive ordered divisor pairs through input 997
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = fa0a1d1b671cad2e96d72192e32f3f7b1d0fc8f0
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git hash-object VaughanWeighted.lean)" = 21a488d23963544795062ff7bfe47d5db4e8cdbd
+          node verify-primitive.mjs >"$GITHUB_WORKSPACE/evidence/primitive-replay.json"
+          cmp primitive-replay.json "$GITHUB_WORKSPACE/evidence/primitive-replay.json"
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Elaborate both exact sources and audit prime normalization in both directions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/Vaughan{Weighted,NormalForms}.lean mathlib/
+          cd mathlib
+          lake exe cache get Mathlib/Algebra/Field/ZMod.lean Mathlib/Data/Nat/GCD/Basic.lean Mathlib/Data/Nat/Prime/Basic.lean Mathlib/Tactic.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          names=["SierpinskiNormalForms."+x for x in ["normalize_divisors","first_primitive","second_primitive","first_normalized","second_normalized","first_to_vaughan","second_to_typeI","typeI_to_second","second_iff_typeI","vaughan_to_first","first_iff_vaughan","weighted_iff_normal_forms"]]
+          blobs={"VaughanWeighted":"21a488d23963544795062ff7bfe47d5db4e8cdbd","VaughanNormalForms":"5dc25270a8f4a59233da587e4461a8301cf03719"}
+          for mod,sha in blobs.items():
+              assert subprocess.check_output(["git","hash-object",mod+".lean"],text=True).strip()==sha
+          pathlib.Path("AuditNormalForms.lean").write_text("import VaughanNormalForms\n"+"".join("#print axioms "+n+"\n" for n in names))
+          output=pathlib.Path(".lake/build/lib/lean")
+          output.mkdir(parents=True,exist_ok=True)
+          for mod in [*blobs,"AuditNormalForms"]:
+              cmd=["lake","env","lean","-DwarningAsError=true"]
+              if mod in blobs:cmd+=["-o",str(output/(mod+".olean"))]
+              cmd.append(mod+".lean")
+              start=time.monotonic();run=subprocess.run(cmd,capture_output=True,timeout=2300)
+              (out/(mod+".stdout")).write_bytes(run.stdout);(out/(mod+".stderr")).write_bytes(run.stderr)
+              txt=(run.stdout+run.stderr).decode(errors="replace")
+              rec={"worker":"fa0a1d1b671cad2e96d72192e32f3f7b1d0fc8f0","blob":blobs.get(mod),"command":cmd,"exit":run.returncode,"seconds":round(time.monotonic()-start,3)}
+              (out/(mod+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              print(json.dumps(rec),flush=True);print(txt,flush=True)
+              if run.returncode or (mod=="AuditNormalForms" and (not all(n in txt for n in names) or any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"]))):raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vaughan-primitive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
