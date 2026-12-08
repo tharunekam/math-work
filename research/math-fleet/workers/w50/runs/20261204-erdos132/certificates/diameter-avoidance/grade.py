@@ -10,9 +10,9 @@ import sys
 
 workspace, work, receipt = [Path(arg).resolve() for arg in sys.argv[1:4]]
 scope=sys.argv[4] if len(sys.argv)>4 else "general"
-if scope not in {"general","preflight","cycle","twelve","models","five","capped"}:
+if scope not in {"general","preflight","cycle","twelve","models","five","capped","canonical12"}:
     raise ValueError("unknown proof scope: "+scope)
-full=scope in {"general","twelve","five"}
+full=scope in {"general","twelve","five","canonical12"}
 root = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 own, evidence, peer = [workspace / k / root for k in ("own","evidence","peer")]
 work.mkdir(parents=True, exist_ok=True)
@@ -25,9 +25,12 @@ def sha(path):
 pins = {"evidence":"69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c",
         "peer":"a86523e635e106a995ea5c41a8dad65e30060727",
         "upstream":"a70c833f611dce032da1f20f5d94ffe4f0662726","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53"}
-if scope=="five":
+if scope in {"five","canonical12"}:
     pins.update(primary="6e8fa2541f4853486857130c5bc82f5bd4694909",
                 provider="dc65c2b4647c2d9499a95f19e8661699111293bc")
+if scope == "canonical12":
+    pins["original"] = "b911e3058a333962266010341efc58c06f80eb45"
+    pins["upstream"] = "f375e8523687d2cdeed653cba81a10d9228a38b9"
 for directory,value in pins.items():
     assert git(workspace/directory,"rev-parse","HEAD") == value
 assert (proj/"lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1"
@@ -73,19 +76,28 @@ general=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundar
 geometry=["NonagonCubicSound","NonagonRowRecovery","NonagonMeasured"]
 joined=["NonagonArchive","NonagonPhysical"]
 models=["TwelveEightObstruction","TwelveMeasured","TwelveEightAtlas","TwelveNinePhysicalFrequency","TwelveNineAtlas","TwelveEightAndSparseNine","TwelveAllModels","TwelveRechart"]
-new={"capped":["CappedElevenMeasured","CappedElevenRechart","CappedElevenPrefix","CappedSevenObstruction","CappedSevenAtlas","Capped52FieldRoots"],"models":models,"five":["TwelvePaletteReduction","TwelvePhysicalInputs","TwelveFiveColours","TwelveDeletedDiameter"],"general":general,"preflight":geometry,"cycle":geometry+joined,
+new={"canonical12":["TwelveCanonical"],"capped":["CappedElevenMeasured","CappedElevenRechart","CappedElevenPrefix","CappedSevenObstruction","CappedSevenAtlas","Capped52FieldRoots"],"models":models,"five":["TwelvePaletteReduction","TwelvePhysicalInputs","TwelveFiveColours","TwelveDeletedDiameter"],"general":general,"preflight":geometry,"cycle":geometry+joined,
      "twelve":general+geometry+joined+["RareDiameterTwelve"]}[scope]
 for name in general+["RareDiameterTwelve"]:
     sources[name]=own/"certificates/integration"/(name+".lean")
 nonagon=own/"certificates/diameter-avoidance/nonagon/lean"
 for path in nonagon.glob("*.lean"):
     sources[path.stem]=path
-if scope in {"models","five","capped"}:
+if scope in {"models","five","capped","canonical12"}:
     for path in (own/"certificates/integration").glob("*.lean"):
         sources.setdefault(path.stem,path)
     for path in (own/"certificates/diameter-avoidance/twelve").glob("*.lean"):
         sources[path.stem]=path
-if scope=="five":
+if scope == "canonical12":
+    for path in (own/"certificates/diameter-avoidance/twelve/pages").glob("*.lean"):
+        sources[path.stem] = path
+    for path in (own/"finite").glob("*.lean"):
+        sources.setdefault(path.stem, path)
+    original = workspace/"original"/root
+    for directory in (original/"finite", original/"certificates/nine-projective"):
+        for path in directory.glob("*.lean"):
+            sources.setdefault(path.stem, path)
+if scope in {"five","canonical12"}:
     primary,provider=[workspace/k/root for k in ("primary","provider")]
     sys.path[:0]=[str(primary/"certificates"),str(primary/"checks")]
     from restore_field_shards import api
@@ -105,14 +117,19 @@ if scope=="five":
         for name in ("AmalgamationBatch","AmalgamationGeometry","AmalgamationTransport"):
             sources[name]=classifier/(name+".lean")
         sources["DenseSixRetained"]=classifier.parent/"dense-nine/DenseSixRetained.lean"
-if scope in {"cycle","twelve","five"}:
+if scope == "canonical12":
+    from canonical_inputs import recover, restore_original_star
+    dependency_plan = json.loads((own/"certificates/diameter-avoidance/twelve/native-join-inputs.json").read_text())
+    recover(workspace, work, receipt, dependency_plan)
+if scope in {"cycle","twelve","five","canonical12"}:
     expected={f"NonagonGramPage{i:02}" for i in range(40)}|{f"NonagonOrbitPage{i:02}" for i in range(64)}
     found=set()
     shards=sorted((workspace/"arithmetic").glob("nonagon-stock-shard-*"))
     if len(shards)!=8:
         raise ValueError("eight matching native arithmetic shard receipts required")
     for shard in shards:
-        if (shard/"research-commit.txt").read_text().strip()!=os.environ["GITHUB_SHA"]:
+        nonagon_commit = dependency_plan["nonagon"]["head"] if scope == "canonical12" else os.environ["GITHUB_SHA"]
+        if (shard/"research-commit.txt").read_text().strip()!=nonagon_commit:
             raise ValueError("arithmetic proof built from a different commit")
         if (shard/"exit-status.txt").read_text().strip()!="0":
             raise ValueError("incomplete arithmetic proof shard")
@@ -134,6 +151,8 @@ if scope in {"cycle","twelve","five"}:
     if found!=expected:
         raise ValueError("missing arithmetic declarations: "+str(expected-found))
     locations=shards+locations
+if scope == "canonical12":
+    locations = restore_original_star(workspace, work, evidence, sources, fallback, dependency_plan, receipt) + locations
 upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"
 if full:
     provider_dir = work / "fishburn-provider"
