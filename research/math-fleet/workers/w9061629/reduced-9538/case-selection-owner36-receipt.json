@@ -1,0 +1,87 @@
+{
+  "phase": "owner36",
+  "candidate_sha256": "aac967a0918cf355c6f3052c5f072eb1580a87f5f73815f1eaa2d1b60187fd20",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 81920,
+    "at_peak_rss_bytes": {
+      "RssAnon": 36864,
+      "RssFile": 45056,
+      "RssShmem": 0
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+  ],
+  "modules": [
+    {
+      "module": "E107CaseSelection",
+      "sha256": "aac967a0918cf355c6f3052c5f072eb1580a87f5f73815f1eaa2d1b60187fd20",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "3700",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "E107CaseSelection.olean",
+          "E107CaseSelection.lean"
+        ],
+        "elapsed_seconds": 0.602,
+        "exit": 0,
+        "max_sampled_rss_bytes": 501436416,
+        "at_peak_rss_bytes": {
+          "RssAnon": 54939648,
+          "RssFile": 897024,
+          "RssShmem": 445599744
+        },
+        "memory_guard": null,
+        "stdout": [
+          "'E107VerifiedSelection.all_selected' depends on axioms: [propext, Quot.sound]",
+          "'E107VerifiedSelection.all_selected_append' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "562d6b7c66e5584254f1b87dffcdaec87415258ac35c1a9000dca08f5c226371",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "E107CaseSelection"
+        ],
+        "elapsed_seconds": 0.401,
+        "exit": 0,
+        "max_sampled_rss_bytes": 111976448,
+        "at_peak_rss_bytes": {
+          "RssAnon": 19300352,
+          "RssFile": 925696,
+          "RssShmem": 91750400
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}
