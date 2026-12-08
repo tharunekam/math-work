@@ -47,8 +47,18 @@ def main():
     OUT.mkdir()
     subprocess.run(["git", "init", "--bare", "-q", str(REPO)], check=True)
     git("remote", "add", "origin", "https://github.com/tharunekam/open-math-agents.git")
-    git("-c", "protocol.version=2", "fetch", "--quiet", "--depth=1", "--filter=blob:none",
-        "--no-tags", "--no-recurse-submodules", "origin", BASE)
+    fetch = ("-c", "protocol.version=2", "fetch", "--quiet", "--depth=1", "--filter=blob:none",
+             "--no-tags", "--no-recurse-submodules", "origin")
+    try:
+        git(*fetch, BASE)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        advertised = git("ls-remote", "--heads", "origin").decode("ascii")
+        named = [line.split()[1] for line in advertised.splitlines()
+                 if len(line.split()) == 2 and line.split()[0] == BASE]
+        if not named:
+            raise
+        git(*fetch, named[0])
+    assert oid("rev-parse", "FETCH_HEAD") == BASE
     assert oid("rev-parse", BASE + "^{tree}") == BASE_TOP
     assert oid("rev-parse", BASE + ":reductions") == BASE_REDUCTIONS
     raw = git("cat-file", "tree", BASE_REDUCTIONS)
