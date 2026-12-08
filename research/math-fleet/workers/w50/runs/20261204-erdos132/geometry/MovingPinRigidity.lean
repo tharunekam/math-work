@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 
 namespace Erdos132.MovingPin
 
