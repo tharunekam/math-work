@@ -77,3 +77,5 @@ for(const [length,expected] of [[17,summary.symbolic18],[16,summary.symbolic17]]
  const v=subsetCheck(rr,sources,certified,group);assert.deepEqual(v.counter,expected);assert.equal(v.products.length,0);assert.equal(v.clear.length,rr.length);
 }
 assert.deepEqual(totals,summary.finalTotals);
+
+module.exports={sources,group,certified};

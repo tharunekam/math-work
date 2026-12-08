@@ -44,3 +44,5 @@ for(const base of [13313,39937]){const N=(BigInt(base)**64n+1n)/2n,gcd=(a,b)=>{w
  }
  const out=easyFixedArithmetic(base,geometry,qs.companion);assert.deepEqual(out,read("companion-"+base+".json"));assert.equal(out.commonCAtOne,"1");assert.equal(out.commonCAtTip,"1");assert.deepEqual(out.residualHits,[]);assert.deepEqual(out.divisorHits,[]);console.log(base,out.leftProducts,out.companionProducts,out.directDivisions);
 }
+
+module.exports={easyFixedGeometry,easyFixedArithmetic,variableSeparation,quadraticTrace,tracePair};
