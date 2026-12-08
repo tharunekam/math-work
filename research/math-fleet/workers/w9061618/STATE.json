@@ -34,7 +34,7 @@
     "public_exact_open_prs": 0
   },
   "working_pr": "https://github.com/tharunekam/math-work/pull/589",
-  "verified_at": "2026-12-08T06:00:15Z",
+  "verified_at": "2026-12-08 06:44:28 UTC",
   "verified": {
     "greedy_bound": "6*N ≤ M^3+5*M for the same unbounded Sidon set at every cutoff N, with M its number of elements at most N.",
     "sharp_bound_source": "research/OrderedCoverage.lean",
@@ -43,7 +43,38 @@
     "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "normalization": "A bound for 2k absorbs the constants for k; dyadic cutoff suffices for any nondecreasing profile.",
     "reduction": "Both candidate files passed the upstream parser. Stock submission verification is pending.",
-    "stock_run": "https://github.com/tharunekam/math-work/actions/runs/47996581027"
+    "stock_run": "https://github.com/tharunekam/math-work/actions/runs/47996581027",
+    "mixed_radix": {
+      "source": "research/PrimeCodeSidon.lean",
+      "verified_commit": "6496aac00fc01029f256c474b9b54d8abbb63b1e",
+      "theorems": [
+        "Code.sidon_words",
+        "Code.word_injective",
+        "Code.word_size",
+        "primeHeight_covers",
+        "active_modulus_lt_label",
+        "stage_density",
+        "density_through_eight"
+      ],
+      "scope": "The no-collision theorem, cutoff counting arithmetic and coding construction compiled against the pinned native kernel."
+    },
+    "candidate_through_eight": {
+      "commit": "b62db355024df4fb3b8b6fedb00d2ed8af56abf9",
+      "source": "research/ConcreteSidonDensity.lean",
+      "workflow": "https://github.com/tharunekam/math-work/actions/runs/48003073564",
+      "status": "INTEGRATED_KERNEL_CHECK_PENDING",
+      "statement": "One infinite Sidon set with eventual density at least N^(3/8), and the integer bounds for 3 through 8."
+    },
+    "alteration": {
+      "commit": "c8070028afee9571c4492328d05bd7c4f39c437c",
+      "source": "research/CollisionWitness.lean",
+      "theorems": [
+        "signed_residue_gap",
+        "collision_divisor",
+        "alteration_exponent"
+      ],
+      "scope": "A repeated sum produces an explicitly bounded, divisible, nonzero integer. At c=7/17 the per-height candidate exponent is below the prime exponent."
+    }
   },
   "related_research": {
     "finite_state_obstruction": "https://github.com/tharunekam/math-work/pull/591",
