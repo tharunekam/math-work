@@ -15,19 +15,19 @@ Every prime in this layer divides every entry of the Fibonacci transition matrix
  K/n\le C=\max(1,7L/(20\ell)),\qquad \ell=\lfloor\log_2(R^2/9)\rfloor.
 \]
 
-Characteristics p≤3 n^(4/3) comprise at most 6 n^(1/3)+2≤8 n^(1/3) candidates. For each fixed squared digit, the ordinary equation x-x^{-1}=c has at most two roots. These primes cost at most 16 n^(-2/3) of the full digit grid.
+Characteristics p≤8 n^(4/3) comprise at most 16 n^(1/3)+2≤18 n^(1/3) candidates. For each fixed squared digit, the ordinary equation x-x^{-1}=c has at most two roots. These primes cost at most 36 n^(-2/3) of the full digit grid.
 
 For the larger p use Corvaja and Zannier, *Greatest common divisors of u−1, v−1 in positive characteristic and rational points on curves over finite fields*, JEMS 15 (2013), Theorem 4, DOI 10.4171/JEMS/409, pp. 1940–1941. On the normalization of the absolutely irreducible split-over-the-algebraic-closure curve
 \[
  \sqrt{5}(x-x^{-1})+y+y^{-1}=b
 \]
-both coordinates have degree two and the four boundary places give \(2\le\chi\le4\). This holds on the singular levels by normalization. Different boundary valuation directions (1,1) and (1,-1) imply multiplicative independence. For coset representatives A,B take u=(x/A)^n and v=(y/B)^d. They are separating because their degrees 2n and 2d are prime to p. A finite extension of constants can be chosen to contain both cosets and all preimages of their finitely many common points. Theorem 4 requires no generation of the function field by u,v. With its parameter t=2 and p>3 n^(4/3), the required degree inequality follows from (deg(u)deg(v))²≤16 n⁴<p³χ. The number of coset pairs is at most
+both coordinates have degree two and the four boundary places give \(2\le\chi\le4\). This holds on the singular levels by normalization. Different boundary valuation directions (1,1) and (1,-1) imply multiplicative independence. For coset representatives A,B take u=(x/A)^n and v=(y/B)^d. They are separating because their degrees 2n and 2d are prime to p. A finite extension of constants can be chosen to contain both cosets and all preimages of their finitely many common points. Theorem 4 requires no generation of the function field by u,v. Take the theorem parameter t=3/2. Its exact hypothesis is 8t³(deg(u)deg(v))² < (p+deg(u)+deg(v))³χ. The left side is at most 432 n⁴. For p>8 n^(4/3) the right side exceeds 1024 n⁴ since χ≥2. The number of coset pairs is at most
 \[
- 4(4nd\chi)^{1/3}\le4(16 n²/g)^{1/3}.
+ (91/24)(4nd\chi)^{1/3}\le(91/24)(16 n²/g)^{1/3}.
 \]
-Multiplying by g to restore the squared-digit multiplicity gives at most 16 n^(2/3) index pairs, since g≤2. Each affine solution has a preimage on the normalization; a geometric common zero counts at least once with multiplicity. This argument applies to split and inert primes alike.
+Multiplying by g to restore the squared-digit multiplicity gives at most (91/6)n^(2/3) index pairs, since g≤2. Each affine solution has a preimage on the normalization; a geometric common zero counts at least once with multiplicity. This argument applies to split and inert primes alike.
 
-The whole layer therefore costs at most 16 n^(-2/3)+16 C n^(-1/3). Nonempty exponents are distinct, n≥R, and successive n increase by a factor of at least two. Since 2^(-2/3)<2/3 and 2^(-1/3)<4/5, the sum over all such exponents is at most
+The whole layer costs at most 36 n^(-2/3)+(91/6)C n^(-1/3). For n^(1/3)≥24 and C≥1 this is at most 16 n^(-2/3)+16 C n^(-1/3), since (5/6)C n^(1/3)≥20. The stated cutoff satisfies this inequality. For a general base use R≥24³ when invoking the latter simplified bound. Nonempty exponents are distinct, n≥R, and successive n increase by a factor of at least two. Since 2^(-2/3)<2/3 and 2^(-1/3)<4/5, the sum over all such exponents is at most
 \[
  48 R^{-2/3}+80 C R^{-1/3}.
 \]
