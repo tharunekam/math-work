@@ -94,7 +94,8 @@ theorem polynomial_mass_quadratic_windows (f : ZMod p → ℝ) (hf : ∀ x, |f x
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
     exact mul_le_mul_of_nonneg_left five hlogp.le
   have poly : (δ^8/2)*(δ/2)^10000/2 ≤ (δ^8/2)*density D/2 := by
-    gcongr
+    exact div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hden (by positivity)) (by norm_num)
   refine ⟨2 * L, q, θ, φ, hq, ?_, ?_, ?_⟩
   · calc
       _ ≤ Real.exp (Real.log (p : ℝ) / (16 * R)) := Real.exp_le_exp.mpr harg

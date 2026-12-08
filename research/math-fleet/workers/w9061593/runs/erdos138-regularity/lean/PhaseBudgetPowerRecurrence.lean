@@ -129,6 +129,19 @@ theorem explicit_all_degree_horizon (j Q : ℕ) (q : 2≤Q) :
     _ ≤ Q^(C+2) := q4
     _ ≤ _ := Nat.pow_le_pow_right qp (expbound.trans_eq closed)
 
+/-- A uniform polynomial-in-accuracy return with singly exponential
+degree dependence in its exponent. -/
+theorem real_monomial_return (j : ℕ) (α : ℝ) (Q : ℕ) (q : 1≤Q) :
+    ∃ (r : ℕ) (z : ℤ), 1≤r ∧ r≤Q^(2^(6*j+8)) ∧
+      |α*(r:ℝ)^(j+1)-(z:ℝ)|≤(Q:ℝ)⁻¹ := by
+  rcases eq_or_lt_of_le q with rfl|hq
+  · refine ⟨1,round α,le_rfl,by simp,?_⟩
+    have h := abs_sub_round α
+    simp only [Nat.cast_one,one_pow,mul_one,inv_one]
+    linarith
+  obtain ⟨r,z,pos,hi,dist⟩ := power_recurrence_all_degrees j α Q hq.le
+  exact ⟨r,z,pos,hi.trans (explicit_all_degree_horizon j Q hq),dist⟩
+
 theorem phase_budget_power_recurrence (j : ℕ) (α : ℝ) (Q : ℕ) (q : 1≤Q) :
     ∃ (r : ℕ) (z : ℤ), 1≤r ∧ r≤Q^(2^(2^(j+1+2))) ∧
       |α*(r:ℝ)^(j+1)-(z:ℝ)|≤(Q:ℝ)⁻¹ := by
