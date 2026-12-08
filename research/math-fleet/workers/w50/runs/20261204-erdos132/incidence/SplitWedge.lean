@@ -1,4 +1,5 @@
 import Mathlib
+open scoped BigOperators
 
 namespace Erdos132.SplitWedge
 
@@ -92,9 +93,51 @@ theorem rarity_of_wedge_budget {ι : Type*} (s : Finset ι)
   have hh := aggregate_wedge_bound s d w m B hd hw hdegree hbudget
   linarith
 
+/-- Every integer tangent of the convex binomial wedge count. -/
+theorem wedge_integer_tangent (d w t : ℤ)
+    (hw : 2*w=d*(d-1)) :
+    2*t*d-t*(t+1) ≤ 2*w := by
+  have hp : 0 ≤ (d-t)*(d-t-1) := by
+    by_cases h : d ≤ t
+    · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+    · exact mul_nonneg (by omega) (by omega)
+  nlinarith
+
+theorem aggregate_tangent_bound {ι : Type*} (s : Finset ι)
+    (d w : ι → ℤ) (m B t : ℤ)
+    (hw : ∀ i ∈ s, 2*w i=d i*(d i-1))
+    (hdegree : (∑ i ∈ s, d i)=2*m)
+    (hbudget : (∑ i ∈ s, w i) ≤ B) :
+    4*t*m ≤ 2*B+(s.card : ℤ)*t*(t+1) := by
+  have hs : (∑ i ∈ s, (2*t*d i-t*(t+1))) ≤ ∑ i ∈ s, 2*w i :=
+    Finset.sum_le_sum (fun i hi => wedge_integer_tangent (d i) (w i) t (hw i hi))
+  have hL : (∑ i ∈ s, (2*t*d i-t*(t+1))) =
+      4*t*m-(s.card : ℤ)*t*(t+1) := by
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hdegree]
+    simp only [Finset.sum_const, nsmul_eq_mul]
+    ring
+  have hR : (∑ i ∈ s, 2*w i) = 2*(∑ i ∈ s, w i) := by
+    rw [Finset.mul_sum]
+  rw [hL,hR] at hs
+  linarith
+
+theorem rare_of_budget_card_add_three {ι : Type*} (s : Finset ι)
+    (d w : ι → ℤ) (m B : ℤ)
+    (hw : ∀ i ∈ s, 2*w i=d i*(d i-1))
+    (hdegree : (∑ i ∈ s, d i)=2*m)
+    (hbudget : (∑ i ∈ s, w i) ≤ B)
+    (hsmall : B ≤ (s.card : ℤ)+3) :
+    m ≤ (s.card : ℤ) := by
+  have hh := aggregate_tangent_bound s d w m B 2 hw hdegree hbudget
+  norm_num at hh
+  omega
+
 end Erdos132.SplitWedge
 #print axioms Erdos132.SplitWedge.orthogonal_pair_antipodal
 #print axioms Erdos132.SplitWedge.complement_chord
 #print axioms Erdos132.SplitWedge.wedge_pointwise
 #print axioms Erdos132.SplitWedge.aggregate_wedge_bound
 #print axioms Erdos132.SplitWedge.rarity_of_wedge_budget
+#print axioms Erdos132.SplitWedge.wedge_integer_tangent
+#print axioms Erdos132.SplitWedge.aggregate_tangent_bound
+#print axioms Erdos132.SplitWedge.rare_of_budget_card_add_three

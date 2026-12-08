@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SplitWedge.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_split_wedge.js'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_split_wedge_convex.js'
       - '.github/workflows/w50-split-wedge.yml'
 permissions:
   contents: read
@@ -50,6 +51,7 @@ jobs:
           git -C formal rev-parse HEAD | tee results/formal-head.txt
           sha256sum upstream/statements/erdos-132.lean | tee results/canonical-statement-sha256.txt
           node "$packet/checks/replay_split_wedge.js" | tee results/replay.json
+          node "$packet/checks/replay_split_wedge_convex.js" | tee results/replay-convex.json
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/lean-version.txt
@@ -63,7 +65,7 @@ jobs:
           sha256sum "$packet/incidence/SplitWedge.lean" | tee ../results/source-sha256.txt
           lean -j1 -o SplitWedge.olean SplitWedge.lean 2>&1 | tee ../results/SplitWedge.log
           python "$packet/checks/audit_lean_log.py" SplitWedge.lean ../results/SplitWedge.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitWedge.log)" = 5
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitWedge.log)" = 8
           printf '%s\n' 'import SplitWedge' '#check @Erdos132.SplitWedge.complement_chord' '#print axioms Erdos132.SplitWedge.complement_chord' > SplitWedgeReimport.lean
           lean -j1 SplitWedgeReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitWedgeReimport.lean ../results/reimport.log
