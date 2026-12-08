@@ -142,6 +142,44 @@ on different colours. For a noncoverable graph, some monochromatic
 class is itself noncoverable and must defeat EVERY such section
 test simultaneously.
 
+## Strictness: a connected host with arbitrarily large full H_2
+
+Let lambda be any infinite cardinal above the continuum. Take lambda
+copies of the octahedron graph K_{2,2,2}, identifying one vertex in
+each copy to a single common vertex v, with no other identifications
+or edges. The graph is connected and K4-free. Each octahedron flag
+complex is a triangulated 2-sphere. Every triangle is in one copy and
+every edge is in exactly one copy, so the top boundary is a direct
+sum of the octahedral boundary maps.
+
+Use the trivial rank-two system K², order v before every other vertex,
+and choose s_v=(1,0) and s_x=(0,1) for every other vertex. Condition
+(S) holds with incoming span of dimension at most two.
+
+In an individual octahedral sphere, any vector-coefficient top cycle
+has the form of its coherent oriented fundamental cycle times one
+common vector w in K². Indeed each edge lies in exactly two faces
+with opposite induced orientations, and the adjacency graph of faces
+through edges is connected, so the boundary equations equate all
+coherently oriented face coefficients. This works in every field.
+The sphere contains faces through v and faces avoiding v. A selected
+cycle must therefore have w simultaneously in K(1,0) and K(0,1),
+forcing w=0. Since the edge and face domains are direct sums over
+copies, Z_s=0 for the entire connected graph.
+
+By contrast the full twisted H_2 of this very system has dimension
+lambda (two dimensions per sphere). Indeed for ANY nonzero
+finite-rank flat local system, restriction to a sphere trivializes
+because its flag complex is simply connected; each copy contributes
+a nonzero fundamental top cycle with coefficients in that system.
+No edge is shared between copies, so these cycles are independent.
+In particular the earlier small full-twisted-homology test cannot
+certify this graph using any nonzero finite-rank local system.
+The selected-cycle test does certify it. The graph is of course
+already finitely vertex-colourable (choose a common part containing v
+in every octahedron), so this is a strictness example for the
+homological certificate, not a candidate Ramsey host.
+
 Limitations: this does not show that an arbitrary graph admits a
 section with small selected kernel. It neither constructs a ZFC
 witness nor proves nonexistence. The ordinary finite-rank, Følner
