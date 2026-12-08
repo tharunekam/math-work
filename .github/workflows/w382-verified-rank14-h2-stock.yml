@@ -1,0 +1,98 @@
+name: Check the corrected full Erdős 142 dense-22 child
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-verified-rank14-h2-stock.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CANDIDATE: 8696f2085841f3b893610bb79bc39be3ab478abc
+      FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      PARENT: 20154c3879c725cd774fef1c24e310d2a128ba5e
+      WORK: research/math-fleet/workers/w382/finset-package/numeric-h2/verified-rank14
+      ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/finset-package/numeric-h2/verified-rank14
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: 20154c3879c725cd774fef1c24e310d2a128ba5e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos142.erdos_142.variants.lower.R1*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          repository: lefttosolve2/open-math-agents
+          ref: efdb6197c37236dc552e8b4e4c69487037133ace
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Check the exact candidate and registered prerequisite with the upstream lint
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical rev-parse HEAD)" = "$PARENT"
+          mkdir receipt
+          test "$(git -C upstream rev-parse HEAD)" = efdb6197c37236dc552e8b4e4c69487037133ace
+          rm -r canonical/tools canonical/data
+          cp -a upstream/tools upstream/data canonical/
+          test "$(git -C canonical rev-parse "HEAD:reductions/${ID%.*}.lean")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          test "$(git -C worker rev-parse "HEAD:$WORK/proofs/$ID.lean")" = f7208153fd827ca514d63130312de1ab7f2faec5
+          printf '%s  %s\n' 28dee78f9933f8f2ded86cff8c9164da240933a624010344389ad19d938db7c2 "worker/$WORK/proofs/$ID.lean" | sha256sum -c -
+          mkdir -p canonical/proofs
+          cp "worker/$WORK/proofs/$ID.lean" "canonical/proofs/$ID.lean"
+          cd canonical
+          python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json | tee ../receipt/lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Pin Lean and restore the matching Mathlib cache
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC_REV"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lake exe cache get > ../receipt/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the original checker on the full one-file proof
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          receipt="$PWD/receipt"
+          cd canonical
+          bash tools/check.sh "proofs/$ID.lean" "$receipt/verdict.json" | tee "$receipt/stdout.txt"
+          python3 -I -c 'import json,sys; v=json.load(open(sys.argv[1])); print(v); assert v["ok"] and v["verdict"]=="accepted" and v["theorem"]=="OMA.solution"' "$receipt/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dense22-stock-corrected-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: warn
