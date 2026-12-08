@@ -1,0 +1,66 @@
+name: Native certificates connecting Hamiltonian graphs, actual degrees and power cycles
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-sat-geometry.yml'
+      - 'research/math-fleet/workers/w9061608/geometry-kernel/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the Linux Lean release by its published SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/w9061608-lean.tar.zst"
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "GRAPH_LEAN=$RUNNER_TEMP/lean-4.33.1-linux" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the imported Mathlib modules from the locked project
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          lean --version
+          lake exe cache get Mathlib.Tactic Mathlib.Data.List.Basic Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Find Mathlib.Data.Finset.Card Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Tactic.Push
+      - name: Replay every propositional implication and regenerate its Lean certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          area=harness/research/math-fleet/workers/w9061608/sat-geometry
+          for n in 3 7 10 12 13; do
+            node "$area/geometry.mjs" "$n" "results/Order$n.lean"
+            cmp "$area/Order$n.lean" "results/Order$n.lean"
+          done
+      - name: Compile the resolution soundness proof and all five finite graphs
+        run: python3 -I harness/research/math-fleet/workers/w9061608/geometry-kernel/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: graph-geometric-proof-${{ github.run_id }}
+          path: |
+            results/*.json
+            results/*.stdout
+            results/*.stderr
+          if-no-files-found: warn
+          retention-days: 30

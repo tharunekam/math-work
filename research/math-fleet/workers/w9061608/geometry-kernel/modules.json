@@ -1,0 +1,103 @@
+{
+  "PackedHelpers": {
+    "path": "local-certificates/BoundedThirteen.lean",
+    "sha": "c58330b50df35ff8a561f04ae17e83a27aff3d2a015e6d6865a4f0f3fcf48b8e",
+    "needs": [],
+    "decls": [
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "kind": "prefix"
+  },
+  "LocalRules": {
+    "path": "local-certificates/LocalRules.lean",
+    "sha": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.copy",
+      "W402.LongestPath.Fixed.LocalCertificate.split"
+    ]
+  },
+  "Resolution": {
+    "path": "sat-spanning/Resolution.lean",
+    "sha": "dd7594d4f854f0ce3ce7e7a28dac22fbce65f07806b729a76ab73c7998e157ee",
+    "needs": [],
+    "decls": [
+      "W9061608.GraphResolution.consume_sound",
+      "W9061608.GraphResolution.row_sound",
+      "W9061608.GraphResolution.refutation"
+    ]
+  },
+  "Geometry": {
+    "path": "sat-geometry/Geometry.lean",
+    "sha": "714d355d271c974d0b35c678e216d3f15a89ba1074cb374331e84dba956e1e38",
+    "needs": [
+      "PackedHelpers",
+      "LocalRules",
+      "Resolution"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Geometry.reason_sound",
+      "W9061608.GraphResolution.Geometry.exclude_path",
+      "W9061608.GraphResolution.Geometry.force_cycle"
+    ]
+  },
+  "Order3": {
+    "path": "sat-geometry/Order3.lean",
+    "sha": "057db4edfdf5086f617677940608d0ce25aa575ea5bced0f53d929658effd78d",
+    "needs": [
+      "Geometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Hamilton3.graph_obstruction"
+    ],
+    "seconds": 480
+  },
+  "Order7": {
+    "path": "sat-geometry/Order7.lean",
+    "sha": "833207899001b6017cc6bad503758f65e151af097830a0244951861d0a87ccc2",
+    "needs": [
+      "Geometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Hamilton7.graph_obstruction"
+    ],
+    "seconds": 480
+  },
+  "Order10": {
+    "path": "sat-geometry/Order10.lean",
+    "sha": "dbdc06e3cff6b1a076d5eae674afa1377ecdb38e604ea5e8ce333aaebc4ed9d9",
+    "needs": [
+      "Geometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Hamilton10.graph_obstruction"
+    ],
+    "seconds": 480
+  },
+  "Order12": {
+    "path": "sat-geometry/Order12.lean",
+    "sha": "c1201daf85d0603b4a4787e0520147a4500812cc13bf752299d0d90013de0b4f",
+    "needs": [
+      "Geometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Hamilton12.graph_obstruction"
+    ],
+    "seconds": 1200
+  },
+  "Order13": {
+    "path": "sat-geometry/Order13.lean",
+    "sha": "23fbe1eb534e8b310b733252c71db0108e227cc667326cae9afbee0b98d16bed",
+    "needs": [
+      "Geometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Hamilton13.graph_obstruction"
+    ],
+    "seconds": 1200
+  }
+}
