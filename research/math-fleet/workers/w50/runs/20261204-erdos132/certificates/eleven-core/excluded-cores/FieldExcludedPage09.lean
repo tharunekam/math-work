@@ -1,5 +1,5 @@
 import FieldRootExcluded
-import FieldPhysicalPage09.lean
+import FieldPhysicalPage09
 
 namespace Erdos132.FieldTables
 
