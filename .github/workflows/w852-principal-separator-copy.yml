@@ -1,4 +1,4 @@
-name: Check finite pruning at the Erdős–Hajnal–Milner boundary
+name: Check finite uncountable-degree pruning on every Erdős–Hajnal–Milner copy
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -7,10 +7,10 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: a7fcfb51b7f92f20c8cec136f20f222d574f7f13
+      PROOF_SHA: 7b1ae52526b5e23aa2d1f6c326017d735457c158
       EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -29,7 +29,7 @@ jobs:
             /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
             /research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean
             /research/lefttosolve/oeis-a271648/checker/elan-init.sh
-      - name: Check out the exact four new Lean sources
+      - name: Check out the five exact pruning and order-type sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.PROOF_SHA }}
@@ -140,7 +140,9 @@ jobs:
           cp "$new/PrincipalSeparatorObstruction.lean" stage/
           test "$(git hash-object "$new/HereditaryPruningSpectrum.lean")" = "d62478517a385fdbe43fa1c7f2968aa555659985"
           cp "$new/HereditaryPruningSpectrum.lean" stage/
-          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum
+          test "$(git hash-object "$new/LocalPruningPersistence.lean")" = "1da9db90fb67fed5bbe9f66e99b6afc37c9b6106"
+          cp "$new/LocalPruningPersistence.lean" stage/
+          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
