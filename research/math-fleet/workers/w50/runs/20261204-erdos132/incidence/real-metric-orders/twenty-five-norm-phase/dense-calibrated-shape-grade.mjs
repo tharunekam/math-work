@@ -118,6 +118,35 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
       }if(!can){good=false;break;}
      }if(good&&special&&W[special]>=6*L&&W[special]<7*L&&(reach[special]&R)){let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;cap+=(mask&(1<<i|1<<j))?1:wi*wj;}if(cap<L)good=false;}if(good&&special&&W[special]<6*L&&(reach[special]&marked)){let max49=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;if((marked>>i&1)&&(marked>>j&1))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;}if(good)allowed|=1<<(5*sig+special);
     }if(!allowed)return false;
+for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
+ let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){
+  const ai=1<<i,aj=1<<j,wi=R&ai?4:triples&ai?3:T2&ai?2:1,wj=R&aj?4:triples&aj?3:T2&aj?2:1;
+  if((R&ai)&&(R&aj))cap+=2;
+  else if((mask&ai)&&(mask&aj))cap++;
+  else if(R&ai)cap+=Math.min(2,wj);else if(R&aj)cap+=Math.min(2,wi);
+  else if(marked&ai)cap+=Math.min(3,wj);else if(marked&aj)cap+=Math.min(3,wi);
+  else cap+=wi*wj;
+ }if(cap<L)return false;
+}
+let impossibleNonmedian=0;
+for(let h=1;h<=4;h++){
+ let thin=0,tag=0,freeEdges=0,pairedShapes=0;const bonus=Array.from({length:s},()=>new Int16Array(6));
+ for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){const ai=1<<i,aj=1<<j,wi=R&ai?4:triples&ai?3:T2&ai?2:1,wj=R&aj?4:triples&aj?3:T2&aj?2:1;
+  if((marked&ai)&&(marked&aj)){thin++;tag+=3;pairedShapes++;}
+  else if((R&ai)&&(R&aj)){thin+=16;tag+=4;pairedShapes++;bonus[i][dir[i][j]]++;bonus[j][dir[i][j]]++;}
+  else if(((marked&ai)&&(R&aj))||((R&ai)&&(marked&aj))){thin+=2;tag+=3;pairedShapes++;bonus[(R&ai)?i:j][dir[i][j]]++;}
+  else if(marked&ai){thin+=Math.min(2,wj);tag+=wj;}else if(marked&aj){thin+=Math.min(2,wi);tag+=wi;}
+  else if(R&ai){thin+=Math.min(4,2*wj);tag+=wj;bonus[i][dir[i][j]]+=wj;}
+  else if(R&aj){thin+=Math.min(4,2*wi);tag+=wi;bonus[j][dir[i][j]]+=wi;}else{thin+=wi*wj;tag+=wi*wj;freeEdges+=wi*wj;}
+ }
+ const forceSix=Boolean(reach[h]&R)||Boolean(reach[h]&marked)&&thin<L;
+ if(forceSix&&W[h]<6*L)return false;
+ if(forceSix&&pairedShapes&&(W[h]<8*L&&freeEdges<L||!(all&~mask)&&W[h]<10*L)){
+  for(let m=R;m;m&=m-1)tag+=Math.max(...bonus[31-Math.clz32(m&-m)]);
+  if(tag<2*L)impossibleNonmedian|=1<<h;
+ }
+}if((impossibleNonmedian&18)&&(impossibleNonmedian&12))return false;
+
    
 return true;}
     function choose(exempt,start,left){
