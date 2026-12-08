@@ -61,10 +61,14 @@ private theorem old_closed (c : Shape) (k : Nat) : Closed (modulus c) (old c k) 
   | succ k => cases k <;> simp [modulus,old,Closed,constant]
 
 private theorem edge_closed (c : Shape) (i j : Nat) : Closed (modulus c) (edge c i j) := by
-  unfold edge
-  split
-  · exact constant_closed _ _
-  · exact old_closed _ _
+  let a := min (perm c i) (perm c j)
+  let b := max (perm c i) (perm c j)
+  change Closed (modulus c) (if a = b then constant 0 else old c ((word c / 8^(a*(13-a)/2+(b-a-1)))%8))
+  by_cases eq : a = b
+  · rw [if_pos eq]
+    exact constant_closed _ _
+  · rw [if_neg eq]
+    exact old_closed _ _
 
 private theorem star_closed (c : Shape) (w i : Nat) : ClosedLinear (modulus c) (star c w i) := by
   cases c <;> unfold star <;> dsimp only
