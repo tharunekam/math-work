@@ -82,6 +82,19 @@ noncomputable def band (k : Nat) : Bool :=
     (out/"Support53791CatalogueInputs.lean").write_text(lean+"\nend "+NS+"\n")
     for k in range(8):
         (out/f"Support53791CatalogueBand{k}.lean").write_text("import Support53791CatalogueInputs\n\nnamespace "+NS+"\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem band"+str(k)+" : band "+str(k)+" = true := by decide +kernel\n\nend "+NS+"\n")
+    src='import Support53791CatalogueInputs\n\nnamespace '+NS+'\n\n'
+    for k, name in ((5,'five'),(8,'eight')):
+        src+=f'theorem {name} (f : Nat → Bool) '+ ' '.join(f'(h{i} : f {i} = true)' for i in range(k)) + f' : (List.range {k}).all f = true := by\n'
+        src+=f'  have eq : List.range {k} = {list(range(k))} := by decide\n  rw [eq]\n  simp ['+', '.join('h'+str(i) for i in range(k))+']\n\n'
+    (out/'Support53791CatalogueFinite.lean').write_text(src+'end '+NS+'\n')
+    for k in range(4):
+        src='import Support53791CatalogueFinite\n\nnamespace '+NS+'\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n\n'
+        for a in range(5*k+1,5*k+6):
+            for b in range(8):
+                src+=f'private theorem c{a}_{b} : sieveAt {a} {b} = true := by decide +kernel\n'
+            src+=f'private theorem row{a} : (List.range 8).all (sieveAt {a}) = true :=\n  eight _ '+ ' '.join(f'c{a}_{b}' for b in range(8))+'\n\n'
+        src+=f'theorem band{k} : band {k} = true :=\n  five _ '+' '.join(f'row{a}' for a in range(5*k+1,5*k+6))+'\n\nend '+NS+'\n'
+        (out/f'Support53791CatalogueBand{k}.lean').write_text(src)
     forms=set()
     def visit(value, idx):
         if idx == len(primes) or value*primes[idx] > CUTOFF+1:

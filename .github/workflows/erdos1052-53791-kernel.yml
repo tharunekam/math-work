@@ -1,0 +1,47 @@
+name: Kernel replay of the Erdős 1052 finite support certificate
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-53791-kernel.yml
+      - verification/erdos1052/prime41-tail/finite-classification-4763/request.json
+permissions:
+  contents: read
+jobs:
+  certificate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/prime41-tail/finite-classification-4763
+      - name: Authenticate and install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            arm64) asset=lean-4.33.1-darwin_aarch64; expected=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            x86_64) asset=lean-4.33.1-darwin; expected=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;
+            *) exit 2 ;;
+          esac
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 4 -o lean-release.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.33.1/${asset}.tar.zst"
+          echo "$expected  lean-release.tar.zst" | shasum -a 256 -c -
+          zstd -dc lean-release.tar.zst | tar xf -
+          echo "$RUNNER_TEMP/$asset/bin" >>"$GITHUB_PATH"
+      - name: Compile and independently replay each requested theorem module
+        run: python3 verification/erdos1052/prime41-tail/finite-classification-4763/run-native.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos1052-53791-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-results/**/*.log
+            native-results/**/verdict.json
+            native-results/summary.json
+          if-no-files-found: warn
+          retention-days: 30
