@@ -382,8 +382,9 @@ private lemma offDiagPhase (f : ℕ → ℝ) {K:ℝ} {D R j k:ℕ}
       have first:1 ≤ m - j ∧ m - j ≤ R := by omega
       have second:1 ≤ m - k ∧ m - k ≤ R := by omega
       have rep:m-j=m-k+d := by omega
-      simp only [a,if_pos first,if_pos second,mul_conj_e]
-      rw [rep]
+      have left : a (m-j)=recurPhase (f (m-j)) := if_pos first
+      have right : a (m-k)=recurPhase (f (m-k)) := if_pos second
+      rw [left,right,mul_conj_e,rep]
   rw [ident]
   exact (Complex.re_le_norm _).trans hc
 
@@ -602,7 +603,7 @@ open scoped BigOperators
 
 theorem positive_harmonic_of_recurrence_failure (f:ℕ→ℝ) {Q R:ℕ} (qpos:2≤Q) (rpos:1≤R)
     (haway:∀ r,1 ≤ r → r ≤ R → (Q:ℝ)⁻¹≤|f r-(round (f r):ℝ)|) :
-    ∃ h ∈ Icc 1 (Q^2-1), (R:ℝ)/(4*(Q^2:ℕ))≤
+    ∃ h : ℕ, h ∈ Icc 1 (Q^2-1) ∧ (R:ℝ)/(4*(Q^2:ℕ))≤
       ‖∑ r ∈ Icc 1 R, recurPhase ((h:ℝ)*f r)‖ := by
   set H:ℕ:=Q^2 with hHdef
   have hH_ge4:4≤H := by rw [hHdef]; nlinarith
@@ -799,10 +800,12 @@ private theorem sampled_is_polynomial_difference (ds : List ℕ) (f : ℝ → �
       rw [Nat.cast_add]
 
 private theorem cast_prod_shifts (ds : List ℕ) :
-    (ds.map (fun d : ℕ => (d:ℝ))).prod=(ds.prod:ℝ) := by
+    (ds.map (fun d : ℕ => (d:ℝ))).prod=((ds.prod:ℕ):ℝ) := by
   induction ds with
-  | nil => simp
-  | cons d ds ih => simp [ih]
+  | nil => simp only [List.map_nil,List.prod_nil,Nat.cast_one]
+  | cons d ds ih =>
+    change (d:ℝ)*(ds.map (fun x : ℕ => (x:ℝ))).prod=((d*ds.prod:ℕ):ℝ)
+    rw [ih,Nat.cast_mul]
 
 /-- All selected shifts are positive and belong to the genuine supported
 overlap calculation. The resulting polynomial has the indicated single
@@ -812,11 +815,13 @@ theorem norm_sampled_power_is_linear (ds : List ℕ) (j h M : ℕ) (α : ℝ)
     ‖∑ t∈Icc 1 M, recurPhase (sampledDifferences ds
       (fun k=>(h:ℝ)*(α*(k:ℝ)^(j+1))) t)‖ =
     ‖∑ t∈range M, recurPhase ((t:ℝ)*((((j+1).factorial*h*ds.prod:ℕ):ℝ)*α))‖ := by
-  let ds' := ds.map (fun d=>(d:ℝ))
+  let ds' : List ℝ := ds.map (fun d : ℕ => (d:ℝ))
   let F : ℝ → ℝ := fun x=>x^(j+1)
   let c := (h:ℝ)*α*(OMA.PowerRecurrence.MixedDifferences.differences ds' F 0)
   have length : ds'.length=j := by simpa [ds'] using len
-  have prod : ds'.prod=(ds.prod:ℝ) := cast_prod_shifts ds
+  have prod : ds'.prod=((ds.prod:ℕ):ℝ) := by
+    change (ds.map (fun x : ℕ => (x:ℝ))).prod=((ds.prod:ℕ):ℝ)
+    exact cast_prod_shifts ds
   have point (t : ℕ) : sampledDifferences ds (fun k => (h:ℝ)*(α*(k:ℝ)^(j+1))) t =
       (t:ℝ)*((((j+1).factorial*h*ds.prod:ℕ):ℝ)*α)+c := by
     have inter := sampled_is_polynomial_difference ds (((h:ℝ)*α) • F) t
