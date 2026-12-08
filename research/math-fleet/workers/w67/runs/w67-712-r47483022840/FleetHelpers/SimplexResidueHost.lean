@@ -35,14 +35,13 @@ theorem charge {ι : Type*} (I : Finset ι) (a : ι → ℕ) {r c : ℕ}
   by_cases big : ∃ i∈I,c≤a i
   · obtain ⟨i,hi,large⟩ := big
     have small:=cap i hi
-    have d : r-a i+a i=r := Nat.sub_add_cancel small
     calc
       c*r = c*a i+c*(r-a i) := by rw [← Nat.mul_add,Nat.add_sub_of_le small]
       _ ≤ c*a i+a i*(r-a i) := Nat.add_le_add_left (Nat.mul_le_mul_right _ large) _
       _ ≤ _ := Finset.single_le_sum (f:=fun j => c*a j+a j*(r-a j)) (fun _ _ => Nat.zero_le _) hi
   · calc
       c*r ≤ (∑ i∈I,a i)*r := Nat.mul_le_mul_right _ excess
-      _ = ∑ i∈I,a i*r := Finset.sum_mul
+      _ = ∑ i∈I,a i*r := by rw [Finset.sum_mul]
       _ ≤ _ := by
         apply sum_le_sum
         intro i hi
