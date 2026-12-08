@@ -1,0 +1,47 @@
+{
+  "module": "PrimePathEvenWords",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_sha256": "48f076a0c9d7bccc7c8bd169fab94c8a26f27833fc839c91a3e95adfcf74cd3e",
+  "olean_sha256": "8c53536952ef60c58dd08eb1cd27417663f227d2de1c51d98e2fe9564cc569e7",
+  "audit_input": "import PrimePathEvenWords\n\nopen BranchPathGain BranchMultiplierInterval PrimePathWordUnique\nopen PrimePathEvenWords PrimePathTerminalReconstruction\n#print axioms PrimePathEvenWords.four\n#print axioms PrimePathEvenWords.eight\n\nexample : Matches 2 4 [\u27e80,2\u27e9] := by unfold Matches; decide\nexample : vertices 3 [\u27e80,2\u27e9] = [3,17] := by decide\nexample : Matches 2 8 [\u27e81,0\u27e9,\u27e81,0\u27e9,\u27e80,2\u27e9] := by unfold Matches; decide\nexample : vertices 3 [\u27e81,0\u27e9,\u27e81,0\u27e9,\u27e80,2\u27e9] = [3,11,43,257] := by decide\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1024",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathEvenWords.olean",
+        "PrimePathEvenWords.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PrimePathEvenWords"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathEvenWords\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "PrimePathEvenWordsAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathEvenWords.four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathEvenWords.eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,52 @@
+{
+  "module": "PrimePathEvenEndpoint",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_sha256": "92f00279473b6f585b408d6005b28b899881b065698da2d0e9d895a166fb1740",
+  "checks": [
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PrimePathEvenEndpoint"
+      ],
+      "started_utc": "2026-12-08T22:59:38.600079+00:00",
+      "ended_utc": "2026-12-08T23:01:29.624848+00:00",
+      "exit_code": 0,
+      "stdout": "replaying PrimePathEvenEndpoint\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "EvenEndpointAudit.lean"
+      ],
+      "started_utc": "2026-12-08T23:01:29.624908+00:00",
+      "ended_utc": "2026-12-08T23:01:49.681714+00:00",
+      "exit_code": 0,
+      "stdout": "'PrimePathEvenEndpoint.even_power_mod' depends on axioms: [propext, Quot.sound]\n'PrimePathEvenEndpoint.coprime_scale_succ' depends on axioms: [propext, Quot.sound]\n'PrimePathEvenEndpoint.realizes_iff' depends on axioms: [propext, Quot.sound]\n'PrimePathEvenEndpoint.no_two' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "build": {
+    "module": "PrimePathEvenEndpoint",
+    "source_sha256": "92f00279473b6f585b408d6005b28b899881b065698da2d0e9d895a166fb1740",
+    "command": [
+      "lean",
+      "-j1",
+      "-M1024",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "PrimePathEvenEndpoint.olean",
+      "PrimePathEvenEndpoint.lean"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "olean_sha256": "68ebc0a51fd2a06e5d9062904955a0dfdd5f6a17d06d68b4e55c37ff9d1d3311"
+  },
+  "audit_input": "import PrimePathEvenEndpoint\n#print axioms PrimePathEvenEndpoint.even_power_mod\n#print axioms PrimePathEvenEndpoint.coprime_scale_succ\n#print axioms PrimePathEvenEndpoint.realizes_iff\n#print axioms PrimePathEvenEndpoint.no_two\n",
+  "passed": true
+}
