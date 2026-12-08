@@ -66,6 +66,8 @@ function lowerGrade(m,C,roots,bits,limit,circleCap=8){
  return all;
 }
 const withoutFive=bits=>{let out='',count=0;for(let i=0;i<bits.length;i++){let n=parseInt(bits[i],16);for(let j=0;j<4;j++)if(n&(1<<j)){const q=4*i+j,s=new Set(Array.from({length:6},(_,h)=>(q>>(3*h))&7));if(s.size===5)n^=1<<j;else count++;}out+=n.toString(16);}return {count,bits:out}};
+module.exports={absoluteQuartets,diameterOrbits,lowerGrade};
+if(require.main===module){
 const fs=require("node:fs");
 const m=Number(process.argv[2]),argument=process.argv[3]||"65";
 const factors={7:3,8:5,9:7,10:9,11:11,12:13,13:16},known={7:1,8:10,9:36,10:115,11:259,12:462,13:522};
@@ -95,4 +97,5 @@ if(argument==="--receipt"){
   const rows=lowerGrade(m,C,selected,table.bits,limit,cap);
   for(const row of rows)console.log(JSON.stringify(row));
   console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
+}
 }
