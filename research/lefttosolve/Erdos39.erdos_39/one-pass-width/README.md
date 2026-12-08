@@ -12,8 +12,10 @@ A fixed finite automaton in any fixed integer base consequently recognizes at mo
 
 Applying the bound with `N=b^n`, an Erdős 39 witness requires at least `N^(1/2−o(1))/(bn+1)` states in any such exact one-pass recognizer. In bits of memory this gives `(1/2−o(1)) log₂ N`. Existence of a dense infinite Sidon set remains open.
 
-`SidonReadOnce.lean` formalizes the rectangle implication and the injection into the disjoint union of labeled edges and final states. The abstract program records value splitting, state-determined prefix/suffix splicing, and deterministic transitions. Ordinary digit programs satisfy these conditions by concatenation along a shared state. The finite-state counting and asymptotic consequences above are ordinary mathematical deductions.
+`SidonReadOnce.lean` formalizes the rectangle implication and the injection into the disjoint union of labeled edges and final states. The abstract program records value splitting, state-determined prefix/suffix splicing, and deterministic transitions. `SidonDigitProgram.lean` verifies these conditions for an actual layered digit machine with position-dependent transitions and digit weights. It proves the splicing lemma and the slot injection for the distinct accepted integer values. The finite-state counting and asymptotic consequences above are ordinary mathematical deductions.
 
-The accompanying receipt records the stock Lean 4.33.1 check with warnings treated as errors. The proof needs only core imports.
+The two accompanying receipts record the stock Lean 4.33.1 check with warnings treated as errors. The proof needs only core imports.
 
 For context on automatic/sparse sets and polynomial-growth regular languages, see [Bell, Block Gorman and Schulz, *A dichotomy for k-automatic expansions of Presburger arithmetic*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8B56A89B78B1EF1DC6BDA34066186F5D/S0008414X2610234Xa.pdf).
+
+The [communication bound](communication.md) uses both Sidon difference budgets to handle two-party protocols and multiple left-to-right passes. The exhaustive verifier checks 37,948 Sidon subsets across five interval grids.
