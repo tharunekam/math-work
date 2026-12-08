@@ -61,6 +61,18 @@ fallback = defaultdict(list)
 for path in evidence.rglob("*.lean"):
     if "verification" not in path.relative_to(evidence).parts:
         fallback[path.stem].append(path)
+star_catalogue=evidence/"certificates/eleven-core"
+star_certificate=star_catalogue/"5523-one-fresh-distance-certificate.json"
+star_source=work/"nine-site-star"
+star_source.mkdir()
+subprocess.run([sys.executable,str(star_catalogue/"check_single_star.py"),
+                str(evidence/"certificates/models.tsv"),str(star_certificate),"--lean-output",str(star_source)],
+               check=True)
+subprocess.run([sys.executable,str(star_catalogue/"generate_star_geometric_leaves.py"),
+                str(star_certificate),str(star_source)],check=True)
+assert (star_source/"StarPhysicalComplete.lean").is_file()
+for source in star_source.glob("*.lean"):
+    add(source.stem,source)
 classifier = provider/"certificates/five-colour/four-colour-amalgamation"
 complete = api("actions/runs/47775313861")
 if complete["conclusion"]=="success":
