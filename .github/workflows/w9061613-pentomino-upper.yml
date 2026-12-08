@@ -38,6 +38,10 @@ jobs:
           sparse-checkout: |
             /statements/oeis-a214294.lean
             /reductions/oeis-a214294.R2.lean
+      - name: Rebuild the finite physical formula
+        run: |
+          mkdir -p results
+          python3 evidence/research/math-fleet/workers/w9061613/finite/encode17.py > results/encode17.json
       - name: Authenticate pinned dependencies and sources
         run: |
           set -euo pipefail
@@ -73,6 +77,8 @@ jobs:
           git -C upstream rev-parse HEAD > results/upstream-commit.txt
           cp "evidence/research/math-fleet/workers/w9061613/Physical.lean" formal/Physical.lean
           (cd formal && lake env lean -j1 -DwarningAsError=true --json Physical.lean) > results/physical.jsonl
+          cp "evidence/research/math-fleet/workers/w9061613/Counter.lean" formal/Counter.lean
+          (cd formal && lake env lean -j1 -DwarningAsError=true --json Counter.lean) > results/counter.jsonl
           rc=0
           (cd formal && lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean) > results/lean.jsonl 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/lean.exit
@@ -82,7 +88,7 @@ jobs:
           approved={'propext','Classical.choice','Quot.sound'}
           audits=[]
           errors=[]
-          for line in ((root/'lean.jsonl').read_text() + (root/'physical.jsonl').read_text()).splitlines():
+          for line in (''.join((root / name).read_text() for name in ('lean.jsonl', 'physical.jsonl', 'counter.jsonl'))).splitlines():
               try: obj=json.loads(line)
               except ValueError: continue
               data=str(obj.get('data',''))
@@ -93,8 +99,8 @@ jobs:
           code=int((root/'lean.exit').read_text())
           result={'scope':'A214294 area and exact finite side lists; six geometric certificate families outstanding',
                   'compiler_exit':code,'errors':errors,'axioms':[sorted(a) for a in audits],
-                  'expected_audits':6,'observed_audits':len(audits),
-                  'success':code==0 and not errors and len(audits)==6 and all(a<=approved for a in audits)}
+                  'expected_audits':7,'observed_audits':len(audits),
+                  'success':code==0 and not errors and len(audits)==7 and all(a<=approved for a in audits)}
           (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
           print(json.dumps(result,indent=2))
           if not result['success']: raise SystemExit(1)
