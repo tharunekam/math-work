@@ -1,0 +1,24 @@
+SeedProgression.lean:33:4: error: unsolved goals
+case inl
+k M B : ℕ
+hM : 0 < M
+T : Finset ℕ := {p ∈ insert 53 M.primeFactors | p ≠ 2 ∧ p ≠ 3}
+P : ℕ := ∏ p ∈ T, p
+L : ℕ := 2 ^ (k + 1)
+U : ℕ := 2 ^ (k + 2)
+hU : U = 2 * L
+Lpos : 0 < L
+hp : 53 ∈ T
+hmem : 53 ∈ insert 53 M.primeFactors
+h2 : 53 ≠ 2
+h3 : 53 ≠ 3
+⊢ Nat.Prime 53
+SeedProgression.lean:116:32: error: unsolved goals
+k d q : ℕ
+hq : Nat.Prime q
+hshape : q = 2 ^ (k + 1) * d + 1
+hres : q % 53 = 2
+this : Fact (Nat.Prime q) := { out := hq }
+⊢ Nat.Prime 53
+'Uniform53.exists_seed_progression' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Level18Uniform.reciprocity_seed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
