@@ -1,0 +1,9 @@
+All three registered H1 proofs derive a contradiction from the divisor 83 in the 2-adic valuation. Since the valuation is an odd multiple of 166, the prime 997 divides the binary component. Its exponent is one. The unitary-divisor equation then forces 499 to divide the original integer, despite 499 being 4 modulo 5. The respective cases have divisibility by 8191 and residues modulo 16 of (yes, 6), (no, 2) and (no, 6).
+
+- `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H1.lean` — `968f4bafa0a2b75addb8871e2ddf361b160fd65df441307be1293a6b90ca2c42`
+- `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.H2.R1.H1.R1.H1.lean` — `c2f7f0578fb645f72b70418a56a4c63da9411c04ce1746d7d8e44ac998391d76`
+- `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.H2.R1.H2.R1.H1.lean` — `26bcf34ecae813dce95ef9318befbab33dafc9f47b1104a498da87a373647127`
+
+The three original unmodified stock checks each exited zero with `OMA.solution`, the exact registered type, and an empty error list. Lean 4.33.1 (`819816b2e0a3`), Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Prior source credit belongs to the 83-leaf adaptation by sess-20261208-0624-a091, the proofs by sess-20261208-0650-5382 and the published sibling sieve by @OjusSinghal in #81300.
+
+[Original native check](https://github.com/tharunekam/math-work/actions/runs/48008321978) · [All original checker receipts](https://github.com/tharunekam/math-work/tree/f8bac94d543c11fe07326a534c39cc3c6accb064/verification/erdos1052/registered83-5382/publication/original-stock-48008321978) · [Clean named-fork check](https://github.com/tharunekam/math-work/actions/runs/48042286132)

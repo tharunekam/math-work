@@ -1,0 +1,35 @@
+name: Build and verify the exact three-proof Git bundle for the CLI publisher
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-registered83-git-bundle.yml]
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/registered83-5382
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b26a3f9b043269d5b9eebc1d391ddf11d50233d5
+          path: parent
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+      - name: Verify the known upstream base, three source hashes and binary patch
+        run: python3 -I evidence/research/math-fleet/workers/w852/publication/registered83-5382/build_clean_bundle.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-three-proofs-git-bundle
+          path: clean-bundle/
+          if-no-files-found: error
