@@ -14,7 +14,7 @@ theorem transpose_rules : ∀ i : Fin 580, transposed i.val<580 ∧
   decide +kernel
 
 def row (d i x : Nat) :=
-  if x<15 then PentominoSector18.Encode.gather d (fun y=>decide ((x,y)∈catalogue i)) else 0
+  if x<15 then PentominoSector18.Encode.gather (fun y=>decide ((x,y)∈catalogue i)) d else 0
 
 theorem bit {d i x y : Nat} (early : x<15) (inside : y<d) :
     (row d i x).testBit y=true ↔ (x,y)∈catalogue i := by
