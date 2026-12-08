@@ -30,15 +30,16 @@ assert head(formal) == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 assert head(formal/".lake/packages/mathlib") == "0df444a360eaa60ab8c11dca51a86af692955474"
 version = subprocess.check_output([args.lean,"--version"],text=True).strip()
 assert "version 4.33.1," in version
-subprocess.run([sys.executable,str(local/"generate_rows.py"),str(build)],check=True)
+for generator in ["generate_tables.py","generate_rows.py"]:
+    subprocess.run([sys.executable,str(local/generator),str(build)],check=True)
 parents = [base/"shift-difference/NearDifference.lean",base/"analysis/PatternReduction.lean",
            long/"SeparatedProgressions.lean",maximum/"SevenRectangle.lean",
            maximum/"all-positive/PositiveRectangle.lean"]
 endpoints = ["PositiveSmallComplete","SevenSmallComplete"]
-files = parents + [local/(m+".lean") for m in ["PositiveMaskData","PositiveMaskSound","PositiveMaskSlices",*endpoints]]
+files = parents + [local/(m+".lean") for m in ["PositiveMaskSound","PositiveMaskSlices",*endpoints]]
 for f in files:
     shutil.copyfile(f,build/f.name)
-sequence = [f.stem for f in parents]+["PositiveMaskData","PositiveMaskSound","PositiveMaskSlices"]
+sequence = [f.stem for f in parents]+[f"PositiveMaskBucket{i:02}" for i in range(17)]+[f"PositiveMaskWord{k}" for k in range(1,7)]+["PositiveMaskData","PositiveMaskSound","PositiveMaskSlices"]
 for i in range(91):
     sequence.extend(f"PositiveMaskR{i:02}C{j}" for j in range(6))
     sequence.append(f"PositiveMaskRow{i:02}")
