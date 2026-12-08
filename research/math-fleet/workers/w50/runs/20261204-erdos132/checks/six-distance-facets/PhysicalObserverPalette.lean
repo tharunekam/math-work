@@ -52,14 +52,14 @@ theorem palette_actual (M : Model) (grade : seedCharts M=true) (p : Nat → Poin
     simp [he,allBounds] at ok
   | cons a as =>
     apply bounds_fold as a
-    · exact every a (he ▸ .head _)
+    · exact every a (by rw [he]; exact .head _)
     · intro b hb
-      exact every b (he ▸ .tail _ hb)
+      exact every b (by rw [he]; exact .tail _ hb)
 
 theorem max_fold_ge (f : Box → Int) (xs : List Box) (z : Int) :
     z≤xs.foldl (fun t x=>max t (f x)) z := by
   induction xs generalizing z with
-  | nil => rfl
+  | nil => exact le_rfl
   | cons a as ih => exact (le_max_left _ _).trans (ih _)
 
 theorem max_fold_member (f : Box → Int) (xs : List Box) (z : Int) (b : Box) (h : b∈xs) :
