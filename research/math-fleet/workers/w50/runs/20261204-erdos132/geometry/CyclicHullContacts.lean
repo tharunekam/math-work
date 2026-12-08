@@ -27,7 +27,7 @@ theorem unit_disk_centers {ι : Type*} (S : Finset ι) (w X Y : ι → ℝ)
   have zero {a b : ℝ} (h : a^2+b^2≤0) : a=0 := by
     have ha : a*a=0 := by nlinarith only [h,sq_nonneg a,sq_nonneg b]
     rcases mul_eq_zero.mp ha with z | z <;> exact z
-  exact ⟨zero (by linarith only [hsum]),zero (by linarith only [hsum])⟩
+  exact ⟨zero (b := v) (by linarith only [hsum]),zero (b := u) (by linarith only [hsum])⟩
 
 theorem pentagon_cosines :
     (3/4:ℝ)<cos (pi/5) ∧ (1/6:ℝ)<cos (2*(pi/5)) ∧
