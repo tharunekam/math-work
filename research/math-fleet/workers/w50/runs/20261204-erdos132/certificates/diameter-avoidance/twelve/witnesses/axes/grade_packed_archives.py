@@ -76,7 +76,7 @@ def main():
     def check(n):
         src=build/(n+".lean")
         text=src.read_text(encoding="utf-8")
-        deps=re.findall(r"^(?:(?:public|meta) )?import (\w+)$",text,re.M)
+        deps=list(dict.fromkeys(re.findall(r"^(?:(?:public|meta) )*import (?:all )?(\w+)$",text,re.M)))
         row=reports[n]={"source_sha256":sha(src),"deps":deps}
         blocked=[d for d in deps if d!="Init" and not reports.get(d,{}).get("accepted")]
         if blocked:

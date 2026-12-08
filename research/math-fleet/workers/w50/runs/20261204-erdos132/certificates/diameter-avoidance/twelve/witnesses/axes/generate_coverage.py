@@ -9,7 +9,7 @@ WITNESSES = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WITNESSES))
 from circular_hints import classify
 
-CHUNK = 64
+CHUNK = 32
 PAGE = 512
 SHAPES = (("hex", "H", 4), ("hept", "P", 5))
 
@@ -18,37 +18,36 @@ def checked_sources(output, chart, letter, radix, hints):
     assert len(hints) == radix**7
     blocks = []
     for start in range(0, len(hints), PAGE):
-        chunk = hints[start : start + PAGE]
+        chunk = hints[start:start+PAGE]
         assert all(0 <= hint < 2048 for hint in chunk)
-        packed = [
-            sum(v << (11 * i) for i, v in enumerate(chunk[j : j + CHUNK]))
-            for j in range(0, len(chunk), CHUNK)
-        ]
-        assert chunk == [
-            (packed[i // CHUNK] >> (11 * (i % CHUNK))) % 2048
-            for i in range(len(chunk))
-        ]
         name = f"AxisCoverage{letter}{len(blocks):03d}"
-        source = f"""import CappedAxisPages
-
-namespace Erdos132.CappedAxisWords.{name}
-set_option maxRecDepth 300000
-set_option maxHeartbeats 0
-
-def hints : Array Nat := #[{", ".join(map(hex, packed))}]
-theorem checked : page .{chart} {start} {len(chunk)} hints = true := by decide +kernel
-end Erdos132.CappedAxisWords.{name}
-#print axioms Erdos132.CappedAxisWords.{name}.checked
-"""
-        (output / f"{name}.lean").write_text(source)
-        blocks.append((name, start, len(chunk)))
+        imports = ["FourCoefficient", "CappedSparseRows", "CappedAxisMasks", "CappedAxisWords", "CappedAxisPages"]
+        source = "module\nprelude\npublic import CappedAxisPages\n"
+        source += "\n".join("import all "+dep for dep in imports)+"\n@[expose] public section\n"
+        source += f"namespace Erdos132.CappedAxisWords.{name}\nset_option maxRecDepth 300000\nset_option maxHeartbeats 0\n"
+        offsets = list(range(0,len(chunk),CHUNK))
+        for i in offsets:
+            segment = chunk[i:i+CHUNK]
+            packed = sum(v << (11*j) for j,v in enumerate(segment))
+            assert segment == [(packed>>(11*j)) % 2048 for j in range(len(segment))]
+            source += f"private def hints{i} : Array Nat := #[{hex(packed)}]\n"
+            source += f"private theorem ok{i} : page .{chart} {start+i} {len(segment)} hints{i} = true := by decide +kernel\n"
+        high = start+len(chunk)
+        source += f"theorem covered (w : Nat) (lo : {start} ≤ w) (hi : w < {high}) : ∃ h, checkHint .{chart} w h = true := by\n"
+        for i in offsets[:-1]:
+            source += f"  by_cases lt{i} : w < {start+i+CHUNK}\n"
+            source += f"  · exact page_word hints{i} ok{i} (by omega) (by omega)\n"
+        i = offsets[-1]
+        source += f"  exact page_word hints{i} ok{i} (by omega) (by omega)\n"
+        source += f"end Erdos132.CappedAxisWords.{name}\n#print axioms Erdos132.CappedAxisWords.{name}.covered\n"
+        (output/f"{name}.lean").write_text(source)
+        blocks.append((name,start,len(chunk)))
     return blocks
-
 
 def dispatch(blocks, indent):
     if len(blocks) == 1:
         name, _, _ = blocks[0]
-        return indent + f"exact page_word {name}.hints {name}.checked (by omega) (by omega)\n"
+        return indent + f"exact {name}.covered w (by omega) (by omega)\n"
     mid = len(blocks) // 2
     cut = blocks[mid][1]
     result = indent + f"by_cases cut{cut} : w < {cut}\n"

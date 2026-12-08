@@ -89,9 +89,9 @@ def prepare(args,lock,here,work):
         if provider=="upstream":
             assert name=="OMAStatements.S_erdos_132" and used_blob=="dbd51d6176978b2a6a89be618e5deb0843295f57" and tokens==["sorry"]
         else:assert not tokens,(name,tokens)
-        extracted=[word for group in re.findall(r"^(?:(?:public|meta)\s+)*import\s+([^\n]+)",text,re.M)
+        extracted=list(dict.fromkeys(word for group in re.findall(r"^(?:(?:public|meta)\s+)*import\s+([^\n]+)",text,re.M)
                    for word in group.split("--")[0].split()
-                   if word.split(".")[0] not in {"Mathlib","Init","Lean","Std","Batteries","Aesop","Qq"}]
+                   if word != "all" and word.split(".")[0] not in {"Mathlib","Init","Lean","Std","Batteries","Aesop","Qq"}))
         assert extracted==deps and set(deps)<=parsed.keys(),(name,deps,extracted)
         dest=work/(str(local(name))+".lean")
         dest.parent.mkdir(exist_ok=True,parents=True)
