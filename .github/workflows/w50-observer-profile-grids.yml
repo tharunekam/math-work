@@ -40,6 +40,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/DenseResidueDirections.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/seventeen-digit-lifts.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/eighteen-digit-nine-lifts.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/nine-old-lifts.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/rich-small-palettes.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,6 +69,12 @@ jobs:
           diff -u twenty-five-norm-phase/sixteen-digit-lifts.json /tmp/w50-sixteen-digit-lifts.json
           node twenty-five-norm-phase/eighteen-digit-nine-lifts.mjs > /tmp/w50-eighteen-digit-nine.json
           diff -u twenty-five-norm-phase/eighteen-digit-nine-lifts.json /tmp/w50-eighteen-digit-nine.json
+          node twenty-five-norm-phase/eighteen-digit-nine-lifts.mjs 17 > /tmp/w50-seventeen-digit-nine.json
+          diff -u twenty-five-norm-phase/seventeen-digit-nine-lifts.json /tmp/w50-seventeen-digit-nine.json
+          node twenty-five-norm-phase/rich-small-palettes.mjs > /tmp/w50-small-rich.json
+          diff -u twenty-five-norm-phase/rich-small-palettes.json /tmp/w50-small-rich.json
+          node twenty-five-norm-phase/nine-old-lifts.mjs > /tmp/w50-nine-old-lifts.json
+          diff -u twenty-five-norm-phase/nine-old-lifts.json /tmp/w50-nine-old-lifts.json
           node five-roots-sixteen/eighteen-clebsch.mjs
           node five-roots-sixteen/nineteen-projections.mjs
           node five-roots-sixteen/nineteen-projections.mjs 20 19

@@ -16,10 +16,11 @@ function build(mode) {
   }
   return points.map(i => Uint8Array.from(points, j => label(i,j)));
 }
-function search(table, mode, palette, condition, stats, size, uniqueCodes=null) {
+function search(table, mode, palette, condition, stats, size, uniqueCodes=null, support=null) {
   const allowed = new Set(palette);
   const split = new Set([1,2,3,4].filter(h => palette.filter(x => x%5===h).length===2));
-  const v = points.filter(x => allowed.has(table[0][x]) && allowed.has(table[1][x]));
+  const v = points.filter(x => (!support || support.has(decoded[x][0]+5*decoded[x][1])) &&
+    allowed.has(table[0][x]) && allowed.has(table[1][x]));
   const bits = v.map((_,i) => 1n << BigInt(i));
   const neighbors = v.map(() => 0n);
   for (let i=0;i<v.length;i++) for (let j=0;j<i;j++) if (allowed.has(table[v[i]][v[j]])) {
