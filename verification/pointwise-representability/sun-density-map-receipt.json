@@ -1,0 +1,56 @@
+{
+  "module": "SunDensityMap",
+  "source_sha256": "36f11329bfd14173de3e82919f00ba17172ad88e073f624e98d348585f2cb2ea",
+  "started_utc": "2026-12-08T14:17:40.331815+00:00",
+  "official_lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_input": "import SunDensityMap\n#print axioms SunDensityMap.double_norm\n#print axioms SunDensityMap.even_source\n#print axioms SunDensityMap.odd_source\n#print axioms SunDensityMap.map_source\n#print axioms SunDensityMap.lift_at\n#print axioms SunDensityMap.lift\n#print axioms SunDensityMap.map_progression\n#print axioms SunDensityMap.image_with_first_square\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_including_lock": 5.381
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunDensityMap.olean",
+        "SunDensityMap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 6.625
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunDensityMap"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 11.562
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunDensityMap.double_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.even_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.odd_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.map_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.lift_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.map_progression' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityMap.image_with_first_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_including_lock": 5.865
+    }
+  ],
+  "olean_sha256": "eb5052e41841c2ae2ca454f6bb602263cf949ff41c3c3e12888a27da69c67d67"
+}

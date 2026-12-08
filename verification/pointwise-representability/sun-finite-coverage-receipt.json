@@ -1,0 +1,53 @@
+{
+  "source": "SunFiniteCoverage.lean",
+  "source_sha256": "5747e0452d2ce65ba526fd108b54495fbe1c722079fc075ea601b26514d02f56",
+  "audit_input": "import SunFiniteCoverage\n#print axioms SunFiniteCoverage.mask_sound\n#print axioms SunFiniteCoverage.scale_four\n#print axioms SunFiniteCoverage.initial_interval\n#print axioms SunFiniteCoverage.scaled_interval\n",
+  "started_utc": "2026-12-08T14:18:40.021561+00:00",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "elapsed_s_including_wait": 7.657
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunFiniteCoverage.olean",
+        "SunFiniteCoverage.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_wait": 5.671
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunFiniteCoverage"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_wait": 12.802
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunFiniteCoverage.mask_sound' depends on axioms: [propext, Quot.sound]\n'SunFiniteCoverage.scale_four' depends on axioms: [propext, Quot.sound]\n'SunFiniteCoverage.initial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFiniteCoverage.scaled_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_s_including_wait": 13.71
+    }
+  ]
+}
