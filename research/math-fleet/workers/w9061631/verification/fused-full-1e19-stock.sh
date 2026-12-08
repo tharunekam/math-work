@@ -22,7 +22,7 @@ git diff --no-renames --name-status "$BASE" "$PROOF_COMMIT" | sort > "$result/ch
 diff -u <(printf 'A\t%s\n' "$child" "$reduction" | sort) "$result/changed-files.txt"
 test -z "$(git status --porcelain)"
 test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
-test "$(git hash-object "$reduction")" = 88db56f84e4686bb9afca41e9a804216aea9415f
+test "$(git hash-object "$reduction")" = 0157684385578417e6d6891a8e007ca78f0be708
 test "$(git hash-object "$child")" = c0e7acef16b8fb9d3ab9ed17a4158b0d612e7028
 test "$(git hash-object "$parent")" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
 sha256sum "$parent" "$reduction" "$child" | tee "$result/source-sha256.txt"

@@ -22,7 +22,7 @@ git diff --no-renames --name-status "$BASE" "$PROOF_COMMIT" | sort > "$result/ch
 diff -u <(printf 'A\t%s\n' "$child" "$reduction" | sort) "$result/changed-files.txt"
 test -z "$(git status --porcelain)"
 test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
-test "$(git hash-object "$reduction")" = 88db56f84e4686bb9afca41e9a804216aea9415f
+test "$(git hash-object "$reduction")" = 0157684385578417e6d6891a8e007ca78f0be708
 test "$(git hash-object "$child")" = 1a137f56eccbb800d4ef58cebca64cad80f239a2
 test "$(git hash-object "$parent")" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
 sha256sum "$parent" "$reduction" "$child" | tee "$result/source-sha256.txt"
@@ -55,9 +55,13 @@ warm() {
 }
 status=0
 warm "$module" parent-build || status=1
-for label in h1; do
-  file=$child
-  warm "$newmodule" reducer-build || status=1
+for label in reducer h1; do
+  if [[ "$label" = reducer ]]; then
+    file=$reduction
+  else
+    file=$child
+    warm "$newmodule" reducer-build || status=1
+  fi
   printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$result/$label-verdict.json" > "$result/$label-command.txt"
   cat "$result/$label-command.txt"
   rc=0
