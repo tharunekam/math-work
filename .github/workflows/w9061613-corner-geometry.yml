@@ -1,0 +1,38 @@
+name: A214294 physical corner geometry
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-corner-geometry.yml'
+      - 'research/math-fleet/workers/w9061613/nine/*.lean'
+      - 'research/math-fleet/workers/w9061613/checker/check_corner_geometry.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 40
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check physical restriction, symmetries and clause semantics
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/check_corner_geometry.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-geometry-${{ github.sha }}
+          path: results/
+          retention-days: 30
