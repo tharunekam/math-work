@@ -83,11 +83,10 @@ int main(int argc,char** argv){
   for(int a=4;a<argc;++a){
     unsigned long sigma=std::stoul(argv[a]);
     vector<unsigned long> ps={2657,3761};
-    std::string mode=argv[3];
-    if(mode=="test" || mode.rfind("n=",0)==0)ps={0};
+    if(std::string(argv[3])=="test")ps={0};
     for(auto p:ps) for(auto sign:{-1,1}){
       Z n; unsigned d=1;
-      if(p==0){n=mode=="test" ? Z(1009)*1000003 : Z(mode.substr(2));if(sign==1)continue;}
+      if(p==0){n=Z(1009)*1000003;if(sign==1)continue;}
       else{Z wing=pow2(p)+sign*pow2((p+1)/2)+1;d=mpz_divisible_ui_p(wing.get_mpz_t(),5)?5:1;n=wing/d;}
       std::clock_t start=std::clock();
       auto v=run(n,sigma,b1,b2,prime);
