@@ -40,7 +40,7 @@ theorem canonical_label_frequency (A : Finset EuclideanPlane)
   rw [measures e he]
   exact ⟨congrArg value, separate (label e) (bounded e he) c hc⟩
 
-private theorem positive_is_realized (A : Finset EuclideanPlane) (d : ℝ)
+theorem realized_of_positive_frequency (A : Finset EuclideanPlane) (d : ℝ)
     (pos : 0 < pairMultiplicity A d) : d ∈ A.offDiag.image (fun e => dist e.1 e.2) := by
   classical
   let directed := A.offDiag.filter (fun p => dist p.1 p.2=d)
@@ -74,7 +74,7 @@ theorem canonical_rare_lower_of_labels (A : Finset EuclideanPlane)
     have eq := canonical_label_frequency A vs unique same label value k bounded separate measures c lt
     change freq c = pairMultiplicity A (value c) at eq
     rw [eq] at pos small
-    exact mem_filter.mpr ⟨positive_is_realized A (value c) pos,pos,small⟩
+    exact mem_filter.mpr ⟨realized_of_positive_frequency A (value c) pos,pos,small⟩
   · intro a ha b hb eq
     exact separate a (decode a ha).1 b (decode b hb).1 eq
 
