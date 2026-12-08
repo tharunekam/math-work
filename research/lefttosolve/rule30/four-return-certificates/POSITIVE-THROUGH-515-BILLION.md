@@ -19,3 +19,11 @@ The independently developed 100-cell physical evolution covers the first five fa
 - [112-cell independent replayer](https://github.com/tharunekam/math-work/commit/0ded574b37b4c5f94ea1dada206c0d108d1509f9)
 
 The exact rank-40 result and its two independent reconstructions remain the basis for all phases omitted from the table. The test at bit 103 here excludes one physical half-size. The global upper Banach density estimate of $25/2^{49}$ uses separate phase-wide exclusions established earlier.
+
+## Exact periodic exclusion from the published record at site 103
+
+The physical failure also recurs on an infinite arithmetic progression. For every nonnegative integer $j$, circumference
+$$405853437960+2^{44}j$$
+has the same first failed test, at index 51. On the intervening progression $9201946460168+2^{44}j$, all first 52 white tests pass. This latter conclusion leaves the subsequent tests open.
+
+Indeed, the published right-front dyadic record $e_{42}=103$ means that the prefix strictly west of 103 repeats after $2^{42}$ updates, and site 103 complements after that shift and repeats after $2^{43}$. The first 51 observations use only earlier sites. Increasing the half-size by $2^{42}$ preserves all their values and flips the 52nd. Doubling the half-size converts these periods to the stated physical circumferences. The absolute phase comes from the new singleton state. [Record law, attribution and table](https://github.com/tharunekam/math-work/blob/05c039661fe0cbc0f85090a9ddd4a3b53545ace3/research/lefttosolve/rule30/four-return-certificates/AGREEMENT-PROGRESSIONS.md).
