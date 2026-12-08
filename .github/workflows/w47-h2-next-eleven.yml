@@ -1,0 +1,41 @@
+name: Verify all H2 prime-square inputs from root 2100001 through 3200000
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-h2-next-eleven.yml']
+permissions:
+  contents: write
+env:
+  SOURCE_PIN: 0c05b1752710b7bd56304868d2d09cc132e0b46d
+jobs:
+  checked:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0c05b1752710b7bd56304868d2d09cc132e0b46d
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/independent-shell-2000001-2100000/*.cpp
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/complete-shells-through-3200000/manifest.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/complete-shells-through-3200000/verify-shard.py
+      - name: Run original C++ search and independent GMP Lucas verifier
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/complete-shells-through-3200000/verify-shard.py "$SHARD"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-H2-shard-${{ matrix.shard }}
+          path: |
+            result/*.json
+            result/*.zst
+          if-no-files-found: warn
+          retention-days: 60
