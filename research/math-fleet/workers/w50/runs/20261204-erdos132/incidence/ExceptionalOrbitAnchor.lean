@@ -37,7 +37,7 @@ theorem rectangle_product (s1 s2 t U V R : ℝ) (hs1 : s1≠s2)
     (h : s1^2*U+t^2*V=R*(s2^2*U+t^2*V)) :
     s1*s2*U=t^2*V := by
   have hmul : (s1-s2)*(s1*s2*U-t^2*V)=0 := by
-    linear_combination s2*h+(s2^2*U+t^2*V)*hR
+    linear_combination s2*h-(s2^2*U+t^2*V)*hR
   exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hs1))
 
 theorem rectangle_two_columns (s1 s2 t1 t2 U V R1 R2 R3 : ℝ)
