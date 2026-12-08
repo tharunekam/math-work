@@ -22,8 +22,18 @@ theorem phase_lt {p : Nat} (hp : p<4) (k : Nat) : phase p k<84 := by
   omega
 
 theorem step_stage (k : Nat) : nextStage (stage k) = stage (k+1) := by
-  unfold nextStage stage
-  split <;> split <;> split <;> split <;> omega
+  by_cases early : k<14
+  · have prefix : k<15 := by omega
+    have next : k+1<15 := by omega
+    simp [stage,nextStage,early,prefix,next]
+  · by_cases boundary : k=14
+    · subst k
+      decide
+    · have late : ¬k<15 := by omega
+      have later : ¬k+1<15 := by omega
+      have high : ¬15+k%6<14 := by omega
+      have different : 15+k%6≠14 := by omega
+      simp [stage,nextStage,late,later,high,different] <;> omega
 
 theorem step_phase (p k : Nat) : nextPhase (phase p k)=phase p (k+1) := by
   have bound := stage_lt k
@@ -86,7 +96,7 @@ theorem closed_step {d modulus i state out : Nat} (buckets : Buckets)
   have every := List.all_eq_true.mp entry i (List.mem_range.mpr hi)
   have step : (successors d state (holes i)).all
       (fun y => (labels buckets modulus y).testBit (nextPhase i))=true := by
-    simpa only [bit,Bool.not_true,Bool.false_or] using every
+    simpa [bit] using every
   exact List.all_eq_true.mp step out legal
 
 end PentominoOrdinaryFrontier
