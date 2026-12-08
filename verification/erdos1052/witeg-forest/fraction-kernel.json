@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "module": "WitegFractionProof",
+  "source_sha256": "ae378c932000c7bb772d2ee710ac3fb0ad6df1d299f9ae93eb74498600d9c281",
+  "source_blob": "76655b5ef99dfaddee494b70835055fb9ea991d3",
+  "environment": "Official Lean 4.33.1 compiler and libraries. The working directory is first on LEAN_PATH. Dependency sources use the same compiler.",
+  "started_at": "2026-12-08T06:38:18.697857+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.21
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegFractionProof.olean",
+        "WitegFractionProof.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3.99
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegFractionProofAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegForest.Fraction.norm_rep' depends on axioms: [propext, Quot.sound]\n'WitegForest.Fraction.mul_rep' depends on axioms: [propext, Quot.sound]\n'WitegForest.Fraction.add_rep' depends on axioms: [propext, Quot.sound]\n'WitegForest.Fraction.sub_rep' depends on axioms: [propext, Quot.sound]\n'WitegForest.Fraction.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegForest.Fraction.product_rep' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.64
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegFractionProof"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegFractionProof\n",
+      "stderr": "",
+      "seconds": 12.95
+    }
+  ],
+  "audit_input": "module\nprelude\npublic import WitegFractionProof\n#print axioms WitegForest.Fraction.norm_rep\n#print axioms WitegForest.Fraction.mul_rep\n#print axioms WitegForest.Fraction.add_rep\n#print axioms WitegForest.Fraction.sub_rep\n#print axioms WitegForest.Fraction.lt_iff\n#print axioms WitegForest.Fraction.product_rep\n",
+  "olean_bytes": 32112,
+  "complete_replay": true
+}
