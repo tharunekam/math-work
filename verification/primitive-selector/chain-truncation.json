@@ -1,0 +1,91 @@
+{
+  "module": "lemmas.PrimitiveChainTruncation",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "bb1091b44f0c64849bfe7a8d76c4e5c1af434331",
+    "path": "lemmas/PrimitiveChainTruncation.lean",
+    "bytes": 10269,
+    "git_blob": "c58813f1b44f0069eca05fd42c70cbc703d6ab39",
+    "sha256": "2cce218d0d08945a2d8a9c16dac48b1f222dc891fb4a064eaa08ac202bc665d7",
+    "imports": {
+      "lemmas/PrimitiveInertFactor.lean": "7a88e20daf789651d72af35cda9303d1e4f49648",
+      "lemmas/PrimitiveSelectorChain.lean": "a96d5dee4f754b7ac0e284568b75a815f3c7b944"
+    }
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "shell_environment": [
+    "export LEAN_PATH=.",
+    "export PATH=/tmp/clean/lean/bin:$PATH"
+  ],
+  "commands": [
+    {
+      "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveChainTruncation.olean lemmas/PrimitiveChainTruncation.lean",
+      "exit_status": 0,
+      "stdout": "'PrimitiveSelector.Truncation.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.Truncation.penultimate_bound' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.edgeProduct_bound' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.combined_modulus' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.distinct_coprime' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.coprime_prefix' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.coprime_edge_powers' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.next_power_coprime' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.primeProduct_dvd' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.product_le_chainLcm' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.Truncation.channel_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveChainTruncation",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "object": {
+    "path": "lemmas/PrimitiveChainTruncation.olean",
+    "sha256": "16691e03aefc0772dc1c399d8270e0e72c5fd4115b946eedcfba81f73df24827"
+  },
+  "axiom_audit": {
+    "method": "The source prints the axiom dependencies during compilation.",
+    "declarations": {
+      "PrimitiveSelector.Truncation.first_crossing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.penultimate_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.edgeProduct_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.combined_modulus": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.distinct_coprime": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.coprime_prefix": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.coprime_edge_powers": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.next_power_coprime": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.primeProduct_dvd": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.product_le_chainLcm": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimitiveSelector.Truncation.channel_cutoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "The first prime-product crossing bounds the forced exponent through the previously verified chainLcm. The same predecessor index bounds every accumulated edge modulus. For E at least 6250 the two seeded channels have predecessor coefficients 21 and 93; the two edge products satisfy the input bound for crt_budget."
+}
