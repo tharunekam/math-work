@@ -7,25 +7,22 @@ open Finset
 selections. It depends only on the initial density and the number of
 selected axes. -/
 noncomputable def originalAnchorThreshold (d : ℝ) (n : ℕ) : ℕ :=
-  1+∑ i : Fin n, ⌈max (16/trueAnchorDensity d i.val) (8192/(trueAnchorDensity d i.val)^3)⌉₊
+  1+∑ i : Fin n, ⌈2/(trueAnchorDensity d i.val)^3⌉₊
 
 theorem original_anchor_threshold_room {d : ℝ} (dp : 0<d) {n J : ℕ}
     (large : originalAnchorThreshold d n≤J) (k : ℕ) (hk : k<n) :
-    16≤trueAnchorDensity d k*(J:ℝ) ∧ 8192≤(trueAnchorDensity d k)^3*(J:ℝ) := by
+    2≤(trueAnchorDensity d k)^3*(J:ℝ) := by
   classical
-  let term (i : Fin n) := ⌈max (16/trueAnchorDensity d i.val) (8192/(trueAnchorDensity d i.val)^3)⌉₊
+  let term (i : Fin n) := ⌈2/(trueAnchorDensity d i.val)^3⌉₊
   let i : Fin n := ⟨k,hk⟩
   have bound : term i≤∑ j : Fin n, term j :=
     Finset.single_le_sum (f:=term) (fun _ _ => Nat.zero_le _) (mem_univ i)
   have enough : term i≤J := bound.trans ((Nat.le_add_left _ _).trans large)
-  have cost : max (16/trueAnchorDensity d k) (8192/(trueAnchorDensity d k)^3)≤(J:ℝ) :=
+  have cost : 2/(trueAnchorDensity d k)^3≤(J:ℝ) :=
     (Nat.le_ceil _).trans (by exact_mod_cast enough)
   have pos := true_anchor_density_pos dp k
-  constructor
-  · rw [mul_comm]
-    exact (div_le_iff₀ pos).mp ((le_max_left _ _).trans cost)
-  · rw [mul_comm]
-    exact (div_le_iff₀ (pow_pos pos 3)).mp ((le_max_right _ _).trans cost)
+  rw [mul_comm]
+  exact (div_le_iff₀ (pow_pos pos 3)).mp cost
 
 /-- An omitted switch retains the original coordinate; false and true
 select the first and second actual fixed value. -/

@@ -15,7 +15,7 @@ def OriginalAnchorCube {I : Type*} [DecidableEq I] {J : ℕ} (S : Finset (I → 
 
 def trueAnchorDensity (d : ℝ) : ℕ → ℝ
   | 0 => d
-  | n+1 => (trueAnchorDensity d n)^3/196608
+  | n+1 => (trueAnchorDensity d n)^3/2
 
 theorem true_anchor_density_pos {d : ℝ} (dp : 0<d) (n : ℕ) : 0<trueAnchorDensity d n := by
   induction n with
@@ -26,12 +26,11 @@ theorem true_anchor_density_pos {d : ℝ} (dp : 0<d) (n : ℕ) : 0<trueAnchorDen
 on every specified axis. All three choices on every processed axis can
 be combined freely, without requiring a product subset at the start.
 The exact surviving density after r axes is the r-fold iteration of
-d mapped to d cubed divided by 196608. -/
+d mapped to d cubed divided by 2. -/
 theorem common_true_original_anchor_cube {I : Type*} [Fintype I] [DecidableEq I] {J : ℕ}
     (axes : List I) (S : Finset (I → Fin J)) {d : ℝ} (dp : 0<d) (jp : 0<J)
     (mass : d*(Fintype.card (I → Fin J):ℝ)≤S.card)
-    (room : ∀ n<axes.length, 16≤trueAnchorDensity d n*(J:ℝ) ∧
-      8192≤(trueAnchorDensity d n)^3*(J:ℝ)) :
+    (room : ∀ n<axes.length, 2≤(trueAnchorDensity d n)^3*(J:ℝ)) :
     ∃ labels : List (I × Fin J × Fin J), labels.map Prod.fst=axes ∧
       (∀ a∈labels, a.2.1≠a.2.2) ∧ ∃ T : Finset (I → Fin J),
         trueAnchorDensity d axes.length*(Fintype.card (I → Fin J):ℝ)≤T.card ∧
@@ -40,12 +39,11 @@ theorem common_true_original_anchor_cube {I : Type*} [Fintype I] [DecidableEq I]
   | nil =>
     exact ⟨[],rfl,by simp,S,mass,fun _ h => h⟩
   | cons i rest ih =>
-    have earlier : ∀ n<rest.length, 16≤trueAnchorDensity d n*(J:ℝ) ∧
-        8192≤(trueAnchorDensity d n)^3*(J:ℝ) := fun n hn => room n (Nat.lt_succ_of_lt hn)
+    have earlier : ∀ n<rest.length, 2≤(trueAnchorDensity d n)^3*(J:ℝ) := fun n hn => room n (Nat.lt_succ_of_lt hn)
     obtain ⟨labels,shape,distinct,U,umass,previous⟩ := ih earlier
     have limits := room rest.length (Nat.lt_succ_self _)
     obtain ⟨s,t,unequal,T,extra,atSites⟩ :=
-      select_true_anchors_in_original_axis i U (true_anchor_density_pos dp rest.length) jp umass limits.1 limits.2
+      select_true_anchors_in_original_axis i U (true_anchor_density_pos dp rest.length) jp umass limits
     refine ⟨(i,s,t)::labels,?_,?_,T,extra,?_⟩
     · simp only [List.map_cons,shape]
     · intro a mem
