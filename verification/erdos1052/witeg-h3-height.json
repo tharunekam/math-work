@@ -1,0 +1,840 @@
+{
+  "session": "sess-20261208-0424-f271",
+  "scope": "The height bound and both exceptional lists for the registered Witeg cross-supplier H3 conditional on its mask bit, prime w, 2626 ≤ w ≤ 24989, and divisibility 2^(s+1) ∣ w-1.",
+  "open_obligation": "This supporting theorem assumes the mask bit. It does not prove that every number satisfying the registered unitary-perfect hypotheses has a set bit.",
+  "upstream": {
+    "repository": "lefttosolve2/open-math-agents",
+    "snapshot": "14ebec77f56fa7c0ff364ff67653f77ea794cd93",
+    "parent": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean",
+    "parent_git_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
+    "parent_sha256": "708988dcadb83915d26350370cdff2562b5d67608e1d9f5b2580059d718a7df4",
+    "canonical_mask_decimal_digits": 356,
+    "canonical_mask_decimal_sha256": "058485ee14a5d3b2bba580d3815328919f2b17f5b8d64512d7e5ec46679b0d1c",
+    "upstream_checker": "Not run on the registered H3 since the mathematical mask obligation remains open."
+  },
+  "source": {
+    "filename": "FiniteHeight.lean",
+    "bytes": 15878,
+    "sha256": "4a21ad81083ce7b37bd1b965c7023ec1f9178fefdb95ede8d5ea2df8de6dd211",
+    "exported_theorem": "WitegHeight.finiteHeight"
+  },
+  "toolchain": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lake_packages": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    }
+  },
+  "conditions": {
+    "warnings_as_errors": true,
+    "elaborator_async": false,
+    "compiler_jobs": 1
+  },
+  "build": {
+    "original_command": "LEAN_PATH=\"$PWD/finite-height-imports\" ../swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true -o FiniteHeight.olean FiniteHeight.lean",
+    "exit_code": 0,
+    "stdout_stderr": "'WitegHeight.finiteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "artifact_bytes": 508800
+  },
+  "axiom_audit": {
+    "original_command": "LEAN_PATH=\"$PWD:$PWD/finite-height-imports\" ../swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean -j1 -DwarningAsError=true FiniteHeightAxioms.lean",
+    "exit_code": 0,
+    "source": "import FiniteHeight\nimport Lean.Util.CollectAxioms\nimport Lean.Elab.Command\n\nopen Lean Elab Command in\nrun_cmd do\n  let entries : Array (String × Bool) := #[\n    (\"trial_eq\", true),\n    (\"prime_iff_coprime\", true),\n    (\"rank_eq\", true),\n    (\"fastRank_add\", true),\n    (\"prefix0\", true),\n    (\"block0\", true),\n    (\"prefix1\", true),\n    (\"block1\", true),\n    (\"prefix2\", true),\n    (\"block2\", true),\n    (\"prefix3\", true),\n    (\"block3\", true),\n    (\"prefix4\", true),\n    (\"block4\", true),\n    (\"prefix5\", true),\n    (\"block5\", true),\n    (\"prefix6\", true),\n    (\"block6\", true),\n    (\"prefix7\", true),\n    (\"block7\", true),\n    (\"prefix8\", true),\n    (\"block8\", true),\n    (\"prefix9\", true),\n    (\"block9\", true),\n    (\"prefix10\", true),\n    (\"block10\", true),\n    (\"prefix11\", true),\n    (\"block11\", true),\n    (\"prefix12\", true),\n    (\"block12\", true),\n    (\"prefix13\", true),\n    (\"block13\", true),\n    (\"prefix14\", true),\n    (\"block14\", true),\n    (\"prefix15\", true),\n    (\"block15\", true),\n    (\"prefix16\", true),\n    (\"block16\", true),\n    (\"prefix17\", true),\n    (\"block17\", true),\n    (\"prefix18\", true),\n    (\"block18\", true),\n    (\"prefix19\", true),\n    (\"block19\", true),\n    (\"prefix20\", true),\n    (\"block20\", true),\n    (\"prefix21\", true),\n    (\"block21\", true),\n    (\"prefix22\", true),\n    (\"block22\", true),\n    (\"prefix23\", true),\n    (\"block23\", true),\n    (\"prefix24\", true),\n    (\"block24\", true),\n    (\"prefix25\", true),\n    (\"block25\", true),\n    (\"prefix26\", true),\n    (\"block26\", true),\n    (\"prefix27\", true),\n    (\"block27\", true),\n    (\"prefix28\", true),\n    (\"block28\", true),\n    (\"prefix29\", true),\n    (\"block29\", true),\n    (\"prefix30\", true),\n    (\"block30\", true),\n    (\"prefix31\", true),\n    (\"block31\", true),\n    (\"prefix32\", true),\n    (\"block32\", true),\n    (\"prefix33\", true),\n    (\"block33\", true),\n    (\"prefix34\", true),\n    (\"block34\", true),\n    (\"prefix35\", true),\n    (\"block35\", true),\n    (\"prefix36\", true),\n    (\"block36\", true),\n    (\"prefix37\", true),\n    (\"block37\", true),\n    (\"prefix38\", true),\n    (\"block38\", true),\n    (\"prefix39\", true),\n    (\"block39\", true),\n    (\"prefix40\", true),\n    (\"block40\", true),\n    (\"prefix41\", true),\n    (\"block41\", true),\n    (\"prefix42\", true),\n    (\"block42\", true),\n    (\"prefix43\", true),\n    (\"block43\", true),\n    (\"prefix44\", true),\n    (\"block44\", true),\n    (\"prefix45\", true),\n    (\"reject10753\", true),\n    (\"reject12289\", true),\n    (\"reject17921\", true),\n    (\"reject18433\", true),\n    (\"reject19457\", true),\n    (\"reject23041\", true),\n    (\"possible512\", true),\n    (\"filter_candidates\", true),\n    (\"classify512\", true),\n    (\"finiteHeight\", false)]\n  let env ← getEnv\n  for (part, isPrivate) in entries do\n    let userName := Name.str `WitegHeight part\n    let decl := if isPrivate then mkPrivateNameCore `FiniteHeight userName else userName\n    unless (env.setExporting false).contains decl do\n      throwError \"Missing theorem {decl}\"\n    let axioms ← collectAxioms decl\n    if axioms.isEmpty then\n      logInfo m!\"'{userName}' does not depend on any axioms\"\n    else\n      logInfo m!\"'{userName}' depends on axioms: {axioms.qsort Name.lt |>.map MessageData.ofConstName |>.toList}\"\n",
+    "source_sha256": "c09fc2975c7dbc345d13e7bfc8af84c816fdddd3a0a08c11a9895d6b2755dbab",
+    "theorems": [
+      {
+        "name": "trial_eq",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.trial_eq' does not depend on any axioms"
+      },
+      {
+        "name": "prime_iff_coprime",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'WitegHeight.prime_iff_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "rank_eq",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'WitegHeight.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "fastRank_add",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.fastRank_add' depends on axioms: [propext]"
+      },
+      {
+        "name": "prefix0",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.prefix0' does not depend on any axioms"
+      },
+      {
+        "name": "block0",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block0' does not depend on any axioms"
+      },
+      {
+        "name": "prefix1",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix1' depends on axioms: [propext]"
+      },
+      {
+        "name": "block1",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block1' does not depend on any axioms"
+      },
+      {
+        "name": "prefix2",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix2' depends on axioms: [propext]"
+      },
+      {
+        "name": "block2",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block2' does not depend on any axioms"
+      },
+      {
+        "name": "prefix3",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix3' depends on axioms: [propext]"
+      },
+      {
+        "name": "block3",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block3' does not depend on any axioms"
+      },
+      {
+        "name": "prefix4",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix4' depends on axioms: [propext]"
+      },
+      {
+        "name": "block4",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block4' does not depend on any axioms"
+      },
+      {
+        "name": "prefix5",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix5' depends on axioms: [propext]"
+      },
+      {
+        "name": "block5",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block5' does not depend on any axioms"
+      },
+      {
+        "name": "prefix6",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix6' depends on axioms: [propext]"
+      },
+      {
+        "name": "block6",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block6' does not depend on any axioms"
+      },
+      {
+        "name": "prefix7",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix7' depends on axioms: [propext]"
+      },
+      {
+        "name": "block7",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block7' does not depend on any axioms"
+      },
+      {
+        "name": "prefix8",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix8' depends on axioms: [propext]"
+      },
+      {
+        "name": "block8",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block8' does not depend on any axioms"
+      },
+      {
+        "name": "prefix9",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix9' depends on axioms: [propext]"
+      },
+      {
+        "name": "block9",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block9' does not depend on any axioms"
+      },
+      {
+        "name": "prefix10",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix10' depends on axioms: [propext]"
+      },
+      {
+        "name": "block10",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block10' does not depend on any axioms"
+      },
+      {
+        "name": "prefix11",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix11' depends on axioms: [propext]"
+      },
+      {
+        "name": "block11",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block11' does not depend on any axioms"
+      },
+      {
+        "name": "prefix12",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix12' depends on axioms: [propext]"
+      },
+      {
+        "name": "block12",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block12' does not depend on any axioms"
+      },
+      {
+        "name": "prefix13",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix13' depends on axioms: [propext]"
+      },
+      {
+        "name": "block13",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block13' does not depend on any axioms"
+      },
+      {
+        "name": "prefix14",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix14' depends on axioms: [propext]"
+      },
+      {
+        "name": "block14",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block14' does not depend on any axioms"
+      },
+      {
+        "name": "prefix15",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix15' depends on axioms: [propext]"
+      },
+      {
+        "name": "block15",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block15' does not depend on any axioms"
+      },
+      {
+        "name": "prefix16",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix16' depends on axioms: [propext]"
+      },
+      {
+        "name": "block16",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block16' does not depend on any axioms"
+      },
+      {
+        "name": "prefix17",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix17' depends on axioms: [propext]"
+      },
+      {
+        "name": "block17",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block17' does not depend on any axioms"
+      },
+      {
+        "name": "prefix18",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix18' depends on axioms: [propext]"
+      },
+      {
+        "name": "block18",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block18' does not depend on any axioms"
+      },
+      {
+        "name": "prefix19",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix19' depends on axioms: [propext]"
+      },
+      {
+        "name": "block19",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block19' does not depend on any axioms"
+      },
+      {
+        "name": "prefix20",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix20' depends on axioms: [propext]"
+      },
+      {
+        "name": "block20",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block20' does not depend on any axioms"
+      },
+      {
+        "name": "prefix21",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix21' depends on axioms: [propext]"
+      },
+      {
+        "name": "block21",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block21' does not depend on any axioms"
+      },
+      {
+        "name": "prefix22",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix22' depends on axioms: [propext]"
+      },
+      {
+        "name": "block22",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block22' does not depend on any axioms"
+      },
+      {
+        "name": "prefix23",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix23' depends on axioms: [propext]"
+      },
+      {
+        "name": "block23",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block23' does not depend on any axioms"
+      },
+      {
+        "name": "prefix24",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix24' depends on axioms: [propext]"
+      },
+      {
+        "name": "block24",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block24' does not depend on any axioms"
+      },
+      {
+        "name": "prefix25",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix25' depends on axioms: [propext]"
+      },
+      {
+        "name": "block25",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block25' does not depend on any axioms"
+      },
+      {
+        "name": "prefix26",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix26' depends on axioms: [propext]"
+      },
+      {
+        "name": "block26",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block26' does not depend on any axioms"
+      },
+      {
+        "name": "prefix27",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix27' depends on axioms: [propext]"
+      },
+      {
+        "name": "block27",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block27' does not depend on any axioms"
+      },
+      {
+        "name": "prefix28",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix28' depends on axioms: [propext]"
+      },
+      {
+        "name": "block28",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block28' does not depend on any axioms"
+      },
+      {
+        "name": "prefix29",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix29' depends on axioms: [propext]"
+      },
+      {
+        "name": "block29",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block29' does not depend on any axioms"
+      },
+      {
+        "name": "prefix30",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix30' depends on axioms: [propext]"
+      },
+      {
+        "name": "block30",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block30' does not depend on any axioms"
+      },
+      {
+        "name": "prefix31",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix31' depends on axioms: [propext]"
+      },
+      {
+        "name": "block31",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block31' does not depend on any axioms"
+      },
+      {
+        "name": "prefix32",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix32' depends on axioms: [propext]"
+      },
+      {
+        "name": "block32",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block32' does not depend on any axioms"
+      },
+      {
+        "name": "prefix33",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix33' depends on axioms: [propext]"
+      },
+      {
+        "name": "block33",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block33' does not depend on any axioms"
+      },
+      {
+        "name": "prefix34",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix34' depends on axioms: [propext]"
+      },
+      {
+        "name": "block34",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block34' does not depend on any axioms"
+      },
+      {
+        "name": "prefix35",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix35' depends on axioms: [propext]"
+      },
+      {
+        "name": "block35",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block35' does not depend on any axioms"
+      },
+      {
+        "name": "prefix36",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix36' depends on axioms: [propext]"
+      },
+      {
+        "name": "block36",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block36' does not depend on any axioms"
+      },
+      {
+        "name": "prefix37",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix37' depends on axioms: [propext]"
+      },
+      {
+        "name": "block37",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block37' does not depend on any axioms"
+      },
+      {
+        "name": "prefix38",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix38' depends on axioms: [propext]"
+      },
+      {
+        "name": "block38",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block38' does not depend on any axioms"
+      },
+      {
+        "name": "prefix39",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix39' depends on axioms: [propext]"
+      },
+      {
+        "name": "block39",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block39' does not depend on any axioms"
+      },
+      {
+        "name": "prefix40",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix40' depends on axioms: [propext]"
+      },
+      {
+        "name": "block40",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block40' does not depend on any axioms"
+      },
+      {
+        "name": "prefix41",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix41' depends on axioms: [propext]"
+      },
+      {
+        "name": "block41",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block41' does not depend on any axioms"
+      },
+      {
+        "name": "prefix42",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix42' depends on axioms: [propext]"
+      },
+      {
+        "name": "block42",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block42' does not depend on any axioms"
+      },
+      {
+        "name": "prefix43",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix43' depends on axioms: [propext]"
+      },
+      {
+        "name": "block43",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block43' does not depend on any axioms"
+      },
+      {
+        "name": "prefix44",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix44' depends on axioms: [propext]"
+      },
+      {
+        "name": "block44",
+        "visibility": "private",
+        "logical_axioms": [],
+        "stdout": "'WitegHeight.block44' does not depend on any axioms"
+      },
+      {
+        "name": "prefix45",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.prefix45' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject10753",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject10753' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject12289",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject12289' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject17921",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject17921' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject18433",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject18433' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject19457",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject19457' depends on axioms: [propext]"
+      },
+      {
+        "name": "reject23041",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.reject23041' depends on axioms: [propext]"
+      },
+      {
+        "name": "possible512",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "stdout": "'WitegHeight.possible512' depends on axioms: [propext, Quot.sound]"
+      },
+      {
+        "name": "filter_candidates",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext"
+        ],
+        "stdout": "'WitegHeight.filter_candidates' depends on axioms: [propext]"
+      },
+      {
+        "name": "classify512",
+        "visibility": "private",
+        "logical_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'WitegHeight.classify512' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "finiteHeight",
+        "visibility": "public",
+        "logical_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "'WitegHeight.finiteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ],
+    "diagnostic_output_sha256": "db36d94712f147cee97d62a0ba303160f82c4ec8cc235642bf59de8440baeea2"
+  },
+  "portable_reproduction": [
+    "Build a Formal Conjectures checkout at the recorded commit and its pinned Mathlib and Lake dependencies. Copy FiniteHeight.lean into that checkout and save axiom_audit.source as FiniteHeightAxioms.lean.",
+    "lake env lean -j1 -DElab.async=false -DwarningAsError=true -o FiniteHeight.olean FiniteHeight.lean",
+    "lake env bash -c 'export LEAN_PATH=\"$PWD:$LEAN_PATH\"; lean -j1 -DwarningAsError=true FiniteHeightAxioms.lean'"
+  ],
+  "independent_exhaustive_check": {
+    "python_script": "from collections import Counter\nfrom math import isqrt\nfrom pathlib import Path\nimport re\n\nsource = Path(__file__).with_name(\"FiniteHeight.lean\").read_text()\nmask = int(re.search(r\"private def mask : ℕ := (\\d+)\", source).group(1))\nlimit = 24989\nprime = bytearray([1]) * (limit + 1)\nprime[:2] = bytes(2)\nfor divisor in range(2, isqrt(limit) + 1):\n    if prime[divisor]:\n        prime[divisor * divisor::divisor] = bytes(1 + (limit - divisor * divisor) // divisor)\n\nprimes = [w for w in range(2626, limit + 1) if w % 4 == 1 and prime[w]]\naccepted = [w for rank, w in enumerate(primes) if (mask >> rank) & 1]\nassert (len(primes), len(accepted), mask.bit_count()) == (1185, 263, 263)\nassert [w for w in accepted if (w - 1) % 512 == 0] == [7681, 11777, 13313, 15361]\nassert [w for w in accepted if (w - 1) % 1024 == 0] == [13313, 15361]\nassert all((w - 1) % 2048 for w in accepted)\nheights = Counter(s for w in accepted for s in range(1, limit.bit_length())\n                  if (w - 1) % (1 << (s + 1)) == 0)\nassert heights == {1:263, 2:137, 3:70, 4:35, 5:18, 6:7, 7:5, 8:4, 9:2}\nassert 1 << (limit.bit_length() + 1) > limit\nprint(f\"{len(primes)} eligible primes, {len(accepted)} accepted, {len(primes)-len(accepted)} rejected\")\nprint(f\"{sum(heights.values())} admissible pairs. Counts by height: {sorted(heights.items())}\")\n",
+    "script_sha256": "10ea764106fa015b32d73aa2a538a7f7952e0772d6af69bcb743fd2945181c7c",
+    "command": "python3 check_finite_height.py",
+    "exit_code": 0,
+    "stdout": "1185 eligible primes, 263 accepted, 922 rejected\n541 admissible pairs. Counts by height: [(1, 263), (2, 137), (3, 70), (4, 35), (5, 18), (6, 7), (7, 5), (8, 4), (9, 2)]"
+  },
+  "independent_split_replay": {
+    "FiniteHeightCore": {
+      "filename": "FiniteHeightCore.lean",
+      "sha256": "8ab40f18f04bf7b764cc4600475c26d20c309b1915492b607143e3ded09c1427",
+      "command": "../swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true -o FiniteHeightCore.olean FiniteHeightCore.lean",
+      "exit_code": 0,
+      "stdout_stderr": "'WitegHeightCore.finiteHeightForCriterion' depends on axioms: [propext, Quot.sound]"
+    },
+    "FiniteHeightBridge": {
+      "filename": "FiniteHeightBridge.lean",
+      "sha256": "d48b207dcd1a416522bd8a35fa07f8e43e3a1fcd3bcede80e35d6fc53423317b",
+      "command": "LEAN_PATH=\"$PWD:$PWD/finite-height-imports\" ../swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean -j1 -DElab.async=false -DwarningAsError=true FiniteHeightBridge.lean",
+      "exit_code": 0,
+      "stdout_stderr": "'WitegHeight.finiteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}
