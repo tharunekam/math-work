@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-f49-three-cosets.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/forty-nine-norm-phase/ThreeParallelCosets.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/forty-nine-norm-phase/IntegerProjectionBalance.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/forty-nine-norm-phase/AffineTangentCodes.lean
   workflow_dispatch:
 concurrency:
   group: w50-f49-three-cosets
@@ -49,9 +50,9 @@ jobs:
           cd "$unit"
           lean --version | tee native-version.log
           git rev-parse HEAD | tee geometric-head.log
-          sha256sum ThreeParallelCosets.lean IntegerProjectionBalance.lean > geometric-hashes.log
+          sha256sum ThreeParallelCosets.lean IntegerProjectionBalance.lean AffineTangentCodes.lean > geometric-hashes.log
           status=0
-          for file in ThreeParallelCosets IntegerProjectionBalance; do
+          for file in ThreeParallelCosets IntegerProjectionBalance AffineTangentCodes; do
             echo "lean -j1 -o $file.olean $file.lean" | tee "$file.log"
             if lean -j1 -o "$file.olean" "$file.lean" >> "$file.log" 2>&1; then
               echo "exit_status=0" >> "$file.log"
