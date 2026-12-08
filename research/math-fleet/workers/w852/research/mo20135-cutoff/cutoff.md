@@ -36,3 +36,7 @@ There is an elementary counting proof of the same converse. Partition the vertic
 - The local-sparsity argument is related to Proposition 1 of Michael Krivelevich, *Finding and using expanders in locally sparse graphs*. The upper argument is the standard edge-coordinate instance of Shearer's inequality. These methods are credited to their sources.
 
 The predicate in the archived counting statement and the introductory girth equivalence uploaded in upstream PR #164315 have different mathematical types. The existing coordinated statement/proof pair retains its original route and priority. This research develops the cutoff classification in the notation of W06’s counting statement.
+
+## Finite verification
+
+The executable checks the finite projection inequality for all 256 families of labelled graphs on three vertices at both restriction orders, followed by 600 deterministic higher-order tests. It reconstructs 202,013 graph/block-size pairs from their charts. A separate exhaustive pass checks all 2,131,020 labelled graphs through order seven against the sparse witness. On seven vertices the number admitted is 2,097,152 through order five, 2,058,476 through order six, and 2,009,742 through order seven. The JSON receipt records each order and is reproduced by the executable.
