@@ -1,0 +1,59 @@
+name: W866 literal-coordinate pilot on first failing envelope shard
+on:
+  push:
+    branches: [support/w866-envelope-literal-pilot-20261208]
+    paths:
+      - 'research/math-fleet/workers/w866/envelope/literal-pilot/**'
+      - '.github/workflows/w866-envelope-literal-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out the worker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+      - name: Check out the established mathematical inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: efc9ee8a0ed9a62b872e402a3a81a144dfc70920
+          path: predecessor
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w91/runs/20261205-erdos30/lower
+      - name: Check out the pinned library of conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the actual Erdős 30 definitions on their pinned dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build FormalConjectures/ErdosProblems/30.lean
+      - name: Replay the finite certificate and compile its entire Lean dependency chain
+        run: python3 worker/research/math-fleet/workers/w866/envelope/literal-pilot/check-pilot.py worker formal predecessor results
+      - name: Preserve compiler commands, source pins, output and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w866-envelope-literal-pilot-${{ github.run_id }}
+          path: |
+            results/*.json
+            results/*.log
+          if-no-files-found: warn
