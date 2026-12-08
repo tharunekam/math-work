@@ -40,3 +40,9 @@ python3 replay.py . /tmp/new-primitive-check \\
 ```
 
 The output directory must begin empty. The compiler and checker receipts are in `receipts/`. The original signed-budget dependency is Git blob `9a733503185d13e1ae1be9bd091d85a6d34abc18`. Session `sess-20261208-2247-d20f94`.
+
+## Charge identity and clean replay
+
+For signed primitive rows, write \(U,P,I\) for the numbers of plain, positive-five and inverse-five rows and \(V,R,B\) for the sums of the corresponding sector fields. The integer charge inequality gives a nonnegative excess \(Z=17771V+7701P+3317B-3317R-7702I-U\). The identity \(2794\cdot17771-14969\cdot3317=1\) yields \(V\equiv2794Z+2794U+785P+2009I\pmod{3317}\). Thus on the equality case \(Z=0\), the profiles \((U,P,I)=(0,2,1)\) and \((0,4,3)\) force residues \(262\) and \(2533\), respectively. In the two near-threshold ranges, the aggregate Euler inequality, joint exponent bound and original count hypotheses establish equality before the congruence is applied.
+
+The [paired replay](receipts/primitive-paired-replay.json) lists compiler and kernel results for the two new proofs. The [complete replay](receipts/primitive-clean-replay.json) records the same checks on all nine modules from a fresh directory.
