@@ -1,0 +1,27 @@
+# Two-site rigidity through rank eleven in characteristic zero
+
+For every field K of characteristic zero, a matrix fitting P(17) has rank ≤11 **exactly when the quadratic X²−X−4 has a root λ∈K and all but at most two diagonal entries equal λ**. The rank is exactly 9+s for s=0,1,2 actual changes. The same conclusion holds in every extension of F₁₀₁ and F₁₀₃ by the explicit finite certificates. It also holds at the repeated root in characteristic seventeen by the separate [Vandermonde argument](ramified-rank.md). This proof does not claim the two-site classification in all other positive characteristics.
+
+Consequently, among characteristic-zero fields, a field containing √17 has fitting minimum nine. A field without √17 has minimum twelve or thirteen. The earlier [projective 3-adic obstruction](https://github.com/tharunekam/math-work/pull/520) resolves the latter choice as thirteen for ℚ and ℚ₃. This theorem removes both ten and eleven as possible characteristic-zero minima.
+
+## The seven-point coefficient certificate
+
+Over an algebraic closure write λ, μ for the distinct roots. Choose consecutive vertices T=(0,…,6), and partition the ten other vertices into two five-sets I,J. The 12×12 minors on T∪I and T∪J depend multiaffinely on the seven unspecified diagonal entries. There are 126 unordered complementary partitions, and transposing gives the other order. Homogenize each coordinate and use the two spectral corners λ and μ as the coordinate basis.
+
+In these coordinates, the polynomial coefficient for a Boolean corner is its determinant evaluated with the seven diagonals set to these roots (up to a single harmless common scaling, using the interpolation factors). It vanishes at corners with at most two sites of one root: complete the other ten sites by the majority root. The known rank-nine spectral matrix plus at most two diagonal changes has rank ≤11. Thus all 126 rows have possible support only on the 70 corners of weight three or four.
+
+Multiply each row by each of the 128 products obtained by choosing either of the two degree-one homogeneous coordinates at each of the seven sites. This gives multidegree (2,2,2,2,2,2,2). Its possible exponent vectors are exactly the sums of a weight-three-or-four Boolean vector and an arbitrary Boolean vector. There are 1,989 distinct sums. The [sparse coefficient computation](verify_rank_eleven.js) constructs every determinant row from the unweighted graph and proves the product span attains all 1,989 coordinates at the substitutions λ=29, μ=73 modulo 101 and independently at λ=15, μ=89 modulo 103. The starting row rank is 42 in both reductions. Row reduction of these initial generators preserves the span after multiplication. [Executed degree and rank receipt](rank-eleven-receipt.json).
+
+The integral coefficient domain ℤ[λ] with λ²−λ−4=0 embeds in its characteristic-zero fraction field. The nonzero determinant of a maximal minor of the product matrix in either reduction proves that the corresponding algebraic-integer determinant is nonzero in characteristic zero. Hence the full monomial span holds over every characteristic-zero field after adjoining the roots. No numerical approximation of √17 is used.
+
+If the original matrix has rank ≤11, every linear combination of these products vanishes at its seven diagonal values in homogeneous coordinates. At each site consider which of its two interpolation coordinate weights are nonzero. At a root exactly one is nonzero and at any other value both are. If any weight-three-or-four corner had all its seven weights nonzero, multiplying by any nonzero weight at every site would give a nonzero monomial in the verified span. This is impossible. Thus the Boolean subcube formed by all possible nonzero choices lies wholly among corner weights ≤2 or wholly among weights ≥5. Its connectivity excludes using both components. At least five of the seven values equal the same root.
+
+## From windows to exact rank
+
+Apply the argument to each cyclic translate. Two consecutive windows overlap on six sites. Each majority root occupies at least four of those six, so the two roots agree. Every window has at most two exceptions from a common λ, and seven times the total number of exceptional vertices is at most 34. Thus at most four vertices differ from λ.
+
+To recover the exact rank for up to four changes, set U=A+λI and
+$$L=17(A+μI)-(8+μ)J.$$
+The Paley identities A·J=8J and A²+A−4I=4J imply U L=0: here (8+λ)(8+μ)=68, λ+μ=1 and λμ=−4. For every one of the 2,380 four-sets, the corresponding principal 4×4 submatrix of L has nonzero determinant in each of the two embeddings modulo 101 and modulo 103. These 4,760 checks per prime are in the same certificate. Thus the rows of L on any set of at most four indices are independent in characteristic zero, and in the two listed residue characteristics. Their columns yield a surjective evaluation map from ker(U) to those coordinates. The known spectral formula gives dim ker(U)=8.
+
+Let D be a diagonal change supported on S, with s≤4. If (U+D)x=0, multiplication by Lᵀ gives LᵀDx=0. Row independence forces Dx=0, hence Ux=0. Conversely a vector of ker(U) vanishing on S belongs to ker(U+D). The surjectivity just proved gives nullity 8−s and rank 9+s. Therefore our original rank ≤11 allows at most two changes, while any such changes attain the stated rank. The repeated majority value is an actual matrix entry, so λ belongs to K. This proves the characterization over the ground field.
