@@ -11,6 +11,8 @@ A reflection-symmetric solution cuts the number-field degree to **112** and give
 
 The numerical tests, the five proposed Lean declarations for the explicit F₁₁ factorization and tangent values, and the curve arguments have separate scopes. The curve estimates and Hensel argument below are written mathematics. The limiting diagonal Ramsey number in Erdős 77 remains open.
 
+The [explicit degree-sixteen construction](explicit-degree16.md) gives a characteristic-zero tower of degrees 1, 16 and 32 with minimum fitting ranks 13, 12 and 9, respectively. At p=139 both the prime field and the p-adic field have minimum twelve. The construction yields lower density 1/32 for simultaneous rank twelve in those two fields. Its exact rational arithmetic and finite specializations are reproducible using `node verify-explicit-degree16.js`.
+
 ## Seven-site rigidity in eight residue characteristics
 
 Run `node verify-field-towers.js` and compare [the complete output](field-towers.json). For each prime the verifier constructs Fₚ² as Fₚ[X]/(X²−δ), where δ is the first quadratic nonsquare. It finds both roots of λ²−λ−4 there, allowing roots in Fₚ itself. On T={0,…,6} it computes the 12×12 Paley minors for the 126 complementary five-set partitions of the ten remaining vertices, evaluated at every one of the 128 spectral corners. The resulting 42-dimensional row space, after multiplying by all 128 square-free coordinate choices in the spectral interpolation basis, spans every one of the 1,989 admissible monomials. All arithmetic is exact in the indicated finite field.
