@@ -1,0 +1,85 @@
+name: Check sampled prime witness matchings and the E1052 sibling-source bound
+on:
+  push:
+    branches: [verification/w47-sampled-witness-matching-20261208]
+    paths: ['.github/workflows/w47-sampled-witness-matching.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w47-sampled-witness-matching
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 260
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 20cad861ff9c1b94f0ea3d02ab58d9da7200de18
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-lean/windows/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1751d494d441625fa3f6a5d42b53e06d06ceaee3
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/SampledWitnessMatching.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a162c8e3ea9e29b03da89f09031f5972914cac62
+          path: sibling
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/sibling-source/SiblingSource.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 01c7d3faadc1258e0ce30382d0c5796255698015
+          path: registration
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-sampled-and-sibling.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore pinned Lean and Mathlib
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-lean/windows/prepare.py
+      - name: Check finite matching and weighted moment transfers
+        run: python -X utf8 -I registration/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-sampled-and-sibling.py sampled
+      - name: Check E1052 sibling sources independently
+        if: always() && steps.prepare.outcome == 'success'
+        run: python -X utf8 -I registration/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-sampled-and-sibling.py sibling
+      - name: Preserve exact commands, toolchain and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-sampled-and-sibling-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
