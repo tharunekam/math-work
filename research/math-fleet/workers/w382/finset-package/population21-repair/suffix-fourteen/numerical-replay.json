@@ -1,0 +1,114 @@
+{
+  "target": "Erdős 142 interval90, 14 occupied sites in positions 22 through 44 (zero-based)",
+  "fixed_left_prefix": "Only the 14 suffix sites are forced. The search can certify an upper bound for all left-hand extensions of that suffix.",
+  "source_sha256": "2b8859433c7e34683de171c42f7a0f1c1c5000d1f3bed7d6bd4ae7f2f9f67357",
+  "compile": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "physical-enumeration.cpp",
+    "-o",
+    "verify"
+  ],
+  "run": [
+    "./verify"
+  ],
+  "exit": 0,
+  "proof_method": "All 4-term progressions are generated in physical coordinates. Including a site rules out every candidate that would complete a progression. Splitting on the first available site covers both choices. Precomputed maxima for blocks of up to twelve consecutive sites bound the remaining cardinality. Each maximizing witness is tested against all physical progressions.",
+  "suffix_count": 12,
+  "left_words_21": 3563,
+  "worst_right": 18,
+  "visited_nodes": 309966,
+  "rows": [
+    {
+      "suffix": 6003255,
+      "left21": 183,
+      "max_right": 18,
+      "right_witness": 32645442814336,
+      "nodes": 10953
+    },
+    {
+      "suffix": 6003259,
+      "left21": 351,
+      "max_right": 17,
+      "right_witness": 29785078241984,
+      "nodes": 46083
+    },
+    {
+      "suffix": 7033703,
+      "left21": 549,
+      "max_right": 18,
+      "right_witness": 32677924538624,
+      "nodes": 36007
+    },
+    {
+      "suffix": 7220461,
+      "left21": 614,
+      "max_right": 18,
+      "right_witness": 32460483203232,
+      "nodes": 13451
+    },
+    {
+      "suffix": 7452855,
+      "left21": 132,
+      "max_right": 17,
+      "right_witness": 23789122625556,
+      "nodes": 41187
+    },
+    {
+      "suffix": 7461431,
+      "left21": 89,
+      "max_right": 17,
+      "right_witness": 6346227542020,
+      "nodes": 37455
+    },
+    {
+      "suffix": 7562603,
+      "left21": 916,
+      "max_right": 18,
+      "right_witness": 16338404430336,
+      "nodes": 17835
+    },
+    {
+      "suffix": 7576119,
+      "left21": 161,
+      "max_right": 17,
+      "right_witness": 30261358504064,
+      "nodes": 22071
+    },
+    {
+      "suffix": 7744743,
+      "left21": 73,
+      "max_right": 17,
+      "right_witness": 25483658168864,
+      "nodes": 18389
+    },
+    {
+      "suffix": 7744749,
+      "left21": 175,
+      "max_right": 17,
+      "right_witness": 14965486428960,
+      "nodes": 21575
+    },
+    {
+      "suffix": 7744967,
+      "left21": 139,
+      "max_right": 17,
+      "right_witness": 15647644609056,
+      "nodes": 21429
+    },
+    {
+      "suffix": 7769799,
+      "left21": 181,
+      "max_right": 17,
+      "right_witness": 24435216665120,
+      "nodes": 23531
+    }
+  ],
+  "prior_computation": "https://github.com/tharunekam/math-work/commit/c3db5cc696fdef4ab15730bfb04bf9de591f9f2d",
+  "lean_candidate": "https://github.com/tharunekam/math-work/commit/936c654909352c82b5cdec4fcb9d0708c2c54cef",
+  "scope": "Independent exhaustive integer verification, covering the rank-fourteen stratum. The Lean transfer proves an upper bound of 19 when all twelve formal continuation checks pass."
+}
