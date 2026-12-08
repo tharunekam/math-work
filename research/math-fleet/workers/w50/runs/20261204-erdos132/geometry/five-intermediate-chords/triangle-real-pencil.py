@@ -6,7 +6,7 @@ three internal chords. Circle seeds have two additional rational boundary
 positions when their rotation parameter is zero or infinite.
 """
 from itertools import combinations, product
-from flint import fmpz_mpoly_ctx
+from flint import fmpz_mpoly_ctx, fmpz_poly
 
 CTX = fmpz_mpoly_ctx.get(("u", "v"))
 U, V = CTX.gens()
@@ -21,11 +21,11 @@ def pair_distance(p, q):
     return norm(p[0]-q[0], p[1]-q[1])
 
 
-def pin_data():
-    base = 1+3*U*U
-    a = 1-3*U*U
-    pins = [(2*base, 0*U), (-base, -base), (-base, base),
-            (2*a, 4*U), (-a-6*U, a-2*U)]
+def pin_data(u=U):
+    base = 1+3*u*u
+    a = 1-3*u*u
+    pins = [(2*base, 0*u), (-base, -base), (-base, base),
+            (2*a, 4*u), (-a-6*u, a-2*u)]
     radii, vectors, axes = [], [], []
     for i in range(5):
         for j in range(i):
@@ -45,42 +45,34 @@ def pin_data():
 def record_family(chart, boundary=0):
     if chart not in range(27) or boundary not in (-1, 0, 1) or (chart>=20 and boundary):
         raise ValueError("invalid chart or boundary")
-    pins, radii, vectors, axes, D = pin_data()
-    # A boundary uses the same named-label partition as its parent chart.
-    # Any extra coincidence there makes the seed calibrated or axis-aligned;
-    # those geometric branches are considered in their own charts.
-    if chart < 20:
-        i,j = divmod(chart,4)
-        a,b = vectors[j]
-        E = 1+3*V*V
-        S = (E*pins[i][0] + (1-3*V*V)*a - 6*V*b,
-             E*pins[i][1] + 2*V*a + (1-3*V*V)*b)
-    else:
-        E = ONE
-        a,b = axes[chart-20]
-        S = (a*V,b*V)
-    old = [r*E*E for r in radii]
-    spokes = [norm(S[0]-E*x,S[1]-E*y) for x,y in pins]
-    labels = list(old)
-    pin_labels = []
-    for s in spokes:
-        if s not in labels:
-            labels.append(s)
-        pin_labels.append(labels.index(s))
-    n = len(labels)
-    assert n in (7,8)
+    phase = fmpz_poly([0,1]) if boundary else U
+    pins, radii, vectors, axes, D = pin_data(phase)
     if boundary:
         i,j = divmod(chart,4)
         a,b = vectors[j]
-        S = (pins[i][0]+boundary*a,pins[i][1]+boundary*b)
-        E = ONE
-        labels = radii[:]+[None]*(n-4)
-        for p,color in zip(pins,pin_labels):
-            z = pair_distance(S,p)
-            if labels[color] is not None:
-                assert labels[color]==z
-            labels[color]=z
-        assert all(z is not None for z in labels)
+        S = (pins[i][0]+boundary*a, pins[i][1]+boundary*b)
+        E = fmpz_poly([1])
+        # An uncalibrated seed off all pin bisectors has precisely one old spoke.
+        labels = radii + [pair_distance(S,p) for k,p in enumerate(pins) if k!=i]
+        assert pair_distance(S,pins[i])==radii[j]
+    else:
+        if chart < 20:
+            i,j = divmod(chart,4)
+            a,b = vectors[j]
+            E = 1+3*V*V
+            S = (E*pins[i][0] + (1-3*V*V)*a - 6*V*b,
+                 E*pins[i][1] + 2*V*a + (1-3*V*V)*b)
+        else:
+            E = ONE
+            a,b = axes[chart-20]
+            S = (a*V,b*V)
+        labels = [r*E*E for r in radii]
+        for x,y in pins:
+            z = norm(S[0]-E*x,S[1]-E*y)
+            if z not in labels:
+                labels.append(z)
+    n = len(labels)
+    assert n in (7,8)
     common = [norm(*S)-D*D*E*E, *labels]
     common.extend(b-a for a,b in combinations(labels,2))
     frames = [(0,1,2)] if n==8 else list(combinations(range(5),3))
