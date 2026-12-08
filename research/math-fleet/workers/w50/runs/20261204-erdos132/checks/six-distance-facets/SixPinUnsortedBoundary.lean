@@ -64,8 +64,9 @@ theorem Chart.pins_reorder {A} (q : Chart A) (e : Equiv.Perm (Fin 5))
     (fun p=>q.pinLabel p.1 p.2) from fit]
   exact List.map_congr_left fun p _=>(pins p.1 p.2).symm
 
-def Chart.pins {A} (q : Chart A) : Finset Plane :=
-  univ.image (fun i : Fin 6=>q.site (oldSite i))
+noncomputable def Chart.pins {A} (q : Chart A) : Finset Plane := by
+  classical
+  exact univ.image (fun i : Fin 6=>q.site (oldSite i))
 
 theorem old_inj : Function.Injective oldSite := by decide
 theorem new_inj : Function.Injective newSite := by decide

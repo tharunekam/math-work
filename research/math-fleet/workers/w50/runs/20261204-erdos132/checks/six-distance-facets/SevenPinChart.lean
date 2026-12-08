@@ -18,7 +18,9 @@ def outside (j : Fin 4) : Fin 11 := ⟨7+j.val,by omega⟩
 theorem pin_injective : Function.Injective pin := by decide
 theorem outside_injective : Function.Injective outside := by decide
 
-def sevenPins {A} (q : Chart A) : Finset Plane := univ.image (fun i : Fin 7=>q.site (pin i))
+noncomputable def sevenPins {A} (q : Chart A) : Finset Plane := by
+  classical
+  exact univ.image (fun i : Fin 7=>q.site (pin i))
 def Form {A} (q : Chart A) (word : Nat) : Prop :=
   ∀i j : Fin 7,i<j → (q.label (pin i) (pin j)).val=digit 7 word i j
 

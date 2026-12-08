@@ -90,7 +90,7 @@ theorem SplitPalette.full_covers {A B} (p : SplitPalette A B) (e : Equiv.Perm (F
   · refine ⟨oldColor (e.symm i),?_⟩
     rw [p.full_old,e.apply_symm_apply,old]
 
-def SplitPalette.squared {A B} (p : SplitPalette A B) (c : Fin 4) : ℝ := (p.old c)^2
+noncomputable def SplitPalette.squared {A B} (p : SplitPalette A B) (c : Fin 4) : ℝ := (p.old c)^2
 
 theorem SplitPalette.squared_inj {A B} (p : SplitPalette A B) : Function.Injective p.squared := by
   intro c d eq

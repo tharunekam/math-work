@@ -7,7 +7,7 @@ namespace Erdos132.DirectSixNormalization
 open Erdos132.PackedSubword (Realizes accepts entry singles pairs singles_spec pairs_spec)
 open Erdos132.ReflectedPattern (colour)
 
-private def permutation {n code : Nat}
+private noncomputable def permutation {n code : Nat}
     (fits : singles n (fun i=>decide (entry code i<n))=true)
     (inject : pairs n (fun i j=>decide (entry code i≠entry code j))=true) : Equiv.Perm (Fin n) := by
   let f:=fun i : Fin n=>(⟨entry code i.val,of_decide_eq_true (singles_spec fits i)⟩ : Fin n)

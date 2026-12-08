@@ -30,7 +30,7 @@ theorem Chart.symmetric {A} (q : Chart A) (i j : Fin 11) : q.label i j=q.label j
   · apply q.value_injective
     rw [←q.measured i j ne,←q.measured j i ne.symm,dist_comm]
 
-def Chart.squared {A} (q : Chart A) (c : Fin 5) : ℝ := (q.value c)^2
+noncomputable def Chart.squared {A} (q : Chart A) (c : Fin 5) : ℝ := (q.value c)^2
 
 theorem Chart.squared_injective {A} (q : Chart A) : Function.Injective q.squared := by
   intro c d same
