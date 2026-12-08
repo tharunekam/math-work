@@ -17,7 +17,7 @@ function sumCurves(chart){
 }
 const nztrim=p=>{while(p.length&&p.at(-1)===0n)p.pop();return p;};
 const biabs=a=>a<0n?-a:a;
-const gbig=(a,b)=>b?gbig(b,a%b):biabs(a);
+function gbig(a,b){while(b){const r=a%b;a=b;b=r;}return biabs(a);}
 function primitiveZ(p){p=nztrim(p.slice());if(!p.length)return [];let g=p.reduce(gbig,0n);if(p.at(-1)<0n)g=-g;return p.map(x=>x/g);}
 function diffZ(p,q){return nztrim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]??0n)-(q[i]??0n)));}
 function prodZ(p,q){if(!p.length||!q.length)return [];const v=Array(p.length+q.length-1).fill(0n);for(const [i,x] of p.entries())for(const [j,y] of q.entries())v[i+j]+=x*y;return nztrim(v);}
