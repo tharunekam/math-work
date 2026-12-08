@@ -87,7 +87,7 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Compile nine modules and audit every named declaration
+      - name: Compile ten modules and audit every named declaration
         working-directory: formal
         run: |
           set -euo pipefail
@@ -101,6 +101,7 @@ jobs:
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyAffineOccupancy.lean > ../staged/RamseyAffineOccupancy.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleySeventeen.lean > ../staged/RamseyPaleySeventeen.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleyNine.lean > ../staged/RamseyPaleyNine.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseySymmetricLift.lean > ../staged/RamseySymmetricLift.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
