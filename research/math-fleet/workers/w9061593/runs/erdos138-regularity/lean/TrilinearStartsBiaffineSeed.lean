@@ -2,7 +2,7 @@ import OriginalWindowRestartsFrequency
 import OriginalPackedEnergyConstants
 
 namespace E138Regularity.Higher
-open Finset Complex Polynomial OMA.AP4Counting
+open Finset Complex Polynomial OMA.AP4Counting OMA.PhysicalPolarization
 open scoped BigOperators
 
 /-- On each member of a single grid of genuinely disjoint original

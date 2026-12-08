@@ -2,7 +2,7 @@ import OriginalPackedEnergyConstants
 import OrdinaryEnergyToTerminalCubic
 
 namespace E138Regularity.Higher
-open Finset Complex Polynomial OMA.AP4Counting
+open Finset Complex Polynomial OMA.AP4Counting OMA.PhysicalPolarization
 open scoped BigOperators
 
 /-- At the final biaffine localization the eighth-root normalization pays

@@ -2,7 +2,7 @@ import RegisteredScalarPhysicalSelector
 import OriginalRealPhysicalMean
 
 namespace E138Regularity.Higher
-open Finset Complex OMA.FiniteFourierCubes.Registered
+open Finset Complex OMA.FiniteFourierCubes.Registered OMA.PhysicalPolarization
 open scoped BigOperators
 
 /-- Real reflected cube energy gives genuine marked scalar frequencies

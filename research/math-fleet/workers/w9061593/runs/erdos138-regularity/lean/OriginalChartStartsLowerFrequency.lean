@@ -2,7 +2,7 @@ import ReflectedEnergyToScalarMarks
 import OriginalPackedEnergyConstants
 
 namespace E138Regularity.Higher
-open Finset Complex Polynomial
+open Finset Complex Polynomial OMA.PhysicalPolarization
 open scoped BigOperators
 
 /-- A common-step model in m+2 genuinely marked frequency directions
