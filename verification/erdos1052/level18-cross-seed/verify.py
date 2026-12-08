@@ -10,7 +10,7 @@ from fractions import Fraction
 from functools import cache
 import hashlib
 import json
-from math import gcd, isqrt, lcm, prod
+from math import gcd, isqrt, prod
 from pathlib import Path
 import re
 
@@ -67,28 +67,62 @@ def divisors_are_irredundant(ds):
     return all(d % e for d in ds for e in ds if d != e)
 
 
+@cache
+def prime_powers(n):
+    result = {}
+    p = 2
+    while p*p <= n:
+        while n % p == 0:
+            result[p] = result.get(p, 0) + 1
+            n //= p
+        p = 3 if p == 2 else p + 2
+    if n > 1:
+        result[n] = 1
+    return result
+
+
 def avoided_density(ds):
-    # Separate coprime groups by CRT. Within each group, merge all terms with
-    # the same lcm when multiplying the inclusion-exclusion factors (1 - 1_d).
+    """Exact CRT density of positive odd integers avoiding the given odd divisors."""
+    minimal = []
+    for d in sorted(set(ds)):
+        if not any(d % e == 0 for e in minimal):
+            minimal.append(d)
+    return _avoided_density(tuple(minimal))
+
+
+@cache
+def _avoided_density(ds):
+    if not ds:
+        return Fraction(1)
+    if ds[0] == 1:
+        return Fraction(0)
+    if len(ds) == 1:
+        return 1 - Fraction(1, ds[0])
+
+    # Divisors from coprime components impose independent conditions by CRT.
     groups = []
     for d in ds:
-        matches = [group for group in groups if any(gcd(d,e) > 1 for e in group)]
-        for group in matches:
-            groups.remove(group)
-        groups.append([d] + [e for group in matches for e in group])
-    result = Fraction(1)
-    for group in groups:
-        coeff = {1: 1}
-        for d in group:
-            delta = Counter()
-            for index, c in coeff.items():
-                delta[lcm(index,d)] -= c
-            for index, c in delta.items():
-                coeff[index] = coeff.get(index,0) + c
-                if coeff[index] == 0:
-                    del coeff[index]
-        result *= sum((Fraction(c,index) for index,c in coeff.items()), Fraction(0))
-    return result
+        joined = [d]
+        for group in groups.copy():
+            if any(gcd(d, e) > 1 for e in group):
+                groups.remove(group)
+                joined.extend(group)
+        groups.append(joined)
+    if len(groups) > 1:
+        return prod(avoided_density(group) for group in groups)
+
+    # Condition on the exponent of a shared prime. Beyond the highest exponent
+    # tested, all valuations have the same effect and their weights sum to p^-maximum.
+    counts = Counter(p for d in ds for p in prime_powers(d))
+    p = max(counts, key=counts.get)
+    valuations = [(d, prime_powers(d).get(p, 0)) for d in ds]
+    maximum = max(v for _, v in valuations)
+    density = Fraction(0)
+    for k in range(maximum + 1):
+        residual = [d // (p**v) for d, v in valuations if v <= k]
+        weight = Fraction(1, p**k) if k == maximum else Fraction(p-1, p**(k+1))
+        density += weight * avoided_density(residual)
+    return density
 
 
 def digest(bs):
