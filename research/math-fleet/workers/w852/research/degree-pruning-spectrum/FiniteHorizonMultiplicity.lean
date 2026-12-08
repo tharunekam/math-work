@@ -1,7 +1,7 @@
-import AdaptivePathGame
+import AdaptivePathGameCore
 import FiniteNeighbors
 
-/-! Multiplicities of exact finite horizons at an uncountable regular threshold. -/
+/-! Multiplicities of exact finite horizons at a threshold of uncountable cofinality. -/
 
 namespace DegreePruning
 
@@ -39,11 +39,12 @@ private theorem finite_exit (κ : Cardinal) (N : V → Set V) {w : V} (n : ℕ)
 /-- If a root wins at all finite horizons and fewer than κ neighbors win
 uniformly, then arbitrarily late exact finite horizons each occur on at
 least κ distinct neighbors. No symmetry or raylessness is needed here. -/
-theorem arbitrarily_large_exact_horizon_fibers {κ : Cardinal} (reg : κ.IsRegular)
-    (uncountable : ℵ₀ < κ) (N : V → Set V) (v : V) (all : ∀ n, wins κ N n v)
+theorem exact_horizon_fibers_of_uncountable_cofinality {κ : Cardinal}
+    (cofinality : ℵ₀ < κ.ord.cof) (N : V → Set V) (v : V) (all : ∀ n, wins κ N n v)
     (few : #(N v ∩ {w | ∀ n, wins κ N n w} : Set V) < κ) (n : ℕ) :
     ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ N v m) := by
   classical
+  have uncountable : ℵ₀ < κ := cofinality.trans_le (Ordinal.cof_ord_le κ)
   let U := N v ∩ {w | ∀ j, wins κ N j w}
   let W := N v ∩ {w | wins κ N n w}
   let T (i : ℕ) : Set V := if n ≤ i then exactHorizonNeighbors κ N v i else ∅
@@ -61,7 +62,7 @@ theorem arbitrarily_large_exact_horizon_fibers {κ : Cardinal} (reg : κ.IsRegul
       apply Set.mem_iUnion.mpr
       exact ⟨i,by simpa only [T,if_pos hi] using
         (show w ∈ exactHorizonNeighbors κ N v i from ⟨edge,play,stop⟩)⟩
-  have largeUnion : κ ≤ #(⋃ i, T i) := large_of_small_exception reg.aleph0_le few cover many
+  have largeUnion : κ ≤ #(⋃ i, T i) := large_of_small_exception uncountable.le few cover many
   by_contra absent
   have small (i : ℕ) : #(T i) < κ := by
     by_cases hi : n ≤ i
@@ -69,27 +70,48 @@ theorem arbitrarily_large_exact_horizon_fibers {κ : Cardinal} (reg : κ.IsRegul
         (lt_of_not_ge (fun count : κ ≤ #(exactHorizonNeighbors κ N v i) => absent ⟨i,hi,count⟩))
     · simpa [T,hi] using (Cardinal.aleph0_pos.trans uncountable : 0 < κ)
   have indices : #ℕ < κ := by simpa using uncountable
+  have countable : #ℕ < κ.ord.cof := by simpa using cofinality
+  have bound : (⨆ i, #(T i)) < κ := Cardinal.iSup_lt_of_lt_cof_ord countable small
   have tooSmall : #(⋃ i, T i) < κ :=
-    (Cardinal.card_iUnion_lt_iff_forall_of_isRegular reg indices).mpr small
+    (Cardinal.mk_iUnion_le T).trans_lt (Cardinal.mul_lt_of_lt uncountable.le indices bound)
   exact tooSmall.not_ge largeUnion
 
 /-- Every rayless graph with a start surviving all finite rounds contains
 a surviving vertex with only finitely many uniform replies and unboundedly
 many exact finite horizons of multiplicity at least κ. -/
+theorem rayless_horizon_fibers_of_uncountable_cofinality {κ : Cardinal}
+    (cofinality : ℵ₀ < κ.ord.cof) (G : SimpleGraph V) (rayless : ¬ OrdinalRay.HasRay G)
+    (start : ∃ v, ∀ n, wins κ G.neighborSet n v) :
+    ∃ v, (∀ n, wins κ G.neighborSet n v) ∧
+      #(G.neighborSet v ∩ {w | ∀ n, wins κ G.neighborSet n w} : Set V) < ℵ₀ ∧
+      ∀ n : ℕ, ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ G.neighborSet v m) := by
+  have uncountable : ℵ₀ < κ := cofinality.trans_le (Ordinal.cof_ord_le κ)
+  let S : Set V := {w | ∀ n, wins κ G.neighborSet n w}
+  obtain ⟨v, live, fin⟩ := OrdinalRay.finite_neighbors_in_every_part G rayless S start
+  have few : #(G.neighborSet v ∩ S : Set V) < ℵ₀ :=
+    Cardinal.lt_aleph0_iff_set_finite.mpr (by simpa only [Set.inter_comm] using fin)
+  exact ⟨v,live,few,exact_horizon_fibers_of_uncountable_cofinality cofinality G.neighborSet v live
+    (few.trans uncountable)⟩
+
+/-- The regular uncountable case of the local result. -/
+theorem arbitrarily_large_exact_horizon_fibers {κ : Cardinal} (reg : κ.IsRegular)
+    (uncountable : ℵ₀ < κ) (N : V → Set V) (v : V) (all : ∀ n, wins κ N n v)
+    (few : #(N v ∩ {w | ∀ n, wins κ N n w} : Set V) < κ) (n : ℕ) :
+    ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ N v m) :=
+  exact_horizon_fibers_of_uncountable_cofinality (κ := κ) (by simpa only [reg.cof_ord] using uncountable) N v all few n
+
+/-- The regular uncountable case for rayless graphs. -/
 theorem rayless_forces_large_exact_horizon_fibers {κ : Cardinal} (reg : κ.IsRegular)
     (uncountable : ℵ₀ < κ) (G : SimpleGraph V) (rayless : ¬ OrdinalRay.HasRay G)
     (start : ∃ v, ∀ n, wins κ G.neighborSet n v) :
     ∃ v, (∀ n, wins κ G.neighborSet n v) ∧
       #(G.neighborSet v ∩ {w | ∀ n, wins κ G.neighborSet n w} : Set V) < ℵ₀ ∧
-      ∀ n : ℕ, ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ G.neighborSet v m) := by
-  let S : Set V := {w | ∀ n, wins κ G.neighborSet n w}
-  obtain ⟨v, live, fin⟩ := OrdinalRay.finite_neighbors_in_every_part G rayless S start
-  have few : #(G.neighborSet v ∩ S : Set V) < ℵ₀ :=
-    Cardinal.lt_aleph0_iff_set_finite.mpr (by simpa only [Set.inter_comm] using fin)
-  exact ⟨v,live,few,arbitrarily_large_exact_horizon_fibers reg uncountable G.neighborSet v live
-    (few.trans uncountable)⟩
+      ∀ n : ℕ, ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ G.neighborSet v m) :=
+  rayless_horizon_fibers_of_uncountable_cofinality (κ := κ) (by simpa only [reg.cof_ord] using uncountable) G rayless start
 
 end DegreePruning
 
+#print axioms DegreePruning.exact_horizon_fibers_of_uncountable_cofinality
+#print axioms DegreePruning.rayless_horizon_fibers_of_uncountable_cofinality
 #print axioms DegreePruning.arbitrarily_large_exact_horizon_fibers
 #print axioms DegreePruning.rayless_forces_large_exact_horizon_fibers
