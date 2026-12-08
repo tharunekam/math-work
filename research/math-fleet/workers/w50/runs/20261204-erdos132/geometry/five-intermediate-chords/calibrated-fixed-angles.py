@@ -5,7 +5,7 @@ if actual sites collide, their positive distance gives the eighth color
 residue zero. All positive colors then have distinct residues. Three of the
 five noncollinear pins avoid both sites, and recover the coincident sites.
 """
-from itertools import combinations,product,permutations
+from itertools import combinations,product,permutations,chain
 from pathlib import Path
 from collections import Counter
 from functools import lru_cache
@@ -167,7 +167,9 @@ def grade_phase(model,S,co,possible=None,bank=None):
         return zero(a),zero(b),zero(Q[0]*b*b-Q[1]*a*b+Q[2]*a*a)
     def values(g):
         return tuple(map(int,g))
-    for p in (1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353):
+    initial_primes=(1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353)
+    more_primes=(p for p in range(1201,5000,2) if p not in initial_primes and fmpz(p).is_prime())
+    for p in chain(initial_primes,more_primes):
         if not fmpz(p).is_prime() or int(f.leading_coefficient())%p==0:
             continue
         for rt,_ in nmod_poly(list(co),p).roots():
