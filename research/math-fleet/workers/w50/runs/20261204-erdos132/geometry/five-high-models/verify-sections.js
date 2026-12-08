@@ -5,11 +5,12 @@ const {traceSupports}=require('./trace-supports.js'),{fiveTraceBank}=require('./
 const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8')),clean=v=>JSON.stringify(v,(_k,x)=>typeof x==='bigint'?String(x):x);
 function supports(model){return read('model-'+(model===0?'zero':'five')+'-traces.json');}
 function checkStepData(model){
- const total=model===0?1326:960,rows=[];
+ const total=model===0?1326:960,rows=[];let next=0;
  for(let start=0;start<total;start+=160){
   const groups=read('steps/model-'+model+'-'+String(start).padStart(4,'0')+'.json');
-  for(const q of groups){const actual=shard(model,q.start,q.count);if(clean(q)!==clean(actual))throw Error('projection mismatch at '+q.start);rows.push(q);}
+  for(const q of groups){if(q.model!==model||q.start!==next||q.count<=0||q.count>40)throw Error("incomplete source record coverage at "+next);next+=q.count;const actual=shard(model,q.start,q.count);if(clean(q)!==clean(actual))throw Error('projection mismatch at '+q.start);rows.push(q);}
  }
+ if(next!==total)throw Error("missing final observer records");
  let result;
  if(model===0){if(rows.some(s=>s.wild))throw Error('unexpected curve');result=traceSupports(rows,8);}
  else{const bank=partition(5),words=rows.flatMap(q=>q.records.flatMap((v,j)=>v===null?[q.start+j]:[])).map(id=>({id,...recordCurves(bank,id)}));
@@ -19,6 +20,7 @@ function checkStepData(model){
  return {model,records:total,supports:result.rows.length,physicalBoxes:result.retained};
 }
 function checkFields(model,part,parts){
+ if(!Number.isSafeInteger(parts)||!Number.isSafeInteger(part)||parts<=0||part<0||part>=parts)throw Error("invalid field partition");
  const s=supports(model).rows,start=Math.floor(s.length*part/parts),end=Math.floor(s.length*(part+1)/parts),out=[];
  for(let i=start;i<end;i+=6){const v=fieldBatch(model,s,i,Math.min(6,end-i)),physical=physicalBatch(model,s,v);
   for(const q of physical)if(q.unresolved.length)throw Error('unresolved physical region in trace '+q.i+' ('+q.unresolved.length+' boxes)');
