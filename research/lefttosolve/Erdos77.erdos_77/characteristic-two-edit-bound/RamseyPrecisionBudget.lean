@@ -20,7 +20,7 @@ theorem divisor_of_columns {I : Type*} [Fintype I] [DecidableEq I]
   calc
     A.det=(Matrix.of (fun i j => w j*E i j)).det := congrArg Matrix.det split
     _=(∏ j,w j)*E.det := Matrix.det_mul_row w E
-    _=q^S.card*E.det := by simp [w,Finset.prod_ite]
+    _=q^S.card*E.det := by simp [w]
 
 /-- Transfer the divisibility to the given integer matrix from any unimodular right
 basis of a congruent lift's null coordinates. -/

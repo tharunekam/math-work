@@ -25,10 +25,22 @@ def pivot (s : Bool) : Matrix (Fin 13) (Fin 13) (ZMod 9) :=
 def pivotInverse (s : Bool) : Matrix (Fin 13) (Fin 13) (ZMod 9) :=
   fun i j => raw 9 13 (if s then #[6,6,0,8,6,1,3,6,3,7,8,8,0,6,3,0,4,8,8,6,0,4,6,1,8,0,0,0,4,6,4,1,1,7,2,8,7,2,1,8,4,6,4,0,3,5,0,1,8,6,6,6,6,8,4,0,3,6,0,8,0,6,4,7,2,1,8,1,3,6,5,1,5,1,1,4,2,4,3,6,1,5,0,1,3,1,5,3,8,0,0,6,0,7,0,8,5,1,3,0,6,3,4,0,3,4,2,1,0,1,5,0,6,3,8,2,5,7,6,8,8,6,1,3,6,3,6,8,0,1,8,1,7,6,4,4,8,3,8,8,5,8,6,8,8,2,6,7,2,0,4,2,0,8,4,2,0,0,1,6,2,4,0,0,5,1,6,2,0] else #[3,2,6,6,4,8,5,6,4,6,3,1,0,2,2,7,8,1,7,3,7,3,1,8,7,5,6,7,3,1,7,1,0,3,0,7,4,6,0,6,8,1,3,8,2,8,4,6,1,7,3,2,4,1,7,8,1,4,1,0,2,8,3,4,1,8,7,1,2,4,6,0,3,8,0,5,8,7,5,3,0,8,1,0,2,1,1,3,5,3,1,6,7,3,4,0,3,1,6,2,3,3,0,8,4,3,0,6,2,8,1,2,8,6,6,5,7,6,1,7,1,8,0,3,3,6,2,0,3,5,3,8,4,7,3,5,5,3,6,0,1,1,3,1,7,6,3,4,8,3,0,5,3,1,5,6,0,5,0,2,1,7,1,8,7,5,3,6,0]) i.val j.val
 
+private def table {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) : Bool :=
+  (List.finRange m).all fun i => (List.finRange n).all fun j => decide (A i j = B i j)
+
+private theorem table_sound {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) (h : table A B = true) : A = B := by
+  unfold table at h
+  funext i j
+  have row := List.all_eq_true.mp h i (List.mem_finRange i)
+  exact of_decide_eq_true (List.all_eq_true.mp row j (List.mem_finRange j))
+
 theorem both_pivots (s : Bool) (i j : Fin 13) :
     (pivot s * pivotInverse s) i j = (1 : Matrix (Fin 13) (Fin 13) (ZMod 9)) i j :=
-  (by decide +kernel : ∀ (t : Bool) (v w : Fin 13),
-    (pivot t * pivotInverse t) v w = (1 : Matrix (Fin 13) (Fin 13) (ZMod 9)) v w) s i j
+  by
+    have check : ∀ t : Bool, table (pivot t * pivotInverse t) 1 = true := by decide +kernel
+    exact congrFun (congrFun (table_sound _ _ (check s)) i) j
 
 def radical (s : Bool) : Matrix (Fin 17) (Fin 4) (ZMod 3) :=
   fun i j => raw 3 4 (if s then #[0,2,1,1,2,0,1,1,2,2,0,2,1,2,2,1,2,0,0,0,1,2,1,2,0,2,1,1,0,1,0,0,2,1,1,2,1,0,2,2,2,1,2,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1] else #[2,0,0,0,1,2,1,0,0,0,0,1,2,0,2,1,2,2,2,2,0,2,1,1,2,1,1,2,1,2,2,0,1,2,0,0,0,0,2,2,0,2,2,0,0,2,0,2,2,2,0,2,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]) i.val j.val
@@ -54,8 +66,7 @@ def tangentInverse : Matrix (Fin 10) (Fin 10) (ZMod 3) :=
 
 theorem smooth_tangent (i j : Fin 10) :
     (firstTen * tangentInverse) i j = (1 : Matrix (Fin 10) (Fin 10) (ZMod 3)) i j :=
-  (by decide +kernel : ∀ v w : Fin 10, (firstTen * tangentInverse) v w =
-    (1 : Matrix (Fin 10) (Fin 10) (ZMod 3)) v w) i j
+  congrFun (congrFun (table_sound (firstTen * tangentInverse) 1 (by decide +kernel)) i) j
 
 def obstruction : Fin 10 → ZMod 3 := fun p => raw 3 10 #[0,2,2,2,0,2,2,0,1,0] 0 p.val
 def errorDigit : Fin 10 → ℕ := ![2,0,2,2,2,2,2,0,1,0]

@@ -23,6 +23,7 @@ theorem keep_rank {I K : Type*} [Fintype I] [DecidableEq I] [Field K]
   apply Matrix.rank_le_card_of_support_subset
   rw [Function.support_subset_iff']
   intro i hi
+  change i ∉ s at hi
   ext j
   simp [Matrix.row,keep,hi]
 
@@ -61,7 +62,7 @@ theorem compress_basis {I K : Type*} [Fintype I] [DecidableEq I] [Field K]
       V.transpose*B*V=(U*V).transpose*A*(U*V) := by
         simp only [B,Matrix.transpose_mul,Matrix.mul_assoc]
       _ = A := by simp [inv]
-  change (V.transpose * keep s B * V).transpose=_ ∧ _ ∧ _
+  change (V.transpose * keep s B * V).transpose=V.transpose * keep s B * V ∧ _ ∧ _
   refine ⟨?_,?_,?_⟩
   · simp only [Matrix.transpose_mul,Matrix.transpose_transpose,kept,Matrix.mul_assoc]
   · change (V.transpose*keep s B*V).map (Int.castRingHom (ZMod m))=_

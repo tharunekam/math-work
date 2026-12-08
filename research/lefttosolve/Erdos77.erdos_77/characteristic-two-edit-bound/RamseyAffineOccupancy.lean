@@ -23,7 +23,7 @@ theorem balanced_attains {I : Type*} [Fintype I] (x : I → ℤ) (b t : ℤ)
     rcases h i with h'|h' <;> rw [h'] <;> ring
   simp_rw [he]
   simp [Finset.sum_sub_distrib,←Finset.mul_sum,total]
-  <;> ring
+  ring
 
 theorem nonedge_direction_bound {I D : Type*} [Fintype I] [Fintype D]
     (x : D → I → ℤ) (b t : ℤ) (total : ∀ d,∑ i,x d i=(Fintype.card I:ℤ)*b+t) :
