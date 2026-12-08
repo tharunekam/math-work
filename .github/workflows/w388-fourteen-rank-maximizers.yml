@@ -1,0 +1,42 @@
+name: Reproduce fourteen unrestricted Jacobsthal classifications
+on:
+  push:
+    branches: [research/w388-jacobsthal-maximizers-at-fourteen-ranks]
+    paths: ['.github/workflows/w388-fourteen-rank-maximizers.yml', 'research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census/**']
+permissions:
+  contents: read
+concurrency:
+  group: w388-fourteen-maximizers
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census
+      - name: Recompute every normalized phase and support
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rank-receipt"
+          sha256sum balanced-input.json census.json support-patterns.json replay.py > "$RUNNER_TEMP/rank-receipt/inputs.sha256"
+          python3 replay.py | tee "$RUNNER_TEMP/rank-receipt/replay.log"
+      - name: Compare with the original numerical source when available
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/rank-receipt"
+          if curl --fail --location --silent --show-error --max-time 20 --retry 2 https://arxiv.org/src/1903.11973v2/anc/remainders_c.txt -o "$RUNNER_TEMP/original.txt"; then
+            sha256sum "$RUNNER_TEMP/original.txt" > "$receipt/original.sha256"
+            python3 replay.py "$RUNNER_TEMP/original.txt" | tee "$receipt/source-comparison.log"
+          else
+            echo 'The public arXiv download was unavailable in this run.' > "$receipt/source-comparison.log"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unrestricted-jacobsthal-replay
+          path: ${{ runner.temp }}/rank-receipt/
