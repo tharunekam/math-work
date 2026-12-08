@@ -1,0 +1,12 @@
+import SharpTable
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace A154258.SharpPrimes
+
+theorem near_56 : TruePair 632468516021498696796583 400016423758436753718199852734477520170524911979 117 2 114 59 51008870112024444436090 1264937032042997393488323 21 := by
+  refine ⟨p632468516021498696796583,p400016423758436753718199852734477520170524911979,nonaxis_of_table (by decide +kernel) (by decide +kernel),?_⟩
+  decide +kernel
+
+#print axioms near_56
+end A154258.SharpPrimes
