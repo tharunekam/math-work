@@ -64,10 +64,11 @@ function analyze(A,B){
 let results=[];
 for(const quota of [4,8,16]){
  const A=pools[0].flatMap(p=>p.slice(0,quota));
- for(const mode of ["paired-reflection","separate-centers"]){
-  const B=(mode==="paired-reflection"?A:pools[1].flatMap(p=>p.slice(0,quota))).map(reflect);
+ for(const mode of ["paired-reflection","separate-centers","co-located-alternating"]){
+  const B=mode==="co-located-alternating"?pools[0].flatMap(p=>p.slice(0,2*quota).filter((_,i)=>i%2===1)):(mode==="paired-reflection"?A:pools[1].flatMap(p=>p.slice(0,quota))).map(reflect);
+  const C=mode==="co-located-alternating"?pools[0].flatMap(p=>p.slice(0,2*quota).filter((_,i)=>i%2===0)):A;
   if(new Set(A.map(key)).size!==A.length||new Set(B.map(key)).size!==B.length||A.length!==25*quota||B.length!==A.length)throw Error('quota');
-  results.push({mode,...analyze(A,B)});
+  results.push({mode,...analyze(C,B)});
  }
 }
 return {primes:P,q:String(q),center:h.map(String),center2:h2.map(String),candidateMin:pools.map(x=>Math.min(...x.map(p=>p.length))),results};
