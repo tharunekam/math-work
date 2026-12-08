@@ -1,0 +1,63 @@
+name: W50 six circular pins with seven or eight chord lengths
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-six-circle-high.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_six_joint_coordinates.js
+permissions:
+  contents: read
+jobs:
+  charts:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 0
+            indices: '1 18 31 44 56 68'
+          - shard: 1
+            indices: '3 20 32 45 57 69'
+          - shard: 2
+            indices: '8 21 33 46 58 70'
+          - shard: 3
+            indices: '9 22 34 47 59 71'
+          - shard: 4
+            indices: '10 23 35 48 60 72'
+          - shard: 5
+            indices: '11 24 36 49 61 73'
+          - shard: 6
+            indices: '12 25 37 50 62 74'
+          - shard: 7
+            indices: '13 26 38 51 63 75'
+          - shard: 8
+            indices: '14 27 40 52 64 76'
+          - shard: 9
+            indices: '15 28 41 53 65 77'
+          - shard: 10
+            indices: '16 29 42 54 66 78'
+          - shard: 11
+            indices: '17 30 43 55 67'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Compute every exact specialization in the assigned charts
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        env:
+          INDICES: ${{ matrix.indices }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          read -ra indices <<< "$INDICES"
+          node verify_six_joint_coordinates.js "${indices[@]}" | tee six-chart-results.jsonl
+      - name: Archive the computed populations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-circle-high-${{ matrix.shard }}
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/six-chart-results.jsonl
