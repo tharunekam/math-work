@@ -10,7 +10,7 @@ reduction='reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_f
 child='proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean'
 parent_blob=2150a04f5e8de94335121fa6b1e97b2f2e2515d3
 reduction_blob=0157684385578417e6d6891a8e007ca78f0be708
-child_blob=3b6c9a5474c3c0334c026d67efacfc381fffc454
+child_blob=184fa418f29133b654cadd3b5648d4e8dc0e2e86
 module='OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2'
 newmodule="${module}_H2_R1"
 mkdir -p "$result"
@@ -23,10 +23,10 @@ test "$(git rev-parse HEAD)" = aedab38309906832255ea02bb250d0b7dc4a82fe
 test "$(git rev-parse HEAD^{tree})" = 891763fa3f2ad43dfd10412ccda2fb995bd0cd4e
 test "$(git hash-object "$child")" = 9c78093bf412e4fa2a8687225d213d55b94c8525
 source_file="$workspace/source/research/math-fleet/workers/w9061631/research/finite-1e20/compact/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean"
-test "$(git -C "$workspace/source" rev-parse HEAD)" = a0385c35b7cbd7c7146e2477dd4b71b98f31ba0f
+test "$(git -C "$workspace/source" rev-parse HEAD)" = 4dd2260cd0c55cebd1f8481a556ca8f42da07fd2
 test "$(git hash-object "$source_file")" = "$child_blob"
-echo "6fba17d8b3b378305f3a9be9c9d692358cdeb1905584a8b486138a99bc010d01  $source_file" | sha256sum -c -
-test "$(wc -c < "$source_file")" -eq 310349
+echo "34effa49c262b0ec4deada2234ed635322ad34d3b2379b8682a127e8bff4bf4f  $source_file" | sha256sum -c -
+test "$(wc -c < "$source_file")" -eq 310346
 test "$(wc -c < "$source_file")" -le 524288
 cp "$source_file" "$child"
 git add "$child"
@@ -94,6 +94,14 @@ for label in reduction h1; do
   printf '%s official checker exit %d\n' "$label" "$rc"
   cat "$result/$label-stdout.log" "$result/$label-stderr.log"
   test -s "$result/$label-verdict.json" && cat "$result/$label-verdict.json"
+
+  if [[ "$rc" != 0 && "$label" == h1 ]]; then
+    diag_rc=0
+    cp "$file" "$formal/CandidateFirstDiagnostics.lean"
+    (cd "$formal" && timeout 600 lake env lean -DmaxErrors=4 --json CandidateFirstDiagnostics.lean) >"$result/h1-first-native-messages.jsonl" 2>"$result/h1-first-native-stderr.log" || diag_rc=$?
+    printf '%d\n' "$diag_rc" >"$result/h1-first-native-exit.txt"
+    head -c 16000 "$result/h1-first-native-messages.jsonl"
+  fi
   if [[ "$rc" != 0 ]]; then status=1; continue; fi
   python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["ok"] and d["verdict"]=="accepted" and d["file"]==sys.argv[2] and not d["errors"] and (not sys.argv[2].startswith("proofs/") or d["theorem"]=="OMA.solution"), d' "$result/$label-verdict.json" "$file" || status=1
 done
