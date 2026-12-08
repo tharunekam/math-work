@@ -27,10 +27,11 @@ theorem order_five_gain_fits_deficit (k : ℕ) :
     apply (div_le_one (by positivity)).mpr
     have lo : (1:ℝ) ≤ ((k+1:ℕ):ℝ)^3 := one_le_pow₀ (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le k))
     have lo2 : (1:ℝ) ≤ (2:ℝ)^k := one_le_pow₀ (by norm_num)
-    nlinarith [mul_le_mul lo lo2 (by positivity : (0:ℝ) ≤ (2:ℝ)^k) (by positivity : (0:ℝ) ≤ ((k+1:ℕ):ℝ)^3)]
+    have both := one_le_mul_of_one_le_of_one_le lo lo2
+    nlinarith
   have half : intervalTolerance k=t/2 := by
     dsimp [t,intervalTolerance,tolerance]
-    ring
+    field_simp <;> ring
   let b := t/96
   have b0 : 0≤b := by dsimp [b];positivity
   have b1 : b≤1 := by dsimp [b];linarith
@@ -38,14 +39,17 @@ theorem order_five_gain_fits_deficit (k : ℕ) :
   have nsmall : 32≤E := by
     change 2^5≤2^(5+2^14)
     exact Nat.pow_le_pow_right (by decide) (by omega)
-  have cp : b^E≤b^32 := pow_le_pow_of_le_one b0 b1 nsmall
+  have cp : b^E≤b^32 := by
+    calc
+      b^E = b^32*b^(E-32) := by rw [←pow_add];congr 1;omega
+      _ ≤ b^32*1 := mul_le_mul_of_nonneg_left (pow_le_one₀ b0 b1) (pow_nonneg b0 32)
+      _ = _ := mul_one _
   have shape : chapmanGain k 4 = (1/4)*b^E := by
     unfold chapmanGain
     rw [half]
     change (1/4)*((t/2)/(8*(6:ℝ)))^E=(1/4)*b^E
-    congr 2
-    dsimp [b]
-    ring
+    have same : (t/2)/(8*(6:ℝ))=b := by dsimp [b];ring
+    rw [same]
   rw [shape]
   calc
     _ ≤ 2*(4:ℝ)^5*((1/4)*b^32) := by gcongr
