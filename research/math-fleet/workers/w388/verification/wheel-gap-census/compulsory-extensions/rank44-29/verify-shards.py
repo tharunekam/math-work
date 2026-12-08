@@ -60,6 +60,26 @@ def check_weights(a, value, fixed=BASE):
     assert kind == "weights"
     return delta == value["margin"] and delta > 0
 
+def split_at_31(phase, record, binary, require_full):
+    assert record["phase"] == phase
+    rows = dict(record["direct"])
+    weights = {int(key): value for key, value in record["weighted"].items()}
+    assert not set(rows).intersection(weights)
+    assert sorted(set(rows) | set(weights)) == list(range(-1, 31))
+    for residue, n in rows.items():
+        if binary:
+            run = subprocess.run([binary, "--split31", str(phase), str(residue), str(record["budget"])],
+                                 capture_output=True, text=True, check=True)
+            assert list(map(int, run.stdout.split())) == [0, n]
+        elif require_full:
+            raise AssertionError("use --native for the rank-44 branch checks")
+    for residue, data in weights.items():
+        lift = data["z"]
+        assert residue >= 0 and lift % (23*PERIOD) == phase
+        assert (lift + residue) % 31 == 0
+        assert check_weights(lift, data["certificate"], (*BASE,23,31))
+    return 1 + sum(rows.values()) + len(weights)
+
 def audit_shard(filename, binary, require_full):
     data = json.loads(filename.read_text())
     lo, hi, budget = (data[k] for k in ("lo", "hi", "budget"))
@@ -126,6 +146,7 @@ def audit_shard(filename, binary, require_full):
             else:
                 assert not require_full, "use --native for the complete lift audit"
         open_lifts = set(undecided)
+        extra_cost = {}
         for a in undecided:
             weight_file = HERE / "lift-weights" / f"{a}.json"
             if weight_file.is_file():
@@ -133,10 +154,15 @@ def audit_shard(filename, binary, require_full):
                 assert row["phase"] == a
                 if check_weights(a, row["certificate"], (*BASE,23)):
                     open_lifts.remove(a)
+        for a in list(open_lifts):
+            proof_file = HERE / "split31" / f"{a}.json"
+            if proof_file.is_file():
+                extra_cost[a] = split_at_31(a, json.loads(proof_file.read_text()), binary, require_full)
+                open_lifts.remove(a)
         if open_lifts:
             continue
         waiting.remove(phase)
-        lift_states[phase] = 1 + sum(branches.values()) + len(undecided)
+        lift_states[phase] = 1 + sum(branches.values()) + len(undecided) + sum(v-1 for v in extra_cost.values())
     if require_full:
         assert not waiting, f"unresolved {sorted(waiting)}"
     assert data["representatives"] == data["rootRejected"] + data["completeDirectPhases"] + len(unknown)

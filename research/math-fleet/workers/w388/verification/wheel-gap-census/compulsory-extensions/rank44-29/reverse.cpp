@@ -29,6 +29,7 @@ const std::vector<Prime> rest=[]{
 struct Need { int minimum; std::vector<int> sites; };
 struct Search {
   std::uint64_t limit,nodes=0;
+  int chosen31=-2; bool normalize=false;
   std::vector<std::pair<int,int>> chosen;
   std::vector<int> singles;
   explicit Search(std::uint64_t n):limit(n){}
@@ -51,7 +52,7 @@ struct Search {
     const Prime& row=rest[index];
     // Descending residues and absence last: different traversal from the generator.
     for(int r=row.p-1;r>=0;--r){
-      if(first[r]<2||cap+first[r]<n)continue;
+      if((row.p==31 && chosen31!=-2 && chosen31!=r)||first[r]<2||cap+first[r]<n)continue;
       std::vector<Need> updated;
       bool allowed=true;
       for(const auto& old:needs){
@@ -62,7 +63,7 @@ struct Search {
       }
       if(!allowed)continue;
       std::vector<int> nextStock;
-      Need own{row.p==23?2:1,{}};
+      Need own{(row.p==23||normalize)?2:1,{}};
       for(int x:stock){if(row.residue[x]==r)own.sites.push_back(x);else nextStock.push_back(x);}
       updated.push_back(std::move(own));
       chosen.emplace_back(row.p,r);
@@ -70,7 +71,7 @@ struct Search {
       if(state!=0)return state;
       chosen.pop_back();
     }
-    if(row.p!=23&&cap+other[slots-1]>=n)return visit(stock,index+1,slots,needs);
+    if(row.p!=23 && (row.p!=31 || chosen31<0) && cap+other[slots-1]>=n)return visit(stock,index+1,slots,needs);
     return 0;
   }
   int phase(int a,bool with23=false){
@@ -119,6 +120,12 @@ struct Window {
 }
 
 int main(int argc,char** argv){
+  if(argc==5 && std::string(argv[1])=="--split31") {
+    Search search(std::stoull(argv[4])); search.chosen31=std::stoi(argv[3]); search.normalize=true;
+    if(search.chosen31 < -1 || search.chosen31 >=31) return 2;
+    int result=search.phase(std::stoi(argv[2]),true);
+    std::cout<<result<<" "<<search.nodes<<"\n"; return 0;
+  }
   if(argc!=4)return 2;
   if(std::string(argv[1])=="--lift"){
     int a=std::stoi(argv[2]); Search search(std::stoull(argv[3])); int result=search.phase(a,true);
