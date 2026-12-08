@@ -1,0 +1,56 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "SeedValuationGrowth.lean": "d56a964e82e62299949f95df49cedcc8bf8a5e8f5b25e02233d3e2293827aae8",
+    "SeedValuationGrowth.olean": "af3a8356a81ab6152731d79117ac4b4e8c3a853a6ee242c396aa6c5e3889c2a3"
+  },
+  "commands": [
+    {
+      "command": "lean -DwarningAsError=true -o SeedValuationGrowth.olean SeedValuationGrowth.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/SeedValuationGrowthAudit.lean",
+      "exit_code": 0,
+      "stdout": "'SeedValuationGrowth.prefix_of_suffix' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.growth' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.count_le_pred_length' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.pure' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.triple' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.pure_marked' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.triple_marked' depends on axioms: [propext, Quot.sound]\n'SeedValuationGrowth.sharp_arithmetic' does not depend on any axioms\n",
+      "stderr": "",
+      "seconds_including_runtime_setup_and_lock": 8.13
+    },
+    {
+      "command": "leanchecker --fresh SeedValuationGrowth",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_runtime_setup_and_lock": 100.21
+    }
+  ],
+  "audit_sources": {
+    "check-only/SeedValuationGrowthAudit.lean": "import SeedValuationGrowth\n#print axioms SeedValuationGrowth.prefix_of_suffix\n#print axioms SeedValuationGrowth.growth\n#print axioms SeedValuationGrowth.count_le_pred_length\n#print axioms SeedValuationGrowth.pure\n#print axioms SeedValuationGrowth.triple\n#print axioms SeedValuationGrowth.pure_marked\n#print axioms SeedValuationGrowth.triple_marked\n#print axioms SeedValuationGrowth.sharp_arithmetic\n"
+  },
+  "deficits_with_minimizing_factor_counts": {
+    "262144": {
+      "P2057": {
+        "D": 29,
+        "k": 15
+      },
+      "P34359738370": {
+        "D": 32,
+        "k": 14
+      }
+    },
+    "786432": {
+      "P2057": {
+        "D": 31,
+        "k": 16
+      },
+      "P34359738370": {
+        "D": 36,
+        "k": 16
+      }
+    }
+  },
+  "scope": "Sharp for the scalar growth and coefficient inequalities; these bounds do not assert existence of an actual seed-prime factorization."
+}
