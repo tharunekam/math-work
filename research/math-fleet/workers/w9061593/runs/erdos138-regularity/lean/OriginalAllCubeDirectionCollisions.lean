@@ -3,7 +3,7 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 open Finset
-open scoped BigOperators
+open scoped BigOperators Classical
 
 namespace E138Regularity.GowersIndicatorTransfer
 
