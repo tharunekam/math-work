@@ -11,6 +11,7 @@
 
 using U=std::uint64_t;
 using Wide=unsigned __int128;
+static_assert(sizeof(unsigned long)==8, "GMP conversion requires an LP64 host");
 constexpr std::array<U,30> P{7,29,41,53,61,73,89,5,17,37,97,101,109,113,11,19,23,31,43,47,59,67,71,79,83,103,107,127,131,137};
 using Tabs=std::array<std::vector<unsigned char>,30>;
 U modpower(U a,U e,U p){U x=1;while(e){if(e&1)x=x*a%p;a=a*a%p;e>>=1;}return x;}
@@ -48,7 +49,7 @@ struct Filter{
  }
 };
 U inv(U a,U m){
- mpz_class za(a),zm(m),out;
+ mpz_class za(static_cast<unsigned long>(a)),zm(static_cast<unsigned long>(m)),out;
  if(!mpz_invert(out.get_mpz_t(),za.get_mpz_t(),zm.get_mpz_t()))throw std::runtime_error("CRT inverse");
  return out.get_ui();
 }
@@ -96,7 +97,7 @@ int main(int argc,char**argv){
  for(U v:out.after)std::cout<<v<<" ";std::cout<<"\n";
  unsigned hits=0;
  for(U k:out.survivors){
-  const mpz_class r=mpz_class(k)*39936+13313,rem=C%r;
+  const mpz_class r=mpz_class(static_cast<unsigned long>(k))*39936+13313,rem=C%r;
   std::cout<<k<<" "<<r<<" "<<rem<<"\n";if(rem==0)hits++;
  }
  std::cout<<"survivors "<<out.survivors.size()<<" hits "<<hits<<"\n";
