@@ -1,0 +1,64 @@
+{
+  "prerequisite_source_commit": "d72f164454846d764bfa5e7f50c3c88513fe5bdf",
+  "claim_commit": "1361368256d225582fd6aac003c66b6d49553d7a",
+  "session": "sess-20261208-0441-98cb4b",
+  "started_at": "2026-12-08T05:55:48.495597+00:00",
+  "verified": true,
+  "module": "lemmas.Channel3125",
+  "source_blob": "d58afb2d56e30443a3b65a7ce0d52a5a907af27a",
+  "source_sha256": "7135f53fad1b97d9aedd5d909073ff46616f402a844506f41a34fc7edaa1ffa2",
+  "toolchain": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audit_input": "import lemmas.Channel3125\n#print axioms SunChannel3125.small_representation_exponents\n#print axioms SunChannel3125.progression_strictly_increasing\n#print axioms SunChannel3125.below_3125_iff\n",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.18
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/Channel3125.olean",
+        "lemmas/Channel3125.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.79
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "lemmas.Channel3125"
+      ],
+      "exit_status": 0,
+      "stdout": "replaying lemmas.Channel3125\n",
+      "stderr": "",
+      "seconds": 4.28
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "lemmas.Channel3125Audit.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'SunChannel3125.small_representation_exponents' depends on axioms: [propext, Quot.sound]\n'SunChannel3125.progression_strictly_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunChannel3125.below_3125_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.61
+    }
+  ],
+  "finished_at": "2026-12-08T05:55:56.362546+00:00"
+}
