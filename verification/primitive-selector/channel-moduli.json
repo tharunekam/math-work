@@ -1,0 +1,41 @@
+{
+  "repository": "tharunekam/math-work",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "environment": [
+    "export LEAN_PATH=.",
+    "export PATH=\"$PWD/lean/bin:$PATH\""
+  ],
+  "modules": [
+    {
+      "module": "lemmas.PrimitiveChannelModuli",
+      "source": {
+        "commit": "122b0f4526466d2c05f8ef76b4cfcba432ebe38c",
+        "path": "lemmas/PrimitiveChannelModuli.lean",
+        "git_blob": "cd46651b32cbae849a2434513ceffd87ef30049e",
+        "sha256": "c02dccb7853561403d9edecf51867ada0455cb56f5e595d09178880153e221af"
+      },
+      "commands": [
+        {
+          "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveChannelModuli.olean lemmas/PrimitiveChannelModuli.lean",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveChannelModuli",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        }
+      ],
+      "object_sha256": "901bcddd8cd0611da47a3df164c7552de4e7ce462dff55b7be3d1e9e7191a0d8",
+      "imported_axiom_audit": {
+        "PrimitiveSelector.channelModuliPairwise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "verifies_module_at_commit": "122b0f4526466d2c05f8ef76b4cfcba432ebe38c"
+}
