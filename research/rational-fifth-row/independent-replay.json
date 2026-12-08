@@ -1,0 +1,88 @@
+{
+  "source_commit": "131de72dc7195906790ef3953497748ee6d51987",
+  "sources": {
+    "split_search.py": {
+      "git_blob": "0e967572e3e18f2db19971a79bb4d410526a309a",
+      "sha256": "ba12bb3ca6199a7d7194bdd0fbfa120f0e9e07fac5731b4296486335a4d9c87a"
+    },
+    "split_pairs.cpp": {
+      "git_blob": "716ab1ea2d1679476070e0bab1a0b792be108aa6",
+      "sha256": "18d977b994885d48eaca511ed642f9a02b337ee5681ccf57bc2667d6c58b2855"
+    },
+    "prime_power_search.py": {
+      "git_blob": "7bb0585f6cae2a0b2854eb4f7c66700173f8334f",
+      "sha256": "ffc2a9150cb6c8923cb9d9158417222d7195200e888b34e34f4dc60fc322eafe"
+    },
+    "seeds.json": {
+      "git_blob": "b5a05507e5ae1c56c677c1cbef9ea9a85d9d97ca",
+      "sha256": "03e3fe58cd89cc217f4a5385e2b44e16f0bd85288460a72d46a2ef7641a87784"
+    },
+    "known_row_controls.py": {
+      "git_blob": "40f0b442d633de7923256d5bc40b12ccb2c1013e",
+      "sha256": "2a80f74db7e7245c837c5aaf78bc38a4b6eb8bc2a415de137e489d344ff00c28"
+    },
+    "known_row_controls.json": {
+      "git_blob": "19a7528797da67d67c5e41ec8e641d624aff1c30",
+      "sha256": "8179dd77ffadc53f98e5ed64ade51cc96f6a65ae40ff3316208b543065bdb4e5"
+    },
+    "split-result.json": {
+      "git_blob": "b38d70f304de5047a11f980c91bbd426c39bc538",
+      "sha256": "8582c2183b5acfd995d4d4819460791b08fe8064c0f6a242d99b66151d20cf09"
+    }
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "started": "2026-12-08T06:39:48.755948+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=undefined",
+        "split_pairs.cpp",
+        "-o",
+        "replay-pairs"
+      ],
+      "exit": 0,
+      "seconds": 1.24,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "split_search.py",
+        "--engine",
+        "./replay-pairs",
+        "--seeds",
+        "seeds.json",
+        "--control",
+        "40",
+        "--output",
+        "replayed-result.json"
+      ],
+      "exit": 0,
+      "seconds": 298.997,
+      "stdout": "{\n  \"tables\": 71,\n  \"signed_triples\": 2130,\n  \"primitive_divisor_ratios\": 758426220,\n  \"engine_output_sha256\": \"8fca34d156395293fe4d720cfd3c4ba22d0aad2a9b7dd3fd1aabb82611963538\",\n  \"direct_control_max_denominator\": 40,\n  \"direct_control_triple_points\": 16356,\n  \"coverage_counts\": {\n    \"extra_3\": 14701,\n    \"extra_4\": 20,\n    \"known\": 284\n  },\n  \"witnesses\": [],\n  \"seeds_sha256\": \"03e3fe58cd89cc217f4a5385e2b44e16f0bd85288460a72d46a2ef7641a87784\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "known_row_controls.py",
+        "--output",
+        "replayed-controls.json"
+      ],
+      "exit": 0,
+      "seconds": 1.199,
+      "stdout": "Recovered all 24 interior-anchor rows\n",
+      "stderr": ""
+    }
+  ],
+  "byte_identical": {
+    "split-result.json": "8582c2183b5acfd995d4d4819460791b08fe8064c0f6a242d99b66151d20cf09",
+    "known_row_controls.json": "8179dd77ffadc53f98e5ed64ade51cc96f6a65ae40ff3316208b543065bdb4e5"
+  },
+  "completed": "2026-12-08T06:44:50.194579+00:00"
+}
