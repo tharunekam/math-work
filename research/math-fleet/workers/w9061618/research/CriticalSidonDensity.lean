@@ -92,6 +92,49 @@ theorem stage_count {k N : ℕ} (hk : 100000 ≤ k) (low : stageCutoff k ≤ N) 
   have ex : k+k+2+t < L-1 := by dsimp [t,L] at *; omega
   exact (Nat.not_lt_of_ge big) (Nat.pow_lt_pow_right (by decide : 1<2) ex)
 
+set_option exponentiation.threshold 21000 in
+/-- After the exceptional prime labels are discarded, the counting function
+keeps the prime supply up to its original logarithmic denominator. -/
+theorem logarithmic_stage_count {k N : ℕ} (hk : 100000 ≤ k)
+    (low : stageCutoff k ≤ N) :
+    let L := labels k
+    2^(L-2) ≤ L * (Set.Icc 1 N ∩ sidonSet).ncard := by
+  let L := labels k
+  let D := (erased k).length
+  let M := (Set.Icc 1 N ∩ sidonSet).ncard
+  let t := L-4*k-2
+  have sq := supply_height hk
+  have large : 20000 ≤ t := by dsimp [t,L]; omega
+  have two : 2≤L := by dsimp [L]; omega
+  have estimate := DenseSidon.PrimeCount.dyadic (L-1)
+  rw [show L-1+1=L by omega] at estimate
+  have total := labelled_count k N hk low
+  change Nat.primeCounting (2^(L-1)) ≤ M+D+2^20000 at total
+  have small : D ≤ 2^t := (erased_room (k:=k) (by omega)).trans
+    (Nat.pow_le_pow_right (by decide : 0<2) (by dsimp [t,L]; omega))
+  have cutoff : 2^20000 ≤ (2:ℕ)^t := Nat.pow_le_pow_right (by decide) large
+  have powpos : 0<(2:ℕ)^t := Nat.pow_pos (by decide)
+  have kb : k ≤ (2:ℕ)^k := Nat.le_of_lt Nat.lt_two_pow_self
+  have kk := Nat.mul_le_mul kb kb
+  rw [←Nat.pow_add] at kk
+  have lb : L ≤ (2:ℕ)^(k+k) := (labels_le_square k).trans kk
+  have base := Nat.mul_le_mul lb (show D+2^20000+1 ≤ 4*2^t by omega)
+  have id : (2:ℕ)^(k+k)*(4*2^t) = 2^(k+k+2+t) := by
+    rw [Nat.pow_add 2 (k+k+2) t, Nat.pow_add 2 (k+k) 2, Nat.mul_assoc]
+  have spill : L*(D+2^20000+1) ≤ 2^(L-2) := by
+    rw [id] at base
+    exact base.trans (Nat.pow_le_pow_right (by decide) (by dsimp [t]; omega))
+  have cap := Nat.mul_le_mul (show L-1 ≤ L by omega) total
+  have algebra : L*(M+D+2^20000)+L = L*M+L*(D+2^20000+1) := by simp only [Nat.mul_add,Nat.mul_one,Nat.add_assoc]
+  have enough := estimate.trans (Nat.add_le_add_right cap L)
+  rw [algebra] at enough
+  have double : (2:ℕ)^(L-1) = 2^(L-2)*2 := by
+    rw [show L-1 = (L-2)+1 by omega, Nat.pow_succ]
+  rw [double] at enough
+  change 2^(L-2) ≤ L*M
+  omega
+
+
 /-- The set is chosen before the ratio a/b, and the eventual power bound has
 multiplicative constant one. -/
 theorem all_rational_exponents (a b : ℕ) (hab : (a:ℝ) < rate*b) :
@@ -153,3 +196,5 @@ end DenseSidon.MixedRadix.Critical
 #print axioms DenseSidon.MixedRadix.Critical.stage_count
 #print axioms DenseSidon.MixedRadix.Critical.sidonSet_infinite
 #print axioms DenseSidon.MixedRadix.Critical.critical_sidon_density
+
+#print axioms DenseSidon.MixedRadix.Critical.logarithmic_stage_count
