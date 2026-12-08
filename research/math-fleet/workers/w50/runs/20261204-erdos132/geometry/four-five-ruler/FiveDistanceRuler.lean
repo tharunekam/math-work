@@ -32,7 +32,7 @@ theorem complete_spokes {x y d t A B C D : ℝ} (positive : 0<d)
   have third := three_term x y d
   have fourth := fourth_equation x y d t
   rw [left,center] at third fourth
-  have eq : d*(spoke x y t-D)=0 := by linarith only [fourth,four]
+  have eq : d*(spoke x y t-D)=0 := by linear_combination fourth - four
   exact ⟨by linarith only [three,third],sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_left positive.ne')⟩
 
 theorem seven_from_seventeen {n off unsigned : ℕ} (order : 17≤n) (pins : n=4+off)
