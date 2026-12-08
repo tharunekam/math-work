@@ -1,4 +1,4 @@
-name: Native audit of ordinal sparse core ranks
+name: Verify the first stable core and every realized ordinal rank
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 100
     env:
-      SOURCE: 8b9dcceb88dc06c4486da9f840faeaed3b31478a
+      SOURCE: 7382c7f457535d0742af1bb8dace712be5b30122
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       CANONICAL: 31cf5bbc8ac315108de32d4fba144bfdefafc642
@@ -66,7 +66,7 @@ jobs:
           (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
           printf '%s\n' "$SOURCE" "$FORMAL" "$MATHLIB" "$CANONICAL" >result/pins.txt
-      - name: Strictly compile both exact modules and check all four named axioms
+      - name: Compile the three exact modules and audit the seven rank and stabilization theorems
         shell: bash
         run: |
           set -euo pipefail
@@ -74,9 +74,10 @@ jobs:
           dir=worker/research/math-fleet/workers/w852/research/degree-pruning-spectrum
           test "$(git hash-object "$dir/DegreePruning.lean")" = 57480f4f797037fb8fc960a7068439ea338c2055
           test "$(git hash-object "$dir/OrdinalSparseCoreRank.lean")" = 45ebb1ef2d74c406c8c72de536fa673e49f97d84
-          cp "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" formal/
-          sha256sum "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" >result/source-sha256.txt
-          for module in DegreePruning OrdinalSparseCoreRank; do
+          test "$(git hash-object "$dir/CoreStabilizationSpectrum.lean")" = 7bbd3ca993315073e64e00020b3876430858b7d1
+          cp "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" "$dir/CoreStabilizationSpectrum.lean" formal/
+          sha256sum "$dir/DegreePruning.lean" "$dir/OrdinalSparseCoreRank.lean" "$dir/CoreStabilizationSpectrum.lean" >result/source-sha256.txt
+          for module in DegreePruning OrdinalSparseCoreRank CoreStabilizationSpectrum; do
             set +e
             (cd formal && lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j1 -DElab.async=false -DwarningAsError=true -o "$1.olean" "$1.lean"' bash "$module") >"result/$module.log" 2>&1
             rc=$?
@@ -88,8 +89,8 @@ jobs:
           done
           python3 - <<'PY'
           import re,json,pathlib
-          log=pathlib.Path("result/OrdinalSparseCoreRank.log").read_text()
-          names={"DegreePruning."+x for x in ["core_in_all_layers","layer_subset_of_core_sparse","core_is_layer_at_rank_bound","least_core_sparse_rank"]}
+          log="\n".join(pathlib.Path("result/"+module+".log").read_text() for module in ("OrdinalSparseCoreRank","CoreStabilizationSpectrum"))
+          names={"DegreePruning."+x for x in ["core_in_all_layers","layer_subset_of_core_sparse","core_is_layer_at_rank_bound","least_core_sparse_rank","strict_stages_le_removed","fixed_before_successor_card","canonical_core_rank_spectrum"]}
           got={}
           for m in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log):
               got[m[1]]=sorted(x.strip() for x in (m[2] or "").split(",") if x.strip())
@@ -102,6 +103,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 worker/research/math-fleet/workers/w852/research/degree-pruning-spectrum/ordinal-sparse-core-rank.py | tee result/finite-regression.txt
+          dir=worker/research/math-fleet/workers/w852/research/degree-pruning-spectrum
+          node "$dir/core-stabilization-spectrum.mjs" >result/stable-core-finite.json
+          diff -u "$dir/core-stabilization-finite.json" result/stable-core-finite.json
       - name: Preserve actual output and exit statuses
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
