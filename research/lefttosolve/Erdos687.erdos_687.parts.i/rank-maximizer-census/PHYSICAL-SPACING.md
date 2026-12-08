@@ -22,3 +22,20 @@ The computation compares all $102^2=10{,}404$ ordered pairs, including a system 
 **Joint fluctuations at multiple starts.** Fix finitely many distinct integer shifts $h_j$ with specified ranks from the table and restrict to a positive-density periodic membership class where all $a+h_j$ are admitted. The [multiplicity limit theorem](MULTIPLICITIES.md) holds jointly on this class. For the positive-degree coordinates, the centered and scaled multiplicities converge to independent Gaussians with their previously computed individual variances. Degree-zero coordinates are constant on the class.
 
 Indeed the separation bound makes the physical intervals around the different starts disjoint. Every prime-factor count contributing to the leading fluctuation at one start therefore has an integer argument different from all those at every other start. Apply the fixed-shift multivariate Erdős–Kac theorem on each constituent progression to the union of all the required offsets. In the limiting independent Gaussian vector, the leading linear forms for distinct starts use disjoint coordinates. The finite mixture over progressions inside the fixed membership class has that same product law. These conclusions concern fixed shifts; the conditional variances and centering remain those of the specified membership class.
+
+## Largest spacing and the two common return distances
+
+Order *all* positive physical starts across the fourteen ranks. The largest distance between consecutive starts is **5,916,654,138,099,491,685,300,955,242,690**. Rank 24 alone has period $P=6080178434649003314926397111010$ and exactly two starts per period. Its successive spacings alternate between
+$$
+s=163524296549511629625441868320,\qquad
+g=5916654138099491685300955242690.
+$$
+Inserting the remaining ranks can only subdivide these intervals. The rank-24 interval of length $g$ from 3121851365599257472275919489547 to 9038505503698749157576874732237 occurs before the first positive start at every higher rank. It therefore attains the upper bound. The least positive separation proved above also occurs between consecutive starts.
+
+The same two lengths account for **more than 99.8383%** of all consecutive spacings, counted over one common period. To see this, let $E=P\sum_{k>24}\delta_k$, where the sum uses the thirteen other start densities. The start sets at different ranks are disjoint. In each rank-24 period there are on average $E=0.0016182372710185\ldots$ additional starts, so at most that many of the original two spacings are lost. The number of spacings per period increases from two to $2+E$. Hence the proportion having length $s$ or $g$ is at least $(2-E)/(2+E)$.
+
+One can also locate the added starts on either side of the second rank-24 phase. The expected numbers in the shorter and longer open intervals, averaging over their translates by $P$, are respectively $0.0000411596033670\ldots$ and $0.0015770776676515\ldots$. For a congruence system $u\bmod m$, a rank-24 start $a\bmod P$ and a gap length $j$, put $d=\gcd(P,m)$. The contribution of that system to the mean on the open interval is
+$$
+\frac{d}{m}\#\{h:0<h<j,\ h\equiv u-a\pmod d\}.
+$$
+For each such $h$, the index of the period translate lies in exactly one residue class modulo $m/d$. Within each higher rank apply inclusion–exclusion over compatible systems. There are 142 nonempty signed intersections across the thirteen ranks. [The data](physical-spacing.json) give both means as exact fractions; the verifier checks that the signed density at each rank equals its independently archived density and that the two means sum to $E$. In particular, considered separately, at least 49.9575% of all spacings have length $s$ and at least 49.8807% have length $g$.

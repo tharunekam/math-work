@@ -7,8 +7,8 @@ permissions:
   contents: read
 jobs:
   independent:
-    runs-on: ubuntu-slim
-    timeout-minutes: 10
+    runs-on: macos-26-intel
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -25,7 +25,7 @@ jobs:
           node first_multiplicities.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
           node mean_coefficients.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
           node physical_spacing.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
-          sha256sum physical-starts.json first-witnesses.json multiplicity-spectrum.json physical_starts.py replay.py balanced-input.json rank_discriminators.mjs rank-discriminators.json robust_discriminators.mjs robust-discriminators.json compressed_multiplicity.mjs census.json first_multiplicities.mjs first-multiplicities.json mean_coefficients.mjs mean-coefficients.json physical_spacing.mjs physical-spacing.json > "$RUNNER_TEMP/physical-starts.sha256"
+          shasum -a 256 physical-starts.json first-witnesses.json multiplicity-spectrum.json physical_starts.py replay.py balanced-input.json rank_discriminators.mjs rank-discriminators.json robust_discriminators.mjs robust-discriminators.json compressed_multiplicity.mjs census.json first_multiplicities.mjs first-multiplicities.json mean_coefficients.mjs mean-coefficients.json physical_spacing.mjs physical-spacing.json > "$RUNNER_TEMP/physical-starts.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: physical-start-census

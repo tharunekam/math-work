@@ -111,10 +111,49 @@ function checkRadicals(data, answer, radicals) {
     assert.deepEqual(units,[0,length]);
   }
 }
+function consecutiveDistances(data) {
+ function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+ function rat(a,b){const g=gcd(a<0n?-a:a,b);return [a/g,b/g]}
+ function add([a,b],[c,d]){return rat(a*d+b*c,b*d)}
+ function crt(f){let x=0n,p=1n;for(const[q0,r0]of f){const q=BigInt(q0),r=BigInt(r0);while(x%q!==r)x+=p;p*=q;}return[x,p]}
+ function intersects(A,B){let f=new Map(A);for(const [p,r] of B){if(f.has(p)&&f.get(p)!==r)return null;f.set(p,r)}return [...f].sort((x,y)=>x[0]-y[0])}
+ const c24=data[24].cylinders.map(c=>crt(c.fixed)).sort((x,y)=>x[0]<y[0]?-1:1);
+ if(c24.length!==2||c24[0][1]!==c24[1][1])throw Error("rank 24 projection changed");
+ const [a,P]=c24[0],[b]=c24[1], gaps=[b-a,P+a-b];
+ const fixed=[a,b], others=Object.entries(data).filter(([k])=>k!=='24');
+ let allTotal=[0n,1n],parts=[[0n,1n],[0n,1n]],intersections=0;
+ for(const [k,row] of others){
+   allTotal=add(allTotal,rat(P*BigInt(row.density[0]),BigInt(row.density[1])));
+   let weighted=[];
+   function append(from,conditions,sign){
+      for(let i=from;i<row.cylinders.length;i++){let ext=intersects(conditions,row.cylinders[i].fixed);
+        if(!ext)continue;
+        weighted.push([...crt(ext),sign]);append(i+1,ext,-sign);
+      }
+   }
+   append(0,[],1n); intersections+=weighted.length;
+   let recovered=[0n,1n];
+   for(const [u,m,sgn]of weighted){
+     recovered=add(recovered,[sgn,m]);const g=gcd(P,m);
+     for(let i=0;i<2;i++){let h=(u-fixed[i])%g;if(h<=0n)h+=g;
+       const n=h<gaps[i]?1n+(gaps[i]-1n-h)/g:0n;
+       parts[i]=add(parts[i],rat(sgn*n*g,m));
+     }
+   }
+   if(recovered.map(String).join('/')!==row.density.join('/'))throw Error('rank density fails at '+k);
+ }
+ const check=add(parts[0],parts[1]);if(check[0]!==allTotal[0]||check[1]!==allTotal[1])throw Error('rank-24 partition failed');
+ const i=gaps[0]>gaps[1]?0:1;
+ const upperReceived=others.map(([k,r])=>BigInt(r.firstStart)).reduce((s,t)=>s<t?s:t);
+ if(fixed[i]+gaps[i]>=upperReceived)throw Error('first large gap not empty');
+ return {period:String(P),startPhases:fixed.map(String),gapDistances:gaps.map(String),largest:String(gaps[i]),earlyWitness:[fixed[i],fixed[i]+gaps[i]].map(String),higherRankIntersectionTerms:intersections,expectedExtraStarts:parts.map(row=>row.map(String)),expectedAcrossPeriod:allTotal.map(String)};
+}
+
 const read = name => JSON.parse(readFileSync(new URL(name,import.meta.url)));
 const data = read('physical-starts.json'), receipt=read('physical-spacing.json');
 const answer=physicalSpacing(data);
 assert.deepEqual(answer,receipt.census);
+assert.deepEqual(consecutiveDistances(data),receipt.consecutive);
 verifyByProgressions(data,answer);
 checkRadicals(data,answer,receipt.explicitModuli);
 console.log(JSON.stringify({orderedPairs:answer.orderedPairs,global:answer.global}));
