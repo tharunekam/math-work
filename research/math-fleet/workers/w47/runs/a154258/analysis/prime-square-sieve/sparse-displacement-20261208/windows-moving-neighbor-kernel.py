@@ -12,7 +12,7 @@ import time
 root = Path.cwd()
 formal, proofs, result = (root / n for n in ("formal", "proofs", "result"))
 result.mkdir(exist_ok=True)
-spec = json.loads(Path(__file__).with_name("windows-moving-neighbor-inputs.json").read_bytes())
+spec = json.loads(Path(__file__).with_name(os.environ.get("NEIGHBOR_KERNEL_SPEC","windows-moving-neighbor-inputs.json")).read_bytes())
 src = proofs / spec["source_directory"]
 obj = formal / ".lake/build/lib/lean"
 
