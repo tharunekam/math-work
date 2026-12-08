@@ -286,3 +286,6 @@ PROVED(sess-20261208-2119-7fdfd7) — Completed `lemmas/CertifiedLogRotation.lea
 The compiled residue certificate eliminates 1,047,648 positive exponents on the unshifted orbit and 806,816 nonnegative exponents on the shifted orbit. It also verifies both first hits. [Native and kernel audit](verification/erdos1052/prime41-tail/certified-rotation/kernel.log) and [independent arithmetic replay](verification/erdos1052/prime41-tail/certified-rotation/lattice.json).
 
 CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:24Z) — Own the rational power-cell certificate (`lemmas/RotationPowerLadder.lean`, `lemmas/RotationPowerCells.lean`) and its application to the original unanchored Euler interval (`lemmas/RotationSectorCut.lean`). Aim to remove the unproved transcendental cell inputs by direct power comparison on the positive rationals. Other sector and H1/H2 scopes are unchanged.
+
+
+CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:26Z) — Own the prime-power extension of the open repeated-41 Aurifeuillean forest count. Prove and verify sign inheritance for consecutive prime-power levels, disjointness of the resulting sectors, and the valuation bound with multiplicity. Owned files `lemmas/PrimePowerSectorFactors.lean` and `research/erdos1052/prime41-tail/prime-power-sectors/`.
