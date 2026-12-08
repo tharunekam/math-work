@@ -99,7 +99,7 @@ def compare():
             file = build / (name + ".lean")
             file.write_bytes(source)
             env = dict(os.environ, LEAN_PATH=str(build) + os.pathsep + search_path)
-            args = [str(lean), "-j1", "-DwarningAsError=true", str(file)]
+            args = [str(lean), "-j1", "-DmaxRecDepth=32768", "-DwarningAsError=true", str(file)]
             started = time.monotonic()
             try:
                 proc = subprocess.run(args, cwd=formal, env=env, capture_output=True, timeout=limit)

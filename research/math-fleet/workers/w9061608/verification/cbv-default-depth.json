@@ -1,0 +1,33 @@
+{
+  "workflow_run": 48006094661,
+  "job": 147272551665,
+  "artifacts": [
+    16153250097,
+    16152817552
+  ],
+  "native": {
+    "order": 3,
+    "source_sha256": "639a4754369cf3476ccd686a11bae3e81cfa30df1a4c347dd9401095c48747db",
+    "kernel": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit": 1,
+    "elapsed": 12.157,
+    "time_limit": 90,
+    "command": [
+      "D:\\a\\_temp\\w843-lean-48006094661\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-DwarningAsError=true",
+      "D:\\a\\math-work\\math-work\\result\\comparison\\P03.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\formal",
+    "worker_commit": "89fbaf1083af86acc98ca1d5c453e1d85b1791e2",
+    "passed": false
+  },
+  "diagnostics": [
+    "D:\\a\\math-work\\math-work\\result\\comparison\\P03.lean:12:52: error: maximum recursion depth has been reached",
+    "use `set_option maxRecDepth <num>` to increase limit",
+    "use `set_option diagnostics true` to get diagnostic information",
+    "'W402.LongestPath.Fixed.P03.checked' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  ],
+  "baseline_rows_confirmed": 19,
+  "notes": "With default tactic options, order three reached Lean's recursion depth limit. The diagnostic placeholder axiom from this failed elaboration is not accepted. No larger CBV equations ran in this trial."
+}
