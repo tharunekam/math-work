@@ -82,7 +82,8 @@ for(const {key} of supports){
    let coarse=true;
    for(const c of palette)if(counts[c] && counts[c]<threshold){
     const d=deg.slice(2).map(row=>row[c]).sort((a,b)=>b-a);
-    if(counts[c]+d.slice(0,t).reduce((a,b)=>a+b,0)+t*(t-1)/2<threshold){coarse=false;break;}
+    const gain=d.slice(0,t).reduce((a,b)=>a+b,0),induced=Math.min(counts[c],Math.floor(gain/2),t*(t-1)/2);
+    if(counts[c]+gain+induced<threshold){coarse=false;break;}
    }
    let deepYes=false;
    if(coarse){out.deepCoarse++;deepYes=deep(2);}
