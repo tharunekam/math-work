@@ -97,4 +97,95 @@ theorem divisor_of_least {p x y z : ℕ} (hp : 0 < p) (hx : 0 < x)
   have huv : D^2 = u*v := by nlinarith only [he]
   exact ⟨hlo, hhi, u, ⟨v, huv⟩, ⟨y, huy⟩⟩
 
+/-- With the second denominator at most the third, the first complementary factor is at
+most the unsquared denominator. Only the lower half of the divisor pairs needs testing. -/
+theorem small_factor {r D y z : ℕ} (hz : 0 < z) (hyz : y ≤ z)
+    (hp : r*y*z = D*(y+z)) :
+    r*y-D ≤ D := by
+  have h : r*y ≤ 2*D := by
+    apply Nat.le_of_mul_le_mul_right (c := z) _ hz
+    calc
+      r*y*z = D*(y+z) := hp
+      _ ≤ D*(2*z) := Nat.mul_le_mul_left D (by omega)
+      _ = 2*D*z := by ring
+  omega
+
+def Solution (p : ℕ) : Prop :=
+  ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+    5*x*y*z = p*(y*z+x*z+x*y)
+
+theorem least_first {p : ℕ} (hs : Solution p) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ≤ y ∧ x ≤ z ∧
+      5*x*y*z = p*(y*z+x*z+x*y) := by
+  obtain ⟨x,y,z,hx,hy,hz,h⟩ := hs
+  by_cases hxy : x ≤ y
+  · by_cases hxz : x ≤ z
+    · exact ⟨x,y,z,hx,hy,hz,hxy,hxz,h⟩
+    · refine ⟨z,x,y,hz,hx,hy,by omega,by omega,?_⟩
+      calc
+        5*z*x*y = 5*x*y*z := by ring
+        _ = p*(y*z+x*z+x*y) := h
+        _ = p*(x*y+z*y+z*x) := by ring
+  · by_cases hyz : y ≤ z
+    · refine ⟨y,x,z,hy,hx,hz,by omega,hyz,?_⟩
+      calc
+        5*y*x*z = 5*x*y*z := by ring
+        _ = p*(y*z+x*z+x*y) := h
+        _ = p*(x*z+y*z+y*x) := by ring
+    · refine ⟨z,x,y,hz,hx,hy,by omega,by omega,?_⟩
+      calc
+        5*z*x*y = 5*x*y*z := by ring
+        _ = p*(y*z+x*z+x*y) := h
+        _ = p*(x*y+z*y+z*x) := by ring
+
+private theorem from_pair {p x u v : ℕ} (hp : 0 < p) (hx : p < 5*x)
+    (hprod : u*v = (p*x)^2)
+    (hu : 5*x-p ∣ p*x+u) (hv : 5*x-p ∣ p*x+v) : Solution p := by
+  let r := 5*x-p
+  let D := p*x
+  have hr : 0 < r := Nat.sub_pos_of_lt hx
+  have hadd : p+r = 5*x := by dsimp [r]; omega
+  have hxp : 0 < x := by omega
+  have hD : 0 < D := Nat.mul_pos hp hxp
+  obtain ⟨y, hy : D+u = r*y⟩ := hu
+  obtain ⟨z, hz : D+v = r*z⟩ := hv
+  have hyp : 0 < y := by
+    by_contra! hn
+    rw [show y=0 by omega, Nat.mul_zero] at hy
+    omega
+  have hzp : 0 < z := by
+    by_contra! hn
+    rw [show z=0 by omega, Nat.mul_zero] at hz
+    omega
+  have hpairs : r*y*z = D*(y+z) := by
+    apply Nat.eq_of_mul_eq_mul_left hr
+    calc
+      r*(r*y*z) = (r*y)*(r*z) := by ring
+      _ = (D+u)*(D+v) := by rw [← hy, ← hz]
+      _ = D^2 + D*u + D*v + u*v := by ring
+      _ = D*((D+u)+(D+v)) := by
+        change u*v=D^2 at hprod
+        rw [hprod]
+        ring
+      _ = r*(D*(y+z)) := by rw [hy,hz]; ring
+  refine ⟨x,y,z,hxp,hyp,hzp,?_⟩
+  calc
+    5*x*y*z = (p+r)*y*z := by rw [hadd]
+    _ = p*(y*z)+r*y*z := by ring
+    _ = p*(y*z+x*z+x*y) := by rw [hpairs]; dsimp [D]; ring
+
+/-- An exact search for primes above five. Given x, only one positive divisor of (p*x)^2
+and one modular condition are required. -/
+theorem criterion {p : ℕ} (hp : p.Prime) (hp5 : 5 < p) :
+    Solution p ↔ ∃ x u : ℕ, p < 5*x ∧ 5*x ≤ 3*p ∧
+      u ∣ (p*x)^2 ∧ (5*x-p) ∣ p*x+u := by
+  constructor
+  · intro hs
+    obtain ⟨x,y,z,hx,hy,hz,hxy,hxz,h⟩ := least_first hs
+    obtain ⟨lo,hi,u,hu,hd⟩ := divisor_of_least hp.pos hx hy hz hxy hxz h
+    exact ⟨x,u,lo,hi,hu,hd⟩
+  · rintro ⟨x,u,lo,hi,hu,hd⟩
+    obtain ⟨v,hprod,hv⟩ := both_congruences hp hp5 lo hi u hu hd
+    exact from_pair hp.pos lo hprod hd hv
+
 end SierpinskiSingleDivisor
