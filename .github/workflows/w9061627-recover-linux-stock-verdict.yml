@@ -1,0 +1,37 @@
+name: Read the exact Sierpiński stock verdict and original author's sibling tree
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths: ['.github/workflows/w9061627-recover-linux-stock-verdict.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sierpinski-clean-linux-reduction-and-child-48069881658
+          run-id: 48069881658
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Read original checker diagnostics
+        run: |
+          set -euo pipefail
+          ls -la evidence
+          sha256sum evidence/clean-verdict.json
+          cat evidence/clean-verdict.json evidence/command.json
+      - name: Read complete submission paths from the original R2 author's three heads
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet --bare author.git
+          git -C author.git remote add origin https://github.com/ashdw86/open-math-agents.git
+          git -C author.git fetch -q --filter=blob:none --no-tags --depth=1 origin '+refs/heads/*:refs/heads/author/*'
+          root=SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture
+          while IFS=' ' read -r ref sha; do
+            printf 'AUTHOR_TIP %s %s\n' "$ref" "$sha"
+            git -C author.git ls-tree -r "$sha" -- "proofs/$root.lean" "proofs/$root.R2.H2.lean" "proofs/$root.R2.H1.lean" "reductions/$root.R2.lean" "reductions/$root.R2.H2.R1.lean" "reductions/$root.R2.H2.R2.lean" "reductions/$root.R2.H2.R3.lean" "reductions/$root.R2.H2.R4.lean"
+          done < <(git -C author.git for-each-ref --format='%(refname:short) %(objectname)' refs/heads/author/)
