@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 
@@ -81,7 +82,12 @@ def query(url):
     req=urllib.request.Request("https://api.github.com/repos/lefttosolve2/open-math-agents/"+url,headers={
         "Accept":"application/vnd.github+json","User-Agent":"math-fleet-publication-reconciliation",
         "Authorization":"Bearer "+os.environ["GH_TOKEN"]})
-    with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=40) as r: return json.load(r)
+        except OSError:
+            if attempt==2: raise
+            time.sleep(2**attempt)
 def pr_state(num):
     row=query(f"pulls/{num}")
     hits=[]
@@ -91,8 +97,14 @@ def pr_state(num):
             hits.extend(v["filename"] for v in changes if v["filename"] in entries)
     return num,{"state":row["state"],"merged_at":row["merged_at"],"head":row["head"]["sha"],"author":row["user"]["login"],"open_exact_paths":hits}
 all_ids=sorted(set.union(set(),*(previous_ids(p) for p in entries)))
+def observed_pr(n):
+    try:
+        return pr_state(n)
+    except (OSError,ValueError) as error:
+        # Preserve unresolved PRs as holds on every affected path.
+        return n,{"state":"unresolved","error":str(error),"open_exact_paths":[]}
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-    prs=dict(pool.map(pr_state,all_ids))
+    prs=dict(pool.map(observed_pr,all_ids))
 (out/"previous-pr-status.json").write_text(json.dumps(prs,indent=2)+"\n",encoding="utf-8")
 with tempfile.TemporaryDirectory() as td:
     old,new=pathlib.Path(td)/"existing.lean",pathlib.Path(td)/"candidate.lean"
@@ -109,7 +121,9 @@ with tempfile.TemporaryDirectory() as td:
         r["signed"]=first["signed"].get(p)
         r["public"]=first["public-including-owner"].get(p) or first["public-other"].get(p)
         r["earlier_open_exact"]=[n for n in previous_ids(p) if p in prs[n]["open_exact_paths"]]
+        r["unresolved_earlier_prs"]=[n for n in previous_ids(p) if prs[n]["state"]=="unresolved"]
         reasons=[]
+        if r["unresolved_earlier_prs"]: reasons.append("earlier PR lookup unresolved")
         if r["official_blob"]==reg["blob"]: reasons.append("same source on main")
         elif r["official_blob"]:
             if p.startswith("proofs/"):

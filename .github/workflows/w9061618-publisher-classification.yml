@@ -38,6 +38,10 @@ jobs:
           sparse-checkout: |
             /verification/oma-publication/ready.json
             /verification/oma-publication/batch-holds.json
+            /verification/oma-publication/receipts/
+            /verification/oma-publication/proofs/
+            /verification/oma-publication/reductions/
+            /verification/oma-publication/statements/
       - name: Recheck all original source bytes, exact canonical targets, prerequisites and earlier PR heads
         env:
           GH_TOKEN: ${{ github.token }}
