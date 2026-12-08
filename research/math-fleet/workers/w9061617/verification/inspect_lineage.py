@@ -42,7 +42,12 @@ mordell = "proofs/oeis-a075788.R1.H3.R1.H2.lean"
 receipt = "613be19a2578bc5b0387a10e"
 api = "https://lefttosolve.com/api/"
 requests = {"signed":api+"submissions/"+receipt,"mordell_desk":api+"problems/oeis-a075788.R1.H3.R1.H2"}
-ids = list(targets)+[mordell,"reductions/"+family+".R1.H1.R2.lean"]
+r2 = family + ".R1.H1.R2"
+packet = {"reductions/" + r2 + ".lean": "6ccecd1c61a7917f93f97794e4f4a866e74cff6b"}
+for child, oid in enumerate(("3818e521f3020643138b22193a0210face07fe30", "1d07b183165b2eea4a24f12d8e2353ec90e48775",
+                             "0bd838f93913b711aeafb071827763229acdb325", "32548b70f6d43840966d134c91b5f1ae5d2d7e27"), 1):
+    packet[f"proofs/{r2}.H{child}.lean"] = oid
+ids = sorted(set(targets) | set(packet) | {mordell})
 for i in range(0,len(ids),12):
     subset=",".join(ids[i:i+12])
     for key,kind,owner in [("signed_path","queue",None),("ecosystem_pending","pending","lefttosolve2"),("owner_pending","pending","tharunekam")]:
@@ -57,6 +62,21 @@ with ThreadPoolExecutor(3) as pool:
     values = dict(pool.map(inspect,requests.items()))
 stamp = datetime.now(timezone.utc).isoformat()
 save("signed-and-pending.json",{"time":stamp,"canonical":git("rev-parse","HEAD"),"mordell_tree_entry":git("ls-tree","HEAD","--",mordell) or None,"views":values})
+# A clean fork can already hold all five checked files while its signed parent
+# is waiting for main. Always inspect the four child paths, even before main's
+# own reduction index can enumerate them.
+packet_rows = {}
+for path, expected in packet.items():
+    tree = git("ls-tree", "HEAD", "--", path)
+    actual = tree.split()[2] if tree else None
+    index = ids.index(path) // 12 * 12
+    desk = values["signed_path" + str(index)]
+    packet_rows[path] = {"expected": expected, "canonical": actual, "same_on_main": actual == expected,
+                         "live_queue_view": desk.get("live"), "earliest": desk.get("earliest", {}).get(path),
+                         "queue_error": desk.get("request_error")}
+save("w843-clean-five.json", {"time": stamp, "canonical": git("rev-parse", "HEAD"),
+                             "signed_parent_sequence": 58356, "paths": packet_rows})
+print("W843_CLEAN_FIVE", json.dumps(packet_rows, ensure_ascii=True), flush=True)
 signed=values["signed"]
 row=next((x for x in signed.get("receipts",[]) if x.get("seq")==64043),None)
 tree_entry = git("ls-tree", "HEAD", "--", mordell)
