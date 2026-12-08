@@ -13,7 +13,7 @@ from flint import fmpz_mpoly_ctx
 import json,sys
 ctx=fmpz_mpoly_ctx.get(('a','b','c'))
 vs=ctx.gens();I=ctx.constant(1);O=ctx.constant(0)
-def key(f):return tuple((tuple(m),int(c)) for m,c in sorted(f.to_dict().items()))
+def key(f):return tuple((tuple(map(int,m)),int(c)) for m,c in sorted(f.to_dict().items()))
 def geometry():
     D=vs[0]*vs[1]*vs[2]
     p=[(O,O),(D,D)]+[(D*t,D//t) for t in vs]
