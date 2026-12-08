@@ -1,0 +1,40 @@
+name: W50 thirteen-endpoint graphs at order seventeen
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-thirteen-endpoints.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_thirteen_all.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_quartet_chart.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/thirteen-absolute-quartets.hex
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/thirteen-orbits.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Replay the geometry exclusions and complete branch trees
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            node --version
+            if [[ "${{ matrix.shard }}" == 0 ]]; then python3 verify_quartet_chart.py; fi
+            node verify_thirteen_all.js "${{ matrix.shard }}" 4
+          } | tee "$RUNNER_TEMP/thirteen-grade.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-thirteen-endpoints-${{ matrix.shard }}
+          path: ${{ runner.temp }}/thirteen-grade.log

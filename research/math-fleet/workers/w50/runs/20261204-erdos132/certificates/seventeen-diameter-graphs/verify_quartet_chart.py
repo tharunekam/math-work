@@ -73,7 +73,9 @@ def oriented_areas(code):
 
 
 def main():
+    from pathlib import Path
     before = after = 0
+    table = [0] * 65536
     for code in product(range(1,9),repeat=6):
         used = sorted(set(code))
         pattern = tuple(used.index(x)+1 for x in code)
@@ -83,6 +85,15 @@ def main():
         old,new = gram_tests(canonical)
         before += old
         after += new
+        if new:
+            index=sum((rank-1) << (3*i) for i,rank in enumerate(code))
+            table[index//4] |= 1 << (index%4)
+    assert Path(__file__).with_name("thirteen-absolute-quartets.hex").read_text().strip() == "".join(format(v,"x") for v in table)
+    from verify import covering_graphs
+    import json
+    _,graphs,_=covering_graphs(13)
+    roots=json.loads(Path(__file__).with_name("thirteen-orbits.json").read_text())
+    assert len(roots)==len(graphs)==522 and {tuple(r["w"]) for r in roots}=={tuple(sorted(g)) for g in graphs}
     assert (before,after)==(108388,104057),(before,after)
     print("oriented quartets before/after positive chart",before,after,
           "additionally excluded",before-after)
