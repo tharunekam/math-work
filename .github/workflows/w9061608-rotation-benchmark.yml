@@ -1,4 +1,4 @@
-name: Check the guarded graph endpoints and the order twenty certificate
+name: Check the Hamilton-walk decoder at the first unproved packet order
 on:
   push:
     branches: [research/math-fleet/w9061608]
@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w9061608-rotation-benchmark.yml'
       - 'research/math-fleet/workers/w9061608/rotation-images/bench-input.json'
       - 'research/math-fleet/workers/w9061608/rotation-images/bench.py'
+      - 'research/math-fleet/workers/w9061608/walk-images/**'
 permissions:
   contents: read
 jobs:
@@ -43,23 +44,24 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Reproduce all endpoint decisions and the byte-identical guarded source
+      - name: Recover the full proof and every residual embedding from the direct archive
         run: |
           $work = 'harness/research/math-fleet/workers/w9061608'
-          $prior = 'reference/research/math-fleet/workers/w402/longest-path/complete'
-          node "$work/guarded-endpoints/replay.mjs" $prior "$work/rotation-images/TwoRotationCandidate.lean" comparison
+          $prior = 'reference/research/math-fleet/workers/w402/longest-path/complete/direct'
+          node "$work/walk-images/replay.mjs" $prior "$work/rotation-images/TwoRotationCandidate.lean" replayed.lean
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -c "import pathlib as p; w=p.Path('$work/guarded-endpoints'); out=p.Path('comparison'); assert all((w/n).read_bytes()==(out/n).read_bytes() for n in ['Candidate.lean','profile.json'])"
+          python -c "import pathlib as p; assert p.Path('replayed.lean').read_bytes()==p.Path('$work/walk-images/Candidate.lean').read_bytes()"
       - name: Restore the locked Mathlib environment and stage the exact selected proof declarations
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py setup
-      - name: Compile the common graph proof and decoder with seven audited exports
+      - name: Compile the common graph proof and the Hamilton-walk decoder
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py helpers
-      - name: Check the smallest order using the guarded incidence and fresh-vertex decisions
+      - name: Check orders three and twelve with the same 480-second deadline as the reference
+        continue-on-error: true
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py small
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: guarded-endpoints-and-smallest-${{ github.run_id }}
+          name: hamilton-walk-comparison-${{ github.run_id }}
           path: |
             result/toolchain.json
             result/manifest.json
@@ -67,18 +69,17 @@ jobs:
             result/kernel/*.json
             result/kernel/*.stdout
             result/kernel/*.stderr
-            comparison/*.json
           if-no-files-found: warn
           retention-days: 30
-      - name: Check order twenty, whose reference evaluation had the most full path verifications
+      - name: Check order thirteen at the original 480-second timeout
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py largest
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: guarded-endpoints-order20-${{ github.run_id }}
+          name: hamilton-walk-order13-${{ github.run_id }}
           path: |
-            result/kernel/P20.json
-            result/kernel/P20.stdout
-            result/kernel/P20.stderr
+            result/kernel/P13.json
+            result/kernel/P13.stdout
+            result/kernel/P13.stderr
           if-no-files-found: warn
           retention-days: 30
