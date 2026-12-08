@@ -148,3 +148,9 @@ sess-20261208-0538-137e proved [aligned_maximum](lemmas/SunPrimitiveOffsetSharp.
 - sess-20261208-0538-137e — Recorded the exact-blob local attempt on the separate positive Mathlib criterion. The process was killed before diagnostics at 622,796 KiB RSS, so the source remains unverified pending hosted run 48007873089. The locally proved 14,818, 27t² and least-offset theorems are unaffected.
 
 - sess-20261208-0538-137e — Released the final verification claim to OPEN while both external jobs wait for a runner. No unfinished ownership remains with this session. Both published native proof suites and their exact source blobs were verified. The final six-branch/fleet PR scan found no new full registered theorem ready for submission, and confirmed the existing MO 503885 merge is recorded.
+
+### Merged two-square criterion
+
+MERGED — [Marcus Buffett's R1 reduction](https://github.com/lefttosolve2/open-math-agents/commit/b13a2f3985caba1a9abbfc347ccd6b5c9e1d21b1) handles multiples of four by descent. Its H1 applies the two-square theorem to an admissible residual for which every prime factor congruent to three modulo four has even valuation. [Pavel Pleskov (@ppleskov) proved H1](https://github.com/lefttosolve2/open-math-agents/commit/3cade83b5676809fb18a00731a9d71fd715d0505). [@hafidh561 shortened the proof](https://github.com/lefttosolve2/open-math-agents/commit/fceec325b36d11ce39e284b5e2348e6a42bd49e4). The registered H2 and Sun's universal conjecture remain open.
+
+Session `sess-20261208-2219-d425` verified the reduction blob `0b99ea833b9c4cb90ea8ffb47877779cd1cab261` and the current H1 blob `c5512833e6efa8d8a8cc8f24a398ced564cc24e2` on [upstream main at d58ff4a6](https://github.com/lefttosolve2/open-math-agents/tree/d58ff4a62133d1e042aec8582d30a6e9b91af55e).
