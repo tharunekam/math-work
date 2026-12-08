@@ -1,0 +1,184 @@
+{
+  "PackedHelpers": {
+    "path": "local-certificates/BoundedThirteen.lean",
+    "sha": "c58330b50df35ff8a561f04ae17e83a27aff3d2a015e6d6865a4f0f3fcf48b8e",
+    "needs": [],
+    "decls": [
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "kind": "prefix"
+  },
+  "LocalRules": {
+    "path": "local-certificates/LocalRules.lean",
+    "sha": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.copy",
+      "W402.LongestPath.Fixed.LocalCertificate.split"
+    ]
+  },
+  "Capacity": {
+    "path": "spanning-capacity/Capacity.lean",
+    "sha": "d869444d1207f63949bc4cf76bf6fe2ce9f62a4764f88e66e7c8a4c69daafe2e",
+    "needs": [
+      "LocalRules"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.actual_in_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.degree_le_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.inferred_two",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.named_two",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.dead_of_real_impossible",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_excluded",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_named_excluded"
+    ]
+  },
+  "ForcedEdges": {
+    "path": "forced-edges/ForcedEdges.lean",
+    "sha": "f9f81ab4c210d582d0e2a6c1a6321a3e72e9a028848488748e6b319ef21b7df1",
+    "needs": [
+      "Capacity"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.minimum_le",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mandatory_edge",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.edge_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mark_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.short_row"
+    ]
+  },
+  "MixedCapacity": {
+    "path": "mixed-capacity/MixedCapacity.lean",
+    "sha": "54753bbee9ded00bb3e61ee9be0f000672860fe42be5e79c7a13beca5b25086c",
+    "needs": [
+      "ForcedEdges"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.degree_with_unseen",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mandatory_with_unseen",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mixed_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mixed_mandatory",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mixed_edge_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mixed_mark_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mixed_short_row",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.adjacent_marks",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.many_marks",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.marked_near_large",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.adjacent_large"
+    ]
+  },
+  "Mixed03": {
+    "path": "mixed-capacity/Mixed03.lean",
+    "sha": "0331119ad0d833e9b20a43a3762d0f0929c27a0396b6df72d4f4770000f81ace",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed3.root_excluded"
+    ]
+  },
+  "Mixed04": {
+    "path": "mixed-capacity/Mixed04.lean",
+    "sha": "4b86b5dcf2ab56a09603d0d2b11856bd0f3d76e03742111f6e65fb3e5306792d",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed4.root_excluded"
+    ]
+  },
+  "Mixed05": {
+    "path": "mixed-capacity/Mixed05.lean",
+    "sha": "c12dc77849e79ca9b30e0f6fba0b7dc269291e5a37c5cd743b40040195f92f12",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed5.root_excluded"
+    ]
+  },
+  "Mixed06": {
+    "path": "mixed-capacity/Mixed06.lean",
+    "sha": "fbb11d1c833d7595d0efb0a86c37e7fe7b8286e141bb0b167523de7aba1f981e",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed6.root_excluded"
+    ]
+  },
+  "Mixed07": {
+    "path": "mixed-capacity/Mixed07.lean",
+    "sha": "0d056b25c86e319c0f5d3abe3e0d77575f6ed238891cb56d6c244d0f632dda65",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed7.root_excluded"
+    ]
+  },
+  "Mixed08": {
+    "path": "mixed-capacity/Mixed08.lean",
+    "sha": "bc73a69dde5a034060575911362c16eafee1841991fcac43ce3e6c5bdf2bdd28",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed8.root_excluded"
+    ]
+  },
+  "Mixed09": {
+    "path": "mixed-capacity/Mixed09.lean",
+    "sha": "3c5e48fabf6422f0b8c09ffaca793ed366477950271e606f70e30274634edda5",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed9.root_excluded"
+    ]
+  },
+  "Mixed10": {
+    "path": "mixed-capacity/Mixed10.lean",
+    "sha": "d890dbd62b2bcca9d26bd8912f7b10ee168e7a8ea1a3844ca282a5a7c5b97868",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 360,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed10.root_excluded"
+    ]
+  },
+  "Mixed11": {
+    "path": "mixed-capacity/Mixed11.lean",
+    "sha": "6304a96e49674fade9488f8059fa5783aa274e14fd3bbccebe7756b51ab1adb6",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 1000,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed11.root_excluded"
+    ]
+  },
+  "Mixed12": {
+    "path": "mixed-capacity/Mixed12.lean",
+    "sha": "fb7062a1d2b32ec3361966af2cb0efc46f89526ad303b986a33c09c53ac6fd24",
+    "needs": [
+      "MixedCapacity"
+    ],
+    "seconds": 1000,
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Mixed12.root_excluded"
+    ]
+  }
+}

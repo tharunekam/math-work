@@ -1,0 +1,79 @@
+name: Independently check endpoint-capacity proofs for maximum paths of orders 3 to 12
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-mixed-capacity.yml'
+      - 'research/math-fleet/workers/w9061608/mixed-kernel/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 25234fbeb2169391cf595b16f03a057935e085fb
+          path: reference
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/longest-path/complete
+      - name: Restore the Linux Lean release by its published SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/w9061608-lean.tar.zst"
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$archive"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "GRAPH_LEAN=$RUNNER_TEMP/lean-4.33.1-linux" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the imported Mathlib modules from the locked project
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          lean --version
+          lake exe cache get Mathlib.Tactic Mathlib.Tactic.Push Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Find Mathlib.Data.Finset.Card Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+      - name: Reconstruct all finite exclusions and check every emitted theorem byte
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          area=harness/research/math-fleet/workers/w9061608/mixed-capacity
+          reference=reference/research/math-fleet/workers/w402/longest-path/complete
+          for n in $(seq 3 20); do
+            node "$area/search.mjs" "$reference" "$n" "results/order-$n.json"
+            jq -S ".orders[]|select(.order==$n)" "$area/fresh.json" > results/expected.json
+            jq -S . "results/order-$n.json" | diff - results/expected.json
+            if ((n<=12)); then
+              printf -v padded '%02d' "$n"
+              node "$area/search.mjs" "$reference" "$n" "results/Mixed$padded.lean"
+              cmp "results/Mixed$padded.lean" "$area/Mixed$padded.lean"
+            fi
+          done
+      - name: Compile and audit the mixed degree bounds and explicit maximum-path proofs
+        run: python3 -I harness/research/math-fleet/workers/w9061608/mixed-kernel/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mixed-path-kernel-${{ github.run_id }}
+          path: |
+            results/*.json
+            results/*.stdout
+            results/*.stderr
+          if-no-files-found: warn
+          retention-days: 30
