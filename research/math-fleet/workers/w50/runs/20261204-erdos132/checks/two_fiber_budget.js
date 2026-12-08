@@ -1,0 +1,1 @@
+const pairs=[];let checks=0;for(let b=0;b<=9;b++)for(let c=0;c<=9;c++){checks++;const M=b*(b-1)+c*(c-1);if(M>=8*(b+c+1))throw Error("budget");if(b>=4&&c>=b&&b+c>=11&&M>=6*(b+c+1))pairs.push([b,c]);}console.log(JSON.stringify({checks,pairs}));
