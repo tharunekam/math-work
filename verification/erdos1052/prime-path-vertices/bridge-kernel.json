@@ -1,0 +1,151 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathVertexBridge.lean",
+  "source_sha256": "97e16e6fabaf481919891dd785abd016a495e26e43fd4c32e912ccc6f3d09d69",
+  "object_sha256": "ab19b36a957af45c09f1aecdee454dc2b97f5f49ccf78745c4041ff455001b37",
+  "prerequisite_sha256": "914a0698c95838b062d00dcbabf866eca28cf6c10750a43e3b086874afe58607",
+  "scope": "On the actual BranchPathGain.Step type, map each step to its integer factor. Given the four parameter alternatives, characterize the Euler identity by four complete multiplier words and recover all forward vertex lists including start and terminal. The parameter classification is an explicit mathematical input to this helper.",
+  "audit": "prelude\nimport PrimePathVertexBridge\n#print axioms PrimePathVertexBridge.all_multiplier_words_iff\n#print axioms PrimePathVertexBridge.all_vertex_lists\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathVertexBridge.olean",
+        "PrimePathVertexBridge.lean"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathVertexBridge"
+      ],
+      "exit_code": 0,
+      "output": "replaying PrimePathVertexBridge\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "BridgeAudit.lean"
+      ],
+      "exit_code": 0,
+      "output": "'PrimePathVertexBridge.all_multiplier_words_iff' depends on axioms: [propext, Quot.sound]\n'PrimePathVertexBridge.all_vertex_lists' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "verdict": "passed",
+  "canonical_prerequisites": {
+    "scope": "Recompiled with unchanged declaration bodies. The staging prelude makes imports explicit and uses the listed stock Init submodules in place of the broad Init import.",
+    "root_imports": [
+      "Init.Data.Nat.Lemmas",
+      "Init.Data.Nat.Dvd",
+      "Init.Data.Int.Pow",
+      "Init.Data.AC",
+      "Init.Data.List.Lemmas",
+      "Init.Data.List.Nat.Range",
+      "Init.Omega",
+      "Init.Tactics"
+    ],
+    "modules": [
+      {
+        "module": "UnarySupplierPath",
+        "command": [
+          "/tmp/w47-sun-kernel/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "UnarySupplierPath.olean",
+          "UnarySupplierPath.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 21.73,
+        "input": "0e65cf94a8d9279bcf9c17ce46709c934936d6c03d49a801c9e6439c985fb981",
+        "original": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1"
+      },
+      {
+        "module": "BranchPathGain",
+        "command": [
+          "/tmp/w47-sun-kernel/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathGain.olean",
+          "BranchPathGain.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 153.87,
+        "input": "d456b53c34c37566deccf410ccf7ab82dee0b0030104003a9b8a7ae374a6fc24",
+        "original": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a"
+      },
+      {
+        "module": "BranchMultiplierInterval",
+        "command": [
+          "/tmp/w47-sun-kernel/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchMultiplierInterval.olean",
+          "BranchMultiplierInterval.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 75.49,
+        "input": "57d5566a64c0d66660f327bfddd76165da3d1dbf97ee05f26d2e95d141d1c17a",
+        "original": "1f3e63319820f019e867d637751ba960d57352317875148b40929e6793da0e73"
+      },
+      {
+        "module": "BranchPathTail",
+        "command": [
+          "/tmp/w47-sun-kernel/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathTail.olean",
+          "BranchPathTail.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 70.39,
+        "input": "cde1c92450f959d250bf938d03ffdf8e10623512cb292a12113aaaf2966254fb",
+        "original": "73868600be3352a329d167b866d707dd89b384343d07f02346f378fbed3de4d3"
+      },
+      {
+        "module": "PrimePathBarrier",
+        "command": [
+          "/tmp/w47-sun-kernel/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathBarrier.olean",
+          "PrimePathBarrier.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 229.63,
+        "input": "8c678dba36aa35b8455f0ea1b87fa2e3e01b466b2862e15c791a4e11d3393512",
+        "original": "4deada5d2366e64c29353ab2ae59105aa3e47be6485c884252f5013aafdd873e"
+      }
+    ]
+  }
+}
