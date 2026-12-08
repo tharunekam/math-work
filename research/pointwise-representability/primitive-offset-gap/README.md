@@ -1,5 +1,7 @@
 # The largest feasible primitive offset has sharp asymptotic slack 59/100
 
+**Formal endpoint.** The full two-sided result now has a [pinned Lean theorem](../../../lemmas/SunGapEndpoint.lean) and [kernel receipt](../../../verification/pointwise-representability/sharp-endpoint.json). Every n≥2 satisfies the stronger strict bound 100F(n)>41n. For every precision and cutoff there is a larger represented n≡7 modulo 8 with relative slack arbitrarily close to 59/100.
+
 For an integer n ≥ 2 let F(n) be the largest offset at most n among
 9ᵇ+25ᵈ, 4·9ᵇ+25ᵈ, and 9ᵇ+4·25ᵈ, with b,d ≥ 0. The offset 2 exists, and the size bound leaves only finitely many exponents. On n ≡ 7 modulo 8, these are exactly the shapes allowed by the primitive residue test. F measures the location of the offset before testing its remainder for two squares.
 

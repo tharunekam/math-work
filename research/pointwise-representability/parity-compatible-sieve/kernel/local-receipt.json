@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "session_id": "sess-20261208-0538-137e",
+  "problem_id": "OeisA308734.conjecture",
+  "source_base": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "lean_version": "Lean 4.33.1, release, x86_64-unknown-linux-gnu",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "previously_compiled_dependencies": [
+    {
+      "path": "lemmas/SunSieveWindows.lean",
+      "sha256": "cfebf7485fbfb636b3e8b9d2006336b074fa5da8b14c2a64063c14d5277f47c7",
+      "git_blob": "d4e0c251e8e6bee833b93343e5ede42f9a966523",
+      "olean_sha256": "f60f09622c050e6ed45379d485303394b8bb420e70a565f65d6787d82d16c940"
+    },
+    {
+      "path": "lemmas/SunSieveCapacity.lean",
+      "sha256": "7d49930f7253ceb515c1bc24e050e219f45e9063ae7e05737ee663e58908b7b1",
+      "git_blob": "d5a2a454b078aca56f7edc769b929923babef51f",
+      "olean_sha256": "19215d71609f89f046cbb952f32f34618221b4711620bd287cb2ab1780cfbb45"
+    },
+    {
+      "path": "lemmas/SunGlobalOffsetInjection.lean",
+      "sha256": "700a70d8d0f856fac4df390f4e021da4741e6ed84e1b21aeb588ed591439e814",
+      "git_blob": "6ed20806de1fd8fb9180163f104589c9045148ea",
+      "olean_sha256": "df592a249a8ca650052c228c1d2e6b8833193f7cc0082effa902a2a04004ae56"
+    },
+    {
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "olean_sha256": "281161b2845143daff53a2fae540346be3ba9bee230acf204c8abddedabad5c4"
+    }
+  ],
+  "status": "unconditional theorem compiled; independent leanchecker was killed under host pressure",
+  "description": "Stock Lean compiled the four modules without warnings or placeholders. The first three compiled using the original arithmetic dependency oleans. For the final one-line application, an additional run rebuilt PrimitiveOrderStep and SunGlobalOffsetInjection with the same public theorem types, explicit stock imports, and an elementary expansion proof for the private cubing identity. These two lower-memory build inputs compiled with no placeholders. Attempts at separate leanchecker replay against original dependency bytes and against lower-memory dependency bytes were killed (exit 137).",
+  "sources": [
+    {
+      "path": "lemmas/SunParitySieveCell.lean",
+      "sha256": "46dad615f3b69118332ebf5058a68a263de798e4b1d6f390654c0d88a60acfb3",
+      "git_blob": "f7424bccfea611ed001d7f9fcb81f791bae848fd",
+      "compile_exit": 0,
+      "olean_sha256": "c19ea808d50f8fb45f4907d727a8c17cf04dd38f217d60feb82496cbc8afbdb3"
+    },
+    {
+      "path": "lemmas/SunParitySieveCount.lean",
+      "sha256": "0f060037bf4826e3cfa469465ee33113b4afe5ac4d732af40dac2f6c7513b6f0",
+      "git_blob": "cfd74f3439ee47f6d2251f5c50b3e8ff667cfd6f",
+      "compile_exit": 0,
+      "olean_sha256": "b4634658fd288fdba0b27047240ddbf89526a938850ea3da781671af0f3cfdd4"
+    },
+    {
+      "path": "lemmas/SunParitySieveEveryColumn.lean",
+      "sha256": "5188683c2a48630f9404af78306dc64e8c06b19465007ba6fbcf474be4351529",
+      "git_blob": "8034c865d59e02ea78fcb5815b9ecba42b03e6e8",
+      "compile_exit": 0,
+      "olean_sha256": "6a288621608984ac4bacc9b8c4d8c0584aa375487d7a41a4076da4f113e99a56"
+    },
+    {
+      "path": "lemmas/SunParitySieveMany.lean",
+      "sha256": "17d1be5a642305f36dcc5f97a1297663c5307637f3114270aa21f3792fdb567a",
+      "git_blob": "f130ed0e6daafab47bf25bd18739c84cca2eabe3",
+      "compile_exit": 0,
+      "olean_sha256": "2170204f3a0cf34ae321a08e1529c418d7c60909a7399d0e9601b17824029055"
+    }
+  ],
+  "checked_components": [
+    "SunParitySieve.scaled_escape",
+    "SunParitySieve.scaled_injective",
+    "SunParitySieve.parity_six_square",
+    "SunParitySieve.many_at_shape",
+    "SunParitySieve.parity_many_of_injective",
+    "SunParitySieve.parity_twenty_seven_square"
+  ],
+  "unconditional_wrapper": "SunParitySieve.parity_twenty_seven_square",
+  "leanchecker": [
+    {
+      "dependency_set": "original",
+      "exit_code": 137,
+      "stdout_stderr": ""
+    },
+    {
+      "dependency_set": "reduced",
+      "exit_code": 137,
+      "stdout_stderr": ""
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 137,
+    "stdout_stderr": "",
+    "note": "The prior 6t\u00b2 release audited three declarations. This new release does not claim a successful #print axioms audit for the full 27t\u00b2 statement."
+  },
+  "compilation": {
+    "flags": [
+      "-j1",
+      "-M500",
+      "-DwarningAsError=true",
+      "-o"
+    ],
+    "original_dependency_directory": "/tmp/sun-incidence-compile",
+    "reduced_dependency_directory": "/tmp/sun137e-parity-thin",
+    "successes": [
+      "SunParitySieveCell",
+      "SunParitySieveCount",
+      "SunParitySieveEveryColumn",
+      "PrimitiveOrderStep (reduced)",
+      "SunGlobalOffsetInjection (reduced)",
+      "SunParitySieveMany (reduced)"
+    ]
+  },
+  "reduced_build_inputs": [
+    {
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "sha256": "43f0d85d35626e209520c542babb711445bde80932815aeddf1d67709c1499b8",
+      "olean_sha256": "b160bcda3d8d22358d17d64fd065755da8882bcdd2cb6ef072ff565777078418"
+    },
+    {
+      "path": "lemmas/SunGlobalOffsetInjection.lean",
+      "sha256": "81e60577f47b3dd2364db11d887c0080d9f5890ec87603209fbbe8cbbabdd2cd",
+      "olean_sha256": "984995a85bedfdced3ffb9df8577dbbcca1dee68f699bddb6dc83ee8997a8a02"
+    }
+  ],
+  "optional_build_patch_sha256": "0fb988febfae4399ea8c9046d641b8b8c21200f4df20520f28dc17f8a8715cf9"
+}

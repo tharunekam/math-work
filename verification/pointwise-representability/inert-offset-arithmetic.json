@@ -1,0 +1,57 @@
+{
+  "session_id": "sess-20261208-0538-137e",
+  "source": "lemmas/SunInertOffsetArithmetic.lean",
+  "git_blob": "70a699209fcb48c50e57565530c2695e5fde44d5",
+  "sha256": "3b1d4976ddbd1ab4879bb4ae9ddf75f571d51e7cee755a5d71ea21582211d85e",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunInertOffsetArithmetic.olean",
+        "lemmas/SunInertOffsetArithmetic.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "",
+      "seconds": 14.125
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunInertOffsetArithmetic"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunInertOffsetArithmetic\n",
+      "seconds": 1.202
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunInertOffsetArithmetic.avoids_offset' depends on axioms: [propext, Quot.sound]\n'SunInertOffsetArithmetic.avoids_input' depends on axioms: [propext, Quot.sound]\n'SunInertOffsetArithmetic.paired_iff' depends on axioms: [propext, Quot.sound]\n'SunInertOffsetArithmetic.quadratic_iff' depends on axioms: [propext, Quot.sound]\n",
+      "seconds": 1.524
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "ArithmeticPrimeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunInertOffsetArithmetic.PrimeByDivisors' does not depend on any axioms\n"
+    }
+  ],
+  "audit_source": "import lemmas.SunInertOffsetArithmetic\n#print axioms SunInertOffsetArithmetic.avoids_offset\n#print axioms SunInertOffsetArithmetic.avoids_input\n#print axioms SunInertOffsetArithmetic.paired_iff\n#print axioms SunInertOffsetArithmetic.quadratic_iff\n",
+  "status": "passed",
+  "finished_utc": "2026-12-08T06:48:14.170278+00:00",
+  "additional_audit_source": "prelude\nimport lemmas.SunInertOffsetArithmetic\n#print axioms SunInertOffsetArithmetic.PrimeByDivisors\n"
+}

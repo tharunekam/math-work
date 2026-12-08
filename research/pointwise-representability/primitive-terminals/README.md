@@ -1,5 +1,7 @@
 # Exact intervals in which every feasible primitive offset works
 
+**Formal thresholds.** All three sharp class-zero intervals and all three attained failing endpoints are collected in [one Lean import](../../../lemmas/SunPrimitiveTerminals.lean) with an [independent kernel and axiom receipt](../../../verification/pointwise-representability/primitive-terminals.json). The winning class also has [formal endpoint families](../../../lemmas/SunOptimalEndpoints.lean) and a [portable certificate](winning-certificate/README.md) for its entire interval.
+
 Fix n ≡ 7 modulo 8 and M = 3·7·11·19·23·31 = 3,129,357. The [primitive reduction](../../math-fleet/workers/w105/primitive/SevenModEight.lean) gives three possible offsets S = u·9ᵇ + v·25ᵈ, where (u,v) is (1,1), (4,1) or (1,4). A feasible offset satisfies S ≤ n. Write t = n−S for the actual remainder and R = t/k, with k equal to 1 for the pure shape and 2 for either mixed shape. For a specified pair of restricted roots, success means that t is a sum of two natural squares. The two-square criterion makes this equivalent to R being a sum of two squares.
 
 ## The sharp bounds for inputs divisible by M

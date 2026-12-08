@@ -1,0 +1,33 @@
+--- a/lemmas/PrimitiveOrderStep.lean
++++ b/lemmas/PrimitiveOrderStep.lean
+@@ -1,4 +1,12 @@
+-import Init
++prelude
++import Init.Data.Nat.Div.Lemmas
++import Init.Data.AC
++import Init.Data.Nat.Lemmas
++import Init.Data.Int.Pow
++import Init.Data.Fin
++import Init.Data.Nat.Coprime
++import Init.Data.Nat.Mod
++import Init.Omega
+ 
+ namespace PrimitiveSelector
+ 
+--- a/lemmas/SunGlobalOffsetInjection.lean
++++ b/lemmas/SunGlobalOffsetInjection.lean
+@@ -1,9 +1,13 @@
++prelude
+ import lemmas.PrimitiveOrderStep
+ 
+ namespace SunOffsetInjection
+ 
+ private theorem cubing (z : Nat) : (1+3*z)^3 = 1+9*z*(1+3*z+3*z*z) := by
+-  grind
++  have h3 : 3*z=z+z+z := by omega
++  have h9 : 9*z=z+z+z+z+z+z+z+z+z := by omega
++  rw [h3,h9]
++  simp only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul,Nat.mul_one,Nat.add_mul,Nat.mul_add,Nat.mul_assoc] <;> omega
+ 
+ private theorem lifted (k : Nat) :
+     ∃ u : Nat, 25^(3^k)=1+3^(k+1)*u ∧ u%3=2 := by
