@@ -97,4 +97,31 @@ theorem genuine_weighted_row_energy {G Z V : Type*}
       sum_le_sum one
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg subQ (by intros; positivity)
 
+/-- Positive original separately Freiman data supplies the fixed-probe energy
+input on many directions, with genuine, independently resampled original marks. -/
+theorem dense_original_balanced_energy {G Z V : Type*}
+    [Fintype G] [AddCommGroup G] [DecidableEq G] [Fintype Z] [AddCommGroup Z]
+    [DecidableEq Z] [AddCommGroup V] (m : ℕ) (hm : 0 < m)
+    (A : Finset ((Fin m → G) × Z)) (F : (Fin m → G) → Z → V) {d : ℝ} (hd : 0 < d)
+    (density : d ≤ 𝔼 z : Z, 𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0)
+    (horizontal : ∀ z i w, IsAddFreimanHom 2 {u | (Function.update w i u,z) ∈ A}
+      Set.univ (fun u => F (Function.update w i u) z))
+    (vertical : ∀ w, IsAddFreimanHom 2 {z | (w,z) ∈ A} Set.univ (F w)) :
+    let μ := d^(2^m)
+    let α := μ/4
+    let λ' := (α/(m:ℝ))^m
+    ∃ T : Finset (Fin m → G), μ/2*(Fintype.card (Fin m → G):ℝ) ≤ T.card ∧
+      ∀ h ∈ T, (α*λ')^4*λ'^4*(Fintype.card Z:ℝ)^3*(Fintype.card (Fin m → G):ℝ)^4 ≤
+        ∑ u ∈ balancedHeights (univ : Finset Z), ((genuineBalancedOrigins A F h u).card:ℝ) := by
+  classical
+  intro μ α λ'
+  obtain ⟨T,many,models⟩ := positive_original_modal_vertical_models m hm A F hd density horizontal vertical
+  refine ⟨T,many,?_⟩
+  intro h hh
+  obtain ⟨_,B,tag,C,large,law,all⟩ := models h hh
+  have hα : 0 ≤ α := div_nonneg (pow_nonneg hd.le _) (by norm_num)
+  have hλ : 0 ≤ λ' := pow_nonneg (div_nonneg hα (by positivity)) _
+  exact genuine_weighted_row_energy A F h B tag C (mul_nonneg hα hλ) hλ large law
+    (fun z hz => (all z hz).2.1) (fun z hz => (all z hz).2.2)
+
 end E138Regularity.OriginalMixedMark
