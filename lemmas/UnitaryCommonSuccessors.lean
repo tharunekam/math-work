@@ -10,7 +10,7 @@ namespace UnitaryCommonSuccessors
 
 open OutsidePrimeBalance
 
-private theorem elementary_iff_prime {p : ℕ} :
+theorem elementary_iff_prime {p : ℕ} :
     ModThreeElementary.IsPrime p ↔ p.Prime := by
   constructor
   · intro hp
@@ -51,13 +51,21 @@ theorem common_dvd {n k t : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (unique : Un
   rw [twice]
   exact first.trans second
 
-private theorem ordinary_components {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+theorem ordinary_components {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : Unique53 n) : CompositeSuccessor.OrdinaryComponents n := by
   intro p prime p2 p53 divides
   have mem : p ∈ n.primeFactors :=
     Nat.mem_primeFactors.mpr ⟨elementary_iff_prime.mp prime, divides, h.2.ne'⟩
   simpa only [ordinary_eq h.2.ne' unique mem p2 p53] using
     single_dvd (balance_of_unitary h) mem
+
+-- Identify Mathlib's monoid power with the Init power used by the modular certificate
+-- before specializing either exponent to a concrete numeral.
+local notation "initPow" =>
+  @HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat))
+
+private theorem fermat_pow_eq (k : ℕ) :
+    (53^(2^k)+1)/2 = (initPow 53 (initPow 2 k)+1)/2 := rfl
 
 /-- At level 24 the common divisor cannot be prime, for any odd multiplier. -/
 theorem level24_common_not_prime {n t : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
@@ -66,8 +74,10 @@ theorem level24_common_not_prime {n t : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   have three_simple : ¬9 ∣ n := fun hd =>
     (by decide : (3 : ℕ) ≠ 53) ((unique 3).mp ⟨by decide, by decide, hd⟩)
   intro hp
+  have divides := common_dvd (k := 24) (t := t) h unique exponent odd
+  rw [fermat_pow_eq 24] at divides hp
   exact CommonFactorSplit.common_factor_not_prime (ordinary_components h unique) three_simple
-    (common_dvd h unique exponent odd) (elementary_iff_prime.mpr hp)
+    divides (elementary_iff_prime.mpr hp)
 
 /-- At any even level the binary exponent being six modulo twelve forces
 the common divisor to be composite. -/

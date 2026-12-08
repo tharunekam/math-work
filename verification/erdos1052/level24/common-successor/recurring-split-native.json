@@ -1,0 +1,83 @@
+{
+  "session": "sess-20261208-0639-2008e8",
+  "claim_commit": "adc2e39",
+  "scope": "Native checks for the recurrence and factor split with the original unitary-perfect definition and canonical balance theorem. The local parent module retains the relevant accepted declarations and their proofs; the unmodified full ancestor graph is checked separately.",
+  "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": {
+    "common-recurrent/CommonFactorSplit.lean": "533a4a8fbdf58615a5f4d8e751e8e0aeca805a4d982f58bd704a5b93d5b7b75c",
+    "common-recurrent/UnitaryRecurringCommonFactor.lean": "60c7d200ef7d0f7d2a5baebd0aa191fbde2bd7fef6c7e00c169db86662038d7c",
+    "common-recurrent/AuditRecurring.lean": "83ec9a6d9fa42b07fb14d6475c95d9a9ca5946e7c7f3547c10f8adfaedccce65",
+    "common-exact-replay/UnitaryCommonSuccessors.lean": "664d08d7cedf9852fe77a1751e9136c19e5a7fd133c7788428675fbd6792a7ea",
+    "common-exact-replay/OutsidePrimeBalance.lean": "ba5cc41b0c2000861c9653d16d960a013801b09a45b76bf22009ad0bd863bbf2",
+    "common-exact-replay/FormalConjectures/ErdosProblems/1052.lean": "7c712f950956b9e4dea081fb2758e5b934fa911296ac7f32ba834dcabaa7d937",
+    "common-exact-replay/OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "351fa890d4098e9db1a8f57762a91b1b6186c302bdec70cc295c002949a549b1",
+    "common-squarefree/CommonSquarefree.lean": "999c0dd59b82a32dc9e2e246719d3686fe301ac6a23a7ab84bd92c4be85018c1",
+    "common-orbit/CommonFactorOrbit.lean": "221e97519571875574b74419e3b4480b5a934b4a96ce1f83964796e744a1a09a",
+    "common-theory/CompositeSuccessor.lean": "5b8ca0575fa9543f4cb192864706a43eaf39e79a6bdf9bd3a2789f5e4b472518",
+    "common-theory/ModThreeElementary.lean": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+    "common-theory/Level24SeedArithmetic.lean": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+    "common-binary/EvenLevelSevenCollision.lean": "09251d6b4d9b153b7089ca3b9118f9d602675e32b4ea6ed9d444a0c495cf8990"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "UnitaryRecurringCommonFactor.olean",
+        "UnitaryRecurringCommonFactor.lean"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditRecurring.lean"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": "'CommonFactorSplit.not_prime_of_residue' depends on axioms: [propext, Quot.sound]\n'UnitaryRecurringCommonFactor.not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'UnitaryRecurringCommonFactor.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "UnitaryRecurringCommonFactor"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": "replaying UnitaryRecurringCommonFactor\n"
+    }
+  ],
+  "axioms": {
+    "CommonFactorSplit.not_prime_of_residue": [
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryRecurringCommonFactor.not_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnitaryRecurringCommonFactor.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "finished_utc": "2026-12-08T07:47:08.032908+00:00",
+  "result": "accepted",
+  "target_olean_sha256": "c52cd2e03e9bc25cf315398c9ec2541a96f0d5b5ea69b1af3c1cd6e4f8c65685"
+}

@@ -1,4 +1,4 @@
-name: Check the two unitary common-factor obstructions
+name: Check the unitary common-factor splitting theorems
 
 on:
   push:
@@ -97,7 +97,7 @@ jobs:
           cd "$RUNNER_TEMP/common-replay"
           export LEAN_PATH="$PWD:$(cat "$RUNNER_TEMP/formal-lean-path")"
           cp "$GITHUB_WORKSPACE/upstream/reductions/Erdos1052.erdos_1052.R1.lean" OMAReductions/R_Erdos1052_erdos_1052_R1.lean
-          modules=(ModThreeElementary Level24SeedArithmetic CompositeSuccessor CommonFactorSplit EvenLevelSevenCollision OutsidePrimeBalance UnitaryCommonSuccessors)
+          modules=(ModThreeElementary Level24SeedArithmetic CompositeSuccessor CommonFactorSplit EvenLevelSevenCollision OutsidePrimeBalance UnitaryCommonSuccessors CommonFactorOrbit CommonSquarefree UnitaryRecurringCommonFactor)
           for module in "${modules[@]}"; do
             cp "$GITHUB_WORKSPACE/work/lemmas/$module.lean" .
           done
@@ -107,12 +107,16 @@ jobs:
           for module in "${modules[@]}"; do
             lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "$out/$module.compile.log"
           done
-          leanchecker UnitaryCommonSuccessors 2>&1 | tee "$out/kernel.log"
+          for target in UnitaryCommonSuccessors CommonSquarefree UnitaryRecurringCommonFactor; do
+            leanchecker -v "$target" 2>&1 | tee "$out/$target.kernel.log"
+          done
           cat > Audit.lean <<'LEAN'
-          import UnitaryCommonSuccessors
+          import UnitaryRecurringCommonFactor
           #print axioms UnitaryCommonSuccessors.common_dvd
           #print axioms UnitaryCommonSuccessors.level24_common_not_prime
           #print axioms UnitaryCommonSuccessors.even_level_common_not_prime
+          #print axioms UnitaryRecurringCommonFactor.not_prime
+          #print axioms UnitaryRecurringCommonFactor.split
           LEAN
           lean -j1 -DwarningAsError=true Audit.lean 2>&1 | tee "$out/axioms.log"
           python3 - "$out" <<'PY'
@@ -121,10 +125,15 @@ jobs:
           out = Path(sys.argv[1])
           report = (out/"axioms.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          declarations = ("common_dvd", "level24_common_not_prime", "even_level_common_not_prime")
+          declarations = (
+              "UnitaryCommonSuccessors.common_dvd",
+              "UnitaryCommonSuccessors.level24_common_not_prime",
+              "UnitaryCommonSuccessors.even_level_common_not_prime",
+              "UnitaryRecurringCommonFactor.not_prime",
+              "UnitaryRecurringCommonFactor.split",
+          )
           axioms = {}
-          for decl in declarations:
-              name = "UnitaryCommonSuccessors." + decl
+          for name in declarations:
               m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", report)
               if m is None:
                   assert "'" + name + "' does not depend on any axioms" in report, name

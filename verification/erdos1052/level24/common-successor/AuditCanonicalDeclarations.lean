@@ -1,0 +1,7 @@
+import UnitaryCommonSuccessors
+#print axioms OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul
+#print axioms UnitaryCommonSuccessors.elementary_iff_prime
+#print axioms UnitaryCommonSuccessors.ordinary_components
+#print axioms UnitaryCommonSuccessors.common_dvd
+#print axioms UnitaryCommonSuccessors.level24_common_not_prime
+#print axioms UnitaryCommonSuccessors.even_level_common_not_prime

@@ -90,7 +90,8 @@ private theorem residue_facts (x : Nat) (hx : x % 44167205366 = 44167205363) :
   unfold q
   omega
 
-private theorem split {x n : Nat} (hx : x % 44167205366 = 44167205363)
+/-- A witness in the certified residue class forces an ordinary successor leading to 9 ∣ n. -/
+theorem not_prime_of_residue {x n : Nat} (hx : x % 44167205366 = 44167205363)
     (ordinary : OrdinaryComponents n) (three_simple : ¬9 ∣ n)
     (dividesF : (x+1)/2 ∣ n) : ¬ IsPrime ((x+1)/2) := by
   intro primeF
@@ -109,7 +110,7 @@ repeated odd prime in a unitary perfect number at binary level 24. -/
 theorem common_factor_not_prime {n : Nat} (ordinary : OrdinaryComponents n)
     (three_simple : ¬9 ∣ n) (dividesF : (53^(2^24)+1)/2 ∣ n) :
     ¬ IsPrime ((53^(2^24)+1)/2) := by
-  apply split _ ordinary three_simple dividesF
+  apply not_prime_of_residue _ ordinary three_simple dividesF
   exact (Level24SeedArithmetic.squareResidue_eq 53 44167205366 24).symm.trans (by decide)
 
 end CommonFactorSplit
