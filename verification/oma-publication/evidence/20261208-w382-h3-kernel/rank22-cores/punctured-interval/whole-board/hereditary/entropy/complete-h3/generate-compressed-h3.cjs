@@ -52,7 +52,7 @@ function buildCompressed(donor,physical,inherit,compressed,selection,codec,entro
   const all=donor.slice(0,lo)+section+proofs.join("\n")+"\n\ndef completeCatalogue : Dictionary :=\n"+leaves[0].text+"\n\n"+donor.slice(hi);
   const catalogueStart=donor.indexOf("namespace OMA.Erdos142.Omission\n\ndef readAPs");
   if(catalogueStart<0)throw Error("core catalogue declarations absent");
-  const small=stats.slice().sort((a,b)=>a[2]-b[2]),pick=[small[0],small.find(x=>x[3]>=3),small.find(x=>x[3]>=6)];
+  const small=stats.slice().sort((a,b)=>a[2]-b[2]),pick=[small[0],small.find(x=>x[0]!==small[0][0]&&x[3]>=4),small.find(x=>x[0]!==small[0][0]&&x[3]>=7)];
   const smoke=physical+"\n"+donor.slice(catalogueStart,lo)+section+pick.map(x=>proofs[x[0]]+"\n#print axioms core"+x[0]).join("\n")+"\nend OMA.Erdos142.Omission\n";
   return {source:all,smoke,report:{word_count:words.length,physical_cores:pairs.length,leaves:nLeaves,
     shared_words:words.filter(([w,c])=>w!==c).length,model_symbols:model.ids.length,encoded_bits:bits,hex_digits:digits,
@@ -65,6 +65,6 @@ if(require.main===module){
   const rows=p=>read(p).trim().split("\n").map(JSON.parse);
   const proofs=fs.readdirSync(dir).filter(f=>/^certificates-\d+\.jsonl$/.test(f)).flatMap(f=>rows(path.join(dir,f)));
   const byWord=rows(path.join(dir,"word-to-core.jsonl"));
-  const r=buildCompressed(...[primary,physical,inherit,compressed].map(read),{proofs,byWord},require("../../../packed-tree.cjs"),require("./tree-codec.cjs"));
+  const r=buildCompressed(...[primary,physical,inherit,compressed].map(read),{proofs,byWord},require("../../../../packed-tree.cjs"),require("../tree-codec.cjs"));
   fs.writeFileSync(out,r.source);fs.writeFileSync(smoke,r.smoke);console.log(JSON.stringify(r.report));
 }

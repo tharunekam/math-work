@@ -686,8 +686,8 @@ private def physicalAlphabet : TreeAlphabet :=
 
 private def core1915 : ProvedWord := compactCore physicalAlphabet ⟨32676235709899, 3, 0x1bb51a0626304b00143010c04034ce21107a2⟩ (by decide +kernel)
 #print axioms core1915
-private def core1915 : ProvedWord := compactCore physicalAlphabet ⟨32676235709899, 3, 0x1bb51a0626304b00143010c04034ce21107a2⟩ (by decide +kernel)
-#print axioms core1915
-private def core1260 : ProvedWord := compactCore physicalAlphabet ⟨31039853167543, 6, 0x197f4ef561dcd9dabff621bdc93c1a77087037646b27bb51a0626304b00143010c04034ce21107a2cad5d87a⟩ (by decide +kernel)
-#print axioms core1260
+private def core929 : ProvedWord := compactCore physicalAlphabet ⟨29262096894427, 4, 0x307ee6636a37a9c1f3401126304b00143010c04034ce21107d293a⟩ (by decide +kernel)
+#print axioms core929
+private def core1524 : ProvedWord := compactCore physicalAlphabet ⟨31778487010231, 7, 0x24881b829abc89f57e71579e924b77d5f443ea81cefe75e9eacc5f6441eed4681898c12c0050c0430100d3388441e887ab54f5ea⟩ (by decide +kernel)
+#print axioms core1524
 end OMA.Erdos142.Omission
