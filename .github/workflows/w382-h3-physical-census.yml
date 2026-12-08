@@ -1,0 +1,66 @@
+name: Verify the physical E142 rank-23 census and generic completion lemma
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-h3-physical-census.yml]
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Read the bound H3 source, independent enumerators and generic Lean lemma
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ae8e7817127436e1cdb3644310d1940198e54895
+          path: math
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/
+      - name: Read the verified installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b0d74516eff034d8c0d4d6e2247601add15e1863
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check every affine row and enumerate the complete half-board census twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          root="math/verification/oma-publication/evidence/20261208-w382-h3-kernel"
+          input="$root/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean"
+          printf '%s  %s\n' 38178ede5da862bbe87ff4c75ae90a98ebce9e88287045cd2865d6c841c5fdb6 "$input" | sha256sum --check
+          node "$root/physical-replay/replay.mjs" "$input" > result/physical-replay.json
+          diff -u "$root/physical-replay/result.json" result/physical-replay.json
+          node "$root/physical-replay/replay-ordered.mjs" "$input" > result/ordered-replay.json
+          diff -u "$root/physical-replay/physical-search-order.json" result/ordered-replay.json
+          jq -c '{boards:.coverage.uniquePhysicalCompletions,leaves:.affine.terminalInequalities,rows:.affine.weightedAffineRows,smallestMargin:.affine.minimumStrictMargin}' result/physical-replay.json
+      - name: Check the generic Lean search, examples, and dependency axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          src="math/verification/oma-publication/evidence/20261208-w382-h3-kernel/physical-replay/ProfileSearch.lean"
+          printf '%s  %s\n' d82993e6d783d15e0bcaddb64c03c56b8d7fd664d611fbbfb7910c2dd5773e0e "$src" | sha256sum --check
+          cp "$src" result/ProfileSearch.lean
+          printf '\n#print axioms Erdős142.ProfileSearch.reaches_checked_board\n' >> result/ProfileSearch.lean
+          elan run leanprover/lean4:v4.33.1 lean result/ProfileSearch.lean 2>&1 | tee result/profile-search-lean.txt
+          if grep -Ei 'sorryAx|declaration uses .sorry.|(^|: )(error|warning):' result/profile-search-lean.txt; then exit 1; fi
+      - name: Preserve the finite census and native verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-h3-physical-census
+          path: result/
+          retention-days: 30
