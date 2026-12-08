@@ -3658,6 +3658,6 @@ private theorem excluded0 : Excluded 13 board0 :=
 theorem root_excluded : Excluded 13 (PackedBoard.pack (pathDiagram 13)) := by
   have root : PackedBoard.pack (pathDiagram 13) = board0 := by rfl
   rw [root]
-  exact excluded0
+  exact @excluded0
 
 end W402.LongestPath.Fixed.LocalCertificate.WitnessOrder13

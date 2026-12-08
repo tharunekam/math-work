@@ -105,10 +105,12 @@ def compile_module(name):
         path = witness_area / (name+".lean")
         checksum = witness_sources[name]["sha256"]
     else:
-        checksum = manifest["proofs"][name]["sha256"]
+        spec = manifest["proofs"][name]
+        path = area / spec.get("file", name+".lean")
+        checksum = spec["sha256"]
     if digest(path) != checksum:
         raise ValueError("unexpected source " + name)
-    shutil.copyfile(path,cwd/path.name)
+    shutil.copyfile(path,cwd/(name+".lean"))
     def execute(label, args, limit):
         started = time.monotonic()
         try:
@@ -127,7 +129,7 @@ def compile_module(name):
             raise ValueError(label + " did not pass")
         return record,out
     obj = cwd/(name+".olean")
-    record,out = execute(name+"-compile",[lean,"-j1","-DwarningAsError=true","-o",obj.name,path.name],1800)
+    record,out = execute(name+"-compile",[lean,"-j1","-DwarningAsError=true","-o",obj.name,name+".lean"],1800)
     if out:
         raise ValueError("native compiler reported a diagnostic")
     audit = cwd/"AuditLocal.lean"

@@ -52,7 +52,7 @@ function localProof(order,source,verifyDirect,unpackWire,expandBank,fromBase64) 
    }
  }
  parts.push('', 'theorem root_excluded : Excluded '+order+' (PackedBoard.pack (pathDiagram '+order+')) := by',
-   '  have root : PackedBoard.pack (pathDiagram '+order+') = board0 := by rfl','  rw [root]','  exact excluded0','','end '+name,'');
+   '  have root : PackedBoard.pack (pathDiagram '+order+') = board0 := by rfl','  rw [root]','  exact @excluded0','','end '+name,'');
  return {source:parts.join('\n'),nodes:nodes.length,copies:nodes.filter(x=>x.prior!==undefined).length,
    pivots:nodes.filter(x=>x.pivot!==undefined).length,uniqueBoards:new Set(nodes.map(n=>n.size+'/'+n.edges+'/'+n.marks)).size,
    maxChildren:Math.max(...nodes.map(n=>n.children.length))};
@@ -60,7 +60,7 @@ function localProof(order,source,verifyDirect,unpackWire,expandBank,fromBase64) 
 const data=JSON.parse(readFileSync(new URL('packed/order'+String(order).padStart(2,'0')+'.json',base),'utf8'));
 const {source,...metadata}=localProof(order,data,verifyDirect,unpackWire,expandBank,s=>Buffer.from(s,'base64'));
 const sha256=createHash('sha256').update(source).digest('hex');
-const expected={"3":"3c133d5b5f21c2712774e84de107c82066beb2aeaeb28f72c0188d19925b2443","13":"6db4b11bc63dc67dee76f371b9ab9bcf105d8afbda8161affa88e1edc458c1e9"};
+const expected={"3":"fae02961aeba1b3bb286ea6c49b1c8399661516f7d3f36b00e52f3ae57c7bad2","13":"21922a667a7a6282ed97820664bb6159f3575bba4ce7c035fb7a3c1708736a61"};
 if(sha256!==expected[order])throw Error('local proof generation hash');
 writeFileSync(output,source);
 console.log(JSON.stringify({...metadata,bytes:Buffer.byteLength(source),sha256},null,2));

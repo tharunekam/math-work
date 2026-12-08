@@ -1,0 +1,77 @@
+{
+  "run": 48013530426,
+  "job": 147296941284,
+  "source_commit": "d5dad9e71d07af18d8e856fb699fb8f79c19ab4b",
+  "verified_rules": {
+    "command": [
+      "D:\\a\\_temp\\w843-lean-48013530426\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "LocalRules.olean",
+      "LocalRules.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+    "exit": 0,
+    "seconds": 13.906,
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_commit": "d5dad9e71d07af18d8e856fb699fb8f79c19ab4b",
+    "source_sha256": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "module": "LocalRules",
+    "passed": true,
+    "object_sha256": "3eec6c35b839235a247bb42c58441b52ec02f0d036ed964b2ed2fd6d621ac4c9",
+    "audit": {
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48013530426\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditLocal.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+      "exit": 0,
+      "seconds": 13.312,
+      "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "worker_commit": "d5dad9e71d07af18d8e856fb699fb8f79c19ab4b",
+      "source_sha256": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+      "module": "LocalRules"
+    },
+    "axioms": {
+      "W402.LongestPath.Fixed.LocalCertificate.split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W402.LongestPath.Fixed.LocalCertificate.copy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "valid_axiom_stdout": [
+    "2026-12-08T10:14:40.2123071Z {\"command\": [\"D:\\\\a\\\\_temp\\\\w843-lean-48013530426\\\\toolchain\\\\lean-4.33.1-windows\\\\bin\\\\lean.exe\", \"-j1\", \"-DwarningAsError=true\", \"AuditLocal.lean\"], \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\result\\\\local-modules\", \"exit\": 0, \"seconds\": 13.312, \"lean\": \"Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\", \"mathlib\": \"0df444a360eaa60ab8c11dca51a86af692955474\", \"worker_commit\": \"d5dad9e71d07af18d8e856fb699fb8f79c19ab4b\", \"source_sha256\": \"56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41\", \"module\": \"LocalRules\"} 'W402.LongestPath.Fixed.LocalCertificate.split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T10:14:40.2127970Z 'W402.LongestPath.Fixed.LocalCertificate.copy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "failing_compile": {
+    "command": [
+      "D:\\a\\_temp\\w843-lean-48013530426\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "Local03.olean",
+      "Local03.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+    "exit": 1,
+    "seconds": 13.25,
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_commit": "d5dad9e71d07af18d8e856fb699fb8f79c19ab4b",
+    "source_sha256": "3c133d5b5f21c2712774e84de107c82066beb2aeaeb28f72c0188d19925b2443",
+    "module": "Local03"
+  },
+  "diagnostic": "Local03.lean:26:8: error: typeclass instance problem is stuck\nFintype ?m.13\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.",
+  "repair": "Explicit @ references preserve the universally quantified ambient graph and its instances across the local root rewrite and interval-case join. The already used common prefix input is retained for prior experiments; the manifest selects BoundedThirteenExplicit.lean for the repaired standalone."
+}

@@ -1,4 +1,4 @@
-name: Check all 2218 explicit forbidden-chord witnesses and the order-thirteen theorem
+name: Verify explicit polymorphic roots in both order-thirteen constructions
 on:
   push:
     branches: [research/math-fleet/w9061608]
@@ -11,6 +11,16 @@ permissions:
   actions: read
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: direct
+            folder: local-certificates
+            prefix: Local
+          - mode: witness
+            folder: chord-witnesses
+            prefix: Witness
     runs-on: windows-2025-vs2026
     timeout-minutes: 150
     env:
@@ -46,10 +56,10 @@ jobs:
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
       - name: Reconstruct the three- and thirteen-vertex proof modules from the original literal archive
         run: |
-          $work = 'harness/research/math-fleet/workers/w9061608/chord-witnesses'
+          $work = 'harness/research/math-fleet/workers/w9061608/${{ matrix.folder }}'
           $prior = 'reference/research/math-fleet/workers/w402/longest-path/complete/direct'
           foreach ($n in @(3,13)) {
-            $name = 'Witness' + $n.ToString('00') + '.lean'
+            $name = '${{ matrix.prefix }}' + $n.ToString('00') + '.lean'
             node "$work/generate.mjs" $prior $n $name
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             python -c "import pathlib as p; assert p.Path('$name').read_bytes()==p.Path('$work/$name').read_bytes()"
@@ -58,39 +68,39 @@ jobs:
       - name: Restore pinned Lean, Mathlib and the ten accepted packet objects
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py setup witness
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py setup ${{ matrix.mode }}
       - name: Check route soundness, packed graph coverage, and the three-vertex proof
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py small witness
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py small ${{ matrix.mode }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: witnessed-chords-small-${{ github.run_id }}
+          name: ${{ matrix.mode }}-root-small-${{ github.run_id }}
           path: |
-            result/Witness*.json
-            result/Witness*.stdout
-            result/Witness*.stderr
+            result/*.json
+            result/*.stdout
+            result/*.stderr
             result/environment.json
           if-no-files-found: warn
           retention-days: 30
-      - name: Check the 2218 explicit paths, all 410 pivot cases and 400 copies
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py thirteen witness
+      - name: Check all 410 pivot cases and 400 graph embeddings at order thirteen
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py thirteen ${{ matrix.mode }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: witnessed-chords-thirteen-${{ github.run_id }}
+          name: ${{ matrix.mode }}-root-thirteen-${{ github.run_id }}
           path: |
-            result/Witness13*.json
-            result/Witness13*.stdout
-            result/Witness13*.stderr
+            result/*13*.json
+            result/*13*.stdout
+            result/*13*.stderr
             result/environment.json
           if-no-files-found: warn
           retention-days: 30
       - name: Derive the thirteen-vertex four-or-eight-cycle theorem
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py join witness
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py join ${{ matrix.mode }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: witnessed-chords-join-${{ github.run_id }}
+          name: ${{ matrix.mode }}-root-join-${{ github.run_id }}
           path: |
             result/Join*.json
             result/Join*.stdout
@@ -99,11 +109,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Compile the entire standalone proof against Mathlib from a distinct clean directory
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py standalone witness
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/local-certificates/check.py standalone ${{ matrix.mode }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: witnessed-chords-standalone-${{ github.run_id }}
+          name: ${{ matrix.mode }}-root-standalone-${{ github.run_id }}
           path: |
             result/BoundedThirteen*.json
             result/BoundedThirteen*.stdout

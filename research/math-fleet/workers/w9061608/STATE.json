@@ -644,20 +644,37 @@
     }
   },
   "local_order_thirteen": {
-    "path": "local-certificates/BoundedThirteen.lean",
-    "bytes": 439776,
-    "sha256": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "path": "local-certificates/BoundedThirteenExplicit.lean",
+    "bytes": 439811,
+    "sha256": "2eb5b9d53b37cd05940318621abdad0acd6150456bfbfecaaea3c9fbe6ffb077",
     "proof_nodes": 810,
     "local_copies": 400,
     "local_pivots": 410,
     "notes": "local-certificates/manifest.json",
     "kernel": "Independent native checks pending. A cardinality restriction by itself would remove zero order-thirteen nodes, motivating explicit local equalities.",
-    "native_run": 48013530426
+    "native_run": 48013530426,
+    "native_diagnostic": "Local03.lean:26:8: error: typeclass instance problem is stuck\nFintype ?m.13\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.",
+    "common_rules_native": {
+      "seconds": 13.906,
+      "axioms": {
+        "W402.LongestPath.Fixed.LocalCertificate.split": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W402.LongestPath.Fixed.LocalCertificate.copy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "receipt": "verification/local-root-implicit.json"
+    }
   },
   "chord_witnesses": {
     "source": "chord-witnesses/BoundedThirteenWitness.lean",
-    "sha256": "9f239f4af5d1227ed53112bb76a25763312ec3f6d0fb6d8a078458da52cedfc9",
-    "bytes": 484044,
+    "sha256": "298cdca379acfd25b683dedfb405c5809627f28c54151132074349b3708594ee",
+    "bytes": 484079,
     "kept": 672,
     "vetoes": 2218,
     "three_edges": 1041,

@@ -94,17 +94,17 @@ theorem up_to_thirteen : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [Decidab
   apply bounded_two_defects_upto_local 13 (by decide)
   intro order lo hi
   interval_cases order
-  · exact excluded_of_packet P03.packet P03.checked
-  · exact excluded_of_packet P04.packet P04.checked
-  · exact excluded_of_packet P05.packet P05.checked
-  · exact excluded_of_packet P06.packet P06.checked
-  · exact excluded_of_packet P07.packet P07.checked
-  · exact excluded_of_packet P08.packet P08.checked
-  · exact excluded_of_packet P09.packet P09.checked
-  · exact excluded_of_packet P10.packet P10.checked
-  · exact excluded_of_packet P11.packet P11.checked
-  · exact excluded_of_packet P12.packet P12.checked
-  · exact LocalCertificate.WitnessOrder13.root_excluded
+  · exact @excluded_of_packet 3 P03.packet P03.checked
+  · exact @excluded_of_packet 4 P04.packet P04.checked
+  · exact @excluded_of_packet 5 P05.packet P05.checked
+  · exact @excluded_of_packet 6 P06.packet P06.checked
+  · exact @excluded_of_packet 7 P07.packet P07.checked
+  · exact @excluded_of_packet 8 P08.packet P08.checked
+  · exact @excluded_of_packet 9 P09.packet P09.checked
+  · exact @excluded_of_packet 10 P10.packet P10.checked
+  · exact @excluded_of_packet 11 P11.packet P11.checked
+  · exact @excluded_of_packet 12 P12.packet P12.checked
+  · exact @LocalCertificate.WitnessOrder13.root_excluded
 
 theorem four_or_eight_thirteen (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V)
     (many : 3 ≤ Fintype.card V) (cap : Fintype.card V ≤ 13) (few : M.card ≤ 2)
