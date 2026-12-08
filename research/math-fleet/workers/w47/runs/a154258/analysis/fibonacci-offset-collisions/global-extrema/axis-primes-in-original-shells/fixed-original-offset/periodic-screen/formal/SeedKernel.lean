@@ -69,7 +69,7 @@ structure Gate where
   q : ℕ
   m2 : ℕ
   period : ℕ
-deriving Repr
+deriving DecidableEq, Repr
 
 def Gate.Valid (g : Gate) : Prop :=
   0<g.period ∧ g.period<2^25 ∧ fastPair g.q g.period=(0,1)
