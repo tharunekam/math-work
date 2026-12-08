@@ -34,7 +34,7 @@
     "public_exact_open_prs": 0
   },
   "working_pr": "https://github.com/tharunekam/math-work/pull/589",
-  "verified_at": "2026-12-08 06:44:28 UTC",
+  "verified_at": "2026-12-08 07:21:08 UTC",
   "verified": {
     "greedy_bound": "6*N ≤ M^3+5*M for the same unbounded Sidon set at every cutoff N, with M its number of elements at most N.",
     "sharp_bound_source": "research/OrderedCoverage.lean",
@@ -42,8 +42,8 @@
     "density_fragment": "k=3,4,5,6 with constant one for one increasing-union set; exact all-k existence remains open.",
     "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "normalization": "A bound for 2k absorbs the constants for k; dyadic cutoff suffices for any nondecreasing profile.",
-    "reduction": "Both candidate files passed the upstream parser. Stock submission verification is pending.",
-    "stock_run": "https://github.com/tharunekam/math-work/actions/runs/47996581027",
+    "reduction": "Both exact clean-fork files pass the upstream parser. First Windows invocation failed before Lean with a UTF-8 encoding error. Repaired Windows and clean Ubuntu checker runs pending. Local stock import preparation exited 2 before checking the target, reason: could not build imported module OMAReductions.R_Erdos39_erdos_39_R3.",
+    "stock_run": "https://github.com/tharunekam/math-work/actions/runs/48006979266",
     "mixed_radix": {
       "source": "research/PrimeCodeSidon.lean",
       "verified_commit": "6496aac00fc01029f256c474b9b54d8abbb63b1e",
@@ -66,14 +66,42 @@
       "statement": "One infinite Sidon set with eventual density at least N^(3/8), and the integer bounds for 3 through 8."
     },
     "alteration": {
-      "commit": "c8070028afee9571c4492328d05bd7c4f39c437c",
-      "source": "research/CollisionWitness.lean",
-      "theorems": [
-        "signed_residue_gap",
-        "collision_divisor",
-        "alteration_exponent"
+      "complete_deletion_estimate": "a6171cc3279c86c629438931af24e9df4ec887e4",
+      "density_arithmetic": "a1464a7be2fd02b49c7b9f8905bd3799d429d1a2",
+      "description": "Every genuinely discarded eligible label through height K lies in an explicit signed-divisor table with total at most (K+1)^2*2^(floor(2*K^2/5)+2). Prime supply and deletion inequalities imply the integer bounds k≤11. Both core results were checked by the locked compiler.",
+      "integrated_candidate": "c27efbaa9dc971bd8485e5b89d4ae08a13586eb5",
+      "integrated_run": 48007892332,
+      "integrated_status": "PENDING",
+      "barrier": "008917d17ae6d6ca6022284af9a6c2211f3f948b",
+      "barrier_scope": "At exponent 5/12 the present quotient-counting envelope permits more deleted labels on an infinite sequence of exact square-scale pairs than the prime supply exponent."
+    },
+    "stock_windows": "https://github.com/tharunekam/math-work/actions/runs/48005993196",
+    "submission": {
+      "branch": "batch/w9061618-erdos39-finite-window-compactness",
+      "base": "0aa280e36f1e529f6643d245454d6a81b5050795",
+      "head": "0ed230c3bf938c4fc8db1a3e846fdffc040d6a2f",
+      "tree": "3345ea679299bd03d0a683f22872003eac584863",
+      "files": [
+        {
+          "path": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+          "blob": "8651496cf8ec8516c3b955575e1d87f0608a3ea6",
+          "sha256": "f996af2b71e81656455d44e75c6632d0b5fa67a6a27d9459382c1fd21c8532e9"
+        },
+        {
+          "path": "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+          "blob": "39e5080c2fb172036013fdb6fe691043113bc82f",
+          "sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2"
+        }
       ],
-      "scope": "A repeated sum produces an explicitly bounded, divisible, nonzero integer. At c=7/17 the per-height candidate exponent is below the prime exponent."
+      "diff": [
+        "A\tproofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+        "A\treductions/Erdos39.erdos_39.R3.H2.R1.lean"
+      ]
+    },
+    "cofinal": {
+      "commit": "9251356d7ae94785212710ef379dd50ba7cea812",
+      "source": "research/CofinalCounts.lean",
+      "scope": "One infinite Sidon set has at least p positive members by 4p² for arbitrarily large p. At cofinal cutoffs the same set meets all bounds through an arbitrary prescribed K simultaneously. Complete native stock Lean theorem and positive duplicate-free counts. The exact Set.ncard adapter is submitted for independent checking."
     }
   },
   "related_research": {
