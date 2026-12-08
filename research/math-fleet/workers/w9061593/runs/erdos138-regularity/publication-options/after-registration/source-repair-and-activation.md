@@ -1,0 +1,5 @@
+# Cubic child for the three-file parent
+
+Use this packet if the original upstream batch lands its currently fetched parent blob `5ec5568343586c46e3d4a3438c0b75551b6c41b9`. This child splits four and five terms from all k≥6 without modifying an accepted file. The alternate H1 statement is byte-for-byte identical after its declaration name to the verified four-file H4 statement. Its proof is the full two-run, stock-accepted 7def0ab4 proof body, with only its import and final target rebound and the original Formal Conjectures license header added. The duplicate `R1` suffix of the signed option is intentional: these options have different, mutually exclusive required parent blobs.
+
+At 17:59 UTC on December 8 the original upstream REST and actually fetched Git pull head both advertised the three-file parent. Neither packet should be posted ahead of its own parent's publication. The original dated conditional-preflight JSON designates prior blobs and is preserved as a historical receipt; require the current exact stock result before publishing these updated bytes.

@@ -1,3 +1,18 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
 import OMAReductions.R_Erdos138_erdos_138_variants_upper_R2_H2_R1_H2_R1
 import Mathlib
 
@@ -1319,14 +1334,11 @@ theorem cubicEnergy_frequency_graph (f : K → ℝ) (hf : ∀ x, |f x| ≤ 1)
       (α / 2) ^ 8 ≤ graphQuadEnergy H φ := by
   classical
   obtain ⟨H, hH, hc⟩ := many_derivative_fourier f hf α hα hE
-  have hex (h : K) : ∃ χ : AddChar K ℂ,
-      h ∈ H → α / 2 ≤ Complex.normSq
-        (fourierCoeff (fun x => (derivative f h x : ℂ)) χ) := by
-    by_cases hh : h ∈ H
-    · obtain ⟨χ, hχ⟩ := hc h hh
-      exact ⟨χ, fun _ => hχ⟩
-    · exact ⟨0, fun hmem => False.elim (hh hmem)⟩
-  choose φ hφ using hex
+  let φ (h : K) : AddChar K ℂ :=
+    if hh : h ∈ H then (hc h hh).choose else 0
+  have hφ (h : K) (hh : h ∈ H) : α / 2 ≤ Complex.normSq
+      (fourierCoeff (fun x => (derivative f h x : ℂ)) (φ h)) := by
+    simpa only [φ, dif_pos hh] using (hc h hh).choose_spec
   have hs : (α / 2) * density H ≤ derivativeSignal f H φ := by
     unfold density derivativeSignal
     rw [Finset.mul_expect]
@@ -7020,7 +7032,7 @@ end source_CubicInverseCore
 
 section source_CubicFreezing
 
-/-!
+/-
 Degree-two phase freezing from the canonical Erdős 138 phase partition
 (merged PR #124769). This keeps the original Dirichlet and Heilbronn
 arguments and specializes the induction to roots of degree at most two.
@@ -8289,7 +8301,7 @@ end source_CubicFreezing
 
 section source_CubicStraightening
 
-/-!
+/-
 # Straightening a cyclic arithmetic progression
 
 After freezing a quadratic phase, its index set is partitioned into arithmetic
@@ -8527,7 +8539,7 @@ end source_CubicRuns
 
 section source_CubicAveraging
 
-/-!
+/-
 # Extracting an ordinary progression from an averaged cyclic cover
 
 The cyclic inverse sums over all translates of a progression. Consequently
@@ -8621,7 +8633,7 @@ end source_CubicParameters
 
 section source_CubicReserves
 
-/-! Numeric reserves for truncating and freezing the cubic inverse windows. -/
+/- Numeric reserves for truncating and freezing the cubic inverse windows. -/
 
 namespace E138Regularity.Cubic
 
@@ -9806,9 +9818,11 @@ end source_CubicFinal
 
 theorem OMA.solution : OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1_H2_R1.H1 := by
   classical
-  intro k hk M P floor reserve prime inside _ ψ fail
+  intro k hk
+  dsimp only
+  intro M P floor reserve prime inside upper ψ fail
   have pos : 0 < M :=
-    lt_of_lt_of_le (by positivity : 0 < 1024*k*2^k)
-      ((le_max_right (2^500) (1024*k*2^k)).trans floor)
+    lt_of_lt_of_le (by positivity : 0 < 2^500)
+      ((le_max_left (2^500) (1024*k*2^k)).trans floor)
   obtain ⟨W,len,gain⟩ := E138Regularity.Cubic.cubic_step hk ψ prime pos inside reserve fail
   exact ⟨W.start,W.step,W.len,W.positive,W.fit,len,gain⟩
