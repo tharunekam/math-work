@@ -69,4 +69,36 @@ theorem normConstant_nonzero (c : ℕ) : normConstant c ≠ 0 := by
   unfold normConstant
   omega
 
+
+/-- Translating an ordinary Fibonacci index by twice a displacement. -/
+theorem linear_difference (m d : ℕ) :
+    fibZ (m+2*d)-fibZ d*lucasZ (m+d)=cassiniValue d*fibZ m := by
+  rw [show m+2*d=m+d+d by omega, fib_add_plain (m+d) d]
+  unfold lucasZ
+  rw [fib_add_succ m d, fib_add_plain m d]
+  unfold cassiniValue
+  ring
+
+theorem square_difference (t d : ℕ) :
+    fibZ (t+d)^2-fibZ d*fibZ (2*t+d)=cassiniValue d*fibZ t^2 := by
+  rw [fib_add_plain t d, fib_add_plain (2*t) d, fib_double t, fib_double_succ t]
+  unfold cassiniValue
+  ring
+
+/-- A signed identity at every displacement gives a product at every even displacement. -/
+theorem signed_shift_difference (t d c : ℕ) :
+    shift (t+d) c-(-1:ℤ)^d*shift t c=fibZ d*(fibZ (2*t+d)+lucasZ (2*t+d+c)) := by
+  have h₁ := linear_difference (2*t+c) d
+  have h₂ := square_difference t d
+  rw [show 2*t+c+2*d=2*(t+d)+c by omega,
+    show 2*t+c+d=2*t+d+c by omega, cassini] at h₁
+  rw [cassini] at h₂
+  unfold shift
+  linear_combination h₁+h₂
+
+theorem even_shift_difference (t j c : ℕ) :
+    shift (t+2*j) c-shift t c=fibZ (2*j)*(fibZ (2*t+2*j)+lucasZ (2*t+2*j+c)) := by
+  have h := signed_shift_difference t (2*j) c
+  simpa [pow_mul] using h
+
 end A154258.Diagonal
