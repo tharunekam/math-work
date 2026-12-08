@@ -9,8 +9,11 @@ theorem swapped_powers {R : Type*} [CommMonoid R] {a b : R} {p E : ℕ}
     a ^ E = b ^ E := by
   obtain ⟨k, hk⟩ := hE
   have hbase : a ^ (p+1) = b ^ (p+1) := by
-    rw [pow_succ, pow_succ, ha, hb, mul_comm]
-  rw [hk, pow_mul, pow_mul, hbase]
+    calc
+      a ^ (p+1) = b * a := by rw [pow_succ, ha]
+      _ = a * b := mul_comm _ _
+      _ = b ^ (p+1) := by rw [pow_succ, hb]
+  simp only [hk, pow_mul, hbase]
 
 /-- A root of a monic quadratic sends any linear polynomial vanishing there
 to an explicit zero in the base ring after multiplication by its conjugate. -/
