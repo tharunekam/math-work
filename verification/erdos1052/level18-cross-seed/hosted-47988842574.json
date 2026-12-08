@@ -1,0 +1,192 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "hosted": {
+    "run_id": 47988842574,
+    "job_id": 147215845019,
+    "artifact_id": 16224237551,
+    "artifact_sha256": "4623248c4dc0c61e7fee449df12f6ccffaffc270e032dbd0db75cd757af9a177",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47988842574/job/147215845019",
+    "outcome": "The canonical import, three W154 modules, and original 23-case assertion compiled. That assertion passed independent kernel replay. The separate audit emitted both allowed axiom reports but exited 1 on its missing module docstring. This historical run did not build the 263-case assertion.",
+    "bindings": {
+      "evidence_commit": "ca93e8ff0d7cd609d7bbfa2b23bda0bc53b792ac",
+      "canonical_commit": "14ebec77f56fa7c0ff364ff67653f77ea794cd93",
+      "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "sources": {
+        "research/math-fleet/workers/w154/valuation53/Repeated53Levels.lean": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5",
+        "research/math-fleet/workers/w154/valuation53/UnitaryOrdinaryPaths.lean": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+        "research/math-fleet/workers/w154/valuation53/Unitary53OddPaths.lean": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+        "lemmas/Level18CrossSeed.lean": "c812c10ed985bc7f9e15bee0747b990983b4cd74862dd19e6db49fd642251486"
+      }
+    },
+    "commands": [
+      {
+        "command": [
+          "lake",
+          "build",
+          "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "5c4a2453ab969fe02ef2830a2b83d6b355ed559505bc755fa5c6d2fee5aaa175"
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Repeated53Levels.olean",
+          "Repeated53Levels.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "UnitaryOrdinaryPaths.olean",
+          "UnitaryOrdinaryPaths.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Unitary53OddPaths.olean",
+          "Unitary53OddPaths.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "Level18CrossSeed.olean",
+          "Level18CrossSeed.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "leanchecker",
+          "Level18CrossSeed"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "'Level18CrossSeed.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\nAudit.lean:2:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'Level18CrossSeed.meeting_paths' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    ],
+    "original_audit": "import Level18CrossSeed\n#print axioms Level18CrossSeed.exclusions\n#print axioms Level18CrossSeed.meeting_paths\n"
+  },
+  "local": {
+    "reference_before_edit": "27705e24d39e7fc7a792fc518661e70d3204f3cd",
+    "pinned_linter_module": "FormalConjecturesUtil.Linters.ModuleDocstringLinter",
+    "pinned_linter_source_sha256": "8db2f62a69a23b4d8a88f82925cc215c2e9039b9d37089ba4306c06e0ea67612",
+    "linter_source_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "linter_compile_command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "FormalConjecturesUtil/Linters/ModuleDocstringLinter.olean",
+      "FormalConjecturesUtil/Linters/ModuleDocstringLinter.lean"
+    ],
+    "linter_compile_exit_code": 0,
+    "linter_compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "scope": "Standalone regression of the audit source expressions from both checked-in drivers, using the exact unmodified linter and a theorem from core. These checks do not elaborate the 263-case theorem.",
+    "driver_comparison": [
+      {
+        "driver": "verification/erdos1052/level18-cross-seed/replay.py",
+        "version": "old",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "ReplayOldAudit.lean"
+        ],
+        "generated_source": "import FormalConjecturesUtil.Linters.ModuleDocstringLinter\n#print axioms Nat.add_comm\n",
+        "exit_code": 1,
+        "stdout": "'Nat.add_comm' does not depend on any axioms\nReplayOldAudit.lean:2:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+        "stderr": ""
+      },
+      {
+        "driver": "verification/erdos1052/level18-cross-seed/replay.py",
+        "version": "fixed",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "ReplayFixedAudit.lean"
+        ],
+        "generated_source": "import FormalConjecturesUtil.Linters.ModuleDocstringLinter\n\n/-! Axiom audit for the level-18 exclusion theorems. -/\n\n#print axioms Nat.add_comm\n",
+        "exit_code": 0,
+        "stdout": "'Nat.add_comm' does not depend on any axioms\n",
+        "stderr": ""
+      },
+      {
+        "driver": "verification/erdos1052/level18-cross-seed/extended.py",
+        "version": "old",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "ExtendedOldAudit.lean"
+        ],
+        "generated_source": "import FormalConjecturesUtil.Linters.ModuleDocstringLinter\n#print axioms Nat.add_comm\n",
+        "exit_code": 1,
+        "stdout": "'Nat.add_comm' does not depend on any axioms\nExtendedOldAudit.lean:2:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+        "stderr": ""
+      },
+      {
+        "driver": "verification/erdos1052/level18-cross-seed/extended.py",
+        "version": "fixed",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "ExtendedFixedAudit.lean"
+        ],
+        "generated_source": "import FormalConjecturesUtil.Linters.ModuleDocstringLinter\n\n/-! Axiom audit for FormalConjecturesUtil.Linters.ModuleDocstringLinter. -/\n\n#print axioms Nat.add_comm\n",
+        "exit_code": 0,
+        "stdout": "'Nat.add_comm' does not depend on any axioms\n",
+        "stderr": ""
+      }
+    ],
+    "generation": {
+      "before": "6ab15049b7556177f2f4f6449b6ba4c47d0ae63d65230f2404fea4268b458327",
+      "after": "96529a479352cbe15f25798ca7f36ab097c505434cb41f1b365675bda54bd6df",
+      "additional_source_line": "/-! Exclude the 263 recorded classes for the exponent of the repeated odd prime 53. -/",
+      "canonical_proof_body_unchanged": true,
+      "generator": "verification/erdos1052/level18-cross-seed/extended/render_full.py"
+    }
+  }
+}

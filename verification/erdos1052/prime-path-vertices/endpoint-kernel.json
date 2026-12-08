@@ -1,0 +1,45 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathEndpointWords.lean",
+  "source_sha256": "1c1fb2f1de361018c902787c88c1c8822961214231e5c628db3b9c878448742c",
+  "object_sha256": "7c1c6b90a29ee8eb2e53817440d6d3d13d19b2d1895fc5982d61c3457b127843",
+  "scope": "Complete endpoint-multiplier classification for any list of integers at least two from 3 to 3, 11, 43 and from 7 to 13.",
+  "audit": "prelude\nimport PrimePathEndpointWords\n#print axioms PrimePathEndpointWords.to_three\n#print axioms PrimePathEndpointWords.to_eleven\n#print axioms PrimePathEndpointWords.to_fortythree\n#print axioms PrimePathEndpointWords.to_thirteen\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathEndpointWords.olean",
+        "PrimePathEndpointWords.lean"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathEndpointWords"
+      ],
+      "exit_code": 0,
+      "output": "replaying PrimePathEndpointWords\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "output": "'PrimePathEndpointWords.to_three' depends on axioms: [propext, Quot.sound]\n'PrimePathEndpointWords.to_eleven' depends on axioms: [propext, Quot.sound]\n'PrimePathEndpointWords.to_fortythree' depends on axioms: [propext, Quot.sound]\n'PrimePathEndpointWords.to_thirteen' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "verdict": "passed"
+}
