@@ -4007,15 +4007,44 @@ theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   exact impossible h uniq factor ou (mem_pf h.2.ne' Nat.prime_two div2)
     (mem_pf h.2.ne' (by norm_num) hn13) hp
 
+/-- One proper divisor for each composite in the progression 8k+1 below 4097.
+Zero marks either 1 or an entry resolved by the prime table. -/
+private def factors : Array ℕ := #[0,3,0,5,3,0,7,3,5,0,3,0,0,3,0,11,3,0,5,3,7,13,3,5,0,3,11,7,3,0,0,3,0,5,3,0,17,3,5,0,3,7,0,3,0,19,3,13,5,3,0,0,3,5,0,3,0,0,3,11,13,3,7,5,3,0,23,3,5,7,3,0,0,3,0,0,3,0,5,3,0,11,3,5,0,3,13,17,3,23,7,3,11,5,3,0,0,3,5,13,3,0,19,3,7,29,3,0,5,3,0,7,3,5,11,3,0,0,3,0,31,3,0,5,3,7,0,3,5,0,3,0,7,3,29,23,3,0,5,3,19,0,3,5,0,3,7,11,3,0,0,3,0,5,3,17,0,3,5,19,3,0,0,3,13,0,3,7,5,3,0,37,3,5,7,3,0,13,3,0,11,3,31,5,3,0,0,3,5,17,3,11,29,3,0,7,3,19,5,3,0,0,3,5,23,3,17,0,3,7,41,3,0,5,3,0,7,3,5,0,3,29,0,3,11,0,3,23,5,3,7,43,3,5,0,3,0,7,3,0,17,3,13,5,3,37,11,3,5,0,3,7,0,3,19,13,3,11,5,3,0,0,3,5,0,3,0,0,3,0,0,3,7,5,3,31,47,3,5,7,3,13,37,3,0,0,3,0,5,3,11,17,3,5,13,3,23,0,3,0,7,3,0,5,3,0,31,3,5,0,3,19,11,3,7,0,3,43,5,3,13,7,3,5,0,3,0,0,3,0,19,3,0,5,3,7,0,3,5,0,3,0,7,3,0,11,3,0,5,3,0,53,3,5,0,3,7,0,3,13,43,3,0,5,3,23,29,3,5,0,3,0,13,3,41,0,3,7,5,3,0,0,3,5,7,3,0,19,3,11,0,3,0,5,3,29,0,3,5,31,3,0,0,3,53,7,3,0,5,3,17,11,3,5,0,3,0,47,3,7,0,3,11,5,3,19,7,3,5,0,3,0,0,3,23,59,3,13,5,3,7,0,3,5,11,3,43,7,3,0,13,3,0,5,3,11,41,3,5,0,3,7,0,3,47,61,3,37,5,3,0,0,3,5,0,3,13,11,3,0,23,3,7,5,3,0,0,3,5,7,3,0,31,3,59,17,3,41,5,3,0,19,3,5,37,3,0,0,3,0,7,3]
+private def verified (k : ℕ) : Bool :=
+  let p := 8*k+1
+  let d := factors[k]?.getD 0
+  decide ((2 ≤ d ∧ d < p ∧ p % d = 0) ∨ p = 1 ∨ p ∈ forbidden ∨ p = 2657 ∨ p = 3761)
+
+set_option maxHeartbeats 4000000 in
+private theorem all_rows : (List.range 512).all verified = true := by decide +kernel
+
+set_option maxHeartbeats 4000000 in
+private theorem covered_residues : ∀ j : Fin 4097, j.val.Prime → j.val % 8 = 1 →
+    j.val ∈ forbidden ∨ j.val = 2657 ∨ j.val = 3761 := by
+  intro j hp res
+  let k := j.val/8
+  let d := factors[k]?.getD 0
+  have bound := j.isLt
+  have hk : k < 512 := by dsimp [k]; omega
+  have eqn : 8*k+1 = j.val := by dsimp [k]; omega
+  have hr := List.all_eq_true.mp all_rows k (List.mem_range.mpr hk)
+  change decide ((2 ≤ d ∧ d < 8*k+1 ∧ (8*k+1) % d = 0) ∨ 8*k+1 = 1 ∨
+    8*k+1 ∈ forbidden ∨ 8*k+1 = 2657 ∨ 8*k+1 = 3761) = true at hr
+  have cases := of_decide_eq_true hr
+  rw [eqn] at cases
+  rcases cases with ⟨hd, lt, hm⟩ | one | rest
+  · rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hm) with h | h <;> omega
+  · have := hp.two_le
+    omega
+  · exact rest
+
 set_option maxHeartbeats 4000000 in
 /-- The only prime divisors 1 modulo 8 that remain through 4096. -/
 theorem finite_alternatives {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
     (binary : padicValNat 2 n = 2*m) (om : Odd m) (hp : p.Prime) (hd : p ∣ m)
     (le : p ≤ 4096) (res : p % 8 = 1) : p = 2657 ∨ p = 3761 := by
-  have table : ∀ j : Fin 4097, j.val.Prime → j.val % 8 = 1 →
-      j.val ∈ forbidden ∨ j.val = 2657 ∨ j.val = 3761 := by decide +kernel
-  rcases table ⟨p, by omega⟩ hp res with mem | rest
+  rcases covered_residues ⟨p, by omega⟩ hp res with mem | rest
   · exact (excludes h uniq hn13 binary om mem hd).elim
   · exact rest
 
