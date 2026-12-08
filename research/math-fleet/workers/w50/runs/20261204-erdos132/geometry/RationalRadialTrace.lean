@@ -4,6 +4,8 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.Linarith
 
+open scoped NumberField
+
 namespace Erdos132.RadialTrace
 
 /-- A spoke equal to a host chord satisfies a monic equation over the algebraic integers. -/
@@ -83,6 +85,36 @@ theorem two_traces {K : Type*} [Field K] [NumberField K] {a b : K}
     apply σ.injective
     simp [hx, hx']
   exact ⟨htwo, by rw [h, htwo]; norm_num⟩
+
+
+/-- Every embedding sends a root of unity to the unit circle, so its reciprocal
+trace is real and lies between −2 and 2. -/
+theorem embedding_trace {K : Type*} [Field K] (σ : K →+* ℂ) {z : K} {n : ℕ}
+    (hn : n ≠ 0) (hz : z ^ n = 1) :
+    ∃ t : ℝ, σ (z + z⁻¹) = (t : ℂ) ∧ -2 ≤ t ∧ t ≤ 2 := by
+  have hp : (σ z) ^ n = 1 := by rw [← map_pow, hz, map_one]
+  have hu := Complex.norm_eq_one_of_pow_eq_one hp hn
+  have hh := Complex.abs_re_le_norm (σ z)
+  rw [hu, abs_le] at hh
+  refine ⟨2 * (σ z).re, ?_, by linarith [hh.1], by linarith [hh.2]⟩
+  rw [map_add, map_inv₀, Complex.inv_eq_conj hu, Complex.add_conj]
+
+/-- A number-field version with no conjugate bounds left as hypotheses. -/
+theorem two_root_traces {K : Type*} [Field K] [NumberField K] {u v : K} {m n : ℕ}
+    (hm : 0 < m) (hn : 0 < n) (hu : u ^ m = 1) (hv : v ^ n = 1)
+    (h : v + v⁻¹ = 2 * (u + u⁻¹) - 3) :
+    (u + u⁻¹ = 1 ∧ v + v⁻¹ = -1) ∨ (u + u⁻¹ = 2 ∧ v + v⁻¹ = 1) := by
+  have iu : IsIntegral ℤ u := IsIntegral.of_pow hm (by rw [hu]; exact isIntegral_one)
+  have iui : IsIntegral ℤ u⁻¹ :=
+    IsIntegral.of_pow hm (by rw [inv_pow, hu, inv_one]; exact isIntegral_one)
+  apply two_traces (iu.add iui) h
+  intro σ
+  obtain ⟨x, hx, _, xhi⟩ := embedding_trace σ hm.ne' hu
+  obtain ⟨y, hy, ylo, _⟩ := embedding_trace σ hn.ne' hv
+  exact ⟨x, y, hx, hy, xhi, ylo⟩
+
+#print axioms embedding_trace
+#print axioms two_root_traces
 
 #print axioms radius_integral
 #print axioms rational_radius
