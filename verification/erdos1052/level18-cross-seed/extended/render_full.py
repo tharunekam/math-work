@@ -7,7 +7,9 @@ rows=table['rows'];cert={int(k):v for k,v in table['lucas'].items()}
 primes=sorted({p for row in rows for sub in row['paths'] for p in sub}|{row['r'] for row in rows})
 def ls(items):return '['+', '.join(str(x) for x in items)+']'
 def pterm(p):return f'prime_{p}' if p>=1000 else f'(by norm_num : Nat.Prime {p})'
-L=['import Unitary53OddPaths','import ExtendedSeed53','','namespace Extended53','',
+L=['import Unitary53OddPaths','import ExtendedSeed53','',
+   '/-! Exclude the 263 recorded classes for the exponent of the repeated odd prime 53. -/',
+   'namespace Extended53','',
    'set_option maxRecDepth 20000','']
 for p,c in sorted(cert.items()):
     qp=c['factors']

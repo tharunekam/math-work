@@ -69,7 +69,8 @@ def replay(module, namespace, dependencies, required):
             receipt["declarations"] = sorted(expected)
             run("compile", ["lean", "-j1", "-DwarningAsError=true", "-o", module + ".olean", source.name])
             run("kernel", ["leanchecker", module])
-            audit = "import " + module + "\n" + "".join("#print axioms " + n + "\n" for n in sorted(expected))
+            audit = (f"import {module}\n\n/-! Axiom audit for {module}. -/\n\n"
+                     + "".join(f"#print axioms {name}\n" for name in sorted(expected)))
             audit_file = module + "Audit.lean"
             (work / audit_file).write_text(audit)
             (dest / audit_file).write_text(audit)

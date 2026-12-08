@@ -1,6 +1,7 @@
 import Unitary53OddPaths
 import ExtendedSeed53
 
+/-! Exclude the 263 recorded classes for the exponent of the repeated odd prime 53. -/
 namespace Extended53
 
 set_option maxRecDepth 20000

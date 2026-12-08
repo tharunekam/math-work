@@ -96,7 +96,8 @@ source = '\n'.join((stage / (module + '.lean')).read_text() for module in owned)
 public_names = re.findall(r'^(?:theorem|lemma) ([A-Za-z0-9_]+)', source, re.M)
 expected = {name for module in owned for name in audits[module]}
 assert sorted(public_names) == sorted(n.split('.')[-1] for n in expected)
-audit = 'import ' + target + '\n' + ''.join(f'#print axioms {n}\n' for n in sorted(expected))
+audit = (f'import {target}\n\n/-! Axiom audit for the level-18 exclusion theorems. -/\n\n'
+         + ''.join(f'#print axioms {name}\n' for name in sorted(expected)))
 (stage / 'Audit.lean').write_text(audit)
 (results / 'Audit.lean').write_text(audit)
 log = run('axioms', ['lean', '-j1', '-DwarningAsError=true', 'Audit.lean'], stage, env)
