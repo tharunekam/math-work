@@ -24,18 +24,18 @@ jobs:
           path: harness
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w9061606
-      - name: Read the exact fork commit
+      - name: Read the canonical base of the exact submission
         id: pins
         shell: pwsh
         run: |
           $pins = Get-Content -Raw -Encoding utf8 harness/research/math-fleet/workers/w9061606/clean-fork/inputs.json | ConvertFrom-Json
-          if ($pins.head -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid fork head' }
-          "head=$($pins.head)" >> $env:GITHUB_OUTPUT
+          if ($pins.base -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid canonical base' }
+          "base=$($pins.base)" >> $env:GITHUB_OUTPUT
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: tharunekam/open-math-agents
-          ref: ${{ steps.pins.outputs.head }}
-          fetch-depth: 2
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.base }}
+          fetch-depth: 1
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -46,6 +46,8 @@ jobs:
             /reductions/Erdos1191.erdos_1191.parts.i.R2.lean
             /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean
             /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean
+      - name: Reconstruct and authenticate the exact two-parent submission commit
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061606/clean-fork/materialize.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
