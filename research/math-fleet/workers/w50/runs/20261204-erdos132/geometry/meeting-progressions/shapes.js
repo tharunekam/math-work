@@ -1,0 +1,11 @@
+'use strict';
+const G=require('../centered-square/affine-words.js'),B=require('../four-six-ruler/observer-bank.js'),R=require('../four-six-ruler/double-real.js'),I=require('../six-higher-model-nine-real-census.js');
+function shape(mixed){const pins=[[0,0],[1,0],[mixed?-1:2,0],[0,1],[0,2]],L=[],radius=[];for(let i=1;i<5;i++)for(let j=0;j<i;j++){const x=BigInt(pins[i][0]-pins[j][0]),y=BigInt(pins[i][1]-pins[j][1]),p=[x*x,y*y,2n*x*y];let k=L.findIndex(q=>q.join()===p.join());if(k<0){k=L.length;L.push(p);}if(!j)radius.push(k);}return {L,radius};}
+const fixed=q=>q.slice(1).every(x=>!x);
+function identity(d){return {D:1n,free:Array.from({length:d},(_,i)=>i+1),forms:Array.from({length:d},(_,i)=>[0n,...Array.from({length:d},(_,j)=>i===j?1n:0n)])};}
+function classify(mixed){const sh=shape(mixed),seen=new Set(),out=[];function go(l){const id=l.map(q=>q[1].join()).join('|');if(seen.has(id))return;seen.add(id);const s=l.length?G.section(l):identity(2),[T,C]=s.forms,D=s.D,L=sh.L.map(q=>G.pull(q,s));if(fixed(T)&&(T[0]<=0n||!mixed&&T[0]>D)||mixed&&fixed(C)&&C[0]<0n||fixed(T)&&fixed(C)&&C[0]*C[0]>=T[0]*D||L.some(q=>fixed(q)&&q[0]<=0n))return;
+ const bank=[],ids=L.map(p=>{let i=bank.findIndex(q=>q.join()===p.join());if(i<0){i=bank.length;bank.push(p);}return i;}),k=bank.length,extra=8-k,pad=p=>p.concat(Array(extra).fill(0n)),cap=Array(8).fill(4);
+ for(const j of sh.radius)cap[ids[j]]--;const seed={D,T:pad(T),C:pad(C),L:[...bank.map(pad),...Array.from({length:extra},(_,i)=>[...Array(s.free.length+1).fill(0n),...Array.from({length:extra},(_,j)=>i===j?D:0n)])],cap,dim:s.free.length+extra,mixed,k};out.push({l,seed});
+ for(let i=0;i<L.length;i++)for(let j=0;j<i;j++){if(fixed(G.sub(L[i],L[j])))continue;const r=G.rref([...l.map(q=>q[1]),G.sub(sh.L[i],sh.L[j])]);if(r)go(r);}}go([]);return out;}
+function rootBank(){const bank=R.realBank(),rational=[];for(const a of [0n,1n]){const p=[-a,1n],r={I:I.int(a),p,k:p.join()};r.all=[r];rational.push(r);}return {roots:p=>p.length>1?[...bank.roots(p),...rational.filter(t=>!B.P.atZ(p,t.I[0]/I.S))]:[]};}
+module.exports={identity,shape,classify,rootBank};if(require.main===module)for(const m of [false,true]){const a=classify(m),count={};for(const z of a){const k=[z.seed.k,z.seed.dim].join();count[k]=(count[k]||0)+1;}console.log(m,a.length,count);}
