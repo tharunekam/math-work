@@ -1,0 +1,58 @@
+{
+  "toolchain": "Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "session": "sess-20261208-2233-2b25",
+  "modules": [
+    {
+      "module": "PrimePathAllExponentUniqueness",
+      "compilation": {
+        "module": "PrimePathAllExponentUniqueness",
+        "source_sha256": "cff629c981a9bcce7ba23544de9faf2b76aaa2977afd888311ccd9febfe8dbca",
+        "command": [
+          "lean",
+          "-j1",
+          "-M1024",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathAllExponentUniqueness.olean",
+          "PrimePathAllExponentUniqueness.lean"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "olean_sha256": "763c4375d43ef02db3ec64c64a3e4c592d28bf79dc859a0e74cf5d5c713972f7"
+      },
+      "kernel": {
+        "command": [
+          "leanchecker",
+          "-v",
+          "PrimePathAllExponentUniqueness"
+        ],
+        "exit_code": 0,
+        "output": "replaying PrimePathAllExponentUniqueness\n"
+      },
+      "axiom_audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M1024",
+          "-DwarningAsError=true",
+          "PrimePathAllExponentUniquenessAudit.lean"
+        ],
+        "exit_code": 0,
+        "output": "'PrimePathAllExponentUniqueness.unique_paths' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathAllExponentUniqueness.binary_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "axioms": {
+        "PrimePathAllExponentUniqueness.unique_paths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimePathAllExponentUniqueness.binary_scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
