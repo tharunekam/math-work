@@ -10,6 +10,15 @@ function real(f){
  for(const p of [[0n,1n],[1n,-1n],[1n,1n],[2n,1n],[-2n,1n],[-1n,3n]])if(q.length>1){const w=divZ(q,p);if(w)q=w;}
  if(q.length<2)return [];return isolates(q).filter(v=>v[0]>=0n&&v[1]<=S).map(I=>({p:q.map(String),I:I.map(String)}));
 }
+function rootUnion(){
+ const cells=new Map(),common=new Map();
+ function include(r){const id=r.I.join(),old=cells.get(id);if(old&&old.p.join()!==r.p.join()){
+  const key=[old.p.join(),r.p.join()].sort().join('|');if(!common.has(key)){const g=gcdZ(old.p.map(BigInt),r.p.map(BigInt));common.set(key,new Set(real(g).map(v=>v.I.join())));}
+  if(!common.get(key).has(id))throw Error('different roots in the same dyadic cell');}
+  if(!old||old.p.length>r.p.length)cells.set(id,r);
+ }
+ return {include,values:()=>[...cells.values()]};
+}
 function census(){
  const rows=R.lowBank(),triples=R.genericTriple(rows),pool=new Map(),lookup=new Map();
  for(const a of [...R.old,...rows.flatMap(p=>p.extras)])lookup.set(R.key(a),a);
@@ -23,7 +32,7 @@ function census(){
   hist[count]=(hist[count]||0)+1;maximum=Math.max(maximum,count);
  }
  if(maximum>=9)throw Error('unresolved generic ruler');
- const bins=new Map();for(const p of pool.values())for(const r of real(p)){const k=r.I.join(',');if(!bins.has(k)||bins.get(k).p.length>r.p.length)bins.set(k,r);}
- return {forms:tags.length,orbits:rows.length,genericTriples:triples.length,genericMaximum:maximum,genericHistogram:hist,polynomials:pool.size,roots:[...bins.values()]};
+ const bins=rootUnion();for(const p of pool.values())for(const r of real(p))bins.include(r);
+ return {forms:tags.length,orbits:rows.length,genericTriples:triples.length,genericMaximum:maximum,genericHistogram:hist,polynomials:pool.size,roots:bins.values()};
 }
-module.exports={census,geometry,real};
+module.exports={census,geometry,real,rootUnion};
