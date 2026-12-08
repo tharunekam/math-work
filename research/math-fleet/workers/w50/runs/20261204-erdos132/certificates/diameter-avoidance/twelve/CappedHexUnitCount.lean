@@ -67,7 +67,7 @@ theorem hex_excludes_of_unit_spoke {A : Finset Plane} {x : Nat → Plane} {R : N
     have hit : dist p (site (mate p)) = R 0 := by
       simpa only [site,mate,dif_pos hp] using (spoke p hp).choose_spec
     exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨inside,ctx.inSet (memSite (mate p)),
-      fun eq => away (eq ▸ memSite (mate p))⟩,hit⟩
+      fun eq => away (eq.symm ▸ memSite (mate p))⟩,hit⟩
   have disj : Disjoint internal arms := by
     apply Finset.disjoint_left.mpr
     intro e he ha
