@@ -1,0 +1,37 @@
+# An upper bound on the degrees attainable at square checkpoints
+
+Let A(n) count the elements in [1,n] of a Sidon set, with uniqueness of unordered sums including doubles. This argument applies to finite sets, so it constrains each witness in the remaining sparse Erdős 39 criterion.
+
+**Window bound.** Put N(j)=2^(j²). If 1≤J<K and K²≤2J², then
+
+    Σ_{j=J+1}^K A(N(j))²/N(j) < 10.
+
+Consequently, if d(j)>2 on the entire window and one set satisfies N(j)^(d(j)−2) ≤ A(N(j))^(2d(j)) there, then its schedule obeys
+
+    Σ_{j=J+1}^K 2^(−2j²/d(j)) < 10.
+
+In particular, if an integer r≥1 satisfies r·d(j)≥j² and d(j)>2 throughout the window, then K−J < 10·4^r. For K=floor(sqrt(2)J) with K−J>10, some j in the window has d(j)<2j²/log₂((K−J)/10). This excludes uniformly faster schedules and is compatible with many slowly divergent ones.
+
+## Difference count
+
+All positive differences between distinct members of A are distinct. Indeed x−y=u−v>0 implies x+v=u+y, and exchanging endpoints in the trivial reversed case would force x=y. Therefore b=A(n) satisfies b(b−1)≤2(n−1). For b≥2 this gives b²≤2b(b−1)≤4n. For b≤1 the same b²≤4n follows directly when n≥1.
+
+Fix W=N(J) and partition [1,W²] into W consecutive intervals of W integers each. Let c_i count A in interval i. All within-interval positive differences taken over every interval together are distinct and at most W−1. Hence Σ_i c_i(c_i−1)≤2(W−1). Since A(W²)≤2W, we have Σ_i c_i²≤4W−2≤4W.
+
+## Shell estimate
+
+Every N(j) under consideration is a multiple of W, and N(K)≤W². Write H_j=A(N(j))−A(N(j−1)). The interval (N(j−1),N(j)] is the disjoint union of at most N(j)/W complete blocks. Cauchy–Schwarz gives
+
+    H_j² / N(j) ≤ (1/W) Σ_{i in that shell} c_i².
+
+Summing disjoint shells yields Σ H_j²/N(j) ≤ 4. Meanwhile A(N(j−1))²≤4N(j−1). Applying (u+v)²≤2u²+2v² and summing now gives
+
+    Σ A(N(j))²/N(j) ≤ 8 + 8 Σ 2^(−(2j−1)).
+
+Since J≥1, the last geometric series is at most Σ_{j≥2} 2^(−(2j−1)) = 1/6. The left side is at most 28/3, hence strictly less than 10.
+
+## Consequence for arbitrary finite horizons
+
+Take the finite witness at m=N(K). From its degree-k bound with k>2, raising to the positive reciprocal k gives A(N(j))²/N(j) ≥ N(j)^(−2/k). If r·k≥j² this is at least 4^(−r). Summing proves the integer restriction. An all-horizons choice of d therefore has this restriction for every window, even when the Sidon set is chosen afresh for each horizon. No compactness or single infinite witness is needed for the restriction.
+
+The proof uses the classical short-difference method behind upper bounds for infinite Sidon sequences. The specific conclusion here concerns the degree schedule in the square-checkpoint reduction. This is a necessary condition. The existence of an admissible divergent schedule and witnesses at all finite horizons remains open.
