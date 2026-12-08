@@ -52,8 +52,8 @@ for seq,row in byseq.items():
     registered=wanted[seq]
     assert row["path"]==registered["path"] and row["handle"]=="tharunekam"
     assert (row["gitBlob"],row["sha256"])==expected[row["path"]]
-    raw=(pathlib.Path("intake")/registered["source"]).read_bytes()
-    verdict_raw=(pathlib.Path("intake")/registered["receipt"]).read_bytes()
+    raw=subprocess.check_output(["git","-C","intake","cat-file","blob","HEAD:"+registered["source"]])
+    verdict_raw=subprocess.check_output(["git","-C","intake","cat-file","blob","HEAD:"+registered["receipt"]])
     assert hashlib.sha256(raw).hexdigest()==registered["sha256"]
     assert hashlib.sha1(("blob "+str(len(raw))+"\x00").encode()+raw).hexdigest()==registered["blob"]
     assert hashlib.sha256(verdict_raw).hexdigest()==registered["receipt_sha256"]
