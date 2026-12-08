@@ -1,0 +1,73 @@
+{
+  "observed_utc": "2026-12-08T07:48:56Z",
+  "verified_local_artifact_digests": true,
+  "jobs": [
+    {
+      "run": 47997595667,
+      "job": 147244651427,
+      "artifact_id": 16144444145,
+      "sha256": "882f7bcde67e163ea5e3364ac5bfef8abdd1cf5ec00a9f8c1c39c80fe3f8ba00",
+      "size": 10571,
+      "exit": 0,
+      "source": "3682204067c1fc9085f0f8635bfee3396a9bcf6b",
+      "tree": "f65f294af696330cb42ebc0ca4f45938503d257c",
+      "checked": [
+        "FiniteShell",
+        "Shell16Numbers",
+        "Shell16Row002",
+        "Shell16Row080",
+        "CertifiedProthRoots",
+        "ElementaryEC",
+        "ElementaryECReplay",
+        "Shell16Prime000Checked"
+      ],
+      "scope": "Successful eight-module Windows pilot only. All eight source and axiom checks accepted; not a full 852-file acceptance.",
+      "exact_relevant_log_lines": [
+        "2026-12-08T07:23:55.2963147Z HEAD is now at 3682204 A154258: fix both Lean index comparisons after all four Proth root proofs compile in the native kernel (0 sorry)",
+        "2026-12-08T07:26:50.5153550Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "2026-12-08T07:27:23.4181859Z FiniteShell exit 0 ",
+        "2026-12-08T07:27:24.1885938Z ElementaryEC exit 0 ",
+        "2026-12-08T07:27:48.6644727Z FiniteShell-audit exit 0 'A154258.FiniteShell.complete_shell' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:27:49.4371279Z ElementaryEC-audit exit 0 'A154258.ElementaryEC.prime_of_reduced_points' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:28:17.7518480Z ElementaryECReplay exit 0 ",
+        "2026-12-08T07:28:37.2856261Z Shell16Numbers exit 0 ",
+        "2026-12-08T07:28:43.5098963Z ElementaryECReplay-audit exit 0 'Hex.ECPP.natPrime_of_elementaryStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:29:02.4493982Z Shell16Numbers-audit exit 0 'A154258.Shell16Table.correct_fibonacci' depends on axioms: [propext, Quot.sound]",
+        "2026-12-08T07:29:12.4441405Z Shell16Prime000Checked exit 0 ",
+        "2026-12-08T07:29:30.6708182Z Shell16Row002 exit 0 ",
+        "2026-12-08T07:29:37.5596899Z Shell16Prime000Checked-audit exit 0 'A154258.Shell16Prime000.step010' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:29:55.8651992Z Shell16Row002-audit exit 0 'A154258.Shell16Table.Shell16Row002.checked' depends on axioms: [propext]",
+        "2026-12-08T07:30:06.3549562Z CertifiedProthRoots exit 0 ",
+        "2026-12-08T07:30:29.4388584Z Shell16Row080 exit 0 ",
+        "2026-12-08T07:30:35.3728296Z CertifiedProthRoots-audit exit 0 'A154258.CertifiedProth.obstruction_root_16_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:30:35.3730159Z 'A154258.CertifiedProth.obstruction_root_32_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:30:35.3731728Z 'A154258.CertifiedProth.obstruction_root_64_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:30:35.3733297Z 'A154258.CertifiedProth.obstruction_root_128_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-08T07:30:53.6036610Z Shell16Row080-audit exit 0 'A154258.Shell16Table.Shell16Row080.checked' depends on axioms: [propext]"
+      ],
+      "raw_log_bytes_or_chars": 50540
+    },
+    {
+      "run": 48002661573,
+      "job": 147261303809,
+      "artifact_id": 16145682230,
+      "sha256": "d68302ff0c23872c1879f571bc4940788c9159651d7bf07470b6daf5992fb783",
+      "size": 1451,
+      "exit": 1,
+      "scope": "Failed KernelPratt.lean:24 in cons.true; unused pow_two and missing pow_zero normalization. Foreground owns the second shell, so no concurrent source mutation. Suggested candidate repair remove unused pow_two and use pow_zero in simp only list; recheck actual source.",
+      "lean": "4.33.1 x86_64-w64-windows-gnu",
+      "exact_relevant_log_lines": [
+        "2026-12-08T07:28:54.2854982Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "2026-12-08T07:29:03.5937732Z KernelPratt exit 1 KernelPratt.lean:24:4: error: unsolved goals",
+        "2026-12-08T07:29:03.5938051Z case cons.true",
+        "2026-12-08T07:29:03.5945341Z ⊢ ↑a ^ value bs * ↑a ^ value bs * ↑a = (↑a ^ value bs) ^ 0 * ↑a ^ value bs * ↑a ^ value bs * ↑a",
+        "2026-12-08T07:29:03.5945991Z   pow_two",
+        "2026-12-08T07:29:03.5946515Z   [apply] simp only [modPow, value, ZMod.natCast_mod, Nat.cast_mul, ih, pow_succ, pow_mul]",
+        "2026-12-08T07:29:03.6038536Z     if failures: raise RuntimeError(str(failures))",
+        "2026-12-08T07:29:03.6082500Z RuntimeError: [\"RuntimeError('KernelPratt')\"]",
+        "2026-12-08T07:29:04.0371583Z ##[error]Process completed with exit code 1."
+      ],
+      "raw_log_bytes_or_chars": 48899
+    }
+  ]
+}
