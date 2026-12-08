@@ -1,0 +1,52 @@
+name: Erdős 687 finite 157 profiles
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061615
+    paths:
+      - 'research/math-fleet/workers/w9061615/finite157/lean/**'
+      - 'research/math-fleet/workers/w9061615/finite157/run-lean.sh'
+      - '.github/workflows/w9061615-finite157.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061615/finite157/
+      - name: Replay the exact integer certificates and regenerate the Lean sources
+        working-directory: research/math-fleet/workers/w9061615/finite157
+        run: |
+          set -euo pipefail
+          python3 verify.py
+          python3 export_lean.py "$RUNNER_TEMP/regen157"
+          for source in "$RUNNER_TEMP"/regen157/*.lean; do
+            cmp "$source" "lean/$(basename "$source")"
+          done
+          echo '3eb15fbcd5ef4287b78cef23f49d4e64c38ab52eeffd840c10def20e5f58ec24  lean/WeightedCover.lean' | sha256sum -c -
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          asset=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 --output "$asset" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $asset" | sha256sum -c -
+          tar --zstd -xf "$asset"
+          rm "$asset"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile each exact profile and audit its axioms
+        run: bash research/math-fleet/workers/w9061615/finite157/run-lean.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061615-finite157-kernel-${{ github.run_id }}
+          path: research/math-fleet/workers/w9061615/finite157/results/
+          if-no-files-found: warn
