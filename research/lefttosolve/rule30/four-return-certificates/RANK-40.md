@@ -66,3 +66,13 @@ node rank40-geometry.js rank40-independent.json
 ```
 
 For the fixed finite record values beyond the computed 92 physical sites, see the attributed sources in RANK-37.md and AGREEMENT-PROGRESSIONS.md. The latest native Lean status of the proposed canonical reduction is tracked separately. These are reproducible finite-orbit and combinatorial proofs.
+
+## Complete comparison of the two positive-time evolutions
+
+The 160-site eight-tick simulation and the independent 100-site four-tick simulation agree at every one of the 143 times saved in the wide run. The four-tick archive includes 125 event rows and three twelve-bit tiles at each of the remaining 18 checkpoint times. Those times are multiples of 2^32, where the 64-site prefix returns to the singleton. Reconstructing all 100 cells from those tiles and applying the physical recurrence also gives the same first failed gate at every sample. Four steps beyond the common 2^37 endpoint, both rows first fail at test j=48 (physical bit 97 in its delayed row).
+
+```
+node compare-complete-positive.js positive160-2p37.json cone100-2p37.json positive-checkpoint-tiles.json
+```
+
+The checkpoint receipt lists the immutable Git blob for each of the 18 additional rows from independent source commit 0b9615035cc48a695a1003104567869b50ce3fc3.
