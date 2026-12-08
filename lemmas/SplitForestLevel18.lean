@@ -93,17 +93,7 @@ theorem level18Triple {n : Nat} (perfect : Erdos1052.IsUnitaryPerfect n)
     cBig split
   have vertices (M : Nat) :
       ((primeForest prime odd unit).select nd (fun p => decide (p ∈ M.primeFactorsList))).vertices =
-        cofactorDescendants n M := by
-    first
-    | rfl
-    | unfold cofactorDescendants OrdinaryForest.select primeForest
-      apply List.filter_congr
-      intro p _
-      apply Bool.eq_iff_iff.mpr
-      simp only [decide_eq_true_eq]
-      first
-      | rfl
-      | congr 2 <;> first | rfl | apply List.filter_congr; intros; simp only [decide_eq_decide]
+        cofactorDescendants n M := rfl
   change _ ∧ _ ∧ _ ∧ _ at result ⊢
   simpa only [vertices, show 3 * 2 ^ 18 = 786432 by decide,
     ← successorVal_eq, ← successorBin_eq, ← at2] using result
