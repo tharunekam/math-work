@@ -1,0 +1,80 @@
+name: Verify affine-chain structure and exhaust the E1052 support-45 high branch
+on:
+  push:
+    branches: [verification/w9061598-single-chain-63-replay]
+    paths: ['.github/workflows/w9061598-single-chain-63-replay.yml']
+permissions:
+  contents: read
+jobs:
+  chain:
+    runs-on: windows-2025
+    timeout-minutes: 80
+    steps:
+      - name: Keep immutable byte sequences on Windows
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cc89069458ae519b4e6caed98f1bee438e0c575f
+          path: material
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Recompute 233 candidate chains and divide out all 165097460 residual possibilities
+        run: |
+          New-Item -ItemType Directory -Path results | Out-Null
+          node material/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/verify-chain90.cjs | Tee-Object results/finite.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E1052_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Compile the original supplier, rooted chain, and affine recurrence declarations
+        shell: python
+        run: |
+          import json,os,pathlib,re,shutil,subprocess
+          result=pathlib.Path("results").resolve();math=pathlib.Path("mathlib").resolve()
+          source=pathlib.Path("material/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/AffineChain.lean")
+          assert subprocess.check_output(["git","-C","material","hash-object","research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/AffineChain.lean"],text=True).strip()=="7e9ae93e149e2620d4d6cffc84f025d3c23a96f8"
+          exe=pathlib.Path(os.environ["E1052_NATIVE"]);lake=exe.parent/"lake.exe"
+          os.environ["PATH"]=str(exe.parent)+os.pathsep+os.environ["PATH"]
+          version=subprocess.check_output([exe,"--version"],text=True)
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          (result/"version.txt").write_text(version,encoding="utf-8")
+          def checked(name,args):
+              p=subprocess.run(args,cwd=math,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              (result/name).write_bytes(p.stdout); print(p.stdout.decode("utf-8","replace")[-24000:],flush=True)
+              p.check_returncode();return p.stdout.decode("utf-8","replace")
+          checked("cache.log",[lake,"exe","cache","get","Mathlib.Data.Nat.Basic"])
+          shutil.copyfile(source,math/"AffineChain.lean")
+          checked("compile.log",[lake,"env","lean","--root=.","-DwarningAsError=true","-o",".lake/build/lib/lean/AffineChain.olean","AffineChain.lean"])
+          names=["E1052.AffineChain.unique_product_supplier","E1052.AffineChain.unique_supplier","E1052.AffineChain.successor_eq","E1052.AffineChain.one_chain","E1052.AffineChain.successor_affine","E1052.AffineChain.successor_increases"]
+          (math/"Audit.lean").write_bytes(("import AffineChain\n"+"".join("#print axioms "+n+"\n" for n in names)).encode())
+          out=checked("axioms.log",[lake,"env","lean","--root=.","-DwarningAsError=true","Audit.lean"])
+          for n in names:
+              rows=re.findall("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",out)
+              assert len(rows)==1 and set(x.strip() for x in rows[0].split(",") if x.strip())<={"propext","Classical.choice","Quot.sound"}
+          print("E1052_SINGLE_CHAIN_KERNEL",len(names),"exports")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: E1052-unique-chain-and-exhausted-2p63
+          path: results/
+          retention-days: 60
