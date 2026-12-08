@@ -38,7 +38,7 @@ print("C++ and Python direct controls passed", flush=True)
 claimed=sorted([tuple(map(int,s)) for s in plan["domain"]]+[tuple(map(int,s)) for s in plan["gaps"]])
 assert claimed[0][0]==112770423362 and claimed[-1][1]==12734989917602
 assert all(a[1]+1==b[0] for a,b in zip(claimed,claimed[1:]))
-total=0
+verified_terms=0
 for i in args.indices:
     row=plan["intervals"][i]
     first,last,count,step=map(int,[row[k] for k in ("first","last","count","stride")])
@@ -59,7 +59,7 @@ for i in args.indices:
     kind,a,n,st,b,prod,gc = lines[-1].split()
     assert kind == "FINAL" and tuple(map(int,(a,n,st,b))) == (first,count,step,block)
     assert used==count and total==int(prod) and math.gcd(C,total)==int(gc)==1
-    total+=count
+    verified_terms+=count
     print("verified",i,count,flush=True)
-(args.output/"complete.json").write_text(json.dumps({"indices":args.indices,"terms":total,"gcd":1},indent=2)+"\n")
-print("complete",args.indices,total,flush=True)
+(args.output/"complete.json").write_text(json.dumps({"indices":args.indices,"terms":verified_terms,"gcd":1},indent=2)+"\n")
+print("complete",args.indices,verified_terms,flush=True)
