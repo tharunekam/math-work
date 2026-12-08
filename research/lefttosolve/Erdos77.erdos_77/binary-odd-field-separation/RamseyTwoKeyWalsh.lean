@@ -26,6 +26,7 @@ theorem keyed_eq_mul (a : X → A) (d : Y → D) (U : X → D → F) (V : A → 
   ext x y
   simp [keyed,left,right, Matrix.mul_apply, Fintype.sum_prod_type, ite_mul, mul_ite]
 
+omit [Fintype X] in
 /-- Off the consecutive bands, the smaller key sets control rank in all
 fields, no matter how many full vertices are used. -/
 theorem keyed_rank_le (a : X → A) (d : Y → D) (U : X → D → F) (V : A → Y → F) :

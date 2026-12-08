@@ -5,6 +5,7 @@ namespace RamseyWalshLayers
 
 variable {F I : Type*} [Field F] [Fintype I] [DecidableEq I]
 
+omit [DecidableEq I] in
 /-- The factor I+J in the connector Gram matrix has zero kernel provided the
 number of labels plus one is nonzero in the field. -/
 theorem identity_add_ones_kernel (x : I → F)
