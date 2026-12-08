@@ -35,7 +35,7 @@ theorem restricted_mark_marginal_support {G V : Type*} [Fintype V] [DecidableEq 
 
 theorem actual_projected_missing_mass {G V : Type*} [Fintype G] [Fintype V]
     (w : G × V → ℝ) (S : Finset (G × V)) :
-    (∑ z, physicalMarkMarginal w z-restrictedMarkMarginal w S z)=
+    (∑ z, (physicalMarkMarginal w z-restrictedMarkMarginal w S z))=
       ∑ x : G × V, if x ∈ S then 0 else w x := by
   classical
   rw [Fintype.sum_prod_type]

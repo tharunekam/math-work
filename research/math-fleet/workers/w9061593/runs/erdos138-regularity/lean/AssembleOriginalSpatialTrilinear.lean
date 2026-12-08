@@ -26,6 +26,6 @@ theorem assemble_original_spatial_trilinear {K I : Type*} [Field K] (s t : K)
     fun i => zx 2 i+offset 1 i,fun i => yz 1 i+offset 2 i,offset 3,
     fun i => yz 2 i+zx 1 i+slope 0 i,fun i => zx 3 i+slope 1 i,fun i => yz 3 i+slope 2 i,slope 3],?_⟩
   intro v i
-  simp [originalBiaffineValue,originalSpatialTrilinear,offset,slope,div_eq_mul_inv] <;> ring
+  simp [originalBiaffineValue,originalSpatialTrilinear,offset,slope,div_eq_mul_inv]; ring
 
 end E138Regularity.PhysicalProbeSampling

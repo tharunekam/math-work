@@ -22,7 +22,6 @@ theorem trim_heavy_frequency_fiber (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1
         (fun h => AddChar.zmodAddEquiv.symm (φ h)) ∧
       η^1062*(p:ℝ) ≤ 3*(2:ℝ)^290*(D.card:ℝ) := by
   classical
-  letI : DecidableEq (ZMod p) := Classical.decEq _
   have hs : η*OMA.AP4Counting.density H ≤ derivativeSignal f H φ := by
     unfold OMA.AP4Counting.density derivativeSignal
     rw [Finset.mul_expect]

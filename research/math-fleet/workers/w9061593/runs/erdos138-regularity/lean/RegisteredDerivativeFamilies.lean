@@ -35,7 +35,7 @@ private theorem tuple_row_mass {G : Type*} [Fintype G] [DecidableEq G] {n : ℕ}
         ∑ v : G, ∑ t : Fin n → G, F (Fin.cons v t) := sum_comm
     _ = ∑ z : G × (Fin n → G), F (Fin.cons z.1 z.2) := (Fintype.sum_prod_type (fun z : G × (Fin n → G) => F (Fin.cons z.1 z.2))).symm
     _ = ∑ w : Fin (n+1) → G, F w := (Fin.consEquiv fun _ : Fin (n+1) => G).sum_comp F
-    _ = S.card := by simp [F, Finset.sum_boole]
+    _ = S.card := by simp [F]
 
 private theorem denom_mul_delta (k : ℕ) :
     (derivativeFiberDenom k : ℝ) * (derivativeDelta k)^8 = 1 := by

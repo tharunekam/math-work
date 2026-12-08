@@ -50,8 +50,7 @@ theorem common_original_freiman_six_band {H G I : Type*} [Fintype G] [AddCommGro
       (fun h _ => (aStats h).1)
   refine ⟨a,b,B,sub,?_,?_⟩
   · simpa only [κ,ZMod.card,card] using size
-  · intro h hh
-    intro k mass S
+  · intro h hh k mass S
     obtain ⟨ha,hMass,hBad⟩ := row h hh
     refine ⟨by simpa only [κ,k,mass,label,ZMod.card,card] using hMass,hBad,?_⟩
     apply separated_original_band_freiman (n := 5) (C h) S (filter_subset _ _) (markProbeEval a) b Q

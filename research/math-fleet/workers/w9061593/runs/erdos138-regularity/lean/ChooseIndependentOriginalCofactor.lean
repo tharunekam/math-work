@@ -12,8 +12,8 @@ theorem original_integer_rows_have_nonsingular_minor (r d : ℕ) (A : Matrix (Fi
   classical
   let B := A.map (Int.castRingHom ℝ)
   obtain ⟨ι,f,inj,span,free⟩ := exists_linearIndependent' ℝ B.col
-  letI : Finite ι := Finite.of_injective f inj
-  letI : Fintype ι := Fintype.ofFinite ι
+  let _ : Finite ι := Finite.of_injective f inj
+  let _ : Fintype ι := Fintype.ofFinite ι
   have count : Fintype.card ι=r := calc
     _ = finrank ℝ (Submodule.span ℝ (Set.range (B.col ∘ f))) := (finrank_span_eq_card free).symm
     _ = finrank ℝ (Submodule.span ℝ (Set.range B.col)) := by rw [span]

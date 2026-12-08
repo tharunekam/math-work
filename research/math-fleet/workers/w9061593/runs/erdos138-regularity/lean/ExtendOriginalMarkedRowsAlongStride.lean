@@ -11,11 +11,11 @@ the product of planar mark density and the lower bound on true fibers,
 irrespective of correlations between the coordinates. -/
 theorem extend_original_marked_rows_along_stride {X : Type} [Fintype X] [DecidableEq X]
     {H r K : ℕ} (rp : 0<r) (kp : 0<K) (room : r*K≤H)
-    (T : Finset X) (U : X → Finset (Fin H)) {γ λ₀ : ℝ} (lp : 0≤λ₀)
+    (T : Finset X) (U : X → Finset (Fin H)) {γ rate : ℝ} (lp : 0≤rate)
     (baseMass : γ*(Fintype.card X:ℝ)≤T.card)
-    (fibers : ∀ x ∈ T, λ₀*(H:ℝ)≤(U x).card) :
+    (fibers : ∀ x ∈ T, rate*(H:ℝ)≤(U x).card) :
     ∃ b N : ℕ, K≤N ∧ N<2*K ∧ ∃ S : Finset (X × Fin N),
-      (γ*λ₀)*(Fintype.card X:ℝ)*N≤S.card ∧
+      (γ*rate)*(Fintype.card X:ℝ)*N≤S.card ∧
       ∀ z ∈ S, z.1 ∈ T ∧ ∃ j ∈ U z.1, j.val=b+z.2.val*r := by
   classical
   let S₀ := univ.filter (fun z : X × Fin H => z.1 ∈ T ∧ z.2 ∈ U z.1)
@@ -29,10 +29,10 @@ theorem extend_original_marked_rows_along_stride {X : Type} [Fintype X] [Decidab
         intro x _
         by_cases hx : x ∈ T <;> simp [hx,Finset.sum_boole]
       _ = _ := by rw [←Finset.sum_filter]; simp
-  have total : (γ*λ₀)*(Fintype.card (X × Fin H):ℝ)≤S₀.card := calc
-    _ = (γ*(Fintype.card X:ℝ))*(λ₀*(H:ℝ)) := by simp [Fintype.card_prod]; ring
-    _ ≤ (T.card:ℝ)*(λ₀*(H:ℝ)) := mul_le_mul_of_nonneg_right baseMass (mul_nonneg lp (by positivity))
-    _ = ∑ _x ∈ T, λ₀*(H:ℝ) := by simp
+  have total : (γ*rate)*(Fintype.card (X × Fin H):ℝ)≤S₀.card := calc
+    _ = (γ*(Fintype.card X:ℝ))*(rate*(H:ℝ)) := by simp [Fintype.card_prod]; ring
+    _ ≤ (T.card:ℝ)*(rate*(H:ℝ)) := mul_le_mul_of_nonneg_right baseMass (mul_nonneg lp (by positivity))
+    _ = ∑ _x ∈ T, rate*(H:ℝ) := by simp
     _ ≤ ∑ x ∈ T, ((U x).card:ℝ) := sum_le_sum fibers
     _ = _ := count.symm
   obtain ⟨P,shape⟩ := exists_ordinary_ap_partition rp kp room

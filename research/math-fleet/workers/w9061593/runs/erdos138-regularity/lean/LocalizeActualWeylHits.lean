@@ -60,7 +60,7 @@ theorem localize_actual_weyl_hits (S : Finset ℕ) (N L : ℕ) (β ε ρ : ℝ)
     rw [box] at b
     omega
   obtain ⟨z,hit⟩ := hits x hs
-  refine ⟨span,by convert hs using 1 <;> omega,z-z₀,?_⟩
+  refine ⟨span,by convert hs using 1; omega,z-z₀,?_⟩
   calc
     _ = |((x:ℝ)*β-(z:ℝ))-((h₀:ℝ)*β-(z₀:ℝ))| := by
       rw [Nat.cast_sub prior,Int.cast_sub]

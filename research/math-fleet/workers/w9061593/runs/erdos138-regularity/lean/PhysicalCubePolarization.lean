@@ -104,7 +104,7 @@ private theorem monomial_contribution (c:Finset ι→K) (S:Finset ι)
   rw [same,←mul_sum]
   change (c S/(S.card.factorial:K))*cube S h (fun x=>x^S.card) a = _
   rw [genuine_monomial_cube]
-  field_simp [unit] <;> ring
+  field_simp [unit]
 
 
 /-- Every specified multiaffine frequency has one univariate polynomial
@@ -177,7 +177,7 @@ theorem height_times_frequency {p n:ℕ} [Fact p.Prime] (size:n+1<p)
   intro a y h
   have prod (S:Finset (Fin n)) : (∏i∈T S,Option.elim i y h)=y*∏i∈S,h i := by
     dsimp [T]
-    rw [prod_insert (by simp),prod_image (fun i _ j _ e=>Option.some.inj e)] <;> rfl
+    rw [prod_insert (by simp),prod_image (fun i _ j _ e=>Option.some.inj e)]; rfl
   rw [←identity a (fun i=>Option.elim i y h),mul_sum]
   apply sum_congr rfl
   intro S _

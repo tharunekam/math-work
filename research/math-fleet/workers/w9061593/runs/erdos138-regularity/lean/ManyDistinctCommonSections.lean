@@ -13,13 +13,13 @@ private theorem remaining_incidences {X Y : Type*} [Fintype Y] [DecidableEq Y]
   classical
   have row (y : Y) : (U.filter (fun x => y∈N x)).card =
       ∑ x ∈ U, if y∈N x then 1 else 0 := by simp [Finset.sum_boole]
-  have col (x : X) : (∑ y ∈ (univ \ T), if y∈N x then 1 else 0) =
+  have col (x : X) : (∑ y ∈ (univ \ T), if y∈N x then (1:ℕ) else 0) =
       ((N x) \ T).card := by
     have e : ((univ \ T).filter (fun y => y∈N x)) = N x \ T := by
       ext y
       simp [and_comm]
     calc
-      _ = ((univ \ T).filter (fun y => y∈N x)).card := by rw [Finset.sum_boole]
+      _ = ((univ \ T).filter (fun y => y∈N x)).card := by simp
       _ = _ := congrArg Finset.card e
   simp_rw [row]
   rw [sum_comm]

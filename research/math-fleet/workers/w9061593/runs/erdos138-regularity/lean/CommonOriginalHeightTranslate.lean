@@ -24,7 +24,7 @@ theorem common_original_height_translate {G X H : Type*} [AddCommGroup G]
       change (∑ b, f (b+s k))=_
       calc
         _ = ∑ b, f b := (Equiv.addRight (s k)).bijective.sum_comp f
-        _ = _ := by simp [f,Finset.sum_boole]
+        _ = _ := by simp [f]
     · simp [φ,hx]
   have lower (w : X × H) :
       (if w.1 ∈ A then δ*(Fintype.card G:ℝ) else 0)≤∑ b, φ b w := by

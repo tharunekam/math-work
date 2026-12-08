@@ -32,8 +32,8 @@ theorem exact_cube_from_comparable_rectangle {I : Type*} [Fintype I]
       have cap := small i
       have base := large i
       by_cases inside : K ≤ (x i).val
-      · simp [start, b, inside] <;> omega
-      · simp [start, b, inside] <;> omega
+      · simp [start, b, inside]; omega
+      · simp [start, b, inside]; omega
     let j (i : I) : Fin K := ⟨(x i).val-start b i, (bounds i).2⟩
     refine ⟨b,j,?_⟩
     funext i
