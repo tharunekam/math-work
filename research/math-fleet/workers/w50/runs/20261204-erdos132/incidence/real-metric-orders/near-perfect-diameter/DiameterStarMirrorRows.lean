@@ -138,6 +138,33 @@ theorem mirror_rows_of_balanced_margins {k : ℕ} {u m : Fin k→Point}
     exact ⟨j,by simpa only [across_twice] using congrArg acrossDiameter h⟩
   · exact rows_of_separate_margins W U l.symm r.symm
 
+/-- Each side has k distinct readings at each pin. A separate palette of at
+most k values at each pin therefore suffices for reflection across the pin axis. -/
+theorem mirror_rows_of_separate_palettes {k : ℕ} {u m : Fin k→Point}
+    (U : Facing u m) (mi : Function.Injective m) (edge : ∀i,squareDist (u i) (m i)=1)
+    (cap : ∀i j,squareDist (u i) (m j)≤1)
+    (L R : Finset ℝ) (lc : L.card≤k) (rc : R.card≤k)
+    (ul : ∀i,leftRange (u i)∈L) (ur : ∀i,rightRange (u i)∈R)
+    (ml : ∀i,leftRange (m i)∈L) (mr : ∀i,rightRange (m i)∈R) :
+    (∀i,∃j,acrossDiameter (u i)=m j) ∧ (∀i,∃j,acrossDiameter (m i)=u j) := by
+  classical
+  have W := (turn_facing U mi edge cap).mirrored
+  change Facing (fun i=>acrossDiameter (m i)) (fun i=>acrossDiameter (u i)) at W
+  have li : Function.Injective (fun i=>leftRange (m i)) := by simpa only [across_left] using W.left_inj
+  have ri : Function.Injective (fun i=>rightRange (m i)) := by simpa only [across_right] using W.right_inj
+  have full (B : Finset ℝ) (bs : B.card≤k) (f : Fin k→ℝ) (one : Function.Injective f) (mem : ∀i,f i∈B) :
+      univ.image f=B := by
+    apply eq_of_subset_of_card_le
+    · intro x hx
+      obtain ⟨i,_,rfl⟩ := mem_image.mp hx
+      exact mem i
+    · rw [card_image_of_injective _ one,card_univ,Fintype.card_fin]
+      exact bs
+  exact mirror_rows_of_balanced_margins U mi edge cap
+    ((full L lc _ U.left_inj ul).trans (full L lc _ li ml).symm)
+    ((full R rc _ U.right_inj ur).trans (full R rc _ ri mr).symm)
+
 end Erdos132.SaturatedDiameterStar
 #print axioms Erdos132.SaturatedDiameterStar.rows_of_separate_margins
 #print axioms Erdos132.SaturatedDiameterStar.mirror_rows_of_balanced_margins
+#print axioms Erdos132.SaturatedDiameterStar.mirror_rows_of_separate_palettes
