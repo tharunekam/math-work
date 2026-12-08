@@ -1,0 +1,52 @@
+{
+  "root_solved": false,
+  "scope": "ordinary proof and exact independently replayed local certificate; Lean draft pending",
+  "parent": "9fff71009399e8f7d3d7879af2a4490f43695bfb",
+  "source_hashes_sha256": {
+    "replay.py": "781377999ebba45afae67342f071d15af14fd89b2ae506a5434cecee22fc6dea",
+    "independent.js": "b50bc78fb7bf391bee306d065f502778a38adaffd3616e9b48f800cc67ba4563",
+    "PrimeChainPower.lean": "0ed4cc5d634f5bb214fe1212798475316fc1f19a7cac2ae8d5adb6ed98ae7525",
+    "python.stdout.json": "ef910ffe90a9672869b59c698b2817275ab3c0281054d804aa0fd3b0fdd7a6e1",
+    "node.stdout.json": "ef910ffe90a9672869b59c698b2817275ab3c0281054d804aa0fd3b0fdd7a6e1",
+    "lean.stdout.log": "99ba208b43bce979037339e9c86ec50b5af2841d3a704f11217f921b0e61729a",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+  },
+  "local_git_blobs": {
+    "replay.py": "7c366b652be723e1726e54d2f9ed3463d0c69806",
+    "independent.js": "97bf1fcc7683b3e26c009881aa8cdc04a06a1016",
+    "PrimeChainPower.lean": "f3223c6343540846a29b8d2d137ed4304611e86c",
+    "python.stdout.json": "19d7219db416404c25eb2c50118a52d9459c8595",
+    "node.stdout.json": "19d7219db416404c25eb2c50118a52d9459c8595"
+  },
+  "commands": [
+    {
+      "cmd": "python replay.py",
+      "version": "Python 3.13.5, NumPy 2.3.5",
+      "exit": 0
+    },
+    {
+      "cmd": "node independent.js",
+      "version": "v22.16.0",
+      "exit": 0
+    },
+    {
+      "cmd": "cmp python.json node.json",
+      "exit": 0
+    },
+    {
+      "cmd": "lake env lean PrimeChainPower.lean",
+      "exit": 127,
+      "output": "lean.stdout.log"
+    }
+  ],
+  "local_tests": 3000000,
+  "lean_kernel_checked": false,
+  "upstream_head_observed": "b48f78438221c0ff052643f061aa2cc05349cdc1",
+  "pins_refreshed": false,
+  "archived_pins": {
+    "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "independent_subagent": false
+}
