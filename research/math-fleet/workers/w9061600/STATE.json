@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w9061600",
   "run_id": "w9061600-mordell-82",
   "timestamp": "2026-12-08T02:25:25Z",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_PUBLISH",
   "upstream_base": "d3926cc51102c878375cbaeb33fb515953111a10",
   "working_base": "330706133524942ccfe3c885780db973dad3e94c",
   "prerequisite": "reductions/oeis-a075788.R1.H3.R1.lean",
@@ -72,7 +72,7 @@
       "refs_changed_during_fork_read": []
     }
   },
-  "phase": "Full source kernel-accepted. Preparing official publication and clean-fork replay",
+  "phase": "Exact verified result queued for clean branch replay and upstream filing",
   "verified_lean": true,
   "upstream_pr": null,
   "proof_method": "Gauss reduction and an integral cubic divisibility constraint on 16 small quadratic forms. The three quadratic unit classes reduce to one cubic Thue equation; the real unit window and the 29-adic lift resolve it.",
@@ -288,5 +288,31 @@
     "supersedes": "75a755e2959444fd20eaf2644641db3ec844a471",
     "upstream_pr": null,
     "canonical_checker_exit": null
+  },
+  "clean_fork": {
+    "status": "READY_FOR_PUBLISH",
+    "path": "proofs/oeis-a075788.R1.H3.R1.H2.lean",
+    "canonical": "c14030243e7c064da8da7bd2d7840b7dacf90f94",
+    "branch": "batch/w9061600-mordell-82-verified",
+    "fork": "tharunekam/open-math-agents",
+    "fork_commit": "06d8519f8e7cfc073866048cd0bcf9d9e9a724b2",
+    "tree": "adba303efb96ee7c3ee3a24a1cbe5da445812af5",
+    "source": {
+      "sha256": "7b484da9548b4d3a921bc58b9710eaa4bcb5a55893deeff8e5f770eb0659d04f",
+      "blob": "349c3a6e06fb6adca20d0a4753ac00104240dd35",
+      "bytes": 52301
+    },
+    "single_added_file": true,
+    "baseline_accepted_receipt": "research/math-fleet/workers/w9061600/verification/accepted-stock/verdict.json",
+    "prior": "5cf99669471ff512555f208dc3495da574e63d51",
+    "prerequisite": "reductions/oeis-a075788.R1.H3.R1.lean",
+    "prerequisite_blob": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+    "gate": ".github/workflows/w9061600-mordell82-clean-fork.yml",
+    "kernel_exit": 0,
+    "checker_stdout_bytes": 0,
+    "checker_stderr": "check times: lint=0.86 prepare=0.23 stage=2.03 build=13.08 lean=625.38 audit=0.21 total=641.79",
+    "reported_linter_warnings": 18,
+    "clean_branch_checker_status": "pending",
+    "upstream_pr": null
   }
 }

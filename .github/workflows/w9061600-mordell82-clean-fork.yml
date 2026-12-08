@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/open-math-agents
-          ref: b810f72f526263834ff720ebc19526796d242f90
+          ref: 06d8519f8e7cfc073866048cd0bcf9d9e9a724b2
           fetch-depth: 2
           path: canonical
           persist-credentials: false
@@ -41,15 +41,15 @@ jobs:
           node "work/research/math-fleet/workers/w9061600/verification/assemble.mjs" >recreated.lean
           cmp recreated.lean "work/research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean"
           cmp recreated.lean "canonical/$TARGET"
-          test "$(git -C canonical rev-parse HEAD^)" = "df99b60ee712ac9b27e90ca09cd252962a23793a"
-          test "$(git -C canonical rev-list --parents -n 1 HEAD)" = "b810f72f526263834ff720ebc19526796d242f90 df99b60ee712ac9b27e90ca09cd252962a23793a"
+          test "$(git -C canonical rev-parse HEAD^)" = "c14030243e7c064da8da7bd2d7840b7dacf90f94"
+          test "$(git -C canonical rev-list --parents -n 1 HEAD)" = "06d8519f8e7cfc073866048cd0bcf9d9e9a724b2 c14030243e7c064da8da7bd2d7840b7dacf90f94"
           test "$(git -C canonical diff-tree --no-commit-id --name-status -r HEAD)" = "$(printf 'A\t%s' "$TARGET")"
-          test "$(git -C canonical rev-parse HEAD:"$TARGET")" = "b2d18bcd910382337a1ceaed9872c83b43d9eb51"
-          echo "859be4cf1bbcbc8c056506ef17fb3393c50b040f7f2cb24531e8cae7326765b2  canonical/$TARGET" | sha256sum -c -
+          test "$(git -C canonical rev-parse HEAD:"$TARGET")" = "349c3a6e06fb6adca20d0a4753ac00104240dd35"
+          echo "7b484da9548b4d3a921bc58b9710eaa4bcb5a55893deeff8e5f770eb0659d04f  canonical/$TARGET" | sha256sum -c -
           test -z "$(git -C canonical status --porcelain --untracked-files=no)"
           git -C canonical rev-parse HEAD >receipt/fork-commit
           git -C canonical diff-tree --no-commit-id --name-status -r HEAD >receipt/one-file-diff.tsv
-          test "$(git -C canonical rev-parse HEAD)" = "b810f72f526263834ff720ebc19526796d242f90"
+          test "$(git -C canonical rev-parse HEAD)" = "06d8519f8e7cfc073866048cd0bcf9d9e9a724b2"
           test "$(git hash-object canonical/tools/check.sh)" = "811104a5e4640936c6756b6af84cebb84c13f9bc"
           test "$(git hash-object canonical/tools/lint.py)" = "1de1860775096b64aa201a05483e73a5b8309d61"
           test "$(git hash-object canonical/tools/oma_audit.lean)" = "9015b86e89b0de2725b18088f46a3bdc330b3a7b"
