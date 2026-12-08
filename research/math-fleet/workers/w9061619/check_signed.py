@@ -11,7 +11,8 @@ import sys
 source, build, receipt = map(Path, sys.argv[1:])
 entries = {}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-for module in ("SignedWeights", "BranchTables", "TileCharges", "HoleConservation", "SquareCharges", "HoleCounts"):
+for module in ("SignedWeights", "BranchTables", "TileCharges", "HoleConservation", "SquareCharges", "HoleCounts",
+               "ProfileSignature", "ResidualStripes", "DoubleCorner10", "PhysicalDoubleCorner10"):
     name = module + ".lean"
     raw = (source / name).read_bytes()
     text = raw.decode("utf-8")
@@ -25,7 +26,7 @@ for module in ("SignedWeights", "BranchTables", "TileCharges", "HoleConservation
     prints = re.findall(r"^#print axioms ([\w.]+)", text, re.MULTILINE)
     axioms = {}
     for export in prints:
-        label = "PentominoSigned." + export
+        label = export if export.startswith("PentominoSigned.") else "PentominoSigned." + export
         match = re.search("'" + re.escape(label) + r"' depends on axioms:\s*\[([^\]]*)\]", run.stdout)
         if match:
             axioms[label] = [v.strip() for v in match[1].split(",") if v.strip()]

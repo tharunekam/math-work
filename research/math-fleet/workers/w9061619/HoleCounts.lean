@@ -20,10 +20,9 @@ private theorem signed_parity (S : Finset (ℕ × ℕ)) (idx : ℕ × ℕ → �
   | @insert p S hp ih =>
     rw [Finset.sum_insert hp, ih]
     by_cases odd : idx p % 2 = 1
-    · have even : ¬ idx p % 2 = 0 := by omega
-      simp [oddLines, Finset.filter_insert, odd, even, paritySign, hp] <;> ring
+    · simp [oddLines, Finset.filter_insert, odd, paritySign, hp] <;> ring
     · have even : idx p % 2 = 0 := by omega
-      simp [oddLines, Finset.filter_insert, odd, even, paritySign, hp] <;> ring
+      simp [oddLines, Finset.filter_insert, even, paritySign, hp] <;> ring
 
 private theorem point_row (p : ℕ × ℕ) :
     rowWeight 0 p + rowWeight 1 p + rowWeight 2 p = paritySign p.2 := by

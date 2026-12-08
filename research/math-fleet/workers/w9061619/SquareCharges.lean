@@ -15,7 +15,7 @@ theorem alternating_sum (n : ℕ) :
       simp [paritySign, even, next]
     · have odd : n % 2 = 1 := by omega
       have next : (n + 1) % 2 = 0 := by omega
-      simp [paritySign, even, odd, next]
+      simp [paritySign, odd, next]
 
 private theorem residue_sum (n : ℕ) (k : Fin 3) (c : ℤ) :
     (∑ i ∈ Finset.range n, if i % 3 = k.val then c else 0) =

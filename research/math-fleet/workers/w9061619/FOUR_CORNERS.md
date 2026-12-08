@@ -1,0 +1,9 @@
+# Four double corners and two further holes
+
+For a ten-hole physical packing whose four depth-15 corner pairs have the prescribed types, the side class 1 modulo 6 forces the northwest, northeast, southwest and southeast types to be respectively C, D, D, C or D, C, C, D. Both further holes have both coordinates 3 modulo 6. The two physical cells are distinct even though their residues coincide.
+
+The four two-hole patterns come from [lania980's frozen upper-bound argument](https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072/8d97b0a90ad3ee2b2d66776a613508d090fcb2b9). W9061613 independently computed the classification for every side residue in [its exact numerical table](https://github.com/tharunekam/math-work/blob/7e8550934044f1618947dd892097971c7d937385/research/math-fleet/workers/w9061613/signed-colors/profiles/signed-residues.json). The lists in W9061613's earlier stock-checked signed-stripe source also follow [lania980's first release](https://gist.github.com/lania980/a9198667519c225c85c74e1dc6217cb7/50332d60b74ed3079ab637939c591cda2217996d#file-signedstripes-lean).
+
+`DoubleCorner10.classify` breaks the finite check into separate one-cell, corner and two-cell calculations of sizes 36, 256 and 1,296. `DoubleCorner10.physical_classify` applies it to the official finite packing and its actual hole list. Permutation of that list with the eight named cells and the two remaining cells is the explicit hypothesis. The proof retains repeated coordinate residues and reflection at the far side of the actual board.
+
+The classification of every physical two-hole corner into the four types, the incompatible edge frontier, and the other nine-, ten- and eleven-hole cases remain with the parent worker. The numerical tables do not supply these proofs. The stock checker for these Lean modules writes a separate exit status and axiom report for each file.
