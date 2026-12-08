@@ -1,0 +1,84 @@
+{
+  "U": "53^786432+1",
+  "E": 1572864,
+  "expression": "gcd(U,(2*c)^E-1)",
+  "c_progression": {
+    "first": 1,
+    "last": 1025,
+    "step": 4,
+    "count": 257
+  },
+  "nontrivial_gcds": [],
+  "source": "cofactor-residual.cpp",
+  "source_sha256": "49755a0714311302eba4bf67fc6068343f6a0cbb141cf988b3e5c8bdfd6ec910",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "build": {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "cofactor-residual.cpp",
+      "-lgmpxx",
+      "-lgmp",
+      "-o",
+      "cofactor-residual"
+    ],
+    "exit_code": 0
+  },
+  "self_test": {
+    "command": [
+      "./cofactor-residual",
+      "--self-test"
+    ],
+    "exit_code": 0,
+    "stdout": "controls=passed contaminated_batch_all_factors_isolated=5 negative_cases=2\n"
+  },
+  "runs": [
+    {
+      "command": [
+        "./cofactor-residual",
+        "1",
+        "257"
+      ],
+      "exit_code": 0,
+      "stdout": "GMP=6.3.0 sum_bits=4504620 exponent=1572864 first=1 last=257\nfirst=1 last=29 count=8 product_mod_1000000007=158900671 batch_gcd=1\nfirst=33 last=61 count=8 product_mod_1000000007=961844126 batch_gcd=1\nfirst=65 last=93 count=8 product_mod_1000000007=298375069 batch_gcd=1\nfirst=97 last=125 count=8 product_mod_1000000007=426672150 batch_gcd=1\nfirst=129 last=157 count=8 product_mod_1000000007=906608257 batch_gcd=1\nfirst=161 last=189 count=8 product_mod_1000000007=165525749 batch_gcd=1\nfirst=193 last=221 count=8 product_mod_1000000007=95914054 batch_gcd=1\nfirst=225 last=253 count=8 product_mod_1000000007=82002698 batch_gcd=1\nfirst=257 last=257 count=1 product_mod_1000000007=929173788 batch_gcd=1\ndirect_endpoint=1 gcd_hex=1\ndirect_endpoint=257 gcd_hex=1\nchecked=65 nontrivial=0\n"
+    },
+    {
+      "command": [
+        "./cofactor-residual",
+        "261",
+        "1025"
+      ],
+      "exit_code": 0,
+      "stdout": "GMP=6.3.0 sum_bits=4504620 exponent=1572864 first=261 last=1025\nfirst=261 last=289 count=8 product_mod_1000000007=512877431 batch_gcd=1\nfirst=293 last=321 count=8 product_mod_1000000007=276527598 batch_gcd=1\nfirst=325 last=353 count=8 product_mod_1000000007=115582132 batch_gcd=1\nfirst=357 last=385 count=8 product_mod_1000000007=377367300 batch_gcd=1\nfirst=389 last=417 count=8 product_mod_1000000007=705835520 batch_gcd=1\nfirst=421 last=449 count=8 product_mod_1000000007=653656358 batch_gcd=1\nfirst=453 last=481 count=8 product_mod_1000000007=160195891 batch_gcd=1\nfirst=485 last=513 count=8 product_mod_1000000007=657121971 batch_gcd=1\nfirst=517 last=545 count=8 product_mod_1000000007=738775663 batch_gcd=1\nfirst=549 last=577 count=8 product_mod_1000000007=518413984 batch_gcd=1\nfirst=581 last=609 count=8 product_mod_1000000007=945498396 batch_gcd=1\nfirst=613 last=641 count=8 product_mod_1000000007=397442340 batch_gcd=1\nfirst=645 last=673 count=8 product_mod_1000000007=651115324 batch_gcd=1\nfirst=677 last=705 count=8 product_mod_1000000007=161499637 batch_gcd=1\nfirst=709 last=737 count=8 product_mod_1000000007=600737369 batch_gcd=1\nfirst=741 last=769 count=8 product_mod_1000000007=440919822 batch_gcd=1\nfirst=773 last=801 count=8 product_mod_1000000007=460463864 batch_gcd=1\nfirst=805 last=833 count=8 product_mod_1000000007=869178956 batch_gcd=1\nfirst=837 last=865 count=8 product_mod_1000000007=317669735 batch_gcd=1\nfirst=869 last=897 count=8 product_mod_1000000007=568014791 batch_gcd=1\nfirst=901 last=929 count=8 product_mod_1000000007=355566700 batch_gcd=1\nfirst=933 last=961 count=8 product_mod_1000000007=589806910 batch_gcd=1\nfirst=965 last=993 count=8 product_mod_1000000007=74230657 batch_gcd=1\nfirst=997 last=1025 count=8 product_mod_1000000007=649036981 batch_gcd=1\ndirect_endpoint=261 gcd_hex=1\ndirect_endpoint=1025 gcd_hex=1\nchecked=192 nontrivial=0\n"
+    }
+  ],
+  "independent_replay": {
+    "build_command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "check-only/direct-cofactor.cpp",
+      "-lgmpxx",
+      "-lgmp",
+      "-o",
+      "check-only/direct-cofactor"
+    ],
+    "command": [
+      "./check-only/direct-cofactor"
+    ],
+    "exit_code": 0,
+    "method": "Construct each entire integer power before reducing. Each independent product fingerprint, batch gcd classification, and isolated nontrivial gcd agreed.",
+    "source": "#include <gmpxx.h>\n#include <iostream>\nvoid direct(unsigned first, unsigned last, const mpz_class& u) {\n    mpz_class product=1, term, g;\n    unsigned n=0, begin=first;\n    for (unsigned c=first;c<=last;c+=4) {\n        mpz_ui_pow_ui(term.get_mpz_t(),2*c,1572864);\n        --term;\n        mpz_mod(term.get_mpz_t(),term.get_mpz_t(),u.get_mpz_t());\n        product=product*term%u;\n        if (++n==8 || c==last) {\n            mpz_gcd(g.get_mpz_t(),product.get_mpz_t(),u.get_mpz_t());\n            std::cout << begin << \" \" << c << \" \" << n << \" \"\n                      << mpz_fdiv_ui(product.get_mpz_t(),1000000007) << \" \" << g.get_str(16) << std::endl;\n            if (g!=1) for (unsigned k=begin;k<=c;k+=4) {\n                mpz_ui_pow_ui(term.get_mpz_t(),2*k,1572864); --term;\n                mpz_gcd(g.get_mpz_t(),term.get_mpz_t(),u.get_mpz_t());\n                if (g!=1) std::cout << \"independent_hit=\" << k << \" \" << g.get_str(16) << std::endl;\n            }\n            begin=c+4; n=0; product=1;\n        }\n    }\n}\nint main() {\n    mpz_class u; mpz_ui_pow_ui(u.get_mpz_t(),53,786432); ++u;\n    direct(1,257,u); direct(261,1025,u);\n}\n",
+    "source_sha256": "65aaab55a99a751d421fd6b224b7c6db40301dcb84d93a31d2c1ce2d5887516c",
+    "number_of_compared_batches": 33,
+    "batch_rows": "first last count product_mod_1000000007 batch_gcd_hex",
+    "stdout": "1 29 8 158900671 1\n33 61 8 961844126 1\n65 93 8 298375069 1\n97 125 8 426672150 1\n129 157 8 906608257 1\n161 189 8 165525749 1\n193 221 8 95914054 1\n225 253 8 82002698 1\n257 257 1 929173788 1\n261 289 8 512877431 1\n293 321 8 276527598 1\n325 353 8 115582132 1\n357 385 8 377367300 1\n389 417 8 705835520 1\n421 449 8 653656358 1\n453 481 8 160195891 1\n485 513 8 657121971 1\n517 545 8 738775663 1\n549 577 8 518413984 1\n581 609 8 945498396 1\n613 641 8 397442340 1\n645 673 8 651115324 1\n677 705 8 161499637 1\n709 737 8 600737369 1\n741 769 8 440919822 1\n773 801 8 460463864 1\n805 833 8 869178956 1\n837 865 8 317669735 1\n869 897 8 568014791 1\n901 929 8 355566700 1\n933 961 8 589806910 1\n965 993 8 74230657 1\n997 1025 8 649036981 1\n"
+  }
+}

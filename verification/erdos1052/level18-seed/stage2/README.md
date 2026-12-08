@@ -56,6 +56,14 @@ To reproduce both stages, compile each C++ source with the flags in its receipt.
 ./lucas-stage2 lucas4096.hex
 ~~~
 
+## The remaining odd factor of a prime successor
+
+Let $U=53^{786432}+1$. For any divisor $q>1$ of $U$ with $q\equiv1\pmod{524288}$, write $q+1=2c\,53^s$. This includes the choice of $s$ that removes all powers of 53. Then $c\equiv1\pmod4$. Since $53^{1572864}\equiv1\pmod q$ and $2c\,53^s\equiv1\pmod q$, raising the latter congruence to the same exponent gives $q\mid(2c)^{1572864}-1$. Thus a gcd of 1 with $U$ rules out that value of $c$ simultaneously for both level-18 cofactors. When $q\equiv1\pmod3$, the proof also gives $c\equiv1\pmod{24}$ for even $s$ and $c\equiv5\pmod{24}$ for odd $s$. [General Lean proof](ResidualCofactor.lean) · [Kernel and axiom receipt](ResidualCofactor.receipt.json)
+
+Two GMP programs checked all 257 integers $c\equiv1\pmod4$ from 1 to 1,025. One used modular exponentiation. The other formed each full integer power before reducing. All 33 batch gcds were 1 and the batch fingerprints agreed. Therefore **$c>1025$**. The result bounds the product left after removing 2 and the chosen power of 53. If the product is composite, its individual prime factors can be smaller. [Modular source](cofactor-residual.cpp) · [Direct source](check-only/direct-cofactor.cpp) · [Exact commands, controls and output](cofactor-residual.json)
+
+Lean separately evaluated the 65 gcds through 257 in its kernel. The numerical table uses no axioms. The theorem combining the table with the modular argument gives $c>257$ under the stated hypotheses. [Kernel table](ResidualTable.lean) · [Combined theorem](ResidualBound.lean)
+
 ## Lean verification
 
 The [consolidated kernel receipt](kernel-receipt.json) records 35 declarations across ten modules checked at exact commit e54983eccddf4405b0d234a5fedc636c365ee3d9. [Separate prime-divisor receipt](seed-prime-divisor-receipt.json) · [Gcd receipt](seed-gcd-lean-receipt.json)
