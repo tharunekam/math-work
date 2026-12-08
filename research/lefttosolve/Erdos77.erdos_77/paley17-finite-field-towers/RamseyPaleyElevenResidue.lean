@@ -28,14 +28,22 @@ def pivotInverse : Matrix (Fin 12) (Fin 17) F := fun i j =>
 
 def selectColumns : Matrix (Fin 17) (Fin 12) F := fun i j => if i = prefix j then 1 else 0
 
+private def table {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) : Bool :=
+  (List.finRange m).all fun i => (List.finRange n).all fun j => decide (A i j = B i j)
+
+private theorem table_sound {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) (h : table A B = true) : A = B := by
+  unfold table at h
+  funext i j
+  have row := List.all_eq_true.mp h i (List.mem_finRange i)
+  exact of_decide_eq_true (List.all_eq_true.mp row j (List.mem_finRange j))
+
 theorem factor : witness = columns * coefficients := by
-  ext i j
-  exact (by decide +kernel : ∀ i j : Fin 17, witness i j = (columns * coefficients) i j) i j
+  exact table_sound _ _ (by decide +kernel)
 
 theorem pivot : (pivotInverse * witness) * selectColumns = 1 := by
-  ext i j
-  exact (by decide +kernel : ∀ i j : Fin 12, ((pivotInverse * witness) * selectColumns) i j =
-    (1 : Matrix (Fin 12) (Fin 12) F) i j) i j
+  exact table_sound _ _ (by decide +kernel)
 
 theorem witness_rank : witness.rank = 12 := by
   apply Nat.le_antisymm
