@@ -33,8 +33,11 @@ theorem fifteenth {K : Type*} [Field K] {x : K} (h₁₅ : x^15 = 1)
 
 theorem fifth_quotient_is_dyadic {A : Type*} [CommRing A]
     (h : (-1 : A)^5 = 1) : (2 : A) = 0 := by
-  norm_num at h ⊢
-  linear_combination -h
+  have e : (-1 : A) = 1 := by
+    calc
+      (-1 : A) = (-1 : A)^5 := by ring
+      _ = 1 := h
+  linear_combination -e
 
 #print axioms ninth
 #print axioms fifteenth
