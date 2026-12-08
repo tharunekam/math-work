@@ -1,0 +1,11 @@
+# An interior point of a circle with a saturated distance palette
+
+Let H consist of 2k distinct sites on a circle of positive radius centered at o. Let q lie in the convex hull of H and outside H. If H∪{q} determines at most k distinct positive distances, then q=o and the circumradius occurs at least 3k times among unordered pairs. Consequently, for k≥4 this configuration exceeds the multiplicity cap 2k+3.
+
+If q differs from o, each circle centered at q meets the circle supporting H in at most two points. The 2k distances from q to H therefore force exactly k distinct values, each occurring twice. They exhaust the global distance set, so q must attain the diameter. This contradicts membership in the convex hull of the other sites. Indeed, if p∈H is a diameter partner, all sites lie in the closed disk of that diameter centered at p. Its boundary point q is extreme in this strictly convex disk, so it cannot be a convex combination of other sites in that disk.
+
+If q=o, its 2k incident pairs all have length equal to the circumradius R. For each p∈H, all 2k−1 distances from p to H∖{p} realize each particular length at most twice, by the intersection of the supporting circle with a circle centered at p. If R had no occurrence at p within H, the other k−1 lengths would account for at most 2k−2 sites. Each p consequently has at least one radius edge to another member of H. Counting both endpoints gives at least k such edges. Adding the 2k edges at the center gives at least 3k radius pairs.
+
+For the capped eleven-site argument take k=5. Ten extreme hull vertices with at most five distances are concyclic by the even equality case of Altman and Fishburn. The one remaining site would force at least fifteen radius pairs, above the assumed cap of thirteen. This recovers the full ten-hull exclusion using concyclicity alone and avoids assigning a specific regular polygon or computing any trigonometric sum.
+
+The off-center statement also applies without a cap, and its diameter conclusion applies to any extra off-center point, inside or outside the hull. The convex-hull hypothesis is used only to rule out that diameter incidence. The centered lower bound applies without a convex-hull hypothesis.
