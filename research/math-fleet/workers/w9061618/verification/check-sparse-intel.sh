@@ -15,16 +15,17 @@ test "$(git -C "$formal" rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17
 test "$(git -C "$formal/.lake/packages/mathlib" rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
 cd "$canonical"
 test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
-test "$(git rev-parse HEAD^)" = "$BASE"
+test "$(git rev-parse HEAD^)" = e25a55a0133591e7a1ee62b3104b8cacafc20311
+git merge-base --is-ancestor "$BASE" "$PROOF_COMMIT"
 git diff --no-renames --name-status "$BASE" "$PROOF_COMMIT" | sort > "$result/changed-files.txt"
 diff -u <(printf 'A\t%s\n' "$child" "$reduction" | sort) "$result/changed-files.txt"
 test -z "$(git status --porcelain)"
-test "$(git rev-parse HEAD^{tree})" = bb6cd786e979e0bf485bbae1f20cc59dcd3a561e
-test "$(git hash-object "$reduction")" = 1d4712b31f5d728f457c3d06fcbf8f71ec09123b
+test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+test "$(git hash-object "$reduction")" = 861478b43905bc954d649d9959f298310b2b3ed7
 test "$(git hash-object "$child")" = 39e5080c2fb172036013fdb6fe691043113bc82f
 test "$(git hash-object reductions/Erdos39.erdos_39.R3.lean)" = c8616e3b395d92d2056614922532d68099a92111
-printf '%s  %s\n' b226aa88a124dde7736741ae16a1fd3c4b64d8d5099146f18a0d1b2898192259 "$reduction" 1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2 "$child" | sha256sum -c - | tee "$result/source-sha256.txt"
-git rev-parse HEAD HEAD^ > "$result/commits.txt"
+printf '%s  %s\n' 4ca194b8ec846f9c4e0a2e6ae0e59b808b39d1574d9c4768bccec86ace89ed3e "$reduction" 1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2 "$child" | sha256sum -c - | tee "$result/source-sha256.txt"
+git rev-parse HEAD HEAD^ "$BASE" > "$result/commits.txt"
 git ls-tree -r HEAD -- tools > "$result/checker-tree.txt"
 (cd "$formal" && lean --version) > "$result/lean-version.txt"
 grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$result/lean-version.txt"
@@ -50,9 +51,11 @@ status=0
 for label in reduction h1; do
   if [[ "$label" == reduction ]]; then file=$reduction; else file=$child; fi
   printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$result/$label-verdict.json" > "$result/$label-command.txt"
+  cat "$result/$label-command.txt"
   rc=0
   OMA_FC="$formal" bash tools/check.sh "$file" "$result/$label-verdict.json" > "$result/$label-stdout.log" 2> "$result/$label-stderr.log" || rc=$?
   printf '%d\n' "$rc" > "$result/$label-exit.txt"
+  printf '%s official checker exit %d\n' "$label" "$rc"
   cat "$result/$label-stdout.log" "$result/$label-stderr.log"
   test -s "$result/$label-verdict.json" && cat "$result/$label-verdict.json"
   if [[ "$rc" != 0 ]]; then status=1; continue; fi

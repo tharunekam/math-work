@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 180
     env:
       BASE: b5ab90e9c430935745f39585ccd95e517bd6a5bd
-      PROOF_COMMIT: e25a55a0133591e7a1ee62b3104b8cacafc20311
+      FORK_PARENT: e25a55a0133591e7a1ee62b3104b8cacafc20311
       LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -29,8 +29,8 @@ jobs:
         with:
           path: canonical
           repository: tharunekam/open-math-agents
-          ref: ${{ env.PROOF_COMMIT }}
-          fetch-depth: 2
+          ref: ${{ env.FORK_PARENT }}
+          fetch-depth: 3
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -40,6 +40,38 @@ jobs:
             /proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean
             /reductions/Erdos39.erdos_39.R3.H2.R1.lean
             /reductions/Erdos39.erdos_39.R3.lean
+      - name: Read the immutable corrected worker input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate-input
+          ref: 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/candidate-sparse/reductions/Erdos39.erdos_39.R3.H2.R1.lean
+      - name: Materialize and report the exact corrected candidate tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          root="$PWD"
+          target="reductions/Erdos39.erdos_39.R3.H2.R1.lean"
+          input="$PWD/candidate-input/research/math-fleet/workers/w9061618/candidate-sparse/reductions/Erdos39.erdos_39.R3.H2.R1.lean"
+          test "$(git -C candidate-input rev-parse HEAD)" = 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          test "$(git -C candidate-input hash-object "$input")" = 861478b43905bc954d649d9959f298310b2b3ed7
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$FORK_PARENT"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test -z "$(git status --porcelain)"
+          cp "$input" "$target"
+          git add -- "$target"
+          test "$(git diff --cached --name-status)" = "$(printf 'M\t%s' "$target")"
+          tree="$(git write-tree)"
+          subtree="$(git rev-parse "$tree:reductions")"
+          git -c user.name="Local checker" -c user.email="checker@users.noreply.github.com" -c commit.gpgsign=false commit -m "Materialize the verified worker input for stock replay"
+          commit="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^{tree})" = "$tree"
+          printf 'base %s\nfork-parent %s\nworker-source %s\nlocal-materialization %s\ncandidate-tree %s\nreductions-tree %s\n' "$BASE" "$FORK_PARENT" 895e3748b8664dea6b8ff823dc4f615b12d12f1e "$commit" "$tree" "$subtree" | tee "$root/result/materialized-tree.txt"
+          printf 'PROOF_COMMIT=%s\nEXPECTED_TREE=%s\n' "$commit" "$tree" >> "$GITHUB_ENV"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: formal
