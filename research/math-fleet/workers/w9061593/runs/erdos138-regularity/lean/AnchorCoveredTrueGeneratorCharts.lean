@@ -11,15 +11,15 @@ namespace E138Regularity.PhysicalProbeSampling
 origin. All frequencies in every retained row then occur in the same small
 list of separately Freiman models, while the visible heights use a common
 physical origin and record the original mixed differences. -/
-theorem anchor_covered_true_generator_charts {I : Type*} {n p : ℕ} [Fintype I] [Fact p.Prime]
-    (A : Finset ((Fin (n+1) → ZMod p) × ZMod p)) (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p))
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ) (hit : (scalarWindow p L).Nonempty)
+theorem anchor_covered_true_generator_charts {I : Type*} {n p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
+    (A : Finset ((Fin (n+1) → ZMod p) × ZMod p)) (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q))
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ) (hit : (scalarWindow q L).Nonempty)
     (B : Finset (Fin (n+1) → ZMod p)) (Λ : (Fin (n+1) → ZMod p) → Finset (AddChar (ZMod p) ℂ))
-    (S : (Fin (n+1) → ZMod p) → Finset (ZMod p × (I → ZMod p)))
-    (g : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin (n+1))))
+    (S : (Fin (n+1) → ZMod p) → Finset (ZMod p × (I → ZMod q)))
+    (g : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q)) (axes : List (Equiv.Perm (Fin (n+1))))
     {η γ β r : ℝ} (ep : 0<η) (gp : 0<γ) (unit : η^4096*γ^2 ≤ 1)
     (visible : ∀ h ∈ B, ∀ χ ∈ Λ h, let μ := originalMarkWeight A F h
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) χ‖)
     (rank : ∀ h ∈ B, ((Λ h).card:ℝ)*r^2 ≤ 1024)
     (mass : ∀ h ∈ B, β ≤ ∑ z ∈ S h, originalMarkWeight A F h z)

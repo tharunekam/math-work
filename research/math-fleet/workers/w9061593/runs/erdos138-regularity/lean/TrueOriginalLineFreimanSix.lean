@@ -9,15 +9,15 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- Every prescribed generator section in the true scalar chart has an
 explicitly dense order-six restriction. The restriction is taken inside
 the original weighted support and keeps the chosen scalar frequencies. -/
-theorem true_original_line_generator_freiman {I : Type*} {m p : ℕ} [Fintype I] [Fact p.Prime]
+theorem true_original_line_generator_freiman {I : Type*} {m p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
     (A : Finset ((Fin m → ZMod p) × ZMod p))
-    (F : (Fin m → ZMod p) → ZMod p → (I → ZMod p)) (base : Fin m → ZMod p) (axis : Fin m)
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (hit : (scalarWindow p L).Nonempty) (S : Finset (ZMod p)) (spos : S.Nonempty)
+    (F : (Fin m → ZMod p) → ZMod p → (I → ZMod q)) (base : Fin m → ZMod p) (axis : Fin m)
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (hit : (scalarWindow q L).Nonempty) (S : Finset (ZMod p)) (spos : S.Nonempty)
     (ξ : ZMod p → AddChar (ZMod p) ℂ) {η γ : ℝ} (ep : 0 < η) (gp : 0 < γ)
     (unit : η^4096*γ^2 ≤ 1) (visible : ∀ x ∈ S,
       let μ := originalMarkWeight A F (Function.update base axis x)
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) (ξ x)‖) :
     ∃ D ⊆ S, D.Nonempty ∧ IsAddFreimanHom 6 (D : Set (ZMod p)) Set.univ
       (fun x => AddChar.zmodAddEquiv.symm (ξ x)) ∧

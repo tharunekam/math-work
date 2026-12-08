@@ -9,13 +9,13 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- In every dimension the full true generator graph has a bounded list
 of separately Freiman subgraphs with a small set of exceptional projected
 input contexts. The same scalar selector is fixed in all of its orientations. -/
-theorem cover_all_true_original_generator_axes {I : Type*} {n p : ℕ} [Fintype I] [Fact p.Prime]
-    (A : Finset ((Fin (n+1) → ZMod p) × ZMod p)) (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p))
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ) (hit : (scalarWindow p L).Nonempty)
+theorem cover_all_true_original_generator_axes {I : Type*} {n p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
+    (A : Finset ((Fin (n+1) → ZMod p) × ZMod p)) (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q))
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ) (hit : (scalarWindow q L).Nonempty)
     (P : Finset ((Fin (n+1) → ZMod p) × AddChar (ZMod p) ℂ)) (axes : List (Equiv.Perm (Fin (n+1))))
     {η γ : ℝ} (ep : 0<η) (gp : 0<γ) (unit : η^4096*γ^2 ≤ 1)
     (visible : ∀ x ∈ P, let μ := originalMarkWeight A F x.1
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) x.2‖)
     {T v : ℕ} (tp : 0<T) (vp : 0<v)
     (floor : (v:ℝ) ≤ trueGeneratorMass (η^4096*γ^2) ((T:ℝ)/Fintype.card (Fin (n+1) → ZMod p)) axes.length*

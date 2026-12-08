@@ -9,15 +9,15 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- Cover every actual row-generator pair on an original prime line by a
 bounded list of genuine order-six sections, except at fewer than T distinct
 input contexts. Every listed section has at least u₀ original sites. -/
-theorem true_original_freiman_section_cover {I : Type*} {m p : ℕ} [Fintype I] [Fact p.Prime]
+theorem true_original_freiman_section_cover {I : Type*} {m p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
     (A : Finset ((Fin m → ZMod p) × ZMod p))
-    (F : (Fin m → ZMod p) → ZMod p → (I → ZMod p)) (base : Fin m → ZMod p) (axis : Fin m)
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (hit : (scalarWindow p L).Nonempty) (P : Finset (ZMod p × AddChar (ZMod p) ℂ))
+    (F : (Fin m → ZMod p) → ZMod p → (I → ZMod q)) (base : Fin m → ZMod p) (axis : Fin m)
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (hit : (scalarWindow q L).Nonempty) (P : Finset (ZMod p × AddChar (ZMod p) ℂ))
     {η γ : ℝ} (ep : 0 < η) (gp : 0 < γ) (unit : η^4096*γ^2 ≤ 1)
     (visible : ∀ x ∈ P,
       let μ := originalMarkWeight A F (Function.update base axis x.1)
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) x.2‖)
     (T u₀ : ℕ) (tp : 0<T) (up : 0<u₀)
     (size : 3*(2:ℝ)^290*u₀ ≤ ((η^4096*γ^2)*((T:ℝ)/p))^1062*p) :

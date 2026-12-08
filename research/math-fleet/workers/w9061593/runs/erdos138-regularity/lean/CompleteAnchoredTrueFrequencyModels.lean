@@ -11,9 +11,9 @@ set_option maxHeartbeats 2400000 in
 extensions at many directions, all their generators in a finite list of true
 separately Freiman models, and a common original physical origin realizing
 the full mixed differences on a positive family of height fibers. -/
-theorem complete_anchored_true_frequency_models {I : Type*} {n p : ℕ} [Fintype I] [Fact p.Prime]
+theorem complete_anchored_true_frequency_models {I : Type*} {n p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
     (A : Finset ((Fin (n+1) → ZMod p) × ZMod p))
-    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p)) {d : ℝ} (hd : 0 < d)
+    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q)) {d : ℝ} (hd : 0 < d)
     (density : d ≤ 𝔼 z : ZMod p, 𝔼 w : Fin (n+1) → ZMod p, if (w,z) ∈ A then (1:ℝ) else 0)
     (horizontal : ∀ z i w, IsAddFreimanHom 2 {u | (Function.update w i u,z) ∈ A}
       Set.univ (fun u => F (Function.update w i u) z))
@@ -26,15 +26,15 @@ theorem complete_anchored_true_frequency_models {I : Type*} {n p : ℕ} [Fintype
     let τ := δ^4096*δ
     let ε := δ^4194304
     let N := ⌈16384/τ^8⌉₊
-    let L := p/(512*N^14)
-    let κ := (L:ℝ)/p
+    let L := q/(512*N^14)
+    let κ := (L:ℝ)/q
     let r := (κ/4)*(τ/2)
-    1024*N^14 ≤ p →
+    1024*N^14 ≤ q →
     ∀ (axes : List (Equiv.Perm (Fin (n+1)))) (T v : ℕ), 0<T → 0<v →
       (v:ℝ) ≤ trueGeneratorMass ((e/16)^4096*(r^2/128)^2)
         ((T:ℝ)/Fintype.card (Fin (n+1) → ZMod p)) axes.length*Fintype.card (Fin (n+1) → ZMod p) →
     ∃ (B : Finset (Fin (n+1) → ZMod p)) (Λ : (Fin (n+1) → ZMod p) → Finset (AddChar (ZMod p) ℂ))
-      (g : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p))
+      (g : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q))
       (M : List (Finset (Fin (n+1) → ZMod p) × ((Fin (n+1) → ZMod p) → AddChar (ZMod p) ℂ)))
       (o : Fin (n+1) → ZMod p) (Z₀ : (Fin (n+1) → ZMod p) → Finset (ZMod p)),
       δ^463100 ≤ r ∧
@@ -65,9 +65,9 @@ theorem complete_anchored_true_frequency_models {I : Type*} {n p : ℕ} [Fintype
   have τ1 : τ≤1 := by simpa only [mul_one] using mul_le_mul (pow_le_one₀ dp.le d1) d1 dp.le zero_le_one
   have np : 0<N := Nat.ceil_pos.mpr (div_pos (by norm_num) (pow_pos τp _))
   obtain ⟨lp,short,_,_⟩ := choose_original_scalar_window (pow_pos np 14) large
-  have hit : (scalarWindow p L).Nonempty := card_pos.mp (by simpa only [scalar_window_size short] using lp)
-  have pp : 0<(p:ℝ) := by exact_mod_cast (Fact.out : p.Prime).pos
-  have κ1 : κ ≤ 1 := (div_le_one pp).mpr (by exact_mod_cast Nat.div_le_self p (512*N^14))
+  have hit : (scalarWindow q L).Nonempty := card_pos.mp (by simpa only [scalar_window_size short] using lp)
+  have pp : 0<(q:ℝ) := by exact_mod_cast (Fact.out : q.Prime).pos
+  have κ1 : κ ≤ 1 := (div_le_one pp).mpr (by exact_mod_cast Nat.div_le_self q (512*N^14))
   have rp : 0<r := (pow_pos dp 463100).trans_le rf
   have r1 : r≤1 := by
     simpa only [mul_one] using mul_le_mul (show κ/4≤1 by linarith) (show τ/2≤1 by linarith) (by positivity : 0≤τ/2) zero_le_one

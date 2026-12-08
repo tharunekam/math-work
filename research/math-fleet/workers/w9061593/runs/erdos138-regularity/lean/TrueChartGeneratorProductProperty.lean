@@ -10,10 +10,10 @@ set_option maxHeartbeats 2200000 in
 original separate-law dataset. Every finite list of generator selectors,
 at arbitrary transverse contexts, obeys the stated hereditary product
 inequality on every weighted restriction. -/
-theorem common_true_charts_with_hereditary_generators {G I : Type*} {m p : ℕ}
-    [Fintype G] [AddCommGroup G] [DecidableEq G] [Fintype I] [Fact p.Prime]
+theorem common_true_charts_with_hereditary_generators {G I : Type*} {m p q : ℕ}
+    [Fintype G] [AddCommGroup G] [DecidableEq G] [Fintype I] [Fact p.Prime] [Fact q.Prime]
     (hm : 0 < m) (A : Finset ((Fin m → G) × ZMod p))
-    (F : (Fin m → G) → ZMod p → (I → ZMod p)) {d : ℝ} (hd : 0 < d)
+    (F : (Fin m → G) → ZMod p → (I → ZMod q)) {d : ℝ} (hd : 0 < d)
     (density : d ≤ 𝔼 z : ZMod p, 𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0)
     (horizontal : ∀ z i w, IsAddFreimanHom 2 {u | (Function.update w i u,z) ∈ A}
       Set.univ (fun u => F (Function.update w i u) z))
@@ -26,13 +26,13 @@ theorem common_true_charts_with_hereditary_generators {G I : Type*} {m p : ℕ}
     let τ := δ^4096*δ
     let ε := δ^4194304
     let N := ⌈16384/τ^8⌉₊
-    let L := p/(512*N^14)
-    let κ := (L:ℝ)/p
+    let L := q/(512*N^14)
+    let κ := (L:ℝ)/q
     let r := (κ/4)*(τ/2)
-    1024*N^14 ≤ p →
+    1024*N^14 ≤ q →
     ∃ (B : Finset (Fin m → G)) (Λ : (Fin m → G) → Finset (AddChar (ZMod p) ℂ)),
       δ^463100 ≤ r ∧ (3*κ/8)*((δ^8192/4)*(μ₀/2)*Fintype.card (Fin m → G)) ≤ B.card ∧
-      (∀ h ∈ B, ∃ (S : Finset (ZMod p × (I → ZMod p))) (g : ZMod p → (I → ZMod p)),
+      (∀ h ∈ B, ∃ (S : Finset (ZMod p × (I → ZMod q))) (g : ZMod p → (I → ZMod q)),
         (1-8*ε)*r*p ≤ ∑ x ∈ S, originalMarkWeight A F h x ∧ ((Λ h).card:ℝ)*r^2 ≤ 1024 ∧ g 0=0 ∧
         (∀ x ∈ complexBohr (Λ h) 1, ∀ y ∈ complexBohr (Λ h) 1, x+y ∈ complexBohr (Λ h) 1 →
           g (x+y)=g x+g y) ∧ ∀ x ∈ S, ∀ y ∈ S, g (x.1-y.1)=x.2-y.2) ∧
@@ -55,7 +55,7 @@ theorem common_true_charts_with_hereditary_generators {G I : Type*} {m p : ℕ}
   have tp : 0 < τ := mul_pos (pow_pos dp _) dp
   have np : 0 < N := Nat.ceil_pos.mpr (div_pos (by norm_num) (pow_pos tp _))
   obtain ⟨lp,short,_,_⟩ := choose_original_scalar_window (pow_pos np 14) large
-  have hit : (scalarWindow p L).Nonempty := card_pos.mp (by simpa only [scalar_window_size short] using lp)
+  have hit : (scalarWindow q L).Nonempty := card_pos.mp (by simpa only [scalar_window_size short] using lp)
   refine ⟨B,dict,rf,dirs,?_,?_⟩
   · intro h hh
     let j : B := ⟨h,hh⟩
@@ -65,7 +65,7 @@ theorem common_true_charts_with_hereditary_generators {G I : Type*} {m p : ℕ}
   · intro n base axis ξ θ θp selectors
     have visible (x : G) (hx : θ x ≠ 0) (j : Fin n) :
         let μ := originalMarkWeight A F (Function.update (base j) (axis j) x)
-        ∃ v : Fin 4096 → (I → ZMod p), (∀ k, e/16 ≤ μ (u k,v k)) ∧
+        ∃ v : Fin 4096 → (I → ZMod q), (∀ k, e/16 ≤ μ (u k,v k)) ∧
           r^2/128 ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u v) a b L z:ℂ)) (ξ j x)‖ := by
       let h := Function.update (base j) (axis j) x
       have selected : ξ j x ∈ dict h := selectors x hx j

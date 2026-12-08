@@ -23,16 +23,16 @@ private theorem same_original_axis {n p : ℕ} [Fact p.Prime] (e : Equiv.Perm (F
 noncomputable def originalGeneratorTrim (Γ α : ℝ) :=
   α/2*((Γ*(α/2))^1062/(3*(2:ℝ)^290))
 
-theorem trim_true_original_generator_axis {I : Type*} {n p : ℕ} [Fintype I] [Fact p.Prime]
+theorem trim_true_original_generator_axis {I : Type*} {n p q : ℕ} [Fintype I] [Fact p.Prime] [Fact q.Prime]
     (A : Finset ((Fin (n+1) → ZMod p) × ZMod p))
-    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p))
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (hit : (scalarWindow p L).Nonempty) (S : Finset (Fin (n+1) → ZMod p))
+    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod q))
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (hit : (scalarWindow q L).Nonempty) (S : Finset (Fin (n+1) → ZMod p))
     (ξ : (Fin (n+1) → ZMod p) → AddChar (ZMod p) ℂ) (e : Equiv.Perm (Fin (n+1)))
     {η γ α : ℝ} (ep : 0 < η) (gp : 0 < γ) (ap : 0<α) (unit : η^4096*γ^2 ≤ 1)
     (size : α*(Fintype.card (Fin (n+1) → ZMod p):ℝ) ≤ S.card)
     (visible : ∀ x ∈ S, let μ := originalMarkWeight A F x
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) (ξ x)‖) :
     ∃ D ⊆ S, originalGeneratorTrim (η^4096*γ^2) α*(Fintype.card (Fin (n+1) → ZMod p):ℝ) ≤ D.card ∧
       FrequencyLines ξ e D := by
