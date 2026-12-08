@@ -27,8 +27,8 @@ theorem weight_le_endpoint {p a : ℕ} (hp : p.Prime) (ha : a ≤ Nat.primeCount
     have h := (mem_Ico.mp hi).2
     exact ((Nat.nth_monotone Nat.infinite_setOfPred_prime) (show i+1 ≤ Nat.primeCounting' p by omega)).trans he.le
   calc
-    total (Nat.primeCounting\u0027 p)-total a =
-        ∑ i ∈ Ico a (Nat.primeCounting\u0027 p), Nat.nth Nat.Prime (i+1) := by
+    total (Nat.primeCounting' p)-total a =
+        ∑ i ∈ Ico a (Nat.primeCounting' p), Nat.nth Nat.Prime (i+1) := by
       rw [←hsum,Nat.add_sub_cancel_left]
     _ ≤ _ := by simpa only [sum_const,Nat.card_Ico,nsmul_eq_mul] using hbound
 
