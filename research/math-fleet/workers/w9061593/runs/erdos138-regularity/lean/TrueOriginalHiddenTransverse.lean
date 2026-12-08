@@ -14,10 +14,10 @@ theorem actual_pair_sums_are_physical_averages {Z V : Type*} [Fintype Z] [AddCom
   rw [normalizedPairSums,Fintype.sum_prod_type,Fintype.expect_eq_sum_div_card]
   simp only [Complex.ofReal_div,Complex.ofReal_natCast,Complex.ofReal_sum,Complex.ofReal_mul]
 
-theorem integrated_half_is_true_filtered_row {p : ℕ} [Fact p.Prime] {I : Type*} [Fintype I]
-    (μ : ZMod p × (I → ZMod p) → ℝ) (u : Fin 4096 → ZMod p) (w : Fin 4096 → (I → ZMod p))
-    (a : I → ZMod p) (b z : ZMod p) (L : ℕ) :
-    integratedOriginalHalf (fun x => (μ x:ℂ)) u z w (markProbeEval a) b (scalarWindow p L)=
+theorem integrated_half_is_true_filtered_row {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {I : Type*} [Fintype I]
+    (μ : ZMod p × (I → ZMod q) → ℝ) (u : Fin 4096 → ZMod p) (w : Fin 4096 → (I → ZMod q))
+    (a : I → ZMod q) (b : ZMod q) (z : ZMod p) (L : ℕ) :
+    integratedOriginalHalf (fun x => (μ x:ℂ)) u z w (markProbeEval a) b (scalarWindow q L)=
       (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ) := by
   classical
   simp only [integratedOriginalHalf,originalFilteredPhysicalRow,physicalMarkMarginal,
@@ -26,11 +26,11 @@ theorem integrated_half_is_true_filtered_row {p : ℕ} [Fact p.Prime] {I : Type*
 
 /-- The two-sided 20484-rectangle network is exactly the hidden-label
 physical observable from which every genuine local chart generator was selected. -/
-theorem expanded_probe_is_original_hidden_spectrum {G I : Type*} {m p : ℕ} [Fintype G] [AddCommGroup G]
-    [Fintype I] [Fact p.Prime] (A : Finset ((Fin m → G) × ZMod p))
-    (F : (Fin m → G) → ZMod p → (I → ZMod p)) (h : Fin m → G) (u : Fin 4096 → ZMod p)
-    (a : I → ZMod p) (b : ZMod p) (L : ℕ) (t : ZMod p) :
-    expandedOriginalProbe A F h u (markProbeEval a) b (scalarWindow p L) t=
+theorem expanded_probe_is_original_hidden_spectrum {G I : Type*} {m p q : ℕ} [Fintype G] [AddCommGroup G]
+    [Fintype I] [Fact p.Prime] [Fact q.Prime] (A : Finset ((Fin m → G) × ZMod p))
+    (F : (Fin m → G) → ZMod p → (I → ZMod q)) (h : Fin m → G) (u : Fin 4096 → ZMod p)
+    (a : I → ZMod q) (b : ZMod q) (L : ℕ) (t : ZMod p) :
+    expandedOriginalProbe A F h u (markProbeEval a) b (scalarWindow q L) t=
       originalHiddenSpectrum (originalMarkWeight A F h) u a b L t := by
   classical
   let μ := originalMarkWeight A F h
@@ -50,13 +50,13 @@ theorem expanded_probe_is_original_hidden_spectrum {G I : Type*} {m p : ℕ} [Fi
 
 /-- The original observable has transverse Fourier algebra norm at most one
 along every physical axis, independent of the number of output coordinates. -/
-theorem true_original_hidden_spectrum_transverse {G I : Type*} {m p : ℕ} [Fintype G] [AddCommGroup G]
-    [Fintype I] [Fact p.Prime] (A : Finset ((Fin m → G) × ZMod p))
-    (F : (Fin m → G) → ZMod p → (I → ZMod p)) (h : Fin m → G) (i : Fin m)
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (hit : (scalarWindow p L).Nonempty) (t : ZMod p) :
+theorem true_original_hidden_spectrum_transverse {G I : Type*} {m p q : ℕ} [Fintype G] [AddCommGroup G]
+    [Fintype I] [Fact p.Prime] [Fact q.Prime] (A : Finset ((Fin m → G) × ZMod p))
+    (F : (Fin m → G) → ZMod p → (I → ZMod q)) (h : Fin m → G) (i : Fin m)
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (hit : (scalarWindow q L).Nonempty) (t : ZMod p) :
     physicalFourierAlgebra (fun e => originalHiddenSpectrum (originalMarkWeight A F (Function.update h i e)) u a b L t) ≤ 1 := by
   simp_rw [←expanded_probe_is_original_hidden_spectrum]
-  exact expanded_original_probe_transverse_bound A F h i u (markProbeEval a) b (scalarWindow p L) hit t
+  exact expanded_original_probe_transverse_bound A F h i u (markProbeEval a) b (scalarWindow q L) hit t
 
 end E138Regularity.PhysicalProbeSampling

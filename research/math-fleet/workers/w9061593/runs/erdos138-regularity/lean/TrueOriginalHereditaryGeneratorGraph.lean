@@ -63,15 +63,15 @@ theorem genuine_simultaneous_selected_quadruples {G Z J : Type*} [Fintype G] [Ad
 coordinate, at distinct physical contexts and with independently varying true
 labels. The simultaneous weighted graph inequality uses the actual common
 probe distribution and the uncensored original mixed-corner weights. -/
-theorem true_original_hereditary_generator_graph {G I J : Type*} {m p : ℕ} [Fintype G] [AddCommGroup G]
-    [Fintype I] [Fintype J] [Fact p.Prime] (A : Finset ((Fin m → G) × ZMod p))
-    (F : (Fin m → G) → ZMod p → (I → ZMod p)) (base : J → Fin m → G) (axis : J → Fin m)
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (hit : (scalarWindow p L).Nonempty) (ξ : J → G → AddChar (ZMod p) ℂ) (θ : G → ℝ) (weight : ∀ h, 0 ≤ θ h)
+theorem true_original_hereditary_generator_graph {G I J : Type*} {m p q : ℕ} [Fintype G] [AddCommGroup G]
+    [Fintype I] [Fintype J] [Fact p.Prime] [Fact q.Prime] (A : Finset ((Fin m → G) × ZMod p))
+    (F : (Fin m → G) → ZMod p → (I → ZMod q)) (base : J → Fin m → G) (axis : J → Fin m)
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (hit : (scalarWindow q L).Nonempty) (ξ : J → G → AddChar (ZMod p) ℂ) (θ : G → ℝ) (weight : ∀ h, 0 ≤ θ h)
     {η γ : ℝ} (ep : 0 ≤ η) (gp : 0 ≤ γ)
     (visible : ∀ x, θ x ≠ 0 → ∀ j,
       let μ := originalMarkWeight A F (Function.update (base j) (axis j) x)
-      ∃ w : Fin 4096 → (I → ZMod p), (∀ k, η ≤ μ (u k,w k)) ∧
+      ∃ w : Fin 4096 → (I → ZMod q), (∀ k, η ≤ μ (u k,w k)) ∧
         γ ≤ ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) (ξ j x)‖) :
     ((η^4096*γ^2)^Fintype.card J*(𝔼 x : G, θ x))^4 ≤
       𝔼 d : G, 𝔼 x : G, 𝔼 y : G, if ∀ j, ξ j (x+d)-ξ j x=ξ j (y+d)-ξ j y

@@ -9,17 +9,17 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- Every hidden-label tuple is integrated using its actual original marginal
 weights. The resulting observable depends on the physical probes, common form
 and intercept, and the original empirical marks alone. -/
-noncomputable def originalHiddenSpectrum {p : ℕ} [Fact p.Prime] {I : Type*} [Fintype I]
-    (μ : ZMod p × (I → ZMod p) → ℝ) (u : Fin 4096 → ZMod p) (a : I → ZMod p)
-    (b : ZMod p) (L : ℕ) (t : ZMod p) : ℂ :=
-  ∑ w : Fin 4096 → (I → ZMod p), ((∏ j, μ (u j,w j)):ℝ)*
+noncomputable def originalHiddenSpectrum {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {I : Type*} [Fintype I]
+    (μ : ZMod p × (I → ZMod q) → ℝ) (u : Fin 4096 → ZMod p) (a : I → ZMod q)
+    (b : ZMod q) (L : ℕ) (t : ZMod p) : ℂ :=
+  ∑ w : Fin 4096 → (I → ZMod q), ((∏ j, μ (u j,w j)):ℝ)*
     complexCorrelation (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) t
 
-theorem hidden_spectrum_original_fourier {p : ℕ} [Fact p.Prime] {I : Type*} [Fintype I]
-    (μ : ZMod p × (I → ZMod p) → ℝ) (u : Fin 4096 → ZMod p) (a : I → ZMod p)
-    (b : ZMod p) (L : ℕ) (χ : AddChar (ZMod p) ℂ) :
+theorem hidden_spectrum_original_fourier {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {I : Type*} [Fintype I]
+    (μ : ZMod p × (I → ZMod q) → ℝ) (u : Fin 4096 → ZMod p) (a : I → ZMod q)
+    (b : ZMod q) (L : ℕ) (χ : AddChar (ZMod p) ℂ) :
     fourierCoeff (originalHiddenSpectrum μ u a b L) χ =
-      ((∑ w : Fin 4096 → (I → ZMod p), (∏ j, μ (u j,w j))*
+      ((∑ w : Fin 4096 → (I → ZMod q), (∏ j, μ (u j,w j))*
         ‖fourierCoeff (fun z => (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) χ‖^2):ℝ) := by
   classical
   unfold originalHiddenSpectrum
@@ -30,19 +30,19 @@ theorem hidden_spectrum_original_fourier {p : ℕ} [Fact p.Prime] {I : Type*} [F
 
 /-- The row-specific hidden labels may vary arbitrarily across directions.
 They contribute positively to one direction-indexed physical observable. -/
-theorem actual_hidden_output_modes_visible {p : ℕ} [Fact p.Prime] {I : Type*} [Fintype I]
-    (μ : ZMod p × (I → ZMod p) → ℝ) (np : ∀ x, 0 ≤ μ x)
-    (u : Fin 4096 → ZMod p) (a : I → ZMod p) (b : ZMod p) (L : ℕ)
-    (w : Fin 4096 → (I → ZMod p)) {η γ : ℝ} (ep : 0 ≤ η) (gp : 0 ≤ γ)
+theorem actual_hidden_output_modes_visible {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {I : Type*} [Fintype I]
+    (μ : ZMod p × (I → ZMod q) → ℝ) (np : ∀ x, 0 ≤ μ x)
+    (u : Fin 4096 → ZMod p) (a : I → ZMod q) (b : ZMod q) (L : ℕ)
+    (w : Fin 4096 → (I → ZMod q)) {η γ : ℝ} (ep : 0 ≤ η) (gp : 0 ≤ γ)
     (marks : ∀ j, η ≤ μ (u j,w j)) (χ : AddChar (ZMod p) ℂ)
     (amp : γ ≤ ‖fourierCoeff (fun z =>
       (originalFilteredPhysicalRow μ (zipProbe u w) a b L z:ℂ)) χ‖) :
     η^4096*γ^2 ≤ (fourierCoeff (originalHiddenSpectrum μ u a b L) χ).re := by
   classical
-  let W (v : Fin 4096 → (I → ZMod p)) := ∏ j, μ (u j,v j)
-  let f (v : Fin 4096 → (I → ZMod p)) := ‖fourierCoeff (fun z =>
+  let W (v : Fin 4096 → (I → ZMod q)) := ∏ j, μ (u j,v j)
+  let f (v : Fin 4096 → (I → ZMod q)) := ‖fourierCoeff (fun z =>
     (originalFilteredPhysicalRow μ (zipProbe u v) a b L z:ℂ)) χ‖
-  have wp (v : Fin 4096 → (I → ZMod p)) : 0 ≤ W v := prod_nonneg (fun j _ => np _)
+  have wp (v : Fin 4096 → (I → ZMod q)) : 0 ≤ W v := prod_nonneg (fun j _ => np _)
   have lower : η^4096 ≤ W w := by
     calc
       _ = ∏ _j : Fin 4096, η := by simp
