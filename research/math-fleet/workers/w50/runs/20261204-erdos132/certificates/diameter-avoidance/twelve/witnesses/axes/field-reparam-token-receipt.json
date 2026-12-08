@@ -1,0 +1,71 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "cwd": "/tmp/w50-hot-evidence",
+  "environment": {
+    "LD_PRELOAD": "/dev/shm/w388-elf-4331/libInit_shared.so:/dev/shm/w388-elf-4331/libleanshared_2.so:/dev/shm/w388-elf-4331/libleanshared_1.so:/dev/shm/w388-elf-4331/libleanshared.so",
+    "LD_LIBRARY_PATH": "/dev/shm/w388-elf-4331:/tmp/oma-native-tools/uv/lib",
+    "LEAN_PATH": "/tmp/w50-hot-evidence:/workspace/scratch/67dd7de704d1/capped-kernel/bounded-axis:/workspace/scratch/67dd7de704d1/capped-kernel/sparse:/workspace/scratch/67dd7de704d1/capped-kernel/obj:/tmp/oma-official-4.33.1-modules:/dev/shm/w388-core-4331:/tmp/oma-official-4.33.1-public-extra:/tmp/oma-official-4.33.1-private-selected",
+    "MALLOC_ARENA_MAX": "2",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "provider_base": "226d2a5d3e680b67ea2c3a18ffacc8b31b426df7",
+  "before": {
+    "exit": 1,
+    "accepted": false,
+    "seconds": 8.91,
+    "command": [
+      "/workspace/scratch/6283deca97d0/stock-toolchain/official/bin/lean",
+      "-j1",
+      "-M",
+      "1150",
+      "-s",
+      "8192",
+      "-o",
+      "ReservedToken.olean",
+      "ReservedToken.lean"
+    ],
+    "source": "effda66c74738e5ddb15f5a4b8318067e9cec6b578ddc9866ada6b4e0cd81219",
+    "stdout": "ReservedToken.lean:7:26: error: unexpected token 'matches'; expected term\n",
+    "axioms": []
+  },
+  "after": {
+    "exit": 0,
+    "accepted": true,
+    "seconds": 2.9,
+    "command": [
+      "/workspace/scratch/6283deca97d0/stock-toolchain/official/bin/lean",
+      "-j1",
+      "-M",
+      "1150",
+      "-s",
+      "8192",
+      "-o",
+      "ReservedToken.olean",
+      "ReservedToken.lean"
+    ],
+    "source": "b68b34d612805f5c8d9517801e5cdf197c4b963cb6c97633aa088103e3c177db",
+    "stdout": "",
+    "axioms": [],
+    "olean_sha256": "5b2d6cd7d37416ba872af55da4acb238b08fb03de38b82ff22df0326f36a9794"
+  },
+  "fixed_parser_sample": "module\nprelude\npublic import Init\npublic section\nnamespace ParserTest\ndef \u00abmatches\u00bb (x : Nat) := x\ntheorem hit (x : Nat) (h : \u00abmatches\u00bb x = 2) : x=2 := h\nend ParserTest\n",
+  "files": {
+    "FieldReparamRoot": {
+      "old_blob": "5802b20dd443d434280f9b5f848c1b51c156ad19",
+      "fixed_blob": "ad4d15df54e6f635f9925b2daa3869a60aaf816d"
+    },
+    "FieldPrimitiveReal": {
+      "old_blob": "ec1ded924c5d3521e6c62fdc326db86482d5dcce",
+      "fixed_blob": "20850128f44830015b14e3d629d39eaf7633aaad"
+    },
+    "FieldHomogeneousCore": {
+      "old_blob": "99f10c71417ce0ad3c52d02f9da913c11c0206d8",
+      "fixed_blob": "c23129ba440707b310177ed6b27ce8436b0da99f"
+    },
+    "FieldGramPhysical": {
+      "old_blob": "c6969ee7deee573bd95506ff069bfdfe0edc60a2",
+      "fixed_blob": "04753b4acdb52e465b1d401aa00b8408da913ce0"
+    }
+  },
+  "scope": "token parser test only; complete field dependencies require kernel grading"
+}
