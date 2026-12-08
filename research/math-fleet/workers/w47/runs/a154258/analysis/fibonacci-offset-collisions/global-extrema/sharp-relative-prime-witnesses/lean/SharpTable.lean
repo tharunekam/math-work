@@ -14,7 +14,7 @@ theorem axis_bound {d i j : ℕ} (small : d≤548343166545930114299087489259226)
   have lk := Nat.fib_mono (show 168≤k by omega)
   have start : Nat.fib 168=57602132235424755886206198685365216 := by decide +kernel
   have next := Nat.fib_mono (show j≤k+1 by omega)
-  have step := Nat.fib_add_two k
+  have step := Nat.fib_add_two (n := k)
   have far : Nat.fib j+57602132235424755886206198685365216≤Nat.fib (k+2) := by omega
   rcases eqn with eqn|eqn
   · omega

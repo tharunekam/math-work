@@ -27,7 +27,7 @@ theorem all_axes_below {d : ℕ} (bound : d≤400000000) (h : A154258.AxisObstru
     have v : Nat.fib 43=433494437 := by decide +kernel
     have a := Nat.fib_mono (show 43≤k by omega)
     have b := Nat.fib_mono (show j≤k+1 by omega)
-    have step := Nat.fib_add_two k
+    have step := Nat.fib_add_two (n := k)
     have far : Nat.fib j+433494437 ≤ Nat.fib (k+2) := by omega
     rcases e with h|h
     · omega

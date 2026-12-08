@@ -23,7 +23,7 @@ theorem indices_below_twenty {d i j : ℕ} (hd : d≤1860) (hj : 1<j) (hji : j<i
   have lk := Nat.fib_mono (show 18≤k by omega)
   have start : Nat.fib 18=2584 := by decide +kernel
   have next := Nat.fib_mono (show j≤k+1 by omega)
-  have step := Nat.fib_add_two k
+  have step := Nat.fib_add_two (n := k)
   have far : Nat.fib j + 2584 ≤ Nat.fib (k+2) := by omega
   rcases eqn with eqn|eqn
   · omega

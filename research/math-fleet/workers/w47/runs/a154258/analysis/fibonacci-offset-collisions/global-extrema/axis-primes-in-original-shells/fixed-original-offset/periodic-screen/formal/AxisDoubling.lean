@@ -12,7 +12,6 @@ theorem fibR_one (R : Type*) [CommRing R] : fibR R 1 = 1 := by simp [fibR]
 theorem fibR_step (R : Type*) [CommRing R] (n : ℕ) :
     fibR R (n+2) = fibR R n + fibR R (n+1) := by
   simp only [fibR, Nat.fib_add_two, Nat.cast_add]
-  ring
 
 theorem period_reduce {α : Type*} (f : ℕ → α) (d : ℕ)
     (period : ∀ n, f (n+d)=f n) (n : ℕ) : f n = f (n%d) := by
