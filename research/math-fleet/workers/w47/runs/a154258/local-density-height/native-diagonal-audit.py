@@ -24,7 +24,8 @@ cfg = {
       "fib_double_succ",
       "diagonal_conic",
       "normConstant_nonzero"
-    ]
+    ],
+    "blob": "debcc71f6333b1da054ac5e4a0fcb3eff384d095"
   },
   "gap": {
     "head": "5fb83a015db3423ed3f7b328c388f2fd7e3a2dc5",
@@ -37,7 +38,8 @@ cfg = {
       "nonsplit_gap",
       "pell_gap",
       "affine_gap"
-    ]
+    ],
+    "blob": "65b6a2433f95e78e334ac9de858908ca114a74c8"
   }
 }[case]
 head, relative, module = cfg['head'], cfg['relative'], cfg['module']
