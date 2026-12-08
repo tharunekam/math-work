@@ -1,0 +1,28 @@
+name: Check every worker claim for the interpolation, Sidon and sum-product children
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-dec08-prize-children-claims.yml', 'research/math-fleet/workers/w852/publication/dec08-prize-children-claims.py']
+permissions:
+  contents: read
+jobs:
+  claims:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/
+      - name: Inspect every worker ref, authenticate its claim files, and read both registries
+        run: python -I -u research/math-fleet/workers/w852/publication/dec08-prize-children-claims.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fresh-child-worker-claims-${{ github.run_id }}
+          path: worker-claim-evidence/
+          retention-days: 30
