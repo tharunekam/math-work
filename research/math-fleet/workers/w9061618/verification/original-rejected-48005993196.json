@@ -1,0 +1,51 @@
+{
+  "run": 48005993196,
+  "job": 147272217841,
+  "head": "e9a83763127920e76224dec62fd38c1a4fa21b87",
+  "reduction_sha256": "f996af2b71e81656455d44e75c6632d0b5fa67a6a27d9459382c1fd21c8532e9",
+  "verdict": {
+    "file": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+    "type": "reduction",
+    "problem": "Erdos39.erdos_39.R3.H2.R1",
+    "hypotheses": [
+      "∀ f : ℕ → ℕ → Bool, ∃ a : ℕ → Bool, ∀ width cutoff : ℕ,\n    ∃ m : ℕ, cutoff ≤ m ∧ ∀ j : ℕ, j < width → f m j = a j",
+      "∃ T : ℕ → ℕ, ∀ m : ℕ, ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 m ∧ IsSidon (S : Set ℕ) ∧\n    ∀ k N : ℕ, 2 < k → k ≤ m → T k ≤ N → N ≤ m →\n      N ^ (k-2) ≤ ((Set.Icc 1 N) ∩ (S : Set ℕ)).ncard ^ (2*k)"
+    ],
+    "module": "OMAReductions.R_Erdos39_erdos_39_R3_H2_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_Erdos39_erdos_39_R3_H2_R1.main",
+    "imports": "OMAReductions.R_Erdos39_erdos_39_R3",
+    "errors": [],
+    "target": "OMA.R_Erdos39_erdos_39_R3.H2",
+    "prerequisite": "reductions/Erdos39.erdos_39.R3.lean",
+    "needsReduction": "Erdos39.erdos_39.R3",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_298.lean:36:10: error: typeclass instance problem is stuck\n  Decidable ?m.64\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Decidable` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.\nOMASubmission_298.lean:55:4: error: Type mismatch: After simplification, term\n  (Classical.choose_spec (finite m)).right.right k N hk (LE.le.trans (le_max_left k N) hm) hn\n    (LE.le.trans (le_max_right k N) hm)\n has type\n  N ^ (k - 2) ≤ (Set.Icc 1 N ∩ ↑(Classical.choose ⋯)).ncard ^ (2 * k)\nbut is expected to have type\n  N ^ (k - 2) ≤ (Set.Icc 1 N ∩ A).ncard ^ (2 * k)\nOMA_AUDIT_089a5df53c806ad5bfff5e156ab839e7\n'OMA.R_Erdos39_erdos_39_R3_H2_R1.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "artifact": {
+    "id": 16149754474,
+    "name": "erdos39-compactness-windows-48005993196",
+    "size_in_bytes": 6928,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16149754474",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16149754474/zip",
+    "expired": false,
+    "created_at": "2026-12-08T08:51:38Z",
+    "expires_at": "2027-01-07T08:51:37Z",
+    "updated_at": "2026-12-08T08:51:38Z",
+    "digest": "sha256:764e7a503a66b5f9d06890338109450aa56958b8a75ae09fec50e53cf6f2621a",
+    "workflow_run": {
+      "id": 48005993196,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w9061618",
+      "head_sha": "e9a83763127920e76224dec62fd38c1a4fa21b87"
+    }
+  },
+  "clean_source_status": "The immutable rejected revision is retired. Both diagnosed expressions are replaced in candidate/; the stronger named sparse fork already contains both repairs.",
+  "repaired_baseline_sha256": "97c85deea691e75d70e6331f25efdcfed704c14a46641d89c282a5ce3077e05b",
+  "preferred_fork": "e25a55a0133591e7a1ee62b3104b8cacafc20311",
+  "preferred_stock_run": 48020199302
+}

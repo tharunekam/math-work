@@ -33,7 +33,8 @@ theorem main : H1 → H2 → OMA.R_Erdos39_erdos_39_R3.H2 := by
   have same (m t : ℕ) (h : f m t = pattern t) : t ∈ sets m ↔ t ∈ A := by
     change t ∈ sets m ↔ pattern t = true
     rw [← h]
-    exact decide_eq_true_eq.symm
+    change t ∈ sets m ↔ decide (t ∈ sets m) = true
+    simp
   have hs : IsSidon A := by
     intro a ha b hb c hc d hd eq
     let W := a+b+c+d+1
@@ -52,7 +53,8 @@ theorem main : H1 → H2 → OMA.R_Erdos39_erdos_39_R3.H2 := by
         exact ⟨hi, (same m t (ha t (by have := hi.2; omega))).1 h⟩
       · rintro ⟨hi, h⟩
         exact ⟨hi, (same m t (ha t (by have := hi.2; omega))).2 h⟩
-    simpa only [eqs] using (Classical.choose_spec (finite m)).2.2 k N hk
+    rw [← eqs]
+    exact (Classical.choose_spec (finite m)).2.2 k N hk
       ((le_max_left k N).trans hm) hn ((le_max_right k N).trans hm)
   refine ⟨A, ?_, hs, fun k hk => ⟨1, T k, fun N hn => by simpa using bounds k N hk hn⟩⟩
   intro hfin
