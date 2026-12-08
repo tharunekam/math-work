@@ -28,18 +28,19 @@ private theorem at_one {p s d : ℕ} (reduced : p ≡ 1 [MOD d]) (hit : d ∣ s*
     simpa only [Nat.mul_one] using (reduced.mul_left s).add_right 1
   exact Nat.modEq_zero_iff_dvd.mp (same.symm.trans (Nat.modEq_zero_iff_dvd.mpr hit))
 
-/-- The first universal test cannot be refuted on these primes by any d≤B,
-even with arbitrarily large multiplier s. The second cannot be refuted by
-a pair with both s and d at most B. All 25 official mask tests hold. -/
-theorem arbitrarily_large_masked_primes_escape (B L : ℕ) :
-    ∃ p : ℕ, p.Prime ∧ L<p ∧ p%278460=1 ∧
-      original.all (fun z => z.2.testBit (p%z.1)) = true ∧
-      (∀ s d : ℕ, 0<s → 0<d → d≤B → d ∣ s*p+1 → ¬5*s ∣ d+1) ∧
-      (∀ s d : ℕ, 0<s → 0<d → s≤B → d≤B → d ∣ s*p+1 → ¬5*s ∣ p+d) := by
+def escapePeriod (B : ℕ) : ℕ := 278460*(127+5*B).factorial
+
+def boundedRegion (B p : ℕ) : Prop :=
+  p%278460=1 ∧
+    original.all (fun z => z.2.testBit (p%z.1)) = true ∧
+    (∀ s d : ℕ, 0<s → 0<d → d≤B → d ∣ s*p+1 → ¬5*s ∣ d+1) ∧
+    (∀ s d : ℕ, 0<s → 0<d → s≤B → d≤B → d ∣ s*p+1 → ¬5*s ∣ p+d)
+
+theorem boundedRegion_of_one {B p : ℕ} (congruence : p ≡ 1 [MOD escapePeriod B]) :
+    boundedRegion B p := by
   let h := 127+5*B
   let F := h.factorial
-  have positive : 0<278460*F := Nat.mul_pos (by decide) (Nat.factorial_pos _)
-  obtain ⟨p,prime,large,congruence⟩ := Nat.exists_prime_gt_modEq_one L positive.ne'
+  change p ≡ 1 [MOD 278460*F] at congruence
   have cls : ∀ z : ℕ, 0<z → z≤h → p ≡ 1 [MOD z] := by
     intro z pos bound
     exact congruence.of_dvd ((Nat.dvd_factorial pos bound).trans (dvd_mul_left F 278460))
@@ -47,7 +48,7 @@ theorem arbitrarily_large_masked_primes_escape (B L : ℕ) :
   have mainmod : p%278460=1 := by
     change p%278460=1%278460 at mainclass
     exact mainclass
-  refine ⟨p,prime,large,mainmod,?_,?_,?_⟩
+  refine ⟨mainmod,?_,?_,?_⟩
   · apply List.all_eq_true.mpr
     intro row member
     obtain ⟨dims,bit⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp seed row member)
@@ -65,5 +66,17 @@ theorem arbitrarily_large_masked_primes_escape (B L : ℕ) :
       simpa only [Nat.add_comm 1 d] using qclass.add_right d
     exact unit_obstruction sp first
       (Nat.modEq_zero_iff_dvd.mp (sum.symm.trans (Nat.modEq_zero_iff_dvd.mpr divides)))
+
+/-- The first universal test cannot be refuted on these primes by any d≤B,
+even with arbitrarily large multiplier s. The second cannot be refuted by
+a pair with both s and d at most B. All 25 official mask tests hold. -/
+theorem arbitrarily_large_masked_primes_escape (B L : ℕ) :
+    ∃ p : ℕ, p.Prime ∧ L<p ∧ p%278460=1 ∧
+      original.all (fun z => z.2.testBit (p%z.1)) = true ∧
+      (∀ s d : ℕ, 0<s → 0<d → d≤B → d ∣ s*p+1 → ¬5*s ∣ d+1) ∧
+      (∀ s d : ℕ, 0<s → 0<d → s≤B → d≤B → d ∣ s*p+1 → ¬5*s ∣ p+d) := by
+  have positive : 0<escapePeriod B := Nat.mul_pos (by decide) (Nat.factorial_pos _)
+  obtain ⟨p,prime,large,congruence⟩ := Nat.exists_prime_gt_modEq_one L positive.ne'
+  exact ⟨p,prime,large,boundedRegion_of_one congruence⟩
 
 end SierpinskiNestedEscape
