@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261208t0054z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-08T00:57:00Z",
+  "updated_at": "2026-12-08T01:00:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue proof/counterexample work in disjoint ranges; do not repeat generation 19 interval.",
+  "next_action": "Continue root proof or counterexample research; short-prefix threshold and tail support remain open. Do not repeat generation 19 interval or treat cell multiplicities as universal.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 19: 67,108,864 newly verified consecutive integers with at least eight distinct odd prime summands. Two exhaustive algorithms and bounded deterministic MR fallback audit. Full conjecture unresolved.",
+  "research_checkpoint": "Generation 19 contiguous eight-witness interval verified by two exhaustive algorithms; new longer-prefix multi-column central-strata deduction with globally disjoint allocations. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -1255,6 +1255,13 @@
     "distinct_audited_residuals": 336825,
     "zero_below_eight": 0,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-eight-20261208-g19/RECEIPT.json",
+    "root_proved": false
+  },
+  "generation19_multi_column": {
+    "proof": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/short-fibonacci-prefix/generation19-multi-column/README.md",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/short-fibonacci-prefix/generation19-multi-column/RECEIPT.json",
+    "scope": "Uniform 4<=K<=log X/(4 log 2): Omega_D(XK/(K+u)) targets have Omega_D(max(1,K/u)) columns, each Omega_D(B) selected central valuations, each Omega_D(sqrt(u)) odd primes with globally disjoint allocation across cells. For K comparable to log X and full central selection, Omega(log X) distinct primes on positive fraction.",
+    "status": "written deduction, finite allocation regression passed; not Lean or independently analytically reviewed",
     "root_proved": false
   }
 }
