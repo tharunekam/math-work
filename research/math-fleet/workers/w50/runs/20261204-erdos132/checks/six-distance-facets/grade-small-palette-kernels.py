@@ -1,0 +1,74 @@
+"""Grade new W50 fixed-palette and exceptional-word small-order theorems, independently by dependency."""
+import json, os, re, shutil, subprocess, sys
+from hashlib import sha1, sha256
+from pathlib import Path
+
+project, work, output = [Path(s).resolve() for s in sys.argv[1:]]
+packet=Path(__file__).resolve().parent
+finite=packet.parents[1]/"finite"
+work.mkdir(parents=True,exist_ok=True)
+output.mkdir(parents=True,exist_ok=True)
+def git(p,*args):
+    return subprocess.check_output(["git","-C",str(p),*args],text=True).strip()
+def blob(raw):
+    return sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def digest(raw):
+    return sha256(raw).hexdigest()
+formal="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+mathlib="0df444a360eaa60ab8c11dca51a86af692955474"
+assert git(project,"rev-parse","HEAD")==formal
+assert git(project/".lake/packages/mathlib","rev-parse","HEAD")==mathlib
+version=subprocess.check_output(["lean","--version"],text=True).strip()
+assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+allow={"propext","Quot.sound","Classical.choice"}
+env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[work,project/".lake/build/lib/lean",
+    *sorted((project/".lake/packages").glob("*/.lake/build/lib/lean"))])))
+orig={
+    "SixColourWords":(packet,"62de72515a5fee71d15c97d18b82cf06be9b14d4"),
+    "PlanarGram":(finite,"c325bd25c4885c1a89353f405b9630ff71045c8f"),
+    "ThirteenCutCore":(finite,"95e6c83e7bfcf9ba885d9b6cb53022094c432d25"),
+    "RhombusPolarization":(finite,"5a44d2d95feccda73e96a46d6727c37fe28a6bd3"),
+}
+ds={
+    "SixColourWords":[], "TwelveHexagramLookup":["SixColourWords"],
+    "ThirteenCutCore":[], "RhombusPolarization":["ThirteenCutCore"],
+    "TwelveHexagramPalette":["RhombusPolarization"], "PlanarGram":[],
+    "FixedSixPaletteCensus":[], "FixedSixPalettePhysical":["FixedSixPaletteCensus","PlanarGram"],
+}
+record={"lean":version,"mathlib":mathlib,"formal":formal,"worker_head":git(packet,"rev-parse","HEAD"),"modules":{}}
+okay=set()
+for name,deps in ds.items():
+    directory,pin=orig.get(name,(packet,None))
+    src=directory/(name+".lean")
+    raw=src.read_bytes()
+    expected=git(directory,"rev-parse","HEAD:./"+src.name)
+    assert blob(raw)==expected and (pin is None or pin==expected)
+    target=work/src.name
+    target.write_bytes(raw)
+    rec={"source_git_blob":expected,"source_sha256":digest(raw),"direct_local_dependencies":deps}
+    record["modules"][name]=rec
+    missing=set(deps)-okay
+    if missing:
+        rec["blocked_by"]=sorted(missing)
+        print("BLOCKED",name,sorted(missing),flush=True)
+    else:
+        cmd=["lean","-j1","-s","65536","-o",name+".olean",src.name]
+        print("+",*cmd,flush=True)
+        result=subprocess.run(cmd,cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        text=result.stdout.decode("utf8",errors="replace").replace("\r\n","\n")
+        print(text,flush=True); print("EXIT",result.returncode,name,flush=True)
+        (output/(name+".log")).write_bytes(result.stdout)
+        rec.update(command=cmd,exit_status=result.returncode,stdout_sha256=digest(result.stdout))
+        if result.returncode==0:
+            axes=dict(re.findall(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",text,re.M))
+            assert all({a.strip() for a in item.split(",") if a.strip()}<=allow for item in axes.values()),axes
+            requested={s.split()[2] for s in raw.decode().splitlines() if s.startswith("#print axioms ")}
+            assert requested<=set(axes),(name,requested-set(axes))
+            assert "sorryAx" not in text and "declaration uses 'sorry'" not in text
+            rec.update(axioms=axes,object_sha256=digest((work/(name+".olean")).read_bytes()))
+            checked=output/"verified";checked.mkdir(exist_ok=True)
+            for path in work.glob(name+".*"):
+                if path.is_file():shutil.copyfile(path,checked/path.name)
+            okay.add(name)
+    (output/"receipt.json").write_text(json.dumps(record,indent=2)+"\n")
+assert set(ds)==okay,sorted(set(ds)-okay)
