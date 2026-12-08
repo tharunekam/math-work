@@ -1,0 +1,73 @@
+name: Stock check for the Erdős 1052 cofactor reduction
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/level18-cross-seed/catalog/**'
+      - '.github/workflows/swarm-e1052-level18-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CANONICAL: a33ef2f9654ed20366549eb747b525cde2f804fe
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/level18-cross-seed/catalog
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: checker
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052*.lean
+            /statements/Erdos1052.erdos_1052*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the same Lean binary and Mathlib as the catalogue checker
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C ../checker rev-parse HEAD)" = "$CANONICAL"
+          test "$(jq -r .meta.upstreamCommit ../checker/data/catalog.json)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p ../results
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Read signed priority for the two exact paths
+        run: python3 evidence/verification/erdos1052/level18-cross-seed/catalog/priority.py
+      - name: Run both unmodified stock checks on clean sequential commits
+        run: python3 -u evidence/verification/erdos1052/level18-cross-seed/catalog/check.py checker formal results "$CANONICAL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stock-level18-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
