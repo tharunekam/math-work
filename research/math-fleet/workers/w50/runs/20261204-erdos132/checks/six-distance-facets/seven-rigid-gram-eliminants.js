@@ -27,7 +27,7 @@ function gramAlgebra(word){
      for(const p of r){const [q,n]=strip(p);if(n)ext.push(q);}const next=matrix([...r,...ext],order);
      const stable=next.length===basis.length&&next.every((p,i)=>key(p)===key(basis[i]));basis=next;if(stable||!ext.length)break;
    }}
- function eliminants(){return vars.map((_,i)=>{const A=[];for(const p of basis){if([...p.keys()].every(m=>m===pow(m,i)*vars[i]))A.push(p);}
+ function eliminants(){return vars.slice(0,Math.max(...Array.from(word,Number))).map((_,i)=>{const A=[];for(const p of basis){if([...p.keys()].every(m=>m===pow(m,i)*vars[i]))A.push(p);}
    if(!A.length){const B=matrix(basis,(a,b)=>(deg(b)-pow(b,i))-(deg(a)-pow(a,i))||order(a,b));for(const p of B){if([...p.keys()].every(m=>m===pow(m,i)*vars[i]))A.push(p);}}
    return A.map(p=>Array.from({length:1+Math.max(...[...p.keys()].map(m=>pow(m,i)))},(_,k)=>String(p.get(k*vars[i])||0n))).sort((a,b)=>a.length-b.length)[0]??null;});}
  return {close,eliminants,size:()=>basis.length};

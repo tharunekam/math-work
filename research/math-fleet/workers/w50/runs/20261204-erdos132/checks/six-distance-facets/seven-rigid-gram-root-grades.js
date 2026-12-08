@@ -38,7 +38,7 @@ function gradeEliminants(word,polys,boxedGrade,idx){
     const xy=X.map((x,i)=>[x,Y[i]].map(v=>{const center=fl((v[0]+v[1])*domain+S,2n*S);if((center-3n)*S>v[0]*domain||v[1]*domain>(center+3n)*S)throw Error('no coordinate enclosure');return String(center);}));
     const grade=boxedGrade({pat:idx,i:boxes.length,hues:word,xy});nodes+=grade.nodes;capped+=grade.cappedFormalLeaves;boxes.push({selected:selected.map(i=>({factor:all[i].f.map(String),interval:all[i].v.map(String)})),xy,stars:grade.stars,searchNodes:grade.nodes,capped:grade.cappedFormalLeaves});
  }
- function choose(s){if(s.length===4){project(s);return;}for(let i=0;i<all.length;i++)if(all[i].members[s.length]&&!s.includes(i))choose([...s,i]);}
+ function choose(s){if(s.length===P.length){project(s);return;}for(let i=0;i<all.length;i++)if(all[i].members[s.length]&&!s.includes(i))choose([...s,i]);}
  choose([]);return {idx,tuples,boxes,searchNodes:nodes,capped};
 }
 module.exports=gradeEliminants;
