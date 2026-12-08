@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Continue unrestricted polynomial exponent improvement, especially dense labels and rough directions. Sharp prime-power cyclic thresholds and the missing-subgroup obstruction now known; extend to multivariate CRT missing sets or seek genuinely growing-length expansion. Parent still unmerged; publish dependent proofs only after exact prerequisites, stock recheck and signed priority. Monitor queued native jobs.",
+  "next_mathematical_goal": "Prioritize unrestricted polynomial improvement via dense labels and rough directions, or growing-length modular expansion. Divisor-stratum exclusion handles all odd moduli with high totient exactly; low-totient composite moduli remain unresolved. Parent unmerged: only submit dependent H1 after exact canonical prerequisite, current stock recheck and signed priority. Monitor native jobs and preserve independent written versus Lean status.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -2919,6 +2919,105 @@
     },
     "priority": "not freshly established; canonical parent absent",
     "local_lean": "not installed",
+    "root_proved": false
+  },
+  "divisor_strata_cyclic_matching": {
+    "status": "WRITTEN_PROOF_EXACT_FINITE_JS_AUDIT_NOT_LEAN",
+    "theorem": "For all odd M with phi(M)>=(M-1)/2, sharp K(M)=(M+M/p)/2 (p least prime factor), arbitrary phases and all distinct nonzero directions. Lower bound for all odd M; even M divisible by 12 has K(M)>=5M/6, and 8|M with 3 not dividing M has K(M)>=3M/4. General central-unit cutoff K0=M-min_{t|M,t>1}(M/t)J(t); if eligible full-order row exists and h>=2 holes generate subgroup of order T, full-order exclusions E>=phi(M)*max_{t|T,t>1}|V_t|/phi(t)>=phi(M)(|B-B|-1)/(T-1)>=2phi(M)(h-1)/(T-1). Exact proper-order exclusion count C_B gives Hall whenever C_B+E>=h-1; deficient support requires T>2phi(M)+1. No prime-power restriction on T.",
+    "proof": "erdos711/kakeya/DivisorStrataCyclicMatching.md",
+    "proof_commit": "d327c5ef2268b9cd150a3b1aada4b3c25ba06c92",
+    "proof_blob": "4575c4b6c8d880946e06a5c38635a0db37e98969",
+    "checker": "erdos711/kakeya/check_divisor_strata_cyclic.js",
+    "checker_commit": "ff6b9182300142bf07b1889fa74f352500f41330",
+    "checker_blob": "c54828ff37b956684891527c982dc8df33e595c9",
+    "receipt": "erdos711/kakeya/divisor-strata-cyclic-receipt.json",
+    "receipt_commit": "3f850f4b639f0ac465477290b891d3ed2dfc8ed6",
+    "receipt_blob": "337e4292b8c69f6da137c8b1292cbc6b3d07441d",
+    "counts": {
+      "scope": "Exact finite JS arithmetic audit; not Lean or stock acceptance",
+      "exhaustiveModuli": 15,
+      "exhaustiveSupports": 131068,
+      "actualDirectionChecks": 2052076,
+      "centralGapChecks": 1170,
+      "fullRowSupports": 4452,
+      "nonprimePowerSubgroups": 1768,
+      "properOrderChecks": 322480,
+      "stratumChecks": 8184,
+      "forbiddenLiftChecks": 169826,
+      "unionChecks": 4452,
+      "weightedChecks": 4452,
+      "highTotientHallChecks": 110412,
+      "oddLowerWitnesses": 200,
+      "evenLowerWitnesses": 40,
+      "constructedSupports": 696,
+      "randomSupports": 696,
+      "lowTotientSupports": 22048,
+      "failures": 0
+    },
+    "root_proved": false
+  },
+  "latest_divisor_strata_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "base": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+      "files": 1,
+      "reviews": 0,
+      "comparison": "internal failure; no verified source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued job 147349618042",
+      "48045662691": "queued job 147406043979",
+      "47731977092": "completed failure, job 146343213875; no new kernel acceptance"
+    },
+    "lease": {
+      "operations_blob": "b8cecdeab6a6da28364e8f7452cd0c8c79ebc52a",
+      "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+      "result": "No active 711 entry in either live registry; W116 reconciliation preserved; no mutation."
+    },
+    "priority": "Not freshly established; canonical parent absent",
+    "local_lean": "lean/lake absent",
+    "endpoint_replays": {
+      "primary": {
+        "blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "byte_equal": true,
+        "configurations": 375,
+        "progression_indices": 51375
+      },
+      "designated": {
+        "blob": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "byte_equal": true,
+        "markedPaths": 12784,
+        "fibreChecks": 25901
+      },
+      "folded": {
+        "blob": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "byte_equal": true,
+        "markedPaths": 57225,
+        "leftDecodedFibres": 141815
+      },
+      "decreasing": {
+        "blob": "23d4f41835cbfe2d95f37288c682978f6d99793c",
+        "byte_equal": true,
+        "sieveCases": 35,
+        "paths": 24717,
+        "fibreChecks": 22532
+      }
+    },
     "root_proved": false
   }
 }
