@@ -9,7 +9,9 @@ theorem circle_line_parameter {a b c d t : ℝ}
   have polynomial : t*(t-1)*((c-a)^2+(d-b)^2)=0 := by
     linear_combination onCircle - (1-t)*first - t*second
   have roots := (mul_eq_zero.mp polynomial).resolve_right distinct
-  exact (mul_eq_zero.mp roots).imp_right sub_eq_zero.mp
+  rcases mul_eq_zero.mp roots with zero | one
+  · exact Or.inl zero
+  · exact Or.inr (sub_eq_zero.mp one)
 
 theorem no_third_equal_spoke {a b c d e f x y : ℝ}
     (first : a^2+b^2=1) (second : c^2+d^2=1) (third : e^2+f^2=1)
