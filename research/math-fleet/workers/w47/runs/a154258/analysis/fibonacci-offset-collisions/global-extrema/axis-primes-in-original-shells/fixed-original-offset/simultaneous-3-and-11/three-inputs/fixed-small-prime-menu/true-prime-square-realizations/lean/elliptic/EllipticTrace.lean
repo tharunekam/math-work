@@ -52,8 +52,10 @@ theorem add_sound {F : Type*} [Field F] [DecidableEq F] {a b x y u v s w X Y : F
   obtain ⟨choice,hX,hY⟩ := valid
   let W := shortCurve a b
   have g : ¬(x=u ∧ y=W.negY u v) ∧ W.slope x u y v=s := by
-    rcases choice with ⟨rfl,rfl,unit,sl⟩|⟨unit,sl⟩
-    · have den : 2*y≠0 := by intro h; rw [h,zero_mul] at unit; exact zero_ne_one unit
+    rcases choice with ⟨xu,yv,unit,sl⟩|⟨unit,sl⟩
+    · subst u
+      subst v
+      have den : 2*y≠0 := by intro h; rw [h,zero_mul] at unit; exact zero_ne_one unit
       have ny : y≠W.negY x y := by
         simpa [W,shortCurve,WeierstrassCurve.Affine.negY] using (show y≠ -y by
           intro e
@@ -61,8 +63,10 @@ theorem add_sound {F : Type*} [Field F] [DecidableEq F] {a b x y u v s w X Y : F
           linear_combination e)
       refine ⟨fun h => ny h.2,?_⟩
       rw [WeierstrassCurve.Affine.slope_of_Y_ne rfl ny]
-      have hd : y-(-y)=2*y := by ring
-      simpa [W,shortCurve,WeierstrassCurve.Affine.negY,hd] using ((eq_div_iff den).2 sl).symm
+      have den' : y-W.negY x y=2*y := by
+        simp [W,shortCurve,WeierstrassCurve.Affine.negY] <;> ring
+      rw [den']
+      simpa [W,shortCurve] using ((eq_div_iff den).2 sl).symm
     · have den : x-u≠0 := by intro h; rw [h,zero_mul] at unit; exact zero_ne_one unit
       have ne : x≠u := sub_ne_zero.mp den
       refine ⟨fun h => ne h.1,?_⟩
