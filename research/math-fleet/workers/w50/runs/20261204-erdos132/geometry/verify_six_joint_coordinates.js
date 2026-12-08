@@ -2,7 +2,7 @@
 const base=require("./verify_eight_seven_chords.js");
 const {offaxisCircleFamily,axialCircleFamily,rootAtoms,extendRootAtoms}=base;
 const fast=process.argv.includes("--precheck");
-const {fastRing}=require("./six-joint-certified-polynomial-precheck.js");
+const fastRing=fast?require("./six-joint-certified-polynomial-precheck.js").fastRing:null;
 const circleField=order=>fast?fastRing(base.circleField(order),order):base.circleField(order);
 const rationalCircleField=order=>fast?fastRing(base.rationalCircleField(order),order):base.rationalCircleField(order);
 function jointSix(chart){
