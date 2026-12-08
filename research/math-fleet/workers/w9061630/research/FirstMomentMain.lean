@@ -4,6 +4,8 @@ import CutoffBounds
 import PrimeBlockInjection
 
 -- BEGIN FINAL THEOREM
+open Filter Finset
+
 theorem OMA.solution :
     OMA.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3.H1 := by
   change ∀ᶠ x : ℕ in Filter.atTop, x ≤ 2 * (Erdos358PrimeBlocks.blocks x).card

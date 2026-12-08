@@ -518,9 +518,9 @@ namespace Erdos358PrimeBlocks
 
 open Finset
 
-def total (b : ℕ) : ℕ := ∑ i ∈ range b, Nat.nth Nat.Prime (i+1)
+noncomputable def total (b : ℕ) : ℕ := ∑ i ∈ range b, Nat.nth Nat.Prime (i+1)
 
-def blocks (x : ℕ) : Finset (ℕ × ℕ) :=
+noncomputable def blocks (x : ℕ) : Finset (ℕ × ℕ) :=
   ((range x) ×ˢ (range x)).filter fun q => q.1 < q.2 ∧ total q.2 - total q.1 < x
 
 /-- Every term of an interval ending at the prime `p` is at most `p`. -/
@@ -591,6 +591,8 @@ theorem sum_div_le_card (S : Finset ℕ) (x : ℕ)
         rfl
 
 end Erdos358PrimeBlocks
+
+open Filter Finset
 
 theorem OMA.solution :
     OMA.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3.H1 := by
