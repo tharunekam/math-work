@@ -25,8 +25,8 @@ structure Row where
   terms : List (Nat × Poly)
 
 def rowValid (allowed pool : List Poly) (r : Row) : Bool :=
-  decide (r.scale ≠ 0) &&
-    (r.factors.all fun p => decide (p ∈ allowed)) &&
+  (decide (r.scale ≠ 0) &&
+    (r.factors.all fun p => decide (p ∈ allowed))) &&
     isZero (sub (mul (constant r.scale) (mul (factorProduct r.factors) r.result))
       (combination pool r.terms))
 
