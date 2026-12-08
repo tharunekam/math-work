@@ -1,0 +1,14 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8")),sum=read("short-summary.json"),old=read("../rank-six-34-directed/extended-geometry.json");
+const {statistics}=require("../rank-six-34-directed/extended-geometry.cjs"),{symbolicWords}=require("./symbolic/symbolic-words.cjs");
+const loadStep=name=>fs.readdirSync(path.join(__dirname,name)).filter(x=>/^range-\d+\.json$/.test(x)).sort().map(x=>read(name+"/"+x)).flatMap(z=>z.rows);
+const rows=[...loadStep("level2-33"),...loadStep("level3-32")],known=rows.filter(z=>z.named?.length),symbolic=rows.filter(z=>z.forms?.length),initialPool=new Set(old.pool);
+for(const z of rows)for(const q of z.row)initialPool.add(String(q));
+const geometry=statistics(known.map(z=>z.row),[{records:known.map((z,i)=>({i,named:z.named}))}],[...initialPool]);
+assert.deepEqual(geometry,read("short-geometry.json"));
+const words=symbolicWords(symbolic.map(z=>z.row),[{records:symbolic.map((z,i)=>({i,forms:z.forms}))}]);
+const file=read("symbolic/symbolic-words.json");assert.deepEqual({...words,largestDirectedCut:symbolic.reduce((m,z)=>m>BigInt(z.cut)?m:BigInt(z.cut),0n).toString(),orderedInput:symbolic.map((z,i)=>({i,origin:z.origin,suffix:z.suffix}))},file);
+const allReader=fs.readFileSync(path.join(__dirname,"../rank-six-prefix36-inputs/decode.cjs"),"utf8");assert.ok(allReader.includes("readRows"));
+const earlier=loadStep("level2-32").filter(z=>z.forms?.length);assert.equal(earlier.length,1);
+console.log(geometry.rows,"named size-35 outcomes and",words.forms,"symbolic forms; one earlier size-34 symbolic row is retained");
