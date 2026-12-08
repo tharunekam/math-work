@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "lemmas/SunPrimeLift.lean": "c5116900845ba3c94f871537f58861b40e7cb12ad0b97fa5e0cd3d7a7348e941",
+    "lemmas/SunPrimePowerOrbit.lean": "78895e904e537498926ae859cbd2929ae052748b2877570f0a5754fc4fc74992",
+    "lemmas/SunDeepPrimeOrbit.lean": "bf9af6a5217072c41ec9ffb24f2383517b781736c49b7726c420cade4884eb03"
+  },
+  "audit_source": "module\nprelude\nimport lemmas.SunPrimeLift\nimport lemmas.SunPrimePowerOrbit\nimport lemmas.SunDeepPrimeOrbit\n#print axioms SunPrimeLift.lift_digit\n#print axioms SunPrimeLift.odd_power\n#print axioms SunPrimeLift.orbit_mod_cube\n#print axioms SunPrimeLift.exact_two_fixed\n#print axioms SunPrimeLift.column_exact_two\n#print axioms SunPrimePowerOrbit.power_slope\n#print axioms SunPrimePowerOrbit.orbit\n#print axioms SunDeepPrimeOrbit.power_slope\n#print axioms SunDeepPrimeOrbit.orbit\n#print axioms SunDeepPrimeOrbit.orbit_iff\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.375
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrimeLift.olean",
+        "lemmas/SunPrimeLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 10.406
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrimePowerOrbit.olean",
+        "lemmas/SunPrimePowerOrbit.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.878
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunDeepPrimeOrbit.olean",
+        "lemmas/SunDeepPrimeOrbit.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 19.786
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunPrimeLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunPrimeLift\n",
+      "stderr": "",
+      "seconds": 26.998
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunPrimePowerOrbit"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunPrimePowerOrbit\n",
+      "stderr": "",
+      "seconds": 2.922
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunDeepPrimeOrbit"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunDeepPrimeOrbit\n",
+      "stderr": "",
+      "seconds": 3.069
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "DeepAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunPrimeLift.lift_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimeLift.odd_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimeLift.orbit_mod_cube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimeLift.exact_two_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimeLift.column_exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimePowerOrbit.power_slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimePowerOrbit.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDeepPrimeOrbit.power_slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDeepPrimeOrbit.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDeepPrimeOrbit.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.277
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source_sha256": "7bc43b6c0942f53e065ea7527ae9a817f537e103f42089af8c1648737a453c8b",
+  "audit": "module\nprelude\nimport lemmas.SunFiveShiftSeparation\n#print axioms SunFiveShiftSeparation.five_separated\n#print axioms SunFiveShiftSeparation.seven_rotation\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.062,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M420",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunFiveShiftSeparation.olean",
+        "lemmas/SunFiveShiftSeparation.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.098,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunFiveShiftSeparation"
+      ],
+      "exit": 0,
+      "seconds": 13.579,
+      "stdout": "replaying lemmas.SunFiveShiftSeparation\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M420",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditFive.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.023,
+      "stdout": "'SunFiveShiftSeparation.five_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFiveShiftSeparation.seven_rotation' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "status": "passed"
+}
