@@ -1,0 +1,5 @@
+# Ordinary rational windows
+
+These three papers concern the original ordinary Euler law, including the nonattained rational centres 3/4 and 5/8. The one-prime paper proves an unconditional mass bound below the derivative normalization with an arbitrary successor tail. The two-prime paper treats the intrinsic nearest-integer matching, low-degree parameter curves and comparable exponents with a large smooth core. The consecutive-prime paper improves the unrestricted logarithmic exponent in the square-root upper bound to every value below 9/100. The full finite-positive derivative problem remains open.
+
+Run `node replay.js` and compare stdout byte-for-byte with `expected.json`. This replays the strict rational upper quadrature, 14,535 integer identities, actual matched labels, finite independent deletion weights and algebraic checks. The complete asymptotic arguments are in the papers. See their internal acknowledgements and preceding W28 tree d18280448816272843deaf317637cb865460abd3 for priority.
