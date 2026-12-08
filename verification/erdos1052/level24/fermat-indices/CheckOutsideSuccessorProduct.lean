@@ -1,0 +1,3 @@
+import OutsideSuccessorProduct
+
+#print axioms OutsideSuccessorProduct.distinct_exponent_obstruction

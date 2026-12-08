@@ -1,0 +1,242 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": [
+    {
+      "source": "verification/erdos1052/level18-seed/stage2/SeedResidues.lean",
+      "sha256": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedResidues.olean",
+        "SeedResidues.lean"
+      ],
+      "build_exit": 0
+    },
+    {
+      "source": "verification/erdos1052/level18-seed/stage2/SeedExponent.lean",
+      "sha256": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedExponent.olean",
+        "SeedExponent.lean"
+      ],
+      "build_exit": 0
+    },
+    {
+      "source": "verification/erdos1052/level18-seed/stage2/Power53Order.lean",
+      "sha256": "d0f5809bbc9a3042059a6abae975ace732c519562a694ee84f79e7f19af9f052",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Power53Order.olean",
+        "Power53Order.lean"
+      ],
+      "build_exit": 0
+    },
+    {
+      "source": "lemmas/Level24SeedArithmetic.lean",
+      "sha256": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24SeedArithmetic.olean",
+        "Level24SeedArithmetic.lean"
+      ],
+      "build_exit": 0
+    },
+    {
+      "source": "lemmas/LowestCoefficient.lean",
+      "sha256": "527bcc90d622eb3bbdbd167149899fdf7561d1d3860e93ff000a706d1abff758",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "LowestCoefficient.olean",
+        "LowestCoefficient.lean"
+      ],
+      "build_exit": 0
+    }
+  ],
+  "modules": [
+    {
+      "source": "lemmas/OutsideSuccessorProduct.lean",
+      "sha256": "57f547cccaeb03f45461e951430e81bd7f5d53148f116c44f8121beae20ae41d",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "OutsideSuccessorProduct.olean",
+        "OutsideSuccessorProduct.lean"
+      ],
+      "build_exit": 0,
+      "audit": "verification/erdos1052/level24/fermat-indices/CheckOutsideSuccessorProduct.lean",
+      "audit_sha256": "e997d4f72b81005f2516e6b93e16e6c4c288827b407ec54911e1a623451373f4",
+      "check": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CheckOutsideSuccessorProduct.lean"
+      ],
+      "check_exit": 0,
+      "axiom_reports": [
+        "'OutsideSuccessorProduct.distinct_exponent_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "lemmas/Common53Successor.lean",
+      "sha256": "20e21262d99fceba54f82cdb7a1de5d84f50411288ef5b0f66eebaac8641a8ca",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Common53Successor.olean",
+        "Common53Successor.lean"
+      ],
+      "build_exit": 0,
+      "audit": "verification/erdos1052/level24/fermat-indices/CheckCommon53Successor.lean",
+      "audit_sha256": "9f17b147447d2e006a3bc6f61ad1521a329ce8f8b3bfdeb738df9ae32bdca21b",
+      "check": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CheckCommon53Successor.lean"
+      ],
+      "check_exit": 0,
+      "axiom_reports": [
+        "'Common53Successor.product_residues' depends on axioms: [propext, Quot.sound]",
+        "'Common53Successor.common_component_obstruction' depends on axioms: [propext, Quot.sound]",
+        "'Common53Successor.common_component_obstruction_int' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "source": "lemmas/Power53DyadicPeriod.lean",
+      "sha256": "2aa00550cfb8168c5bbbfd4d078de9a2d12f12a6a16173d67e96ebb25d41bfa0",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Power53DyadicPeriod.olean",
+        "Power53DyadicPeriod.lean"
+      ],
+      "build_exit": 0,
+      "audit": "verification/erdos1052/level24/fermat-indices/CheckPower53DyadicPeriod.lean",
+      "audit_sha256": "f8caeca15cc7adaad2c8c65038ba31e0e90c4b7ff25d39ec385a68f004706f4f",
+      "check": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CheckPower53DyadicPeriod.lean"
+      ],
+      "check_exit": 0,
+      "axiom_reports": [
+        "'Power53Order.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Power53Order.dvd_sub_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Power53Order.odd_multiple_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Power53Order.odd_multiple_exact_v2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "lemmas/Level24CyclotomicValues.lean",
+      "sha256": "306f506b28dcbdd0868bc520e428d2aade0aaf3960ccf45acf3e7422caed598d",
+      "build": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24CyclotomicValues.olean",
+        "Level24CyclotomicValues.lean"
+      ],
+      "build_exit": 0,
+      "audit": "verification/erdos1052/level24/fermat-indices/CheckLevel24CyclotomicValues.lean",
+      "audit_sha256": "d93856d3c2bd9d35a8793766c8feb5a3893a98ec7785ccdffb1e10a4c4ac2817",
+      "check": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CheckLevel24CyclotomicValues.lean"
+      ],
+      "check_exit": 0,
+      "axiom_reports": [
+        "'Level24CyclotomicValues.component_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Level24CyclotomicValues.component_shape' depends on axioms: [propext, Quot.sound]",
+        "'Level24CyclotomicValues.successor_residue' depends on axioms: [propext, Quot.sound]",
+        "'Level24CyclotomicValues.successor_dvd' depends on axioms: [propext, Quot.sound]",
+        "'Level24CyclotomicValues.no_pure_successor_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Level24CyclotomicValues.component_requires_outside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Level24CyclotomicValues.repeated53_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Level24CyclotomicValues.shared_successor31' depends on axioms: [propext]"
+      ]
+    }
+  ],
+  "level24_successor_witnesses": [
+    [
+      5,
+      1949
+    ],
+    [
+      7,
+      87299
+    ],
+    [
+      25,
+      3559
+    ],
+    [
+      37,
+      3700097
+    ],
+    [
+      49,
+      2617
+    ],
+    [
+      53,
+      149867
+    ],
+    [
+      83,
+      47
+    ],
+    [
+      97,
+      4937
+    ],
+    [
+      101,
+      2447
+    ],
+    [
+      109,
+      4909
+    ],
+    [
+      113,
+      3209
+    ],
+    [
+      185,
+      619
+    ],
+    [
+      19,
+      31
+    ],
+    [
+      95,
+      31
+    ]
+  ]
+}

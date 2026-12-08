@@ -1,0 +1,5 @@
+import Common53Successor
+
+#print axioms Common53Successor.product_residues
+#print axioms Common53Successor.common_component_obstruction
+#print axioms Common53Successor.common_component_obstruction_int
