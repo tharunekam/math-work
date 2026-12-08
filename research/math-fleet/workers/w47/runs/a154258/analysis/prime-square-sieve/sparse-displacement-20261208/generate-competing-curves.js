@@ -24,14 +24,19 @@ function build(root,cm,pock,options={}){
  function search(n){
     if(seen.has(String(n))||visits>=(options.visits||60))return null;
     seen.add(String(n));visits++;
-    if(n.toString().length<=55){
+    if(options.elementary && n < 200000n){
+       for(let d=2n;d*d<=n;d++)if(n%d===0n)return null;
+       if(n<2n)return null;
+       return {links:[],leaf:String(n),pocklington:{done:[String(n)],rows:{}}};
+    }
+    if(!options.elementary && n.toString().length<=55){
        const base=pock.construct([String(n)],options.rho||12000);
        if(base.done.length===1){pock.verifyPocklington(base);return {links:[],leaf:String(n),pocklington:base};}
     }
     const tried=new Set();
     for(const menu of families){
       const ds=menu.filter(x=>!tried.has(x));for(const d of ds)tried.add(d);
-      const possible=traceOrders(n,ds,primes).filter(x=>x.prp).sort((a,b)=>a.q.length-b.q.length||a.D-b.D);
+      const possible=traceOrders(n,ds,primes).filter(x=>x.prp && (!options.elementary || (BigInt(x.q)-1n)**2n>4n*n)).sort((a,b)=>a.q.length-b.q.length||a.D-b.D);
       for(const step of possible){
         const key=step.D;if(!polys.has(key))polys.set(key,cm.hilbertPoly(key));
         const link=cm.ellipticLink({...step,N:String(n)},polys.get(key));if(!link)continue;
