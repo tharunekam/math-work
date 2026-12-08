@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+from stock_replay import read_imports
 
 BASE=Path('research/math-fleet/workers/w47/runs/a154258/bit-prefix/thirty-million')
 def git_blob(raw):
@@ -20,12 +21,14 @@ def main():
     ap.add_argument('--last',required=True,type=int)
     ap.add_argument('--join',required=True)
     ap.add_argument('--terminal',required=True)
+    ap.add_argument('--baseline-manifest',type=Path)
+    ap.add_argument('--baseline-dir',type=Path)
     ap.add_argument('--output',required=True,type=Path)
     args=ap.parse_args()
     def git(*cmd):
         return subprocess.check_output(['git','-C',str(args.git),*cmd])
     assert git('rev-parse',args.pin).decode().strip()==args.pin
-    rows=git('ls-tree','-r','-z',args.pin,'--',str(BASE)).split(b'\0')
+    rows=git('ls-tree','-r','-z',args.pin,'--',str(BASE.parents[1])).split(b'\0')
     files={}
     for row in filter(None,rows):
         head,path=row.split(b'\t',1)
@@ -77,6 +80,35 @@ def main():
        certified_range=[args.first,args.last],certified_segment_count=len(archives),distinct_segment_and_join_sources=len(observed),
        sorted_module_git_blob_digest=hashlib.sha256(chain.encode()).hexdigest(),terminal_source_blob=source,
        terminal_receipt_blob=terminal_sha,terminal_check=t,common=common,join=join,segments=archives)
+    if args.baseline_manifest:
+        baseline={m['module']:m for m in json.loads(args.baseline_manifest.read_bytes())['modules']}
+        transitive={}
+        def visit(name):
+            if name in transitive or name.split('.')[0] in {'Init','Std','Lean','Mathlib'}:
+                return
+            relative=Path(*name.split('.')).with_suffix('.lean')
+            candidates=[(args.mathlib_build/relative,BASE/'mathlib'/relative),
+                        (args.public_build/relative,BASE/'public'/relative)]
+            if name in baseline:
+                registered=Path(baseline[name]['repository_path'])
+                if args.baseline_dir:
+                    candidates.append((args.baseline_dir/relative,registered))
+                candidates.append((args.git/registered,registered))
+            actual,registered=next(((f,p) for f,p in candidates if f.is_file()),(None,None))
+            assert actual is not None,name
+            data=actual.read_bytes()
+            blob=git_blob(data)
+            assert files.get(registered.as_posix())==blob,(name,registered,blob)
+            if name in baseline:
+                assert hashlib.sha256(data).hexdigest()==baseline[name]['source_sha256'],name
+            transitive[name]=[registered.as_posix(),blob]
+            for dependency in read_imports(data.decode('utf-8')):
+                visit(dependency)
+        visit(args.terminal)
+        summary['transitive_source_count']=len(transitive)
+        summary['transitive_baseline_sources']=len(set(transitive).intersection(baseline))
+        summary['transitive_source_blob_sha256']=hashlib.sha256(
+            ''.join(f'{name} {path} {blob}\n' for name,(path,blob) in sorted(transitive.items())).encode()).hexdigest()
     args.output.write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
     print(len(archives),len(observed),terminal_sha)
 if __name__=='__main__':
