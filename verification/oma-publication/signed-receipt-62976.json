@@ -1,7 +1,7 @@
 {
   "seq": 62976,
   "status": "SUBMITTED",
-  "evidence_scope": "Exact-path signed earliest receipt. The source hashes below identify the independently verified W01 candidate. Signature and comparison with the full signed envelope have their own pending verification.",
+  "evidence_scope": "The registered SSH signature binds the signed manifest to the exact W01 proof. The current clean-head stock checker accepted the same bytes.",
   "received_at": "2026-12-07T20:46:45.049Z",
   "handle": "tharunekam",
   "worker": "w01",
@@ -51,7 +51,19 @@
     "original_stock_receipt_sha256": "4297fab19e5a361790c2ddc8f288b89a396290a7fe2ab88cd256f50910ef90bd",
     "original_stock_verdict": "accepted",
     "normalized_proof_length": 141,
-    "stock_recheck": "https://github.com/tharunekam/math-work/actions/runs/47941456173"
+    "stock_recheck": "https://github.com/tharunekam/math-work/actions/runs/47941456173",
+    "current_stock": {
+      "at": "2026-12-08T01:53:24Z",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47962140752/job/147126945907",
+      "source_commit": "46f59dbb153337570da9faf83f455fb20d9530e6",
+      "command": "bash /repo/tools/check.sh proofs/oeis-a390799.R1.H1.lean /out/verdict.json",
+      "exit": 0,
+      "verdict": "accepted",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "artifact_id": 16125227885,
+      "artifact_digest": "sha256:ccb8b702782c3ede7498433e147e6c006947b85d310e8356538ac0d1e19e9a94",
+      "durable_receipt": "https://github.com/tharunekam/math-work/blob/aed3226e126037fc69f4d6db93834f2e1de5cb75/verification/oma-publication/evidence/20261208-a390799-shorter/current-stock-receipt.json"
+    }
   },
   "canonical": {
     "commit": "eac9fa7827a75ef3ea3e93aafff7c00b102a6742",
@@ -85,8 +97,20 @@
     }
   ],
   "signed_source_check": {
-    "source_commit": "3edd3301963c49a224ea39eae3e416102e67f955",
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47966194698",
-    "state_at_observation": "queued"
-  }
+    "observed_at": "2026-12-08T02:01:34.2641660Z",
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47965519982/job/147138274240",
+    "artifact_id": 16126691696,
+    "artifact_digest": "sha256:1fffc744a04a562eab16812851c112488d1f2a1248fd8fa332d04e0a38f033ef",
+    "envelope_file": "verification/oma-publication/evidence/signed/envelopes/a34a6cb13e71dde960e59ed1.json",
+    "envelope_sha256": "4adb5de576e1aed40034c4c4b28d589d73a31e6e78ed55c1970ead398c62bcc4",
+    "signature_namespace": "lefttosolve-submit",
+    "signer_keys": "https://github.com/tharunekam.keys",
+    "ssh_verification": "Good \"lefttosolve-submit\" signature for tharunekam with RSA key SHA256:BPZ5tShDqMW9LvLWz0IW851Kb0ov3jOdU8JFh5Et+Mc",
+    "entry_hash": "5dc251f354399f1e13304d0d05738bd8846a942002e58f06b79cc7808c2d3180",
+    "receipt_file": "verification/oma-publication/evidence/signed/receipts/62976.json",
+    "receipt_sha256": "88ccddafeae620d7d3d68386deb15f6c99051cc9cf45c5a2a45601109f4b9762"
+  },
+  "state": "queued",
+  "batch": "a34a6cb13e71dde960e59ed1",
+  "landed": null
 }
