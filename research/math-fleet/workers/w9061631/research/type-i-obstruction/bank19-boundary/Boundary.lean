@@ -74,4 +74,9 @@ theorem replacement :
       candidate<5*X ∧ 5*X≤3*candidate ∧ 998482580989625 ∣ X ∧ 106 ∣ X ∧
       5*X-candidate ∣ 998482580989625+candidate*106 := by decide +kernel
 
+/-- Two additional hypotheses of the registered R2 parent reject this masked prime. -/
+theorem additional_parent_exclusions :
+    36293 ∣ 84*((candidate-1)/1260)+1 ∧ 36293%14 ≠ 1 ∧
+    6899 ∣ 2*candidate+1 ∧ 10 ∣ 6899+1 := by decide +kernel
+
 end SierpinskiBoundary19
