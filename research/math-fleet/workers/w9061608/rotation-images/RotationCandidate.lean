@@ -2986,11 +2986,11 @@ private def rotationCuts (g : SmallGraph) (order : Nat) : List (Nat × Nat) :=
   let cuts := List.range order
   let first := g.row 0
   let last := g.row (order-1)
-  let suffix := cuts.reverse.filter fun k => decide (0 < k ∧ k+1 < order) && last.testBit (k-1)
-  let prefix := cuts.filter fun k => decide (2 ≤ k) && first.testBit k
+  let backCuts := cuts.reverse.filter fun k => decide (0 < k ∧ k+1 < order) && last.testBit (k-1)
+  let frontCuts := cuts.filter fun k => decide (2 ≤ k) && first.testBit k
   let cyclic := if first.testBit (order-1) then cuts.drop 1 else []
-  suffix.map (fun k => (k,1)) ++ prefix.map (fun k => (k,2)) ++
-    suffix.map (fun k => (k,6)) ++ prefix.map (fun k => (k,5)) ++
+  backCuts.map (fun k => (k,1)) ++ frontCuts.map (fun k => (k,2)) ++
+    backCuts.map (fun k => (k,6)) ++ frontCuts.map (fun k => (k,5)) ++
     cyclic.map (fun k => (k,3)) ++ cyclic.map (fun k => (k,4))
 
 def rotationImage (g : SmallGraph) (order rank : Nat) : Nat → Nat :=
@@ -3049,7 +3049,7 @@ def front (u : Nat) (p : List Nat) : List (List Nat) :=
 end W402.LongestPath.Adaptive
 
 namespace W402.LongestPath.Fixed
-open W402.LongestPath.Adaptive (SmallGraph imageWord selectPath absolutePath front)
+open W402.LongestPath.Adaptive (SmallGraph imageWord rotationImage selectPath absolutePath front)
 
 def fromBoard (d : PackedBoard) : SmallGraph :=
   let rows := (List.range d.size).map fun i => (d.edges >>> (22*i)) % 4194304

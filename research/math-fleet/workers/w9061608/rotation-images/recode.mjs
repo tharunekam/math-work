@@ -315,7 +315,7 @@ for (const [old, replacement] of JSON.parse(readFileSync(join(here, 'decoder-edi
   candidateText = candidateText.replace(old, replacement);
 }
 const hash = digest(candidateText);
-if (hash !== '703f427fe02f9568407d952881ef3b789b62d88775c86f12d00a12c0a134c8bd') {
+if (hash !== '867fd84312a827790361dff0d217a98ef21e31abb5d0da0e5ff56e54c84011bb') {
   throw Error('assembled source hash differs');
 }
 const restored = readPackets(candidateText, profile);

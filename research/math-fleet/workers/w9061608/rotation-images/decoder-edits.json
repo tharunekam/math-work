@@ -1,10 +1,14 @@
 [
   [
     "def successors (g : SmallGraph)",
-    "private def rotationCuts (g : SmallGraph) (order : Nat) : List (Nat × Nat) :=\n  let cuts := List.range order\n  let first := g.row 0\n  let last := g.row (order-1)\n  let suffix := cuts.reverse.filter fun k => decide (0 < k ∧ k+1 < order) && last.testBit (k-1)\n  let prefix := cuts.filter fun k => decide (2 ≤ k) && first.testBit k\n  let cyclic := if first.testBit (order-1) then cuts.drop 1 else []\n  suffix.map (fun k => (k,1)) ++ prefix.map (fun k => (k,2)) ++\n    suffix.map (fun k => (k,6)) ++ prefix.map (fun k => (k,5)) ++\n    cyclic.map (fun k => (k,3)) ++ cyclic.map (fun k => (k,4))\n\ndef rotationImage (g : SmallGraph) (order rank : Nat) : Nat → Nat :=\n  let (cut, form) := (rotationCuts g order)[rank]?.getD (0,0)\n  fun i =>\n    if order ≤ i then i else\n      let swap := form.testBit 2\n      let low := if swap then decide (order-cut ≤ i) else decide (i < cut)\n      if low then\n        let j := if swap then i-(order-cut) else i\n        if form.testBit 1 then cut-1-j else j\n      else\n        let j := if swap then i else i-cut\n        if form.testBit 0 then order-1-j else cut+j\n\ndef successors (g : SmallGraph)"
+    "private def rotationCuts (g : SmallGraph) (order : Nat) : List (Nat × Nat) :=\n  let cuts := List.range order\n  let first := g.row 0\n  let last := g.row (order-1)\n  let backCuts := cuts.reverse.filter fun k => decide (0 < k ∧ k+1 < order) && last.testBit (k-1)\n  let frontCuts := cuts.filter fun k => decide (2 ≤ k) && first.testBit k\n  let cyclic := if first.testBit (order-1) then cuts.drop 1 else []\n  backCuts.map (fun k => (k,1)) ++ frontCuts.map (fun k => (k,2)) ++\n    backCuts.map (fun k => (k,6)) ++ frontCuts.map (fun k => (k,5)) ++\n    cyclic.map (fun k => (k,3)) ++ cyclic.map (fun k => (k,4))\n\ndef rotationImage (g : SmallGraph) (order rank : Nat) : Nat → Nat :=\n  let (cut, form) := (rotationCuts g order)[rank]?.getD (0,0)\n  fun i =>\n    if order ≤ i then i else\n      let swap := form.testBit 2\n      let low := if swap then decide (order-cut ≤ i) else decide (i < cut)\n      if low then\n        let j := if swap then i-(order-cut) else i\n        if form.testBit 1 then cut-1-j else j\n      else\n        let j := if swap then i else i-cut\n        if form.testBit 0 then order-1-j else cut+j\n\ndef successors (g : SmallGraph)"
   ],
   [
     "      else digit 5 (imageWord (fromBoard previous) (fromBoard current) order code)), after)",
     "      else if code % 2 = 0 then rotationImage (fromBoard current) order ((code-2)/2)\n      else digit 5 (imageWord (fromBoard previous) (fromBoard current) order ((code+1)/2))), after)"
+  ],
+  [
+    "open W402.LongestPath.Adaptive (SmallGraph imageWord selectPath absolutePath front)",
+    "open W402.LongestPath.Adaptive (SmallGraph imageWord rotationImage selectPath absolutePath front)"
   ]
 ]
