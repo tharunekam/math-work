@@ -1,0 +1,20 @@
+prelude
+import CappedFiniteObserverCertificate
+import CappedSparseClosed
+import CappedSparseCombination
+import Eleven5471Trials
+import ExceptionalSignatureData
+import FieldCatalogueWords
+import FieldGramBinding
+import FieldPairIndices
+import FieldSpokeAnchorCover
+import FieldSpokeRecognition
+import FieldTables
+import SpectrumIrreducibility
+
+#print axioms Erdos132.CappedAxisWords.certified_parallel_word
+#print axioms Erdos132.ElevenHexTrials.singleton
+#print axioms Erdos132.CappedAxisMasks.hex_parallel
+#print axioms Erdos132.CappedAxisMasks.hept_parallel
+#print axioms Erdos132.CappedAxisWords.covers
+#print axioms Erdos132.CappedAxisWords.representative_witness
