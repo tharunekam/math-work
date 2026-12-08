@@ -142,8 +142,8 @@ def catalogue : List (ℕ × Finset Site) := page0 ++ page1 ++ page2 ++ page3 ++
 theorem all_correct : catalogue.all correct = true := by
   simp [catalogue, page0_correct, page1_correct, page2_correct, page3_correct, page4_correct, page5_correct, page6_correct, page7_correct]
 
-/-- The canonical rare lengths of each finite model are 3, sqrt 12, sqrt 13, 4. -/
 open scoped Classical in
+/-- The canonical rare lengths of each finite model are 3, sqrt 12, sqrt 13, 4. -/
 theorem canonical_rare (n : ℕ) (s : Finset Site) (hs : (n,s) ∈ catalogue) :
     (physical s).card = n ∧ rareDistances (physical s) = rareSquares.image lengthOf := by
   have h : s.card = n ∧ rareLabels s = rareSquares :=
