@@ -1,0 +1,48 @@
+# Near-power roughness for almost all original prime-square inputs (2026-12-08)
+
+Paper mathematics, not a Lean verdict or primality claim. This extends the positive logarithmic-cutoff theorem in logarithmic-cutoff-rough-residuals.md (b932d3b5f1fd36287ae9bb9f4565a4df2720affa); its Haar positivity proof is used explicitly. It is disjoint from the live large-root shell computations.
+
+## Statement
+Write L=log X, ell=log L, and Z=exp(L/(1000 ell)) for sufficiently large X. For every positive function omega(X) tending to infinity, all but o(1) of primes m in (X,2X] have the following property on all but o(1) of their distinct eligible offsets u=F_i+F_j²<=2m: for each supplied representation there are at least ell²/omega(X) distinct positive odd competitors r=m²+u-F_s-F_t², different from m², strictly between (m-1)² and (m+1)², with s,t>=2 and at least one Fibonacci term odd, whose every prime factor exceeds Z. In particular each has at most 2001 ell prime factors with multiplicity for large X. The cutoff is much larger than any fixed power of log X. Neither the latter factor count nor roughness proves primality.
+
+## 1. Rectangle and normalized weights
+Use precisely the rectangle and baseline cylinder of the preceding paper: K=L/log(phi), K/6<=s<=K/3, K/3<=t<=5K/12, with s,t congruent to supplied i,j modulo a fixed common period P0 of primes through y0>=7. The full rectangle has N asymptotic to a positive constant times L² points; normalize sums by N, including zero weights outside the cylinder. The competing values V=F_s+F_t² are all distinct: variation in s is O(X^(1/3)) whereas successive squared terms differ by at least a constant times X^(2/3). Values are O(X^(5/6)), so |V-V'|<X for sufficiently large X. Each candidate is automatically coprime to baseline primes for unit roots. Its forbidden set A_q(V) of unit roots modulo q>y0 has size rho_q<=2, namely roots of x²=V-u. Put f_q=1_(M_q not in A_q)/(1-rho_q/(q-1)), G_Y(V)=product_{y0<q<=Y} f_q, and W_Y=N^-1 sum_{cylinder} G_Y(V). Under independent uniform units M_q, these are nonnegative martingales. Mertens implies G_Y<=C(log(2Y))² pointwise. Fix any original i,j, uniformly in their deterministic O(L²)-pair box.
+
+## 2. Refined finite-rectangle tail bound (the diagonal must be separate)
+For distinct V,V', the normalized covariance of f_q(V),f_q(V') is nonpositive unless V=V' mod q, and at most C/q when equal, since their forbidden sets are otherwise disjoint. Indeed the covariance numerator is the intersection probability minus the product of the two failure probabilities. The variance increment for W at q is the sum over ordered V,V' of E[G_{q-}(V)G_{q-}(V')] times this covariance, divided by N². Dropping negative terms for distinct pairs is legitimate even if their past weights are dependent.
+
+For q<=T=L³ use the earlier fibre bound (at most eight indices per Fibonacci value in a full period pi(q)): among full rectangle pairs, the collision proportion is at most C(1/pi(q)+1/L), by fixing t,s',t' and counting s. For every fixed R>=y0, the distinct-pair contribution of R<q<=min(T,Z) is therefore bounded above by
+ C sum_{q>R} log^4(2q)/(q pi(q)) + (C/L) sum_{q<=T} log^4(2q)/q
+ <= C R^(-1/4)+O((log L)^5/L).
+Here the first tail is established by the period-product argument of the earlier paper, and even summing over all integers suffices for the second bound.
+
+For q>T, use actual distinct integer values. Since every collision prime divides the nonzero integer V-V', of absolute value less than X, sum_{q|V-V'} log q <= L. Thus, uniformly for EACH distinct pair,
+ sum_{q>T, q|V-V'} log^4(2q)/q <= C L log^3(T)/T.
+Averaging this bound over the pairs yields O(L^-2(log L)^3), independent of the upper cutoff. This avoids the old loss proportional to the full cutoff logarithm.
+
+For the diagonal, do NOT bound each increment by the pointwise square of G. For a single V the expectation E[G_Y(V)^2] equals product_{q<=Y, q>y0} (1-rho_q/(q-1))^-1 <=C(log(2Y))² exactly, by independence. Summing its variance increments telescopes. There are at most N diagonal terms, and their normalized total is <= C(log(2Z))²/N=O(ell^-2).
+
+Orthogonality now gives, for fixed R and Z>=R,
+ E_ind[(W_Z-W_R)²] <= C R^(-1/4)+O((log L)^5/L+ell^-2).
+The constants are uniform in the supplied pair. The corresponding Haar limit has the same fixed-cutoff tail bound and is strictly positive almost surely for each fixed profinite supplied pair, by Sections 2–3 of logarithmic-cutoff-rough-residuals.md. Nothing here requires a positive deterministic lower bound for that limit.
+
+## 3. Transfer to prime roots without a full primorial
+The previous bounded domination by the entire primorial fails at this Z. Instead transfer exactly the first and second normalized moments using a truncated inclusion-exclusion and unconditional Bombieri–Vinogradov (BV).
+
+For any fixed two candidate values and cutoffs Y1,Y2<=Z, consider survival at all q<=Y1 or Y2 respectively. At each q>y0 the forbidden union B_q contains at most four unit residues, and beta_q=|B_q|/(q-1). For a single candidate use the same argument with one set. The probability of all survivors under independent units is the product of (1-beta_q). For actual roots uniformly among primes in (X,2X], use consecutive Bonferroni truncations at orders k-1,k, where k is the smallest even integer >=100 ell. The model gap is the k-th elementary symmetric sum of beta_q, bounded by (sum beta_q)^k/k!. By Mertens, sum beta_q<=5 ell for large X, so the gap is at most (5e ell/k)^k <= L^-190. Each order h<=k involves one squarefree modulus d product of h distinct primes, d<=Z^k<=X^0.11, and at most 4^h reduced classes by CRT. Every d appears once per truncation; no combinatorial multiplicity beyond the at most 4^k classes. The actual and model expectations of each term differ by at most 4^k E_X(d)/P_X, where P_X=pi(2X)-pi(X) and E_X(d)=max over reduced a of |#primes in (X,2X] of class a - P_X/phi(d)|.
+
+BV in its prime-counting/li version gives sum_{d<=X^0.11} E_X(d) <<_A X/L^A for each fixed A: apply it at X and 2X, and subtract the d=1 main-term error weighted by sum 1/phi(d)=O(log X). Choose A=300, allowing the one extra log factor in this normalization by increasing the BV exponent. Since 4^k<=O(L^139) and P_X asymptotic to X/L, the difference between each actual truncation and its model counterpart is O(L^-160). Combining both consecutive bounds gives absolute survival probability discrepancy O(L^-160), uniformly in the two values and the cutoffs. No modulus involving all primes through Z is used, and no appeal to GRH is made.
+
+The product of deterministic reciprocal survival factors in G_{Y1}(V) G_{Y2}(V') is <= C(log(2Z))^4 <= C L^4. Hence each normalized mixed expectation differs by O(L^-156). Averaging over N² ordered pairs preserves that error; the same holds for first moments. In particular
+ E_prime[(W_Z-W_R)²] <= C R^-1/4+o(1)
+uniformly in supplied i,j and fixed R. The statement uses BV, not asymptotic equidistribution in each large modulus.
+
+## 4. Positivity and conversion to competing offsets
+For any sequence of supplied pairs, extract a subsequence converging in the profinite integers squared. For fixed R, all residues of the supplied indices in the finitely many periods stabilize. The rectangle becomes equidistributed in these periods. PNT in each fixed AP gives convergence in distribution of W_R under actual prime roots to the Haar W_R with independent units. The uniform L² tail bound in §3 and the Haar tail bound permit R to tend to infinity after X, proving convergence in distribution along the subsequence to the strictly positive Haar limit. Consequently for any b_X tending to zero, the fraction of actual prime roots with W_Z<=b_X tends to zero uniformly over supplied pairs (otherwise take a contrary subsequence; use a fixed positive continuity threshold then let it tend to zero).
+
+On a successful root the surviving count is at least N W_Z/[C(log(2Z))²] >= c ell² W_Z. Choose b_X tending to zero slowly enough to absorb fixed constants and the requested omega. Drop the at most one V=u; if necessary use a smaller divergent loss than omega to ensure the count diverges before dropping it. Baseline congruences preserve parity and eligibility. Since both offsets are between 2 and 2m, the strict neighboring-square inequalities follow. Finally average the uniform exceptional fraction over the deterministic supplied pair box and use Markov; the number of distinct eligible original offsets is bounded below by a constant times L² using the same injective rectangle. Any distinct offset having a bad supplied representation charges to a bad pair. This proves the stated two-level almost-all result. Since log r<=2L+O(1) and log Z=L/(1000 ell), every surviving r has Omega(r)<=2001 ell eventually.
+
+## References and scope
+- W47 logarithmic-cutoff-rough-residuals.md (b932d3b5f1fd36287ae9bb9f4565a4df2720affa), especially the strict Haar positivity proof; adaptive-prime-bands-rough-residuals.md (a86456ba1d0805e005492aedf94d990b8e369886) is its dependency.
+- Classical Bombieri–Vinogradov theorem in prime-counting form, e.g. https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf, Theorem 9.2.1, or R. C. Vaughan, https://personal.science.psu.edu/rcv4/Bombieri.pdf. The explicit exponent 1000 is chosen conservatively to permit the unweighted BV error after the 4^k residue expansion.
+- No newly generated large prime certificates, no claim of complete H1/H2, no Lean verification. The argument gives a larger pool of near-square rough alternatives on typical original inputs, but cannot remove the parity barrier or distinguish a prime from an almost-prime.
