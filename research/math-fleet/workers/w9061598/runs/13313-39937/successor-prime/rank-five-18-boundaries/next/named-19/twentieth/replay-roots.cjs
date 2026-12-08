@@ -1,0 +1,2 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const {rootFilter,exactFloorRoot,checkRootProduct}=require("../../../../rank-five-18-spare/rank-five-roots.cjs");const C=(2n**3328n+1n)/((2n**256n+1n)*13313n*39937n),filter=rootFilter(C,63);for(const r of JSON.parse(fs.readFileSync(path.join(__dirname,"root-results.json"))).results){assert.deepEqual(checkRootProduct(r.tip,C,filter,exactFloorRoot),r);assert.equal(r.hits.length,0);console.log(r.tip,r.exact);}

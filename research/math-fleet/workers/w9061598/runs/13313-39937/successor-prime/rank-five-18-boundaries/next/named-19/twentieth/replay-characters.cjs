@@ -1,0 +1,16 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const dir=__dirname,base=path.resolve(dir,"../../../.."),read=p=>JSON.parse(fs.readFileSync(p,"utf8")),get=p=>read(path.join(base,p)),at=p=>read(path.join(dir,p));
+const spec=at("character-plan.json"),receipts=fs.readdirSync(dir).filter(x=>/^(fresh|lift)-\d+\.json$/.test(x)).flatMap(x=>at(x));
+const first=get("rank-five-20-spare/plan.json"),second=get("rank-five-19-boundaries/tight/named-geometry/obstruction-plan.json");
+function old(g){const p=g.prior.origin;let q,labels;if(p.endsWith(".txt")){const s=fs.readFileSync(path.join(base,p),"utf8").trim().split("\n").map(z=>z.trim().split(/\s+/)).find(z=>z[0]===g.d);q={trace:s[2],residue:s[3],gcd:s[4]};labels=second.characters.find(x=>x.d===g.d).tips;}
+ else {const raw=get(p),r=raw.rows||raw,rr=Array.isArray(r)?r:[r];q=rr.find(x=>String(x.d||x.prime)===g.d);if(!q)throw Error(p);
+ if(p.includes("matrix-characters"))labels=first.characters.find(v=>v.d===g.d).tips;
+ else if(p.includes("late-18/traces"))labels=get("rank-five-shorter/late-18/trace-plan.json").pool;
+ else if(p.includes("rank-six-shorter/traces"))labels=get("rank-six-shorter/short-geometry.json").pool;
+ else if(p.includes("rank-six-34-directed/traces"))labels=get("rank-six-34-directed/extended-geometry.json").pool;
+ else throw Error("unknown prior file "+p);}
+ assert.equal(q.gcd,"1");const pool=new Set(labels);assert.deepEqual(g.tips.filter(x=>!pool.has(x)),g.prior.extra);return {...g.prior,trace:q.trace,previous:q.residue};}
+const groups=spec.map(g=>({...g,prior:g.prior?old(g):null}));function load(key){assert.equal(key,"r18ActualGroup");return groups;}function store(key,v){const y=receipts.find(r=>r.index===v.index);assert.deepEqual(v,y);assert.equal(v.gcd,"1");}
+function verifyGroup(index){const g=load('r18ActualGroup')[index],C=(2n**3328n+1n)/((2n**256n+1n)*13313n*39937n),mod=x=>{x%=C;return x<0n?x+C:x;},gcd=(x,y)=>{while(y)[x,y]=[y,x%y];return x<0n?-x:x;},inv=x=>{let a=C,b=mod(x),u=0n,v=1n;while(b){let d=a/b;[a,b]=[b,a%b];[u,v]=[v,u-d*v];}if(a!==1n)throw Error('noninvertible denominator');return mod(u);};const d=BigInt(g.d),trace=mod(2n*(4n+d)*inv(4n-d));let t=trace,e=1n;if(g.prior){if(trace!==BigInt(g.prior.trace))throw Error('initial trace mismatch');t=BigInt(g.prior.previous);for(const q of g.prior.extra)e*=BigInt(q);}else{e=C**63n;for(const v of [2n,13313n,39937n,1238926361552897n,93461639715357977769163558199606896584051237541638188580280321n,10321n]){let p=1n;while(p*v<=C+1n)p*=v;e*=p;}for(const q of g.tips)e*=BigInt(q);}const bits=e.toString(2);let a=0n,b=1n,x=2n,y=t;for(const bit of bits){const xy=mod(x*y-t),aa=mod(a*a),c=mod(t*aa+2n*a*b),dd=mod(b*b-aa);if(bit==="1"){a=mod(t*c+dd);b=-c;x=xy;y=mod(y*y-2n);}else{a=c;b=dd;y=xy;x=mod(x*x-2n);}}const second=mod(t*a+2n*b);if(x!==second)throw Error('independent Lucas channels disagree');let v={index,d:g.d,bits:bits.length,trace:String(trace),previous:String(t),scalar:String(x),quadratic:String(second),gcd:String(gcd(x-2n,C))};store('r18Character'+index,v);return [index,v.bits,v.gcd];}
+const from=Number(process.argv[2]||0),to=Number(process.argv[3]||groups.length);for(let i=from;i<to;i++){verifyGroup(i);console.log("verified",i,spec[i].d);}
