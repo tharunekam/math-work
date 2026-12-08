@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 // Test doubled digit supports against compatible first and mixed physical differences.
 const q=5, mod=x=>(x%5+5)%5, V=Array.from({length:25},(_,i)=>i);
 const pack=(x,y)=>mod(x)+5*mod(y), sub=(a,b)=>pack(a%5-b%5,(a/5|0)-(b/5|0));
@@ -155,9 +156,12 @@ function run(thin,t){
  }
  collect([0],1);return stats;
 }
+export {run as enumerateDoubles};
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 if(process.argv[2]==='all-three'){
  for(const t of [5,6,7])result.push(run(0,t));
 }else{
  for(const h of [1,2])result.push(run(h,8));
 }
 console.log(JSON.stringify(result,null,2));
+}

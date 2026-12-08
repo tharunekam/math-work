@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 // Reconstruct a common cyclic order and a common real order for all physical hues.
 const q=5, mod=x=>(x%5+5)%5, V=Array.from({length:25},(_,i)=>i);
@@ -144,7 +145,7 @@ function rotations(T,A){
  }
  visit();return {orders,flagTests,hit,sample};
 }
-const verifiedRows=JSON.parse(readFileSync(new URL('./six-double-screen.json',import.meta.url),'utf8'));
+export function cyclicScreen(verifiedRows){
 const result=[];
 for(const group of verifiedRows){
  const row={thin:group.thin,t:group.t,input:group.examples.length,orders:0,orientationMasks:0,passing:0,configs:0,samples:[]};
@@ -154,4 +155,9 @@ for(const group of verifiedRows){
  }
  result.push(row);
 }
-console.log(JSON.stringify(result,null,2));
+return result;
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+ const rows=JSON.parse(readFileSync(new URL('./six-double-screen.json',import.meta.url),'utf8'));
+ console.log(JSON.stringify(cyclicScreen(rows),null,2));
+}
