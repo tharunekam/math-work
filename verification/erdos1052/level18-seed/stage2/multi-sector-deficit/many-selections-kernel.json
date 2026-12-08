@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Disjoint external root selections in an ordinary forest with no repeated vertices have a disjoint union of descendants. The four binary anchors and one complement partition the entire forest. The ordinary Euler factor of the union is strictly below 65/64 and its binary weights plus seven do not exceed a.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "ef339075df03f0ab25467cfabd576d2c0e60a15d",
+  "sha256": "ea9fccc80601cd0fe557d47758b643947cc3b46fcc58fa38fa9c170c5ad1ded5",
+  "bytes": 5983,
+  "audit_source": "import SplitForestManySelections\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.sectorVerticesNodup\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.sectorVerticesSubset\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.sectorPartition\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.sectorAnchorBounds\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.395
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestManySelections.olean",
+        "SplitForestManySelections.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 117.94
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestManySelections"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestManySelections\n",
+      "stderr": "",
+      "seconds": 42.081
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestManySelectionsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.OrdinaryForest.sectorVerticesNodup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.sectorVerticesSubset' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.sectorPartition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.sectorAnchorBounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "seconds": 7.891
+    }
+  ],
+  "import_sources": {
+    "SplitForestReachability": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0"
+  },
+  "verified_at": "2026-12-08T16:18:37.905180+00:00",
+  "source_commit": "7674976dc519ffbbd029b0704a2352c08cfcc08f"
+}
