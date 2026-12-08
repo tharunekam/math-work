@@ -9,9 +9,12 @@ on:
       - 'research/math-fleet/workers/w9061617/verification/measure_signed_components.py'
 permissions:
   contents: read
+concurrency:
+  group: w9061617-source-and-lineage
+  cancel-in-progress: true
 jobs:
   inspect:
-    runs-on: windows-2025-vs2026
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       PYTHONUTF8: '1'
