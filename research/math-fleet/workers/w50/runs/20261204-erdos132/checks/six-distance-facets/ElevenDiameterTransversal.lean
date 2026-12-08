@@ -87,7 +87,7 @@ private theorem node4 {uses : Nat → Prop} (g : Conditions uses) : Implies uses
   rw [h] at he
   simp at he
 
-private theorem node5 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,38,32,31,24,23,15,14,5,4] := by
+private theorem node5 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,38,32,31,24,23,15,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node6 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,38,32,31,24,23,15,14,5,4] := by
@@ -95,7 +95,7 @@ private theorem node6 {uses : Nat → Prop} (g : Conditions uses) : Implies uses
   intro e he
   have h : possible [39,38,32,31,24,23,15,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node5 g
 
@@ -104,8 +104,8 @@ private theorem node7 {uses : Nat → Prop} (g : Conditions uses) : Implies uses
   intro e he
   have h : possible [38,32,31,24,23,15,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node4 g
   · exact node6 g
 
@@ -121,8 +121,8 @@ private theorem node9 {uses : Nat → Prop} (g : Conditions uses) : Implies uses
   intro e he
   have h : possible [32,31,24,23,15,14,5,4] 1008 = [38,43] := by decide
   rw [h] at he
-  have cases : e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node7 g
   · exact node8 g
 
@@ -133,7 +133,7 @@ private theorem node10 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node11 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,32,38,31,24,23,15,14,5,4] := by
+private theorem node11 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,32,38,31,24,23,15,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node12 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,32,38,31,24,23,15,14,5,4] := by
@@ -141,7 +141,7 @@ private theorem node12 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,32,38,31,24,23,15,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node11 g
 
@@ -150,8 +150,8 @@ private theorem node13 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,38,31,24,23,15,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node10 g
   · exact node12 g
 
@@ -160,7 +160,7 @@ private theorem node14 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,31,24,23,15,14,5,4] 1551 = [32] := by decide
   rw [h] at he
-  have cases : e = 32 := by simpa using he
+  have choices : e = 32 := by simpa using he
   subst e
   exact node13 g
 
@@ -176,8 +176,8 @@ private theorem node16 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [31,24,23,15,14,5,4] 574 = [32,38,43] := by decide
   rw [h] at he
-  have cases : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node9 g
   · exact node14 g
   · exact node15 g
@@ -201,8 +201,8 @@ private theorem node19 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [24,23,15,14,5,4] 504 = [31,37,42] := by decide
   rw [h] at he
-  have cases : e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node16 g
   · exact node17 g
   · exact node18 g
@@ -214,7 +214,7 @@ private theorem node20 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node21 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,38,32,24,31,23,15,14,5,4] := by
+private theorem node21 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,38,32,24,31,23,15,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node22 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,38,32,24,31,23,15,14,5,4] := by
@@ -222,7 +222,7 @@ private theorem node22 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,38,32,24,31,23,15,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node21 g
 
@@ -231,8 +231,8 @@ private theorem node23 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,32,24,31,23,15,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node20 g
   · exact node22 g
 
@@ -248,8 +248,8 @@ private theorem node25 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,24,31,23,15,14,5,4] 1008 = [38,43] := by decide
   rw [h] at he
-  have cases : e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node23 g
   · exact node24 g
 
@@ -260,7 +260,7 @@ private theorem node26 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node27 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,32,38,24,31,23,15,14,5,4] := by
+private theorem node27 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,32,38,24,31,23,15,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node28 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,32,38,24,31,23,15,14,5,4] := by
@@ -268,7 +268,7 @@ private theorem node28 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,32,38,24,31,23,15,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node27 g
 
@@ -277,8 +277,8 @@ private theorem node29 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,38,24,31,23,15,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node26 g
   · exact node28 g
 
@@ -287,7 +287,7 @@ private theorem node30 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,24,31,23,15,14,5,4] 1551 = [32] := by decide
   rw [h] at he
-  have cases : e = 32 := by simpa using he
+  have choices : e = 32 := by simpa using he
   subst e
   exact node29 g
 
@@ -303,8 +303,8 @@ private theorem node32 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [24,31,23,15,14,5,4] 574 = [32,38,43] := by decide
   rw [h] at he
-  have cases : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node25 g
   · exact node30 g
   · exact node31 g
@@ -314,7 +314,7 @@ private theorem node33 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [31,23,15,14,5,4] 1799 = [24] := by decide
   rw [h] at he
-  have cases : e = 24 := by simpa using he
+  have choices : e = 24 := by simpa using he
   subst e
   exact node32 g
 
@@ -337,8 +337,8 @@ private theorem node36 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [23,15,14,5,4] 318 = [24,31,37,42] := by decide
   rw [h] at he
-  have cases : e = 24 ∨ e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl
+  have choices : e = 24 ∨ e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl
   · exact node19 g
   · exact node33 g
   · exact node34 g
@@ -370,8 +370,8 @@ private theorem node40 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [15,14,5,4] 252 = [23,30,36,41] := by decide
   rw [h] at he
-  have cases : e = 23 ∨ e = 30 ∨ e = 36 ∨ e = 41 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl
+  have choices : e = 23 ∨ e = 30 ∨ e = 36 ∨ e = 41 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl
   · exact node36 g
   · exact node37 g
   · exact node38 g
@@ -384,7 +384,7 @@ private theorem node41 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node42 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,38,32,31,24,15,23,14,5,4] := by
+private theorem node42 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,38,32,31,24,15,23,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node43 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,38,32,31,24,15,23,14,5,4] := by
@@ -392,7 +392,7 @@ private theorem node43 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,38,32,31,24,15,23,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node42 g
 
@@ -401,8 +401,8 @@ private theorem node44 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,32,31,24,15,23,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node41 g
   · exact node43 g
 
@@ -418,8 +418,8 @@ private theorem node46 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,31,24,15,23,14,5,4] 1008 = [38,43] := by decide
   rw [h] at he
-  have cases : e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node44 g
   · exact node45 g
 
@@ -430,7 +430,7 @@ private theorem node47 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node48 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,32,38,31,24,15,23,14,5,4] := by
+private theorem node48 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,32,38,31,24,15,23,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node49 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,32,38,31,24,15,23,14,5,4] := by
@@ -438,7 +438,7 @@ private theorem node49 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,32,38,31,24,15,23,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node48 g
 
@@ -447,8 +447,8 @@ private theorem node50 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,38,31,24,15,23,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node47 g
   · exact node49 g
 
@@ -457,7 +457,7 @@ private theorem node51 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,31,24,15,23,14,5,4] 1551 = [32] := by decide
   rw [h] at he
-  have cases : e = 32 := by simpa using he
+  have choices : e = 32 := by simpa using he
   subst e
   exact node50 g
 
@@ -473,8 +473,8 @@ private theorem node53 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [31,24,15,23,14,5,4] 574 = [32,38,43] := by decide
   rw [h] at he
-  have cases : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node46 g
   · exact node51 g
   · exact node52 g
@@ -498,8 +498,8 @@ private theorem node56 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [24,15,23,14,5,4] 504 = [31,37,42] := by decide
   rw [h] at he
-  have cases : e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node53 g
   · exact node54 g
   · exact node55 g
@@ -511,7 +511,7 @@ private theorem node57 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node58 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,38,32,24,31,15,23,14,5,4] := by
+private theorem node58 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,38,32,24,31,15,23,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node59 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,38,32,24,31,15,23,14,5,4] := by
@@ -519,7 +519,7 @@ private theorem node59 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,38,32,24,31,15,23,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node58 g
 
@@ -528,8 +528,8 @@ private theorem node60 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,32,24,31,15,23,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node57 g
   · exact node59 g
 
@@ -545,8 +545,8 @@ private theorem node62 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,24,31,15,23,14,5,4] 1008 = [38,43] := by decide
   rw [h] at he
-  have cases : e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node60 g
   · exact node61 g
 
@@ -557,7 +557,7 @@ private theorem node63 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   rw [h] at he
   simp at he
 
-private theorem node64 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [44,39,32,38,24,31,15,23,14,5,4] := by
+private theorem node64 {uses : Nat → Prop} (_g : Conditions uses) : Implies uses [44,39,32,38,24,31,15,23,14,5,4] := by
   exact terminal (by decide)
 
 private theorem node65 {uses : Nat → Prop} (g : Conditions uses) : Implies uses [39,32,38,24,31,15,23,14,5,4] := by
@@ -565,7 +565,7 @@ private theorem node65 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [39,32,38,24,31,15,23,14,5,4] 2016 = [44] := by decide
   rw [h] at he
-  have cases : e = 44 := by simpa using he
+  have choices : e = 44 := by simpa using he
   subst e
   exact node64 g
 
@@ -574,8 +574,8 @@ private theorem node66 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [32,38,24,31,15,23,14,5,4] 1055 = [3,39] := by decide
   rw [h] at he
-  have cases : e = 3 ∨ e = 39 := by simpa using he
-  rcases cases with rfl | rfl
+  have choices : e = 3 ∨ e = 39 := by simpa using he
+  rcases choices with rfl | rfl
   · exact node63 g
   · exact node65 g
 
@@ -584,7 +584,7 @@ private theorem node67 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [38,24,31,15,23,14,5,4] 1551 = [32] := by decide
   rw [h] at he
-  have cases : e = 32 := by simpa using he
+  have choices : e = 32 := by simpa using he
   subst e
   exact node66 g
 
@@ -600,8 +600,8 @@ private theorem node69 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [24,31,15,23,14,5,4] 574 = [32,38,43] := by decide
   rw [h] at he
-  have cases : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
-  rcases cases with rfl | rfl | rfl
+  have choices : e = 32 ∨ e = 38 ∨ e = 43 := by simpa using he
+  rcases choices with rfl | rfl | rfl
   · exact node62 g
   · exact node67 g
   · exact node68 g
@@ -611,7 +611,7 @@ private theorem node70 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [31,15,23,14,5,4] 1799 = [24] := by decide
   rw [h] at he
-  have cases : e = 24 := by simpa using he
+  have choices : e = 24 := by simpa using he
   subst e
   exact node69 g
 
@@ -634,8 +634,8 @@ private theorem node73 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [15,23,14,5,4] 318 = [24,31,37,42] := by decide
   rw [h] at he
-  have cases : e = 24 ∨ e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl
+  have choices : e = 24 ∨ e = 31 ∨ e = 37 ∨ e = 42 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl
   · exact node56 g
   · exact node70 g
   · exact node71 g
@@ -646,7 +646,7 @@ private theorem node74 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [23,14,5,4] 1923 = [15] := by decide
   rw [h] at he
-  have cases : e = 15 := by simpa using he
+  have choices : e = 15 := by simpa using he
   subst e
   exact node73 g
 
@@ -676,8 +676,8 @@ private theorem node78 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [14,5,4] 190 = [15,23,30,36,41] := by decide
   rw [h] at he
-  have cases : e = 15 ∨ e = 23 ∨ e = 30 ∨ e = 36 ∨ e = 41 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl | rfl
+  have choices : e = 15 ∨ e = 23 ∨ e = 30 ∨ e = 36 ∨ e = 41 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl | rfl
   · exact node40 g
   · exact node74 g
   · exact node75 g
@@ -717,8 +717,8 @@ private theorem node83 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [5,4] 126 = [14,22,29,35,40] := by decide
   rw [h] at he
-  have cases : e = 14 ∨ e = 22 ∨ e = 29 ∨ e = 35 ∨ e = 40 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl | rfl
+  have choices : e = 14 ∨ e = 22 ∨ e = 29 ∨ e = 35 ∨ e = 40 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl | rfl
   · exact node78 g
   · exact node79 g
   · exact node80 g
@@ -758,8 +758,8 @@ private theorem node88 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [4] 1985 = [5,6,7,8,9] := by decide
   rw [h] at he
-  have cases : e = 5 ∨ e = 6 ∨ e = 7 ∨ e = 8 ∨ e = 9 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl | rfl
+  have choices : e = 5 ∨ e = 6 ∨ e = 7 ∨ e = 8 ∨ e = 9 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl | rfl
   · exact node83 g
   · exact node84 g
   · exact node85 g
@@ -841,8 +841,8 @@ private theorem node99 {uses : Nat → Prop} (g : Conditions uses) : Implies use
   intro e he
   have h : possible [] 63 = [0,1,2,3,4,10,11,12,13,19,20,21,27,28,34] := by decide
   rw [h] at he
-  have cases : e = 0 ∨ e = 1 ∨ e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 10 ∨ e = 11 ∨ e = 12 ∨ e = 13 ∨ e = 19 ∨ e = 20 ∨ e = 21 ∨ e = 27 ∨ e = 28 ∨ e = 34 := by simpa using he
-  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  have choices : e = 0 ∨ e = 1 ∨ e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 10 ∨ e = 11 ∨ e = 12 ∨ e = 13 ∨ e = 19 ∨ e = 20 ∨ e = 21 ∨ e = 27 ∨ e = 28 ∨ e = 34 := by simpa using he
+  rcases choices with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact node0 g
   · exact node1 g
   · exact node2 g
@@ -866,7 +866,9 @@ theorem characterized {uses : Nat → Prop} (g : Conditions uses) {e : Nat} (sma
     uses e ↔ e∈expected := by
   constructor
   · intro he
-    by_contra hn
+    by_cases hn : e∈expected
+    · exact hn
+    exfalso
     have allCross : expected.all (fun j => meet e j)=true :=
       List.all_eq_true.mpr fun j hj => g.crossing e j he (forced g j hj)
     have valid : (List.range 55).all (fun k => decide (k∈expected) || !(expected.all (fun j => meet k j)))=true := by decide
