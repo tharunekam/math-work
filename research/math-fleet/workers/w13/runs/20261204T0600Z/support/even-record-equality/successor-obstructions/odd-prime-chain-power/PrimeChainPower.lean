@@ -134,7 +134,8 @@ theorem shift16_small {m u v c a : ℕ} (hm : m=2^a*c) (he : u*v=m)
 
 theorem shift16_large {m a c : ℕ} (hm : m=2^a*c)
     (ha : 9≤a) (hc : 2≤c.divisors.card)
-    (hcop : Nat.Coprime (2^a) c) (ht : (2^a:ℕ).divisors.card=a+1) : 20 ≤ m.divisors.card := by
+    (hcop : Nat.Coprime (2^a) c) (ht : (2^a:ℕ).divisors.card=a+1) :
+    20 ≤ m.divisors.card := by
   rw [hm,hcop.card_divisors_mul,ht]
   have h := Nat.mul_le_mul (show 10 ≤ a+1 by omega) hc
   omega
