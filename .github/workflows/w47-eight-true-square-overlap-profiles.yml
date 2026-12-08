@@ -16,7 +16,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f49a2c71711c21f939673196dbd09e86f24ab508
+          ref: 95ea9523d060fe79d41e1eaf21f64bd6bb7e5368
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -48,11 +48,11 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Restore the pinned compiled Mathlib imports
         working-directory: formal
-        run: lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic
+        run: lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
       - name: Compile all sharp pair-intersection profiles and square residue classes
         shell: bash
         env:
-          SOURCE_PIN: 'f49a2c71711c21f939673196dbd09e86f24ab508'
+          SOURCE_PIN: '95ea9523d060fe79d41e1eaf21f64bd6bb7e5368'
           PYTHONUTF8: 1
         run: |
           set -euo pipefail
