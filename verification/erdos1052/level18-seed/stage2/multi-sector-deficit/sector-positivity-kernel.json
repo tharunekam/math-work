@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Every nonempty ordinary sector whose root product is less than three-halves of 53^m has total successor valuation strictly less than m. The separate coefficient comparison implies this hypothesis when A > 3L. This does not assert the original upper-bound conjecture.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "e0f82e9aa350c445ac21d04d652b757b5dbb48e6",
+  "sha256": "2449f952bb67c3fe82a1f0ff5b0bed8badd917285e5a1c8925c284f823cc78b5",
+  "bytes": 4587,
+  "audit_source": "import SplitForestSectorPositivity\n#print axioms Erdos1052.SplitForestDyadic.ordinaryEulerUpper\n#print axioms Erdos1052.SplitForestDyadic.coefficientBelowThreeHalves\n#print axioms Erdos1052.SplitForestDyadic.ordinarySectorPositiveDeficit\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.286
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestSectorPositivity.olean",
+        "SplitForestSectorPositivity.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 182.147
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestSectorPositivity"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestSectorPositivity\n",
+      "stderr": "",
+      "seconds": 171.793
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestSectorPositivityAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.ordinaryEulerUpper' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.coefficientBelowThreeHalves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.ordinarySectorPositiveDeficit' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 144.658
+    }
+  ],
+  "import_sources": {
+    "SplitForestCancellation": "0325b905ec616aaa22482685023e739a44e65ed4"
+  },
+  "verified_at": "2026-12-08T16:15:09.623126+00:00",
+  "source_commit": "c77d61085665b6123160b4900a4db2c2f4300c57"
+}
