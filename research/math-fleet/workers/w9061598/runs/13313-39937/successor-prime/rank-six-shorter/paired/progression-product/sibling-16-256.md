@@ -1,0 +1,5 @@
+# Elimination of the (16,256) sibling form
+
+The four even-numbered eighths of the (16r−1,256r−1) family were checked by genuine native jobs in run 47968789781. They applied 3,302,483,006 modular tests after elementary prime sieving and reported no cofactor divisor. For all four interleaved odd-numbered eighths the full product of all 56,385,211,681 candidate r values has gcd one with C, independently of either successor’s primality. The eight closed intervals cover all 112,770,423,361 case parameters. Their union excludes the entire sibling form. The five descendant forms and (64,256) were already excluded separately, leaving three sibling families.
+
+The combined replay checks the eight boundaries against the original paired manifest, verifies the source receipt hashes, every standalone progression gcd and the four native zero-hit records. Pass `--full` to also regenerate every unconditional residue. Each native eighth links to the original workflow job and artifact in its source JSON.
