@@ -17,7 +17,8 @@ theorem irreducible (c : Kind) : Irreducible (modulusPoly (modulus c)) := by
         Erdos132.SpectrumFields.Moduli.p24.map (Int.castRingHom ℚ) := by
       simp [modulus,modulusPoly,Erdos132.SpectrumFields.Moduli.p24]
       ring
-    exact equal ▸ parent
+    rw [equal]
+    exact parent
 
 def reorder (c : Kind) (i : Fin 7) : Fin 7 :=
   ⟨permute c i.val,by cases c <;> fin_cases i <;> decide⟩
