@@ -1,0 +1,71 @@
+{
+  "recorded_utc": "2026-12-08T05:33:50.877823+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source": {
+    "path": "WitegRefinedTagMass.lean",
+    "sha256": "e69c6308bfd876126e29618b1e03d20da1e497698568be1565ee6de91fdb0bcd",
+    "git_blob": "9ac7086a22e86cdbad28899f8f3e7fa0cdbda545",
+    "bytes": 5838
+  },
+  "dependencies": [
+    {
+      "path": "TagCancellation.lean",
+      "sha256": "0bc122cbc5c012e522213ed178a42793504f7ff291179a82d96367542d0ad558",
+      "git_blob": "dacd38aaed87bf8c98ca3c61e538e19faa831077",
+      "bytes": 5103
+    }
+  ],
+  "import_search_path": "Directory containing TagCancellation.olean (plus Lean standard library).",
+  "audit_source": "import WitegRefinedTagMass\n#print axioms WitegRefinedPrices.pay\n#print axioms WitegRefinedPrices.cap_antitone\n#print axioms WitegRefinedPrices.unprocessed_price\n#print axioms WitegRefinedPrices.paid_by_tag\n#print axioms WitegRefinedPrices.paid_by_future\n#print axioms WitegRefinedPrices.donor_floor_bound\n",
+  "checks": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o TagCancellation.olean TagCancellation.lean",
+      "exit_code": 0,
+      "stdout": "'WitegTagCancellation.refined_residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegRefinedTagMass.olean WitegRefinedTagMass.lean",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true WitegRefinedTagMassAxioms.lean",
+      "exit_code": 0,
+      "stdout": "'WitegRefinedPrices.pay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegRefinedPrices.cap_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegRefinedPrices.unprocessed_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegRefinedPrices.paid_by_tag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegRefinedPrices.paid_by_future' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegRefinedPrices.donor_floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "axioms": {
+    "WitegRefinedPrices.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WitegRefinedPrices.cap_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WitegRefinedPrices.unprocessed_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WitegRefinedPrices.paid_by_tag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WitegRefinedPrices.paid_by_future": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WitegRefinedPrices.donor_floor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining_h3": "Construct the tag or pending-prime allocation for every actual residual state, establish each donor floor from the six candidate slabs, and combine the resulting bounds with all remaining H3 proof steps."
+}
