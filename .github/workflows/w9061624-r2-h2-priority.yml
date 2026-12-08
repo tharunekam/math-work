@@ -1,0 +1,34 @@
+name: Check Sierpiński R2 H2 filing and ownership
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - 'research/math-fleet/workers/w9061624/research/r2-h2-priority.py'
+      - '.github/workflows/w9061624-r2-h2-priority.yml'
+permissions:
+  contents: read
+jobs:
+  exact-priority:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [site, worker, fork, author]
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061624/research/r2-h2-priority.py
+          persist-credentials: false
+      - name: Inspect the registered scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: ${{ matrix.scope }}
+        run: python3 'research/math-fleet/workers/w9061624/research/r2-h2-priority.py' "$SCOPE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-h2-${{ matrix.scope }}-${{ github.run_id }}
+          path: result
+          retention-days: 14
