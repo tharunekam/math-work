@@ -1,6 +1,6 @@
 'use strict';
-function verify(f,v,catalogue,audit){
- const {add,sub,scale,times,key}=require('./certify-conic-spoke-elimination.js'),word=a=>a.map(BigInt),K=v.K.map(word),Q=word(v.Q),P=v.P.map(r=>r.map(word));
+function guardFactory(v,catalogue){
+ const {add,sub,scale,times,key}=require('./certify-conic-spoke-elimination.js'),word=a=>a.map(BigInt),K=v.K.map(word),Q=word(v.Q);
  const abs=x=>x<0n?-x:x,ig=(a,b)=>b?ig(b,a%b):abs(a),prim=a=>{if(!a.length)return [];const d=a.reduce(ig,0n)*(a.at(-1)<0n?-1n:1n);return a.map(z=>z/d)};
  const shift=(p,h)=>[...Array(h).fill(0n),...p],gcd=(a,b)=>{a=prim(a);b=prim(b);while(b.length){while(a.length>=b.length){const h=a.length-b.length;a=prim(sub(scale(a,b.at(-1)),shift(scale(b,a.at(-1)),h)));}[a,b]=[b,a];}return a};
  function divide(a,b){let z=[];while(a.length>=b.length){const k=a.at(-1)/b.at(-1);if(k*b.at(-1)!==a.at(-1))throw Error('nonintegral divisor');const h=a.length-b.length;z=add(z,shift([k],h));a=sub(a,shift(scale(b,k),h));}if(a.length)throw Error('division remainder');return z;}
@@ -12,6 +12,11 @@ function verify(f,v,catalogue,audit){
    let product=[scaleFactor];for(const r of parts){if(key(times(r.factor,r.quotient))!==key(blockers[r.blocker]))throw Error('blocker product');product=times(product,r.factor);}
    if(key(product)!==key(p))throw Error('generic condition product');return {p,scaleFactor,parts};
  }
+ return nonzero;
+}
+function verify(f,v,catalogue,audit){
+ const {add,sub,scale,times,key}=require('./certify-conic-spoke-elimination.js'),word=a=>a.map(BigInt),K=v.K.map(word),Q=word(v.Q),P=v.P.map(r=>r.map(word));
+ const nonzero=guardFactory(v,catalogue);
  const data=audit(f,v),result=[],old=K.map(h=>scale(times(Q,h),9)),N=(x,y)=>add(add(times(x,x),times(x,y)),times(y,y));
  for(const r of data.rows){
    if(!r.site)throw Error('expected a Cramer site');const {D,X,Y,pins}=r.site,hs=r.word.split('').map(Number),fsh=hs.indexOf(5);
@@ -39,6 +44,7 @@ function verify(f,v,catalogue,audit){
  return {idx:f.idx,allowed,result,conflicts};
 }
 module.exports=verify;
+module.exports.guardFactory=guardFactory;
 if(require.main===module){
  const fs=require('fs'),path=require('path'),read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8')),cover=require('./certify-all-real-conic-parameters.js'),audit=require('./audit-conic-generic-locations.js'),
   families=read('seven-five-family-conics.json'),generic=read('seven-five-generic-conic-closure.json'),special=read('seven-five-special-conic-closure.json'),models=read('seven-five-conic-stars.json');
