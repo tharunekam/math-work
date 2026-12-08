@@ -178,7 +178,19 @@ def main():
             caches.append((directory,previous["modules"]))
     reports={}
     columns={"lean":version,"formal":FORMAL,"mathlib":MATHLIB,"lock_sha256":metadata["lock_sha256"],"modules":reports}
+    requested=os.environ.get("W50_OBSERVER_MODULES","").split()
+    selected=set(requested)
+    if selected:
+        missing=selected-sources.keys()
+        if missing:
+            raise ValueError("unrecognized observer module(s) "+str(sorted(missing)))
+        for module in reversed(sources):
+            if module in selected:
+                selected.update(sources[module]["imports"])
+        columns["requested_modules"]=requested
     for name,source in sources.items():
+        if selected and name not in selected:
+            continue
         src=work/(str(local(name))+".lean")
         row=reports[name]={"source_sha256":source["sha256"]}
         if any(not reports[d].get("accepted") for d in source["imports"]):
@@ -223,8 +235,11 @@ def main():
         if good:row["olean_sha256"]=sha((work/obj).read_bytes())
         print(text,flush=True)
         save(out/"receipt.json",columns)
-    target=reports[lock["target"]]
-    columns["exit"]=int(not target.get("accepted") or set(target.get("declarations",[]))!=set(lock["theorems"]))
+    if requested:
+        columns["exit"]=int(any(not reports[module].get("accepted") for module in requested))
+    else:
+        target=reports[lock["target"]]
+        columns["exit"]=int(not target.get("accepted") or set(target.get("declarations",[]))!=set(lock["theorems"]))
     save(out/"receipt.json",columns)
     sys.exit(columns["exit"])
 
