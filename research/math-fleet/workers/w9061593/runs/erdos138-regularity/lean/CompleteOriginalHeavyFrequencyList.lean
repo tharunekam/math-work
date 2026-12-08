@@ -7,22 +7,22 @@ open scoped BigOperators
 namespace E138Regularity.CompleteHeavyChart
 
 noncomputable def heavyFrequencies {G : Type*} [AddCommGroup G] [Fintype G]
-    (f : G → ℂ) (λ : ℝ) : Finset (AddChar G ℂ) := by
+    (f : G → ℂ) (threshold : ℝ) : Finset (AddChar G ℂ) := by
   classical
-  exact Finset.univ.filter fun χ => λ ≤ ‖fourierCoeff f χ‖
+  exact Finset.univ.filter fun χ => threshold ≤ ‖fourierCoeff f χ‖
 
 /-- Parseval bounds the complete set of actual heavy Fourier coefficients for each original section. -/
 theorem full_heavy_budget {G : Type*} [AddCommGroup G] [Fintype G]
-    (f : G → ℂ) (bounded : ∀ x, ‖f x‖ ≤ 1) {λ : ℝ} (nonnegative : 0 ≤ λ) :
-    ((heavyFrequencies f λ).card : ℝ) * λ^2 ≤ 1 := by
+    (f : G → ℂ) (bounded : ∀ x, ‖f x‖ ≤ 1) {threshold : ℝ} (nonnegative : 0 ≤ threshold) :
+    ((heavyFrequencies f threshold).card : ℝ) * threshold^2 ≤ 1 := by
   classical
-  have point (χ) (hχ : χ ∈ heavyFrequencies f λ) : λ^2 ≤ Complex.normSq (fourierCoeff f χ) := by
-    have h : λ ≤ ‖fourierCoeff f χ‖ := by simpa [heavyFrequencies] using hχ
+  have point (χ) (hχ : χ ∈ heavyFrequencies f threshold) : threshold^2 ≤ Complex.normSq (fourierCoeff f χ) := by
+    have h : threshold ≤ ‖fourierCoeff f χ‖ := by simpa [heavyFrequencies] using hχ
     rw [Complex.normSq_eq_norm_sq]
     exact pow_le_pow_left₀ nonnegative h 2
   calc
-    _ = ∑ _χ ∈ heavyFrequencies f λ, λ^2 := by simp
-    _ ≤ ∑ χ ∈ heavyFrequencies f λ, Complex.normSq (fourierCoeff f χ) := Finset.sum_le_sum point
+    _ = ∑ _χ ∈ heavyFrequencies f threshold, threshold^2 := by simp
+    _ ≤ ∑ χ ∈ heavyFrequencies f threshold, Complex.normSq (fourierCoeff f χ) := Finset.sum_le_sum point
     _ ≤ ∑ χ, Complex.normSq (fourierCoeff f χ) := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.subset_univ _) (fun χ _ _ => Complex.normSq_nonneg _)
     _ ≤ _ := fourier_mass_le_one f bounded
