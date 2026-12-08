@@ -21,7 +21,7 @@ theorem seed_point_rep (F : Frame) (S : Seed)
     (away : ObserverInterval.outsideZero
       (ObserverInterval.det stride (atPoint F S.indices.1) (atPoint F S.indices.2.1)
         (atPoint F S.indices.2.2))=true)
-    (xy : (seedPoint F S).1.ok && (seedPoint F S).2.ok=true) :
+    (xy : ((seedPoint F S).1.ok && (seedPoint F S).2.ok)=true) :
     Represents stride (seedPoint F S) w := by
   let pt:=seedPoint F S
   have atA : dist2 w (p S.indices.1)=r S.colors.1 := (edge _ a).trans (congrArg r sa)
