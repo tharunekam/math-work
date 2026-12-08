@@ -84,3 +84,9 @@ Returning to z gives z=1 and X=9 or X=−9. This contradicts X²=Y³+82 for Y≥
 For Y≥0, replace X by its absolute value and apply the preceding result. For Y<0, nonnegativity of X² gives Y≥−4. Reduction modulo 4 gives Y≡3 modulo 4, so Y=−1. Factoring X²−81 gives X=9 or −9, and both pairs satisfy the original equation.
 
 The one-file Lean candidate proves the registered natural-number theorem. The separate IntegralPoints.lean derives the signed corollary. Kernel and checker results are tracked in the worker state. The finite class and unit computations above are part of the proof and are reproduced as decidable propositions in Lean. No catalog of integral points is assumed.
+
+## Earlier integral-point computations
+
+Bennett and Ghadermarzi solved the Mordell equations for every nonzero integral parameter of absolute value at most 10⁷, including 82. Their paper uses cubic Thue equations. The construction above gives a direct formalization of this particular catalog step. [Bennett and Ghadermarzi, LMS Journal of Computation and Mathematics 18 (2015), 633–646](https://doi.org/10.1112/S1461157015000182).
+
+Rafael von Känel and Benjamin Matschke independently tabulated S-integral points for rank-one curves and the first 300 primes. Their text file lists the parameter 82 at lines 20730–20735. Only the first of its four point representatives has both coordinates integral, namely (−1,9). Their convention records one representative of each pair differing by the sign of the second coordinate, yielding precisely (−1,±9). The Lean candidate derives the result from the ring identities and finite certificates above. [Published data and indexing conventions](https://bmatschke.github.io/solving-classical-diophantine-equations/) · [Exact rank-one table](https://bmatschke.github.io/solving-classical-diophantine-equations/mordell-equation/allSolutions_r_1_maxA_10000_n_300.txt).
