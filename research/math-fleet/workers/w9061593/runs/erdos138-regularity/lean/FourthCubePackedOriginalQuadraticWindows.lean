@@ -9,8 +9,9 @@ open scoped BigOperators
 /-- Disjoint outer windows, on every one of which a genuine real component
 of the original cubically twisted signal has polynomial-mass quadratic
 correlations on long, nonzero-stride progressions of the common new prime. -/
-def PackedOriginalQuadraticCorrelations {p : ℕ} [Fact p.Prime] (p' L : ℕ)
+def PackedOriginalQuadraticCorrelations {p : ℕ} [Fact p.Prime] (p' L : ℕ) (pr : p'.Prime)
     (f : ZMod p → ℝ) (b : Fin 2 → ZMod p) (q : ZMod p) (β : ℝ) : Prop :=
+    letI : Fact p'.Prime := ⟨pr⟩
     let K:=3*(2*L);
     let δ:=β/(2:ℝ)^28;
     ∃ (P:Finset (Option (Fin 2))→(ZMod p)[X]) (v:Fin 3→Bool) (a:ZMod p)
@@ -37,8 +38,8 @@ theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
         ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0)) →
       ∃ (L p' : ℕ) (b : Fin 2 → ZMod p) (q : ZMod p),
         B≤L ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
-        p'.Prime ∧ 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
-        PackedOriginalQuadraticCorrelations p' L f b q β := by
+        ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
+          PackedOriginalQuadraticCorrelations p' L pr f b q β := by
   classical
   obtain ⟨γ,gp,C,E,cp,ep,all⟩ := polynomial_fourth_cube_original_endpoint α ap
   let β := min 1 γ
