@@ -19,8 +19,8 @@ def clashAt (pairs : List (Nat × Nat)) (i j : Nat) : Bool :=
 def atMostThree (n : Nat) (pairs : List (Nat × Nat)) : Prop :=
   ∀ i j k l : Fin n,
     i≠j → i≠k → i≠l → j≠k → j≠l → k≠l →
-    clashAt pairs i j || clashAt pairs i k || clashAt pairs i l ||
-      clashAt pairs j k || clashAt pairs j l || clashAt pairs k l = true
+    (clashAt pairs i j || clashAt pairs i k || clashAt pairs i l ||
+      clashAt pairs j k || clashAt pairs j l || clashAt pairs k l) = true
 
 instance (n : Nat) (pairs : List (Nat × Nat)) : Decidable (atMostThree n pairs) := by
   unfold atMostThree
@@ -61,3 +61,4 @@ instance (C : Diagram) (excluded : List Coeffs) (G : Group) : Decidable (checked
   infer_instance
 
 end Erdos132.ConicGeneric
+
