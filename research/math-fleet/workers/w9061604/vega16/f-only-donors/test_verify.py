@@ -24,6 +24,34 @@ class DonorChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "active vertex mismatch"):
             verify.check_map(bad, self.graph)
 
+    def test_incorrect_core_image(self):
+        bad = copy.deepcopy(self.row)
+        bad["core_image"].pop()
+        with self.assertRaisesRegex(ValueError, "incorrect core image"):
+            verify.check_map(bad, self.graph)
+
+    def test_lean_tables_match_certificate(self):
+        directory = Path(__file__).parent
+        packet = json.loads((directory / "maps.json").read_bytes())
+        lean = (directory / "VegaDonors.lean").read_text()
+        rows = packet["maps"]
+        domains = sorted({(row["target"], tuple(row["core_image"])) for row in rows})
+
+        def array(name):
+            marker = f"private def {name} : "
+            source = lean.split(marker, 1)[1].split(" := ", 1)[1].split("\n\n", 1)[0]
+            return json.loads(source.replace("#[", "["))
+
+        self.assertEqual(array("masks"), [row["source"] for row in rows])
+        self.assertEqual(array("heavyMasks"), [sum(1 << v for v in vs) for _, vs in domains])
+        expected_domains = [domains.index((row["target"], tuple(row["core_image"]))) for row in rows]
+        self.assertEqual(array("domains"), expected_domains)
+        expected_images = [
+            [0 if v is None else 13 if v == 14 else v for v in row["image"]]
+            for row in rows
+        ]
+        self.assertEqual(array("images"), expected_images)
+
     def test_donor_cores_and_retraction(self):
         self.assertTrue(verify.hom_exists(16383, 16383, self.graph))
         self.assertTrue(verify.hom_exists(57343, 24575, self.graph))

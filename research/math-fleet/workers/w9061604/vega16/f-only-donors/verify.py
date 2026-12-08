@@ -148,6 +148,8 @@ def check_map(row, graph):
     for u, v in graph:
         if source >> u & 1 and source >> v & 1:
             require(tuple(sorted((image[u], image[v]))) in graph, f"source edge {(u, v)} lost")
+    core_image = sorted({v for v in image[:8] if v is not None})
+    require(core_image == row['core_image'], "incorrect core image")
 
 
 def main():
@@ -167,6 +169,16 @@ def main():
             "a maximal F-only support is missing or duplicated")
     for row in rows:
         check_map(row, graph)
+
+    core_images = {(row["target"], tuple(row["core_image"])) for row in rows}
+    require(core_images == {(16383, tuple(range(8))), (16383, (4,9,12)),
+                            (24575, tuple(range(8))), (24575, (1,2,3,4,5,6,7,9))},
+            "incorrect heavy-domain list")
+    reflection = packet['D0_star_automorphism']
+    require(sorted(reflection) == list(range(14)), "invalid reflection")
+    require({reflection[i] for i in (1,8,11)} == {4,9,12}, "unexpected star image")
+    require(all(tuple(sorted((reflection[a], reflection[b]))) in graph
+                for a, b in graph if b < 14), "invalid reflected edge")
     for s in f_only:
         require(any(s & row['source'] == s for row in rows), "uncertified support")
     # An omitted image vertex gives a map into one of these single-vertex deletions.
@@ -182,7 +194,9 @@ def main():
                       "coarse_F_only": len(coarse), "maximal_sources": sorted(maxima),
                       "coarse_by_size": dict(sorted(Counter(s.bit_count() for s in coarse).items())),
                       "verified_donor_maps": len(rows), "two_incomparable_cores": list(DONORS),
-                      "checked_single_vertex_deletions": 28}, indent=2))
+                      "checked_single_vertex_deletions": 28,
+                      "heavy_domains": [{"donor": d, "vertices": list(k)}
+                                        for d,k in sorted(core_images)]}, indent=2))
 
 
 if __name__ == '__main__':

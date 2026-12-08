@@ -23,6 +23,7 @@ jobs:
           cd "work/research/math-fleet/workers/w9061604/vega16/f-only-donors"
           python3 -I verify.py > fresh-receipt.json
           cmp fresh-receipt.json receipt.json
+          python3 -m unittest discover -p test_verify.py -v
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
@@ -65,7 +66,7 @@ jobs:
           from pathlib import Path
           import sys
           text = Path(sys.argv[1]).read_text()
-          for name in ["preserves_edges", "mask_of_table"]:
+          for name in ["preserves_edges", "core_image", "mask_of_table", "mask_of_four_domains"]:
               assert f"'W9061604VegaDonors.{name}'" in text, name
           assert "sorryAx" not in text
           PY

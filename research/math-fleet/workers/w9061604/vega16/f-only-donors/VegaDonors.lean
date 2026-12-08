@@ -30,7 +30,9 @@ instance (second : Bool) : DecidableRel (donorRel second) :=
 
 private def masks : Array Nat := #[16383, 57343, 61439, 63487, 64511, 65023, 65279, 65399, 65467, 65486, 65500, 65511, 65529]
 
-private def donors : Array Bool := #[false, true, true, true, true, true, true, false, false, false, false, false, false]
+private def domains : Array Nat := #[0, 2, 3, 3, 2, 3, 3, 1, 1, 1, 1, 1, 1]
+
+private def heavyMasks : Array Nat := #[255, 4624, 255, 766]
 
 private def images : Array (Array Nat) := #[
   #[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 0],
@@ -42,8 +44,8 @@ private def images : Array (Array Nat) := #[
   #[9, 7, 6, 5, 4, 3, 2, 1, 0, 12, 11, 10, 9, 8, 10, 13],
   #[4, 4, 4, 0, 9, 9, 12, 0, 1, 8, 13, 7, 10, 11, 6, 2],
   #[9, 9, 0, 4, 4, 4, 0, 12, 8, 1, 11, 10, 7, 13, 2, 6],
-  #[0, 11, 11, 8, 0, 0, 1, 1, 10, 9, 4, 12, 13, 6, 7, 3],
-  #[0, 0, 11, 8, 8, 0, 1, 1, 10, 9, 4, 12, 13, 6, 7, 3],
+  #[0, 12, 12, 9, 0, 0, 4, 4, 13, 8, 1, 11, 10, 7, 6, 2],
+  #[0, 0, 12, 9, 9, 0, 4, 4, 13, 8, 1, 11, 10, 7, 6, 2],
   #[4, 4, 4, 0, 0, 9, 12, 12, 1, 8, 13, 7, 10, 11, 6, 2],
   #[9, 0, 0, 4, 4, 4, 12, 12, 8, 1, 11, 10, 7, 13, 2, 6]
 ]
@@ -51,7 +53,15 @@ private def images : Array (Array Nat) := #[
 def active (k : Fin 13) (v : V) : Bool :=
   (masks[k.val]!).testBit (label v)
 
-def secondDonor (k : Fin 13) : Bool := donors[k.val]!
+def rowDomain (k : Fin 13) : Fin 4 :=
+  ⟨(domains[k.val]!) % 4, Nat.mod_lt _ (by decide)⟩
+
+def isSecond (d : Fin 4) : Bool := decide (2 ≤ d.val)
+
+def secondDonor (k : Fin 13) : Bool := isSecond (rowDomain k)
+
+def selected (d : Fin 4) (j : X) : Bool :=
+  (heavyMasks[d.val]!).testBit j.val
 
 def image (k : Fin 13) (v : V) : X :=
   ⟨((images[k.val]!)[label v]!) % 14, Nat.mod_lt _ (by decide)⟩
@@ -62,17 +72,29 @@ theorem preserves_edges : ∀ (k : Fin 13) (i j : V),
     active k i = true → active k j = true → adj i j →
     donorRel (secondDonor k) (image k i) (image k j) := by decide +kernel
 
-def DonorSparse (second : Bool) : Prop :=
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+theorem core_image : ∀ (k : Fin 13) (p : Fin 8), active k (.inl p) = true →
+    selected (rowDomain k) (image k (.inl p)) = true := by decide +kernel
+
+def Heavy (d : Fin 4) (w : X → ℝ) : Prop :=
+  1/2 < ∑ j, if selected d j then w j else 0
+
+def SparseOn (second : Bool) (domain : (X → ℝ) → Prop) : Prop :=
   ∀ w : X → ℝ, (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 →
     (∀ a : X → Bool,
       (∀ i j, a i = true → a j = true → ¬(donorRel second) i j) →
-      (∑ i, if a i then w i else 0) ≤ 2/5) →
+      (∑ i, if a i then w i else 0) ≤ 2/5) → domain w →
     ∃ t : X → ℝ, (∀ i, 0 ≤ t i ∧ t i ≤ w i) ∧ (∑ i, t i) = 1/2 ∧
       W160Interpolation.edge (donorRel second) t t ≤ 1/25
 
-theorem mask_of_support_hom (second : Bool) (target : DonorSparse second) (f : V → X) (w : V → ℝ)
+abbrev DonorSparse (second : Bool) := SparseOn second (fun _ => True)
+
+theorem mask_of_support_hom (second : Bool) (domain : (X → ℝ) → Prop)
+    (target : SparseOn second domain) (f : V → X) (w : V → ℝ)
     (hw : ∀ i, 0 ≤ w i) (hn : (∑ i, w i) = 1)
     (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬adj x y) → (∑ x ∈ I, w x) < 2/5)
+    (at_push : domain (W160SupportLift.push f w))
     (hom : ∀ i j, adj i j → 0 < w i → 0 < w j → (donorRel second) (f i) (f j)) :
     ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ i ∈ I, w i) ≤ 1/2 ∧
       1/2 - (∑ i ∈ I, w i) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 := by
@@ -115,7 +137,7 @@ theorem mask_of_support_hom (second : Bool) (target : DonorSparse second) (f : V
           cases ha' : a j <;> simp [b, ha']
     rw [← eqm]
     exact (hind I hi).le
-  obtain ⟨t, ht, hm, he⟩ := target _ hw' hn' independent_mass
+  obtain ⟨t, ht, hm, he⟩ := target _ hw' hn' independent_mass at_push
   let R : V → V → Prop := fun i j => adj i j ∧ 0 < w i ∧ 0 < w j
   have hR : ∀ i j, R i j → (donorRel second) (f i) (f j) := by
     intro i j hij
@@ -141,10 +163,51 @@ theorem mask_of_table (h : ∀ b : Bool, DonorSparse b) (k : Fin 13) (w : V → 
     (support : ∀ i, 0 < w i → active k i = true) :
     ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ i ∈ I, w i) ≤ 1/2 ∧
       1/2 - (∑ i ∈ I, w i) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 :=
-  mask_of_support_hom (secondDonor k) (h _) (image k) w hw hn hind
+  mask_of_support_hom (secondDonor k) (fun _ => True) (h _) (image k) w hw hn hind trivial
+    (fun i j edge hi hj => preserves_edges k i j (support i hi) (support j hj) edge)
+
+theorem push_core_mass (k : Fin 13) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (support : ∀ i, 0 < w i → active k i = true) :
+    (∑ p : Fin 8, w (.inl p)) ≤
+      ∑ j, if selected (rowDomain k) j then W160SupportLift.push (image k) w j else 0 := by
+  classical
+  let c : X → ℝ := fun j => if selected (rowDomain k) j then 1 else 0
+  have hc (p : Fin 8) : w (.inl p) = w (.inl p) * c (image k (.inl p)) := by
+    by_cases hp : 0 < w (.inl p)
+    · simp [c, core_image k p (support _ hp)]
+    · have hz : w (.inl p) = 0 := le_antisymm (le_of_not_gt hp) (hw _)
+      simp [hz]
+  have hn (v : X) : 0 ≤ c v := by
+    dsimp [c]
+    split <;> norm_num
+  calc
+    (∑ p : Fin 8, w (.inl p)) =
+        ∑ p : Fin 8, w (.inl p) * c (image k (.inl p)) :=
+      Finset.sum_congr rfl (fun p _ => hc p)
+    _ ≤ ∑ i : V, w i * c (image k i) := by
+      rw [Fintype.sum_sum_type]
+      exact le_add_of_nonneg_right (Finset.sum_nonneg (fun _ _ => mul_nonneg (hw _) (hn _)))
+    _ = ∑ j, W160SupportLift.push (image k) w j * c j := W160SupportLift.regroup (image k) w c
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro j _
+      cases hj : selected (rowDomain k) j <;> simp [c, hj]
+
+/-- It suffices to prove four heavy-region donor theorems for the source table. -/
+theorem mask_of_four_domains (h : ∀ d : Fin 4, SparseOn (isSecond d) (Heavy d))
+    (k : Fin 13) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i) (hn : (∑ i, w i) = 1)
+    (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) → (∑ x ∈ I, w x) < 2/5)
+    (hheavy : 1/2 < ∑ p : Fin 8, w (.inl p))
+    (support : ∀ i, 0 < w i → active k i = true) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ i ∈ I, w i) ≤ 1/2 ∧
+      1/2 - (∑ i ∈ I, w i) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 :=
+  mask_of_support_hom (secondDonor k) (Heavy (rowDomain k)) (h _) (image k) w hw hn hind
+    (lt_of_lt_of_le hheavy (push_core_mass k w hw support))
     (fun i j edge hi hj => preserves_edges k i j (support i hi) (support j hj) edge)
 
 #print axioms preserves_edges
+#print axioms core_image
 #print axioms mask_of_table
+#print axioms mask_of_four_domains
 
 end W9061604VegaDonors
