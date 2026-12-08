@@ -1,0 +1,87 @@
+{
+  "formula": {
+    "sha256": "a77c8b7d8e37f9bf509527e98464a37e901bd70529ac1147704305743bfab264",
+    "variables": 1925,
+    "clauses": 26849,
+    "extra_assumptions": []
+  },
+  "solver": {
+    "command": [
+      "/workspace/scratch/4a5435c6b746/e107-global/kissat",
+      "-q",
+      "-f",
+      "--time=300",
+      "/workspace/scratch/4a5435c6b746/e107-global/registered.cnf",
+      "/proc/self/fd/3"
+    ],
+    "seconds": 12.424,
+    "exit": 20,
+    "stdout": [
+      "s UNSATISFIABLE"
+    ],
+    "stderr": []
+  },
+  "independent_check": {
+    "command": [
+      "/workspace/scratch/4a5435c6b746/e107-global/drat-trim",
+      "/workspace/scratch/4a5435c6b746/e107-global/registered.cnf",
+      "/proc/self/fd/3",
+      "-i",
+      "-c",
+      "/proc/self/fd/4",
+      "-C",
+      "-l",
+      "/proc/self/fd/6",
+      "-L",
+      "/proc/self/fd/5",
+      "-t",
+      "450"
+    ],
+    "seconds": 13.702,
+    "exit": 0,
+    "stdout": [
+      "",
+      "c turning on binary mode checking",
+      "",
+      "c parsing input formula with 1925 variables and 26849 clauses",
+      "",
+      "c finished parsing, read 12388581 bytes from proof file",
+      "",
+      "c detected empty clause; start verification via backward checking",
+      "",
+      "c 11488 of 26849 clauses in core                            ",
+      "",
+      "c 145023 of 219971 lemmas in core using 7311779 resolution steps",
+      "",
+      "c 4373 RAT lemmas in core; 0 redundant literals in core lemmas",
+      "c wrote optimized proof in LRAT format of 35667186 bytes",
+      "",
+      "s VERIFIED",
+      "",
+      "c verification time: 13.693 seconds"
+    ],
+    "stderr": []
+  },
+  "verified": true,
+  "solver_proof": {
+    "bytes": 12388581,
+    "sha256": "52cd06ec737efca7c4008ec661795b2a2c837c66e95ec061d0997ff32702354c"
+  },
+  "outputs": {
+    "core": {
+      "bytes": 162136,
+      "compressed_bytes": 44587,
+      "sha256": "171741177ea0a0de0df55747140678fe1283c578372dc5b1e778ec34e5b52ab6"
+    },
+    "lrat": {
+      "bytes": 27223139,
+      "compressed_bytes": 15997566,
+      "sha256": "fe801e88848c7deced7ba18a0474596027f1bb8d1da7f31f6cfd05105c22f27b"
+    },
+    "trimmed": {
+      "bytes": 8444048,
+      "compressed_bytes": 3265518,
+      "sha256": "e4a62e72f4b00dc3f2f49099227eafc8db79ccfba5e4d9f0d5dc4b72607e03ae"
+    }
+  }
+}
