@@ -1,0 +1,85 @@
+{
+  "source_commit": "c35f99cf4b831656998fcb4199ab66b1d57ee4bd",
+  "command": [
+    "/usr/bin/python",
+    "rounded_graft_certificate.py"
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "node": "v22.23.5",
+  "sha256": {
+    "rounded_graft_certificate.py": "568a9d7f6a57825bdd619b2a0e6985664d9568eb68f310303588609501af26bb",
+    "exact_rounded_graft.js": "de2a458700e8c5c14480218780b5339f588aa4e4fa6271f20443b56b21db9ef6"
+  },
+  "stdout": "[\n  {\n    \"h\": 2,\n    \"seed\": [\n      0,\n      1,\n      4,\n      10\n    ],\n    \"shift\": 33,\n    \"differences\": 10,\n    \"L\": 352,\n    \"numerator\": 486,\n    \"dyadic_denominator\": 1,\n    \"attempts\": 1,\n    \"direct_donor_checks\": 4\n  },\n  {\n    \"h\": 3,\n    \"seed\": [\n      0,\n      1,\n      4,\n      13\n    ],\n    \"shift\": 56,\n    \"differences\": 61,\n    \"L\": 2976,\n    \"numerator\": 5439,\n    \"dyadic_denominator\": 1,\n    \"attempts\": 1,\n    \"direct_donor_checks\": 4\n  },\n  {\n    \"h\": 4,\n    \"seed\": [\n      0,\n      1,\n      6,\n      31\n    ],\n    \"shift\": 160,\n    \"differences\": 227,\n    \"L\": 14592,\n    \"numerator\": 21033,\n    \"dyadic_denominator\": 1,\n    \"attempts\": 1,\n    \"direct_donor_checks\": 4\n  },\n  {\n    \"h\": 2,\n    \"seed\": [\n      0,\n      1182266884102822267511361600\n    ],\n    \"shift\": 3546800652308466802534084803,\n    \"differences\": 3,\n    \"L\": 128,\n    \"numerator\": 2354796358455462981723593736,\n    \"dyadic_denominator\": 9671406556917033397649408,\n    \"attempts\": 1,\n    \"direct_donor_checks\": 4\n  },\n  {\n    \"h\": 3,\n    \"seed\": [\n      0,\n      1182266884102822267511361600\n    ],\n    \"shift\": 4729067536411289070045446404,\n    \"differences\": 9,\n    \"L\": 480,\n    \"numerator\": 3537295885904623194257272225,\n    \"dyadic_denominator\": 4835703278458516698824704,\n    \"attempts\": 1,\n    \"direct_donor_checks\": 4\n  }\n]\n",
+  "stderr": "",
+  "exit_status": 0,
+  "independent_checks": [
+    {
+      "command": [
+        "node",
+        "exact_rounded_graft.js",
+        "2",
+        "486",
+        "1",
+        "0,1,4,10"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"safe\": true,\n  \"p\": \"486\",\n  \"q\": \"1\",\n  \"shift\": \"33\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "exact_rounded_graft.js",
+        "3",
+        "5439",
+        "1",
+        "0,1,4,13"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"safe\": true,\n  \"p\": \"5439\",\n  \"q\": \"1\",\n  \"shift\": \"56\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "exact_rounded_graft.js",
+        "4",
+        "21033",
+        "1",
+        "0,1,6,31"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"safe\": true,\n  \"p\": \"21033\",\n  \"q\": \"1\",\n  \"shift\": \"160\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "exact_rounded_graft.js",
+        "2",
+        "2354796358455462981723593736",
+        "9671406556917033397649408",
+        "0,1182266884102822267511361600"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"safe\": true,\n  \"p\": \"294349544806932872715449217\",\n  \"q\": \"1208925819614629174706176\",\n  \"shift\": \"3546800652308466802534084803\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "exact_rounded_graft.js",
+        "3",
+        "3537295885904623194257272225",
+        "4835703278458516698824704",
+        "0,1182266884102822267511361600"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"safe\": true,\n  \"p\": \"3537295885904623194257272225\",\n  \"q\": \"4835703278458516698824704\",\n  \"shift\": \"4729067536411289070045446404\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47781293883"
+}
