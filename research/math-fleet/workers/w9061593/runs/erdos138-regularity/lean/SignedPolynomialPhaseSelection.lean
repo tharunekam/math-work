@@ -141,7 +141,7 @@ theorem choose_single_polynomial {X:Type*} [Fintype X] (n D:ℕ)
     | empty => simp
     | @insert i s hi ih =>
       rw [sum_insert hi]
-      exact (Polynomial.natDegree_add_le).trans (max_le (each i) ih)
+      exact Polynomial.natDegree_add_le_of_degree_le (each i) ih
   refine ⟨P,all univ,h.trans_eq ?_⟩
   apply congrArg norm
   apply sum_congr rfl

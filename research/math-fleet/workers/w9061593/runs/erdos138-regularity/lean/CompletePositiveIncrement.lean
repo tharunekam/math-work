@@ -61,7 +61,7 @@ private theorem partition_original_sum {ι : Type*} [Fintype ι] {M : ℕ}
     _ = ∑ z : (Σ i:ι, Fin (m i)),F ((cover z).val) :=
       (Fintype.sum_sigma _).symm
     _ = ∑ z : ↥(Icc 1 M), F z.val := Equiv.sum_comp cover _
-    _ = _ := by simp
+    _ = _ := Finset.sum_coe_sort (Icc 1 M) F
 
 /-- The complete signed-partition argument in the exact original integer
 interval and exact colour counts used by the registered inverse. -/

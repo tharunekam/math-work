@@ -68,7 +68,7 @@ private theorem complete_sum {c M : ℕ} (b q m:Fin c→ℕ)
       exact (shifted_sum (m i) (fun t=>F (b i+t*q i))).symm
     _ = ∑ z : (Σ i : Fin c, Fin (m i)), F (cover z).val := by rw [Fintype.sum_sigma]
     _ = ∑ z : ↥(Icc 1 M), F z.val := Equiv.sum_comp cover _
-    _ = _ := by simp
+    _ = _ := Finset.sum_coe_sort (Icc 1 M) F
 
 end PartitionSums
 
