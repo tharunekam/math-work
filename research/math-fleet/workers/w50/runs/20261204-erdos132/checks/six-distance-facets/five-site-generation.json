@@ -1,0 +1,36 @@
+{
+  "source": "alonamit1729/planar-distance-sets@f60293a1805d5574a842e128c09d9d1d884dc78c",
+  "generationChecker": "909bf0670692bc1a27621f2fc0a7363f4b67252a",
+  "mixedGramChecker": "1d7ae09df1df8cafb2ea2200228d350034dec313",
+  "runs": [
+    {
+      "command": "python -u seven-distances/certificates/generate.py 5 --certificates raw-certs/level5.jsonl",
+      "exit": 0,
+      "stdoutSHA256": "3de0c981f2add5ad81a86dcef8557353902bc6e139514c75878a83516cad953f"
+    },
+    {
+      "command": "python -u check-lower-generation.py 5 seven-distances raw-certs generation-work5",
+      "exit": 0,
+      "stdoutSHA256": "29faa6b1f715a8c8776725528bafdb465858a7a7a2001965c6e880f1c9ac2faf"
+    },
+    {
+      "command": "node check-mixed-gram.mjs raw-certs/level5.jsonl",
+      "rowsAccepted": 272,
+      "byOrder": {
+        "4": 1,
+        "5": 271
+      },
+      "stdoutLineSHA256": "d556233e163d88487bd1195c07f133c672b601d1e7a44e692573a4be3c12020f"
+    }
+  ],
+  "result": {
+    "fourVertexUnlabelledSurvivors": 24,
+    "fourVertexLabelledWords": 202,
+    "fiveVertexCandidates": 1193,
+    "fiveVertexSurvivors": 922,
+    "fiveVertexIntegerIdentityExclusions": 271,
+    "uncoveredOrExtra": 0,
+    "overlap": 0
+  },
+  "scope": "Independent machine replay of the full four- and five-site six-colour generation and integer identities. These are computational receipts."
+}
