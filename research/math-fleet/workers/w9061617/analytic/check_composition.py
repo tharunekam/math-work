@@ -27,6 +27,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("FirstADifference", "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
         ("InitialBCurvature", "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
     ]
     report["candidate_lemmas"] = {}
