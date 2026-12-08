@@ -86,9 +86,9 @@ def targets (c : Kind) : List (Quad (modulus c)) :=
   [prod one one,prod (lx _) one,prod (ly _) one,
    prod (subtract (lx _) (lc (old c 0))) (subtract (ly _) (lc (old c 0)))]
 
-def hues (c : Kind) (w : Nat) := ((List.range 7).map (digit c w)).eraseDups
+def hues (c : Kind) (w : Nat) : Finset Nat := ((List.range 7).map (digit c w)).toFinset
 def eligible (c : Kind) (w : Nat) : Bool :=
-  (hues c w).contains 4 && (c==.hex || decide (4≤(hues c w).length))
+  decide (4∈hues c w ∧ (c=.hex ∨ 4≤(hues c w).card))
 
 def checked (c : Kind) (w : Nat) : Bool := !eligible c w || refutes (constraints c w) (targets c)
 

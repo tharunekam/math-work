@@ -29,8 +29,8 @@ theorem ev_ne_zero {m t} (hr : equation m t=0) (irr : Irreducible (modulusPoly m
   intro same
   apply nz
   apply Subtype.ext
-  apply eval_injective hr irr a.property (integer m 0).property
-  simpa only [←ev,ev_integer,Int.cast_zero] using same
+  have value : ev t a=ev t (integer m 0) := by simpa using same
+  exact eval_injective hr irr a.property (integer m 0).property value
 
 abbrev Lin (m : Modulus) := Fin 3→K m
 abbrev Quad (m : Modulus) := Fin 6→K m
@@ -88,7 +88,7 @@ theorem primitive_zero {m} (t x y : ℝ) (a : Quad m) :
   dsimp only [primitive]
   split
   · rename_i h
-    have gpos : (0:ℝ)<(content a:ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt h.1)
+    have gpos : (0:ℝ)<(content a:ℝ) := by exact_mod_cast (show 0<content a by omega)
     have eq : qval t x y a=(content a:ℝ)*qval t x y (fun i=>divide (a i) (content a:ℤ)) := by
       unfold qval
       conv_lhs => rw [←h.2 0,←h.2 1,←h.2 2,←h.2 3,←h.2 4,←h.2 5]
