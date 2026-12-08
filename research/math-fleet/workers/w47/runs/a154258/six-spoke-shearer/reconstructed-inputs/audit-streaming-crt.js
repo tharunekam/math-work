@@ -25,3 +25,11 @@ function auditStreaming(n,order,rows,c){
  return {method:"recursive distinct CRT lifts, exact multiplicative order, disjoint coset representatives and independently grouped class product",classes:count,minimum:String(min),product:String(product),gcd:"1",primitive_cap:Number(k)+1};
 }
 module.exports={auditStreaming};
+
+if(require.main===module){
+ const fs=require("node:fs"),path=require("node:path"),read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
+ const {auditOrders}=require("./verify-1119-partial-orders.js"),{auditDiagonal}=require("./verify-diagonal-witnesses.js"),{jointResidueCensus}=require("./joint-cyclotomic-census.js");
+ const b=read("1119-partial-orders.json"),n=BigInt(b.cofactor);auditOrders(n,b.orders);
+ for(const f of process.argv.slice(2)){const item=read(f),zs=item.degrees.map(d=>read("1119-synchronized-degree-"+d+".json"));for(const z of zs)auditDiagonal(n,z.ext,z.joint);
+  const rows=zs.map(z=>z.joint),c=jointResidueCensus(n,b.orders,rows),a=auditStreaming(n,b.orders,rows,c);if(JSON.stringify(c)!==JSON.stringify(item.census)||JSON.stringify(a)!==JSON.stringify(item.audit))throw Error("streaming certificate mismatch");console.log(f,c.classes,c.primitive_cap);}
+}
