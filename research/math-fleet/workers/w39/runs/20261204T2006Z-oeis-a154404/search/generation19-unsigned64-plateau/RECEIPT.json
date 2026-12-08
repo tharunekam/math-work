@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-08",
+  "generation": 19,
+  "scope": "Exhaustive exact counts on 4096 selected classes only, not the full enclosing interval; computational, not Lean",
+  "band": [
+    "10000000000000000000",
+    "11000000000000000000"
+  ],
+  "interval": [
+    "10000000000000001024",
+    "10656399299653647693"
+  ],
+  "modulus": "13082761331670030",
+  "classes": 4096,
+  "beam_width_per_parity": 2048,
+  "distinct_shifts": 3175,
+  "indexed_pairs": 3184,
+  "survivor_range": [
+    136,
+    278
+  ],
+  "targets": 205538,
+  "prime_residual_tests": 43378679,
+  "distinct_prime_occurrences": 6992464,
+  "indexed_representations": 7010139,
+  "min_distinct": 7,
+  "min_indexed": 7,
+  "minimizer": "10574115764496362455",
+  "zero_counts": 0,
+  "commands": [
+    "python select.py > selection.json",
+    "g++ -std=c++17 -O3 -fopenmp census.cpp -o census",
+    "g++ -std=c++17 -O3 -fopenmp verify.cpp -o verify",
+    "OMP_NUM_THREADS=4 ./census > census.log",
+    "OMP_NUM_THREADS=4 ./verify 0 1024 > verify-0.log",
+    "OMP_NUM_THREADS=4 ./verify 1024 2048 > verify-1.log",
+    "OMP_NUM_THREADS=4 ./verify 2048 3072 > verify-2.log",
+    "OMP_NUM_THREADS=4 ./verify 3072 4096 > verify-3.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": {
+    "select": 6.62,
+    "census": 11.76,
+    "verify_shards": [
+      7.24,
+      7.21,
+      4.85,
+      4.95
+    ]
+  },
+  "resource_note": "Unsharded audit was interrupted at the tool execution limit, no result credited. The same independent verifier was adapted to four disjoint row ranges, all completed and aggregate counts matched.",
+  "sha256": {
+    "select.py": "e9a722930a7763778b70beae53467877feae3ba1b7174bfce25b171d400ca6bf",
+    "census.cpp": "c1ba86e51245d69a8adf8bb7ec792f151b1eaf93bd313f9e231324c52900d70c",
+    "verify.cpp": "f645ecdc93c0e71dd3dac0770ba4fc566a3533efb00d75e98bb921483a535abf",
+    "selection.json": "97a1a364978de5eba815b0f9e601038700c126fa765b12be95083e5a9bc90f97",
+    "input.txt": "68030ee54fed335e3cb347f24a818ef433e6586b9adb70d386b65785f98bc344",
+    "counts.bin": "4a7b150a8b2f5f50219364b7f338b60c74f959db31f6a41222c80c6125d2ed03",
+    "census.log": "1d4ad53ea26388dd52c9470c0efc7f30417a4b563d740d4b84f95b46b9552d0f",
+    "verify-0.log": "62643839e28eb63ef54eb4f41d00afe38fc2552ea331708281a0ea42919deb72",
+    "verify-1.log": "c4afbf42671a78b38d4306d96282f45897af25773ce2a0aa10f8f4107e51d8eb",
+    "verify-2.log": "d31049f088a81b66ece621ecef301b0583e638bb56da774814eacae222b0521b",
+    "verify-3.log": "6a92facbaae7574792175a92db174deba364f83731026ab43f159658b7388240"
+  },
+  "counts_bytes": 14807080,
+  "input_bytes": 11754837,
+  "prior_art": "Generation 15 high plateau source (same census.cpp; modified selection and sharded verifier); new band above earlier 4e18–5e18 selection.",
+  "primality": "Primary seven deterministic unsigned-64-bit bases; independent first twelve prime bases with distinct exponentiation implementation. Sorenson–Webster, Math. Comp. 86 (2017), 985–1003, least simultaneous strong pseudoprime 318665857834031151167461. Complete inventory independently reconstructed via fast doubling and binomial coefficients; no screened residual can equal a screening prime.",
+  "root_proved": false
+}
