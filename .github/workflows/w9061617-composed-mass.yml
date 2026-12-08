@@ -1,0 +1,57 @@
+name: W9061617 complete four-source proof of Chebyshev mass
+on:
+  push:
+    branches: ['research/math-fleet/w9061617']
+    paths:
+      - '.github/workflows/w9061617-composed-mass.yml'
+      - 'research/math-fleet/workers/w9061617/analytic/MassFromSignedReduction.lean'
+      - 'research/math-fleet/workers/w9061617/verification/check_mass_bridge.py'
+      - 'research/math-fleet/workers/w9061617/analytic/check_composition.py'
+      - 'research/math-fleet/workers/w9061617/analytic/compose_clean_fork.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 110
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          sparse-checkout: research/math-fleet/workers/w9061617
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          path: upstream
+          ref: ff993226cdfcdc5ee5390c16a973e897a2eb673d
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii*.lean
+            /statements/Erdos687.erdos_687.parts.iii*.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H*.lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Compose the four accepted proof files on the pinned Windows kernel
+        run: python -X utf8 work/research/math-fleet/workers/w9061617/analytic/check_composition.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unconditional-registered-mass-kernel
+          path: receipt
