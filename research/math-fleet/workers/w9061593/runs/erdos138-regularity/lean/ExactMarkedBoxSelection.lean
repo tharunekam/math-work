@@ -1,12 +1,20 @@
+module
+prelude
+public import Init.Data.List.Lemmas
+public import Init.ByCases
+public import Init.RCases
+
+public section
+
 namespace E138Regularity.PhysicalProbeSampling
 
 /-- Each pair records the number of original marks and the full volume of
 one disjoint box. Integer cross multiplication retains the exact density. -/
-def totalBoxMarks : List (Nat × Nat) → Nat
+@[expose] def totalBoxMarks : List (Nat × Nat) → Nat
   | [] => 0
   | x :: xs => x.1 + totalBoxMarks xs
 
-def totalBoxVolume : List (Nat × Nat) → Nat
+@[expose] def totalBoxVolume : List (Nat × Nat) → Nat
   | [] => 0
   | x :: xs => x.2 + totalBoxVolume xs
 
