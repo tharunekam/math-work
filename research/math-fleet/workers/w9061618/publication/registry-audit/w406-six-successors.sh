@@ -45,8 +45,8 @@ test "$(git hash-object 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.
 echo '08e2272578bfab19a626341820c1818144f9297fea9127d7d579d630a1b1aa4f  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.lean' | sha256sum -c -
 test "$(git hash-object 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean')" = adaac247d27e2300ced47725b0e2f6176e333242
 echo 'd31cdf63e836b55a2f8c97c69225425f11ab09365cf561bdbef39e052f306fa8  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean' | sha256sum -c -
-test "$(git hash-object 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean')" = 3b68f4382532500251a0b1de574851b50c7d812d
-echo '97f129503b7710e059458791dfb1f45c44e31d33708b64adfc37506dcd196525  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean' | sha256sum -c -
+test "$(git hash-object 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean')" = f6c9b88e8b0732ef475a72b2580ba16cff22650c
+echo 'd340f3ddd938ddbdd4966ff940f9d604fd978740e67c5179cca834f0f7c6bc5e  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean' | sha256sum -c -
 test "$(git hash-object 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean')" = 1d2728e05e35d2d418c6eaf2b13d89c5f2156daa
 echo 'fb5397ffb66a9c662d08d2a7517269441a271dc21b2f054a0487fa7a5ac74c57  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean' | sha256sum -c -
 test "$(git hash-object 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean')" = 6630bf1a7ae4d72f4b605687c808591288b80524

@@ -109,7 +109,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
             (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0) :
         ∀ k j U, U ∈ S → P k j U := by
       intro k j U member
-      haveI : Decidable (P k j U) := d k j U
+      have : Decidable (P k j U) := d k j U
       by_cases good : P k j U
       · exact good
       · have failed : @decide (P k j U) (d k j U) = false := by simp [good]
