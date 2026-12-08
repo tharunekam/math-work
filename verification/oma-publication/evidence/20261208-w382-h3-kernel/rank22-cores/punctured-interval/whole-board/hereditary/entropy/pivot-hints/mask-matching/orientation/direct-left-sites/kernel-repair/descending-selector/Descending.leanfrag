@@ -1,0 +1,125 @@
+namespace Erdos142Interval90.DirectionalAvailability
+
+open FourTermInterval FourTermInterval.AvailabilityCatalogue Erdos142Interval90.PhysicalDecision
+
+/-- With the next site smallest (or largest), just one of the four AP positions can be missing. -/
+def triple (first : Bool) (word d : Nat) : Nat :=
+  if first then ((word >>> d) &&& (word >>> (2*d))) &&& (word >>> (3*d))
+  else ((word <<< (3*d)) &&& (word <<< (2*d))) &&& (word <<< d)
+
+def excluded (first : Bool) (word : Nat) : Nat → Nat
+  | 0 => 0
+  | d+1 => triple first word (d+1) ||| excluded first word d
+
+def allowed (first : Bool) (limit word : Nat) : Nat := available 90 (excluded first word limit)
+
+private theorem triple_clear {s : Nat → Bool} (free : Free s 90) {word : Nat} (held : Known s word)
+    (first : Bool) (i d : Nat) (inside : i < 90) (positive : 0 < d) (occupied : s i = true) :
+    (triple first word d).testBit i = false := by
+  apply Bool.eq_false_iff.mpr
+  intro hit
+  have total : (forced word d).testBit i = true := by
+    simp only [forced,Nat.testBit_or,Bool.or_eq_true]
+    cases first with
+    | false => exact Or.inr hit
+    | true => exact Or.inl (Or.inl (Or.inl hit))
+  exact Bool.noConfusion (total.symm.trans (forced_clear free held i d inside positive occupied))
+
+theorem supports {s : Nat → Bool} (free : Free s 90) {word : Nat} (held : Known s word)
+    (first : Bool) (limit : Nat) : ImplicitTwelve.Supports s (allowed first limit word) := by
+  intro i inside occupied
+  apply bit_of_clear inside
+  induction limit with
+  | zero => simp [excluded]
+  | succ k ih =>
+    simp only [excluded,Nat.testBit_or,triple_clear free held first i (k+1) inside
+      (Nat.zero_lt_succ k) occupied,ih,Bool.or_self]
+end Erdos142Interval90.DirectionalAvailability
+
+namespace Erdos142Interval90.LeftTwentyThree
+open FourTermInterval FourTermInterval.Capped
+open Erdos142Interval90.PhysicalDecision Erdos142Interval90.ImplicitTwelve
+
+abbrev caps : List Nat := [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14]
+
+def nextBoard (word : Nat) : Nat :=
+  Erdos142Interval90.DirectionalAvailability.allowed true 14 word
+
+def choose (start : Nat) (accept : Nat → Bool) : Nat → Nat → Nat → Nat → Bool
+  | _, 0, word, _ => accept word
+  | 0, _+1, _, _ => true
+  | n+1, k+1, word, board =>
+    let site := start+n
+    let next := word ||| 2^site
+    decide (min (bound caps (n+1)) (count board.testBit start (n+1)) < k+1) ||
+      (choose start accept n (k+1) word board &&
+        (!(board.testBit site) || choose start accept n k next (nextBoard next)))
+
+theorem choose_sound {s : Nat → Bool} {start : Nat} (free : Free s 90)
+    (accept : Nat → Bool) {P : Prop}
+    (finish : ∀ word, Known s word → accept word = true → P)
+    (n k word board : Nat) (area : start+n ≤ 90) (held : Known s word)
+    (possible : Supports s board) (size : count s start n = k)
+    (ok : choose start accept n k word board = true) : P := by
+  induction n generalizing k word board with
+  | zero =>
+    cases k with
+    | zero => exact finish word held ok
+    | succ k => simp [count] at size
+  | succ n ih =>
+    cases k with
+    | zero => exact finish word held ok
+    | succ k =>
+      have upper := bound_sound (show CapsValid caps from ForwardCap44.all) free start (n+1) area
+      have supportCount := count_mono (s := s) (t := board.testBit) start (n+1)
+        (fun j _ below on => possible j (by omega) on)
+      have enough : k+1 ≤ min (bound caps (n+1)) (count board.testBit start (n+1)) := by
+        rw [← size]
+        exact Nat.le_min.mpr ⟨upper, supportCount⟩
+      simp only [choose, Bool.or_eq_true, decide_eq_true_eq, Bool.and_eq_true] at ok
+      rcases ok with cut | ⟨without, withSite⟩
+      · omega
+      · have split := count_append s start n 1
+        cases on : s (start+n) with
+        | false =>
+          have unit : count s (start+n) 1 = 0 := by simp [count, on]
+          rw [unit] at split
+          exact ih (k+1) word board (by omega) held possible (by omega) without
+        | true =>
+          have unit : count s (start+n) 1 = 1 := by simp [count, on]
+          rw [unit] at split
+          let next := word ||| 2^(start+n)
+          have known : Known s next := by
+            intro j value
+            simp only [next, Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq] at value
+            rcases value with before | same
+            · exact held j before
+            · subst j
+              exact ⟨by omega, on⟩
+          have permitted := possible (start+n) (by omega) on
+          have step : choose start accept n k next (nextBoard next) = true := by
+            simpa [next, permitted] using withSite
+          exact ih k next (nextBoard next) (by omega) known
+            (Erdos142Interval90.DirectionalAvailability.supports free known true 14) (by omega) step
+
+/-- Classify the 23-site suffix before selecting the remaining sites among the first 22. -/
+def checkRank (test : Nat → Bool) (k : Nat) : Bool :=
+  choose 22 (fun tail => choose 0 test 22 (23-k) tail (nextBoard tail))
+    23 k 0 (nextBoard 0)
+
+theorem rank_covers {s : Nat → Bool} (free : Free s 90) (left : count s 0 45 = 23)
+    (k : Nat) (size : count s 22 23 = k) (test : Nat → Bool) {P : Prop}
+    (finish : ∀ w, Known s w → test w = true → P) (checked : checkRank test k = true) : P := by
+  have split := count_append s 0 22 23
+  have front : count s 0 22 = 23-k := by omega
+  have empty : Known s 0 := by intro j bit; simp at bit
+  refine choose_sound (start := 22) free
+    (fun tail => choose 0 test 22 (23-k) tail (nextBoard tail)) ?_
+    23 k 0 (nextBoard 0) (by decide) empty
+    (Erdos142Interval90.DirectionalAvailability.supports free empty true 14) size checked
+  intro tail held finishTail
+  exact choose_sound (start := 0) free test finish 22 (23-k) tail (nextBoard tail)
+    (by decide) held (Erdos142Interval90.DirectionalAvailability.supports free held true 14)
+    front finishTail
+
+end Erdos142Interval90.LeftTwentyThree
