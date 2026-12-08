@@ -1,0 +1,75 @@
+name: Verify E142 physical packing and right-half cardinality transfer
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-physical-capacity-bridge.yml]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Read exact proof sources and the standard compiler installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dca194ac36ba6ff30682aaff2d7c61b578c7cfad
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check every physical search lemma with the exact upstream Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result/cache
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          base=verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census
+          for name in Hitting Packing PhysicalEdges CapacityBridge; do
+            cp "$base/$name.lean" "result/$name.lean"
+            git hash-object "result/$name.lean" | tee "result/$name.blob"
+          done
+          cd result
+          export LEAN_PATH="$PWD/cache"
+          bad=0
+          for name in Hitting Packing PhysicalEdges CapacityBridge; do
+            if elan run leanprover/lean4:v4.33.1 lean --json -o "cache/$name.olean" "$name.lean" >"$name.jsonl" 2>"$name.stderr"; then
+              jq -se 'all(.[]; .severity != "error" and .severity != "warning")' "$name.jsonl" || bad=1
+            else
+              bad=1
+            fi
+          done
+          if [[ -f cache/CapacityBridge.olean ]]; then
+            cat > Audit.lean <<'END_LEAN'
+          import CapacityBridge
+          #print axioms Erdős142.Hitting.packing_cutoff
+          #print axioms Erdős142.PhysicalEdges.missing_hits
+          #print axioms Erdős142.PhysicalEdges.physical_capacity
+          END_LEAN
+            elan run leanprover/lean4:v4.33.1 lean --json Audit.lean > axioms.jsonl
+            jq -se 'length == 3 and all(.[]; .severity == "information" and (.data|contains("sorryAx")|not))' axioms.jsonl || bad=1
+          else
+            bad=1
+          fi
+          echo "$bad" > exit-status
+          exit "$bad"
+      - name: Preserve immutable proof sources, stdout and axiom receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-physical-capacity-bridge-native
+          path: |
+            result/*.lean
+            result/*.jsonl
+            result/*.stderr
+            result/*.blob
+            result/version.txt
+            result/exit-status
+          retention-days: 30
