@@ -1,0 +1,49 @@
+name: W50 circular subsets with eight distances
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-circular-classification.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_regular.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_pentagons.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_nine_regular.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eighteen_punctured.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_nonagon_extensions.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_nine_circular_families.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_regular_hosts.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_progression.js
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Check the regular hosts, critical pairs and exact coordinate extensions
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            node --version
+            python3 --version
+            for program in verify_eleven_circular.py verify_ten_regular.py verify_nine_regular.py verify_eighteen_punctured.py; do
+              printf '%s\n' "python3 $program"
+              python3 "$program"
+            done
+            for program in verify_ten_pentagons.js verify_nonagon_extensions.js verify_nine_circular_families.js verify_eight_regular_hosts.js verify_eight_progression.js; do
+              printf '%s\n' "node $program"
+              node "$program"
+            done
+          } | tee "$RUNNER_TEMP/circular-eight-distance-grade.log"
+      - name: Retain the complete arithmetic transcript
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-circular-eight-distance-exact
+          path: ${{ runner.temp }}/circular-eight-distance-grade.log
