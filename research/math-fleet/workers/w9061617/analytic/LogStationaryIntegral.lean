@@ -26,8 +26,9 @@ theorem normalized_log_stationary {a b z U : ℝ} (up : 0 < U)
     rw [jet_iterated F chain 2 zp]
     norm_num [F,tiltJet,logJet,Nat.factorial] <;> ring
   have neg (x : ℝ) (hx : x ∈ Icc a b) : F 2 x ≤ -(1/4) := by
-    have cap := pow_le_pow_left₀ (pos hx).le (hx.2.trans b2) 2
-    have q : (1:ℝ)/4 ≤ 1/x^2 := div_le_div_of_nonneg_left (by norm_num) (by positivity [pos hx]) (by norm_num at cap ⊢; exact cap)
+    have xp := pos hx
+    have cap := pow_le_pow_left₀ xp.le (hx.2.trans b2) 2
+    have q : (1:ℝ)/4 ≤ 1/x^2 := div_le_div_of_nonneg_left (by norm_num) (by positivity) (by simpa using cap)
     simpa [F,tiltJet,logJet,Nat.factorial,neg_div] using neg_le_neg q
   have third (x : ℝ) (hx : x ∈ Icc a b) : |iteratedDeriv 3 (F 0) x| ≤ 2 := by
     rw [jet_iterated F chain 3 (pos hx)]
