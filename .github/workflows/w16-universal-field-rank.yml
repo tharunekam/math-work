@@ -1,0 +1,66 @@
+name: Verify the complete Paley 17 field and modulus rank spectrum
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/**'
+      - '.github/workflows/w16-universal-field-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+      - name: Check integral determinants, spectral number-field norms and the prime 53
+        working-directory: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+        run: |
+          set -euo pipefail
+          node verify-universal-rigidity.js > "$RUNNER_TEMP/universal-rigidity.json"
+          cmp universal-rigidity.json "$RUNNER_TEMP/universal-rigidity.json"
+          sha256sum verify-universal-rigidity.js universal-rigidity.json
+      - name: Load the pinned Lean 4.33.1 release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p results
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/version.txt
+      - name: Check the exact common divisor and the alternate window overlaps
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyUniversal.lean"
+          git rev-parse HEAD | tee results/commit.txt
+          sha256sum "$file" | tee results/source.sha256
+          lean -j1 --json -DwarningAsError=true "$file" | tee results/kernel.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          lines = [json.loads(x) for x in Path('results/kernel.jsonl').read_text().splitlines()]
+          assert all(x.get('severity') == 'information' for x in lines), lines
+          names = {'determinant_gcd', 'common_divisor', 'seven_windows_through_every_vertex', 'size_and_one_shift_overlap'}
+          found = set()
+          for x in lines:
+              match = re.fullmatch(r"'Erdos77Universal\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", x['data'])
+              assert match, x
+              deps = {y.strip() for y in (match[2] or '').split(',') if y.strip()}
+              assert deps <= {'propext', 'Classical.choice', 'Quot.sound'}, deps
+              found.add(match[1])
+          assert found == names and len(lines) == 4, (found, lines)
+          Path('results/exit.txt').write_text('0\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: universal-paley-17-${{ github.event.pull_request.head.sha || github.sha }}
+          path: results/
