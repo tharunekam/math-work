@@ -1,10 +1,10 @@
 """Check the finite B3 quartic and scalar modules under the exact upstream Lean kernel."""
 from collections import OrderedDict
-from hashlib import sha256
+from hashlib import sha256, sha1
+import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import tempfile
 import time
@@ -46,16 +46,91 @@ def dependencies(targets=TARGETS):
     return result
 
 
-def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='finite quartic'):
+DATA_MODULE = re.compile(r'AdditiveGrid1000Pairs(\d{3})$')
+AUDIT_REPORT = re.compile(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[[^\]]*\])", re.M)
+
+
+def audited_source(module, data):
+    """Append explicit read-only axiom reports to the known data-only modules."""
+    source = data.decode('utf-8')
+    if '#print axioms' in source:
+        return data, ()
+    match = DATA_MODULE.fullmatch(module)
+    if module == 'QuarterGridDefinitions':
+        namespace = 'Erdos41.QuarterGeometricScalar'
+        expected = ['A', 'B', 'J', 'M', 'E', 'shift', 'safe', 'term', 'Z', 'low', 'high']
+    elif match:
+        first = int(match.group(1))
+        if first % 56 != 0 or first >= 695:
+            raise RuntimeError(f'unrecognized data range in {module}')
+        namespace = 'Erdos41.' + module
+        expected = [f'row{i}' for i in range(first, min(first+56, 695))] + ['read']
+    else:
+        return data, ()
+    namespaces = re.findall(r'^namespace\s+([A-Za-z0-9_.]+)\s*$', source, re.M)
+    definitions = re.findall(r"^(?:def|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)\b", source, re.M)
+    if (namespaces != [namespace] or definitions != expected
+            or not re.search(r'^end\s+' + re.escape(namespace) + r'\s*$', source, re.M)
+            or re.search(r'\b(?:sorry|admit|axiom|unsafe|opaque)\b', source)
+            or re.search(r'^\s*(?:theorem|lemma|private|noncomputable)\b', source, re.M)):
+        raise RuntimeError(f'unexpected declarations in definition-only audit module {module}')
+    names = tuple(namespace + '.' + name for name in expected)
+    extra = '\n' + ''.join('#print axioms ' + name + '\n' for name in names)
+    return data + extra.encode('utf-8'), names
+
+
+def previously_checked(record, source, requires):
+    return bool(record and record.get('validated') is True
+                and record.get('exit_status') == 0
+                and record.get('source_sha256') == sha256(source.read_bytes()).hexdigest()
+                and record.get('source_path') == str(source)
+                and record.get('requires') == requires
+                and record.get('olean_bytes', 0) > 0
+                and set(record.get('axioms', ())) <= ALLOWED
+                and AUDIT_REPORT.search(record.get('stdout', ''))
+                and not re.search(r'warning:|error:|sorryAx', record.get('stdout', '')))
+
+
+def resume_targets(targets, version, prior_path, expected_blob):
+    raw = prior_path.read_bytes()
+    actual_blob = sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()
+    if actual_blob != expected_blob:
+        raise RuntimeError('prior quartic receipt failed immutable Git-blob check')
+    prior = json.loads(raw)
+    if prior.get('lean_version') != version:
+        raise RuntimeError('prior quartic receipt uses a different Lean kernel')
+    old = {r['module']: r for r in prior['modules']}
+    reused, needed = {}, []
+    for target in targets:
+        closure = dependencies((target,))
+        if all(previously_checked(old.get(module), source, requires)
+               for module, (source, requires) in closure.items()):
+            reused[target] = list(closure)
+        else:
+            needed.append(target)
+    return tuple(needed), reused, {'path': str(prior_path), 'git_blob': actual_blob,
+                                    'sha256': sha256(raw).hexdigest(),
+                                    'source_commit': prior['source_commit'],
+                                    'workflow': prior['workflow']}
+
+
+def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='finite quartic',
+         resume_receipt=None, resume_blob=None):
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()
     if '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' not in version:
         raise RuntimeError(f'unexpected Lean kernel: {version}')
+    requested = tuple(targets)
+    reused, prior = {}, None
+    if resume_receipt is not None:
+        targets, reused, prior = resume_targets(requested, version, resume_receipt, resume_blob)
+        print(f'Reusing verified unchanged target closures: {list(reused)}; compiling: {list(targets)}', flush=True)
     modules = dependencies(targets)
     run_id = os.environ['GITHUB_RUN_ID']
     receipt = {'source_commit': revision, 'lean_version': version,
                'workflow': f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{run_id}',
-               'targets': list(targets), 'lean_path': '.', 'modules': []}
+               'targets': list(requested), 'newly_compiled_targets': list(targets),
+               'reused_targets': reused, 'reuse_receipt': prior, 'lean_path': '.', 'modules': []}
     passed = set()
     with tempfile.TemporaryDirectory(prefix='w48-quartic-kernel-') as tmp:
         build = Path(tmp)
@@ -68,7 +143,11 @@ def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='fini
             if blocked:
                 out['blocked_imports'] = blocked
                 continue
-            shutil.copyfile(source, build / (module + '.lean'))
+            compiled, audit_names = audited_source(module, data)
+            (build / (module + '.lean')).write_bytes(compiled)
+            if audit_names:
+                out['compiled_source_sha256'] = sha256(compiled).hexdigest()
+                out['appended_read_only_axiom_reports'] = list(audit_names)
             command = ['lean', '-j1', '-DElab.async=false', '-o', module + '.olean', module + '.lean']
             start = time.monotonic()
             try:
@@ -86,7 +165,8 @@ def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='fini
             names = {a.strip() for group in axiom_lists for a in group.split(',') if a.strip()}
             obj = build / (module + '.olean')
             good = (status == 0 and obj.is_file() and obj.stat().st_size > 0 and 'axioms' in log
-                    and names <= ALLOWED and not re.search(r'warning:|error:|sorryAx', log))
+                    and names <= ALLOWED and set(audit_names) <= set(AUDIT_REPORT.findall(log))
+                    and not re.search(r'warning:|error:|sorryAx', log))
             out.update(command=command, exit_status=status, stdout=log, axioms=sorted(names),
                        olean_bytes=obj.stat().st_size if obj.is_file() else 0,
                        seconds=round(time.monotonic()-start, 3), validated=good)
@@ -100,4 +180,8 @@ def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='fini
 
 
 if __name__ == '__main__':
-    main()
+    # The completed e05f0cce06b4 run passed several entire closures.
+    # Reuse them only if every current source and dependency is identical.
+    # This corrective replay compiles the previously blocked or changed closures.
+    main(resume_receipt=RECEIPTS / 'primitive-quartic-hosted-e05f0cce06b4.json',
+         resume_blob='b69cb90edd537257255e8ac3b3c1807f308e4c7a')
