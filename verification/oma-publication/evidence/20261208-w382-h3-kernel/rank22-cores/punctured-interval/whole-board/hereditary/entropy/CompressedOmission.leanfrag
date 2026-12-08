@@ -1,0 +1,86 @@
+/-- Canonical Huffman books use consecutive code words at each depth. -/
+structure PackedBook where
+  counts : List Nat
+  symbols : Array Nat
+
+def readSymbol (symbols : Array Nat) : List Nat → Nat → Nat → Nat → Option (Nat × Nat)
+  | [], _, _, _ => none
+  | count :: more, prefix, offset, data =>
+    if data ≤ 1 then none else
+    let code := 2 * prefix + data % 2
+    if code < count then
+      (symbols[offset + code]?).map (fun value => (value, data / 2))
+    else
+      readSymbol symbols more (code - count) (offset + count) (data / 2)
+
+def PackedBook.read (b : PackedBook) (data : Nat) : Option (Nat × Nat) :=
+  readSymbol b.symbols b.counts 0 0 data
+
+structure TreeAlphabet where
+  progressions : Array Nat
+  tags : PackedBook
+  first : PackedBook
+  gaps : PackedBook
+  pivot : PackedBook
+
+def remainingRows (b : TreeAlphabet) :
+    Nat → Nat → Nat → Option (List Nat × Nat)
+  | 0, _, data => some ([], data)
+  | n + 1, previous, data => do
+    let (gap, tail) ← b.gaps.read data
+    let index := previous + gap + 1
+    let point ← b.progressions[index]?
+    let (others, rest) ← remainingRows b n index tail
+    return (point :: others, rest)
+
+def unpackTree (b : TreeAlphabet) : Nat → Nat → Option (Tree × Nat)
+  | 0, _ => none
+  | fuel + 1, data => do
+    let (tag, tail) ← b.tags.read data
+    if tag = 0 then return (.enough, tail)
+    else if tag ≤ 45 then
+      let (first, rest) ← b.first.read tail
+      let item ← b.progressions[first]?
+      let (others, ending) ← remainingRows b (tag - 1) first rest
+      return (.matching (item :: others), ending)
+    else if tag = 128 then
+      let (pivot, rest) ← b.pivot.read tail
+      let item ← b.progressions[pivot]?
+      return (.completed item, rest)
+    else if 129 ≤ tag ∧ tag ≤ 132 then
+      let (pivot, rest) ← b.pivot.read tail
+      let item ← b.progressions[pivot]?
+      let (children, ending) ← parseMany (unpackTree b fuel) (tag - 128) rest
+      return (.branch item children, ending)
+    else none
+
+def compactAccepted (book : TreeAlphabet) (e : Entry) : Bool :=
+  let fixedSites := leftSites e.word
+  match unpackTree book e.depth e.encoded with
+  | none => false
+  | some (tree, residual) =>
+    decide (residual = 1) && verify (rightRow fixedSites) e.depth (available fixedSites) []
+      ((available fixedSites).length - 17) tree
+
+theorem compactSound (book : TreeAlphabet) (e : Entry)
+    (certified : compactAccepted book e = true) : Statement e.word := by
+  intro s free held
+  cases readBack : unpackTree book e.depth e.encoded with
+  | none => simp [compactAccepted, readBack] at certified
+  | some witness =>
+    obtain ⟨tree, residual⟩ := witness
+    have checked : residual = 1 ∧ verify (rightRow (leftSites e.word)) e.depth
+        (available (leftSites e.word)) [] ((available (leftSites e.word)).length - 17) tree = true := by
+      simpa [compactAccepted, readBack, Bool.and_eq_true] using certified
+    exact certified_right free (leftSites e.word) held 17 e.depth tree checked.2
+
+def compactCore (book : TreeAlphabet) (e : Entry)
+    (certified : compactAccepted book e = true) : ProvedWord := ⟨e.word, compactSound book e certified⟩
+
+def sharedBounds (cores : List ProvedWord) : Dictionary where
+  has := fun w => cores.any (fun p => includesCore w p.word)
+  sound := by
+    intro w yes
+    obtain ⟨p, _, matched⟩ := List.any_eq_true.mp yes
+    exact inherit_statement p.word w matched p.bound
+
