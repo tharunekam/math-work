@@ -1,6 +1,8 @@
 """Query exact submission paths in every public fork tip and read an existing claim archive."""
 import concurrent.futures
 import gzip
+import subprocess
+import urllib.parse
 import json
 import os
 from pathlib import Path
@@ -60,49 +62,108 @@ def branches():
     raise RuntimeError("branch pagination incomplete")
 
 
-def inspect_heads(heads):
-    fields=[]
-    for h,sha in enumerate(heads):
-        fields.append(f'head{h}:object(oid:{json.dumps(sha)}){{... on Commit{{oid}}}}')
-        for k,path in enumerate(PATHS):
-            fields.append(f'v{h}_{k}:object(expression:{json.dumps(sha+":"+path)}){{oid}}')
-    query='{repository(owner:'+json.dumps(OWNER)+',name:'+json.dumps(NAME)+'){'+ ' '.join(fields) +'}}'
-    data=api("https://api.github.com/graphql",{"query":query})
-    if data.get("errors"):
-        raise RuntimeError(str(data["errors"])[:750])
-    raw=data["data"]["repository"]
-    result={}
-    for h,sha in enumerate(heads):
-        assert raw[f"head{h}"]["oid"]==sha
-        present={}
-        for k,path in enumerate(PATHS):
-            item=raw[f"v{h}_{k}"]
-            if item is not None:
-                present[path]=item["oid"]
-        result[sha]=present
-    return result
+def recover_tree_paths():
+    import subprocess, tempfile
 
+    refs = branches()
+    frozen = set(refs.values())
+    checkpoint = {}
+    work = Path(tempfile.mkdtemp(prefix="fork-commits-and-trees-"))
 
-def inspect():
-    refs=branches()
-    heads=sorted(set(refs.values()))
-    checked={}
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        for group in pool.map(inspect_heads, (heads[i:i+5] for i in range(0,len(heads),5))):
-            checked.update(group)
-    fresh=branches()
-    delta=sorted(set(fresh.values())-checked.keys())
-    for i in range(0,len(delta),5):
-        checked.update(inspect_heads(delta[i:i+5]))
-    assert set(fresh.values())<=checked.keys()
+    def git(*args, timeout=80, capture=True):
+        proc = subprocess.run(["git","-C",str(work),*args],timeout=timeout,
+                              stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
+                              stderr=subprocess.PIPE, check=False)
+        if proc.returncode:
+            raise RuntimeError("git "+args[0]+": "+proc.stderr.decode(errors="replace")[-600:])
+        return (proc.stdout or b"").decode()
+
+    def fetch_all(objects):
+        fresh = sorted({oid for oid in objects if oid not in have})
+        def part(group):
+            if not group:
+                return
+            try:
+                git("fetch","--depth=1","--no-tags","--no-write-fetch-head","--filter=tree:0",
+                    "origin",*group,timeout=75,capture=False)
+                have.update(group)
+            except (RuntimeError,subprocess.TimeoutExpired):
+                if len(group) <= 4:
+                    raise
+                mid = len(group)//2
+                part(group[:mid])
+                part(group[mid:])
+        for i in range(0,len(fresh),32):
+            part(fresh[i:i+32])
+
+    def git_paths(heads):
+        fetch_all(heads)
+        roots = {sha:git("cat-file","-p",sha).splitlines()[0].split()[1] for sha in heads}
+        fetch_all(roots.values())
+        dirs = {}
+        for root in set(roots.values()):
+            paths = git("ls-tree",root,"--","proofs","reductions")
+            dirs[root] = {line.split("\t",1)[1]:line.split()[2] for line in paths.splitlines()}
+        trees = {sha for obj in dirs.values() for sha in obj.values()}
+        fetch_all(trees)
+        rels = {path.split("/",1)[1] for path in PATHS}
+        items = {}
+        for tree in trees:
+            rows = git("ls-tree",tree,"--",*sorted(rels)).splitlines()
+            items[tree] = {row.split("\t",1)[1]:row.split()[2] for row in rows}
+        for head,root in roots.items():
+            found = {}
+            for path in PATHS:
+                directory,base = path.split("/",1)
+                tree = dirs[root].get(directory)
+                if tree and base in items[tree]:
+                    found[path] = items[tree][base]
+            checkpoint[head] = found
+        print("DECODED_GIT_TREES", len(heads), len(set(roots.values())), len(trees),flush=True)
+
+    def rest_paths(heads):
+        prefix = f"https://api.github.com/repos/{OWNER}/{NAME}/git/trees/"
+        def rootdirs(sha):
+            resp = api(prefix+sha)
+            assert resp.get("truncated") is False and isinstance(resp.get("tree"),list)
+            return sha,{o["path"]:o["sha"] for o in resp["tree"] if o["path"] in {"proofs","reductions"}}
+        def dirnames(sha):
+            resp = api(prefix+sha)
+            assert resp["sha"]==sha and resp.get("truncated") is False and isinstance(resp.get("tree"),list)
+            wanted = {p.split("/",1)[1] for p in PATHS}
+            return sha,{o["path"]:o["sha"] for o in resp["tree"] if o["path"] in wanted}
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            dirs = dict(pool.map(rootdirs, sorted(heads)))
+            trees = {oid for row in dirs.values() for oid in row.values()}
+            print("REST_ROOT_TREES",len(dirs),len(trees),flush=True)
+            items = dict(pool.map(dirnames,sorted(trees)))
+        for head,row in dirs.items():
+            checkpoint[head] = {p:items[row[d]][base] for p in PATHS for d,base in [p.split("/",1)]
+                                if d in row and base in items[row[d]]}
+
+    def fill(heads):
+        if heads:
+            try:
+                git_paths(heads)
+            except Exception as err:
+                print("GIT_TREE_STAGE_FALLBACK",type(err).__name__,str(err)[:600],flush=True)
+                rest_paths(heads-checkpoint.keys())
+
+    git("init","--bare","--quiet")
+    git("remote","add","origin",f"https://github.com/{OWNER}/{NAME}.git")
+    have = set()
+    fill(frozen)
+    latest = branches()
+    fill(set(latest.values())-checkpoint.keys())
+    assert set(latest.values())<=checkpoint.keys()
     for name,seq in SUBJECTS.items():
         scope={"proofs/"+i+".lean" for i in seq}|{f"reductions/{seq[0]}.R{k}.lean" for k in range(1,5)}
-        hits={branch:{p:oid for p,oid in checked[sha].items() if p in scope}
-              for branch,sha in fresh.items() if scope.intersection(checked[sha])}
-        print("EXACT_FORK_PATHS",name,"refs",len(fresh),"unique_trees",len(set(fresh.values())),
+        hits={branch:{p:oid for p,oid in checkpoint[sha].items() if p in scope}
+              for branch,sha in latest.items() if scope.intersection(checkpoint[sha])}
+        print("EXACT_FORK_PATHS",name,"refs",len(latest),"unique_trees",len(set(latest.values())),
               "hits",json.dumps(hits,separators=(",",":")),flush=True)
-    save("complete-fork-census.json",{"timestamp":stamp(),"first_refs":refs,"fresh_refs":fresh,
-                                     "paths":PATHS,"complete_tree_queries":checked})
+    save("complete-fork-census.json",{"timestamp":stamp(),"first_refs":refs,"fresh_refs":latest,
+                                     "paths":PATHS,"complete_tree_queries":checkpoint})
 
 
 def claims():
@@ -123,4 +184,43 @@ def claims():
     save("worker-results.json",{"artifact":16156024648,"total":count,"hits":hits})
 
 
-{"fork":inspect,"claims":claims}[sys.argv[1]]()
+def get(url, github=False):
+    headers = ["-H", "User-Agent: open-math-fleet-priority-reader"]
+    if github:
+        headers += ["-H", "Authorization: Bearer " + os.environ["GH_TOKEN"]]
+    run = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+                          "--max-time", "40", "--retry", "2", *headers, url],
+                         check=True, stdout=subprocess.PIPE, text=True)
+    return json.loads(run.stdout)
+
+
+def site():
+    host = "https://www.lefttosolve.com/api/"
+    paths = ",".join(PATHS)
+    def check(options):
+        key, url = options
+        try:
+            data = get(url)
+            if key in [seq[0] for seq in SUBJECTS.values()]:
+                assert data["id"] == key
+                print("DESK", key, {k: data[k] for k in ("solved", "refuted", "blocked", "liveAgents")}, flush=True)
+            else:
+                assert isinstance(data["earliest"], dict)
+                print("FILING", key, json.dumps(data["earliest"], separators=(",", ":")), flush=True)
+            save(key+".json", {"as_of":stamp(),"url":url,"data":data})
+            return True
+        except Exception as error:
+            print("INCOMPLETE", key, str(error), flush=True)
+            return False
+    reqs = [(p, host+"problems/"+p) for p in [seq[0] for seq in SUBJECTS.values()]]
+    reqs.extend((name, host+route+"?"+urllib.parse.urlencode(opt)) for name, route, opt in [
+        ("signed","queue",{"view":"earliest","paths":paths}),
+        ("public-a","pending",{"view":"earliest","by":"tharunekam","paths":paths}),
+        ("public-b","pending",{"view":"earliest","by":"longvvy","paths":paths})])
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        okay = list(pool.map(check, reqs))
+    if not all(okay):
+        raise RuntimeError("The labelled intake data is incomplete")
+
+
+{"fork":recover_tree_paths,"claims":claims,"site":site}[sys.argv[1]]()
