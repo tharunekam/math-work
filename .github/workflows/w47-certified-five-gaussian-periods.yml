@@ -1,0 +1,45 @@
+name: Construct the five outstanding Gaussian-period congruence certificates
+on:
+  push:
+    branches: [verification/w47-certified-five-gaussian-periods]
+    paths: ['.github/workflows/w47-certified-five-gaussian-periods.yml']
+permissions:
+  contents: write
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [210, 238, 336, 126, 90]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 41cbddc1555e55416db09e8c52d51fbf99a65082
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/generate-planned-normal-certificate.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/normal-gaussian-certificates.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-scaled-lenstra-plan-and-exclusion.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/publish-planned-normal-certificate.py
+      - name: Build the witness and check the full identity by independent convolution
+        env:
+          DEGREE: ${{ matrix.degree }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          node --max-old-space-size=5500 research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/generate-planned-normal-certificate.js "$DEGREE" "receipt/1119-cap-three-normal-degree-$DEGREE.json" | tee receipt/audit.log
+      - name: Preserve exact ring coefficients
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-Gaussian-period-degree-${{ matrix.degree }}
+          path: receipt/
+          retention-days: 90
+      - name: Commit the verified certificate to the live worker branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEGREE: ${{ matrix.degree }}
+        run: python3 -I research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/publish-planned-normal-certificate.py "$DEGREE"
