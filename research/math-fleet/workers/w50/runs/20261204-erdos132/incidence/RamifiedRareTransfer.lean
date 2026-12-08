@@ -66,7 +66,9 @@ noncomputable def selectedDigit (rho : R →+* F) (pi : R)
   | .inr (b,_) => digit rho pi b v
 
 private theorem char_two [CharP F 2] (d : F) : d+d=0 := by
-  rw [←two_mul,CharP.cast_eq_zero F 2,zero_mul]
+  have hz : (2 : F) = 0 := by
+    exact_mod_cast (CharP.cast_eq_zero F 2)
+  rw [← two_mul, hz, zero_mul]
 
 private theorem difference_iff [CharP F 2] (x y d : F) :
     x-y=d ↔ x+d=y := by

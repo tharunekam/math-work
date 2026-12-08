@@ -10,7 +10,7 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 theorem residue_uniformizer {pi : R} (hp : Irreducible pi) :
     IsLocalRing.residue R pi = 0 := by
   by_contra hn
-  exact hp.not_unit ((IsLocalRing.residue_ne_zero_iff_isUnit pi).mp hn)
+  exact hp.1 ((IsLocalRing.residue_ne_zero_iff_isUnit pi).mp hn)
 
 theorem kernel_uniformizer {pi : R} (hp : Irreducible pi)
     (a : R) (hz : IsLocalRing.residue R a = 0) :
@@ -48,7 +48,15 @@ theorem complex_dvr_bound (A : Finset Plane)
   classical
   let F := IsLocalRing.ResidueField R
   let rho : R →+* F := IsLocalRing.residue R
-  letI : CharP F 2 := (CharP.charP_iff_prime_eq_zero Nat.prime_two).2 (by simpa using dyadic)
+  have hz : (2 : F) = 0 := by
+    change (2 : IsLocalRing.ResidueField R) = 0
+    calc
+      _ = IsLocalRing.residue R (2 : R) := by
+        rw [show (2 : R) = 1 + 1 by ring]
+        simp only [map_add, map_one]
+        ring
+      _ = 0 := dyadic
+  letI : CharP F 2 := (CharP.charP_iff_prime_eq_zero Nat.prime_two).2 (by exact_mod_cast hz)
   letI : LinearOrder F := linearOrderOfSTO (@WellOrderingRel F)
   exact ConjugateResidues.complex_coordinates A rho IsLocalRing.residue_surjective
     pi (u:R) hp.ne_zero (residue_uniformizer hp)

@@ -51,6 +51,12 @@ theorem physical_chain {K V : Type*} [CommRing K]
   rw [mixed_factor, mixed_factor, delta_factor, mixed_factor]
   ring
 
+private theorem map_four {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) : f (4 : R) = (4 : S) := by
+  rw [show (4 : R) = 1 + 1 + 1 + 1 by ring]
+  simp only [map_add, map_one]
+  ring
+
 /-- Descend polynomial identities through the original injective embedding
 and then specialize through an arbitrary map, including a noninjective
 residue map. No coordinate specialization is needed. -/
@@ -64,8 +70,8 @@ theorem specialize_square {R K F V : Type*}
         delta (fun i j => ρ (D i j)) d e f := by
   have h : mixed D a b c d e f ^ 2 = delta D a b c * delta D d e f := by
     apply inj
-    simpa [mixed,cross,delta,ht] using physical_square P a b c d e f
-  simpa [mixed,cross,delta] using congrArg ρ h
+    simpa [mixed,cross,delta,ht,map_four] using physical_square P a b c d e f
+  simpa [mixed,cross,delta,map_four] using congrArg ρ h
 
 theorem specialize_chain {R K F V : Type*}
     [CommRing R] [CommRing K] [CommRing F]
@@ -79,8 +85,8 @@ theorem specialize_chain {R K F V : Type*}
   have hc : mixed D a b c d e f * mixed D d e f g h i =
       delta D d e f * mixed D a b c g h i := by
     apply inj
-    simpa [mixed,cross,delta,ht] using physical_chain P a b c d e f g h i
-  simpa [mixed,cross,delta] using congrArg ρ hc
+    simpa [mixed,cross,delta,ht,map_four] using physical_chain P a b c d e f g h i
+  simpa [mixed,cross,delta,map_four] using congrArg ρ hc
 
 theorem square_class_transfer {F V : Type*} [Field F] (D : V → V → F)
     (a b c d e f : V) (hn : delta D a b c ≠ 0)
@@ -109,6 +115,7 @@ theorem incompatible_triangles {F V : Type*} [Field F]
   rw [div_pow,hh]
   field_simp [h2,ht,hs] <;> ring
 
+set_option maxHeartbeats 4000000 in
 theorem residue_seven_obstruction {R K V : Type*} [CommRing R] [CommRing K]
     (φ : R →+* K) (inj : Function.Injective φ) (ρ : R →+* ZMod 7)
     (D : V → V → R) (P : V → K × K)
