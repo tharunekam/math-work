@@ -1,0 +1,3 @@
+"use strict";
+function boundedTipValuations(tips){const M=1n<<128n,rs=[1n];for(const p of tips)for(const s of [...rs])rs.push(s*BigInt(p)%M);const out=[];for(const [i,b]of [1238926361552897n,93461639715357977769163558199606896584051237541638188580280321n].entries()){let k=0,K=(b+3n)/4n%M,max=0,exact=[];for(;;){if(k>=[3,8][i])for(const L of rs){let h=(K+L)%M;if(!h){exact.push(k);max=128;continue}let v=0;while(!(h&1n)){v++;h>>=1n;}max=Math.max(max,v);}if(K===1n)break;K=((4n*K*K-6n*K+3n)%M+M)%M;k++;}out.push({base:String(b),k,max,zeros:exact.length});}return out;}
+module.exports={boundedTipValuations};
