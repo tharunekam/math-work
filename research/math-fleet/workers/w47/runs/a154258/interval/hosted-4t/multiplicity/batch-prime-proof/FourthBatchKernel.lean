@@ -36,7 +36,7 @@ private theorem member_dvd {n : ℕ} (xs : List ℕ) (mem : n∈xs) : n∣xs.pro
     rw [List.prod_cons]
     rcases List.mem_cons.mp mem with same|rest
     · subst a
-      exact dvd_mul_right n xs.prod
+      exact dvd_mul_of_dvd_left (dvd_refl n) _
     · exact dvd_mul_of_dvd_right (ih rest) a
 
 theorem prime_from_blocks (good : ∀ j : Fin 53, Good j.val) {n : ℕ} (mem : n∈primes) : n.Prime := by
