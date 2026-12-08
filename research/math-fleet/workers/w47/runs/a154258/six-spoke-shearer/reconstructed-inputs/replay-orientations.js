@@ -73,6 +73,7 @@ function buildProblem(data,p,u,free,loss,j,exactComplement=false,multiPair=false
         const max=U.length===2?(F.length===2?z.full[j]:z.partial[F[0]][j]):z.phases[j][mask-1].slice(1);
         shape=capPolygon(Math.min(d,max[0]),Math.min(d,max[1]),Math.min((m?1:2)*d,max[2]));
       }
+      if(data.characteristicGeometry)shape=data.characteristicGeometry.known(z,U,d,j,shape,upperHull);
       if(--modes[m]<0)throw Error("duplicate or excessive list of known primes");
       pieces.push(shape);
     }
@@ -87,6 +88,10 @@ function buildProblem(data,p,u,free,loss,j,exactComplement=false,multiPair=false
       const bound=remainingRegion(U,d,modes,data.known[U.join(",")]??[],screen);
       side=Math.min(side,bound.side);
       joint=Math.min(joint,bound.joint);
+    }
+    if(data.characteristicGeometry&&F.length){
+      const v=data.characteristicGeometry.residual(U,d,modes,data.known[U.join(",")]??[],j,residualCap);
+      side=Math.min(side,v.side);joint=Math.min(joint,v.joint);
     }
     let shape=capPolygon(side,side,joint);
     for(const piece of pieces)shape=upperHull(shape.flatMap(a=>piece.map(b=>[a[0]+b[0],a[1]+b[1]])));
@@ -222,3 +227,5 @@ if (require.main === module) {
     console.log(JSON.stringify(solveFree(data,orientation,p,U,free,k,buildProblem,minimumSurvivors)));
   }
 }
+
+module.exports.upperHull=upperHull;
