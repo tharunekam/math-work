@@ -1,0 +1,87 @@
+name: W50 eight-site matching, binary spokes and extremal examples
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths:
+      - '.github/workflows/w50-eight-matching.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: installer
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96aecbbb4cfe71cce54ae170b948154623fef2b6
+          path: geometric
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - name: Verify the exact eight-site matching and all spectral witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$PWD/binary-matching.log"
+          exec > >(tee "$log") 2>&1
+          installer=installer/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git -C evidence rev-parse HEAD
+          for n in binary-matching-eight sharp-nine sharp-twelve; do
+            node evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/$n.mjs > "$n.json"
+            cmp "$n.json" evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/replay/$n.json
+          done
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/ThreeSpokeAlgebra.lean .
+          for m in ThreeSpokeBinary ThreeSpokeSharpNine ThreeSpokeSharpTwelve ThreeSpokeBinaryExample ThreeSpokeSampling ThreeSpokeCells ThreeSpokeProfiles ThreeSpokeBinaryCell BinaryMatchingRatio BinaryMatchingTable; do
+            cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/formal/$m.lean .
+          done
+          sha256sum *.lean
+          lake exe cache get
+          export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+          failed=0
+          for m in PlanarGram BinaryMatchingRatio BinaryMatchingTable ThreeSpokeAlgebra ThreeSpokeProfiles ThreeSpokeSampling ThreeSpokeCells ThreeSpokeBinary ThreeSpokeBinaryCell ThreeSpokeSharpNine ThreeSpokeSharpTwelve ThreeSpokeBinaryExample; do
+            echo "lean -o $m.olean $m.lean"
+            if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"; then
+              echo "$m exit=0"
+            else
+              echo "$m exit=1"; failed=1
+            fi
+            if grep -E 'warning:|error:|sorryAx' "$m.log"; then failed=1; fi
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binary-matching-receipt
+          path: |
+            binary-matching.log
+            binary-matching-eight.json
+            sharp-nine.json
+            sharp-twelve.json
+            formal/*.log
+            formal/BinaryMatchingTable.olean
