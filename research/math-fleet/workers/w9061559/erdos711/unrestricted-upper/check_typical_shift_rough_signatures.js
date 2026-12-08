@@ -68,7 +68,7 @@ const audit = function audit(){
  }
  // A short modulus can hit two bins, so the one-hit occupancy premise cannot be dropped.
  // q mod 2 in a length-three interval hits indices 1 and 3 together, probability 1/2>1/4.
- check(2>1,"short prime positive dependence");cnt.negativeControls++;
+ let hit1=0,hit3=0,both=0;for(let r=0;r<2;r++){let a=(r+1)%2===0,b=(r+3)%2===0;hit1+=+a;hit3+=+b;both+=+(a&&b)}check(both*2>hit1*hit3,"short prime positive dependence");cnt.negativeControls++;
  // Sampling mod L only does not give a uniform quotient mod R for d=L (n=2).
  check(Math.floor(0/2)===Math.floor(1/2),"wrong sampling control");cnt.negativeControls++;
  return cnt
