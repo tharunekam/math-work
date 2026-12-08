@@ -47,7 +47,7 @@ function elevenCensus(bank,roots,withWitnesses=false){
  function make(r,ss,cs){let w='';const n=7+ss.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
   w+=j<7?old[r][edge(7,i,j)]:i<7?String(Math.floor(ss[j-7]/5**i)%5):cs[edge(ss.length,i-7,j-7)];return w;}
  function subkey(ss,cs,drop){const keep=ids(ss.length).filter(i=>i!==drop);return keep.map(i=>ss[i]).join('.')+':'+keep.flatMap((v,i)=>keep.slice(i+1).map(w=>cs[edge(ss.length,v,w)])).join('');}
- const counts=[],results=[],obstructions=[],frequencyCases=[];
+ const counts=[],results=[],obstructions=[],frequencyCases=[],acceptedLayers=[];
  for(const [r,root] of roots.entries()){
   if(root.word!==old[r])throw Error('seven-pin word order');let prev=new Set(),pairs=new Map(),singles=[],levels=[];
   for(let k=1;k<=4;k++){
@@ -55,7 +55,7 @@ function elevenCensus(bank,roots,withWitnesses=false){
    function assess(ss,cs){const key=ss.join('.')+':'+cs;if(k>1&&ss.some((_,i)=>!prev.has(subkey(ss,cs,i))))return;
     generated++;const w=make(r,ss,cs),hist=Array(5).fill(0);for(const c of w)hist[+c]++;const demands=hist.filter(c=>c>0).map(c=>Math.max(0,12-c));if(demands.reduce((a,v)=>a+v,0)-Math.max(...demands)>55-w.length){if(withWitnesses)frequencyCases.push([r,ss,cs,hist]);frequency++;return;}const failure=classify(w,7+k);
     if(failure){blocked++;if(withWitnesses)obstructions.push([r,ss,cs,failure]);return;}
-    out.add(key);if(k===1)singles.push(ss[0]);
+    out.add(key);if(withWitnesses)acceptedLayers.push([r,ss,cs]);if(k===1)singles.push(ss[0]);
     if(k===2){const key=ss.join('.');if(!pairs.has(key))pairs.set(key,[]);pairs.get(key).push(cs);}
     if(k===4){const hist=Array(5).fill(0);for(const c of w)hist[+c]++;completed.push({root:r,ss,cs,hist});}
    }
@@ -70,7 +70,7 @@ function elevenCensus(bank,roots,withWitnesses=false){
    levels.push({generated,frequency,blocked,kept:out.size});prev=out;if(k===4)results.push(...completed);
   }counts.push(levels);
  }
- return {counts,results,obstructions,...withWitnesses?{frequencyCases}:{}};
+ return {counts,results,obstructions,...withWitnesses?{frequencyCases,acceptedLayers}:{}};
 }
 
 module.exports={anchoredStarTables,elevenCensus};
