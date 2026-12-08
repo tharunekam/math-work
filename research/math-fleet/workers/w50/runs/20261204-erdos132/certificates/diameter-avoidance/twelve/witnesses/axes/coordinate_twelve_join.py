@@ -12,9 +12,9 @@ from types import SimpleNamespace
 ROOT = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 DIRECTORY = ROOT/"certificates/diameter-avoidance"
 CANONICAL = "dde0471714c987887996ecbb8989461db8fb15ef"
-INTERFACE = "6ceeb23f03a6e08de31ac6c816de887e16f26a7b"
+INTERFACE = "69da6876578a3ab9063fa526dda45dcd804692f2"
 NONAGON = {"run":47992832882,"head":"5a8a99c09f39e675afd7dd9078e4226f696495f7"}
-NATIVE = 48034962654
+NATIVE = 48056704836
 OUTPUT = "w50-coordinate-observer-interface"
 ALLOWED = {"propext","Quot.sound","Classical.choice"}
 TARGETS = ["Erdos132.CappedEleven."+n for n in (
@@ -129,7 +129,7 @@ def coordinate_sources(workspace,work,receipt,sources):
     org=work/"coordinate-providers"
     org.mkdir()
     for name,checkout in {"own":"coord-own","canonical":"coord-canonical",
-                           "legacy":"original","upstream":"coord-upstream"}.items():
+                           "legacy":"original","upstream":"coord-upstream","repairs":"coord-repairs"}.items():
         assert head(workspace/checkout)==lock["providers"][name]["commit"]
         (org/name).symlink_to(workspace/checkout,target_is_directory=True)
     worktree=work/"coordinate-sources"
