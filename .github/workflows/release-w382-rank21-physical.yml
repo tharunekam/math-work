@@ -1,0 +1,171 @@
+name: E142 physical rank-21 census and independent rank-22 archive replay
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/release-w382-rank21-physical.yml]
+permissions:
+  contents: read
+env:
+  ROOT: verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board
+jobs:
+  rank21:
+    name: Rank-21 words, disjoint partition ${{ matrix.lane }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - lane: 0
+            runner: ubuntu-22.04
+            parts: '0 47 71 95 119'
+            words: 373610
+          - lane: 1
+            runner: ubuntu-26.04
+            parts: '1 46 70 94 118'
+            words: 359528
+          - lane: 2
+            runner: ubuntu-24.04-arm
+            parts: '2 45 69 93 117'
+            words: 334343
+          - lane: 3
+            runner: macos-15-intel
+            parts: '3 44 68 92 116'
+            words: 333258
+          - lane: 4
+            runner: ubuntu-22.04
+            parts: '4 43 66 91 115'
+            words: 326979
+          - lane: 5
+            runner: ubuntu-26.04
+            parts: '5 42 63 90 114'
+            words: 321831
+          - lane: 6
+            runner: ubuntu-24.04-arm
+            parts: '6 24 52 85 109'
+            words: 317958
+          - lane: 7
+            runner: macos-15-intel
+            parts: '7 25 62 86 110'
+            words: 317958
+          - lane: 8
+            runner: ubuntu-22.04
+            parts: '8 26 64 87 111'
+            words: 317958
+          - lane: 9
+            runner: ubuntu-26.04
+            parts: '9 27 65 88 112'
+            words: 317958
+          - lane: 10
+            runner: ubuntu-24.04-arm
+            parts: '10 28 67 89 113'
+            words: 317958
+          - lane: 11
+            runner: macos-15-intel
+            parts: '11 29 48 72 96 120'
+            words: 381548
+          - lane: 12
+            runner: ubuntu-22.04
+            parts: '12 30 49 73 97 121'
+            words: 381548
+          - lane: 13
+            runner: ubuntu-26.04
+            parts: '13 31 50 74 98 122'
+            words: 381548
+          - lane: 14
+            runner: ubuntu-24.04-arm
+            parts: '14 32 51 75 99 123'
+            words: 381548
+          - lane: 15
+            runner: macos-15-intel
+            parts: '15 33 53 76 100 124'
+            words: 381548
+          - lane: 16
+            runner: ubuntu-22.04
+            parts: '16 34 54 77 101 125'
+            words: 381548
+          - lane: 17
+            runner: ubuntu-26.04
+            parts: '17 35 55 78 102 126'
+            words: 381548
+          - lane: 18
+            runner: ubuntu-24.04-arm
+            parts: '18 36 56 79 103 127'
+            words: 381548
+          - lane: 19
+            runner: macos-15-intel
+            parts: '19 37 57 80 104'
+            words: 317957
+          - lane: 20
+            runner: ubuntu-22.04
+            parts: '20 38 58 81 105'
+            words: 317957
+          - lane: 21
+            runner: ubuntu-26.04
+            parts: '21 39 59 82 106'
+            words: 317957
+          - lane: 22
+            runner: ubuntu-24.04-arm
+            parts: '22 40 60 83 107'
+            words: 317957
+          - lane: 23
+            runner: macos-15-intel
+            parts: '23 41 61 84 108'
+            words: 317957
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b6bbe3c66f8bc357f9bc75e9d3302da62aefccbe
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/rank21-manifest.json
+      - name: Regenerate omission trees, independently decode and verify each physical progression
+        shell: bash
+        env:
+          PARTS: ${{ matrix.parts }}
+          EXPECTED: ${{ matrix.words }}
+        run: |
+          set -euo pipefail
+          mkdir -p audit
+          for part in $PARTS; do
+            node "$ROOT/rank21-omission-stream.cjs" "$ROOT/rank21-manifest.json" "$part" audit
+          done
+          node - <<'JS'
+          const fs = require("node:fs");
+          const groups = fs.readdirSync("audit").filter(f => /^group-\d+\.json$/.test(f));
+          const total = groups.reduce((sum, f) => sum + JSON.parse(fs.readFileSync("audit/" + f)).words, 0);
+          if (total !== Number(process.env.EXPECTED)) throw Error("wrong number of words: " + total);
+          console.log("Verified words: " + total);
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e142-rank21-partition-${{ matrix.lane }}
+          path: audit/
+          if-no-files-found: warn
+  rank22:
+    name: Replay all 265779 rank-22 words from the complete physical archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b6bbe3c66f8bc357f9bc75e9d3302da62aefccbe
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/*.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/rank22/
+      - run: node "$ROOT/verify-rank22-archive.cjs" audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e142-rank22-independent-native
+          path: audit/
