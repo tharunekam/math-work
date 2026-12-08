@@ -28,10 +28,12 @@ statement="dbd51d6176978b2a6a89be618e5deb0843295f57"
 registry=build/"statement.git"
 output(["git","init","--bare","--quiet",str(registry)],build)
 output(["git","fetch","--no-tags","--quiet","https://github.com/lefttosolve2/open-math-agents.git",statement],registry)
-modules = [["ProjectionSpecialization","geometry/ProjectionSpecialization.lean"],["EllipticTorsionChords","geometry/EllipticTorsionChords.lean"],["PlanarGram","finite/PlanarGram.lean"],["BichromaticFiber","incidence/BichromaticFiber.lean"],["BichromaticDiameter","incidence/BichromaticDiameter.lean"],["OMAStatements.S_erdos_132",None],["CollinearRare","lines/CollinearRare.lean"],["DyadicRare","incidence/DyadicRare.lean"],["GaussianDyadic","incidence/GaussianDyadic.lean"],["GaussianLatticeRare","incidence/GaussianLatticeRare.lean"],["IrrationalAspect","incidence/IrrationalAspect.lean"],["AffineLatticeRare","incidence/AffineLatticeRare.lean"],["ProjectionRare","geometry/ProjectionRare.lean"]]
+modules = [["ProjectionSpecialization","geometry/ProjectionSpecialization.lean"],["EllipticTorsionChords","geometry/EllipticTorsionChords.lean"],["PlanarGram","finite/PlanarGram.lean"],["BichromaticFiber","incidence/BichromaticFiber.lean"],["BichromaticDiameter","incidence/BichromaticDiameter.lean"],["OMAStatements.S_erdos_132",None],["CollinearRare","lines/CollinearRare.lean"],["DyadicRare","incidence/DyadicRare.lean"],["GaussianDyadic","incidence/GaussianDyadic.lean"],["GaussianLatticeRare","incidence/GaussianLatticeRare.lean"],["IrrationalAspect","incidence/IrrationalAspect.lean"],["AffineLatticeRare","incidence/AffineLatticeRare.lean"],["ProjectionRare","geometry/ProjectionRare.lean"],["SecondDistanceDirections","geometry/SecondDistanceDirections.lean"],["SecondStarMetric","geometry/SecondStarMetric.lean"]]
 expected = {
     "ProjectionSpecialization":{"finite_dual","finite_coordinates","projected_square"},
     "ProjectionRare":{"reflected_coordinates","horizontal_gap"},
+    "SecondDistanceDirections":{"midpoint_identity","double_square","fourth_site_impossible","no_opposite","frequent_pin","rare_of_two_directions"},
+    "SecondStarMetric":{"recover","in_subfield","every_square_in_field","normalized_det","positive_shape"},
     "EllipticTorsionChords":{"chord_difference","circle_chord_factor","ellipse_axis_factor",
         "excludes_equal_argument","pencil_is_monic","dyad_difference_det","parallel_diameter_unique",
         "uniform_hull_cut","torsion_total_cut","odd_total_cut"},

@@ -8,6 +8,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/EllipticTorsionChords.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ProjectionSpecialization.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ProjectionRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SecondDistanceDirections.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SecondStarMetric.lean
 permissions:
   contents: read
 jobs:
@@ -37,6 +39,8 @@ jobs:
             /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineLatticeRare.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ProjectionRare.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SecondDistanceDirections.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/SecondStarMetric.lean
       - name: Enable the long project paths used by Mathlib
         shell: pwsh
         run: git config --global core.longpaths true
@@ -70,7 +74,7 @@ jobs:
           lake exe cache get
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
-      - name: Compile all thirteen modules and check the exact new axiom reports
+      - name: Compile all fifteen modules and check the exact new axiom reports
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
