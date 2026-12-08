@@ -1,0 +1,39 @@
+{
+  "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1",
+  "source_commit": "d57ca9d8f403053b9d779d8d6053441bf3ccc69e",
+  "source_sha256": "a611ea504218a46a567f85a8d2a6f29fe734c62b05131705c4eba771b66fb141",
+  "lean": "4.33.1",
+  "kernel_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "kernel_run": 47992338546,
+  "kernel_job": 147227319199,
+  "step": "Check the common graph lemmas and their axiom reports",
+  "conclusion": "success",
+  "source": "domain-width/Repaired.lean",
+  "staging": "diagnostics/stage_accelerated.py",
+  "declarations": [
+    "W402.LongestPath.PackedBoard.rowBits_mem",
+    "W402.LongestPath.PackedBoard.embedding_of_positive",
+    "W402.LongestPath.PackedBoard.real_included",
+    "W402.EndpointMasks.sweepRowsAll_eq",
+    "W402.LongestPath.PackedBoard.fastChildren_eq",
+    "W402.LongestPath.Fixed.not_real_of_visit",
+    "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+  ],
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernel_command": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "PackedHelpers.olean",
+    "PackedHelpers.lean"
+  ],
+  "checked": "The semantic graph reduction now compiles from the exact repaired common module. The driver requires exit zero, an intact compiled object, all seven expected axiom reports and only the three permitted axioms.",
+  "remaining": "Nineteen concrete packet decisions and the canonical single-file submission verdict have separate checks. Full raw command, object digest and per-declaration axiom lists are produced by the kernel job at its completion.",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47992338546/job/147227319199"
+}
