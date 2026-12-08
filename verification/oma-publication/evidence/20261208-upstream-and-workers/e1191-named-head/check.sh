@@ -4,8 +4,9 @@ export PATH="$HOME/.elan/bin:$PATH" LC_ALL=C.UTF-8 PYTHONUTF8=1
 test "$(command -v timeout)" = /usr/bin/timeout
 test "$(python3 -I -c 'import os; print(os.name)')" = posix
 formal="$PWD/formal"
-result="$PWD/results"
-cd canonical
+result="$PWD/$2"
+mkdir -p "$result"
+cd "$1"
 test -z "$(git status --porcelain)"
 git rev-parse HEAD > "$result/checked-commit.txt"
 lean --version > "$result/lean-version.txt"
