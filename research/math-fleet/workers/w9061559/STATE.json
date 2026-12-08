@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Pure-prime polynomial saving remains open. For balanced semiprimes, seek a polynomial upper bound on realized moderate-label four-cycle counts (new obstruction requires them at X^(1-o(1)) distinct sites near the 4/3 threshold); no such bound yet. Monitor sparse modulus-75 native replay and complete semantic link from actual receipts. H1 waits for exact canonical parent.",
+  "next_mathematical_goal": "Pure-prime polynomial saving and balanced semiprime realized-cycle estimates remain open. Explore deterministic constraints from the new conditional density/lcm bound; typical-shift width now polylogarithmic, not worst-case. Monitor sparse modulus-75 native replay and semantic linkage; H1 waits for exact canonical parent.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -1634,6 +1634,88 @@
     "signed_priority": "Still unconfirmed; read-only job queued.",
     "native_local": "Lean and lake not found in local PATH.",
     "limitation": "No new native or stock verdict. Prior local CRT-window/short-cycle archives not uploaded in this run. No duplicate or dependent PR.",
+    "root_proved": false
+  },
+  "typical_shift_rough_signatures": {
+    "status": "WRITTEN_THEOREM_EXACT_FINITE_AUDIT_NOT_LEAN",
+    "proof": "erdos711/unrestricted-upper/TypicalShiftRoughSignatures.md",
+    "checker": "erdos711/unrestricted-upper/check_typical_shift_rough_signatures.js",
+    "receipt": "erdos711/unrestricted-upper/typical-shift-rough-signatures-receipt.json",
+    "commit": "90bbc57fdb878cb553c06ca17d6d25bf61f5d63d",
+    "blobs": {
+      "proof": "15f8e33904ab7e476e4ff1e0b60f9ce36da52bad",
+      "checker": "a9a1e63a88a2df124d112c723bd10aed30ceaf82",
+      "receipt": "15ab45509add5705796e79ba50c76cb6110695af"
+    },
+    "theorem": "For every fixed epsilon,A>0, width n ceil((log n)^(2+epsilon)) suffices for all but n^(-A) of shifts modulo L=lcm(1,...,n). In fact exact gcd(x_d,L)=d signatures exist for each row on the good shifts. Mean width O_epsilon(n(log n)^(2+epsilon)), improving both classical Erdos-Pomerance Theorem 6 and prior worker period-mean.md. Same marginal theorem for independently placed true multiples, no independence across rows required. Uniform conditional density given all small-prime full-power residues and admissible extra prescribed prime factors. Uses lower-bound linear sieve and bounded differences, with elementary large-prime occupancy coupling.",
+    "deterministic_obstruction": "For k=ceil(n^delta), 0<delta<1, every deficient Hall family D has log(lcm(D)/gcd(lcm(D),L_y)) >= c_alpha min(y/log^2 k,k/log n)-log(2n), y=floor(k^alpha), fixed 0<alpha<1/2. Hence at least n^(delta/2-eta) distinct prime factors above n^(delta/2-eta) for each fixed eta in (0,delta/2) and sufficiently large n. No unrestricted polynomial saving or historical priority claim.",
+    "counts": {
+      "sieveCases": 36,
+      "smallResidueAssignments": 1624,
+      "mediumChoices": 5688,
+      "conditionalMeanChecks": 1624,
+      "coordinateChangeChecks": 45636,
+      "largeResidueAssignments": 12496,
+      "occupancySubsetChecks": 2032,
+      "strictOccupancyChecks": 1980,
+      "offsetRowChecks": 637604,
+      "quotientUniformityChecks": 1846,
+      "conditionalDistributionCells": 10986,
+      "signatureImplications": 732680,
+      "signaturePeriodChecks": 3188020,
+      "simultaneousSignatureChecks": 32464,
+      "conditionalClassRatioChecks": 104027,
+      "negativeControls": 2,
+      "failures": 0
+    },
+    "immutable_replay": "Refetched exact final committed JS source and reproduced full stdout byte-for-byte.",
+    "root_proved": false
+  },
+  "latest_rough_signature_publication": {
+    "date_utc": "2026-12-08",
+    "parent_pr": {
+      "number": 220990,
+      "state": "open",
+      "merged": false,
+      "connector_mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "changed_files": 1,
+      "additions": 115,
+      "reviews": 0
+    },
+    "canonical_parent": 404,
+    "canonical_H1": 404,
+    "canonical_prerequisite_blob": "431f808d58515a343c98908540f2550285f11727",
+    "other_open_prs": [
+      193210,
+      206831,
+      177886
+    ],
+    "queued_jobs": [
+      47803094931,
+      47804704735,
+      47810698646,
+      47902974949,
+      47947636706
+    ],
+    "artifact_status": "all five empty",
+    "registry_blobs": {
+      "operations": "2bba4e391d3929db5c05cc133c91239d5ce0ad0d",
+      "legacy": "dc5aaa2767f7e41ea322520ac005380ab502a030"
+    },
+    "leases": "No active Erdos711 entry in either registry; W116 reconciliation only; no mutation.",
+    "endpoint_replay": {
+      "proof_blob": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blocks_blob": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "checker_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+      "match": true,
+      "configurations": 375,
+      "progression_indices": 51375
+    },
+    "signed_priority": "Not newly verified; official read-only job queued.",
+    "native_local": "No lean or lake on PATH.",
+    "limitation": "No new native verdict. Normalized mergeability false is not evidence of actual conflict; no speculative rebase. No duplicate or premature dependent PR. Earlier CRT-window and short-cycle ZIPs confirmed present locally with original SHA256, not uploaded.",
     "root_proved": false
   }
 }
