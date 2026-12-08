@@ -78,9 +78,11 @@ if __name__=="__main__":
     args=cli.parse_args()
     src=json.loads(Path(args.source).read_text())
     model=src["model"]
-    templates=list(core["templates"](model))
-    assert len(templates)==640 and len(src["generic"])+6<17
+    axes=src.get("axis_two_old",False)
+    templates=list(core["combined_templates"](model,axes))
+    assert len(templates)==src["words"] and len(src["generic"])+6<17
     selected=[q for q in src["exceptional"] if args.all_fields or len(q["ids"])+len(src["generic"])+6>=17]
     grades=[grade_factor(q,templates,src["generic"],model,args.all_fields) for q in selected]
     print(json.dumps({"model":model,"generic_upper":len(src["generic"])+6,
                       "total_factors":src["factors"],"grades":grades},separators=(",",":")))
+
