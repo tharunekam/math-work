@@ -5,7 +5,8 @@ namespace W163.MultiplicityCorner
 theorem referenceComparison (u v r : Bool)
     (hu : (u ^^ r) = false) (hv : (v ^^ r) = false) :
     (u ^^ v) = false := by
-  cases u <;> cases v <;> cases r <;> decide at hu hv ⊢
+  revert hu hv
+  cases u <;> cases v <;> cases r <;> decide
 
 theorem referenceIff (u v r : Bool) :
     ((u ^^ r) = false ∧ (v ^^ r) = false) ↔ (u = r ∧ v = r) := by
