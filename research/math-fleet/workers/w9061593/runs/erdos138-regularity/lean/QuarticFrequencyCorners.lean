@@ -51,14 +51,15 @@ def quarticCornerNumerator {R : Type*} [CommRing R] (c : ℕ → R) (x : R) : �
   | 15 => c 7*x^4
   | _ => 0
 
+set_option maxHeartbeats 4000000 in
 /-- The m=3 instance of the polarization needed for Gowers' degree
 lowering. It covers every trilinear term simultaneously. This is an
 exact integer polynomial identity and hence holds in every commutative ring. -/
-set_option maxHeartbeats 4000000 in
 theorem quartic_frequency_corner_identity {R : Type*} [CommRing R] (c : ℕ → R) (x u v w y : R) :
     24*(y*trilinearFrequency c u v w) =
       ∑ j∈range 16, quarticCornerNumerator c (x+quarticCornerShift u v w y j) j := by
-  norm_num [Finset.sum_range_succ,trilinearFrequency,quarticCornerShift,quarticCornerNumerator] <;> ring
+  norm_num [Finset.sum_range_succ,trilinearFrequency,quarticCornerShift,quarticCornerNumerator]
+  ring
 
 /-- Dividing by 24 gives univariate phases on actual physical vertices.
 Their coefficients are common to all four-cubes and all basepoints. -/

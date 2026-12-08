@@ -28,6 +28,7 @@ theorem frequencyFiber_subset {X Y Ω : Type*} [Fintype X] (e : Y × X ≃ Ω)
   simp only [frequencyFiber,mem_filter,mem_univ,true_and] at hx ⊢
   exact h hx
 
+set_option maxHeartbeats 1600000 in
 theorem sum_frequency_fiber_sizes {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype Ω]
     (e : Y × X ≃ Ω) (A : Finset Ω) :
     (∑ y, (frequencyFiber e A y).card) = A.card := by
@@ -37,10 +38,11 @@ theorem sum_frequency_fiber_sizes {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fint
     simp [F,frequencyFiber,Finset.sum_boole]
   calc
     _ = ∑ y, ∑ x : X, F (e (y,x)) := by simp_rw [row]
-    _ = ∑ pair : Y × X, F (e pair) := (Fintype.sum_prod_type _).symm
+    _ = ∑ pair : Y × X, F (e pair) := (Fintype.sum_prod_type (fun pair : Y × X => F (e pair))).symm
     _ = ∑ w : Ω, F w := e.sum_comp F
     _ = _ := by simp [F,Finset.sum_boole]
 
+set_option maxHeartbeats 1600000 in
 /-- A dense family can be trimmed one coordinate at a time. The selected
 domain lies in the old domain, so all previous hereditary line laws survive.
 Only fibers containing at least half the average occupancy are modified. -/
@@ -61,7 +63,9 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
   have bar (y : Y) : ((frequencyFiber e A y).card:ℝ) ≤ α/2*q+(if y∈good then 1 else 0)*q := by
     by_cases hy : y∈good
     · rw [if_pos hy,one_mul]
-      have cap : ((frequencyFiber e A y).card:ℝ) ≤ q := by exact_mod_cast Finset.card_le_univ _
+      have cap : ((frequencyFiber e A y).card:ℝ) ≤ q := by
+        dsimp only [q]
+        exact_mod_cast Finset.card_le_univ (frequencyFiber e A y)
       exact cap.trans (le_add_of_nonneg_left (mul_nonneg (by positivity) q0))
     · rw [if_neg hy,zero_mul,add_zero]
       exact le_of_lt (lt_of_not_ge (fun h => hy (mem_filter.mpr ⟨mem_univ _,h⟩)))
@@ -69,7 +73,7 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
     exact_mod_cast sum_frequency_fiber_sizes e A
   have total := Finset.sum_le_sum (s:=univ) (fun y _ => bar y)
   have one : (∑ y : Y, if y∈good then (1:ℝ) else 0)=(good.card:ℝ) := by
-    simp [Finset.sum_boole]
+    simp
   have marked : (∑ y : Y, (if y∈good then (1:ℝ) else 0)*q)=(good.card:ℝ)*q := by
     rw [← sum_mul,one]
   rw [sumA,sum_add_distrib,marked] at total

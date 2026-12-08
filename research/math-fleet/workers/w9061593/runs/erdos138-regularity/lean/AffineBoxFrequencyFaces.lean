@@ -48,6 +48,7 @@ theorem affine_box_top_and_faces {R : Type*} [CommRing R] (m : ℕ)
     refine ⟨Fin.elim0,?_⟩
     intro w
     simp [axisPolynomialValue,axisPolynomialTop]
+    exact (one_mul (P : R)).symm
   | succ m ih =>
     let s := Fin.tail scale
     let b := Fin.tail offset
@@ -64,7 +65,7 @@ theorem affine_box_top_and_faces {R : Type*} [CommRing R] (m : ℕ)
       simp only [face,Fin.cons_zero,tail_zero_update]
     have tail (i : Fin m) : face i.succ (Function.update w i.succ 0)=
         scale 0*w 0*low i (Function.update (Fin.tail w) i 0) := by
-      simp [face,tail_succ_update]
+      simp only [face,Fin.cons_succ,tail_succ_update,Function.update_of_ne (Ne.symm (Fin.succ_ne_zero i))]
     have faces : (∑ i, face i (Function.update w i 0)) =
         (offset 0*terms P.1 (Fin.tail w)+terms P.2 (Fin.tail w))+
           (scale 0*w 0)*(∑ i, low i (Function.update (Fin.tail w) i 0)) := by
@@ -97,7 +98,8 @@ theorem progression_box_frequency_faces {p m : ℕ} [Fact p.Prime]
   intro j w
   have recover (i : Fin m) : q⁻¹*w i+ -(q⁻¹*start i)=j i := by
     dsimp [w]
-    field_simp [nonzero] <;> ring
+    field_simp [nonzero]
+    ring
   simpa only [recover,prod_const,card_univ,Fintype.card_fin] using eq w
 
 end E138Regularity.Higher

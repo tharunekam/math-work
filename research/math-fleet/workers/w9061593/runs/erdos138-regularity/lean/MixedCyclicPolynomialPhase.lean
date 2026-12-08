@@ -39,7 +39,7 @@ theorem natural_mixed_of_unit_constant {R : Type*} [CommRing R]
     mixedPhaseDifference (hs.map (fun a : ℕ => (a:R))) f x =
       (hs.map (fun a : ℕ => (a:R))).prod*c := by
   induction hs generalizing f x with
-  | nil => simpa only [mixedPhaseDifference,List.map_nil,List.prod_nil,one_mul] using unit x
+  | nil => simpa [mixedPhaseDifference] using unit x
   | cons a t ih =>
     let h := t.map (fun j:ℕ => (j:R))
     have tailUnit (y : R) : ((fwdDiff (1:R))^[t.length] (fwdDiff 1 f)) y=c := by
@@ -98,6 +98,6 @@ theorem normalized_cyclic_phase {p : ℕ} [Fact p.Prime] (hs : List (ZMod p))
   intro P
   dsimp only [P]
   rw [mixed_phase_constant_mul,mixed_phase_constant_mul,cyclic_mixed_power_affine hs x]
-  field_simp [valid] <;> ring
+  field_simp [valid]
 
 end E138Regularity.Higher

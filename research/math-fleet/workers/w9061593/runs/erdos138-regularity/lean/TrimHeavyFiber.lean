@@ -10,19 +10,20 @@ open scoped BigOperators Pointwise
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 
+set_option maxHeartbeats 1600000 in
 /-- An arbitrary previously retained fiber H can be trimmed without losing
 the chosen character graph. The lower bound is in terms of its current
-density and coefficient floor, and the returned domain is contained in H. -/
+OMA.AP4Counting.density and coefficient floor, and the returned domain is contained in H. -/
 theorem trim_heavy_frequency_fiber (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
     (H : Finset (ZMod p)) (φ : ZMod p → AddChar (ZMod p) ℂ)
-    (η : ℝ) (pos : 0 < η) (dense : η ≤ density H)
+    (η : ℝ) (pos : 0 < η) (dense : η ≤ OMA.AP4Counting.density H)
     (heavy : ∀ h ∈ H, η ≤ Complex.normSq (fourierCoeff (fun x => (derivative f h x : ℂ)) (φ h))) :
     ∃ D ⊆ H, IsAddFreimanHom 6 (D : Set (ZMod p)) Set.univ
         (fun h => AddChar.zmodAddEquiv.symm (φ h)) ∧
       η^1062*(p:ℝ) ≤ 3*(2:ℝ)^290*(D.card:ℝ) := by
   classical
-  have hs : η*density H ≤ derivativeSignal f H φ := by
-    unfold density derivativeSignal
+  have hs : η*OMA.AP4Counting.density H ≤ derivativeSignal f H φ := by
+    unfold OMA.AP4Counting.density derivativeSignal
     rw [Finset.mul_expect]
     apply Finset.expect_le_expect
     intro h _
@@ -30,7 +31,7 @@ theorem trim_heavy_frequency_fiber (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1
     · simpa only [indicator,if_pos hh,mul_one,derivative] using heavy h hh
     · simp [indicator,hh]
   have signal : η^2 ≤ derivativeSignal f H φ :=
-    (show η^2 ≤ η*density H by rw [pow_two]; exact mul_le_mul_of_nonneg_left dense pos.le).trans hs
+    (show η^2 ≤ η*OMA.AP4Counting.density H by rw [pow_two]; exact mul_le_mul_of_nonneg_left dense pos.le).trans hs
   have energy : η^8 ≤ graphQuadEnergy H φ := by
     calc
       _ = (η^2)^4 := by ring

@@ -18,7 +18,9 @@ private theorem remaining_incidences {X Y : Type*} [Fintype Y] [DecidableEq Y]
     have e : ((univ \ T).filter (fun y => y∈N x)) = N x \ T := by
       ext y
       simp [and_comm]
-    simp [Finset.sum_boole,e]
+    calc
+      _ = ((univ \\ T).filter (fun y => y∈N x)).card := by rw [Finset.sum_boole]
+      _ = _ := congrArg Finset.card e
   simp_rw [row]
   rw [sum_comm]
   simp_rw [col]
@@ -29,7 +31,7 @@ of falling factorials (N)_r/(s)_r. This estimate has no repeated rows,
 and holds through the full range r ≤ s ≤ N. -/
 theorem many_distinct_common_sections {X Y : Type*} [Fintype Y] [DecidableEq Y]
     (H : Finset X) (N : X → Finset Y) (s : ℕ) (cap : s ≤ Fintype.card Y)
-    (degree : ∀ x∈H, s≤(N x).card) (r : ℕ) (hr : r≤s) :
+    (degree : ∀ x∈H, s≤(N x).card) (r : ℕ) (hr : r≤ s) :
     ∃ (T : Finset Y) (U : Finset X), T.card=r ∧ U⊆H ∧
       H.card * s.descFactorial r ≤ U.card * (Fintype.card Y).descFactorial r ∧
       ∀ x∈U, T⊆N x := by

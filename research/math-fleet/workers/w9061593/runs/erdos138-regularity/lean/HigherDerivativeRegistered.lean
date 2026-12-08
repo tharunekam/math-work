@@ -38,7 +38,7 @@ theorem registered_derivative_orbits {k n M P : ℕ} (hk : 6 ≤ k) (hn : order 
     unfold order
     split_ifs <;> omega
   have delta := derivative_delta_bounds k
-  have size := registered_prime_pays (by exact_mod_cast hM : (1:ℝ) ≤ M)
+  have size := registered_prime_pays (p:=((P+1:ℕ):ℝ)) (k:=k) (by exact_mod_cast hM : (1:ℝ) ≤ M)
     (by exact_mod_cast (show M ≤ P+1 by omega)) res
   apply many_quadratic_orbits f (fun x => balanced_one_bound χ M x.val) delta.1
     (delta.2.trans (by norm_num)) size

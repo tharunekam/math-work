@@ -21,6 +21,7 @@ theorem shared_frequency_heavy {η : ℝ} {g : ZMod p → ℝ}
     η ≤ Complex.normSq (fourierCoeff (fun x => (g x : ℂ)) (sharedFrequency η g)) := by
   simpa only [sharedFrequency,dif_pos hit] using hit.choose_spec
 
+set_option maxHeartbeats 1600000 in
 /-- Inverse graph extraction with the character map prescribed in advance.
 The actual restriction of this map is a Freiman homomorphism of order six. -/
 theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
@@ -29,7 +30,7 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
     (selector : ∀ h, (∃ χ : AddChar (ZMod p) ℂ, δ^8/2 ≤ Complex.normSq
       (fourierCoeff (fun x => (derivative f h x : ℂ)) χ)) →
       δ^8/2 ≤ Complex.normSq (fourierCoeff (fun x => (derivative f h x : ℂ)) (φ h))) :
-    ∃ D : Finset (ZMod p), D.Nonempty ∧ (δ/2)^10000 ≤ density D ∧
+    ∃ D : Finset (ZMod p), D.Nonempty ∧ (δ/2)^10000 ≤ OMA.AP4Counting.density D ∧
       IsAddFreimanHom 6 (D : Set (ZMod p)) Set.univ (fun h => AddChar.zmodAddEquiv.symm (φ h)) ∧
       ∀ h ∈ D, δ^8/2 ≤ Complex.normSq (fourierCoeff (fun x => ((f x*f (x+h) : ℝ):ℂ))
         (φ h)) := by
@@ -39,8 +40,8 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
   obtain ⟨H,hH,hits⟩ := many_derivative_fourier f hf α hα hE
   have hφ (h : ZMod p) (hh : h ∈ H) : α/2 ≤ Complex.normSq
       (fourierCoeff (fun x => (derivative f h x : ℂ)) (φ h)) := selector h (hits h hh)
-  have hs : (α / 2) * density H ≤ derivativeSignal f H φ := by
-    unfold density derivativeSignal
+  have hs : (α / 2) * OMA.AP4Counting.density H ≤ derivativeSignal f H φ := by
+    unfold OMA.AP4Counting.density derivativeSignal
     rw [Finset.mul_expect]
     apply Finset.expect_le_expect
     intro h _
@@ -50,7 +51,7 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
   have hsquare : (α / 2) ^ 2 ≤ derivativeSignal f H φ := by
     calc
       (α / 2) ^ 2 = (α / 2) * (α / 2) := pow_two _
-      _ ≤ (α / 2) * density H := mul_le_mul_of_nonneg_left hH (by positivity)
+      _ ≤ (α / 2) * OMA.AP4Counting.density H := mul_le_mul_of_nonneg_left hH (by positivity)
       _ ≤ derivativeSignal f H φ := hs
   have hg : (α / 2) ^ 8 ≤ graphQuadEnergy H φ := by
     calc
