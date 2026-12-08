@@ -80,14 +80,13 @@ private theorem get_three {xs : List Nat} (len : 3 ≤ xs.length) (nd : xs.Nodup
   exact ⟨a,b,c,by simp,by simp,by simp,fun e => ha (by simp [e]),
     fun e => ha (by simp [e]),fun e => hb (by simp [e])⟩
 
-theorem three_of_certificate {P B qs n lo : Nat} {rows : List (Nat × Nat × Nat)}
+theorem three_of_marked_bit {P B qs n : Nat} {rows : List (Nat × Nat × Nat)}
     (h0 : P.testBit 0 = false) (h1 : P.testBit 1 = false) (h2 : P.testBit 2 = false)
     (cut : B < qs^2) (factors : (List.range qs).all (factorTest P B) = true)
     (labels : rows.all Core.rowTest = true) (nd : (rows.map Prod.fst).Nodup)
-    (cover : (((marks P (rows.map Prod.fst)).three ||| (2^lo-1)) &&& (2^(B+1)-1)) =
-      2^(B+1)-1) (hl : lo ≤ n) (hn : n ≤ B) :
+    (hit : (marks P (rows.map Prod.fst)).three.testBit n = true) (hn : n ≤ B) :
     ∃ p q r, p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ PrimeWitness n p ∧ PrimeWitness n q ∧ PrimeWitness n r := by
-  have h := (marks_spec P n (rows.map Prod.fst)).2.2.mp (interval_bits cover hl hn)
+  have h := (marks_spec P n (rows.map Prod.fst)).2.2.mp hit
   have nd' : (successes P n (rows.map Prod.fst)).Nodup := nd.filter _
   obtain ⟨a,b,c,ha,hb,hc,ab,ac,bc⟩ := get_three h nd'
   obtain ⟨al,pa⟩ := witness_of_specific_shift h0 h1 h2 cut factors labels hn ha
@@ -95,7 +94,17 @@ theorem three_of_certificate {P B qs n lo : Nat} {rows : List (Nat × Nat × Nat
   obtain ⟨cl,pc⟩ := witness_of_specific_shift h0 h1 h2 cut factors labels hn hc
   exact ⟨n-a,n-b,n-c,by omega,by omega,by omega,pa,pb,pc⟩
 
+theorem three_of_certificate {P B qs n lo : Nat} {rows : List (Nat × Nat × Nat)}
+    (h0 : P.testBit 0 = false) (h1 : P.testBit 1 = false) (h2 : P.testBit 2 = false)
+    (cut : B < qs^2) (factors : (List.range qs).all (factorTest P B) = true)
+    (labels : rows.all Core.rowTest = true) (nd : (rows.map Prod.fst).Nodup)
+    (cover : (((marks P (rows.map Prod.fst)).three ||| (2^lo-1)) &&& (2^(B+1)-1)) =
+      2^(B+1)-1) (hl : lo ≤ n) (hn : n ≤ B) :
+    ∃ p q r, p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ PrimeWitness n p ∧ PrimeWitness n q ∧ PrimeWitness n r :=
+  three_of_marked_bit h0 h1 h2 cut factors labels nd (interval_bits cover hl hn) hn
+
 #print axioms marks_spec
 #print axioms witness_of_specific_shift
+#print axioms three_of_marked_bit
 #print axioms three_of_certificate
 end A154258.Bits.Multiplicity

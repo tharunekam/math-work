@@ -72,7 +72,7 @@ namespace A154258.Bits.Cert4004000.WindowCert
 open A154258.Bits.Windows
 
 theorem all_bits (n : Nat) (lo : 12 ≤ n) (hi : n ≤ 4004000) :
-    (fullMarks P (rows.map Prod.fst)).three.testBit n = true := by
+    (A154258.Bits.Multiplicity.marks P (rows.map Prod.fst)).three.testBit n = true := by
   by_cases h31_2031628 : n < 2031628
   · by_cases h15_983052 : n < 983052
     · by_cases h7_458764 : n < 458764

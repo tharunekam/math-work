@@ -41,26 +41,26 @@ theorem window_cons (P base width u : Nat) (us : List Nat) :
   simp [windowMarks, List.foldl_append]
 
 theorem window_spec (P base width i : Nat) (hi : i<width) (us : List Nat) :
-    (windowMarks P base width us).one.testBit i = (fullMarks P us).one.testBit (base+i) ∧
-    (windowMarks P base width us).two.testBit i = (fullMarks P us).two.testBit (base+i) ∧
-    (windowMarks P base width us).three.testBit i = (fullMarks P us).three.testBit (base+i) := by
+    (windowMarks P base width us).one.testBit i = (A154258.Bits.Multiplicity.marks P us).one.testBit (base+i) ∧
+    (windowMarks P base width us).two.testBit i = (A154258.Bits.Multiplicity.marks P us).two.testBit (base+i) ∧
+    (windowMarks P base width us).three.testBit i = (A154258.Bits.Multiplicity.marks P us).three.testBit (base+i) := by
   induction us with
-  | nil => simp [windowMarks, fullMarks, Multiplicity.marks, Nat.zero_testBit]
+  | nil => simp [windowMarks, Multiplicity.marks, Nat.zero_testBit]
   | cons u us ih =>
-    simp only [window_cons, fullMarks, Multiplicity.marks, stepBits, Nat.testBit_or, Nat.testBit_and,
+    simp only [window_cons, Multiplicity.marks, stepBits, Nat.testBit_or, Nat.testBit_and,
       window_bit hi, ih.1, ih.2.1, ih.2.2, and_self]
 
 theorem global_of_window {P base width n : Nat} {us : List Nat}
     (good : (windowMarks P base width us).three = 2^width-1)
-    (lo : base ≤ n) (hi : n<base+width) : (fullMarks P us).three.testBit n = true := by
+    (lo : base ≤ n) (hi : n<base+width) : (A154258.Bits.Multiplicity.marks P us).three.testBit n = true := by
   have inside : n-base<width := by omega
   have same := (window_spec P base width (n-base) inside us).2.2
   rw [good,Nat.testBit_two_pow_sub_one] at same
   simpa [inside,show base+(n-base)=n by omega] using same.symm
 
 theorem global_mask {P bound start : Nat} {us : List Nat}
-    (good : ∀ n, start≤n → n≤bound → (fullMarks P us).three.testBit n = true) :
-    (((fullMarks P us).three ||| (2^start-1)) &&& (2^(bound+1)-1)) = 2^(bound+1)-1 := by
+    (good : ∀ n, start≤n → n≤bound → (A154258.Bits.Multiplicity.marks P us).three.testBit n = true) :
+    (((A154258.Bits.Multiplicity.marks P us).three ||| (2^start-1)) &&& (2^(bound+1)-1)) = 2^(bound+1)-1 := by
   apply Nat.eq_of_testBit_eq
   intro n
   simp only [Nat.testBit_and,Nat.testBit_or,Nat.testBit_two_pow_sub_one]
