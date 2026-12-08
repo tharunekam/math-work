@@ -241,6 +241,8 @@ function strengthenedTwelve(roots,bits,limit,useFrames=false){
   }
   return records;
 }
+module.exports={radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,circlePtolemyCheck};
+if(require.main===module){
 const fs=require("node:fs");
 const [offset=0,shards=1,limit=3000]=process.argv.slice(2,5).map(Number);
 const useFrames=process.argv[5]==="frames";
@@ -253,3 +255,5 @@ for(let i=offset;i<graphs.length;i+=shards){
   console.log(JSON.stringify({i,...row}));
 }
 console.log(JSON.stringify({offset,shards,limit,seen,closed,remaining:seen-closed}));
+
+}
