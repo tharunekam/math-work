@@ -1,0 +1,125 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "session": "sess-20261208-2231-4844",
+  "git_commit": "d58efe05541a78805c7ecf6ae1614a503326fe51",
+  "scope": "The seven literal strict inequalities were checked separately. Sharpness concerns paths avoiding one specified forbidden value. No primality property is asserted for the bypass paths.",
+  "modules": {
+    "PrimePathExamples": {
+      "source_sha256": "a6756b820370fae512de79a8e1e7610932473af69cd5624d9fdebc833b87a34a",
+      "staged_sha256": "30ff567995b9fcd2fb47d58ba57052e3da724734efc2b1e156a258d6f0d181fc",
+      "object_sha256": "d45936d94a0add897fcd9eb090665c9ff3e40f1de70b565d0e68e8e929238a3d",
+      "imports": [
+        "Init.Data.Nat",
+        "Init.Data.Int.OfNat",
+        "Init.Data.AC",
+        "Init.Omega",
+        "Init.Tactics"
+      ]
+    },
+    "PrimePathSeedBounds": {
+      "source_sha256": "610ebb3b8268ae02098078f4dc50d288f2a3ca964d04b3f793482fc829ec94f6",
+      "staged_sha256": "1c77fd9242f2698ffba8654feba51cd69c58e251c9d5fcd27f7ae3c1e8e9cd8b",
+      "object_sha256": "f7aaf4f6b7b709d9f0dbb6dc31ba098dac376589e2f1e550a809a832976f4279",
+      "imports": [
+        "PrimePathBound",
+        "PrimePathExamples"
+      ]
+    },
+    "PrimePathSharpness": {
+      "source_sha256": "e48e8bc807a355cf11f314b3122ac7fb4c16de814a504d50267e306d1ba6c445",
+      "staged_sha256": "29f12e9651e115d46fada7b9b4bf10c704ef1c2e9aae513ba53b504f85fe11ab",
+      "object_sha256": "e5277b9acec4a3a9137648c211b0d0a8470de8beef8f5aa4cd980cccecfe4922",
+      "imports": [
+        "PrimePathBound"
+      ]
+    }
+  },
+  "audit": "prelude\nimport PrimePathSeedBounds\nimport PrimePathSharpness\nopen BranchPathGain BranchPathTail PrimePathBarrier PrimePathExamples\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 3 ss) :\n    eulerNumerator 3 ss * 9 < eulerDenominator 3 ss * 16 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 3) (A := 16) (B := 9) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 5 ss) :\n    eulerNumerator 5 ss * 3 < eulerDenominator 5 ss * 4 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 5) (A := 4) (B := 3) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 7 ss) :\n    eulerNumerator 7 ss * 25 < eulerDenominator 7 ss * 32 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 7) (A := 32) (B := 25) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 19 ss) :\n    eulerNumerator 19 ss * 29 < eulerDenominator 19 ss * 32 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 19) (A := 32) (B := 29) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 31 ss) :\n    eulerNumerator 31 ss * 121 < eulerDenominator 31 ss * 128 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 31) (A := 128) (B := 121) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 223 ss) :\n    eulerNumerator 223 ss * 445 < eulerDenominator 223 ss * 448 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 223) (A := 448) (B := 445) (by decide) ss hall\n\nexample (ss : List Step) (hall : AllVertices PrimeVertex 607 ss) :\n    eulerNumerator 607 ss * 2425 < eulerDenominator 607 ss * 2432 :=\n  PrimePathSeedBounds.seven_seed_caps (p := 607) (A := 2432) (B := 2425) (by decide) ss hall\n\n#print axioms PrimePathSeedBounds.prime_path_cap\n#print axioms PrimePathSeedBounds.seven_seed_caps\n#print axioms PrimePathSharpness.bypass_vertices\n#print axioms PrimePathSharpness.euler_telescopes\n#print axioms PrimePathSharpness.bypass_ratio\n#print axioms PrimePathSharpness.cofinal_below_cap\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathExamples.olean",
+        "PrimePathExamples.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathExamples"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathExamples\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathSeedBounds.olean",
+        "PrimePathSeedBounds.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathSeedBounds"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathSeedBounds\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathSharpness.olean",
+        "PrimePathSharpness.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathSharpness"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathSharpness\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "CapsAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathSeedBounds.prime_path_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSeedBounds.seven_seed_caps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.bypass_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.euler_telescopes' depends on axioms: [propext, Quot.sound]\n'PrimePathSharpness.bypass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.cofinal_below_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "verdict": "passed"
+}

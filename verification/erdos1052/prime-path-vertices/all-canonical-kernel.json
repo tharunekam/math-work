@@ -1,0 +1,746 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "session": "sess-20261208-2231-4844",
+  "git_commit": "d58efe05541a78805c7ecf6ae1614a503326fe51",
+  "scope": "All 17 canonical project modules, all original declaration and proof bodies, with explicit narrower imports. New independent replay of every project kernel, all 33 original named axioms audited together.",
+  "modules": {
+    "UnarySupplierPath": {
+      "source_sha256": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+      "staged_sha256": "0e65cf94a8d9279bcf9c17ce46709c934936d6c03d49a801c9e6439c985fb981",
+      "object_sha256": "8566855c204c6eeea5ae399e459ec0131bbbba8645ffb090d0cdf1092e0d5810",
+      "imports": [
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Int.Pow",
+        "Init.Data.AC",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.Nat.Range",
+        "Init.Omega",
+        "Init.Tactics"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "UnarySupplierPath.olean",
+          "UnarySupplierPath.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "BranchPathGain": {
+      "source_sha256": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a",
+      "staged_sha256": "d456b53c34c37566deccf410ccf7ab82dee0b0030104003a9b8a7ae374a6fc24",
+      "object_sha256": "4ee7317cc42afc158a276b5b0b1533ab00fe89b2f6a93a7e8a0c6c098d039a95",
+      "imports": [
+        "UnarySupplierPath"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathGain.olean",
+          "BranchPathGain.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "BranchMultiplierInterval": {
+      "source_sha256": "1f3e63319820f019e867d637751ba960d57352317875148b40929e6793da0e73",
+      "staged_sha256": "57d5566a64c0d66660f327bfddd76165da3d1dbf97ee05f26d2e95d141d1c17a",
+      "object_sha256": "0ac73ff5386d24496d2232614150fcbc7eedf908002dd8e81d205d190795ba48",
+      "imports": [
+        "BranchPathGain"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchMultiplierInterval.olean",
+          "BranchMultiplierInterval.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "BranchPathTail": {
+      "source_sha256": "73868600be3352a329d167b866d707dd89b384343d07f02346f378fbed3de4d3",
+      "staged_sha256": "cde1c92450f959d250bf938d03ffdf8e10623512cb292a12113aaaf2966254fb",
+      "object_sha256": "2fdb7aae329b67f2ab82bb0c4a8bfb34fd77a8a2b6bc896c3217c0fc348280fe",
+      "imports": [
+        "BranchPathGain"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "BranchPathTail.olean",
+          "BranchPathTail.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathBarrier": {
+      "source_sha256": "4deada5d2366e64c29353ab2ae59105aa3e47be6485c884252f5013aafdd873e",
+      "staged_sha256": "8c678dba36aa35b8455f0ea1b87fa2e3e01b466b2862e15c791a4e11d3393512",
+      "object_sha256": "3d118ba186fba9d99a442ed1ff1595d2b7c1787dbebebe70ce7a4d3e5022fb7f",
+      "imports": [
+        "BranchMultiplierInterval"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathBarrier.olean",
+          "PrimePathBarrier.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathEulerLoss": {
+      "source_sha256": "c03974114a779c4e17a4ba810a4f53470eba3e5b86e18f4e3d029646b67a503b",
+      "staged_sha256": "0dc1b351badf827551c7b09bae225d571e6d5ab530415f61e44c07db26baf413",
+      "object_sha256": "6a3cd3dfec6b6130b3a050685e7bc2de8343c42663128ae8a1594e2e89c11436",
+      "imports": [
+        "BranchPathTail",
+        "BranchMultiplierInterval"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathEulerLoss.olean",
+          "PrimePathEulerLoss.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathFiniteEuler": {
+      "source_sha256": "d09b7f6cacbd57332878346b05bbe226b31b5e074546c6530ff79c2c2f1b2220",
+      "staged_sha256": "e48026f37ca02619bc8c6b52df9e4d4698179c1b838ed3b76a3e99477cb4efcf",
+      "object_sha256": "6ee79f6a5ff8203f783e97a76d81b2d3c4cb59e8e5fde53956f1cda53a8f0a0f",
+      "imports": [
+        "BranchPathTail",
+        "Init.Grind",
+        "Init.GrindInstances",
+        "Init.Data.Int.OfNat"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathFiniteEuler.olean",
+          "PrimePathFiniteEuler.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathBound": {
+      "source_sha256": "df0556b212dc7cbc2a800aa813ce85b68d8decb54edd12ab136a9549daf7a4b1",
+      "staged_sha256": "44199cf868aa321428b084697f461d7f452ff1a42754a5865d4c19096d453753",
+      "object_sha256": "3059a7496ad787667787f729518dcd2641b2076da4f62f7d253e2a3c3962d0f2",
+      "imports": [
+        "PrimePathBarrier",
+        "PrimePathFiniteEuler",
+        "PrimePathEulerLoss"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathBound.olean",
+          "PrimePathBound.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathExamples": {
+      "source_sha256": "a6756b820370fae512de79a8e1e7610932473af69cd5624d9fdebc833b87a34a",
+      "staged_sha256": "30ff567995b9fcd2fb47d58ba57052e3da724734efc2b1e156a258d6f0d181fc",
+      "object_sha256": "d45936d94a0add897fcd9eb090665c9ff3e40f1de70b565d0e68e8e929238a3d",
+      "imports": [
+        "Init.Data.Nat",
+        "Init.Data.Int.OfNat",
+        "Init.Data.AC",
+        "Init.Omega",
+        "Init.Tactics"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathExamples.olean",
+          "PrimePathExamples.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathCyclotomic": {
+      "source_sha256": "2f37a11ba3ba77d5979039503e3fe0e36f4d42c909c5dc56d1c283d80bde3bbe",
+      "staged_sha256": "c70711e1cc280d94a6cafb27471c6acd345b9e5dbbf39b1e46f15720080470d6",
+      "object_sha256": "98947d954e963990b325defb0a39a61da7d6d169599ea4167d6f3f4cfc0b8101",
+      "imports": [
+        "PrimePathBound"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathCyclotomic.olean",
+          "PrimePathCyclotomic.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathSingleTerminal": {
+      "source_sha256": "7bcde903f15deef9d32db64adf785f35a3c35d6bf3d993a7e5888586560affa4",
+      "staged_sha256": "3a1f6a8035a5e973069a3fc36c562e8020b056b1200bad10ba5f960ebf579a75",
+      "object_sha256": "154231ec8c81c01e9e5f83431fbbe98a6ba21ac8a7a75f3e36a98ca4c805d6df",
+      "imports": [
+        "PrimePathCyclotomic"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathSingleTerminal.olean",
+          "PrimePathSingleTerminal.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathSeedBounds": {
+      "source_sha256": "610ebb3b8268ae02098078f4dc50d288f2a3ca964d04b3f793482fc829ec94f6",
+      "staged_sha256": "1c77fd9242f2698ffba8654feba51cd69c58e251c9d5fcd27f7ae3c1e8e9cd8b",
+      "object_sha256": "f7aaf4f6b7b709d9f0dbb6dc31ba098dac376589e2f1e550a809a832976f4279",
+      "imports": [
+        "PrimePathBound",
+        "PrimePathExamples"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathSeedBounds.olean",
+          "PrimePathSeedBounds.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathSharpness": {
+      "source_sha256": "e48e8bc807a355cf11f314b3122ac7fb4c16de814a504d50267e306d1ba6c445",
+      "staged_sha256": "29f12e9651e115d46fada7b9b4bf10c704ef1c2e9aae513ba53b504f85fe11ab",
+      "object_sha256": "e5277b9acec4a3a9137648c211b0d0a8470de8beef8f5aa4cd980cccecfe4922",
+      "imports": [
+        "PrimePathBound"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathSharpness.olean",
+          "PrimePathSharpness.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathAllExponents": {
+      "source_sha256": "9efd8829a631d22883252916480aad51893d829b93d6891a255b7c5735236b0c",
+      "staged_sha256": "0088ee233ae17ba54c05b66b4bcc71937eee7a0cb3ae4f2acfb6e775fa3b8574",
+      "object_sha256": "a0ba4d4912f44a8140793abdcb17d99824fe0aa26a9e23c5dc2eed42b83d64c8",
+      "imports": [
+        "PrimePathSingleTerminal"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathAllExponents.olean",
+          "PrimePathAllExponents.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathFour": {
+      "source_sha256": "b008bec6e8efa392a0827c64dc969cb1f6a2d680b1810b8c5aacfd7b9aa77e90",
+      "staged_sha256": "968f11c13f09ce247101e927b05b0c5dac9d446ccc8fee15edb79c18d84dcc13",
+      "object_sha256": "41d1da37a18d0decf7f8ccb5d92f125515fac6e432d53d8e01fbdbcd065b0607",
+      "imports": [
+        "PrimePathCyclotomic"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathFour.olean",
+          "PrimePathFour.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathTwo": {
+      "source_sha256": "383d068a64163ada0e071a3f2ef1e62b2f9b73df9c45176923291f6e208410be",
+      "staged_sha256": "0926faf6f09f3f6064820f37c566730e569d98e36cfb3c31cd22d758dddedcfc",
+      "object_sha256": "8c307e44832e32ba83147b473354ebc3043c24fc02ad96606a24896dfb5e2594",
+      "imports": [
+        "PrimePathCyclotomic"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathTwo.olean",
+          "PrimePathTwo.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "PrimePathClassification": {
+      "source_sha256": "03a895680acdf628f42f8656c07fc97a2a59fb3e64dc9d9d840dfdcbc48c8502",
+      "staged_sha256": "4df9d065ddfd9daa11222d5451b1e23f95915834fbd2e69364e65e70aa8785d4",
+      "object_sha256": "b2a5edd914847dacdbe6dbb8b469c7994491d5af54e54d1f1371ef3e1b693260",
+      "imports": [
+        "PrimePathAllExponents",
+        "PrimePathFour",
+        "PrimePathTwo"
+      ],
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimePathClassification.olean",
+          "PrimePathClassification.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "UnarySupplierPath"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying UnarySupplierPath\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BranchPathGain"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying BranchPathGain\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BranchMultiplierInterval"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying BranchMultiplierInterval\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "BranchPathTail"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying BranchPathTail\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathBarrier"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathBarrier\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathEulerLoss"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathEulerLoss\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathFiniteEuler"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathFiniteEuler\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathBound"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathBound\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathExamples"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathExamples\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathCyclotomic"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathCyclotomic\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathSingleTerminal"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathSingleTerminal\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathSeedBounds"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathSeedBounds\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathSharpness"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathSharpness\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathAllExponents"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathAllExponents\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathFour"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathFour\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathTwo"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathTwo\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathClassification"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying PrimePathClassification\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "FullNamedAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'PrimePathBarrier.endpoint_of_factors_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathBarrier.first_departure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathEulerLoss.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathEulerLoss.marked_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathEulerLoss.uniform_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathFiniteEuler.finite_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathBound.euler_lt_at_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathExamples.fermat_dvd' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.dvd_of_return' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.fermat_return' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.first_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathExamples.seed19' depends on axioms: [propext, Quot.sound]\n'PrimePathCyclotomic.ratio_ge_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathCyclotomic.odd_power_four' depends on axioms: [propext, Quot.sound]\n'PrimePathCyclotomic.depth_two_divisor' depends on axioms: [propext, Quot.sound]\n'PrimePathCyclotomic.single_path_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathCyclotomic.odd_four_power_single_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSingleTerminal.critical_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSingleTerminal.ratio_lt_of_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSingleTerminal.odd_part_excludes_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSeedBounds.prime_path_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSeedBounds.seven_seed_caps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.bypass_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.euler_telescopes' depends on axioms: [propext, Quot.sound]\n'PrimePathSharpness.bypass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathSharpness.cofinal_below_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathAllExponents.all_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathFour.below_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathFour.at_third_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathFour.third_witness' depends on axioms: [propext]\n'PrimePathTwo.gap_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathClassification.classified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathClassification.even_binary_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "prelude\nimport PrimePathSeedBounds\nimport PrimePathSharpness\nimport PrimePathClassification\n\n#print axioms PrimePathBarrier.endpoint_of_factors_two\n#print axioms PrimePathBarrier.first_departure\n#print axioms PrimePathEulerLoss.prefix_bound\n#print axioms PrimePathEulerLoss.marked_loss\n#print axioms PrimePathEulerLoss.uniform_loss\n#print axioms PrimePathFiniteEuler.finite_length_bound\n#print axioms PrimePathBound.euler_lt_at_forbidden\n#print axioms PrimePathExamples.fermat_dvd\n#print axioms PrimePathExamples.dvd_of_return\n#print axioms PrimePathExamples.fermat_return\n#print axioms PrimePathExamples.first_composite\n#print axioms PrimePathExamples.seed19\n#print axioms PrimePathCyclotomic.ratio_ge_barrier\n#print axioms PrimePathCyclotomic.odd_power_four\n#print axioms PrimePathCyclotomic.depth_two_divisor\n#print axioms PrimePathCyclotomic.single_path_lt\n#print axioms PrimePathCyclotomic.odd_four_power_single_path\n#print axioms PrimePathSingleTerminal.critical_divisor\n#print axioms PrimePathSingleTerminal.ratio_lt_of_forbidden\n#print axioms PrimePathSingleTerminal.odd_part_excludes_path\n#print axioms PrimePathSeedBounds.prime_path_cap\n#print axioms PrimePathSeedBounds.seven_seed_caps\n#print axioms PrimePathSharpness.bypass_vertices\n#print axioms PrimePathSharpness.euler_telescopes\n#print axioms PrimePathSharpness.bypass_ratio\n#print axioms PrimePathSharpness.cofinal_below_cap\n#print axioms PrimePathAllExponents.all_exponents\n#print axioms PrimePathFour.below_fifth\n#print axioms PrimePathFour.at_third_iff\n#print axioms PrimePathFour.third_witness\n#print axioms PrimePathTwo.gap_at_three\n#print axioms PrimePathClassification.classified\n#print axioms PrimePathClassification.even_binary_prime_power\n",
+  "axioms": {
+    "PrimePathBarrier.endpoint_of_factors_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathBarrier.first_departure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.marked_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.uniform_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFiniteEuler.finite_length_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathBound.euler_lt_at_forbidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.fermat_dvd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.dvd_of_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.fermat_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.first_composite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.seed19": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.ratio_ge_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.odd_power_four": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.depth_two_divisor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.single_path_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.odd_four_power_single_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.critical_divisor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.ratio_lt_of_forbidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.odd_part_excludes_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSeedBounds.prime_path_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSeedBounds.seven_seed_caps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.bypass_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.euler_telescopes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.bypass_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.cofinal_below_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathAllExponents.all_exponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFour.below_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFour.at_third_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFour.third_witness": [
+      "propext"
+    ],
+    "PrimePathTwo.gap_at_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathClassification.classified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathClassification.even_binary_prime_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verdict": "passed"
+}
