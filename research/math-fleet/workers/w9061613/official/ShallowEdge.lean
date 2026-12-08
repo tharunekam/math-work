@@ -1,5 +1,6 @@
 import PairedWalks
 import ShallowAll
+import ShortFlags
 namespace PentominoPhysical
 open OMA.S_oeis_a214294
 open PentominoShallowDiagonal
@@ -28,7 +29,7 @@ theorem shallow_mask {i : Nat} (hi : i<194) (H : Nat × Nat → Prop) (x : Nat)
     classical
     simp [rowMask,PentominoSector18.Encode.gather_bit,small,bit]
 
-theorem physical_shallow_edge {n i q : Nat} (large : 41≤n) (kind : i<194) (ordinary : q<4)
+theorem physical_shallow_edge {n i q : Nat} (large : 30≤n) (kind : i<194) (ordinary : q<4)
     {F : Finset (Finset (Nat × Nat))} (pack : IsPacking n F)
     (near : ∀ x<n-15, ∀ y<5, defect (n:=n) F (x,y) ↔ (bits i x).testBit y=true)
     (far : ∀ x<13, ∀ y<5, defect (n:=n) F (flipPoint n (x,y)) ↔ (bits (double q) x).testBit y=true)
@@ -42,7 +43,10 @@ theorem physical_shallow_edge {n i q : Nat} (large : 41≤n) (kind : i<194) (ord
   have lin := phase_member (checked_flags kind).1 L z path
   have rin := phase_member (checked_flags rightType).1 R w back
   have ri : R 13∈fronts (double q) 13 := by simpa [rep] using rin
-  exact edge_flag large ordinary (checked_flags kind).2 lin ri join
+  by_cases big : 41≤n
+  · exact edge_flag big ordinary (checked_flags kind).2 lin ri join
+  · have idx : rep (n-15)=n-15 := by unfold rep; split <;> omega
+    exact finite_edge kind ordinary large (by omega) (by simpa only [idx] using lin) ri join
 
 end PentominoPhysical
 #print axioms PentominoPhysical.physical_shallow_edge
