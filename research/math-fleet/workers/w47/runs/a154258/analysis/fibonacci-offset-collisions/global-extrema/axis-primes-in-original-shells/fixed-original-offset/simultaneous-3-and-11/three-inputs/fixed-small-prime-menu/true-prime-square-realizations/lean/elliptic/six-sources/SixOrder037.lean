@@ -1,0 +1,56 @@
+import ElementaryOrder
+import SixOrder001
+import SixOrder029
+import SixOrder005
+import SixOrder030
+import SixOrder031
+import SixOrder032
+import SixOrder036
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.SixPrimeGraph
+open A154258.Elliptic A154258.KernelPratt A154258.Pocklington
+
+
+theorem prime_9953432534723301033130631 : Nat.Prime 9953432534723301033130631 := by
+  apply prime_from_factor_list (F:=9953432534723301033130630) (w:=7) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [2,5,7,13,163,1861,36057657339201451] (by decide +kernel)
+  · intro p mem
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact prime_2
+    · exact prime_5
+    · exact prime_7
+    · exact prime_13
+    · exact prime_163
+    · exact prime_1861
+    · exact prime_36057657339201451
+  · exact power_one (lowBits 86 9953432534723301033130630) (by decide +kernel) (by decide +kernel)
+  · intro p mem
+    have check_2 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/2)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/2) 4976716267361650516565315 (lowBits 86 (9953432534723301033130630/2)) (by decide +kernel) (by decide +kernel)
+    have check_5 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/5)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/5) 3141593495412225435899194 (lowBits 86 (9953432534723301033130630/5)) (by decide +kernel) (by decide +kernel)
+    have check_7 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/7)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/7) 8465120660538141988312479 (lowBits 86 (9953432534723301033130630/7)) (by decide +kernel) (by decide +kernel)
+    have check_13 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/13)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/13) 1819255505549625820384183 (lowBits 86 (9953432534723301033130630/13)) (by decide +kernel) (by decide +kernel)
+    have check_163 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/163)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/163) 1375918301591608916522147 (lowBits 86 (9953432534723301033130630/163)) (by decide +kernel) (by decide +kernel)
+    have check_1861 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/1861)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/1861) 2664165336530849467979083 (lowBits 86 (9953432534723301033130630/1861)) (by decide +kernel) (by decide +kernel)
+    have check_36057657339201451 : ∃ v : ZMod 9953432534723301033130631, ((7 : ZMod 9953432534723301033130631)^(9953432534723301033130630/36057657339201451)-1)*v=1 :=
+      unit_check 9953432534723301033130631 7 (9953432534723301033130630/36057657339201451) 6403898527993286746211417 (lowBits 86 (9953432534723301033130630/36057657339201451)) (by decide +kernel) (by decide +kernel)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact check_2
+    · exact check_5
+    · exact check_7
+    · exact check_13
+    · exact check_163
+    · exact check_1861
+    · exact check_36057657339201451
+
+#print axioms prime_9953432534723301033130631
+end A154258.SixPrimeGraph

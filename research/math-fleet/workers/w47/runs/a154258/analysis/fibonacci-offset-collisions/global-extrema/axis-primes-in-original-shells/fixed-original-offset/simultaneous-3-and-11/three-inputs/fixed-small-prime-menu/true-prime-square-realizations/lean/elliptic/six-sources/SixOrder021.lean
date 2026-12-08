@@ -1,0 +1,26 @@
+import ElementaryOrder
+import SixOrder020
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.SixPrimeGraph
+open A154258.Elliptic A154258.KernelPratt A154258.Pocklington
+
+
+theorem prime_5294086480997011483316200386429275533 : Nat.Prime 5294086480997011483316200386429275533 := by
+  apply prime_from_factor_list (F:=66919599445303531583) (w:=3504156304874516131883646854420091602) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [66919599445303531583] (by decide +kernel)
+  · intro p mem
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    subst p
+    exact prime_66919599445303531583
+  · exact power_one (lowBits 68 66919599445303531583) (by decide +kernel) (by decide +kernel)
+  · intro p mem
+    have check_66919599445303531583 : ∃ v : ZMod 5294086480997011483316200386429275533, ((3504156304874516131883646854420091602 : ZMod 5294086480997011483316200386429275533)^(66919599445303531583/66919599445303531583)-1)*v=1 :=
+      unit_check 5294086480997011483316200386429275533 3504156304874516131883646854420091602 (66919599445303531583/66919599445303531583) 957491634991237891177951567303363870 (lowBits 68 (66919599445303531583/66919599445303531583)) (by decide +kernel) (by decide +kernel)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    subst p
+    exact check_66919599445303531583
+
+#print axioms prime_5294086480997011483316200386429275533
+end A154258.SixPrimeGraph
