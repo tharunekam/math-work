@@ -33,6 +33,21 @@ MODULES = {
     "FiniteControlAction": 3,
     "WordCharacterCoordinates": 2,
     "FaithfulControl": 4,
+    "CharacterPairing": 3,
+    "ExactWidthTwo": 4,
+    "PhysicalStrip": 4,
+    "DyadicGate": 3,
+    "MeasuredNormalForm": 3,
+    "PhysicalMaskBridge": 3,
+    "PhysicalGateNecessity": 3,
+    "PhysicalSpanning": 1,
+    "DrivenMapNormal": 4,
+    "LegalMaskCount": 4,
+    "DrivenWordCoordinates": 2,
+    "ControlsDetectCharacters": 2,
+    "AffinePhysicalSpanning": 1,
+    "DyadicClockPadding": 1,
+    "LegalMaskDistinct": 2,
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
