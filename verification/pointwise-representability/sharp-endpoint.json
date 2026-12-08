@@ -1,0 +1,59 @@
+{
+  "verified_utc": "2026-12-08T06:37:46.942221+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "lemmas/SunMultiplicativeCrossing.lean": "c52100026fb7258774d7efcda3f99de8c5c96e6e61d99ffb9a0efe0468189921",
+    "lemmas/SunPowerApproximation.lean": "ec3c8a7fe6052369226799d5c1ed3303a757b340572937fae03384f81fa0cb81",
+    "lemmas/SunBalancedPowers.lean": "75adc1af3cef4b64ac614206e9a365e06dd283e2e565bb404dd1f459d0d93073",
+    "lemmas/SunPrimitiveOffsetBound.lean": "a1d6f83dbca8c687426c54129607fbacedf1c1b9f3607298a6c9ad6918a11c3e",
+    "lemmas/SunPrimitiveOffsetSharp.lean": "e45084801a7c7d71e38968d3bce2a0229c5aabaf08aafcfc5ce66b0adef3da3c",
+    "lemmas/SunSharpSlack.lean": "29e1618b299c50d7d31d0b2af4bc3d5cf0304062d44d801cc9eb0be6f968cea1",
+    "lemmas/SunStrictOffsetBound.lean": "5768c9ed22535ec43dab374ca4469c2726b6d26adcbb058859b78c7adebb0193",
+    "lemmas/SunGapEndpoint.lean": "bfecaaa07af54d2f87f88315166184a8db0f53a764169365623fdaa1af0ea00c"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunStrictOffsetBound.olean",
+        "lemmas/SunStrictOffsetBound.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunStrictOffsetBound.exists_large_offset' depends on axioms: [propext, Quot.sound]\n'SunStrictOffsetBound.strict_upper' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunStrictOffsetBound"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunGapEndpoint.olean",
+        "lemmas/SunGapEndpoint.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunGapEndpoint.sharp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunGapEndpoint"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "scope": "Every largest feasible primitive offset M for an integer n>=2 satisfies 100*(n-M)<59*n. Arbitrarily large represented inputs n congruent to 7 modulo 8 approach that strict ceiling from below at any positive precision 1/(100*t). Both clauses of the geometric limsup are stated in Nat."
+}

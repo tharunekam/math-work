@@ -1,0 +1,46 @@
+{
+  "session_id": "sess-20261208-0538-137e",
+  "source": "lemmas/SunInertCompanion.lean",
+  "git_blob": "57b1e4875588e1af0a7fa28dcc16887b8e5f7f75",
+  "sha256": "3e5887bc3edfcdfac1bed3d241cdcc56df3fb1f630880238f72eec532ba73274",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunInertCompanion.olean",
+        "lemmas/SunInertCompanion.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "",
+      "seconds": 21.073
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunInertCompanion"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunInertCompanion\n",
+      "seconds": 16.462
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunInertCompanion.Obstructs' does not depend on any axioms\n'SunInertCompanion.companion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunInertCompanion.obstruction_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunInertCompanion.excludes_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "seconds": 14.389
+    }
+  ],
+  "audit_source": "import lemmas.SunInertCompanion\n#print axioms SunInertCompanion.Obstructs\n#print axioms SunInertCompanion.companion\n#print axioms SunInertCompanion.obstruction_iff_small\n#print axioms SunInertCompanion.excludes_norm\n",
+  "status": "passed",
+  "finished_utc": "2026-12-08T06:37:38.143465+00:00"
+}
