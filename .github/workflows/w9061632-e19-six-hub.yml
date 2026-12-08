@@ -1,0 +1,69 @@
+name: Verify the fivefold hub and exact rank-six support-twelve shape for Erdős 19
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths: [.github/workflows/w9061632-e19-six-hub.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8ff50e05b12512a447805d8b1328c15396575369
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061632/research/SixSupport12Hub.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Bind the original source
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 8ff50e05b12512a447805d8b1328c15396575369
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/SixSupport12Hub.lean)" = a563008347ce56802c788000d55aed75c839b89c
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Check all four geometric declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061632/research/SixSupport12Hub.lean mathlib/SixSupport12Hub.lean
+          cd mathlib
+          lake exe cache get Mathlib/Data/Finset/Powerset.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean
+          lake env lean -o "$GITHUB_WORKSPACE/evidence/SixSupport12Hub.olean" SixSupport12Hub.lean 2>&1 | tee "$GITHUB_WORKSPACE/evidence/geometry.log"
+          for d in triple_point fivefold_hub unique_quad six_line_sizes; do
+            grep "E19Twelve.$d" "$GITHUB_WORKSPACE/evidence/geometry.log"
+          done
+          ! grep -E 'sorryAx|Lean.trustCompiler|Lean.ofReduceBool' "$GITHUB_WORKSPACE/evidence/geometry.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-support-twelve-six-hub-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
