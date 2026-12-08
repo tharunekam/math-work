@@ -43,6 +43,7 @@ def main():
     c.add_argument('--known',type=Path,nargs='+',required=True)
     c.add_argument('--old-seeds',type=Path,nargs=2,required=True)
     c.add_argument('--old-frontier',type=Path,required=True)
+    c.add_argument('--extra-observations',type=Path,nargs='*',default=[])
     c.add_argument('--scan',nargs=3,action='append',default=[],metavar=('charts','subcharts','raw'))
     c.add_argument('--out',type=Path,required=True)
     a=c.parse_args();reg=registry(); observations=defaultdict(lambda:defaultdict(set)); gauges=defaultdict(set)
@@ -67,6 +68,9 @@ def main():
         meta=seed_bands[o['band']][o['seed']][2];known=list(map(F,meta['original_four_offsets']))
         for z in set(map(F,o['rows']))-set(known):
             insert(list(map(F,meta['original_five_labels'])),known,z,list(map(F,o['hits'])),'prior-frontier')
+    for path in a.extra_observations:
+        for v in load(path)['observations']:
+            insert(list(map(F,v['labels'])),list(map(F,v['known'])),F(v['extra']),list(map(F,v['hits'])),path.name)
     for charts,subcharts,raw in a.scan:
         data=load(Path(charts)); sub=load(Path(subcharts));done=set();counts=Counter();found=defaultdict(set)
         for line in Path(raw).read_text().splitlines():

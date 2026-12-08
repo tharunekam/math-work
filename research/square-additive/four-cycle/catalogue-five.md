@@ -1,0 +1,13 @@
+# Five-prime exclusion across all 71 Urpala–Egense tables
+
+In each of the 71 published four-by-six tables, fix any five of its six columns. A new rational row meeting those five columns would have to have at least six effective primes in its root denominator in the catalogue's integer coordinates. This statement covers all 426 choices of five columns at every height. The denominator q is the common reduced denominator of the five rational square roots. For odd q the effective prime count is the number of distinct prime divisors of q, and for even q it is the number of distinct prime divisors of q/2. The published four rows are excluded from “new.”
+
+The signed four-cycle calculation examined 721,507,072,576 primitive unsigned ratios, testing both signs. Of these, 66,206 signed ratios passed the nonzero-square filter. Exact rational inversion recovered the four known rows on every table, 284 marked table-row pairs altogether. Fifteen additional table-offset pairs hit four columns. None of these met a fifth. The underlying four-by-six catalogue is due to Uoti Urpala and Thomas Egense.
+
+## Sign coverage
+
+For five roots a simultaneous sign reversal does not change the local pattern. After translating one occupied sign pattern to zero, 1,365 five-element supports remain. Of these, 840 give five distinct sign words and ten distinct pair differences. On each five-column subtable the recorded schedule includes a disjoint edge pair missing a quadrant for every one of those 840 supports. The four-cycle identity bounds the corresponding numerator and denominator by explicit integer divisors. The arithmetic checks use exact integers and rational square roots.
+
+Among the 581,490 subtable/support pairs, 1,185 dependent cases need the earlier eliminations. Equal column words use the signed two-root factorization. Equal edge words on disjoint pairs use the signed product identity. Equal edge words on intersecting pairs imply equality of column words. The independently replayed first- and second-layer receipts are pinned in full-catalogue-k5.json.gz. Any support of size at most four is already covered by those two eliminations. The published result combines these exact numerical searches with the separately kernel-checked sign and divisor lemmas.
+
+The compressed packet contains all per-table orders, divisor counts, signed survivor counts, all recovered additional offsets and their columns, plus the 426 sign-mask coverage records. catalogue_five_replay.py recomputes the masks from the five sign words, validates all marked square sums and every additional offset, and checks the two pinned schedule manifests. The archive does not condition on a maximum denominator.
