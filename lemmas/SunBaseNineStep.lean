@@ -90,11 +90,11 @@ theorem retarget {n C q v B H b x y k u : Nat} (hq : 1<q)
   · obtain ⟨e,rfl⟩ := Nat.exists_eq_add_of_le h
     obtain ⟨t,rfl⟩ := cancelResidue old
     obtain ⟨i,hi⟩ := orderedUpdate hq unit unitu uw base gate
-    exact addMultiple ⟨i,by rw [hi, Nat.mul_assoc]⟩
+    exact addMultiple ⟨i,by simp only [hi, Nat.mul_assoc]⟩
   · obtain ⟨e,rfl⟩ := Nat.exists_eq_add_of_le h
     obtain ⟨t,rfl⟩ := cancelResidue old.symm
     obtain ⟨i,hi⟩ := orderedUpdate hq unit unitu uw base (fun h => (gate h.symm).symm)
-    exact (addMultiple ⟨i,by rw [hi, Nat.mul_assoc]⟩).symm
+    exact (addMultiple ⟨i,by simp only [hi, Nat.mul_assoc]⟩).symm
 
 /-- Two consecutive upper-half digits give distinct anchor residues
 modulo the successor P. One therefore preserves a unit free-root target.
@@ -122,7 +122,6 @@ theorem elevenSource {n b : Nat} (old : b%5=4) (target : n%121=(62500+9^4+11)%12
     have h : b=4+5*(b/5) := by omega
     conv => lhs; rw [h, Nat.pow_add, Nat.pow_mul, Nat.mul_mod, Nat.pow_mod (9^5)]
     rw [show 9^5%121=1 by decide, Nat.one_pow]
-    decide
   have tn := reduceMod (by decide : 11 ∣ 121) target
   have pw := reduceMod (by decide : 11 ∣ 121) power
   have lo : (x^2+y^2)%11=0 := by omega

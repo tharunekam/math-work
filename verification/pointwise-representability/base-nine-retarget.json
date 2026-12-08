@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "target": "lemmas.SunBaseNineStep",
+  "source_base": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "source_repo": "tharunekam/math-work",
+  "source_files": {
+    "lemmas/SunBaseNineStep.lean": {
+      "sha256": "b8a164a9b3f5d336394d79aeea05e6d4b92d965a439c0c2fa1679195744c41b5",
+      "git_blob": "73cfb43a79692264dc717cd0296d56de98bbb8ed"
+    },
+    "lemmas/PrimitiveOrderStep.lean": {
+      "sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589"
+    },
+    "lemmas/PrimitiveBinaryNorm.lean": {
+      "sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983",
+      "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1"
+    },
+    "lemmas/PrimitiveFinite.lean": {
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveOrderStep.olean",
+        "lemmas/PrimitiveOrderStep.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 2.79
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveBinaryNorm.olean",
+        "lemmas/PrimitiveBinaryNorm.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 3.96
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveFinite.olean",
+        "lemmas/PrimitiveFinite.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 9.61
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunBaseNineStep.olean",
+        "lemmas/SunBaseNineStep.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunBaseNine.chooseUpperDigit' depends on axioms: [propext, Quot.sound]\n'SunBaseNine.retarget' depends on axioms: [propext, Quot.sound]\n'SunBaseNine.elevenSource' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 6.86
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunBaseNineStep"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 45.09
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunBaseNine.retarget' depends on axioms: [propext, Quot.sound]\n'SunBaseNine.chooseUpperDigit' depends on axioms: [propext, Quot.sound]\n'SunBaseNine.elevenSource' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 1.49
+    }
+  ],
+  "started_utc": "2026-12-08T05:46:29.963593+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "environment": {
+    "LEAN_PATH": ".:/tmp/base-nine-init-cbe9ec30",
+    "LEAN_NUM_THREADS": "1",
+    "core_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "core_cache": "Unmodified stock Init, materialized in tmpfs to avoid host disk paging; standard release sysroot also suffices."
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audit_source": "import lemmas.SunBaseNineStep\n#print axioms SunBaseNine.retarget\n#print axioms SunBaseNine.chooseUpperDigit\n#print axioms SunBaseNine.elevenSource\n",
+  "status": "passed",
+  "axioms": {
+    "SunBaseNine.retarget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunBaseNine.chooseUpperDigit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunBaseNine.elevenSource": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "finished_utc": "2026-12-08T05:48:25.870547+00:00"
+}
