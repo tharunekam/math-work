@@ -1,0 +1,30 @@
+name: Replay the W842 sufficient color bound of 453m
+on:
+  push:
+    branches: [research/math-fleet/w842-affine-kernel-20261208]
+    paths:
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/far476.mjs'
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/result-453.json'
+      - '.github/workflows/w842-far453.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio
+      - name: Verify all 277 orders against the full coefficient digest
+        working-directory: research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio
+        shell: bash
+        run: |
+          set -eu
+          git rev-parse HEAD
+          node --version
+          sha256sum far476.mjs
+          node --max-old-space-size=64 far476.mjs 453 > "$RUNNER_TEMP/result-453.json"
+          cat "$RUNNER_TEMP/result-453.json"
+          diff -u result-453.json "$RUNNER_TEMP/result-453.json"
