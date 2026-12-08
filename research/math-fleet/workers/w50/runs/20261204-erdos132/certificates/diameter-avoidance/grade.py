@@ -80,7 +80,7 @@ for name in general+["RareDiameterTwelve"]:
 nonagon=own/"certificates/diameter-avoidance/nonagon/lean"
 for path in nonagon.glob("*.lean"):
     sources[path.stem]=path
-if scope in {"models","five"}:
+if scope in {"models","five","capped"}:
     for path in (own/"certificates/integration").glob("*.lean"):
         sources.setdefault(path.stem,path)
     for path in (own/"certificates/diameter-avoidance/twelve").glob("*.lean"):
