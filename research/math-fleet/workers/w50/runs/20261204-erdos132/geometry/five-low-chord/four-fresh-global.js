@@ -17,9 +17,10 @@ function fourFreshGlobal(edge,known,zero) {
  }
  return {maximum,sizes,second,minRare,bad};
 }
-function infinityFourFresh(data,grade) {
- const {K,chart,r}=data;if(chart.axis)return {absent:true};
- const {O,C,I,add,sub,mul,zero,k}=K,top=f=>f[2]||O;
+function fixedFourFresh(data,grade,a,b) {
+ const {K,chart}=data;
+ const {O,C,I,add,sub,mul,zero,k}=K,ab=mul(a,b),a2=mul(a,a),b2=mul(b,b);
+ const top=f=>add(add(mul(f[0]||O,b2),mul(f[1]||O,ab)),mul(f[2]||O,a2));
  if(chart.ban.some(f=>zero(top(f))))return {lower:true};
  const d=top(chart.Q[0]),[x,y]=chart.Q.slice(1,3).map(top),L=chart.L.map(top),pins=K.pins;
  const dt=(x,y)=>add(mul(x,x),mul(k,mul(y,y))),tr=[];
@@ -36,4 +37,5 @@ function infinityFourFresh(data,grade) {
  }}
  const edge=all.map((a,i)=>all.slice(0,i).map(b=>id(dist(a,b))));return {sites:all.length,...grade(edge,known,z)};
 }
-module.exports={fourFreshGlobal,infinityFourFresh};
+function infinityFourFresh(data,grade){if(data.chart.axis)return {absent:true};return fixedFourFresh(data,grade,data.K.I,data.K.O);}
+module.exports={fourFreshGlobal,fixedFourFresh,infinityFourFresh};
