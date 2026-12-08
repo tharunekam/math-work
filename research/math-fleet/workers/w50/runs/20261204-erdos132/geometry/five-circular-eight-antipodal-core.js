@@ -1,0 +1,13 @@
+'use strict';
+const {rankThreeObservers}=require('./five-circular-eight-three-observers.js');
+const {onlyNondegenerate,commonProjection}=require('./six-higher-model-three-step-projection.js');
+const md=(x,n)=>(x%n+n)%n;
+function antipodalCore(){const orig=rankThreeObservers(),memo=new WeakMap(),one=new Map([[0,1]]);function cast(F){if(memo.has(F))return memo.get(F);const paired=[new Map(),new Map()];for(const [i,c] of F){const [a,b,k]=orig.unpack(i),z=md(a+b+k,4),h=paired[z%2],t=256*b+k,v=(h.get(t)||0)+(z<2?c:-c);if(v)h.set(t,v);else h.delete(t);}if(paired.every(t=>t.size))throw Error('inconsistent fourth-root parity');const q=paired[0].size?paired[0]:paired[1];memo.set(F,q);return q;}
+ const rect=p=>{if(!p.size)return [];const terms=[...p].map(([i,v])=>{const a=Math.round(i/256);return [a,i-256*a,v];}),x=Math.min(...terms.map(q=>q[0])),y=Math.min(...terms.map(q=>q[1])),m=[];for(const [a,b,v] of terms){while(m.length<=b-y)m.push([]);while(m[b-y].length<=a-x)m[b-y].push(0n);m[b-y][a-x]=BigInt(v);}return m;},sub=(u,v)=>{const p=new Map(u);for(const [k,t] of v){const h=(p.get(k)||0)-t;if(h)p.set(k,h);else p.delete(k);}return p;},D=orig.H.map(cast),K={rect,sub,D},records=orig.records.map(word=>({word}));
+ function build(w){const q=orig.build(w);return {r:cast(q.r1),off:cast(q.off),central:one,options:[[cast(q.r2)],q.extra.map(cast)]};}
+ for(const N of [1,2,3,4,6]){const cyc=require('./six-higher-eight-pin-curve-sieve.js').cyclo(N).map(BigInt),z=D.slice(0,4),q=[...z];for(let i=0;i<4;i++)for(let j=0;j<i;j++)q.push(sub(z[i],z[j]));const {divZ}=require('./six-higher-model-nine-projection.js');if(!q.some(t=>{const a=rect(t);return !a.length||a.length===1&&divZ(a[0],cyc)!==null;}))throw Error('invalid forbidden phase order '+N);}
+ return {K,build,records};}
+function antipodalStep(B,id){const w=B.records[id].word,z=B.build(w),K=B.K;if(!z.off.size)return {id,word:w,cosinePolynomials:[]};const discs=[z.off,...K.D];for(let i=0;i<8;i++)for(let j=0;j<i;j++)discs.push(K.sub(K.D[i],K.D[j]));if(discs.some(p=>!p.size))return {id,word:w,cosinePolynomials:[]};const ex=discs.map(K.rect),g=z.options.filter(c=>c.every(p=>p.size)).map(c=>c.map(K.rect)),seed=z.r.size?[K.rect(z.r)]:g.find(x=>x.every(p=>p.length));if(!seed)return {id,word:w,wild:true};const out=new Map();
+ for(let s of seed){s=onlyNondegenerate(s,ex);if(!s.length)continue;const q=commonProjection(s,g,[1,2,3,4,6],true);if(q===null)return {id,word:w,wild:true};for(const p of q)out.set(p.join(),p);}return {id,word:w,cosinePolynomials:[...out.values()]};}
+module.exports={antipodalCore,antipodalStep};
+if(require.main===module){const B=antipodalCore();console.log(JSON.stringify(antipodalStep(B,Number(process.argv[2]))));}
