@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: 7e84803d17ba82542e212348cf86702442d93f33
-      EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
+      PROOF_SHA: 57e8f6214cbe538db68df43a76987097d22749c5
+      EVIDENCE_SHA: afa7e89b3793f911f7019be5c2990e51de04e84f
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       CANONICAL: 52009956837f8ded82f9617c63135d1970e70f92
@@ -135,7 +135,7 @@ jobs:
           new=bridge/research/math-fleet/workers/w852/research/degree-pruning-spectrum
           test "$(git hash-object "$new/DegreePruning.lean")" = "57480f4f797037fb8fc960a7068439ea338c2055"
           cp "$new/DegreePruning.lean" stage/
-          test "$(git hash-object "$new/FiniteSeparatorPruning.lean")" = "dd2594f799e62ad6dad1e36dfff91b824f9e75f3"
+          test "$(git hash-object "$new/FiniteSeparatorPruning.lean")" = "112731bc24d366cb35d40cea129ec3b21057bcb2"
           cp "$new/FiniteSeparatorPruning.lean" stage/
           test "$(git hash-object "$new/PrincipalSeparatorObstruction.lean")" = "934831e686ddb6c243dee8ac8fde37bb2ebbab84"
           cp "$new/PrincipalSeparatorObstruction.lean" stage/
