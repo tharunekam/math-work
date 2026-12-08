@@ -22,7 +22,9 @@ private theorem expand (B : Finset Plane) (p : Plane) :
       intro x _
       rw [sqDist_coords]
       ring
-    _ = _ := by simp [sum_add_distrib,sum_sub_distrib,←mul_sum,nsmul_eq_mul]
+    _ = _ := by
+      simp [sum_add_distrib,sum_sub_distrib,←mul_sum,nsmul_eq_mul]
+      ring
 
 /-- The parallel-axis identity written as a difference of two squared-distance sums. -/
 theorem moment_sub (B : Finset Plane) (nonempty : B.Nonempty) (a b : Plane) :

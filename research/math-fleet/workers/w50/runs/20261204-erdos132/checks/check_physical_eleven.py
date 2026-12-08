@@ -15,7 +15,7 @@ receipt.mkdir(parents=True, exist_ok=True)
 os.environ['LEAN_PATH'] = str(Path.cwd()) + os.pathsep + os.environ.get('LEAN_PATH', '')
 paths = {}
 for root in (peer, packet):
-    for subdir in ('finite', 'incidence', 'lines', 'diameter'):
+    for subdir in ('six', 'seven', 'eight', 'finite', 'incidence', 'lines', 'diameter'):
         for source in (root / subdir).glob('*.lean'):
             paths[source.stem] = source
 ordered = []
