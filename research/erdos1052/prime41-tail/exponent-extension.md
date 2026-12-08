@@ -1,0 +1,9 @@
+# A lower bound of 886 on the binary exponent in the repeated-41 tail
+
+Let a = 2u as in the registered H2. The modular argument in divisor-classes.md and the first 1,646 chain certificates leave just eight possible prime divisors of u below 443. They are 131, 179, 211, 233, 241, 257, 283 and 353. The additional chain table eliminates all eight. It also eliminates 547 and 641. Since u is at least 32, it has a prime divisor. Consequently a is at least 886. This lower bound leaves the registered upper-bound problem open.
+
+Every entry [d, [q, p, ...]] in extended_rows.json has a prime q dividing 4^d+1. Every successor divides its predecessor plus one. The final prime is at most 18128 and outside the permitted small support. If d divided u, the odd-power identity would put q in the ordinary support. The successive divisor rule would give the forbidden final prime. For example, 269665073 divides 4^131+1, 2140199 divides 269665074, and 29 divides 2140200.
+
+The independent replay uses the Python standard library. It checks all congruences with integer modular exponentiation. For primes below ten billion it tests every potential divisor through the integer square root. For each of the three larger primes N, the certificate supplies a fully factored divisor F of N−1 with F² > N. For each prime p dividing F, an integer witness b satisfies b^(N−1) = 1 modulo N and gcd(b^((N−1)/p)−1, N) = 1. To see why this suffices, fix any prime divisor r of N. The order of b modulo r divides N−1, and its p-adic valuation equals that of N−1 by the gcd check. The order divides r−1. It follows that F divides r−1, for every r dividing N. Since F is larger than the square root of N, N is prime.
+
+Run python3 verify_exponent_rows.py first and then python3 verify_extended.py. The extension reports the first odd prime left by these certificates as 443. The registered H2 theorem still requires a uniform finite upper bound on a.
