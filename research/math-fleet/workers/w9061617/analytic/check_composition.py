@@ -39,8 +39,9 @@ try:
     report["unconditional_exit"] = 0
     candidate_errors = {}
     candidates = [
+        ("DiscreteCurvatureTest", 0, ("TruncatedPoisson", "IntegerWindowModes", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.discrete_curvature_test"),
         ("CanonicalLargeLog", 3, ("CanonicalPhases", "LargeLogDyadic"), "Fleet687.ClassicalPairs.large_log_in_original_phase"),
-        ("LargeLogDyadic", 0, ("TruncatedPoisson", "LargeLogModes", "IntegerWindowModes"), "Fleet687.ClassicalPairs.large_log_poisson"),
+        ("LargeLogDyadic", 0, ("DiscreteCurvatureTest", "LargeLogModes", "IntegerWindowModes"), "Fleet687.ClassicalPairs.large_log_poisson"),
         ("LargeLogModes", 0, ("LogWindowPhase", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.large_log_mode_bounds"),
         ("LogWindowPhase", 0, ("SharpPoissonWindow", "CoarseStationaryPhase"), "Fleet687.ClassicalPairs.mode_integral_log"),
         ("IntegerWindowModes", 0, "Mathlib", "Fleet687.ClassicalPairs.seventeen_modes"),

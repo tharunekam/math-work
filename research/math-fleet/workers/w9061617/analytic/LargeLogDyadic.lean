@@ -1,4 +1,4 @@
-import TruncatedPoisson
+import DiscreteCurvatureTest
 import LargeLogModes
 import IntegerWindowModes
 
@@ -34,7 +34,7 @@ theorem large_log_poisson {c : ℝ} {P m : ℕ} (cp : 0<c) (P1 : 1 ≤ P)
   have xx (x:ℝ) (hx:x∈uIcc (P:ℝ) m) : (P:ℝ) ≤ x :=
     (interval ▸ hx).1
   have xp (x:ℝ) (hx:x∈uIcc (P:ℝ) m) : 0<x := pp.trans_le (xx x hx)
-  have entry := truncated_poisson_window (K:=8) pm (by decide) (windowLog c) (windowLog_continuous c)
+  have entry := closed_poisson_error (K:=8) pm (by decide) (windowLog c) (windowLog_continuous c)
     p dp (M:=8) (by norm_num) (fun x hx ↦ by
       change |U*(c/x)| ≤ 8
       rw [abs_of_nonneg (mul_nonneg up.le (div_nonneg cp.le (xp x hx).le))]
@@ -53,22 +53,13 @@ theorem large_log_poisson {c : ℝ} {P m : ℕ} (cp : 0<c) (P1 : 1 ≤ P)
   have block := seventeen_modes J (B₀:=22*Real.sqrt (P:ℝ)) (B₁:=24*Real.sqrt (P:ℝ))
     (by simpa only [same] using zero) (by simpa only [same] using one)
     (fun k hk ↦ by simpa only [same] using other k hk)
-  let T := (∑ n∈Ico P m,windowLog c n)/2 + (∑ n∈Ico P m,windowLog c ((n:ℝ)+1))/2
+  let S := ∑ n∈Icc P m,windowLog c n
   let B := J 0+∑ n∈Finset.range 8, (J ((n:ℤ)+1)+J (-((n:ℤ)+1)))
-  change ‖T-B‖ ≤ 16 at entry
+  change ‖S-B‖ ≤ 17 at entry
   change ‖B‖ ≤ _ at block
-  have center : ‖T‖ ≤ 16+(22*Real.sqrt (P:ℝ)+24*Real.sqrt (P:ℝ)+60) := by
-    simpa only [sub_add_cancel] using (norm_add_le (T-B) B).trans (add_le_add entry block)
-  have ends : ‖(windowLog c P+windowLog c m)/2‖ ≤ 1 := by
-    rw [norm_div]
-    have bound := norm_add_le (windowLog c P) (windowLog c m)
-    rw [windowLog_norm,windowLog_norm] at bound
-    norm_num
-    linarith
-  have trap : (∑ n∈Icc P m,windowLog c n)=T+(windowLog c P+windowLog c m)/2 := by
-    simpa only [T,Nat.cast_add,Nat.cast_one] using integer_trapezoid (fun n:ℕ ↦ windowLog c n) pm
-  rw [trap]
-  exact (norm_add_le _ _).trans (by linarith)
+  have total := (norm_add_le (S-B) B).trans (add_le_add entry block)
+  rw [sub_add_cancel] at total
+  exact total.trans (by linarith)
 
 #print axioms large_log_poisson
 end Fleet687.ClassicalPairs

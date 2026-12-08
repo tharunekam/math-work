@@ -59,7 +59,7 @@ theorem large_log_mode_bounds {P b c : ℝ} (P1 : 1 ≤ P) (cp : 0<c)
       have high := second_derivative_integral (logWindowPhase c 1) (fun x ↦ c/x-(1:ℤ))
         (fun x ↦ -c/x^2) ab up mu (fun x hx ↦ logWindow_derivative (xp x hx) 1)
         (fun x hx ↦ logWindow_second (xp x hx) 1) cs (fun x hx ↦ by
-          rw [abs_of_nonpos (sign x hx),neg_div,neg_neg]
+          rw [abs_div,abs_neg,abs_of_pos cp,abs_of_nonneg (sq_nonneg x)]
           apply div_le_div_of_nonneg_left cp.le (sq_pos_of_ne_zero (xp x hx).ne')
           have h := pow_le_pow_left₀ (xp x hx).le (hx.2.trans top) 2
           nlinarith) (Or.inr sign)
