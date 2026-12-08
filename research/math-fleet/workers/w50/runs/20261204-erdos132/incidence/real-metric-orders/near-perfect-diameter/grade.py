@@ -87,7 +87,8 @@ if mode == "all":
     visit("AntipodalObserverShell")
     visit("ThreeUnmatchedAntipodalObservers")
     visit("ThreeUnmatchedAntipodalSingle")
-    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection", "DiameterObserverWindows", "DiameterObserverEvenPolygon", "DiameterObserverOddPolygon", "DiameterObserverFootprint", "DiameterObserverSimilarity", "DiameterObserverRegularChart", "ThreeUnmatchedExtremalCore", "ThreeUnmatchedPinSpokes", "DiameterStarEnergy", "AntipodalObserverShell", "ThreeUnmatchedAntipodalObservers", "ThreeUnmatchedAntipodalSingle"})
+    visit("ThreeUnmatchedAntipodalDouble")
+    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection", "DiameterObserverWindows", "DiameterObserverEvenPolygon", "DiameterObserverOddPolygon", "DiameterObserverFootprint", "DiameterObserverSimilarity", "DiameterObserverRegularChart", "ThreeUnmatchedExtremalCore", "ThreeUnmatchedPinSpokes", "DiameterStarEnergy", "AntipodalObserverShell", "ThreeUnmatchedAntipodalObservers", "ThreeUnmatchedAntipodalSingle", "ThreeUnmatchedAntipodalDouble"})
 visit("NearPerfectComplete")
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
