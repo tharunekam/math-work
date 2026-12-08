@@ -28,6 +28,13 @@ export function residual(shape,extended=false) {
  for(let k=minimum;k<=limit;k++){
   const reserve=shape.reduce((u,m)=>u+(k===3&&m===6?2:k===3&&m===7?3:k===4&&m===8?2:k===4&&m===9?4:k===5&&m===11?2:k===5&&m===12?3:0),0);
   if(reserve+(k-1)*(n+1)>E){labels.push({k,method:"diameter reserve",possible:false});continue;}
+  if(extended&&k===8){
+   const diameterCap=E-7*(n+1),ordinaryCap=E-6*(n+1)-1;
+   if(M-diameterCap>=16&&ordinaryCap<33){
+    labels.push({k,method:"shortest distance on a sixteen-point seven-distance subset",possible:false});
+    continue;
+   }
+  }
   let pool=[];
   if(k===2&&(M===4||M===5))pool=binary;
   if(k===3&&M===7)pool=[["hexagon",three]];
