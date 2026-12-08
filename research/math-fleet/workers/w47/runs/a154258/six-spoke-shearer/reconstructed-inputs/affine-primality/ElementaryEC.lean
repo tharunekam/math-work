@@ -61,7 +61,7 @@ theorem short_curve_card {K : Type*} [Field K] [Fintype K] (a b : K) :
     simpa [W, shortCurve] using h⟩
   have inj : Injective lift := by
     intro x y h
-    exact Subtype.ext (congrArg Subtype.val h)
+    exact Subtype.ext (congrArg (fun z : Y => z.val) h)
   have bound : Nat.card X ≤ 2 * Fintype.card K :=
     (Nat.card_le_card_of_injective lift inj).trans (square_graph_card (fun x => x^3+a*x+b))
   change Nat.card W.Point ≤ _
@@ -81,13 +81,15 @@ theorem prime_of_reduced_points (n q a b : ℕ) (hn : 1 < n) (hq : q.Prime)
   by_contra composite
   let p := n.minFac
   have hp : p.Prime := Nat.minFac_prime (by omega)
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : Fact q.Prime := ⟨hq⟩
+  let _ : Fact p.Prime := ⟨hp⟩
+  let _ : Fact q.Prime := ⟨hq⟩
   let W := shortCurve (a : ZMod p) (b : ZMod p)
   have small : p^2 ≤ n := by
     simpa only [pow_two] using (Nat.minFac_sq_le_self (by omega : 0 < n) composite)
   obtain ⟨Q, nonzero, killed⟩ := points p hp (Nat.minFac_dvd n) small
-  letI : Fintype W.Point := Fintype.ofEquiv _ W.nonsingularPointEquiv.symm
+  let X := {xy : ZMod p × ZMod p // W.Nonsingular xy.1 xy.2}
+  let e : W.Point ≃ Option X := W.nonsingularPointEquiv
+  let _ : Fintype W.Point := Fintype.ofEquiv (Option X) e.symm
   have order : addOrderOf Q = q := addOrderOf_eq_prime killed nonzero
   have lower : q ≤ Nat.card W.Point := by
     rw [Nat.card_eq_fintype_card, ← order]
