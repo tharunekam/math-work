@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-diameter-graph-structure.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ThirteenRankGaps.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-graph-structure/*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-graph-structure/grade_physical_graph.py
 permissions:
@@ -25,7 +26,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
-      - name: Authenticate source bytes and twenty-six metric and graph declarations
+      - name: Authenticate source bytes and thirty metric and graph declarations
         shell: pwsh
         run: python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-graph-structure/grade_physical_graph.py' 'formal' 'diameter-graph-run' --sources-only
       - name: Enable the long project paths used by Mathlib
