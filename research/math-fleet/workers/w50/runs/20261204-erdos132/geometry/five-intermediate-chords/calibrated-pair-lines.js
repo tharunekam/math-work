@@ -104,7 +104,7 @@ function pairLedger(model,seed,first=0,end=280) {
  }
  return {model,seed,tag:S.tag,first,end,patterns:patterns.length,constant,wild,polynomials:[...polys.values()]};
 }
-module.exports={bank,pairProjection,eliminateAngular,angleGuard,matches,pairLedger};
+module.exports={angular,bank,pairProjection,eliminateAngular,angleGuard,matches,pairLedger};
 if(require.main===module){
  const [model,seed,first,end]=process.argv.slice(2);
  console.log(JSON.stringify(pairLedger(model,Number(seed),Number(first||0),Number(end||280))));
