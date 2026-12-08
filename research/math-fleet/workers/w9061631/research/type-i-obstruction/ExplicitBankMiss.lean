@@ -179,8 +179,9 @@ theorem candidate_prime : candidate.Prime := by
     rw [← factorization] at hd
     have hf := in_factors hq factorList
       (fun r hr => of_decide_eq_true (List.all_eq_true.mp factor_primality r hr)) hd
-    have hm := of_decide_eq_true (List.all_eq_true.mp factor_coverage q hf)
-    have ht := of_decide_eq_true (List.all_eq_true.mp order_tests q hm)
+    have hm : q ∈ divisors := of_decide_eq_true (List.all_eq_true.mp factor_coverage q hf)
+    have ht : npowBinRec ((candidate-1)/q) (521 : ZMod candidate) ≠ 1 :=
+      of_decide_eq_true (List.all_eq_true.mp order_tests q hm)
     simpa only [binary_pow] using ht
 
 /-- Original 859-family dictionary from Git blob 9c78093bf412e4fa2a8687225d213d55b94c8525. -/
