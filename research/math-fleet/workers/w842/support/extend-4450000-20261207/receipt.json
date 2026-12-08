@@ -1,0 +1,28 @@
+{
+  "scope": "New computational coverage only; owner integration and native Lean pending.",
+  "source_commit": "9774c87a05b1dda36b491f89a84f861afc1aa2d3",
+  "previous_support": "fbcabf85030f755944bc38a2f7cca09ee4811460",
+  "derived_from_blob": "248705041f94dbf549924b8def75d092d223d926",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build": "g++ -O3 -std=c++17 -Wall -Wextra extend.cpp -o extend",
+  "command": "/usr/bin/time -f 'elapsed=%e user=%U system=%S exit=%x' -o timings.txt timeout 40 ./extend 4499058 4450000 1800 >stdout.txt 2>stderr.txt",
+  "exit": 0,
+  "elapsed_seconds": 2.7,
+  "user_seconds": 2.67,
+  "system_seconds": 0.03,
+  "lower": 4450000,
+  "upper": 4499058,
+  "rows": 20,
+  "bands": 200,
+  "crt_candidates": 39055658,
+  "source_sha256": "f61e97f1e6072b864807dbe68e0d9b601865bc4f35e7004e54968165edfcdc8e",
+  "stdout_sha256": "cb87890c378fcf4cb4ac36d12173d910e167714f7a132627a6472457f5dbcfa1",
+  "git_blobs": {
+    "extend.cpp": "44f25ca9a68d067b39ac62e98297f03950882a1d",
+    "stdout.txt": "b43a545ea3fb008029991cd1286da787d532454f",
+    "stderr.txt": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "timings.txt": "9a18961ba9b5d6409bf39a27d259f6d350df57ca",
+    "exit.txt": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+  },
+  "method": "Wider gap interval 199*m0 < g <= 511*e, anchor sizes 200..1200, 10 bands per row. Same sufficient divisor test and CRT exhaustiveness; ratio-200 theorem applies for m>=1049418. Original construction attribution retained (Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto, @i-qedaudit and W842 contributors)."
+}
