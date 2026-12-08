@@ -104,8 +104,8 @@ theorem prime_slope_certifies {n q r s : ℕ} (hr : 0<r) (hs : 0<s)
 
 /-- The exact size of the offset of the first denominator, in terms of
 its certificate modulus. -/
-theorem offset_formula {n q r s t k : ℕ} (hr : 0<r) (hs : 0<s) (ht : 0<t)
-    (hk : 0<k) (shape : q+1=5*r*s*t) (value : q*k=r*n+s) :
+theorem offset_formula {n q r s t k : ℕ} (hr : 0<r)
+    (shape : q+1=5*r*s*t) (value : q*k=r*n+s) :
     q*(5*(s*t*k)-n)=n+5*s^2*t := by
   have identity : 5*r*s*t*k=r*n+s+k := by
     rw [←shape,Nat.add_mul,Nat.one_mul,value]
@@ -123,10 +123,10 @@ theorem offset_formula {n q r s t k : ℕ} (hr : 0<r) (hs : 0<s) (ht : 0<t)
 
 /-- If n exceeds the coefficient overhead then the relative offset is
 at most 2/q. This holds for all composite as well as prime n. -/
-theorem offset_bound {n q r s t k S : ℕ} (hr : 0<r) (hs : 0<s) (ht : 0<t)
-    (hk : 0<k) (shape : q+1=5*r*s*t) (value : q*k=r*n+s)
+theorem offset_bound {n q r s t k S : ℕ} (hr : 0<r)
+    (shape : q+1=5*r*s*t) (value : q*k=r*n+s)
     (small : s≤S) (large : (q+1)*S≤n) : q*(5*(s*t*k)-n)≤2*n := by
-  rw [offset_formula hr hs ht hk shape value]
+  rw [offset_formula hr shape value]
   have sr : s≤r*S := small.trans (by
     simpa only [Nat.one_mul] using Nat.mul_le_mul_right S hr)
   have h := Nat.mul_le_mul_left (5*s*t) sr
