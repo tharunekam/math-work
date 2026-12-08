@@ -118,8 +118,10 @@ def phase_projection(chart):
         largest=max([len(global_ids)]+[len(global_ids)+len(ids) for ids in curve_ids.values()])
         if largest>=10:
             raise ValueError(("one generic component supports ten records",chart,largest))
-        intersection_phases=set()
-        for f,g in combinations(curves.values(),2):
+        edges=defaultdict(list)
+        keys=list(curves)
+        for i,j in combinations(range(len(keys)),2):
+            f,g=curves[keys[i]],curves[keys[j]]
             m=f.resultant(g,1)
             assert m
             p=filter_phase(m)
@@ -127,12 +129,38 @@ def phase_projection(chart):
                 for t,_ in p.factor()[1]:
                     q=tuple(map(int,t))
                     if B["has_real_root"](q):
-                        intersection_phases.add(q)
+                        edges[q].append((i,j))
                         table[q]
         refined={"globally_unrestricted":global_ids,"components":len(curves),"largest_component":largest,
-                 "intersection_phases":len(intersection_phases)}
-    supports=[{"phasePolynomial":q,"ids":sorted(set(wild+ids))} for q,ids in sorted(table.items())
-              if len(wild)+len(ids)>=10]
+                 "intersection_phases":len(edges)}
+    if refined is None:
+        supports=[{"phasePolynomial":q,"ids":sorted(set(wild+ids))} for q,ids in sorted(table.items())
+                  if len(wild)+len(ids)>=10]
+    else:
+        # Through a fixed point, every pair of distinct components has the
+        # selected phase in its resultant. Enumerate maximal graph cliques;
+        # per-clique unions preserve record identities shared across curves.
+        supports=[]
+        for q,ids in sorted(table.items()):
+            base=set(ids)|set(global_ids)
+            neighbor=[set() for _ in keys]
+            for i,j in edges[q]:
+                neighbor[i].add(j)
+                neighbor[j].add(i)
+            eligible=set(base) if len(base)>=10 else set()
+            def clique(possible,earlier,active):
+                if not possible and not earlier:
+                    if len(active)>=10:
+                        eligible.update(active)
+                    return
+                pivot=max(possible|earlier,key=lambda i:len(possible&neighbor[i]))
+                for i in tuple(possible-neighbor[pivot]):
+                    clique(possible&neighbor[i],earlier&neighbor[i],active|curve_ids[keys[i]])
+                    possible.remove(i)
+                    earlier.add(i)
+            clique(set(range(len(keys))),set(),base)
+            if eligible:
+                supports.append({"phasePolynomial":q,"ids":sorted(eligible)})
     return {"chart":chart,"words":i+1,"wild":wild,"realFactors":len(table),**({"refined":refined} if refined else {}),"supports":supports}
 
 
@@ -162,4 +190,5 @@ if __name__=="__main__":
                               "options":[[rows(g) for g in group] for group in groups]},separators=(",",":")))
     else:
         print(json.dumps(phase_projection(args.chart),separators=(",",":")))
+
 
