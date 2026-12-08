@@ -18,14 +18,14 @@ private theorem circle_pair {x y O : Plane} {D : ℝ} (opposite : y=O+O-x) (d : 
   have same : dist y O = dist x O := by rw [dist_eq_norm,flip,norm_neg,dist_eq_norm]
   constructor <;> linarith only [d,double,same]
 
-/-- A clean matching pair uses the whole non-diameter palette on its remaining spokes.
-    The physically saturated star supplies one common circle for every matched endpoint. -/
-theorem common_circle {S : Finset Plane} {m : ℕ} (D : ℝ)
+/-- A diameter pair with at most m−1 actual spoke lengths to other matched
+pairs forces every matched diameter to share its midpoint. -/
+theorem common_circle_of_local_palette {S : Finset Plane} {m : ℕ} (D : ℝ)
     (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
     (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
     (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
-    (size : ((spectrum S).erase D).card=m-1)
-    (i : Fin m) (clean : ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D) :
+    (i : Fin m) (B : Finset ℝ) (size : B.card≤m-1)
+    (palette : ∀ b (t : Fin m × Bool), t.1≠i → dist (a t) (a (i,b))∈B) :
     ∃ O : Plane, ∀ x∈ends a, dist x O=D/2 := by
   classical
   let P := a (i,false)
@@ -45,15 +45,12 @@ theorem common_circle {S : Finset Plane} {m : ℕ} (D : ℝ)
   have distinct : P≠Q := fun eq => Bool.false_ne_true (congrArg Prod.snd (a.injective eq))
   have avoid (t : Fin (m-1) × Bool) (b : Bool) : a' t ≠ a (i,b) :=
     fun eq => rem t.1 (congrArg Prod.fst (a.injective eq))
-  have allowed (t : Fin (m-1) × Bool) (b : Bool) : dist (a' t) (a (i,b))∈(spectrum S).erase D := by
-    refine Finset.mem_erase.mpr ⟨?_,Finset.mem_image.mpr
-      ⟨(a' t,a (i,b)),Finset.mem_offDiag.mpr ⟨inside _,inside _,avoid t b⟩,rfl⟩⟩
-    rw [dist_comm]
-    exact clean b (pick t.1,t.2) (rem t.1)
+  have allowed (t : Fin (m-1) × Bool) (b : Bool) : dist (a' t) (a (i,b))∈B :=
+    palette b (pick t.1,t.2) (rem t.1)
   have result := Erdos132.SaturatedDiameterStar.physical S P Q (inside _) (inside _) distinct
     (fun p hp q hq => (upper p hp q hq).trans_eq (pairs i).symm) a' (fun t => inside _)
     (fun t => ⟨avoid t false,avoid t true⟩) (fun j => (pairs (pick j)).trans (pairs i).symm)
-    ((spectrum S).erase D) size.le (fun t => ⟨allowed t false,allowed t true⟩)
+    B size (fun t => ⟨allowed t false,allowed t true⟩)
   have every (j : Fin m) : a (j,true) = P+Q-a (j,false) := by
     by_cases eq : j=i
     · subst j
@@ -77,5 +74,22 @@ theorem common_circle {S : Finset Plane} {m : ℕ} (D : ℝ)
   · exact h.1
   · exact h.2
 
+/-- A clean matching pair uses the whole non-diameter palette on its remaining spokes.
+    The physically saturated star supplies one common circle for every matched endpoint. -/
+theorem common_circle {S : Finset Plane} {m : ℕ} (D : ℝ)
+    (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
+    (size : ((spectrum S).erase D).card=m-1)
+    (i : Fin m) (clean : ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D) :
+    ∃ O : Plane, ∀ x∈ends a, dist x O=D/2 := by
+  classical
+  apply common_circle_of_local_palette D a inside pairs upper i ((spectrum S).erase D) size.le
+  intro b t other
+  have different : a t≠a (i,b) := fun eq => other (congrArg Prod.fst (a.injective eq))
+  exact Finset.mem_erase.mpr ⟨fun eq => clean b t other ((dist_comm _ _).trans eq),
+    Finset.mem_image.mpr ⟨(a t,a (i,b)),Finset.mem_offDiag.mpr ⟨inside _,inside _,different⟩,rfl⟩⟩
+
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.common_circle_of_local_palette
 #print axioms Erdos132.NearPerfectMatching.common_circle
