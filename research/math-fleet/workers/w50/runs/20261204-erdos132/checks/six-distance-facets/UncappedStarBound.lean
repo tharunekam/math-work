@@ -26,7 +26,8 @@ theorem words_complete (h : Nat) (w : List Nat) (k : Nat)
     refine ⟨tail,ih _ (fun y hy=>bound y (List.mem_cons_of_mem _ hy)) ?_,rfl⟩
     rcases Decidable.em (a=h) with hit|hit
     · subst a
-      simp only [if_pos rfl,List.count_cons_self] at *
+      rw [if_pos (show h=h from rfl)]
+      rw [List.count_cons_self] at enough
       omega
     · simpa only [if_neg hit,List.count_cons_of_ne hit] using enough
 
