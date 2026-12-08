@@ -17,7 +17,11 @@ function verify(model,files){
   assert.equal(mixed.length,orbits.orbits.length);
   const all=new Map(), pure=new Map(generic.map(v=>[v.component,v]));
   const addH=h=>all.set(trace(h),h.map(String));
-  for(const z of generic){assert.equal(z.uncoveredSubsets.length,0);z.support.forEach(addH);}
+  for(const z of generic){
+    if(z.vertical){assert.equal(model,1);assert(z.support.every(h=>vertical.some(w=>trace(w.firstTrace)===trace(h))));}
+    else assert.equal(z.uncoveredSubsets.length,0);
+    z.support.forEach(addH);
+  }
   for(const [i,z] of mixed.entries()){
     assert.equal(z.index,i);assert.equal(z.blob,blob(z.row));
     assert.equal(z.row.i,orbits.orbits[i][0]);
