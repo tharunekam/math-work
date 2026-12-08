@@ -35,3 +35,9 @@ Since J≥1, the last geometric series is at most Σ_{j≥2} 2^(−(2j−1)) = 1
 Take the finite witness at m=N(K). From its degree-k bound with k>2, raising to the positive reciprocal k gives A(N(j))²/N(j) ≥ N(j)^(−2/k). If r·k≥j² this is at least 4^(−r). Summing proves the integer restriction. An all-horizons choice of d therefore has this restriction for every window, even when the Sidon set is chosen afresh for each horizon. No compactness or single infinite witness is needed for the restriction.
 
 The proof uses the classical short-difference method behind upper bounds for infinite Sidon sequences. The specific conclusion here concerns the degree schedule in the square-checkpoint reduction. This is a necessary condition. The existence of an admissible divergent schedule and witnesses at all finite horizons remains open.
+
+## Number of fast checkpoints
+
+The argument applies to any subset of indices in the same window. Choose precisely the j with d(j)>2 and r·d(j)≥j². Each contributes at least 4^(−r) to the normalized square-count sum, so fewer than 10·4^r qualify, regardless of the degrees at the other checkpoints. This statement applies directly to the criterion with a fresh finite set at each horizon.
+
+For each positive integer p the intervals (4p,5p], (5p,6p] and (6p,8p] each satisfy the squared-endpoint condition. Summing their bounds gives at most 30·4^r fast indices in (4p,8p]. Taking p=1,2,4,… gives at most 30·4^r·t indices in (4,4·2^t]. Hence the number through arbitrary K, after excluding the first four indices, is at most 30·4^r·ceil(log₂ K) for K≥1. At fixed r these high exponents have natural density zero. The conjecture only requires d(j) to diverge, so slower choices remain possible.
