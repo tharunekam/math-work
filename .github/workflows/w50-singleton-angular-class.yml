@@ -49,7 +49,7 @@ jobs:
           cp "$packet/incidence/SingletonAngularClass.lean" .
           lean -j1 -o SingletonAngularClass.olean SingletonAngularClass.lean 2>&1 | tee ../results/SingletonAngularClass.log
           python "$packet/checks/audit_lean_log.py" SingletonAngularClass.lean ../results/SingletonAngularClass.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SingletonAngularClass.log)" = 3
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SingletonAngularClass.log)" = 5
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -51,8 +51,37 @@ theorem finite_common_neighbors : ∀ (q : Fin 5) (i j : Fin 9),
       (fun x => (nbr (q.val+1 : ℤ) (anchor (q.val+1 : ℤ) j)).contains x)).length ≤ 4 := by
   decide
 
+abbrev HexP := ZMod 6 × ℤ
+
+def hexNbr (p : HexP) : List HexP :=
+  [(p.1+1,p.2),(p.1-1,p.2),(p.1+3,p.2),(p.1,p.2+1),(p.1,p.2-1)]
+
+def hexAnchor (i : Fin 5) : HexP := (hexNbr (0,0))[i.val]!
+
+set_option maxHeartbeats 0 in
+theorem hex_common_neighbors : ∀ i j : Fin 5, i≠j →
+    ((hexNbr (hexAnchor i)).filter
+      (fun x => (hexNbr (hexAnchor j)).contains x)).length ≤ 3 := by decide
+
+/-- The local-to-global multiplicity transfer when all occurrences of a
+label belong to the original local edge set. -/
+theorem filter_transfer {E : Type*} [DecidableEq E]
+    (S T : Finset E) (p : E → Prop) [DecidablePred p]
+    (hST : S ⊆ T) (hlocal : ∀ e ∈ T, p e → e ∈ S) :
+    T.filter p = S.filter p := by
+  ext e
+  simp only [Finset.mem_filter]
+  constructor
+  · intro h
+    exact ⟨hlocal e h.1 h.2,h.2⟩
+  · intro h
+    exact ⟨hST h.1,h.2⟩
+
 end Erdos132.SingletonAngularClass
 
 #print axioms Erdos132.SingletonAngularClass.projection_swap
 #print axioms Erdos132.SingletonAngularClass.index_injective
 #print axioms Erdos132.SingletonAngularClass.finite_common_neighbors
+
+#print axioms Erdos132.SingletonAngularClass.hex_common_neighbors
+#print axioms Erdos132.SingletonAngularClass.filter_transfer

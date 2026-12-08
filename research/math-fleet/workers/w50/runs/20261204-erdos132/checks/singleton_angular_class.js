@@ -13,4 +13,14 @@ for(let t=1;t<=5;t++){
  out.byT.push({t,maxCommon:mx});out.maxCommon=Math.max(out.maxCommon,mx);
 }
 if(out.failures)throw Error(JSON.stringify(out));
-console.log(JSON.stringify(out));
+
+
+const hexNbr=([i,k])=>[[((i+1)%6),k],[((i+5)%6),k],[((i+3)%6),k],[i,k+1],[i,k-1]];
+const H=hexNbr([0,0]);let hex={pairs:0,comparisons:0,maxCommon:0,failures:0};
+for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+ hex.pairs++;let count=0;
+ for(const x of hexNbr(H[i])){let hit=false;for(const y of hexNbr(H[j])){hex.comparisons++;if(x[0]===y[0]&&x[1]===y[1])hit=true;}if(hit)count++;}
+ hex.maxCommon=Math.max(hex.maxCommon,count);if(count>3)hex.failures++;
+}
+if(hex.failures)throw Error(JSON.stringify(hex));
+out.hex=hex;console.log(JSON.stringify(out));
