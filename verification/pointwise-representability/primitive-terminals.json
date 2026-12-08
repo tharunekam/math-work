@@ -1,0 +1,46 @@
+{
+  "session_id": "sess-20261208-0538-137e",
+  "source": "lemmas/SunPrimitiveTerminals.lean",
+  "git_blob": "4bc81f97845c4ab230db0c460faebd373a5c1296",
+  "sha256": "ecd4082f1bc56eaa926ca8cf971dadcff04f010e5c839d309eb0d39f2c59b95d",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrimitiveTerminals.olean",
+        "lemmas/SunPrimitiveTerminals.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "",
+      "seconds": 7.352
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunPrimitiveTerminals"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunPrimitiveTerminals\n",
+      "seconds": 1.6
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunPrimitiveTerminals.Pure.terminal' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.Pure.endpoint' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.MixedNine.terminal' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.MixedNine.endpoint' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.MixedTwentyFive.terminal' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.MixedTwentyFive.endpoint' depends on axioms: [propext, Quot.sound]\n",
+      "seconds": 0.725
+    }
+  ],
+  "audit_source": "import lemmas.SunPrimitiveTerminals\n#print axioms SunPrimitiveTerminals.Pure.terminal\n#print axioms SunPrimitiveTerminals.Pure.endpoint\n#print axioms SunPrimitiveTerminals.MixedNine.terminal\n#print axioms SunPrimitiveTerminals.MixedNine.endpoint\n#print axioms SunPrimitiveTerminals.MixedTwentyFive.terminal\n#print axioms SunPrimitiveTerminals.MixedTwentyFive.endpoint\n",
+  "status": "passed",
+  "finished_utc": "2026-12-08T06:29:18.622852+00:00"
+}
