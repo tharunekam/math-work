@@ -4,7 +4,7 @@ open OMA.S_oeis_a214294
 open PentominoHoleExclusions PentominoPhysical
 open PentominoNineHoles (locate)
 
-private theorem transported_card {α : Type} [DecidableEq α] {A B : Finset α}
+theorem transported_card {α : Type} [DecidableEq α] {A B : Finset α}
     (f : α→α) (inv : Function.Involutive f) (agree : ∀ p, p∈A ↔ f p∈B) : A.card=B.card := by
   have img : A.image f=B := by
     ext p
