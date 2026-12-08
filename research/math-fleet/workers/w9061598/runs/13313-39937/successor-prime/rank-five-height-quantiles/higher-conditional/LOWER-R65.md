@@ -1,10 +1,12 @@
 # Rank-five residual bracket for support exactly 45
 
-For the existing rank-five branch with total prime support 45, the remaining repeated prime (r) now satisfies
-[
-22169901989008384 < r < 2^{65} = 36893488147419103232,quad requiv13313pmod{39936}.
-]
-Here (r) divides the previously identified 917-digit cofactor C. This is a conditional bound on that branch, not an unconditional bound for all solutions.
+For the existing rank-five branch with total prime support 45, the remaining repeated prime satisfies
+
+$
+22169901989008384 < r < 2^{65} = 36893488147419103232, \\qquad r \\equiv 13313 \\pmod {39936}.
+$
+
+Here $r$ divides the previously identified 917-digit cofactor C. This is a conditional bound on that branch, not an unconditional bound for all solutions.
 
 Start with the complete frontier at T66 and retain the previously proved upper bound. Raising to T68 for r at least (2^{66}) yielded 18,423 full vectors and 297 short rows. There were 3,477 distinct first-21 vectors and 47 newly checked sparse-alphabet primes. Eight C-type assays and three double-affine cases closed the remaining T68 rows. The T67 frontier must then be reconstructed directly using r at least (2^{65}). It has 14,314 full vectors, 3,808 distinct 21-label prefixes, and 585 short vectors of lengths 18, 19 and 20 (one, 37 and 547 respectively). The extended alphabet contains 934 labels, 39 new at this stage. All labels outside the inherited alphabet meet the same fixed-source, variable-source and residual-prime divisibility exclusions in the verifier.
 
