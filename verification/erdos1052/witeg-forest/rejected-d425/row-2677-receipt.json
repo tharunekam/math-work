@@ -15,11 +15,11 @@
   "source_commit": "639db3a0bc40ebf07e3d7dc16ee3b644ad7b87c3",
   "lean": "4.33.1",
   "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "theorem": "WitegShortRow2677.rejected",
+  "theorem": "WitegRow2677.rejected",
   "statement": "(WitegForest.searchMode 2677 53 .ordinary).unresolved = 0",
   "source_archive": "row-2677-sources.tar.gz",
-  "archive_sha256": "a09cea3032a6470e72a2648bc31f601d195e0b1d18d4f16a39b930d08cb270d4",
-  "source_modules": 63,
+  "archive_sha256": "2ca278596ef4a5fa2316e87c5eb84a368035d27ea23b0dfe6ffb423c8cde6f54",
+  "source_modules": 64,
   "commands": [
     {
       "argv": [
@@ -95,6 +95,38 @@
       ],
       "exit_code": 0,
       "stdout_and_stderr": "replaying WitegShortRow2677\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M800",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegRejectedRow2677.olean",
+        "WitegRejectedRow2677.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "'WitegRow2677.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "seconds": 0.383
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegRejectedRow2677"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "replaying WitegRejectedRow2677\n",
+      "seconds": 0.469
     }
-  ]
+  ],
+  "row": {
+    "group": 0,
+    "lower": 40,
+    "upper": 359,
+    "visited": 606,
+    "w": 2677
+  }
 }
