@@ -243,8 +243,17 @@ def tree_search(alpha, limit=500, near=True, exact_check=None):
         l = np.array([z[0] for z in lo])
         u = -np.array([z[0] for z in hi])
         if t is None:
-            cand = eye[np.argmax(u - l)]
-            rhs = frac((max(xs @ cand) + min(xs @ cand)) / 2)
+            sums=B@xs.T
+            cm=1-B
+            cutloss=((B@A)*B).sum(axis=1)+((cm@A)*cm).sum(axis=1)
+            possible=(sums.min(axis=1)<.5-1e-6)&(sums.max(axis=1)>.5+1e-6)&(B[:,0]==0)
+            rank=np.flatnonzero(possible)
+            if len(rank):
+                fraction=np.mean(sums[rank]>.5,axis=1)
+                score=cutloss[rank]+3*np.abs(fraction-.5)+8*np.abs(sums[rank].mean(axis=1)-.5)
+                cand=B[rank[np.argmin(score)]]; rhs=F(1,2)
+            else:
+                cand=eye[np.argmax(u-l)];rhs=frac((max(xs@cand)+min(xs@cand))/2)
         else:
             upper, candidates, ids, z = t
             ii, jj = np.triu_indices(n)
