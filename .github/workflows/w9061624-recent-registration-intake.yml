@@ -1,0 +1,40 @@
+name: Check filing priority and fork trees for newly registered roots and children
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - 'research/math-fleet/workers/w9061624/research/recent-registration-intake.py'
+      - '.github/workflows/w9061624-recent-registration-intake.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/recent-registration-intake.py
+          persist-credentials: false
+      - name: Identify up to 32 current mathematical scopes from 45 canonical commits
+        run: python3 'research/math-fleet/workers/w9061624/research/recent-registration-intake.py' canon
+      - name: Read signed and public filing order and live desk state
+        id: site
+        continue-on-error: true
+        run: python3 'research/math-fleet/workers/w9061624/research/recent-registration-intake.py' site
+      - name: Read actual path trees for every submission-fork branch
+        run: python3 'research/math-fleet/workers/w9061624/research/recent-registration-intake.py' fork
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: recent-filing-and-fork-census-${{ github.run_id }}
+          path: result
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify every required public desk response was obtained
+        if: always()
+        env:
+          SITE: ${{ steps.site.outcome }}
+        run: test "$SITE" = success
