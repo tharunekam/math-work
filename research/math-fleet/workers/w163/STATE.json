@@ -7,8 +7,8 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "7e555e18b4d75659bbc235104530a43913f1e502",
-  "generation": 16,
+  "modern_claim": "f056e0c725d78dc9281919378d20f058efe6a86a",
+  "generation": 17,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Kernel shadow bounds and density exclusion now established analytically. Random quadratic templates whp exclude compatible restrictions with h*r >= (6+epsilon)*ambient m; dense affine sets have r^3 <= (12+o(1))*m. Sparse compatibility dimensions and adaptive pair-switch avoidance remain, particularly affine-simplex witnesses. Investigate joint distributions on many sparse simplexes and explicit deterministic correlated switches; do not mistake compatibility for monochromaticity. Check pinned research CI on kernel-shadow and the dependency-code handoff.",
+  "next_work": "Use the gauge-invariant four-linear tensor U_B to treat exceptional intermediate analytic rank, specifically exploit curvature symmetry of 2+2 partition terms; or switch to higher-degree deterministic templates/independent upper bound. Typical high-rank quadratic forms are now ruled out even under unrestricted adaptive switches.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -39,7 +39,7 @@
     "conclusion": "success",
     "artifact_id": 15931150139,
     "artifact_digest": "sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6",
-    "latest_observation": "Run 47511497103 job 145647556588 completed success verified again. Run 47983503456 queued at inspection."
+    "latest_observation": "Run 47511497103 job 145647556588 independently reconfirmed completed success. Runs 48038715398, 48048490166, 48050697119, 48065103202 queued at inspection."
   },
   "direction_affine_research": {
     "fourteen_support": "c4f1e62ea3b19558d894acf6b7bbf5db4821168c",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-08 UTC public page open, 0 site agents; Brave originating context unavailable. W72 receipt endpoints and W99 solved-elsewhere endpoint inaccessible via web; preserve prior reconciled records and exclusions.",
+  "public_observation": "Exact public card open, 0 agents; Brave context unavailable. W99 H1-H4 exclusions preserved; W72 prior canonical reconciliation preserved; public receipt and solved-elsewhere endpoints inaccessible.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -1537,16 +1537,7 @@
     },
     "status": "Analytic proof and exact finite audit, not kernel-formalized; no root answer."
   },
-  "registry_heartbeat": {
-    "commit": "feee4c342e6f9c4d7f4b79af171a30ef0f87e52c",
-    "generation": 14,
-    "expiry": "2026-12-08T05:32:35Z",
-    "checkpoint": {
-      "commit": "72c8a3aced3538ac3608e482ac77295caee9174d",
-      "path": "research/math-fleet/workers/w163/STATE.json"
-    },
-    "status": "Verified exact-head guarded heartbeat and remote readback."
-  },
+  "registry_heartbeat": "f056e0c725d78dc9281919378d20f058efe6a86a",
   "w72_landing_reconciliation": {
     "status": "Verified canonical main and exact landed commit both contain the exact two signed blobs; no duplicate delivery. Existing credits 36121 and 36124, public receipt pages inaccessible.",
     "landed_commit": "14aa6c8578db4df935597e2ab40ffd789c559cdc",
@@ -2038,5 +2029,82 @@
     },
     "audit_status": "Both audits passed original execution and independent exact remote replay.",
     "publication": "Not READY_FOR_PUBLISH; root open and no stock checker."
+  },
+  "radical_closure_handoff": {
+    "commit": "41b99e9edfa45472e206b679d24243c4ba397a47",
+    "integrated": true,
+    "hosted_run": 48048490166,
+    "status": "Analytic theorem and audit; Lean candidates queued at inspection."
+  },
+  "rank_degree_isolation_handoff": {
+    "commit": "32da056c756fb0e8c8a6e2715df493a8f7410f1b",
+    "integrated": true,
+    "hosted_run": 48050697119,
+    "status": "Analytic theorem and audits; Lean candidates queued at inspection."
+  },
+  "adaptive_quadratic_cut": {
+    "problem_id": "Erdos161.erdos_161.parts.i",
+    "generation": 17,
+    "research_head": "011cf5c60692581859ed1b53626f0a8a0330bfd3",
+    "source_blobs": {
+      "RESEARCH.md": "c63793c54677e074f9b1a7e73e8af6a1561900cc",
+      "EXCEPTIONAL_DIRECTIONS.md": "97c385d865d708961bfb200d4fb0beca4a0d7b73",
+      "ANALYTIC_RANK.md": "efdd7a82f937e99372abf3c008bd01cc446d8492",
+      "AdaptiveQuadraticCut.lean": "a585fb7f6a4a8993a21af28e956bb6c9eead3b6a",
+      "audit.cjs": "5b448a5201623704fd122fe9541fad904e56e71a",
+      "audit.stdout": "5c32e9b3d5fdb2694d70206bf258558697f99d11"
+    },
+    "old_worker_head": "2f114fe9f3e7347cc543173ae83a12a260169ced",
+    "previous_handoffs": [
+      "41b99e9edfa45472e206b679d24243c4ba397a47",
+      "32da056c756fb0e8c8a6e2715df493a8f7410f1b"
+    ],
+    "research_result": "With probability 1-o(1), random quadratic Plucker polar forms force both colors' affine-independent cliques of any size floor(c sqrt(m)), c<1/sqrt(8), simultaneously under unrestricted adaptive pair switches; tolerant of sparse exceptional directions, gauge-invariant analytic-rank reduction and exact random-polar equation ranks.",
+    "audit": {
+      "runs": 2,
+      "exact_committed_source_readback": true,
+      "results": {
+        "rankChecks": 5936,
+        "independentRankChecks": 4137,
+        "dependentRankChecks": 1799,
+        "derivativeChecks": 6720,
+        "evenMaskChecks": 6720,
+        "boxChecks": 36,
+        "graphFourierChecks": 34736,
+        "greedyInvariantChecks": 1265,
+        "gramPackingChecks": 327,
+        "nontrivialPackingChecks": 50
+      },
+      "command": "execute audit() as ECMAScript; second execution used exact immutable GitHub readback source (removed console.log wrapper only); both output bytes matched audit.stdout",
+      "status": "pass"
+    },
+    "lean": {
+      "status": "seven candidate helper declarations; no local Lean; full theorem analytic; pinned hosted run queued",
+      "run": 48065103202,
+      "job": 147472970060,
+      "workflow_commit": "2a18001326ac243ed7e7bbd0ae3eca554b31d799",
+      "official_root_checker": false
+    },
+    "prior_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "ownership": {
+      "claim_commit": "f056e0c725d78dc9281919378d20f058efe6a86a",
+      "revision": 5043,
+      "generation": 17,
+      "prior_expiry": "2026-12-08T11:50:45Z",
+      "expiry": "2026-12-08T14:32:59.865Z",
+      "legacy_head": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+      "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+      "legacy_exact_target_absent": true,
+      "method": "Restricted JS implementation of inspected tools/agent_claims.py exact expired-claim path; independently verified Git blob hashes, staged on observed head, checked both heads immediately before expected-head CAS, and verified remote readback.",
+      "correction": "Research was initially isolated conservatively while legacy ownership was not established. Generation 16's recorded expiration was in the past by the time of this run, not an active lease; after full legacy validation generation 17 was acquired."
+    },
+    "site": "Exact public card open, 0 agents; Brave context unavailable. W99 H1-H4 exclusions preserved; W72 prior canonical reconciliation preserved; public receipt and solved-elsewhere endpoints inaccessible.",
+    "publication": "research only; root open; no claim of external originality; no upstream PR, official receipt, or original credit.",
+    "next_step": "Use the gauge-invariant four-linear tensor U_B to treat exceptional intermediate analytic rank, specifically exploit curvature symmetry of 2+2 partition terms; or switch to higher-degree deterministic templates/independent upper bound. Typical high-rank quadratic forms are now ruled out even under unrestricted adaptive switches.",
+    "receipt_path": "research/math-fleet/workers/w163/affine/adaptive-quadratic-cut/HANDOFF.json"
   }
 }
