@@ -20,7 +20,8 @@ jobs:
           set -euo pipefail
           python3 physical_starts.py | tee "$RUNNER_TEMP/physical-starts.log"
           node rank_discriminators.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
-          sha256sum physical-starts.json first-witnesses.json multiplicity-spectrum.json physical_starts.py replay.py balanced-input.json rank_discriminators.mjs rank-discriminators.json > "$RUNNER_TEMP/physical-starts.sha256"
+          node robust_discriminators.mjs | tee -a "$RUNNER_TEMP/physical-starts.log"
+          sha256sum physical-starts.json first-witnesses.json multiplicity-spectrum.json physical_starts.py replay.py balanced-input.json rank_discriminators.mjs rank-discriminators.json robust_discriminators.mjs robust-discriminators.json > "$RUNNER_TEMP/physical-starts.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: physical-start-census
