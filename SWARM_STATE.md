@@ -292,10 +292,12 @@ PROVED(sess-20261208-2119-7fdfd7) — Completed the conditional mathematical pri
 
 PROVED(sess-20261208-2119-7fdfd7) — Sign inheritance at prime-power levels, both signs and both permitted residue classes, in `lemmas/PrimePowerSectorFactors.lean`; the forest count and independent exact arithmetic checks are in `research/erdos1052/prime41-tail/prime-power-sectors/`.
 
-CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:31Z) — Own the once-only joint Euler budget across disjoint unanchored sectors. Files `lemmas/JointSectorBudget.lean` and `research/erdos1052/prime41-tail/joint-euler-budget/`.
+PROVED(sess-20261208-2119-7fdfd7) — Completed the once-only joint Euler budget across disjoint unanchored sectors. Files `lemmas/JointSectorBudget.lean` and `research/erdos1052/prime41-tail/joint-euler-budget/`.
 
 PROVED(sess-20261208-2119-7fdfd7) — Completed the conditional mathematical extension of the prime-power argument to primitive sectors at every divisor of the binary half-exponent using signed Möbius inversion, including the reciprocal-five rotation. Files `lemmas/ReciprocalFiveRotation.lean` and `research/erdos1052/prime41-tail/primitive-divisor-sectors/`.
 
 CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:36Z) — Independent current-canonical local H1 forced-8191 stock verification. Owned evidence `verification/erdos1052/prime41-8191/local-2119/`. Existing hosted watches and filing rights are respected; if a compatible stock receipt already exists use it first.
 
 The signed divisor count, the closed bonus formula, independent finite verification, and [native audit](verification/erdos1052/prime41-tail/primitive-divisor-sectors/native.log) are available. Three widened rational windows have pinned kernel proofs. For the reciprocal-five window the exact minimum exponent is 2009, realized at binary shift 10761. H2's registered uniform bound remains OPEN.
+
+The general joint-budget theorem and its pinned [kernel and axiom replay](verification/erdos1052/prime41-tail/joint-euler-budget/native.log) are complete. Two disjoint qualifying sectors imply D ≥ 2063620. With the binary forest gap and congruence this yields a ≥ 11055954; three distinct prime divisors guarantee two qualifying sectors. H2's uniform upper bound is OPEN.
