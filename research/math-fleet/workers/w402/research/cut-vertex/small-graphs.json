@@ -1,0 +1,270 @@
+{
+  "utc": "2026-12-08T00:17:09Z",
+  "counted_graphs": {
+    "tested": 2131016,
+    "admissible": 841367,
+    "disconnected": 0,
+    "connected": 841367,
+    "cutGraphs": 6010,
+    "separatedVertexChoices": 6430,
+    "eligibleSides": 7550,
+    "cases": {
+      "multi": 7130,
+      "high": 420,
+      "low": 0
+    },
+    "fixtures": {
+      "multi": {
+        "n": 6,
+        "rows": [
+          62,
+          33,
+          25,
+          21,
+          13,
+          3
+        ],
+        "cut": 0,
+        "wing": 28,
+        "retained": 29
+      },
+      "high": {
+        "n": 7,
+        "rows": [
+          66,
+          97,
+          56,
+          52,
+          44,
+          30,
+          3
+        ],
+        "cut": 1,
+        "wing": 60,
+        "retained": 60
+      },
+      "low": {
+        "n": 9,
+        "rows": [
+          14,
+          13,
+          11,
+          23,
+          40,
+          464,
+          416,
+          352,
+          224
+        ],
+        "cut": 3,
+        "wing": 496,
+        "retained": 480
+      }
+    }
+  },
+  "edge_cut_by_order": {
+    "3": {
+      "tested": 8,
+      "admissible": 0,
+      "twoConnected": 0,
+      "nontrivialCuts": 0,
+      "retainedBySide": 0,
+      "prunedLowPort": 0,
+      "residualCuts": 0
+    },
+    "4": {
+      "tested": 64,
+      "admissible": 7,
+      "twoConnected": 7,
+      "nontrivialCuts": 0,
+      "retainedBySide": 0,
+      "prunedLowPort": 0,
+      "residualCuts": 0
+    },
+    "5": {
+      "tested": 1024,
+      "admissible": 146,
+      "twoConnected": 146,
+      "nontrivialCuts": 0,
+      "retainedBySide": 0,
+      "prunedLowPort": 0,
+      "residualCuts": 0
+    },
+    "6": {
+      "tested": 32768,
+      "admissible": 8518,
+      "twoConnected": 8458,
+      "nontrivialCuts": 540,
+      "retainedBySide": 360,
+      "prunedLowPort": 0,
+      "residualCuts": 180
+    },
+    "7": {
+      "tested": 2097152,
+      "admissible": 832696,
+      "twoConnected": 826746,
+      "nontrivialCuts": 31080,
+      "retainedBySide": 31080,
+      "prunedLowPort": 0,
+      "residualCuts": 0
+    }
+  },
+  "additional_order_19_witness": {
+    "order": 19,
+    "degrees": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "edges": 28,
+    "cutVertices": [],
+    "edgeCuts": [
+      {
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "components": [
+          1,
+          18
+        ]
+      },
+      {
+        "edges": [
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "components": [
+          18,
+          1
+        ]
+      },
+      {
+        "edges": [
+          [
+            5,
+            11
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        "components": [
+          16,
+          3
+        ]
+      }
+    ]
+  },
+  "independent_review": {
+    "reviewer": "parallel archive verification worker",
+    "statement": "If a low port y has its second neighbor equal to the other port w, any further vertex on that side is cut off by deleting w. A side of size two forces both ports to have degree two. In the remaining case only two distinct retained vertices lose one degree, both from degree at least three.",
+    "scope": "Manual boundary check. The retained side need only be admissible."
+  },
+  "kernel": {
+    "status": "pending",
+    "modules": {
+      "DisconnectedReduction": {
+        "path": "sources/DisconnectedReduction.lean",
+        "sha256": "443ea1b1111e21bb246688987e44e754051dea2da8028498aed4ee68372859a4",
+        "imports": [
+          "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+          "Mathlib.Combinatorics.SimpleGraph.Copy",
+          "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+          "Mathlib.Combinatorics.SimpleGraph.Finite",
+          "Mathlib.Data.Finset.Card",
+          "Mathlib.Tactic"
+        ],
+        "exports": [
+          "W402.missing_neighbor",
+          "W402.reduce_disconnected",
+          "W402.loss_at_most_one",
+          "W402.delete_small_defect",
+          "W402.one_sparse_side",
+          "W402.one_boundary_reduction"
+        ]
+      },
+      "BridgeReduction": {
+        "path": "sources/BridgeReduction.lean",
+        "sha256": "3c2690105ce58c5379217fc24c4e40da117998439871c2ded8a396c371833619",
+        "imports": [
+          "DisconnectedReduction"
+        ],
+        "exports": [
+          "W402.one_bridge_side",
+          "W402.cut_side_reduce"
+        ]
+      },
+      "CutVertex": {
+        "path": "sources/CutVertex.lean",
+        "sha256": "1ee7ddf54e4cf1ef4586fb58b1dc40ed70c1d3f09087a1dd629451e7cfde56dd",
+        "imports": [
+          "BridgeReduction",
+          "DisconnectedReduction"
+        ],
+        "exports": [
+          "W402.CutVertex.reduce",
+          "W402.CutVertex.minimal_connected",
+          "W402.CutVertex.two_exit_side"
+        ]
+      },
+      "DegreeDomains": {
+        "path": "sources/DegreeDomains.lean",
+        "sha256": "fe51877d6fd25b7307c51b0d5e23bbb812f8b8b3428f2d98bf3fe6e18e2640d0",
+        "imports": [
+          "Mathlib.Data.Finset.Card",
+          "Mathlib.Data.Fintype.Card"
+        ],
+        "exports": [
+          "W402.DegreeDomains.tight_neighbors",
+          "W402.DegreeDomains.exterior_capacity",
+          "W402.DegreeDomains.forced_subset",
+          "W402.DegreeDomains.two_forced"
+        ]
+      },
+      "ThreeRows": {
+        "path": "sources/ThreeRows.lean",
+        "sha256": "5f49f77cfa417cb97f142c78155e81263d72d2e4e87833e26dec59b7698447e1",
+        "imports": [
+          "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+          "Mathlib.Combinatorics.SimpleGraph.Copy",
+          "Mathlib.Combinatorics.SimpleGraph.Finite",
+          "Mathlib.Data.Finset.Card",
+          "Mathlib.Tactic"
+        ],
+        "exports": [
+          "W402.ThreeRows.obstruction"
+        ]
+      }
+    }
+  }
+}

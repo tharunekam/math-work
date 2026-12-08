@@ -1,0 +1,80 @@
+name: Check the two-vertex-connectivity reduction for a smallest counterexample
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-cut-vertex.yml'
+      - 'research/math-fleet/workers/w402/research/cut-vertex/kernel-inputs.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/research/cut-vertex/
+            /research/math-fleet/workers/w402/lean/BridgeReduction.lean
+            /research/math-fleet/workers/w402/lean/CutVertex.lean
+            /research/math-fleet/workers/w402/lean/ThreeRows.lean
+            /research/math-fleet/workers/w402/lean/DegreeDomains.lean
+            /research/math-fleet/workers/w402/local-balls/verify_modules.py
+            /research/math-fleet/workers/w402/longest-path/complete/stream/numeric/cache/fixed/accelerated/candidate.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the exact five-module dependency closure
+        run: node evidence/research/math-fleet/workers/w402/research/cut-vertex/stage.mjs evidence/research/math-fleet/workers/w402/ stage
+      - name: Check all sixteen original declarations and print their compiler receipts
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card > ../mathlib-cache.log
+          lake env python3 ../stage/local-balls/verify_modules.py "$(elan which lean)" ../cut-receipts
+      - name: Expose the original compiler output for each module
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, json
+          from pathlib import Path
+          for artifact in sorted(Path("cut-receipts").glob("*")):
+              if artifact.suffix in (".json", ".stdout", ".stderr"):
+                  raw = artifact.read_bytes()
+                  print("W402_CUT_MEMBER", artifact.name, base64.b64encode(raw).decode("ascii"))
+          PY
+      - name: Read the original W141 and W402 signed receipts from the site
+        if: always()
+        run: python3 evidence/research/math-fleet/workers/w402/research/cut-vertex/read_public.py cut-receipts
+      - name: Preserve original kernel sources, objects, diagnostics and public receipt bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-cut-vertex-${{ github.run_id }}
+          path: |
+            cut-receipts/
+            stage/local-balls/kernel-inputs.json
+            mathlib-cache.log
+          retention-days: 30
