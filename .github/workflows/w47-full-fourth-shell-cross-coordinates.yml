@@ -1,0 +1,107 @@
+name: Screen all 20523 remaining original inputs at the 298-digit prime square
+on:
+  push:
+    branches: [verification/w47-native-next-prime-shells]
+    paths: ['.github/workflows/w47-full-fourth-shell-cross-coordinates.yml']
+permissions:
+  contents: write
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { slot: 0, host: ubuntu-26.04-arm }
+          - { slot: 1, host: windows-2025-vs2026 }
+          - { slot: 2, host: ubuntu-26.04-arm }
+          - { slot: 3, host: windows-2025-vs2026 }
+          - { slot: 4, host: ubuntu-26.04-arm }
+          - { slot: 5, host: windows-2025-vs2026 }
+          - { slot: 6, host: ubuntu-26.04-arm }
+          - { slot: 7, host: windows-2025-vs2026 }
+          - { slot: 8, host: ubuntu-26.04-arm }
+          - { slot: 9, host: windows-2025-vs2026 }
+          - { slot: 10, host: ubuntu-26.04-arm }
+          - { slot: 11, host: windows-2025-vs2026 }
+          - { slot: 12, host: ubuntu-26.04-arm }
+          - { slot: 13, host: windows-2025-vs2026 }
+          - { slot: 14, host: ubuntu-26.04-arm }
+          - { slot: 15, host: windows-2025-vs2026 }
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 335
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5220759fdd1f5c7eb6fe15c6eeea51b377169a13
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/native-cross-coordinate-replay.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/remaining-index-pairs.tsv
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/complete-one-coordinate-summary.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/screen-uncovered-fourth.cpp
+      - name: Restore the native GMP compiler on Linux
+        if: runner.os == 'Linux'
+        run: |
+          if ! dpkg -s libgmp-dev >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libgmp-dev
+          fi
+      - name: Restore the UCRT64 GMP compiler on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:MSYSTEM = 'UCRT64'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gmp'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_PATH -Value 'C:\msys64\ucrt64\bin' -Encoding utf8
+      - name: Find and independently reconstruct each assigned alternative
+        shell: python
+        env:
+          SLOT: ${{ matrix.slot }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from pathlib import Path
+          import os,subprocess,sys
+          source=Path("research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/")
+          binary=Path("screen-fourth.exe").resolve()
+          subprocess.run(["g++","-std=c++17","-O3",str(source/"screen-uncovered-fourth.cpp"),"-lgmpxx","-lgmp","-o",str(binary)],check=True)
+          subprocess.run([sys.executable,"-I",str(source/"native-cross-coordinate-replay.py"),"build",os.environ["SLOT"],"16",str(binary)],check=True)
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fourth-cross-${{ matrix.slot }}
+          path: receipt/cross-*.tsv
+          retention-days: 60
+  complete:
+    needs: screen
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 45
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5220759fdd1f5c7eb6fe15c6eeea51b377169a13
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/native-cross-coordinate-replay.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/remaining-index-pairs.tsv
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/complete-one-coordinate-summary.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/screen-uncovered-fourth.cpp
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fourth-cross-*
+          merge-multiple: true
+          path: verified
+      - name: Join every original offset with its reconstructed witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/native-cross-coordinate-replay.py join verified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fourth-complete-cross-coordinate-arithmetic
+          path: receipt/all-cross-coordinate-equations.json
+          retention-days: 60
