@@ -53,9 +53,10 @@ jobs:
           #print axioms BinaryResidualFactors.split_coprime
           #print axioms BinaryResidualFactors.normalized_coprime
           #print axioms BinaryResidualFermat.four_fermat_failures
+          #print axioms BinaryResidualFermat.eight_fermat_failures
           LEAN
           lean -j1 -DwarningAsError=true ResidualAudit.lean | tee ../results/axioms.txt
-          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/axioms.txt)" = 6
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/axioms.txt)" = 7
           sha256sum BinaryResidualFactors.olean BinaryResidualFermat.olean ExtendedSeed53.olean > ../results/object.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -115,6 +116,7 @@ jobs:
           cat > CompositeAudit.lean <<'LEAN'
           import BinaryResidualComposite
           #print axioms BinaryResidualFermat.four_not_prime
+          #print axioms BinaryResidualFermat.eight_not_prime
           LEAN
           lean -j1 -DwarningAsError=true CompositeAudit.lean | tee ../results/axioms.txt
           grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' ../results/axioms.txt

@@ -38,31 +38,49 @@ open BinaryResidualFactors
 
 def residuals : List Nat := [A 2657, B 2657, A 3761, B 3761]
 
+def tripleLower (p : Nat) : Nat :=
+  let z := 2^p
+  let y := 2^((p+1)/2)
+  z^2 + z + 1 - y*(z+1)
+
+def tripleUpper (p : Nat) : Nat :=
+  let z := 2^p
+  let y := 2^((p+1)/2)
+  (z^2 + z + 1 + y*(z+1)) / 13
+
+def tripleResiduals : List Nat :=
+  [tripleLower 2657, tripleUpper 2657, tripleLower 3761, tripleUpper 3761]
+
+def allResiduals : List Nat := residuals ++ tripleResiduals
+
 private def fermatCheck (c : Nat) : Bool :=
-  decide (3 < c) && (decide (c-1 < 16^941) &&
-    decide (ExtendedSeed53.powSteps c 3 941 (c-1) ≠ 1))
+  decide (3 < c) && (decide (c-1 < 16^1882) &&
+    decide (ExtendedSeed53.powSteps c 3 1882 (c-1) ≠ 1))
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 8000000 in
-private theorem four_checked : residuals.all fermatCheck = true := by decide +kernel
+private theorem eight_checked : allResiduals.all fermatCheck = true := by decide +kernel
 
-/-- Base 3 witnesses failure of Fermat's congruence for both factors of each residual. -/
-theorem four_fermat_failures {c : Nat} (hc : c ∈ residuals) :
+/-- Base 3 witnesses failure of Fermat's congruence at all eight ordinary and triple factors. -/
+theorem eight_fermat_failures {c : Nat} (hc : c ∈ allResiduals) :
     3 < c ∧ 3^(c-1)%c ≠ 1 := by
-  have h := (List.all_eq_true.mp four_checked) c hc
+  have h := (List.all_eq_true.mp eight_checked) c hc
   simp only [fermatCheck, Bool.and_eq_true, decide_eq_true_eq] at h
   refine ⟨h.1, ?_⟩
-  rw [← ExtendedSeed53.powSteps_spec c 3 941 (c-1) h.2.1]
+  rw [← ExtendedSeed53.powSteps_spec c 3 1882 (c-1) h.2.1]
   exact h.2.2
+
+theorem four_fermat_failures {c : Nat} (hc : c ∈ residuals) :
+    3 < c ∧ 3^(c-1)%c ≠ 1 := by
+  exact eight_fermat_failures (List.mem_append_left _ hc)
 
 end BinaryResidualFermat
 
-
 namespace BinaryResidualFermat
 
-/-- Both normalized Aurifeuillian factors at each of 2657 and 3761 are composite. -/
-theorem four_not_prime {c : ℕ} (hc : c ∈ residuals) : ¬c.Prime := by
-  obtain ⟨h3, fails⟩ := four_fermat_failures hc
+/-- All eight normalized factors at the two prime and the two triple indices are composite. -/
+theorem eight_not_prime {c : ℕ} (hc : c ∈ allResiduals) : ¬c.Prime := by
+  obtain ⟨h3, fails⟩ := eight_fermat_failures hc
   intro hp
   have cop : Nat.Coprime 3 c := Nat.Coprime.symm (hp.coprime_iff_not_dvd.mpr
     (fun h => (Nat.not_le_of_gt h3) (Nat.le_of_dvd (by decide : 0 < 3) h)))
@@ -72,7 +90,12 @@ theorem four_not_prime {c : ℕ} (hc : c ∈ residuals) : ¬c.Prime := by
   change 3^(c-1) % c = 1 % c at fermat
   simpa [Nat.mod_eq_of_lt (by omega : 1 < c)] using fermat
 
+theorem four_not_prime {c : ℕ} (hc : c ∈ residuals) : ¬c.Prime :=
+  eight_not_prime (List.mem_append_left _ hc)
+
 end BinaryResidualFermat
 
+#print axioms BinaryResidualFermat.eight_fermat_failures
+#print axioms BinaryResidualFermat.eight_not_prime
 #print axioms BinaryResidualFermat.four_fermat_failures
 #print axioms BinaryResidualFermat.four_not_prime
