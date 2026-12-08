@@ -1,0 +1,106 @@
+{
+  "target": "mse-3099983",
+  "status": "The full 25-square theorem remains open. These are written proofs and exact arithmetic checks.",
+  "versions": {
+    "python": "3.12.16",
+    "compiler": "g++ 14.2.0"
+  },
+  "sha256": {
+    "moving-shapes.md": "075f24acb4c5f87564569f4f725fd3d6abb4a7758aaf7ede275598a20f8cc190",
+    "reflected-shapes.md": "efd33de9f5a3d62aeebe57922bacf0fe35bf2c51e27d8af9e0c5319184fba896",
+    "moving_shapes.py": "143a16fbeeb82fb0bfc4e42827b574ff350ebd7b33c0838cfc2fff64086e8402",
+    "family-examples.json": "73560bdaf536bf790421ca1b4baac8e5a62ae3409009247d2d7a1811ca9c4b3b",
+    "verify_examples.py": "429a1de37ac1b945cae938996e0bfd92ceefee692669b155cff213e4a5252172",
+    "integer-examples.json": "39e5242d15a24918eaf054fe2328fc77854ecd01cb9462bacbd68eefeb01bd3f",
+    "search_specializations.py": "492dc6b6a57f7f1e13dd5c2a77cd24c35d70230a557f40fa1aaf93e7ffb337fe",
+    "search-expanded.json": "a354bc8087b63021770d412bbb9fcb48c922f9a29f6d13f87a2a0d83af13ed4e",
+    "reflected_denominators.py": "88750293b901d2216596ae4cdc073b7838f518b68a297ae0586914db257a4e94",
+    "reflected-denominators.json": "79bc474beb89d0a91260d13df9d1184157321155d794c012c4b8c5424aed710c",
+    "verify_reflection.cpp": "622850ccd20ffb019eeacb45428fd4e50da1e8c7eb8b791058cc7159dec1913f",
+    "reflected-modular.txt": "b0c161ef0896a7639eca0113313494b06a9b3176f655ddb0c31a0f3f63c8aa34"
+  },
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "-I",
+        "moving_shapes.py"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": "",
+      "exact_stdout": "family-examples.json",
+      "stdout_sha256": "73560bdaf536bf790421ca1b4baac8e5a62ae3409009247d2d7a1811ca9c4b3b"
+    },
+    {
+      "argv": [
+        "python",
+        "-I",
+        "verify_examples.py"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": "",
+      "exact_stdout": "integer-examples.json",
+      "stdout_sha256": "39e5242d15a24918eaf054fe2328fc77854ecd01cb9462bacbd68eefeb01bd3f"
+    },
+    {
+      "argv": [
+        "python",
+        "-I",
+        "search_specializations.py",
+        "--height",
+        "22",
+        "--coefficient",
+        "3",
+        "--columns",
+        "8",
+        "--anchor-prefix",
+        "6"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": "",
+      "exact_stdout": "search-expanded.json",
+      "stdout_sha256": "a354bc8087b63021770d412bbb9fcb48c922f9a29f6d13f87a2a0d83af13ed4e"
+    },
+    {
+      "argv": [
+        "python",
+        "-I",
+        "reflected_denominators.py"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": "",
+      "exact_stdout": "reflected-denominators.json",
+      "stdout_sha256": "79bc474beb89d0a91260d13df9d1184157321155d794c012c4b8c5424aed710c"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "verify_reflection.cpp",
+        "-o",
+        "verify-reflection-local"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": ""
+    },
+    {
+      "argv": [
+        "./verify-reflection-local"
+      ],
+      "working_directory": "directory containing this receipt",
+      "exit_code": 0,
+      "standard_error": "",
+      "exact_stdout": "reflected-modular.txt",
+      "stdout_sha256": "b0c161ef0896a7639eca0113313494b06a9b3176f655ddb0c31a0f3f63c8aa34"
+    }
+  ]
+}

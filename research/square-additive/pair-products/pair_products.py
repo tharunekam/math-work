@@ -27,14 +27,29 @@ def factor_positive(n):
 
 
 def divisors(factors):
-    values = [1]
-    for p, e in factors.items():
-        source = list(values)
-        power = 1
-        for _ in range(e):
-            power *= p
-            values.extend(power*x for x in source)
-    return values
+    # Balance the two divisor lists by size. Some catalogue products have
+    # tens of millions of divisors but their two halves fit in memory.
+    groups = [[], []]
+    sizes = [1, 1]
+    for p, e in sorted(factors.items(), key=lambda item: -item[1]):
+        side = 0 if sizes[0] <= sizes[1] else 1
+        groups[side].append((p, e))
+        sizes[side] *= e+1
+
+    def partial(group):
+        values = [1]
+        for p, e in group:
+            base = values[:]
+            power = 1
+            for _ in range(e):
+                power *= p
+                values.extend(power*x for x in base)
+        return values
+
+    left, right = map(partial, groups)
+    for x in left:
+        for y in right:
+            yield x*y
 
 
 def square_integer(n):

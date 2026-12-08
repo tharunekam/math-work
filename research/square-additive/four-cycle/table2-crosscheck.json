@@ -1,0 +1,105 @@
+{
+  "started": "2026-12-08T07:03:32.562840+00:00",
+  "artifacts": {
+    "cycle_ratios.py": {
+      "sha256": "cdb4ddf1ab8eed99f1510b446ab779171f77464758e731dce4d1c2079b384f2e",
+      "git_blob": "a951ba9cb72e0103c075a107cd8f3f7ff38efd75"
+    },
+    "primitive_ratios.cpp": {
+      "sha256": "62bf41fd125eb8154c3f2233521c3110aa13364989363c1b95523610d6a130d0",
+      "git_blob": "ebc71a902646b9c6227256b851a5d3a29587bf6b"
+    },
+    "wide_ratios.cpp": {
+      "sha256": "46ab31327f8d7ad10449fb5b2d8116386240bfb0493e363493c6f4e6c9e3ebb7",
+      "git_blob": "b75da077cf2e78a12c6046ebf53fa294e461cfdd"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=undefined",
+        "/workspace/scratch/4a5435c6b746/square-units/primitive_ratios.cpp",
+        "-o",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/primitive_ratios"
+      ],
+      "exit": 0,
+      "seconds": 1.284,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/4a5435c6b746/square-units/cycle_ratios.py",
+        "--table",
+        "2",
+        "--seeds",
+        "/workspace/scratch/4a5435c6b746/square-search/seeds.json",
+        "--engine",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/primitive_ratios",
+        "--output",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/primitive_ratios.json"
+      ],
+      "exit": 0,
+      "seconds": 6.231,
+      "stdout": "{\"table\": 2, \"total_primitive_unsigned_ratios\": 246835168, \"total_signed_square_survivors\": 2860, \"known_rows\": 4, \"additional_rows\": []}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=undefined",
+        "/workspace/scratch/4a5435c6b746/square-units/wide_ratios.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/wide_ratios"
+      ],
+      "exit": 0,
+      "seconds": 2.947,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/4a5435c6b746/square-units/cycle_ratios.py",
+        "--table",
+        "2",
+        "--seeds",
+        "/workspace/scratch/4a5435c6b746/square-search/seeds.json",
+        "--engine",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/wide_ratios",
+        "--output",
+        "/workspace/scratch/4a5435c6b746/square-audit/four-cycle/wide_ratios.json"
+      ],
+      "exit": 0,
+      "seconds": 8.638,
+      "stdout": "{\"table\": 2, \"total_primitive_unsigned_ratios\": 246835168, \"total_signed_square_survivors\": 2860, \"known_rows\": 4, \"additional_rows\": []}\n",
+      "stderr": ""
+    }
+  ],
+  "agreement": {
+    "plans": 45,
+    "receipts_equal_except_traversal_dependent_hash": true,
+    "primitive_ratios": 246835168,
+    "nonzero_square_ratios": 2860,
+    "additional_rows": [],
+    "known_rows": 4
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "completed": "2026-12-08T07:03:51.680753+00:00"
+}
