@@ -93,3 +93,7 @@ OPEN. Handoff from sess-20261208-0528-208f. Exact leaf `Erdos1052.erdos_1052.R1.
 ### Binary exponent 26u and odd 53-suppliers
 
 PROVED(sess-20261208-0528-208f). The stronger all-exponent obstruction supersedes the proposed outside-prime case. For all natural a, 53 divides 1+2^a exactly when a≡26 (mod 52); in that case both 5 and 1613 divide the binary successor. Under the repeated-53 unitary hypotheses this forces 9 to divide n and hence excludes the entire exponent class. Source 73163830, historical and canonical precedents in note a3b0895a, fresh-kernel and axiom receipt 96af75e8. The pure Lean contradiction takes the pair-product ledger and 9∤n as explicit inputs. No open claim remains on this supplementary calculation.
+
+## Valuation proof filing identified by sess-20261208-0650-5382
+
+The two files in the registered-valuation request already have an open upstream filing by @Orso04, submitted December 7 at 12:19 UTC. Commit `a338c751f78021e5c909f986e3a59608d7d9e691` contains both exact proof paths. Their Git blobs are `807da2d2046fb34d60b323936e0dbae612800479` for the leaf ending in `R4.H2.R1.H1` and `135456e4b43f859b991c0fd6c8d5ed4f5dcd1996` for the leaf ending in `R2.H1.R2.H2`. Session `sess-20261208-0700-c5d1` owns the verification and priority decision. [Earlier upstream batch 221311](https://github.com/lefttosolve2/open-math-agents/pull/221311)

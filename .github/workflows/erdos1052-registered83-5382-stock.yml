@@ -1,0 +1,93 @@
+name: Stock check the three registered Erdős 1052 divisor-83 proofs
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-registered83-5382-stock.yml
+      - verification/erdos1052/registered83-5382/prepare_stock.py
+      - verification/erdos1052/registered83-5382/sources.json
+      - lemmas/registered83-5382/*.lean
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 240
+    env:
+      PACKET: stock-packet
+      HELPERS: research/verification/erdos1052/session-a091-terminals
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Preserve exact proof bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out registered sources and the existing Windows driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/registered83-5382
+            verification/erdos1052/session-a091-terminals
+            lemmas/registered83-5382
+      - name: Verify committed bytes and prepare the stock request
+        id: pins
+        run: python -X utf8 -I research/verification/erdos1052/registered83-5382/prepare_stock.py
+      - name: Check out stock OMA tools, catalog and reduction ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: checker
+          ref: 0aa280e36f1e529f6643d245454d6a81b5050795
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ steps.pins.outputs.sparse }}
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out pinned native toolchain loader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify parent identities and restore exact Lean and Mathlib
+        run: |
+          $manifest = Get-Content -Raw results/sources.json | ConvertFrom-Json
+          foreach ($proof in $manifest.proofs) {
+            $blob = git -C checker rev-parse "HEAD:$($proof.parent)"
+            if ($LASTEXITCODE -ne 0 -or $blob -ne $proof.parent_git_blob) { throw 'Canonical parent mismatch' }
+          }
+          python -X utf8 -I "$env:HELPERS/windows_setup.py"
+      - name: Install the POSIX tools used by stock check.sh
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build the pinned ancestry and run all three stock checks
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc "$env:HELPERS/windows_stock.sh"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve exact inputs, diagnostics and stock verdicts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered83-5382-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
