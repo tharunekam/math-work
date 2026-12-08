@@ -9,6 +9,44 @@ theorem map_vertices {α : Type} (f : Nat → α) (i : Nat) (hi : i<7) (z : α) 
     (vertices.map f).getD i z=f i := by
   simp [vertices,List.getD_eq_getElem?_getD,List.getElem?_map,List.getElem?_range hi]
 
+theorem seed_point_rep (F : Frame) (S : Seed) 
+    (p : Nat → Point) (w : Point) (c : Nat → Nat) (r : Nat → ℝ)
+    (geom : ∀ i, i<7 → Represents stride (atPoint F i) (p i))
+    (palette : ∀ k, k<6 → Rep stride (radius F k) (r k))
+    (sizes : ∀ i, i<7 → c i<6)
+    (edge : ∀ i, i<7 → dist2 w (p i)=r (c i))
+    (a : S.indices.1<7) (b : S.indices.2.1<7) (d : S.indices.2.2<7)
+    (sa : c S.indices.1=S.colors.1) (sb : c S.indices.2.1=S.colors.2.1)
+    (sd : c S.indices.2.2=S.colors.2.2) (common : S.common=true → S.colors=(5,5,5))
+    (away : ObserverInterval.outsideZero
+      (ObserverInterval.det stride (atPoint F S.indices.1) (atPoint F S.indices.2.1)
+        (atPoint F S.indices.2.2))=true)
+    (xy : (seedPoint F S).1.ok && (seedPoint F S).2.ok=true) :
+    Represents stride (seedPoint F S) w := by
+  let pt:=seedPoint F S
+  have atA : dist2 w (p S.indices.1)=r S.colors.1 := (edge _ a).trans (congrArg r sa)
+  have atB : dist2 w (p S.indices.2.1)=r S.colors.2.1 := (edge _ b).trans (congrArg r sb)
+  have atD : dist2 w (p S.indices.2.2)=r S.colors.2.2 := (edge _ d).trans (congrArg r sd)
+  have radA:=palette S.colors.1 (sa ▸ sizes _ a)
+  have radB:=palette S.colors.2.1 (sb ▸ sizes _ b)
+  have radD:=palette S.colors.2.2 (sd ▸ sizes _ d)
+  obtain ⟨xok,yok⟩:=Bool.and_eq_true_iff.mp xy
+  have atPt : Represents stride pt w := by
+    cases h : S.common with
+    | true =>
+      have e:=common h
+      simp only [e] at atA atB atD
+      simp only [pt,seedPoint,h,if_true] at xok yok ⊢
+      apply ObserverInterval.cramer_rep (by decide : 0<stride) (geom _ a) (geom _ b) (geom _ d)
+        (zero_rep stride) (zero_rep stride) (zero_rep stride) _ _ away xok yok
+      · simp only [atA,atB,sub_self]
+      · simp only [atA,atD,sub_self]
+    | false =>
+      simp only [pt,seedPoint,h,Bool.false_eq_true,if_false] at xok yok ⊢
+      exact ObserverInterval.cramer_rep (by decide : 0<stride) (geom _ a) (geom _ b) (geom _ d)
+        radA radB radD (by rw [atA,atB]) (by rw [atA,atD]) away xok yok
+  exact atPt
+
 theorem seed_follows_positions (F : Frame) (S : Seed) (allowed : List Nat)
     (p : Nat → Point) (w : Point) (c : Nat → Nat) (r : Nat → ℝ)
     (geom : ∀ i, i<7 → Represents stride (atPoint F i) (p i))
@@ -36,26 +74,8 @@ theorem seed_follows_positions (F : Frame) (S : Seed) (allowed : List Nat)
     | false => simp [rule,h] at grade
     | true => rfl
   have atA : dist2 w (p S.indices.1)=r S.colors.1 := (edge _ a).trans (congrArg r sa)
-  have atB : dist2 w (p S.indices.2.1)=r S.colors.2.1 := (edge _ b).trans (congrArg r sb)
-  have atD : dist2 w (p S.indices.2.2)=r S.colors.2.2 := (edge _ d).trans (congrArg r sd)
   have radA:=palette S.colors.1 (sa ▸ sizes _ a)
-  have radB:=palette S.colors.2.1 (sb ▸ sizes _ b)
-  have radD:=palette S.colors.2.2 (sd ▸ sizes _ d)
-  obtain ⟨xok,yok⟩:=Bool.and_eq_true_iff.mp xy
-  have atPt : Represents stride pt w := by
-    cases h : S.common with
-    | true =>
-      have e:=common h
-      simp only [e] at atA atB atD
-      simp only [pt,seedPoint,h,if_true] at xok yok ⊢
-      apply ObserverInterval.cramer_rep (by decide : 0<stride) (geom _ a) (geom _ b) (geom _ d)
-        (zero_rep stride) (zero_rep stride) (zero_rep stride) _ _ away xok yok
-      · simp only [atA,atB,sub_self]
-      · simp only [atA,atD,sub_self]
-    | false =>
-      simp only [pt,seedPoint,h,Bool.false_eq_true,if_false] at xok yok ⊢
-      exact ObserverInterval.cramer_rep (by decide : 0<stride) (geom _ a) (geom _ b) (geom _ d)
-        radA radB radD (by rw [atA,atB]) (by rw [atA,atD]) away xok yok
+  have atPt : Represents stride pt w := seed_point_rep F S p w c r geom palette sizes edge a b d sa sb sd common away xy
   have vo : v.ok=true := by
     cases z : v.ok with
     | false => simp [rule,xy,z] at grade
@@ -80,11 +100,11 @@ theorem seed_follows_positions (F : Frame) (S : Seed) (allowed : List Nat)
   · intro j _ hj
     have h : fixed S j (c j)=true := by
       by_cases e0 : j=S.indices.1
-      · simpa [fixed,e0,sa]
+      · simp [fixed,e0,sa]
       · by_cases e1 : j=S.indices.2.1
-        · simpa [fixed,e0,e1,sb]
+        · simp [fixed,e0,e1,sb]
         · by_cases e2 : j=S.indices.2.2
-          · simpa [fixed,e0,e1,e2,sd]
+          · simp [fixed,e0,e1,e2,sd]
           · simp [fixed,e0,e1,e2]
     exact options_of_metric (sizes j hj) h (radii j hj) (palette _ (sizes j hj))
   · intro j _ hj eq
