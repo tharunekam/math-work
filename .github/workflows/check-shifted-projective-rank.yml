@@ -1,0 +1,151 @@
+name: Verify the W9061569 shifted-projective rank obstruction
+
+on:
+  push:
+    branches:
+      - verification/w9061569-shifted-projective-rank-20261208
+    paths:
+      - research/math-fleet/workers/w9061569/regular/ShiftedProjectiveRank.lean
+      - .github/workflows/check-shifted-projective-rank.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w9061569-ShiftedProjectiveRank-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      MODULE_NAME: ShiftedProjectiveRank
+      SOURCE: research/math-fleet/workers/w9061569/regular/ShiftedProjectiveRank.lean
+      FORMAL_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_REV: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061569/regular
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Verify committed source and install the pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$MODULE_NAME" in
+            ShiftedProjectiveRank) ;;
+            *) exit 2 ;;
+          esac
+          mkdir -p results
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL_REV"
+          git -C source show "HEAD:$SOURCE" > "results/$MODULE_NAME.lean"
+          git -C source rev-parse "HEAD:$SOURCE" > results/source-blob.txt
+          sha256sum "results/$MODULE_NAME.lean" > results/source.sha256
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F "$LEAN_REV" "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get > "$GITHUB_WORKSPACE/results/cache.log" 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
+
+      - name: Compile the exact source and audit its declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          results = workspace / "results"
+          formal = workspace / "formal"
+          module_name = os.environ["MODULE_NAME"]
+          source = (results / f"{module_name}.lean").read_bytes()
+          text = source.decode("utf-8")
+          declarations = {
+              "ShiftedProjectiveRank": (
+                  "shifted_rank_bad_incidence",
+                  "shifted_rank_low_degree_loss",
+                  "shifted_rank_singleton_budget",
+                  "shifted_rank_induced_matching_endgame",
+              ),
+          }
+          names = [f"Erdos552.{name}" for name in declarations[module_name]]
+          if re.search(r"\b(sorry|admit|sorryAx)\b", text):
+              raise ValueError("The proof contains a placeholder")
+          if re.findall(r"^#print axioms (\S+)\s*$", text, re.M) != names:
+              raise ValueError("The exact declaration audits for the chosen module are required")
+          module = formal / f"{module_name}.lean"
+          if module.exists():
+              raise FileExistsError(module)
+          module.write_bytes(source)
+          cmd = ["lake", "env", "lean", "-o", f"{module_name}.olean", module.name]
+          proc = subprocess.run(cmd, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          (results / "compiler.log").write_bytes(proc.stdout)
+          output = proc.stdout.decode("utf-8", errors="replace")
+          print(output, flush=True)
+          if proc.returncode != 0 or not (formal / f"{module_name}.olean").is_file():
+              raise RuntimeError(f"Lean compilation failed with status {proc.returncode}")
+          if "sorryAx" in output or "declaration uses `sorry`" in output:
+              raise ValueError("The compiled source uses sorry")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          audit = {}
+          for name in names:
+              pattern = (r"^'" + re.escape(name) +
+                         r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
+              matches = list(re.finditer(pattern, output, re.M))
+              if len(matches) != 1:
+                  raise ValueError(f"Expected one axiom report for {name}")
+              axioms = {x.strip() for x in (matches[0].group(1) or "").split(",") if x.strip()}
+              if not axioms <= allowed:
+                  raise ValueError(f"Unapproved axioms for {name}: {sorted(axioms - allowed)}")
+              audit[name] = sorted(axioms)
+          receipt = {
+              "source_commit": os.environ["GITHUB_SHA"],
+              "source": os.environ["SOURCE"],
+              "blob": (results / "source-blob.txt").read_text().strip(),
+              "sha256": (results / "source.sha256").read_text().split()[0],
+              "formal_conjectures": os.environ["FORMAL_REV"],
+              "mathlib": os.environ["MATHLIB_REV"],
+              "lean": os.environ["LEAN_REV"],
+              "command": cmd,
+              "axioms": audit,
+              "exit_code": proc.returncode,
+          }
+          data = json.dumps(receipt, indent=2) + "\n"
+          (results / "receipt.json").write_text(data)
+          print(data)
+          PY
+
+      - name: Preserve the replay evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.MODULE_NAME }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
