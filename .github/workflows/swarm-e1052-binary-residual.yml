@@ -9,6 +9,8 @@ on:
       - 'lemmas/BinaryResidualLucasIdentities.lean'
       - 'lemmas/BinaryResidualLucasCertificates.lean'
       - 'lemmas/BinaryResidualTripleExclusions.lean'
+      - 'lemmas/BinaryLeastPrimeCertificates.lean'
+      - 'lemmas/BinaryResidualFiniteBound.lean'
       - 'verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py'
       - 'lemmas/ExtendedSeed53.lean'
       - '.github/workflows/swarm-e1052-binary-residual.yml'
@@ -165,7 +167,7 @@ jobs:
           sha256sum BinaryResidualLucasIdentities.lean >> ../results/source.sha256
           sha256sum BinaryResidualLucasIdentities.olean >> ../results/object.sha256
           python3 "$root/verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py" "$RUNNER_TEMP/triple"
-          cp BinaryResidualTripleExclusions.lean "$RUNNER_TEMP/triple/"
+          cp BinaryResidualTripleExclusions.lean BinaryLeastPrimeCertificates.lean BinaryResidualFiniteBound.lean "$RUNNER_TEMP/triple/"
           cd "$RUNNER_TEMP/triple"
           export LEAN_PATH="$PWD:$library_path"
           while IFS= read -r module; do
@@ -173,12 +175,14 @@ jobs:
           done < order.txt
           leanchecker BinaryResidualTripleExclusions 2>&1 | tee "$root/results/triple-kernel.log"
           cat > TripleAudit.lean <<'LEAN'
-          import BinaryResidualTripleExclusions
+          import BinaryResidualFiniteBound
+          #print axioms BinaryResidualFiniteBound.prime_gt_4096
           #print axioms BinaryResidualTripleExclusions.exclusions
           LEAN
           lean -j1 -DwarningAsError=true TripleAudit.lean | tee "$root/results/triple-axioms.txt"
           grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt"
-          sha256sum BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
+          leanchecker BinaryResidualFiniteBound 2>&1 | tee "$root/results/finite-kernel.log"
+          sha256sum BinaryResidualFiniteBound.lean BinaryLeastPrimeCertificates.lean BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
           sha256sum BinaryResidualTripleExclusions.olean >> "$root/results/object.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

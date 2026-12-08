@@ -4007,8 +4007,8 @@ theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   exact impossible h uniq factor ou (mem_pf h.2.ne' Nat.prime_two div2)
     (mem_pf h.2.ne' (by norm_num) hn13) hp
 
-/-- The only prime divisors 1 modulo 8 that remain through 4096. -/
 set_option maxHeartbeats 4000000 in
+/-- The only prime divisors 1 modulo 8 that remain through 4096. -/
 theorem finite_alternatives {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
     (binary : padicValNat 2 n = 2*m) (om : Odd m) (hp : p.Prime) (hd : p ∣ m)

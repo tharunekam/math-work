@@ -61,9 +61,13 @@ write("OMAReductions/" + short_mod, in_namespace("OMA." + short_mod, ["FormalCon
       span(first, "theorem mem_udiv", "theorem prod_primeFactors_pow_self")
       + span(first, "theorem prod_eq_two_mul", "-- A unitary perfect n has at most")))
 parts = [re.search(r"^theorem " + name + r"\b[\s\S]*?(?=\n\n)", last, re.M).group()
-         for name in ("mem_pf", "odd_dvd", "single_dvd", "pair_dvd")]
+         for name in ("mem_pf", "odd_dvd", "single_dvd", "pair_dvd", "fac_one")]
 write("OMAReductions/" + deep_mod, in_namespace("OMA." + deep_mod, ["OMAReductions." + short_mod], "\n\n".join(parts)))
 write("Repeated53Levels", "import ResidualImports\n\n" + span(primes, "namespace Repeated53Levels", "theorem pow53_dvd") + "end Repeated53Levels\n")
+folder = "research/math-fleet/workers/w154/valuation53/"
+write("UnitaryOrdinaryPaths", fetch(work + folder + "UnitaryOrdinaryPaths.lean", "855c2f0c7be3cdf31ec796dff1ef3de647ed7880"))
+write("Unitary53OddPaths", fetch(work + folder + "Unitary53OddPaths.lean", "4a71bdadf27bfcc00e11ef37cb21642f421c043b"))
 modules = ["ResidualImports", "FormalConjectures/ErdosProblems/1052", "OMAReductions/" + short_mod,
-           "OMAReductions/" + deep_mod, "Repeated53Levels", "BinaryResidualTripleExclusions"]
+           "OMAReductions/" + deep_mod, "Repeated53Levels", "BinaryResidualTripleExclusions",
+           "UnitaryOrdinaryPaths", "Unitary53OddPaths", "BinaryLeastPrimeCertificates", "BinaryResidualFiniteBound"]
 (output / "order.txt").write_text("\n".join(modules) + "\n", encoding="utf-8")
