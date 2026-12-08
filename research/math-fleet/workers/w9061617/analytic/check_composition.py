@@ -65,6 +65,7 @@ try:
         ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("CoarseLargeLog", 0, ("DiscreteCurvatureTest", "LogWindowPhase"), "Fleet687.ClassicalPairs.coarse_large_log"),
         ("CoarseCanonicalLog", 3, ("CanonicalPhases", "CoarseLargeLog"), "Fleet687.ClassicalPairs.coarse_large_log_in_original_phase"),
+        ("DualFifthDerivative", 4, ("DualFrequencyJet", "HigherDerivativeTest"), "Fleet687.ClassicalPairs.dual_fifth_derivative"),
         ("DualFrequencyJet", 0, ("ShiftedDualDerivatives",), "Fleet687.ClassicalPairs.dualJet_derivative"),
         ("FourthLogSmall", 4, ("AngularLogJet", "CoarseCanonicalLog", "FourthLogScales", "HigherDerivativeTest"), "Fleet687.ClassicalPairs.fourth_log_small"),
         ("FourthLogScales", 0, ("CoarseDerivativeMargins",), "Fleet687.ClassicalPairs.fourth_log_scales"),
