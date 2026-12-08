@@ -47,12 +47,11 @@ theorem retained_weight_after_cut {X : Type*} [Fintype X]
   linarith
 
 theorem normalized_core_ratios {p b τ c proj diff : ℝ}
-    (pp : 0 < p) (tp : 0 < τ) (t1 : τ ≤ 1) (bp : τ*p/2 ≤ b)
+    (pp : 0 < p) (tp : 0 < τ) (bp : τ*p/2 ≤ b)
     (projCap : b/2 ≤ proj) (dom : proj ≤ c) (inDiff : c ≤ diff)
     (paths : diff*((b/2)*(τ*p/2)^2) ≤ (4*p/τ)^4)
     (dn : 0 ≤ diff) :
     diff ≤ (16384/τ^8)*c ∧ c ≤ (16384/τ^8)*proj := by
-  have τp := mul_pos tp pp
   have z : 0 < (τ*p/4)*(τ*p/2)^2 := by positivity
   have diffBound : diff ≤ 4096*p/τ^7 := by
     apply (mul_le_mul_iff_right₀ z).mp
