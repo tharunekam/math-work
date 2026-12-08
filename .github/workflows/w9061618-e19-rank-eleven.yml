@@ -1,0 +1,60 @@
+name: Regenerate and kernel-check all 2,494 eleven-line Erdős 19 colorings
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-rank-eleven.yml
+      - research/math-fleet/workers/w9061618/research/E19Packed.lean
+      - research/math-fleet/workers/w9061618/research/E19Greedy.lean
+      - research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+      - research/math-fleet/workers/w9061618/research/E19GreedyStream.lean
+      - research/math-fleet/workers/w9061618/verification/check-e19-rank-eleven.py
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19Packed.lean
+            /research/math-fleet/workers/w9061618/research/E19Greedy.lean
+            /research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+            /research/math-fleet/workers/w9061618/research/E19GreedyStream.lean
+            /research/math-fleet/workers/w9061618/verification/check-e19-rank-eleven.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7c499766b74a85b101ebc8b91b2814e5f46810c7
+          path: w632-census
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061632/verification/census/models-11.json
+      - name: Install pinned Lean, verify the exact core-only source and check its theorems
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $asset = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 4 --silent --show-error -o $asset 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Lean release download failed' }
+          if ((Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Release checksum mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $asset | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Lean release extraction failed' }
+          $lean = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          $version = & $lean --version
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '819816b2e0a3bf405af45ae5c7af2491d8f5bee6') { throw 'Incorrect kernel version' }
+          $version | Tee-Object -FilePath evidence/lean-version.txt
+          git rev-parse HEAD | Out-File evidence/commit.txt
+          python -I research/math-fleet/workers/w9061618/verification/check-e19-rank-eleven.py $lean
+          if ($LASTEXITCODE -ne 0) { throw 'Kernel rejected a dependency or a theorem' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos19-rank-eleven-2494-${{ github.run_id }}
+          path: |
+            evidence/
+          retention-days: 30
