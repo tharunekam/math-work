@@ -11,7 +11,7 @@ then f agrees on EVERY original site of R with a single V-valued affine function
 More generally, the row's universal rank r satisfies
 \[
  \binom{h+r}{r}+(|R|-r-1)\binom{h+r-1}{r}
- le min(p,h(L-1)+1)
+ \le \min(p,h(L-1)+1)
 \]
 when r≥2 by the genuine joint graph argument of sharp-universal-freiman-rank-in-original-prime-rows.md. In particular dense rows on a sublinear ordinary box have a rank bound in terms of their local density, independent of the ambient-to-local scale ratio p/L. The equality of the two candidate upper bounds is unnecessary.
 
