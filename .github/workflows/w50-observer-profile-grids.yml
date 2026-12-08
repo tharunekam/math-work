@@ -19,6 +19,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/EightSiteTraceExamples.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/eight-site-trace-replay.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/PrimeFieldTrace.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/MetricPrimePlace.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -66,17 +67,25 @@ jobs:
           lean --version | tee ../receipts/lean-version.txt
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace; do
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          failed=0
+          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/$mod.lean" "$mod.lean"
             sha256sum "$mod.lean" | tee -a ../receipts/sources.txt
             echo "lake env lean -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
-            lake env lean -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.stdout"
-            echo "$mod exit 0" | tee -a ../receipts/exits.txt
+            if lake env lean -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.stdout"; then
+              echo "$mod exit 0" | tee -a ../receipts/exits.txt
+            else
+              status=("${PIPESTATUS[@]}")
+              echo "$mod compiler exit ${status[0]}, log exit ${status[1]}" | tee -a ../receipts/exits.txt
+              failed=1
+            fi
           done
+          test "$failed" -eq 0
           python3 - <<'PY'
           import re
           from pathlib import Path
-          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5)]:
+          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1)]:
               assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',Path(mod+'.lean').read_text())
               rows=[l for l in Path('../receipts',mod+'.stdout').read_text().splitlines() if 'axioms' in l]
               assert len(rows)==expected,rows
