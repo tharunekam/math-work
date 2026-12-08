@@ -1,0 +1,41 @@
+# Reduction to 24 or 10 ray directions
+
+Let A be a finite planar set of at least five sites, and fix o in the plane. Suppose the ratios of the directions of its noncentral sites are roots of unity and the ratios of their squared radii are rational. **If A has at most one rare distance, its noncentral sites lie on the rays of one rotated regular 24-gon or one rotated regular decagon centered at o.** Thus the two-rare-distances assertion is proved in this family whenever the rays of A fit neither angular frame, with arbitrary multiplicities and arbitrary numbers of radii. The two remaining frames, and general configurations outside the stated hypotheses, need further work.
+
+## Comparing two arbitrary edges
+
+Normalize one occupied radius to one. For noncentral pairs write k,l,p,q>0 for their squared radii in these units and u,v for their relative directions. Write T(z)=z+z⁻¹, h=kl, j=pq and c=k+l−p−q. Equality of the squared distances means
+
+    √h T(u) − √j T(v) = c.
+
+If c=0 and h=j, the two pairs have the same unordered pair of squared radii (sum and product agree), and v=u or v=u⁻¹. In every other case, **both u and v lie in μ24 ∪ μ10**. If an edge includes o, its squared length is rational; comparison with a noncentral edge makes T(u)² rational and again u lies in μ24. We prove the angular restriction below.
+
+### An order bound for a short relation
+
+For a nonempty irreducible relation of at most five roots of unity over a compositum K of quadratic number fields, all ratios of roots belong to μ840. To see this, divide by one of the roots and let m be the least common multiple of the remaining orders. Suppose p^a exactly divides m. In the extension obtained from K(ζ_{m/p}) by adjoining ζ_m, the degree is p for odd p and a≥2: over Q(ζ_{m/p}) the cyclotomic layer has degree p while the multiquadratic extension has degree a power of two. The same degree statement is true for p=2 and a≥4. Indeed each quadratic field is in its fundamental-discriminant cyclotomic field; its conductor has 2-part at most eight. A common cyclotomic field containing K and ζ_{m/2} thus has 2-part exactly 2^{a−1}, leaving a quadratic layer. In either situation the powers of the next primitive root indexed modulo p are independent over K(ζ_{m/p}). Grouping the relation by these indices would give proper vanishing subrelations, or leave all indices in one class, contradicting the choice of m. Thus the 2-part divides eight and the odd part is squarefree.
+
+For odd p∣m the extension Q(ζ_m)/Q(ζ_{m/p}) now has cyclic group of order p−1. Its intersection with K(ζ_{m/p}) over the smaller cyclotomic field has degree at most two: a cyclic quotient of an elementary abelian 2-group has at most two elements. Over K(ζ_{m/p}) the primitive pth root has at least (p−1)/2 conjugates. Grouping the relation by its pth-root coefficients gives a nonzero polynomial with at most five nonzero coefficients and degree below p that vanishes at all these conjugates. The prime Fourier uncertainty inequality implies that a t-term nonzero polynomial of degree below p has at most t−1 zeros among the pth roots. Consequently (p−1)/2≤4 and p is 3,5, or 7. This gives m∣840. [Tao's prime Fourier uncertainty theorem](https://arxiv.org/abs/math/0308286).
+
+When c≠0, apply the lemma with K=Q(√h,√j) to the five indexed terms, partitioned into irreducible blocks. The block containing the constant has a second term, so one of u,v, together with its inverse, is in μ840. If the other direction were outside μ840, its two terms would have to cancel in their own cosets, since every block lies in a coset of μ840. Their coefficients are equal and nonzero; cancellation gives trace zero and hence order four, a contradiction. Both directions are in μ840.
+
+When c=0 and h≠j, put U=u² and V=v². The five-term *rational* relation is h T(U)−j T(V)+2(h−j)=0. Mann's theorem puts every minimal block in a coset of μ30. If U or V lies outside μ30, its two terms must cancel, since the constant and both terms of the other variable lie in μ30. Then its trace vanishes, the other trace is rational and hence both T(u)² and T(v)² are rational. For any rational T(z²), integrality bounds it to the integers between −2 and 2, so ord(z) divides 24. Apart from that rational-square case, u and v belong to μ60. [Mann's theorem](https://doi.org/10.1112/S0025579300005210).
+
+### Exact comparison of the traces
+
+For c≠0 and both traces nonzero, solving A−B=c and A²−B²=hT(u)²−jT(v)² shows that A=√h T(u) and B=√j T(v) lie in Q(ζ840). Dividing by the nonzero traces shows that the square roots of h and j are there too. Their positive squarefree parts divide 210. If either trace vanishes then both traces have rational square, which already puts the orders in μ24. When c=0 and neither trace vanishes we only require the relative radical √(h/j)=T(v)/T(u), again in Q(ζ840) with positive squarefree part dividing 210.
+
+For each of the 421 unsigned angles of μ840 and each of the 16 squarefree divisors d of 210, compute √d T(u) in the power basis modulo Φ840, up to a positive rational scalar using its fundamental-discriminant Gauss sum. For a translation by a nonzero rational, two nonconstant vectors must have positively proportional nonconstant coefficients, but different scaled constant coefficients. If the translation vanishes, proportionality must include the constant coefficient and the rational slopes and radical classes must permit different products of squared radii. Zero and constant vectors are handled separately. Exact computation gives the union of orders
+
+    1, 2, 3, 4, 5, 6, 8, 10, 12, 24.
+
+These are precisely the orders in μ24∪μ10. The computation only enlarges the exceptional set when it allows formal affine identities without imposing realizability of the four radii. Every exclusion is therefore valid for geometric pairs. [Exact checker](https://github.com/tharunekam/math-work/commit/b7a0259d62594890daaab79c794d6455069f2d0a) · [Direction-order replay](https://github.com/tharunekam/math-work/commit/e9ade48f98c7e018a25942f85c7b982fefc5d499).
+
+## Multiplicities and lines
+
+Take an edge at angular ratio outside μ24∪μ10. Every copy of its distance has the same unordered radius pair and the same unsigned angle. For two different occupied radii with b,b' sites, each site has at most two partners on the other circle. The multiplicity is at most 2 min(b,b')≤b+b'≤|A|. On one radius the degree is at most two and the multiplicity at most its number of sites. Thus the distance is rare. Under the assumption of at most one rare distance, every edge whose angular ratio is outside the union must have that same radius pair and unsigned angle. At any site there are at most two such neighbors.
+
+Index a noncentral site by its direction cosets modulo μ24 and modulo μ10. Call these its row and column. Sites lying in one cell have at most two opposite directions because μ24∩μ10=μ2; the cell lies on a line through o. Two sites in different rows *and* different columns are outside the exceptional angular set. If all occupied cells meet pairwise in a row or column, they all share a row or all share a column, proving the result.
+
+Otherwise choose occupied cells (r,c) and (s,d) in different rows and columns. For one chosen site in each, at most two sites lie outside its row and column. Hence at most four noncentral sites lie outside the two cells (r,d),(s,c): every site outside those cells belongs to at least one of the two sets just bounded. If both crossed cells are occupied then each contains at most two sites, since each is outside the other's row and column. In that case there are at most eight noncentral sites. Otherwise at least |A|−4 sites are collinear, counting o when present.
+
+For |A|=n≥11 the first alternative is impossible. In the second, the collinear sites alone realize at least n−5 distinct lengths by measuring from an endpoint. If all but one were frequent, at least (n−6)(n+1)+1 unordered pairs would be required. This exceeds n(n−1)/2 because (n−10)(n+1)>0. The five-through-ten cases already have stock Lean receipts on this worker. This proves the claimed reduction. Its analytic and exact algebraic steps are recorded separately from the remaining Lean formalization and the unrestricted Erdős theorem.
