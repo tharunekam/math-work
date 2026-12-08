@@ -78,3 +78,5 @@ else {
 const distinct=new Map(shapes.map(w=>{const z=[...w].sort((a,b)=>a-b);return[z.join(","),z];}));
 console.log(JSON.stringify([...distinct.values()].map(shape=>residual(shape,process.argv.includes("--g8"))),null,2));
 }
+
+export {binary, three, four, five, pentagonCenter};
