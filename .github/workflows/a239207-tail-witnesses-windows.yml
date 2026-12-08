@@ -1,0 +1,94 @@
+name: Verify A239207 tail witnesses 1001 through 1016
+
+on:
+  push:
+    branches: [swarm/problem-oeis-a239207]
+    paths:
+      - '.github/workflows/a239207-tail-witnesses-windows.yml'
+      - 'verification/partition-tail/9570/lean/verify.py'
+      - 'verification/partition-tail/9570/lean/sources.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 345
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Preserve exact source bytes and enable long paths
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force result | Out-Null
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/partition-tail/9570/lean/
+      - name: Check out the published fork and its parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 05f9da0fc5dd66545667fa0dc84187ca9a998b27
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a239207.lean
+            /reductions/oeis-a239207.R1.lean
+            /proofs/oeis-a239207.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          path: proven-setup
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the stock Lean release and pinned Mathlib cache
+        shell: pwsh
+        timeout-minutes: 85
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()" *> result/prepare.log
+          $rc = $LASTEXITCODE
+          Get-Content result/prepare.log -Tail 50
+          exit $rc
+      - name: Check the bounded theorem and its registered corollary
+        shell: pwsh
+        timeout-minutes: 250
+        run: |
+          python -X utf8 -I harness/verification/partition-tail/9570/lean/verify.py prepare
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a239207-tail-witnesses-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
