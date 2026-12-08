@@ -1,0 +1,102 @@
+name: Refresh all-author open batch file priority for E1052, E107, E142 and A390799
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/refresh-verified-open-batch-priority.yml
+      - verification/oma-publication/evidence/20261208-batch-priority-refresh/watch.json
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  refresh:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - name: Read the exact release targets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: release
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-batch-priority-refresh/
+            /verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py
+      - name: Read the original audited revision and its publisher implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          path: index
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            tests
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Test the revision-bound path and merge-base checks
+        working-directory: index
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          python3 -I tests/test_oma_publish_batch_priority.py
+          python3 -I research/math-fleet/workers/w68/open-batch-index/check.py
+      - name: Verify the immutable 6259-PR seed, replay the watch list and reuse only versioned file sets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15931978583/zip > seed.zip
+          echo '12073ad9028d3cebe987991683df48c55afde4989ba3de1ece23f764167dc535  seed.zip' | sha256sum --check
+          mkdir seed live
+          python3 -I -m zipfile -e seed.zip seed
+          python3 - <<'PY'
+          import json, sqlite3
+          from pathlib import Path
+          s = json.loads(Path("seed/summary.json").read_text())
+          assert s["repository"] == "lefttosolve2/open-math-agents" and s["source"] == "2e2b268cd66510936e654b2d7e81a4f3a8140c61"
+          assert str(s["run"]) == "47512838731" and s["reported_inventory"] == "terminal"
+          assert s["status"] == "COMPLETE_FOR_LISTED_VERSIONS" and s["unresolved"] == 0
+          assert s["listed"] == s["verified"] == 6259
+          with sqlite3.connect("file:seed/cache.sqlite?mode=ro", uri=True) as db:
+              assert db.execute("pragma integrity_check").fetchone() == ("ok",)
+          PY
+          cp release/verification/oma-publication/evidence/20261208-batch-priority-refresh/watch.json index/research/math-fleet/workers/w68/open-batch-index/watch.json
+          python3 -I index/research/math-fleet/workers/w68/open-batch-index/replay.py seed | tee seed-watch.log
+          cp seed/cache.sqlite live/cache.sqlite
+      - name: Refresh both live inventories and verify every changed PR revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          W68_COMPLETE_DAG: '1'
+        run: |
+          set -euo pipefail
+          python3 -I index/research/math-fleet/workers/w68/open-batch-index/audit.py --out live --minutes 77
+          python3 -I index/research/math-fleet/workers/w68/open-batch-index/replay.py live | tee live-watch.log
+      - name: Read the original twelve E1052 authorities and A390799 against the current single and signed queues
+        if: always()
+        continue-on-error: true
+        run: python3 -I release/verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py release/verification/oma-publication/evidence/20261208-batch-priority-refresh/pending-targets.json site
+      - name: Archive the full shared file inventory, exact matches, any gaps and separate site responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-verified-batch-files-and-priority
+          path: |
+            live/
+            site/
+            seed-watch.log
+            live-watch.log
+          retention-days: 30
+      - name: Require complete terminal coverage before reporting absence
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("live/summary.json").read_text())
+          assert s["reported_inventory"] == "terminal" and s["inventories"]["terminal"]["complete"]
+          assert s["status"] == "COMPLETE_FOR_LISTED_VERSIONS" and s["unresolved"] == 0
+          assert s["listed"] == s["verified"] and s["listed"] > 0
+          print("LIVE_BATCH_COVERAGE", json.dumps({
+              "listed": s["listed"], "verified": s["verified"],
+              "finished": s["finished"], "matches": s["watched_path_observations"]
+          }), flush=True)
+          PY
