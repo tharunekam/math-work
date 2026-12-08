@@ -1,0 +1,880 @@
+PeelThinOriginalLines 0 21.5 
+OriginalAxisInvariantAtom 0 18.9 
+TotalThinOriginalAtoms 0 18.0 
+MixedDifferenceFaces 0 19.0 
+OriginalMixedLineInvariant 0 18.6 
+OriginalFaceFreimanLaws 0 18.4 
+OriginalPhysicalIncidence 0 18.1 
+OriginalModalVerticalFiber 0 18.2 
+GenuineAllDimensionalRectangleMass 0 18.7 
+ActualAllDimensionalRectangleGeometry 0 18.6 
+PopularActualRectangleDirections 0 19.9 
+OriginalModalDensity 1 28.2 OriginalModalDensity.lean:39:91: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+PositiveOriginalModalDensity skipped ['OriginalModalDensity']
+FrequentOriginalModalModels skipped ['PositiveOriginalModalDensity']
+GenuineModalQuadrupleEnergy skipped ['FrequentOriginalModalModels']
+OriginalWeightedNeighborhood 0 18.8 
+OriginalPairEnergyIdentity 0 18.9 
+OriginalGraphWeight skipped ['GenuineModalQuadrupleEnergy']
+NormalizePhysicalNeighborhood 0 18.6 
+ActualCommonProbeMoments 0 18.7 
+PositivePhysicalProbeProbability 0 19.9 
+SharedPhysicalProbes 0 19.0 
+NormalizedOriginalProbeRow skipped ['OriginalGraphWeight']
+CubicInverseCore 0 52.1 
+WeightedPoorPartnerCore 1 19.8 WeightedPoorPartnerCore.lean:93:26: error(lean.unknownIdentifier): Unknown identifier `pp.le`
+
+WeightedSmallDifferenceCore skipped ['WeightedPoorPartnerCore']
+ObservedOriginalSmallDifference skipped ['NormalizedOriginalProbeRow', 'WeightedSmallDifferenceCore']
+ObservedProjectionGrowth 0 19.3 
+WeightedVerticalDefectCount 0 19.4 
+ActualObservedVerticalDefects skipped ['ObservedOriginalSmallDifference']
+OriginalBandTriangle 0 18.4 
+OriginalBandPurity 0 19.3 
+PureTranslatedOriginalRow 1 19.4 PureTranslatedOriginalRow.lean:26:24: error: mod_cast has type
+  (0 : ℕ) < Fintype.card ?m.176
+but is expected to have type
+  (0 : ℝ) < p
+PureTranslatedOriginalRow.lean:29:40: error: mod_cast has type
+  (3 : ℕ) * Fintype.card A ≤ 4 * #S
+but is expected to have type
+  (3 : ℝ) * n ≤ ↑(4 * #S)
+PureTranslatedOriginalRow.lean:30:33: error: mod_cast has type
+  #S ≤ Fintype.card A
+but is expected to have type
+  ↑(#S) ≤ n
+PureTranslatedOriginalRow.lean:64:25: error: unsolved goals
+A : Type u_1
+K : Type u_2
+X : Type u_3
+inst✝⁴ : Fintype A
+inst✝³ : Fintype K
+inst✝² : AddCommGroup K
+inst✝¹ : DecidableEq K
+inst✝ : Fintype X
+I : Finset K
+hI : I.Nonempty
+S : Finset A
+Y outside : X → ℝ
+v : A → X → K
+ε : ℝ
+ep : 0 < ε
+np : ∀ (x : X), 0 ≤ Y x
+op : ∀ (x : X), 0 ≤ outside x
+one : ∑ x, Y x = 1
+loss : ∑ x, outside x ≤ ε
+many : 3 * Fintype.card A ≤ 4 * #S
+κ : ℝ := ↑(#I) / ↑(Fintype.card K)
+mass : A × K → ℝ := fun t => ∑ x, Y x * bandTriangle I (v t.1 x - t.2)
+bad : A × K → ℝ := fun t => ∑ x, outside x * bandTriangle I (v t.1 x - t.2)
+B : Finset (A × K) := {t ∈ S ×ˢ univ | κ / 4 ≤ mass t ∧ bad t ≤ 8 * ε * mass t}
+n : ℝ := ↑(Fintype.card A)
+p : ℝ := ↑(Fintype.card K)
+pp : 0 < p
+kp : 0 ≤ κ
+units : κ * (n * p) = ↑(#I) * n
+ratio : 3 * n ≤ 4 * ↑(#S)
+sc : ↑(#S) ≤ n
+card : ↑(#(S ×ˢ univ)) ≤ n * p
+cap : ∀ (t : A × K), mass t ≤ 1
+pos : ∀ (t : A × K), 0 ≤ bad t
+avg : ∀ (Z : X → ℝ), ∑ t ∈ S ×ˢ univ, ∑ x, Z x * bandTriangle I (v t.1 x - t.2) = ↑(#S) * ((∑ x, Z x) * ↑(#I))
+total : 3 * κ * (n * p) / 4 ≤ ∑ t ∈ S ×ˢ univ, mass t
+cut : ∑ t ∈ S ×ˢ univ, bad t ≤ ε * κ * (n * p)
+result : 3 * κ * (n * p) / 8 ≤ ↑(#({j ∈ S ×ˢ univ | κ / 4 ≤ mass j ∧ bad j ≤ 8 * ε * mass j}))
+⊢ 3 * ↑(#I) * ↑(Fintype.card A) / 8 = 3 * (↑(#I) * n) / 8
+
+CommonTranslatedOriginalBand skipped ['PureTranslatedOriginalRow']
+UniformScalarProbe 0 18.6 
+SmallOriginalScalarWindow 0 18.5 
+ManySeparatingOriginalProbes 0 18.4 
+SelectedVectorBandFreiman 0 18.7 
+CommonOriginalFreimanSixBand skipped ['CommonTranslatedOriginalBand']
+RetainedOriginalBandMass 0 18.9 
+CommonObservedFreimanSixGraphs skipped ['ActualObservedVerticalDefects', 'CommonOriginalFreimanSixBand']
+OriginalMarkEnergyCoefficients 0 19.1 
+OriginalSharedPhysicalProbes skipped ['NormalizedOriginalProbeRow']
+ChooseOriginalScalarWindow 0 18.8 
+TrueOriginalCommonFreimanSix skipped ['CommonObservedFreimanSixGraphs', 'OriginalSharedPhysicalProbes']
+TrueBandDefectGrowthBudget 0 20.0 
+FourDifferenceAffine 0 18.8 
+WeightedOriginalFourierSupport 1 19.2 WeightedOriginalFourierSupport.lean:25:31: error(lean.unknownIdentifier): Unknown constant `Complex.ofReal_mul_re`
+WeightedOriginalFourierSupport.lean:25:2: error: Type mismatch: After simplification, term
+  re
+ has type
+  (complexCorrelation (complexCorrelation fun x => ↑(y x)) t).re = ∑ i, (↑(originalSpectrum y i ^ 2) * i t).re
+but is expected to have type
+  (complexCorrelation (complexCorrelation fun z => ↑(y z)) t).re = ∑ χ, originalSpectrum y χ ^ 2 * (χ t).re
+WeightedOriginalFourierSupport.lean:78:10: error: Ambiguous term
+  fourierCoeff
+Possible interpretations:
+  _root_.fourierCoeff : (AddCircle ?m.45 → ?m.47) → ℤ → ?m.47
+  
+  OMA.AP4Counting.fourierCoeff : (?m.45 → ℂ) → AddChar ?m.45 ℂ → ℂ
+WeightedOriginalFourierSupport.lean:77:79: error: unsolved goals
+G : Type u_1
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+y : G → ℝ
+⊢ OMA.AP4Counting.fourierCoeff (fun x => ↑(y x)) 0 = 𝔼 x, ↑(y x)
+
+TrueWeightedBohrDictionary skipped ['WeightedOriginalFourierSupport']
+ObservedOriginalBohrGenerators skipped ['TrueWeightedBohrDictionary']
+ProjectedGenuineBandWeights skipped ['ObservedOriginalBohrGenerators']
+FilteredObservedOriginalPointwise skipped ['ObservedOriginalSmallDifference', 'ProjectedGenuineBandWeights']
+OriginalPurityFourierBudget 0 19.4 
+ObservedOriginalFourDifferenceDictionary skipped ['ProjectedGenuineBandWeights']
+ObservableOriginalLocalFreimanExtension skipped ['ObservedOriginalFourDifferenceDictionary']
+TwoPrimeOriginalScalarBohrCharts skipped ['TrueOriginalCommonFreimanSix', 'FilteredObservedOriginalPointwise', 'ObservableOriginalLocalFreimanExtension']
+OriginalRemainderDensity 1 17.8 OriginalRemainderDensity.lean:18:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∑ y, ?f (x, y)
+in the target expression
+  ∑ x, ∑ z, (fun t => if t ∈ R then 1 else 0) (x, z) = ↑(#R)
+
+X : Type u_1
+Z : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Z
+R : Finset (X × Z)
+⊢ ∑ x, ∑ z, (fun t => if t ∈ R then 1 else 0) (x, z) = ↑(#R)
+
+PeelDisjointOriginalChartPackages 0 18.0 
+AnchorTrueOriginalCharts skipped ['OriginalGraphWeight']
+AnchoredTrueRowDifferences skipped ['AnchorTrueOriginalCharts']
+ProjectedOriginalGraphCover 0 18.4 
+CubeLifting 0 18.5 
+CubeMass 0 18.4 
+Window 0 18.4 
+Good 0 18.0 
+CubicParameters 0 18.6 
+OrderTwo 0 37.9 
+CubicTransport 0 19.8 
+CubicStructured 0 18.5 
+TrimHeavyFiber 1 31.9 TrimHeavyFiber.lean:18:47: error: Application type mismatch: The argument
+  H
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density H
+TrimHeavyFiber.lean:24:22: error: Application type mismatch: The argument
+  H
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density H
+TrimHeavyFiber.lean:24:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ (ℕ → ℝ) ?m.124
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+TrimHeavyFiber.lean:33:26: error: Application type mismatch: The argument
+  H
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density H
+TrimHeavyFiber.lean:33:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ (ℕ → ℝ) ?m.154
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+TrimHeavyFiber.lean:13:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+TrimCoordinateDensity 1 30.2 TrimCoordinateDensity.lean:40:38: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+TrimCoordinateDensity.lean:64:59: error: mod_cast has type
+  #?m.226 ≤ Fintype.card ?m.224
+but is expected to have type
+  ↑(#(frequencyFiber e A y)) ≤ q
+TrimCoordinateDensity.lean:72:10: error: This simp argument is unused:
+  Finset.sum_boole
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+FixedFrequencyFreiman 1 24.3 FixedFrequencyFreiman.lean:32:62: error: Application type mismatch: The argument
+  D
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density D
+FixedFrequencyFreiman.lean:32:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ (ℕ → ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FixedFrequencyFreiman.lean:42:30: error: Application type mismatch: The argument
+  H
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density H
+FixedFrequencyFreiman.lean:42:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ (ℕ → ℝ) ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FixedFrequencyFreiman.lean:53:28: error: Application type mismatch: The argument
+  H
+has type
+  Finset (ZMod p)
+but is expected to have type
+  ℕ → Fin 2
+in the application
+  density H
+FixedFrequencyFreiman.lean:53:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ (ℕ → ℝ) ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FixedFrequencyFreiman.lean:54:36: error(lean.unknownIdentifier): Unknown identifier `hs`
+FixedFrequencyFreiman.lean:64:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+case refine_1
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+f : ZMod p → ℝ
+hf : ∀ (x : ZMod p), |f x| ≤ 1
+δ : ℝ
+hδ : 0 < δ
+hδ1 : δ ≤ 1
+hE : δ ^ 8 ≤ cubicEnergy f
+φ : ZMod p → AddChar (ZMod p) ℂ
+selector :
+  ∀ (h : ZMod p),
+    (∃ χ, δ ^ 8 / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) χ)) →
+      δ ^ 8 / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) (φ h))
+α : ℝ := δ ^ 8
+hα : 0 ≤ α
+H : Finset (ZMod p)
+hH : α / 2 ≤ OMA.AP4Counting.density H
+hits : ∀ h ∈ H, ∃ χ, α / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) χ)
+hφ : ∀ h ∈ H, α / 2 ≤ Complex.normSq (OMA.AP4Counting.fourierCoeff (fun x => ↑(derivative f h x)) (φ h))
+hsquare : (α / 2) ^ 2 ≤ derivativeSignal f H φ
+hg : (α / 2) ^ 8 ≤ graphQuadEnergy H φ
+hp' : 0 < ↑(Fintype.card (ZMod p))
+hmass : α / 2 * ↑(Fintype.card (ZMod p)) ≤ ↑(#H)
+x✝ :
+  ∃ C ⊆ frequencyGraph H φ,
+    (α / 2) ^ 9 * ↑(Fintype.card (ZMod p)) ≤ 8 * ↑(#C) ∧ (α / 2) ^ 72 * ↑(#(C - C)) ≤ 524288 * ↑(Fintype.card (ZMod p))
+⊢ HMul ℝ (ℕ → ℝ) ℝ
+
+HigherDerivative 0 19.5 
+TowerBudget 0 21.1 
+CubicReserves 0 18.2 
+HigherDerivativeScale 0 20.1 
+Trimming 0 18.8 
+CubicStraightening 0 18.8 
+CubicRuns 0 18.4 
+CubicDensityCap 0 18.7 
+CubicFreezing 0 35.6 
+CubicQuadratic 0 18.4 
+CubicPhaseEstimate 0 18.7 
+CubicRunEstimate 0 18.7 
+SharedFrequencySections skipped ['FixedFrequencyFreiman']
+HigherDerivativeRegistered 1 18.2 HigherDerivativeRegistered.lean:42:8: error: mod_cast has type
+  M ≤ P + 1
+but is expected to have type
+  ↑M ≤ ?m.376
+HigherDerivativeRegistered.lean:32:111: error: unsolved goals
+k n M P : ℕ
+hk : 6 ≤ k
+hn : order k = n + 3
+χ : ℕ → Fin 2
+prime : Nat.Prime (P + 1)
+hM : 0 < M
+inside : 2 * M < P + 1
+res : (stepGain k)⁻¹ ≤ stepGain k * ↑M ^ stepGain k
+failure : ¬cyclicMass (order k) P M χ < ↑(P + 1) ^ (order k + 1) * tolerance k ^ 2 ^ order k
+δ : ℝ := derivativeDelta k
+cost : ℝ := 2 ^ 220 * Real.log (3 / δ) ^ 12
+f : ZMod (P + 1) → ℝ := fun x => balanced χ M x.val
+this : Fact (Nat.Prime (P + 1)) := { out := prime }
+hs : n + 3 ≤ k
+delta : 0 < derivativeDelta k ∧ derivativeDelta k ≤ 1 / 2
+⊢ ∃ S,
+    δ ^ 8 * ↑(Fintype.card (Fin n → ZMod (P + 1))) ≤ ↑(#S) ∧
+      ∀ t ∈ S,
+        ∃ L q A B,
+          q ≠ 0 ∧
+            Real.exp (Real.log ↑(P + 1) / cost) ≤ ↑L ∧
+              L ≤ P + 1 ∧
+                ↑(P + 1) * ↑L * Real.exp (-cost) ≤
+                  ∑ a, ‖∑ j ∈ range L, ↑(multiDerivative f t (a + j • q)) * quadraticPhase (A a) (B a) j‖
+
+DerivativeFiberCounts 0 0.9 
+DerivativeFiberScale 0 0.8 
+DerivativeFamilies 0 0.8 
+RegisteredDerivativeFamilies skipped ['HigherDerivativeRegistered']
+CommonFrequencyDomain skipped ['TrimHeavyFiber', 'TrimCoordinateDensity', 'SharedFrequencySections', 'RegisteredDerivativeFamilies']
+OriginalGeneratorFreimanExtraction 0 20.0 
+OriginalTransverseFourierAlgebra 1 18.6 OriginalTransverseFourierAlgebra.lean:44:101: error: unsolved goals
+G : Type u_1
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+f g : G → ℂ
+X : Type (max u_1 0) := AddChar G ℂ
+c : X × X → ℂ := fun s => OMA.AP4Counting.fourierCoeff f s.1 * OMA.AP4Counting.fourierCoeff g s.2
+h : X × X → X := fun s => s.1 + s.2
+reindex : ∀ (x : G), f x * g x = ∑ s, c s * (h s) x
+⊢ (∑ i, ‖OMA.AP4Counting.fourierCoeff f i‖) * ∑ i, ‖OMA.AP4Counting.fourierCoeff g i‖ =
+    (∑ χ, ‖OMA.AP4Counting.fourierCoeff f χ‖) * ∑ χ, ‖OMA.AP4Counting.fourierCoeff g χ‖
+
+RawRectangleProductProperty 0 21.7 
+GenuineGraphFourierPairing skipped ['OriginalTransverseFourierAlgebra']
+OriginalNetworkElimination 0 18.4 
+GenuineSelectedGraphMoment skipped ['GenuineGraphFourierPairing']
+TrueWeightedGraphOrthogonality skipped ['GenuineSelectedGraphMoment']
+ActualOriginalHalfContraction 1 30.2 ActualOriginalHalfContraction.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ w, ∏ j, ?f j fun k => w (j, k)
+in the target expression
+  (∑ r, ∏ j, P v j fun k => r (j, k)) = Q v
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : AddCommGroup V
+n : ℕ
+target : V → ℂ
+left right : Fin n → V → ℂ
+w : Fin n → V
+gate : V → ℂ
+A : (Bool → V) → ℂ := fun d => target (d false) * target (d true) * if d false = d true then 1 else 0
+P : V → Fin n → (Bool → V) → ℂ :=
+  fun v j c => left j (c false) * right j (c true) * if c false + c true = w j + v then 1 else 0
+Q : V → ℂ := fun v => ∏ j, ∑ l, left j l * right j (w j + v - l)
+v : V
+⊢ (∑ r, ∏ j, P v j fun k => r (j, k)) = Q v
+ActualOriginalHalfContraction.lean:49:57: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ActualOriginalHalfContraction.lean:64:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝔼 q, ∏ j, ?f j (q j)
+in the target expression
+  target v ^ 2 * ((𝔼 i, ∏ x, ∑ x_1, left x (i x) x_1 * right x (i x) (w x + v - x_1)) * gate v) =
+    target v ^ 2 * ((∏ x, ∑ j, 𝔼 i, left x i j * right x i (w x + v - j)) * gate v)
+
+V : Type u_1
+Z : Type u_2
+inst✝² : Fintype V
+inst✝¹ : AddCommGroup V
+inst✝ : Fintype Z
+n : ℕ
+target : V → ℂ
+left right : Fin n → Z → V → ℂ
+w : Fin n → V
+gate : V → ℂ
+v : V
+a✝ : v ∈ univ
+⊢ target v ^ 2 * ((𝔼 i, ∏ x, ∑ x_1, left x (i x) x_1 * right x (i x) (w x + v - x_1)) * gate v) =
+    target v ^ 2 * ((∏ x, ∑ j, 𝔼 i, left x i j * right x i (w x + v - j)) * gate v)
+
+OriginalAxisCharacterCorrelation skipped ['OriginalTransverseFourierAlgebra']
+TrueTransverseMarkCharacter skipped ['OriginalAxisCharacterCorrelation', 'OriginalGraphWeight']
+TrueOriginalMarkNetwork skipped ['TrueTransverseMarkCharacter']
+GenuineFourierConstraintTests skipped ['OriginalTransverseFourierAlgebra']
+ExpandedOriginalProbeNetwork skipped ['TrueOriginalMarkNetwork', 'GenuineFourierConstraintTests']
+OriginalNetworkFactorization skipped ['ActualOriginalHalfContraction', 'ExpandedOriginalProbeNetwork']
+ObservableMarkedGraph 0 18.3 
+TrueOriginalScalarBohrCharts skipped ['TwoPrimeOriginalScalarBohrCharts']
+OriginalHiddenSpectrum skipped ['TrueOriginalScalarBohrCharts']
+TrueOriginalHiddenTransverse skipped ['OriginalNetworkFactorization', 'OriginalHiddenSpectrum']
+TrueOriginalHereditaryGeneratorGraph skipped ['TrueWeightedGraphOrthogonality', 'TrueOriginalHiddenTransverse']
+TrueOriginalLineFreimanSix skipped ['TrueOriginalHereditaryGeneratorGraph']
+TrimTrueOriginalGeneratorAxis skipped ['CommonFrequencyDomain', 'TrueOriginalLineFreimanSix']
+TrimAllTrueOriginalGeneratorAxes skipped ['TrimTrueOriginalGeneratorAxis']
+CoverAllTrueOriginalGeneratorAxes skipped ['TrimAllTrueOriginalGeneratorAxes']
+TrueOriginalDictionaryBudget 1 17.8 TrueOriginalDictionaryBudget.lean:20:74: error: unsolved goals
+X : Type u_1
+Y : Type u_2
+inst✝ : Fintype Y
+B : Finset X
+Λ : X → Finset Y
+⊢ #({z ∈ B ×ˢ univ | z.2 ∈ Λ z.1}) = ↑(#({z ∈ B ×ˢ univ | z.2 ∈ Λ z.1}))
+
+AnchorCoveredTrueGeneratorCharts skipped ['AnchoredTrueRowDifferences', 'CoverAllTrueOriginalGeneratorAxes', 'TrueOriginalDictionaryBudget']
+CompleteAnchoredTrueFrequencyModels skipped ['AnchorCoveredTrueGeneratorCharts', 'TrueOriginalScalarBohrCharts']
+OriginalAnchoredPhysicalSites skipped ['AnchorTrueOriginalCharts', 'TrueOriginalDictionaryBudget']
+TruePhysicalChartPackage skipped ['CompleteAnchoredTrueFrequencyModels', 'OriginalAnchoredPhysicalSites']
+DisjointCompleteTruePhysicalPackages skipped ['OriginalRemainderDensity', 'TruePhysicalChartPackage']
+RegisteredMultifreiman skipped ['CommonFrequencyDomain']
+IntrinsicFrequencyQuads skipped ['RegisteredMultifreiman']
+FrequencyCubeAgreement skipped ['IntrinsicFrequencyQuads']
+FreimanDensityScale 1 0.9 FreimanDensityScale.lean:41:6: error: Type mismatch
+  Nat.le_refl ?m.361
+has type
+  ?m.361 ≤ ?m.361
+but is expected to have type
+  2048 * (2 ^ (2 * k + 22) * 2 ^ (11 * j)) ≤ 2 ^ (11 + (2 * k + 22 + 11 * j))
+FreimanDensityScale.lean:42:21: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression
+  estimate m
+of type
+  (freimanDensityExponent B m).le (2 ^ (2 * k + 22 + 11 * m))
+
+RegisteredFrequencyMargin skipped ['RegisteredMultifreiman', 'FreimanDensityScale']
+FrequencyProductProperty skipped ['RegisteredFrequencyMargin']
+DenseParallelogramConfigurations skipped ['FrequencyProductProperty']
+CountingFrequencyCubePairs skipped ['FrequencyCubeAgreement', 'DenseParallelogramConfigurations']
+IndependentFrequencyCubes skipped ['CountingFrequencyCubePairs']
+RegisteredFrequencyCubePairs skipped ['CountingFrequencyCubePairs', 'RegisteredFrequencyMargin']
+AnchoredFrequencyPredictor skipped ['IndependentFrequencyCubes', 'RegisteredFrequencyCubePairs']
+AnchoredFrequencyCocycle skipped ['AnchoredFrequencyPredictor']
+PartialAdditiveFrequencyPredictor skipped ['AnchoredFrequencyCocycle']
+RegisteredPartialAdditivePredictor skipped ['PartialAdditiveFrequencyPredictor']
+CommonAffineFrequencyLines skipped ['CommonFrequencyDomain']
+AnchoredFreimanLines skipped ['RegisteredPartialAdditivePredictor', 'CommonAffineFrequencyLines']
+TranslateTrueGeneratorModels skipped ['AnchoredFreimanLines']
+PoolTruePhysicalFrequencyModels skipped ['TranslateTrueGeneratorModels', 'TruePhysicalChartPackage']
+SharedStepAllTranslates 1 17.6 SharedStepAllTranslates.lean:20:18: error: unexpected token '→'; expected term
+
+SmallPositiveSharedFreimanStep skipped ['SharedStepAllTranslates']
+QuantitativeSmallStepSharedFreiman skipped ['SmallPositiveSharedFreimanStep']
+OriginalDriftHorizon 1 18.3 OriginalDriftHorizon.lean:43:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  m ≥ 0
+  l ≥ 0
+  k ≥ 0
+  k - l ≥ 1
+  j ≥ 0
+  i ≥ 0
+  g ≥ 0
+  e ≥ 0
+  e - f ≥ 1
+  e - i ≤ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 2
+  b - c ≥ 0
+  b - d ≥ 0
+  b - g ≤ -1
+  b - j ≤ -1
+  b - m ≤ -1
+  a ≥ 1
+  a - b ≤ 0
+  4*a - c ≤ 0
+where
+ a := ↑C
+ b := ↑p
+ c := ↑((4 * C) ^ 2)
+ d := ↑C * ↑(H ^ 2)
+ e := ↑((H + 1) ^ 2)
+ f := ↑p / ↑C
+ g := ↑C * ↑((H + 1) ^ 2)
+ i := ↑((2 * H) ^ 2)
+ j := ↑(4 * C) * ↑(H ^ 2)
+ k := ↑p * ↑(H ^ 4)
+ l := ↑p * ↑p
+ m := ↑(H ^ 4)
+OriginalDriftHorizon.lean:60:51: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+OriginalPrimeSharedAffineRows skipped ['QuantitativeSmallStepSharedFreiman', 'OriginalDriftHorizon']
+FullCyclicGridPartition 1 18.0 FullCyclicGridPartition.lean:92:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑z.fst * K + ↑z.snd
+in the target expression
+  (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+
+case refine_2
+p K : ℕ
+inst✝ : Fact (Nat.Prime p)
+kp : 0 < K
+fit : K ≤ p
+a q : ZMod p
+nz : q ≠ 0
+len : Fin (p / K) → ℕ
+size : ∀ (b : Fin (p / K)), K ≤ len b ∧ len b < 2 * K ∧ ↑b * K + len b ≤ p
+inj : Function.Injective fun z => ↑z.fst * K + ↑z.snd
+onto : ∀ t < p, ∃ z, ↑z.fst * K + ↑z.snd = t
+x : ZMod p
+u : ZMod p := (x - a) / q
+z : (b : Fin (p / K)) × Fin (len b)
+hz : ↑z.fst * K + ↑z.snd = u.val
+⊢ (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+
+CompleteSharedAffineBlocks skipped ['FullCyclicGridPartition']
+CompleteQuantitativePrimeFreimanCover skipped ['OriginalPrimeSharedAffineRows', 'CompleteSharedAffineBlocks']
+FreimanCoverNumerics 1 18.9 FreimanCoverNumerics.lean:68:40: error: not a positivity goal
+FreimanCoverNumerics.lean:92:23: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FreimanCoverNumerics.lean:110:15: error: unsolved goals
+η : ℝ
+u t : ℕ
+floor : 1 / 2 ^ t ≤ η
+count : u ≤ 2 ^ t
+T : ℕ := uniformFreimanRank η t
+R : ℝ := max 1 (↑u * ↑T)
+ρ : ℝ := min 1 (η / (8 * max 1 ↑T))
+rank : R ≤ 2 ^ (24 + 6 * t)
+⊢ 64 * (16777216 * 2 ^ (6 * t)) = 2 ^ (6 + (24 + 6 * t))
+
+UniformOriginalPrimeCover skipped ['CompleteQuantitativePrimeFreimanCover', 'FreimanCoverNumerics']
+CompleteSparseFamilyPrimeCover skipped ['UniformOriginalPrimeCover']
+StraightenPooledPlanarFrequencies skipped ['PoolTruePhysicalFrequencyModels', 'CompleteSparseFamilyPrimeCover']
+JointHorizontalAndAnchorCover skipped ['CompleteSparseFamilyPrimeCover']
+OriginalAnchorHeightMass skipped ['TruePhysicalChartPackage']
+StraightenTrueFrequenciesAndAnchors skipped ['StraightenPooledPlanarFrequencies', 'JointHorizontalAndAnchorCover', 'OriginalAnchorHeightMass']
+ExtractTruePlanarLineFamilies skipped ['StraightenTrueFrequenciesAndAnchors']
+StraightenManyTruePlanarInputs skipped ['ExtractTruePlanarLineFamilies']
+SimultaneousLinearRankBound 0 18.8 
+SimultaneousSquareRecurrence 1 18.2 SimultaneousSquareRecurrence.lean:21:23: error: exponent 131073 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SimultaneousSquareRecurrence.lean:57:83: error: Application type mismatch: The argument
+  sq_nonneg ?m.784
+has type
+  0 ≤ ?m.784 ^ 2
+but is expected to have type
+  0 ≤ a j.succ * ↑b ^ 2 - ↑(old j)
+in the application
+  abs_of_nonneg (sq_nonneg ?m.784)
+
+SimultaneousAffinePhaseStep skipped ['SimultaneousSquareRecurrence']
+FreezeAffineFrequencyRows 1 18.1 FreezeAffineFrequencyRows.lean:20:25: error: Application type mismatch: The argument
+  add_le_add_left (character_nsmul_distance β q j) ?m.280
+has type
+  ‖β (j • q) - 1‖ + ?m.280 ≤ ↑j * ‖β q - 1‖ + ?m.280
+but is expected to have type
+  ‖α q - 1‖ + ‖β (j • q) - 1‖ ≤ ‖α q - 1‖ + ↑j * ‖β q - 1‖
+in the application
+  LE.le.trans mulBound (add_le_add_left (character_nsmul_distance β q j) ?m.280)
+FreezeAffineFrequencyRows.lean:34:22: error: Application type mismatch: The argument
+  add_le_add_left (mul_le_mul_of_nonneg_right jcap (norm_nonneg ?m.174)) ?m.175
+has type
+  ↑↑j * ‖?m.174‖ + ?m.175 ≤ ↑J * ‖?m.174‖ + ?m.175
+but is expected to have type
+  ‖(α i) q - 1‖ + ↑↑j * ‖(β i) q - 1‖ ≤ ‖(α i) q - 1‖ + ↑J * ‖(β i) q - 1‖
+in the application
+  mul_le_mul kcap (add_le_add_left (mul_le_mul_of_nonneg_right jcap (norm_nonneg ?m.174)) ?m.175)
+
+PhysicalAffinePhaseStep skipped ['SimultaneousAffinePhaseStep', 'FreezeAffineFrequencyRows']
+SeparatedPhysicalPhaseSteps skipped ['PhysicalAffinePhaseStep']
+FreezeEveryCoarsePlanarBlock skipped ['SeparatedPhysicalPhaseSteps']
+CoreOriginalIntervalPartition 0 0.4 
+CoreResidueIndexBounds 0 0.3 
+CoreResidueCoordinates 0 0.2 
+CoreInheritedResiduePartition 0 0.3 
+CorePhysicalProgressionGrid 0 0.3 
+CoreRefinePhysicalGrids 0 0.3 
+CoreDisjointFrozenRowCover 0 0.3 
+ComposeOrdinaryAPPartitions 1 17.8 ComposeOrdinaryAPPartitions.lean:56:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℕ (↑z.fst + q * (↑z.snd.fst * J + ↑z.snd.snd)) ↑t
+but is expected to have type
+  @Eq ℕ (↑z.fst + q * (↑(key (key.symm z)).snd.fst * J + ↑(key (key.symm z)).snd.snd)) ↑t
+
+DisjointFrozenPlanarRows skipped ['FreezeEveryCoarsePlanarBlock', 'ComposeOrdinaryAPPartitions']
+SimultaneousInheritedPlanarFreeze skipped ['DisjointFrozenPlanarRows']
+SelectPositiveOriginalBox 1 10.1 SelectPositiveOriginalBox.lean:23:52: error: This simp argument is unused:
+  Finset.sum_boole
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+PositiveInheritedFrozenPlanarCell skipped ['SimultaneousInheritedPlanarFreeze', 'SelectPositiveOriginalBox']
+SharedBohrRowCharts 1 17.8 SharedBohrRowCharts.lean:11:33: error: unexpected token '→'; expected term
+SharedBohrRowCharts.lean:37:26: error: Application type mismatch: The argument
+  D
+has type
+  Set G
+but is expected to have type
+  SimpleGraph ?m.39
+in the application
+  SimpleGraph.Hom D
+SharedBohrRowCharts.lean:37:31: error: Type mismatch
+  x + y
+has type
+  G
+but is expected to have type
+  SimpleGraph ?m.40
+SharedBohrRowCharts.lean:37:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership G (Type (max u_1 ?u.66))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+SharedBohrRowCharts.lean:37:42: error(lean.unknownIdentifier): Unknown identifier `y`
+
+Note: It is not possible to treat `y` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+SharedBohrRowCharts.lean:39:60: error: unsolved goals
+G : Type u_1
+H : Type u_2
+inst✝¹ : AddCommGroup G
+inst✝ : AddCommGroup H
+D W S : Set G
+g f : G → H
+center o : G
+ho : o ∈ S
+hoW : o - center ∈ W
+inside : W ⊆ D
+diff : ∀ x ∈ W, ∀ y ∈ W, x - y ∈ D
+hadd : (x : G) → x ∈ D → sorry
+original : ∀ x ∈ S, ∀ y ∈ S, g (x - y) = f x - f y
+x : G
+hx : x ∈ S
+hxW : x - center ∈ W
+de : x - center - (o - center) = x - o
+dx : x - o ∈ D
+add : o - center + (x - o) = x - center
+⊢ f x = f o - g (o - center) + g (x - center)
+
+OriginalRowAffineOnCommonStep skipped ['SharedBohrRowCharts']
+LinearizeTruePhysicalRow skipped ['PoolTruePhysicalFrequencyModels', 'OriginalRowAffineOnCommonStep']
+CompleteVariableStepPlanarBoxes skipped ['ComposeOrdinaryAPPartitions', 'FullCyclicGridPartition']
+FrozenOriginalPlanarBoxLaws skipped ['LinearizeTruePhysicalRow', 'DisjointFrozenPlanarRows', 'CompleteVariableStepPlanarBoxes']
+AbsoluteOriginalPlanarRows skipped ['FrozenOriginalPlanarBoxLaws']
+AbsoluteRowsOnInheritedPlanarCells skipped ['AbsoluteOriginalPlanarRows', 'OriginalAnchorHeightMass']
+PositiveInheritedOriginalAffineRows skipped ['PositiveInheritedFrozenPlanarCell', 'AbsoluteRowsOnInheritedPlanarCells']
+OriginalPairedHeightInterpolation 0 18.2 
+GreedyOriginalCertificateCover 0 18.2 
+OriginalHeightPairCover 1 17.8 OriginalHeightPairCover.lean:28:97: error: Application type mismatch: The argument
+  degree
+has type
+  ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+but is expected to have type
+  ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+in the application
+  sized_bounded_true_cover S hit positive
+    (Eq.mpr
+      (id (congrFun' (congrArg LE.le (congrFun' (congrArg HMul.hMul (Fintype.card_prod H H)) u)) (h * (h - 1) * T)))
+      budget)
+    degree
+
+CoverActualMarkedRowsByHeightPairs skipped ['OriginalHeightPairCover']
+IntervalFreimanPrimeRebase 1 18.2 IntervalFreimanPrimeRebase.lean:10:26: error: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+IntervalFreimanPrimeRebase.lean:13:33: error: Application type mismatch: The argument
+  (Multiset.map ZMod.val s).sum
+has type
+  ℕ
+but is expected to have type
+  Graph ?m.10 ?m.11
+in the application
+  Graph.IsSpanningSubgraph (Multiset.map ZMod.val s).sum
+IntervalFreimanPrimeRebase.lean:13:55: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.card` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `AlgHom.card`
+  [apply] `ConjAct.card`
+  [apply] `DihedralGroup.card`
+  [apply] `ENat.card`
+  [apply] `FinEnum.card`
+  [apply] `FiniteField.card`
+  [apply] `card`
+  [apply] `Fintype.card`
+  [apply] `GaloisField.card`
+  [apply] `IsPGroup.card`
+  [apply] `IteratedWreathProduct.card`
+  [apply] `Multiset.card`
+  [apply] `Nat.card`
+  [apply] `OrderType.card`
+  [apply] `Ordinal.card`
+  [apply] `Projectivization.card`
+  [apply] `QuaternionGroup.card`
+  [apply] `RegularWreathProduct.card`
+  [apply] `SemidirectProduct.card`
+  [apply] `Sym2.card`
+  [apply] `TruncatedWittVector.card`
+  [apply] `YoungDiagram.card`
+  [apply] `ZFSet.card`
+  [apply] `ZMod.card`
+  [apply] `AbsoluteValue.IsAdmissible.card`
+  [apply] `AddETransform.card`
+  [apply] `MulETransform.card`
+  [apply] `addDysonETransform.card`
+  [apply] `addETransformLeft.card`
+  [apply] `addETransformRight.card`
+  [apply] `mulDysonETransform.card`
+  [apply] `mulETransformLeft.card`
+  [apply] `mulETransformRight.card`
+  [apply] `Fintype.IsSimpleOrder.card`
+  [apply] `FirstOrder.Language.card`
+  [apply] `NumberField.Embeddings.card`
+  [apply] `Set.powersetCard.card`
+  [apply] `SimpleGraph.IsSRGWith.card`
+  [apply] `Tuple.graph.card`
+  [apply] `Equiv.Perm.VectorsProdEqOne.card`
+IntervalFreimanPrimeRebase.lean:15:9: error: unsolved goals
+case empty
+p : ℕ
+inst✝ : NeZero p
+M : ℕ
+stay : ∀ x ∈ 0, x.val ≤ M
+⊢ sorry () ≤s sorry () * M
+IntervalFreimanPrimeRebase.lean:41:12: error(lean.unknownIdentifier): Unknown identifier `sum_interval_cap`
+IntervalFreimanPrimeRebase.lean:43:12: error(lean.unknownIdentifier): Unknown identifier `sum_interval_cap`
+
+StraightenOriginalRebasedHeightPairs skipped ['IntervalFreimanPrimeRebase', 'CompleteSparseFamilyPrimeCover']
+RebaseOriginalMarkedPairDomains skipped ['CoverActualMarkedRowsByHeightPairs', 'StraightenOriginalRebasedHeightPairs']
+StraightenAllRebasedOriginalPairs skipped ['RebaseOriginalMarkedPairDomains']
+OriginalRebasedBiaffineCell skipped ['StraightenAllRebasedOriginalPairs']
+OriginalCompleteBiaffineCellModels skipped ['OriginalRebasedBiaffineCell']
+CompletePlanarOriginalPairStage skipped ['OriginalCompleteBiaffineCellModels']
+JointOriginalOrientationCover 1 17.6 JointOriginalOrientationCover.lean:17:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ((i : I) → Fin (count i))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+JointOriginalOrientationCover.lean:26:2: error: unsolved goals
+case refine_1
+I : Type u_1
+X : Type u_2
+inst✝ : Fintype I
+S : Finset X
+count : I → ℕ
+exception : I → Finset X
+belongs : ∀ (i : I), exception i ⊆ S
+fits : (i : I) → X → Fin (count i) → Prop
+every : ∀ (i : I), ∀ x ∈ S, x ∉ exception i → ∃ a, fits i x a
+R : Finset X := univ.biUnion exception
+sub : R ⊆ S
+⊢ sorry () = ∏ i, count i
+JointOriginalOrientationCover.lean:26:10: error: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+OriginalProjectionExceptionCost skipped ['JointOriginalOrientationCover']
+InheritedRectangleBoundaryLoss skipped ['OriginalProjectionExceptionCost']
+TrimOriginalRebasedHorizontalBoundary skipped ['InheritedRectangleBoundaryLoss']
+OriginalPlanarBoundaryMass skipped ['TrimOriginalRebasedHorizontalBoundary']
+SelectOriginalProductPartition skipped ['SelectPositiveOriginalBox']
+EntireRebasedRectangleLift 0 18.1 
+CoreCompletePartitionTailLengths 0 0.3 
+ChooseActualLiftedPlanarRectangle skipped ['SelectOriginalProductPartition', 'ComposeOrdinaryAPPartitions']
+PositiveOriginalPlanarBiaffineRectangle skipped ['CompletePlanarOriginalPairStage', 'OriginalPlanarBoundaryMass', 'ChooseActualLiftedPlanarRectangle']
+AllOrientedPhysicalModels 0 18.3 
+AffinePhysicalModelCoordinates 1 18.0 AffinePhysicalModelCoordinates.lean:24:30: error(lean.unknownIdentifier): Unknown identifier `i`
+AffinePhysicalModelCoordinates.lean:24:34: error(lean.unknownIdentifier): Unknown identifier `i`
+AffinePhysicalModelCoordinates.lean:50:20: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+OriginalRectangleToExactCube 1 17.9 OriginalRectangleToExactCube.lean:57:24: error: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+OriginalModelCellSelection 1 18.1 OriginalModelCellSelection.lean:47:30: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+ProgressionDifferenceDomination 1 18.2 ProgressionDifferenceDomination.lean:55:69: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+TensorProgressionDomination skipped ['ProgressionDifferenceDomination']
+QuarticFrequencyCorners 1 24.6 QuarticFrequencyCorners.lean:56:79: error: unexpected token 'set_option'; expected 'lemma'
+QuarticFrequencyCorners.lean:61:96: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+QuarticWindowLocalization skipped ['QuarticFrequencyCorners', 'RegisteredDerivativeFamilies']
+MixedPowerDifferences 1 18.3 MixedPowerDifferences.lean:12:36: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MixedPowerDifferences.lean:27:26: error: Ambiguous term
+  sum_apply
+Possible interpretations:
+  _root_.sum_apply : ∀ (s : Finset ?m.113) (f : ?m.113 → ?m.110) (x : ?m.111), (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+  
+  Finset.sum_apply : ∀ (a : ?m.111) (s : Finset ?m.110) (g : ?m.110 → (a : ?m.111) → ?m.112 a),
+    (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+MixedPowerDifferences.lean:28:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+  Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+with the goal
+  ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+    (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+
+Note: The full type of `sum_congr rfl` is
+  (∀ x ∈ ?m.119, ?m.116 x = ?m.117 x) → Finset.sum ?m.119 ?m.116 = Finset.sum ?m.119 ?m.117
+
+R : Type u_1
+inst✝ : CommRing R
+d : R
+n : ℕ
+x : R
+⊢ ∑ x_1 ∈ range (n + 1), x ^ x_1 * d ^ (n + 1 - x_1) * ↑((n + 1).choose x_1) =
+    (∑ j ∈ range (n + 1), (↑((n + 1).choose j) * d ^ (n + 1 - j)) • fun x => x ^ j) x
+MixedPowerDifferences.lean:27:37: error: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+    smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MixedPowerDifferences.lean:27:52: error: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, add_sub_cancel_right, sum_apply,
+    Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MixedPowerDifferences.lean:76:34: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+PhysicalCubePolarization skipped ['MixedPowerDifferences']
+OriginalFourierCubeIntegrand skipped ['PhysicalCubePolarization']
+BoxVertexReflection skipped ['RegisteredDerivativeFamilies']
+BoxMeanReflections skipped ['BoxVertexReflection']
+BoxCoordinatePermutation skipped ['BoxMeanReflections']
+OriginalSignedEndpointBox skipped ['OriginalFourierCubeIntegrand', 'BoxCoordinatePermutation']
+PhysicalFourierEndpointAverage skipped ['TensorProgressionDomination', 'QuarticWindowLocalization', 'OriginalSignedEndpointBox']
+AuthenticBoxSamplingLaw skipped ['PhysicalFourierEndpointAverage']
+SignalToPhysicalEndpointBox skipped ['AuthenticBoxSamplingLaw']
+MarkedChartListToOriginalBox skipped ['OriginalModelCellSelection', 'SignalToPhysicalEndpointBox']
+OriginalChartCertificateToPhysicalBox skipped ['MarkedChartListToOriginalBox']
+RegisteredChartFromActualRectangle skipped ['OriginalRectangleToExactCube', 'OriginalChartCertificateToPhysicalBox']
+RegisteredChartFromOriginalIndexModels skipped ['RegisteredChartFromActualRectangle', 'AffinePhysicalModelCoordinates']
+RegisteredOriginalBiaffinePairCell skipped ['AffinePhysicalModelCoordinates', 'RegisteredChartFromOriginalIndexModels']
+RegisteredLiftedPlanarPairMarks skipped ['RegisteredOriginalBiaffinePairCell']
+NestedOriginalPhysicalStep 1 17.6 NestedOriginalPhysicalStep.lean:39:9: error: typeclass instance problem is stuck
+  AddSemigroup ?m.66
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddSemigroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+
+RegisteredOriginalPlanarPhysicalLift skipped ['RegisteredLiftedPlanarPairMarks', 'NestedOriginalPhysicalStep']
+OriginalPlanarRankEnvelope skipped ['FreimanCoverNumerics']
+RegisteredPositiveOriginalPlanarStage skipped ['PositiveOriginalPlanarBiaffineRectangle', 'RegisteredOriginalPlanarPhysicalLift', 'OriginalPlanarRankEnvelope']
+OriginalPlanarPairRounding 0 19.8 
+RoundedRegisteredOriginalPlanarStage skipped ['RegisteredPositiveOriginalPlanarStage']
+BoundedInheritedPlanarStep skipped ['NestedOriginalPhysicalStep']
+RegisterInheritedOriginalPlanarRows skipped ['PositiveInheritedOriginalAffineRows', 'BoundedInheritedPlanarStep', 'RegisteredPositiveOriginalPlanarStage']
+RegisterPositiveTruePlanarPackage skipped ['RoundedRegisteredOriginalPlanarStage', 'RegisterInheritedOriginalPlanarRows']
+##[error]Process completed with exit code 1.
