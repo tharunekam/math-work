@@ -1,0 +1,1221 @@
+{
+  "repository": "tharunekam/math-work",
+  "source_commit": "fe2c18e22fb674b18361b7aa79e67b2dd53853d2",
+  "capstone": "lemmas.PrimitiveEveryDepth",
+  "started_utc": "2026-12-08T05:13:55.097466+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "LEAN_PATH": ".",
+  "method": "Resolve all local imports against the immutable Git tree. Verify every source's Git blob and SHA-256. Compile in topological order in a newly created directory with no preexisting objects, then independently replay each object with leanchecker.",
+  "module_count": 28,
+  "modules": [
+    {
+      "module": "lemmas.PrimitiveOrderStep",
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "source_sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "source_bytes": 4602,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveOrderStep.olean",
+          "lemmas/PrimitiveOrderStep.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.502,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "281161b2845143daff53a2fae540346be3ba9bee230acf204c8abddedabad5c4",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveOrderStep"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.875,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveBinaryNorm",
+      "path": "lemmas/PrimitiveBinaryNorm.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+      "source_sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983",
+      "source_bytes": 1926,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveBinaryNorm.olean",
+          "lemmas/PrimitiveBinaryNorm.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 4.538,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "46e57d35c3b1c738f6b198ad4036c901d158e895e06e86dbac1a824102015550",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveBinaryNorm"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.386,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveChainEdge",
+      "path": "lemmas/PrimitiveChainEdge.lean",
+      "imports": [
+        "lemmas.PrimitiveOrderStep",
+        "lemmas.PrimitiveBinaryNorm"
+      ],
+      "git_blob": "17f613c3a264437a26f5e6dcc7f7d9f28b0721e6",
+      "source_sha256": "2cb0c52b20339491119d69dbd6cb979367d60e0a53d90c7e12dcf6f0af152f94",
+      "source_bytes": 3545,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveChainEdge.olean",
+          "lemmas/PrimitiveChainEdge.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.579,
+        "stdout": [
+          "'PrimitiveSelector.transferShiftedNorm' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.shiftedExponentEdge' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "04ac8ec23a6d634cc07535dda92e72e0e59a32205a699f47c3a4b5645e8df7d4",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveChainEdge"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.83,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertPrime",
+      "path": "lemmas/PrimitiveInertPrime.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "3fb4b0986a3c1f83f68dd20851cdc7b97698fd92",
+      "source_sha256": "58686bdf5d15146deae80f36caff3e64b764509358accf28eed52729194bb1f4",
+      "source_bytes": 2882,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertPrime.olean",
+          "lemmas/PrimitiveInertPrime.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.299,
+        "stdout": [
+          "'PrimitiveSelector.inertPrimeAnisotropy' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "444c1bb7735fce8cfabcc7439f322a584bbf9749ddc7a8e5d4c76a90317de660",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveInertPrime"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.806,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertFactor",
+      "path": "lemmas/PrimitiveInertFactor.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "7a88e20daf789651d72af35cda9303d1e4f49648",
+      "source_sha256": "1778b88d60454023aeb17026cf6edf3424d02c1e08a86f37740f9270a7ff1755",
+      "source_bytes": 6110,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertFactor.olean",
+          "lemmas/PrimitiveInertFactor.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 7.545,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "f72810a3feced4c287f1f5c03aba92f6aa6ac85ddb5653e5ef63a7eac4010b8c",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveInertFactor"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.491,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveFermat",
+      "path": "lemmas/PrimitiveFermat.lean",
+      "imports": [
+        "lemmas.PrimitiveInertPrime",
+        "lemmas.PrimitiveInertFactor"
+      ],
+      "git_blob": "c2e02d7ce5b72616480a0dcf42d92239aa3c6b95",
+      "source_sha256": "5ef5f9f2fccc898ab759416503f3990bfdd2ce6c18b6d065bab16a4ea58d2e63",
+      "source_bytes": 5167,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFermat.olean",
+          "lemmas/PrimitiveFermat.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.479,
+        "stdout": [
+          "'PrimitiveSelector.fermatPrimeByDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.primeBinaryNormCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "29a2acbd3a5780ef9b7491d3b5256309e8f56a0e20167f8576827c32c42078b6",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveFermat"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.34,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveSelectorChain",
+      "path": "lemmas/PrimitiveSelectorChain.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "a96d5dee4f754b7ac0e284568b75a815f3c7b944",
+      "source_sha256": "a8a5cb9adeb2d97ee547b49d31f6d25622e8fbe6d759241a047ce164e66f4ede",
+      "source_bytes": 4013,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveSelectorChain.olean",
+          "lemmas/PrimitiveSelectorChain.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 35.777,
+        "stdout": [
+          "'Sun.PrimitiveSelector.channel_seed' depends on axioms: [propext, Quot.sound]",
+          "'Sun.PrimitiveSelector.chainLcm_dvd' depends on axioms: [propext, Quot.sound]",
+          "'Sun.PrimitiveSelector.excludes_first_root_one' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "961000c4ee07e99e62c45b47ef965d8478278cc215ba50b6ff3143cd7774df0e",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveSelectorChain"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 8.939,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveChannelRows",
+      "path": "lemmas/PrimitiveChannelRows.lean",
+      "imports": [
+        "lemmas.PrimitiveChainEdge",
+        "lemmas.PrimitiveFermat",
+        "lemmas.PrimitiveSelectorChain"
+      ],
+      "git_blob": "7e49705def2915600305cdedfa5988974b949ea0",
+      "source_sha256": "d57fa57c63ef5a293016e14903708a47f3f1840e8331ada95398efa7930d3f82",
+      "source_bytes": 2485,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveChannelRows.olean",
+          "lemmas/PrimitiveChannelRows.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.35,
+        "stdout": [
+          "'PrimitiveSelector.ChannelStep.force' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.excludes_of_channel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "1b183290c5047e9dbb788eb065baa315de4d5e603a71b592da698281b2d049ab",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveChannelRows"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.948,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveDepthOne",
+      "path": "lemmas/PrimitiveDepthOne.lean",
+      "imports": [
+        "lemmas.PrimitiveChannelRows"
+      ],
+      "git_blob": "b84abd65cdc69b8925fcfecc0a0cd5aa59771c36",
+      "source_sha256": "52dbf0b9a3c4c2384038cc5e13f13a1eb85534886503a3007d0451ecba82fd7f",
+      "source_bytes": 2341,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveDepthOne.olean",
+          "lemmas/PrimitiveDepthOne.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 7.448,
+        "stdout": [
+          "'PrimitiveSelector.depth_one_progression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.primitive_depth_one_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "d284657e923ad85b2e7f4bb7074a47386563320a423bda256e39c0d9fb2096a5",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveDepthOne"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.127,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveFinite",
+      "path": "lemmas/PrimitiveFinite.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "source_sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "source_bytes": 7409,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFinite.olean",
+          "lemmas/PrimitiveFinite.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 16.856,
+        "stdout": [
+          "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]",
+          "'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "eb5fdecbb05408c4896cd118d7ab3973cfd2a449b87f457f01afa06e58561c7d",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveFinite"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 7.063,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveCrtBudget",
+      "path": "lemmas/PrimitiveCrtBudget.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "68aeefdbc87c8634ed61befde215aa3048f3fbb5",
+      "source_sha256": "f8197259b92822e147efd03f136693fbc3a98738ef9c58a771cb2e7b5a734e33",
+      "source_bytes": 2222,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveCrtBudget.olean",
+          "lemmas/PrimitiveCrtBudget.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.825,
+        "stdout": [
+          "'PrimitiveSelector.crt_budget' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.large_depth_budget' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.crt_shell' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "0cc462b28ab23be80beba8ff47e8bdfd926807bbaf84bcd9e442c8d103d6f2e4",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveCrtBudget"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.388,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveDepthAssembly",
+      "path": "lemmas/PrimitiveDepthAssembly.lean",
+      "imports": [
+        "lemmas.PrimitiveDepthOne",
+        "lemmas.PrimitiveFinite",
+        "lemmas.PrimitiveCrtBudget"
+      ],
+      "git_blob": "6b412e334f5bc25b202735e57eeed2363b8dd21e",
+      "source_sha256": "07f653b65ae9948914d346ddd068075ee34a2a2b3851037467f43d628043786c",
+      "source_bytes": 3294,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveDepthAssembly.olean",
+          "lemmas/PrimitiveDepthAssembly.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.758,
+        "stdout": [
+          "'PrimitiveSelector.exact_five_order' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.first_two_depths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.failure_of_crt_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "4e1648d203a663010e9ddec4723ca95e736198e670e23e2bc60ed010f4d09675",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveDepthAssembly"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.342,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveCrtCoordinates",
+      "path": "lemmas/PrimitiveCrtCoordinates.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "a6fecda920740514732b52967a1cc3e2886bdd8c",
+      "source_sha256": "0f2ef24f1fc775d92cd90dbcfb32fe3aedc62e26371233f173aa83728c830d52",
+      "source_bytes": 6639,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveCrtCoordinates.olean",
+          "lemmas/PrimitiveCrtCoordinates.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.003,
+        "stdout": [
+          "'SunPrimitiveCrtCoordinates.bezout_nat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.add_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.merge_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.coordinate_classes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.bounded_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.bounded_naturals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveCrtCoordinates.norm_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "42dcf79e7ed92b2d1b6de50cefbdb3e1be1a59318da708718ed32261d2899b58",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveCrtCoordinates"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.408,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveNormCrt",
+      "path": "lemmas/PrimitiveNormCrt.lean",
+      "imports": [
+        "lemmas.PrimitiveCrtCoordinates"
+      ],
+      "git_blob": "8752ec5538ce22e3fa5f1257ad1ad11a9ac1ea8d",
+      "source_sha256": "225d4433486c4c3df9b0d559772f3607176936ce4b0f559669b27386015ccd9d",
+      "source_bytes": 3157,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveNormCrt.olean",
+          "lemmas/PrimitiveNormCrt.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.391,
+        "stdout": [
+          "'PrimitiveSelector.WeightedNormRow.transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.weighted_norm_crt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "ef245d028819963df3c21bc344782736e3ea1251d2df8d258b57893554b77334",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveNormCrt"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.262,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveLocalLift",
+      "path": "lemmas/PrimitiveLocalLift.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "5654d748c108d47277d65f315565c1be970d57f0",
+      "source_sha256": "1589d0aa8ab0da813dd980e680c73a72e01c4fb01120d6d29852ddf1a7fcc593",
+      "source_bytes": 3625,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveLocalLift.olean",
+          "lemmas/PrimitiveLocalLift.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.904,
+        "stdout": [
+          "'SunPrimitiveLocalLift.square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.lift_one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.lift_binary_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.square_root_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SunPrimitiveLocalLift.construction_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "5bd3230ef535a484d25ef20576a12fc793406568f4df4970c00c10d2f246c2c3",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveLocalLift"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.347,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveBaseRows",
+      "path": "lemmas/PrimitiveBaseRows.lean",
+      "imports": [
+        "lemmas.PrimitiveNormCrt",
+        "lemmas.PrimitiveLocalLift"
+      ],
+      "git_blob": "08c38f8f38cb414ff9b81ef22803b4b032c1de41",
+      "source_sha256": "0ff1d269bdec56bd926553cb30e6770e24ac8d7157f1c300ae61e6f4e3427059",
+      "source_bytes": 1489,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveBaseRows.olean",
+          "lemmas/PrimitiveBaseRows.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.376,
+        "stdout": [
+          "'PrimitiveSelector.baseEight_valid' depends on axioms: [propext]",
+          "'PrimitiveSelector.baseNine_valid' depends on axioms: [propext]",
+          "'PrimitiveSelector.baseFive_valid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "ea07f612b5f211fede216d6a873ed01dc136cf9555b3047269a501c12cd95930",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveBaseRows"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.296,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitivePigeonhole",
+      "path": "lemmas/PrimitivePigeonhole.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "dcad2f0b7b3f9a341c61be125f9549bcdaa63b49",
+      "source_sha256": "8642deb7a01766d3ad214e75c9515b948495f064a2a76c7b2e7574a557aa099a",
+      "source_bytes": 858,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitivePigeonhole.olean",
+          "lemmas/PrimitivePigeonhole.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.416,
+        "stdout": [
+          "'PrimitiveSelector.residue_in_both' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "ab4eb34d3bc1bd8ab2593d93c0e075143d6ef23007a02dbc5a9640fded7f5343",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitivePigeonhole"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.581,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveNormSurjectivity",
+      "path": "lemmas/PrimitiveNormSurjectivity.lean",
+      "imports": [
+        "lemmas.PrimitiveInertFactor",
+        "lemmas.PrimitivePigeonhole",
+        "lemmas.PrimitiveLocalLift",
+        "lemmas.PrimitiveCrtCoordinates"
+      ],
+      "git_blob": "5c45c0d445ad710c5bae7a74416560287162d489",
+      "source_sha256": "8b22ecbfd023c97857d07540298261a2aceb5ce0337a9518836bea81c689d2a2",
+      "source_bytes": 7039,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveNormSurjectivity.olean",
+          "lemmas/PrimitiveNormSurjectivity.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.886,
+        "stdout": [
+          "'PrimitiveSelector.binaryNormResidue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.binaryNormUnitResidue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.binaryNormPrimePower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "4560b245a213c04d40a2a3efc835fc523b341a66b40453f6d4a5ba14fe31df73",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveNormSurjectivity"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.471,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveChannelNorm",
+      "path": "lemmas/PrimitiveChannelNorm.lean",
+      "imports": [
+        "lemmas.PrimitiveNormSurjectivity"
+      ],
+      "git_blob": "b80b8478e05de8a469725325fa81bcc8963c9a3a",
+      "source_sha256": "6564d9314910c8519e60c5010b950e2aac5d8f9b0e8b69e8c2cb08331e6eeed2",
+      "source_bytes": 3092,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveChannelNorm.olean",
+          "lemmas/PrimitiveChannelNorm.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.719,
+        "stdout": [
+          "'PrimitiveSelector.channelNormCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "13a09a3bce0437e5199a3b1065d4b810a1a835b840581a61219df6b4b3d48d15",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveChannelNorm"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.374,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertSuccessor",
+      "path": "lemmas/PrimitiveInertSuccessor.lean",
+      "imports": [
+        "lemmas.PrimitiveInertFactor"
+      ],
+      "git_blob": "e644d2c0a6a1c01f4bfcb877c860446902215b16",
+      "source_sha256": "51b342c47a27d18bedb1c0064484abcfc8de1a9840f7430d1f26c117c74279ff",
+      "source_bytes": 6022,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertSuccessor.olean",
+          "lemmas/PrimitiveInertSuccessor.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.056,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "04e0079aa334a561646711406ed5be9b0820790b4a5368468440a4c948798b33",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveInertSuccessor"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.411,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertGrowth",
+      "path": "lemmas/PrimitiveInertGrowth.lean",
+      "imports": [
+        "lemmas.PrimitiveInertSuccessor",
+        "lemmas.PrimitiveFermat"
+      ],
+      "git_blob": "34020dc12133466927462e7ed27af24e481e7128",
+      "source_sha256": "01985b54b1402cd2ddf4b23c9631acab28087e21b3c0a7c2005b85bd3ad1de36",
+      "source_bytes": 2012,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertGrowth.olean",
+          "lemmas/PrimitiveInertGrowth.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.881,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "c2bedccbde27434b0557b7973eb63f105ecbf96fca5ab9aebf5cf4ac4af28924",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveInertGrowth"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.391,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertChains",
+      "path": "lemmas/PrimitiveInertChains.lean",
+      "imports": [
+        "lemmas.PrimitiveInertGrowth"
+      ],
+      "git_blob": "ed06e6050ee61f0af87f520660c88936321a5e35",
+      "source_sha256": "5deddc5fd31933dc6c04868e686537e02f4ccffd7c7e695c7a2885dd22400afc",
+      "source_bytes": 9535,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertChains.olean",
+          "lemmas/PrimitiveInertChains.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.042,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "f91d8f1f66129dbbc6f76f5934d83a73e19bbe9cb28544a403e710f1717d7a8f",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveInertChains"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.735,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveChainTruncation",
+      "path": "lemmas/PrimitiveChainTruncation.lean",
+      "imports": [
+        "lemmas.PrimitiveInertFactor",
+        "lemmas.PrimitiveSelectorChain"
+      ],
+      "git_blob": "c58813f1b44f0069eca05fd42c70cbc703d6ab39",
+      "source_sha256": "2cce218d0d08945a2d8a9c16dac48b1f222dc891fb4a064eaa08ac202bc665d7",
+      "source_bytes": 10269,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveChainTruncation.olean",
+          "lemmas/PrimitiveChainTruncation.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.975,
+        "stdout": [
+          "'PrimitiveSelector.Truncation.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.Truncation.penultimate_bound' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.edgeProduct_bound' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.combined_modulus' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.distinct_coprime' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.coprime_prefix' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.coprime_edge_powers' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.next_power_coprime' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.primeProduct_dvd' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.product_le_chainLcm' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.Truncation.channel_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "16691e03aefc0772dc1c399d8270e0e72c5fd4115b946eedcfba81f73df24827",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveChainTruncation"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.414,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveTwoChannelCutoffs",
+      "path": "lemmas/PrimitiveTwoChannelCutoffs.lean",
+      "imports": [
+        "lemmas.PrimitiveInertChains",
+        "lemmas.PrimitiveChainTruncation",
+        "lemmas.PrimitiveCrtBudget"
+      ],
+      "git_blob": "8138e9e6a58a907da01bea70edeb82d31634118f",
+      "source_sha256": "3ed925fe817cfc5307fa3f65b2423c68504694a745ffd0d884371645171f50dd",
+      "source_bytes": 4095,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveTwoChannelCutoffs.olean",
+          "lemmas/PrimitiveTwoChannelCutoffs.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.707,
+        "stdout": [
+          "'PrimitiveSelector.channelEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.channelPrime_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.fixed_edge_witness' depends on axioms: [Classical.choice]",
+          "'PrimitiveSelector.exists_channel_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.two_channel_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "c583f551b24338348cce52f8d23be673a971e00ae285c953a96b0d5a74ba1fbc",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveTwoChannelCutoffs"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.325,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveEdgeRow",
+      "path": "lemmas/PrimitiveEdgeRow.lean",
+      "imports": [
+        "lemmas.PrimitiveChannelNorm",
+        "lemmas.PrimitiveChannelRows",
+        "lemmas.PrimitiveTwoChannelCutoffs",
+        "lemmas.PrimitiveNormCrt"
+      ],
+      "git_blob": "ab2fbc7585ee4b7b42513f0aa4b19660af432600",
+      "source_sha256": "908ffdafa3d051e4e1af04465787bb3af933671ba9dbec054d22bd7a3a486635",
+      "source_bytes": 3241,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveEdgeRow.olean",
+          "lemmas/PrimitiveEdgeRow.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.398,
+        "stdout": [
+          "'PrimitiveSelector.channelRow_valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.channelRow_positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.channelRow_step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "ff3accb44763cab39358b34abae7e03f359ad77deab340c9416d0d58532d4bef",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveEdgeRow"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.279,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveChannelModuli",
+      "path": "lemmas/PrimitiveChannelModuli.lean",
+      "imports": [
+        "lemmas.PrimitiveTwoChannelCutoffs"
+      ],
+      "git_blob": "cd46651b32cbae849a2434513ceffd87ef30049e",
+      "source_sha256": "c02dccb7853561403d9edecf51867ada0455cb56f5e595d09178880153e221af",
+      "source_bytes": 2825,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveChannelModuli.olean",
+          "lemmas/PrimitiveChannelModuli.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.398,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "901bcddd8cd0611da47a3df164c7552de4e7ce462dff55b7be3d1e9e7191a0d8",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveChannelModuli"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.29,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveFiniteChannelRows",
+      "path": "lemmas/PrimitiveFiniteChannelRows.lean",
+      "imports": [
+        "lemmas.PrimitiveBaseRows",
+        "lemmas.PrimitiveEdgeRow",
+        "lemmas.PrimitiveChannelModuli"
+      ],
+      "git_blob": "667cb3d4b0531a87fcf199bcb3246341f587bc04",
+      "source_sha256": "72b214a7311b990594531b53d39432aeacb0ee56d39b09232fefe8b2299030bd",
+      "source_bytes": 7185,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFiniteChannelRows.olean",
+          "lemmas/PrimitiveFiniteChannelRows.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.74,
+        "stdout": [
+          "'PrimitiveSelector.channelRows_of_interval' depends on axioms: [propext, Quot.sound]",
+          "'PrimitiveSelector.product_range' depends on axioms: [propext]",
+          "'PrimitiveSelector.selectorRows_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.selectorRows_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.finite_channel_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "3d45a772d82d8c81f8c465930327b44b69b2cb38dd9f927a94859a646a412487",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveFiniteChannelRows"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.311,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveEveryDepth",
+      "path": "lemmas/PrimitiveEveryDepth.lean",
+      "imports": [
+        "lemmas.PrimitiveDepthAssembly",
+        "lemmas.PrimitiveFiniteChannelRows"
+      ],
+      "git_blob": "b3f7218d28dbcc0ed7bda179982d2ca2da212d54",
+      "source_sha256": "8c3ef7bbac9c479ce6dbb522ac2e420f05e476358b8829c4798fdaea2393ee53",
+      "source_bytes": 2067,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveEveryDepth.olean",
+          "lemmas/PrimitiveEveryDepth.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.503,
+        "stdout": [
+          "'PrimitiveSelector.represented_failure_every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PrimitiveSelector.failure_depth_unique' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "b54d497ce6fbba916521073cb6d81da18b6463d45861b8684575ebe99f56e0d2",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.PrimitiveEveryDepth"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.422,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ],
+  "interrupted_attempts": [
+    {
+      "module": "lemmas.PrimitiveFinite",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFinite.olean",
+          "lemmas/PrimitiveFinite.lean"
+        ],
+        "exit": -9,
+        "elapsed_seconds": 42.476,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveFinite",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFinite.olean",
+          "lemmas/PrimitiveFinite.lean"
+        ],
+        "exit": -9,
+        "elapsed_seconds": 31.811,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveCrtBudget",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveCrtBudget.olean",
+          "lemmas/PrimitiveCrtBudget.lean"
+        ],
+        "exit": -9,
+        "elapsed_seconds": 13.108,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ],
+  "completed_utc": "2026-12-08T05:50:42.375018+00:00",
+  "completed_modules": 28
+}
