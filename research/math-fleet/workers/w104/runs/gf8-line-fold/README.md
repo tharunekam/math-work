@@ -1,0 +1,25 @@
+# GF(8)-line fold: exact linearized reciprocal criterion
+
+Research-only W23/W104 A401119. Builds on the previous cubic odd-relative-fold result (fbc11f08ed0857cb29e8dce1f28a12a63bfd78ef). No priority claim over the existing ground-subfield or full finite classifications.
+
+Let g>=1, 3 not divide g, K=GF(2^g), F=GF(2^(3g)), and v in GF(8) with v^3=v+1. Then 1,v,v^2 form a K-basis of F; v^4=v^2+v. Assume 0<a,b<3g, a=0 mod 3, b=2 mod 3, and a=b mod g. Put C(c)=c^(2^a) on K, A(x)=x^(2^a), B(x)=x^(2^b) on F, and d=1+2^a+2^b. For x=t+cv (t,c in K, c nonzero), the cubic derivative D(x)=(x+1)^d+x^d is 1+E(x)+T(x), E=x*A(x)+x*B(x)+A(x)*B(x), T=x+A(x)+B(x).
+
+Writing k=C(c), l=t+C(t), direct expansion using A(v)=v and B(v)=v^4 gives the two nonconstant coefficients of D(x) in the K-basis:
+    coefficient of v   = c*k+k^2+c
+    coefficient of v^2 = k^2+k+k*l.
+(The polarization with t contributes k*l*v^2 because A(t)=B(t)=C(t).)
+Thus D(t+cv) belongs to K exactly when c*k+k^2+c=0 and t+C(t)=k+1.
+
+Set z=1/c. The first equation is equivalent, after multiplying by z*C(z)^2, to z+C(z)+C(z)^2=0. The second is solvable precisely when Tr_{K/K0}(c+1)=0, with K0=GF(2^gcd(a,g)), since trace is invariant under C and the image of 1+C is its trace-zero space. This proves an exact necessary and sufficient test for the specified GF(8)-line ansatz; it does not characterize all folds.
+
+If z passes, choose a solution t. Then x=t+cv is outside K and its three conjugates under x->x^(2^g) are distinct and have the same derivative output in K. Their translates by 1 are disjoint from the three conjugates (an odd-order group cannot carry x to x+1). Hence D has at least six inputs in one fibre. Every extension and exponent lift agreeing on this field inherits this obstruction. For permutation exponents the inverse and binary rotation transfers also apply. If the exponent is not a unit, it is excluded by permutation failure separately.
+
+The binary normal-basis representation identifies C with a^th cyclic shift on g coordinates. The kernel dimension of z+C(z)+C(z)^2 equals deg gcd(1+X^s+X^(s+1),X^g-1), s=a mod g, over F2 (including repeated factors when g even). Thus the search reduces from 2^(3g) derivative inputs to a binary linear system and at most 2^k-1 reciprocal trace tests. This is independent of the choice of irreducible polynomial.
+
+Exact finite scope: g=4..60 excluding multiples of 3, all nonzero s mod g and the unique a,b in [0,3g) with those residue constraints. 1159 cases, 781 unit exponents, all 781 kernel searches complete, 38 nontrivial kernels, 410 nonzero roots tested, 22 cases with a qualifying root. No large kernel skipped. Zero hits only mean failure of this line ansatz. All 22 positives give 44 distinct direct/inverse rotation classes after normalization modulo the ground field multiplicative order; embed into the least even dimension divisible by 3g. All 264 ground derivatives and 264 ambient derivatives were independently replayed, with 264 subfield period checks and 308 separation inverses. The seven ambient degree groups are 42, 42, 84, 186, 210, 294, 168 respectively (g=7,14,28,31,35,49,56; the first two groups use distinct models). Duplicate normalized classes were removed using (ambient degree, exponent). No universal upper bound, no official filing. All candidate Lean declarations uncompiled.
+
+Raw positive records below use integer polynomial-basis encoding, including the full monic modulus p. Columns g,p,a,b,z,c,t,kernel_dimension,passing_roots.
+
+```json
+[[7,"167",18,11,"12","75","98",3,7],[14,"28283",9,23,"2683","12247","7338",3,7],[14,"28283",39,11,"692","12620","9644",3,7],[28,"443260581",39,11,"2896889","220658355","125903516",3,7],[28,"443260581",51,23,"14505523","14488435","33117566",3,7],[31,"2524423279",12,74,"30276947","1194930307","1240752422",5,31],[31,"2524423279",18,80,"63949973","136448370","1045307336",5,31],[31,"2524423279",81,50,"14529898","529804130","958818726",5,31],[35,"49519293433",39,74,"4789022688","29549764989","27298782472",3,7],[35,"49519293433",81,11,"4789022688","29549764989","27298782472",3,7],[35,"49519293433",18,53,"4789022688","29549764989","27298782472",3,7],[35,"49519293433",60,95,"4789022688","29549764989","1400750350",3,7],[35,"49519293433",102,32,"4789022688","29549764989","27298782472",3,7],[49,"937976138469341",102,53,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",60,11,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",18,116,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",123,74,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",81,32,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",39,137,"52826839887356","130982317180368","460258598425752",3,7],[49,"937976138469341",144,95,"52826839887356","130982317180368","460258598425752",3,7],[56,"96748512643644425",135,23,"3656986036831432","41069007415672981","34398809827588972",3,7],[56,"96748512643644425",39,95,"7674058912097122","60308208103291055","52602948727786378",3,7]]
+```
