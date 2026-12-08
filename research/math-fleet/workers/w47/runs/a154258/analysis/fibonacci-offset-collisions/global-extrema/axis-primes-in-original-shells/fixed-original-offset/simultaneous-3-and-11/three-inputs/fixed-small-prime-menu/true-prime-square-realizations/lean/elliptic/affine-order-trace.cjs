@@ -1,0 +1,6 @@
+function affineOrderTrace(n,values,includeSteps=false){n=BigInt(n);const [a,b,x,y,q]=values.map(BigInt),steps=[];function mod(x){x%=n;return x<0n?x+n:x}function inv(x){let old=n,f=mod(x),a=0n,b=1n;while(f){let k=old/f;[old,f]=[f,old-k*f];[a,b]=[b,a-k*b]}if(old!==1n)throw Error("nonunit affine inverse");return mod(a)}function check(v,msg){if(!v)throw Error(msg)}
+check((q-1n)**2n>4n*n,"elementary cardinality bound");check(mod(y*y-x*x*x-a*x-b)===0n,"original equation");const yinv=inv(2n*y);let X=x,Y=y,k=1n,doubles=0,chords=0;
+function advance(double){let u=double?X:x,v=double?Y:y;let den=double?2n*Y:X-u,num=double?3n*X*X+a:Y-v;let di=inv(den),s=mod(num*di);let xx=mod(s*s-X-u),yy=mod(s*(X-xx)-Y);check(mod(den*di)===1n&&mod(s*den-num)===0n,"checked slope");check(mod(yy*yy-xx*xx*xx-a*xx-b)===0n,"intermediate equation");if(includeSteps)steps.push([double?1:0,...[di,s,xx,yy].map(String)]);X=xx;Y=yy;k=double?2n*k:k+1n;if(double)doubles++;else chords++}
+for(const bit of (q-1n).toString(2).slice(1)){advance(true);if(bit==="1")advance(false)}check(X===x&&mod(Y+y)===0n&&k===q-1n,"actual q-1 multiple equals negative input");
+return{modulus:String(n),q:String(q),point_y_inverse:String(yinv),doubles,chords,steps_count:doubles+chords,...(includeSteps?{steps}:{})}}
+module.exports = {affineOrderTrace};
