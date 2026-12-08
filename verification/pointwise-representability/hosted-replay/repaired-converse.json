@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "upstream_target": "local swarm lemma only",
+  "lean_source": "lemmas/SunPrimitiveObstructions.lean",
+  "source_sha256": "e6a9ff5b17172f126594072e2d364fb8e48957a5c41f164ed8ca011bf439cb40",
+  "source_blob": "bbef6f6f9396bf0daa1b6ef6e955a0c2b0590586",
+  "original_blob": "6ff6a2e307ef359c34235a6b0731ae828a24947b",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.215
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrimitiveObstructions.olean",
+        "lemmas/SunPrimitiveObstructions.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 54.923
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "lemmas.SunPrimitiveObstructions"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunPrimitiveObstructions\n",
+      "stderr": "",
+      "seconds": 119.732
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunPrimitiveObstructions.Norm' depends on axioms: [propext]\n'SunPrimitiveObstructions.Obstructs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveObstructions.companion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveObstructions.norm_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 48.628
+    }
+  ],
+  "audit_source": "import lemmas.SunPrimitiveObstructions\n#print axioms SunPrimitiveObstructions.Norm\n#print axioms SunPrimitiveObstructions.Obstructs\n#print axioms SunPrimitiveObstructions.companion\n#print axioms SunPrimitiveObstructions.norm_iff_small\n",
+  "object_sha256": "f7db0824f8ef35442b0df01fb4733edcfeadc3b4c162d632ed061e6fa884f1b1",
+  "candidate_commit": "b14a9edca8f9937f4f7d72f0dd6e4f8543c1f577",
+  "candidate_tree": "f6ecba4fd962af927ccec9d721f92a3c1e521b31",
+  "prior_source_diagnostics": "original-converse-diagnostics.json",
+  "hosted_original_source_run": "https://github.com/tharunekam/math-work/actions/runs/48007873089",
+  "hosted_original_source_status": "queued as of 2026-12-08T14:19Z",
+  "theorems": [
+    "SunPrimitiveObstructions.companion",
+    "SunPrimitiveObstructions.norm_iff_small"
+  ]
+}
