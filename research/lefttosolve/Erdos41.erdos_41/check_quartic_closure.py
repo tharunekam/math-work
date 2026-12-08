@@ -30,7 +30,7 @@ def dependencies(targets=TARGETS):
         if module in visiting:
             raise RuntimeError(f'cyclic local import through {module}')
         visiting.add(module)
-        candidates = [folder / (module + '.lean') for folder in (PROBLEM, PROBLEM / 'finite-packing')]
+        candidates = [folder / (module + '.lean') for folder in (PROBLEM, PROBLEM / 'finite-packing', PROBLEM / 'extremal-kernel', PROBLEM / 'power-kernel', PROBLEM / 'rank12-closed-280')]
         source = next((p for p in candidates if p.is_file()), None)
         if source is None:
             raise FileNotFoundError(f'missing local module {module}')
