@@ -3,7 +3,7 @@ import subprocess, json, hashlib, time, os, sys, concurrent.futures
 m=Path.cwd()
 d=Path('../worker/research/math-fleet/workers/w9061633/').resolve()
 e=Path('../evidence').resolve()
-parent=(d/'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean').read_text()
+parent=(d/'candidate/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean').read_text()
 target=(d/'proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean').read_text()
 prereq=target.splitlines()[0]
 ns=parent.split('namespace ',1)[1].splitlines()[0]
