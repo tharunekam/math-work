@@ -1,5 +1,8 @@
 import SevenGrid
-import Mathlib.Tactic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 namespace A154258.SevenGrid
 
@@ -16,15 +19,15 @@ theorem necessary_chord (row : Fin 7 → ℕ) (base step : ℝ)
     Within (row 0) (row 6) 1 (row 1) ∧ Within (row 0) (row 6) 2 (row 2) ∧
     Within (row 0) (row 6) 3 (row 3) := by
   have e0 := abs_lt.mp (nearRow 0)
-  change -3<base+0*step-(row 0:ℝ) ∧ base+0*step-(row 0:ℝ)<3 at e0
+  rw [show ((0 : Fin 7).val : ℝ) = 0 by norm_num] at e0
   have e1 := abs_lt.mp (nearRow 1)
-  change -3<base+1*step-(row 1:ℝ) ∧ base+1*step-(row 1:ℝ)<3 at e1
+  rw [show ((1 : Fin 7).val : ℝ) = 1 by norm_num] at e1
   have e2 := abs_lt.mp (nearRow 2)
-  change -3<base+2*step-(row 2:ℝ) ∧ base+2*step-(row 2:ℝ)<3 at e2
+  rw [show ((2 : Fin 7).val : ℝ) = 2 by norm_num] at e2
   have e3 := abs_lt.mp (nearRow 3)
-  change -3<base+3*step-(row 3:ℝ) ∧ base+3*step-(row 3:ℝ)<3 at e3
+  rw [show ((3 : Fin 7).val : ℝ) = 3 by norm_num] at e3
   have e6 := abs_lt.mp (nearRow 6)
-  change -3<base+6*step-(row 6:ℝ) ∧ base+6*step-(row 6:ℝ)<3 at e6
+  rw [show ((6 : Fin 7).val : ℝ) = 6 by norm_num] at e6
   have leftR : (row 0:ℝ)+299992≤(row 6:ℝ) := by linarith only [e0.1,e0.2,e6.1,e6.2,lo]
   have rightR : (row 6:ℝ)≤(row 0:ℝ)+486008 := by linarith only [e0.1,e0.2,e6.1,e6.2,hi]
   have left : row 0+299992≤row 6 := by exact_mod_cast leftR

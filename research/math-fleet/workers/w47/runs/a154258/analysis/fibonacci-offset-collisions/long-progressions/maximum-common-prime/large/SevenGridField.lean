@@ -1,6 +1,8 @@
 import SevenGrid
 import Mathlib.NumberTheory.Real.GoldenRatio
-import Mathlib.Tactic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 open scoped goldenRatio
 namespace A154258.SevenGrid
@@ -11,14 +13,14 @@ private theorem coefficient_steps : ∀ k : Fin 298,
     coeff (k.val+2) = ((coeff (k.val+1)).2,(coeff (k.val+1)).1+(coeff (k.val+1)).2) := by
   decide +kernel
 
-private theorem value_step {i : ℕ} (lo : 1≤i) (hi : i<299) : value (i+1)=value i*φ := by
+private theorem value_step {i : ℕ} (lo : 1≤ i) (hi : i<299) : value (i+1)=value i*φ := by
   have step := coefficient_steps ⟨i-1,by omega⟩
   change coeff (i-1+2) = ((coeff (i-1+1)).2,(coeff (i-1+1)).1+(coeff (i-1+1)).2) at step
   rw [show i-1+2=i+1 by omega, show i-1+1=i by omega] at step
   simp only [value,step,Int.cast_add]
   linear_combination -((coeff i).2 : ℝ) * Real.goldenRatio_sq
 
-private theorem translate (i k : ℕ) (lo : 1≤i) (hi : i+k≤299) : value (i+k) = value i*φ^k := by
+private theorem translate (i k : ℕ) (lo : 1≤ i) (hi : i+k≤299) : value (i+k) = value i*φ^k := by
   induction k with
   | zero => simp
   | succ k ih =>
@@ -27,9 +29,9 @@ private theorem translate (i k : ℕ) (lo : 1≤i) (hi : i+k≤299) : value (i+k
 
 theorem value_zero : value 0 = 0 := by norm_num [value,coeff]
 
-theorem value_signed {i : ℕ} (lo : 1≤i) (hi : i≤299) : value i=φ^((i:ℤ)-39) := by
+theorem value_signed {i : ℕ} (lo : 1≤ i) (hi : i≤299) : value i=φ^((i:ℤ)-39) := by
   have anchor : value 39=1 := by norm_num [value,coeff]
-  by_cases h : 39≤i
+  by_cases h : 39≤ i
   · obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h
     have a := translate 39 k (by decide) hi
     rw [anchor,one_mul] at a

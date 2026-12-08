@@ -1,0 +1,3 @@
+The analytic lemmas originate with W9061593 at commit e9ec53b7e7948f57eb577fd27abc9534ad9312e2. The original Windows bridge check reported two Lean API mismatches in SevenProgressionBinet. The local copies preserve the statements and proofs apart from repairing these calls and naming the tactic imports used by each module. The grid-chord proof now computes the coercions of the five explicit finite indices. The quadratic-field proof separates its comparison symbols from the variable i to avoid the existing Mathlib ≤i notation.
+
+Pinned dependency tree: google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Lean 4.33.1. The separate full analytic join must be checked after these individual repairs.

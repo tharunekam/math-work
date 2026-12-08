@@ -26,6 +26,8 @@ external=Path("analytic").resolve()
 assert run(external,"git","rev-parse","HEAD")=="e9ec53b7e7948f57eb577fd27abc9534ad9312e2"
 remote_dir=external/"research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean"
 sources={p.stem:p for p in remote_dir.glob("SevenProgression*.lean")}
+# Locally checked repairs to the immutable W9061593 originals.
+sources.update({p.stem:p for p in (source_dir/"analytic-fixes").glob("SevenProgression*.lean")})
 sources.update({p.stem:p for p in source_dir.glob("SevenGrid*.lean")})
 targets=["SevenGridLink"]
 deps = {}
