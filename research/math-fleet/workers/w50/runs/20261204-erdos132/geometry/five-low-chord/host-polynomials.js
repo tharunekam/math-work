@@ -8,7 +8,7 @@ function lowChordPolynomials(E) {
  function times(a,b){if(!a.length||!b.length)return [];const s=Array(a.length+b.length-1).fill(O);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)s[i+j]=add(s[i+j],mul(a[i],b[j]));return trim(s);}
  const gcdInt=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const r=a%b;a=b;b=r;}return a;};
  function normalize(p){p=trim(p);if(!p.length)return p;const a=p.at(-1);
-  let adj;if(E.d===1)adj=I;else if(E.d===2)adj=[a[0],-a[1]];else{
+  let adj;if(E.d===1)adj=I;else if(E.d===2)adj=[a[0]-(E.minimal?.[1]||0n)*a[1],-a[1]];else{
    const b=mul(a,[0n,1n,0n]),c=mul(a,[0n,0n,1n]);
    adj=[b[1]*c[2]-c[1]*b[2],c[1]*a[2]-a[1]*c[2],a[1]*b[2]-b[1]*a[2]];}
   const q=p.map(z=>mul(z,adj)),n=q.flat().reduce(gcdInt,0n)*(q.at(-1)[0]<0n?-1n:1n);
