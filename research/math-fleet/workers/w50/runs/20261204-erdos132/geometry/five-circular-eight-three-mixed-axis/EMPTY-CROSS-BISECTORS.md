@@ -1,0 +1,7 @@
+# Each cross-pair bisector meets the board only at the circle center
+
+In the remaining five-circle candidate at order seventeen, the entire board intersects each of the four perpendicular bisectors of a cross pair among p,p⁻¹,q,q⁻¹ in at most the origin. Hence any nondegenerate isosceles triangle with two cross-pair core vertices as its base must have the circle center as apex.
+
+Indeed the two conjugate pairs have distinct first and second squared chords, and the two cross chord values are different from those and from each other. For either of the two non-endpoint core pins, the squared distances to the chosen cross endpoints are one within-pair and one cross chord, hence unequal. The pair endpoints themselves are not equidistant from these two distinct points. The fifth pin r has four different moving squared distances, so it lies on none of the cross bisectors. These five exhaust all points of the board on their circle. Off the circle and off the real reflection axis the complete mixed-spoke exclusion is 84bb8dfb86dc1187a91ba5ad9765c5470efaef83. Each cross bisector is a radial line distinct from the real axis. Its only possible board point is therefore their intersection, the origin.
+
+For the two conjugate bases the bisector is instead the real axis. A noncentral board site on that axis sees each conjugate pair at a common distance, and the two pair distances are different. Off that axis every board site sees four different distances to the core, including the core sites themselves when the zero self-distance is included.
