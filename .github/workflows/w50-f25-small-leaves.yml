@@ -1,0 +1,46 @@
+name: W50 native F25 low-code leaves on 11 to 15 sites
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-f25-small-leaves.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicSmallCharts.lean
+permissions:
+  contents: read
+jobs:
+  leaves:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Compile all exact chart leaf frequencies with pinned Lean
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD | tee receipt/commit.txt
+          lean --version | tee receipt/lean-version.txt
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicSmallCharts.lean .
+          sha256sum FiveAdicSmallCharts.lean | tee receipt/source-sha256.txt
+          echo '+ lean -j1 -o FiveAdicSmallCharts.olean FiveAdicSmallCharts.lean' | tee receipt/command.txt
+          lean -j1 -o FiveAdicSmallCharts.olean FiveAdicSmallCharts.lean 2>&1 | tee receipt/lean.log
+          python research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py FiveAdicSmallCharts.lean receipt/lean.log
+          echo 'exit 0' | tee receipt/exit.txt
+          sha256sum FiveAdicSmallCharts.olean | tee receipt/object-sha256.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-f25-small-chart-kernel
+          path: receipt
