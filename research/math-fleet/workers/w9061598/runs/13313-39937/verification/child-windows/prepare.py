@@ -26,14 +26,14 @@ assert digest(canonical/inputs["parentPath"])==inputs["parentSha256"]
 assert git(canonical,"rev-parse","HEAD:tools/check.sh")=="811104a5e4640936c6756b6af84cebb84c13f9bc"
 for _,path,h in inputs["ancestors"]: assert digest(canonical/path)==h, path
 assert git(root/"dependent","rev-parse","HEAD")==inputs["source"]
-parent_lint=json.loads(subprocess.check_output([sys.executable,"-I","tools/lint.py",inputs["parentPath"],"data/catalog.json"],cwd=canonical))
+parent_lint=json.loads(subprocess.check_output([sys.executable,"-I","-X","utf8","tools/lint.py",inputs["parentPath"],"data/catalog.json"],cwd=canonical))
 assert [sha256(h.encode()).hexdigest() for h in parent_lint["hypotheses"]]==inputs["publishedChildSha256"]
 files=[]
 for source,target,h in inputs["candidates"]:
     data=(root/"dependent"/source).read_bytes()
     assert sha256(data).hexdigest()==h and not git(canonical,"ls-tree","HEAD","--",target)
     (canonical/target).write_bytes(data)
-    lint=subprocess.check_output([sys.executable,"-I","tools/lint.py",target,"data/catalog.json"],cwd=canonical)
+    lint=subprocess.check_output([sys.executable,"-I","-X","utf8","tools/lint.py",target,"data/catalog.json"],cwd=canonical)
     verdict=json.loads(lint);assert verdict["ok"] and verdict["prerequisite"]==inputs["parentPath"]
     assert len(verdict["hypotheses"])==2 and all("set_option" not in h for h in verdict["hypotheses"])
     (result/("lint-"+Path(target).stem+".json")).write_bytes(lint)
