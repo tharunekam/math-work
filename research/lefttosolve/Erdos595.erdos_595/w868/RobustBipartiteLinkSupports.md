@@ -24,13 +24,13 @@ Fix a centre x, a finite integer t>=2, finite blocker budgets r,s>=0, and a choi
 
 Use monotone transfinite peeling, deleting a face if it fails this condition at any centre, or if it has an edge in a nonempty finite book. At limits intersect, and stop at stabilization (before |S|^+). Tag every deleted face at its first deletion stage by one responsible edge or centre. An edge can be tagged only finitely often, since its entire book is removed at the first stage at which it is responsible. At each centre-tag choose finite blockers witnessing failure.
 
-We prove that its reverse-tag graph B_x excludes K_{N,N} in the finite case and K_{N,aleph1} in the uncountable case for
-N = (2(r+s)+1)t.
+We prove that its reverse-tag graph B_x excludes K_{N,M} in the finite case and K_{N,aleph1} in the uncountable case, where
+N = (2(r+s)+1)t and M=(2t(r+s)+1)t * binomial(N,t).
 This also yields the corresponding finite obstructions for the tag-assignment compactness argument below.
 
-Suppose there is such a bipartite graph in B_x, with left set L of N vertices and right set R of size N or aleph1, disjoint. Each tagged opposite edge ar carries blockers Z_ar,D_ar and its deletion ordinal.
+Suppose there is such a bipartite graph in B_x, with left set L of N vertices and right set R of size M or aleph1, disjoint. Each tagged opposite edge ar carries blockers Z_ar,D_ar and its deletion ordinal.
 
-For each b in R form a graph on L by directing a to a'!=a whenever a' belongs to Z_ab or a'b belongs to D_ab. Outdegree at most r+s. Hence this finite graph has a proper (2(r+s)+1)-colouring. It has an independent t-subset L_b. For uncountable R, finitely many choices of L_b give the same t-set L' on an uncountable R'. For finite R, this last pigeonhole step may need a larger right side: take M=(2t(r+s)+1)t * binomial(N,t). With |R|>=M, one obtains at least (2t(r+s)+1)t right vertices R' sharing one L'. Thus the correct finite exclusion bound is K_{N,M}, and hence also K_{max(N,M),max(N,M)}. The uncountable bound N is unchanged.
+For each b in R form a graph on L by directing a to a'!=a whenever a' belongs to Z_ab or a'b belongs to D_ab. Outdegree at most r+s. Hence this finite graph has a proper (2(r+s)+1)-colouring. It has an independent t-subset L_b. For uncountable R, finitely many choices of L_b give the same t-set L' on an uncountable R'. For finite R, the definition of M guarantees at least (2t(r+s)+1)t right vertices R' sharing one L'.
 
 Now on R' direct b to b'!=b whenever for some a in L', b' belongs to Z_ab or some edge a'b' with a' in L' belongs to D_ab. Outdegree at most t(r+s). By finite degeneracy and compactness there is a proper (2t(r+s)+1)-colouring, so some colour class R'' has at least t vertices in the finite case, and uncountably many in the uncountable case. Restrict to t or aleph1 vertices respectively. Every edge ab of the resulting complete bipartite subgraph avoids its own blockers throughout that subgraph: other left vertices and same-right edges were cleared by L_b; other right vertices and other-right edges by R''. A blocker outside the selected bipartite subgraph is irrelevant. Endpoints and ab itself were not permitted blockers.
 
