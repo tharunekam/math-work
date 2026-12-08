@@ -65,12 +65,30 @@ function lowerGrade(m,C,roots,bits,limit,circleCap=8){
  }
  return all;
 }
-const m=Number(process.argv[2]),limit=Number(process.argv[3]||65);
+const fs=require("node:fs");
+const m=Number(process.argv[2]),argument=process.argv[3]||"65";
 const factors={7:3,8:5,9:7,10:9,11:11,12:13,13:16},known={7:1,8:10,9:36,10:115,11:259,12:462,13:522};
-if(!factors[m]||!Number.isInteger(limit)||limit<1)throw Error("expected endpoint order 7-13 and positive node cap");
+if(!factors[m])throw Error("expected endpoint order 7 to 13");
 const C=factors[m];if(!(m*m*49>(C+1)*484))throw Error("perimeter factor");
 const [table]=absoluteQuartets([C]),{records}=diameterOrbits(m);
 if(records.length!==known[m])throw Error("graph enumeration mismatch");
-const rows=lowerGrade(m,C,records,table.bits,limit);
-for(const row of rows)console.log(JSON.stringify(row));
-console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
+if(argument==="--receipt"){
+  const file=process.argv[4];if(!file)throw Error("a receipt path is required");
+  const saved=JSON.parse(fs.readFileSync(file,"utf8"));
+  if(saved.m!==m)throw Error("endpoint order mismatch");
+  const cap=saved.circleCap??saved.cap,limit=saved.limit??saved.nodesPerRoot;
+  if(![7,8].includes(cap)||!Number.isInteger(limit)||limit<1)throw Error("invalid certificate parameters");
+  const expected=saved.rows??[saved],byKey=new Map(records.map(g=>[g.w.join(","),g]));
+  const roots=expected.map(v=>{const g=byKey.get(v.edges.join(","));if(!g)throw Error("unscheduled diameter graph");return g;});
+  const actual=lowerGrade(m,C,roots,table.bits,limit,cap);
+  actual.forEach((v,i)=>{for(const [key,value] of Object.entries(v)){
+    if(JSON.stringify(value)!==JSON.stringify(expected[i][key]))throw Error("receipt mismatch: "+i+" "+key);
+  }});
+  console.log(JSON.stringify({m,C,cap,limit,verified:actual.length,closed:actual.filter(x=>x.closed).length}));
+}else{
+  const limit=Number(argument),cap=Number(process.argv[4]||8);
+  if(!Number.isInteger(limit)||limit<1||![7,8].includes(cap))throw Error("positive node cap and circle cap 7 or 8 required");
+  const rows=lowerGrade(m,C,records,table.bits,limit,cap);
+  for(const row of rows)console.log(JSON.stringify(row));
+  console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
+}
