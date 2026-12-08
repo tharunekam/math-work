@@ -1,0 +1,104 @@
+name: W50 regular polygon pinning, exact small orders and cosine-gap theorem
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-polygon-palette-pins.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/PolygonPalette*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/check-small*palettes.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-graph-structure/PolygonPaletteWitness.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      RUN_SOURCE: research/math-fleet/workers/w50/runs/20261204-erdos132
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-graph-structure
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate source objects and reproduce both integer cyclotomic tables
+        run: |
+          set -euo pipefail
+          mkdir -p build receipt
+          git -C evidence rev-parse HEAD > receipt/source.txt
+          git -C formal rev-parse HEAD > receipt/formal-project.txt
+          test "$(cat receipt/formal-project.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          root="evidence/$RUN_SOURCE"
+          pins="$root/geometry/diameter-gap-star"
+          copy_source () {
+            test "$(git hash-object "$1")" = "$2"
+            cp "$1" build/
+            cp "$1" receipt/
+            echo "$2 $1" >> receipt/source-blobs.txt
+          }
+          copy_source "$root/finite/PlanarGram.lean" c325bd25c4885c1a89353f405b9630ff71045c8f
+          copy_source "$root/geometry/diameter-graph-structure/PolygonPaletteWitness.lean" 7f120dc768f546b2108299f8b758526f47dba2b0
+          copy_source "$pins/PolygonPaletteTriple.lean" 2707404e69eab45a7906e7706a8759073c0a182c
+          copy_source "$pins/PolygonPaletteCount.lean" 90cbefb911d832d4511d71b260eda0a10c726524
+          copy_source "$pins/PolygonPaletteSmall.lean" 22d9314a21750d3db36c6c04364e0d237f1145cc
+          copy_source "$pins/check-small-pinned-palettes.mjs" 9508201d0a6a755d85510977e0b258162c2bdc5d
+          copy_source "$pins/small-pinned-palette-replay.json" e3bda297c70899ce8c24b6d8d627d4c475c2f6c8
+          copy_source "$pins/check-small-exception-palettes.mjs" 54e7541ad69e70fcb5296d97b47042f05c3356df
+          copy_source "$pins/small-exception-palette-replay.json" e852df217809f597d5e6fb8b60e31fb67298bc45
+          node "build/check-small-pinned-palettes.mjs" > receipt/pinned-replay.json
+          diff -u "build/small-pinned-palette-replay.json" receipt/pinned-replay.json
+          node "build/check-small-exception-palettes.mjs" > receipt/maximum-replay.json
+          diff -u "build/small-exception-palette-replay.json" receipt/maximum-replay.json
+      - name: Install and authenticate the stock compiler
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version | tee ../receipt/compiler.txt
+          rg -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt
+      - name: Kernel-check the 456 modular rank maps and the general five-to-two bound
+        working-directory: build
+        run: python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" PolygonPaletteSmall PolygonPaletteCount
+      - name: Load the exact geometry environment
+        if: ${{ !cancelled() }}
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env printenv LEAN_PATH > ../receipt/mathlib-path.txt
+      - name: Kernel-check the actual supporting disk and consecutive squared pin theorem
+        if: ${{ !cancelled() }}
+        working-directory: build
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$(cat ../receipt/mathlib-path.txt)"
+          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" PlanarGram PolygonPaletteWitness PolygonPaletteTriple
+      - name: Preserve every completed object
+        if: always()
+        run: |
+          if [ -d build ] && [ -d receipt ]; then
+            find build -maxdepth 1 -type f \( -name '*.olean*' -o -name '*.ir*' \) -exec cp -t receipt {} +
+          fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-polygon-palette-pins-${{ github.run_id }}
+          path: receipt
