@@ -1,0 +1,46 @@
+name: Check the repaired E142 H3 omission lemmas and physical entries
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-repaired-physical-declarations.yml]
+permissions:
+  contents: read
+jobs:
+  exact-kernel:
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/
+      - name: Restore the pinned official Intel Mac kernel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          test "$(stat -f %z "$archive")" = 559073951
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
+      - name: Check the complete shared soundness declarations and trace every failure
+        run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/check-core.py "$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean" helpers
+      - name: Archive shared helper verdict before the expensive physical computations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e142-repaired-physical-helpers
+          path: kernel-repair/
+          retention-days: 30
+      - name: Kernel-check 7, 38, 97, 226 and 381-node physical omission certificates
+        run: python3 -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/check-core.py "$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean" physical
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e142-repaired-five-physical-cores
+          path: kernel-repair/five-physical-cores/
+          if-no-files-found: warn
+          retention-days: 30
