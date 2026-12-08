@@ -25,6 +25,7 @@ function order16Words(bits,smallLabels){
  return {bits,cutoff:String(cutoff),rMinimum:String(rmin),largestMultiplier:String(bound),smallGenerators:generators.map(String),multipliers:multipliers.length,visited,accepted,depths,filters,matches};
 }
 function bounded(u,ps){const groups=[...new Set(u.matches.map(x=>x.word[0]))];let max=0,example=null,n=0;const base=ps.map(p=>Array.from({length:p-1},(_,i)=>i+1));function rec(k,ls,word){if(k===ps.length){n++;let gs=[...new Set(ls.map(x=>x.word[0]))];if(gs.length>max){max=gs.length;example=[word,gs]};return}for(const h of base[k])rec(k+1,ls.filter(x=>x.small.find(t=>t[0]===ps[k])[1].includes(h)),[...word,h])}rec(0,u.matches,[]);return {bits:u.bits,primes:ps,wordCount:u.matches.length,roots:groups,upper:max,example,assignments:n}}
+if(require.main===module){
 const read=p=>JSON.parse(fs.readFileSync(path.join(__dirname,p),"utf8"));
 const labels=read("../pool-63.json").labels;
 const bounds=[];for(let b=63;b<=69;b++)bounds.push(bounded(order16Words(b,labels),[5,7,11,17]));
@@ -34,3 +35,5 @@ assert.deepEqual(words.map(x=>[x.word[0],x.mod1024,Number((BigInt(x.a)*13313n-Bi
 assert.equal(order16Words(66,labels).matches.filter(x=>x.mod1024%128===1).length,0);
 assert((1238926361552897n**8n+1n)/2n>2n**400n);
 console.log(JSON.stringify({height66:7,height69:6,FmaxLow69:bounds.at(-1).upper}));
+}
+module.exports={order16Words,bounded};
