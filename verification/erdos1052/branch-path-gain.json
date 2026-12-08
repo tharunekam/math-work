@@ -1,0 +1,44 @@
+{
+  "session": "sess-20261208-0424-f271",
+  "problem": "Erdos1052.erdos_1052",
+  "scope": "BranchPathGain supporting lemmas",
+  "source_commit": "5d927ebeb487b3950b0aadd33e587563987ade19",
+  "sha256": {
+    "lemmas/UnarySupplierPath.lean": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+    "lemmas/BranchPathGain.lean": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a"
+  },
+  "working_directory": "Fresh directory containing the two source files extracted from source_commit and the generated Axioms.lean",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "Axioms.lean": "import BranchPathGain\n#print axioms BranchPathGain.scale_eq_pow_width\n#print axioms BranchPathGain.unaryEndpoint_eq_advance\n#print axioms BranchPathGain.two_le_multiplier\n#print axioms BranchPathGain.endpoint_eq_unary_add_gain\n#print axioms BranchPathGain.marked_side_bound\n#print axioms BranchPathGain.suffix_doubling_lower\n#print axioms BranchPathGain.endpoint_horizon_cutoff\n",
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o UnarySupplierPath.olean UnarySupplierPath.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o BranchPathGain.olean BranchPathGain.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true Axioms.lean",
+      "exit_code": 0,
+      "stdout": "'BranchPathGain.scale_eq_pow_width' depends on axioms: [propext]\n'BranchPathGain.unaryEndpoint_eq_advance' does not depend on any axioms\n'BranchPathGain.two_le_multiplier' does not depend on any axioms\n'BranchPathGain.endpoint_eq_unary_add_gain' depends on axioms: [propext, Quot.sound]\n'BranchPathGain.marked_side_bound' depends on axioms: [propext, Quot.sound]\n'BranchPathGain.suffix_doubling_lower' depends on axioms: [propext, Quot.sound]\n'BranchPathGain.endpoint_horizon_cutoff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "public_theorems_checked": 7,
+  "remaining_source_placeholders": 0,
+  "root_status": "open"
+}
