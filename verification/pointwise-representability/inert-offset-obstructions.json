@@ -1,0 +1,43 @@
+{
+  "session_id": "sess-20261208-0538-137e",
+  "source": "lemmas/SunInertOffsetObstructions.lean",
+  "git_blob": "a8db981f3df46d458131d1faa612ee580cda0a0f",
+  "sha256": "16b3aa780a5d26b8aa7500cfae68c72c9c40e6448081083d35b11a18fa524578",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunInertOffsetObstructions.olean",
+        "lemmas/SunInertOffsetObstructions.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunInertOffsetObstructions"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunInertOffsetObstructions\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "OffsetFullAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunInertOffsetObstructions.avoids_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunInertOffsetObstructions.avoids_input' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunInertOffsetObstructions.paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunInertOffsetObstructions.quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "prelude\nimport lemmas.SunInertOffsetObstructions\n#print axioms SunInertOffsetObstructions.avoids_offset\n#print axioms SunInertOffsetObstructions.avoids_input\n#print axioms SunInertOffsetObstructions.paired_iff\n#print axioms SunInertOffsetObstructions.quadratic_iff\n",
+  "status": "passed",
+  "finished_utc": "2026-12-08T06:53:54.404127+00:00"
+}
