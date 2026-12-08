@@ -1,0 +1,26 @@
+name: Retain the original three Erdős 1052 stock verdicts and command outputs
+on:
+  push:
+    branches: [verification/w9061618-e1052-artifact-16157762396]
+    paths:
+      - '.github/workflows/w9061618-e1052-archive.yml'
+      - 'verification/erdos1052/registered83-5382/publication/retain-original-48008321978.py'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w9061618-e1052-artifact-16157762396'
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/registered83-5382/publication/retain-original-48008321978.py
+      - name: Authenticate the original ZIP, validate all three receipts, and retain its exact members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I verification/erdos1052/registered83-5382/publication/retain-original-48008321978.py
