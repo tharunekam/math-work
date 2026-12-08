@@ -146,7 +146,7 @@ export function tripleCertificate(first, stop, accepted, pairs9, emit = () => {}
 if (typeof process !== 'undefined' && process.argv[1]?.endsWith('direct-triples.mjs')) {
   const { readFileSync, writeFileSync } = await import('node:fs');
   const [tripleFile, pairFile, output] = process.argv.slice(2);
-  const accepted = JSON.parse(readFileSync(tripleFile, 'utf8'));
+  const accepted = JSON.parse(readFileSync(tripleFile, 'utf8')).triples;
   const pairs9 = JSON.parse(readFileSync(pairFile, 'utf8')).nine_feasible_pairs;
   const result = tripleCertificate(0, 81, accepted, pairs9);
   writeFileSync(output, JSON.stringify(result) + '\n');
