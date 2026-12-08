@@ -21,9 +21,11 @@ instance (F : Family) : Decidable (OldAttained F) := by unfold OldAttained; infe
 private theorem unscale_metric (q x y u v r : ℝ) (den : q≠0)
     (norm : normForm (x-u) (y-v)=9*q^2*r) :
     (x/(3*q)-u/(3*q))^2+(x/(3*q)-u/(3*q))*(y/(3*q)-v/(3*q))+(y/(3*q)-v/(3*q))^2=r := by
-  unfold normForm at norm
-  field_simp [den]
-  linear_combination norm
+  calc
+    _ = normForm (x-u) (y-v)/(3*q)^2 := by
+      unfold normForm
+      field_simp [den] <;> ring
+    _ = r := by rw [norm]; field_simp [den] <;> ring
 
 /-- Generic Cramer specialization and the entire exceptional catalogue apply
 to one and the same original physical frame, observer radii and 66-edge cap. -/
@@ -53,7 +55,6 @@ theorem original_nonrigid_twelve (F : Family) (C : Diagram) (parts : List Packet
     rw [←h]
     exact maximum i j (by have hi:=i.isLt; omega) (by have hj:=j.isLt; omega)
   obtain ⟨t,B,z,X,Y,posB,_,_,palette,hues,pins,metric,observers⟩:=geometry sites r positive distinct lower core
-  -- The scalar equating z to the sixth physical radius is retained by the observer predicate.
   let cast4 (a : Fin 4) : Fin 5:=⟨a.val,by have h:=a.isLt; omega⟩
   let newIndex (a : Fin 4):=7+(cast4 a).val
   let labels (a : Fin 4):=s (cast4 a)
