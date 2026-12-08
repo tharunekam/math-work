@@ -1,0 +1,41 @@
+{
+  "backend": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, bundled mimalloc 2.2.3",
+  "commands": [
+    "python allocator-probe.py",
+    "env MIMALLOC_PURGE_DELAY=0 MIMALLOC_ARENA_PURGE_MULT=1 MIMALLOC_ARENA_EAGER_COMMIT=0 MIMALLOC_EAGER_COMMIT=0 MIMALLOC_ALLOW_LARGE_OS_PAGES=0 MIMALLOC_ARENA_RESERVE=32M python allocator-probe.py"
+  ],
+  "default": {
+    "rounds": [
+      {
+        "occupied_kib": 98188,
+        "after_release_kib": 98196,
+        "quiet_kib": 98200,
+        "after_all_free_kib": 84248
+      },
+      {
+        "occupied_kib": 98236,
+        "after_release_kib": 98172,
+        "quiet_kib": 98172,
+        "after_all_free_kib": 84220
+      }
+    ]
+  },
+  "on_demand": {
+    "rounds": [
+      {
+        "occupied_kib": 98184,
+        "after_release_kib": 22096,
+        "quiet_kib": 22100,
+        "after_all_free_kib": 20420
+      },
+      {
+        "occupied_kib": 98232,
+        "after_release_kib": 22136,
+        "quiet_kib": 22136,
+        "after_all_free_kib": 20432
+      }
+    ]
+  },
+  "source": "\"\"\"Compare the pinned Lean runtime allocator's release of freed pages.\"\"\"\nimport ctypes\nimport json\nimport time\nfrom pathlib import Path\nlib=ctypes.CDLL('/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/lib/lean/libleanshared.so')\nalloc=lib.mi_malloc;alloc.argtypes=[ctypes.c_size_t];alloc.restype=ctypes.c_void_p\nfree=lib.mi_free;free.argtypes=[ctypes.c_void_p];free.restype=None\noptions=lib.mi_option_get;options.argtypes=[ctypes.c_int];options.restype=ctypes.c_long\ndef rss():\n return int(next(l for l in Path('/proc/self/status').read_text().splitlines() if l.startswith('VmRSS:')).split()[1])\nclasses=[4096,8192,16384,32768,65536]\nrecords=[]\nfor r in range(2):\n ptrs=[]\n for j in range(3200):\n  n=classes[j%len(classes)];p=alloc(n);assert p;ctypes.memset(p,17,n);ptrs.append(p)\n occupied=rss()\n for j,p in enumerate(ptrs):\n  if j%799!=0:free(p)\n immediately=rss();time.sleep(0.1);quiet=rss()\n for j,p in enumerate(ptrs):\n  if j%799==0:free(p)\n q=alloc(4096);free(q)\n records.append(dict(occupied_kib=occupied,after_release_kib=immediately,quiet_kib=quiet,after_all_free_kib=rss()))\nprint(json.dumps(dict(rounds=records)))\n",
+  "scope": "Measures allocator retention after a common allocation and release workload. The peak memory of the entire canonical ancestor remains to be measured under these settings."
+}
