@@ -1,0 +1,39 @@
+name: W50 diameter rank and high degree grades
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-degree-arc-grades.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check angular difference spaces, Chebyshev strata, exact fields and rank masks
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/grades"
+          mkdir -p "$d"
+          node --version | tee "$d/node-version"
+          git rev-parse HEAD | tee "$d/head"
+          for name in odd-diameter-extra-hue even-perfect-matching-arcs diameter-neighbor-angular-rulers diameter-equally-spaced-neighbors diameter-neighbor-fixed-arcs; do
+            git hash-object "$name.js" | tee "$d/$name.blob"
+            node "$name.js" > "$d/$name.json"
+            cmp "$d/$name.json" "$name.json"
+          done
+          echo "All five grades reproduced" | tee "$d/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-high-degree-${{ github.run_id }}
+          path: ${{ runner.temp }}/grades
