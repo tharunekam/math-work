@@ -93,3 +93,37 @@ function emitFinal(plan,infos,emit){
   emit("Shell16Verified.lean",s);
 }
 module.exports={emitTables,elementaryRows,emitPrimeModule,emitFinal};
+
+function generateStage(mode, number, dest) {
+  fs.mkdirSync(dest,{recursive:true});
+  const emit=(name,s)=>fs.writeFileSync(path.join(dest,name),s);
+  const plan=read("complete-prime-square-B16-candidates.json"), certs=elementaryRows();
+  if(certs.size!==650||plan.groups.length!==650)throw Error("incomplete inputs");
+  const ids=[...certs.keys()].sort((a,b)=>a-b);
+  if(ids.some((k,i)=>k!==i||certs.get(i).prime!==plan.groups[i].p))throw Error("certificate index");
+  const info=emitTables(plan,(name,s)=>{
+    const n=/^Shell16Row(\d+)\.lean$/.exec(name);
+    if((mode==="pilot"&&(name==="Shell16Numbers.lean"||n&&[0,2,80,194].includes(Number(n[1]))))||
+       (mode==="row"&&n&&Math.floor(Number(n[1])/20)===number)||
+       (mode==="final"&&name==="Shell16Arithmetic.lean"))emit(name,s);
+  });
+  const metas=[];
+  for(const k of ids){
+    const root=certs.get(k),prefix="Shell16Prime"+String(k).padStart(3,"0");
+    const theoremName=root.links.length?"step"+String(root.links.length).padStart(3,"0"):"leaf";
+    metas.push({index:k,prime:root.prime,finalModule:prefix+"Checked",finalTheorem:"A154258."+prefix+"."+theoremName});
+    if((mode==="prime"&&Math.floor(k/25)===number)||(mode==="pilot"&&k===0)){
+      let body="import ElementaryECReplay\n\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n\n";
+      const v=emitPrimeModule(root,(_name,s)=>{
+        const start=s.indexOf("namespace A154258.");if(start<0)throw Error("missing namespace");
+        body+=s.slice(start)+"\n";
+      });
+      if(v.finalTheorem!==metas.at(-1).finalTheorem)throw Error("export mismatch");
+      emit(prefix+"Checked.lean",body);
+    }
+  }
+  if(mode==="final")emitFinal(plan,metas,emit);
+  fs.writeFileSync(path.join(dest,"stage.json"),JSON.stringify({mode,number,...info,
+    primes:certs.size,curve_links:[...certs.values()].reduce((sum,r)=>sum+r.links.length,0)},null,2)+"\n");
+}
+if(require.main===module)generateStage(process.argv[2],Number(process.argv[3]),process.argv[4]);
