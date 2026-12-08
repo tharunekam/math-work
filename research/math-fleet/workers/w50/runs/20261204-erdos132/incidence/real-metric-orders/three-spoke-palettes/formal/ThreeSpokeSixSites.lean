@@ -56,6 +56,14 @@ theorem Spoke.valid (pins : Pins s h q o a b) (r : Spoke s q o a b x p) :
   have Z (u : Plane) : coord s o u o=0 := by simp [coord,lengthSq,sqDist]
   simpa only [pins.first,pins.second,pins.third,first,second,Z,sub_zero,r.fst] using planar s o a b x o
 
+theorem Spoke.pair_identity (pins : Pins s h q o a b) (r : Spoke s q o a b x p)
+    (t : Spoke s q o a b y z) :
+    ev (form h q (U h q p-U h q z) (V h q p-V h q z))=ev (det h q)*lengthSq s x y := by
+  rw [eval_form,map_sub,map_sub,eval_det]
+  obtain ⟨fx,sx⟩ := coords pins r
+  obtain ⟨fy,sy⟩ := coords pins t
+  simpa only [pins.first,pins.second,pins.third,fx,sx,fy,sy] using planar s o a b x y
+
 theorem Spoke.compatible (pins : Pins s h q o a b) (r : Spoke s q o a b x p)
     (t : Spoke s q o a b y z) {d : K} (mem : d∈five q) (sq : lengthSq s x y=ev d) :
     adjacent h q p z=true := by
