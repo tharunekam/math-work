@@ -57,6 +57,10 @@ jobs:
           diff --strip-trailing-cr -u quadratic-differences.json "$RUNNER_TEMP/differences.json"
           node verify-reflection-degree.js > "$RUNNER_TEMP/reflection-degree.json"
           diff --strip-trailing-cr -u reflection-degree.json "$RUNNER_TEMP/reflection-degree.json"
+          node verify-schubert-degree.js > "$RUNNER_TEMP/schubert-degree.json"
+          diff --strip-trailing-cr -u schubert-degree.json "$RUNNER_TEMP/schubert-degree.json"
+          node verify-explicit-degree16.js > "$RUNNER_TEMP/explicit-degree16-receipt.json"
+          diff --strip-trailing-cr -u explicit-degree16-receipt.json "$RUNNER_TEMP/explicit-degree16-receipt.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
@@ -81,12 +85,13 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Compile the five F11 factorization, rank and quadratic-value declarations
+      - name: Compile both finite fitting matrices and all thirteen factorization, rank and field checks
         working-directory: formal
         run: |
           set -euo pipefail
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-finite-field-towers/RamseyPaleyElevenResidue.lean > ../staged/RamseyPaleyElevenResidue.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-finite-field-towers/RamseyPaley139.lean > ../staged/RamseyPaley139.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-finite-field-towers/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
