@@ -1,0 +1,38 @@
+function certificate(){
+  const assert=(x,m)=>{if(!x)throw Error(m)};
+  const bit=i=>1<<i, u=bit(0),v=bit(1),w=bit(2),Evertex=bit(3), all=(1<<24)-1;
+  const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+  const subsets=x=>{let a=[];for(let s=x;;s=(s-1)&x){a.push(s);if(!s)return a}};
+  const closure=facets=>new Set(facets.flatMap(subsets));
+  const grade=(X,k)=>[...X].filter(x=>pc(x)===k).sort((a,b)=>a-b);
+  const inc=(r,c)=>{if((r&c)!==r||pc(c)!==pc(r)+1)return 0;let z=c^r;return pc(c&(z-1))%2?-1:1};
+  const mat=(rows,cols)=>rows.map(r=>cols.map(c=>inc(r,c)));
+  const det=M=>{let a=M.map(r=>r.map(BigInt)),d=1n,sgn=1n;for(let i=0;i<a.length-1;i++){let k=i;while(k<a.length&&a[k][i]===0n)k++;if(k===a.length)return "0";if(k!==i){[a[k],a[i]]=[a[i],a[k]];sgn=-sgn}let p=a[i][i];for(let j=i+1;j<a.length;j++)for(let l=i+1;l<a.length;l++){let z=a[j][l]*p-a[j][i]*a[i][l];assert(z%d===0n,"Bareiss division");a[j][l]=z/d}for(let j=i+1;j<a.length;j++)a[j][i]=0n;d=p}return String(a.length?sgn*a.at(-1).at(-1):1n)};
+  const path=Array.from({length:20},(_,i)=>bit(i+3)|bit(i+4));
+  const triangles=path.map(p=>p|w);
+  const C=closure(triangles), E=closure([Evertex]), X=closure([...triangles.map(s=>s|u),...triangles.map(s=>s|v),u|v|Evertex]);
+  const Q=new Set([...X].map(s=>s&v?(s^v)|u:s));
+  const other=all^u^v;
+  const edges=grade(C,2), vertices=grade(C,1).filter(s=>!E.has(s));
+  const P=edges.filter(s=>s&w), R=edges.filter(s=>!(s&w));
+  const A=mat(edges,triangles), B=mat(vertices,edges);
+  for(let i=0;i<B.length;i++)for(let j=0;j<triangles.length;j++)assert(edges.reduce((z,_,k)=>z+B[i][k]*A[k][j],0)===0,"BA");
+  const pdet=det(mat(vertices,P)),rdet=det(mat(R,triangles));
+  assert(["1","-1"].includes(pdet)&&["1","-1"].includes(rdet),"unit complementary minors");
+  const combos=(mask,k)=>{if(k===0)return[0];let a=[];for(let x=mask;x;x&=x-1){const b=x&-x;for(const s of combos(x^b,k-1))a.push(b|s)}return a};
+  const Q1=closure(combos(other,3).map(s=>s|u));
+  assert([...Q].every(s=>Q1.has(s)),"quotient containment");
+  const duplicate=new Set(triangles), omitted=new Set(R);
+  const Y=closure([...combos(other,3).flatMap(s=>duplicate.has(s)?[s|u,s|v]:[s|u]),...combos(other,2).filter(s=>!omitted.has(s)).map(s=>s|u|v)]);
+  assert([...X].every(s=>Y.has(s)),"X subset Y");
+  assert(combos(all,3).every(s=>Y.has(s)),"complete lower skeleton");
+  assert([...Y].every(s=>pc(s)<=4),"dimension");
+  const c1=new Set([...Y].filter(s=>!(s&(u|v))&&Y.has(s|u)&&Y.has(s|v)));
+  const e1=new Set([...Y].filter(s=>!(s&(u|v))&&Y.has(s|u|v)));
+  const rel=[...c1].filter(s=>!e1.has(s)).sort((a,b)=>a-b);
+  assert(rel.length===R.length+triangles.length&&rel.every(s=>duplicate.has(s)||omitted.has(s)),"lift relative chain coordinates");
+  const counts=Z=>[0,1,2,3,4].map(k=>grade(Z,k).length);
+  assert([...Q].every(s=>Q.has(s|u))&&[...Q1].every(s=>Q1.has(s|u)),"quotient cones");
+  return {ground:24,duplicateTopFaces:triangles.length,relativeLowerRank:vertices.length,relativeMiddleCoordinates:edges.length,relativeLowerUnitMinor:pdet,relativeUpperUnitMinor:rdet,relativeBoundaryProductZero:vertices.length*triangles.length,selectedTreeEdges:P,omittedEdgeIndices:R,duplicateTriangleIndices:triangles,relativeLiftCoordinates:rel.length,originalCounts:counts(X),quotientCounts:counts(Q),quotientCompletionCounts:counts(Q1),liftCounts:counts(Y),fullLowerSkeleton:true,originalContained:true,acyclicityCertificate:"relative exactness by complementary unit minors and square-zero; both quotient complexes are cones; paired-chain kernel exactness"};
+}
+console.log(JSON.stringify(certificate(), null, 2));
