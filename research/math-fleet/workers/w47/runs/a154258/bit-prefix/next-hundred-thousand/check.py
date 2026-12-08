@@ -18,6 +18,8 @@ mode=os.environ.get("PREFIX_TARGET","extension")
 assert mode in ("extension","combined")
 targets=["NextHundredComplete" if mode=="extension" else "Original2100000"]
 sources={p.stem:p for folder in [root,root/"two-million",root/"next-hundred-thousand"] for p in folder.glob("*.lean")}
+# DivisorBasis imports GeometricMask from the adjacent prime-mask certificate.
+sources["GeometricMask"] = root.parent / "prime-mask" / "GeometricMask.lean"
 deps={}
 def discover(name):
     if name in deps:
