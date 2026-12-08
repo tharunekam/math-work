@@ -1,0 +1,31 @@
+name: W50 seventeen-site diameter graphs
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-seventeen-diameter-graphs.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/expected.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Independently enumerate chord graphs and propagate physical ranks
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 --version
+          python3 -u 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify.py' 15 14 13 12 11 10 9 8 7 | tee seventeen-diameter-graphs.log
+      - name: Save graph counts and terminal reasons
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-seventeen-diameter-graphs
+          path: seventeen-diameter-graphs.log
