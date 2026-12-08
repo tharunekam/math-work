@@ -1,0 +1,37 @@
+{
+  "session": "sess-20261208-0424-f271",
+  "scope": "Supporting lemmas for the registered Erd\u0151s 1052 H3 finite-abundance filter",
+  "source_files": {
+    "lemmas/WitegTerminalCap.lean": {
+      "sha256": "410d1e8ecf15d42bedbf27f2c370ec09ab28f11fdafdd0d3d54ae4ae54b4bec0",
+      "git_blob": "58f5afb141f2e629b79014aa43c683b74c132462"
+    }
+  },
+  "official_toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": "Fresh working directory containing exactly the sources above and the generated Audit.lean. LEAN_PATH contains that directory and the compiled package libraries of the pinned formal-conjectures checkout.",
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o WitegTerminalCap.olean WitegTerminalCap.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'WitegTerminalCap.omitted_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegTerminalCap.enumerated_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegTerminalCap.terminal_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import WitegTerminalCap\n#print axioms WitegTerminalCap.omitted_product\n#print axioms WitegTerminalCap.enumerated_product\n#print axioms WitegTerminalCap.terminal_cap\n",
+  "public_theorems_checked": 3,
+  "registered_child_status": "open"
+}
