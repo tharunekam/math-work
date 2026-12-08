@@ -56,6 +56,22 @@ for (const {target,totals} of jobs) {
   }
   if (uncovered.length) remaining.push({target,totals:uncovered});
 }
+// Repaint published large graphs before searching the smaller class sizes.
+if (remaining.length) {
+  const saved = JSON.parse(readFileSync(new URL("./extra-graphs.json", import.meta.url), "utf8"));
+  const requested = new Map(remaining.map(({target, totals}) => [target, new Set(totals)]));
+  for (const row of saved) {
+    const [target, total, a, b, markers, code] = row;
+    if (!requested.get(target)?.delete(total)) continue;
+    const checked = verifyGraph([target], total, a, b, markers, code);
+    summary.graphEdges += checked.edges;
+    summary.graphPrefixes += checked.patterns;
+    summary.graphs++;
+    record(row);
+  }
+  remaining = Array.from(requested, ([target, totals]) => ({target, totals: [...totals]}))
+    .filter(item => item.totals.length);
+}
 for (let d = 0; d <= 5 && remaining.length; d++) {
   const prepared = new Set(remaining.flatMap(({target,totals}) => totals.map(c => target+":"+c)));
   const result = d === 0 ? homogeneousMany(remaining,d,512) : homogeneousMarkersMany(remaining,d,512);
@@ -79,22 +95,7 @@ for (let d = 0; d <= 5 && remaining.length; d++) {
   }
   if (prepared.size) throw new Error("A graph obligation disappeared");
 }
-if (remaining.length) {
-  const stored = JSON.parse(readFileSync(new URL("./extra-graphs.json", import.meta.url), "utf8"));
-  const byPair = new Map(stored.map(row => [row[0]+":"+row[1], row]));
-  for (const {target, totals} of remaining) {
-    for (const total of totals) {
-      const row = byPair.get(target+":"+total);
-      if (!row) throw new Error("Uncovered explicit pair: "+target+","+total);
-      const [, , a, b, markers, code] = row;
-      const checked = verifyGraph([target], total, a, b, markers, code);
-      summary.graphEdges += checked.edges;
-      summary.graphPrefixes += checked.patterns;
-      summary.graphs++;
-      record(row);
-    }
-  }
-}
+if (remaining.length) throw new Error("Uncovered explicit pairs: "+JSON.stringify(remaining));
 if (summary.constant+summary.ordered+summary.graphs !== summary.exceptions) throw new Error("Incomplete coverage");
 summary.witnessSha256 = fingerprint.digest("hex");
 console.log(JSON.stringify(summary));
