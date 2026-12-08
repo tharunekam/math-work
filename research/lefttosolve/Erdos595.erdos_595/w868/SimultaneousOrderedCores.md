@@ -48,8 +48,7 @@ Consequently the unconditional simultaneous peeling theorem is
 restricted here to FINITELY MANY orders. For finitely many orders
 take the finite product of the individual splitters; this splits
 every removed face. Therefore S is countably splittable iff its
-stationary common core C is. The argument also works if every i is
-finite but there are countably many indices and the set of indices
+stationary common core C is. The argument also works if there are countably many indices and the set of indices
 of incident tagged faces at each edge is finite: colour each edge
 by its finite set I(e) of such indices, and the tuple of its
 individual splitter values at those indices. This is a countable
@@ -58,6 +57,32 @@ its own tag i, so its splitter for i gives a contradiction.
 
 No unrestricted countable-order simultaneous deletion assertion is
 made. The finite case is exact and requires no local finiteness.
+
+### Why arbitrary countable unions really can fail
+
+This is not merely an objection to the particular proof by product
+palettes. On arbitrary simple graphs the countable-union claim is
+false, even when all the separate palettes have just two colours.
+Let V have cardinality continuum-successor and use the complete graph
+on V. Inject V into binary functions on a well-ordered index set of
+cardinality continuum; this is possible since continuum-successor
+is at most 2^continuum. Colour each edge by the first coordinate
+where its two endpoints differ. This is a triangle-free edge colouring
+with continuum colours: three binary sequences cannot be pairwise
+different at the same coordinate. Code its coordinate colours by
+distinct infinite binary sequences. For each n, take S_n to consist
+of triangles on which the n-th bit of the edge code is not constant.
+The n-th bit splits S_n with two colours. Every triangle belongs to
+some S_n, by the first-difference property and injectivity of the codes.
+
+Yet the union of the S_n, the full triangle family, has no countable
+splitter, by the classical Erdos-Rado relation
+(2^aleph_0)^+ -> (aleph_1)^2_{aleph_0}. This counterexample is NOT
+K4-free, and it does not show failure of the specific simultaneous
+peeling operator. It does rule out a general countable-union palette
+lemma for arbitrary triangle constraint families. A solution based on
+countably many ordered cores must use their extra structure or the
+K4-free hypothesis, rather than only individual splitters.
 
 ## 2. Exact finite multi-order rank and a two-sided obstruction
 
