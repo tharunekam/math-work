@@ -40,7 +40,7 @@ theorem interior_error_total {U P C : ℝ} (hU : 1 ≤ U) (hP : 0<P) :
     _ = C*(U*U^(-(3:ℝ)/5))+P*U^(-(3:ℝ)/5) := by field_simp [hP.ne'] <;> ring
     _ ≤ _ := by
       rw [scale]
-      exact add_le_add_left (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hU
+      exact add_le_add_right (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hU
         (by norm_num)) hP.le) _
 
 theorem endpoint_error_total {U P C : ℝ} (hU : 1 ≤ U) (hP : 0<P) (hC : 0 ≤ C) :
@@ -56,7 +56,7 @@ theorem endpoint_error_total {U P C : ℝ} (hU : 1 ≤ U) (hP : 0<P) (hC : 0 ≤
       field_simp [hP.ne'] <;> ring
     _ ≤ _ := by
       rw [first]
-      exact add_le_add_right (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hU
+      exact add_le_add_left (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hU
         (by norm_num)) hC) _
 
 #print axioms natural_frequency_count

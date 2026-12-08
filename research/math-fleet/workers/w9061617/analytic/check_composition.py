@@ -81,6 +81,7 @@ try:
         ("LogStationaryModes", 3, ("StationaryModeBlock", "LogStationaryIntegral", "StationaryFrequencyBands", "ConjugateLogStationary"), "Fleet687.ClassicalPairs.log_stationary_modes"),
         ("CoarseLargeLog", 0, ("DiscreteCurvatureTest", "LogWindowPhase"), "Fleet687.ClassicalPairs.coarse_large_log"),
         ("CoarseCanonicalLog", 3, ("CanonicalPhases", "CoarseLargeLog"), "Fleet687.ClassicalPairs.coarse_large_log_in_original_phase"),
+        ("ExteriorIntegralBlocks", 0, ("FirstDerivativeIntegral", "ExteriorFrequencies"), "Fleet687.ClassicalPairs.negative_exterior_block"),
         ("ExteriorFrequencies", 0, ("StationaryFrequencyBands",), "Fleet687.ClassicalPairs.stationary_edge_frequencies"),
         ("ShiftedStationaryIntegral", 0, ("ShiftedStationaryWeight", "StationaryCommonFresnel", "TiltedPhaseJets"), "Fleet687.ClassicalPairs.normalized_shifted_stationary"),
         ("ShiftedStationaryWeight", 0, ("LogDerivativeChain", "ShiftedDualDerivatives"), "Fleet687.ClassicalPairs.shifted_stationary_curvature"),

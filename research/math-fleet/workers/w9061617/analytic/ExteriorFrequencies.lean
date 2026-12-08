@@ -17,7 +17,7 @@ theorem exterior_frequencies (s : Finset ℕ) (J : ℕ → ℂ) (d : ℕ → ℕ
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hh
     exact inside j hj
   have sum : ∑ j ∈ s, 1/(d j:ℝ) ≤ ∑ h ∈ Ico 1 K, 1/(h:ℝ) := by
-    rw [←sum_image inj]
+    rw [←sum_image (by intro j hj k hk h; exact inj j hj k hk h)]
     exact sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ ↦ by positivity)
   calc
     _ ≤ ∑ j ∈ s, C/d j := (norm_sum_le _ _).trans (sum_le_sum mode)
