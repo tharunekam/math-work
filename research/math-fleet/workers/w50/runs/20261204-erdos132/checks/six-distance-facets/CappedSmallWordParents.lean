@@ -33,16 +33,25 @@ private theorem root_of_capped {A : Finset Plane} {n k : Nat} {w root : String} 
   have low := cap _ (realized model c (by omega))
   omega
 
+theorem regular_eleven_model {A : Finset Plane} (model : RealizedWord A 11 bare11) : regularImage 11 A := by
+  obtain ⟨C,W,q,nonzero,period,nontrivial,shape⟩ := regular_eleven
+    (fun a => complexChart (model.site a)) (complexChart.injective.comp model.site.injective)
+    (fun c => (model.value c)^2) (chart_measured model)
+  exact regular_of_prime_cycle model (by decide) bareRim11 bare_covers nonzero period nontrivial shape
+
+theorem regular_thirteen_model {A : Finset Plane} (model : RealizedWord A 13 word13) : regularImage 13 A := by
+  obtain ⟨C,W,q,nonzero,period,nontrivial,shape⟩ := regular_thirteen
+    (fun a => complexChart (model.site a)) (complexChart.injective.comp model.site.injective)
+    (fun c => (model.value c)^2) (chart_measured model)
+  exact regular_of_prime_cycle model (by decide) rim13 thirteen_covers nonzero period nontrivial shape
+
 theorem regular_of_capped_eleven {A : Finset Plane}
     (classified : ∃ w∈five11, Nonempty (RealizedWord A 11 w))
     (cap : ∀ e∈spectrum A, pairMultiplicity A e≤13) : regularImage 11 A := by
   obtain ⟨w,listed,⟨model⟩⟩ := classified
   have equal := root_of_capped model eleven_checked listed cap
   subst w
-  obtain ⟨C,W,q,nonzero,period,nontrivial,shape⟩ := regular_eleven
-    (fun a => complexChart (model.site a)) (complexChart.injective.comp model.site.injective)
-    (fun c => (model.value c)^2) (chart_measured model)
-  exact regular_of_prime_cycle model (by decide) bareRim11 bare_covers nonzero period nontrivial shape
+  exact regular_eleven_model model
 
 theorem regular_of_capped_thirteen {A : Finset Plane}
     (classified : ∃ w∈words13, Nonempty (RealizedWord A 13 w))
@@ -50,10 +59,7 @@ theorem regular_of_capped_thirteen {A : Finset Plane}
   obtain ⟨w,listed,⟨model⟩⟩ := classified
   have equal := root_of_capped model thirteen_checked listed cap
   subst w
-  obtain ⟨C,W,q,nonzero,period,nontrivial,shape⟩ := regular_thirteen
-    (fun a => complexChart (model.site a)) (complexChart.injective.comp model.site.injective)
-    (fun c => (model.value c)^2) (chart_measured model)
-  exact regular_of_prime_cycle model (by decide) rim13 thirteen_covers nonzero period nontrivial shape
+  exact regular_thirteen_model model
 
 /-- At twelve sites and six realized distances, it suffices to classify only
 the five-colour equality words on eleven sites; the endpoint geometry follows. -/
@@ -88,6 +94,8 @@ theorem fourteen_seven_from_words (A : Finset Plane) (size : A.card=14) (seven :
 end Erdos132.CappedSmallParents
 #print axioms Erdos132.CappedSmallParents.eleven_checked
 #print axioms Erdos132.CappedSmallParents.thirteen_checked
+#print axioms Erdos132.CappedSmallParents.regular_eleven_model
+#print axioms Erdos132.CappedSmallParents.regular_thirteen_model
 #print axioms Erdos132.CappedSmallParents.regular_of_capped_eleven
 #print axioms Erdos132.CappedSmallParents.regular_of_capped_thirteen
 #print axioms Erdos132.CappedSmallParents.twelve_six_from_words
