@@ -1,0 +1,128 @@
+name: Check complete Sierpinski polynomial-bank escape and the 42 residual prime classes on Windows
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: ['.github/workflows/w9061631-all-polynomial-and-wheel-windows.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 250
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7902c9c596a492865dd7ed808eb608fc73685cac
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanFiniteBankEscape.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanAllPolynomialEscape.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanDivisorNormalForms.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanNormalForms.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanPrimeClass.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanPrimeWheel.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanResidualPrimes.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanSquareDivisors.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanWeighted.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-polynomial-bank.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/polynomial-bank-replay.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the exact release and two groups of Mathlib imports
+        working-directory: formal
+        run: |
+          $version = lean --version
+          if ($LASTEXITCODE -or $version -notmatch "819816b2e0a3bf405af45ae5c7af2491d8f5bee6") { throw "unexpected Lean version $version" }
+          New-Item -ItemType Directory -Force ../evidence | Out-Null
+          $version | Out-File ../evidence/lean-version.txt
+          lake exe cache get Mathlib.NumberTheory.PrimesCongruentOne Mathlib.Algebra.Field.ZMod Mathlib.Data.Nat.GCD.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Tactic
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD) -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "mathlib pin" }
+      - name: Replay all 368640 permitted polynomial templates directly
+        shell: bash
+        run: |
+          set -euo pipefail
+          node worker/research/math-fleet/workers/w9061631/research/nested-sieve/verify-polynomial-bank.mjs >evidence/polynomial-bank-replay.json
+          cmp evidence/polynomial-bank-replay.json worker/research/math-fleet/workers/w9061631/research/nested-sieve/polynomial-bank-replay.json
+      - name: Compile the two independent proof groups and retain every original diagnostic
+        working-directory: formal
+        shell: bash
+        env:
+          PYTHONUTF8: 1
+        run: |
+          python -I -X utf8 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import shutil
+          import subprocess
+          import time
+          E=pathlib.Path("../evidence")
+          E.mkdir(exist_ok=True)
+          worker=pathlib.Path("../worker/research/math-fleet/workers/w9061631/research/nested-sieve/")
+          blobs={"VaughanFiniteBankEscape":"73b1e327a1deb0587ef62f68cc547faf2bdc03fe","VaughanAllPolynomialEscape":"db19b8308b9a9bea36dfa85970eff85d06bedc01","VaughanDivisorNormalForms":"0d365e0876b7d75ea05ba43b989f669de930f441","VaughanNormalForms":"5dc25270a8f4a59233da587e4461a8301cf03719","VaughanPrimeClass":"7683fb2f9306320a4dd5d8e0f7457d18e49b2689","VaughanPrimeWheel":"f46c8ee0c1dcbad08e9926ef21639713e25fc173","VaughanResidualPrimes":"5e3d3c9dea9c9c9174f122515799e115c2c395ec","VaughanSquareDivisors":"c3bad6d3b2ce74f19a08f29f1477371ee614deeb","VaughanWeighted":"21a488d23963544795062ff7bfe47d5db4e8cdbd"}
+          deps={"VaughanFiniteBankEscape":[],"VaughanAllPolynomialEscape":["VaughanFiniteBankEscape"],"VaughanWeighted":[],"VaughanNormalForms":["VaughanWeighted"],"VaughanDivisorNormalForms":["VaughanNormalForms"],"VaughanSquareDivisors":["VaughanNormalForms"],"VaughanPrimeClass":["VaughanDivisorNormalForms"],"VaughanPrimeWheel":["VaughanSquareDivisors","VaughanPrimeClass"],"VaughanResidualPrimes":["VaughanPrimeWheel"]}
+          names={"VaughanAllPolynomialEscape": ["SierpinskiFiniteBank."+s for s in ["affine_or_quadratic","reciprocal_constant","moving_offset_eventually_fails","zero_constant_eventually_fails","all_polynomial_trials_prime_escape"]],"VaughanResidualPrimes": ["SierpinskiPrimeWheel."+s for s in ["first_iff_residual_primes","second_iff_residual_primes","either_iff_residual_primes"]]}
+          library=pathlib.Path(".lake/build/lib/lean")
+          library.mkdir(parents=True,exist_ok=True)
+          for mod,sha in blobs.items():
+              file=worker/(mod+".lean")
+              assert subprocess.check_output(["git","hash-object",str(file)], text=True).strip()==sha,mod
+              shutil.copyfile(file,mod+".lean")
+          def run(name,cmd):
+              print("checking",name,flush=True)
+              start=time.monotonic()
+              result=subprocess.run(cmd,capture_output=True,timeout=2700)
+              (E/(name+".stdout")).write_bytes(result.stdout)
+              (E/(name+".stderr")).write_bytes(result.stderr)
+              txt=(result.stdout+result.stderr).decode("utf8",errors="replace")
+              receipt={"source_commit":"7902c9c596a492865dd7ed808eb608fc73685cac","sha":blobs.get(name),"command":cmd,"exit":result.returncode,"seconds":round(time.monotonic()-start,2)}
+              (E/(name+".json")).write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")
+              print(json.dumps(receipt),flush=True);print(txt,flush=True)
+              return result.returncode==0,txt
+          ok={}
+          for mod,need in deps.items():
+              if not all(ok.get(d,False) for d in need):
+                  ok[mod]=False
+                  print("prerequisite failed:",mod,need,flush=True);continue
+              ok[mod],txt=run(mod,["lake","env","lean","-DwarningAsError=true","-o",str(library/(mod+".olean")),mod+".lean"])
+              if ok[mod] and mod in names:
+                  audit="Audit"+mod
+                  pathlib.Path(audit+".lean").write_text("import "+mod+"\n"+"".join("#print axioms "+n+"\n" for n in names[mod]),encoding="utf8")
+                  good,out=run(audit,["lake","env","lean","-DwarningAsError=true",audit+".lean"])
+                  ok[audit]=good and all(n in out for n in names[mod]) and not any(token in out for token in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          (E/"summary.json").write_text(json.dumps(ok,indent=2)+"\n",encoding="utf8")
+          raise SystemExit(0 if all(ok.values()) else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-all-polynomial-and-residual-windows
+          path: evidence/
+          retention-days: 30
