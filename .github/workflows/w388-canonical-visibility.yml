@@ -1,0 +1,85 @@
+name: Stock Lean for the exact registered Erdős 687 visibility threshold
+on:
+  push:
+    branches: [verification/w388-canonical-visibility-20261208]
+    paths: ['.github/workflows/w388-canonical-visibility.yml', 'research/math-fleet/workers/w388/research/reserve-exchange/multi-site/one-hole/fibers/PhaseVisibility.lean', 'research/math-fleet/workers/w388/research/reserve-exchange/multi-site/one-hole/fibers/CanonicalVisibility.lean']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 90
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w388/research/reserve-exchange/multi-site/one-hole/fibers
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Check the exact arithmetic and canonical source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w388/research/reserve-exchange/multi-site/one-hole/fibers"
+          cp "$src/PhaseVisibility.lean" "$src/CanonicalVisibility.lean" results/
+          cd results
+          sha256sum *.lean | tee source.sha256
+          lean --version | tee compiler-version.txt
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          lean -j1 -DwarningAsError=true -DElab.async=false -o PhaseVisibility.olean PhaseVisibility.lean 2>&1 | tee generic.log
+          test -s PhaseVisibility.olean
+          (cd ../formal && lake build 'FormalConjectures.ErdosProblems.«687»') 2>&1 | tee prerequisite.log
+          lean -j1 -DwarningAsError=true -DElab.async=false -o CanonicalVisibility.olean CanonicalVisibility.lean 2>&1 | tee canonical.log
+          test -s CanonicalVisibility.olean
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          allowed={"propext","Classical.choice","Quot.sound"}
+          audits={}
+          for source,names in [("generic",["affine_phases","visible_iff_quotient"]),("canonical",["green_iff_covered","uncovered_iff_Y_lt","fresh_prime_threshold"])]:
+              lines=Path(source+".log").read_text().splitlines()
+              for name in names:
+                  prefix="'W388.PhaseVisibility."+name+"'"
+                  line=next(ln for ln in lines if prefix in ln)
+                  if "does not depend on any axioms" in line:
+                      audits[name]=[]
+                  else:
+                      m=re.fullmatch(r".* depends on axioms: \[([^\]]*)\]",line)
+                      assert m,line
+                      audits[name]=m[1].split(", ")
+                      assert set(audits[name])<=allowed,line
+          Path("axioms.json").write_text(json.dumps(audits,indent=2)+"\n")
+          PY
+          sha256sum *.olean *.log axioms.json > result.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w388-canonical-visibility-native
+          path: results
+          retention-days: 60
