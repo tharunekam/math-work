@@ -1883,7 +1883,7 @@ private theorem above_small_origin {p : ℕ} (one : p≠1) (base : p%278460=1) (
   have receipt : (List.range 9).all (fun j => decide (j=0) || !(fullMask (278460*j+1)))=true := by decide +kernel
   have row := List.all_eq_true.mp receipt k (List.mem_range.mpr kr)
   have keep : fullMask (278460*k+1)=true := by simpa only [←eqn] using masks
-  have zero : k=0 := by simpa only [keep,Bool.not_true,Bool.or_false,decide_eq_true_eq] using row
+  have zero : k=0 := by simpa [keep] using row
   exact one (by simpa only [zero,Nat.mul_zero,Nat.zero_add] using eqn)
 
 theorem masked_weight {p : ℕ} (unit : p≠1) (high : p≤10000000000000000000)
