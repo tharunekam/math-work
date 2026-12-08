@@ -66,7 +66,7 @@ private theorem split_sum {q u v : Nat → Nat} {a b : Nat}
       prefix (radix q) (residual q u v b) a+
       prefix (radix q) (fun j => 2*q j*tag a j) a := by
   unfold word
-  rw [←padding (radix q) (packed q v b) ba (fun j hj => packed_zero hv hj),
+  rw [←padding (radix q) (packed q v b) ba (fun _ hj => packed_zero hv hj),
     ←prefix_add,←prefix_add]
   apply prefix_same
   intro j _
@@ -105,7 +105,7 @@ private theorem split_digit {n f g a b : Nat} (lf : f<n) (lg : g<n)
 private theorem reads_tag (h t : Nat) : tag h (2^t-1)=bit (h-1) t := by
   have hp : 0<(2:Nat)^t := Nat.pow_pos (by decide)
   have eq : (2:Nat)^t-1+1=2^t := by omega
-  simp [tag,marker,eq,Nat.log2_two_pow]
+  simp [tag,marker,eq]
 
 private theorem bits_unique (n a b : Nat) (ha : a<2^n) (hb : b<2^n)
     (same : ∀ j, bit a j=bit b j) : a=b := by

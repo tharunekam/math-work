@@ -1,0 +1,26 @@
+{
+  "run": 48136423372,
+  "job": 147726041216,
+  "checked_commit": "02e493564871f39ec1c02b6427e1742d8f18ac6c",
+  "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "whole_exit": 1,
+  "errors": [
+    {
+      "source": "SparseHeightRelations.lean",
+      "line": 30,
+      "issue": "linter.unusedSimpArgs",
+      "message": "This simp argument is unused:\n  log2_pow\n\nHint: Omit it from the simp argument list.\n  [apply] simp [slot, marker, e]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "source": "SparseHeightRelations.lean",
+      "line": 49,
+      "issue": "linter.unusedVariables",
+      "message": "Variable name `j` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _j\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+    }
+  ],
+  "theorem_audits": [
+    "'DenseSidon.MixedRadix.HeightTags.collision_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'DenseSidon.MixedRadix.HeightTags.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "correction": "Removed the redundant log2 helper and changed the unused position binder to an anonymous binder. Recheck pending."
+}

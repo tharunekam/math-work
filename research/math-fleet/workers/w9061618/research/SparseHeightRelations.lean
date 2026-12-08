@@ -15,19 +15,9 @@ theorem slot_thins {h j : Nat} (hj : h≤j) : slot h j=0 := by
     simp [slot,m,tag_expired limit]
   · simp [slot,m]
 
-private theorem log2_pow (t : Nat) : ((2:Nat)^t).log2=t := by
-  induction t with
-  | zero => decide
-  | succ t ih =>
-    have pos : 0 < (2:Nat)^t := Nat.pow_pos (by decide)
-    have lower : 2 ≤ (2:Nat)^(t+1) := by rw [Nat.pow_succ]; omega
-    rw [Nat.log2_def, if_pos lower, Nat.pow_succ]
-    have half : 2^t * 2 / 2=2^t := by omega
-    rw [half, ih]
-
 theorem slot_reads (h t : Nat) : slot h (2^t-1)=tag h t := by
   have e : (2:Nat)^t-1+1=2^t := by have hp : 0<(2:Nat)^t := Nat.pow_pos (by decide); omega
-  simp [slot,marker,e,log2_pow]
+  simp [slot,marker,e]
 
 theorem payload_lt {F : Coordinates} {p j : Nat} (hv : F.valid p) (hq : 0<F.q j) :
     payload F p j<F.q j := by
@@ -46,7 +36,7 @@ theorem packed_zero {F : Coordinates} {p j : Nat} (hv : F.valid p) (h : F.height
 
 theorem word_padding {F : Coordinates} {p n : Nat} (hv : F.valid p) (h : F.height p≤n) :
     encode (radixAt F) (packed F p) n=word F p :=
-  stable_padding _ _ _ _ h (fun j hj => packed_zero hv hj)
+  stable_padding _ _ _ _ h (fun _ hj => packed_zero hv hj)
 
 theorem collision_reflects (F : Coordinates) (pos : ∀ j, 0<F.q j) {a b c d : Nat}
     (ha : F.valid a) (hb : F.valid b) (hc : F.valid c) (hd : F.valid d)
