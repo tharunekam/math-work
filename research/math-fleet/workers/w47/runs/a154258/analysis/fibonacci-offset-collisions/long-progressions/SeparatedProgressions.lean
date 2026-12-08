@@ -67,11 +67,10 @@ theorem progression_pair {D L K n p i j : ℕ} (hK : 6≤K)
     ∃ s t : ℕ, Eligible s t ∧ s≤2*K ∧ t≤K ∧ p+shift s t=n+i*D := by
   have diff : 0<j-i := by omega
   have eq : n+i*D+(j-i)*D=n+j*D := by
-    rw [Nat.add_assoc,← Nat.add_mul]
-    congr 2
-    omega
+    have add : i+(j-i)=j := by omega
+    rw [Nat.add_assoc,← Nat.add_mul,add]
   exact prime_in_finite_menu hK (lt_of_le_of_lt (Nat.mul_le_mul_right D span) range)
-    (clean (j-i) diff span) a (eq ▸ b)
+    (clean (j-i) diff span) a (eq.symm ▸ b)
 
 #print axioms shared_bounded
 #print axioms prime_in_finite_menu
