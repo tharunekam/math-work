@@ -17,12 +17,14 @@ function inventory(){
   }if(!tests.length)throw Error('word has no transform');out.push({word:w,tests});}
  return out;}
 function tables(folder){const roots=['five-circular-eight-three-one-fixed','five-circular-eight-three-two-fixed/distinct'];return roots.map(root=>['','reverse'].map(dir=>{const d=path.join(folder,root,dir),m=new Map();if(!fs.existsSync(d))return m;for(const f of fs.readdirSync(d).sort())if(/^rows-\d+\.json$/.test(f))for(const row of JSON.parse(fs.readFileSync(path.join(d,f)))){if(!row.wild)m.set(row.id,new Set(row.polys.map(p=>p.join())));}return m;}));}
-function combine(table){const words=inventory(),polyMap=new Map(),key=p=>{if(!polyMap.has(p))polyMap.set(p,polyMap.size);return polyMap.get(p);},rows=[];
+function combine(table,options={}){const minimum=options.minimum||8,words=inventory().filter(w=>options.kind===undefined||w.tests[0].kind===options.kind),polyMap=new Map(),key=p=>{if(!polyMap.has(p))polyMap.set(p,polyMap.size);return polyMap.get(p);},rows=[];
  for(const w of words){const sides=[0,1].map(k=>{const sets=w.tests.map(t=>table[t.kind][Number(t.swap)!==k?1:0].get(t.id)).filter(s=>s!==undefined).sort((a,b)=>a.size-b.size);if(!sets.length)return null;
   return [...sets[0]].filter(p=>sets.every(s=>s.has(p))).map(key);});rows.push({word:w.word,sides});}
- const missing=rows.filter(r=>r.sides.some(q=>q===null)&&r.sides.every(q=>q===null||q.length));if(missing.length)return {missing:missing.length,words:rows.length};
+ const missing=rows.filter(r=>r.sides.some(q=>q===null)&&r.sides.every(q=>q===null||q.length));if(missing.length){const both=missing.filter(r=>r.sides[0]===null&&r.sides[1]===null).length;
+  const exterior=[0,1].map(side=>{const by=new Map();for(const r of missing)if(r.sides[side]===null&&r.sides[1-side]!==null){for(const k of r.sides[1-side])by.set(k,(by.get(k)||0)+1);}return both+[...by.values()].reduce((m,x)=>Math.max(m,x),0);});
+  return {missing:missing.length,unrestrictedBoth:both,exteriorMax:exterior,words:rows.length};}
  const cells=new Map();for(const [i,r] of rows.entries()){if(!r.sides[0]?.length||!r.sides[1]?.length)continue;for(const a of r.sides[0])for(const b of r.sides[1]){const k=a+','+b;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(i);}}
- const strong=[...cells].filter(([k,ids])=>ids.length>=8).map(([k,ids])=>({pair:k.split(',').map(Number),ids}));
+ const strong=[...cells].filter(([k,ids])=>ids.length>=minimum).map(([k,ids])=>({pair:k.split(',').map(Number),ids}));
  return {words:rows.map(x=>x.word),polys:[...polyMap.keys()].map(p=>p.split(',')),allPairs:cells.size,maxWords:strong.reduce((n,r)=>Math.max(n,r.ids.length),0),strong};}
 module.exports={inventory,tables,combine};
 if(require.main===module){const out=combine(tables(process.argv[2]||'.'));if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(out));console.log(out.missing??0,Array.isArray(out.words)?out.words.length:out.words,out.allPairs,out.strong?.length);}
