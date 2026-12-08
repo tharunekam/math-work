@@ -1,0 +1,51 @@
+name: Check five official targets against current main, desks, signed filings and worker claims
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-next-root-and-child-intake.yml]
+permissions:
+  contents: read
+jobs:
+  current:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w852/publication
+          persist-credentials: false
+      - name: Authenticate the current official files
+        shell: bash
+        run: |
+          set -euo pipefail
+          inventory=research/math-fleet/workers/w852/publication/official-open-batches/dec08-root-and-child-priority.json
+          test "$(git hash-object "$inventory")" = "49cbe346fb93e3ef5ce316c35ea0bcdad208665d"
+          python3 -I research/math-fleet/workers/w852/publication/official-open-batches/current-canonical-targets.py "$inventory"
+      - name: Read the exact desks and signed and public filing order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w852/publication/official-open-batches/check-exposed-steps.py receipts research/math-fleet/workers/w852/publication/official-open-batches/dec08-root-and-child-priority.json || { cat receipts/summary.json; exit 1; }
+          cat receipts/summary.json
+      - name: Read current shared claims for the expanded set of exact IDs
+        if: always()
+        run: |
+          python3 -I -u - <<'PY'
+          import importlib.util, json
+          from pathlib import Path
+          path = Path("research/math-fleet/workers/w852/publication/new-child-fleet-claims.py")
+          spec = importlib.util.spec_from_file_location("claim_scan", path)
+          scan = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(scan)
+          with open("research/math-fleet/workers/w852/publication/official-open-batches/dec08-root-and-child-priority.json") as stream:
+              scan.TARGETS = tuple(row["id"] for row in json.load(stream)["remaining_direct_children"])
+          scan.run()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: five-current-root-and-child-filings
+          path: |
+            receipts/
+            worker-claim-evidence/
+          if-no-files-found: error
