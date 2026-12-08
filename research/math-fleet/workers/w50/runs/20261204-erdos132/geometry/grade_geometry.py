@@ -24,6 +24,7 @@ assert head(project)=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 mathlib = head(project/".lake/packages/mathlib")
 assert mathlib=="0df444a360eaa60ab8c11dca51a86af692955474"
 modules = [
+    ("HullCircles",geometry,"Erdos132.HullCircles.two_circles_one_side"),
     ("LineDistance",geometry,"Erdos132.LineDistance.six_obstruction"),
     ("ShellFrequencyTable",geometry,"Erdos132.ShellFrequencyTable.twentyfour_ratios"),
     ("ShellFrequency",geometry,"Erdos132.ShellFrequency.actual_ratio"),
