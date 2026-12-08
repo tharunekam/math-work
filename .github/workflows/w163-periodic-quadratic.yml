@@ -49,7 +49,7 @@ jobs:
           grep -F '0df444a360eaa60ab8c11dca51a86af692955474' "$results/mathlib-commit.txt"
           python3 --version > "$results/python-version.txt"
           sha256sum "$src/"* > "$results/sources.sha256"
-          printf '%s\n' "lake env lean -j1 $src/PeriodicQuadratic.lean" "python3 $src/audit.py" > "$results/commands.txt"
+          printf '%s\n' "lake env lean -j1 $src/PeriodicQuadratic.lean" "python3 $src/audit.py" "python3 $src/overlap_audit.py" > "$results/commands.txt"
           rc=0
           timeout 900 lake env lean -j1 "$src/PeriodicQuadratic.lean" > "$results/lean.stdout" 2> "$results/lean.stderr" || rc=$?
           echo "$rc" > "$results/lean.exit"
@@ -58,13 +58,17 @@ jobs:
           python3 "$src/audit.py" > "$results/audit.stdout" 2> "$results/audit.stderr" || rc=$?
           echo "$rc" > "$results/audit.exit"
           cat "$results/audit.stdout" "$results/audit.stderr"
+          rc=0
+          python3 "$src/overlap_audit.py" > "$results/overlap.stdout" 2> "$results/overlap.stderr" || rc=$?
+          echo "$rc" > "$results/overlap.exit"
+          cat "$results/overlap.stdout" "$results/overlap.stderr"
           export SRC="$src" RESULTS="$results"
           python3 - <<'PY'
           import hashlib,json,os,re
           from pathlib import Path
           p=Path(os.environ["RESULTS"])
           s=Path(os.environ["SRC"])
-          for n in ("lean","audit"):
+          for n in ("lean","audit","overlap"):
               assert (p/(n+".exit")).read_text().strip()=="0",n
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -78,7 +82,8 @@ jobs:
 
           assert (p/"audit.stdout").read_bytes()==(s/"audit.stdout").read_bytes()
 
-          print("Exact helper and audit replay passed.")
+          assert (p/"overlap.stdout").read_bytes()==(s/"overlap.stdout").read_bytes()
+          print("Exact helper and both audit replays passed.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
