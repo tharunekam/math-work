@@ -31,7 +31,34 @@ Distinct seeds each supply a different ordinary child. If two distinct prime com
 
 Let $E=2^{64}\operatorname{lcm}(1,3,5,\ldots,4095)$. For every prime $4096<\ell\le16384$, the native calculation gives $\gcd(2^{E\ell}-1,N)=1$. It checked 1,336 primes in 21 batches. The positive control recovers 8,423 at $\ell=4,211$. Separate controls exercise batch splitting and the whole-modulus case. No prime $p\mid N$ can have $p-1\mid E\ell$ for a tested $\ell$. A prime factor of $N$ has yet to be identified. [GMP source](stage2.cpp) · [Run and controls](receipt.json)
 
+## A large ordinary prime in the next component
+
+The pure cofactor $N$ has a prime divisor $p$ with $v_2(p-1)=19$. Indeed every prime divisor is 1 modulo $2^{19}$, whereas $N$ itself is $1+2^{19}$ modulo $2^{20}$. Write $p-1=2^{19}u$ with $u$ odd. Since $53^{2^{18}}\equiv-1\bmod p$, Euler's criterion gives $(53/p)=-1$. Quadratic reciprocity gives $(p/53)=-1$, so $p$ is neither 1 nor $-1$ modulo 53 (both are squares there). [Earlier residue proof](../ExactOrder.lean)
+
+In the quadratic extension of the field of $p$ elements, let $\alpha=(51+7\sqrt{53})/2$. Its norm is $(51^2-49\cdot53)/4=1$. Frobenius sends $\sqrt{53}$ to $-\sqrt{53}$, so $\alpha^p=\alpha^{-1}$ and $\alpha^{p+1}=1$. For the Lucas sequence with trace 51 and norm one, $V_j=\alpha^j+\alpha^{-j}$ in this field. Hence any multiple $M$ of $p+1$ satisfies $p\mid V_M-2$. [Williams' factorization method](https://mathworld.wolfram.com/WilliamspPlus1FactorizationMethod.html)
+
+Put $L=\operatorname{lcm}(1,\ldots,4096)$. The full-modulus native stage I gives $\gcd(V_L-2,N)=1$. The second stage tests every prime $4096<\ell\le 16384$. With stride 210, 1,336 primes require 1,014 distinct trace differences across 16 batches. Every batch gcd was 1. The identity behind a difference is
+
+$$
+(V_m-V_j)^2=(V_{m+j}-2)(V_{m-j}-2).
+$$
+
+Using $V_k(V_L(51))=V_{kL}(51)$, this excludes $p+1\mid L\ell$ for every tested $\ell$. [Stage I and controls](lucas-plus-receipt.json) · [Stage II source](lucas-stage2.cpp) · [Stage II receipt](lucas-stage2-receipt.json) · [Kernel proof of the trace identity](LucasStageTwoIdentity.lean)
+
+Under the unitary-perfect hypotheses, $p$ is ordinary and $p+1$ divides $2n$. Also $v_2(p+1)=1$ and $53\nmid p+1$. Thus $p+1$ is squarefree. If all its prime divisors were at most 4,096 it would divide $L$. If just one prime $\ell$ exceeded 4,096 and that prime were at most 16,384, it would divide $L\ell$. Consequently this particular seed supplies **an ordinary prime above 16,384, or at least two distinct ordinary primes above 4,096**. This statement identifies sizes of prime factors of $p+1$; the value of $p$ remains unknown. [Squarefree product argument](SmoothChildAlternative.lean) · [Kernel receipt](smooth-child-receipt.json)
+
+The independent Lean kernel computation at bound 64 agrees with a second quadratic-algebra implementation on the entire modulus. [Lean source](LucasBound.lean) · [Bound-64 receipt](lucas-bound64-receipt.json)
+
+To reproduce both stages, compile each C++ source with the flags in its receipt. Run the first program with the arguments below. The stage-I trace has SHA-256 189fe2a399e12a8505200e9bf7aa8674644af0ff78d4be164f5150e8576fabce as a lowercase hexadecimal file with one trailing newline.
+
+~~~sh
+./lucas-plus --export-stage1 lucas4096.hex
+./lucas-stage2 lucas4096.hex
+~~~
+
 ## Lean verification
+
+The [consolidated kernel receipt](kernel-receipt.json) records 35 declarations across ten modules checked at exact commit e54983eccddf4405b0d234a5fedc636c365ee3d9. [Separate prime-divisor receipt](seed-prime-divisor-receipt.json) · [Gcd receipt](seed-gcd-lean-receipt.json)
 
 - [SeedResidues.lean](SeedResidues.lean) proves both numerical congruences and derives the contradictions from ordinary-prime successor rules.
 - [SeedCofactorRoots.lean](SeedCofactorRoots.lean) proves the two cofactor divisibility identities.

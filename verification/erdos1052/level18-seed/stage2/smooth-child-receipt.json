@@ -1,0 +1,50 @@
+{
+  "source_commit": "779ed31d06fd259a4644344848d0752a7ba868c7",
+  "source_sha256": "164a324d7e5d6cf480d608f36e6ad29a05e7c3098486ca1ebd657d87984d9485",
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "audit_source": "import SmoothChildAlternative\n#print axioms SmoothChildAlternative.product_dvd\n#print axioms SmoothChildAlternative.large_or_two\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SmoothChildAlternative.olean",
+        "SmoothChildAlternative.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SmoothChildAlternative"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SmoothAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SmoothChildAlternative.product_dvd' depends on axioms: [propext, Quot.sound]\n'SmoothChildAlternative.large_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
