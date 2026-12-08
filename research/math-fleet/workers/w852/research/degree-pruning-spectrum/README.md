@@ -63,3 +63,7 @@ In each round an opponent forbids fewer than κ vertices, knowing the entire pla
 ## The first move at an unbounded finite horizon
 
 For every infinite κ there is a rayless graph with one root that wins every finite path game. For each fixed horizon n, at least κ neighbors can serve as the first move and still win n further rounds. Yet every individual first move loses at some finite horizon. The example uses finite descending words in the labels of ω+1, with κ copies of every smaller label. The root has label ω, and all its neighbors have finite labels. It identifies exactly where passing from arbitrarily long finite paths to a ray fails. [FirstLimitPathGame.lean](FirstLimitPathGame.lean).
+
+## How many neighbors have each finite horizon
+
+Suppose the forbidden-set threshold κ is uncountable and regular. At a vertex winning every finite game, fewer than κ neighbors may work for all horizons. In that case, for every n there is some m ≥ n such that at least κ distinct neighbors win exactly m rounds and lose at m+1. The proof partitions the nonuniform replies by their last winning horizon and uses regularity to rule out a countable union of sets of size less than κ. In every rayless graph with a start winning every finite game, some such vertex has just finitely many all-horizon neighbors. This follows by applying the finite-neighbor characterization of raylessness to the induced set of all-horizon winners. [FiniteHorizonMultiplicity.lean](FiniteHorizonMultiplicity.lean).
