@@ -1,0 +1,153 @@
+
+/-- A finite board represented by its occupied bit positions. -/
+def listedMask : List Nat → Nat
+  | [] => 0
+  | x::xs => 2^x ||| listedMask xs
+
+private theorem truth_eq {a b : Bool} (h : a = true ↔ b = true) : a = b := by
+  cases a <;> cases b <;> simp_all
+
+theorem listedMask_bit (xs : List Nat) (j : Nat) : (listedMask xs).testBit j = xs.contains j := by
+  apply truth_eq
+  rw [List.contains_iff_mem]
+  induction xs with
+  | nil => simp [listedMask]
+  | cons x xs ih =>
+    simp only [listedMask, Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow,
+      decide_eq_true_eq, ih, List.mem_cons]
+    exact or_congr eq_comm Iff.rfl
+
+theorem listedMask_view (xs : List Nat) : (listedMask xs).testBit = xs.contains :=
+  funext (listedMask_bit xs)
+
+def eraseMask (u removed : Nat) : Nat := u ^^^ (u &&& removed)
+
+theorem eraseMask_listed (u row : List Nat) :
+    eraseMask (listedMask u) (listedMask row) = listedMask (rest u row) := by
+  apply Nat.eq_of_testBit_eq
+  intro j
+  have restBit : (rest u row).contains j = (u.contains j && !(row.contains j)) := by
+    apply truth_eq
+    simp only [rest, List.contains_iff_mem, List.mem_filter, Bool.and_eq_true]
+  simp only [eraseMask,Nat.testBit_xor,Nat.testBit_and,listedMask_bit,restBit]
+  cases u.contains j <;> cases row.contains j <;> rfl
+
+def visibleMask (lookup : RowDB) (u held key : Nat) : Option (List Nat) := do
+  let row ← lookup key
+  if row.all u.testBit then some (row.filter fun j => !(held.testBit j)) else none
+
+theorem visibleMask_eq (lookup : RowDB) (u held : List Nat) (key : Nat) :
+    visibleMask lookup (listedMask u) (listedMask held) key = visible lookup u held key := by
+  cases found : lookup key with
+  | none => simp [visibleMask,visible,found]
+  | some row => simp [visibleMask,visible,found,listedMask_view,listedMask_bit,rest]
+
+def visibleRowsMask (lookup : RowDB) (u held : Nat) : List Nat → Option (List (List Nat))
+  | [] => some []
+  | key::keys => do
+    let first ← visibleMask lookup u held key
+    let other ← visibleRowsMask lookup u held keys
+    some (first::other)
+
+theorem visibleRowsMask_eq (lookup : RowDB) (u held keys : List Nat) :
+    visibleRowsMask lookup (listedMask u) (listedMask held) keys = visibleRows lookup u held keys := by
+  induction keys with
+  | nil => rfl
+  | cons key keys ih =>
+    cases first : visible lookup u held key <;> cases more : visibleRows lookup u held keys <;>
+      simp [visibleRowsMask,visibleRows,visibleMask_eq,first,more,ih]
+
+def packedMask : Nat → List (List Nat) → Bool
+  | _, [] => true
+  | u, row::rows => row.all u.testBit && packedMask (eraseMask u (listedMask row)) rows
+
+theorem packedMask_eq (u : List Nat) (rows : List (List Nat)) :
+    packedMask (listedMask u) rows = packed u rows := by
+  induction rows generalizing u with
+  | nil => rfl
+  | cons row rows ih => simp only [packedMask,packed,listedMask_view,eraseMask_listed,ih]
+
+def childrenMask (next : Nat → Nat → Nat → Tree → Bool) (u want : Nat) :
+    Nat → List Nat → List Tree → Bool
+  | _, [], [] => true
+  | earlier, x::xs, child::children =>
+    next (eraseMask u (listedMask [x])) earlier want child &&
+      childrenMask next u want (2^x ||| earlier) xs children
+  | _, _, _ => false
+
+theorem childrenMask_eq (next : Nat → Nat → Nat → Tree → Bool)
+    (old : List Nat → List Nat → Nat → Tree → Bool)
+    (agrees : ∀ (u earlier : List Nat) (want : Nat) (t : Tree),
+      next (listedMask u) (listedMask earlier) want t = old u earlier want t)
+    (u : List Nat) (want : Nat) (earlier row : List Nat) (trees : List Tree) :
+    childrenMask next (listedMask u) want (listedMask earlier) row trees =
+      checkChildren old u want earlier row trees := by
+  induction row generalizing earlier trees with
+  | nil => cases trees <;> rfl
+  | cons x xs ih =>
+    cases trees with
+    | nil => rfl
+    | cons t ts =>
+      simp only [childrenMask,checkChildren,eraseMask_listed,agrees]
+      exact congrArg (fun result => old (rest u [x]) earlier want t && result) (ih (x::earlier) ts)
+
+def verifyMask (lookup : RowDB) : Nat → Nat → Nat → Nat → Tree → Bool
+  | 0, _, _, _, _ => false
+  | _+1, _, _, 0, _ => true
+  | _+1, _, _, _+1, .enough => false
+  | _+1, u, held, n+1, .matching keys =>
+    match visibleRowsMask lookup u held keys with
+    | none => false
+    | some rows => decide (n+1 ≤ rows.length) && packedMask u rows
+  | _+1, u, held, _+1, .completed key =>
+    match visibleMask lookup u held key with
+    | some [] => true
+    | _ => false
+  | fuel+1, u, held, n+1, .branch key children =>
+    match visibleMask lookup u held key with
+    | none => false
+    | some row => childrenMask (verifyMask lookup fuel) u n held row children
+
+/-- Every Boolean verdict of the bitset verifier agrees with the original list verifier. -/
+theorem verifyMask_eq (lookup : RowDB) (fuel : Nat) (u held : List Nat) (want : Nat) (t : Tree) :
+    verifyMask lookup fuel (listedMask u) (listedMask held) want t = verify lookup fuel u held want t := by
+  induction fuel generalizing u held want t with
+  | zero => rfl
+  | succ fuel ih =>
+    cases want with
+    | zero => rfl
+    | succ n =>
+      cases t with
+      | enough => rfl
+      | completed key => simp only [verifyMask,verify,visibleMask_eq]
+      | matching keys =>
+        simp only [verifyMask,verify,visibleRowsMask_eq]
+        cases visibleRows lookup u held keys <;> simp [packedMask_eq]
+      | branch key children =>
+        simp only [verifyMask,verify,visibleMask_eq]
+        cases v : visible lookup u held key with
+        | none => rfl
+        | some row => exact childrenMask_eq (verifyMask lookup fuel) (verify lookup fuel) ih u n held row children
+
+def maskAccepted (book : HintAlphabet) (keys : List Nat) (e : Entry) : Bool :=
+  match hintedTree book keys e with
+  | none => false
+  | some tree =>
+    let sites := wordAvailable e.word
+    verifyMask (wordRow e.word) e.depth (listedMask sites) 0 (sites.length - 17) tree
+
+theorem maskAccepted_eq (book : HintAlphabet) (keys : List Nat) (e : Entry) :
+    maskAccepted book keys e = hintedAccepted book keys e := by
+  cases ok : hintedTree book keys e with
+  | none => simp [maskAccepted,hintedAccepted,ok]
+  | some t =>
+    simp only [maskAccepted,hintedAccepted,ok]
+    exact verifyMask_eq (wordRow e.word) e.depth (wordAvailable e.word) [] _ t
+
+theorem maskAccepted_sound (book : HintAlphabet) (keys : List Nat) (e : Entry)
+    (ok : maskAccepted book keys e = true) : Statement e.word :=
+  hintedSound book keys e (by rw [← maskAccepted_eq]; exact ok)
+
+def checkedMaskHints (book : HintAlphabet) (keys : List Nat) (e : Entry)
+    (accepted : maskAccepted book keys e = true) : ProvedWord :=
+  ⟨e.word, maskAccepted_sound book keys e accepted⟩
