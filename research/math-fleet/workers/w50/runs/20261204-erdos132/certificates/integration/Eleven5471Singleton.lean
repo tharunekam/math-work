@@ -4,6 +4,7 @@ import FieldExceptionalSignature
 
 noncomputable section
 namespace Erdos132.ElevenHexSingleton
+open scoped Classical
 open Finset Erdos132.PlanarGram
 open Erdos132.FieldTables
 open Erdos132.FieldTables.Exceptional.Signature (old component spoke)
@@ -61,7 +62,7 @@ theorem old_triple {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ}
     exact mem_physicalCore.mpr ⟨0,by decide,rfl⟩
   have cp : peak.card≤1 := by
     apply Finset.card_le_one_iff.mpr
-    intro i hi j hj
+    intro i j hi hj
     have e : shell i=shell j := (mem_filter.mp hi).2.trans (mem_filter.mp hj).2.symm
     exact Fin.ext (by simpa [shell] using congrArg Fin.val e)
   have all : (univ : Finset (Fin 6))⊆oldSet∪(third∪peak) := by

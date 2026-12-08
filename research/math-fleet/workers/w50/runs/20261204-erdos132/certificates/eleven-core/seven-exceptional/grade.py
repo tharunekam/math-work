@@ -124,10 +124,13 @@ def visit(name):
     p.check_returncode()
     subprocess.run([sys.executable,str(evidence/"checks/audit_lean_log.py"),str(src),str(log)],check=True)
     done.add(name)
-for name in ["Eleven5471HexFrame","ElevenAllSevenScores","Eleven5483Centroid","ExceptionalBlocks5483","Eleven5483Direct"]:
+for name in spec["roots"]:
     visit(name)
 assert "'Erdos132.ElevenRoot5483Direct.excluded_5483' depends on axioms:" in (receipt/"Eleven5483Direct.log").read_text()
 assert "'Erdos132.ElevenRoot5471HexFrame.core_metric' depends on axioms:" in (receipt/"Eleven5471HexFrame.log").read_text()
+for name, target in (("Eleven5471Direct","Erdos132.ElevenRoot5471Direct.excluded_5471"),
+                     ("ElevenSevenExceptions","Erdos132.ElevenSevenExceptions.both")):
+    assert ("'"+target+"' depends on axioms:") in (receipt/(name+".log")).read_text()
 (receipt/"grade.json").write_text(json.dumps({"stock_kernel":leanver,"sources":pins,
     "candidate":git(workspace/"bridge","rev-parse","HEAD"),"seven_provider":classification,
     "providers":records,"module_count":len(reports),"targets":spec["roots"],

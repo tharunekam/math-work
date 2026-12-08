@@ -4,6 +4,7 @@ import FieldCatalogueEmbedding
 
 noncomputable section
 namespace Erdos132.ElevenHexExterior
+open scoped Classical
 open Finset Erdos132.PlanarGram Erdos132.FieldTables
 open Erdos132.FieldTables.Exceptional.Signature (old)
 open Erdos132.FieldTables.Exceptional.Signature.Data (word5471)

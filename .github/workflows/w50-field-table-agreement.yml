@@ -1,4 +1,4 @@
-name: Grade the exceptional seven-site canonical root with the original all-model score bank
+name: Grade both exceptional seven-site roots against the original Euclidean catalogue
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -6,6 +6,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/seven-exceptional/native-sources.json
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/seven-exceptional/grade.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/Eleven5483Direct.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenSevenExceptions.lean
       - .github/workflows/w50-field-table-agreement.yml
 permissions:
   contents: read
@@ -44,18 +45,22 @@ jobs:
           Copy-Item "original/$rel/finite/FieldExceptionalSignature.lean" results/
           Copy-Item "original/$rel/certificates/eleven-core/exceptional-lean/ExceptionalSignatureData.lean" results/
           Copy-Item "bridge/$rel/certificates/integration/ElevenAllSevenScores.lean" results/
+          Copy-Item "bridge/$rel/certificates/integration/Eleven5471Trials.lean" results/
           Set-Location results
           $env:LEAN_PATH = (Get-Location).Path
           $version = & $lean --version
           if ($version -notmatch '819816b2e0a3bf405af45ae5c7af2491d8f5bee6') { throw $version }
           $version | Set-Content kernel.txt
-          foreach ($name in @('FieldExceptionalSignature','ExceptionalSignatureData','ElevenAllSevenScores')) {
+          foreach ($name in @('FieldExceptionalSignature','Eleven5471Trials','ExceptionalSignatureData','ElevenAllSevenScores')) {
             Get-FileHash "$name.lean" -Algorithm SHA256 | Out-File -Append source-sha256.txt
             $argsLean = @('-j1','-s','65536','-o',"$name.olean","$name.lean")
             ("lean " + ($argsLean -join ' ')) | Tee-Object -FilePath commands.txt -Append
             & $lean @argsLean 2>&1 | Tee-Object -FilePath "$name.log"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             if (Select-String -Path "$name.log" -Pattern 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|error:') { throw "axiom check failed" }
+          }
+          foreach ($declaration in @('independent','singleton','fresh','fixed','same_part')) {
+            if (!(Select-String -Path Eleven5471Trials.log -SimpleMatch "Erdos132.ElevenHexTrials.$declaration")) { throw "missing $declaration report" }
           }
           if (!(Select-String -Path ElevenAllSevenScores.log -Pattern "Erdos132.ElevenAllSevenScores.always")) { throw 'missing axiom report' }
       - if: always()
@@ -75,6 +80,7 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
             cleanup/issue84-divisor-density-proof-review/checker
