@@ -1,0 +1,59 @@
+{
+  "session_id": "sess-20261208-0538-137e",
+  "problem_id": "OeisA308734.conjecture",
+  "source_base": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "source": {
+    "path": "lemmas/SunPrimitiveOffsetSharp.lean",
+    "sha256": "e45084801a7c7d71e38968d3bce2a0229c5aabaf08aafcfc5ce66b0adef3da3c",
+    "git_blob": "8e7100280989b43f24317370950ef555c8cc78be"
+  },
+  "dependency": {
+    "path": "lemmas/SunPrimitiveOffsetBound.lean",
+    "sha256": "a1d6f83dbca8c687426c54129607fbacedf1c1b9f3607298a6c9ad6918a11c3e",
+    "git_blob": "edbbb3ceaedfd35737d9196b532890f437b89740"
+  },
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-M450",
+        "-o",
+        "lemmas/SunPrimitiveOffsetSharp.olean",
+        "lemmas/SunPrimitiveOffsetSharp.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M450",
+        "-DwarningAsError=true",
+        "SharpAudit.lean"
+      ],
+      "audit_source": "module\nprelude\nimport lemmas.SunPrimitiveOffsetSharp\n#print axioms SunPrimitiveOffsetSharp.aligned_upper\n#print axioms SunPrimitiveOffsetSharp.aligned_maximum\n#print axioms SunPrimitiveOffsetSharp.example14\n#print axioms SunPrimitiveOffsetSharp.example203\n",
+      "exit_code": 0,
+      "stdout_stderr": "'SunPrimitiveOffsetSharp.aligned_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveOffsetSharp.aligned_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveOffsetSharp.example14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrimitiveOffsetSharp.example203' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "lemmas.SunPrimitiveOffsetSharp"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunPrimitiveOffsetSharp\n",
+      "environment": {
+        "LEAN_SYSROOT": "/tmp/sun-offset-kernel-sysroot",
+        "LEAN_PATH": ".",
+        "LEAN_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "scope": "Exact aligned-band maximum and two represented inputs. The universal conjecture remains open."
+}
