@@ -1,5 +1,5 @@
 """Compile the complete maximum-six proof over unrestricted positive Fibonacci shifts."""
-from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from graphlib import TopologicalSorter
 import hashlib
 import json
 import os
@@ -73,29 +73,19 @@ def compile_one(name):
     (out/(name+".json")).write_text(json.dumps(row,indent=2))
     print(name,proc.returncode,proc.stdout,flush=True)
     return proc.returncode==0
-waiting=set(deps)
-tasks={}
-done={}
-with ThreadPoolExecutor(max_workers=4) as pool:
-    while waiting or tasks:
-        for name in sorted(waiting):
-            if not deps[name]<=done.keys(): continue
-            if any(not done[d] for d in deps[name]):
-                done[name]=False
-                waiting.remove(name)
-            elif len(tasks)<4:
-                tasks[pool.submit(compile_one,name)]=name
-                waiting.remove(name)
-        if tasks:
-            ready,_=wait(tasks,return_when=FIRST_COMPLETED)
-            for future in ready:
-                name=tasks.pop(future)
-                try: done[name]=future.result()
-                except Exception as error:
-                    print(name,repr(error),flush=True)
-                    done[name]=False
-        elif waiting and not any(deps[n]<=done.keys() for n in waiting):
-            raise RuntimeError("circular local imports")
+# The largest reflection tables can run out of memory when Lean processes overlap.
+# Load the checked prerequisites and compile one certificate per process.
+done = {}
+ordered_deps = {name: sorted(parents) for name, parents in sorted(deps.items())}
+for name in TopologicalSorter(ordered_deps).static_order():
+    if any(not done[parent] for parent in deps[name]):
+        done[name] = False
+        continue
+    try:
+        done[name] = compile_one(name)
+    except Exception as error:
+        print(name, repr(error), flush=True)
+        done[name] = False
 receipt={"source":source,"lean":version,"modules":len(deps),"passed":sum(done.values()),
          "exact_endpoints":{target:done[target] for target in targets},"failed_or_blocked":sorted(n for n in done if not done[n])}
 (out/"summary.json").write_text(json.dumps(receipt,indent=2))
