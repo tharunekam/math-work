@@ -73,7 +73,7 @@ theorem locateOrdinary (k i s d : ℕ) (hs : 0 < fib s) (hsi : s < i)
     obtain ⟨u, hu⟩ : ∃ u, i = u+2 := ⟨i-2, by omega⟩
     have x := Nat.fib_mono (show k+4 ≤ u by omega)
     have y := Nat.fib_mono (show s ≤ u+1 by omega)
-    have z : fib i = fib u + fib (u+1) := hu ▸ Nat.fib_add_two
+    have z : fib i = fib u + fib (u+1) := by rw [hu]; exact Nat.fib_add_two
     omega
   rcases (show i=k+3 ∨ i=k+4 ∨ i=k+5 by omega) with h|h|h
   · subst i
