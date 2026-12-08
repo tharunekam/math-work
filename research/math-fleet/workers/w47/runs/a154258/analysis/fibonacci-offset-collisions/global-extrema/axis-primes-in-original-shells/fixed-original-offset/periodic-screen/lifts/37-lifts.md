@@ -1,4 +1,4 @@
-# Thirty-eight period lifts in the original h=11 shell
+# Thirty-seven period lifts in the original h=11 shell
 
 The exact period is 210402243821780918871807120076800000. Exactly two ordinary and four squared index residues remain, namely ±3 modulo this period and ±4 modulo half this period. The root modulus has 2940 decimal digits and is a squarefree product of 662 primes. Every independent sign choice of its 662 specified nonzero residues gives the same result. For any prime root in these classes strictly below F_(105201121910890459435903560038399996), the input m²+11 requires a nonaxis prime if it has a prime witness. No listed small prime can itself serve as an axis witness, by the complete original-period residue projection. At unrestricted sizes the linear coefficient for the number of actual axis-prime candidates is at most 8/210402243821780918871807120076800000 times log_φ(m), up to an additive absolute constant for this fixed certificate.
 
