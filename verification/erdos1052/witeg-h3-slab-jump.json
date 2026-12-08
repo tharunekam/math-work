@@ -1,0 +1,53 @@
+{
+  "upstream_branch_source": "d40a7338",
+  "algorithm_source": "https://github.com/witeg4/open-math-agents/blob/034fdec6eba2c93598a0d676314e1681242430b4/research/erdos1052-cross-suppliers/even_abundance.py",
+  "commands": [
+    {
+      "argv": [
+        "./check",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./check",
+        "-o",
+        "WitegFiniteAbundance.olean",
+        "WitegFiniteAbundance.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./check",
+        "-o",
+        "WitegSlabJump.olean",
+        "WitegSlabJump.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./check",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegSlabJump.strict_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegSlabJump.factor_strict_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegSlabJump.covers_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "sha256": {
+    "WitegFiniteAbundance.lean": "6f4719a274436e83663c3747c96e80461ec36d7f826d983337d9fe616195d3d1",
+    "WitegSlabJump.lean": "e14e7f90a4a53bd10c85988283d75de45cd4408eee4bb215faf66dd856421861",
+    "Audit.lean": "d906bac30f19d571a041b1bf9579d6149c33cf9ab5b7abf377b285e518b7bc71"
+  },
+  "runner": "#!/bin/bash\nset -eu\nroot=/workspace/scratch/5a47c030ef80\nstock=/workspace/scratch/6283deca97d0/stock-toolchain/official\nexport LD_LIBRARY_PATH=\"/tmp/oma-official-4.33.1-libs:$stock/lib/lean:$stock/lib\"\nexport LEAN_PATH=\"$root/jump:/tmp/base-nine-init-cbe9ec30:/tmp/oma-official-4.33.1-modules\"\nexport LEAN_NUM_THREADS=1\nexec \"$stock/bin/lean\" -j1 -DElab.async=false -DwarningAsError=true \"$@\"\n",
+  "scope": "Strict one-factor cutoff and max/dyadic update from the exact natural cross-product balance for the residual list. No claim of a proof of the H3 root."
+}
