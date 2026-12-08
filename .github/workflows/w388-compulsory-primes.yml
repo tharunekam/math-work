@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Verify all lower vectors and arbitrary-prime exclusions
@@ -44,9 +44,26 @@ jobs:
               assert next(expected_counts, None) is None
           print("All 70 exclusions and each extension phase reproduce exactly.")
           PY
+      - name: Verify the compulsory rank-44 factor 23 and the hash of every nontrivial phase
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/compulsory-primes-beyond-rank-43/
+        run: |
+          g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror rank44-omit23.cpp -o "$RUNNER_TEMP/rank44-23"
+          "$RUNNER_TEMP/rank44-23" rank44-omit23-weights.txt "$RUNNER_TEMP/rank44-23-phases.log" | tee "$RUNNER_TEMP/rank44-23-summary.log"
+          python3 - "$RUNNER_TEMP/rank44-23-phases.log" "$RUNNER_TEMP/rank44-23-summary.log" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          result=json.loads(Path("rank44-omit23-result.json").read_text())
+          pairs=Path(sys.argv[1]).read_bytes()
+          assert hashlib.sha256(pairs).hexdigest()==result["nontrivial_ascii_sha256"]
+          keys=["representatives","root_capacity_inconclusive","weighted_orbits","representative_states","unreflected_states","nontrivial_orbits"]
+          assert list(map(int,Path(sys.argv[2]).read_text().split()))==[result[k] for k in keys]
+          print("Verified all 71 prime exclusions, including every omitted-23 phase.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: compulsory-prime-exclusions
           path: |
             ${{ runner.temp }}/exclusions.log
             ${{ runner.temp }}/phases.log
+            ${{ runner.temp }}/rank44-23-summary.log
+            ${{ runner.temp }}/rank44-23-phases.log
