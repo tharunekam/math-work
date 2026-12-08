@@ -38,7 +38,7 @@ theorem subdivide_nonnegative_original_cube {G : Type} [AddCommGroup G] {n M L N
     congr 1
     funext i
     change (b i+((u i).val/L*L) • q)+((u i).val%L) • q=b i+(u i).val • q
-    rw [add_assoc,←add_nsmul,Nat.div_add_mod]
+    rw [add_assoc,←add_nsmul,Nat.mul_comm ((u i).val/L) L,Nat.div_add_mod]
   have dom : (∑ u : X, W (fun i => b i+(u i).val • q))≤∑ a : A, ∑ k : Y, V (a,k) := calc
     _ = ∑ u : X, V (key u) := sum_congr rfl (fun u _ => (equals u).symm)
     _ = ∑ z ∈ (univ : Finset X).map (Function.Embedding.ofInjective key inj), V z := (sum_map _ _ _).symm

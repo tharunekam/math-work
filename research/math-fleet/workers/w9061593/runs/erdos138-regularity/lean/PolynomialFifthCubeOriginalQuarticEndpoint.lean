@@ -10,14 +10,14 @@ open scoped BigOperators
 one registered physical trilinear Fourier model has positive average
 and therefore yields genuine quartic-polynomial endpoint energy. At a
 fixed signal level the prime need only grow polynomially in the side. -/
-theorem polynomial_fifth_cube_original_quartic_endpoint (α : ℝ) (ap : 0<α) :
+theorem polynomial_fifth_cube_original_quartic_endpoint_with_drift (α : ℝ) (ap : 0<α) :
     ∃ β : ℝ, 0<β ∧ β≤1 ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧
       ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
       (α≤𝔼 x : ZMod p, 𝔼 h : Fin 5 → ZMod p,
         ∏ w : Fin 5 → Bool, f (x+∑ j, if w j then h j else 0)) →
       ∃ (L : ℕ) (b : Fin 3 → ZMod p) (q : ZMod p) (c : Finset (Fin 3) → ZMod p),
-        B≤L ∧ 0<L ∧ q≠0 ∧ 4*(2*L)≤p ∧
+        B≤L ∧ 0<L ∧ q≠0 ∧ 4*(2*L)≤p ∧ 24*(q.val*L)≤p ∧
         (β≤𝔼 j : Fin 3 → Fin L,
           let h := fun i => b i+q*((j i).val:ZMod p)
           Complex.normSq (𝔼 x : ZMod p, frequencyIntegrand f (physicalFrequency c h) ZMod.stdAddChar h x)) ∧
@@ -49,7 +49,31 @@ theorem polynomial_fifth_cube_original_quartic_endpoint (α : ℝ) (ap : 0<α) :
   have signal := (min_le_right 1 ((α/2)*d/8)).trans score
   let L := 2*orig.K
   let b := originalSpatialUncycle orig.base
-  refine ⟨L,b,orig.step,c,wide,side,orig.nonzero,fit,signal,?_⟩
-  exact signal_to_physical_box (by omega : 3+1<p) side c f ZMod.stdAddChar b orig.step signal
+  refine ⟨L,b,orig.step,c,wide,side,orig.nonzero,fit,?_,signal,?_⟩
+  · calc
+      24*(orig.step.val*L)=48*(orig.step.val*orig.K) := by dsimp only [L]; ring
+      _ ≤ p := orig.drift
+  · exact signal_to_physical_box (by omega : 3+1<p) side c f ZMod.stdAddChar b orig.step signal
+
+theorem polynomial_fifth_cube_original_quartic_endpoint (α : ℝ) (ap : 0<α) :
+    ∃ β : ℝ, 0<β ∧ β≤1 ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧
+      ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
+      ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
+      (α≤𝔼 x : ZMod p, 𝔼 h : Fin 5 → ZMod p,
+        ∏ w : Fin 5 → Bool, f (x+∑ j, if w j then h j else 0)) →
+      ∃ (L : ℕ) (b : Fin 3 → ZMod p) (q : ZMod p) (c : Finset (Fin 3) → ZMod p),
+        B≤L ∧ 0<L ∧ q≠0 ∧ 4*(2*L)≤p ∧
+        (β≤𝔼 j : Fin 3 → Fin L,
+          let h := fun i => b i+q*((j i).val:ZMod p)
+          Complex.normSq (𝔼 x : ZMod p, frequencyIntegrand f (physicalFrequency c h) ZMod.stdAddChar h x)) ∧
+        ∃ P : Finset (Option (Fin 3)) → (ZMod p)[X], (∀ U, (P U).natDegree≤4) ∧
+          β≤(4:ℝ)^3*(𝔼 z : ZMod p, endpointBoxAverage
+            (localizedTwist P f ZMod.stdAddChar q z b (fun j : Fin (2*L) => (j.val:ZMod p)))).re := by
+  obtain ⟨β,bp,bu,C,E,cp,ep,all⟩ := polynomial_fifth_cube_original_quartic_endpoint_with_drift α ap
+  refine ⟨β,bp,bu,C,E,cp,ep,?_⟩
+  intro B p inst room f hf high
+  letI : Fact p.Prime := inst
+  obtain ⟨L,b,q,c,span,lp,nz,fit,_,score,ends⟩ := all B p room f hf high
+  exact ⟨L,b,q,c,span,lp,nz,fit,score,ends⟩
 
 end E138Regularity.Higher
