@@ -208,8 +208,9 @@ theorem positive_labels :
     ∀ q ∈ profile.labels, Odd q.1 ∧ 1<q.2.2.1 ∧ 1<q.2.2.2 ∧
       (Odd (Nat.fib q.2.2.1) ∨ Odd (Nat.fib q.2.2.2)) ∧
       q.1+Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2=profile.root^2+q.2.1 := by
-  simp only [profile,List.mem_cons,List.not_mem_nil,or_false,forall_eq_or_imp]
-  decide +kernel
+  have finite : profile.labels.all (fun q => decide (ShortProfile.Factual profile.root q)) = true := by decide +kernel
+  intro q hq
+  exact of_decide_eq_true (List.all_eq_true.mp finite q hq)
 
 #print axioms checked
 #print axioms complete

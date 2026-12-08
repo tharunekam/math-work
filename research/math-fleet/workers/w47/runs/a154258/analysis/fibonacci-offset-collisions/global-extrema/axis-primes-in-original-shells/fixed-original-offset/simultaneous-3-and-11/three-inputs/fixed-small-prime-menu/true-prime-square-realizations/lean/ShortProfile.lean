@@ -8,6 +8,15 @@ structure Profile where
   labels : List (ℕ × ℕ × ℕ × ℕ)
   hint : ℕ → ℕ
 
+def Factual (r : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
+  Odd q.1 ∧ 1<q.2.2.1 ∧ 1<q.2.2.2 ∧
+    (Odd (Nat.fib q.2.2.1) ∨ Odd (Nat.fib q.2.2.2)) ∧
+    q.1+Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2=r^2+q.2.1
+
+instance (r : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Decidable (Factual r q) := by
+  unfold Factual
+  infer_instance
+
 def Negative (n w : ℕ) : Prop :=
   (1 < w ∧ w < n ∧ n % w = 0) ∨
     (value (lowBits 512 (n-1)) = n-1 ∧
