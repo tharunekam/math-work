@@ -1,0 +1,137 @@
+{
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.035,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "cwd": "/tmp/clean/prime",
+  "LEAN_PATH": "/tmp/clean/prime",
+  "modules": [
+    {
+      "name": "StrongSextupleLocal",
+      "source_sha256": "bebf66748dc108b13ce024905a3adcd1fb7a49b44d04b4cbfee82de4fdad0e08",
+      "imports": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "StrongSextupleLocal.olean",
+          "StrongSextupleLocal.lean"
+        ],
+        "exit": 0,
+        "seconds": 1.879,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "StrongSextupleLocal"
+        ],
+        "exit": 0,
+        "seconds": 0.968,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "266b6fe7616d81fc224420bf29e7275dd0c093d20774302bb525093a33abfd38",
+      "git_blob": "56c65564fd9acd7c3f130b386c72dacd2aca217d"
+    },
+    {
+      "name": "StrongSextupleRaw",
+      "source_sha256": "e85f3ed59b0bdb70beea1f550fbd05ef4df272ef1b76579426be1b1a5e277a03",
+      "imports": {
+        "StrongSextupleLocal": "266b6fe7616d81fc224420bf29e7275dd0c093d20774302bb525093a33abfd38"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "StrongSextupleRaw.olean",
+          "StrongSextupleRaw.lean"
+        ],
+        "exit": 0,
+        "seconds": 103.968,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "StrongSextupleRaw"
+        ],
+        "exit": 0,
+        "seconds": 101.449,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "d28d4b62f3291a1d7e7e9a2502d71c0aec0b97545ec5e336c7ba324c1a9bbfa5",
+      "git_blob": "3ea47b0d37b982d4ee291051a9f3d637933c6556"
+    },
+    {
+      "name": "StrongSextupleAudit",
+      "source_sha256": "0bb4a29bd54cbd6a9c62dbbaac5c3f848e16bc0d9e98a0deda2ace5598842a9f",
+      "imports": {
+        "StrongSextupleRaw": "d28d4b62f3291a1d7e7e9a2502d71c0aec0b97545ec5e336c7ba324c1a9bbfa5"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "StrongSextupleAudit.olean",
+          "StrongSextupleAudit.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.267,
+        "stdout": [
+          "'SquareAdditiveSearch.StrongSextupleLocal.allSquaresIncluded' does not depend on any axioms",
+          "'SquareAdditiveSearch.StrongSextupleLocal.noNormalizedPole' does not depend on any axioms",
+          "'SquareAdditiveSearch.StrongSextupleLocal.sextupleResidues' does not depend on any axioms",
+          "'SquareAdditiveSearch.StrongSextupleLocal.rawPoleIsZero' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.StrongSextupleLocal.noRawPole' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "StrongSextupleAudit"
+        ],
+        "exit": 0,
+        "seconds": 0.286,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "fbebd2a2ac946005646ca1cb6c50eef0fc81f22920e48167b2dd1073851e7be5",
+      "git_blob": "27a67f5d25fc753f7d5ea7846f0d6519b73b7eaa"
+    }
+  ],
+  "assignments": 16854,
+  "normalized_points": 54,
+  "sextuple_residues": [
+    39,
+    50,
+    16,
+    52,
+    37,
+    0
+  ]
+}
