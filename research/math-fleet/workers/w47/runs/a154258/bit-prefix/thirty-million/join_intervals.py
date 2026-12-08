@@ -27,6 +27,7 @@ def run():
     parser.add_argument('--build',type=Path,required=True)
     parser.add_argument('--lean',type=Path,required=True)
     parser.add_argument('--base-modules',type=Path,required=True)
+    parser.add_argument('--core-cache',type=Path)
     args=parser.parse_args()
     build=args.build.resolve()
     receipts=args.receipts.resolve()
@@ -45,7 +46,10 @@ def run():
         cursor=records[-1][1]+1
     assert cursor==bound+1
     version=subprocess.check_output([args.lean,'--version'],text=True).strip()
-    env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[build,args.base_modules.resolve()])))
+    search=[build,args.base_modules.resolve()]
+    if args.core_cache:
+        search.append(args.core_cache.resolve())
+    env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,search)))
     outputs=[]
     while len(records)>1:
         parts=[]
@@ -67,6 +71,17 @@ def run():
             path=build/(module+'.lean')
             path.write_bytes(source.encode("utf-8"))
             cmd=[str(args.lean),'-j1','-M900','-DwarningAsError=true','-o',module+'.olean',path.name]
+            deps={row[3]:sha(build/(row[3]+'.olean')) for row in group}
+            deps['CertifiedRange']=sha(build/'CertifiedRange.olean')
+            out=build/(module+'.olean')
+            cache=build/(module+'-join-check.json')
+            if cache.exists() and out.exists():
+                saved=json.loads(cache.read_bytes())
+                if (saved['dependencies']==deps and saved['lean']==version and saved['source_sha256']==sha(path)
+                        and saved['olean_sha256']==sha(out) and saved['exit_code']==0):
+                    outputs.append(saved)
+                    parts.append((start,end,name,module))
+                    continue
             before=time.monotonic()
             cp=subprocess.run(cmd,cwd=build,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             if cp.returncode:
@@ -74,8 +89,10 @@ def run():
             assert name in cp.stdout
             for names in re.findall(r'depends on axioms: \[([^\]]*)\]',cp.stdout):
                 assert set(names.split(', '))<={'propext','Quot.sound','Classical.choice'}
-            outputs.append(dict(module=module,source_sha256=sha(path),olean_sha256=sha(build/(module+'.olean')),
-                command=cmd,exit_code=cp.returncode,stdout=cp.stdout,seconds=round(time.monotonic()-before,3)))
+            entry=dict(module=module,source_sha256=sha(path),olean_sha256=sha(out),dependencies=deps,lean=version,
+                command=cmd,exit_code=cp.returncode,stdout=cp.stdout,seconds=round(time.monotonic()-before,3))
+            cache.write_text(json.dumps(entry,indent=2)+'\n',encoding='utf-8')
+            outputs.append(entry)
             parts.append((start,end,name,module))
         records=parts
     output=dict(lean=version,first=args.first,last=args.last,modules=outputs,endpoint=records[0][2])

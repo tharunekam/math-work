@@ -68,7 +68,7 @@ public import CappedFourWindow
 import Init.Tactics
 public section
 namespace A154258.SegmentedPrimeCover
-open A154258.Bits.Cert4004000.Basis
+open A154258.Bits.Cert4004000 A154258.Bits.Cert4004000.Basis
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 private def flags : Nat := 0x{flags:x}
@@ -92,7 +92,20 @@ end A154258.SegmentedPrimeCover
     source+='\npublic section\nnamespace A154258.SegmentedPrimeCover\n'
     source+='theorem bounded_four_million : CappedFourRange 5 4004000 :=\n  '+combine(windows)+'\n'
     source+='#print axioms bounded_four_million\nend A154258.SegmentedPrimeCover\n'
-    compile('BoundedFourMillion',source.encode(),{w[0]:w[3] for w in windows})
+    joined=compile('BoundedFourMillion',source.encode(),{w[0]:w[3] for w in windows})
+    sound=compile('CappedFourSound',(root/'CappedFourSound.lean').read_bytes(),dict(deps))
+    exact='''module
+prelude
+public import CappedFourSound
+import BoundedFourMillion
+public section
+namespace A154258.SegmentedPrimeCover
+theorem four_million_budget {n : Nat} (lo : 5 ≤ n) (hi : n ≤ 4004000) :
+    CoreBounded 121397 n := bounded_from_capped_four (bounded_four_million n lo hi)
+#print axioms four_million_budget
+end A154258.SegmentedPrimeCover
+'''
+    compile('FourMillionBudget',exact.encode(),{'BoundedFourMillion':joined,'CappedFourSound':sound})
 
 if __name__=='__main__':
     main()
