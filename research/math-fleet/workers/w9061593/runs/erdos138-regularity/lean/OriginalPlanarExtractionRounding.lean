@@ -46,7 +46,7 @@ theorem original_planar_extraction_rounding (p : ℕ) (pp : 0<p)
   have vcap : (v:ℝ)≤trueGeneratorMass Γ ((T:ℝ)/p) 1*p := vup.trans
     (mul_le_mul_of_nonneg_right ((show 2*η≤amp by linarith only [λv,ampPos]).trans lifted) pr.le)
   have remain : a₀*(p:ℝ)/2≤a-T := by linarith only [aFloor,Tup]
-  have pair := mul_le_mul bFloor remain (by positivity) (by positivity : 0≤b)
+  have pair := mul_le_mul bFloor remain (by positivity) ((mul_pos bp pr).le.trans bFloor)
   have p2 : 0≤(p:ℝ)^2 := sq_nonneg _
   have carry := mul_le_mul_of_nonneg_right (show 2*η≤b₀*a₀/2 by
     nlinarith only [λu,mul_pos bp ap]) p2
