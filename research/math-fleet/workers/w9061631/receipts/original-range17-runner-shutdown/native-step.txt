@@ -1,0 +1,33 @@
+2026-12-08T15:01:12.4339611Z Build completed successfully (8988 jobs).
+2026-12-08T15:01:12.4371578Z ##[group]Run set -euo pipefail
+2026-12-08T15:01:12.4371770Z [36;1mset -euo pipefail[0m
+2026-12-08T15:01:12.4371866Z [36;1mcd formal[0m
+2026-12-08T15:01:12.4372253Z [36;1mcat '../worker/research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean' >RangeSeventeen.lean[0m
+2026-12-08T15:01:12.4372487Z [36;1mprintf '\n#print axioms SierpinskiRangeSeventeen\n' >>RangeSeventeen.lean[0m
+2026-12-08T15:01:12.4372763Z [36;1mprintf '%s\n' 'lake env lean -DwarningAsError=true RangeSeventeen.lean' >../evidence/command.txt[0m
+2026-12-08T15:01:12.4372866Z [36;1mrc=0[0m
+2026-12-08T15:01:12.4373193Z [36;1mlake env lean -DwarningAsError=true RangeSeventeen.lean >../evidence/stdout.txt 2>../evidence/stderr.txt || rc=$?[0m
+2026-12-08T15:01:12.4373303Z [36;1mecho "$rc" >../evidence/exit.txt[0m
+2026-12-08T15:01:12.4373456Z [36;1mcat ../evidence/stdout.txt ../evidence/stderr.txt[0m
+2026-12-08T15:01:12.4373551Z [36;1mtest "$rc" -eq 0[0m
+2026-12-08T15:01:12.4373797Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-08T15:01:12.4373894Z [36;1mimport pathlib, re[0m
+2026-12-08T15:01:12.4374070Z [36;1mtext = pathlib.Path("../evidence/stdout.txt").read_text()[0m
+2026-12-08T15:01:12.4374285Z [36;1mlines = [l for l in text.splitlines() if "'SierpinskiRangeSeventeen'" in l][0m
+2026-12-08T15:01:12.4374389Z [36;1massert len(lines) == 1, lines[0m
+2026-12-08T15:01:12.4374553Z [36;1mm = re.search(r"depends on axioms: \[(.*?)\]", lines[0])[0m
+2026-12-08T15:01:12.4374820Z [36;1massert m and set(map(str.strip, m[1].split(","))) <= {"propext","Classical.choice","Quot.sound"}, lines[0][0m
+2026-12-08T15:01:12.4374913Z [36;1mPY[0m
+2026-12-08T15:01:12.4375279Z [36;1mif grep -E 'warning:|sorryAx|Lean.trustCompiler|Lean.ofReduceBool' ../evidence/stdout.txt ../evidence/stderr.txt; then exit 1; fi[0m
+2026-12-08T15:01:12.4375396Z [36;1mtest ! -s ../evidence/stderr.txt[0m
+2026-12-08T15:01:12.4417021Z shell: /usr/bin/bash -e {0}
+2026-12-08T15:01:12.4417130Z env:
+2026-12-08T15:01:12.4417880Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T15:01:12.4418031Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T15:01:12.4418159Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T15:01:12.4418379Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T15:01:12.4418469Z ##[endgroup]
+2026-12-08T16:19:12.0686889Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-08T16:19:12.0767240Z ##[error]Process completed with exit code 143.
+2026-12-08T16:19:12.2907159Z Cleaning up orphan processes
+2026-12-08T16:19:12.4255932Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
