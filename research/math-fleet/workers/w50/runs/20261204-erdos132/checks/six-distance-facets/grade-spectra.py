@@ -32,7 +32,7 @@ def frozen(name, path, expected=None):
 
 compiled = {
     "arithmetic": ["SixColourWords","DeletionAverages"],
-    "physical": ["OMAStatements/S_erdos_132",*[p[0] for p in proofs],"DeletionMeanTransfer"]
+    "physical": ["OMAStatements/S_erdos_132",*[p[0] for p in proofs],"DeletionMeanTransfer","DeletionAverages","CanonicalDeletionObstruction"]
 }
 assert phase in compiled
 env = dict(os.environ)
@@ -44,7 +44,7 @@ assert git(project,"rev-parse","HEAD").decode().strip()=="9097e2f90e66d2f6244209
 if phase == "physical":
     assert git(project/".lake/packages/mathlib","rev-parse","HEAD").decode().strip()=="0df444a360eaa60ab8c11dca51a86af692955474"
 sources={p[0]:frozen(*p) for p in proofs} if phase=="physical" else {}
-for name in ["SixColourWords","DeletionAverages","DeletionMeanTransfer"]:
+for name in ["SixColourWords","DeletionAverages","DeletionMeanTransfer","CanonicalDeletionObstruction"]:
     path=(packet/(name+".lean")).relative_to(evidence).as_posix()
     sources[name]=frozen(name,path)
 if phase=="physical":
@@ -56,7 +56,8 @@ if phase=="physical":
 names = {
   "SixColourWords": {"check11","check12","check13","check14","thirteen_counts"},
   "DeletionAverages": {"no_thirteen_one_rare_average","no_fourteen_one_rare_averages"},
-  "DeletionMeanTransfer": {"sum_deleting_multiplicity","deletion_mean_witnesses"}
+  "DeletionMeanTransfer": {"sum_deleting_multiplicity","deletion_mean_witnesses"},
+  "CanonicalDeletionObstruction": {"exclude_thirteen_projected_deletions","exclude_fourteen_projected_deletions"}
 }
 approved={"propext","Classical.choice","Quot.sound"}
 records={}
@@ -83,6 +84,12 @@ for name in compiled[phase]:
          "stdout_sha256":digest(result.stdout),"exit_status":result.returncode,"command":args,"axioms":dict(reports)}
     records[name]=rec
     (receipt/(phase+"-modules.json")).write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
+    if phase=="physical" and name!="OMAStatements/S_erdos_132":
+        # A failed downstream module should still leave its exact, successfully checked dependencies.
+        target=receipt/"checked-dependencies";target.mkdir(exist_ok=True)
+        for artifact in src.parent.glob(src.stem+".*"):
+            if artifact.is_file():
+                shutil.copyfile(artifact,target/artifact.name)
     if name=="OMAStatements/S_erdos_132":
         target=receipt/"canonical-object";target.mkdir(exist_ok=True)
         for artifact in src.parent.glob("S_erdos_132.*"):
