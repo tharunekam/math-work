@@ -1,0 +1,38 @@
+name: W50 five-circle coordinate-field proof
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-five-circle-coordinate-rank.yml]
+permissions: {contents: read}
+jobs:
+  rank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [ap, triangle]
+        orientation: [horizontal, nonvertical]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4713806330f531bda8459dabfeb7da21a8d595a9
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Reconstruct every guarded rank-one observer
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-intermediate-chords
+        run: node check-four-rank.js rank "${{ matrix.model }}" "${{ matrix.orientation }}" 0 27
+  independence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4713806330f531bda8459dabfeb7da21a8d595a9
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Reconstruct the independent, calibrated, and five-chord bounds
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-intermediate-chords
+        run: node check-four-rank.js generic
