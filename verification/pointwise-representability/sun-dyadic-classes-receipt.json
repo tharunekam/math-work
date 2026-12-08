@@ -1,0 +1,56 @@
+{
+  "module": "SunDyadicClasses",
+  "source_sha256": "67d054fdd57e7325361d173d9ec4ab397348cf4f485ac440b860c449d0f76a08",
+  "started_utc": "2026-12-08T14:23:25.909835+00:00",
+  "official_lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_input": "import SunDyadicClasses\n#print axioms SunDyadicClasses.bit_step_general\n#print axioms SunDyadicClasses.generator_at_precision\n#print axioms SunDyadicClasses.generator\n#print axioms SunDyadicClasses.bit_step\n#print axioms SunDyadicClasses.covers_at_precision\n#print axioms SunDyadicClasses.covers\n#print axioms SunDyadicClasses.five\n#print axioms SunDyadicClasses.five_period\n#print axioms SunDyadicClasses.five_action\n#print axioms SunDyadicClasses.odd_squares\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_including_lock": 9.299
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunDyadicClasses.olean",
+        "SunDyadicClasses.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 18.122
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunDyadicClasses"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 11.329
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunDyadicClasses.bit_step_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.generator_at_precision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.generator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.bit_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.covers_at_precision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.five_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.five_action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadicClasses.odd_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_including_lock": 4.557
+    }
+  ],
+  "olean_sha256": "a274aa3a35f5c69c095bccacfb09a36ee5283c087c06508a3ae7ecc0f9b61035"
+}

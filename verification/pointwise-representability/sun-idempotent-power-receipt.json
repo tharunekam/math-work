@@ -1,0 +1,56 @@
+{
+  "module": "SunIdempotentPower",
+  "source_sha256": "1389a07a471273b77f63c927693cd96dad8f3644e381545a2df84c43b851dd69",
+  "started_utc": "2026-12-08T14:25:26.566588+00:00",
+  "official_lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_input": "import SunIdempotentPower\n#print axioms SunIdempotentPower.exists_bounded\n#print axioms SunIdempotentPower.positive_powers\n#print axioms SunIdempotentPower.common_residue\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_including_lock": 7.784
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunIdempotentPower.olean",
+        "SunIdempotentPower.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 11.098
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunIdempotentPower"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 10.934
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunIdempotentPower.exists_bounded' depends on axioms: [propext, Quot.sound]\n'SunIdempotentPower.positive_powers' depends on axioms: [propext]\n'SunIdempotentPower.common_residue' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_including_lock": 25.346
+    }
+  ],
+  "olean_sha256": "9d93ad971f6cce06f5d554e9e895d6c8902dbcc83b17b8484697e2a1b59454e4"
+}

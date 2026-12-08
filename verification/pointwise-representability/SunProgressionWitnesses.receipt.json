@@ -1,0 +1,57 @@
+{
+  "module": "SunProgressionWitnesses",
+  "source_sha256": "35b96097e2fb7cb78619bba292ffb43ebe41fb01ef2bb7d23e05fb9fdbaae81b",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:25:25.139843+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunProgressionWitnesses\n#print axioms SunProgressionWitnesses.many\n#print axioms SunProgressionWitnesses.stable_power\n#print axioms SunProgressionWitnesses.residue\n#print axioms SunProgressionWitnesses.available_odd_class\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 4.97
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunProgressionWitnesses.olean",
+        "SunProgressionWitnesses.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 9.96
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunProgressionWitnesses"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 11.25
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunProgressionWitnesses.many' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunProgressionWitnesses.stable_power' depends on axioms: [propext]\n'SunProgressionWitnesses.residue' depends on axioms: [propext]\n'SunProgressionWitnesses.available_odd_class' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 9.79
+    }
+  ],
+  "olean_sha256": "0e7201a82d61f128b65d24e34b8860e554146663380d64faf8ee3b934a90f0fc"
+}

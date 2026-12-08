@@ -152,18 +152,30 @@ private theorem clear_mul {r s : Nat} (sep : Separated r s) (hr : Clear r) (hs :
   · exact transfer hr (unit_of_prime prime (sep p ⟨prime,hp,pdr⟩)) eqn
   · exact transfer hs (unit_of_prime prime pdr) (Nat.mul_comm r s ▸ eqn)
 
+/-- For an arbitrary inert-separated triple, clearing the product is equivalent
+to clearing every individual natural factor. -/
+theorem separated_product_criterion {r s t : Nat} (rs : Separated r s)
+    (rt : Separated r t) (st : Separated s t) :
+    Clear (r*s*t) ↔ Clear r ∧ Clear s ∧ Clear t := by
+  have both : Separated (r*s) t := by
+    rintro p ⟨prime,hp,h⟩ ht
+    rcases prime_dvd_mul prime h with a | a
+    · exact rt p ⟨prime,hp,a⟩ ht
+    · exact st p ⟨prime,hp,a⟩ ht
+  constructor
+  · intro ok
+    have pair := clear_left both ok
+    exact ⟨clear_left rs pair,
+      clear_left (separated_symm rs) (Nat.mul_comm r s ▸ pair),
+      clear_left (separated_symm both) (Nat.mul_comm (r*s) t ▸ ok)⟩
+  · rintro ⟨hr,hs,ht⟩
+    exact clear_mul both (clear_mul rs hr hs) ht
+
 /-- Separation makes clearing the product equivalent to clearing all three factors. -/
 theorem product_criterion {N r s t j d : Nat} (h₀ : N = 4^j*25^d+r)
     (h₁ : N = 4*(4^j*25^d)+s) (h₂ : N = 16*(4^j*25^d)+t) (no3 : ¬3∣r) :
     Clear (r*s*t) ↔ Clear r ∧ Clear s ∧ Clear t := by
-  refine ⟨clear_of_product h₀ h₁ h₂ no3, ?_⟩
-  rintro ⟨hr,hs,ht⟩
   obtain ⟨rs,rt,st⟩ := three_separated h₀ h₁ h₂ no3
-  have both : Separated (r*s) t := by
-    rintro p ⟨prime,hp,h⟩ ht'
-    rcases prime_dvd_mul prime h with a | a
-    · exact rt p ⟨prime,hp,a⟩ ht'
-    · exact st p ⟨prime,hp,a⟩ ht'
-  exact clear_mul both (clear_mul rs hr hs) ht
+  exact separated_product_criterion rs rt st
 
 end SunRayInert
