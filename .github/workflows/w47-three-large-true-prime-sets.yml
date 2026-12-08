@@ -1,0 +1,40 @@
+name: Certify nine genuine witnesses at each of three large disjoint Fibonacci triples
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-three-large-true-prime-sets.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: 9228251ddc3b300b854c23afcf30ee156f54dd6c
+jobs:
+  certify:
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [0, 1, 2]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9228251ddc3b300b854c23afcf30ee156f54dd6c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/large-genuine/certify-pari.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/large-genuine/independent.cjs
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/large-genuine/pari-candidates.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/large-genuine/explicit-triple-roots-*.json
+      - name: Install and identify PARI/GP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends pari-gp
+          gp --version
+      - name: Prove all original prime equations and replay the elliptic certificates
+        run: python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/large-genuine/certify-pari.py ${{ matrix.root }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-prime-certificates-${{ matrix.root }}
+          path: result/
