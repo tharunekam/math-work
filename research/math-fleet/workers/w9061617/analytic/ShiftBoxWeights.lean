@@ -67,6 +67,27 @@ theorem shift_half_means {H : ℕ} (hH : 0 < H) :
       _ ≤ (2*Real.sqrt H)/H := div_le_div_of_nonneg_right (sum_inverse_sqrt H) hp.le
       _ = 2/Real.sqrt H := (div_eq_div_iff hp.ne' sp.ne').2 (by nlinarith [Real.sq_sqrt hp.le])
 
+/-- All factors from the last differencing step can be averaged independently. -/
+theorem average_terminal_halves (H : ℕ → ℕ) (j : ℕ) (f : List ℕ → ℝ) {a b : ℝ}
+    (hH : ∀ i, 0 < H i) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (pointwise : ∀ xs, validShifts H j xs →
+      f xs ≤ a*(xs.map (fun h ↦ Real.sqrt h)).prod +
+        b*(xs.map (fun h ↦ (h:ℝ)^(-(1:ℝ)/2))).prod) :
+    shiftBoxMean H j f ≤ a*(∏ i ∈ range j, Real.sqrt (H i)) +
+      b*(∏ i ∈ range j, 2/Real.sqrt (H i)) := by
+  refine (shiftBoxMean_mono H j f _ pointwise).trans ?_
+  rw [shiftBoxMean_linear, shiftBoxMean_product, shiftBoxMean_product]
+  apply add_le_add
+  · apply mul_le_mul_of_nonneg_left _ ha
+    exact Finset.prod_le_prod (fun i _ ↦ div_nonneg
+      (sum_nonneg fun h _ ↦ Real.sqrt_nonneg _) (Nat.cast_nonneg _))
+      (fun i _ ↦ (shift_half_means (hH i)).1)
+  · apply mul_le_mul_of_nonneg_left _ hb
+    exact Finset.prod_le_prod (fun i _ ↦ div_nonneg
+      (sum_nonneg fun h _ ↦ Real.rpow_nonneg (Nat.cast_nonneg h) _) (Nat.cast_nonneg _))
+      (fun i _ ↦ (shift_half_means (hH i)).2)
+
+#print axioms average_terminal_halves
 #print axioms shiftBoxMean_product
 #print axioms shift_half_means
 end Fleet687.ClassicalPairs
