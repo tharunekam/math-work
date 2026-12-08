@@ -1,0 +1,43 @@
+{
+  "scope": "Two unconditional finite-to-29-adic unit exponent theorems and two quadratic coprimality declarations compiled under Lean 4.33.1.",
+  "check_commit": "fbe6847ed2e1924c344d90bc27cda0b6580d9ad5",
+  "toolchain": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "inputs": {
+    "CubicLift": {
+      "sha256": "24dea6f2db693eda91577353416145f9154ea6d1bea4a89386d21bdd14344da4",
+      "blob": "46ee0b56ede1fbcde7df96fcc45d4a240433c826",
+      "bytes": 4875
+    },
+    "Coprime82": {
+      "sha256": "8dc07dad0d5b95b8e155e0eac855204c72e01c4c46da2680881dbd0a03afdc14",
+      "blob": "105d379292bab9ae97091639b7dd957bc8ecbc5b",
+      "bytes": 2320
+    }
+  },
+  "current_cubic_lift": {
+    "sha256": "a92630841d5fe0971991becca41d11c611eca2cdddedc2a86dfcb7ae6a89ff3e",
+    "blob": "f3bebef2b35b10325f80c66a13ff31ae8cd4c6e2",
+    "bytes": 4889
+  },
+  "difference": "The current module explicitly annotates the natural quotient followed by its integer cast in the definition of y; all other lines are byte-identical.",
+  "commands": [
+    "LEAN_PATH=\"$PWD:$(lake env printenv LEAN_PATH)\" \"$(elan which lean)\" -j1 -DElab.async=false -o \"CubicLift.olean\" \"CubicLift.lean\"",
+    "LEAN_PATH=\"$PWD:$(lake env printenv LEAN_PATH)\" \"$(elan which lean)\" -j1 -DElab.async=false -o \"Coprime82.olean\" \"Coprime82.lean\""
+  ],
+  "exit_status": [
+    0,
+    0
+  ],
+  "stdout": [
+    "'Mordell82.Cubic.unitSmall_zero_quadratic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mordell82.Cubic.unitLarge_zero_quadratic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mordell82.coprime_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mordell82.conjugate_factors_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47971766334/job/147159334192",
+  "artifact": "https://github.com/tharunekam/math-work/actions/runs/47971766334/artifacts/16133319267",
+  "artifact_sha256": "cc043c7c2fb6aeda0fba2ced7177f8ccad6552cec1bedfe1333ec2d128c1af06",
+  "workflow_result": "failure after both successful compiler pipelines. The optional original Elementary common-divisor lemma then failed. The submitted file omits that helper and the separate worker module was repaired at cca971112dc92761c8f816b534bd5782d508e4d0."
+}
