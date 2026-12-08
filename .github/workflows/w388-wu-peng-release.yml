@@ -1,0 +1,22 @@
+name: Read the published Wu–Peng nonprimorial Jacobsthal records
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths:
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/wu-peng-release/read_release.py'
+      - '.github/workflows/w388-wu-peng-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-slim
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate the archived release and identify its rank table
+        run: python3 research/math-fleet/workers/w388/verification/wheel-gap-census/wu-peng-release/read_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wu-peng-zenodo-24616396
+          path: ${{ runner.temp }}/wu-peng-24616396/
