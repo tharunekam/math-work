@@ -1,11 +1,9 @@
 import CompleteQuantitativePrimeFreimanCover
+import FreimanCoverNumerics
 
 namespace E138Regularity.Higher
 open Finset OMA.AP4Counting
 open scoped BigOperators
-
-noncomputable def uniformFreimanRank (η : ℝ) (r : ℕ) : ℕ :=
-  ⌈128*(Real.log 2+((4096*r^2*(r+2)^2 : ℕ) : ℝ)*Real.log (1/η))⌉₊
 
 /-- Replace every input-dependent Bohr rank and chord radius by explicit
 parameters depending only on the common density floor and number of maps. -/
