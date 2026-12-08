@@ -1,0 +1,85 @@
+name: Stock check for the forced prime 127
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - verification/erdos1052/force127/proof.lean
+      - .github/workflows/swarm-force127.yml
+permissions:
+  contents: read
+concurrency:
+  group: swarm-force127
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CANONICAL: 199c20b209870cb0c3ef326eb6412c9c875763af
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      TARGET: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/force127
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052*.lean
+            /statements/Erdos1052.erdos_1052*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the catalogue and lint the candidate
+        run: |
+          set -euo pipefail
+          mkdir -p checker/proofs results
+          cp "evidence/verification/erdos1052/force127/proof.lean" "checker/proofs/$TARGET.lean"
+          test "$(git -C checker rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r .meta.upstreamCommit checker/data/catalog.json)" = "$FORMAL"
+          sha256sum "checker/proofs/$TARGET.lean" | tee results/proof.sha256
+          python3 -I checker/tools/lint.py "checker/proofs/$TARGET.lean" checker/data/catalog.json | tee results/lint.json
+      - name: Install the pinned Lean release and Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the official checker on the exact registered proof
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          bash tools/check.sh "proofs/$TARGET.lean" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: force127-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
