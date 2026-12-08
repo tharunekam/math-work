@@ -31,8 +31,15 @@ function numericalReturnLaw(data) {
  if(BigInt(points)*BigInt(data[27].density[1])!==period*BigInt(data[27].density[0]))throw Error('wrong rank 27 start count');
  const table=[...freq.entries()].filter(x=>x[1]>0).sort((a,b)=>a[0]<b[0]?-1:1);
  if(table.reduce((s,r)=>s+r[1],0)!==count||table.reduce((s,r)=>s+r[0]*BigInt(r[1]),0n)!==period)throw Error('total length or count failed');
+ const atoms = [width,other].map(x => ({x:String(x), n:freq.get(x),weighted:String(x*BigInt(freq.get(x)))}));
+ const M=BigInt("1442144124528582110071725268980");
+ const deviations=new Map();
+ for(const [x,n]of table){const z=x>=M?x-M:M-x;deviations.set(z,(deviations.get(z)||0)+n);}
+ const devTable=[...deviations].sort((a,b)=>a[0]<b[0]?-1:1);let dc=0;let mad=null;
+ for(const [z,n]of devTable){if(2*dc<count&&2*(dc+n)>=count){mad={x:String(z),n,before:2*dc-count,at:2*(dc+n)-count};break;}dc+=n;}
+ let squares=0n;for(const [x,n]of table)squares+=x*x*BigInt(n);
  let run=0,candidates=[];for(const [x,n]of table){const old=run;run+=n;if(2*old-count<20&&2*run-count>-20)candidates.push({x:String(x),n,before:2*old-count,at:2*run-count});}
- return {period:String(period),baseRepetitions:repeats,rank27Points:points,rank24And27Returns:count,distinctLengths:table.length,splitIntervals:occupied,multipleHigherStarts:multi,largestCluster:maxGroup,medianWindow:candidates};
+ return {period:String(period),baseRepetitions:repeats,rank27Points:points,rank24And27Returns:count,distinctLengths:table.length,splitIntervals:occupied,multipleHigherStarts:multi,largestCluster:maxGroup,medianWindow:candidates,atoms,mad,squares:String(squares)};
 }
 
 function checkMedianBySorting(data,threshold) {
@@ -58,8 +65,14 @@ function checkMedianBySorting(data,threshold) {
  let unique=0;
  for(let i=0;i<keys.length;i++)if(!unique||keys[i]!==keys[unique-1])keys[unique++]=keys[i];
  const val=index=>{let key=keys[index];return W*BigInt(Math.floor(key/K))+residues[key%K];};
- const N=2*Number(Q/P)+unique;let below=0,at=0;
- function add(z,f=1){if(z<threshold)below+=f;if(z<=threshold)at+=f;}
+ const N=2*Number(Q/P)+unique;let below=0,at=0,shortCount=0,longCount=0,absBelow=0,absAt=0;const absoluteThreshold=threshold-widths[0];let squares=0n;
+ function add(z,f=1){
+   if(z<threshold)below+=f;if(z<=threshold)at+=f;
+   if(z===widths[0])shortCount+=f;if(z===widths[1])longCount+=f;
+   const dz=z>=threshold?z-threshold:threshold-z;
+   if(dz<absoluteThreshold)absBelow+=f;if(dz<=absoluteThreshold)absAt+=f;
+   squares+=BigInt(f)*z*z;
+ }
  for(const w of widths)add(w,Number(Q/P));
  let previous=val(unique-1)-Q, curr=val(0);
  for(let i=0;i<unique;i++){
@@ -72,7 +85,7 @@ function checkMedianBySorting(data,threshold) {
    if(next>=right){add(right-curr);add(right-left,-1);}
    previous=curr;curr=next;
  }
- return {rawKeys:rawLength,uniqueRank27Positions:unique,rotatingResidues:K,n:N,below,at,marginBefore:2*below-N,marginAt:2*at-N};
+ return {rawKeys:rawLength,uniqueRank27Positions:unique,rotatingResidues:K,n:N,below,at,marginBefore:2*below-N,marginAt:2*at-N,shortCount,longCount,squares:String(squares),mad:{x:String(absoluteThreshold),before:2*absBelow-N,at:2*absAt-N}};
 }
 
 function higherRate(data,period) {
@@ -96,4 +109,14 @@ assert.deepEqual(high,trusted.higherRankMeanPerPeriod);
 const a=BigInt(high.numerator),b=BigInt(high.denominator);
 assert.ok(BigInt(second.marginBefore)*b+3n*a<0n);
 assert.ok(BigInt(second.marginAt)*b-a>0n);
+assert.ok(BigInt(second.mad.before)*b+3n*a<0n);
+assert.ok(BigInt(second.mad.at)*b-3n*a>0n);
+const fullReturns=BigInt(main.rank24And27Returns)*b+a;
+assert.ok(2n*a*10n**12n<192n*fullReturns);
+const Q=BigInt(main.period), g=BigInt(main.atoms[1].x), long=BigInt(main.atoms[1].n);
+assert.ok((long*b-a)*g*10n**10n>9715706837n*Q*b);
+assert.ok(long*g*10n**10n<9715706840n*Q);
+assert.equal(second.longCount,main.atoms[1].n);
+assert.equal(second.shortCount,main.atoms[0].n);
+assert.equal(second.squares,main.squares);
 console.log(JSON.stringify({median:String(m),baseSpacings:second.n,distinctBaseLengths:main.distinctLengths,marginStrictlyBelow:second.marginBefore,marginAt:second.marginAt,higherRankMean:high}));
