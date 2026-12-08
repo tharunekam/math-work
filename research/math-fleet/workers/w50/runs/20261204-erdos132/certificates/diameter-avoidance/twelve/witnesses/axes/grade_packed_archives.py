@@ -46,7 +46,10 @@ def main():
     version=subprocess.check_output([lean,"--version"],text=True,env=env).strip()
     assert KERNEL in version and "version 4.33.1" in version
     sys.path.insert(0,str(axes.parent))
-    from check_lean_witnesses import render
+    import check_lean_witnesses as legacy
+    helper=axes/"render_checked_witnesses.py"
+    assert subprocess.check_output(["git","-C",root/"own","hash-object",helper],text=True).strip()=="6e2a8bb93303a7f9100e07735d542e8c2bd16061"
+    render=runpy.run_path(str(helper))["render_selected_page"]
     sourcebank=axes.parent/"sparse-star-certificates.jsonl"
     assert sha(sourcebank)=="6ab13e522c8512e27d27aa0a5691ef1e400f3d5222d0f58c56f64dc673020459"
     subprocess.run([sys.executable,"-X","utf8",axes/"generate_coverage.py",build],check=True)
@@ -55,7 +58,7 @@ def main():
     leaves=[]
     for i in range(0,len(selected),8):
         name=f"AxisWitness{i//8:02d}"
-        (build/(name+".lean")).write_bytes(render(name,selected[i:i+8]).encode("utf-8"))
+        (build/(name+".lean")).write_bytes(render(name,selected[i:i+8],legacy).encode("utf-8"))
         leaves.append(name)
     assert len(leaves)==23
     pages=sorted(p.stem for p in build.glob("AxisCoverage*.lean"))
@@ -66,6 +69,9 @@ def main():
     for name in ["CappedAxisMasks","CappedAxisWords","CappedAxisPages","CappedAxisMaskProofs",
                  "CappedAxisWitnessArchive"]:
         fixed[name]=axes/(name+".lean")
+    maskrows=sorted((axes/"masks").glob("MaskRow*.lean"))
+    assert len(maskrows)==36
+    for f in maskrows:shutil.copyfile(f,build/f.name)
     for n,p in fixed.items():shutil.copyfile(p,build/(n+".lean"))
     manifest={"commit":head(root/"own"),"fields":FIELDS,"lean":version,
               "raw_words":94509,"residual_words":183,"field_comparisons":666,
@@ -110,7 +116,7 @@ def main():
         save()
     for n in ["FourCoefficient","CappedSparseRows","CappedAxisMasks","CappedAxisWords","CappedAxisPages",
               "CappedSparseCombination","CappedSparseClosed",*leaves,"CappedAxisWitnessArchive",
-              *pages,"CappedAxisCoverage","CappedAxisMaskProofs"]:
+              *pages,"CappedAxisCoverage",*[f.stem for f in maskrows],"CappedAxisMaskProofs"]:
         check(n)
     manifest["exit"]=int(any(not v.get("accepted") for v in reports.values()))
     save()

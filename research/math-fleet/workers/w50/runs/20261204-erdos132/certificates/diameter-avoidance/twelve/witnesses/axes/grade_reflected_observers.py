@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -68,11 +69,14 @@ def prepare(args,lock,here,work):
     spec=importlib.util.spec_from_file_location("axis_render",witnesses/"check_lean_witnesses.py")
     renderer=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(renderer)
+    helper=here/"render_checked_witnesses.py"
+    assert blob(helper.read_bytes())=="6e2a8bb93303a7f9100e07735d542e8c2bd16061"
+    render=runpy.run_path(str(helper))["render_selected_page"]
     rows=[json.loads(v) for v in (witnesses/"axes/axis-certificates.jsonl").read_text().splitlines()]
     assert len(rows)==183
     for i in range(0,len(rows),8):
         name=f"AxisWitness{i//8:02d}"
-        (generated/(name+".lean")).write_bytes(renderer.render(name,rows[i:i+8]).encode("utf-8"))
+        (generated/(name+".lean")).write_bytes(render(name,rows[i:i+8],renderer).encode("utf-8"))
     converter=here/"assemble_observers.py"
     assert blob(converter.read_bytes())=="135491195fa63e596c7ded950503a63b340d9ed0"
     subprocess.run([sys.executable,"-I",converter,inputs/"CappedActualObservers.lean",generated/"CappedActualObservers.lean"],check=True)

@@ -30,7 +30,7 @@ private theorem delta_ne (p q : Plane) (diff : p≠q) : p 0 - q 0 ≠ 0 ∨ p 1 
     · exact sub_eq_zero.mp second
   · exact Or.inl (sub_ne_zero.mpr first)
 
-def mixed (a b u v : Plane) : ℝ := sqDist a v + sqDist b u - sqDist a u - sqDist b v
+noncomputable def mixed (a b u v : Plane) : ℝ := sqDist a v + sqDist b u - sqDist a u - sqDist b v
 
 def cross (a b u v : Plane) : ℝ :=
   (b 0-a 0)*(v 1-u 1)-(b 1-a 1)*(v 0-u 0)
