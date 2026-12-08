@@ -1,5 +1,5 @@
 import PositivePhysicalProbeProbability
-import OriginalModalVerticalFiber
+import OriginalPhysicalIncidence
 
 open scoped BigOperators
 open Finset Classical

@@ -1,5 +1,5 @@
 import PureTranslatedOriginalRow
-import OriginalModalVerticalFiber
+import OriginalPhysicalIncidence
 
 open scoped BigOperators
 open Finset Classical
@@ -40,7 +40,7 @@ theorem common_translated_original_band {H A K X : Type*}
   have ap : 0 < (Fintype.card A:ℝ) := by exact_mod_cast Fintype.card_pos
   have kp : 0 < (Fintype.card K:ℝ) := by exact_mod_cast Fintype.card_pos
   refine ⟨t.1,t.2,B,filter_subset _ _,?_,?_⟩
-  · apply (le_of_mul_le_mul_left (a := (Fintype.card A:ℝ)*(Fintype.card K:ℝ)) _ (mul_pos ap kp))
+  · apply (mul_le_mul_iff_right₀ (mul_pos ap kp)).mp
     dsimp only [κ]
     calc
       _ = (D.card:ℝ)*(3*(I.card:ℝ)*Fintype.card A/8) := by field_simp; ring
