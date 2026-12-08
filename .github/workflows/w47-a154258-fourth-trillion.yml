@@ -1,0 +1,119 @@
+name: Check every original input from 3000000000001 through 4000000000000 and bind all extremal witnesses
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-a154258-fourth-trillion.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: d3a8a9942dbb4e7859f9b27961b732d008d876e4
+  PACKET: research/math-fleet/workers/w47/runs/a154258
+jobs:
+  crosscheck:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d3a8a9942dbb4e7859f9b27961b732d008d876e4
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/odd-search
+            research/math-fleet/workers/w47/runs/a154258/interval/hosted-4t
+      - name: Compare both input parities and all five cutoffs with literal arithmetic
+        run: |
+          set -euo pipefail
+          old="$PACKET/odd-search/odd_segments.cpp"
+          new="$PACKET/interval/hosted-4t/both_segments.cpp"
+          test "$(git hash-object "$old")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          test "$(git hash-object "$new")" = 46dbafc204c8d8c6cb0459acea792dbafa8a6611
+          g++ -O3 -std=c++20 -Dmain=a154258_single_parity -c "$old" -o "$RUNNER_TEMP/prime-shifts.o"
+          g++ -O3 -std=c++20 "$new" "$RUNNER_TEMP/prime-shifts.o" -o "$RUNNER_TEMP/both"
+          g++ -O3 -std=c++20 "$old" -o "$RUNNER_TEMP/single"
+          python3 "$PACKET/interval/hosted-4t/check.py" boundary "$RUNNER_TEMP/both" "$RUNNER_TEMP/single"
+  interval:
+    name: Fourth trillion shard ${{ matrix.shard }}
+    needs: crosscheck
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d3a8a9942dbb4e7859f9b27961b732d008d876e4
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/odd-search
+            research/math-fleet/workers/w47/runs/a154258/interval/hosted-4t
+      - name: Check 100 billion consecutive inputs and certify each block extremum
+        run: |
+          set -euo pipefail
+          old="$PACKET/odd-search/odd_segments.cpp"
+          new="$PACKET/interval/hosted-4t/both_segments.cpp"
+          test "$(git hash-object "$old")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          test "$(git hash-object "$new")" = 46dbafc204c8d8c6cb0459acea792dbafa8a6611
+          g++ -O3 -std=c++20 -Dmain=a154258_single_parity -c "$old" -o "$RUNNER_TEMP/prime-shifts.o"
+          g++ -O3 -std=c++20 "$new" "$RUNNER_TEMP/prime-shifts.o" -o "$RUNNER_TEMP/both"
+          mkdir -p receipts
+          git rev-parse HEAD > receipts/source-commit
+          g++ --version > receipts/compiler
+          sha256sum "$old" "$new" "$PACKET/interval/hosted-4t/check.py" > receipts/sources.sha256
+          python3 "$PACKET/interval/hosted-4t/check.py" shard "$RUNNER_TEMP/both" '${{ matrix.shard }}' receipts/rows.json | tee receipts/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fourth-trillion-shard-${{ matrix.shard }}
+          path: receipts/
+  complete:
+    needs: interval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d3a8a9942dbb4e7859f9b27961b732d008d876e4
+          path: proof
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/interval/hosted-4t
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fourth-trillion-shard-*
+          path: inputs
+      - name: Verify and join every parity block and every true minimum-shift witness
+        run: python3 -I "proof/$PACKET/interval/hosted-4t/join.py" inputs proof combined
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-four-trillion
+          path: combined/
+          retention-days: 60
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w47
+          path: archive
+          fetch-depth: 1
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/interval/hosted-4t
+      - name: Preserve the completed numerical check on its worker branch
+        run: |
+          set -euo pipefail
+          work=research/math-fleet/w47
+          path="$PACKET/interval/hosted-4t/receipt"
+          mkdir -p "archive/$path"
+          cp combined/*.json "archive/$path/"
+          cd archive
+          git add -- "$path"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "A154258: close all one trillion consecutive new original inputs through four trillion"
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:refs/heads/$work"; then exit 0; fi
+            git fetch --unshallow origin "$work" || git fetch origin "$work"
+            git rebase FETCH_HEAD
+          done
+          exit 1
