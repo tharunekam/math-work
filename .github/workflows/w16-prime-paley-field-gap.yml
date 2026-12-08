@@ -1,0 +1,84 @@
+name: Verify the prime Paley field separation and sharp local charts
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/prime-paley-rank-charts/**'
+      - '.github/workflows/w16-prime-paley-field-gap.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/prime-paley-rank-charts
+      - name: Recompute the prime-field blocks and mixed-characteristic matrices
+        working-directory: research/lefttosolve/Erdos77.erdos_77/prime-paley-rank-charts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/prime-paley-results"
+          for name in prime-paley-charts paley-field-gap; do
+            node "verify-$name.js" > "$RUNNER_TEMP/prime-paley-results/$name.json"
+            cmp "$name.json" "$RUNNER_TEMP/prime-paley-results/$name.json"
+          done
+      - name: Load digest-pinned Lean 4.33.1 and verify ten named declarations
+        working-directory: research/lefttosolve/Erdos77.erdos_77/prime-paley-rank-charts
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/prime-paley-results"
+          tarball="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$tarball"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee "$out/version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$out/version.txt"
+          echo "$lean" > "$out/lean-path.txt"
+          git rev-parse HEAD > "$out/commit.txt"
+          sha256sum PrimePaleyGap.lean > "$out/source.sha256"
+          "$lean" -j1 -DElab.async=false -DwarningAsError=true --json PrimePaleyGap.lean | tee "$out/kernel.jsonl"
+          python3 - "$out/kernel.jsonl" <<'PY'
+          from pathlib import Path
+          import json, re, sys
+          rows = [json.loads(s) for s in Path(sys.argv[1]).read_text().splitlines()]
+          expected = {'projective_dense','unramified_two_digit','sharp_range','samples','field_gap'}
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          found = set()
+          for x in rows:
+              assert x['severity'] == 'information', x
+              m = re.fullmatch(r"'PrimePaleyGap\.(\w+)' depends on axioms: \[([^\]]+)\]", x['data'])
+              assert m and {s.strip() for s in m[2].split(',')} <= allowed, x
+              found.add(m[1])
+          assert len(rows) == 5 and found == expected
+          PY
+      - name: Verify the explicit low-width factorization and Hankel obstructions
+        working-directory: research/lefttosolve/Erdos77.erdos_77/prime-paley-rank-charts
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/prime-paley-results"
+          lean="$(cat "$out/lean-path.txt")"
+          sha256sum PrimePaleyFactorization.lean >> "$out/source.sha256"
+          "$lean" -j1 -DElab.async=false -DwarningAsError=true --json PrimePaleyFactorization.lean | tee "$out/factorization.jsonl"
+          python3 - "$out/factorization.jsonl" <<'PY'
+          from pathlib import Path
+          import json, re, sys
+          expected = {'delta_width','hankel_cancels','delta_compression','hankel_width_obstruction','integer_hankel_width_obstruction'}
+          rows = [json.loads(s) for s in Path(sys.argv[1]).read_text().splitlines()]
+          found = set()
+          for x in rows:
+              assert x['severity'] == 'information', x
+              m = re.fullmatch(r"'PrimePaleyFactorization\.(\w+)' depends on axioms: \[([^\]]+)\]", x['data'])
+              assert m and {s.strip() for s in m[2].split(',')} <= {'propext','Classical.choice','Quot.sound'}, x
+              found.add(m[1])
+          assert len(rows) == 5 and found == expected
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: prime-paley-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/prime-paley-results/
