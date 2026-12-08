@@ -6,7 +6,7 @@ open Finset Erdos132.PlanarGram (Plane)
 open Erdos132.FieldTables (avoids)
 open Erdos132.DiameterIndependentHalf (nbr Upper)
 
-private theorem insert_free {S : Finset Plane} {a : Plane} {d : ℝ}
+theorem insert_free {S : Finset Plane} {a : Plane} {d : ℝ}
     (free : avoids S d) (miss : ∀ b∈S,dist a b≠d) : avoids (insert a S) d := by
   intro u hu v hv ne
   rcases Finset.mem_insert.mp hu with rfl|uH
