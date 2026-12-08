@@ -1,0 +1,74 @@
+name: Check repaired original Taylor coefficients, genuine lower cubes and finite Fibonacci windows
+on:
+  push:
+    branches: [verification/w9061593-robust-physical-template-models]
+    paths: ['.github/workflows/w9061593-weyl-lower-cube-finite-window-intel.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b132e4a26e825b4141933d0d0ae4d12ebd362a81
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: eb7a70a4696243088c9611cd3179c59a697fa3c6
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst -o "$archive"
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get Mathlib) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Kernel-check the repaired actual Taylor source and all physical lower-cube and finite-window dependencies
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          export E138_NATIVE_BIN="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          python3 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/two_prime_planar.py harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/repaired-weyl-lower-cube-finite-window.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e138-repaired-weyl-lower-cube-finite-window
+          path: |
+            results/*.log
+            results/*.json
+            results/*.txt
+            results/*.tsv
+          retention-days: 30
