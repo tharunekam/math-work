@@ -4,13 +4,15 @@ const O=[13313n,39937n,1238926361552897n,934616397153579777691635581996068965840
 const C=(2n**3328n+1n)/((2n**256n+1n)*O[0]*O[1]);
 function lower(arr,value){let a=0,b=arr.length;while(a<b){const m=(a+b)>>1;if(arr[m]<value)a=m+1;else b=m;}return a;}
 function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
-function binaryAffine(tips,shapes,bitsStart,bitsEnd,fromP=0,toP=1000){
+function binaryAffine(tips,shapes,bitsStart,bitsEnd,fromP=0,toP=1000,interval=null){
   if(shapes.length>2 || shapes.some(([a,c])=>!(a>0&&c>0&&Number.isSafeInteger(a)&&Number.isSafeInteger(c))))throw Error("invalid shape");
   const affine=shapes.map(([a,c])=>[BigInt(a),BigInt(c)]),deg=affine.length;
   const product=r=>affine.reduce((s,[a,c])=>s*(a*r-c),1n);
   const lead=affine.reduce((v,[a])=>v*a,1n);
   if(O.some(q=>gcd(C,q)!==1n))throw Error("fixed and residual sources intersect");
-  const low=1n<<BigInt(bitsStart),high=(1n<<BigInt(bitsEnd))-1n;
+  const low=interval?BigInt(interval[0]):1n<<BigInt(bitsStart);
+  const high=interval?BigInt(interval[1]):(1n<<BigInt(bitsEnd))-1n;
+  if(low<2n||high<low)throw Error("invalid residual interval");
   const H=(1n<<75n)-1n,U=C*(H+1n)/H;
   const q0=product(low),q1=product(high);
   const least=2n*q0*low,coefU=U/least,ab=[];
@@ -51,6 +53,7 @@ function binaryAffine(tips,shapes,bitsStart,bitsEnd,fromP=0,toP=1000){
     }
   }
   shards.sort((a,b)=>a.j-b.j);
-  return {shapes,bitsStart,bitsEnd,fromP,toP,tipCount:tips.length,twoMarkProducts:ab.length,mask512,compatible,shards,kept};
+  const domain=interval?{low:String(low),high:String(high)}:{bitsStart,bitsEnd};
+  return {shapes,...domain,fromP,toP,tipCount:tips.length,twoMarkProducts:ab.length,mask512,compatible,shards,kept};
 }
 module.exports={binaryAffine};
