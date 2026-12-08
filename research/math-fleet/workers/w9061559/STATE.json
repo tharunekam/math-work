@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Bound realized rainbow closed walks or simultaneously R8, R3 R5, R4^2 for pure-prime worst-case saving; also balanced semiprime local cycle counts. Keep publication gates and native mod75 replay.",
+  "next_mathematical_goal": "Bound realized three- and four-row cycles for linear prime incidence families (or previous rainbow walk bounds); seek actual polynomial saving, balanced semiprime local cycle counts; verify signed spacing repair and mod75 sparse replay. Keep canonical publication gates.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -2055,6 +2055,88 @@
     "lease": "not freshly established; no lease mutation",
     "endpoint_replay": {
       "checker_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "configurations": 375,
+      "progression_indices": 51375
+    },
+    "root_proved": false
+  },
+  "linear_incidence_short_cycles": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_WITH_EXACT_JS_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/LinearIncidenceShortCycles.md",
+    "proof_commit": "5e2491d9a34241f2275e82b034562513be066198",
+    "checker": "erdos711/kakeya/check_linear_incidence_short_cycles.js",
+    "checker_commit": "05a222f5890a2567f3fd9d3921cb04914fadbda5",
+    "receipt": "erdos711/kakeya/linear-incidence-short-cycles-receipt.json",
+    "receipt_commit": "cb408563b017aecde18493b5acc22f468bd70ccb",
+    "checker_blob": "cdb3554b6faf1d5058f1b919849321da9559d92d",
+    "receipt_blob": "bba40425f07a7778222dc454d527b53d34acba32",
+    "theorem": "Linear incidence graph identity P=8Q+4 sum over triangles C of sum over sites x in C (deg(x)-2). Split sites to degree <=k and prune. For s<=m, k>=16, k^4>=C m, Q+kT>=c k^8. Prime directions >k-1 qualify, as do integer pairs max(d,e)/gcd(d,e)>k-1. At k=floor(n^(1/3-eta)), eta<1/12, Q>>n^(8/3-8eta) or T>>n^(7/3-7eta). This is a short-cycle-only conditional route, not unconditional improvement.",
+    "counts": {
+      "graphs": 1052,
+      "paths": 300756,
+      "pairs": 9307264,
+      "triangles": 41668,
+      "quadrangles": 839599,
+      "splitGraphs": 524,
+      "projectionChecks": 459916,
+      "positiveHall": 4,
+      "pruneChecks": 4,
+      "arithmeticFamilies": 250,
+      "failures": 0
+    },
+    "immutable_replay": "byte-identical stdout",
+    "root_proved": false
+  },
+  "latest_two_row_native": {
+    "status": "PINNED_LEAN_NATIVE_ACCEPTED_NOT_CATALOG_STOCK",
+    "run": 47804704735,
+    "job": 146579505285,
+    "artifact": 16150965410,
+    "receipt": "erdos711/local-moments/singleton-pairs/IntegerPairMatching-native-receipt.json",
+    "receipt_commit": "0097b41f46748d4042d3d57aa958b3d4b53a33e8",
+    "source_sha256": "c76214f122a1025f59c9929d2650109917446577e1b1d95799c12b84d48e08b3",
+    "artifact_sha256": "b7056f31826dfde296df200cd2830648c937e4de179ab8729ea42dd3a2274aee",
+    "theorem": "For natural shifts and 0<d<=e, exact uniform pair matching iff H>=max(e,2d); all six declarations accepted with permitted axioms.",
+    "signed_spacing": {
+      "old_run": 47810698646,
+      "status": "FAILURE_TWO_OMEGA_GOALS",
+      "repair_commit": "8ef90ab4aa40ffda88cbf64a9180211d3d1fbd4e",
+      "branch": "research/verifications/w9061559-ap3-support",
+      "new_run": 48029225853,
+      "new_status": "queued; no verdict"
+    }
+  },
+  "latest_short_cycle_publication": {
+    "date_utc": "2026-12-08",
+    "parent_pr": {
+      "number": 220990,
+      "state": "open",
+      "merged": false,
+      "connector_mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1
+    },
+    "canonical_parent": "fresh lookup HTTP 429; not reestablished",
+    "reviews": "not freshly established",
+    "other_prs": {
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "queued": [
+      47947636706,
+      47803094931,
+      48029225853
+    ],
+    "old_stock_run": {
+      "id": 47812037002,
+      "status": "failure superseded by 47970688484 accepted staged reductions/lift; no regression inferred"
+    },
+    "priority": "not established; official read-only job queued",
+    "lease": "not freshly established; local CLAIM preserved; no mutation",
+    "endpoint_replay": {
+      "checker_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+      "byte_identical": true,
       "configurations": 375,
       "progression_indices": 51375
     },
