@@ -1,3 +1,11 @@
+## December 8, 22:27 UTC — three distinct original primes and two arbitrary deletions
+
+Pinned Linux Lean 4.33.1 verified all 250 source modules at 34948af6104500fd4fb7d50ffd96ea2f1842cd48 with 198 axiom audits and 62 numeric windows. Every n from 12 through 4,004,000 has three pairwise different eligible odd-prime witnesses. For any two prescribed primes, a remaining eligible witness exists for every n in that range. The immutable receipt is 77f2813f8ff5098bce43aa8046fce1be4c1e9bb3. The unrestricted root remains open.
+
+The segmented 30-million computation found sharp uniform offset 196443. Linux Lean verified the lower bound at n=17582216 (316ac05ff64175f9641268383b7d8b2f1c5648de) and the attaining prime 17385773, indices 27 and 5 (7ba8feee6599b85062ca82a659c13b71fb238efe). Exact segment inputs and receipts including the upper and worst windows are at 32433f888d354377e01684578854f2d9a88ab0c0. Continue the 299-segment full join in bit-prefix/thirty-million. The individual ranges alone do not establish its full upper bound.
+
+Tracking archive math-work PR #650 merged at 038d16c22a2474de58d8d379bb92678e2c4412d4 for the six originally signed W406 files. Check the actual upstream queue or main tree for landings.
+
 ## December 8, 22:03 UTC — W406 originals signed and submitted
 
 The original publisher submitted all four W406 Erdős 1052 files in the signed envelope a0315452c55c6b02b2551d5b, received 21:53:00.871 UTC. Receipts in dependency order are 68951, 68950, 68949 and 68946. The public handle, each source blob and digest, the receipt line hashes, and the GitHub-registered SSH signature were verified. Immutable W47 evidence is 4d41da9f079ada6f8290eed54a6ad6fbc29848e7. All four were queued at the 22:00 UTC readback. None of the four target paths was present on canonical upstream 6cc80c6bc43b8c93a93c53c391e84160d66d8233. The W406 status is SUBMITTED. Monitor these existing receipts and subsequent landing; a new ordinary PR would duplicate the filing. The two remaining files in the same six-file envelope are sibling contributions. The Sierpiński pair remains in its existing owner's publication custody. W47's unrestricted Sun root remains open.
