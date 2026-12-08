@@ -20,13 +20,29 @@ function twoTriangleProfiles(poly,kind){
  if(L&&!L.length)continue;
  const exc=[...bad,det,sub(norm(X,Y),mul(det,det))];for(const i of J)for(const o of old)exc.push(sub(sp[i],o));
  for(const z of exc){L=avoid(L,z);if(L&&!L.length)break;}
- if(L===null||L.length)rows.push({mask,l,m,n,L,exc});}}
+ if(L===null||L.length)rows.push({mask,l,m,n,L,exc,X,Y,det});}}
  const factors=[];for(const r of rows)for(let f of(r.L||[])){for(let i=0;i<factors.length&&f.length>1;i++){const g=factors[i],d=gcd(f,g);if(d.length<2)continue;f=quo(f,d);if(k(d)!==k(g)){factors[i]=d;factors.push(quo(g,d));}}if(f.length>1)factors.push(f);}
  for(const r of rows)if(r.L===null)for(const e of r.exc){for(let i=0;i<factors.length;i++){const g=factors[i],d=gcd(g,e);if(d.length>1&&k(d)!==k(g)){factors[i]=d;factors.push(quo(g,d));}}}
  const generics=rows.filter(r=>r.L===null).length,atoms=factors.map(f=>({f:k(f),count:rows.filter(r=>r.L===null?!r.exc.some(e=>gcd(f,e).length>1):r.L.some(g=>gcd(f,g).length===f.length)).length}));
- return {kind,generics,records:rows.length,atoms,maximum:Math.max(generics,...atoms.map(r=>r.count))};
+ const population=[];
+ function visit(t){
+  const sites=rows.filter(r=>r.L===null?!r.exc.some(e=>gcd(t,e).length>1):r.L.some(g=>gcd(t,g).length===t.length));
+  const V=[...P.map(([X,Y])=>({X,Y,det:D})),{X:[],Y:[],det:[1n]},...sites],labels=[],M=V.map(()=>[]);
+  for(let i=0;i<V.length;i++)for(let j=0;j<i;j++){
+   const a=V[i],b=V[j],dx=sub(mul(a.X,b.det),mul(b.X,a.det)),dy=sub(mul(a.Y,b.det),mul(b.Y,a.det)),N=norm(dx,dy),dd=mul(a.det,b.det),den=mul(dd,dd);
+   const z=gcd(t,N);if(z.length>1){if(z.length<t.length){visit(z);visit(quo(t,z));return;}throw Error('zero candidate distance');}
+   let id=labels.length;for(let l=0;l<labels.length;l++){const u=labels[l],d=gcd(t,sub(mul(u.n,den),mul(N,u.d)));if(d.length>1){if(d.length<t.length){visit(d);visit(quo(t,d));return;}id=l;break;}}
+   if(id===labels.length)labels.push({n:N,d:den});M[i][j]=id;
+  }
+  const base=[0,1,2,3,4,5],K=new Set(base.flatMap((i)=>M[i].slice(0,i))),outside=V.map((_,i)=>i).slice(6);
+  let best=6,visits=0,rare=Infinity;function search(picked,from,col){visits++;const n=picked.length;best=Math.max(best,n);if(n>=17){const count=new Map();for(const a of picked)for(const b of picked)if(b<a){const e=M[a][b];count.set(e,(count.get(e)||0)+1);}rare=Math.min(rare,[...count.values()].filter(z=>z<=n).length);}
+   for(let j=from;j<outside.length;j++){const i=outside[j],fresh=new Set([...col,...picked.map(c=>M[i][c])]);if(fresh.size<=8)search([...picked,i],j+1,fresh);}}
+  search(base,0,K);population.push({f:k(t),candidates:V.length,max:best,visits,minRare:rare===Infinity?null:rare});
+ }
+ for(const f of factors)visit(f);
+ return {kind,generics,records:rows.length,atoms,maximum:Math.max(generics,...atoms.map(r=>r.count)),population,genericUpper:7+generics,exceptionalUpper:Math.max(...population.map(z=>z.max))};
 }
 
 const {integerPolynomials}=require('./verify_eight_seven_chords.js');
 const assert=require('node:assert/strict');
-for(const kind of ['one','threeOld']){const z=twoTriangleProfiles(integerPolynomials(),kind);assert.equal(z.generics,9);console.log(JSON.stringify(z));}
+for(const kind of process.argv.slice(2).length?process.argv.slice(2):['one','threeOld']){const z=twoTriangleProfiles(integerPolynomials(),kind);assert.equal(z.generics,9);if(kind==='one')assert.equal(z.exceptionalUpper,15);console.log(JSON.stringify(z));}
