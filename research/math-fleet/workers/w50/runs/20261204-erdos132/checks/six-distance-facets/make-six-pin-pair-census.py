@@ -46,7 +46,9 @@ for r,b in enumerate(roots):
         emit(name,[rootName],body,[fact]);pages+=1
         names.append(decl);proofs.append(fact);imports.append(name)
     bank=f"pairBank{r}";fact=f"pairChecked{r}";body=f"def {bank} : Census := ⟨{raw},{tree(names)}⟩\n"
-    body+=f"theorem {fact} : {bank}.valid=true := by\n  apply Bool.and_eq_true_iff.mpr\n  refine ⟨by decide,?_⟩\n  simp only [{bank},List.all_append,Bool.and_self,"+",".join(proofs)+"]\n"
+    body+=f"theorem {fact} : {bank}.valid=true := by\n  apply Bool.and_eq_true_iff.mpr\n  refine ⟨by decide,?_⟩\n"
+    if len(proofs)==1:body+=f"  exact {proofs[0]}\n"
+    else:body+=f"  simp only [{bank},List.all_append,Bool.and_self,"+",".join(proofs)+"]\n"
     emit(stem+"All",imports,body,[fact])
 assert size==6149
 print(json.dumps({"roots":len(roots),"unordered_pairs":size,"labels":5*size,"signed_lifts":sum(map(len,records.values())),"group_pages":pages}))
