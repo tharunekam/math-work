@@ -1,0 +1,51 @@
+{
+  "module": "WitegPrimeMask",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "b5490f85bf4d4766938779645c3fb58ccf08c94888d3272a7c1dc7eee0c530fb",
+  "olean_sha256": "119ad64a72a656176276972248a3f5215e93f1009f2083ff0cf10de727c93090",
+  "olean_bytes": 16272,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegPrimeMask.olean",
+    "WitegPrimeMask.lean"
+  ],
+  "audit_source": "module\nprelude\npublic import WitegPrimeMask\n#print axioms WitegPrimeMask.prime_iff_gcd\n#print axioms WitegPrimeMask.registered_rank\n#print axioms WitegPrimeMask.at_registered_height\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegPrimeMaskCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegPrimeMask.prime_iff_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPrimeMask.registered_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPrimeMask.at_registered_height' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegPrimeMask"
+      ],
+      "exit_code": -9,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": false
+}

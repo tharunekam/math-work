@@ -1,0 +1,51 @@
+{
+  "module": "WitegTrialPrime",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "3789e8327214dd2f59143f4f09b04213c5b15e45ca4701d4b827d6cd4fd77d68",
+  "olean_sha256": "f7774b0766eec5061f309f11eb62da21f1991b69688bedc54ab33ecd72ee0025",
+  "olean_bytes": 11048,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegTrialPrime.olean",
+    "WitegTrialPrime.lean"
+  ],
+  "audit_source": "module\nprelude\npublic import WitegTrialPrime\n#print axioms WitegTrialPrime.gcd_iff_prime_def\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegTrialPrimeCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegTrialPrime.gcd_iff_prime_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegTrialPrime"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegTrialPrime\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}

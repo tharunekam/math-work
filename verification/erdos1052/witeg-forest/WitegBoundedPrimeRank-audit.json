@@ -1,0 +1,51 @@
+{
+  "module": "WitegBoundedPrimeRank",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "d3b9ae4e487454452f6d67bfb6226d9760cddd9675b0c9dede35478820c218a8",
+  "olean_sha256": "f9c970f31a2df50e7ae7838ba5ddf95de8d52571c5d4a716b9975abd863afe21",
+  "olean_bytes": 18592,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegBoundedPrimeRank.olean",
+    "WitegBoundedPrimeRank.lean"
+  ],
+  "audit_source": "module\nprelude\npublic import WitegBoundedPrimeRank\n#print axioms WitegBoundedPrimeRank.rank_eq\n#print axioms WitegBoundedPrimeRank.residue_of_height\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegBoundedPrimeRankCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegBoundedPrimeRank.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegBoundedPrimeRank.residue_of_height' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegBoundedPrimeRank"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegBoundedPrimeRank\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}
