@@ -12,28 +12,28 @@ noncomputable def physicalFourierAlgebra {G : Type*} [Fintype G] [AddCommGroup G
 configurations. Their combined Fourier mass is bounded without enforcing
 an arbitrary choice of one representative configuration. -/
 theorem algebra_of_original_character_mixture {G J : Type*} [Fintype G] [AddCommGroup G]
-    [Fintype J] (c : J → ℂ) (λ₀ : J → AddChar G ℂ) (f : G → ℂ)
-    (expansion : ∀ x, f x=∑ j, c j*λ₀ j x) :
+    [Fintype J] (c : J → ℂ) (mode : J → AddChar G ℂ) (f : G → ℂ)
+    (expansion : ∀ x, f x=∑ j, c j*mode j x) :
     physicalFourierAlgebra f ≤ ∑ j, ‖c j‖ := by
   classical
-  have eq : f=(fun x => ∑ j, c j*λ₀ j x) := funext expansion
-  have freq (χ : AddChar G ℂ) : fourierCoeff f χ=∑ j, if λ₀ j=χ then c j else 0 := by
+  have eq : f=(fun x => ∑ j, c j*mode j x) := funext expansion
+  have freq (χ : AddChar G ℂ) : fourierCoeff f χ=∑ j, if mode j=χ then c j else 0 := by
     rw [eq,fourierCoeff_sum]
     apply sum_congr rfl
     intro j _
     rw [fourierCoeff_mul,fourierCoeff_char]
-    by_cases same : λ₀ j=χ
+    by_cases same : mode j=χ
     · subst χ
       simp
     · simp [same,Ne.symm same]
   unfold physicalFourierAlgebra
   calc
-    _ ≤ ∑ χ : AddChar G ℂ, ∑ j, ‖if λ₀ j=χ then c j else 0‖ := by
+    _ ≤ ∑ χ : AddChar G ℂ, ∑ j, ‖if mode j=χ then c j else 0‖ := by
       apply sum_le_sum
       intro χ _
       rw [freq]
       exact norm_sum_le _ _
-    _ = ∑ j, ∑ χ : AddChar G ℂ, ‖if λ₀ j=χ then c j else 0‖ := sum_comm
+    _ = ∑ j, ∑ χ : AddChar G ℂ, ‖if mode j=χ then c j else 0‖ := sum_comm
     _ = _ := by
       apply sum_congr rfl
       intro j _
@@ -65,13 +65,13 @@ theorem original_fourier_algebra_conj {G : Type*} [Fintype G] [AddCommGroup G]
     (f : G → ℂ) : physicalFourierAlgebra (fun x => conj (f x)) ≤ physicalFourierAlgebra f := by
   classical
   let c (χ : AddChar G ℂ) := conj (fourierCoeff f χ)
-  let λ₀ (χ : AddChar G ℂ) := -χ
-  have exp (x : G) : conj (f x)=∑ χ, c χ*λ₀ χ x := by
+  let mode (χ : AddChar G ℂ) := -χ
+  have exp (x : G) : conj (f x)=∑ χ, c χ*mode χ x := by
     rw [←fourier_expansion f x,map_sum]
     apply sum_congr rfl
     intro χ _
-    simp only [map_mul,c,λ₀,AddChar.neg_apply,AddChar.map_neg_eq_conj]
-  apply (algebra_of_original_character_mixture c λ₀ _ exp).trans_eq
+    simp only [map_mul,c,mode,AddChar.neg_apply,AddChar.map_neg_eq_conj]
+  apply (algebra_of_original_character_mixture c mode _ exp).trans_eq
   simp only [c,Complex.norm_conj,physicalFourierAlgebra]
 
 /-- Along one genuine physical axis a fixed-height output character is an
@@ -95,8 +95,16 @@ theorem original_fourier_algebra_expect {G J : Type*} [Fintype G] [AddCommGroup 
 theorem original_fourier_algebra_one {G : Type*} [Fintype G] [AddCommGroup G] :
     physicalFourierAlgebra (fun _ : G => (1:ℂ)) = 1 := by
   classical
-  change (∑ χ : AddChar G ℂ, ‖fourierCoeff (fun x => (0:AddChar G ℂ) x) χ‖) = 1
-  simp [fourierCoeff_char,apply_ite]
+  have coeff (χ : AddChar G ℂ) : fourierCoeff (fun _ : G => (1:ℂ)) χ =
+      if χ=0 then 1 else 0 := fourierCoeff_char χ 0
+  unfold physicalFourierAlgebra
+  calc
+    _ = ∑ χ : AddChar G ℂ, if χ=0 then (1:ℝ) else 0 := by
+      apply sum_congr rfl
+      intro χ _
+      rw [coeff]
+      by_cases zero : χ=0 <;> simp [zero]
+    _ = 1 := by simp
 
 theorem original_fourier_algebra_finprod {G J : Type*} [Fintype G] [AddCommGroup G]
     (S : Finset J) (f : J → G → ℂ) (cap : ∀ j ∈ S, physicalFourierAlgebra (f j) ≤ 1) :
