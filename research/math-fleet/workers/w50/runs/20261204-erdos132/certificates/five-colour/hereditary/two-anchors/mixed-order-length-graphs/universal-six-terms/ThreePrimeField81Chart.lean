@@ -18,170 +18,328 @@ theorem actual_power_transition (x : K) (three : (3 : K)=0)
     (fifth : x^4+x^3+x^2+x+1=0) (i : Fin 80) :
     (2+x)*value x i.val = value x ((i.val+1)%80) := by
   fin_cases i
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(-1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(2)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(-1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(2)*x+(2)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(2)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(-1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1))*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)+(-1)*x+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(2)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)+(2)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+(0)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (0)*fifth+((1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)*x+(1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (2)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, digit] <;> linear_combination (1)*fifth+((1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(-1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(2)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(-1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(2)*x+(2)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(2)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(-1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1))*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)+(1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)+(-1)*x+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(2)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)+(2)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+(0)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (0)*fifth+((1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)*x+(1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (2)*fifth+((-1)+(1)*x^2+(1)*x^3)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, digit]
+    linear_combination (1)*fifth+((1)*x^2+(1)*x^3)*three
 
 theorem actual_subtract_from_one (x : K) (three : (3 : K)=0) (i : Fin 80) :
     1-value x i.val = value x (residueLog i.val) := by
   fin_cases i
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination (0)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1))*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^3)*three
-  · norm_num [value, encoded, code, powers, residueLog, differences, digit] <;> linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1))*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)+(-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x+(-1)*x^2+(-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^3)*three
+  · norm_num [value, encoded, code, powers, residueLog, differences, digit]
+    linear_combination ((-1)*x^2+(-1)*x^3)*three
 
 theorem actual_powers (x : K) (three : (3 : K)=0)
     (fifth : x^4+x^3+x^2+x+1=0) (n : Nat) (hn : n<80) :
@@ -216,15 +374,14 @@ theorem actual_order (x : K) (three : (3 : K)=0)
   intro p prime divides
   have bound : p<81 := by have := Nat.le_of_dvd (by decide : 0<80) divides; omega
   have census : ∀ i : Fin 81, Nat.Prime i.val → i.val ∣ 80 → i.val=2 ∨ i.val=5 := by decide +kernel
-  rcases census ⟨p,bound⟩ prime divides with hp | hp
-  · subst p
-    change (2+x)^40 ≠ 1
+  have casesOfPrime : p=2 ∨ p=5 := census ⟨p,bound⟩ prime divides
+  rcases casesOfPrime with rfl | rfl
+  · change (2+x)^40 ≠ 1
     rw [p40]
     intro h
     apply (one_ne_zero : (1 : K) ≠ 0)
     linear_combination h
-  · subst p
-    change (2+x)^16 ≠ 1
+  · change (2+x)^16 ≠ 1
     rw [p16]
     exact p3
 
