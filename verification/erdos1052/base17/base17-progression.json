@@ -1,0 +1,33 @@
+{
+  "session": "sess-20261208-0643-f99c",
+  "source_sha256": "5c9e12014c72917bcf0e868c4796a5e01edef9bca48c8e1e4f5f642698485adf",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build": "g++ -std=c++17 -O3 -fopenmp -Wall -Wextra -Werror base17-progression.cpp -o base17-progression",
+  "coverage": "For odd primes q dividing 17^e+1 with e a power of two, ord_q(17)=2e, so 2e divides q-1. The segmented sieve visits each prime in that progression exactly once. For the second exponent it tests the square of the first residue at even k.",
+  "controls": {
+    "command": "OMP_NUM_THREADS=1 ./base17-progression 8 1 18750",
+    "exit_code": 0,
+    "stdout": "exponent=16 prime=257\nexponent=8 prime=18913\nexponent=8 prime=184417\nstep=16 first_k=1 last_k=18750 limit=300001 first_primes=3227 second_primes=1622 hits=3\n",
+    "independent_reference": "Python sieve of Eratosthenes on all integers through 300001, three-argument pow evaluated for every odd prime",
+    "reference_factors": {
+      "8": [
+        18913,
+        184417
+      ],
+      "16": [
+        257
+      ]
+    },
+    "reference_prime_counts": [
+      3227,
+      1622
+    ]
+  },
+  "runs": [
+    {
+      "command": "OMP_NUM_THREADS=3 ./base17-progression 512 1 2147483648",
+      "exit_code": 0,
+      "stdout": "step=1024 first_k=1 last_k=2147483648 limit=2199023255553 first_primes=156867458 second_primes=78435217 hits=0\n"
+    }
+  ]
+}
