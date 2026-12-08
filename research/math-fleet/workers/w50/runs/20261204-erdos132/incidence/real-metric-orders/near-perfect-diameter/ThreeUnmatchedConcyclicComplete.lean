@@ -10,12 +10,11 @@ open Erdos132.CircleRootEnclosure (units encode)
 open Erdos132.RegularCoreRecognition (relative relative_norm relative_chord)
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 
-/-- A non-antipodal chord of a finite physical circle has many unordered
-presentations when the circle determines few different lengths. -/
-theorem nonantipodal_chord_multiplicity {S T : Finset Plane} {O : Plane} {R : ℝ}
+/-- Each angular representation of a non-antipodal chord provides its own unordered pair. -/
+theorem nonantipodal_quotient_multiplicity {S T : Finset Plane} {O : Plane} {R : ℝ}
     (sub : T⊆S) (positive : 0<R) (circle : ∀z∈T,dist O z=R)
     {x y : Plane} (hx : x∈T) (hy : y∈T) (apart : x≠y) (notDiameter : dist x y≠2*R) :
-    2*T.card≤2*(spectrum T).card+1+pairMultiplicity S (dist x y) := by
+    2*T.card≤(units T O / units T O).card+pairMultiplicity S (dist x y) := by
   classical
   let X := units T O
   let q := encode O x/encode O y
@@ -30,7 +29,7 @@ theorem nonantipodal_chord_multiplicity {S T : Finset Plane} {O : Plane} {R : �
     rw [form,norm_mul,ny,mul_comm]
   have notSelf : q≠q⁻¹ := by
     intro self
-    have h : q*q=1 := (congrArg (fun z : ℂˣ=>q*z) self).trans (mul_inv_cancel q)
+    have h : q*q=1 := by simpa using congrArg (fun z : ℂˣ=>q*z) self
     have complexEq : (q:ℂ)*(q:ℂ)=1 := by
       simpa only [Units.val_mul,Units.val_one] using congrArg (fun z : ℂˣ=>(z:ℂ)) h
     have product : ((q:ℂ)-1)*((q:ℂ)+1)=0 := by
@@ -51,8 +50,18 @@ theorem nonantipodal_chord_multiplicity {S T : Finset Plane} {O : Plane} {R : �
   have count := AngularChordMultiplicity.partners_le_pairs sub positive circle q notSelf
   change (CircleMajority.partners X q).card≤pairMultiplicity S (R*‖(q:ℂ)-1‖) at count
   rw [←tag] at count
-  have directions : (X/X).card≤2*(spectrum T).card+1 := CircleRootEnclosure.quotient_card positive circle
   have n : X.card=T.card := CircleRootEnclosure.units_card positive circle
+  change 2*T.card≤(X/X).card+pairMultiplicity S (dist x y)
+  omega
+
+/-- A non-antipodal chord of a finite physical circle has many unordered
+presentations when the circle determines few different lengths. -/
+theorem nonantipodal_chord_multiplicity {S T : Finset Plane} {O : Plane} {R : ℝ}
+    (sub : T⊆S) (positive : 0<R) (circle : ∀z∈T,dist O z=R)
+    {x y : Plane} (hx : x∈T) (hy : y∈T) (apart : x≠y) (notDiameter : dist x y≠2*R) :
+    2*T.card≤2*(spectrum T).card+1+pairMultiplicity S (dist x y) := by
+  have h := nonantipodal_quotient_multiplicity sub positive circle hx hy apart notDiameter
+  have q := CircleRootEnclosure.quotient_card positive circle
   omega
 
 /-- Every concyclic near-perfect matching with three unmatched sites gives
@@ -89,5 +98,6 @@ theorem three_unmatched_concyclic (S : Finset Plane) (m : ℕ) (many : 7≤m)
   omega
 
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.nonantipodal_quotient_multiplicity
 #print axioms Erdos132.NearPerfectMatching.nonantipodal_chord_multiplicity
 #print axioms Erdos132.NearPerfectMatching.three_unmatched_concyclic
