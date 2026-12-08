@@ -13,8 +13,9 @@ const intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 function heptagonRoot(){let lo=S,hi=2n*S;while(hi-lo>1n){const z=(lo+hi)/2n,p=z*z*z+z*z*S-2n*z*S*S-S*S*S;if(p<0n)lo=z;else hi=z;}return[lo,hi];}
 const hept=heptagonRoot(),phiSquared=div(add(I(3),sqrt(I(5))),I(2));
 function catalogue(kind, upper, exactLongest, seenD) {
- const unknown=kind==="unknown"||kind==="pentagonShorts",P=exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
- const results=Array.from({length:9},()=>new Map());
+ const unknown=kind==="unknown"||kind==="pentagonShorts",P=Array.isArray(kind)?kind:exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
+ const limit=Array.isArray(kind)?9:8, top=unknown?2:P.length-1;
+ const results=Array.from({length:limit+1},()=>new Map());
  for(let ac=0;ac<P.length;ac++){
   const A=P[ac],fourA=mul(I(4),A),X=[[I(0),I(0)],[mul(I(2),A),I(0)]];
   for(const b of P)for(const c of P){const x=add(sub(b,c),A),y=sqrt(sub(mul(fourA,b),sq(x)));if(!y)continue;
@@ -26,17 +27,17 @@ function catalogue(kind, upper, exactLongest, seenD) {
    if(unknown&&i>=2&&j>=2&&d[1]>P[1][0])kinds.push(2);
    return kinds.length?{kinds,d}:null;
   }));
-  const path=[0,1],counts=[0,0,0];counts[ac]=1;
+  const path=[0,1],counts=Array(top+1).fill(0);counts[ac]=1;
   const painted=X.map(()=>Array(X.length).fill(-1));painted[0][1]=painted[1][0]=ac;
   function search(start,D){
    const n=path.length;if(seenD&&unknown&&n===6&&counts[2]===2)seenD.set(D.join(),D);
    let odd=false;const sign=new Map();
    for(const v of path)if(!sign.has(v)){sign.set(v,0);const queue=[v];for(let j=0;j<queue.length;j++)for(const w of path){
-    const z=queue[j];if(z===w||painted[z][w]!==2)continue;
+    const z=queue[j];if(z===w||painted[z][w]!==top)continue;
     if(!sign.has(w)){sign.set(w,1-sign.get(z));queue.push(w);}else if(sign.get(w)===sign.get(z))odd=true;
    }}
    const q=[...counts,odd?1:0];results[n].set(q.join(),q);
-   if(n===8)return;
+   if(n===limit)return;
    for(let x=start;x<X.length;x++){
     const prev=[...path];if(prev.some(v=>!E[x][v]))continue;
     function assign(j,range){if(j===prev.length){path.push(x);search(x+1,range);path.pop();return;}
