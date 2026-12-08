@@ -21,9 +21,10 @@ function extraRows(name) {
  }
  extraCatalogue.set(name,rows);return rows;
 }
+// true selects the historical conditional g(8)<=19 table; "g7" uses only published size bounds.
 export function residual(shape,extended=false) {
  const n=shape.reduce((a,b)=>a+b,0), E=shape.reduce((u,m)=>u+m*(m-1)/2,0), M=Math.max(...shape),
- minimum=M<=3?1:M<=5?2:M<=7?3:M<=9?4:M<=12?5:extended?(M<=13?6:M<=16?7:M<=19?8:9):6, limit=1+Math.floor((E-1)/(n+1)),
+ minimum=M<=3?1:M<=5?2:M<=7?3:M<=9?4:M<=12?5:extended?(M<=13?6:M<=16?7:extended===true&&M>19?9:8):6, limit=1+Math.floor((E-1)/(n+1)),
  labels=[];
  for(let k=minimum;k<=limit;k++){
   const reserve=shape.reduce((u,m)=>u+(k===3&&m===6?2:k===3&&m===7?3:k===4&&m===8?2:k===4&&m===9?4:k===5&&m===11?2:k===5&&m===12?3:0),0);
@@ -83,7 +84,7 @@ else {
  }
 }
 const distinct=new Map(shapes.map(w=>{const z=[...w].sort((a,b)=>a-b);return[z.join(","),z];}));
-console.log(JSON.stringify([...distinct.values()].map(shape=>residual(shape,process.argv.includes("--g8"))),null,2));
+console.log(JSON.stringify([...distinct.values()].map(shape=>residual(shape,process.argv.includes("--g8")|| (process.argv.includes("--g7")?"g7":false))),null,2));
 }
 
 export {binary, three, four, five, pentagonCenter};
