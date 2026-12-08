@@ -1,8 +1,6 @@
 # 263-row transfer to the canonical unitary-perfect predicate
 
-Use the existing cross-seed workflow's pinned Formal Conjectures project, genuine
-catalogue checkout and initialized OMA Lake libraries. The replay freshly stages
-the canonical reduction and builds it with Lake, rebuilds the finite route
+Use a disposable checkout of the pinned Formal Conjectures project and the canonical catalogue checkout. The replay registers the two OMA Lake libraries, stages the canonical reduction and builds it with Lake, rebuilds the finite route
 certificate, recompiles the three authentic W154 sources, and finally typechecks
 and independently replays each of the new adapter modules.
 
@@ -18,7 +16,7 @@ python3 replay.py \
 
 The finite route primality runner takes two positional arguments (the fleet
 checkout and build stage) and generates `Extended53RoutePrimeDomain.olean`.
-The final audit checks both the ordered-seed theorem and its cofactor projection.
+The final audit checks the ordered-seed theorem, its cofactor projection, and the conclusion on the original 263-entry literal list.
 The runner accepts only the three canonical axioms. The explicit `--transfer`
 option selects a checkout location for the generic `Level18W154Transfer.lean`
 when it lives outside the standard `lemmas` directory.
