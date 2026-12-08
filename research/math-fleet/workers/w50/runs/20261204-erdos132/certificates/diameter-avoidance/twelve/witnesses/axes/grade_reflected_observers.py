@@ -101,7 +101,7 @@ def prepare(args,lock,here,work):
         dest.parent.mkdir(exist_ok=True,parents=True)
         dest.write_bytes(raw)
         parsed[name]={"source_blob":used_blob,"sha256":sha(raw),"imports":deps}
-    assert len(parsed)==364 and next(reversed(parsed))==lock["target"]
+    assert len(parsed)==371 and next(reversed(parsed))==lock["target"]
     return parsed
 
 
@@ -150,7 +150,7 @@ def main():
     metadata={"sources":sources,"providers":lock["providers"],"lock_sha256":sha(lockfile.read_bytes())}
     save(out/"source-audit.json",metadata)
     if args.sources_only:
-        print("All 364 source blobs and dependency edges match, including 210 regenerated sources.")
+        print("All 371 source blobs and dependency edges match, including 210 regenerated sources.")
         return
     if not args.lean or not args.formal:raise ValueError("--lean and --formal are required for a kernel grade")
     lean=args.lean.resolve()
