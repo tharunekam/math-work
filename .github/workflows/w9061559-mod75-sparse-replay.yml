@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install the pinned Lean core toolchain
         shell: bash
         run: |
@@ -29,7 +29,7 @@ jobs:
           python3 "$source_dir/generated-seeds/run_seed_kernel.py" "$source_dir" "$RUNNER_TEMP/mod75-seed-replay" sparse
       - name: Archive exact sources and raw native diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w9061559-mod75-sparse-seed-replay
           path: ${{ runner.temp }}/mod75-seed-replay
