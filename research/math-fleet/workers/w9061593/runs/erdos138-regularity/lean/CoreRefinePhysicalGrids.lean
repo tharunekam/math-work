@@ -9,7 +9,7 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- Each original cell can be subdivided with its own independently chosen
 stride. The composite has exact inverse maps; its physical origin and
 stride are those obtained by composing the two arithmetic progressions. -/
-def CorePhysicalGrid.refine {N : Nat} (P : CorePhysicalGrid N)
+@[expose] def CorePhysicalGrid.refine {N : Nat} (P : CorePhysicalGrid N)
     (S : ∀ i, CorePhysicalGrid (P.length i)) : CorePhysicalGrid N := by
   let C := (i : P.Cell) × (S i).Cell
   let size (c : C) := (S c.1).length c.2
