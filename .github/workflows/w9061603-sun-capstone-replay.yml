@@ -1,0 +1,129 @@
+name: W9061603 Sun immutable capstone replay
+on:
+  push:
+    branches: [research/math-fleet/w9061603]
+    paths: [.github/workflows/w9061603-sun-capstone-replay.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch pinned public source and official Lean 4.33.1 archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence source
+          git -C source init --quiet
+          git -C source remote add origin https://github.com/tharunekam/math-work.git
+          git -C source config remote.origin.promisor true
+          git -C source config remote.origin.partialclonefilter blob:none
+          git -C source fetch --quiet --filter=blob:none --no-tags --depth=1 origin fe2c18e22fb674b18361b7aa79e67b2dd53853d2
+          asset=lean-4.33.1-linux.tar.zst
+          gh api repos/leanprover/lean4/releases/tags/v4.33.1 --jq '.assets[] | select(.name=="lean-4.33.1-linux.tar.zst") | .digest' > release-digest
+          digest=$(cat release-digest)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          curl -fsSL --retry 4 "https://github.com/leanprover/lean4/releases/download/v4.33.1/$asset" -o "$asset"
+          echo "${digest#sha256:}  $asset" > archive.sha
+          sha256sum --check archive.sha
+          tar --zstd -xf "$asset"
+          echo "TOOL=$PWD/lean-4.33.1-linux" >> "$GITHUB_ENV"
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay 28 immutable modules
+        shell: python
+        run: |
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import time
+          
+          pin = "fe2c18e22fb674b18361b7aa79e67b2dd53853d2"
+          cap = "lemmas.PrimitiveEveryDepth"
+          expected = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+          out = Path("evidence")
+          out.mkdir(exist_ok=True)
+          src = Path("build")
+          src.mkdir()
+          (src / "lemmas").mkdir()
+          def now():
+              return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def git(*args):
+              return subprocess.check_output(["git", "-C", "source", *args])
+          assert git("rev-parse", "FETCH_HEAD").decode().strip() == pin
+          version = subprocess.check_output(["lean", "--version"], text=True).strip()
+          assert "4.33.1" in version and expected in version, version
+          records = {}
+          active = set()
+          def visit(name):
+              if name in records:
+                  return
+              assert name not in active and re.fullmatch(r"lemmas[.]\w+", name)
+              active.add(name)
+              path = name.replace(".", "/") + ".lean"
+              spec = pin + ":" + path
+              oid = git("rev-parse", spec).decode().strip()
+              data = git("show", spec)
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == oid
+              (src / path).write_bytes(data)
+              deps = []
+              for line in data.decode().splitlines():
+                  match = re.match(r"\s*(?:public\s+)?import\s+(.*)", line)
+                  if match:
+                      deps += match.group(1).split("--")[0].strip().split()
+              for dep in deps:
+                  if dep.startswith("lemmas."):
+                      visit(dep)
+                  else:
+                      assert dep == "Init", dep
+              records[name] = dict(module=name,path=path,imports=deps,git_blob=oid,
+                                   source_sha256=sha(src/path),source_bytes=len(data))
+              active.remove(name)
+          visit(cap)
+          assert len(records) == 28
+          tool = Path(os.environ["TOOL"])
+          report = dict(repository="tharunekam/math-work",source_commit=pin,capstone=cap,
+                        workflow_commit=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+                        archive_sha256=Path("archive.sha").read_text().split()[0],lean_version=version,
+                        lean_binary_sha256=sha(tool/"bin/lean"),leanchecker_binary_sha256=sha(tool/"bin/leanchecker"),
+                        LEAN_PATH=".",started_utc=now(),module_count=len(records),modules=list(records.values()))
+          def save():
+              (out/"complete-closure.json").write_text(json.dumps(report,indent=2)+"\n")
+          def run(args):
+              t=time.monotonic()
+              proc=subprocess.run(args,cwd=src,env=dict(os.environ,LEAN_PATH="."),capture_output=True,text=True)
+              return dict(argv=args,exit=proc.returncode,stdout=proc.stdout,stderr=proc.stderr,
+                          elapsed_seconds=round(time.monotonic()-t,3))
+          save()
+          for name,row in records.items():
+              path=row["path"]
+              obj=path[:-5]+".olean"
+              for key,args in [("compile",["lean","-j1","-M","2048","-DwarningAsError=true","-o",obj,path]),
+                               ("replay",["leanchecker",name])]:
+                  row[key]=run(args)
+                  save()
+                  result=row[key]
+                  print(name,key,result["exit"],result["stdout"],result["stderr"],flush=True)
+                  if result["exit"]:
+                      raise SystemExit(result["exit"])
+                  if key=="compile":
+                      row["object_sha256"]=sha(src/obj)
+              save()
+          report["completed_modules"]=len(records)
+          report["completed_utc"]=now()
+          save()
+          print("Completed",len(records),"modules",sha(out/"complete-closure.json"))
+      - name: Preserve transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061603-primitive-every-depth-closure
+          path: evidence/
+          if-no-files-found: warn
