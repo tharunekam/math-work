@@ -1,0 +1,81 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T07:13:13.583690+00:00",
+  "source": {
+    "path": "DensityGaps.lean",
+    "size_bytes": 3251,
+    "sha256": "060d03165930f92d8db8a4636d6d7efc98a043df80388df4ab39c53698abf3ac",
+    "git_blob": "7baef7bbcdaa3d744a51e672e001f27dfdc71860"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".:../uniform-a091",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityGaps.olean",
+        "DensityGaps.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.density_zero_progression_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactorDensity.divisor_class_progression_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DensityGaps"
+      ],
+      "stdout": "replaying DensityGaps\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityGaps.olean",
+    "sha256": "e9d82ad9c2311556d270b0474eb0541bd62b228191ba111190afbfb5db4aa837"
+  },
+  "imports": [
+    "BinaryOddDivisorClasses"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.density_zero_progression_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.divisor_class_progression_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "direct_dependency": {
+    "module": "BinaryOddDivisorClasses",
+    "source_sha256": "e980b96c08b15ae8115fb235f7eb829ee026b1cb1b9e908d1c6f817191d9af62",
+    "olean_sha256": "9f81dd4572b11074cf6cc33bb5342db19f84cf03638ac2965fa3df1085f95c41",
+    "source_receipt_sha256": "699bd58091e68276cd7f0cbea4c51969d3091e624bb2ac4ab6d41e640eb2ad00"
+  }
+}
