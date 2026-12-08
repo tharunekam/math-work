@@ -1,0 +1,86 @@
+{
+  "phase": "owner36",
+  "candidate_sha256": "2c5c52d8f8d46c5722f9ea2ed9b1dcfb9e425d452ee410e72ea7e43d890d1e60",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 151552,
+    "at_peak_rss_bytes": {
+      "RssAnon": 40960,
+      "RssFile": 106496,
+      "RssShmem": 4096
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+  ],
+  "modules": [
+    {
+      "module": "QuinticRectangle",
+      "sha256": "2c5c52d8f8d46c5722f9ea2ed9b1dcfb9e425d452ee410e72ea7e43d890d1e60",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "5800",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "QuinticRectangle.olean",
+          "QuinticRectangle.lean"
+        ],
+        "elapsed_seconds": 4.412,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1719508992,
+        "at_peak_rss_bytes": {
+          "RssAnon": 179519488,
+          "RssFile": 897024,
+          "RssShmem": 1539092480
+        },
+        "memory_guard": null,
+        "stdout": [
+          "'SquareAdditive.QuinticCompletion.five_by_five_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "1ed3f97b2aee18db3d470fa2d8a76e2c5a1c037d75e253a86c8472c69701301f",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "QuinticRectangle"
+        ],
+        "elapsed_seconds": 1.628,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1396924416,
+        "at_peak_rss_bytes": {
+          "RssAnon": 73601024,
+          "RssFile": 929792,
+          "RssShmem": 1322393600
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}
