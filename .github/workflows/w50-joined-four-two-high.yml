@@ -1,10 +1,11 @@
-name: W50 four-diameter joined-star fixed coordinates
+name: W50 four-diameter joined-star high contacts
 on:
   push:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-joined-four-two-high.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/joined-four-two-high-contacts*
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/joined-four-singleton-high*
 permissions: {contents: read}
 concurrency:
   group: w50-joined-four-two-high
@@ -24,11 +25,15 @@ jobs:
           set -euo pipefail
           test "$(git hash-object joined-four-two-high-contacts-replay.json)" = 4bc834cdab8a65ac6855fa44ff13271504513d7c
           test "$(git hash-object joined-four-two-high-contacts.mjs)" = 43d77efaa6c934727dcb3d6892da419e43767fc7
+          test "$(git hash-object joined-four-singleton-high-replay.json)" = 1c49fc908198af7de16a9f5feae23c31777b965c
+          test "$(git hash-object joined-four-singleton-high.mjs)" = fd3b94be8d72edd756bcdfd57335e47f8c81490b
           mkdir -p "$RUNNER_TEMP/joined-four"
           node --version > "$RUNNER_TEMP/joined-four/node.txt"
           git rev-parse HEAD > "$RUNNER_TEMP/joined-four/source.txt"
           node joined-four-two-high-contacts.mjs > "$RUNNER_TEMP/joined-four/replay.json"
           diff -u joined-four-two-high-contacts-replay.json "$RUNNER_TEMP/joined-four/replay.json"
+          node joined-four-singleton-high.mjs > "$RUNNER_TEMP/joined-four/singleton.json"
+          diff -u joined-four-singleton-high-replay.json "$RUNNER_TEMP/joined-four/singleton.json"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
