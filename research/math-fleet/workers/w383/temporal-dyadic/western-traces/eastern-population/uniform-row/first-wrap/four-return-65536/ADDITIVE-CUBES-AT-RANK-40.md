@@ -56,6 +56,21 @@ Every cube occupies at most ten half-size residues modulo $2^{40}$, including ar
 
 Over a fixed base residue in $S$, every one of the eight later odd-record tests removes at least half the lifts to the next modulus. Up through half-size rank 58, each of the ten fibers therefore contains at most $2^{58-40-8}=1024$ residues. A proper cube also has diameter at least $(\lceil  2^k/10240\rceil-1)2^{59}$. All these conclusions restrict any actual cube of agreements. The modulo-$2^{40}$ examples belong to the finite screen.
 
+## Agreement counts when individual directions have allowed valuations
+
+At each of the five half-step valuations $41,45,48,52,54$, select $k_v$ sides with that valuation. Their odd multipliers can be chosen independently. The fraction of labeled corners that can be genuine agreements is at most
+$
+\prod_{v\in\{41,45,48,52,54\}}
+ \frac{1+2^{-\lfloor k_v/2\rfloor}}{2}.
+$
+All additional even circumference increments may be arbitrary. A factor with no sides is 1. In particular, with $2s$ sides at each of the five valuations the bound is $\big((1+2^{-s})/2\big)^5$, which tends to $1/32$. Every one of the five individual valuations is allowed by the known screen.
+
+For a group of $k$ half-steps of valuation $v$, divide by $2^v$ and consider the four residue classes of a random subset sum modulo 4. Let $a_0,a_1,a_2,a_3$ be the four integer multiplicities. The odd record at $v+1$ permits at most one member of each opposite pair. Thus the maximum fraction passing that test, for any fixed lower-bit origin, is at most $(2^k+|a_0-a_2|+|a_1-a_3|)/2^{k+1}$. The complex number $(a_0-a_2)+i(a_1-a_3)$ is a product of $k$ factors $1+i$ or $1-i$. Its real and imaginary absolute values sum to $2^{\lceil k/2\rceil}$. This gives the stated factor and is sharp for the single opposite-pair test.
+
+Condition on the choices from all sides outside the five selected groups. Reveal the five groups in increasing order of valuation. Every later group has valuation greater than the odd record used for the present group. Its sides cannot change the current residue test. The bound for the present group therefore holds conditional on every earlier choice, and multiplication gives the claimed fraction. Labeled corners count with multiplicity when distinct subsets reach the same circumference.
+
+The integer recurrence in `rank40-cube-bias.js` verifies the exact four-residue formula for all 189 sign multiplicities at group sizes 1 through 18.
+
 ## Reproduction
 
 Run `node rank40-cubes.js rank40-independent.json` and compare the output with rank40-cubes.json. The signed-carry routine returns disjoint positive and negative supports. The checker verified 262,144 tests over every ordered four-direction input modulo 16 at the four possible valuations, producing 212,407 explicit signed corner differences.
