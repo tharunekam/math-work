@@ -116,4 +116,5 @@ function check() {
   return {source: "a5822f57017d5826759fc1271bbca8ac7e430111", small: low, large: phases,
     largeEndpointPairs: phases.reduce((sum, p) => sum + p.pairs, 0)};
 }
-console.log(JSON.stringify(check(), null, 2));
+if (require.main === module) console.log(JSON.stringify(check(), null, 2));
+module.exports = {floorSqrt, powerTable, lowerBound};
