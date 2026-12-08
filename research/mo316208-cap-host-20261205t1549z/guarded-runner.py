@@ -3,10 +3,14 @@ import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, temp
 REPO="tharunekam/math-work"
 BASE="a731ba418622e8d6890e644be2bda0b1fe2f6837"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
+# Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
+# audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
+# remain pinned at PARENT. Keep the exact current branch fence independent.
+W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
 OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261207t0034z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261207t1148z-projection-closure"
+RUN="mo316208-cap-auto-20261208t0817z-projection-closure"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -59,7 +63,7 @@ def guard(ops,legacy,now,claim):
     known="refs/heads/research/agent-claims-host-w09-20261205t1108z"
     remote=git(opsdir,"ls-remote","--heads","origin","refs/heads/research/agent-claims-host-w09-*","refs/heads/research/math-fleet/w09").stdout.splitlines()
     refmap=dict((ref,sha) for sha,ref in (line.split() for line in remote))
-    if refmap.get(known)!="4c7526068458e96c35fbaf01b305277047e1f297" or refmap.get("refs/heads/research/math-fleet/w09")!=PARENT or any(ref.startswith("refs/heads/research/agent-claims-host-w09-") and ref>known for ref in refmap):
+    if refmap.get(known)!="4c7526068458e96c35fbaf01b305277047e1f297" or refmap.get("refs/heads/research/math-fleet/w09")!=W09_HEAD or any(ref.startswith("refs/heads/research/agent-claims-host-w09-") and ref>known for ref in refmap):
         raise RuntimeError("New or changed W09 continuation ref")
     if claim:
         support_known="refs/heads/research/mo316208-cap-host-20261205t1419z"
@@ -186,7 +190,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261207t1148z"
+        out=root/"cap-search"/"successor-20261208t0817z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -543,7 +547,7 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_modular_projection_results"]="cap-search/successor-20261207t1148z/results.json"
+        state["latest_modular_projection_results"]="cap-search/successor-20261208t0817z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
         state["next"]="Review actual modular-support and universal-closure receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
