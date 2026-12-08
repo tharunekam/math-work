@@ -38,4 +38,4 @@ function scan(chart,s,swap,anchors=[0,1]){const {G,comps}=bank(chart),h=chart.h,
  if(one.length>1)unresolved.push({anchor:a,word:i,degree:one.length-1});}
  return {Fcount,factors,systems,unresolved};}
 
-module.exports={bank,scan,multiplicity,specialize,rootCut,pg,pl,pd,pm,pp,mon,modp,inv,pow,ofroot,dec};
+module.exports={bank,scan,multiplicity,specialize,rootCut,pg,pl,pd,pm,pp,mon,modp,inv,pow,ofroot,dec,cyclo,gg};
