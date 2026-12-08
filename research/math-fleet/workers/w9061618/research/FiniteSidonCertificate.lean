@@ -19,7 +19,7 @@ private theorem increasing_spec (ys : List Nat) (lo : Nat) (h : increasingFrom l
   induction ys generalizing lo with
   | nil => exact ⟨fun _ hm => nomatch hm,List.Pairwise.nil⟩
   | cons y ys ih =>
-    have cut := Bool.and_eq_true_iff.mp (show decide (lo<y) && increasingFrom y ys=true from h)
+    have cut := Bool.and_eq_true_iff.mp (show (decide (lo<y) && increasingFrom y ys)=true from h)
     have lt : lo<y := of_decide_eq_true cut.1
     obtain ⟨above,ordered⟩ := ih y cut.2
     refine ⟨?_,List.pairwise_cons.mpr ⟨above,ordered⟩⟩

@@ -76,7 +76,7 @@ private theorem scan_sound (xs : List Nat) : Sound xs (scan xs) := by
         have v : old.sums.testBit t=true := oldSums t h
         simp [v]
     · intro h
-      have test : old.valid && (!old.points.testBit x && decide ((row &&& old.sums)=0))=true := h
+      have test : (old.valid && (!old.points.testBit x && decide ((row &&& old.sums)=0)))=true := h
       obtain ⟨previous,localTests⟩ := Bool.and_eq_true_iff.mp test
       obtain ⟨fresh,disjoint⟩ := Bool.and_eq_true_iff.mp localTests
       obtain ⟨unique,uniqueSums⟩ := oldValid previous
