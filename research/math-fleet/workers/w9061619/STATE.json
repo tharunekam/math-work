@@ -23,7 +23,7 @@
   "canonical_prerequisite": "reductions/oeis-a214294.R2.lean",
   "scope": "Establish the two signed three-residue coloring laws for V-pentominoes and their consequences for ten- and eleven-hole square packings.",
   "initial_obligation": "Read the owner's exact signed coloring identities and prove their statements against the current packing definitions.",
-  "updated_at": "2026-12-08T09:58:10Z",
+  "updated_at": "2026-12-08T15:54:13Z",
   "kernel_replay": {
     "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
     "status": "queued",
@@ -45,7 +45,7 @@
     "total_selected_cells": 73734
   },
   "source_credit": "lania980, A214294, 2026-12-03, revision 8d97b0a90ad3ee2b2d66776a613508d090fcb2b9",
-  "next": "Collect corrected targeted four-module stock replay, then the original 14-module native audit or documented replacements; return accepted declarations and original archive to W9061613 through the ready queue.",
+  "next": "Four-module standalone residual replay is accepted and archived. Collect the pending 14-module native audit or documented replacement before marking the full support scope ready for W9061613. No full physical bridge acceptance yet.",
   "kernel_replays": [
     {
       "run": 47998329056,
@@ -190,6 +190,13 @@
         "status": "pending",
         "modules": 14,
         "supersedes": 48010159447
+      },
+      "independent_stock_kernel": {
+        "run": 48034477400,
+        "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+        "status": "completed",
+        "conclusion": "success",
+        "receipt": "receipts/48034477400/native.json"
       }
     },
     "independent_stock_kernel": {
@@ -198,24 +205,26 @@
       "exit": 1,
       "receipt": "receipts/48011612050/native.json",
       "repair_blob": "c3a26983f346b502a4daade88376580fa25096c9",
-      "replay_status": "requested",
+      "replay_status": "accepted",
       "replay": {
         "run": 48034477400,
         "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
-        "status": "queued"
+        "status": "completed",
+        "conclusion": "success",
+        "receipt": "receipts/48034477400/native.json"
       }
     }
   },
   "previous_run_id": "w9061619-a214294-signed-colors",
   "verification_continuation": {
-    "claim_commit": "e7d4ad2986c468cbfa41743a374ba3ff8fd3cb35",
-    "generation": 2,
+    "claim_commit": "bc9d1756a43679b41c682c27ab8170933438e1e6",
+    "generation": 3,
     "checkpoint": "f465c9522c4c410491cb44b9e274ad75f8bae12e",
     "reason": "Previous scoped lease expired; terminal 48011612050 independently validates signature theorem and diagnoses one Fin.val elaboration error.",
     "source_repair_blob": "c3a26983f346b502a4daade88376580fa25096c9",
     "workflow": ".github/workflows/w9061619-core-and-corner-receipt.yml",
     "workflow_source": "exact push commit (GITHUB_SHA), with all four source blobs checked",
-    "status": "targeted replay queued; full audit pending; no acceptance yet",
+    "status": "targeted four-module replay accepted; full fourteen-module audit pending",
     "source_commit": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
     "targeted_run": 48034477400,
     "full_audit_run": 48034477466,
@@ -226,6 +235,7 @@
       "bytes": 4410,
       "audit_member": "residual/audit.json",
       "audit_sha256": "064ce0a9cec877c0b5c7220a39caffe14adc7c5cf7bf330719c698af21aa0b82"
-    }
+    },
+    "targeted_receipt": "receipts/48034477400/native.json"
   }
 }
