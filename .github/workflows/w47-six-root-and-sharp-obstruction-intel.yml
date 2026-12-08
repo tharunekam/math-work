@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5517c6b82fc9fccfdbd2b95bae024af77b7fdec4
+          ref: f3e1e857d15bddff808eefa0d607b465700cbf2e
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -55,7 +55,7 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
       - name: Compile four independent exact original endpoints and archive their full kernel diagnostics
         env:
-          SOURCE_PIN: '5517c6b82fc9fccfdbd2b95bae024af77b7fdec4'
+          SOURCE_PIN: 'f3e1e857d15bddff808eefa0d607b465700cbf2e'
         run: |
           set -euo pipefail
           export PATH="$RUNNER_TEMP/lean-4.33.1-darwin/bin:$PATH"
