@@ -9,7 +9,7 @@ def Coeff : ℕ → Type
   | n+1 => Coeff n × Coeff n
 
 def plus : (n : ℕ) → Coeff n → Coeff n → Coeff n
-  | 0, x, y => x+y
+  | 0, x, y => Int.add x y
   | n+1, x, y => (plus n x.1 y.1, plus n x.2 y.2)
 
 /-- All upper-face sums of the input. The value indexed by A sums the
@@ -29,7 +29,10 @@ def alternating : (n : ℕ) → ℤ → Coeff n
 theorem plus_right_cancel (n : ℕ) (x y z : Coeff n)
     (h : plus n x z = plus n y z) : x = y := by
   induction n with
-  | zero => exact add_right_cancel h
+  | zero =>
+    change (x : ℤ) + (z : ℤ) = (y : ℤ) + (z : ℤ) at h
+    change (x : ℤ) = (y : ℤ)
+    exact add_right_cancel h
   | succ n ih =>
     rcases x with ⟨x₀,x₁⟩
     rcases y with ⟨y₀,y₁⟩
@@ -55,13 +58,22 @@ theorem plus_topOnly (n : ℕ) (a b : ℤ) :
     plus n (topOnly n a) (topOnly n b) = topOnly n (a+b) := by
   induction n generalizing a b with
   | zero => rfl
-  | succ n ih => simp only [topOnly, plus, ih, add_zero]
+  | succ n ih =>
+    change (plus n (topOnly n 0) (topOnly n 0), plus n (topOnly n a) (topOnly n b)) =
+      (topOnly n 0, topOnly n (a + b))
+    exact Prod.ext (by simpa only [add_zero] using ih 0 0) (ih a b)
 
 theorem upper_alternating (n : ℕ) (a : ℤ) :
     upper n (alternating n a) = topOnly n a := by
   induction n generalizing a with
   | zero => rfl
-  | succ n ih => simp only [alternating, upper, ih, plus_topOnly, neg_add_cancel, topOnly]
+  | succ n ih =>
+    change (plus n (upper n (alternating n (-a))) (upper n (alternating n a)),
+      upper n (alternating n a)) = (topOnly n 0, topOnly n a)
+    apply Prod.ext
+    · change plus n (upper n (alternating n (-a))) (upper n (alternating n a)) = topOnly n 0
+      rw [ih (-a), ih a, plus_topOnly, neg_add_cancel]
+    · exact ih a
 
 /-- If all proper upper faces have zero sum then all coefficients are the
 alternating pattern with the prescribed top vertex, at every cube order. -/
