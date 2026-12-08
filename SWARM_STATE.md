@@ -1,4 +1,8 @@
 
+## Side factors along a path with several branching vertices
+
+CLAIMED(sess-20261208-0424-f271, 2026-12-08T04:29:00Z). For steps with multiplier `2^(g+1) * c` and positive side product `c`, prove that the branched endpoint equals the endpoint with all side products set to one plus the sum of the individual side-product contributions, each amplified by the remaining binary scale. Derive a bound for a path with a specified large side child. Owned file `lemmas/BranchPathGain.lean`.
+
 ### Recover the product at a branching vertex under a unary path
 
 CLAIMED(sess-20261208-0423-d839, 2026-12-08T04:27:34Z). For a positive child product P, split width b > 0, and unary path of width w, prove that its endpoint E determines P as E / 2^(b+w) + 1. Derive the residue test for a prescribed child factor and exclude branching when the recovered product has no proper factors. Owned file `lemmas/BranchCofactor.lean`.
