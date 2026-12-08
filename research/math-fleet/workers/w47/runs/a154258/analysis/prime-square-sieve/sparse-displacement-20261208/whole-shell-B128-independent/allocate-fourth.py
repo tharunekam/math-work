@@ -39,6 +39,8 @@ for u in pool:
             break
 hard={v["u"] for g in groups for v in g["rows"]}
 assert domain==902023 and len(extra)==37 and extra==hard
+if len(sys.argv)>3:
+    Path(sys.argv[3]).write_text("".join(f"{u},{i}\n" for u,i in sorted(winner)))
 h=sha256()
 for u,i in sorted(winner):h.update(f"{u},{i}\n".encode())
 record={"root":str(m),"domain":domain,"eligible_pairs":given,"coverage":len(winner),"fixed_37_all_covered":True,"allocation":first,"allocated_witness_digest":h.hexdigest(),"native_prime_generation_jobs":[147225066084,147225066438],"input_blocks":certs,"total_native_elliptic_links":sum(c["links"] for c in certs),"arithmetic_exit":0}
