@@ -1,0 +1,42 @@
+name: Reconcile the signed queue against the 150-file publisher manifest and authenticate the two new original receipts
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-registry-ledger.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/scan-current-ledger.py
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: windows-2025
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/registry-audit/scan-current-ledger.py
+            /research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-siblings.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 9051e712dde6033249c51b0131ad0f718852a832
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
+      - name: Verify the original signed sibling envelope, hashes and credited author
+        run: python -I research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-siblings.py
+      - name: Check original signed receipts and both public filing views
+        if: always()
+        working-directory: registry
+        run: python -I ../research/math-fleet/workers/w9061618/publication/registry-audit/scan-current-ledger.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: full-registry-receipts-${{ github.run_id }}
+          path: |
+            signed-66960-66961/
+            registry/fleet-receipts/
+          retention-days: 30
