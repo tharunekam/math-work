@@ -8,8 +8,7 @@ open PentominoSector18.Geometry (OnV mem_official)
 def threeBits (j : Nat) : Nat := 2^j ||| 2^(j+1) ||| 2^(j+2)
 
 theorem threeBits_bit (j y : Nat) : (threeBits j).testBit y=true ↔ j≤y ∧ y<j+3 := by
-  simp [threeBits,Nat.testBit_two_pow]
-  omega
+  simp [threeBits,Nat.testBit_two_pow] <;> omega
 
 /-- Row at displacement `r` inside a V-pentomino's bounding square. -/
 def tileRow (j a b r : Nat) : Nat :=
@@ -23,10 +22,8 @@ theorem tileRow_bit (i j a b r y : Nat) (ha : a≤1) (hb : b≤1) :
   · simp only [tileRow,if_pos broad,threeBits_bit]
     omega
   · by_cases near : r<3
-    · simp [tileRow,broad,near,Nat.testBit_two_pow]
-      omega
-    · simp [tileRow,broad,near]
-      omega
+    · simp [tileRow,broad,near,Nat.testBit_two_pow] <;> omega
+    · simp [tileRow,broad,near] <;> omega
 
 def rowOfSlot {n : Nat} (q : Slot n) (r : Nat) : Nat :=
   tileRow q.2.1.val q.2.2.1.val q.2.2.2.val r

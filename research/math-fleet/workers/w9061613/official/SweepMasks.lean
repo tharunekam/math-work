@@ -71,8 +71,7 @@ theorem output_frontier {n : Nat} (active : Slot n → Prop) (d k : Nat) :
      rowMask (d+2) (k+2) (earlier active d (k+1))) =
     (rowMask (d+2) (k+1) (earlier active d k) ||| rowMask (d+2) (k+1) (anchored active d k),
      rowMask (d+2) (k+2) (anchored active d k)) := by
-  rw [rowMask_next active d k (k+1),rowMask_next active d k (k+2),incoming_far_zero]
-  simp
+  rw [rowMask_next active d k (k+1),rowMask_next active d k (k+2),incoming_far_zero] <;> simp
 
 /-- If the holes complement the supports of the old and new tiles, their
 three masks collectively cover every mandatory cell of the current row. -/
