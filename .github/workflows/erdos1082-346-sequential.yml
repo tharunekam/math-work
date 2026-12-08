@@ -1,0 +1,39 @@
+name: Check consecutive Erdos 1082 distance cases
+on:
+  push:
+    branches: [research/math-fleet/w9061612]
+    paths:
+      - 'research/math-fleet/workers/w9061612/cp85/request.json'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1082-w9061612-346-sequential
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061612
+            research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261205/guarded_256_33
+      - name: Prepare exact arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/erdos1082-python"
+          "$RUNNER_TEMP/erdos1082-python/bin/python" -m pip install sympy==1.14.0
+      - name: Check each word and preserve the first residual
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/erdos1082-python/bin/python" research/math-fleet/workers/w9061612/cp85/run_in_order.py
+      - name: Save case certificates and stopping position
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1082-346-${{ github.run_id }}-${{ github.run_attempt }}
+          path: case-results/
