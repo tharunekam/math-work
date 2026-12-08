@@ -11,7 +11,7 @@ function bitWalkVariant(source, theorem) {
     "def verified (r : ℕ) : Bool :=\n  checkSetBits (fun t => SierpinskiFiniteRange17.good (r+stride*t)) 32 (bitmap r)\n\n"+out.slice(end);
   const rec=out.indexOf("  have hv : bitmap r = bitMask (positions r)"), next=out.indexOf("lemma scan_sound",rec);
   if(rec<0||next<0)throw Error("Source lost original scanner soundness argument");
-  return out.slice(0,rec)+"  have hg := checkSetBits_sound hc hb\n  simpa only [← heq] using hg\n\n"+out.slice(next);
+  return out.slice(0,rec)+"  have hchecked : checkSetBits (fun i => SierpinskiFiniteRange17.good (r+stride*i)) 32 (bitmap r) = true := hc\n  have hg := checkSetBits_sound hchecked hb\n  simpa only [← heq] using hg\n\n"+out.slice(next);
 }
 const input=readFileSync(process.argv[2]);
 const digest=createHash('sha1').update('blob '+input.length+'\0').update(input).digest('hex');
