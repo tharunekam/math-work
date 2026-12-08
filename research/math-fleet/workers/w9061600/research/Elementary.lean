@@ -31,7 +31,7 @@ theorem common_divisor_eq_one (x y d : ℕ) (h : x ^ 2 = y ^ 3 + 82)
     by_contra! hten
     have ht : 10 ≤ d := by omega
     nlinarith [Nat.mul_le_mul ht ht]
-  interval_cases d <;> norm_num at hdiff ⊢
+  interval_cases d <;> first | rfl | norm_num at hdiff
 
 theorem coprime_coordinates (x y : ℕ) (h : x ^ 2 = y ^ 3 + 82) : x.Coprime y :=
   common_divisor_eq_one x y (x.gcd y) h (Nat.gcd_dvd_left ..) (Nat.gcd_dvd_right ..)
