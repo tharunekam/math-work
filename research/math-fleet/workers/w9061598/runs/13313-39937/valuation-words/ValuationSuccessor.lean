@@ -83,8 +83,8 @@ theorem modulus_exponent_bound {w e B fuel b d j m v : Nat}
   have sumDiv : 2^w ∣ k+z := by rwa [Nat.dvd_iff_mod_eq_zero]
   have agree (l : Nat) (hlw : l ≤ w) (hlm : l ≤ m) : d%2^l = z%2^l := by
     apply cancel_add_mod (k := k) (Nat.two_pow_pos l)
-    have hkd : 2^l ∣ k+d := (twoPowDvd hlm).trans hm
-    have hkz : 2^l ∣ k+z := (twoPowDvd hlw).trans sumDiv
+    have hkd : 2^l ∣ k+d := Nat.dvd_trans (twoPowDvd hlm) hm
+    have hkz : 2^l ∣ k+z := Nat.dvd_trans (twoPowDvd hlw) sumDiv
     rw [Nat.mod_eq_zero_of_dvd hkd, Nat.mod_eq_zero_of_dvd hkz]
   have hmw : m < w := by
     by_cases h : w ≤ m
@@ -100,7 +100,7 @@ theorem modulus_exponent_bound {w e B fuel b d j m v : Nat}
   have hbit := low_word_bound hc.1 hme (Nat.le_of_lt hmw)
   rw [← agree m (Nat.le_of_lt hmw) (Nat.le_refl _)] at hbit
   have hpow : 2^j ≤ 2^(m-e) := Nat.pow_le_pow_right (by decide) (by omega)
-  exact (Nat.not_le_of_lt len) (hpow.trans (hbit.trans (Nat.mod_le _ _)))
+  exact (Nat.not_le_of_lt len) (Nat.le_trans hpow (Nat.le_trans hbit (Nat.mod_le _ _)))
 
 
 theorem fermat_small_successor_bound {d j m v : Nat} (hd : d < 2^4000) (len : d < 2^j)

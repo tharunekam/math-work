@@ -68,7 +68,7 @@ theorem low_word_bound {z w e m : Nat}
   have hit : i+t < m := by dsimp [i]; omega
   have reduced : (z % 2 ^ m).testBit (i+t) = true := by
     simpa [Nat.testBit_mod_two_pow, hit] using good
-  exact (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_add_right i t)).trans
+  exact Nat.le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_add_right i t))
     (Nat.ge_two_pow_of_testBit reduced)
 
 set_option maxRecDepth 32768 in

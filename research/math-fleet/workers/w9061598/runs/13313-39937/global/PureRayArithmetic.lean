@@ -16,14 +16,14 @@ theorem same_gap {B r u v : Nat}
     (hu : B < 2^u*r) (hu' : 2^u*r ≤ 2*B)
     (hv : B < 2^v*r) (hv' : 2^v*r ≤ 2*B) : u=v := by
   apply Nat.le_antisymm
-  · by_contra bad
-    have h : v<u := by omega
-    have hn := twice_le_power_mul (r:=r) h
-    omega
-  · by_contra bad
-    have h : u<v := by omega
-    have hn := twice_le_power_mul (r:=r) h
-    omega
+  · by_cases h : v < u
+    · have hn := twice_le_power_mul (r:=r) h
+      omega
+    · omega
+  · by_cases h : u < v
+    · have hn := twice_le_power_mul (r:=r) h
+      omega
+    · omega
 
 theorem deterministic_step {B r t u v : Nat} (h₁ : 0 < r) (h₂ : r ≤ B)
     (h₃ : 0 < t) (h₄ : t ≤ B) {w : Nat}
