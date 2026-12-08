@@ -1,0 +1,36 @@
+{
+  "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "session": "sess-20261208-2333-b855",
+  "module_inputs": {
+    "Force8191Dyadic": "1a1a75039f79d6cef8d6e065c7fff566300580cbe8b76a6694869b11b114a935",
+    "Force8191ForestMembership": "b0e636ab7eddd7824ca1a7c3cfed91df6df04dcd643a3ff43501ec53803fdd12"
+  },
+  "commands": [
+    {
+      "argv": "lean -j1 -M540 -DElab.async=false -DwarningAsError=true -o Force8191Dyadic.olean Force8191Dyadic.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "argv": "leanchecker Force8191Dyadic",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "argv": "lean -j1 -M540 -DElab.async=false -DwarningAsError=true -o Force8191ForestMembership.olean Force8191ForestMembership.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "argv": "leanchecker Force8191ForestMembership",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "argv": "lean -j1 -M510 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit": 0,
+      "output": "'Force8191Dyadic.dyadic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191Dyadic.excludes_small_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191ForestMembership.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "module\nprelude\nimport Force8191ForestMembership\n#print axioms Force8191Dyadic.dyadic_floor\n#print axioms Force8191Dyadic.excludes_small_mass\n#print axioms Force8191ForestMembership.forced\n"
+}

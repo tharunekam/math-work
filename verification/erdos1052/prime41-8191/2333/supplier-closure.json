@@ -1,0 +1,270 @@
+{
+  "canonical_checkout": "1ec8bdb716e94de3250b015354b86fe1049e0102",
+  "submission_sha256": "dacc029911815539c9b90902f82c63c11854f569ec1dca619f3489ba5859c799",
+  "direct_ancestors_used": [
+    "facts",
+    "five_dvd_two_pow_add_one",
+    "kernel_balance_one",
+    "prime_dvd_prime_pow",
+    "simple_of_unique_repeated",
+    "two_mul_le",
+    "two_pow_mul_pow_of_odd_primes_eq"
+  ],
+  "local_proof_count": 26,
+  "declarations": [
+    {
+      "name": "simple_of_unique_repeated",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "line": 1845,
+      "body_sha256": "474f976f8babfd4da79d84898d3cdb4f6e5d12cf56ca73ab4fa465c2f06d60ae",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "mem_udiv",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 76,
+      "body_sha256": "c3225b076886f9034bd890cea3ec5cefcc669c5c4f945e3b0b715de358af8820",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "self_mem_udiv",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 80,
+      "body_sha256": "cf7a1cee739a388c4e6cad3e3613692d0aedb41a3010385070a3d1ab200a29cb",
+      "local_prerequisites": [
+        "mem_udiv"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "proper_eq_erase",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 85,
+      "body_sha256": "2b6a836f932436004475f2b04cf2ef2bc731c49540ffb97eeaa1747a33981742",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "sum_udiv_eq_sum_proper_add",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 98,
+      "body_sha256": "72bab168a4a769223632875f23c22d6c3ede60f71526d9010c66a3c96c3f4da3",
+      "local_prerequisites": [
+        "proper_eq_erase",
+        "self_mem_udiv"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "sum_udiv_of_isUnitaryPerfect",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 103,
+      "body_sha256": "6b57c537ec4a87679550d8c7ce6c76a8ae67c4b7ea55c978db92f9a6521b64fe",
+      "local_prerequisites": [
+        "sum_udiv_eq_sum_proper_add"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "factorization_of_mem_udiv",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 110,
+      "body_sha256": "5269eee3c45f4c8f35d2d966ab36bf6a69bbc002cf303adb71dddc853f4e5b23",
+      "local_prerequisites": [
+        "mem_udiv"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "ppart_ne_zero",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 132,
+      "body_sha256": "149bab635dfdc69c1652d629c65193b7fc1c6b5fcf7e03751787ba2344b969b7",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "factorization_ppart",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 137,
+      "body_sha256": "8a105593c5683e9090566feee7c46ab654a9a132c5461a81e4d00bbf7b3afc8b",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "primeFactors_ppart",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 145,
+      "body_sha256": "8e894546dfcf501bda7f4d688cf521d8762285f0cfb88ce30a8f98300e798063",
+      "local_prerequisites": [
+        "factorization_ppart"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "ppart_mem_udiv",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 154,
+      "body_sha256": "3174dad9bfffc9cb9053aaa6484d664110d3a3b07d86bbba45af610d0a832a2c",
+      "local_prerequisites": [
+        "factorization_ppart",
+        "mem_udiv",
+        "ppart_ne_zero"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "eq_ppart_of_mem_udiv",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 171,
+      "body_sha256": "32a6b8b74f0499cd0d8b5d6ecde1aa7968cc37f8223e24403758b7aef1baf6d6",
+      "local_prerequisites": [
+        "factorization_of_mem_udiv",
+        "factorization_ppart",
+        "mem_udiv",
+        "ppart_ne_zero"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "sum_udiv_eq_prod",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 180,
+      "body_sha256": "a3f6d2e7c7d20c7bd6e2888f2ad81962895f76e3fbbdd28a0c38ff19caf2e15f",
+      "local_prerequisites": [
+        "eq_ppart_of_mem_udiv",
+        "mem_udiv",
+        "ppart_mem_udiv",
+        "primeFactors_ppart"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "prod_primeFactors_pow_self",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 191,
+      "body_sha256": "4c2e111b757dd423018be4206ab32c654367b79b004bf6cd96def6fa10277c8b",
+      "local_prerequisites": [
+        "eq_ppart_of_mem_udiv",
+        "self_mem_udiv"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "prod_eq_two_mul",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 195,
+      "body_sha256": "6a5f9ef5b2184fdd57cf9663f94ce74d9556602724af848b98ae96f5afd2353e",
+      "local_prerequisites": [
+        "sum_udiv_eq_prod",
+        "sum_udiv_of_isUnitaryPerfect"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "two_mul_le",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 352,
+      "body_sha256": "df0d254600c9cc9f1e9a174d4cfec6bef2afc4b916d1bef7f4dedda98da4080f",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "S_mem",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 522,
+      "body_sha256": "f52801d4ecae6da4d0b6ffb1171107d21ed46670b205048ade621b54ff47e37b",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "S_sq",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 535,
+      "body_sha256": "e971da4c16d6da1266386d61bb8b5aed7eb1622d434df15a14e2be53fbb66aa2",
+      "local_prerequisites": [
+        "S_mem"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "facts",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 552,
+      "body_sha256": "a232fc0553d47b2ecbae82d08942b12cfda060f47242075e362af6b00a0b3a3f",
+      "local_prerequisites": [
+        "S_mem",
+        "S_sq"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "kernel_balance",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 633,
+      "body_sha256": "f3e59f6c51817247a1b394f2bf3aac842575277142cd220ed6eeab9143e07f93",
+      "local_prerequisites": [
+        "prod_eq_two_mul",
+        "prod_primeFactors_pow_self"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "two_pow_mul_pow_of_odd_primes_eq",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 751,
+      "body_sha256": "e37a65a65724856ce7db52944f4cd127f68cfe8411ccdb616f2537cad509d856",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "five_dvd_two_pow_add_one",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 764,
+      "body_sha256": "a2125e2f697e22d5bb6522c905e213a80b1a9cbc4af0042f65c42adeb8bb3c7e",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "two_dvd_of_isUnitaryPerfect",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 981,
+      "body_sha256": "bcc00fde327c9a26096bd989c82667b41ac670c64332e9931bd274e7d953d2a5",
+      "local_prerequisites": [
+        "prod_eq_two_mul",
+        "prod_primeFactors_pow_self"
+      ],
+      "present_in_extraction": true
+    },
+    {
+      "name": "filter_mem_singleton",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 1052,
+      "body_sha256": "a91896405c1e2180edfc4bf55d722236d7ad2715bedd66ac1b644f685a2fe5fb",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "prime_dvd_prime_pow",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 1799,
+      "body_sha256": "7b8de64ae7e45a84851cdf7045923f5d02ac28510b7cbce4a456030a6f432e4a",
+      "local_prerequisites": [],
+      "present_in_extraction": true
+    },
+    {
+      "name": "kernel_balance_one",
+      "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "line": 1804,
+      "body_sha256": "3b459131f296f54df24a783cadfa78ec589cec4428fc24700c674cfddfa410c8",
+      "local_prerequisites": [
+        "filter_mem_singleton",
+        "kernel_balance",
+        "two_dvd_of_isUnitaryPerfect"
+      ],
+      "present_in_extraction": true
+    }
+  ]
+}
