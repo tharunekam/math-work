@@ -27,10 +27,13 @@ theorem unique_supplier_of_odd_simple {ι : Type*} {p n : ℕ} (weight : ι → 
     (odd : p % 2 = 1) (simple : ¬ p * p ∣ n)
     (pair : ∀ i j, i ≠ j → weight i * weight j ∣ 2 * n)
     {i j : ι} (hi : p ∣ weight i) (hj : p ∣ weight j) : i = j := by
-  apply unique_supplier weight _ pair hi hj
+  refine unique_supplier weight ?_ pair hi hj
   intro bad
   apply simple
-  apply odd_dvd_of_dvd_twice _ bad
-  rw [Nat.mul_mod, odd]
+  refine odd_dvd_of_dvd_twice ?_ bad
+  calc
+    (p * p) % 2 = ((p % 2) * (p % 2)) % 2 := Nat.mul_mod p p 2
+    _ = (1 * 1) % 2 := congrArg (fun k : ℕ => (k * k) % 2) odd
+    _ = 1 := by decide
 
 end E1052.AffineChain
