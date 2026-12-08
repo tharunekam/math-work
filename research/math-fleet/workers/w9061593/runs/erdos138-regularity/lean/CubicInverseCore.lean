@@ -1132,14 +1132,11 @@ theorem cubicEnergy_frequency_graph (f : K → ℝ) (hf : ∀ x, |f x| ≤ 1)
       (α / 2) ^ 8 ≤ graphQuadEnergy H φ := by
   classical
   obtain ⟨H, hH, hc⟩ := many_derivative_fourier f hf α hα hE
-  have hex (h : K) : ∃ χ : AddChar K ℂ,
-      h ∈ H → α / 2 ≤ Complex.normSq
-        (fourierCoeff (fun x => (derivative f h x : ℂ)) χ) := by
-    by_cases hh : h ∈ H
-    · obtain ⟨χ, hχ⟩ := hc h hh
-      exact ⟨χ, fun _ => hχ⟩
-    · exact ⟨0, fun hmem => False.elim (hh hmem)⟩
-  choose φ hφ using hex
+  let φ (h : K) : AddChar K ℂ :=
+    if hh : h ∈ H then (hc h hh).choose else 0
+  have hφ (h : K) (hh : h ∈ H) : α / 2 ≤ Complex.normSq
+      (fourierCoeff (fun x => (derivative f h x : ℂ)) (φ h)) := by
+    simpa only [φ, dif_pos hh] using (hc h hh).choose_spec
   have hs : (α / 2) * density H ≤ derivativeSignal f H φ := by
     unfold density derivativeSignal
     rw [Finset.mul_expect]

@@ -25,6 +25,8 @@ def through_namespace(text, begin, end):
 def module_source(directory, name):
     text = (directory / f"{name}.lean").read_text()
     text = re.sub(r"^import [^\n]+\n", "", text, flags=re.MULTILINE)
+    # The assembled proof has a single module docstring in HEADER.
+    text = re.sub(r"^/-!", "/-", text, flags=re.MULTILINE)
     if name == "Good":
         text = text[:text.index("def Good (")] + "\nend E138Regularity\n"
     elif name == "TowerBudget":
@@ -66,10 +68,14 @@ cell realizes the length and density bounds in an actual host interval.
 WRAPPER = """
 theorem OMA.solution : OMA.{module}.{hyp} := by
   classical
-  intro k hk M P floor reserve prime inside _ ψ fail
+  intro k hk
+  dsimp only
+  intro M P floor reserve prime inside upper ψ
+  dsimp only
+  intro fail
   have pos : 0 < M :=
-    lt_of_lt_of_le (by positivity : 0 < 1024*k*2^k)
-      ((le_max_right (2^500) (1024*k*2^k)).trans floor)
+    lt_of_lt_of_le (by positivity : 0 < 2^500)
+      ((le_max_left (2^500) (1024*k*2^k)).trans floor)
   obtain ⟨W,len,gain⟩ := E138Regularity.Cubic.cubic_step hk ψ prime pos inside reserve fail
   exact ⟨W.start,W.step,W.len,W.positive,W.fit,len,gain⟩
 """
