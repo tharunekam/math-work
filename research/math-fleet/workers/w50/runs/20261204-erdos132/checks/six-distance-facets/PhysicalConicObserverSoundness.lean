@@ -112,7 +112,7 @@ theorem physical_observers (F : Family) (C : Diagram) (models : Modeled F C)
     change labels c=5 at l₂
     rw [l₀,l₁,l₂] at ox' oy'
     rw [l₀] at atO
-    simp only [spokeRadius,if_pos rfl,evalP,val,Int.cast_one,zero_mul,
+    simp only [spokeRadius,if_pos rfl,evalP,val,Int.cast_one,mul_zero,
       add_zero,one_mul,zero_add] at ox' oy' atO
     have xb : X b=q := by linarith only [ox']
     have yb : Y b=q := by linarith only [oy']
