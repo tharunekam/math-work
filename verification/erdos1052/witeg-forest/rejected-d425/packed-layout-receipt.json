@@ -1,0 +1,67 @@
+{
+  "session_id": "sess-20261208-2219-d425",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "files": {
+    "WitegPackedRows": "c9a26169d1462083648802e8781a47991b0c142a62298cec6bde9976de16d685",
+    "WitegPackedLayout": "1530616826b9a9e0bf25833a8b8bcdba70e1ab91433530cfcf5192cf30b81145"
+  },
+  "result": "The two literal banks match all 849 ordinary and 73 six-hole cases. The RowsClosed theorem is conditional on the original checks succeeding for every bank entry.",
+  "ordinary": 849,
+  "six_holes": 73,
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M720",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegPackedRows.olean",
+        "WitegPackedRows.lean"
+      ],
+      "seconds": 0.585,
+      "stdout": "'WitegPackedRows.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegPackedRows"
+      ],
+      "seconds": 0.462,
+      "stdout": "replaying WitegPackedRows\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M720",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegPackedLayout.olean",
+        "WitegPackedLayout.lean"
+      ],
+      "seconds": 2.092,
+      "stdout": "'WitegPackedRows.rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegPackedLayout"
+      ],
+      "seconds": 1.144,
+      "stdout": "replaying WitegPackedLayout\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

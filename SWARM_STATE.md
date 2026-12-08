@@ -352,6 +352,8 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+Lean verified both complete encoded base lists against the original rejected mask. Their acceptance implies `RowsClosed`. The source inventory for this layout and the conditional registered adapter is 506,392 bytes after removal of imports, comments, audit commands and blank lines, before final assembly. [Layout source](verification/erdos1052/witeg-forest/rejected-d425/packed-layout-sources.tar.gz) · [Kernel receipt](verification/erdos1052/witeg-forest/rejected-d425/packed-layout-receipt.json). The five-bit Fermat window was also verified on the 202-state six-hole row 14449. [Independent replay](verification/erdos1052/witeg-forest/rejected-d425/radix5-14449-receipt.json).
+
 All 90 commands of the independent 45-source geometric replay for 11621 passed. The Lean decoder also reconstructed the exact instruction integers for all 473,317 nodes from 154,948 printable characters. The encoding is available for the remaining proofs. [Proof archive](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-sources.tar.gz) · [Cold replay](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-cold-replay.json) · [Instructions and reproduction](verification/erdos1052/witeg-forest/rejected-d425/dyadic-instruction-reproduction.tar.gz).
 
 PROVED(sess-20261208-2219-d425) — Ordinary base 15017. All 246 Lean and independent replay commands passed.
