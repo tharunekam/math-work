@@ -10,7 +10,20 @@ permissions:
   contents: read
 jobs:
   geometry:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: full
+            runner: ubuntu-24.04-arm
+          - scope: spokes
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    concurrency:
+      group: w50-two-radius-${{ matrix.scope }}-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      CHECK_SCOPE: ${{ matrix.scope }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -44,6 +57,47 @@ jobs:
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean" TwoRadiusDiameterObservers.lean
+          sha256sum TwoRadiusDiameterObservers.lean | tee ../receipts/complete-source.sha256
+          if [[ "$CHECK_SCOPE" = spokes ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("TwoRadiusDiameterObservers.lean")
+          original = path.read_text()
+          required = set("""
+              Point leftPin rightPin squareDist normSq squareDist_comm sq_strict sq_equal
+              interior vertical same_half_ordered opposite_ordinates Plane xy squareDist_xy
+              zero_squareDist sq_bound sq_monotone adapt adapt_square adapt_left adapt_reflect adapt_right
+              norm_pos_of_nonzero same_circle_shadow upper_spoke_injective nearPin farPin spokeFrame
+              frame_square frame_injective frame_near frame_far oriented_indices selected_spokes_injective
+              native_chart diameter_spokes_injective diameter_matching_le_spoke_palette
+              saturated_sum saturated_spoke_differences
+          """.split())
+          public_targets = set("""
+              upper_spoke_injective oriented_indices native_chart diameter_spokes_injective
+              diameter_matching_le_spoke_palette saturated_spoke_differences
+          """.split())
+          declaration = r"^(?:private )?(?:noncomputable )?(?:theorem|def|abbrev) (\w+)\b"
+          boundaries = list(re.finditer(declaration + r"|^/--|^#print axioms|^end ", original, re.M))
+          seen = set()
+          chunks = [original[:boundaries[0].start()]]
+          for index, match in enumerate(boundaries):
+              name = match.group(1)
+              if name in required:
+                  assert name not in seen, name
+                  seen.add(name)
+                  chunks.append(original[match.start():boundaries[index+1].start()])
+          assert seen == required, required - seen
+          reports = {name: line for name, line in
+                     ((line.removeprefix("#print axioms "), line) for line in original.splitlines()
+                      if line.startswith("#print axioms "))}
+          chunks.extend(reports[name] + "\n" for name in sorted(public_targets))
+          chunks.append("\nend Erdos132.TwoRadiusDiameterObservers\n")
+          path.write_text("".join(chunks))
+          Path("../receipts/checked-declarations.txt").write_text("\n".join(sorted(seen)) + "\n")
+          PY
+          fi
+          cp TwoRadiusDiameterObservers.lean ../receipts/
           sha256sum TwoRadiusDiameterObservers.lean | tee ../receipts/module.sha256
           echo 'lake env lean -j1 -o TwoRadiusDiameterObservers.olean TwoRadiusDiameterObservers.lean' | tee ../receipts/command.txt
           set +e
@@ -61,5 +115,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: two-radius-diameter-kernel
+          name: two-radius-diameter-kernel-${{ matrix.scope }}
           path: receipts/
