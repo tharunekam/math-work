@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Pure-prime worst-case polynomial saving; bound actual weighted rainbow bicycle counts in Hall-deficient families, including balanced semiprime realized-cycle estimates. Monitor repaired finite lift and sparse modulus-75 replay; H1/deeper reduction await canonical parent and priority.",
+  "next_mathematical_goal": "Pure-prime worst-case polynomial saving; bound actual weighted rainbow bicycle counts and balanced semiprime cycles. Monitor sparse modulus-75 replay. H1 and deeper reduction are stock accepted but await canonical parent and priority; finite lift stock accepted, awaits canonical deeper reduction. Ordinary integer expansion remains open.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -98,7 +98,7 @@
     "finite_dag": "erdos711/prime-widths/HallCertificate.md",
     "kernel_lower": "erdos711/prime-widths/verified/prime59-narrow-verification.json",
     "first_hosted_finite_run": "https://github.com/tharunekam/math-work/actions/runs/47725692867",
-    "aggregate_kernel_upper": "PENDING",
+    "aggregate_kernel_upper": "PENDING; run 47731977092 completed failure, six middle cases timed out",
     "upstream_pr": null,
     "finite_source_commit": "043082fc11d444e1f051b76cf0ba8539610eabbf",
     "finite_kernel_workflow": "https://github.com/tharunekam/math-work/actions/runs/47731977092",
@@ -181,6 +181,33 @@
       ],
       "receipt": "erdos711/prime-widths/upper-kernel/sliced-k4/current-lean-slices.json",
       "whole_cardinality": "PENDING"
+    },
+    "latest_native_run": {
+      "run": 47731977092,
+      "job": 146343213875,
+      "artifact": 16095940919,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "timed_out": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
     }
   },
   "latest_stock_observation_utc": "2026-12-07T09:49Z",
@@ -718,10 +745,13 @@
   },
   "integer_expansion_reduction": {
     "source": "erdos711/kakeya/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.lean",
-    "sha256": "2912f0e486aa23aedba1e6303fd4d936f830285b45f4bbabe5ce4fed8d630578",
-    "status": "complete Lean candidate; awaiting full native checker; upstream parent PR 220990 still open",
+    "sha256": "9fd434de55b7cf6e0ae2e0aee08885d40ec7e79b644d52a9dad94c3bf4ebfaf6",
+    "status": "STOCK_ACCEPTED_WITH_EXACT_STAGED_PARENT; publication gated on canonical parent and priority",
     "key": "empty block in a chosen cycle permits one common lift preserving k,b and the neighbor cardinality",
-    "workflow": ".github/workflows/w9061559-711-integer-expansion.yml"
+    "workflow": ".github/workflows/w9061559-711-integer-expansion.yml",
+    "stock_run": 47970688484,
+    "lift_proof": "STOCK_ACCEPTED_WITH_EXACT_STAGED_REDUCTION",
+    "stock_evidence": "erdos711/submission/macos-47970688484/VERIFIED.json"
   },
   "all_shift_inverse_logarithm": {
     "theorem": "For every 0<gamma<1, F(n) <= C_gamma n^(4/3)/(log(2n))^(gamma/3), every offset, all periods 1..n",
@@ -1719,7 +1749,7 @@
     "root_proved": false
   },
   "latest_integer_expansion_stock_observation": {
-    "status": "IN_PROGRESS",
+    "status": "ACCEPTED_MACOS_STOCK_WITH_EXACT_STAGED_PREREQUISITES",
     "run": 47902974949,
     "job": 146920453139,
     "artifact": 16125647750,
@@ -1736,7 +1766,7 @@
       "Quot.sound",
       "propext"
     ],
-    "lift_verdict": "rejected by declaration lint; kernel not reached",
+    "lift_verdict": "accepted by stock kernel on repaired exact source",
     "lift_original_sha256": "1be28bf063d4085b6b99854e6fb88b1013068e6932782cd1d00a341c690c3b66",
     "repair_commit": "77c097105a795616cb3993c42bb2dd4481b7cbc2",
     "repair_sha256": "eba0c56513b6b754d3f088fe7af3b5b51296fb882a292275e24ead53759a6d61",
@@ -1745,8 +1775,9 @@
     "new_runs": [
       {
         "id": 47970688484,
-        "status": "queued",
-        "name": "Check the Erdős 711 cyclic-to-integer reduction"
+        "status": "completed success",
+        "job": 147155703371,
+        "artifact": 16134928947
       }
     ],
     "exact_cut_loss": {
@@ -1764,7 +1795,10 @@
       "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
       "exact": true
     },
-    "publication": "parent #220990 open, mergeable true at connector read; no dependent filing; signed priority not reverified"
+    "publication": "Parent #220990 open; canonical path 404; no reviews; no dependent filing, signed priority not verified",
+    "lift_accepted_sha256": "eba0c56513b6b754d3f088fe7af3b5b51296fb882a292275e24ead53759a6d61",
+    "verified_record": "erdos711/submission/macos-47970688484/VERIFIED.json",
+    "verified_record_commit": "085b3ae776ea140975a08746ab999bbdbe52c903"
   },
   "sharp_prime_shift_average": {
     "status": "WRITTEN_PROOF_EXACT_FINITE_AUDIT_NO_LEAN",
