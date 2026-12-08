@@ -1,0 +1,63 @@
+name: Check the pinned Erdős 687 analytic provider
+on:
+  push:
+    branches: [verification/erdos687-pinned-analytic-provider]
+    paths:
+      - 'research/math-fleet/workers/w9061615/analytic-21-40/provider-port/**'
+      - '.github/workflows/w9061615-analytic-provider.yml'
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '4'
+    steps:
+      - name: Check out the attributed port
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w9061615/analytic-21-40/provider-port
+      - name: Check out the exact PNT dependency
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AlexKontorovich/PrimeNumberTheoremAnd
+          ref: 55270df807213fc3584523d09e0311d7dc073ff5
+          path: pnt
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the original PNT dependencies and ported analytic theorem
+        shell: bash
+        working-directory: pnt
+        run: |
+          set -euo pipefail
+          port="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port"
+          mkdir "$GITHUB_WORKSPACE/receipt"
+          exec > >(tee "$GITHUB_WORKSPACE/receipt/build.log") 2>&1
+          lean --version
+          python3 "$port/cache_roots.py" "$PWD" > "$GITHUB_WORKSPACE/receipt/cache-roots.txt"
+          mapfile -t roots < "$GITHUB_WORKSPACE/receipt/cache-roots.txt"
+          test "${#roots[@]}" -gt 0
+          lake exe mathlib/cache get "${roots[@]}"
+          lake build PrimeNumberTheoremAnd.StrongPNT
+          lake env python3 "$port/verify.py" --pnt "$PWD" --out "$GITHUB_WORKSPACE/receipt"
+      - name: Preserve compiler output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pinned-provider-receipt
+          path: |
+            receipt/*.log
+            receipt/*.json
+            receipt/cache-roots.txt
+          if-no-files-found: ignore
