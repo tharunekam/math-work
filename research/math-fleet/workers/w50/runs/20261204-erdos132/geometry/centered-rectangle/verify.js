@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs'),A=require('./word-classes.js'),R=require('./radial-fields.js'),V=require('./rank-three.js'),O=require('./variable-complete.js'),T=require('./hex-three-radii.js'),H=require('./hex-terminal.js');
+function read(s){return JSON.parse(fs.readFileSync(__dirname+'/'+s+'.json'));}
+function components(hex,recompute){const S=A.setup(hex),prefix=hex?'hex':'variable',step=hex?1000:4000,four=recompute?R.run(hex):read(prefix+'-rank-four'),three=[];
+ if(four.pairs!==S.pairs.length||four.hits.length||four.stats.rank4+four.rank3.length+four.rank2.length!==four.pairs)throw Error('missing rank branch');
+ for(let i=0;i<S.pairs.length;i+=step){const q=recompute?V.batch(S,i,Math.min(i+step,S.pairs.length)):read(prefix+'-r3-'+String(i).padStart(5,'0'));if(q.start!==i||q.end!==Math.min(i+step,S.pairs.length)||q.rows.some(x=>x.hits.length))throw Error('unverified bivariate chart');three.push(q);}
+ return {S,four,three};}
+function run(recompute=false){const generic=components(false,recompute),variable=O.finish(generic.S,generic.four,generic.three);
+ const {S,four,three}=components(true,recompute),pending=[...new Set([...four.rank2,...four.wild,...three.flatMap(q=>q.rows.filter(r=>r.wild||r.curves.length)).map(q=>q.i)])].sort((a,b)=>a-b);
+ if(pending.join()!==T.pairs().join())throw Error('third-radius pair list differs');
+ const triples=recompute?T.batch(S,0,pending.length):read('hex-three-radii');if(triples.hits.length||triples.start!==0||triples.end!==pending.length||triples.pairCount!==pending.length)throw Error('missing third radius');
+ const results=[];for(let i=0;i<triples.wild.length;i+=5){const q=recompute?H.batch(S,triples.wild,i,Math.min(i+5,triples.wild.length)):read('hex-terminal-'+String(i).padStart(2,'0'));if(q.start!==i||q.end!==Math.min(i+5,triples.wild.length)||q.out.length!==q.end-q.start||q.out.some((r,j)=>r.j!==i+j||r.index!==triples.wild[i+j].index||r.result.some(v=>v.hits?.length)))throw Error('terminal coverage');results.push(...q.out.flatMap(z=>z.result));}
+ const byType=Object.fromEntries([...new Set(results.map(x=>x.type))].map(k=>[k,results.filter(x=>x.type===k).length]));
+ return {variableAngles:{pairPatterns:variable.pairs,rankFour:variable.rankFour.rank4,rankThree:variable.rankThree,rankTwo:variable.rankTwo.length,isolatedBivariate:variable.isolatedBivariate,freeRankFour:variable.unrestrictedEighth.length,conjugateFreeCompletions:variable.algebraicEighth.length},hexagonalAngle:{twoRadiusPatterns:S.pairs.length,rankFour:four.stats.rank4,rankThree:four.rank3.length,rankTwo:four.rank2.length,thirdRadiusPairs:pending.length,thirdRadiusRanks:triples.ranks,terminalCharts:triples.wild.length,terminalPhysicalChecks:byType,conicRootProducts:results.filter(x=>x.type==='conic').reduce((n,x)=>n+(x.boxes||0),0),unresolved:0},excludedOrderAtLeast:17,maximumDistances:8,maximumCollinear:3,maximumConcyclic:4};}
+if(require.main===module)console.log(JSON.stringify(run(process.argv.includes('--recompute')),null,2));module.exports={run};
