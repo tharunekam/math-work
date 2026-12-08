@@ -1,0 +1,19 @@
+{
+  "session": "sess-20261208-2119-7fdfd7",
+  "branch_claim": "529ac5f262a5c65467c3c66f9e706e1bd5b4035c",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "commands": [
+    "lean -DwarningAsError=true -o CertifiedLogRotation.olean CertifiedLogRotation.lean",
+    "LEAN_PATH=. leanchecker CertifiedLogRotation",
+    "LEAN_PATH=. lean -DwarningAsError=true AuditRotation.lean",
+    "python3 verify.py"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Finite modular rotation, both ranges and hits. Full registered H2 remains open."
+}

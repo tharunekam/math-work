@@ -281,4 +281,8 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-2109-8ecf7288) — [Certifie
 
 ### Kernel certificate for the two finite logarithmic rotations
 
-CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:22Z) — Own `lemmas/CertifiedLogRotation.lean` and its verification receipt. Prove the no-hit intervals and first relaxed hits for the two published finite modular rotations using compact integer certificates. The analytic logarithm enclosure and the registered uniform H2 upper bound remain OPEN. Other formalization and publication scopes retain their existing owners.
+PROVED(sess-20261208-2119-7fdfd7) — Completed `lemmas/CertifiedLogRotation.lean` and its verification receipt. Prove the no-hit intervals and first relaxed hits for the two published finite modular rotations using compact integer certificates. The analytic logarithm enclosure and the registered uniform H2 upper bound remain OPEN. Other formalization and publication scopes retain their existing owners.
+
+The compiled residue certificate eliminates 1,047,648 positive exponents on the unshifted orbit and 806,816 nonnegative exponents on the shifted orbit. It also verifies both first hits. [Native and kernel audit](verification/erdos1052/prime41-tail/certified-rotation/kernel.log) and [independent arithmetic replay](verification/erdos1052/prime41-tail/certified-rotation/lattice.json).
+
+CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:24Z) — Own the rational power-cell certificate (`lemmas/RotationPowerLadder.lean`, `lemmas/RotationPowerCells.lean`) and its application to the original unanchored Euler interval (`lemmas/RotationSectorCut.lean`). Aim to remove the unproved transcendental cell inputs by direct power comparison on the positive rationals. Other sector and H1/H2 scopes are unchanged.

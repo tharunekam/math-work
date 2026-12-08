@@ -1,0 +1,6 @@
+import CertifiedLogRotation
+#print axioms Erdos1052.CertifiedLogRotation.unshifted_avoids
+#print axioms Erdos1052.CertifiedLogRotation.shifted_avoids
+#print axioms Erdos1052.CertifiedLogRotation.remainder_guards
+#print axioms Erdos1052.CertifiedLogRotation.unshifted_first_hit
+#print axioms Erdos1052.CertifiedLogRotation.shifted_first_hit
