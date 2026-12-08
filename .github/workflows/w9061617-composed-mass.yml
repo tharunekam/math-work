@@ -7,9 +7,14 @@ on:
       - 'research/math-fleet/workers/w9061617/analytic/MassFromSignedReduction.lean'
       - 'research/math-fleet/workers/w9061617/verification/check_mass_bridge.py'
       - 'research/math-fleet/workers/w9061617/analytic/check_composition.py'
+      - 'research/math-fleet/workers/w9061617/analytic/DirectTrivialPair.lean'
+      - 'research/math-fleet/workers/w9061617/analytic/InitialBCurvature.lean'
       - 'research/math-fleet/workers/w9061617/analytic/compose_clean_fork.py'
 permissions:
   contents: read
+concurrency:
+  group: w9061617-composed-kernel
+  cancel-in-progress: true
 jobs:
   kernel:
     runs-on: windows-2025-vs2026
