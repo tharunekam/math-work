@@ -1567,6 +1567,60 @@
       },
       "conclusion": "For beta = omega1^(omega+2), a rayless ordered graph of type at least beta whose finite-degree pruning is empty after finitely many rounds admits an independent copy of beta. Lean manuscript awaiting pinned kernel replay.",
       "root_fully_proved": false
+    },
+    "every_induced_ordered_copy": {
+      "head": "054d72464cbb125ab8b1a2cbc48b97ce94de4217",
+      "frozen": "7b1ae52526b5e23aa2d1f6c326017d735457c158",
+      "native_workflow_head": "7c590c9a099a8b83407f97efa316eaadc267d78b",
+      "native_run": 47974666360,
+      "files": [
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/DegreePruning.lean",
+          "57480f4f797037fb8fc960a7068439ea338c2055"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/FiniteSeparatorPruning.lean",
+          "dd2594f799e62ad6dad1e36dfff91b824f9e75f3"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/HereditaryPruningSpectrum.lean",
+          "d62478517a385fdbe43fa1c7f2968aa555659985"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/LocalPruningPersistence.lean",
+          "1da9db90fb67fed5bbe9f66e99b6afc37c9b6106"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/PrincipalSeparatorObstruction.lean",
+          "934831e686ddb6c243dee8ac8fde37bb2ebbab84"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/PruningRealization.lean",
+          "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/PruningSpectrum.lean",
+          "98fbe30f721d9d383808cbde88e5fcc1e27fc3f7"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/README.md",
+          "b488ee82f2576be1109303f8cd9e36e5b565e74c"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/RaylessDegreeBounds.lean",
+          "149b3ab009d95d38d30e76745d0ba9328c48280d"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/finite-checks.json",
+          "1e37b64c730f43fd3458e68dbe26f1e9e5da3f16"
+        ],
+        [
+          "research/math-fleet/workers/w852/research/degree-pruning-spectrum/pruning.mjs",
+          "1adda15869f1c5c9f16ca1d67db62b5c6337a51f"
+        ]
+      ],
+      "gate": "pending",
+      "theorem": "For beta = omega1^(omega+2), a smaller order type at a finite stage of pruning all vertices of countable degree implies an independent copy of beta. If a principal type is missing, every induced ordered copy retains its full order type at each finite stage at every eligible regular threshold."
     }
   },
   "latest_publication_audit": {
@@ -1748,71 +1802,107 @@
     }
   },
   "first_solver_selection": {
-    "problem": "oeis-a075788.R1.H3.R1.H2",
-    "state": "Preselection, no claim yet",
-    "claims": {
-      "targets": [
-        "Erdos86.erdos_86.R1.H2.R1.H2.R1.H2",
-        "mo-258842.R1.H1.R1.H2",
-        "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1",
-        "oeis-a075788.R1.H3.R1.H2",
-        "mo-160945"
+    "id": "oeis-a075788.R1.H3.R1.H2",
+    "worker": "w9061600",
+    "initial": "d2fd92961168c5ee633467f014470837fe4abe3b",
+    "guard": "1e08c01539182ddf35ee4699ac07b877b69a0ade",
+    "state": "IN_PROGRESS",
+    "source": {
+      "worker_commit": "6bea58c9c59322756fb694bb3c786679f42a604c",
+      "path": "research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean",
+      "blob": "96ebdbd4f3515413ec0be30950cc1d1298ba0ecb",
+      "sha256": "154054a0194396ec7f4a0173fb8392307ea49a5b38a1928c23149fa19b9bd798",
+      "bytes": 45544,
+      "canonical_base": "49f5961cc4906a97cf7a8c30eff3059c12d767cc",
+      "kernel_status": "PENDING",
+      "exact_target": "OMA.R_oeis_a075788_R1_H3_R1.H2",
+      "theorem": "OMA.solution",
+      "holes": 0,
+      "approved_axioms_to_check": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ],
-      "workers": 313,
-      "distinct_claim_blobs": 1026,
-      "claim_locations": 1135,
-      "matching_claim_text": {
-        "Erdos86.erdos_86.R1.H2.R1.H2.R1.H2": [],
-        "mo-258842.R1.H1.R1.H2": [],
-        "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1": [],
-        "oeis-a075788.R1.H3.R1.H2": [],
-        "mo-160945": []
-      },
-      "operations": {
-        "agent-operations": {
-          "head": "85226150c42fe97bb93dc6f7d05c6b411a403965",
-          "path": "research/agent-operations/CONTROL.json",
-          "blob": "41f214a4bc36019c2ce7585b1816ff0f56facdc4",
-          "exact": {
-            "Erdos86.erdos_86.R1.H2.R1.H2.R1.H2": {},
-            "mo-258842.R1.H1.R1.H2": {},
-            "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1": {},
-            "oeis-a075788.R1.H3.R1.H2": {},
-            "mo-160945": {}
-          }
+      "source_delta": "The coefficient scaling explicitly casts the natural quotient n/24 into the integers.",
+      "native_run": 47974183775,
+      "jobs": [
+        {
+          "id": 147167400871,
+          "name": "stock (rapid, ubuntu-slim, 15)",
+          "status": "in_progress",
+          "conclusion": null,
+          "lint_step": true
         },
-        "math-fleet-control": {
-          "head": "e75707bbfd2e3181564366b1d6b23a42e8cdd36a",
-          "path": "research/math-fleet/CONTROL.json",
-          "blob": "dc5aaa2767f7e41ea322520ac005380ab502a030",
-          "exact": {
-            "Erdos86.erdos_86.R1.H2.R1.H2.R1.H2": {},
-            "mo-258842.R1.H1.R1.H2": {},
-            "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1": {},
-            "oeis-a075788.R1.H3.R1.H2": {},
-            "mo-160945": {}
-          }
+        {
+          "id": 147167401190,
+          "name": "lint",
+          "status": "queued",
+          "conclusion": null,
+          "lint_step": false
+        },
+        {
+          "id": 147167401264,
+          "name": "stock (extended, ubuntu-26.04, 100)",
+          "status": "queued",
+          "conclusion": null,
+          "lint_step": false
         }
+      ],
+      "original_official_lint": {
+        "source": "ecef879b06868df6328002010df4d3e08c145f08",
+        "run": 47972608971,
+        "job": 147162166856,
+        "artifact_id": 16128209242,
+        "status": "success"
       },
-      "worker_refs_moved_during_read": {}
+      "exact_current_inputs": [
+        {
+          "path": "tools/check.sh",
+          "git_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+          "same": true
+        },
+        {
+          "path": "tools/lint.py",
+          "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+          "same": true
+        },
+        {
+          "path": "tools/oma_audit.lean",
+          "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+          "same": true
+        },
+        {
+          "path": "statements/oeis-a075788.lean",
+          "git_blob": "395f64b2cabebfe67a520baa624b89d42cb4506f",
+          "same": true
+        },
+        {
+          "path": "reductions/oeis-a075788.R1.lean",
+          "git_blob": "4e14028fc0650c0bd5022abb04ac94d69da96ff0",
+          "same": true
+        },
+        {
+          "path": "reductions/oeis-a075788.R1.H3.R1.lean",
+          "git_blob": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+          "same": true
+        }
+      ]
     },
-    "desk": {
-      "id": "oeis-a075788.R1.H3.R1.H2",
-      "proofFile": "proofs/oeis-a075788.R1.H3.R1.H2.lean",
-      "liveAgents": 0,
-      "solution": null,
-      "solved": false,
-      "blocked": false,
-      "refuted": false,
-      "status": null,
-      "validated": true
-    },
-    "original_author_audit": "2397d1d8ff5b924250661ecfc0770b76d3c3a7f8",
-    "outstanding_audit": 47969449075,
-    "other_live_site_owners": [
-      "Erdos86.erdos_86.R1.H2.R1.H2.R1.H2",
-      "mo-258842.R1.H1.R1.H2"
-    ],
-    "original_author_reserves": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1"
+    "latest_worker_state": "5d8c83860fcea5009dd213ebe9c08b994729ac4b",
+    "coverage": {
+      "run": 47969449075,
+      "branches": 274,
+      "upstream_and_fork_pr_heads": 692,
+      "exact_competing_paths": 0
+    }
+  },
+  "additional_historical_native_receipts": {
+    "working_pr": 529,
+    "merge": "f5fce73f5cc64ec6dfc277d9b9fa4693719b5079",
+    "worker_archive": "d24c0100d1b5ed0b593cc08bf6fc5ad5f632a9de",
+    "original_stock_accepted": 15,
+    "exact_source_snapshots": 45,
+    "existing_file_specific_receipts": 5,
+    "ready_conflicts": 0
   }
 }
