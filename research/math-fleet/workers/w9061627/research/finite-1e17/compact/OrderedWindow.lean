@@ -52,6 +52,37 @@ theorem ordered_window {p : ℕ} (hl : 56121610 < p) (hu : p ≤ bound)
   rw [offset]
   exact ⟨v*e-a,weight⟩
 
+private theorem small_mask_indices :
+    (List.range 202).all (fun k =>
+      if SierpinskiFiniteRange17.passes (headMasks++tailMasks) (278460*k+1)
+      then decide (k=0) else true) = true := by decide +kernel
+
+/-- A separate finite kernel calculation excludes all small nonunit survivors
+that could violate the size conditions on an ordered certificate. -/
+theorem nonunit_large {p : ℕ} (hunit : p≠1) (base : p%278460=1)
+    (masks : SierpinskiFiniteRange17.passes (headMasks++tailMasks) p = true) :
+    56121610 < p := by
+  by_contra! hsmall
+  have form : p = 278460*(p/278460)+1 := by
+    simpa only [base,Nat.add_comm 1] using (Nat.mod_add_div p 278460).symm
+  have hk : p/278460 < 202 := by omega
+  have check := List.all_eq_true.mp small_mask_indices (p/278460) (List.mem_range.mpr hk)
+  have hpass : SierpinskiFiniteRange17.passes (headMasks++tailMasks)
+      (278460*(p/278460)+1) = true := by
+    rw [←form]
+    exact masks
+  have zero : p/278460=0 := by simpa [hpass] using check
+  omega
+
+/-- Every nonunit survivor has the complete ordered and weighted certificate. -/
+theorem ordered_nonunit_window {p : ℕ} (hunit : p≠1) (hu : p≤bound)
+    (base : p%278460=1)
+    (masks : SierpinskiFiniteRange17.passes (headMasks++tailMasks) p = true) :
+    ∃ x y z u w : ℕ, 0<x ∧ x<y ∧ y<z ∧ 5*x*y*z=p*(x*y+x*z+y*z) ∧
+      p<5*x ∧ 5*x≤3*p ∧ u ∣ x ∧ w ∣ x ∧ (5*x-p) ∣ u+p*w :=
+  ordered_window (nonunit_large hunit base masks) hu base masks
+
 end SierpinskiBitmapRange17
 
 #print axioms SierpinskiBitmapRange17.ordered_window
+#print axioms SierpinskiBitmapRange17.ordered_nonunit_window
