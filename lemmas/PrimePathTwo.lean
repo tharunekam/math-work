@@ -45,7 +45,7 @@ private theorem small {a b p : Nat} (ss : List Step) (ha : 0 < a) (hp : 1 < p)
 private theorem large {a b p : Nat} (ss : List Step) (hp : 0 < p)
     (h : (b*3)*p ≤ (a*2)*(p+1)) : Gap a b p ss := by
   right
-  apply Nat.le_of_mul_le_mul_right (a := p) _ hp
+  refine Nat.le_of_mul_le_mul_right ?_ hp
   calc
     _ = eulerDenominator p ss*((b*3)*p) := by ac_rfl
     _ ≤ eulerDenominator p ss*((a*2)*(p+1)) := Nat.mul_le_mul_left _ h
