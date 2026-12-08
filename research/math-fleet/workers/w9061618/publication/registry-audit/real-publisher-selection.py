@@ -18,6 +18,7 @@ reg=Path("registry").resolve()
 revision=api["checkout_commit"](root,"HEAD")
 registry=api["checkout_commit"](reg,"HEAD")
 registry_rows=list(api["archived_ready"](reg,registry))
+print("REAL_ARCHIVE_INTAKE",registry,len(registry_rows),flush=True)
 expected=set(cfg["w27"]["files"])|set(cfg["w406"]["files"])
 chosen=[row for row in registry_rows if row["path"] in expected]
 assert {r["path"] for r in chosen}==expected
@@ -50,3 +51,6 @@ for name,endpoint,extra in [("signed","queue",{}),("public_other","pending",{"by
     print("FIRST_PARTY",name,json.dumps(value,separators=(",",":")),flush=True)
 (out/"canonical-release.json").write_text(json.dumps(data,indent=2)+"\n")
 print("CANONICAL_RELEASE",json.dumps(data,separators=(",",":")),flush=True)
+assert len(registry_rows) == len({row["path"] for row in registry_rows}) == 150
+assert not held, held
+assert set(ordered)==expected, (ordered,expected)
