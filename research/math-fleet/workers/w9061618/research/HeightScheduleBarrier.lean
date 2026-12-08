@@ -60,7 +60,7 @@ private theorem decrease_on_block {v : ℕ → ℝ} {a : ℝ} {K : ℕ}
   have endp := blockSum K le_rfl
   have total : (K:ℝ)*b=d/6 := by
     dsimp only [b]
-    field_simp [ne_of_gt Kpos] <;> ring
+    field_simp [ne_of_gt Kpos]
   rw [total,←two_mul] at endp
   exact endp
 
