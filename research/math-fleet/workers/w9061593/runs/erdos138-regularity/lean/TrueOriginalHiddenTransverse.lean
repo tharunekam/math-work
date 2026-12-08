@@ -12,7 +12,7 @@ theorem actual_pair_sums_are_physical_averages {Z V : Type*} [Fintype Z] [AddCom
       𝔼 y : Z, ∑ l : V, (μ (y,l):ℂ)*(μ (z-y,v-l):ℂ) := by
   classical
   rw [normalizedPairSums,Fintype.sum_prod_type,Fintype.expect_eq_sum_div_card]
-  simp only [Complex.ofReal_div,Complex.ofReal_natCast,Complex.ofReal_sum,Complex.ofReal_mul,Prod.mk_sub_mk]
+  simp only [Complex.ofReal_div,Complex.ofReal_natCast,Complex.ofReal_sum,Complex.ofReal_mul]
 
 theorem integrated_half_is_true_filtered_row {p : ℕ} [Fact p.Prime] {I : Type*} [Fintype I]
     (μ : ZMod p × (I → ZMod p) → ℝ) (u : Fin 4096 → ZMod p) (w : Fin 4096 → (I → ZMod p))
