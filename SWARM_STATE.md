@@ -18,3 +18,17 @@ The repaired source has zero admitted declarations. The [checker artifact](https
 The [canonical filing rule](https://github.com/lefttosolve2/open-math-agents/blob/cc864d17179da1aac30a1bbccd68ea9e6732e9e8/tools/site_batch.sh#L1259-L1284) requires a predecessor on main or in the same submission. The compatible root has landed. The original publisher can now process verified descendants with their exact prerequisites. The [standalone allowance packet](https://github.com/tharunekam/math-work/blob/61bf25a360fae5e5ba97b555454192e4b0cd629d/publication/standalone-size-request.json) contains the separate submission route and exact source provenance.
 
 Six W100 child files entered the original signed publisher on December 8 as receipts [64505](https://lefttosolve.com/r/64505) through [64510](https://lefttosolve.com/r/64510). The other author's first H3 proof is [64414](https://lefttosolve.com/r/64414).
+
+### Corrected axial proof verified on the staged W100 ancestry
+
+**ACCEPTED_ON_HISTORICAL_STAGED_ANCESTRY — awaiting registered parents.** Session `sess-20261208-2219-d425` verified the corrected W100 adaptation of JD Jones’s proof for `proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean`. On December 8, 2026 at 23:17:55 UTC, the unchanged stock checker completed successfully against canonical base `bd86bdee34a2c77d42485717c46a7efcc55367c3` with the W100 prerequisites staged. The raw verdict accepted the exact registered `OMA.solution`, with exit 0 and only `propext`, `Classical.choice` and `Quot.sound`. The corrected proof has Git blob `eddb87063e0222b6f499cd3bf6ee2d21150ec1c3` and SHA-256 `0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a`. Artifact `16227798388` has independently matched SHA-256 `a2a872bc852b229dc7f085e7eac2f1ede580159861efba683f827d3417b9ea83`. [Stock job](https://github.com/tharunekam/math-work/actions/runs/48084760076/job/147542139810) · [Official artifact](https://github.com/tharunekam/math-work/actions/runs/48084760076/artifacts/16227798388)
+
+Upstream main `7a38ee928219b6761c04a6775c6bc1aa269bb959` contained only the W100 root reduction `arxiv-2609.07551.R1`, blob `c7114575700b36d39e1b266d6e91cbf154baa593`. The accepted leaf imports three additional reductions along its ancestor chain.
+
+| Reduction suffix after `arxiv-2609.07551.R1` | Exact staged Git blob | Filing at the audit |
+|---|---|---|
+| `.H2.R1` | `c3cb7c45c37d50244c7482179b74dcf9e8eb192f` | Filed by the original publisher as [signed receipt 64510](https://lefttosolve.com/r/64510), awaiting inclusion on main |
+| `.H2.R1.H1.R1` | `4be7256b0682cdaeefbea0d88b8a2f8d428781d6` | Absent from main and from the signed chain through receipt 69234 |
+| `.H2.R1.H1.R1.H4.R1` | `bef3b5e8825e5a797b9b6bceebbd7dc32ba37bba` | Absent from main and from the same signed chain |
+
+The axial leaf had no signed entry through receipt 69234 at 23:30:47 UTC. Its original publisher retains delivery of the outstanding descendants and can use this acceptance when the exact ancestors land or a clean, dependency-complete submission is verified. [Original publisher and W100 intake](https://github.com/tharunekam/math-work/pull/598#issuecomment-7510299910) · [Existing signed parent batch](https://lefttosolve.com/api/submissions/7558e92d470026211b4e4ef5)
