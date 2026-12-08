@@ -10,7 +10,7 @@ import sys
 
 workspace, work, receipt = [Path(arg).resolve() for arg in sys.argv[1:4]]
 scope=sys.argv[4] if len(sys.argv)>4 else "general"
-if scope not in {"general","preflight","cycle","twelve","models","five"}:
+if scope not in {"general","preflight","cycle","twelve","models","five","capped"}:
     raise ValueError("unknown proof scope: "+scope)
 full=scope in {"general","twelve","five"}
 root = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
@@ -73,7 +73,7 @@ general=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundar
 geometry=["NonagonCubicSound","NonagonRowRecovery","NonagonMeasured"]
 joined=["NonagonArchive","NonagonPhysical"]
 models=["TwelveEightObstruction","TwelveMeasured","TwelveEightAtlas","TwelveNinePhysicalFrequency","TwelveNineAtlas","TwelveEightAndSparseNine","TwelveAllModels","TwelveRechart"]
-new={"models":models,"five":["TwelvePaletteReduction","TwelvePhysicalInputs","TwelveFiveColours"],"general":general,"preflight":geometry,"cycle":geometry+joined,
+new={"capped":["CappedElevenMeasured","CappedElevenRechart","CappedElevenPrefix","CappedSevenObstruction","CappedSevenAtlas","Capped52FieldRoots"],"models":models,"five":["TwelvePaletteReduction","TwelvePhysicalInputs","TwelveFiveColours","TwelveDeletedDiameter"],"general":general,"preflight":geometry,"cycle":geometry+joined,
      "twelve":general+geometry+joined+["RareDiameterTwelve"]}[scope]
 for name in general+["RareDiameterTwelve"]:
     sources[name]=own/"certificates/integration"/(name+".lean")
