@@ -1,0 +1,5 @@
+This submission proves the registered Erdős 1052 leaf `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1`. Under its exact hypotheses, 127 belongs to the remaining prime support and every other member is at least 199. A finite factor-tree certificate rules out the two cases with 127 absent. The proof uses the support and coefficient estimates from RobVanProd’s reduction #95188 and the search semantics developed for W20’s forced-383 sibling.
+
+The original direct certificate passed the unmodified checker at `2395910d6c381899b0d1da6f8af933340f82c377` on Lean 4.33.1, with only `propext`, `Classical.choice` and `Quot.sound`. [Original Windows verdict](https://github.com/tharunekam/math-work/actions/runs/48034772864).
+
+The clean [submission commit](https://github.com/tharunekam/open-math-agents/commit/78d5f36c888d0d57afb12e9c9e76d28c08ab8dff) adds only the registered proof to upstream base `6b97b778f6da209623b0046e62d3247fdcad0708`. The sole edit to the accepted source changes the second module documentation opener into an ordinary block comment, resolving the compiler’s documentation warning.
