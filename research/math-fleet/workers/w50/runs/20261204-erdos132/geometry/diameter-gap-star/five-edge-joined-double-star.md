@@ -1,0 +1,15 @@
+# Five-edge joined double stars at every order
+
+Let the diameter graph consist of two nonempty proper stars joined by the diameter between their centers, together with isolated vertices. Every finite planar configuration of this type with at least five diameter edges has two distances occurring at most as often as the number of sites. The case of exactly five follows from one missing intersection of two unit circles in the final branch of the [four-switch reduction](five-joined-diameters-four-switches.md). The [uniform six-edge argument](all-joined-double-stars-six-diameters.md) treats all greater edge counts.
+
+Normalize the second distance to one. Write (n) for the number of sites, (d) for the number of diameter edges, (D>1) for their length, and (m) for the number of unit pairs. Let (a,c) be the joined hubs and (u,v) the highest proper leaf in each family. Assume a common unit neighbor (x) exists, no hub is unit from a proper leaf, and every ordinary unit pair contains (x). This includes the sole five-edge case left by the four-switch reduction.
+
+The ordinary sites excluding (x) form a set (T) of cardinality (n-d-2). Their unit pairs to the rest of the configuration have centers among (a,c,u,v,x). The point (x) is at distance one from (a,c) and strictly closer than one to both (u,v). For completeness, choose the side of the diameter (ac) containing the proper leaves. Their polar angles from the opposite hub are in ((0,\lambda]), where (\lambda=2\arcsin(1/(2D))). The common (x) lies on this same side with polar angle (\gamma=\arccos(D/2)) about (a). The opposite-side unit intersection is farther than one from every positive-angle (a)-leaf. We have (D\le\sqrt{3}) by the crossed-diameters midpoint identity, so (D^2(4-D^2)>1) for (1<D\le\sqrt{3}). Therefore (\lambda<2\gamma). Each proper-leaf angle differs from (\gamma) by strictly less than (\gamma), proving the two strict distance bounds by the cosine rule and reflection.
+
+Apply the equal-disk boundary incidence bound to the **enlarged** sample (T\cup\{x\}) in the five closed unit disks centered at (a,c,u,v,x). For a finite sample (S) in (k) equal disks the number of incidences with defining circles is at most (|S|+k). Here (x) lies on two of the defining circles, and in the interior of the other three. Removing it subtracts two incidences and only one point. It follows that the incidences of (T) are at most (|T|+4). This directly accounts for the unoccupied intersection of the circles about (a,c); no general-position assumption is required.
+
+Adding the two unit edges (xa,xc) and the at most one unit edge between proper leaves gives
+
+    m ≤ |T| + 4 + 2 + 1 = n + 5 − d.
+
+For (d=5) this gives (m\le n), in addition to the rare diameter. All five-edge cases with an ordinary unit pair have now been covered. The complementary five-edge case without an ordinary unit pair has the complete shorter-distance and certified ten-length arguments in the four-switch reduction. Thus the entire joined double-star family with (d\ge5) satisfies the ordinary assertion. This is a geometric reduction for the ongoing unrestricted Erdős 132 problem.
