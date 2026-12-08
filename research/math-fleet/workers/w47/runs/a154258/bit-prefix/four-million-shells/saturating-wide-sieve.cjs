@@ -1,0 +1,7 @@
+function wideMultiplicity(B,order,start=0){
+ const sz=Math.floor(B/8)+1,bytes=new Uint8Array(sz);bytes.fill(170);bytes[0]&=~2;for(let p=3;p*p<=B;p+=2){if(!(bytes[p>>3]&(1<<(p&7))))continue;for(let k=p*p;k<=B;k+=p+p)bytes[k>>3]&=~(1<<(k&7))}
+ if((B&7)!==7)bytes[sz-1]&=(1<<((B&7)+1))-1;
+ const P=BigInt("0x"+bytes.reverse().toHex()),mask=(1n<<BigInt(B+1))-1n,levels=Array(order+1).fill(0n);levels[0]=mask;const f=[0,1];while(f.at(-1)<B)f.push(f.at(-1)+f.at(-2));const uniq=new Map;
+ for(let j=2;f[j]*f[j]<=B;j++)for(let i=2;f[i]+f[j]*f[j]<=B;i++){if(f[i]%2===0&&f[j]%2===0)continue;let d=f[i]+f[j]*f[j];if(!uniq.has(d))uniq.set(d,[i,j])}const shifts=[...uniq.keys()].sort((a,b)=>a-b);for(const d of shifts){const s=(P<<BigInt(d))&mask;for(let i=order;i>=1;i--)levels[i]|=levels[i-1]&s}
+ const pbytes=bytes.reverse(),isPrime=x=>x>=3&&Boolean(pbytes[x>>3]&(1<<(x&7)));const arr=[];for(let i=1;i<=order;i++){const lack=mask^levels[i],hex=lack.toString(16);let out=[];for(let j=hex.length-1;j>=0;j--){let nn=parseInt(hex[j],16);if(!nn)continue;for(let q=0;q<4;q++)if(nn&(1<<q)){let n=(hex.length-1-j)*4+q;if(n>=start)out.push(n)}}const last=hex==="0"?-1:(hex.length-1)*4+Math.floor(Math.log2(parseInt(hex[0],16)));let ws=shifts.filter(d=>isPrime(last-d)).map(d=>[last-d,...uniq.get(d)]);arr.push({multiplicity:i,last_exception:last,exceptions_in_new_range:out.length,last_exception_witnesses:ws,exceptions:out.slice(-100)})}return{upper:B,start,count:B-start+1,shift_count:shifts.length,results:arr}}
+console.log(JSON.stringify(wideMultiplicity(64000000,5,4004001)));
