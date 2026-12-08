@@ -1,0 +1,56 @@
+{
+  "module": "SunFifteenAvoidance",
+  "source_sha256": "095122e70f8beeee9a308417b0214e037dcc4c498af0d9fbd56f17ccec57f73f",
+  "started_utc": "2026-12-08T14:46:35.840768+00:00",
+  "official_linux_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "axiom_audit_input": "import SunFifteenAvoidance\n#print axioms SunFifteenAvoidance.special_bound\n#print axioms SunFifteenAvoidance.ordinary_bound\n#print axioms SunFifteenAvoidance.nine_labels\n#print axioms SunFifteenAvoidance.avoid\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_including_lock": 4.636
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunFifteenAvoidance.olean",
+        "SunFifteenAvoidance.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 5.982
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunFifteenAvoidance"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_lock": 4.522
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunFifteenAvoidance.special_bound' depends on axioms: [propext, Quot.sound]\n'SunFifteenAvoidance.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenAvoidance.nine_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFifteenAvoidance.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_including_lock": 8.497
+    }
+  ],
+  "olean_sha256": "b313454c56693d4da85eb1c09d70735804fbed3eed520f847a02de86adb1a426"
+}
