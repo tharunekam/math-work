@@ -1,0 +1,117 @@
+name: Stock kernel check for the forced prime 127 using proper factors
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-force127-factors.yml
+      - verification/erdos1052/force127/proof-factor.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 160
+    env:
+      CLEAN_CASE: force127
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/force127
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 199c20b209870cb0c3ef326eb6412c9c875763af
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 69023e111cd1c1d849f9a9a0682a599400293085
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/clean-stock-windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check the candidate and restore the pinned project with the W852 harness
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import hashlib, json, runpy, subprocess, sys
+          from shutil import copyfile
+          area = Path('harness/research/math-fleet/workers/w852/publication/clean-stock-windows')
+          src = Path('evidence/verification/erdos1052/force127/proof-factor.lean')
+          spec = {
+              'proof': 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean',
+              'target': 'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H1',
+              'formal': '9097e2f90e66d2f6244209cb1c07f7120d17ec53',
+              'mathlib': '0df444a360eaa60ab8c11dca51a86af692955474',
+              'kernel': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
+          }
+          assert hashlib.sha256(src.read_bytes()).hexdigest() == '431bfcc63af1ce43de9238503f06a0174897f8757a9d2dc790d360b3a401a090'
+          root = Path('canonical')
+          assert subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip() == '199c20b209870cb0c3ef326eb6412c9c875763af'
+          target = root / spec['proof']
+          target.parent.mkdir(exist_ok=True)
+          copyfile(src, target)
+          (area / 'force127.json').write_text(json.dumps(spec),encoding='utf-8')
+          api = runpy.run_path(str(area / 'prepare.py'))
+          result = Path('result')
+          lint = subprocess.check_output([sys.executable,'-I','tools/lint.py',spec['proof'],'data/catalog.json'],cwd=root)
+          (result / 'lint.json').write_bytes(lint)
+          checked = json.loads(lint)
+          assert checked['ok'] and checked['target'] == spec['target']
+          api['prepare_formal']()
+      - name: Install the POSIX tools for the official checker
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run the canonical checker and audit the resulting theorem
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w852/publication/clean-stock-windows/check.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: force127-factors-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
