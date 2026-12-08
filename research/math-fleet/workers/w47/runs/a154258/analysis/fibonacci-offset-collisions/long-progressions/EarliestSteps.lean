@@ -894,22 +894,23 @@ private def row : ℕ → Bool × ℕ × ℕ × ℕ
   | _ => (false,0,0,0)
 
 private def Valid (d len : ℕ) : Prop :=
-  let (square,i,j,t) := row d
+  let w := row d
+  let i := w.2.1
+  let j := w.2.2.1
+  let t := w.2.2.2
   let x:=Nat.fastFib i
   let y:=Nat.fastFib j
-  0<t ∧ t<len ∧ (if square then 2≤i ∧ 2≤j ∧ x^2+t*d=y^2 else x+t*d=y)
+  0<t ∧ t<len ∧ (if w.1 then 2≤i ∧ 2≤j ∧ x^2+t*d=y^2 else x+t*d=y)
 
 private instance (d len : ℕ) : Decidable (Valid d len) := by
   unfold Valid
-  split <;> infer_instance
+  infer_instance
 
 private theorem obstruction {d len : ℕ} (good : Valid d len) :
     ∃ t, 0<t ∧ t<len ∧ ¬ AxisFree (t*d) := by
-  obtain ⟨flag,i,j,t,hrow⟩ : ∃ flag i j t, row d=(flag,i,j,t) := by
-    obtain ⟨flag,i,j,t⟩ := row d
-    exact ⟨flag,i,j,t,rfl⟩
   unfold Valid at good
-  rw [hrow] at good
+  generalize row d = data at good
+  rcases data with ⟨flag,i,j,t⟩
   cases flag with
   | false =>
     simp only [Nat.fastFib_eq,Bool.false_eq_true,↓reduceIte] at good
