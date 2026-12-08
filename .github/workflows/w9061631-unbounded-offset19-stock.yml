@@ -1,0 +1,115 @@
+name: Run the exact stock checker on the unbounded offset-19 reduction and its first proof
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths: ['research/math-fleet/workers/w9061631/claims/offset19-unbounded/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean','research/math-fleet/workers/w9061631/claims/offset19-unbounded/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean','.github/workflows/w9061631-unbounded-offset19-stock.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      PARENT: 4a41e37694e2766865df49409d32f8bb5cb6ddd7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/claims/offset19-unbounded/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean
+            /research/math-fleet/workers/w9061631/claims/offset19-unbounded/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.PARENT }}
+          path: checker
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Materialize exactly two files against the immutable prerequisite and run the repository checker twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/evidence"
+          src="$PWD/source/research/math-fleet/workers/w9061631/claims/offset19-unbounded"
+          formal="$PWD/formal"
+          cd checker
+          test "$(git rev-parse HEAD)" = "$PARENT"
+          test "$(git hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean')" = 88db56f84e4686bb9afca41e9a804216aea9415f
+          test "$(git hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          mkdir -p proofs reductions
+          for f in 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean' 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean'; do cp "$src/$f" "$f"; done
+          test "$(git hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean')" = 6787b04cd6c5e51e668b2577052d2fb98b05fd42
+          test "$(git hash-object 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean')" = b172ef62b3ebb3c6a290cb39ebe15b357259837d
+          git add --sparse -- 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean' 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean'
+          test "$(git diff --cached --name-only | wc -l | tr -d ' ')" = 2
+          tree="$(git write-tree)"
+          git ls-tree "$tree" -- proofs reductions >"$out/new-subtrees.txt"
+          git ls-tree "$tree" -- 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean' 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean' >"$out/source-blobs.txt"
+          git rev-parse HEAD HEAD^{tree} >"$out/parent.txt"
+          printf '%s\n' "$tree" >"$out/candidate-tree.txt"
+          cat "$out/parent.txt" "$out/candidate-tree.txt" "$out/new-subtrees.txt" "$out/source-blobs.txt"
+          for f in 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean' 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean'; do
+            kind="${f%%/*}"
+            printf 'bash tools/check.sh %s %s/%s-verdict.json\n' "$f" "$out" "$kind" >"$out/$kind-command.txt"
+            rc=0
+            OMA_FC="$formal" bash tools/check.sh "$f" "$out/$kind-verdict.json" >"$out/$kind.stdout" 2>"$out/$kind.stderr" || rc=$?
+            echo "$rc" >"$out/$kind-exit.txt"
+            cat "$out/$kind.stdout" "$out/$kind.stderr"
+            if test -f "$out/$kind-verdict.json"; then cat "$out/$kind-verdict.json"; fi
+          done
+          for kind in reductions proofs; do
+            test "$(cat "$out/$kind-exit.txt")" = 0
+            python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["ok"] and v["verdict"]=="accepted" and not v["errors"]' "$out/$kind-verdict.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unbounded-offset19-stock-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
