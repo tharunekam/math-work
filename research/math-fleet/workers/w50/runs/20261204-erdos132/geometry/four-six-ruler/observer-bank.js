@@ -4,9 +4,9 @@ const block=32,z=Z.T,W=[...Array(block).fill(0n),1n],pins=[[],[1n],z,W],old=[];
 for(let i=0;i<4;i++)for(let j=0;j<i;j++)old.push(Z.sq(Z.sub(pins[i],pins[j])));
 const key=(n,d)=>R.key(R.rational(n.slice(),d.slice())),frac=(n,d)=>({n,d,k:key(n,d)}),one=[1n],cross=(a,b)=>Z.sub(Z.mul(a.n,b.d),Z.mul(b.n,a.d));
 function bank(){
- const O=old.map(p=>frac(p,one)),known=new Set(O.map(o=>o.k)),rows=new Map();
+ const O=old.map(p=>frac(p,one)),known=new Set(O.map(o=>o.k)),rows=new Map(),witnesses=new Map();
  function add(X,D,anchor,L,w){const p=pins[anchor],H=Z.sub(Z.mul(L,Z.sq(D)),Z.sq(Z.sub(X,Z.mul(p,D)))),k=key(X,D)+'|'+key(H,Z.sq(D));
-  if(!H.length||rows.has(k))return;
+  if(!H.length)return;witnesses.set(w.join(),k);if(rows.has(k))return;
   const spokes=pins.map(q=>frac(Z.add(Z.mul(L,D),Z.mul(Z.sub(q,p),Z.sub(Z.mul(Z.add(p,q),D),Z.scale(X,2)))),D)),
   fresh=[...new Map(spokes.filter(v=>!known.has(v.k)).map(p=>[p.k,p])).values()];
   if(fresh.length>2)throw Error('wrong incidence construction');rows.set(k,{X,D,H,spokes,fresh,w});}
@@ -14,7 +14,8 @@ function bank(){
   for(let a=0;a<6;a++)for(let b=0;b<6;b++)add(Z.add(Z.sub(Z.sq(q),Z.sq(p)),Z.sub(old[a],old[b])),D,i,old[a],['old',i,j,a,b]);
   for(let k=0;k<4;k++)for(let a=0;a<6;a++)add(Z.add(p,q),[2n],k,old[a],['mid',i,j,k,a]);}
  const all=[...rows.values()],forms=[...new Map([...O,...all.flatMap(s=>s.fresh)].map(p=>[p.k,p])).values()],ids=new Map(forms.map((v,i)=>[v.k,i]));
- return {O,forms,rows:all.map(q=>({...q,e:q.fresh.map(v=>ids.get(v.k))}))};}
+ const position=new Map([...rows.keys()].map((s,i)=>[s,i]));
+ return {O,forms,witnesses:new Map([...witnesses].map(([w,k])=>[w,position.get(k)])),rows:all.map(q=>({...q,e:q.fresh.map(v=>ids.get(v.k))}))};}
 function decode(p){const q=[];for(const [k,a]of p.entries())if(a){const i=k%block,j=Math.floor(k/block);if(i>=block/2)throw Error('Kronecker digit overflow');while(q.length<=j)q.push([]);while(q[j].length<=i)q[j].push(0n);q[j][i]=a;}return q;}
 function slice(p,A,swap=false){const q=decode(p);if(!swap)return q.map(v=>P.atZ(v,A));const o=Array(Math.max(0,...q.map(v=>v.length))).fill(0n);for(let j=q.length-1;j>=0;j--)for(let i=0;i<o.length;i++)o[i]=o[i]*A+(q[j][i]||0n);return o;}
 function catalogue(){const B=bank(),profiles=new Map();for(const p of B.rows){const k=p.e.join();if(!profiles.has(k))profiles.set(k,[]);profiles.get(k).push(p);}
