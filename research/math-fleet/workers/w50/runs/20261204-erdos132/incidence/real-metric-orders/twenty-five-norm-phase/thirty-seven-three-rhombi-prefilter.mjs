@@ -1,6 +1,8 @@
 // Necessary weighted bounds for the four 37-extra profiles with three rhombi.
 const [maxSupport,doubles,triples]=process.argv.slice(2,5).map(Number);
-if(!["17,0,14","18,0,14","19,0,14","18,2,13"].includes([maxSupport,doubles,triples].join()))throw Error("unsupported profile");
+const extras=3*3+2*triples+doubles;
+const supported=["37,17,0,14","37,18,0,14","37,19,0,14","37,18,2,13","38,18,1,14","38,19,1,14"];
+if(!supported.includes([extras,maxSupport,doubles,triples].join()))throw Error("unsupported profile");
 const emit=process.argv.includes("--records");
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
 const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
@@ -25,7 +27,7 @@ for(let mask=3;mask<1<<25;mask+=4){
 const norm=(a,b)=>mod((a%5-b%5)**2+2*((a/5|0)-(b/5|0))**2),negAt=(v,w)=>pack(2*(v%5)-w%5,2*(v/5|0)-(w/5|0));
 
 
-const N1=maxSupport-3-triples-doubles,N2=doubles,s=maxSupport,L=s+37+1,delta=15+3*triples+doubles-L;
+const N1=maxSupport-3-triples-doubles,N2=doubles,s=maxSupport,L=s+extras+1,delta=15+3*triples+doubles-L;
 if(N1<0||N1+N2>2||delta<0||delta>2)throw Error("outside specialized profile");
 const weights=[...Array(N2).fill(2),...Array(N1).fill(1)],w0=weights[0]||0,w1=weights[1]||0;
 let checked=0,passing=0;
