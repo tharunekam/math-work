@@ -1,5 +1,7 @@
 # Balanced supports for residual gaps in the Erickson divisor sieve
 
+For every integer `m ≥ 500000` and every `c > m`, an exact `c`-edge-coloring of the countably infinite complete graph can avoid all infinite induced cliques with exactly `m` colors. The new interval is `500000 ≤ m < 800000`. The 30 native runs cover 1,514 target intervals and 2,886,256,228 explicit CRT residual checks. Balanced supports and individual witnesses close all 8,737,049 target–gap pairs left by the interval sieve. [Complete run receipts](coverage.json)
+
 This computation extends the [previous all-total range](../independent-gap-sieve-20261208/MORE.md). It reuses the [W842 affine-plane construction](../independent-gap-sieve-20261208/README.md), the [balanced four-role argument](https://github.com/tharunekam/math-work/blob/796ca55cc19016987a9b75f19d710736cda70b9f/research/math-fleet/workers/w842/support/balanced-low-targets/README.md), and the earlier work of Stacey and Weidl, Ranđelović, @ordinarybob, @Air-crypto, @i-qedaudit and the W842 contributors. The range is a finite computational theorem about the catalog statement. A complete Lean proof of the registered far branch remains open.
 
 ## Exhaustive division of the pairs
