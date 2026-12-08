@@ -7,7 +7,7 @@ The normalization may exceed the box cardinality, as in shifts 1 ≤ h < H.
 namespace Fleet687.ClassicalPairs
 open Finset
 
-private theorem mean_square_step {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
+theorem mean_square_step {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
     {L A B : ℝ} (hL : 0 < L) (hc : (s.card : ℝ) ≤ L) (hA : 0 ≤ A)
     (hf : ∀ i ∈ s, f i ^ 2 ≤ A + B * g i) :
     ((∑ i ∈ s, f i) / L) ^ 2 ≤ A + B * ((∑ i ∈ s, g i) / L) := by

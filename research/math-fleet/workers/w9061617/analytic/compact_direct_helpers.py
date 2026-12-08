@@ -7,6 +7,7 @@ consequences precede WeakDyadicReuse, which in turn precedes DensityTail.
 from pathlib import Path
 
 UNUSED = {
+    "AveragedCorrelation": ("theorem average_correlation_step", "/-- A uniform constant survives every square root"),
     "FiniteACorrelation": ("theorem finite_A_of_correlations", "private theorem weighted_row"),
     "MixedDifferenceMVT": ("/-- Uniform bounds transfer from the kth derivative", "#print axioms forwardDiff_mean_value"),
     "ShiftPowerAverage": ("theorem sum_inverse_fourth_root", "#print axioms sum_shift_power"),
@@ -17,7 +18,7 @@ UNUSED = {
 def fragments(files):
     """Return ordered Lean bodies after removing file-only diagnostics."""
     text = {name: data.decode("utf-8") for name, data in files.items()}
-    drop_names = ("finite_A_of_correlations", "forwardDiff_magnitude", "sum_inverse_fourth_root",
+    drop_names = ("finite_A_of_correlations", "average_correlation_step", "product_box_mean", "forwardDiff_magnitude", "sum_inverse_fourth_root",
                   "derivative_range_overlap", "seventeen_modes")
     for name, (start, end) in UNUSED.items():
         old = text[name]
