@@ -90,9 +90,9 @@ theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype
     if ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A then (1:ℝ) else 0
   let dir (h : Fin m → G) := 𝔼 z : H, row h z
   have each (h z) : row h z ≤ 1 := by
-    apply le_trans (Finset.expect_le_expect (s := univ) (g := fun _ => (1:ℝ)) ?_) (Fintype.expect_const _).le
-    intro x _
-    split_ifs <;> norm_num
+    have bounded (x : Fin m → G) : (if ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A
+        then (1:ℝ) else 0) ≤ 1 := by split_ifs <;> norm_num
+    simpa only [row,Fintype.expect_const] using Finset.expect_le_expect (s := univ) (fun x _ => bounded x)
   have cap (h) : dir h ≤ 1 := by
     simpa only [dir,Fintype.expect_const] using
       Finset.expect_le_expect (s := univ) (fun z _ => each h z)
@@ -115,7 +115,7 @@ theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype
     dsimp only [dir]
     simp_rw [one]
     rw [Fintype.expect_eq_sum_div_card,← Finset.sum_div]
-    field_simp
+    field_simp [nz,nx] <;> ring
   calc
     _ = d^(2^m)/2*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (mem_filter.mp hh).2 (by positivity)
