@@ -33,7 +33,10 @@ theorem short_signed_cell_mass {p N : ℕ} (pos : 0<N) {T ε : ℝ} (tp : 0≤T)
     _ ≤ _ := mul_le_mul_of_nonneg_left wreal ep
   have one (a : Fin (p/N)) :
       (∑ i ∈ active a, if (length a i:ℝ)<T then (length a i:ℝ) else 0)≤ε*(N:ℝ) := calc
-    _ ≤ ∑ _i ∈ active a, T := sum_le_sum (fun i _ => by split <;> next h => first | exact h.le | exact tp)
+    _ ≤ ∑ _i ∈ active a, T := sum_le_sum (fun i _ => by
+      by_cases h : (length a i:ℝ)<T
+      · simpa only [if_pos h] using h.le
+      · simpa only [if_neg h] using tp)
     _ = ((active a).card:ℝ)*T := by simp
     _ ≤ 24*((W:ℝ)+1)*T := mul_le_mul_of_nonneg_right (by exact_mod_cast count a) tp
     _ ≤ _ := perSize
