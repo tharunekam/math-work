@@ -1,0 +1,53 @@
+name: W50 exact five-pin two-parameter population grades
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-five-pin-regular-observers.yml]
+permissions: {contents: read}
+env:
+  EVIDENCE: 19ddd130e358a1b3689bb067c8cd230a4a01b87c
+  MODULES: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+jobs:
+  traces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix: {model: [0, 5]}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          sparse-checkout: ${{ env.MODULES }}
+          persist-credentials: false
+      - name: Regenerate all observer step equations and their real trace census
+        run: node "$MODULES/five-high-models/verify-sections.js" traces ${{ matrix.model }} | tee trace.json
+        shell: bash -euo pipefail {0}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: {name: "five-pin-traces-${{ matrix.model }}-${{ github.run_id }}", path: trace.json}
+  population:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix: {model: [0, 5], part: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          sparse-checkout: ${{ env.MODULES }}
+          persist-credentials: false
+      - name: Check field inversions, real phases and all remaining observer populations
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > source.txt
+          node --version > node.txt
+          node "$MODULES/five-high-models/verify-sections.js" fields ${{ matrix.model }} ${{ matrix.part }} 8 > field.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: five-pin-population-${{ matrix.model }}-${{ matrix.part }}-${{ github.run_id }}
+          path: |
+            source.txt
+            node.txt
+            field.json
