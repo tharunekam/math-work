@@ -24,7 +24,7 @@ theorem metric (p : Nat → Plane) (s : ℝ) (o e c : Nat) (nonzero : s ≠ 0)
     let y := v p s o e c i - v p s o e c j
     x^2 + x*y + y^2 = normalized p s i j := by
   obtain ⟨X,Y,xo,yo,xe,ye,_,chart⟩ :=
-    LengthProjection.actual_chart p o e c (oe.trans_ne nonzero)
+    LengthProjection.actual_chart p o e c (by simpa only [oe] using nonzero)
   have mt (a b : Nat) := chart a b
   simp only [oe] at mt
   have d0 (a : Nat) : (X a)^2+(Y a)^2=normalized p s o a := by
