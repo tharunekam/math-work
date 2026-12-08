@@ -1,7 +1,7 @@
-name: Verify the warning cleanup for the full MO 489584 classification
+name: Check the submitted MO 489584 classification on the current verifier
 on:
   push:
-    branches: [research/math-fleet/w852]
+    branches: [cleanup/mo489584-current-stock-20261208]
     paths:
       - 'research/math-fleet/workers/w852/cleanup/mo489584/warning-clean/inputs.json'
       - 'research/math-fleet/workers/w852/cleanup/mo489584/warning-clean/Solution.lean'
@@ -17,7 +17,7 @@ jobs:
     env:
       TARGET: mo-489584
       EXPECTED: "type_of% @OMA.S_mo_489584.main"
-      CANONICAL: 16e438e77541d2c9e8a770699e96e300121fc246
+      CANONICAL: cf887a901f1b3ed0b0e355a3042362b6812c04b0
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
@@ -47,7 +47,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/open-math-agents
-          ref: ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8
+          ref: bd332363295700b0587aa050c96aaf824f571b6c
           path: submission
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -128,6 +128,14 @@ jobs:
           jq -e --arg file "proofs/$TARGET.lean" --arg target "$EXPECTED" '.target == $target and .file == $file and .verdict == "accepted" and .ok and .errors == []' result/verdict.json
           jq -e '(.log | test(": (warning|error):") | not)' result/verdict.json
           cmp "canonical/proofs/$TARGET.lean" result/sources/Solution.lean
+          cmp "submission/proofs/$TARGET.lean" result/sources/Solution.lean
+          python3 - <<'PYTHON'
+          import json, re
+          from pathlib import Path
+          verdict = json.loads(Path('result/verdict.json').read_bytes())
+          match = re.search(r"'OMA\.solution' depends on axioms: \[([^\]]+)\]", verdict['log'])
+          assert match and {name.strip() for name in match[1].split(',')} == {'propext', 'Classical.choice', 'Quot.sound'}
+          PYTHON
       - name: Bind final logs to this Action run
         if: always()
         run: |
@@ -139,7 +147,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mo489584-full-warning-clean-${{ github.sha }}-${{ github.run_attempt }}
+          name: mo489584-current-stock-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             result/
             !result/objects/
