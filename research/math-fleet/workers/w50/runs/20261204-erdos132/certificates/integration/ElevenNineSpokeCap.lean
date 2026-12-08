@@ -1,6 +1,7 @@
 import ElevenNineCircumradius
 import FieldCoreContext
 import PatternMultiplicity
+import ReflectedGramSoundness
 
 noncomputable section
 namespace Erdos132.ElevenNineCircumradius
@@ -59,7 +60,7 @@ theorem spoke_cap {R : ℕ→ℝ} (f : Site ↪ Plane) (scale : 0<R 3)
   let b : ℝ := side j k
   let c : ℝ := side i k
   have factor : (7*(2*a*b+2*a*c+2*b*c-a^2-b^2-c^2)-a*b*c)*L^3=0 := by
-    dsimp only [a,b,c]
+    dsimp only [a,b,c,L]
     linear_combination g
   have ident := sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right (pow_ne_zero 3 nz))
   apply decide_eq_true

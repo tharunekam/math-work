@@ -21,8 +21,8 @@ theorem add_two {A C : Finset Plane} (sub : C⊆A) (two : (A\C).card=2) (d : ℝ
     pairMultiplicity A d≤pairMultiplicity C d+2*b+1 := by
   classical
   obtain ⟨p,q,pq,rest⟩ := Finset.card_eq_two.mp two
-  have pp : p∈A\C := rest ▸ (by simp)
-  have qq : q∈A\C := rest ▸ (by simp)
+  have pp : p∈A\C := by rw [rest]; simp
+  have qq : q∈A\C := by rw [rest]; simp
   have total : A=insert p (insert q C) := by
     calc
       A=(A\C)∪C := (sdiff_union_of_subset sub).symm
