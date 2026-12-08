@@ -13,11 +13,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: sources
-          ref: cf823d313d67c00047168331bf6c073a74d9d564
+          ref: c2297f7796d92489260513bd4f55622971f3bd4a
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /undefined*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/prime-attainment/*.lean
             /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           mkdir -p ../result
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(git -C ../sources rev-parse HEAD)" = cf823d313d67c00047168331bf6c073a74d9d564
+          test "$(git -C ../sources rev-parse HEAD)" = c2297f7796d92489260513bd4f55622971f3bd4a
           installer="../sources/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
           bash "$installer" -y --no-modify-path --default-toolchain none
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           cp "../sources/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean" .
-          cp ../sources/undefined*.lean .
+          cp ../sources/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/prime-attainment/*.lean .
           for module in KernelPratt OptimalPrimes OptimalPrimeExamples; do
             sha256sum "$module.lean" >> ../result/sources.sha256
             command="lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$module.olean $module.lean"
@@ -62,11 +62,13 @@ jobs:
           for name in ('below_fourteen','above_fourteen'):
               text=pathlib.Path('../result/OptimalPrimeExamples.log').read_text()
               lines=[x for x in text.splitlines() if ('A154258.OptimalPrimeExamples.'+name+"'") in x]
-              assert len(lines)==1 and 'depends on axioms' in lines[0]
+              assert len(lines)==1
+              if 'does not depend on any axioms' in lines[0]: continue
+              assert 'depends on axioms' in lines[0]
               axioms=set(re.search(r'\[([^\]]*)\]',lines[0]).group(1).split(', '))
               assert axioms <= {'propext','Quot.sound','Classical.choice'}
           PY
-          echo 'cf823d313d67c00047168331bf6c073a74d9d564' > ../result/source-commit.txt
+          echo 'c2297f7796d92489260513bd4f55622971f3bd4a' > ../result/source-commit.txt
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
