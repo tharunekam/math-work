@@ -1,0 +1,207 @@
+{
+  "session_id": "sess-20261208-0557-b482",
+  "corrected_path": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+  "source_sha256": "e9e936a6d96692f4e26f8141013a67d005c0d766dd86ece1bdd3036bd1334405",
+  "source_git_blob": "e68960b8220300bc6ad06d8b5486ed29272cbc4d",
+  "official_checker_sha256": "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a",
+  "toolchain": {
+    "lean": "4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360ea"
+  },
+  "previous_run": {
+    "uri": "https://github.com/tharunekam/math-work/actions/runs/47723779333/job/146317238227",
+    "source_sha256": "bb1d2a01f99eecffd383dc85acc23747aad3b8287ec90252d82a91d0e4b4b2f1",
+    "diagnostic": "maximum recursion depth has been reached",
+    "position": "OMASubmission_1024.lean:9501:49",
+    "current_source_patch": "--- a/proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean\n+++ b/proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean\n@@ -9473,6 +9473,7 @@\n \n \n \n+set_option maxRecDepth 16384 in\n theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 := by\n   change ∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),\n     (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) → MidpointInvariant Ω B → _\n"
+  },
+  "current_run": {
+    "command": "bash tools/check.sh proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean /tmp/b183-axial/verdict.json",
+    "exit_code": 2,
+    "raw_verdict_sha256": "8678a42585c511b27c9df143c5a3ac21c3e72f08cbb61b80a202212f89e81823",
+    "raw_verdict": {
+      "file": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+      "type": "step",
+      "problem": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1",
+      "errors": [],
+      "target": "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2",
+      "prerequisite": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+      "needsReduction": "arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1",
+      "verdict": "fault",
+      "reason": "could not build imported module OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1",
+      "log": ""
+    },
+    "stdout_stderr": "Selective library staging fell back to the full copy: \ncheck times: lint=2.12 prepare=0.22 stage=60.24 build=61.98 total=124.56\n",
+    "dependency_build_probe": "Warmed private writable staging also stopped before producing any project module. Native Lake was killed (signal 9) while loading its configuration.",
+    "process_trace": [
+      [
+        1796713899.0742965,
+        [
+          [
+            14,
+            "lake",
+            "824 kB",
+            "172256 kB",
+            "1",
+            "R (running)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713904.081861,
+        [
+          [
+            14,
+            "lake",
+            "130760 kB",
+            "4789948 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713909.0850658,
+        [
+          [
+            14,
+            "lake",
+            "165064 kB",
+            "5028964 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713914.4863157,
+        [
+          [
+            14,
+            "lake",
+            "186704 kB",
+            "5268236 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713919.661506,
+        [
+          [
+            14,
+            "lake",
+            "199236 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713924.8634324,
+        [
+          [
+            14,
+            "lake",
+            "200088 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713930.0975475,
+        [
+          [
+            14,
+            "lake",
+            "201356 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713935.101499,
+        [
+          [
+            14,
+            "lake",
+            "205120 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713940.1050143,
+        [
+          [
+            14,
+            "lake",
+            "318548 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713945.1114419,
+        [
+          [
+            14,
+            "lake",
+            "351792 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        1796713950.1376815,
+        [
+          [
+            14,
+            "lake",
+            "356372 kB",
+            "5427124 kB",
+            "3",
+            "S (sleeping)",
+            "lake build OMAReductions.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1 "
+          ]
+        ]
+      ],
+      [
+        "finished",
+        -9,
+        358936
+      ]
+    ],
+    "trace_sha256": "3bf6a60260bf882123ca2b4651ce26b302904b792427ddce481311fc7cd3e519"
+  },
+  "next_gate": "Unmodified checker must elaborate corrected OMA.solution, pass its axiom and exact target audit, and return accepted. Windows run 47983248248 checks the same source. The only reusable local Mathlib configuration found had an empty platform label. The pinned Lake requires an exact match to x86_64-unknown-linux-gnu.",
+  "hosted_job": "https://github.com/tharunekam/math-work/actions/runs/47983248248/job/147197370315"
+}
