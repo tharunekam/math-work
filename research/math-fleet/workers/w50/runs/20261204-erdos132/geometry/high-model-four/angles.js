@@ -5,7 +5,8 @@ function symmetricAngles(atoms,F,boxes){
  for(const [index,row] of atoms.entries()){
   const f=row.f.split(',').map(BigInt),r=boxes(f,F,104),roots=r.boxes.map((iv,i)=>({iv,i})).filter(t=>t.iv[0]>-2n*r.S&&t.iv[1]<2n*r.S);if(!roots.length)continue;
   const n=cs.findIndex((s,j)=>j>=3&&F.gcd(F.sub(s,[2n]),f).length===f.length);
-  if(n>0){const ks=Array.from({length:Math.floor(n/2)},(_,i)=>i+1).filter(k=>ints(n,k)===1).reverse();
+  if(n>0){let lift=[],basis=[1n];for(let k=0;k<f.length;k++){lift=F.add(lift,F.shift(basis.map(c=>c*f[k]),f.length-1-k));basis=F.mul(basis,[1n,0n,1n]);}if(F.prim(lift).join()!==F.phi(n).join())throw Error('primitive lift failed');
+   const ks=Array.from({length:Math.floor(n/2)},(_,i)=>i+1).filter(k=>ints(n,k)===1).reverse();
    if(ks.length!==roots.length||F.phi(n).length!==2*(f.length-1)+1||roots.length!==f.length-1)throw Error('trace does not consist of the primitive order');
    for(const [j,q] of roots.entries())result.push({index,root:q.i,x:q.iv,phase:[ks[j],n,0,0],triples:row.triples});
   }else if(row.f==='-1,2,1'&&roots.length===1){result.push({index,root:roots[0].i,x:roots[0].iv,phase:[0,1,1,0],triples:row.triples});}
