@@ -1,0 +1,13 @@
+# The seven-site hexagon and center (root 5471)
+
+The labelled core is a regular hexagon and its center. In a unit triangular frame its original indices are
+`[(0,0),(1,0),(-1,0),(0,-1),(-1,1),(0,1),(1,-1)]`.
+The old squares in the original hue order are 1, 4, and 3. To recover this description from the original word, let the origin be index 0 and choose sites 1 and 5 as the two unit vectors. Successive applications of the equal-cross-edge midpoint identity to the central equilateral triangles give the other four vectors. The squared metric in these coordinates is x²+xy+y².
+
+An eleven-point counterexample has four exterior sites, and at most seven diameter pairs. At least one exterior point p has exactly one diameter spoke to the seven core sites. The six other spokes have three possible old colours and one additional short colour. If three shell vertices have this additional colour, their unique circumcenter is the core center, contrary to p being exterior. Hence at most two shell sites and possibly the center have the additional colour. At least three spokes have old colours. The only collinear triples in the hexagon with its center contain the center and two opposite vertices. If all old spokes lie on such a line, the other four shell vertices have only the additional short colour and the unique diameter, forcing three equal shell spokes. Therefore three old spokes determine p on a noncollinear old triangle.
+
+For all 32 noncollinear labelled core triples and all 27 ordered assignments from {1,4,3}, subtract the three known squared-distance equations in axial coordinates. The determinant, the two coordinate numerators, and the final substitution use integers. After imposing the three original equations and deleting the core sites, exactly 12 positions are attained. Six have a unique diameter longer than the old diameter and at most two new values. They are twice the six shell vectors. Each gives the extra short square 7 and diameter square 9.
+
+In this now fixed five-length palette, use the center and the two unit vectors as anchors for every exterior point. The 125 triples of measured squares yield exactly the same six exterior sites. Two such sites are compatible exactly when their directions are consecutive along the hexagon. Their compatibility graph is the cycle of length six, which has no three-vertex clique. The original configuration requires four distinct exterior sites.
+
+This argument avoids the global seven-point catalogue and the other 34 seven-site physical exclusions. The executable replay uses exact integers throughout, with division used only for final normalization of exact lattice values. Source-level Lean transfer and native verification are separate checks.

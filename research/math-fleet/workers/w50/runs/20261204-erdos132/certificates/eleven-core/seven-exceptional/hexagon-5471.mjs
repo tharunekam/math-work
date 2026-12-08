@@ -1,0 +1,11 @@
+// Exhaustive integer coordinate checks for the genuine seven-site hexagonal core.
+import assert from 'node:assert/strict';
+const first=()=>{const pts=[[0,0],[1,0],[-1,0],[0,-1],[-1,1],[0,1],[1,-1]], old=[1,4,3], dot=(a,b)=>2*a[0]*b[0]+a[0]*b[1]+a[1]*b[0]+2*a[1]*b[1],norm=a=>dot(a,a)/2;const tab=new Map(),matches=[];let tried=0;for(let a=0;a<7;a++)for(let b=a+1;b<7;b++)for(let c=b+1;c<7;c++){const base=pts[a],B=pts[b],C=pts[c];let arr=[B,C].map(P=>[2*(P[0]-base[0])+(P[1]-base[1]),P[0]-base[0]+2*(P[1]-base[1])]);let [[h,k],[s,t]]=arr,G=h*t-k*s;if(!G)continue;for(const u of old)for(const v of old)for(const w of old){tried++;const X=u-v+norm(B)-norm(base),Y=u-w+norm(C)-norm(base),x=X*t-k*Y,y=h*Y-X*s,den=G*G;const D=pts.map(([i,j])=>norm([x-G*i,y-G*j]));if(D[a]!==u*den||D[b]!==v*den||D[c]!==w*den||D.includes(0))continue;const largest=Math.max(...D),distinct=[...new Set(D)].filter(k=>!old.includes(k/den));const key=[x/G,y/G].join('/');tab.set(key,{p:[x,y,G],D});if(largest>4*den&&D.filter(k=>k===largest).length===1&&distinct.length<=2&&!matches.some(z=>z.key===key))matches.push({key,p:[x,y,G],D,definite:D.map(z=>old.indexOf(z/den))});}}return {tried,trilaterated_distinct:tab.size,match:matches}};
+const second=()=>{const A=[[0,0],[1,0],[-1,0],[0,-1],[-1,1],[0,1],[1,-1]], ds=[1,4,3,7,9],norm=(x,y)=>x*x+x*y+y*y, P=[];for(const s of ds)for(const t of ds)for(const u of ds){const h=s-t+1,k=s-u+1,X=2*h-k,Y=2*k-h,g=3;const vals=A.map(([i,j])=>norm(X-g*i,Y-g*j));if(vals[0]!==9*s||vals[1]!==9*t||vals[5]!==9*u||vals.some(d=>!ds.includes(d/9))||!vals.includes(81))continue;P.push([X,Y,g]);}const compatible=(x,y)=>ds.includes(norm(x[0]-y[0],x[1]-y[1])/9);const cliques=[];for(let mask=0;mask<2**P.length;mask++){const picks=P.filter((_,i)=>mask>>i&1);if(picks.every((x,i)=>picks.slice(i+1).every(z=>compatible(x,z))))cliques.push(picks.length);}return {placements:P,largest:Math.max(...cliques),profile:cliques.reduce((a,b)=>(a[b]=(a[b]||0)+1,a),{})}};
+const singleton=first(), fixed=second();
+assert.equal(singleton.tried,864);
+assert.equal(singleton.trilaterated_distinct,12);
+assert.equal(singleton.match.length,6);
+assert.equal(fixed.placements.length,6);
+assert.deepEqual(fixed.profile,{0:1,1:6,2:6});
+console.log(JSON.stringify({singleton,fixed},null,2));
