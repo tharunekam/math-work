@@ -1,5 +1,5 @@
 import ThreeUnmatchedAntipodalSingle
-import FrequentInsertion
+import SecondDistanceCore
 
 noncomputable section
 namespace Erdos132.NearPerfectMatching
@@ -10,6 +10,30 @@ open Erdos132.NearPerfectGeometry
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 
 variable {S T : Finset Plane} {O : Plane} {D : ℝ} {m : ℕ}
+
+private theorem insert_degree_bound (A : Finset Plane) (p : Plane) (outside : p∉A) (c : ℝ) (pos : 0<c) :
+    pairMultiplicity (insert p A) c ≤ pairMultiplicity A c+(A.filter (fun z=>dist p z=c)).card := by
+  classical
+  let R := fun x y : Plane=>dist x y=c
+  have symm (x y : Plane) (h : R x y) : R y x := (dist_comm y x).trans h
+  have same : Erdos132.SecondDistanceCore.neighbors R (insert p A) p=A.filter (fun z=>dist p z=c) := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨member,hit⟩ := mem_filter.mp hz
+      rcases mem_insert.mp member with eq|inA
+      · have self : dist p p=c := eq ▸ hit
+        rw [dist_self] at self
+        exact (pos.ne self).elim
+      · exact mem_filter.mpr ⟨inA,hit⟩
+    · intro hz
+      obtain ⟨inA,hit⟩ := mem_filter.mp hz
+      exact mem_filter.mpr ⟨mem_insert_of_mem inA,hit⟩
+  have bound := Erdos132.SecondDistanceCore.erase_arcs_le R symm (insert p A) p
+  rw [erase_insert outside,same] at bound
+  change (Erdos132.SecondDistanceCore.arcs R (insert p A)).card/2 ≤
+    (Erdos132.SecondDistanceCore.arcs R A).card/2+(A.filter (fun z=>dist p z=c)).card
+  omega
 
 /-- If both uncovered vertices occur, one is the center and the other lies
 on the circle. For some short color both together add at most two pairs to
@@ -23,7 +47,7 @@ theorem AntipodalCore.not_two_free (H : AntipodalCore S T O D m) (many : 5≤m)
   have wE : w∈S.erase O := mem_erase.mpr ⟨wo,ws⟩
   have fullZ : insert w Z=S.erase O := insert_erase wE
   have full : insert O (insert w Z)=S := by rw [fullZ,insert_erase os]
-  have zs : Z⊆S := fun z hz=>(mem_erase.mp (mem_erase.mp hz).2).2
+  have zs : Z⊆S := fun ⦃z⦄ hz=>(mem_erase.mp (mem_erase.mp hz).2).2
   have tz : T⊆Z := by
     intro z hz
     obtain ⟨q,hq,e⟩ := H.covered z hz
@@ -72,16 +96,16 @@ theorem AntipodalCore.not_two_free (H : AntipodalCore S T O D m) (many : 5≤m)
     rw [Erdos132.DiametralSites.rare_eq_spectrum (fun z hz q hq=>H.upper z (zs hz) q (zs hq)) cov]
     exact matching_spectrum_mono tz inT
   have base := (mem_filter.mp rz).2.2
-  have rowW : (Erdos132.FrequentInsertion.row Z w c).card≤2 := by
+  have rowW : ((Z.filter (fun z=>dist w z=c))).card≤2 := by
     let row := T.filter (fun z=>dist z w^2=c^2)
-    have inc : Erdos132.FrequentInsertion.row Z w c⊆row := by
+    have inc : (Z.filter (fun z=>dist w z=c))⊆row := by
       intro z hz
       obtain ⟨zZ,e⟩ := mem_filter.mp hz
       rcases split z zZ with zT|eq
       · exact mem_filter.mpr ⟨zT,congrArg (fun b : ℝ=>b^2) ((dist_comm _ _).trans e)⟩
       · exact (excluded.2.2.2 ((eq ▸ e).symm)).elim
     exact (card_le_card inc).trans (circle_fiber_le_two T O w (D/2) (c^2) wo H.circle)
-  have rowO : Erdos132.FrequentInsertion.row (insert w Z) O c=∅ := by
+  have rowO : (insert w Z).filter (fun z=>dist O z=c)=∅ := by
     apply eq_empty_iff_forall_notMem.mpr
     intro z hz
     obtain ⟨member,e⟩ := mem_filter.mp hz
@@ -90,8 +114,11 @@ theorem AntipodalCore.not_two_free (H : AntipodalCore S T O D m) (many : 5≤m)
     · rcases split z zZ with zT|eq
       · exact excluded.1 (e.symm.trans ((dist_comm O z).trans (H.circle z zT)))
       · exact excluded.2.2.1 ((eq ▸ e).symm)
-  have wbound := Erdos132.FrequentInsertion.insert_le Z w c
-  have obound := Erdos132.FrequentInsertion.insert_le (insert w Z) O c
+  have cp := Erdos132.CollinearRare.realized_pos (mem_erase.mp hc).2
+  have wout : w∉Z := fun h=>(mem_erase.mp h).1 rfl
+  have oout : O∉insert w Z := by rw [fullZ]; exact fun h=>(mem_erase.mp h).1 rfl
+  have wbound := insert_degree_bound Z w wout c cp
+  have obound := insert_degree_bound (insert w Z) O oout c cp
   rw [full,rowO,card_empty,Nat.add_zero] at obound
   have high := abundant c hc
   omega
