@@ -32,9 +32,9 @@ theorem collision_index_window {i s t j : ℕ}
     have pos : 0 < Nat.fib (n + 1) := Nat.fib_pos.mpr (Nat.succ_pos n)
     have next : Nat.fib (n + 1) ≤ Nat.fib (n + 2) := Nat.fib_le_fib_succ
     have gap := square_gap pos next
-    have rec : Nat.fib (n + 3) = Nat.fib (n + 1) + Nat.fib (n + 2) :=
+    have recurrence : Nat.fib (n + 3) = Nat.fib (n + 1) + Nat.fib (n + 2) :=
       Nat.fib_add_two (n := n + 1)
-    rw [← rec, ← ht'] at gap
+    rw [← recurrence, ← ht'] at gap
     omega
   · by_contra h
     let k := i - 2
@@ -44,7 +44,7 @@ theorem collision_index_window {i s t j : ℕ}
     have big := Nat.fib_mono hbig
     rw [Nat.fib_two_mul_add_one] at big
     have small := Nat.fib_mono hsmall
-    have rec : Nat.fib i = Nat.fib k + Nat.fib (k + 1) := by
+    have recurrence : Nat.fib i = Nat.fib k + Nat.fib (k + 1) := by
       rw [hi', Nat.fib_add_two]
     have pos : 0 < Nat.fib (t + 1) := Nat.fib_pos.mpr (Nat.succ_pos t)
     have posSq : 0 < (Nat.fib (t + 1)) ^ 2 := pow_pos pos 2

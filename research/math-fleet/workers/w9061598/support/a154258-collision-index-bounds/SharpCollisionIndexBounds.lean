@@ -31,9 +31,9 @@ theorem sharp_collision_index_window {i s t j : ℕ}
       rw [Nat.fib_add_two]
       omega
     have gap := twice_previous_square_bound twice
-    have rec : Nat.fib (n + 3) = Nat.fib (n + 1) + Nat.fib (n + 2) :=
+    have recurrence : Nat.fib (n + 3) = Nat.fib (n + 1) + Nat.fib (n + 2) :=
       Nat.fib_add_two (n := n + 1)
-    rw [← rec, ← ht'] at gap
+    rw [← recurrence, ← ht'] at gap
     have pos : 0 < Nat.fib s := Nat.fib_pos.mpr hs
     omega
   · by_contra h
@@ -46,7 +46,7 @@ theorem sharp_collision_index_window {i s t j : ℕ}
     have large := Nat.fib_mono hlarge
     rw [Nat.fib_two_mul_add_one, ← ht'] at large
     have small := Nat.fib_mono hsmall
-    have rec : Nat.fib i = Nat.fib k + Nat.fib (k + 1) := by
+    have recurrence : Nat.fib i = Nat.fib k + Nat.fib (k + 1) := by
       rw [hi', Nat.fib_add_two]
     have pos : 0 < Nat.fib j ^ 2 := pow_pos (Nat.fib_pos.mpr hj) 2
     omega
