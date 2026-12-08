@@ -1,6 +1,8 @@
 # The sharp full-support bound is twelve colors
 
-Every registered Erdős 19 full-support geometry admits a 12-coloring. Exactly two of the 19,748 eligible isomorphism classes need twelve colors. The other 19,746 have explicit 11-colorings. Some of these latter families may need fewer than eleven.
+Every one of the 19,748 geometric families in the full-support census admits a 12-coloring. Exactly two need twelve colors. The other 19,746 have explicit 11-colorings, and some may need fewer than eleven. This sharp bound concerns the wider geometric hypotheses, before imposing the registered auxiliary obstruction involving the subfamily M. It proves the corresponding upper bound in the official H4 leaf.
+
+In fact a full 12-coloring gives a witness against that additional obstruction for every eligible M. Restrict the coloring to the large lines and let each color receive all ordinary lines of M of that color. Lines of one color are disjoint, and all ordinary lines of M are included. Every residual ordinary-line count in the matching condition is therefore zero. Since 12 is strictly below 13, the tight vertex set is empty. Thus the two 12-chromatic examples establish sharpness for the geometric family.
 
 Both exceptional geometries contain a six-spoke pencil, with one hub and twelve tips. Their only other large line B is a transversal of three or five tips. Every tip outside B still belongs to eleven lines. Under an eleven-coloring all eleven colors must appear at each such tip. In particular the color assigned to B covers every tip outside B as well as every tip in B. The lines of this color are disjoint. The line B contributes an odd number of tips, and each other line contributes exactly two. Their union cannot be the twelve-element tip set. This excludes eleven colors, and the supplied colors give the matching upper bound.
 
