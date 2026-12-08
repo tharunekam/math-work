@@ -21,5 +21,74 @@
   "mathematical_scope": "Prove that a V-pentomino packing of an n by n square, n at least 17, cannot have nine, ten, or eleven holes under the registered corner assumptions.",
   "source": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072",
   "credit": "lania980 for the independently checkable combinatorial upper bound; previous W30 through W9061558 workers for the existing kernel bridge.",
-  "remaining": "Translate the published finite and periodic strip exclusions and link them to the registered hypotheses. No complete Lean proof or checker receipt yet."
+  "remaining": "Verify the Lean helper modules, connect the finite DIMACS encoder to Lean LRAT soundness, certify four double-corner patterns and the complete strip relation, then handle the remaining finite and infinite ten- and eleven-hole cases. No accepted H2 proof.",
+  "central_claim": {
+    "generation": 15,
+    "commit": "5b400a51ca1cdda59fea6ae95f054208a1455aa6",
+    "expires_at": "2026-12-08T06:01:54.207739Z"
+  },
+  "checkpoints": {
+    "lean_sources": {
+      "commit": "8f9f1c7a54a80d7047780fd7ec1980d2810a6374",
+      "files": [
+        "SixCertificates.lean",
+        "Physical.lean",
+        "Counter.lean",
+        "NineHoles.lean",
+        "Gap.lean"
+      ]
+    },
+    "finite17": {
+      "source": "finite/encode17.py",
+      "replay_exit": 0,
+      "replay": {
+        "variables": 3754,
+        "clauses": 47364,
+        "tiles": 900,
+        "sha256": "ae0e58470474f305607b6ff5d0f5370a538f0050fac7092200b6ebf8844a08e3",
+        "physical_positive_controls": [
+          {
+            "side": 3,
+            "tiles": 1,
+            "holes": 4
+          },
+          {
+            "side": 4,
+            "tiles": 1,
+            "holes": 11
+          },
+          {
+            "side": 6,
+            "tiles": 2,
+            "holes": 26
+          }
+        ]
+      },
+      "solver": "CaDiCaL 2.2.1, commit 4198d817d0dcde5b1240eefbff70b555b7df2af9",
+      "solver_exit": 20,
+      "lrat_bytes": 172975615,
+      "lrat_sha256": "a5782fcbdda3cb1e0ffc96cf19db23bd35e74d93bd67c74a7748d46ff68f6c0b",
+      "independent_lrat_verdict": "PENDING"
+    },
+    "large9": {
+      "receipt": "nine/replay.json",
+      "commit": "d087503e50aa028fe13f57cd04c42fb0a00bba8f",
+      "native_replay_exit": 0,
+      "frontiers_equal_at": [
+        55,
+        61
+      ],
+      "joint_corner_obstructions_tested": 31
+    },
+    "kernel": {
+      "most_recent_submitted": "https://github.com/tharunekam/math-work/actions/runs/47988524640",
+      "status": "QUEUED",
+      "covers": [
+        "SixCertificates.lean",
+        "Physical.lean",
+        "Counter.lean"
+      ]
+    }
+  },
+  "updated_at": "2026-12-08 04:47:10 UTC"
 }
