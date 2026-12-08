@@ -164,7 +164,64 @@ theorem align_fresh (sources targets : List V) (left : sources.Nodup)
         rw [sx]
         exact fixed x clear (fun h => ht0 (List.mem_cons_of_mem _ h))
 
+/-- Normalize the entire new line in one permutation. Its image consists
+exactly of occupied signature representatives and the prescribed fresh points.
+A distinguished unused point outside the selected fresh points is fixed. -/
+theorem normalize_extension (rep : (I → Prop) → V)
+    (rep_type : ∀ x : V, signature old (rep (signature old x)) = signature old x)
+    (linear : ∀ i x y, selected x → selected y → old i x → old i y → x = y)
+    (fresh target : List V) (src_nd : fresh.Nodup) (dst_nd : target.Nodup)
+    (len : fresh.length = target.length)
+    (src_exact : ∀ x, x ∈ fresh ↔ selected x ∧ ∀ i, ¬old i x)
+    (dst_empty : ∀ x ∈ target, ∀ i, ¬old i x) :
+    ∃ f g : V → V, (∀ x, g (f x) = x) ∧ (∀ x, f (g x) = x) ∧
+      (∀ i x, old i (f x) ↔ old i x) ∧
+      (∀ y, (∃ x, selected x ∧ f x = y) ↔
+        (∃ x, selected x ∧ (∃ i, old i x) ∧ rep (signature old x) = y) ∨ y ∈ target) ∧
+      (∀ x, (∀ i, ¬ old i x) → x ∉ fresh → x ∉ target → f x = x) := by
+  classical
+  obtain ⟨p,pp,preserve,marked,inert⟩ := normalize old selected rep rep_type linear
+  obtain ⟨q,r,rq,qr,onto,outside⟩ := align_fresh fresh target src_nd dst_nd len
+  have qfix (x : V) (present : ∃ i, old i x) : q x = x := by
+    obtain ⟨i,hi⟩ := present
+    exact outside x (fun h => (src_exact x).mp h |>.2 i hi) (fun h => dst_empty x h i hi)
+  have qinject {x y : V} (e : q x = q y) : x = y :=
+    (rq x).symm.trans ((congrArg r e).trans (rq y))
+  have qpreserve (i : I) (x : V) : old i (q x) ↔ old i x := by
+    constructor
+    · intro h
+      have e : q x = x := qinject (qfix (q x) ⟨i,h⟩)
+      exact e ▸ h
+    · intro h
+      exact (qfix x ⟨i,h⟩).symm ▸ h
+  let f (x : V) := q (p x)
+  have old_case (x : V) (hx : selected x) (present : ∃ i, old i x) :
+      f x = rep (signature old x) := by
+    obtain ⟨i,hi⟩ := present
+    exact (qfix _ ⟨i,(preserve i x).mpr hi⟩).trans (marked x hx ⟨i,hi⟩)
+  have fresh_case (x : V) (hx : x ∈ fresh) : f x = q x :=
+    congrArg q (inert x ((src_exact x).mp hx).2)
+  refine ⟨f,fun x => p (r x),?_,?_,?_,?_,?_⟩
+  · intro x; exact (congrArg p (rq (p x))).trans (pp x)
+  · intro x; exact (congrArg q (pp (r x))).trans (qr x)
+  · intro i x; exact (qpreserve i (p x)).trans (preserve i x)
+  · intro y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      by_cases has : ∃ i, old i x
+      · exact Or.inl ⟨x,hx,has,(old_case x hx has).symm⟩
+      · have member := (src_exact x).mpr ⟨hx,fun i h => has ⟨i,h⟩⟩
+        exact Or.inr (onto ▸ (fresh_case x member).symm ▸ List.mem_map_of_mem member)
+    · rintro (⟨x,hx,has,rfl⟩ | h)
+      · exact ⟨x,hx,old_case x hx has⟩
+      · rw [←onto] at h
+        obtain ⟨x,hx,rfl⟩ := List.mem_map.mp h
+        exact ⟨x,((src_exact x).mp hx).1,fresh_case x hx⟩
+  · intro x empty s t
+    exact (congrArg q (inert x empty)).trans (outside x s t)
+
 end E19Incidence
 #print axioms E19Incidence.unique_of_signature
 #print axioms E19Incidence.normalize
 #print axioms E19Incidence.align_fresh
+#print axioms E19Incidence.normalize_extension
