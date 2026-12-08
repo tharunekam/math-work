@@ -1774,20 +1774,24 @@ theorem bothInThirteen : Erdos142Interval90.ClosedRank13.inventory.words.all (fu
   _root_.OMA.Erdos142.Omission.RankThirteen.catalogue.has w && _root_.OMA.Erdos142.Omission.RankThirteen.catalogue.has (reverseWord w)) = true := by decide +kernel
 end Erdos142Interval90.WholeRight23
 namespace FourTermInterval
+
+private theorem splitCertificate {a b : Bool} (both : (a && b) = true) : a = true ∧ b = true := by
+  cases a <;> cases b <;> simp_all
+
 /-- Both orientations of all 490 exact rank-thirteen words satisfy the right bound. -/
 theorem opposite23_at_either_thirteen {s : Nat → Bool} (free : Free s 90)
     (left : count s 0 45 = 23) (suffix : count s 22 23 = 13 ∨ count (halfMirror s) 22 23 = 13) : count s 45 45 ≤ 17 := by
   rcases suffix with direct | mirrored
   · obtain ⟨w, member, held⟩ := Erdos142Interval90.ClosedRank13.all_words free left direct
     have both := List.all_eq_true.mp Erdos142Interval90.WholeRight23.bothInThirteen w member
-    have accepted := (_root_.OMA.Erdos142.Omission.andParts both).1
+    have accepted := (splitCertificate both).1
     exact _root_.OMA.Erdos142.Omission.RankThirteen.catalogue.sound w accepted s free
       (fun j hj => (held j (List.mem_filter.mp hj).2).2)
   · have mirrorLeft : count (halfMirror s) 0 45 = 23 := by
       simpa using (halfMirror_count s 0 45 (by decide)).trans left
     obtain ⟨w, member, held⟩ := Erdos142Interval90.ClosedRank13.all_words (halfMirror_free free) mirrorLeft mirrored
     have both := List.all_eq_true.mp Erdos142Interval90.WholeRight23.bothInThirteen w member
-    have accepted := (_root_.OMA.Erdos142.Omission.andParts both).2
+    have accepted := (splitCertificate both).2
     exact _root_.OMA.Erdos142.Omission.RankThirteen.catalogue.sound (Erdos142Interval90.WholeRight23.reverseWord w) accepted s free
       (Erdos142Interval90.WholeRight23.reflected_sites held)
 end FourTermInterval
