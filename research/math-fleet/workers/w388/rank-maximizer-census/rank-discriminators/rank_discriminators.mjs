@@ -132,7 +132,7 @@ function check(data) {
 }
 
 const directory = fileURLToPath(new URL(".", import.meta.url))
-const data = JSON.parse(readFileSync(directory + "physical-starts.json", "utf8"))
+const data = JSON.parse(readFileSync(process.argv[2] ?? directory + "physical-starts.json", "utf8"))
 const verified = check(data)
 const expected = JSON.parse(readFileSync(directory + "rank-discriminators.json", "utf8"))
 if (JSON.stringify(expected) !== JSON.stringify(verified)) {
