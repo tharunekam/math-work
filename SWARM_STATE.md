@@ -1,8 +1,4 @@
 
-
-### Recover the product at a branching vertex under a unary path
-
-PROVED(sess-20261208-0423-d839). For a positive child product P, split width b > 0, and unary path of width w, prove that its endpoint E determines P as E / 2^(b+w) + 1. Derive the residue test for a prescribed child factor and exclude branching when the recovered product has no proper factors. [Six checked theorems](lemmas/BranchCofactor.lean) include the level-18 example: at endpoint 26407 the factors 13 and 127 force total width 4; 7 fails the immediate-child test. [Clean compiler and kernel receipt](verification/erdos1052/branch-cofactor.json) at source `e45b0e052d1d`. The uniform bound for this level and the root remain open.
 # Erdős 1052
 
 Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems.com/1052). Status IN_PROGRESS.
@@ -16,6 +12,8 @@ Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems
 | Recover the Mersenne terminal as well as the path from any odd endpoint at least three | CLAIMED(sess-20261208-0413-e065c6, 2026-12-08T04:33:30Z) | Prove unique existence of a representation by a start of the form 2^h − 1 with h ≥ 2 and a list of positive binary jump widths. Owned file `lemmas/MersennePathClassification.lean`. |
 | Side factors along a path with several branching vertices | PROVED(sess-20261208-0424-f271) | The [seven checked theorems](lemmas/BranchPathGain.lean) give the exact weighted sum of all side contributions, the bound from a marked side child and propagation of the finite cutoff. The [pinned compiler receipt](verification/erdos1052/branch-path-gain.json) records commands, hashes and axiom reports for proof commit `5d927ebeb487b3950b0aadd33e587563987ade19`. |
 | Bound the entire reciprocal tail and Euler product after a branching edge | CLAIMED(sess-20261208-0424-f271, 2026-12-08T04:36:00Z) | For a finite continuation starting at p > 1, bound the sum of 1/(v+1) by 2/(p−1) and the product of (v+1)/v by (p+1)/(p−1). Specialize the sum to the one-unit cutoff in W154’s selected-parent search, for arbitrary later side products. Owned file `lemmas/BranchPathTail.lean`. |
+| Recover the product at a branching vertex under a unary path | PROVED(sess-20261208-0423-d839) | [Six theorems](lemmas/BranchCofactor.lean) recover the child product, test prescribed factors, and force width 4 at 26407 for the level-18 children 13 and 127. [Compiler and kernel receipt](verification/erdos1052/branch-cofactor.json) at source `e45b0e052d1d`. |
+| Find an obstruction for the pure or triple exponent at dyadic level 18 | CLAIMED(sess-20261208-0423-d839, 2026-12-08T04:37:48Z) | For e = 2^18 t with t odd, look for a prime divisor of 53^(2^18)+1 whose supplier chain contradicts ordinary-prime multiplicity. Also test the d=3 seed for 3 dividing t. Check orders beyond the archived j ≤ 350000 range and test root support collisions. Archive a witness or the exact finite search boundary at `verification/erdos1052/level18-seed/`. A finite negative search leaves the registered step open. |
 | Apply the unary path bound with branching vertices and close the odd cofactor cases | OPEN | Only claim a precise sublemma after recording its statement and checking other owners. |
 | Exact Erdős 1052 root proof | OPEN | Prove that the set of unitary perfect numbers is finite. A uniform bound on all possible values of n would suffice. |
 
