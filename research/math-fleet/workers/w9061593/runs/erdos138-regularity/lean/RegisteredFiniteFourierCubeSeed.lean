@@ -18,6 +18,21 @@ private def vertexEquiv (s : ℕ) : (Fin s → Bool) ≃ Finset (Fin s) where
     ext i
     simp
 
+
+/-- The Boolean-vertex product has exactly one factor for every subset
+of the original direction indices, pointwise before taking any mean. -/
+theorem boolean_derivative_subset_product {K : Type*} [AddCommMonoid K] (n : ℕ)
+    (f : K → ℝ) (h : Fin n → K) (x : K) :
+    multiDerivative f h x = ∏ J : Finset (Fin n), f (x + ∑ i ∈ J, h i) := by
+  classical
+  unfold multiDerivative
+  apply Fintype.prod_equiv (vertexEquiv n)
+  intro ω
+  congr 2
+  change (∑ i, if ω i then h i else 0) =
+    ∑ i ∈ univ.filter (fun i => ω i = true), h i
+  rw [Finset.sum_filter]
+
 /-- Boolean vertices and subsets give the same unnormalized real Gowers cube. -/
 theorem cube_vertex_transport {P s : ℕ} (F : Fin (P + 1) → ℝ) :
     (∑ x : ZMod (P + 1), ∑ h : Fin s → ZMod (P + 1),
