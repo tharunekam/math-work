@@ -13,8 +13,8 @@ theorem polynomial_fourth_cube_original_endpoint (α : ℝ) (ap : 0<α) :
     ∃ γ : ℝ, 0<γ ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧
       ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
-      α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
-        ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0) →
+      (α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
+        ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0)) →
       ∃ (L : ℕ) (b : Fin 2 → ZMod p) (q : ZMod p) (c : Finset (Fin 2) → ZMod p),
         B≤L ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
         (γ≤𝔼 j : Fin 2 → Fin L,
@@ -33,7 +33,7 @@ theorem polynomial_fourth_cube_original_endpoint (α : ℝ) (ap : 0<α) :
   refine ⟨γ,gp,C+4,E,by omega,ei,?_⟩
   intro B p inst large f hf energy
   letI : Fact p.Prime := inst
-  have grows : 1≤(B+1)^E := Nat.one_le_pow _ _ (by omega)
+  have grows : 1≤(B+1)^E := Nat.succ_le_of_lt (pow_pos (by omega : 0<B+1) E)
   have room : C*(B+1)^E≤p :=
     (Nat.mul_le_mul_right _ (by omega : C≤C+4)).trans large
   have primeRoom : 3<p := by
