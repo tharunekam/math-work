@@ -1,0 +1,58 @@
+name: Prove the exact Jacobsthal cuts at 101 and 103 with the stock Lean kernel
+on:
+  push:
+    branches: [research/w388-exact-weighted-cutoffs-83-89-97]
+    paths:
+      - .github/workflows/w388-stock-101-103.yml
+      - research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/**
+permissions:
+  contents: read
+jobs:
+  finite:
+    name: Kernel proof at prime ${{ matrix.cutoff }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        cutoff: [101, 103]
+    env:
+      CUTOFF: ${{ matrix.cutoff }}
+      CENSUS: research/math-fleet/workers/w388/verification/wheel-gap-census
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-83
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103
+      - name: Check both arithmetic implementations and generate the Lean proof
+        run: |
+          set -euo pipefail
+          mkdir proof-receipts
+          node "$CENSUS/weighted-101-103/verify.mjs" "$CUTOFF" | tee proof-receipts/node.json
+          python3 -I "$CENSUS/weighted-101-103/verify.py" "$CUTOFF" | tee proof-receipts/python.log
+          python3 -I "$CENSUS/weighted-101-103/prepare-stock.py" "$RUNNER_TEMP/generated" "$CUTOFF"
+      - name: Verify the released Lean 4.33.1 binary
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fLSs --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          test "$(wc -c < "$archive")" -eq 570405234
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee proof-receipts/version.txt
+      - name: Kernel-check all 105 root families and the finite exact-cut theorem
+        run: |
+          set -euo pipefail
+          result="$RUNNER_TEMP/result-$CUTOFF"
+          trap 'if test -f "$result/receipt.json"; then cp "$result/receipt.json" "proof-receipts/kernel-$CUTOFF.json"; fi' EXIT
+          python3 -B "$RUNNER_TEMP/generated/weighted-$CUTOFF/stock-replay.py" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --out "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-kernel-cutoff-${{ matrix.cutoff }}
+          path: proof-receipts/
+          if-no-files-found: warn
