@@ -17,6 +17,9 @@ build = result / "local-modules"
 formal = root / "formal"
 pins = json.loads((area.parent / "checker/inputs.json").read_bytes())
 manifest = json.loads((area / "manifest.json").read_bytes())
+witness_area = area.parent / "chord-witnesses"
+use_witness = sys.argv[2:] == ["witness"]
+witness_sources = json.loads((witness_area / "manifest.json").read_bytes())["proofs"] if use_witness else {}
 result.mkdir(exist_ok=True)
 build.mkdir(exist_ok=True)
 
@@ -75,6 +78,12 @@ local = prefix + "LocalCertificate."
 exports = {
     "LocalRules": [local+"split",local+"copy"],
     "Local03": [local+"Order03.root_excluded"],
+    "WitnessRoutes": [local+"WitnessRoutes.veto_sound", local+"WitnessRoutes.vetoMask_sound",
+                      local+"WitnessRoutes.split"],
+    "Witness03": [local+"WitnessOrder03.root_excluded"],
+    "Witness13": [local+"WitnessOrder13.root_excluded"],
+    "JoinThirteenWitness": [prefix+"bounded_two_defects_upto_local",prefix+"up_to_thirteen",prefix+"four_or_eight_thirteen"],
+    "BoundedThirteenWitness": [local+"WitnessOrder13.root_excluded",prefix+"up_to_thirteen",prefix+"four_or_eight_thirteen"],
     "Local13": [local+"Order13.root_excluded"],
     "JoinTwelve": [prefix+"four_or_eight"],
     "JoinThirteen": [prefix+"bounded_two_defects_upto_local",prefix+"up_to_thirteen",prefix+"four_or_eight_thirteen"],
@@ -84,7 +93,7 @@ exports = {
 def compile_module(name):
     platform = json.loads((result / "environment.json").read_bytes())
     lean = platform["lean"]
-    cwd = (result / "fresh") if name == "BoundedThirteen" else build
+    cwd = (result / "fresh") if name in ("BoundedThirteen","BoundedThirteenWitness") else build
     cwd.mkdir(exist_ok=True)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(cwd)]+platform["paths"]))
     env["PATH"] = str(Path(lean).parent)+os.pathsep+env["PATH"]
@@ -92,6 +101,9 @@ def compile_module(name):
     if name == "JoinTwelve":
         path = area.parent / "order-twelve/JoinTwelve.lean"
         checksum = "4951cbd0ddc178ed036d18519ac812af94372c07bc79733b75e7064395f8c783"
+    elif name in witness_sources:
+        path = witness_area / (name+".lean")
+        checksum = witness_sources[name]["sha256"]
     else:
         checksum = manifest["proofs"][name]["sha256"]
     if digest(path) != checksum:
@@ -130,6 +142,11 @@ mode = sys.argv[1]
 if mode == "setup":
     setup()
 else:
-    for module in {"small":["LocalRules","Local03"],"thirteen":["Local13"],
-                   "join":["JoinTwelve","JoinThirteen"],"standalone":["BoundedThirteen"]}[mode]:
+    if use_witness:
+        stages = {"small":["LocalRules","WitnessRoutes","Witness03"],"thirteen":["Witness13"],
+                  "join":["JoinTwelve","JoinThirteenWitness"],"standalone":["BoundedThirteenWitness"]}
+    else:
+        stages = {"small":["LocalRules","Local03"],"thirteen":["Local13"],
+                  "join":["JoinTwelve","JoinThirteen"],"standalone":["BoundedThirteen"]}
+    for module in stages[mode]:
         compile_module(module)
