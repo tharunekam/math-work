@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <iostream>
 #include <numeric>
-#include <random>
 #include <sstream>
 #include <vector>
 using namespace std;
@@ -92,24 +91,6 @@ struct Model {
         stable_sort(cliques.begin(),cliques.end(),[](int a,int b){return popcount((unsigned)a)<popcount((unsigned)b);});
     }
 };
-
-bool matching(const Plane& adj, int live, std::mt19937& rng, std::vector<std::pair<int,int>>& edges) {
-    if(!live) return true;
-    int point=-1,count=14;
-    for(int bits=live;bits;bits &= bits-1){
-        int x=std::countr_zero((unsigned)bits),n=std::popcount((unsigned)(live&adj[x]));
-        if(n<count) {point=x;count=n;}
-    }
-    std::vector<int> choices;
-    for(int bits=live&adj[point];bits;bits &= bits-1) choices.push_back(std::countr_zero((unsigned)bits));
-    std::shuffle(choices.begin(),choices.end(),rng);
-    for(int y:choices) {
-        edges.emplace_back(point,y);
-        if(matching(adj,live^(1<<point)^(1<<y),rng,edges)) return true;
-        edges.pop_back();
-    }
-    return false;
-}
 
 struct Exhaustive {
     Model m; unsigned long long trials=0,perfect=0;
