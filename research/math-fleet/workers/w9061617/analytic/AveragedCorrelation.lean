@@ -44,6 +44,43 @@ theorem product_box_mean {ι κ : Type*} (s : Finset ι) (t : Finset κ)
   rw [sum_product]
   simp only [← mul_sum, ← sum_mul, div_mul_div_comm]
 
+/-- A uniform constant survives every square root in the iterated A-process.
+The bound at level j is proportional to W^(2^j). -/
+theorem iterate_correlation_means (r : ℕ) (t : ℕ → ℝ) {A B W : ℝ}
+    (hA : 0 ≤ A) (hW : 0 ≤ W)
+    (step : ∀ j, j < r → t j ^ 2 ≤ A * (W ^ (2^(j+1)) + t (j+1)))
+    (terminal : t r ≤ B * W^(2^r)) :
+    t 0 ≤ max 1 (max (2*A) B) * W := by
+  let K := max 1 (max (2*A) B)
+  have k1 : 1 ≤ K := le_max_left _ _
+  have kb : B ≤ K := (le_max_right _ _).trans (le_max_right _ _)
+  have ka : 2*A ≤ K := (le_max_left _ _).trans (le_max_right _ _)
+  have kn : 0 ≤ K := by linarith
+  have budget : A * (1+K) ≤ K^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr ka) kn, mul_nonneg hA (sub_nonneg.mpr k1)]
+  have backward (d : ℕ) (hd : d ≤ r) : t (r-d) ≤ K * W^(2^(r-d)) := by
+    induction d with
+    | zero =>
+      simpa using terminal.trans (mul_le_mul_of_nonneg_right kb (pow_nonneg hW _))
+    | succ d ih =>
+      let j := r-(d+1)
+      have idx : j+1 = r-d := by dsimp [j]; omega
+      have next : t (j+1) ≤ K * W^(2^(j+1)) := by
+        rw [idx]
+        exact ih (by omega)
+      have bound : t j ^ 2 ≤ (K * W^(2^j))^2 := by
+        calc
+          t j ^ 2 ≤ A * (W^(2^(j+1)) + t (j+1)) := step j (by dsimp [j]; omega)
+          _ ≤ A * (W^(2^(j+1)) + K * W^(2^(j+1))) :=
+            mul_le_mul_of_nonneg_left (add_le_add_left next _) hA
+          _ = (A*(1+K))*W^(2^(j+1)) := by ring
+          _ ≤ K^2*W^(2^(j+1)) := mul_le_mul_of_nonneg_right budget (pow_nonneg hW _)
+          _ = (K * W^(2^j))^2 := by rw [mul_pow, ← pow_mul, pow_succ (2:ℕ) j]
+      simpa only [Real.sqrt_sq (mul_nonneg kn (pow_nonneg hW _))] using Real.le_sqrt_of_sq_le bound
+  simpa [K] using backward r le_rfl
+
+#print axioms iterate_correlation_means
+
 #print axioms average_correlation_step
 #print axioms product_box_mean
 end Fleet687.ClassicalPairs
