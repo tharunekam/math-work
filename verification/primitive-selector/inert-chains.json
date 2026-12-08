@@ -1,0 +1,79 @@
+{
+  "repository": "tharunekam/math-work",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "environment": [
+    "export LEAN_PATH=.",
+    "export PATH=\"$PWD/lean/bin:$PATH\""
+  ],
+  "modules": [
+    {
+      "module": "lemmas.PrimitiveInertChains",
+      "source": {
+        "commit": "138fc081c677db90a0b9d41164b9b64dd08b4267",
+        "path": "lemmas/PrimitiveInertChains.lean",
+        "git_blob": "ed06e6050ee61f0af87f520660c88936321a5e35",
+        "sha256": "5deddc5fd31933dc6c04868e686537e02f4ccffd7c7e695c7a2885dd22400afc"
+      },
+      "commands": [
+        {
+          "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveInertChains.olean lemmas/PrimitiveInertChains.lean",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveInertChains",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        }
+      ],
+      "object_sha256": "f91d8f1f66129dbbc6f76f5934d83a73e19bbe9cb28544a403e710f1717d7a8f",
+      "imported_axiom_audit": {
+        "PrimitiveSelector.threeToSeven": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.threeToThirtyOne": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.inertChainsDisjoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.chainAvoidsExceptional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.firstChannelUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.secondChannelUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.sameChainCoprime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.crossChainCoprime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.chainBaseUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "verifies_module_at_commit": "138fc081c677db90a0b9d41164b9b64dd08b4267"
+}
