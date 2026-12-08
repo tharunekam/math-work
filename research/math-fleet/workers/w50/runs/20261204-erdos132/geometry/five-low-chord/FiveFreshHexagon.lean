@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace Erdos132.FiveFreshHexagon
 
@@ -54,7 +56,92 @@ set_option maxHeartbeats 0
 
 theorem exact_candidate_cover : candidatesCovered = true := by decide +kernel
 
-theorem global_pair_multiplicities : largeSubsets extra 4 [] = true := by decide +kernel
+private theorem distance_mem {p q : Site} (hne : p ≠ q) (xs : List Site)
+    (hp : p ∈ xs) (hq : q ∈ xs) : distSq p q ∈ distances xs := by
+  induction xs with
+  | nil => simp at hp
+  | cons a tail ih =>
+    simp only [List.mem_cons] at hp hq
+    simp only [distances, List.mem_append, List.mem_map]
+    rcases hp with h | h
+    · subst a
+      rcases hq with hq | hq
+      · exact (hne hq.symm).elim
+      · exact Or.inl ⟨q,hq,rfl⟩
+    · rcases hq with hq | hq
+      · subst a
+        left
+        refine ⟨p,h,?_⟩
+        unfold distSq
+        ring
+      · exact Or.inr (ih h hq)
+
+private theorem good_of_forbidden {p q : Site} (hne : p ≠ q) (bad : distSq p q ∉ palette)
+    {xs : List Site} (hp : p ∈ xs) (hq : q ∈ xs) : goodLarge xs = true := by
+  have hmem := distance_mem hne (pins ++ xs) (List.mem_append_right _ hp) (List.mem_append_right _ hq)
+  have witness : ∃ h ∈ distances (pins ++ xs), h ∉ palette := ⟨_, hmem, bad⟩
+  simp [goodLarge, witness]
+
+theorem large_of_forbidden {p q : Site} (hne : p ≠ q) (bad : distSq p q ∉ palette)
+    (rest : List Site) (budget : Nat) (xs : List Site) (hp : p ∈ xs) (hq : q ∈ xs) :
+    largeSubsets rest budget xs = true := by
+  induction rest generalizing budget xs with
+  | nil => exact good_of_forbidden hne bad hp hq
+  | cons a tail ih =>
+    cases budget with
+    | zero =>
+      exact good_of_forbidden hne bad (List.mem_append_left _ hp) (List.mem_append_left _ hq)
+    | succ n =>
+      exact Bool.and_eq_true_iff.mpr
+        ⟨ih (n+1) (a::xs) (List.mem_cons_of_mem _ hp) (List.mem_cons_of_mem _ hq),
+          ih n xs hp hq⟩
+def forbidden : List (Site × Site) := [
+  ((-9,1),(6,0)), ((-9,1),(6,2)), ((-9,1),(6,-2)),
+  ((-9,-1),(6,0)), ((-9,-1),(6,2)), ((-9,-1),(6,-2))]
+
+def containsForbidden (xs : List Site) : Bool :=
+  forbidden.any fun e => xs.contains e.1 && xs.contains e.2
+
+private theorem forbidden_correct : forbidden.all
+    (fun e => decide (e.1 ≠ e.2 ∧ distSq e.1 e.2 ∉ palette)) = true := by decide +kernel
+
+theorem reject_forbidden (xs : List Site) (h : containsForbidden xs = true) :
+    ∃ p ∈ xs, ∃ q ∈ xs, p ≠ q ∧ distSq p q ∉ palette := by
+  obtain ⟨e, he, hxy⟩ := List.any_eq_true.mp h
+  obtain ⟨hx,hy⟩ := Bool.and_eq_true_iff.mp hxy
+  exact ⟨e.1, List.contains_iff_mem.mp hx, e.2, List.contains_iff_mem.mp hy,
+    of_decide_eq_true (List.all_eq_true.mp forbidden_correct e he)⟩
+
+def fastLarge : List Site → Nat → List Site → Bool
+  | [], _, xs => containsForbidden xs || goodLarge xs
+  | a::tail, 0, xs => containsForbidden (xs ++ a::tail) || goodLarge (xs ++ a::tail)
+  | a::tail, n+1, xs => containsForbidden xs ||
+    (fastLarge tail (n+1) (a::xs) && fastLarge tail n xs)
+
+theorem fast_sound (rest : List Site) (n : Nat) (xs : List Site)
+    (h : fastLarge rest n xs = true) : largeSubsets rest n xs = true := by
+  induction rest generalizing n xs with
+  | nil =>
+    rcases Bool.or_eq_true_iff.mp h with H | H
+    · obtain ⟨p,hp,q,hq,hn,hb⟩ := reject_forbidden xs H
+      exact large_of_forbidden hn hb [] n xs hp hq
+    · exact H
+  | cons a tail ih =>
+    cases n with
+    | zero =>
+      rcases Bool.or_eq_true_iff.mp h with H | H
+      · obtain ⟨p,hp,q,hq,hn,hb⟩ := reject_forbidden _ H
+        exact large_of_forbidden hn hb [] 0 _ hp hq
+      · exact H
+    | succ n =>
+      rcases Bool.or_eq_true_iff.mp h with H | H
+      · obtain ⟨p,hp,q,hq,hn,hb⟩ := reject_forbidden xs H
+        exact large_of_forbidden hn hb (a::tail) (n+1) xs hp hq
+      · obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp H
+        exact Bool.and_eq_true_iff.mpr ⟨ih _ _ h₁,ih _ _ h₂⟩
+theorem optimized_population : fastLarge extra 4 [] = true := by decide +kernel
+theorem global_pair_multiplicities : largeSubsets extra 4 [] = true :=
+  fast_sound extra 4 [] optimized_population
 
 #print axioms real_reconstruction
 #print axioms exact_candidate_cover
