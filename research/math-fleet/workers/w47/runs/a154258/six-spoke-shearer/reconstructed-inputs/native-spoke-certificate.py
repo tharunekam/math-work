@@ -1,0 +1,104 @@
+from hashlib import sha1, sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+import sys
+
+case = sys.argv[1]
+cfg = {
+  "spokes": {
+    "checkout": "source",
+    "head": "1eba86b95a0c6987c8c32e6bd05d56b2a0c9e52c",
+    "relative": "research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/SpokeCoverCertificate.lean",
+    "blob": "f6f05ae4ef482e08c517ecc5b1a482e9c7b7faba",
+    "module": "SpokeCoverCertificate",
+    "ns": "A154258.SpokeCertificate.",
+    "exports": [
+      "deletion_ratio_mono",
+      "avoidance_ge_polynomial",
+      "lost_subset",
+      "deletion_card",
+      "finite_avoidance_bound",
+      "covered_card_le",
+      "six_keys",
+      "matching_keys",
+      "six_rows_valid",
+      "matching_rows_valid",
+      "six_survivors",
+      "matching_survivors"
+    ]
+  },
+  "residual": {
+    "checkout": "symbolic",
+    "head": "083b1360dad503f91556ab29c6a3559f1a82bf77",
+    "relative": "research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-directed/symbolic/SymbolicResidual.lean",
+    "blob": "67f148c90fa3b7f2d419be53f02100dd3d5423ee",
+    "module": "SymbolicResidual",
+    "ns": "E1052.SymbolicResidual.",
+    "exports": [
+      "dvd_multiplier_residual",
+      "successor_dvd_containing_exponent",
+      "quadratic_character_transfer",
+      "unique_bounded_word"
+    ]
+  }
+}[case]
+head, relative, module = cfg['head'], cfg['relative'], cfg['module']
+repo = Path(cfg['checkout'])
+assert subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()==head
+raw=(repo/relative).read_bytes()
+assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==cfg['blob']
+out=Path('results')/case
+out.mkdir(parents=True,exist_ok=True)
+(out/(module+'.lean')).write_bytes(raw)
+if case == 'spokes':
+    base=(repo/relative).parent
+    six=json.loads((base/'all-free-six-cover.json').read_bytes())['census']['rows']
+    extended=json.loads((base/'all-seven-eight-cover.json').read_bytes())
+    vertices=[7,11,13,17,19,23,29,31]
+    def mask(row):
+        return sum(1<<vertices.index(q) for q in row['U'])
+    def literals(name):
+        section=raw.decode().split('def '+name+' : List ',1)[1].split(':= [',1)[1].split(']',1)[0]
+        return [[int(n.strip()) for n in row.split(',')] for row in re.findall('⟨([^⟩]+)⟩',section)]
+    wanted=[[mask(z),z['j'],z['parity'],int(z['grid']),int(z['invalid_upper']),int(z['survivors'])] for z in six]
+    assert len(wanted)==168 and literals('sixRows')==wanted
+    wanted=[[mask(z),z['p'],*map(int,z['terms']),int(z['matching_bound'])] for z in extended]
+    assert len(wanted)==18 and literals('matchingRows')==wanted
+fc=Path('formal').resolve()
+lake=Path(os.environ['W9061598_LEAN_BIN'])/'lake.exe'
+(fc/(module+'.lean')).write_bytes(raw)
+names=[cfg['ns']+x for x in cfg['exports']]
+def run(label,cmd):
+    (out/(label+'.command.json')).write_text(json.dumps({'cwd':str(fc),'argv':list(map(str,cmd))},indent=2),encoding='utf-8')
+    with (out/(label+'.stdout')).open('wb') as so,(out/(label+'.stderr')).open('wb') as se:
+        proc=subprocess.run(cmd,cwd=fc,stdout=so,stderr=se,timeout=7000)
+    (out/(label+'.exit')).write_text(str(proc.returncode)+'\n',encoding='utf-8')
+    for ext in ['stdout','stderr']:
+        print((out/(label+'.'+ext)).read_text(encoding='utf-8',errors='replace'),flush=True)
+    assert proc.returncode==0,label
+    return (out/(label+'.stdout')).read_text(encoding='utf-8')
+obj=Path('.lake/build/lib/lean')/(module+'.olean')
+(fc/obj).parent.mkdir(parents=True,exist_ok=True)
+run('original',[lake,'env','lean','-DwarningAsError=true','-o',str(obj),module+'.lean'])
+assert (fc/obj).is_file()
+auditFile=fc/(module+'AuditExports.lean')
+auditFile.write_text('import '+module+'\n'+''.join('#print axioms '+name+'\n' for name in names),encoding='utf-8',newline='\n')
+text=run('axioms',[lake,'env','lean','-DwarningAsError=true',auditFile.name])
+axioms={}
+for name in names:
+    lines=[line for line in text.splitlines() if line.startswith("'"+name+"' ")]
+    assert len(lines)==1,(name,lines)
+    msg=lines[0].split("' ",1)[1]
+    if msg=='does not depend on any axioms':
+        values=[]
+    else:
+        m=re.fullmatch(r'depends on axioms: \[([^\]]*)\]',msg)
+        assert m,(name,msg)
+        values=[x.strip() for x in m.group(1).split(',') if x.strip()]
+    assert set(values)<={'propext','Classical.choice','Quot.sound'},(name,values)
+    axioms[name]=values
+(out/'receipt.json').write_text(json.dumps({'sourceCommit':head,'source':relative,'sha256':sha256(raw).hexdigest(),'objectSha256':sha256((fc/obj).read_bytes()).hexdigest(),'sourceBlob':cfg['blob'],'version':Path('results/lean-version.txt').read_text().strip(),'exports':axioms,'exit':0},indent=2)+'\n',encoding='utf-8')
