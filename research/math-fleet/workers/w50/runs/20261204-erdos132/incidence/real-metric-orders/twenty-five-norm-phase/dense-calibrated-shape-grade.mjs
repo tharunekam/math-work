@@ -1,4 +1,3 @@
-import {threeRhombiChart} from "./three-rhombi-geometry-cut.mjs";
 import {paysNonmedianSeven} from "./nonmedian-seven-hue-tag-cuts.mjs";
 import {compatibleOrdinaryComponents} from "./ordinary-five-component-contacts.mjs";
 import {compatibleCalibratedComponents} from "./calibrated-five-component-lattice.mjs";
@@ -10,6 +9,7 @@ const shape=process.argv[4].split(",").map(Number);
 const selectedOnly=process.argv.includes("--selected");
 const reportCharts=process.argv.includes("--charts");
 const applyThreeRhombi=process.argv.includes("--three-rhombi");
+const threeRhombiChart=applyThreeRhombi?(await import("./three-rhombi-geometry-cut.mjs")).threeRhombiChart:null;
 let chartCount=0;
 if(reportCharts&&!selectedOnly)throw Error("--charts requires --selected");
 if(shape.some(x=>![2,3,4].includes(x))||shape.reduce((v,x)=>v+x-1,0)!==t||maxSupport<shape.length||maxSupport>25)throw Error("invalid marked profile");
