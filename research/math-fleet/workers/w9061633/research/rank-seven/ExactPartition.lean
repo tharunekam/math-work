@@ -89,7 +89,9 @@ theorem exact_partition_visited (choices : List Nat) (cells : Nat → List Nat)
     | cons q qs =>
       obtain ⟨r,hr,hit⟩ := ex.covered q (by simp)
       have eligibleRow : eligible cells q r (q::qs)=true := by
-        simp [eligible,hit,List.all_eq_true,ex.inside r hr]
+        simp [eligible,hit,List.all_eq_true]
+        intro x hx
+        exact List.mem_cons.mp (ex.inside r hr x hx)
       have len := List.length_erase_of_mem hr
       have smaller : (rows.erase r).length≤fuel := by omega
       obtain ⟨found,hfound,perm⟩ := ih (rest cells r (q::qs)) (rows.erase r) smaller (remove_row ex hr)
