@@ -58,7 +58,8 @@ def main():
         return subprocess.check_output(["git", "-C", repo, *argv])
 
     revision = git("rev-parse", "--verify", args.revision + "^{commit}").decode().strip()
-    receipt = {"source_commit": revision, "modules": {}, "commands": []}
+    receipt = {"source_commit": revision, "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               "modules": {}, "commands": []}
 
     def run(argv, wd, env):
         result = subprocess.run(argv, cwd=wd, env=env, capture_output=True, text=True)
@@ -114,9 +115,12 @@ def main():
                 receipt["modules"][module] = {"path": path, "git_blob": sha,
                                               "sha256": hashlib.sha256(data).hexdigest()}
                 run([lean, "-j1", "-DwarningAsError=true", "-o", module + ".olean", module + ".lean"], build, check_env)
+                obj = build / (module + ".olean")
+                receipt["modules"][module]["olean_sha256"] = hashlib.sha256(obj.read_bytes()).hexdigest()
                 run([checker, "-v", module], build, check_env)
                 targets = ["Erdos1052.SplitForestDyadic." + n if forest else n for n in names]
-                audit = "import " + module + "\n" + "".join(f"#print axioms {n}\n" for n in targets)
+                audit = f"import {module}\n\n/-! # Axiom audit for {module} -/\n\n"
+                audit += "".join(f"#print axioms {n}\n" for n in targets)
                 filename = module + "Audit.lean"
                 (build / filename).write_text(audit)
                 stdout = run([lean, "-j1", "-DwarningAsError=true", filename], build, check_env)
@@ -131,6 +135,9 @@ def main():
                     m = re.fullmatch(re.escape(f"'{target}' depends on axioms: ") + r"\[([^\]]+)\]", line)
                     if not m or not set(m.group(1).split(", ")) <= ALLOWED:
                         raise RuntimeError(line)
+                receipt["modules"][module]["verified"] = True
+                if args.output:
+                    args.output.write_text(json.dumps(receipt, indent=2) + "\n")
             receipt["verified"] = True
     finally:
         if args.output:
