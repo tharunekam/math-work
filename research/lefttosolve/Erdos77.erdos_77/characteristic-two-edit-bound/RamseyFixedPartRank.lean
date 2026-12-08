@@ -56,6 +56,37 @@ theorem matrix_budget {K I J P Q : Type*} [Field K] [Fintype I] [Fintype J]
   simpa only [Matrix.rank,hm,Matrix.mulVecLin_mul] using
     linear_budget A.mulVecLin B.mulVecLin L.mulVecLin R.mulVecLin rows' cols'
 
+/-- For a field endomorphism fixing every off-diagonal entry, count the moved diagonal
+entries while also charging the ranks of selected fixed rows and columns. The factorization
+over D works for non-surjective endomorphisms, including Frobenius in an imperfect field. -/
+theorem moved_diagonal_budget {K I D P Q : Type*} [Field K] [DecidableEq K]
+    [Fintype I] [DecidableEq I] [Fintype D] [Fintype P] [Fintype Q]
+    (σ : K →+* K) (X : Matrix I D K) (Y : Matrix D I K)
+    (A : Matrix I I K) (hA : A=X*Y) (L : Matrix P I K) (R : Matrix I Q K)
+    (off : ∀ i j, i≠j → A i j=σ (A i j))
+    (rows : L*A=L*(A.map σ)) (cols : A*R=(A.map σ)*R) :
+    Fintype.card {i : I // A i i≠σ (A i i)} + (L*A).rank + (A*R).rank ≤
+      2*Fintype.card D := by
+  have hm := matrix_budget A (A.map σ) L R rows cols
+  have hd : A-A.map σ=Matrix.diagonal (fun i => A i i-σ (A i i)) := by
+    ext i j
+    by_cases h : i=j
+    · subst j
+      simp [Matrix.diagonal_apply]
+    · change A i j-σ (A i j)=Matrix.diagonal (fun i => A i i-σ (A i i)) i j
+      rw [Matrix.diagonal_apply_ne _ h, sub_eq_zero]
+      exact off i j h
+  rw [hd,Matrix.rank_diagonal] at hm
+  simp only [sub_ne_zero] at hm
+  have h1 : A.rank≤Fintype.card D := by
+    rw [hA]
+    exact (Matrix.rank_mul_le_left X Y).trans X.rank_le_card_width
+  have h2 : (A.map σ).rank≤Fintype.card D := by
+    rw [hA,Matrix.map_mul]
+    exact (Matrix.rank_mul_le_left (X.map σ) (Y.map σ)).trans (X.map σ).rank_le_card_width
+  omega
+
 end Erdos77FixedPartRank
 #print axioms Erdos77FixedPartRank.linear_budget
 #print axioms Erdos77FixedPartRank.matrix_budget
+#print axioms Erdos77FixedPartRank.moved_diagonal_budget
