@@ -33,3 +33,9 @@ On the five-cycle the minimum number of incorrect unordered pairs over every fie
 `RamseyGluing.lean` defines the actual graph, proves the clique decomposition and the exact inequality for `SimpleGraph.classicalRamsey`. The finite Ramsey existence and transport lemmas come from W16's unchanged `Support.lean`, blob `10a78b356b751e3ea398f287eb83b948cfc42569`. `FittingDeficit.lean` applies W16's unchanged `RamseyHollowRank.lean` to principal submatrices. It gives both rank-dependent deficits and both lower bounds on the number of vertices needed to cover errors of an approximate matrix. Its two conclusions allow a rank upper bound and impose no matrix symmetry assumption.
 
 Running `node verify.mjs` checks both exact clique-number identities on 476,740 labeled gluing instances. It also checks the two principal rank caps on every symmetric binary matrix in dimensions zero through six, including all 2,131,019 choices of matrix and diagonal. The full limit in Erdős 77 remains open.
+
+## Twin classes and multipartite graphs
+
+For any field, fitting an arbitrary blow-up in directed entry loss reduces exactly to weighted fitting on its classes, including singleton classes with free diagonals. For unordered pair loss, rank one on complete multipartite graphs has the sharp restricted-to-unrestricted ratio (4A+2)/(3A+1), where A is the number of vertices outside a largest part. Split graphs attain the ratio for every positive A. The universal constant is 3/2. The new source includes the graph-level rank-budget equivalence for zero errors and the representative averaging argument.
+
+See [the proof](twin-classes.md), [Lean declarations](TwinCompression.lean), [the executable](twin-classes.mjs), and [exact finite test counts](twin-class-checks.json). The pinned 16-theorem [native check](https://github.com/tharunekam/math-work/actions/runs/47954351195) records its own verdict.
