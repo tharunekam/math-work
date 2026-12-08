@@ -5,7 +5,7 @@ const fast=process.argv.includes("--precheck");
 const fastRing=fast?require("./six-joint-certified-polynomial-precheck.js").fastRing:null;
 const circleField=order=>fast?fastRing(base.circleField(order),order):base.circleField(order);
 const rationalCircleField=order=>fast?fastRing(base.rationalCircleField(order),order):base.rationalCircleField(order);
-function jointSix(chart,pinnedCount=6){
+function jointSix(chart,pinnedCount=6,lineCap=4,chargeCenter=false){
   const h=chart.h,sites=chart.sites,k=1+Math.max(...sites.map(v=>v[0])),degree=2*(k-1);
   const miss=Array.from({length:k*h},(_,i)=>i).filter(i=>!sites.some(([l,j])=>l*h+j===i));
   const ring=circleField(2*h),{one,zero,root,scale,plus,minus,times,shift,gcd,quo,pack}=ring;
@@ -53,11 +53,12 @@ function jointSix(chart,pinnedCount=6){
     allAtoms.push({polynomial:pack(P),sites:points.map(({x,y,d})=>({x,y,d}))});
   }
   for(const atom of rootAtoms(ring,rows.map(r=>r.p)))visit(atom);
-  const end=extendRootAtoms({h,k,miss,pinnedCount,orderCap:16-4*exceptionalAxes.length,a:allAtoms},ring);
+  const omitCenter=chargeCenter&&exceptionalAxes.length>0,calibratedBase=pinnedCount+(omitCenter?0:1);
+  const end=extendRootAtoms({h,k,miss,pinnedCount,omitCenter,orderCap:16-lineCap*exceptionalAxes.length,a:allAtoms},ring);
   return {h,k,miss,offPolynomials:off.polynomials.length,offRecords,axialRecords,atoms:allAtoms.length,terminal:end.length,
-    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(pinnedCount+1+generic.length,...end.map(r=>r.maximum)),
+    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(calibratedBase+generic.length,...end.map(r=>r.maximum)),
     ...(generic.length?{genericSites:generic.length}:{}),
-    ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(pinnedCount+1+generic.length,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
+    ...(exceptionalAxes.length?{exceptionalAxes,[lineCap===4?"orderBoundWithFourCollinear":"orderBoundWithThreeCollinear"]:Math.max(calibratedBase+generic.length,...end.map(r=>r.maximum))+lineCap*exceptionalAxes.length}:{})};
 }
 module.exports={jointSix};
 if(require.main===module){
