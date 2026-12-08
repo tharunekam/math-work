@@ -1,0 +1,49 @@
+name: W50 Cramer dispatch and 9744 rigorous exceptional conic pin inequalities
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-conic-generic-and-signed.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the exact released stock Lean binary
+        env:
+          EXPECTED: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "$EXPECTED  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check all Cramer charts, seven-spoke routes, and exact exceptional pin inequalities
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/conic-generic-and-signed"
+          mkdir -p "$out/generated"
+          node render-all-real-conic-parameter-proofs.js "$out/generated"
+          node render-generic-conic-location-guards.js "$out/generated"
+          node render-generic-conic-location-certificates.js "$out/generated"
+          node render-generic-conic-four-point-certificates.js "$out/generated"
+          node render-conic-generic-bank.js "$out/generated"
+          node render-exceptional-conic-observer-models.js "$out/generated" --signed
+          python3 -u grade-conic-generic-and-signed-fibers.py "$PWD" "$out/generated" "$RUNNER_TEMP/kernel-work" "$out/receipts" | tee "$out/kernel.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-conic-generic-and-signed-${{ github.run_id }}
+          path: ${{ runner.temp }}/conic-generic-and-signed
