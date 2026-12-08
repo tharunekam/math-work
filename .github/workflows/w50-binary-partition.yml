@@ -13,6 +13,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/TwoSidedSpokes.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveLineNorms.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/TenCircularTable.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_regular.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_pentagons.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveNormPacking.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ParallelSecondCopies.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/FrequentPalette.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/MatchingPalette.lean
@@ -42,6 +46,10 @@ jobs:
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/TwoSidedSpokes.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveLineNorms.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/TenCircularTable.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_regular.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_pentagons.js
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveNormPacking.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ParallelSecondCopies.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
             /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
@@ -74,6 +82,8 @@ jobs:
         shell: pwsh
         run: |
           python 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eleven_circular.py'
+          python 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_regular.py'
+          node 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_ten_pentagons.js'
           exit $LASTEXITCODE
       - name: Enable the long project paths used by Mathlib
         shell: pwsh
