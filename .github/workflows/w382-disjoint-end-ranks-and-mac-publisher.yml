@@ -1,0 +1,64 @@
+name: Check W382's two remaining end ranks and the original macOS publication intake
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-disjoint-end-ranks-and-mac-publisher.yml]
+permissions:
+  contents: read
+jobs:
+  original-platform:
+    runs-on: macos-15-intel
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-ready-intake-repair/read.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/remaining/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 879a25a5cd221b713b74b6826c0a7e5de607cc73
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Reproduce the published failure and consume the repaired 150-entry registry on native macOS
+        run: python3 -I harness/verification/oma-publication/evidence/20261208-ready-intake-repair/read.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-actual-publisher-macos-643
+          path: registered-archive-verdict.json
+          if-no-files-found: warn
+      - name: Run the complete publication regression tests on the genuine PR head
+        working-directory: registry
+        run: python3 -m unittest discover -s tests -p 'test_oma_publish*.py' -v
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: owner
+          ref: 515ce5f962007c95f0316327b7448f1ac6db8403
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h3/rank-fourteen/RankFourteenRight.lean
+      - name: Restore the exact official macOS Intel Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fLsS --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          test "$(stat -f '%z' "$archive")" = 559073951
+          test "$(shasum -a 256 "$archive" | awk '{print $1}')" = 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+          zstd -q -dc "$archive" | tar -x -C "$RUNNER_TEMP"
+          echo "E142_NATIVE=$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean" >> "$GITHUB_ENV"
+      - name: Check the preserved 62-board theorem and the exact reduction to two remaining disjoint cases
+        run: python3 -I harness/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/remaining/native.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-disjoint-end-ranks
+          path: mac-kernel/
+          if-no-files-found: warn
+          retention-days: 30
