@@ -25,8 +25,10 @@ function allInputs97() {
   const entries=[];
   let tagged=0, tested=0, skippedLengths=0, failing=null;
   const naive={M:1,q:96,t:32,h:32,b:32,raw:'interval of first 32 exterior sites',
-    numerator:96*32-32*32};
-  if(den*naive.numerator**2<=num*naive.h*naive.q**2) throw Error('Naive example should fail');
+    numerator:96*32-32*32,ambientOrder:'0,...,96',exteriorRotation:1,APStart:2,APStep:1};
+  const logUpper=add(bound,[189n,4n*3n**11n]);
+  if(BigInt(naive.numerator**2)*logUpper[1]<=BigInt(naive.h*naive.q**2)*logUpper[0])
+    throw Error('Naive example should fail even the original true logarithmic threshold');
   for(let M=1;M<p;M++) {
     const q=p-M, ext=x=>x===0||x>M;
     tagged+=p*(p-1)*p*q*(q+1);
