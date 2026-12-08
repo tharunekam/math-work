@@ -288,7 +288,7 @@ function extendRootAtoms(data,R){
   }
   const leaves=[];
   function run(P,sites){
-    const points=[...rows,[[],[],constant]];
+    const points=data.omitCenter?[...rows]:[...rows,[[],[],constant]];
     for(const q of sites){
       if(q.x!==undefined){points.push([parse(q.x),parse(q.y),parse(q.d)]);continue;}
       const N=parse(q.n),D=parse(q.d);
@@ -349,7 +349,7 @@ function extendRootAtoms(data,R){
     }
   }
   for(const atom of data.a){
-    if(atom.sites.length<(data.orderCap??16)-pinnedCount){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:pinnedCount+1+atom.sites.length,short:true});continue}
+    if(atom.sites.length<(data.orderCap??16)-pinnedCount){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:pinnedCount+(data.omitCenter?0:1)+atom.sites.length,short:true});continue}
     run(parse(atom.polynomial),atom.sites);
   }
   return leaves;
