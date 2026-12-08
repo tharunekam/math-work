@@ -23,9 +23,7 @@ Take x_1=1+e, x_3=1-e, other x_i=1, and J={0}. The total is q and the selected-r
 P(x)-27q = 36e^2-6e^4 for q=4,
 P(x)-27q = 72e^2-24e^3-2e^4 for q>=5.
 
-For a direct expansion note that the only affected windows start at either changed coordinate or one of its two predecessors. For q>=5 just one window includes both changed coordinates (start 1); for q=4 there are two (starts 1 and 3). Individual one-coordinate changes sum to 72e^2+2e^4, and the cross correction for a window with endpoint masses (1+e,1-e) and middle mass 1 is -36e^2-24e^3-4e^4 for that window? More directly, for the displayed polynomial the cross correction is -24e^3-4e^4 with no quadratic term after accounting for the mixed term; see exact expansion below.
-
-To avoid relying on any informal expansion, the single-coordinate contributions for +e and -e sum to 108e^2+2e^4 (the x^4 terms contribute 12e^2+2e^4, 4x^3-neighbour terms 48e^2, 6x^2-neighbour terms 24e^2, and 12x^2-product terms 24e^2). For a window with changed endpoints a=1+e and c=1-e, the cross correction from 4a^3 c and 12a^2 b c is -36e^2-24e^3-4e^4. For q=4 the reversed window contributes -36e^2+24e^3-4e^4. This gives both formulas.
+For a direct expansion, note that for q>=5 just one window includes both changed coordinates (start 1); for q=4 there are two (starts 1 and 3). The single-coordinate contributions for +e and -e sum to 108e^2+2e^4 (the x^4 terms contribute 12e^2+2e^4, 4x^3-neighbour terms 48e^2, 6x^2-neighbour terms 24e^2, and 12x^2-product terms 24e^2). For a window with changed endpoints a=1+e and c=1-e, the cross correction from 4a^3 c and 12a^2 b c is -36e^2-24e^3-4e^4. For q=4 the reversed window contributes -36e^2+24e^3-4e^4. This gives both formulas.
 
 At e=1/16 this yields
 
