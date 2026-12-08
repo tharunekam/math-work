@@ -8,7 +8,7 @@ open OMA.S_erdos_132 (pairMultiplicity)
 open Erdos132.ScarceColourCover (Plane)
 
 /-- A directed edge with distinct endpoints survives all but two deletions. -/
-theorem sum_deleting_edges {α : Type*} (A : Finset α) (F : Finset (α × α))
+theorem sum_deleting_edges {α : Type*} [DecidableEq α] (A : Finset α) (F : Finset (α × α))
     (edgeIn : F ⊆ A.offDiag) :
     (∑ v ∈ A, (F.filter fun p => v ≠ p.1 ∧ v ≠ p.2).card) =
       (A.card - 2) * F.card := by
@@ -44,7 +44,8 @@ theorem sum_deleting_multiplicity (A : Finset Plane) (d : ℝ) :
         F.filter fun p => v ≠ p.1 ∧ v ≠ p.2 := by
     ext ⟨i,j⟩
     simp only [F, mem_filter, mem_offDiag, mem_erase]
-    simp only [ne_comm v]
+    have hᵢ : i ≠ v ↔ v ≠ i := ne_comm
+    have hⱼ : j ≠ v ↔ v ≠ j := ne_comm
     tauto
   have twice : 2 * (∑ v ∈ A, pairMultiplicity (A.erase v) d) =
       2 * ((A.card - 2) * pairMultiplicity A d) := calc
@@ -54,7 +55,9 @@ theorem sum_deleting_multiplicity (A : Finset Plane) (d : ℝ) :
           apply sum_congr rfl
           intro v _
           rw [ThirteenFrequency.twice_frequency, deletion]
-    _ = (A.card - 2) * F.card := sum_deleting_edges A F (filter_subset _ _)
+    _ = (A.card - 2) * F.card := by
+          convert sum_deleting_edges A F (filter_subset _ _) using 1 <;>
+            first | rfl | (apply sum_congr rfl; intro v hv; congr 1; ext p; simp only [mem_filter])
     _ = (A.card - 2) * (2 * pairMultiplicity A d) := by rw [ThirteenFrequency.twice_frequency]
     _ = 2 * ((A.card - 2) * pairMultiplicity A d) := Nat.mul_left_comm _ _ _
   omega
