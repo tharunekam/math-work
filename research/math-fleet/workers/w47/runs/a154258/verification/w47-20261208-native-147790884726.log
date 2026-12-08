@@ -1,0 +1,531 @@
+﻿2026-12-08T21:10:33.3987962Z Current runner version: '2.338.2'
+2026-12-08T21:10:33.4007959Z ##[group]Runner Image Provisioner
+2026-12-08T21:10:33.4008518Z Hosted Compute Agent
+2026-12-08T21:10:33.4008946Z Version: 20261111.635
+2026-12-08T21:10:33.4009335Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T21:10:33.4009772Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T21:10:33.4010154Z Worker ID: {0dc5c3d6-3409-4cd2-86e7-af51cad21812}
+2026-12-08T21:10:33.4010593Z Region: centralus
+2026-12-08T21:10:33.4010903Z Cloud: Azure
+2026-12-08T21:10:33.4011196Z ##[endgroup]
+2026-12-08T21:10:33.4011962Z ##[group]Operating System
+2026-12-08T21:10:33.4012365Z Microsoft Windows Server 2025
+2026-12-08T21:10:33.4012769Z 10.0.26100
+2026-12-08T21:10:33.4013064Z Datacenter
+2026-12-08T21:10:33.4013354Z ##[endgroup]
+2026-12-08T21:10:33.4013714Z ##[group]Runner Image
+2026-12-08T21:10:33.4014074Z Image: windows-2025-vs2026
+2026-12-08T21:10:33.4014416Z Version: 20261129.326.1
+2026-12-08T21:10:33.4015494Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T21:10:33.4016437Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T21:10:33.4017006Z ##[endgroup]
+2026-12-08T21:10:33.4017758Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T21:10:33.4018945Z Contents: read
+2026-12-08T21:10:33.4019270Z Metadata: read
+2026-12-08T21:10:33.4019628Z ##[endgroup]
+2026-12-08T21:10:33.4021005Z Secret source: Actions
+2026-12-08T21:10:33.4021566Z Cache mode: write
+2026-12-08T21:10:33.4021999Z Prepare workflow directory
+2026-12-08T21:10:33.4257184Z Prepare all required actions
+2026-12-08T21:10:33.4306614Z Getting action download info
+2026-12-08T21:10:33.7329331Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T21:10:33.8149495Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T21:10:34.0434075Z Complete job name: verify
+2026-12-08T21:10:34.1560036Z ##[group]Run git config --global core.longpaths true
+2026-12-08T21:10:34.1560729Z [36;1mgit config --global core.longpaths true[0m
+2026-12-08T21:10:34.1561100Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-08T21:10:34.2091664Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T21:10:34.2092299Z ##[endgroup]
+2026-12-08T21:10:34.9419893Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T21:10:34.9420424Z with:
+2026-12-08T21:10:34.9420682Z   ref: 5971d6ef9b9908969e9ffbf90ccbad910022edb3
+2026-12-08T21:10:34.9421011Z   path: proof
+2026-12-08T21:10:34.9421252Z   persist-credentials: false
+2026-12-08T21:10:34.9421544Z   sparse-checkout-cone-mode: false
+2026-12-08T21:10:34.9422761Z   sparse-checkout: /research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean
+/research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean
+/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/
+
+2026-12-08T21:10:34.9423999Z   repository: tharunekam/math-work
+2026-12-08T21:10:34.9426443Z   token: ***
+2026-12-08T21:10:34.9426671Z   ssh-strict: true
+2026-12-08T21:10:34.9426922Z   ssh-user: git
+2026-12-08T21:10:34.9427151Z   clean: true
+2026-12-08T21:10:34.9427384Z   fetch-depth: 1
+2026-12-08T21:10:34.9427635Z   fetch-tags: false
+2026-12-08T21:10:34.9427879Z   show-progress: true
+2026-12-08T21:10:34.9428135Z   lfs: false
+2026-12-08T21:10:34.9428358Z   submodules: false
+2026-12-08T21:10:34.9428604Z   set-safe-directory: true
+2026-12-08T21:10:34.9428880Z   allow-unsafe-pr-checkout: false
+2026-12-08T21:10:34.9429178Z ##[endgroup]
+2026-12-08T21:10:35.0436700Z Syncing repository: tharunekam/math-work
+2026-12-08T21:10:35.0437981Z ##[group]Getting Git version info
+2026-12-08T21:10:35.0438369Z Working directory is 'D:\a\math-work\math-work\proof'
+2026-12-08T21:10:35.0792377Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:10:35.1062506Z git version 2.56.1.windows.1
+2026-12-08T21:10:35.1097069Z ##[endgroup]
+2026-12-08T21:10:35.1106525Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\1bbf1a0d-cc01-4696-8fb2-0097d72c9a08\.gitconfig'
+2026-12-08T21:10:35.1122173Z Temporarily overriding HOME='D:\a\_temp\1bbf1a0d-cc01-4696-8fb2-0097d72c9a08' before making global git config changes
+2026-12-08T21:10:35.1123143Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:10:35.1129233Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-08T21:10:35.1418311Z ##[group]Initializing the repository
+2026-12-08T21:10:35.1426081Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\proof
+2026-12-08T21:10:35.2110037Z Initialized empty Git repository in D:/a/math-work/math-work/proof/.git/
+2026-12-08T21:10:35.2149414Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-08T21:10:35.2713006Z ##[endgroup]
+2026-12-08T21:10:35.2713998Z ##[group]Disabling automatic garbage collection
+2026-12-08T21:10:35.2718842Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T21:10:35.2993178Z ##[endgroup]
+2026-12-08T21:10:35.2994263Z ##[group]Setting up auth
+2026-12-08T21:10:35.3002498Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:10:35.3287255Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:10:36.5573268Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:10:36.5863884Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:10:37.0582004Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:10:37.0882264Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:10:37.5322720Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T21:10:37.5633629Z ##[endgroup]
+2026-12-08T21:10:37.5634168Z ##[group]Fetching the repository
+2026-12-08T21:10:37.5643124Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 5971d6ef9b9908969e9ffbf90ccbad910022edb3
+2026-12-08T21:10:38.6200779Z From https://github.com/tharunekam/math-work
+2026-12-08T21:10:38.6201356Z  * branch            5971d6ef9b9908969e9ffbf90ccbad910022edb3 -> FETCH_HEAD
+2026-12-08T21:10:38.6242898Z ##[endgroup]
+2026-12-08T21:10:38.6243318Z ##[group]Determining the checkout info
+2026-12-08T21:10:38.6245157Z ##[endgroup]
+2026-12-08T21:10:38.6245767Z ##[group]Setting up sparse checkout
+2026-12-08T21:10:38.6254135Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-08T21:10:38.6577455Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-08T21:10:38.6894311Z .git/info/sparse-checkout
+2026-12-08T21:10:38.6931978Z ##[endgroup]
+2026-12-08T21:10:38.6932281Z ##[group]Checking out the ref
+2026-12-08T21:10:38.6938928Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 5971d6ef9b9908969e9ffbf90ccbad910022edb3
+2026-12-08T21:10:39.3095889Z Note: switching to '5971d6ef9b9908969e9ffbf90ccbad910022edb3'.
+2026-12-08T21:10:39.3097205Z 
+2026-12-08T21:10:39.3097357Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T21:10:39.3097767Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T21:10:39.3098180Z state without impacting any branches by switching back to a branch.
+2026-12-08T21:10:39.3098414Z 
+2026-12-08T21:10:39.3098577Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T21:10:39.3098941Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T21:10:39.3099085Z 
+2026-12-08T21:10:39.3099241Z   git switch -c <new-branch-name>
+2026-12-08T21:10:39.3099359Z 
+2026-12-08T21:10:39.3099447Z Or undo this operation with:
+2026-12-08T21:10:39.3099541Z 
+2026-12-08T21:10:39.3099602Z   git switch -
+2026-12-08T21:10:39.3099699Z 
+2026-12-08T21:10:39.3099818Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T21:10:39.3100023Z 
+2026-12-08T21:10:39.3100338Z HEAD is now at 5971d6e w47 A154258: archive complete 1024 genuine prime menus and all 10290 obstruction blocks; fix the final two endpoints (root open)
+2026-12-08T21:10:39.3155965Z ##[endgroup]
+2026-12-08T21:10:39.3547733Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T21:10:39.3855880Z 5971d6ef9b9908969e9ffbf90ccbad910022edb3
+2026-12-08T21:10:39.3918744Z ##[group]Removing auth
+2026-12-08T21:10:39.3919199Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:10:39.4184614Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:10:39.8595857Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:10:39.8850887Z http.https://github.com/.extraheader
+2026-12-08T21:10:39.8886767Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T21:10:39.9170872Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:10:40.4034656Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:10:40.4325600Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:10:40.8931121Z ##[endgroup]
+2026-12-08T21:10:40.9231833Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T21:10:40.9232090Z with:
+2026-12-08T21:10:40.9232243Z   repository: google-deepmind/formal-conjectures
+2026-12-08T21:10:40.9232428Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T21:10:40.9232599Z   path: formal
+2026-12-08T21:10:40.9232722Z   persist-credentials: false
+2026-12-08T21:10:40.9234140Z   token: ***
+2026-12-08T21:10:40.9234250Z   ssh-strict: true
+2026-12-08T21:10:40.9234407Z   ssh-user: git
+2026-12-08T21:10:40.9234571Z   clean: true
+2026-12-08T21:10:40.9234735Z   sparse-checkout-cone-mode: true
+2026-12-08T21:10:40.9234878Z   fetch-depth: 1
+2026-12-08T21:10:40.9234990Z   fetch-tags: false
+2026-12-08T21:10:40.9235228Z   show-progress: true
+2026-12-08T21:10:40.9235340Z   lfs: false
+2026-12-08T21:10:40.9235440Z   submodules: false
+2026-12-08T21:10:40.9235560Z   set-safe-directory: true
+2026-12-08T21:10:40.9235698Z   allow-unsafe-pr-checkout: false
+2026-12-08T21:10:40.9235907Z ##[endgroup]
+2026-12-08T21:10:41.0052203Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-08T21:10:41.0058437Z ##[group]Getting Git version info
+2026-12-08T21:10:41.0058860Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-08T21:10:41.0400969Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:10:41.0667869Z git version 2.56.1.windows.1
+2026-12-08T21:10:41.0705409Z ##[endgroup]
+2026-12-08T21:10:41.0714475Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\8755c367-d3a5-4df6-97ae-dd8deda916c1\.gitconfig'
+2026-12-08T21:10:41.0730081Z Temporarily overriding HOME='D:\a\_temp\8755c367-d3a5-4df6-97ae-dd8deda916c1' before making global git config changes
+2026-12-08T21:10:41.0730504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:10:41.0737321Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-08T21:10:41.1028080Z ##[group]Initializing the repository
+2026-12-08T21:10:41.1036050Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-08T21:10:41.1349777Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-08T21:10:41.1391554Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-08T21:10:41.1690450Z ##[endgroup]
+2026-12-08T21:10:41.1690767Z ##[group]Disabling automatic garbage collection
+2026-12-08T21:10:41.1699653Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T21:10:41.1989869Z ##[endgroup]
+2026-12-08T21:10:41.1990091Z ##[group]Setting up auth
+2026-12-08T21:10:41.2001320Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:10:41.2297949Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:10:41.7017219Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:10:41.7386617Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:10:42.2046167Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:10:42.2343194Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:10:42.7088255Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T21:10:42.7390426Z ##[endgroup]
+2026-12-08T21:10:42.7392103Z ##[group]Fetching the repository
+2026-12-08T21:10:42.7399196Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T21:10:43.2790569Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-08T21:10:43.2791005Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-08T21:10:43.2823200Z ##[endgroup]
+2026-12-08T21:10:43.2823486Z ##[group]Determining the checkout info
+2026-12-08T21:10:43.2825305Z ##[endgroup]
+2026-12-08T21:10:43.2833309Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-08T21:10:43.3228660Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-08T21:10:43.3524784Z ##[group]Checking out the ref
+2026-12-08T21:10:43.3533160Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T21:10:43.6763813Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-08T21:10:43.6764150Z 
+2026-12-08T21:10:43.6764331Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T21:10:43.6764764Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T21:10:43.6765462Z state without impacting any branches by switching back to a branch.
+2026-12-08T21:10:43.6765711Z 
+2026-12-08T21:10:43.6765875Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T21:10:43.6766273Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T21:10:43.6766504Z 
+2026-12-08T21:10:43.6766617Z   git switch -c <new-branch-name>
+2026-12-08T21:10:43.6766771Z 
+2026-12-08T21:10:43.6766848Z Or undo this operation with:
+2026-12-08T21:10:43.6766986Z 
+2026-12-08T21:10:43.6767049Z   git switch -
+2026-12-08T21:10:43.6767145Z 
+2026-12-08T21:10:43.6767326Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T21:10:43.6767598Z 
+2026-12-08T21:10:43.6767908Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-08T21:10:43.6818206Z ##[endgroup]
+2026-12-08T21:10:43.7137832Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T21:10:43.7405175Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T21:10:43.7442038Z ##[group]Removing auth
+2026-12-08T21:10:43.7448886Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:10:43.7751155Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:10:44.2193015Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:10:44.2457184Z http.https://github.com/.extraheader
+2026-12-08T21:10:44.2495032Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T21:10:44.2791285Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:10:44.7394340Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:10:44.7680551Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:10:45.1821397Z ##[endgroup]
+2026-12-08T21:10:45.2056516Z ##[group]Run $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+2026-12-08T21:10:45.2056867Z [36;1m$bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"[0m
+2026-12-08T21:10:45.2057084Z [36;1m$stage = Join-Path $env:RUNNER_TEMP "elan-win"[0m
+2026-12-08T21:10:45.2057481Z [36;1mInvoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle[0m
+2026-12-08T21:10:45.2058084Z [36;1mif ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }[0m
+2026-12-08T21:10:45.2058510Z [36;1mExpand-Archive $bundle -DestinationPath $stage[0m
+2026-12-08T21:10:45.2058763Z [36;1m& "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path[0m
+2026-12-08T21:10:45.2058995Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-08T21:10:45.2059225Z [36;1m$leanBin = Join-Path $env:USERPROFILE ".elan/bin"[0m
+2026-12-08T21:10:45.2059444Z [36;1m$leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH[0m
+2026-12-08T21:10:45.2059667Z [36;1m$version = (Get-Content lean-toolchain -Raw).Trim()[0m
+2026-12-08T21:10:45.2059934Z [36;1mif ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }[0m
+2026-12-08T21:10:45.2060196Z [36;1m& "$leanBin/elan.exe" toolchain install $version[0m
+2026-12-08T21:10:45.2060381Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-08T21:10:45.2112860Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T21:10:45.2113078Z ##[endgroup]
+2026-12-08T21:10:46.9725615Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-windows.tar.zst
+2026-12-08T21:10:54.7270425Z info: installing C:\Users\runneradmin\.elan\toolchains\leanprover--lean4---v4.33.1
+2026-12-08T21:11:26.5636145Z 
+2026-12-08T21:11:26.6343675Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T21:11:26.6344026Z 
+2026-12-08T21:11:26.6733900Z ##[group]Run lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card
+2026-12-08T21:11:26.6735067Z [36;1mlake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card[0m
+2026-12-08T21:11:26.6789821Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T21:11:26.6790047Z ##[endgroup]
+2026-12-08T21:11:27.0074595Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-08T21:11:48.9679229Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-08T21:11:52.9862336Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-08T21:11:53.3776701Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-08T21:11:53.4161106Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-08T21:11:53.8651027Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-08T21:11:53.9044707Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-08T21:11:54.3375796Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-08T21:11:54.3920605Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-08T21:11:54.9570485Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-08T21:11:55.4809784Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-08T21:11:56.1936679Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-08T21:11:56.2428353Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-08T21:11:56.6600885Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-08T21:11:56.7004431Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-08T21:11:58.9155689Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-08T21:11:59.0103210Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-08T21:11:59.4334280Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-08T21:12:00.5467832Z ✔ [2/6] Built Cache.Cli (693ms)
+2026-12-08T21:12:00.6504619Z ✔ [3/6] Built Cache.Lean (774ms)
+2026-12-08T21:12:00.8687354Z ✔ [7/27] Built Cache.Lean:c.o (174ms)
+2026-12-08T21:12:01.3951187Z ✔ [8/27] Built Cache.Cli:c.o (677ms)
+2026-12-08T21:12:01.9197258Z ✔ [9/27] Built Batteries.Tactic.OpenPrivate (1.2s)
+2026-12-08T21:12:01.9207773Z ✔ [10/27] Built Cache.Infra (1.2s)
+2026-12-08T21:12:02.1218623Z ✔ [11/27] Built Cache.Infra:c.o (202ms)
+2026-12-08T21:12:03.6808670Z ✔ [12/27] Built Cache.IO (1.8s)
+2026-12-08T21:12:03.6809152Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (1.7s)
+2026-12-08T21:12:04.9434762Z ✔ [14/27] Built Cache.Hashing (1.3s)
+2026-12-08T21:12:04.9435137Z ✔ [15/27] Built Cache.IO:c.o (1.2s)
+2026-12-08T21:12:06.9172541Z ✔ [16/27] Built Cache.Hashing:c.o (1.0s)
+2026-12-08T21:12:07.0219816Z ✔ [17/27] Built Cache.Requests (2.0s)
+2026-12-08T21:12:08.0526062Z ✔ [18/27] Built Cache.Marker (1.1s)
+2026-12-08T21:12:08.8961897Z ✔ [19/27] Built Cache.Requests:c.o (1.0s)
+2026-12-08T21:12:09.2044071Z ✔ [20/27] Built Cache.Marker:c.o (1.2s)
+2026-12-08T21:12:09.3154757Z ✔ [21/27] Built Cache.Query (1.2s)
+2026-12-08T21:12:10.3385089Z ✔ [22/27] Built Cache.Warning (1.1s)
+2026-12-08T21:12:10.3385535Z ✔ [23/27] Built Cache.Query:c.o (1.1s)
+2026-12-08T21:12:11.7123592Z ✔ [24/27] Built Cache.Warning:c.o (1.4s)
+2026-12-08T21:12:11.8246788Z ✔ [25/27] Built Cache.Main (1.4s)
+2026-12-08T21:12:12.4317395Z ✔ [26/27] Built Cache.Main:c.o (675ms)
+2026-12-08T21:12:13.8785942Z ✔ [27/27] Built cache:exe (1.4s)
+2026-12-08T21:12:19.5559290Z Current branch: HEAD
+2026-12-08T21:12:19.5559565Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-08T21:12:19.5560031Z Attempting to download 945 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-08T21:12:19.6824989Z 
+2026-12-08T21:12:19.7843473Z Downloaded: 1 file(s) [attempted 1/945 = 0%, 581 KB/s], Decompressed: 0
+2026-12-08T21:12:19.9277609Z Downloaded: 4 file(s) [attempted 4/945 = 0%, 50371 KB/s], Decompressed: 1
+2026-12-08T21:12:20.0346674Z Downloaded: 54 file(s) [attempted 54/945 = 5%, 696 KB/s], Decompressed: 4
+2026-12-08T21:12:20.1312032Z Downloaded: 179 file(s) [attempted 179/945 = 18%, 9690 KB/s], Decompressed: 31
+2026-12-08T21:12:20.2328553Z Downloaded: 302 file(s) [attempted 302/945 = 31%, 199 KB/s], Decompressed: 31
+2026-12-08T21:12:20.3381863Z Downloaded: 411 file(s) [attempted 411/945 = 43%, 1014 KB/s], Decompressed: 97
+2026-12-08T21:12:20.4313100Z Downloaded: 547 file(s) [attempted 547/945 = 57%, 1578 KB/s], Decompressed: 97
+2026-12-08T21:12:20.5305433Z Downloaded: 688 file(s) [attempted 688/945 = 72%, 448 KB/s], Decompressed: 97
+2026-12-08T21:12:20.6038906Z Downloaded: 862 file(s) [attempted 862/945 = 91%, 2221 KB/s], Decompressed: 97
+2026-12-08T21:12:20.6039418Z Downloaded: 945 file(s) [attempted 945/945 = 100%, 2221 KB/s], Decompressed: 97
+2026-12-08T21:12:23.2266921Z Decompressed 945 file(s)
+2026-12-08T21:12:23.2267152Z Already decompressed 945 file(s)
+2026-12-08T21:12:23.4167145Z ##[group]Run set -euo pipefail
+2026-12-08T21:12:23.4167470Z [36;1mset -euo pipefail[0m
+2026-12-08T21:12:23.4167924Z [36;1mnode 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/all-bases/build-genuine-pack.cjs' > independent.json[0m
+2026-12-08T21:12:23.4168592Z [36;1mpython -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/all-bases/genuine/check-1024.py'[0m
+2026-12-08T21:12:23.4180016Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T21:12:23.4180244Z env:
+2026-12-08T21:12:23.4180387Z   SOURCE_PIN: 5971d6ef9b9908969e9ffbf90ccbad910022edb3
+2026-12-08T21:12:23.4180577Z   PYTHONUTF8: 1
+2026-12-08T21:12:23.4180690Z ##[endgroup]
+2026-12-08T21:12:37.5864691Z NearDifference 0 'A154258.ShiftDifference.near_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:37.5865519Z 'A154258.ShiftDifference.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:37.5866135Z 'A154258.ShiftDifference.no_shared_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:37.5866482Z 
+2026-12-08T21:12:42.7835788Z TrialPrime 0 'A154258.GenuineProgression.prime_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:42.7836262Z 
+2026-12-08T21:12:45.4805143Z PatternReduction 0 'A154258.CommonPattern.at_max_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:45.4806083Z 'A154258.CommonPattern.joint_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:45.4806467Z 
+2026-12-08T21:12:52.1587696Z SeparatedProgressions 0 'A154258.SeparatedProgressions.shared_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:52.1588358Z 'A154258.SeparatedProgressions.prime_in_finite_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:52.1588765Z 'A154258.SeparatedProgressions.progression_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:52.1589003Z 
+2026-12-08T21:12:59.5854400Z GenuineProgression 0 'A154258.GenuineProgression.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:59.5855104Z 'A154258.GenuineProgression.edge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:59.5855668Z 'A154258.GenuineProgression.exact_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:59.5855980Z 
+2026-12-08T21:12:59.9954566Z AxisCapacity 0 'A154258.SeparatedProgressions.short_multiple_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:12:59.9956485Z 
+2026-12-08T21:13:09.6686342Z DisjointSupport 0 'A154258.SeparatedProgressions.universal_shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:09.6709800Z 'A154258.SeparatedProgressions.progression_every_base' depends on axioms: [propext, Quot.sound]
+2026-12-08T21:13:09.7010545Z 
+2026-12-08T21:13:11.5737451Z SharpSix 0 'A154258.GenuineProgression.six_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:11.5738227Z 'A154258.GenuineProgression.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:11.5740823Z 
+2026-12-08T21:13:17.5942914Z TruePack01 0 'A154258.GenuineProgression.Block01.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:17.5959507Z 
+2026-12-08T21:13:17.8509811Z TruePack00 0 'A154258.GenuineProgression.Block00.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:17.8547666Z 
+2026-12-08T21:13:29.3882636Z TruePack03 0 'A154258.GenuineProgression.Block03.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:29.3926011Z 
+2026-12-08T21:13:34.3151393Z TruePack02 0 'A154258.GenuineProgression.Block02.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:34.3152584Z 
+2026-12-08T21:13:35.5477057Z TruePack04 0 'A154258.GenuineProgression.Block04.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:35.5500833Z 
+2026-12-08T21:13:35.7382793Z TruePack05 0 'A154258.GenuineProgression.Block05.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:35.7383396Z 
+2026-12-08T21:13:47.4939858Z TruePack06 0 'A154258.GenuineProgression.Block06.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:47.4991870Z 
+2026-12-08T21:13:54.7053134Z TruePack08 0 'A154258.GenuineProgression.Block08.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:13:54.7086702Z 
+2026-12-08T21:14:05.2349220Z TruePack09 0 'A154258.GenuineProgression.Block09.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:05.2373979Z 
+2026-12-08T21:14:06.8095862Z TruePack10 0 'A154258.GenuineProgression.Block10.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:06.8109033Z 
+2026-12-08T21:14:13.8399584Z TruePack11 0 'A154258.GenuineProgression.Block11.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:13.8443839Z 
+2026-12-08T21:14:16.6222092Z TruePack07 0 'A154258.GenuineProgression.Block07.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:16.6248414Z 
+2026-12-08T21:14:24.6846978Z TruePack12 0 'A154258.GenuineProgression.Block12.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:24.6862307Z 
+2026-12-08T21:14:27.0723267Z TruePack13 0 'A154258.GenuineProgression.Block13.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:27.0750709Z 
+2026-12-08T21:14:35.2112146Z TruePack14 0 'A154258.GenuineProgression.Block14.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:35.2135427Z 
+2026-12-08T21:14:38.5742515Z TruePack15 0 'A154258.GenuineProgression.Block15.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:38.5858218Z 
+2026-12-08T21:14:45.8598696Z TruePack16 0 'A154258.GenuineProgression.Block16.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:45.8613248Z 
+2026-12-08T21:14:48.9160761Z TruePack17 0 'A154258.GenuineProgression.Block17.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:48.9182538Z 
+2026-12-08T21:14:56.6656989Z TruePack18 0 'A154258.GenuineProgression.Block18.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:56.6737200Z 
+2026-12-08T21:14:59.7837432Z TruePack19 0 'A154258.GenuineProgression.Block19.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:14:59.7882924Z 
+2026-12-08T21:15:05.4490016Z TruePack20 0 'A154258.GenuineProgression.Block20.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:05.4532522Z 
+2026-12-08T21:15:09.0784363Z TruePack21 0 'A154258.GenuineProgression.Block21.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:09.0811711Z 
+2026-12-08T21:15:15.9668665Z TruePack22 0 'A154258.GenuineProgression.Block22.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:15.9693401Z 
+2026-12-08T21:15:19.1896894Z TruePack23 0 'A154258.GenuineProgression.Block23.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:19.1913098Z 
+2026-12-08T21:15:23.8649791Z TruePack24 0 'A154258.GenuineProgression.Block24.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:23.8698638Z 
+2026-12-08T21:15:27.3145446Z TruePack25 0 'A154258.GenuineProgression.Block25.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:27.3169390Z 
+2026-12-08T21:15:34.6867431Z TruePack26 0 'A154258.GenuineProgression.Block26.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:34.6884685Z 
+2026-12-08T21:15:38.2853571Z TruePack27 0 'A154258.GenuineProgression.Block27.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:38.2899646Z 
+2026-12-08T21:15:43.0713460Z TruePack28 0 'A154258.GenuineProgression.Block28.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:43.0738225Z 
+2026-12-08T21:15:46.3076932Z TruePack29 0 'A154258.GenuineProgression.Block29.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:46.3100986Z 
+2026-12-08T21:15:54.5115981Z TruePack30 0 'A154258.GenuineProgression.Block30.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:54.5147891Z 
+2026-12-08T21:15:57.7099272Z TruePack31 0 'A154258.GenuineProgression.Block31.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:15:57.7136607Z 
+2026-12-08T21:16:02.9624289Z TruePack32 0 'A154258.GenuineProgression.Block32.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:02.9642344Z 
+2026-12-08T21:16:05.5687343Z TruePack33 0 'A154258.GenuineProgression.Block33.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:05.5704074Z 
+2026-12-08T21:16:15.9927525Z TruePack34 0 'A154258.GenuineProgression.Block34.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:15.9954816Z 
+2026-12-08T21:16:16.9969387Z TruePack35 0 'A154258.GenuineProgression.Block35.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:16.9988172Z 
+2026-12-08T21:16:22.5088705Z TruePack36 0 'A154258.GenuineProgression.Block36.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:22.5105850Z 
+2026-12-08T21:16:24.4395171Z TruePack37 0 'A154258.GenuineProgression.Block37.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:24.4413369Z 
+2026-12-08T21:16:35.2109554Z TruePack38 0 'A154258.GenuineProgression.Block38.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:35.2136297Z 
+2026-12-08T21:16:36.4874667Z TruePack39 0 'A154258.GenuineProgression.Block39.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:36.4881487Z 
+2026-12-08T21:16:41.3365822Z TruePack40 0 'A154258.GenuineProgression.Block40.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:41.3379077Z 
+2026-12-08T21:16:43.6157255Z TruePack41 0 'A154258.GenuineProgression.Block41.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:43.6180932Z 
+2026-12-08T21:16:55.9292410Z TruePack43 0 'A154258.GenuineProgression.Block43.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:16:55.9308711Z 
+2026-12-08T21:17:00.6582032Z TruePack44 0 'A154258.GenuineProgression.Block44.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:00.6594666Z 
+2026-12-08T21:17:02.7288693Z TruePack45 0 'A154258.GenuineProgression.Block45.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:02.7305787Z 
+2026-12-08T21:17:14.7265449Z TruePack46 0 'A154258.GenuineProgression.Block46.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:14.7282877Z 
+2026-12-08T21:17:17.0172470Z TruePack42 0 'A154258.GenuineProgression.Block42.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:17.0200678Z 
+2026-12-08T21:17:20.7963930Z TruePack47 0 'A154258.GenuineProgression.Block47.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:20.8012040Z 
+2026-12-08T21:17:22.5060461Z TruePack48 0 'A154258.GenuineProgression.Block48.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:22.5068740Z 
+2026-12-08T21:17:36.9235985Z TruePack50 0 'A154258.GenuineProgression.Block50.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:36.9267393Z 
+2026-12-08T21:17:40.7271304Z TruePack51 0 'A154258.GenuineProgression.Block51.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:40.7290885Z 
+2026-12-08T21:17:41.9381145Z TruePack52 0 'A154258.GenuineProgression.Block52.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:41.9397617Z 
+2026-12-08T21:17:56.8953443Z TruePack53 0 'A154258.GenuineProgression.Block53.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:17:56.8971008Z 
+2026-12-08T21:18:00.4761709Z TruePack54 0 'A154258.GenuineProgression.Block54.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:00.4780131Z 
+2026-12-08T21:18:01.4259827Z TruePack55 0 'A154258.GenuineProgression.Block55.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:01.4276151Z 
+2026-12-08T21:18:16.3706739Z TruePack56 0 'A154258.GenuineProgression.Block56.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:16.3734353Z 
+2026-12-08T21:18:19.6831405Z TruePack57 0 'A154258.GenuineProgression.Block57.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:19.6860315Z 
+2026-12-08T21:18:20.9422786Z TruePack58 0 'A154258.GenuineProgression.Block58.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:20.9437254Z 
+2026-12-08T21:18:25.1050634Z TruePack49 0 'A154258.GenuineProgression.Block49.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:25.1052332Z 
+2026-12-08T21:18:35.9143045Z TruePack59 0 'A154258.GenuineProgression.Block59.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:35.9260276Z 
+2026-12-08T21:18:39.6797747Z TruePack60 0 'A154258.GenuineProgression.Block60.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:39.6799075Z 
+2026-12-08T21:18:40.9165972Z TruePack61 0 'A154258.GenuineProgression.Block61.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:40.9169039Z 
+2026-12-08T21:18:44.9823743Z TruePack62 0 'A154258.GenuineProgression.Block62.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:44.9824265Z 
+2026-12-08T21:18:52.7864388Z TruePack63 0 'A154258.GenuineProgression.Block63.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:18:52.7864751Z 
+2026-12-08T21:20:36.1065118Z Universal10291 0 'A154258.SeparatedProgressions.Step10291.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:20:36.1065751Z 'A154258.SeparatedProgressions.Step10291.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:20:36.1066051Z 
+2026-12-08T21:20:47.2889105Z CompleteTruePack 0 'A154258.GenuineProgression.valid_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:20:47.2891107Z 'A154258.GenuineProgression.all_original_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:20:47.2891594Z 'A154258.GenuineProgression.no_shared_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:20:47.2892116Z 'A154258.GenuineProgression.total_full_prime_count' depends on axioms: [propext]
+2026-12-08T21:20:47.2892656Z 'A154258.GenuineProgression.least_full_size_attained' does not depend on any axioms
+2026-12-08T21:20:47.2892956Z 
+2026-12-08T21:20:47.2895869Z {"source": "5971d6ef9b9908969e9ffbf90ccbad910022edb3", "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "modules": 74, "passed": 74, "exact_endpoints": {"CompleteTruePack": true, "SharpSix": true}, "failed_or_blocked": []}
+2026-12-08T21:20:47.3883399Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T21:20:47.3883868Z with:
+2026-12-08T21:20:47.3884098Z   name: 1024-full-true-prime-sets-and-six-witnesses
+2026-12-08T21:20:47.3888362Z   path: independent.json
+results/
+
+2026-12-08T21:20:47.3888564Z   retention-days: 30
+2026-12-08T21:20:47.3891840Z   if-no-files-found: warn
+2026-12-08T21:20:47.3892012Z   compression-level: 6
+2026-12-08T21:20:47.3894959Z   overwrite: false
+2026-12-08T21:20:47.3898100Z   include-hidden-files: false
+2026-12-08T21:20:47.3904639Z ##[endgroup]
+2026-12-08T21:20:48.1181617Z (node:4388) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T21:20:48.1183885Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T21:20:48.1376969Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-08T21:20:48.1377836Z The least common ancestor is D:\a\math-work\math-work. This will be the root directory of the artifact
+2026-12-08T21:20:48.1378220Z With the provided path, there will be 76 files uploaded
+2026-12-08T21:20:48.1378586Z Artifact name is valid!
+2026-12-08T21:20:48.1378778Z Root directory input is valid!
+2026-12-08T21:20:48.4650354Z Beginning upload of artifact content to blob storage
+2026-12-08T21:20:48.5669033Z (node:4388) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T21:20:48.8311048Z Uploaded bytes 121930
+2026-12-08T21:20:48.8799442Z Finished uploading artifact content to blob storage!
+2026-12-08T21:20:48.8800226Z SHA256 digest of uploaded artifact zip is 7ed997637b07a4b79d9be237bc9788aa4772c3ff2957a354d0ae5a7902e42840
+2026-12-08T21:20:48.9056455Z Finalizing artifact upload
+2026-12-08T21:20:49.2441929Z Artifact 1024-full-true-prime-sets-and-six-witnesses.zip successfully finalized. Artifact ID 16219881229
+2026-12-08T21:20:49.2443010Z Artifact 1024-full-true-prime-sets-and-six-witnesses has been successfully uploaded! Final size is 121930 bytes. Artifact ID is 16219881229
+2026-12-08T21:20:49.2458316Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48154726761/artifacts/16219881229
+2026-12-08T21:20:49.2897606Z Post job cleanup.
+2026-12-08T21:20:49.4202790Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:20:49.4507584Z git version 2.56.1.windows.1
+2026-12-08T21:20:49.4564236Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\203ad9ca-897c-44bb-8bc4-6b228a101c88\.gitconfig'
+2026-12-08T21:20:49.4584820Z Temporarily overriding HOME='D:\a\_temp\203ad9ca-897c-44bb-8bc4-6b228a101c88' before making global git config changes
+2026-12-08T21:20:49.4585893Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:20:49.4593071Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-08T21:20:49.4948004Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:20:49.5307751Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:20:50.1026745Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:20:50.1356506Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:20:50.6370053Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:20:50.6700557Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:20:51.1863993Z Post job cleanup.
+2026-12-08T21:20:51.3090165Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T21:20:51.3372227Z git version 2.56.1.windows.1
+2026-12-08T21:20:51.3428618Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9601ba2b-375d-47ef-9966-2b6d40b16d91\.gitconfig'
+2026-12-08T21:20:51.3446590Z Temporarily overriding HOME='D:\a\_temp\9601ba2b-375d-47ef-9966-2b6d40b16d91' before making global git config changes
+2026-12-08T21:20:51.3447480Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:20:51.3455456Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-08T21:20:51.3791982Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:20:51.4104160Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T21:20:51.9231091Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:20:51.9530835Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T21:20:52.4450199Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:20:52.4768374Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T21:20:52.9682799Z Cleaning up orphan processes
+2026-12-08T21:20:53.0347254Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
