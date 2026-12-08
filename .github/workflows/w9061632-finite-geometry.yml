@@ -1,0 +1,42 @@
+name: Erdős 19 support-twelve finite geometry and coloring certificates
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths:
+      - '.github/workflows/w9061632-finite-geometry.yml'
+      - 'research/math-fleet/workers/w9061632/research/**'
+permissions:
+  contents: read
+jobs:
+  numbers:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061632/research
+      - run: python3 -u research/math-fleet/workers/w9061632/research/audit.py --unrestricted
+  kernel:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061632/research
+      - name: Verify original Lean 4.33.1 and replay the explicit color tables
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o lean.tar.zst
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          cd "$GITHUB_WORKSPACE/research/math-fleet/workers/w9061632/research"
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" -j1 -DElab.async=false -DwarningAsError=true -o SmallTables.olean SmallTables.lean | tee kernel.log
+          test -s SmallTables.olean
+          test "$(grep -c 'depends on axioms:\|does not depend on any axioms' kernel.log)" = 49
+          if grep -E 'sorryAx|Lean.ofReduceBool|error:' kernel.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-6-7-kernel-log
+          path: research/math-fleet/workers/w9061632/research/kernel.log
