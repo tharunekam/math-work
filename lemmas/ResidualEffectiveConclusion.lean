@@ -1,0 +1,108 @@
+import ResidualEffectiveBound
+
+set_option warningAsError true
+
+namespace ResidualEffectiveBound
+
+/-- An explicit uniform bound for the successor parameter with at most `k` factors. -/
+def cap : Nat → Nat → Nat
+  | 0, N => 2*N
+  | k+1, N => 2*N + cap k (2*(k+1)*N*N)
+
+theorem cap_mono (k N M : Nat) (h : N ≤ M) : cap k N ≤ cap k M := by
+  induction k generalizing N M with
+  | zero => exact Nat.mul_le_mul_left 2 h
+  | succ k ih =>
+    exact Nat.add_le_add (Nat.mul_le_mul_left 2 h)
+      (ih _ _ (Nat.mul_le_mul (Nat.mul_le_mul_left (2*(k+1)) h) h))
+
+theorem twice_le_cap (k N : Nat) : 2*N ≤ cap k N := by
+  cases k with
+  | zero => exact Nat.le_refl _
+  | succ k => simp only [cap]; omega
+
+/-- Remove one specified occurrence while preserving both product identities. -/
+theorem strip_factor {p : Nat} {ps : List Nat} (hp : p ∈ ps) :
+    ∃ rest : List Nat, rest.length + 1 = ps.length ∧
+      numerator ps = (p+1)*numerator rest ∧ denominator ps = p*denominator rest := by
+  induction ps with
+  | nil => cases hp
+  | cons x xs ih =>
+    rcases List.mem_cons.mp hp with h | h
+    · subst x
+      exact ⟨xs, rfl, rfl, rfl⟩
+    · obtain ⟨rest, hl, hn, hd⟩ := ih h
+      refine ⟨x :: rest, ?_, ?_, ?_⟩
+      · simp only [List.length_cons]; omega
+      · simp only [numerator, hn]; ac_rfl
+      · simp only [denominator, hd]; ac_rfl
+
+/-- With zero factors, divisibility forces the stronger bound by `N` itself. -/
+theorem empty_parameter_bound (D N b : Nat) (hD : 0 < D)
+    (bal : D*(b+1) = N*b) : b+1 ≤ N := by
+  rw [Nat.mul_add, Nat.mul_one] at bal
+  have dn : D < N := by
+    apply Nat.lt_of_not_ge
+    intro h
+    have le := Nat.mul_le_mul_right b h
+    omega
+  have le := Nat.mul_le_mul_right b (show D+1 ≤ N by omega)
+  rw [Nat.add_mul, Nat.one_mul] at le
+  omega
+
+/-- Every exact integer balance with at most `k` residual factors bounds `b+1`. -/
+theorem parameter_bound (k D N b : Nat) (ps : List Nat) (hD : 0 < D)
+    (hk : ps.length ≤ k)
+    (bal : D*(b+1)*numerator ps = N*b*denominator ps) : b+1 ≤ cap k N := by
+  induction k generalizing D N b ps with
+  | zero =>
+    cases ps with
+    | nil =>
+      simp only [numerator, denominator, Nat.mul_one] at bal
+      have hb := empty_parameter_bound D N b hD bal
+      simp only [cap]; omega
+    | cons x xs => simp only [List.length_cons] at hk; omega
+  | succ k ih =>
+    by_cases small : b+1 ≤ 2*N
+    · exact Nat.le_trans small (twice_le_cap _ _)
+    have big : 2*N < b+1 := by omega
+    have nonempty : 0 < ps.length := by
+      cases ps with
+      | nil =>
+        simp only [numerator, denominator, Nat.mul_one] at bal
+        have hb := empty_parameter_bound D N b hD bal
+        omega
+      | cons x xs => exact Nat.zero_lt_succ _
+    obtain ⟨p, hp, hsmall⟩ := exists_small_factor D N b ps hD big nonempty bal
+    obtain ⟨rest, hlen, hn, hd⟩ := strip_factor hp
+    have bnext : (D*(p+1))*(b+1)*numerator rest = (N*p)*b*denominator rest := by
+      rw [hn, hd] at bal
+      calc
+        _ = D*(b+1)*((p+1)*numerator rest) := by ac_rfl
+        _ = N*b*(p*denominator rest) := bal
+        _ = _ := by ac_rfl
+    have tailBound := ih (D*(p+1)) (N*p) b rest (Nat.mul_pos hD (Nat.zero_lt_succ p))
+      (by omega) bnext
+    have hscale := Nat.mul_le_mul_left (2*N) hk
+    have hpbound : p ≤ 2*N*(k+1) := by omega
+    have hnext : N*p ≤ 2*(k+1)*N*N := by
+      calc
+        _ ≤ N*(2*N*(k+1)) := Nat.mul_le_mul_left N hpbound
+        _ = _ := by ac_rfl
+    have lifted := Nat.le_trans tailBound (cap_mono k _ _ hnext)
+    simp only [cap]; omega
+
+/-- The stripped dyadic equation in natural numbers bounds the power directly. -/
+theorem dyadic_bound (a q j k₀ k : Nat) (ps : List Nat) (hk₀ : 1 ≤ k₀)
+    (ha : k₀ ≤ a+1) (hk : ps.length ≤ k)
+    (bal : (2^a+1)*numerator ps = 2^(a+1-k₀)*q^j*denominator ps) :
+    2^a+1 ≤ cap k (q^j) := by
+  have e : (a+1-k₀) + (k₀-1) = a := by omega
+  apply parameter_bound k (2^(k₀-1)) (q^j) (2^a) ps (Nat.pow_pos (by decide)) hk
+  calc
+    _ = 2^(k₀-1)*((2^a+1)*numerator ps) := by ac_rfl
+    _ = 2^(k₀-1)*(2^(a+1-k₀)*q^j*denominator ps) := by rw [bal]
+    _ = q^j*(2^(a+1-k₀)*2^(k₀-1))*denominator ps := by ac_rfl
+    _ = _ := by rw [← Nat.pow_add, e]
+
+end ResidualEffectiveBound
