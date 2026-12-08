@@ -65,18 +65,18 @@ function reconstruct(tuples,n){
  }
  return {normals,profiles:rows.length,centeredRows:active.length,out,supports};
 }
-export function inputKeys(all){
+export function inputKeys(all,n=22){
  const H=[1,2,3,4,5,6],F=field7(),V=Array.from({length:49},(_,i)=>i),normal=[1,3].map(h=>V.filter(x=>F.norm(x)===h)),dif=H.map(h=>V.find(x=>F.norm(x)===h));
  const cof=normal.map(us=>[0,1,2].map(j=>dif.map(d=>us.filter(u=>F.dot(u,d)===j).length)));
  const m=new Map();for(const r of all)for(const {E,d} of r.cases){
  const perms=H.map(g=>[0,...H.map(h=>E[h*g%7])]),key=perms.map(t=>t.join()).sort()[0];
- if(!m.has(key)){const C=key.split(',').map(Number),q=cof.map(v=>v.map((w,j)=>(j===0?88:0)-276+w.reduce((s,k,i)=>s+k*C[i+1],0)));
+ if(!m.has(key)){const C=key.split(',').map(Number),q=cof.map(v=>v.map((w,j)=>(j===0?4*n:0)-4*(6*n-63)+w.reduce((s,k,i)=>s+k*C[i+1],0)));
  m.set(key,{E:C,queries:q,where:[]});}const o=m.get(key);
  for(let i=0;i<6;i++)if(perms[i].join()===key){const g=i+1,b=[0,...H.map(h=>r.b[g*h%7])],dn=H.find(h=>h*g%7===d);if(!o.where.some(x=>x.d===dn&&x.b.join()===b.join()))o.where.push({b,d:dn});}}
  return [...m.values()].sort((a,b)=>a.E.join()<b.E.join()?-1:1);
 }
-export function solveBlock(inputs){
- const v=reconstruct(inputs.map(z=>[z.E,z.queries]),22),by=new Map(inputs.map(t=>[t.E.join(),t])),tab=new Map(v.out.map(x=>[x.E.join(),{E:x.E,orbits:x.orbits,centered:x.firstCentered,matching:x.matchingMoments,checks:0,maxDim:0,maxNodes:0,open:[]}]));
+export function solveBlock(inputs,n=22){
+ const v=reconstruct(inputs.map(z=>[z.E,z.queries]),n),by=new Map(inputs.map(t=>[t.E.join(),t])),tab=new Map(v.out.map(x=>[x.E.join(),{E:x.E,orbits:x.orbits,centered:x.firstCentered,matching:x.matchingMoments,checks:0,maxDim:0,maxNodes:0,open:[]}]));
  for(const {E,S} of v.supports){const key=E.join(),out=tab.get(key),B=new Map(by.get(key).where.map(x=>[x.b.join(),x.b]));for(const b of B.values()){
  const t=fixedLift(S,b);out.checks++;out.maxDim=Math.max(t.dim,out.maxDim);out.maxNodes=Math.max(...t.results.map(x=>x.nodes),out.maxNodes);
  if(t.results.some(x=>x.ok))out.open.push({S,b,t});
