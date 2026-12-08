@@ -102,6 +102,7 @@ function analyze100(rec,shards){
   }
   return {width:100,base_period:base,period:fullPeriod,states_at_base_periods:states,results:out};
 }
+if(typeof module!=='undefined')module.exports={advance100,decode100,expandedRow,replay100,analyze100};
 if(typeof module!=='undefined'&&require.main===module){
   const fs=require('node:fs'),read=p=>JSON.parse(fs.readFileSync(p,'utf8')),table=require('./front-transfer-table.js');
   if(process.argv[2]==='short')console.log(JSON.stringify(shortIndependent(table),null,2));

@@ -56,3 +56,17 @@ function initialOrbit(upper,intervals,rank40){
   return{width:100,block_starts:blockStarts,through:starts.length*T-1,rows};
 }
 if(typeof module!=='undefined')module.exports={segment,unite,initialOrbit};
+
+if(typeof module!=='undefined'&&require.main===module){
+  const fs=require('node:fs'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+  const upper=require('./period-map-100.js'),table=require('./front-transfer-table.js');
+  const request=read(process.argv[3]);
+  if(process.argv[2]==='segment'){
+    const zero={time:0,lane_starts:request.inputs,state:[0,0,0,...request.inputs]};
+    const begin=request.index===0?zero:read(request.begin);
+    console.log(JSON.stringify(segment(table,upper,request.times,request.index,begin,read(request.end),request.starts)));
+  }else if(process.argv[2]==='merge'){
+    const results=process.argv.slice(4).map(p=>read(p).segment);
+    console.log(JSON.stringify(initialOrbit(upper,results,request.rank40),null,2));
+  }else throw Error('use segment or merge');
+}
