@@ -66,7 +66,7 @@ jobs:
           from pathlib import Path
           import sys
           text = Path(sys.argv[1]).read_text()
-          for name in ["preserves_edges", "core_image", "mask_of_table", "mask_of_four_domains"]:
+          for name in ["preserves_edges", "core_image", "mask_of_table", "mask_of_four_domains", "mask_of_four_image_domains"]:
               assert f"'W9061604VegaDonors.{name}'" in text, name
           assert "sorryAx" not in text
           PY

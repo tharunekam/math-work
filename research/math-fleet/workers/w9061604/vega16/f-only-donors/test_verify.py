@@ -44,6 +44,12 @@ class DonorChecks(unittest.TestCase):
 
         self.assertEqual(array("masks"), [row["source"] for row in rows])
         self.assertEqual(array("heavyMasks"), [sum(1 << v for v in vs) for _, vs in domains])
+        occupied = []
+        for domain in domains:
+            row = next(r for r in rows if (r["target"], tuple(r["core_image"])) == domain)
+            active = {13 if v == 14 else v for v in row["image"] if v is not None}
+            occupied.append(sum(1 << v for v in active))
+        self.assertEqual(array("occupiedMasks"), occupied)
         expected_domains = [domains.index((row["target"], tuple(row["core_image"]))) for row in rows]
         self.assertEqual(array("domains"), expected_domains)
         expected_images = [

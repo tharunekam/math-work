@@ -34,6 +34,9 @@ private def domains : Array Nat := #[0, 2, 3, 3, 2, 3, 3, 1, 1, 1, 1, 1, 1]
 
 private def heavyMasks : Array Nat := #[255, 4624, 255, 766]
 
+-- In the second donor, Fin 14 label 13 is original Vega16 label 14.
+private def occupiedMasks : Array Nat := #[16383, 16342, 16383, 16382]
+
 private def images : Array (Array Nat) := #[
   #[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 0],
   #[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13, 10],
@@ -63,6 +66,9 @@ def secondDonor (k : Fin 13) : Bool := isSecond (rowDomain k)
 def selected (d : Fin 4) (j : X) : Bool :=
   (heavyMasks[d.val]!).testBit j.val
 
+def occupied (d : Fin 4) (j : X) : Bool :=
+  (occupiedMasks[d.val]!).testBit j.val
+
 def image (k : Fin 13) (v : V) : X :=
   ⟨((images[k.val]!)[label v]!) % 14, Nat.mod_lt _ (by decide)⟩
 
@@ -77,8 +83,16 @@ set_option maxHeartbeats 0 in
 theorem core_image : ∀ (k : Fin 13) (p : Fin 8), active k (.inl p) = true →
     selected (rowDomain k) (image k (.inl p)) = true := by decide +kernel
 
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+theorem image_occupied : ∀ (k : Fin 13) (v : V), active k v = true →
+    occupied (rowDomain k) (image k v) = true := by decide +kernel
+
 def Heavy (d : Fin 4) (w : X → ℝ) : Prop :=
   1/2 < ∑ j, if selected d j then w j else 0
+
+def ImageRegion (d : Fin 4) (w : X → ℝ) : Prop :=
+  Heavy d w ∧ ∀ j, occupied d j = false → w j = 0
 
 def SparseOn (second : Bool) (domain : (X → ℝ) → Prop) : Prop :=
   ∀ w : X → ℝ, (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 →
@@ -205,9 +219,39 @@ theorem mask_of_four_domains (h : ∀ d : Fin 4, SparseOn (isSecond d) (Heavy d)
     (lt_of_lt_of_le hheavy (push_core_mass k w hw support))
     (fun i j edge hi hj => preserves_edges k i j (support i hi) (support j hj) edge)
 
+theorem push_zero_off_image (k : Fin 13) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (support : ∀ i, 0 < w i → active k i = true) (j : X) (hj : occupied (rowDomain k) j = false) :
+    W160SupportLift.push (image k) w j = 0 := by
+  classical
+  unfold W160SupportLift.push
+  apply Finset.sum_eq_zero
+  intro i _
+  by_cases hp : 0 < w i
+  · have hi := image_occupied k i (support i hp)
+    have hne : j ≠ image k i := by
+      intro hh
+      rw [← hh, hj] at hi
+      cases hi
+    simp [hne]
+  · have hi : w i = 0 := le_antisymm (le_of_not_gt hp) (hw i)
+    simp [hi]
+
+/-- The two nonliteral heavy cases further require only 11 and 13 active donor vertices. -/
+theorem mask_of_four_image_domains (h : ∀ d : Fin 4, SparseOn (isSecond d) (ImageRegion d))
+    (k : Fin 13) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i) (hn : (∑ i, w i) = 1)
+    (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) → (∑ x ∈ I, w x) < 2/5)
+    (hheavy : 1/2 < ∑ p : Fin 8, w (.inl p))
+    (support : ∀ i, 0 < w i → active k i = true) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ i ∈ I, w i) ≤ 1/2 ∧
+      1/2 - (∑ i ∈ I, w i) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 :=
+  mask_of_support_hom (secondDonor k) (ImageRegion (rowDomain k)) (h _) (image k) w hw hn hind
+    ⟨lt_of_lt_of_le hheavy (push_core_mass k w hw support), push_zero_off_image k w hw support⟩
+    (fun i j edge hi hj => preserves_edges k i j (support i hi) (support j hj) edge)
+
 #print axioms preserves_edges
 #print axioms core_image
 #print axioms mask_of_table
 #print axioms mask_of_four_domains
+#print axioms mask_of_four_image_domains
 
 end W9061604VegaDonors

@@ -19,14 +19,16 @@ Given any F-only source weighting, choose a maximal support containing its posit
 
 On the registered heavy-core domain, each donor only needs a sparse half when one designated vertex set carries strictly more than half the pushed weight. Here are the four sufficient cases. Original Vega16 labels are used throughout.
 
-| Donor | Set of mass greater than 1/2 | Maximal source masks |
-|---:|---|---|
-| 16383 | 0 through 7 | 16383 |
-| 16383 | 4, 9, 12 | 65399, 65467, 65486, 65500, 65511, 65529 |
-| 24575 | 0 through 7 | 57343, 64511 |
-| 24575 | 1 through 7 and 9 | 61439, 63487, 65023, 65279 |
+| Donor | Set of mass greater than 1/2 | Allowed image mask (vertices) | Maximal source masks |
+|---:|---|---|---|
+| 16383 | 0 through 7 | 16383 (14) | 16383 |
+| 16383 | 4, 9, 12 | 16342 (11) | 65399, 65467, 65486, 65500, 65511, 65529 |
+| 24575 | 0 through 7 | 24575 (14) | 57343, 64511 |
+| 24575 | 1 through 7 and 9 | 24574 (13) | 61439, 63487, 65023, 65279 |
 
 For a row with positive source support contained in its mask, every active original core vertex maps into the designated set. Nonnegativity therefore makes the pushed mass on that set at least the original core mass. This remains true when other, noncore source vertices map into the same set. For donor 16383, the permutation sending core label `i` to `(5-i) mod 8` and crown label `8+j` to `8+((1-j) mod 6)` is a graph automorphism. It sends {1, 8, 11} to {4, 9, 12}. Composing two row maps with it leaves one three-vertex case. The finite verifier checks the permutation, all edges, and all 13 core images.
+
+The six rows with heavy set {4, 9, 12} all have image exactly {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13}, so the first donor only needs an 11-vertex theorem in this case. The four rows with heavy set {1, 2, 3, 4, 5, 6, 7, 9} all omit original vertex 0, so the second donor needs a 13-vertex theorem there. The pushed weight vanishes outside the row image in each case. Each literal-core row can use the full 14-vertex donor.
 
 The four restricted donor hypotheses remain mathematical obligations. The 76 Grötzsch-only and 137 mixed-obstruction coarse supports require separate arguments. This work supplies neither of the two weighted donor theorems and does not establish the unrestricted registered heavy-core statement. W160 separately constructed neighborhoods in weight space that apply to some weights in these classes. [Prior neighborhood results](https://github.com/tharunekam/math-work/blob/5fea72e026cb2478884322aa310bc4f8d81a6fcd/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/strict-support-neighborhoods/README.md)
 
@@ -36,4 +38,4 @@ Run `python3 -I verify.py` in this folder and compare stdout with `receipt.json`
 
 ## Lean interface
 
-`VegaDonors.lean` encodes the 13 maps, expresses each of the two weighted donor hypotheses on `Fin 14`, and derives the registered mask-and-pivot conclusion for every source supported inside a table row. The source reuses W160's generic fiber-lift lemma and W17's rounding lemma. The combinatorial assertion that every F-only support has such a row is independently decided by `verify.py`. The general theorem `mask_of_table` assumes two `DonorSparse` propositions. The sharper `mask_of_four_domains` assumes only the four heavy-region cases above. It uses `core_image` and `push_core_mass` to carry the strict source hypothesis through every row map. The native job compiles on pinned inputs and records the printed kernel axioms. [Lean source](VegaDonors.lean) · [Native verification workflow](https://github.com/tharunekam/math-work/actions/workflows/w9061604-vega16-donors.yml)
+`VegaDonors.lean` encodes the 13 maps, expresses each of the two weighted donor hypotheses on `Fin 14`, and derives the registered mask-and-pivot conclusion for every source supported inside a table row. The source reuses W160's generic fiber-lift lemma and W17's rounding lemma. The combinatorial assertion that every F-only support has such a row is independently decided by `verify.py`. The general theorem `mask_of_table` assumes two `DonorSparse` propositions. The sharper `mask_of_four_domains` assumes only the four heavy-region cases above. It uses `core_image` and `push_core_mass` to carry the strict source hypothesis through every row map. The strongest theorem `mask_of_four_image_domains` also restricts the support of each donor weighting to its allowed image. The native job compiles on pinned inputs and records the printed kernel axioms. [Lean source](VegaDonors.lean) · [Native verification workflow](https://github.com/tharunekam/math-work/actions/workflows/w9061604-vega16-donors.yml)

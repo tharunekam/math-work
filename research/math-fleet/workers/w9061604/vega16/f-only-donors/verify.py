@@ -174,6 +174,15 @@ def main():
     require(core_images == {(16383, tuple(range(8))), (16383, (4,9,12)),
                             (24575, tuple(range(8))), (24575, (1,2,3,4,5,6,7,9))},
             "incorrect heavy-domain list")
+    image_domains = {(row["target"], tuple(row["core_image"])):
+                     sum(1 << vertex for vertex in set(row["image"]) if vertex is not None)
+                     for row in rows}
+    require([image_domains[key] for key in sorted(image_domains)] ==
+            [16383, 16342, 24575, 24574], "incorrect image supports")
+    for row in rows:
+        key = row["target"], tuple(row["core_image"])
+        require(sum(1 << v for v in set(row["image"]) if v is not None) == image_domains[key],
+                "row has a different image support")
     reflection = packet['D0_star_automorphism']
     require(sorted(reflection) == list(range(14)), "invalid reflection")
     require({reflection[i] for i in (1,8,11)} == {4,9,12}, "unexpected star image")
@@ -195,7 +204,8 @@ def main():
                       "coarse_by_size": dict(sorted(Counter(s.bit_count() for s in coarse).items())),
                       "verified_donor_maps": len(rows), "two_incomparable_cores": list(DONORS),
                       "checked_single_vertex_deletions": 28,
-                      "heavy_domains": [{"donor": d, "vertices": list(k)}
+                      "heavy_domains": [{"donor": d, "vertices": list(k),
+                                         "image_support": image_domains[d,k]}
                                         for d,k in sorted(core_images)]}, indent=2))
 
 
