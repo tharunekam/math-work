@@ -1,0 +1,69 @@
+name: Reconcile original proof PRs and check the 571 hereditary pair cores
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/fleet-original-prs-and-hereditary-pairs-arm.yml]
+permissions:
+  contents: read
+jobs:
+  reconcile-and-prove:
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - name: Checkout only the immutable original-release inventory and exact pure Lean proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1058796d0d9bb95a0e0e4d44d140899bf83d4dcc
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/open-fleet-prs.json
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/check-pair-cover.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/pair-cover/PairCoverStandalone.lean
+      - name: Read the two E1191 filing priorities before inspecting other PRs
+        run: python3 -I verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py pair
+      - name: Preserve the first-party E1191 response immediately
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1191-first-party-publish-readback
+          path: release-readback/E1191.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Bind all open PR paths to advertised fork heads and the live canonical Git tree
+        if: ${{ !cancelled() }}
+        run: python3 -I verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py git
+      - name: Read public signed and pending records for the remaining original submissions
+        if: ${{ !cancelled() }}
+        run: python3 -I verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py remaining
+      - name: Archive the source-bound Git inventory and all public authority responses
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-prs-canonical-and-public-filing-records
+          path: release-readback/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Check the official digest-pinned ARM64 Lean release and extract it
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst'
+          test "$(stat -f %z "$archive")" = 556491708
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
+      - name: Compile and audit the ordinary kernel proof for all 571 hereditary cores
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -I verification/oma-publication/evidence/20261208-upstream-and-workers/check-pair-cover.py "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/pair-cover/PairCoverStandalone.lean
+      - name: Archive the compiled module and exact Lean and axiom output
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W382-hereditary-pair-kernel
+          path: w382-pair-kernel/
+          retention-days: 30
+          if-no-files-found: warn
