@@ -24,5 +24,5 @@ function gradeOneStep(row,maxDepth=22){const results=[];for(let r=0;r<row.realRo
  function walk(k,lo,hi,words,depth){visited++;const v=box(quadrant(lo,hi,k),words);if(v.upper<=10){max=Math.max(max,v.upper);closed++;return;}if(depth===maxDepth){pending.push({quadrant:k,lo:lo.toString(),hi:hi.toString(),upper:v.upper,words:v.retained});return;}
  const m=(lo+hi)>>1n;walk(k,lo,m,v.retained,depth+1);walk(k,m,hi,v.retained,depth+1);}
  for(let k=0;k<4;k++)walk(k,0n,S,row.words,0);results.push({root:r,visited,closed,closedUpper:max,pending});}return results;}
-module.exports={makeIntervalCase,gradeOneStep,quadrant,cliqueUpper};
+module.exports={makeIntervalCase,gradeOneStep,quadrant,cliqueUpper,ck,intersects,zadd,zmul,zbar,square,divide,dist};
 if(require.main===module){const i=Number(process.argv[2]);console.log(JSON.stringify(gradeOneStep(require('./six-higher-model-one-concurrent-steps.json')[i])));}
