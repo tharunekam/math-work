@@ -15,6 +15,7 @@ structure Live (c : Config) (z m d : Nat) (cost : Nat → Nat) (s : State) (pend
   pool : (s.tags ++ pending).Nodup
   sorted : pending.Pairwise (· < ·)
   resources : ∀ q ∈ s.tags ++ pending, 0 < q ∧ ∀ t, t ∣ q → t=1 ∨ t=q
+  sizes : ∀ q ∈ s.tags ++ pending, 2 ≤ q
   ledger : (pending.map cost).prod ∣ s.tags.prod*pending.prod
   ground : ∀ p ∈ pending, s.lower ≤ p ∧ WitegDonorFilter.permitted c.w p = true ∧
     ∃ k i j, 0 < k ∧ (c.w^i*(z^j*cost p))%2=1 ∧ p+1=2^k*(c.w^i*(z^j*cost p))
@@ -61,6 +62,31 @@ private theorem expansion {c : Config} {s : State} {cs : List (Option State)}
       · rw [if_neg hit] at branch
         exact ⟨hit,(WitegTreeTraversal.Decision.children.inj branch).symm⟩
 
+/-- Every sorted child tag inherits the lower bound of its original pool,
+whether it was newly processed or kept by the exact quotient. -/
+theorem next_sizes {tags : List Nat} {chosen : List Pair}
+    (old : ∀ p ∈ tags, 2 ≤ p) (fresh : ∀ p ∈ chosen.map Prod.fst, 2 ≤ p)
+    (prime : ∀ q ∈ tags, ∀ t, t ∣ q → t=1 ∨ t=q)
+    (paid : (chosen.map Prod.snd).prod ∣ tags.prod) :
+    ∀ q ∈ nextTags tags chosen, 2 ≤ q := by
+  have quotient : tags.prod / (chosen.map Prod.snd).prod ∣ tags.prod :=
+    ⟨_, by rw [Nat.mul_comm,Nat.mul_div_cancel' paid]⟩
+  have keptSub := (WitegTagConsume.consume_exact
+    (fun q hq => Nat.lt_of_lt_of_le (by decide : 0 < 2) (old q hq)) prime quotient).2.2
+  intro q hq
+  rw [nextTags,List.mem_mergeSort,List.mem_append] at hq
+  rcases hq with processed | keptMem
+  · exact fresh q processed
+  · exact old q (keptSub.subset (by simpa using keptMem))
+
+/-- Genuine selected donors belonged to the original pending list. -/
+theorem selected_parent {chosen : List Pair} {L : Nat} {cost : Nat → Nat} {pending : List Nat}
+    (h : chosen.Perm (WitegSlabPartition.pairs cost L pending)) {p : Nat}
+    (mem : p ∈ chosen.map Prod.fst) : p ∈ pending := by
+  have hq := (h.map Prod.fst).mem_iff.mp mem
+  simp only [WitegSlabPartition.pairs,List.map_map,Function.comp_def,List.map_id_fun',id_eq] at hq
+  exact (List.mem_filter.mp hq).1
+
 /-- Every expansion of a feasible state in the actual dispatcher has a
 successful child containing exactly the donors past the jumped dyadic slab.
 Consequently the existential feasibility predicate can be used directly in
@@ -83,17 +109,24 @@ theorem child_exists {c : Config} {z m d : Nat} {cost : Nat → Nat} {s : State}
     cases mode : c.residue with
     | false => exact Or.inl (by simpa only [mode,Bool.false_eq_true,↓reduceIte,Nat.not_le] using before)
     | true => exact Or.inr ⟨residue mode, by simpa only [mode,↓reduceIte,Nat.not_lt] using before⟩
-  obtain ⟨chosen,mem,_,one,ledger,order,pool,resources,sorted,futureMember,balance⟩ :=
+  obtain ⟨chosen,mem,perm,one,ledger,order,pool,resources,sorted,futureMember,balance⟩ :=
     WitegCoveredSlab.advance cost newEven newLarge hw zlo cut live.balance live.pool live.sorted
       live.resources live.ledger (fun p hp => ⟨lower p hp,(live.ground p hp).2⟩)
   refine ⟨child s L chosen,?_,rfl,order,?_⟩
   · rw [list]
     exact List.mem_map.mpr ⟨chosen,mem,successful one⟩
   · refine ⟨by change 3 < 2*L; omega, by change (2*L)%2=0; omega, balance,pool,sorted,
-      resources,ledger,?_⟩
-    intro p hp
-    obtain ⟨parentMem,nextBound⟩ := futureMember p hp
-    exact ⟨nextBound,(live.ground p parentMem).2⟩
+      resources,?_,ledger,?_⟩
+    · intro q hq
+      rcases List.mem_append.mp hq with tag | later
+      · exact next_sizes (fun p hp => live.sizes p (List.mem_append_left _ hp))
+          (fun p hp => live.sizes p (List.mem_append_right _ (selected_parent perm hp)))
+          (fun p hp => (live.resources p (List.mem_append_left _ hp)).2)
+          (of_decide_eq_true (List.mem_filter.mp mem).2) q tag
+      · exact live.sizes q (List.mem_append_right _ (futureMember q later).1)
+    · intro p hp
+      obtain ⟨parentMem,nextBound⟩ := futureMember p hp
+      exact ⟨nextBound,(live.ground p parentMem).2⟩
 
 #print axioms child_exists
 end WitegGenuineDispatch

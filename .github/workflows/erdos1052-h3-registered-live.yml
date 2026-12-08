@@ -1,0 +1,163 @@
+name: Verify the complete registered H3 live state
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/WitegFiniteAbundance.lean'
+      - 'lemmas/WitegTagConsume.lean'
+      - 'lemmas/WitegChoiceCoverage.lean'
+      - 'lemmas/WitegChildState.lean'
+      - 'lemmas/TagCancellation.lean'
+      - 'lemmas/WitegSixSlabFloor.lean'
+      - 'lemmas/WitegRefinedTagMass.lean'
+      - 'lemmas/WitegResidualDonors.lean'
+      - 'lemmas/WitegLeastDonor.lean'
+      - 'lemmas/WitegAllocatedMass.lean'
+      - 'lemmas/OrdinaryProduct.lean'
+      - 'lemmas/WitegTerminalCoverage.lean'
+      - 'lemmas/WitegStripSupport.lean'
+      - 'lemmas/WitegOrdinaryCapacity.lean'
+      - 'lemmas/WitegDonorFilter.lean'
+      - 'lemmas/WitegPrimeFilter.lean'
+      - 'lemmas/WitegSaturatedLedger.lean'
+      - 'lemmas/RegisteredBridge.lean'
+      - 'lemmas/WitegRegisteredStart.lean'
+      - 'lemmas/WitegFraction.lean'
+      - 'lemmas/WitegFractionProof.lean'
+      - 'lemmas/WitegBalance.lean'
+      - 'lemmas/WitegBalanceRoot.lean'
+      - 'lemmas/WitegRegisteredBalance.lean'
+      - 'lemmas/WitegBalancedChild.lean'
+      - 'lemmas/WitegSlabPartition.lean'
+      - 'lemmas/WitegCoveredSlab.lean'
+      - 'lemmas/WitegSlabJump.lean'
+      - 'lemmas/WitegBalanceJump.lean'
+      - 'lemmas/WitegTreeTraversal.lean'
+      - 'lemmas/WitegForest.lean'
+      - 'lemmas/WitegGenuineDispatch.lean'
+      - 'lemmas/WitegRegisteredLive.lean'
+      - '.github/workflows/erdos1052-h3-registered-live.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PARENT: Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1
+      PIN: 688c48fe95ba7b37479061ef2a411c9549fb66c4
+    steps:
+      - name: Read the candidate at the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/*.lean
+      - name: Read the unmodified checker and exact ancestral reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.PIN }}
+          path: official
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean
+      - name: Read pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the exact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version | tee ../result/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Stage the exact upstream parent closure and check the ordinary factors and all actual state balances
+        shell: bash
+        run: |
+          set -euo pipefail
+          result="$GITHUB_WORKSPACE/result"
+          mod="OMAReductions.R_${PARENT//./_}"
+          test "$(git -C official rev-parse HEAD)" = "$PIN"
+          test "$(git -C official hash-object "reductions/$PARENT.lean")" = 462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a
+          git -C candidate rev-parse HEAD > "$result/candidate.sha"
+          git -C official rev-parse HEAD > "$result/upstream.sha"
+          git -C formal rev-parse HEAD > "$result/formal.sha"
+          git -C formal/.lake/packages/mathlib rev-parse HEAD > "$result/mathlib.sha"
+          sha256sum candidate/lemmas/{WitegFiniteAbundance,WitegTagConsume,WitegChoiceCoverage,WitegChildState,TagCancellation,WitegSixSlabFloor,WitegRefinedTagMass,WitegResidualDonors,WitegLeastDonor,WitegAllocatedMass,OrdinaryProduct,WitegTerminalCoverage,WitegStripSupport,WitegOrdinaryCapacity,WitegDonorFilter,WitegPrimeFilter,WitegSaturatedLedger,RegisteredBridge,WitegRegisteredStart,WitegFraction,WitegFractionProof,WitegBalance,WitegBalanceRoot,WitegRegisteredBalance,WitegBalancedChild,WitegSlabPartition,WitegCoveredSlab,WitegSlabJump,WitegBalanceJump,WitegTreeTraversal,WitegForest,WitegGenuineDispatch,WitegRegisteredLive}.lean > "$result/sources.sha256"
+          cd formal
+          mkdir -p OMAReductions
+          printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> lakefile.toml
+          lean --run ../official/tools/oma_stage.lean ../official "$mod" 2>&1 | tee "$result/stage.log"
+          lake build "$mod" 2>&1 | tee "$result/parent-build.log"
+          mkdir -p .lake/build/lib/lean
+          for module in WitegFiniteAbundance WitegTagConsume WitegChoiceCoverage WitegChildState TagCancellation WitegSixSlabFloor WitegRefinedTagMass WitegResidualDonors WitegLeastDonor WitegAllocatedMass OrdinaryProduct WitegTerminalCoverage WitegStripSupport WitegOrdinaryCapacity WitegDonorFilter WitegPrimeFilter WitegSaturatedLedger RegisteredBridge WitegRegisteredStart WitegFraction WitegFractionProof WitegBalance WitegBalanceRoot WitegRegisteredBalance WitegBalancedChild WitegSlabPartition WitegCoveredSlab WitegSlabJump WitegBalanceJump WitegTreeTraversal WitegForest WitegGenuineDispatch WitegRegisteredLive; do
+            cp "../candidate/lemmas/$module.lean" "$module.lean"
+            lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "$result/$module.log"
+          done
+          python3 - "$result" <<'PYTHON'
+          from pathlib import Path
+          import re, sys
+          results = Path(sys.argv[1])
+          expected = {
+              'WitegBalance': ['WitegBalance.initial', 'WitegBalance.selected_ratio', 'WitegBalance.advance'],
+              'WitegBalanceRoot': ['WitegBalance.initial_of_unitary_kernel'],
+              'WitegRegisteredLive': ['WitegRegisteredLive.initial'],
+              'WitegGenuineDispatch': ['WitegGenuineDispatch.child_exists'],
+              'WitegBalancedChild': ['WitegBalancedChild.exists_child'],
+              'WitegRegisteredBalance': ['WitegRegisteredBalance.from_registered'],
+          }
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for module, declarations in expected.items():
+              log = (results / (module + '.log')).read_text()
+              for declaration in declarations:
+                  pattern = "'" + re.escape(declaration) + "' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)"
+                  match = re.search(pattern, log, re.S)
+                  assert match, declaration
+                  used = {x.strip() for x in (match[1] or '').split(',') if x.strip()}
+                  assert used <= allowed, (declaration, used)
+          PYTHON
+          echo 0 > "$result/research.exit"
+      - name: Upload the compiler and checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-h3-registered-live-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
