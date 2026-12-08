@@ -1,0 +1,39 @@
+name: Query exact Git objects on every fork tip and reuse the full worker census
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - 'research/math-fleet/workers/w9061624/research/verified-fork-paths.py'
+      - '.github/workflows/w9061624-verified-fork-paths.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/verified-fork-paths.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-target-priority-and-worker-records-48027731035
+          run-id: 48027731035
+          github-token: ${{ github.token }}
+          path: archive
+      - name: Read exact target ownership in all original worker records
+        run: python3 'research/math-fleet/workers/w9061624/research/verified-fork-paths.py' claims
+      - name: Query exact proof, ancestor and direct-reduction Git objects on two current fork listings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 'research/math-fleet/workers/w9061624/research/verified-fork-paths.py' fork
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fork-and-worker-path-readback-${{ github.run_id }}
+          path: result
+          retention-days: 14
