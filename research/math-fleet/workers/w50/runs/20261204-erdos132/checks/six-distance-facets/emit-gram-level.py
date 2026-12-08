@@ -41,12 +41,13 @@ def literal(record):
     return (f"({n}, {k}, {{ word := 0x{packed:x}, scale := {scale}, "
             f"factors := [{', '.join(fs)}], terms := [{', '.join(terms)}] }})")
 
-def emit(records,level,start,out):
-    name=f"GramLevel{level}Rows{start:06}"
+def emit(records,level,start,out,reflexivity=False):
+    name=f"GramLevel{level}Rows{start:06}" + ("Rfl" if reflexivity else "")
+    proof = "rfl" if reflexivity else "by decide +kernel"
     lines=["import ReflectedGramCore","","namespace Erdos132.SixColourFacets."+name,
            "open Erdos132.ReflectedPattern","","set_option maxHeartbeats 0","set_option maxRecDepth 150000","",
            "def rows : List (Nat × Nat × Certificate) := ["+",\n  ".join(map(literal,records))+"]","",
-           "theorem all_checked : rows.all (fun s => checked s.1 s.2.1 s.2.2) = true := by decide +kernel",
+           "theorem all_checked : rows.all (fun s => checked s.1 s.2.1 s.2.2) = true := "+proof,
            "","end Erdos132.SixColourFacets."+name,"#print axioms Erdos132.SixColourFacets."+name+".all_checked",""]
     data="\n".join(lines).encode()
     (out/(name+".lean")).write_bytes(data)
@@ -59,6 +60,7 @@ def main():
     p.add_argument("--begin",type=int,default=0)
     p.add_argument("--end",type=int)
     p.add_argument("--batch",type=int,default=8)
+    p.add_argument("--rfl",action="store_true",help="use direct kernel definitional equality")
     a=p.parse_args()
     assert 0<=a.begin and a.batch>0 and (a.end is None or a.begin<=a.end)
     with a.asset.open("rb") as f:
@@ -69,7 +71,7 @@ def main():
     with opener(a.asset,"rt") as stream:
         rows=map(json.loads,islice(stream,a.begin,a.end))
         while chunk:=list(islice(rows,a.batch)):
-            manifest.append(emit(chunk,level,start,a.output));start+=len(chunk)
+            manifest.append(emit(chunk,level,start,a.output,a.rfl));start+=len(chunk)
     if a.end is not None: assert start==a.end
     print(json.dumps({"asset":a.asset.name,"asset_sha256":PINS[a.asset.name],"begin":a.begin,"end":start,"modules":manifest},indent=2))
 
