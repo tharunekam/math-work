@@ -1,6 +1,6 @@
 # The sharp full-support bound is twelve colors
 
-Every one of the 19,748 geometric families in the full-support census admits a 12-coloring. Exactly two need twelve colors. The other 19,746 have explicit 11-colorings, and some may need fewer than eleven. This sharp bound concerns the wider geometric hypotheses, before imposing the registered auxiliary obstruction involving the subfamily M. It proves the corresponding upper bound in the official H4 leaf.
+Every one of the 19,748 geometric families in the full-support census admits a 12-coloring. Exactly two need twelve colors. The other 19,746 have explicit 11-colorings, and exactly 285 need only ten. The complete spectrum and matching lower bounds are in the exact subdirectory. This sharp bound concerns the wider geometric hypotheses, before imposing the registered auxiliary obstruction involving the subfamily M. It proves the corresponding upper bound in the official H4 leaf.
 
 In fact a full 12-coloring gives a witness against that additional obstruction for every eligible M. Restrict the coloring to the large lines and let each color receive all ordinary lines of M of that color. Lines of one color are disjoint, and all ordinary lines of M are included. Every residual ordinary-line count in the matching condition is therefore zero. Since 12 is strictly below 13, the tight vertex set is empty. Thus the two 12-chromatic examples establish sharpness for the geometric family.
 
