@@ -1,0 +1,46 @@
+name: Kernel-check the first rank-24 maximum gap and both progressions
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: ['.github/workflows/w388-rank24-centres-kernel.yml', 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/Rank24Centres.lean']
+concurrency:
+  group: w388-rank24-core-centres
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/Rank24Centres.lean
+      - name: Verify the official Lean 4.33.1 ARM release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          mkdir receipt
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" --version | tee receipt/version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/version
+      - name: Audit six integer and modular declarations
+        run: |
+          set -euo pipefail
+          cp 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/Rank24Centres.lean' Rank24Centres.lean
+          echo '9adf198f62547698b1048368741912b2d0776368ed5ce433a409dc8dd1eb6270  Rank24Centres.lean' | sha256sum --check
+          sha256sum Rank24Centres.lean >receipt/source.sha256
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" -j1 -DElab.async=false -DwarningAsError=true -o receipt/Rank24Centres.olean Rank24Centres.lean 2>&1 | tee receipt/kernel.log
+          test -s receipt/Rank24Centres.olean
+          test "$(grep -c 'depends on axioms:\|does not depend on any axioms' receipt/kernel.log)" = 6
+          if grep -E 'sorryAx|Lean.ofReduceBool|error:' receipt/kernel.log; then exit 1; fi
+          sha256sum receipt/Rank24Centres.olean >receipt/olean.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank24-centres-kernel
+          path: receipt/
