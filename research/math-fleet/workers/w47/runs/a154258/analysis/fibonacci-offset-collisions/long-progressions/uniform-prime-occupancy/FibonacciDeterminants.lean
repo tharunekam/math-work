@@ -17,10 +17,10 @@ def row : ℕ → Point
 
 theorem coordinates (s k : ℕ) :
     dot (row k) (Nat.fib s) (Nat.fib (s+1)) = (Nat.fib (s+k):ℤ) := by
-  induction k using Nat.twoStepInduction with
-  | zero => simp [row,dot]
-  | one => simp [row,dot]
-  | more k ih jh =>
+  induction k using Nat.twoStepInduction
+  · simp [row,dot]
+  · simp [row,dot]
+  · rename_i k ih jh
     change dot (plus (row k) (row (k+1))) _ _ = _
     have h := Nat.fib_add_two (n:=s+k)
     rw [show s+(k+2)=s+k+2 by omega,h,Nat.cast_add,←ih,
@@ -38,10 +38,10 @@ private theorem alternating (i : ℕ) : det (row i) (row (i+1))=(-1:ℤ)^i := by
     ring
 
 theorem minor (i k : ℕ) : det (row i) (row (i+k))=(-1:ℤ)^i*(Nat.fib k:ℤ) := by
-  induction k using Nat.twoStepInduction with
-  | zero => simp [det]
-  | one => simpa only [Nat.fib_one,Nat.cast_one,mul_one] using alternating i
-  | more k ih jh =>
+  induction k using Nat.twoStepInduction
+  · simp [det,mul_comm]
+  · simpa only [Nat.fib_one,Nat.cast_one,mul_one] using alternating i
+  · rename_i k ih jh
     rw [show i+(k+2)=i+k+2 by omega,show row (i+k+2)=plus (row (i+k)) (row (i+k+1)) from rfl,
       Nat.fib_add_two,Nat.cast_add,mul_add,←ih,←jh]
     simp only [det,plus,Nat.add_assoc]
