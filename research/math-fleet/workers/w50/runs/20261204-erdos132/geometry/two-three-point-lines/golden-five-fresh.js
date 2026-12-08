@@ -1,0 +1,7 @@
+'use strict';
+const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;function n(x,y=0n,d=1n){x=BigInt(x);y=BigInt(y);d=BigInt(d);if(!d)throw Error('zero field denominator');const g=gcd(gcd(x,y),d)*(d<0n?-1n:1n);return [x/g,y/g,d/g];}
+const add=(p,q)=>n(p[0]*q[2]+q[0]*p[2],p[1]*q[2]+q[1]*p[2],p[2]*q[2]),neg=p=>[-p[0],-p[1],p[2]],sub=(p,q)=>add(p,neg(q)),mul=(p,q)=>n(p[0]*q[0]+p[1]*q[1],p[0]*q[1]+p[1]*q[0]-p[1]*q[1],p[2]*q[2]),sc=(p,k)=>n(p[0]*BigInt(k),p[1]*BigInt(k),p[2]),div=(p,q)=>mul(p,n((q[0]-q[1])*q[2],-q[1]*q[2],q[0]*q[0]-q[0]*q[1]-q[1]*q[1]));
+function sample(H,K){const a=n(0,1),c=n(1,1,2),h=sc(sub(n(1),mul(c,c)),4),pins=[[n(0),n(0)],[n(1),n(0)],[a,n(0)],[n(0),n(1)],[n(0),a]],old=[n(1),mul(a,a),mul(sub(a,n(1)),sub(a,n(1)))],rho=[n(0),old[0],old[1],old[0],old[1]],X=n(H),Y=n(K),norm=(u,v)=>sub(add(mul(u,u),mul(v,v)),sc(mul(c,mul(u,v)),2)),r=div(norm(X,Y),h),L=[...old,...pins.map(([i,j],k)=>sub(add(r,rho[k]),add(mul(i,X),mul(j,Y))))],colors=new Set(L.map(q=>q.join())),out=[];
+ for(let i=0;i<8;i++){const r=L[i],B=add(r,n(1)),change=add(mul(sub(n(1),a),r),sub(mul(a,a),a)),arms=[];for(let j=0;j<8;j++)if(colors.has(add(mul(a,L[j]),change).join()))arms.push([j,sub(B,L[j])]);for(const [j,U]of arms)for(const [k,V]of arms)if(norm(U,V).join()===mul(r,h).join())out.push([i,j,k]);}
+ return {doubledProjections:[H,K],distinctPalette:colors.size,possibleExteriorTriples:out};}
+module.exports={sample};if(require.main===module)console.log(JSON.stringify([[3,7],[2,5],[4,-3]].map(q=>sample(...q))));
