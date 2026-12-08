@@ -24,8 +24,8 @@
   "remaining": "Verify the Lean helper modules, connect the finite DIMACS encoder to Lean LRAT soundness, certify four double-corner patterns and the complete strip relation, then handle the remaining finite and infinite ten- and eleven-hole cases. No accepted H2 proof.",
   "central_claim": {
     "generation": 15,
-    "commit": "5b400a51ca1cdda59fea6ae95f054208a1455aa6",
-    "expires_at": "2026-12-08T06:01:54.207739Z"
+    "commit": "d003a16963e6b0c494f3f2655e52f965344e29e3",
+    "expires_at": "2026-12-08T06:20:34.567165Z"
   },
   "checkpoints": {
     "lean_sources": {
@@ -40,35 +40,22 @@
     },
     "finite17": {
       "source": "finite/encode17.py",
-      "replay_exit": 0,
-      "replay": {
-        "variables": 3754,
-        "clauses": 47364,
-        "tiles": 900,
-        "sha256": "ae0e58470474f305607b6ff5d0f5370a538f0050fac7092200b6ebf8844a08e3",
-        "physical_positive_controls": [
-          {
-            "side": 3,
-            "tiles": 1,
-            "holes": 4
-          },
-          {
-            "side": 4,
-            "tiles": 1,
-            "holes": 11
-          },
-          {
-            "side": 6,
-            "tiles": 2,
-            "holes": 26
-          }
-        ]
+      "encoding": {
+        "command": "python encode17.py --dimacs board.cnf",
+        "sha256": "ae0e58470474f305607b6ff5d0f5370a538f0050fac7092200b6ebf8844a08e3"
       },
-      "solver": "CaDiCaL 2.2.1, commit 4198d817d0dcde5b1240eefbff70b555b7df2af9",
-      "solver_exit": 20,
-      "lrat_bytes": 172975615,
-      "lrat_sha256": "a5782fcbdda3cb1e0ffc96cf19db23bd35e74d93bd67c74a7748d46ff68f6c0b",
-      "independent_lrat_verdict": "PENDING"
+      "proof": {
+        "bytes": 174302910,
+        "sha256": "68ba4e40c9e85edd2dca38fe0514ecf4b28ed0d3193bc66d84dbb803d301703f",
+        "published_manifest": "finite.sources.json → finite-manifest.json, n=17 kind=0, gist 8d97b0a90ad3ee2b2d66776a613508d090fcb2b9"
+      },
+      "independent_lrat_verdict": "ACCEPTED",
+      "independent_lrat_receipt": "finite/replay17.json",
+      "independent_lrat_commit": "f9a1ab35ccaa8e62a95bcc49e3c5a667c59612a6",
+      "derived": 183717,
+      "positive_hints": 25239914,
+      "checker_exit": 0,
+      "lean_kernel_verified": false
     },
     "large9": {
       "receipt": "nine/replay.json",
@@ -81,14 +68,17 @@
       "joint_corner_obstructions_tested": 31
     },
     "kernel": {
-      "most_recent_submitted": "https://github.com/tharunekam/math-work/actions/runs/47988524640",
+      "most_recent_submitted": "https://github.com/tharunekam/math-work/actions/runs/47989246017",
+      "job_id": 147217181407,
       "status": "QUEUED",
       "covers": [
         "SixCertificates.lean",
         "Physical.lean",
-        "Counter.lean"
+        "Counter.lean",
+        "NineHoles.lean",
+        "Gap.lean"
       ]
     }
   },
-  "updated_at": "2026-12-08 04:47:10 UTC"
+  "updated_at": "2026-12-08 04:51:25 UTC"
 }
