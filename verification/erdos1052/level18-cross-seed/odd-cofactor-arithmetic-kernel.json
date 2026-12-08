@@ -1,0 +1,34 @@
+{
+  "session": "sess-20261208-0610-4we6",
+  "source": "lemmas/Level18OddCofactorArithmetic.lean",
+  "source_sha256": "545dbcceb43935e503adb2cc722fbe37e16ed9611f016ffc2092a86e0e97dc3c",
+  "working_branch_parent": "26bb2802b809dbdcef1665721a9bb4b132e1d4da",
+  "canonical_snapshot": "1889dc6edefcdd499d75b6f34ff5d5cd84b6a090",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "imports": [
+    "Std"
+  ],
+  "axioms_source": "import Level18OddCofactorArithmetic\n#print axioms Level18CrossSeed.middle_residue_iff_dvd\n",
+  "checks": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o Level18OddCofactorArithmetic.olean Level18OddCofactorArithmetic.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=.:$LEAN_PATH lean -j1 -DwarningAsError=true Axioms.lean",
+      "exit_code": 0,
+      "stdout": "'Level18CrossSeed.middle_residue_iff_dvd' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=.:$LEAN_PATH leanchecker -v Level18OddCofactorArithmetic",
+      "exit_code": 0,
+      "output": "replaying Level18OddCofactorArithmetic\n"
+    }
+  ],
+  "scope": "Generic arithmetic equivalence. The application to the original unitary-perfect predicate is tracked separately.",
+  "source_commit": "7cb91150383c203558417cd50a9ec1d77326ef98",
+  "git_blob": "aac16ef4bed64efe37334047b901da042847018a"
+}
