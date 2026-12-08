@@ -1,7 +1,6 @@
 #include <algorithm>
 #include <array>
 #include <bit>
-#include <boost/multiprecision/cpp_int.hpp>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -11,7 +10,6 @@
 #include <thread>
 #include <vector>
 
-using boost::multiprecision::cpp_int;
 using u64 = std::uint64_t;
 using u128 = __uint128_t;
 
@@ -52,10 +50,34 @@ bool exact_power_hit(u64 r) {
     return x==r-1;
 }
 
-const cpp_int& cofactor() {
-    static const cpp_int c = ((cpp_int(1)<<3328)+1) /
-        (((cpp_int(1)<<256)+1)*13313*39937);
+const std::array<u64,48>& cofactor() {
+    // For X=2^256, (X^13+1)/(X+1)=1+sum_{i=1}^6 X^(2i-1)(X-1).
+    // Each summand sets a disjoint run of 256 consecutive bits.
+    static const auto c = [] {
+        std::array<u64,48> limbs{};
+        limbs[0]=1;
+        for(unsigned i=1;i<=6;++i)
+            for(unsigned t=0;t<4;++t) limbs[4*(2*i-1)+t]=~u64(0);
+        for(const u64 divisor:{13313ULL,39937ULL}) {
+            u64 remainder=0;
+            for(std::size_t i=limbs.size();i-->0;) {
+                const u128 current=(static_cast<u128>(remainder)<<64)+limbs[i];
+                limbs[i]=static_cast<u64>(current/divisor);
+                remainder=static_cast<u64>(current%divisor);
+            }
+            if(remainder!=0) throw std::runtime_error("nonintegral fixed cofactor");
+        }
+        return limbs;
+    }();
     return c;
+}
+
+u64 cofactor_remainder(u64 r) {
+    u64 remainder=0;
+    const auto& c=cofactor();
+    for(std::size_t i=c.size();i-->0;)
+        remainder=static_cast<u64>(((static_cast<u128>(remainder)<<64)+c[i])%r);
+    return remainder;
 }
 
 std::vector<Table> tables(const Case& s) {
@@ -120,7 +142,7 @@ Receipt scan(const Case& s,const std::vector<Table>& ts,u64 low,u64 high) {
                 out.parameterSum+=k;
                 if (exact_power_hit(r)) {
                     out.congruenceHits.push_back(k);
-                    if(cofactor()%r==0) out.divisors.push_back(k);
+                    if(cofactor_remainder(r)==0) out.divisors.push_back(k);
                 }
                 bits&=bits-1;
             }
@@ -131,8 +153,18 @@ Receipt scan(const Case& s,const std::vector<Table>& ts,u64 low,u64 high) {
 }
 
 void self_test() {
+    if(cofactor_remainder(13313ULL)!=9312ULL) throw std::runtime_error("cofactor limb check");
+    if(cofactor_remainder(39937ULL)!=8941ULL) throw std::runtime_error("cofactor limb check");
+    if(cofactor_remainder(5629500686698497ULL)!=3558047284674242ULL) throw std::runtime_error("cofactor limb check");
+    if(cofactor_remainder(97282587276893569ULL)!=71671131657751062ULL) throw std::runtime_error("cofactor limb check");
+    if(cofactor_remainder(2305843009213693951ULL)!=1262273838951194115ULL) throw std::runtime_error("cofactor limb check");
     const auto direct=[](u64 r) {
-        return boost::multiprecision::powm(cpp_int(2), cpp_int(3328), cpp_int(r))==r-1;
+        u64 result=1, base=2;
+        for(unsigned exponent=3328;exponent;exponent/=2) {
+            if(exponent%2) result=static_cast<u64>(static_cast<u128>(result)*base%r);
+            base=static_cast<u64>(static_cast<u128>(base)*base%r);
+        }
+        return result==r-1;
     };
     for (const u64 r:{13313ULL,39937ULL,1238926361552897ULL})
         if (!exact_power_hit(r) || !direct(r)) throw std::runtime_error("lost known factor");
