@@ -4,7 +4,7 @@ function audit(){
   function rank(rows){const B=new Map();for(let r of rows){while(r){const k=r.toString(2).length-1;if(B.has(k))r^=B.get(k);else{B.set(k,r);break}}}return B.size}
   const bit=i=>1n<<BigInt(i);let seed=0xc163d2;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;seed>>>=0;return seed%n}
   function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-  const counts={cases:0,repeatedDirectionPairs:0,nonSidonPairs:0,strictComparisonRanks:0,positiveKappa:0,positiveGluing:0,commonPlanes:0,occurrences:0,rectangleRows:0,comparisonRows:0,overlaps:0,fullTetrahedronRows:0,orderChecks:0,globalBounds:0,structured:0};
+  const counts={cases:0,repeatedDirectionPairs:0,nonSidonPairs:0,strictComparisonRanks:0,marginalRankChecks:0,marginalRows:0,positiveKappa:0,positiveGluing:0,commonPlanes:0,occurrences:0,rectangleRows:0,comparisonRows:0,overlaps:0,fullTetrahedronRows:0,orderChecks:0,globalBounds:0,structured:0};
   function test(B,C,structured=false){
     const b=B.length,c=C.length,F=new Map(),first=new Map(),occCount=new Map(),R=[],R0=[],P=new Map(),D=new Map();
     for(let i=0;i<b;i++)for(let j=0;j<c;j++){let s=B[i]^C[j];if(!F.has(s))F.set(s,[]);F.get(s).push([i,j])}
@@ -20,6 +20,14 @@ function audit(){
     for(const a of J)ok(occCount.get(a)===2*MB.get(a)*MC.get(a),"multiplicity formula");
     ok(first.size===J.length,"shared direction count");const S=b*c-F.size,rr=rank(R),rr0=rank(R0);
     ok(rr>=rr0&&rr<=S,"comparison ranks");if(rr>rr0)counts.strictComparisonRanks++;
+    // Marginal maps kill all rectangles. Compare their rank to the two parallel-pair spaces.
+    function marg(v){let z=0n;for(let i=0;i<b;i++)for(let j=0;j<c;j++)if(v&bit(i*c+j))z^=bit(i)^bit(b+j);return z}
+    const lr=rank(R.map(marg));ok(R0.every(v=>marg(v)===0n),"rectangle marginal");
+    function parallel(A,offset){let refs=new Map(),rows=[];for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){let d=A[i]^A[j];if(!JI.has(d))continue;let z=bit(offset+i)^bit(offset+j);if(refs.has(d))rows.push(z^refs.get(d));else refs.set(d,z)}return rows}
+    let LB=parallel(B,0),LC=parallel(C,b),lb=rank(LB),lc=rank(LC);
+    ok(lr===lb+lc&&rr-rr0>=lr,"marginal rank lower bound");
+    ok((rr===rr0)===J.every(a=>MB.get(a)===1&&MC.get(a)===1),"exact strictness criterion");
+    counts.marginalRankChecks++;counts.marginalRows+=LB.length+LC.length;
     let singleton=0,large=0,num=0n,den=1n;function add(a,b){num=num*BigInt(b)+BigInt(a)*den;den*=BigInt(b);let x=num,y=den;while(y){let z=x%y;x=y;y=z}if(x){num/=x;den/=x}}
     for(const X of F.values()){let m=X.length;if(m===1)singleton++;if(m>=5)large+=m;if(m===2)add(1,2);else if(m>=3){add(3,4);for(let i=4;i<=m;i++)add(1,i)}}
     ok(BigInt(S-rr0)*den<=num,"harmonic bound");ok(100*(S-rr)<=25*b*c-25*singleton-large,"stability");
