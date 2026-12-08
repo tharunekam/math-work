@@ -53,7 +53,9 @@ theorem matrix_budget {K I J P Q : Type*} [Field K] [Fintype I] [Fintype J]
   have rows' := congrArg Matrix.mulVecLin rows
   have cols' := congrArg Matrix.mulVecLin cols
   simp only [Matrix.mulVecLin_mul] at rows' cols'
-  simpa only [Matrix.rank,hm,Matrix.mulVecLin_mul] using
+  unfold Matrix.rank
+  rw [hm, Matrix.mulVecLin_mul, Matrix.mulVecLin_mul]
+  exact
     linear_budget A.mulVecLin B.mulVecLin L.mulVecLin R.mulVecLin rows' cols'
 
 /-- For a field endomorphism fixing every off-diagonal entry, count the moved diagonal
@@ -72,7 +74,7 @@ theorem moved_diagonal_budget {K I D P Q : Type*} [Field K] [DecidableEq K]
     ext i j
     by_cases h : i=j
     · subst j
-      simp [Matrix.diagonal_apply]
+      simp
     · change A i j-σ (A i j)=Matrix.diagonal (fun i => A i i-σ (A i i)) i j
       rw [Matrix.diagonal_apply_ne _ h, sub_eq_zero]
       exact off i j h

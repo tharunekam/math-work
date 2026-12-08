@@ -21,7 +21,7 @@ theorem outside_pivot_completion {F S V X : Type*} [Field F] [Fintype S] [Decida
   let L := A.submatrix outside cols
   let R := A.submatrix rows outside
   have pu : IsUnit P := (Matrix.isUnit_iff_isUnit_det P).mpr (isUnit_iff_ne_zero.mpr good)
-  letI : Invertible P := pu.invertible
+  let : Invertible P := pu.invertible
   refine ⟨L * ⅟P * R,(Matrix.rank_mul_le_right _ _).trans R.rank_le_card_height,?_⟩
   intro x y hxy
   let r : S ⊕ Unit → V := Sum.elim rows (fun _ => outside x)
@@ -40,15 +40,17 @@ theorem outside_pivot_completion {F S V X : Type*} [Field F] [Fintype S] [Decida
     by_contra nz
     have cap := maximal r c disjoint
     rw [Matrix.rank_of_det_ne_zero nz] at cap
-    simpa using cap
+    simp at cap
   let B : Matrix S Unit F := fun i _ => A (rows i) (outside y)
   let C : Matrix Unit S F := fun _ j => A (outside x) (cols j)
   let D : Matrix Unit Unit F := fun _ _ => A (outside x) (outside y)
   have border : A.submatrix r c = Matrix.fromBlocks P B C D := by
     ext i j
     cases i <;> cases j <;> rfl
-  rw [border,Matrix.det_fromBlocks₁₁,Matrix.det_unique] at singular
-  exact (sub_eq_zero.mp ((mul_eq_zero.mp singular).resolve_left good)).symm
+  rw [border, Matrix.det_fromBlocks₁₁] at singular
+  have residual := (mul_eq_zero.mp singular).resolve_left good
+  rw [Matrix.det_unique] at residual
+  exact (sub_eq_zero.mp residual).symm
 
 end RamseyOffDiagonal
 

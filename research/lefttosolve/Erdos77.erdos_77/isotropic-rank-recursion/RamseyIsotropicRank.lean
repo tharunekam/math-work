@@ -98,7 +98,7 @@ theorem cell_step {D d r s N C b : ℕ} (hd : D ≤ d) (hr : s+2*d ≤ r)
     N^(2*D) ≤ C^(2*D)*2^((D+1)*r) := by
   calc
     N^(2*D) ≤ (2^(d+1)*b)^(2*D) := Nat.pow_le_pow_left order _
-    _ = 2^((d+1)*(2*D))*b^(2*D) := by rw [mul_pow,pow_mul]
+    _ = 2^((d+1)*(2*D))*b^(2*D) := by rw [mul_pow, ← pow_mul]
     _ ≤ 2^((d+1)*(2*D))*(C^(2*D)*2^((D+1)*s)) := Nat.mul_le_mul_left _ child
     _ = C^(2*D)*2^((d+1)*(2*D)+(D+1)*s) := by rw [pow_add]; ac_rfl
     _ ≤ C^(2*D)*2^((D+1)*r) := by

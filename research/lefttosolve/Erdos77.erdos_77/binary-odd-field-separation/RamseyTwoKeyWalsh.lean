@@ -18,6 +18,7 @@ def left (a : X → A) (U : X → D → F) : Matrix X (A × D) F :=
 def right (d : Y → D) (V : A → Y → F) : Matrix (A × D) Y F :=
   Matrix.of (fun i y => if i.2=d y then V i.1 y else 0)
 
+omit [Fintype X] [Fintype Y] in
 /-- Only the middle coordinate (a x,d y) survives in this matrix product. -/
 theorem keyed_eq_mul (a : X → A) (d : Y → D) (U : X → D → F) (V : A → Y → F) :
     keyed a d U V = left a U * right d V := by

@@ -17,9 +17,19 @@ def columns : Matrix (Fin 17) (Fin 13) ℤ := fun i j =>
 def coefficients : Matrix (Fin 13) (Fin 17) ℤ := fun i j =>
   (#[0,2,0,0,0,0,0,0,0,0,0,0,0,-2,2,-1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,-2,2,-1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,-2,2,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,-1,1,0,-1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,-1,0,-1,0,0,0,1,0,0,0,0,0,0,0,0,-1,1,0,0,-1,0,0,0,0,1,0,0,0,0,0,0,3,-1,0,-1,0,-1,0,0,0,0,0,1,0,0,0,0,0,2,-3,2,-3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,-2,0,0,0,0,0,0,0,0,0,1,0,0,0,-2,0,1,0,0,-1,0,0,0,0,0,0,0,0,1,0,0,1,-1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,-1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,-1,1,-2] : Array ℤ).getD (i.val * 17 + j.val) 0
 
+private def table {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) : Bool :=
+  (List.finRange m).all fun i => (List.finRange n).all fun j => decide (A i j = B i j)
+
+private theorem table_sound {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) (h : table A B = true) : A = B := by
+  unfold table at h
+  funext i j
+  have row := List.all_eq_true.mp h i (List.mem_finRange i)
+  exact of_decide_eq_true (List.all_eq_true.mp row j (List.mem_finRange j))
+
 theorem integer_factorization : witness = columns * coefficients := by
-  ext i j
-  exact (by decide +kernel : ∀ i j : Fin 17, witness i j = (columns * coefficients) i j) i j
+  exact table_sound _ _ (by decide +kernel)
 
 def lift {m n : Type*} (K : Type*) [Ring K] (A : Matrix m n ℤ) : Matrix m n K :=
   fun i j => (Int.castRingHom K) (A i j)

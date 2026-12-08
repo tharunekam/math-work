@@ -33,13 +33,29 @@ private theorem run_det {n : ℕ} (A : Sq n) (os : List (Op n)) : (run A os).det
   | nil => rfl
   | cons o os ih => exact (ih (step A o)).trans (step_det A o)
 
+private def table {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) : Bool :=
+  (List.finRange m).all fun i => (List.finRange n).all fun j => decide (A i j = B i j)
+
+private theorem table_sound {m n : ℕ} {K : Type*} [DecidableEq K]
+    (A B : Matrix (Fin m) (Fin n) K) (h : table A B = true) : A = B := by
+  unfold table at h
+  funext i j
+  have row := List.all_eq_true.mp h i (List.mem_finRange i)
+  exact of_decide_eq_true (List.all_eq_true.mp row j (List.mem_finRange j))
+
 private theorem chunk {n : ℕ} (A B : Sq n) (os : List (Op n))
-    (h : ∀ i j,run A os i j=B i j) : A.det=B.det :=
-  (run_det A os).symm.trans (congrArg Matrix.det (Matrix.ext h))
+    (h : table (run A os) B = true) : A.det = B.det :=
+  (run_det A os).symm.trans (congrArg Matrix.det (table_sound _ _ h))
 
 private theorem triangular {n : ℕ} (A : Sq n) (d : ℤ)
-    (h : ∀ i j,j<i → A i j=0) (prod : (∏ i,A i i)=d) : A.det=d :=
-  (Matrix.det_of_isUpperTriangular (fun {i j} hij => h i j hij)).trans prod
+    (h : table (Matrix.of (fun i j => if j < i then A i j else 0)) 0 = true)
+    (prod : (∏ i, A i i) = d) : A.det = d := by
+  have e := table_sound _ _ h
+  apply Eq.trans (Matrix.det_of_isUpperTriangular ?_) prod
+  intro i j hij
+  have val := congrFun (congrFun e i) j
+  simpa [hij] using val
 
 -- Every stored block of row operations is checked entry by entry by the kernel.
 set_option maxRecDepth 32768
@@ -69,8 +85,7 @@ private theorem val0 : z0_0.det=(8 : ℤ) := by
 
 theorem first_border : (adjacency.submatrix r₁ c₁).det=(8 : ℤ) := by
   have e : (adjacency.submatrix r₁ c₁)=z0_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,(adjacency.submatrix r₁ c₁) i j=z0_0 i j) i j
+    exact table_sound (adjacency.submatrix r₁ c₁) z0_0 (by decide +kernel)
   rw [e]
   exact val0
 
@@ -95,8 +110,7 @@ private theorem val1 : z1_0.det=(-3 : ℤ) := by
 
 theorem first_cofactor : ((adjacency.submatrix r₁ c₁).updateRow 0 (Pi.single 0 (1:ℤ))).det=(-3 : ℤ) := by
   have e : ((adjacency.submatrix r₁ c₁).updateRow 0 (Pi.single 0 (1:ℤ)))=z1_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,((adjacency.submatrix r₁ c₁).updateRow 0 (Pi.single 0 (1:ℤ))) i j=z1_0 i j) i j
+    exact table_sound ((adjacency.submatrix r₁ c₁).updateRow 0 (Pi.single 0 (1:ℤ))) z1_0 (by decide +kernel)
   rw [e]
   exact val1
 
@@ -119,8 +133,7 @@ private theorem val2 : z2_0.det=(-3 : ℤ) := by
 
 theorem first_pivot : (adjacency.submatrix (fun i : Fin 8 => r₁ i.succ) (fun i : Fin 8 => c₁ i.succ)).det=(-3 : ℤ) := by
   have e : (adjacency.submatrix (fun i : Fin 8 => r₁ i.succ) (fun i : Fin 8 => c₁ i.succ))=z2_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,(adjacency.submatrix (fun i : Fin 8 => r₁ i.succ) (fun i : Fin 8 => c₁ i.succ)) i j=z2_0 i j) i j
+    exact table_sound (adjacency.submatrix (fun i : Fin 8 => r₁ i.succ) (fun i : Fin 8 => c₁ i.succ)) z2_0 (by decide +kernel)
   rw [e]
   exact val2
 
@@ -143,8 +156,7 @@ private theorem val3 : z3_0.det=(20 : ℤ) := by
 
 theorem second_border : (adjacency.submatrix r₂ c₂).det=(20 : ℤ) := by
   have e : (adjacency.submatrix r₂ c₂)=z3_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,(adjacency.submatrix r₂ c₂) i j=z3_0 i j) i j
+    exact table_sound (adjacency.submatrix r₂ c₂) z3_0 (by decide +kernel)
   rw [e]
   exact val3
 
@@ -167,8 +179,7 @@ private theorem val4 : z4_0.det=(-7 : ℤ) := by
 
 theorem second_cofactor : ((adjacency.submatrix r₂ c₂).updateRow 0 (Pi.single 0 (1:ℤ))).det=(-7 : ℤ) := by
   have e : ((adjacency.submatrix r₂ c₂).updateRow 0 (Pi.single 0 (1:ℤ)))=z4_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,((adjacency.submatrix r₂ c₂).updateRow 0 (Pi.single 0 (1:ℤ))) i j=z4_0 i j) i j
+    exact table_sound ((adjacency.submatrix r₂ c₂).updateRow 0 (Pi.single 0 (1:ℤ))) z4_0 (by decide +kernel)
   rw [e]
   exact val4
 
@@ -191,8 +202,7 @@ private theorem val5 : z5_0.det=(-7 : ℤ) := by
 
 theorem second_pivot : (adjacency.submatrix (fun i : Fin 8 => r₂ i.succ) (fun i : Fin 8 => c₂ i.succ)).det=(-7 : ℤ) := by
   have e : (adjacency.submatrix (fun i : Fin 8 => r₂ i.succ) (fun i : Fin 8 => c₂ i.succ))=z5_0 := by
-    ext i j
-    exact (by decide +kernel : ∀ i j,(adjacency.submatrix (fun i : Fin 8 => r₂ i.succ) (fun i : Fin 8 => c₂ i.succ)) i j=z5_0 i j) i j
+    exact table_sound (adjacency.submatrix (fun i : Fin 8 => r₂ i.succ) (fun i : Fin 8 => c₂ i.succ)) z5_0 (by decide +kernel)
   rw [e]
   exact val5
 

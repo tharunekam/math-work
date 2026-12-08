@@ -21,7 +21,7 @@ theorem card_distances_le (S residues : Finset ℕ) (b p : ℕ)
       i = i%p + p*(i/p) := (Nat.mod_add_div i p).symm
       _ = j%p + p*(j/p) := by rw [hq,hr]
       _ = j := Nat.mod_add_div j p
-  simpa only [target, Finset.card_product, Finset.card_range] using
+  simpa only [target, Finset.product_eq_sprod, Finset.card_product, Finset.card_range] using
     Finset.card_le_card_of_injOn _ into inj
 
 /-- For two residues and half-distances at most h/2 there are at most h/p+2 possibilities. -/

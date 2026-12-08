@@ -32,7 +32,10 @@ theorem odd_to_even (a m : ℕ) : oddCap a m+2 ≤ evenCap a (m+1) := by
   | zero => simp only [oddCap,evenCap]; omega
   | succ m =>
     change (2*a+5)*(2^(m+1)+1)+2 ≤ (3*a+7)*(2^(m+1)+1)
-    nlinarith [Nat.zero_le (a*2^(m+1))]
+    let t : ℕ := 2^(m+1)+1
+    change (2*a+5)*t+2 ≤ (3*a+7)*t
+    have ht : 1 ≤ t := Nat.succ_le_succ (Nat.zero_le _)
+    nlinarith [Nat.zero_le (a*t)]
 
 def bound (a r : ℕ) : ℕ :=
   if r%2=0 then evenCap a (r/2) else oddCap a (r/2)

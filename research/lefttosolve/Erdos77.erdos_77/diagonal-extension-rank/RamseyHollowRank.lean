@@ -9,7 +9,7 @@ open scoped BigOperators
 variable {F ι : Type*} [Field F] [Fintype ι] [DecidableEq ι]
 
 /-- Zero diagonal with every other entry one. -/
-def hollow : Matrix ι ι F := (fun _ _ => 1) - 1
+def hollow : Matrix ι ι F := Matrix.of (fun _ _ => (1 : F)) - (1 : Matrix ι ι F)
 
 theorem hollow_act (x : ι → F) (i : ι) :
     (hollow.mulVecLin x) i = (∑ j, x j) - x i := by
@@ -35,7 +35,7 @@ theorem hollow_rank_add_one :
     apply Subtype.ext
     funext i
     exact (kernel_coordinates x i).trans (sums.trans (kernel_coordinates y i).symm)
-  have dim := LinearMap.finrank_le_finrank_of_injective φ injective
+  have dim := LinearMap.finrank_le_finrank_of_injective injective
   have small : Module.finrank F (LinearMap.ker A.mulVecLin) ≤ 1 := by simpa using dim
   have total := A.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_fintype_fun_eq_card] at total
@@ -61,6 +61,7 @@ theorem hollow_rank_full (nonexceptional : (Fintype.card ι : F) - 1 ≠ 0) :
     exact (each i).trans zero
   have total := A.mulVecLin.finrank_range_add_finrank_ker
   rw [kerzero] at total
+  change Module.finrank F (LinearMap.range A.mulVecLin) = Fintype.card ι
   simpa using total
 
 end Erdos77DiagonalExtension
