@@ -1,0 +1,19 @@
+# Relative rotation degree at most 80
+
+For the nonregular two-equilateral-triangle case of four-chord-six-pin-algebraicity.md the parameter degree bound improves from 1024 to 80. Every normalized pairwise squared distance then has absolute degree at most 1280. This proof uses the explicit, exactly verified finite graph and its 18,882 five-cliques at f65ba2956e1a4a7802f18a73acdcc0e6241ff353.
+
+Let D=1+3t², and use one of the 600 line-circle descriptions for each calibrated site. Its line a x+b y=c has coefficient degrees ≤2. Its circle has center p/D and square K/D, where both p components and K have degree ≤2. Set
+[
+v=a²-ab+b²,quad U=(2a-b,2b-a),quad V=(-b,a),quad l=cD-a p_x-b p_y.
+]
+The vectors U,V are orthogonal in the triangular metric with squared norms 3v and v; (a,b) applied to U has value 2v. Thus the two candidate positions are
+[
+(2v p+lU+yV)/(2vD),qquad y²=4vDK-3l².
+]
+Here v has degree ≤4, y is integral of weight four, and both coordinate numerators have weighted degree ≤6. The denominator D is shared with the six pins. At a physical valid line v>0. The special points consisting of the center and the nine negatives of sums of a first-triangle vertex and a second-triangle vertex also have common denominator D and numerator degree at most two. The nine special points generically have old spokes: if A_i,A_j,A_k are the first triangle then (−A_i−B)−A_j=A_k−B. The same identity holds for the other triangle. Their ten residues are distinct and present in the verified candidate pool. The generic-to-residue injectivity proved in the preceding note therefore identifies the generic point above each of these ten residues.
+
+For any collection of distances among special points, pins, and at most two arbitrary calibrated positions, a difference of squares of distances (that is, a difference of two squared-distance labels) can be cleared by D²v₁²v₂², up to constant powers of two. It has weighted degree at most 20. The two quadratic roots generate a field of degree ≤4 over Q(t). The norm of a nonzero cleared difference is consequently a nonzero polynomial in t of degree at most 80. This conclusion also holds for a comparison of any two distances each involving at most one nonspecial point: their union has at most two nonspecial positions.
+
+Suppose t₀ has degree above 80. Lift five physical calibrated sites to a common generic algebraic component as in the preceding note. If one or two lifted sites have more than eight distinct distances together with the six pins, select any nine of them. Every pair of the nine would stay distinct at t₀ by the degree-80 bound. Thus each singly and pairwise passes the generic eight-distance test. Reduction to t=19 modulo 65,521 preserves distinct sites as proved at 02fe9737. It can merge squared-distance labels, so the five image sites form a clique in the graph joining any pair that individually fits the budget with all six pins. For this graph the updated checker a2b35960aba4301da38b703dfc6f984c1a08ff5f enumerates all 18,882 five-cliques. For each clique retain the old pin chords, all six pin spokes per site, and those inter-site distances having at least one endpoint among the ten special points. Every clique has at least nine distinct retained residues. They already differ in the generic lift. Each retained distance has at most one nonspecial endpoint, and so the norm argument forces all nine to remain distinct in the physical specialization, a contradiction.
+
+With the earlier uncalibrated bound, every order-17-or-larger configuration in this chart requires five calibrated sites and hence has [Q(t₀):Q]≤80. An individual exterior site has coordinate field degree ≤4 over Q(t₀), and a squared distance between two sites has degree ≤16 over it, giving 80·16=1280. These are field-degree bounds; the finite algebraic exceptional configurations remain to be classified in general.
