@@ -11,11 +11,11 @@ namespace E138Regularity.PhysicalProbeSampling
 row generator has a listed affine horizontal frequency and every genuine
 original anchor row has a vector-valued affine height law. Package mass
 pays for the latter list, without a product assumption on its sites. -/
-theorem straighten_true_frequencies_and_anchors {I : Type} {p : ℕ} [Fact p.Prime]
+theorem straighten_true_frequencies_and_anchors {I : Type} {p pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin 1)))
+    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin 1)))
     (oriented : ∀ i : Fin 1, Equiv.swap 0 i ∈ axes) (v u s : ℕ) (r η : ℝ) (ep : 0<η) (sp : 1≤s)
-    (packages : List (TruePhysicalChartPackage 0 p I)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r)
+    (packages : List (TruePhysicalChartPackage 0 p I pOut)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r)
     (mass : ∀ c ∈ packages, u≤c.sites.card) (horizontal : η*(p:ℝ)≤v) (vertical : η*(p:ℝ)*p≤u)
     (anchorLaws : ∀ c ∈ packages, IsAddFreimanHom 6 ((originalAnchorHeights A c.origin : Finset (ZMod p)) : Set (ZMod p))
       Set.univ (F c.origin)) :
@@ -28,7 +28,7 @@ theorem straighten_true_frequencies_and_anchors {I : Type} {p : ℕ} [Fact p.Pri
       Real.exp (Real.log (p:ℝ)/(64*R)) ≤ 2*(K:ℝ) ∧
       (∀ b, K≤len b ∧ C*(q*len b)≤p ∧ b.val*K+len b≤p) ∧
       Function.Bijective (fun z : (b : Fin (p/K)) × Fin (len b) => (q:ZMod p)*((z.1.val*K+z.2.val:ℕ):ZMod p)) ∧
-      (∀ i : Fin packages.length, ∃ slope : I → ZMod p, ∀ b, ∃ base : I → ZMod p, ∀ t : Fin (len b),
+      (∀ i : Fin packages.length, ∃ slope : I → ZMod pOut, ∀ b, ∃ base : I → ZMod pOut, ∀ t : Fin (len b),
         let y := (q:ZMod p)*((b.val*K+t.val:ℕ):ZMod p)
         (y ∈ originalAnchorHeights A (packages.get i).origin) → F (packages.get i).origin y=base+t.val • slope) ∧
       ∃ (slope : Fin P.length → ZMod p) (intercept : Fin P.length → Fin (p/K) → ZMod p),

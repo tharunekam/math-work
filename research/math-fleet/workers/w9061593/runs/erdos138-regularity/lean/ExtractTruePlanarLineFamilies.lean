@@ -8,11 +8,11 @@ namespace E138Regularity.PhysicalProbeSampling
 function before any partition is chosen. Every original active
 frequency is covered by some genuine horizontal domain, and every
 original package anchor has the required independent height mass. -/
-theorem extract_true_planar_line_families {I : Type} {p : ℕ} [Fact p.Prime]
+theorem extract_true_planar_line_families {I : Type} {p pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin 1)))
+    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin 1)))
     (oriented : ∀ i : Fin 1, Equiv.swap 0 i ∈ axes) (v u : ℕ) (r η : ℝ)
-    (packages : List (TruePhysicalChartPackage 0 p I)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r)
+    (packages : List (TruePhysicalChartPackage 0 p I pOut)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r)
     (mass : ∀ c ∈ packages, u≤c.sites.card) (horizontal : η*(p:ℝ)≤v) (vertical : η*(p:ℝ)*p≤u)
     (anchorLaws : ∀ c ∈ packages, IsAddFreimanHom 6 ((originalAnchorHeights A c.origin : Finset (ZMod p)) : Set (ZMod p))
       Set.univ (F c.origin)) :

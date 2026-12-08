@@ -10,10 +10,10 @@ original output whenever its genuine frequencies have been frozen.
 The two parts of the output use the identical physical ordinate: the
 anchored mixed difference uses the cell step and the anchor uses the
 larger parent index of that same site. -/
-theorem absolute_rows_on_inherited_planar_cells {I : Type*} {p m H W : ℕ} [Fact p.Prime]
+theorem absolute_rows_on_inherited_planar_cells {I : Type*} {p m H W pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : (Fin 1 → ZMod p) → ZMod p → I → ZMod p) (axes : List (Equiv.Perm (Fin 1)))
-    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage 0 p I) (g : c.genuine A F axes v r)
+    (F : (Fin 1 → ZMod p) → ZMod p → I → ZMod pOut) (axes : List (Equiv.Perm (Fin 1)))
+    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage 0 p I pOut) (g : c.genuine A F axes v r)
     (P : OrdinaryAPPartition H) (b : P.Label) (j : Fin (P.length b))
     (V : OrdinaryAPPartition W) (t : V.Label) (same : V.stride t=P.stride b)
     (a slope : Fin m → ZMod p) (q y₀ : ZMod p) (L : ℕ) (kp : 2≤V.length t)
@@ -22,9 +22,9 @@ theorem absolute_rows_on_inherited_planar_cells {I : Type*} {p m H W : ℕ} [Fac
       AddChar.zmodAddEquiv.symm χ=a i+(P.index ⟨b,j⟩).val • slope i)
     (flat : ∀ i (k : Fin (2*L)), ‖AddChar.zmodAddEquiv (a i+(P.index ⟨b,j⟩).val • slope i)
       (k.val • ((P.stride b:ZMod p)*q))-1‖≤1)
-    (C U : I → ZMod p) (anchor : ∀ k : Fin W, y₀+k.val • q ∈ originalAnchorHeights A c.origin →
+    (C U : I → ZMod pOut) (anchor : ∀ k : Fin W, y₀+k.val • q ∈ originalAnchorHeights A c.origin →
       F c.origin (y₀+k.val • q)=C+k.val • U) :
-    ∃ c₀ c₁ : I → ZMod p, ∀ k : Fin (V.length t),
+    ∃ c₀ c₁ : I → ZMod pOut, ∀ k : Fin (V.length t),
       (x,y₀+(V.index ⟨t,k⟩).val • q) ∈ c.sites →
       F x (y₀+(V.index ⟨t,k⟩).val • q)=c₀+k.val • c₁ := by
   classical

@@ -9,17 +9,17 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- On any common vertical interval where the supplied physical frequency
 list has small phases, the entire original marked mixed difference row
 uses one affine law. The intercept is allowed to depend on the true row. -/
-theorem linearize_true_physical_row {I : Type*} {n p : ℕ} [Fact p.Prime]
+theorem linearize_true_physical_row {I : Type*} {n p pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin (n+1) → ZMod p) × ZMod p))
-    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin (n+1))))
-    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage n p I) (genuine : c.genuine A F axes v r)
+    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin (n+1))))
+    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage n p I pOut) (genuine : c.genuine A F axes v r)
     (x : Fin (n+1) → ZMod p) (a q : ZMod p) (K : ℕ) (kp : 2≤K) (J : Finset (Fin K))
     (values : Finset (ZMod p))
     (sites : ∀ j ∈ J, (x,a+j.val • q) ∈ c.sites)
     (dictionary : J.Nonempty → ∀ χ ∈ c.generators (x-c.origin), AddChar.zmodAddEquiv.symm χ ∈ values)
     (frozen : ∀ t ∈ values, ∀ k < K, ‖AddChar.zmodAddEquiv t (k • q)-1‖ ≤ 1) :
     let h := x-c.origin
-    ∃ b : I → ZMod p, ∀ j ∈ J,
+    ∃ b : I → ZMod pOut, ∀ j ∈ J,
       mixed (fun w => F w (a+j.val • q)) c.origin h=b+j.val • c.vertical h q := by
   classical
   intro h

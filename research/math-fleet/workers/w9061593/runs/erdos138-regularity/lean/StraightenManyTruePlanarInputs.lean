@@ -9,11 +9,11 @@ namespace E138Regularity.PhysicalProbeSampling
 functions share their initial prime partition. Each true generator and
 each true vector anchor is associated with its own original function
 and its own marked domain. -/
-theorem straighten_many_true_planar_inputs {I : Type} {p m : ℕ} [Fact p.Prime]
+theorem straighten_many_true_planar_inputs {I : Type} {p m pOut : ℕ} [Fact p.Prime]
     (A : Fin m → Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : Fin m → (Fin 1 → ZMod p) → ZMod p → I → ZMod p) (axes : List (Equiv.Perm (Fin 1)))
+    (F : Fin m → (Fin 1 → ZMod p) → ZMod p → I → ZMod pOut) (axes : List (Equiv.Perm (Fin 1)))
     (oriented : ∀ i : Fin 1, Equiv.swap 0 i ∈ axes) (v u s : ℕ) (r η : ℝ) (ep : 0<η) (sp : 1≤s)
-    (packages : Fin m → List (TruePhysicalChartPackage 0 p I))
+    (packages : Fin m → List (TruePhysicalChartPackage 0 p I pOut))
     (trueModels : ∀ i c, c ∈ packages i → c.genuine (A i) (F i) axes v r)
     (mass : ∀ i c, c ∈ packages i → u≤c.sites.card) (horizontal : η*(p:ℝ)≤v) (vertical : η*(p:ℝ)*p≤u)
     (anchorLaws : ∀ i c, c ∈ packages i → IsAddFreimanHom 6
@@ -27,7 +27,7 @@ theorem straighten_many_true_planar_inputs {I : Type} {p m : ℕ} [Fact p.Prime]
       Real.exp (Real.log (p:ℝ)/(64*R))≤2*(K:ℝ) ∧
       (∀ b, K≤len b ∧ C*(q*len b)≤p ∧ b.val*K+len b≤p) ∧
       Function.Bijective (fun z : (b : Fin (p/K)) × Fin (len b) => (q:ZMod p)*((z.1.val*K+z.2.val:ℕ):ZMod p)) ∧
-      (∀ i (j : Fin (packages i).length), ∃ slope : I → ZMod p, ∀ b, ∃ base : I → ZMod p, ∀ t : Fin (len b),
+      (∀ i (j : Fin (packages i).length), ∃ slope : I → ZMod pOut, ∀ b, ∃ base : I → ZMod pOut, ∀ t : Fin (len b),
         let y := (q:ZMod p)*((b.val*K+t.val:ℕ):ZMod p)
         y ∈ originalAnchorHeights (A i) ((packages i).get j).origin →
           F i ((packages i).get j).origin y=base+t.val • slope) ∧

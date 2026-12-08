@@ -10,11 +10,11 @@ noncomputable def originalAnchorHeights {X Y : Type*} [Fintype Y]
 /-- Every real height occurring in a surviving package also occurs in
 the original anchor row. Thus the number of original package sites
 bounds the anchor density with only the transverse-volume factor. -/
-theorem original_anchor_height_mass {n p : ℕ} [Fact p.Prime] {I : Type*}
+theorem original_anchor_height_mass {n p pOut : ℕ} [Fact p.Prime] {I : Type*}
     (A : Finset ((Fin (n+1) → ZMod p) × ZMod p))
-    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p))
+    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod pOut))
     (axes : List (Equiv.Perm (Fin (n+1)))) (v : ℕ) (r : ℝ)
-    (c : TruePhysicalChartPackage n p I) (g : c.genuine A F axes v r) :
+    (c : TruePhysicalChartPackage n p I pOut) (g : c.genuine A F axes v r) :
     (∀ x z, (x,z) ∈ c.sites → z ∈ originalAnchorHeights A c.origin) ∧
       c.sites.card ≤ Fintype.card (Fin (n+1) → ZMod p)*(originalAnchorHeights A c.origin).card := by
   classical

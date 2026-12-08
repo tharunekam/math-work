@@ -11,11 +11,11 @@ noncomputable def originalOneCoordinate {p : ℕ} (x : ZMod p) : Fin 1 → ZMod 
 /-- In the first horizontal dimension, one common disjoint prime-field
 partition supplies a fixed list of affine frequency laws for all original
 packages. The list covers every genuine generator at every retained height. -/
-theorem straighten_pooled_planar_frequencies {I : Type*} {p : ℕ} [Fact p.Prime]
+theorem straighten_pooled_planar_frequencies {I : Type*} {p pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin 1)))
+    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin 1)))
     (oriented : ∀ i : Fin 1, Equiv.swap 0 i ∈ axes) (v s : ℕ) (r : ℝ) (vp : 0<v) (sp : 1≤s)
-    (packages : List (TruePhysicalChartPackage 0 p I)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r) :
+    (packages : List (TruePhysicalChartPackage 0 p I pOut)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r) :
     let P := pooledPhysicalFrequencyModels packages
     let η : ℝ := (v:ℝ)/p
     let T := uniformFreimanRank η s

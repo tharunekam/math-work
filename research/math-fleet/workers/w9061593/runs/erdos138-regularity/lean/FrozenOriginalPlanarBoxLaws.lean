@@ -9,10 +9,10 @@ namespace E138Regularity.PhysicalProbeSampling
 /-- All true marked heights of a row in one of the physical rectangles
 obey a single affine mixed-difference law. Only one marked height is
 needed to select its original generator dictionary. -/
-theorem frozen_original_planar_box_law {I : Type*} {p m H : ℕ} [Fact p.Prime]
+theorem frozen_original_planar_box_law {I : Type*} {p m H pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin 1 → ZMod p) × ZMod p))
-    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin 1)))
-    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage 0 p I) (genuine : c.genuine A F axes v r)
+    (F : (Fin 1 → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin 1)))
+    (v : ℕ) (r : ℝ) (c : TruePhysicalChartPackage 0 p I pOut) (genuine : c.genuine A F axes v r)
     (P : OrdinaryAPPartition H) (b : P.Label) (j : Fin (P.length b)) (a slope : Fin m → ZMod p)
     (q y : ZMod p) (K L : ℕ) (kp : 2≤K) (length : K≤2*L) (x : Fin 1 → ZMod p)
     (listed : ∀ z, (x,z) ∈ c.sites → ∀ χ ∈ c.generators (x-c.origin), ∃ i,
@@ -21,7 +21,7 @@ theorem frozen_original_planar_box_law {I : Type*} {p m H : ℕ} [Fact p.Prime]
       (k.val • ((P.stride b:ZMod p)*q))-1‖≤1) :
     let step := (P.stride b:ZMod p)*q
     let h := x-c.origin
-    ∃ B : I → ZMod p, ∀ t : Fin K, (x,y+t.val • step) ∈ c.sites →
+    ∃ B : I → ZMod pOut, ∀ t : Fin K, (x,y+t.val • step) ∈ c.sites →
       mixed (fun w => F w (y+t.val • step)) c.origin h = B+t.val • c.vertical h step := by
   classical
   intro step h

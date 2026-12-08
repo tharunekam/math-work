@@ -12,18 +12,18 @@ noncomputable def physicalFrequencyModel {n p : ℕ} [Fact p.Prime]
     Finset (Fin (n+1) → ZMod p) × ((Fin (n+1) → ZMod p) → ZMod p) :=
   (s.1.image (fun h => o+h),fun x => AddChar.zmodAddEquiv.symm (s.2 (x-o)))
 
-noncomputable def pooledPhysicalFrequencyModels {n p : ℕ} {I : Type*} [Fact p.Prime]
-    (packages : List (TruePhysicalChartPackage n p I)) :=
+noncomputable def pooledPhysicalFrequencyModels {n p pOut : ℕ} {I : Type*} [Fact p.Prime]
+    (packages : List (TruePhysicalChartPackage n p I pOut)) :=
   packages.flatMap fun c => c.models.map (physicalFrequencyModel c.origin)
 
 /-- Pool every earlier package on the same physical horizontal ambient
 space. Every actual frequency of every original retained site occurs in a
 single finite list of genuine separately Freiman functions. -/
-theorem pool_true_physical_frequency_models {I : Type*} {n p : ℕ} [Fact p.Prime]
+theorem pool_true_physical_frequency_models {I : Type*} {n p pOut : ℕ} [Fact p.Prime]
     (A : Finset ((Fin (n+1) → ZMod p) × ZMod p))
-    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod p)) (axes : List (Equiv.Perm (Fin (n+1))))
+    (F : (Fin (n+1) → ZMod p) → ZMod p → (I → ZMod pOut)) (axes : List (Equiv.Perm (Fin (n+1))))
     (oriented : ∀ i : Fin (n+1), Equiv.swap 0 i ∈ axes) (v : ℕ) (r : ℝ)
-    (packages : List (TruePhysicalChartPackage n p I)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r) :
+    (packages : List (TruePhysicalChartPackage n p I pOut)) (trueModels : ∀ c ∈ packages, c.genuine A F axes v r) :
     let P := pooledPhysicalFrequencyModels packages
     (P.length:ℝ)*v*r^2 ≤ 1024*(Fintype.card (Fin (n+1) → ZMod p):ℝ)*packages.length ∧
     (∀ s ∈ P, v ≤ s.1.card ∧ ∀ i w, IsAddFreimanHom 6 {t | Function.update w i t ∈ s.1}
@@ -32,7 +32,7 @@ theorem pool_true_physical_frequency_models {I : Type*} {n p : ℕ} [Fact p.Prim
       ∃ s ∈ P, x ∈ s.1 ∧ s.2 x=AddChar.zmodAddEquiv.symm χ := by
   classical
   intro P
-  have budget (L : List (TruePhysicalChartPackage n p I)) (ok : ∀ c ∈ L, c.genuine A F axes v r) :
+  have budget (L : List (TruePhysicalChartPackage n p I pOut)) (ok : ∀ c ∈ L, c.genuine A F axes v r) :
       ((pooledPhysicalFrequencyModels L).length:ℝ)*v*r^2 ≤
         1024*(Fintype.card (Fin (n+1) → ZMod p):ℝ)*L.length := by
     induction L with
