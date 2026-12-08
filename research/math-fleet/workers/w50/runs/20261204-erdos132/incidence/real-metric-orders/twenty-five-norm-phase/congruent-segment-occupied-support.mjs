@@ -37,4 +37,5 @@ function maxSites(U){const m=U.length,S=U.reduce((z,i)=>z|1<<i,0),base=(1<<25)-1
   const indices=[];function choose(i,free){if(m+bits(free)<=best)return;if(i===m){best=m+bits(free);return;}for(let j=0;j<3;j++){let yes=true;for(let k=0;k<i;k++){const d=dz(U[i],U[k]);if(q[norm(0,d)]<pairs[d][sc][j][indices[k]]){yes=false;break;}}if(!yes)continue;indices.push(j);choose(i+1,free&allowed[i][j]);indices.pop();}}
   choose(0,base);
  }}return best;}
-const result=[];for(let m=4;m<=maxSupport;m++){const histogram={};for(const U of all[m]){const x=maxSites(U);histogram[x]=(histogram[x]||0)+1;}result.push({m,histogram});}console.log(JSON.stringify({limit,isDiameter,result}));
+const witnessThreshold=process.argv.includes("--examples-at")?Number(process.argv[process.argv.indexOf("--examples-at")+1]):Infinity;
+const examples=[];const result=[];for(let m=4;m<=maxSupport;m++){const histogram={};for(const U of all[m]){const x=maxSites(U);if(x>=witnessThreshold)examples.push({m,U,maximum:x});histogram[x]=(histogram[x]||0)+1;}result.push({m,histogram});}console.log(JSON.stringify({limit,isDiameter,result,...(Number.isFinite(witnessThreshold)?{examples}:{})}));
