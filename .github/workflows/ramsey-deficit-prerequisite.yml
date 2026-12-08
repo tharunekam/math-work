@@ -1,0 +1,111 @@
+name: Ramsey rigid graph-to-deficit Lean prerequisite
+on:
+  push:
+    branches: [prepared-ramsey-deficit-kernel-20261208]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: 67caf389b01bc376ff5bd18eb828d17e49c3502c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061580/ramsey-four-five-rigid/formal-reduction
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: 551425b8ad51df3a3c3ebea761ce6870406d3c42
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/RamseyNumbers.ramsey_number_four_five*.lean
+            /statements/RamseyNumbers.ramsey_number_four_five*.lean
+            /tools/
+            /data/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify all three immutable sources and replay the physical controls
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C worker rev-parse HEAD)" = 67caf389b01bc376ff5bd18eb828d17e49c3502c
+          test "$(git -C canonical rev-parse HEAD)" = 551425b8ad51df3a3c3ebea761ce6870406d3c42
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C canonical hash-object reductions/RamseyNumbers.ramsey_number_four_five.R2.H1.R1.lean)" = 5538c349b4af2e25d2e49728921e057ce8f1f1f7
+          src=worker/research/math-fleet/workers/w9061580/ramsey-four-five-rigid/formal-reduction
+          printf '%s  %s\n' 08bd82273a3b9970f87170159820f67a076252f2eabf62ffeb9da032e4e8cc48 "$src/RamseyDeficit.lean" | sha256sum -c - | tee results/source.txt
+          cp "$src/RamseyDeficit.lean" formal/
+          node "$src/verify-moments.cjs" > results/moment-controls.json
+          python3 -I - "$src/moment-controls.json" <<'PY'
+          import json,sys
+          assert json.load(open(sys.argv[1])) == json.load(open('results/moment-controls.json'))
+          PY
+      - name: Install the released compiler and restore the pinned package cache
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y elan
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../results/compiler.txt
+          grep -q 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          lake exe cache get >../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the self-contained conditional Ramsey proof and check its axioms
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .lake/build/lib/lean/RamseyDeficit.olean RamseyDeficit.lean 2>&1 | tee ../results/bridge.log
+          python3 -I - <<'PY'
+          import pathlib,re
+          log=pathlib.Path('../results/bridge.log').read_text()
+          match=re.search(r'target_of_two_exclusions[^\n]*depends on axioms:\s*\[([^\]]*)\]',log)
+          assert match, log
+          assert set(x.strip() for x in match.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},match.group(1)
+          PY
+      - name: Check the exact canonical H3 type against the compiled bridge
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p OMAReductions OMAStatements
+          if ! grep -Fq 'name = "OMAReductions"' lakefile.toml; then
+            cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          [[lean_lib]]
+          name = "OMAStatements"
+          globs = ["OMAStatements.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          fi
+          lean --run ../canonical/tools/oma_stage.lean ../canonical OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R2_H1_R1
+          lake build OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R2_H1_R1 2>&1 | tee ../results/parent.log
+          cat > CheckRamseyDeficit.lean <<'LEAN'
+          import RamseyDeficit
+          import OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R2_H1_R1
+          example : OMA.Ramsey24Board.RegisteredStatement = OMA.R_RamseyNumbers_ramsey_number_four_five_R2_H1_R1.H3 := rfl
+          LEAN
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false CheckRamseyDeficit.lean 2>&1 | tee ../results/binding.log
+          echo "compiled conditional implication and definitionally identical original H3" > ../results/prerequisite.txt
+      - name: Preserve actual compiler logs and control receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ramsey-deficit-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
