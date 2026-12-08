@@ -56,7 +56,11 @@ def run():
             rec[key+"_exit"]=ret.returncode
             print(key,ret.returncode,ret.stdout,ret.stderr,flush=True)
             output("command.json",rec)
-            if ret.returncode: raise SystemExit(ret.returncode)
+            if ret.returncode:
+                report = evidence / "clean-verdict.json"
+                if key == "stock" and report.is_file():
+                    print("CLEAN_STOCK_VERDICT", report.read_text(encoding="utf-8"), flush=True)
+                raise SystemExit(ret.returncode)
         verdict=json.loads((evidence/"clean-verdict.json").read_text())
         print("CLEAN_STOCK_VERDICT",json.dumps(verdict),json.dumps(rec),flush=True)
         assert verdict["verdict"]=="accepted" and not verdict["errors"]
