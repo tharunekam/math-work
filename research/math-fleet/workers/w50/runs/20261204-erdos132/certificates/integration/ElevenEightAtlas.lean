@@ -108,13 +108,13 @@ theorem exclude {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ} {m : Model}
   have dCap : (R 4)^2=s*(q.fresh:ℝ) := by
     simpa only [mul_comm] using (div_eq_iff sp.ne').mp fresh
   have old (i j : Fin 8) : sqDist (x i.val) (x j.val)=s*(core q i.val j.val:ℝ) := by
-    have h := (ch.realizes i.val (hm.symm ▸ i.isLt) j.val (hm.symm ▸ j.isLt)).2
+    have h := (ch.realizes i.val (by simpa only [hm] using i.isLt) j.val (by simpa only [hm] using j.isLt)).2
     rw [enc i j] at h
     have eq : sqDist (x i.val) (x j.val)/s=(core q i.val j.val:ℝ) := by
       simpa [Erdos132.FieldSpoke.PlaneFrame.length,constant,eval] using h.symm
     simpa only [mul_comm] using (div_eq_iff sp.ne').mp eq
   have rows (i : Fin 3) (j : Fin 8) : sqDist (out i) (x j.val)=s*(spoke q (w i) j.val:ℝ) := by
-    have h := spoke_at_site sp plen (ex (out i) (inside i)) (hm.symm ▸ j.isLt)
+    have h := spoke_at_site sp plen (ex (out i) (inside i)) (by simpa only [hm] using j.isLt)
     simpa only [decoded pal fresh] using h
   have three (i : Fin 3) (j : Fin 3) :
       sqDist (out i) (![x 0,x 1,x 2] j)=s*(spoke q (w i) j.val:ℝ) := by
