@@ -7,7 +7,7 @@ private theorem square_tail (u : ℕ → ℂ) {K : ℕ} (hK : 0<K)
     {L : ℝ} (hL : 0 ≤ L) (bound : ∀ n, ‖u n‖ ≤ L/((n:ℝ)+K+1)^2) :
     Summable u ∧ ‖∑' n, u n‖ ≤ L/K := by
   have k : 0<(K:ℝ) := by exact_mod_cast hK
-  have partial (n : ℕ) :
+  have partialBound (n : ℕ) :
       ∑ j ∈ range n, ‖u j‖ ≤ L/K-L/((n:ℝ)+K) := by
     induction n with
     | zero => simp
@@ -25,7 +25,7 @@ private theorem square_tail (u : ℕ → ℂ) {K : ℕ} (hK : 0<K)
       change ∑ j ∈ range n, ‖u j‖ ≤ L/K-L/z at ih
       linarith
   have bd (n : ℕ) : ∑ j ∈ range n, ‖u j‖ ≤ L/K := by
-    exact (partial n).trans (sub_le_self _ (div_nonneg hL (by positivity)))
+    exact (partialBound n).trans (sub_le_self _ (div_nonneg hL (by positivity)))
   have sums := summable_of_sum_range_le (fun n ↦ norm_nonneg (u n)) bd
   exact ⟨sums.of_norm,(norm_tsum_le_tsum_norm sums).trans
     (Real.tsum_le_of_sum_range_le (fun n ↦ norm_nonneg (u n)) bd)⟩

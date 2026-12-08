@@ -65,14 +65,14 @@ theorem iterate_correlation_means (r : ℕ) (t : ℕ → ℝ) {A B W : ℝ}
     | succ d ih =>
       let j := r-(d+1)
       have idx : j+1 = r-d := by dsimp [j]; omega
-      have next : t (j+1) ≤ K * W^(2^(j+1)) := by
+      have nextBound : t (j+1) ≤ K * W^(2^(j+1)) := by
         rw [idx]
         exact ih (by omega)
       have bound : t j ^ 2 ≤ (K * W^(2^j))^2 := by
         calc
           t j ^ 2 ≤ A * (W^(2^(j+1)) + t (j+1)) := step j (by dsimp [j]; omega)
           _ ≤ A * (W^(2^(j+1)) + K * W^(2^(j+1))) :=
-            mul_le_mul_of_nonneg_left (add_le_add_left next _) hA
+            mul_le_mul_of_nonneg_left (add_le_add_left nextBound _) hA
           _ = (A*(1+K))*W^(2^(j+1)) := by ring
           _ ≤ K^2*W^(2^(j+1)) := mul_le_mul_of_nonneg_right budget (pow_nonneg hW _)
           _ = (K * W^(2^j))^2 := by rw [mul_pow, ← pow_mul, pow_succ (2:ℕ) j]

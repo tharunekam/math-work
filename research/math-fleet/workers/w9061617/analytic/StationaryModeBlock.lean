@@ -24,10 +24,10 @@ theorem shifted_amplitude_antitone {h u v : ℝ} (hu : 0<u) (uv : u ≤ v) :
 theorem stationary_mode_block (J z : ℕ → ℂ) (w : ℕ → ℝ) {l r : ℕ} (lr : l ≤ r)
     {A : ℂ} {D B e : ℝ} (nonneg : ∀ n, l ≤ n → n ≤ r → 0 ≤ w n)
     (mono : ∀ n, l ≤ n → n<r → w (n+1) ≤ w n)
-    (prefix : ∀ n, l ≤ n → n ≤ r → ‖∑ j ∈ Icc l n, z j‖ ≤ D) (ca : ‖A‖ ≤ B)
+    (partialSums : ∀ n, l ≤ n → n ≤ r → ‖∑ j ∈ Icc l n, z j‖ ≤ D) (ca : ‖A‖ ≤ B)
     (approx : ∀ j ∈ Icc l r, ‖J j-A*((w j:ℂ)*z j)‖ ≤ e) :
     ‖∑ j ∈ Icc l r, J j‖ ≤ B*(w l*D)+((Icc l r).card:ℝ)*e := by
-  have weighted := É.𝓼 w z lr nonneg mono prefix
+  have weighted := É.𝓼 w z lr nonneg mono partialSums
   have main : ‖A*(∑ j ∈ Icc l r, (w j:ℂ)*z j)‖ ≤ B*(w l*D) := by
     rw [norm_mul]
     exact mul_le_mul ca weighted (norm_nonneg _) (le_trans (norm_nonneg A) ca)
