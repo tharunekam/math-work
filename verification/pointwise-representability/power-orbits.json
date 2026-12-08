@@ -1,0 +1,46 @@
+{
+  "source": "lemmas/SunPowerOrbits.lean",
+  "git_blob": "848f612f334bf7cc40d6e9040d17540cb86cb656",
+  "sha256": "979cf6a5052eb17b6405f75398c3c3347e6a45ca3e585bcf5ab548e2cf5cc9e7",
+  "session_id": "sess-20261208-0538-137e",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "audit_source": "import lemmas.SunPowerOrbits\n#print axioms SunPowerOrbits.orbit\n#print axioms SunPowerOrbits.covers\n#print axioms SunPowerOrbits.rejects\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPowerOrbits.olean",
+        "lemmas/SunPowerOrbits.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunPowerOrbits"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying lemmas.SunPowerOrbits\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunPowerOrbits.orbit' depends on axioms: [propext, Quot.sound]\n'SunPowerOrbits.covers' depends on axioms: [propext, Quot.sound]\n'SunPowerOrbits.rejects' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "completed_utc": "2026-12-08T06:05:04.390040+00:00",
+  "status": "passed"
+}
