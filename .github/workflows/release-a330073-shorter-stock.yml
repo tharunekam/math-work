@@ -1,0 +1,112 @@
+name: A330073 shorter proof on the canonical incumbent and first-party priority
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/release-a330073-shorter-stock.yml
+      - verification/oma-publication/evidence/20261208-a330073-replacement/check-replacement.sh
+      - verification/oma-publication/evidence/20261208-a330073-replacement/priority.py
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/evidence/20261208-a330073-replacement
+      - name: Read current signed queue, both public pending filters and solved desk
+        run: python3 -I verification/oma-publication/evidence/20261208-a330073-replacement/priority.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a330073-replacement-priority-${{ github.run_id }}
+          path: priority/
+          if-no-files-found: error
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      BASE: 081c3b00abda53d1f6542a5ea9df8b66aa8e25e6
+      PROOF_COMMIT: 7c7f604530139b27c3639b7f8a2f9475021a0759
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: release
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/evidence/20261208-a330073-replacement
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: 10aaad3663311977fa0be082de1197908482c911
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061628/verification/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.PROOF_COMMIT }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a330073.lean
+            /reductions/oeis-a330073.R1.lean
+            /reductions/oeis-a330073.R1.H1.R1.lean
+            /proofs/oeis-a330073.R1.H1.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the registered prerequisite and verify OMA.solution
+        shell: bash
+        run: bash release/verification/oma-publication/evidence/20261208-a330073-replacement/check-replacement.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a330073-143-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
