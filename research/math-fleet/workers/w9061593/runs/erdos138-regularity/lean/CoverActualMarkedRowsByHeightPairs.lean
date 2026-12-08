@@ -9,12 +9,13 @@ namespace E138Regularity.PhysicalProbeSampling
 list of actual distinct height pairs covers all but the thin rows and a
 specified remaining number of sites. Both anchor sites are original
 marks of the same horizontal row as the site they certify. -/
-theorem cover_actual_marked_rows_by_sized_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
+theorem cover_actual_marked_rows_by_supported_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
     (S : Finset (X × H)) (h T u : ℕ) (up : 0<u)
     (budget : Fintype.card H*Fintype.card H*u≤h*(h-1)*T) :
     ∃ (pairs : List (H × H)) (R : Finset (X × H)), R ⊆ S ∧
       R.card<Fintype.card X*(h-1)+T ∧ pairs.length*u≤S.card ∧
-      (∀ a ∈ pairs, a.1≠a.2 ∧ u≤(univ.filter (fun x : X => (x,a.1) ∈ S ∧ (x,a.2) ∈ S)).card*Fintype.card H) ∧
+      (∀ a ∈ pairs, a.1≠a.2 ∧ u≤(S.filter (fun w => (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S)).card ∧
+        u≤(univ.filter (fun x : X => (x,a.1) ∈ S ∧ (x,a.2) ∈ S)).card*Fintype.card H) ∧
       ∀ w ∈ S, w ∈ R ∨ ∃ a ∈ pairs, (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S ∧ a.1≠a.2 := by
   classical
   let row (x : X) := univ.filter (fun y : H => (x,y) ∈ S)
@@ -59,7 +60,11 @@ theorem cover_actual_marked_rows_by_sized_height_pairs {X H : Type*} [Fintype X]
       intro z hz
       obtain ⟨h₁,h₂,_⟩ := (mem_filter.mp hz).2
       exact mem_product.mpr ⟨mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h₁).2,(mem_filter.mp h₂).2⟩,mem_univ _⟩
-    refine ⟨both.2.2,enough.trans ?_⟩
+    have contained : sites ⊆ S.filter (fun w => (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S) := by
+      intro w hw
+      obtain ⟨h₁,h₂,_⟩ := (mem_filter.mp hw).2
+      exact mem_filter.mpr ⟨kSub (mem_filter.mp hw).1,(mem_filter.mp h₁).2,(mem_filter.mp h₂).2⟩
+    refine ⟨both.2.2,enough.trans (card_le_card contained),enough.trans ?_⟩
     simpa only [card_product,card_univ] using card_le_card inside
   intro w hw
   by_cases retained : w ∈ kept
@@ -67,6 +72,17 @@ theorem cover_actual_marked_rows_by_sized_height_pairs {X H : Type*} [Fintype X]
     · exact Or.inl (mem_union_right _ miss)
     · exact Or.inr ⟨a,ha,(mem_filter.mp h1).2,(mem_filter.mp h2).2,ne⟩
   · exact Or.inl (mem_union_left _ (mem_sdiff.mpr ⟨hw,retained⟩))
+
+theorem cover_actual_marked_rows_by_sized_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
+    (S : Finset (X × H)) (h T u : ℕ) (up : 0<u)
+    (budget : Fintype.card H*Fintype.card H*u≤h*(h-1)*T) :
+    ∃ (pairs : List (H × H)) (R : Finset (X × H)), R ⊆ S ∧
+      R.card<Fintype.card X*(h-1)+T ∧ pairs.length*u≤S.card ∧
+      (∀ a ∈ pairs, a.1≠a.2 ∧ u≤(univ.filter (fun x : X => (x,a.1) ∈ S ∧ (x,a.2) ∈ S)).card*Fintype.card H) ∧
+      ∀ w ∈ S, w ∈ R ∨ ∃ a ∈ pairs, (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S ∧ a.1≠a.2 := by
+  obtain ⟨pairs,R,sub,small,count,floors,cover⟩ :=
+    cover_actual_marked_rows_by_supported_height_pairs S h T u up budget
+  exact ⟨pairs,R,sub,small,count,fun a ha => ⟨(floors a ha).1,(floors a ha).2.2⟩,cover⟩
 
 /-- On an arbitrary original marked subset of a rectangle, a bounded
 list of actual distinct height pairs covers all but the thin rows and a
