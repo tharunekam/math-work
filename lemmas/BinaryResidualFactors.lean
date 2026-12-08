@@ -9,6 +9,8 @@ def B (t : Nat) : Nat := Braw t / 5
 private theorem diff_square (x y : Nat) (h : y ≤ x) :
     (x-y)*(x+y) + y*y = x*x := by
   have hsq : y*y ≤ x*x := Nat.mul_le_mul h h
+  have hleft : y*y ≤ x*y := Nat.mul_le_mul_right y h
+  have hright : x*y ≤ x*x := Nat.mul_le_mul_left x h
   simp only [Nat.sub_mul, Nat.mul_add, Nat.mul_comm y x] <;> omega
 
 /-- Aurifeuillian factorization at every odd exponent. -/

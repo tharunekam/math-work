@@ -1,0 +1,56 @@
+name: Check the Erdős 1052 binary residual factors
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/BinaryResidualFactors.lean'
+      - 'lemmas/BinaryResidualFermat.lean'
+      - '.github/workflows/swarm-e1052-binary-residual.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: lemmas
+      - name: Install the exact upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay the algebraic statements
+        working-directory: lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          mkdir -p ../results
+          lean --version | tee ../results/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          sha256sum BinaryResidualFactors.lean > ../results/source.sha256
+          lean -j1 -DwarningAsError=true -o BinaryResidualFactors.olean BinaryResidualFactors.lean 2>&1 | tee ../results/compile.log
+          leanchecker BinaryResidualFactors 2>&1 | tee ../results/kernel.log
+          cat > ResidualAudit.lean <<'LEAN'
+          import BinaryResidualFactors
+          #print axioms BinaryResidualFactors.split_odd
+          #print axioms BinaryResidualFactors.residue_one
+          #print axioms BinaryResidualFactors.residue_seventeen
+          #print axioms BinaryResidualFactors.split_coprime
+          #print axioms BinaryResidualFactors.normalized_coprime
+          LEAN
+          lean -j1 -DwarningAsError=true ResidualAudit.lean | tee ../results/axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/axioms.txt)" = 5
+          sha256sum BinaryResidualFactors.olean > ../results/object.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: binary-residual-factors
+          path: results/
