@@ -13,7 +13,7 @@ function optimized(i,b,count=10){
  const out=[[root+'Nodes',nodes],[table,source]];
  for(const [name,text]of original){if(name===root+'Nodes')continue;
   if(name.endsWith('Closed')){out.push([name,text]);continue;}
-  let t=text.replace('namespace '+ns,'import '+table+'\nnamespace '+ns)
+  let t=text.replace(/^import (\w+)\n/,'import $1\nimport '+table+'\n')
    .replace('open Erdos132.SixPinClique Erdos132.UncappedEleven\n','open Erdos132.SixPinClique Erdos132.UncappedEleven Erdos132.UncappedEleven.SparseTraversal\n');
   t=t.replace(/^theorem step(\d+) : successors ([^\n]+?) node\1=(.+) := by decide$/gm,(_,id,bank,children)=>{
     const row=vals.get(+id).map(x=>'row'+x);return 'theorem step'+id+' : quick '+bank+' node'+id+' ['+row.join(',')+']='+children+' := by decide';});
