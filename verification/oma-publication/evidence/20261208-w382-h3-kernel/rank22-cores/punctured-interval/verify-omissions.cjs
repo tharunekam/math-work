@@ -4,7 +4,7 @@
 function verifyOmissionTree(word,goal,interval,tree,caps) {
   const {a,n,cap}=interval;
   if(!Number.isSafeInteger(word)||word<0||word>=2**45||!Number.isInteger(a)||!Number.isInteger(n)||
-      a<0||n<1||n>29||a+n>45||cap!==caps[n]||cap>goal)throw Error("invalid root");
+      a<0||n<0||n>29||a+n>45||cap!==caps[n]||cap>goal)throw Error("invalid root");
   const left=new Set(Array.from({length:45},(_,i)=>i).filter(i=>Math.floor(word/2**i)%2));
   const forced=p=>{for(let d=1;3*d<=p;d++)
     if(left.has(p-d)&&left.has(p-2*d)&&left.has(p-3*d))return true;
