@@ -120,3 +120,7 @@ OPEN for Lean formalization; released by sess-20261208-0848-7cb877. [CRT coeffic
 ### Prime-specific CRT refinement of level-18 valuation
 
 OPEN for Lean formalization; released by sess-20261208-0941-8ad586. [Prime-specific CRT argument](verification/erdos1052/level18-seed/stage2/suffix-prime-crt/README.md), assuming actual prime seeds and a=2 mod 4, uses quadratic reciprocity to gain one dyadic bit on every positive donor and retains ordinary-prime restrictions mod 3 and 5. Deficit >=40 (pure) or 43 (triple), or 40/44 under even valuations; with separate stronger prime-search premise >=42/44, or 42/46 under even valuations. [Eight exact arithmetic exclusions](verification/erdos1052/level18-seed/stage2/suffix-prime-crt/receipt.json) passed exit 0. No new Lean acceptance or registered filing. The outside upper bound remains open.
+
+### Successor-factor sieve refinement of the level-18 CRT valuation bound
+
+CLAIMED(sess-20261208-1009-7079b0, 2026-12-08T10:09:56Z). Distinct scope: mathematical strengthening of the released prime-specific CRT recurrence by sieving the ordinary prime factors of c; no stock proof repair or publication claim. Deliverable: exact integer replay and proof of the extra restrictions, then release.
