@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 const mod=n=>(n%5+5)%5;
 const points=[[1,0],[-1,0],[0,1],[0,-1]];
 const edges=[];for(const [x,y] of points)for(const [u,v] of points){edges.push([-2*x,-2*y,2*u,2*v,-2*(3*x*u+y*v),6*(x*v-y*u),3*x*x+y*y+3*u*u+v*v]);}
@@ -110,6 +111,9 @@ function checkAngle(space,mode){
  if(residueValue%5n===0n)throw Error("unresolved rotation");
  return {allowsFrame:g.length>rest.length,exceptionChecked:special};
 }
+export {exact,projected,minors,removeLinear};
+const direct=process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href;
+if(direct){
 const cases=[];
 for(const sample of reduced.values()) {
  const cap5=inspect(sample.code,5),cap8=inspect(sample.code,8);
@@ -125,3 +129,5 @@ for(const sample of reduced.values()) {
   eight:{partitions:cap8.count,consistent:cap8.possible,spaces:cap8.spaces.length,specials:results.filter(r=>r.exceptionChecked).length}});
 }
 console.log(JSON.stringify({leadingCodes:classes.size,orientedCharts:reduced.size,cases},null,2));
+
+}
