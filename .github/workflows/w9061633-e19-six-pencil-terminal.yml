@@ -1,0 +1,131 @@
+name: Verify the registered Erdős 19 full-support six-line pencil terminal
+on:
+  push:
+    branches: [research/math-fleet/w9061633]
+    paths: [.github/workflows/w9061633-e19-six-pencil-terminal.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      BASE: 55f5d163be18107c4473a4d5dcba3cb6179c567a
+      CANDIDATE: a522ff42a4c551a5a84be3eccc67b3a73285dc6e
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: submit/w9061633-erdos19-six-spoke-coloring
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean
+            /proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Bind the immutable clean fork head and the complete registered parent chain
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical rev-parse HEAD^^)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD^)" = "6057fbb9ecf0e706836d2b735eac70c7c361100b"
+          git -C canonical diff --name-status "$BASE" HEAD | tee result/files.txt
+          test "$(git -C canonical diff --name-only HEAD^ HEAD)" = 'proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
+          test "$(git -C canonical hash-object 'proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean')" = 6fe143b2ab5eee28cb1262a7eedaea33fce98cf9
+          test "$(git -C canonical diff --name-only "$BASE" HEAD^)" = 'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean'
+          test "$(git -C canonical hash-object 'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean')" = '4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4'
+          echo '9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055  canonical/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean' | sha256sum -c - | tee result/candidate.sha256
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical rev-parse HEAD:tools/leanfast.py)" = b83ad35b2e8b11f58c03521870ddc55d6b7c14fd
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:tools/oma_audit.lean)" = 9015b86e89b0de2725b18088f46a3bdc330b3a7b
+          test "$(git -C canonical rev-parse HEAD:tools/oma_stage.lean)" = e0e6064c6c70e6e184a9186571a4a4131bfc128b
+          test "$(git -C canonical rev-parse HEAD:tools/prooflen.py)" = 989a33b2cd9cbda33b76a0ce6d33d7b39129a264
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.lean)" = 95a988d06f715cf10f919c88379675cc1cf66a17
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.H1.R1.lean)" = f95ec8c28fd43a47541c870a800629fcd036127e
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean)" = 5e8765eac830cb0170de98a9d4bb6bf7ea4c3422
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean)" = 1671ac0cf615d56fe0dbf4df111ff39bbf9613f2
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean)" = 9eb9e29cb236c9adb5fb9190e16d95737edbcba5
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean)" = f3cac281fb9fcb974130eab69812ca32563ee094
+          git -C canonical rev-parse HEAD HEAD^ HEAD^{tree} >result/checker-commits.txt
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the registered ancestor and run the original theorem and axiom checker
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal"
+          cd formal
+          python3 -I - <<'PY'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          text=p.read_text()
+          with p.open("a") as out:
+              for name in ("OMAStatements","OMAReductions"):
+                  Path(name).mkdir(exist_ok=True)
+                  if f'name = "{name}"' not in text:
+                      out.write(f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\n')
+                      out.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          lean --run "$root/canonical/tools/oma_stage.lean" "$root/canonical" 'OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1' --git
+          lake build 'OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1' 2>&1 | tee "$root/result/parent.log"
+          cd "$root/canonical"
+          echo 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=<pinned formal checkout> bash tools/check.sh proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean <result>/verdict.json' >"$root/result/command.txt"
+          rc=0
+          bash tools/check.sh 'proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean' "$root/result/verdict.json" >"$root/result/stdout" 2>"$root/result/stderr" || rc=$?
+          echo "$rc" >"$root/result/exit"
+          cat "$root/result/stdout" "$root/result/stderr"
+          test -f "$root/result/verdict.json" && cat "$root/result/verdict.json"
+          test "$rc" -eq 0
+          python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["ok"] and r["verdict"]=="accepted" and not r["errors"],r' "$root/result/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos19-full-support-six-line-terminal-stock
+          path: result/
+          retention-days: 30
