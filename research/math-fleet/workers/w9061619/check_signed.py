@@ -13,7 +13,7 @@ entries = {}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 for module in ("SignedWeights", "BranchTables", "TileCharges", "HoleConservation", "SquareCharges", "HoleCounts",
                "ProfileSignature", "ResidualStripes", "DoubleCorner10", "PhysicalDoubleCorner10",
-               "ResidualSignatures", "PhysicalResidualSignatures"):
+               "ResidualSignatures", "PhysicalResidualSignatures", "ResidualPlacement"):
     name = module + ".lean"
     raw = (source / name).read_bytes()
     text = raw.decode("utf-8")

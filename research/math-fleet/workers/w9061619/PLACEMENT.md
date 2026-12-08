@@ -1,0 +1,7 @@
+# Placing residual holes outside the four corners
+
+For a board of side at least 17, every stripe-feasible residual signature of at most four cells has a realization by distinct physical cells outside all four width-four corner boxes. It follows that the signed stripe scores and the distinctness and location of these few extra holes cannot eliminate any additional four-double-corner layout. The tile disjointness, edge continuation and other local packing requirements remain separate obligations.
+
+For a fixed row and column residue (r,c), the first three representatives are (6+r,c), (r,6+c) and (6+r,6+c). For the fourth, take (6+r,12+c) when c≤4, (12+r,6+c) when c=5 and r≤4, and (5,5) otherwise. Every choice has the prescribed residues. Either its row or its column lies between 4 and 12, inside every board in question and separated from both opposite edges by at least four cells. Each position in the requested residue list gets its own representative number, which also distinguishes repeated residue pairs.
+
+`ResidualPlacement.stripe_placement_iff` combines this construction with `ResidualSignatures.sites_iff`. The finite check runs with `node replay-placement.mjs`. It exhausts 1,727,605 ordered words, verifies every selected cell on the 17-square and recovers the same two-axis signatures by summing over the resulting physical points. The independent ordinary Lean job checks the symbolic result for every side n≥17.
