@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-seventeen-diameter-graphs.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_fourteen.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/expected.json
 permissions:
   contents: read
@@ -29,3 +30,27 @@ jobs:
         with:
           name: w50-seventeen-diameter-graphs
           path: seventeen-diameter-graphs.log
+  fourteen:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Close every rank branch using exact integer Gram equations
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 --version
+          python3 -u 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_fourteen.py' ${{ matrix.shard }} 4 | tee fourteen-shard.log
+      - name: Save the exact branch count
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-seventeen-fourteen-endpoint-${{ matrix.shard }}
+          path: fourteen-shard.log
