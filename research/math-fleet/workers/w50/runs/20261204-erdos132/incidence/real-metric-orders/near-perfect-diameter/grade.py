@@ -39,6 +39,19 @@ for name in ("SaturatedStarOrder", "SaturatedStarRanks", "SaturatedStarMidpoints
 fallback = {}
 for path in packet.rglob("*.lean"):
     fallback.setdefault(path.stem, []).append(path)
+upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"
+provider_dir = build / "fishburn-provider"
+provider_dir.mkdir()
+original = provider_dir / "upstream.lean"
+published = provider_dir / "ConvexRigidityPublished.lean"
+endpoint = f"repos/lefttosolve2/open-math-agents/contents/proofs/erdos-132.R1.H1.R1.H3.lean?ref={upstream}"
+with original.open("wb") as destination:
+    subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", endpoint], stdout=destination, check=True)
+subprocess.run([sys.executable, str(packet / "certificates/near-convex/prepare_provider.py"),
+                str(original), str(published)], check=True)
+if hashlib.sha256(published.read_bytes()).hexdigest() != "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72":
+    raise ValueError("canonical Fishburn provider mismatch")
+local["ConvexRigidityPublished"] = [published]
 ordered = []
 visited = set()
 visiting = set()
@@ -60,9 +73,9 @@ def visit(name):
     ordered.append((name, path))
 
 visit("TwoUnmatched")
-visit("NearPerfectConvex")
+visit("NearPerfectComplete")
 targets = {"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectBudget", "NearPerfectCenter", "NearPerfectMatching",
-           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic", "NearPerfectConvex"}
+           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic", "NearPerfectConvex", "NearPerfectComplete"}
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
 records = []
@@ -83,7 +96,7 @@ for name, path in ordered:
     print(check.stdout, end="", flush=True)
     records.append(dict(module=name, command=command, source_sha256=sha, exit_status=check.returncode))
     (receipts / "receipt.json").write_text(json.dumps(dict(commit=env["GITHUB_SHA"], lean=version, mathlib=mathlib_sha,
-        saturated_star_commit="421003f6443f24b2442f0a5653933256d8d60c60", modules=records), indent=2) + "\n")
+        saturated_star_commit="421003f6443f24b2442f0a5653933256d8d60c60", fishburn_upstream_commit=upstream, modules=records), indent=2) + "\n")
     check.check_returncode()
     subprocess.run(["python3", str(packet / "checks/audit_lean_log.py"), str(dest), str(log)], check=True)
     if name in targets:
@@ -94,4 +107,4 @@ for name, path in ordered:
         if "warning:" in check.stdout:
             raise ValueError(f"warnings in {name}")
         shutil.copyfile(dest, receipts / dest.name)
-print("floor_half_matching, two_unmatched_sparse_internal, and two_unmatched_concyclic: all declarations passed", flush=True)
+print("floor_half_matching, two_unmatched_sparse_internal, and matching_covers_all_but_two: all declarations passed", flush=True)

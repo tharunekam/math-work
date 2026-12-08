@@ -37,7 +37,7 @@ theorem covered_convexIndependent {T : Finset Plane} {D : ℝ}
 
 /-- These are exactly the hypotheses and the negated conclusion of the
     concyclicity consequence of Fishburn's 1995 extremal convex-polygon theorem.
-    The statement uses no geometric classification axiom. -/
+    The classification conclusion is negated in the resulting counterexample. -/
 theorem two_unmatched_counterexample_core (S : Finset Plane) (m : ℕ) (many : 5≤m)
     (size : S.card=2*m+2) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
     (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
