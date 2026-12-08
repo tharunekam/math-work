@@ -1,0 +1,64 @@
+name: Verify 13 short partial-order certificates for the E1052 repeated-prime classification
+on:
+  push:
+    branches: [verification/w9061598-short-primality-kernel-ubuntu26]
+permissions:
+  contents: read
+jobs:
+  modular:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cf703275cb8c75cb05eabe2d3a16f928cad118a7
+          path: material
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/PartialOrderPrimes.lean
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+      - name: Restore the authenticated exact Lean 4.33.1 binary and Mathlib ZMod dependency cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c - > results/archive.txt
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean.txt
+          (cd mathlib && lake exe cache get Mathlib.NumberTheory.LucasPrimality Mathlib.Tactic.NormNum.Prime) >results/cache.log 2>&1 || { tail -80 results/cache.log; exit 1; }
+      - name: Verify the 13 primality proofs and audit all exported declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C material rev-parse HEAD)" = 'cf703275cb8c75cb05eabe2d3a16f928cad118a7'
+          test "$(git -C mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(git -C material hash-object 'research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/PartialOrderPrimes.lean')" = e209651a5d9f896ce187570113ab0ded6b9d8f1e
+          cp 'material/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/hex-certificates/PartialOrderPrimes.lean' mathlib/PartialOrderPrimes.lean
+          (cd mathlib && lake env lean --root=. -DwarningAsError=true -o .lake/build/lib/lean/PartialOrderPrimes.olean PartialOrderPrimes.lean) 2>&1 | tee results/compile.log
+          python3 -I - <<'PY'
+          from pathlib import Path
+          Path("mathlib/PowerAudit.lean").write_text("import PartialOrderPrimes\n"+"".join(f"#print axioms {name}\n" for name in ["E1052.PartialOrders.prime_1642657","E1052.PartialOrders.prime_10948139","E1052.PartialOrders.prime_595163623","E1052.PartialOrders.prime_2020468111","E1052.PartialOrders.prime_131032285291","E1052.PartialOrders.prime_6813678835133","E1052.PartialOrders.prime_2324748392237119","E1052.PartialOrders.prime_6858383112618019943789085627966716441736433191317","E1052.PartialOrders.prime_6130957841","E1052.PartialOrders.prime_220714482277","E1052.PartialOrders.prime_9243081088796207","E1052.PartialOrders.prime_1057372046781162536274034354686893329625329","E1052.PartialOrders.prime_93461639715357977769163558199606896584051237541638188580280321"]))
+          PY
+          (cd mathlib && lake env lean --root=. -DwarningAsError=true PowerAudit.lean) 2>&1 | tee results/axioms.log
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import re
+          text=Path("results/axioms.log").read_text()
+          for name in ["E1052.PartialOrders.prime_1642657","E1052.PartialOrders.prime_10948139","E1052.PartialOrders.prime_595163623","E1052.PartialOrders.prime_2020468111","E1052.PartialOrders.prime_131032285291","E1052.PartialOrders.prime_6813678835133","E1052.PartialOrders.prime_2324748392237119","E1052.PartialOrders.prime_6858383112618019943789085627966716441736433191317","E1052.PartialOrders.prime_6130957841","E1052.PartialOrders.prime_220714482277","E1052.PartialOrders.prime_9243081088796207","E1052.PartialOrders.prime_1057372046781162536274034354686893329625329","E1052.PartialOrders.prime_93461639715357977769163558199606896584051237541638188580280321"]:
+              rows=re.findall("'"+re.escape(name)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",text)
+              assert len(rows)==1 and set(x.strip() for x in rows[0].split(",") if x.strip())<={"Classical.choice","Quot.sound","propext"}
+          print("E1052_PARTIAL_ORDER_PRIMES",13)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1052-native-13-partial-order-primality-certificates
+          path: results/
