@@ -2,7 +2,7 @@ import CriticalSidonBudget
 
 namespace DenseSidon.MixedRadix.Critical
 
-private theorem rate_bounds : (2:ℝ)/5 < rate ∧ rate < 5/12 := by
+theorem rate_bounds : (2:ℝ)/5 < rate ∧ rate < 5/12 := by
   have t := Real.sqrt_nonneg (2:ℝ)
   have eq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
   unfold rate

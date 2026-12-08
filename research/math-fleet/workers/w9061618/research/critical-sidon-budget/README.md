@@ -1,0 +1,7 @@
+# A single Sidon set at the Cilleruelo exponent
+
+The proposed Lean theorem constructs one infinite Sidon set A before choosing a density exponent. For all natural a,b with a < (√2−1)b, it gives N^a ≤ |A∩[1,N]|^b for all sufficiently large N. This formalizes the lower-counting direction of Javier Cilleruelo's published critical-exponent construction. [Infinite Sidon sequences](https://arxiv.org/abs/1209.0326).
+
+The construction sets c=√2−1, the label cap exponent L(k)=⌊ck²−8k⌋, and the deletion cap exponent D(k)=⌊ck²−24k⌋, with truncation at zero as natural numbers. Multiplying the witness-volume inequality by 3+c and using (3+c)(1−c)=2 gives a loss of (3+c) times the sum of the two linear subtractions. For k≥64 we have L(k)−D(k)=16k exactly. Counting both height indices still leaves a surplus of 13k. Each prime in an actual collision occurs in a bounded table. The square separation bound ensures that each nonzero signed witness can account for at most one distinct large prime.
+
+A Chebyshev count supplies at least 2^(L(k)−4k) surviving prime labels at every sufficiently large stage. The mixed-radix encoding sends them injectively into a Sidon set. Choosing the stage only after prescribing a rational exponent below c gives the displayed bound at every sufficiently large cutoff. The original Erdős 39 target remains 1/2−ε for every positive ε. The pinned native runner audits the complete Lean derivation and its axioms.
