@@ -3,7 +3,7 @@ const A=require('./words.js'),F=require('../centered-square/full-seed.js'),B=req
 function form(L,D,T,C){const H=sub(sc(T,D),sq(C));return {L,D,T,C,H,metric:(X,Y,sign=1)=>sub(add(sc(mul(T,sq(X)),D),sc(sq(Y),D*D)),sc(mul(C,mul(X,Y)),2n*D*BigInt(sign)))};}
 function norms(Z,w){const {L,D,H,metric}=Z,[[a,b],[c,d]]=w.p,X=sub(L[a],L[b]),Y=sub(L[c],L[d]),target=sc(mul(L[w.r],H),16n*D);
  return [...new Map([1,-1].map(s=>{const x=sub(metric(X,Y,s),target);return [x.join(),x];})).values()];}
-function possible(Z,eq,pos){const {L,D,T,C,H}=Z;return pos(T)&&pos(sub([D],T))&&!eq(sub([D],T))&&pos(C)&&!eq(C)&&pos(H)&&!eq(H)&&L.every(p=>pos(p)&&!eq(p))&&!L.some((p,i)=>L.slice(0,i).some(q=>eq(sub(p,q))));}
+function possible(Z,eq,pos){const {L,D,T,C,H}=Z;return pos(T)&&pos(sub([D],T))&&!eq(sub([D],T))&&(eq(C)||pos(C))&&pos(H)&&!eq(H)&&L.every(p=>pos(p)&&!eq(p))&&!L.some((p,i)=>L.slice(0,i).some(q=>eq(sub(p,q))));}
 function grade(Z,eq,pos){if(!possible(Z,eq,pos))return {valid:false,n:0,hit:false};
  const {L,D,T,C,H,metric}=Z,sites=[],radii=L.map(()=>0),has=p=>L.some(q=>eq(sub(q,p)));
  for(let i=0;i<8;i++){const r=L[i],m=add(r,[D]),n=add(r,T),xs=L.map(q=>sub(m,q)).filter(X=>has(add(m,X))),ys=L.map(q=>sub(n,q)).filter(Y=>has(add(n,Y))),target=sc(mul(r,H),4n*D);
