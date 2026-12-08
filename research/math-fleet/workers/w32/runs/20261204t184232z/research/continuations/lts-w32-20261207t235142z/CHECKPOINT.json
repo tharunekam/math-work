@@ -1,0 +1,132 @@
+{
+  "run_id": "lts-w32-20261207t235142z",
+  "generation": 64,
+  "kind": "research_only",
+  "target": "Erdos661.erdos_661",
+  "root_accepted": false,
+  "acquire_commit": "2584d0bc0583c055b7bd624644c853b8b58cf504",
+  "heartbeat_commit": "071f0c310ee6a1d5cc8829b6608a2745d94c17a5",
+  "prior_head": "ec4979ce145478efc294c365ac6b0a43b24ddb8c",
+  "commits": [
+    "a317eaee9da5724a5cd788f0934ec308c8368861",
+    "678c30a4c75fc0ab73b3b704b97218fea0fd6299",
+    "839e46fca2fe7e1e8afad9fdec77b5debb55c0cf"
+  ],
+  "results": {
+    "two_pin_squared_divisor": "w^2 divides (a-a')*conj(d) for two pins sharing a collision, primitive Gaussian rotation and primitive b-c direction d",
+    "balanced_bound": "K >= n/[1+(1-1/n)(1+floor(D_A D_B/q))]",
+    "growing_weighted_mass": "actual disjoint balanced coordinate family with arbitrarily separated finite blocks, every mixed pair sum(log(p)/p)>=k/2, gcd normalized, physical radius/q -> 0, but K>n/2",
+    "correlated_configurations": 20,
+    "correlated_mixed_pairs": 265716,
+    "assigned_prime_tests": 3886164,
+    "correlated_n": [
+      3,
+      9,
+      27,
+      81,
+      243
+    ],
+    "actual_palettes": [
+      6,
+      45,
+      378,
+      3321,
+      29646
+    ],
+    "raw_palette_gcd": 2,
+    "normalized_palette_gcd": 1,
+    "arbitrary_mask_configurations": 775,
+    "additional_mixed_pairs": 227571,
+    "pair_direction_checks": 109585,
+    "nonzero_collision_pairs": 8242,
+    "two_pin_divisibility_checks": 2342,
+    "maximum_collision_pin_count": 5
+  },
+  "independent_audit": {
+    "source_blob": "7565fed08c2793d5cd0a299971355eeb5d638914",
+    "source_sha256": "e0ceaa984564c950902c94f29b8c6b10f6e360b4bd1dddcd28edfdfc23396570",
+    "receipt_blob": "4d0242d547477e9f99bfe93cf265a05b3f08a667",
+    "receipt_sha256": "59d06d69fa476b3c31647d96f00d1e11f2b4b5141be399be7c62f9b79fb58530",
+    "execution": "local Python exit 0; exact source and receipt Git blob hashes verified on remote readback"
+  },
+  "checker_observations": [
+    {
+      "run": 47454568642,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d011f2663364b9e1d7e2d780eaaf12b655f57052",
+      "declarations": 361,
+      "artifact": 15903483359,
+      "digest": "sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12",
+      "expired": false
+    },
+    {
+      "run": 47457039329,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "e3ba264d4658c98e034f034ea28789bb2c4ca6e6",
+      "declarations": 373,
+      "artifact": 15906410567,
+      "digest": "sha256:9196c54f1d11f70621c3d7cda13c06263823d2d2bf5215136c0e66f149e032d6",
+      "expired": false
+    },
+    {
+      "run": 47706828475,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "a0e4b2b298481545e6a729a2ad53e4bbae106b14",
+      "declarations": 486,
+      "source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
+      "receipt_blob": "94b60ccb4a906dd25bde857d1aa325224c2a1e53",
+      "artifact": 16017924352,
+      "digest": "sha256:7240e79171b34837e0a0c18d27934fd0983c49e44a91a40555a77ac01f15eaeb",
+      "expired": false
+    },
+    {
+      "run": 47905007106,
+      "status": "queued",
+      "conclusion": null,
+      "head": "91f401b7afa55a7bbb402aed97fc9b27596b5314",
+      "artifact_count": 0,
+      "notes": "superseded by true parser repair"
+    },
+    {
+      "run": 47938362703,
+      "status": "pending",
+      "conclusion": null,
+      "head": "42ecde8812249e17b0efc63ca91b3bec7fe09aed",
+      "artifact_count": 0,
+      "job_count": 0,
+      "source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
+      "notes": "no duplicate launch; source and manifest diff inspected; official checker unchanged"
+    }
+  ],
+  "standalone_lean": [
+    {
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t235142z/TwoPinRotation.lean",
+      "declarations": [
+        "Fleet661.rotation_two_pin_difference",
+        "Fleet661.rotation_two_pin_squared_divisor",
+        "Fleet661.rotation_two_pin_squared_cancel",
+        "Fleet661.rotation_two_pin_spacing_witness"
+      ],
+      "status": "uncompiled"
+    }
+  ],
+  "lean_pins": {
+    "lean": "leanprover/lean4:v4.33.1",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "site": "Exact public root still open, no visible agents. Pending endpoint inaccessible via current tool; no site ownership or exact filing. No root submission or merge.",
+  "root_filing": "none",
+  "limitations": [
+    "Same-worker independent implementation and second-pass mathematical review, not independent human review.",
+    "No local Lean/lake installed; 4 new standalone declarations uncompiled. Existing corrected aggregate pending with no artifacts; do not treat this as kernel verification.",
+    "Arbitrary mask audit includes overlaps, permitted by the inequality; actual correlated constructions disjoint. Finite test scopes and prime thresholds selected experimentally. No unrestricted optimality claim.",
+    "Growing weighted mass construction uses standard divergence of reciprocal split primes; exact asymptotic coordinate proof is ordinary mathematics only.",
+    "Prior recovery ZIP manifest rechecked locally (all 8 entries); eleven older archive files still not transferred as of this checkpoint.",
+    "Equivalent guarded registry planner used, preserving all other task records."
+  ],
+  "next": "Reconcile 47938362703 before extending aggregate. Move outside simultaneous small-diameter primitive rational rotations: investigate genuinely distinct translation centers, nonconcentric rotations or a larger external modulus decoupled from q, using actual two-pin collision structure rather than prime coverage alone. Avoid repeating proved one-sided thinning. Complete outstanding archive recovery and pending-filing access."
+}
