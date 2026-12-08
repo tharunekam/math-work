@@ -1,0 +1,60 @@
+{
+  "problem": "Erdos687.erdos_687.parts.iii",
+  "worker": "w9061617",
+  "measurement": "Whole-source normalized-line deduplication on the independently accepted partition",
+  "source": {
+    "repo": "tharunekam/open-math-agents",
+    "head": "ff993226cdfcdc5ee5390c16a973e897a2eb673d",
+    "files": [
+      "3818e521f3020643138b22193a0210face07fe30",
+      "1d07b183165b2eea4a24f12d8e2353ec90e48775",
+      "0bd838f93913b711aeafb071827763229acdb325",
+      "32548b70f6d43840966d134c91b5f1ae5d2d7e27"
+    ],
+    "run": 47782693474,
+    "job": 146505242407,
+    "artifact": 16068060214,
+    "checked_files": 5
+  },
+  "measured": {
+    "bytes": [
+      384789,
+      388349,
+      410628,
+      402761
+    ],
+    "stripped_bytes": [
+      307328,
+      287289,
+      307411,
+      323078
+    ],
+    "nonempty_lines": [
+      10229,
+      7647,
+      8550,
+      10257
+    ],
+    "unique_normalized_lines": 20558,
+    "unique_normalized_line_bytes": 767708,
+    "unique_normalized_H2_H3_bytes": 445445,
+    "unique_normalized_H1_H4_bytes": 366132
+  },
+  "limit_bytes": 524288,
+  "excess": 243420,
+  "procedure": "Start from original UTF-8 bytes for all four sources. Independently erase nested Lean block comments, line comments, and every whitespace character including whitespace inside strings. Give repeated physical lines a cost of zero after their first occurrence across all four files. Count only the remaining octets. This convenience representation need not parse in Lean and deliberately undercounts plain textual concatenation with line reuse.",
+  "scope": "The result rules out copying and deduplicating these whole source files by exact normalized line as a way to meet the one-file limit. Selective declaration extraction, a genuinely shorter proof, differently factored mathematics, and general compression are outside this bound.",
+  "checker": {
+    "repository": "lefttosolve2/open-math-agents",
+    "lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "check_blob": "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e",
+    "first_import": "Upstream linter lines 380–389 require the prescribed exact first import and accept only Mathlib imports thereafter.",
+    "staging": "tools/check.sh stages OMAReductions and OMAStatements. The four sibling proof files cannot be imported into a direct mass proof."
+  },
+  "replay": "python research/math-fleet/workers/w9061617/verification/measure_signed_components.py PATH_TO_CLEAN_FORK",
+  "replay_commit": "6e2b8eb156174838437fde5682e1f101d5764cdb",
+  "attribution": [
+    "W843, @tharunekam. Its signed R2 parent has sequence 58356. Its four exact child sources were already kernel accepted before this comparison.",
+    "The child sources credit @carterleffen and teorth/expdb at b6152785cc500eb1cb893d6799883d1f5aaff41b."
+  ]
+}
