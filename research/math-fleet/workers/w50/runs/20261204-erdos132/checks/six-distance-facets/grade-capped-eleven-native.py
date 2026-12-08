@@ -43,41 +43,10 @@ upstream=blob((fixed/"S_erdos_132.lean").read_bytes())
 assert upstream=="dbd51d6176978b2a6a89be618e5deb0843295f57"
 assert sh((fixed/"S_erdos_132.olean").read_bytes())=="4fa760fc73cd06526adfc2413e99a54fb118d65573103aa8f4b50ffa314e48dc"
 
-steps=[("make-four-hue-gram-pages.py",[packet/"four-hue-seven.gram",work]),
-       ("make-anchored-upper-pages.py",[packet/"anchored-five-hue.gram",packet/"anchored-inclusions.pack",work]),
-       ("make-six-pin-signed-pages.py",[packet,work]),("make-six-pin-single-census.py",[packet,work,0]),
-       ("make-six-pin-single-census.py",[packet,work,1]),("make-six-pin-pair-census.py",[packet,work]),
-       ("make-six-pin-physical-joins.py",[packet,work]),("make-direct-six-normalization.py",[packet,work]),
-       ("make-six-pin-final-boundary.py",[packet,work]),("make-seven-direct-stars.py",[packet,work]),
-       ("make-seven-direct-normalization.py",[packet,work]),("make-seven-registered.py",[packet,work])]
-generators=[]
-for idx,(script,args) in enumerate(steps):
-    content=committed(packet/script);program=work/script;program.write_bytes(content)
-    proc=subprocess.run([sys.executable,str(program),*map(str,args)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-    (receipt/"logs"/(f"generator{idx:02}.log")).write_bytes(proc.stdout)
-    assert proc.returncode==0,(script,proc.stdout[-12000:])
-    generators.append({"script":script,"blob":blob(content),"output":json.loads(proc.stdout)})
-save(receipt/"generators.json",generators)
-paths={p.stem:p for p in work.glob("*.lean")}
-for folder in (packet,run/"finite",run/"lines"):
-    for f in folder.glob("*.lean"):
-        if f.stem not in paths:paths[f.stem]=f
-deps={};source={};generated={}
-def visit(n):
-    if n in deps:return
-    f=paths[n]
-    if f.parent==work:raw=f.read_bytes();generated[n]=True
-    else:raw=committed(f);(work/(n+".lean")).write_bytes(raw);generated[n]=False
-    source[n]=blob(raw)
-    imports=[]
-    for m in re.finditer(r"^(?:public )?import ([^\n]+)$",raw.decode(),re.M):
-        for dep in m.group(1).split():
-            if dep.startswith("--"):break
-            if dep in paths:imports.append(dep)
-            else:assert dep.startswith(("Mathlib","Init","Std","Lean","FormalConjectures","OMAStatements")),(n,dep)
-    deps[n]=sorted(set(imports))
-    for dep in imports:visit(dep)
-visit("CappedElevenRigidity")
+import importlib.util
+spec=importlib.util.spec_from_file_location("capped_eleven_render",packet/"render-capped-eleven.py")
+renderer=importlib.util.module_from_spec(spec);spec.loader.exec_module(renderer)
+deps,source,generated=renderer.render(packet,work,receipt)
 allmods=set(deps)
 if stage=="final":targets=["CappedElevenRigidity"]
 elif stage=="basis":
@@ -143,7 +112,9 @@ def refresh():
                 assert entry["digest"]=="sha256:"+digest
                 found={}
                 with zipfile.ZipFile(tmp) as z:
-                    names=z.namelist()
+                    names=set(z.namelist())
+                    by_leaf={}
+                    for name in names:by_leaf.setdefault(Path(name).name,[]).append(name)
                     records=[p for p in names if Path(p).name in ("receipt.json","check.json")]
                     for rec in records:
                         report=json.loads(z.read(rec))
@@ -157,8 +128,8 @@ def refresh():
                             expect=item.get("olean_sha256",item.get("object_sha256"))
                             loghash=item.get("stdout_sha256")
                             if not expect or not loghash:continue
-                            paths_lean=[p for p in names if Path(p).name==n+".lean" and p[:-5]+".olean" in names]
-                            logs=[p for p in names if Path(p).name==n+".log"]
+                            paths_lean=[p for p in by_leaf.get(n+".lean",[]) if p[:-5]+".olean" in names]
+                            logs=by_leaf.get(n+".log",[])
                             for p in paths_lean:
                                 raw=z.read(p)
                                 if blob(raw)!=source[n]:continue
@@ -205,7 +176,12 @@ def activate(n,item):
         if f.name.endswith(".log"):continue
         shutil.copyfile(f,work/f.name)
     accepted[n]=item["object"]
-    summary["modules"][n]={"source_blob":source[n],"reused_artifact":item["artifact"],"reused_run":item["run"],
+    # Keep the source, object and log in each stage artifact so later shards need only this archive.
+    for f in item["where"].glob(n+".*"):
+        if f.name.endswith(".log"):shutil.copyfile(f,receipt/"logs"/f.name)
+        else:shutil.copyfile(f,receipt/"objects"/f.name)
+    shutil.copyfile(work/(n+".lean"),receipt/"objects"/(n+".lean"))
+    summary["modules"][n]={"source_blob":source[n],"exit_status":0,"accepted":True,"command":item["command"],"reused_artifact":item["artifact"],"reused_run":item["run"],
         "object_sha256":item["object"],"stdout_sha256":item["loghash"],"axioms":item["axioms"],"import_objects":dep_hash}
     return True
 def locally(n):
@@ -238,12 +214,12 @@ while True:
         for n in sorted(need-accepted.keys()-failed):
             if not set(deps[n])<=accepted.keys():continue
             if any(activate(n,a) for a in candidates.get(n,[])):just=True
-    runnable=sorted(n for n in need-accepted.keys()-failed if set(deps[n])<=accepted.keys())
+    runnable=sorted((n for n in need-accepted.keys()-failed if set(deps[n])<=accepted.keys()),key=lambda n:(generated[n],n))
     if not runnable:break
     if time.monotonic()-t0>int(os.environ.get("CAPPED_STAGE_SECONDS","17700")):
         timed_out=True;break
     # Keep the Windows Mathlib memory footprint below the runner's hard limit.
-    # Kernel-only numerical pages have no Mathlib imports and can use 3 workers.
+    # Use at most two simultaneous Lean kernels.
     if time.monotonic()-last_fetch>420:refresh();last_fetch=time.monotonic()
     chunk=runnable[:9]
     workers=2
