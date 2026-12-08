@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "SplitForestPrimeFactors helper in the split-forest inequality for Erdos 1052.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Pinned Mathlib, the stated Lean version, and the local Lean source imports listed below",
+  "git_blob": "afcf4c63ccc2031827bb567585d8a4c4b02f1835",
+  "sha256": "76d76d2e298bcecc9fafa95cca40de9bbff2594e92377b1c497ddb3f5bbd97ad",
+  "bytes": 5008,
+  "audit_source": "import SplitForestPrimeFactors\n#print axioms Erdos1052.SplitForestDyadic.successorFactorization\n#print axioms Erdos1052.SplitForestDyadic.allSuppliers\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.222
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-math-1409/SplitForestPrimeFactors.olean",
+        "SplitForestPrimeFactors.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 89.303
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestPrimeFactors"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestPrimeFactors\n",
+      "stderr": "",
+      "seconds": 238.512
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestPrimeFactorsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.successorFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.allSuppliers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 560.114
+    }
+  ],
+  "source_imports": {
+    "SplitForestReachability": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verified_at": "2026-12-08T15:08:51.480184+00:00",
+  "source_commit": "9388bc880a0edb7b67f8916c3fc6df693b7e6477"
+}
