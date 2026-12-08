@@ -2,6 +2,8 @@
 
 Pass --proofs for the candidate lemmas directory and --row for the original
 5849 replay directory containing the certified row oleans and Lookup.lean.
+Pass --prime-cover for the directory containing the genuine-prime floor proof
+sources to additionally check the semantic upper bound and final row theorem.
 The --work directory contains all generated proof adapters and compiler logs.
 """
 import argparse
@@ -12,6 +14,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
 
 MODULES = (
     "WitegFraction", "WitegForest", "WitegFractionProof", "WitegBalance",
@@ -19,6 +22,12 @@ MODULES = (
     "WitegSlabJump", "WitegChoiceCoverage", "WitegChildState",
     "WitegBalancedChild", "WitegSlabPartition", "WitegCoveredSlab",
     "WitegBalanceJump", "WitegGenuineDispatch", "WitegRealizedStep5849", "WitegRealized5849",
+)
+UPPER_MODULES = (
+    "TagCancellation", "WitegSixSlabFloor", "WitegRefinedTagMass", "WitegResidualDonors",
+    "WitegLeastDonor", "WitegAllocatedMass", "WitegFractionRat", "WitegCapacityIndex",
+    "GenuineFloor", "GenuineFloorOrder", "WitegRecordedMass", "WitegRecordedBlock",
+    "WitegPending5849", "WitegUpper5849",
 )
 SHARED = {"WitegFiniteAbundance", "WitegDonorFilter", "WitegSlabJump"}
 REUSED = {"WitegFraction", "WitegForest"}
@@ -62,6 +71,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--proofs", type=Path, required=True)
     parser.add_argument("--row", type=Path, required=True)
+    parser.add_argument("--prime-cover", type=Path)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--lean", default="lean")
     args = parser.parse_args()
@@ -75,6 +85,10 @@ def main():
     lookup = (row / "Lookup.lean").read_text()
     row_names = ["Lookup", "FinalForest", "PrimePoolCover", "CoveredBranch",
                  "FlagSound", "RowClosure", "ClosurePart021", "WitegPruneRow5849"]
+    modules = MODULES
+    if args.prime_cover:
+        modules += UPPER_MODULES
+        row_names.extend(["PrimeFloorLookup", "WitegPruneArithmetic", "WitegPruneSound"])
     receipt = {
         "lean": version.strip(),
         "row_artifacts": {name: digest(row / (name + ".olean")) for name in row_names},
@@ -85,7 +99,7 @@ def main():
     if env.get("LEAN_PATH"):
         search.append(env["LEAN_PATH"])
     env["LEAN_PATH"] = os.pathsep.join(search)
-    for name in MODULES:
+    for name in modules:
         dest = work / (name + ".lean")
         item = {"module": name}
         if name in REUSED:
@@ -93,7 +107,8 @@ def main():
             # fraction and forest state. These wrappers introduce no names.
             dest.write_text("module\nprelude\npublic import FinalForest\n")
         else:
-            source = proofs / dest.name
+            directory = args.prime_cover.resolve() if name in {"GenuineFloor", "GenuineFloorOrder"} else proofs
+            source = directory / dest.name
             item["source_sha256"] = digest(source)
             if name in SHARED:
                 body, removed = proof_adapter(name, source.read_text(), lookup)
@@ -104,8 +119,16 @@ def main():
         item["compiled_source_sha256"] = digest(dest)
         command = [args.lean, "-j1", "-DElab.async=false", "-DwarningAsError=true",
                    "-o", name + ".olean", name + ".lean"]
-        result = subprocess.run(command, cwd=work, env=env, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True)
+        attempts = []
+        for attempt in range(4):
+            result = subprocess.run(command, cwd=work, env=env, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, text=True)
+            attempts.append(result.returncode)
+            if result.returncode != -9:
+                break
+            if attempt < 3:
+                time.sleep(2)
+        item["return_codes"] = attempts
         (work / (name + ".log")).write_text(result.stdout)
         if result.returncode != 0:
             raise RuntimeError(f"{name} returned {result.returncode}\n{result.stdout}")
@@ -119,7 +142,32 @@ def main():
             raise RuntimeError(f"failed axiom audit of {declaration}")
     receipt["audit"] = endpoint
     receipt["remaining_premise"] = "The semantic upper flag of the original 5849 row."
-    (work / "realized-5849-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    filename = "realized-5849-receipt.json"
+    if args.prime_cover:
+        checks = {
+            "WitegRecordedMass": ("recorded_prices", "pending_bound"),
+            "WitegRecordedBlock": ("exact_balance", "block_value", "threshold"),
+            "WitegPending5849": ("pending_at",),
+            "WitegUpper5849": ("upper", "excludes"),
+        }
+        advanced = {}
+        for name, declarations in checks.items():
+            output = (work / (name + ".log")).read_text()
+            namespace = "WitegUpper5849" if name == "WitegPending5849" else name
+            for decl in declarations:
+                label = namespace + "." + decl
+                pattern = "'" + re.escape(label) + r"' depends on axioms: \[(.*?)\]"
+                match = re.search(pattern, output, re.S)
+                if not match or not set(match[1].split(", ")) <= ALLOWED:
+                    raise RuntimeError(f"failed axiom audit of {label}")
+                advanced[label] = match[1].split(", ")
+        receipt["upper_declarations"] = advanced
+        receipt["remaining_premise"] = (
+            "For each realizable state at a recorded exponent, its terminal endpoint "
+            "product times its true repeated multiplier is at most that level's price."
+        )
+        filename = "upper-5849-receipt.json"
+    (work / filename).write_text(json.dumps(receipt, indent=2) + "\n")
 
 
 if __name__ == "__main__":
