@@ -11,6 +11,9 @@ open Erdos132.ReflectedPattern (colour)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 15000000
 
+private theorem sq_comm (p q : Plane) : sqDist p q=sqDist q p := by
+  simp only [sqDist,dist_comm p q]
+
 private theorem keys : ∀i j : Site,i<j →
     key root5521 i j=(colour (k:=4) root5521 i j).val := by decide +kernel
 private theorem valid : ∀i j : Site,i≠j → key root5521 i j<4 := by decide +kernel
@@ -98,7 +101,7 @@ theorem spoke_cap {R : ℕ→ℝ} (f : Site ↪ Plane) (positive : 0<R 2)
   obtain ⟨gpos,alt⟩ := alternatives i j k ij jk test
   have gp : 0<(G i j k:ℝ) := by exact_mod_cast gpos
   have rec (q : Site) := reconstruction f p pos.ne' metric i j k
-    ((sqDist_comm _ _).trans hi') ((sqDist_comm _ _).trans hj') ((sqDist_comm _ _).trans hk') q
+    ((sq_comm _ _).trans hi') ((sq_comm _ _).trans hj') ((sq_comm _ _).trans hk') q
   rcases alt with ⟨q,zero⟩ | ⟨q,r,hq,hr,different⟩
   · have z := rec q
     rw [zero,Int.cast_zero,zero_mul] at z
