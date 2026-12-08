@@ -20,7 +20,7 @@ theorem unit_mass (xs : List Nat) (f : Nat → Nat) (distinct : xs.Nodup)
         by_cases zb : f b=0
         · exact zb
         · have eq := unique a (by simp) b (by simp [hb]) (by omega) (by omega)
-          exact False.elim (h.1 (eq ▸ hb))
+          exact False.elim (h.1 (eq.symm ▸ hb))
       simp only [mass,empty,Nat.add_zero]
       exact head
 
