@@ -84,7 +84,7 @@ theorem weighted_factor {F V : Type*} [Field F] (G : V → V → F)
     intro i j
     apply (mul_right_cancel₀ ht)
     rw [mixed t i j]
-    field_simp [ht]
+    field_simp [ht] <;> ring
 
 /-- Reconstruction in the residue field, with no assumption that a Gram
 pivot has a square root or has survived reduction. -/
@@ -127,8 +127,9 @@ theorem specialize {R F V : Type*} [CommRing R] [Field F]
   have he := h i j
   change X i = X j at hx
   change Y i = Y j at hy
-  rw [hx,hy,sub_self,zero_pow (by decide : (2:ℕ) ≠ 0),mul_zero,add_zero] at he
-  exact (mul_ne_zero (mul_ne_zero h4 anchor) (units i j hn)) he.symm
+  have hz : (4*rho (D a b))*rho (D i j) = 0 := by
+    simpa [hx,hy] using he.symm
+  exact (mul_ne_zero (mul_ne_zero h4 anchor) (units i j hn)) hz
 
 /-- A coefficient in the squareclass of +1 gives the anisotropic-model
 formula; a coefficient in the squareclass of -1 gives the split formula. -/
@@ -142,6 +143,30 @@ theorem negative_square_chart {F : Type*} [CommRing F] (c s x y : F)
   rw [h]
   ring
 
+/-- Four mutually equidistant vertices cannot have nonzero common norm
+in characteristic three, even when the residue form is degenerate. -/
+theorem four_equal_impossible {F V : Type*} [Field F]
+    (E : V → V → F) (a b i j : V) (d : F) (h3 : (3:F)=0)
+    (hd : d ≠ 0) (hab : E a b=d) (hai : E a i=d) (haj : E a j=d)
+    (hbi : E b i=d) (hbj : E b j=d) (hij : E i j=d)
+    (hii : E i i=0) (hjj : E j j=0)
+    (pair : residual E a b i j ^ 2 =
+      residual E a b i i * residual E a b j j) : False := by
+  have hi : residual E a b i i = 0 := by
+    unfold residual mark
+    rw [hab,hai,hbi,hii]
+    linear_combination d^2*h3
+  have hj : residual E a b j j = 0 := by
+    unfold residual mark
+    rw [hab,haj,hbj,hjj]
+    linear_combination d^2*h3
+  have hij' : residual E a b i j = d^2 := by
+    unfold residual mark
+    rw [hab,hai,haj,hbi,hbj,hij]
+    ring
+  rw [hi,hj,hij',mul_zero] at pair
+  exact (pow_ne_zero 2 (pow_ne_zero 2 hd)) pair
+
 end W50.OddResidueTable
 
 #print axioms W50.OddResidueTable.real_residual
@@ -152,3 +177,5 @@ end W50.OddResidueTable
 #print axioms W50.OddResidueTable.specialize
 #print axioms W50.OddResidueTable.square_chart
 #print axioms W50.OddResidueTable.negative_square_chart
+
+#print axioms W50.OddResidueTable.four_equal_impossible
