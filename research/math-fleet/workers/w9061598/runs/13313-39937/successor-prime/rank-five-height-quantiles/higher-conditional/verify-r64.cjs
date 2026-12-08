@@ -3,6 +3,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const {confirmedFront,pairedCases,freeCharge}=require("./verify-lower.cjs");
 const {universe}=require("./exclude-large-residual.cjs");
 const {cohort}=require("./frontier-three.cjs");
+const {terminalWithFivePrimaries}=require("./terminal-five-primaries.cjs");
 const {charges,terminalBudget}=require("./two-spare-rows.cjs");
 const {boundedTipValuations}=require("./tip-valuations.cjs");
 const {binarySource}=require("./binary-semiprime.cjs");
@@ -34,7 +35,7 @@ function check(front,bits){
     assert(W>438+490 && W-490>=128 && W-end-8>=1024);
     assert.deepEqual({i,key,tips,result,valuation},read("paired-r"+interval+"-"+i+"-"+key+".json"));
     if(single){
-      assert(!terminalBudget(low,bits,end,()=>false).possible);
+      assert(!terminalWithFivePrimaries(low,bits,end,()=>false).possible);
       assert(B-8-127-Math.max(...m)>1523 && B-8-Math.max(...m)-1523>=128 && B-8-m[0]-m[1]>1523);
     }
     if(three){
