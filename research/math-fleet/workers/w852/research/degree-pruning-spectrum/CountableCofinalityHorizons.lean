@@ -52,6 +52,36 @@ theorem small_exact_fibers_of_countable_cofinality {κ : Cardinal}
     rayless_realizes_horizon_cardinals inf (Cardinal.mk_ord_toType κ).ge S tails
   exact ⟨V,G,r,rayless,win,fun n => (card n).trans_lt (small n),finite⟩
 
+/-- The threshold on cofinality is necessary and sufficient for the local
+multiplicity conclusion in all rayless graphs. -/
+theorem uncountable_cofinality_iff_large_exact_horizons {κ : Cardinal} (inf : ℵ₀ ≤ κ) :
+    ℵ₀ < κ.ord.cof ↔
+      ∀ (V : Type) (G : SimpleGraph V) (r : V), ¬ OrdinalRay.HasRay G →
+        (∀ n : ℕ, wins κ G.neighborSet n r) →
+        #(G.neighborSet r ∩ {w | ∀ n : ℕ, wins κ G.neighborSet n w} : Set V) < κ →
+        ∀ n : ℕ, ∃ m, n ≤ m ∧ κ ≤ #(exactHorizonNeighbors κ G.neighborSet r m) := by
+  constructor
+  · intro cofinal V G r _ play few n
+    exact exact_horizon_fibers_of_uncountable_cofinality cofinal G.neighborSet r play few n
+  · intro universal
+    by_contra small
+    have lower : ℵ₀ ≤ κ.ord.cof :=
+      Ordinal.aleph0_le_cof_iff.mpr (Ordinal.one_lt_cof_iff.mpr (isSuccLimit_ord inf))
+    obtain ⟨V,G,r,rayless,play,fibers,stop⟩ :=
+      small_exact_fibers_of_countable_cofinality inf (le_antisymm (le_of_not_gt small) lower)
+    have empty : (G.neighborSet r ∩ {w | ∀ n : ℕ, wins κ G.neighborSet n w} : Set V) = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro w ⟨adj,win⟩
+      obtain ⟨j,loss⟩ := stop w adj
+      exact loss (win j)
+    have few : #(G.neighborSet r ∩ {w | ∀ n : ℕ, wins κ G.neighborSet n w} : Set V) < κ := by
+      rw [empty]
+      simpa using (Cardinal.aleph0_pos.trans_le inf)
+    obtain ⟨m,_,large⟩ := universal V G r rayless play few 0
+    exact (fibers m).not_ge large
+
 end DegreePruning
 
 #print axioms DegreePruning.small_exact_fibers_of_countable_cofinality
+
+#print axioms DegreePruning.uncountable_cofinality_iff_large_exact_horizons
