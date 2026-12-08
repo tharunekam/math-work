@@ -1,0 +1,141 @@
+{
+  "session_id": "sess-20261208-0415-540d",
+  "repository": "tharunekam/math-work",
+  "branch": "swarm/problem-OeisA308734.conjecture",
+  "source_tree_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+  "problem": "OeisA308734.conjecture",
+  "upstream_formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release",
+  "checker_scope": "Standalone research lemmas using import Init. The full upstream conjecture remains a separate goal.",
+  "modules": [
+    {
+      "source": "lemmas/PrimitiveFinite.lean",
+      "source_commit": "a6f000d6083c03b452465f3d05850e16705f3e60",
+      "source_sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "bytes": 7409,
+      "commands": [
+        {
+          "command": "lean PrimitiveFinite.lean",
+          "exit_code": 0
+        }
+      ],
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "SunPrimitiveFinite.excludes_first_root_one",
+        "SunPrimitiveFinite.primitive_depth_two_certificate"
+      ],
+      "checked_utc": "2026-12-08T04:23:33.803926+00:00",
+      "elapsed_seconds": 20.563,
+      "stderr": [],
+      "stdout": [
+        "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]",
+        "'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]"
+      ],
+      "input_sha256": "0fc62dde11ffbeb5a2ee5e2e267b25595c5c7d58393d1fb456d885004a6ec88f",
+      "finite_cases": 346
+    },
+    {
+      "source": "lemmas/PrimitiveOrderStep.lean",
+      "source_commit": "79cd5086c4089542e1fab9038129f33f7a218fe7",
+      "source_sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "bytes": 4602,
+      "commands": [
+        {
+          "command": "dec8/lean-runtime/bin/lean -DwarningAsError=true -R dec8/sun/guide -o dec8/sun/guide/work/PrimitiveOrderStep.olean dec8/sun/guide/PrimitiveOrderStep.lean",
+          "exit_code": 0
+        },
+        {
+          "command": "PATH=\"$PWD/dec8/lean-runtime/bin:$PATH\" LEAN_PATH=\"$PWD/dec8/sun/guide/work\" dec8/lean-runtime/bin/leanchecker PrimitiveOrderStep",
+          "exit_code": 0
+        }
+      ],
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "PrimitiveSelector.exactPowerStep",
+        "PrimitiveSelector.shiftedOrderStep",
+        "PrimitiveSelector.primeShiftedOrderStep"
+      ],
+      "axiom_report": [
+        "'PrimitiveSelector.exactPowerStep' depends on axioms: [propext, Quot.sound]",
+        "'PrimitiveSelector.shiftedOrderStep' depends on axioms: [propext, Quot.sound]",
+        "'PrimitiveSelector.primeShiftedOrderStep' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "source": "lemmas/PrimitiveLocalLift.lean",
+      "source_commit": "e19f60b84113486e24c8f435228a52f7e52921cc",
+      "source_sha256": "1589d0aa8ab0da813dd980e680c73a72e01c4fb01120d6d29852ddf1a7fcc593",
+      "git_blob": "5654d748c108d47277d65f315565c1be970d57f0",
+      "bytes": 3625,
+      "commands": [
+        {
+          "command": "lean -o PrimitiveLocalLift.olean PrimitiveLocalLift.lean",
+          "exit_code": 0
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker PrimitiveLocalLift",
+          "exit_code": 0
+        }
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "SunPrimitiveLocalLift.square_digit",
+        "SunPrimitiveLocalLift.lift_one_digit",
+        "SunPrimitiveLocalLift.lift_binary_norm",
+        "SunPrimitiveLocalLift.square_root_at_five",
+        "SunPrimitiveLocalLift.construction_at_five"
+      ],
+      "object_sha256": "a3e7aa971689f493baf25359dc90a2bf0f181b6ab7cb806ce3179474db3ed3f5",
+      "axiom_report": [
+        "'SunPrimitiveLocalLift.square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SunPrimitiveLocalLift.lift_one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SunPrimitiveLocalLift.lift_binary_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SunPrimitiveLocalLift.square_root_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SunPrimitiveLocalLift.construction_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "lemmas/PrimitiveSelectorChain.lean",
+      "source_commit": "ae1cf54550aff2aa45954bbd012fac55764eb94a",
+      "source_sha256": "a8a5cb9adeb2d97ee547b49d31f6d25622e8fbe6d759241a047ce164e66f4ede",
+      "git_blob": "a96d5dee4f754b7ac0e284568b75a815f3c7b944",
+      "bytes": 4013,
+      "commands": [
+        {
+          "command": "dec8/lean-runtime/bin/lean -o dec8/sun/chain/PrimitiveSelectorChain.olean dec8/sun/chain/PrimitiveSelectorChain.lean",
+          "exit_code": 0
+        },
+        {
+          "command": "cd dec8/sun/chain && PATH=\"$PWD/../../lean-runtime/bin:$PATH\" LEAN_PATH=. ../../lean-runtime/bin/leanchecker PrimitiveSelectorChain",
+          "exit_code": 0
+        }
+      ],
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "Sun.PrimitiveSelector.channel_seed",
+        "Sun.PrimitiveSelector.chainLcm_dvd",
+        "Sun.PrimitiveSelector.excludes_first_root_one"
+      ],
+      "axiom_report": [
+        "'Sun.PrimitiveSelector.channel_seed' depends on axioms: [propext, Quot.sound]",
+        "'Sun.PrimitiveSelector.chainLcm_dvd' depends on axioms: [propext, Quot.sound]",
+        "'Sun.PrimitiveSelector.excludes_first_root_one' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  ]
+}
