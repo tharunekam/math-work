@@ -1,0 +1,19 @@
+# Balanced digit measure for the fixed-input sieve through 16000
+
+Session sess-20261208-1641-5bd32d83. Research only, not a proof of universal registered H2. Extends [projected order peeling](../projected-order-peeling/README.md). Use the same arbitrary single-residue exclusions modulo ord_p(9) for all inert primes 7 <= p <= 16000, the same projection and reverse digit restoration rules, with projection budget seven rather than six.
+
+## New core measure
+
+The old uniform distribution on all surviving values of each prime-power axis can overcharge a low-digit cylinder. Instead generate a random axis value digit by digit, from least to most significant. For each axis q and level j, write c(q,j) for the number of pure-axis forbidden classes modulo exactly q^j. At each stage, the previous digits already avoid all constraints of lower exponent; of the q possible next digits, at most c(q,j) can violate a pure constraint newly activated at this level. If c(q,j)<q for every j, choose uniformly among the allowed digits. This choice always extends to the full axis. The probability of any prescribed prefix of length v is at most
+
+    U(q,v) = 1 / product_{j=1}^v (q-c(q,j)).
+
+The random axes are independent. Each mixed row of modulus m therefore has bad-event probability at most w(m)=product_{q|m} U(q,v_q(m)). Within a group of rows whose prime supports are pairwise disjoint the events are independent. The group's bad-event probability is at most 1-product(1-w(m)). Use a union bound between groups, requiring no independence between different groups.
+
+For the residual core the q=3 digit counts are one at level 1 and one at level 2, giving U(3,1)=1/2, U(3,2)=1/4 and U(3,3)=1/12. For the other axes the bounds are U(5,1)=1/4, U(7,1)=1/6 and U(11,1)=1/8. This improves the most expensive short-prefix constraints compared with the uniform-axis bound. The exact grouped penalty is 1147/1152, strictly below one. Each individual core assignment has probability at most 1/2304, so at least 10 distinct core assignments avoid all constraints. Reversing the 364 peeled digits gives at least R=10 times the product of q minus its deleted-row count at each step. Every projection strengthens an exclusion; no projected row is erroneously counted as an additional original row. Reverse reconstruction verifies the exact original 940 rows and all digit charges. Direct iteration independently verifies every order. Inclusion-exclusion independently checks the grouped probability arithmetic.
+
+## Application
+
+For M the lcm of the original orders, take n>8*9^(M+1), 4 not dividing n. Apply the earlier [parity-compatible fixed-input construction](../prime-order-peeling/README.md): choose (alpha,beta)=(4,4),(4,1),(1,1) when n mod 4 is 1,2,3 respectively. For b=2,...,M+1 and d=0,...,8, the residual n-alpha*9^b-beta*25^d is positive and 1 mod 4. At least two d choices ensure even 3-adic valuation. For each such d, every checked prime p gives at most one excluded b class modulo ord_p(9). There are at least R surviving b. Reduction modulo 81 and ord_81(25)=27 show that distinct pairs give distinct offsets. Hence at least 2R distinct residuals avoid odd inert valuations through 16000 (9R if n is not 1 mod 3). If any such residual is not a sum of two squares, it has at least two distinct odd-valuation inert primes, the first at least 16007 and the second at least 16063. No claim is made about the primes above this cutoff, nor about smaller inputs than the full-period threshold.
+
+Run python3 -I verify.py from this directory. See stdout.txt and receipt.json. The exact arithmetic and mathematical argument are not a Lean compilation or stock verdict. In particular the 1075-digit period makes the input threshold impractically large. This is a strict cutoff improvement, not a closure of H2.
