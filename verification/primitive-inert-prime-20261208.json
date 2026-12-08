@@ -1,0 +1,62 @@
+{
+  "source_commit": "44d01c67aac08f8807e3880c6e2df85c6171c104",
+  "source_path": "lemmas/PrimitiveInertPrime.lean",
+  "source_git_blob": "3fb4b0986a3c1f83f68dd20851cdc7b97698fd92",
+  "source_sha256": "58686bdf5d15146deae80f36caff3e64b764509358accf28eed52729194bb1f4",
+  "object_sha256": "444c1bb7735fce8cfabcc7439f322a584bbf9749ddc7a8e5d4c76a90317de660",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "LEAN_PATH": ".",
+  "compile": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M",
+      "700",
+      "-DwarningAsError=true",
+      "-o",
+      "lemmas/PrimitiveInertPrime.olean",
+      "lemmas/PrimitiveInertPrime.lean"
+    ],
+    "exit": 0,
+    "stdout": [
+      "'PrimitiveSelector.inertPrimeAnisotropy' depends on axioms: [propext, Quot.sound]"
+    ],
+    "stderr": []
+  },
+  "replay": {
+    "argv": [
+      "leanchecker",
+      "lemmas.PrimitiveInertPrime"
+    ],
+    "exit": 0,
+    "stdout": [],
+    "stderr": []
+  },
+  "fermat_premise": {
+    "description": "The core proof takes Fermat's congruence for nonzero residues as an explicit hypothesis. These pinned Mathlib declarations supply it for primes.",
+    "repository": "leanprover-community/mathlib4",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "sources": [
+      {
+        "path": "Mathlib/FieldTheory/Finite/Basic.lean",
+        "line": 608,
+        "theorem": "ZMod.pow_card_sub_one_eq_one"
+      },
+      {
+        "path": "Mathlib/FieldTheory/Finite/Basic.lean",
+        "line": 560,
+        "theorem": "Nat.ModEq.pow_totient"
+      },
+      {
+        "path": "Mathlib/Data/Nat/Totient.lean",
+        "line": 214,
+        "theorem": "Nat.totient_prime"
+      },
+      {
+        "path": "Mathlib/Data/Nat/Prime/Defs.lean",
+        "line": 418,
+        "theorem": "Nat.Prime.coprime_iff_not_dvd"
+      }
+    ]
+  }
+}
