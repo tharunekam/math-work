@@ -9,9 +9,12 @@ theorem original_drift_horizon {p C : ℕ} (cost : 0 < C) (reserve : (4*C)^2 ≤
     let H := Nat.sqrt (p/C)
     1 < H ∧ H < p ∧ C*H^2 ≤ p ∧ (p:ℝ) ≤ (H:ℝ)^4 := by
   intro H
-  have Cp : C ≤ p := by nlinarith only [cost, reserve, Nat.zero_le (C*C)]
+  have four : 1 < 4*C := by omega
+  have sq : 4*C ≤ (4*C)^2 := by
+    simpa only [pow_two, Nat.mul_one] using Nat.mul_le_mul_left (4*C) four.le
+  have Cp : C ≤ p := (show C ≤ 4*C by omega).trans (sq.trans reserve)
   have pp : 0 < p := cost.trans_le Cp
-  have huge : 1 < p := by nlinarith only [cost, reserve, Nat.zero_le (C*C)]
+  have huge : 1 < p := four.trans_le (sq.trans reserve)
   have hp : 0 < H := Nat.sqrt_pos.mpr (Nat.div_pos Cp cost)
   have fit : C*H^2 ≤ p :=
     (Nat.mul_le_mul_left C (Nat.sqrt_le' (p/C))).trans (Nat.mul_div_le p C)
@@ -54,7 +57,7 @@ theorem transfer_drift_horizon_log {p C : ℕ} (cost : 0 < C) (reserve : (4*C)^2
   have logBound : Real.log (p:ℝ) ≤ 4*Real.log (H:ℝ) := by
     calc
       Real.log (p:ℝ) ≤ Real.log ((H:ℝ)^4) := Real.log_le_log pp power
-      _ = 4*Real.log (H:ℝ) := by rw [Real.log_pow]; norm_num
+      _ = 4*Real.log (H:ℝ) := by rw [Real.log_pow] <;> norm_num
   refine ⟨large, small, fit, by linarith only [budget, logBound], Real.exp_le_exp.mpr ?_⟩
   apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
   have compared := mul_le_mul_of_nonneg_right logBound Rpos.le
