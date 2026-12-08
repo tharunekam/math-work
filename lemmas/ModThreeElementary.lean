@@ -12,7 +12,7 @@ public section
 namespace ModThreeElementary
 
 /-- Primality expressed by the absence of nontrivial factor pairs. -/
-def IsPrime (p : Nat) : Prop :=
+@[expose] def IsPrime (p : Nat) : Prop :=
   2 ≤ p ∧ ∀ a b : Nat, p = a * b → a = 1 ∨ b = 1
 
 /-- Extract a prime divisor congruent to two by descent on a factorization. -/
