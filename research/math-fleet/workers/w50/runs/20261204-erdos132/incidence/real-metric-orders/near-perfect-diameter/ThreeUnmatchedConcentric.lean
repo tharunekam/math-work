@@ -12,17 +12,17 @@ open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 /-- Three unmatched sites and a common midpoint for the matched diameters
 already force the canonical two rare distances, without a regular polygon
 hypothesis or an imported density theorem for circles. -/
-theorem three_unmatched_concentric (S : Finset Plane) (m : ℕ) (many : 6≤m)
+theorem three_unmatched_concentric_full (S : Finset Plane) (m : ℕ) (many : 5≤m)
     (size : S.card=2*m+3) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀t,a t∈S)
     (pairs : ∀i,dist (a (i,false)) (a (i,true))=D)
-    (upper : ∀p∈S,∀q∈S,dist p q≤D) (O : Plane) (circle : ∀p∈ends a,dist p O=D/2) :
+    (upper : ∀p∈S,∀q∈S,dist p q≤D) (O : Plane) (circle : ∀p∈ends a,dist p O=D/2)
+    (allHues : spectrum (ends a)=spectrum S) :
     2≤(rareDistances S).card := by
   classical
   by_contra! fail
   have scarce : (rareDistances S).card≤1 := by omega
   obtain ⟨count,_,_,_,abundant⟩ := three_unmatched_surplus S m (by omega) size D a inside pairs upper scarce
   have high (c : ℝ) (hc : c∈(spectrum S).erase D) : S.card<pairMultiplicity S c := (abundant c hc).1
-  obtain ⟨allHues,_⟩ := three_unmatched_core_spectrum S m many size D a inside pairs upper scarce
   let i : Fin m := ⟨0,by omega⟩
   have sep : a (i,false)≠a (i,true) := fun eq=>Bool.false_ne_true (congrArg Prod.snd (a.injective eq))
   have dp : 0<D := (pairs i) ▸ dist_pos.mpr sep
@@ -83,7 +83,21 @@ theorem three_unmatched_necessary_spokes (S : Finset Plane) (m : ℕ) (many : 6�
     omega
   exact (three_unmatched_spoke_defects S m (by omega) size D a inside pairs upper scarce noncircle).2
 
+/-- For six or more matched diameters the core already accounts for every
+global hue in a hypothetical one-rare configuration. -/
+theorem three_unmatched_concentric (S : Finset Plane) (m : ℕ) (many : 6≤m)
+    (size : S.card=2*m+3) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀t,a t∈S)
+    (pairs : ∀i,dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀p∈S,∀q∈S,dist p q≤D) (O : Plane) (circle : ∀p∈ends a,dist p O=D/2) :
+    2≤(rareDistances S).card := by
+  by_contra! fail
+  have scarce : (rareDistances S).card≤1 := by omega
+  obtain ⟨same,_⟩ := three_unmatched_core_spectrum S m many size D a inside pairs upper scarce
+  have enough := three_unmatched_concentric_full S m (by omega) size D a inside pairs upper O circle same
+  omega
+
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.three_unmatched_concentric_full
 #print axioms Erdos132.NearPerfectMatching.three_unmatched_concentric
 #print axioms Erdos132.NearPerfectMatching.three_unmatched_necessary_mean
 #print axioms Erdos132.NearPerfectMatching.three_unmatched_necessary_spokes
