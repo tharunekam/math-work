@@ -1,0 +1,27 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_blob": "7f2795106da7acef105c3bb97fd302de7b5d854c",
+  "source_sha256": "31b09d2a875afe1757e060007b9599a1bb63d6a6ecfd651ed5eb630a0b19b6c2",
+  "object_sha256": "e40db30248181ba532c0f0688360abf39113966a6bdcea91e7cc146398724e43",
+  "checks": [
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -M 1400 -DElab.async=false -DwarningAsError=true -o supplier_support.olean supplier_support.lean",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py leanchecker supplier_support",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -DwarningAsError=true supplier_support_audit.lean",
+      "exit": 0,
+      "stdout": "'SupplierSupport.from_catalog' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_blob": "41d1e453d289308d36aa5ba171301a53d17e0755",
+  "source_sha256": "668dd969033cef0d2295f2ee5db4caea7dc21d6f3f70d6effffdcfdf48803f88",
+  "object_sha256": "1f9238a3f1d43a1a8bab3998b2bcd716b5460a3fe681ca90b148c62e7274696a",
+  "checks": [
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -M 1400 -DElab.async=false -DwarningAsError=true -o supplier_chain.olean supplier_chain.lean",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py leanchecker supplier_chain",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -DwarningAsError=true supplier_chain_audit.lean",
+      "exit": 0,
+      "stdout": "'SupplierChain.mass' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

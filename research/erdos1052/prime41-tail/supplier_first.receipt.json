@@ -1,0 +1,27 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_blob": "8fdece182e9ee6dc7c20cc4f5014635cd90893c8",
+  "source_sha256": "9d85df52e0f34b77fffa11c5f2f62368c2d897bc1c7a397a0478fe17c1d073b8",
+  "object_sha256": "df9ff4609ba5592000d57ae2852821e3a441f0d074465c4012f3b624ac73e023",
+  "checks": [
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -M 1400 -DElab.async=false -DwarningAsError=true -o supplier_first.olean supplier_first.lean",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py leanchecker supplier_first",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -DwarningAsError=true supplier_first_audit.lean",
+      "exit": 0,
+      "stdout": "'SupplierFirst.exists_above' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
