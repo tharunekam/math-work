@@ -8,6 +8,7 @@ import sys
 
 LOADER = Path("research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py")
 RUNS = (
+    (48056704794, "w50-native-reflected-observers"),
     (48019401431, "w50-native-repaired-chart"),
     (48019095981, "w50-native-reflected-observers"),
     (48024236027, "w50-coordinate-observer-interface"),
