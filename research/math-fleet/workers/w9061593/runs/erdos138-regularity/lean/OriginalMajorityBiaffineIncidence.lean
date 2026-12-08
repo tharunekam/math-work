@@ -42,6 +42,8 @@ theorem majority_incidence_witnesses {X Y : Type*} [Fintype X] [Fintype Y]
     by_contra! small
     have h := Nat.mul_le_mul_right A.card small
     rw [Nat.add_mul] at h
+    have twice : 2*d*A.card=d*A.card+d*A.card := by ring
+    rw [twice] at budget
     omega
   refine ⟨G,fun _ hx => (mem_filter.mp hx).2,?_⟩
   intro y hy
