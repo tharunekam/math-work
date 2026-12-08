@@ -19,42 +19,42 @@ def core (q : Chart) (i j : Nat) : Int :=
 def spoke (q : Chart) (w i : Nat) : Int := (q.old++[q.fresh]).getD ((w/8^i)%8) 0
 
 def gram (q : Chart) : Int :=
-  let a:=q.core 0 1
-  let c:=q.core 0 2
-  let t:=a+c-q.core 1 2
+  let a:=core q 0 1
+  let c:=core q 0 2
+  let t:=a+c-core q 1 2
   4*a*c-t*t
 
 /-- The two-dimensional Gram projection yields this integral numerator for
-the squared distance between two outsiders; the denominator is q.gram. -/
+the squared distance between two outsiders; the denominator is (gram q). -/
 def link (q : Chart) (u v : Nat) : Int :=
-  let a:=q.core 0 1
-  let c:=q.core 0 2
-  let t:=a+c-q.core 1 2
-  let h:=(q.spoke u 0-q.spoke u 1)-(q.spoke v 0-q.spoke v 1)
-  let k:=(q.spoke u 0-q.spoke u 2)-(q.spoke v 0-q.spoke v 2)
+  let a:=core q 0 1
+  let c:=core q 0 2
+  let t:=a+c-core q 1 2
+  let h:=(spoke q u 0-spoke q u 1)-(spoke q v 0-spoke q v 1)
+  let k:=(spoke q u 0-spoke q u 2)-(spoke q v 0-spoke q v 2)
   c*h*h-t*h*k+a*k*k
 
 def squared (q : Chart) (u v w : Nat) (i j : Nat) : Int :=
   let arms := [u,v,w]
-  if j<8 then q.gram*q.core i j
-  else if i<8 then q.gram*q.spoke (arms.getD (j-8) 0) i
-  else q.link (arms.getD (i-8) 0) (arms.getD (j-8) 0)
+  if j<8 then (gram q)*core q i j
+  else if i<8 then (gram q)*spoke q (arms.getD (j-8) 0) i
+  else link q (arms.getD (i-8) 0) (arms.getD (j-8) 0)
 
 def pairs : List (Nat×Nat) := (List.range 11).flatMap (fun i=>
   ((List.range 11).filter (fun j=>decide (i<j))).map (fun j=>(i,j)))
 
 def counts (q : Chart) (u v w : Nat) (c : Nat) : Nat :=
-  (pairs.map fun p=>squared q u v w p.1 p.2).count (q.gram*q.old.getD c 0)
+  (pairs.map fun p=>squared q u v w p.1 p.2).count ((gram q)*q.old.getD c 0)
 
 def allowed (q : Chart) (u v : Nat) : Bool :=
-  (q.old++[q.fresh]).any fun d=>decide (q.gram*d=q.link u v)
+  (q.old++[q.fresh]).any fun d=>decide ((gram q)*d=link q u v)
 
 def ruled (q : Chart) (u v w : Nat) : Bool :=
-  u==v || v==w || w==u || !(q.allowed u v && q.allowed u w && q.allowed v w) ||
-    (List.range 4).any fun c=>decide (q.counts u v w c≤11)
+  u==v || v==w || w==u || !(allowed q u v && allowed q u w && allowed q v w) ||
+    (List.range 4).any fun c=>decide (counts q u v w c≤11)
 
-def check (q : Chart) : Bool := decide (0<q.gram) &&
-  (q.arms.all fun u=>q.arms.all fun v=>q.arms.all fun w=>q.ruled u v w)
+def check (q : Chart) : Bool := decide (0<(gram q)) &&
+  (q.arms.all fun u=>q.arms.all fun v=>q.arms.all fun w=>ruled q u v w)
 
 def charts : List Chart := [
   ⟨5507,0x6c2210282208288040000,[1,3,4,7],9,[0x8130d1,0x880699,0xe3242,0x11960a,0x65c0ca,0x6c885a]⟩,
@@ -77,7 +77,7 @@ set_option maxHeartbeats 15000000
 theorem all_checked : charts.all check=true := by decide +kernel
 
 theorem ruled_of_mem {q : Chart} (listed : q∈charts) {u v w : Nat}
-    (hu : u∈q.arms) (hv : v∈q.arms) (hw : w∈q.arms) : q.ruled u v w=true := by
+    (hu : u∈q.arms) (hv : v∈q.arms) (hw : w∈q.arms) : ruled q u v w=true := by
   have h := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp all_checked q listed)).2
   exact List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp h u hu) v hv) w hw
 
