@@ -1,0 +1,119 @@
+name: W117 verify two new original-only V21 historical exclusions
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-v21-original-only.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-v21-original-only
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+  SOURCE_COMMIT: ba90f1e2dcd8a691a9cfae2a26e9a0696f3603d1
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        terminal: [2010, 1004]
+    env:
+      TERMINAL: ${{ matrix.terminal }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ba90f1e2dcd8a691a9cfae2a26e9a0696f3603d1
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Independently regenerate exact original and sparse RUP tape
+        run: |
+          set -euo pipefail
+          cd evidence
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          node "$MATH_DIR/verification/composition/v21-original-only.cjs" "$MATH_DIR" "$TERMINAL" "$RUNNER_TEMP/v21-repro" > "$RUNNER_TEMP/v21-replay.json"
+          cmp "$MATH_DIR/verification/v21-kernels/V21Terminal$TERMINAL.lean" "$RUNNER_TEMP/v21-repro/V21Terminal$TERMINAL.lean"
+          python3 - "$MATH_DIR/verification/v21-kernels/$TERMINAL-replay.json" "$RUNNER_TEMP/v21-replay.json" <<'PY'
+          import json, sys
+          a,b=map(lambda p:json.load(open(p)),sys.argv[1:])
+          for key in ("terminal","guard","seed_rows","seed_ids","original_origins","original_origin_ids","learned_rows","sparse_steps","sparse_hints","original_only_replay","sparse_exact_guard_replay","conditional_dependencies","source_bytes"):
+              assert a[key]==b[key],key
+          assert b["original_only_replay"] and b["sparse_exact_guard_replay"] and not b["conditional_dependencies"]
+          PY
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Ordinary Lean kernel check
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          out="$RUNNER_TEMP/v21-receipts"
+          mkdir -p "$out"
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/coverage/CaseTree.lean" "$math/sparse/SparseCore.lean" formal/
+          cp "$math/frontier/historical-cover/HistoricalMultiCore.lean" "$math/verification/v21-kernels/V21Terminal$TERMINAL.lean" formal/
+          cd formal
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalMultiCore; do
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done
+          module="V21Terminal$TERMINAL"
+          report="$out/$module.receipt"
+          echo "worker=$SOURCE_COMMIT dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+          lean --version >> "$report"
+          echo "lake env lean -DwarningAsError=true -o $module.olean $module.lean" >> "$report"
+          lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee -a "$report"
+          python3 "$math/sparse/check_axioms.py" "$report" excludes
+          sha256sum "$module.lean" "$module.olean" >> "$report"
+          echo exit_status=0 >> "$report"
+      - name: Persist only actual successful receipt on current numeric branch
+        if: always()
+        run: |
+          set -euo pipefail
+          cd evidence
+          module="V21Terminal$TERMINAL"
+          f="$RUNNER_TEMP/v21-receipts/$module.receipt"
+          test -f "$f" && grep -qx exit_status=0 "$f" || exit 0
+          dest="$MATH_DIR/verification/v21-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/v21-receipt-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            test "$(git rev-parse "$parent:$dest/$module.lean")" = "$(git rev-parse "$SOURCE_COMMIT:$dest/$module.lean")"
+            target="$dest/$module.receipt"
+            blob=$(git hash-object -w "$f")
+            if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then
+              test "$old" = "$blob"
+              exit 0
+            fi
+            git update-index --add --cacheinfo "100644,$blob,$target"
+            tree=$(git write-tree)
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "W117: preserve actual V21 terminal $TERMINAL ordinary Lean receipt")
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-V21-terminal-${{ matrix.terminal }}
+          path: ${{ runner.temp }}/v21-receipts/
+          retention-days: 30
