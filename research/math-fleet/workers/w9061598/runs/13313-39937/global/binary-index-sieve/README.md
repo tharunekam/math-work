@@ -1,0 +1,15 @@
+# Thirty-three excluded odd prime divisors of the binary index
+
+For a putative solution in either registered exact five- or six-repeat tuple, write the valuation of 2 as a=256m, where m is odd and divisible by 13. None of the 33 primes below divides m.
+
+3, 5, 7, 11, 19, 23, 29, 37, 41, 47, 53, 61, 73, 79, 83, 89, 101, 107, 127, 131, 137, 139, 149, 163, 173, 191, 193, 199, 223, 227, 229, 233, 251
+
+If p divides m, each factor of 2^(256p)+1 divides 2^a+1 because m/p is odd. The same holds at index 13p since p is distinct from 13. Every odd prime divisor of that binary factor must divide n. For every saturated prime c in {3,5,7,19,31}, a distinct existing source in {5,19,223,607,3967} already supplies c. An additional simple q with c dividing q+1 would supply a second c in the unitary-divisor sum, contradicting its exponent one in n. Therefore q must repeat. The recorded gcd with 10321(2^3328+1) excludes all the designated repeated primes, including every possible r dividing C.
+
+We scanned both dyadic orders 512p and 6656p for each of the 52 odd primes through 251 other than 13, with q=order*k+1 for 1≤k≤1000000. There were 60 actual prime hits. Forty-four across 27 possible p collide with a saturated c. The small witnesses each use exact trial division, modular powers, and an exact order test for every distinct prime dividing the order. All 44 are different. If the named tuple is relaxed, the number of extra repeats is at least the sum of the certified counts over p dividing m.
+
+Six further exclusions use integer factors indexed by the GAP FactInt Brent base-2 table, blob cb2f66c220a013e5d44b3295baf8f213e4c0f945 in gap-packages/FactInt, tables/brent/brfac2. For p=5,7,11,29 the factor Q is 2 modulo 3, so at least one prime divisor is 2 modulo 3; every prime factor is coprime to all designated repeats. For p=3 and 23 full Lucas primality trees for Q prove the corresponding clash modulo 7 and 5. The replay checks the table inputs by exact modular powers and gcds; their historical table labels are unnecessary for the argument. The numerical result is not a Lean checker verdict.
+
+Together with the separate 13² obstruction, these restrictions imply gcd(m,3)=1. In the 2706-name candidate pool for the sixteen-name rank-six forest, the only two labels with v2(ord_q(2))=9 have odd order parts 173156790753 and 435862234143; both are divisible by 3. Thus each divisor d of m other than 1 and 13 contributes a fresh primitive binary supplier of order 512d (Bang–Zsigmondy, with index ≥512). These primes are distinct from each other, from the registered repeats and named low pool, and from simples supplied as distinct sources elsewhere. The indices 1 and 13 stay within the previous counting baseline. Consequently there are at least tau(m)-2 additional distinct simple prime divisors in this forest, strengthening the previous two-new-prime conclusion whenever m has more than four divisors.
+
+Use `node verify.cjs` for the short stand-alone proof of every positive obstruction. Use `node find-witnesses.cjs` to repeat the more expensive bounded discovery; absences in those searches are never used to exclude an index.
