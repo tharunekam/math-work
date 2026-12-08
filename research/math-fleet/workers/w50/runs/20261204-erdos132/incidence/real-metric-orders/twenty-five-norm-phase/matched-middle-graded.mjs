@@ -1,3 +1,4 @@
+import {fixedDomainReplay} from "./matched-domain-search.mjs";
 import {readFileSync} from "node:fs";
 import {build,search} from "./seventeen-digit-lifts.mjs";
 import {cohort} from "./nineteen-digit-ten-lifts.mjs";
@@ -104,4 +105,5 @@ const groups=new Map();for(const line of readFileSync(file,"utf8").split(/\r?\n/
  groupPlacement(groups,T,U,code);
 }
 const rows=[...groups.values()].map(g=>[g.B,g.U,[...g.marks]]);
-console.log(JSON.stringify(replayGroups(size,mode,rows,t),null,2));
+const solver=process.argv.includes("--fixed-domains")?fixedDomainReplay:replayGroups;
+console.log(JSON.stringify(solver(size,mode,rows,t),null,2));
