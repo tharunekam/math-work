@@ -1,0 +1,98 @@
+{
+  "status": "ACCEPTED_SOURCE_BLOBS_AND_CHECKER_INPUTS_MATCH",
+  "observed_at": "2026-12-08 14:39:12 UTC",
+  "scope": "Authenticated source, checker and prerequisite comparison for existing PR #226118.",
+  "accepted_clean_commit": "c4408679f027f149a538b19532e0d8e19407f366",
+  "accepted_base": "cc864d17179da1aac30a1bbccd68ea9e6732e9e8",
+  "accepted_run": "https://github.com/tharunekam/math-work/actions/runs/48010742814",
+  "accepted_job": 147287788158,
+  "registered_fork_head": "a67c39dfbb1c1c106afd0db17b4436b79155c866",
+  "registered_fork_base": "755ff3f025a719213e19e8e4b0c920e986f2f7bb",
+  "canonical_main": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "synthetic_merge": "811c6b53543b981eadadb0d461cbba6f3ba92ff6",
+  "synthetic_merge_parents": [
+    "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+    "a67c39dfbb1c1c106afd0db17b4436b79155c866"
+  ],
+  "sources": [
+    {
+      "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean",
+      "git_blob": "cdee8a947b5807285b0800bb85ff051c98c31737",
+      "sha256": "c19239dad954f005c0fcd7de814af62475f8909b0801e26a06ddc6978526e193",
+      "utf8_bytes": 49777
+    },
+    {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+      "git_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+      "sha256": "ff371c011501904ee8c92efa96714c3bbf061ff84ac401d5a74716f8f02170a7",
+      "utf8_bytes": 8956
+    }
+  ],
+  "tree_checks": {
+    "tools_accepted_and_registered": "382ab64969732d3e5d94c6a547c68c66c92a8c3f",
+    "tools_current_canonical_and_synthetic": "63f94b9a6920e8c1dbf7a39dad227790b17eed60",
+    "current_tools_changes": [
+      "batch_lib.sh",
+      "batch_pr.sh",
+      "git_merge.sh",
+      "merger_loop.sh",
+      "merger_spacing.sh",
+      "merger_workers.sh",
+      "site_batch.sh",
+      "site_lane.sh"
+    ],
+    "data_accepted": "1a81b28afb457e0c6d66654a407d91f3a4baa0d6",
+    "data_registered": "3ec606f119287118e44a53c1d01a258db0367155",
+    "data_canonical_and_synthetic": "3566762407fb49417781d9668904c75f3df51934",
+    "data_difference_from_accepted": [
+      "settled_elsewhere"
+    ],
+    "data_names_read_by_lint_and_check_equal": {
+      "catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+      "extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+      "extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a"
+    },
+    "checker_files_equal": {
+      "check.sh": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+      "lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242",
+      "oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b"
+    }
+  },
+  "prerequisites_checked_byte_for_byte": [
+    {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.lean",
+      "git_blob": "0f08a6fc276a812a059e8c07fa232f53185b06e7",
+      "sha256": "197ba19a57ec2e7a1c1683fb12982b20240f9c063ed61871e895ffe9105b666d",
+      "imports": [
+        "FormalConjectures.ErdosProblems.«1191»"
+      ]
+    },
+    {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean",
+      "git_blob": "12cb7c65ad08cc3ad0584197ed1708ba1292f8d4",
+      "sha256": "849d0f7211fe6d18d240363b748cb30da86c38878c3c9706f8527aee9ed2b188",
+      "imports": [
+        "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2",
+        "Mathlib"
+      ]
+    }
+  ],
+  "external_pins": {
+    "lean": "4.33.1",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "separate_execution": {
+    "registered_head_run": "https://github.com/tharunekam/math-work/actions/runs/48080618376",
+    "status": "queued"
+  },
+  "official_batch": {
+    "public_head": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "native_pull_ref": "8afef55b0ace2769886d542934cc06bd4feaa49a",
+    "batch_source": "tools/batch_pr.sh checks REST head against fetched refs/pull/<n>/head and enumerates their git diff. The synthetic test merge has the full two-file tree. Await the batch verdict and verify each individual file on main."
+  }
+}
