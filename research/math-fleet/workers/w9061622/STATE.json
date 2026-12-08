@@ -6,7 +6,7 @@
   "status": "IN_PROGRESS",
   "generation": 17,
   "run_id": "w9061622-erdos552-leave-certificates",
-  "updated_at": "2026-12-08T08:31:59.521289+00:00",
+  "updated_at": "2026-12-08T08:59:22.763628+00:00",
   "coordination": "51765496e01d8f84cc57e4b05644e384942bf295",
   "predecessor_receipts": {
     "modules": 6,
@@ -99,11 +99,25 @@
       "commit": "c3c72fca31f119ee08f084aa3a42306e1553cf85",
       "path": "exterior-graph/TargetIntervalLeave.lean",
       "result": "For the actual target orders (k+c+1)^2 ≤ n < (k+c+3)^2, the leave of a regular C4-free host has degree at least 3k. The leave cannot contain an entire square component for k≥1. Thus the completed structural classification does not produce a missing target order."
+    },
+    {
+      "commit": "495034ba8d857ec35a26df609e69891b1bee0721",
+      "path": "verification/two-exterior/checker-receipt.json",
+      "result": "All 76 modules in the odd-square classification were independently rebuilt and their source blobs matched Git."
+    },
+    {
+      "commit": "3208bc79c61c5cd1f812fff7215229e0f4677190",
+      "path": "verification/graph59/finite-field-endpoint/full-replay-receipt.json",
+      "result": "All 24 original-dependency W103 modules replayed under stock Lean 4.33.1. The repaired EndpointUpperMathlib.exclude proves the prime endpoint impossibility for degree p+1 at order p²+p+1. Target emitted zero warnings. An unchanged dependency emitted one lint warning."
+    },
+    {
+      "commit": "dbead656cbac5ecb0253eab36377e1cb7a816482",
+      "path": "prime-leave/PrimeBandDegree.lean",
+      "result": "For all c,K there exist even k≥K and odd prime order p in the exact requested square interval for which every simple k-regular graph on Fin p with a vertex-transitive zero-codegree relation has a four-cycle. Eight native modules passed, with three standard axioms only."
     }
   ],
   "current_work": [
-    "Address the registered even regular-host interval using the exact positive linear bounds for leave degree. Identify an obstruction that applies inside this interval.",
-    "Complete a clean replay of the historical alternative finite-field endpoint argument under its original imports."
+    "Treat the remaining case of nontransitive zero-codegree relations at the scheduled prime order. Explicit regular C4-free graphs at some target orders have nontransitive leaves. A strongly regular graph obstruction may narrow the remaining class."
   ],
   "catalogue": {
     "root_proved": false,
