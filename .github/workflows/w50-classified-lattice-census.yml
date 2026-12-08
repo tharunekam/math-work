@@ -1,0 +1,51 @@
+name: W50 classified 15 and 16 site lattice census
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-classified-lattice-census.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/emit-later-lattice.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-later-lattice.py'
+permissions:
+  contents: read
+concurrency:
+  group: w50-classified-lattice-census
+  cancel-in-progress: true
+jobs:
+  grade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+          persist-credentials: false
+      - name: Install exact Lean release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          filename=lean-4.33.1-linux.tar.zst
+          release=https://github.com/leanprover/lean4/releases/download/v4.33.1
+          digest=$(gh api repos/leanprover/lean4/releases/tags/v4.33.1 --jq '.assets[] | select(.name == "lean-4.33.1-linux.tar.zst") | .digest')
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          sha=${digest#sha256:}
+          curl --fail --location --retry 3 "$release/$filename" -o "$RUNNER_TEMP/$filename"
+          echo "$sha  $RUNNER_TEMP/$filename" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$filename" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          echo "LEAN_RELEASE_SHA256=$sha" >> "$GITHUB_ENV"
+      - name: Check all seventeen classified coordinate sets
+        run: |
+          set -euo pipefail
+          asset=https://raw.githubusercontent.com/alonamit1729/planar-distance-sets/f60293a1805d5574a842e128c09d9d1d884dc78c/seven-distances/fifteen/result.json
+          curl --fail --location --retry 3 "$asset" -o "$RUNNER_TEMP/fifteen.json"
+          python3 -u "$PACKET/grade-later-lattice.py" "$RUNNER_TEMP/fifteen.json" "$RUNNER_TEMP/w50-1516" receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-actual-15-16-lattice-kernel
+          path: receipts
+          if-no-files-found: warn
