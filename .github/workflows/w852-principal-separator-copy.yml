@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: c4d7a31bce61143fca55a322edfe3a19c3fbd8c5
+      PROOF_SHA: a5ced848c306c1888c4d1b2028d0e65710a8ceb4
       EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -26,6 +26,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/lefttosolve/erdos-601/ordinal-quotients-and-intervals/
+            /research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean
             /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
             /research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean
             /research/lefttosolve/oeis-a271648/checker/elan-init.sh
@@ -123,7 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           cp evidence/"$SOURCE"/*.lean stage/
-          cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/{Ray,HomogeneousPairs}.lean stage/
+          cp evidence/research/lefttosolve/erdos-601/verified-ordinal-families/{Ray,HomogeneousPairs,FiniteNeighbors}.lean stage/
           cp point-evidence/research/lefttosolve/erdos-601/point-partitions/{FiberwiseLex,ConstantOrderCopy,HomogeneousOrdinalProducts}.lean stage/
           test "$(git -C hajnal-evidence rev-parse HEAD)" = 5bfa86972206d6a3ac46e065ae04dbdabf09b300
           cp hajnal-evidence/research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings/{BoundedFreeReservoir.lean,BoundedFreeUnion.lean,BoundedMapFreeSet.lean,CountableForwardHull.lean,CountableMapColoring.lean,CountableMapFreeSet.lean,HajnalBoundedFreeSet.lean,IndexedMapColoring.lean,SingularFreeReservoir.lean,SingularFreeRows.lean,SingularMappingCardinals.lean} stage/
@@ -148,7 +149,10 @@ jobs:
           cp "$new/PruningRealization.lean" stage/
           test "$(git hash-object "$new/FirstLimitPathGame.lean")" = "f284f26479e68b1c48dc708410c170cd355d75bf"
           cp "$new/FirstLimitPathGame.lean" stage/
-          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence AdaptivePathGame FirstLimitPathGame
+          test "$(git hash-object stage/FiniteNeighbors.lean)" = "1201a49be303becbc45bb9cf0335b1d42ba294d9"
+          test "$(git hash-object "$new/FiniteHorizonMultiplicity.lean")" = "4550c3743a50fac59025db96168ada4ae83518e3"
+          cp "$new/FiniteHorizonMultiplicity.lean" stage/
+          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence AdaptivePathGame FirstLimitPathGame FiniteHorizonMultiplicity
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
