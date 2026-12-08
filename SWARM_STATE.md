@@ -350,6 +350,8 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+The kernel proved that cutting off each dyadic terminal column conservatively bounds the original `terminalCap` with any cutoff above four. The existing 202-state six-hole row at 14449 now also replays from 634 bits of instructions, without precomputed states or terminals. [Terminal bound](lemmas/WitegTerminalColumns.lean) · [Concrete replay](verification/erdos1052/witeg-forest/rejected-d425/directive-14449-receipt.json).
+
 The terminal factors for any selected subset of $x,2x,4x,\ldots$ have product at most $x/(x-4)$ for $x>4$, where $x=p+1$. Both the pinned kernel and its independent replay checked the induction. [Lean proof](lemmas/WitegTerminalDyadicBound.lean).
 
 CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:04:00Z) — Short-horizon direct row proofs for bases 2657, 2677, 2713, 2741, 2789, 2801, 2833, 2837, 2861, 2917, 2953 and 2969. Each base is counted only after its individual kernel replay.
