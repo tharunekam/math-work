@@ -1,6 +1,6 @@
 # Searching for a fifth row by signed products of four square roots
 
-Let five distinct integer columns be selected from one of the four-by-six square-additive grids collected by Thomas Egense and Jarek Urpala. A fifth rational row is an offset t for which all five t+c are rational squares. Write their nonnegative roots as x_i=u_i/q. All roots have the same reduced denominator: an integer shift of a fraction with reduced denominator q² has the same reduced denominator. Zero and negative offsets are allowed. A rational row extending five of the columns would suffice for the original natural-number problem after square scaling and a common translation of the two sets in opposite directions.
+Let five distinct integer columns be selected from one of the four-by-six square-additive grids collected by Thomas Egense and Uoti Urpala. A fifth rational row is an offset t for which all five t+c are rational squares. Write their nonnegative roots as x_i=u_i/q. All roots have the same reduced denominator: an integer shift of a fraction with reduced denominator q² has the same reduced denominator. Zero and negative offsets are allowed. A rational row extending five of the columns would suffice for the original natural-number problem after square scaling and a common translation of the two sets in opposite directions.
 
 ## From prime powers to disjoint products
 

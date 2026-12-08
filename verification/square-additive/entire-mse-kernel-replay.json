@@ -1,0 +1,1223 @@
+{
+  "repository": "tharunekam/math-work",
+  "source_commit": "b9c128a444d2b65a2fd8bd8c04487ace4a6c9fba",
+  "capstone": "lemmas.LocalFourCycle",
+  "additional_roots": [
+    "lemmas.AssignedFourCycle",
+    "lemmas.DominantBlock",
+    "lemmas.EdgeMultiplicativeRelation",
+    "lemmas.FiveColumnEvenHeight",
+    "lemmas.FiveColumnHeight",
+    "lemmas.FiveRootSigns",
+    "lemmas.FourBlockProducts",
+    "lemmas.FourCycleInversion",
+    "lemmas.FourFactorDenominators",
+    "lemmas.FourProductElimination",
+    "lemmas.ProjectiveMask00To3F",
+    "lemmas.ProjectiveMask40To7F",
+    "lemmas.ProjectiveMask80ToBF",
+    "lemmas.ProjectiveMaskC0ToFF",
+    "lemmas.ProjectiveMaskData",
+    "lemmas.ProjectiveMaskThreshold",
+    "lemmas.SquareAdditiveFactorPairs",
+    "lemmas.SquareDenominatorBound",
+    "lemmas.SquareDenominatorHeight",
+    "lemmas.SquareDivisorElimination",
+    "lemmas.SquareEvenDenominator",
+    "lemmas.SquareRootCongruences",
+    "lemmas.ThreeOddBlocksHeight"
+  ],
+  "started_utc": "2026-12-08T07:14:54.845524+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "leanchecker_binary_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "LEAN_PATH": ".",
+  "method": "Resolve all local imports against the immutable Git tree. Verify every source's Git blob and SHA-256. Compile in topological order in a newly created directory with no preexisting objects, then independently replay each object with leanchecker.",
+  "module_count": 24,
+  "modules": [
+    {
+      "module": "lemmas.EdgeMultiplicativeRelation",
+      "path": "lemmas/EdgeMultiplicativeRelation.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "7a46fb2917d42a4097313edcee7246573d90719b",
+      "source_sha256": "9a0f1304d3f9f5ec237b4c2983c39007ad9cbcd7a2eec3c636db426954eacb87",
+      "source_bytes": 8938,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/EdgeMultiplicativeRelation.olean",
+          "lemmas/EdgeMultiplicativeRelation.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.569,
+        "stdout": [
+          "'SquareAdditiveSearch.Multiplicative.splitSquaredFactors' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.coprimeFromSeparation' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.balancedProduct' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.reducedRatioDivides' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.splitRootEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.splitHalvedRootEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.Multiplicative.balancedReducedDivides' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "0f82f5c5eb7ed671b333e10fcda4e6441671dc6b3bf3ab6ee68f679a9d2bf500",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.EdgeMultiplicativeRelation"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.629,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMaskData",
+      "path": "lemmas/ProjectiveMaskData.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "9ebe26ad28c9f9f4a93e844d96dcf38a2d6709df",
+      "source_sha256": "8865b1bd4685545a868b8b4b2cd1fb3b3da18fe3d48be13d5833362f3d71edd6",
+      "source_bytes": 6156,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMaskData.olean",
+          "lemmas/ProjectiveMaskData.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 5.057,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "aaf243bc294374a261ea704912a4e70b2589316a60a3c3530e3b9a21cc9905e5",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMaskData"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.645,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMask00To3F",
+      "path": "lemmas/ProjectiveMask00To3F.lean",
+      "imports": [
+        "lemmas.ProjectiveMaskData"
+      ],
+      "git_blob": "4dc4c9708f2bb92e5db6c582ac7360cb6733e023",
+      "source_sha256": "227628865eeefd26220973404083f6935554a28ce122ef045abe06f45c41931d",
+      "source_bytes": 439,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMask00To3F.olean",
+          "lemmas/ProjectiveMask00To3F.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.927,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "ec7e14fb43e30982542b877955664326c225edcdd9ac51b5121b600ead70da44",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMask00To3F"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.617,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMask40To7F",
+      "path": "lemmas/ProjectiveMask40To7F.lean",
+      "imports": [
+        "lemmas.ProjectiveMaskData"
+      ],
+      "git_blob": "968f14a303bf052c6127edc2912a07b9b2319a0f",
+      "source_sha256": "fce16ef7b154ee3340c562199d7c8a50bc220def6413e9c9d70b4680783b5c66",
+      "source_bytes": 439,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMask40To7F.olean",
+          "lemmas/ProjectiveMask40To7F.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 4.575,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "e190acf1f29c06f3a402e4fc73a59c3fd3d826a336ec547d2677c0ac0dce7c26",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMask40To7F"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.82,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMask80ToBF",
+      "path": "lemmas/ProjectiveMask80ToBF.lean",
+      "imports": [
+        "lemmas.ProjectiveMaskData"
+      ],
+      "git_blob": "6af66a9bfc609fcd0348e02000281d1d84833df8",
+      "source_sha256": "6d660a4a0d975edc002ec0d6f2662f0d85b608571500437be19280699983ed97",
+      "source_bytes": 443,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMask80ToBF.olean",
+          "lemmas/ProjectiveMask80ToBF.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.077,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "e3e60cf6735305fb0e67e314cd1e1db61351368373c07e4361d84aa29990aba5",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMask80ToBF"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.811,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMaskC0ToFF",
+      "path": "lemmas/ProjectiveMaskC0ToFF.lean",
+      "imports": [
+        "lemmas.ProjectiveMaskData"
+      ],
+      "git_blob": "5fe441d8425eb0bcbfd2073920987b9ddc2eda9d",
+      "source_sha256": "ff5b6b3e147617d1cb9ef0b70cb6474cd3369eb1f62a0c4263c907553cd6abbc",
+      "source_bytes": 447,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMaskC0ToFF.olean",
+          "lemmas/ProjectiveMaskC0ToFF.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.914,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "d3349d7385b69239117fc47646493a5be5f5ac82463fdde5d6f74f6170273819",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMaskC0ToFF"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 4.851,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ProjectiveMaskThreshold",
+      "path": "lemmas/ProjectiveMaskThreshold.lean",
+      "imports": [
+        "lemmas.ProjectiveMask00To3F",
+        "lemmas.ProjectiveMask40To7F",
+        "lemmas.ProjectiveMask80ToBF",
+        "lemmas.ProjectiveMaskC0ToFF"
+      ],
+      "git_blob": "87615a2cc6a0d3ef5058fe608268179dcd2973c9",
+      "source_sha256": "8cd7b852cb2247a1234c1cf84a8957c39948d957cc71b95b43cc36b7a2537598",
+      "source_bytes": 6667,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ProjectiveMaskThreshold.olean",
+          "lemmas/ProjectiveMaskThreshold.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.387,
+        "stdout": [
+          "'SquareAdditiveSearch.ProjectiveMasks.missingQuadrant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.ProjectiveMasks.ninePatternExample' depends on axioms: [propext]",
+          "'SquareAdditiveSearch.ProjectiveMasks.uniformFourCycle' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "c456609a27b0b57e50dfb8483b2b7939cede9e4326a6a14de12043760675b1ab",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ProjectiveMaskThreshold"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.233,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.AssignedFourCycle",
+      "path": "lemmas/AssignedFourCycle.lean",
+      "imports": [
+        "lemmas.EdgeMultiplicativeRelation",
+        "lemmas.ProjectiveMaskThreshold"
+      ],
+      "git_blob": "30c387ebf8c84a5304c28bdf8d42b264606e82d8",
+      "source_sha256": "4de44d8ce90ca12f637e544fedbea115bc070a0cf1c0bf0c767128b870d12aee",
+      "source_bytes": 4932,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/AssignedFourCycle.olean",
+          "lemmas/AssignedFourCycle.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.067,
+        "stdout": [
+          "'SquareAdditiveSearch.ProjectiveMasks.pointwiseProducts' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.ProjectiveMasks.fourEdgeDivisors' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.ProjectiveMasks.supportEightDivisorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "a5dd35caa764560a9cb4b617dbe3a4152af089b38d43360b91050a6a1e44f538",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.AssignedFourCycle"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.49,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.LocalFourCycle",
+      "path": "lemmas/LocalFourCycle.lean",
+      "imports": [
+        "lemmas.AssignedFourCycle"
+      ],
+      "git_blob": "207e8b946fee69a62c712d6f16dfe9047bf1a4f6",
+      "source_sha256": "ced2c88c3599a3a78882d87cf9ffb0eb3dd714bb44fa4798769ee880edfb6073",
+      "source_bytes": 6706,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/LocalFourCycle.olean",
+          "lemmas/LocalFourCycle.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.446,
+        "stdout": [
+          "'SquareAdditiveSearch.ProjectiveMasks.allocationFromLocal' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.ProjectiveMasks.localSupportEightDivisorLaw' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "2edda41a5a4d08d557a9328a05e2b0e7e2c2a5e71819eacb7872b21b88378082",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.LocalFourCycle"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.663,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.DominantBlock",
+      "path": "lemmas/DominantBlock.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "fcb0b4fa2fd104fd50f8521457ffb693cf0f45f7",
+      "source_sha256": "37a01860afb3aaef6526995cafb62847fd052fb51868ac6918624d8dcd3a5f73",
+      "source_bytes": 3402,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/DominantBlock.olean",
+          "lemmas/DominantBlock.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.693,
+        "stdout": [
+          "'SquareAdditiveSearch.common_root_block_bound' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "6fd244134b53d43f9a20d9ab6ea78c6bd72cb2f6779f69338d22217965373513",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.DominantBlock"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.583,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FiveRootSigns",
+      "path": "lemmas/FiveRootSigns.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "0b3ee1b265aa8a74d4ef89acc886c4e458d9c2ba",
+      "source_sha256": "b7643ba8b35b7bed074b4d68ba99e9bd53c4107808c1e23c5d36a805f6627171",
+      "source_bytes": 4368,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FiveRootSigns.olean",
+          "lemmas/FiveRootSigns.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.889,
+        "stdout": [
+          "'SquareAdditiveSearch.five_roots_same_partition' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "0052327ccc908247f74e5685747d3251c56ccbc372c7b8e28131d7ef98323f95",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FiveRootSigns"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.724,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareAdditiveFactorPairs",
+      "path": "lemmas/SquareAdditiveFactorPairs.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "9d7f1810f1b77b16d1d4be1b9ce58f34acebe2e8",
+      "source_sha256": "67bba62082ef636479a85aa89917fd1022b82884b073bffbeabd4e51813eb81e",
+      "source_bytes": 7593,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareAdditiveFactorPairs.olean",
+          "lemmas/SquareAdditiveFactorPairs.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 3.081,
+        "stdout": [
+          "'SquareAdditiveSearch.canonicalFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.primePowerSigned' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.denominatorTwoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.mem_rowCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "59d9b23dbf51f88fc32e136250c569dc418b2465559f899568a03b650296ed09",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareAdditiveFactorPairs"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.431,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareDenominatorHeight",
+      "path": "lemmas/SquareDenominatorHeight.lean",
+      "imports": [
+        "lemmas.SquareAdditiveFactorPairs"
+      ],
+      "git_blob": "075514ea1179fe416310905183f75d14849d14d2",
+      "source_sha256": "dbb5d07a16d94eb11a50de6f9c7b161c5f17e204560e559ddf885cca9bc4f878",
+      "source_bytes": 3993,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareDenominatorHeight.olean",
+          "lemmas/SquareDenominatorHeight.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.804,
+        "stdout": [
+          "'SquareAdditiveSearch.downwardOffsetIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.denominatorHeightBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.highRootOfCollision' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "5c2101b0209ac78298704daa85ea01dff2218db1ec7a3f66bcca72654cc4a056",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareDenominatorHeight"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.256,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareDenominatorBound",
+      "path": "lemmas/SquareDenominatorBound.lean",
+      "imports": [
+        "lemmas.DominantBlock",
+        "lemmas.SquareAdditiveFactorPairs"
+      ],
+      "git_blob": "57b3457c362ca552ae944d428af385164caa7ac9",
+      "source_sha256": "41a9becf48fbfc0b54cad703db6002a4f239968bfb208d506bd5bb49288100a4",
+      "source_bytes": 2731,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareDenominatorBound.olean",
+          "lemmas/SquareDenominatorBound.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.444,
+        "stdout": [
+          "'SquareAdditiveSearch.dominant_denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.pure_prime_power_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "783650e29ad696c11a4d821a147a0d6837d2c6ea09209e3c2ba73236d034107c",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareDenominatorBound"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.947,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareEvenDenominator",
+      "path": "lemmas/SquareEvenDenominator.lean",
+      "imports": [
+        "lemmas.SquareDenominatorBound"
+      ],
+      "git_blob": "b49687d0fe0887869137c81d39d970f3258301e9",
+      "source_sha256": "b0c50a84b860a28f96a38fd4849721f64b4bc8a65f16ac9edac535d2f23ee4ed",
+      "source_bytes": 4955,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareEvenDenominator.olean",
+          "lemmas/SquareEvenDenominator.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.294,
+        "stdout": [
+          "'SquareAdditiveSearch.twoPowerSigned' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.even_denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.halfFactorAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "7c731c8cea39804cd369eadd63920a924b3b7a36500be64c797b099f05bac8cc",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareEvenDenominator"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.782,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareRootCongruences",
+      "path": "lemmas/SquareRootCongruences.lean",
+      "imports": [
+        "lemmas.SquareEvenDenominator"
+      ],
+      "git_blob": "db6ebf9a4a0fec12be0710e2a73dab25dfff4c8d",
+      "source_sha256": "87fc5ef3ee50096b1553a679d48bac4ac26b08a89497a1b1e4ca4545791457e3",
+      "source_bytes": 5515,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareRootCongruences.olean",
+          "lemmas/SquareRootCongruences.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.78,
+        "stdout": [
+          "'SquareAdditiveSearch.oddSquareSigns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.evenSquareSigns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.intDvdProductOfPairwise' depends on axioms: [propext, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "e5e835f47d5cdb11576dfa95128abd38a6d865e812512d21bffe5247ef94aba3",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareRootCongruences"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.576,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FiveColumnHeight",
+      "path": "lemmas/FiveColumnHeight.lean",
+      "imports": [
+        "lemmas.FiveRootSigns",
+        "lemmas.SquareDenominatorHeight",
+        "lemmas.SquareRootCongruences"
+      ],
+      "git_blob": "1b002ae10941d552ca26a74a1906edab16f5c9af",
+      "source_sha256": "4d1264305500b3cd44a13153236c21ab4bbcf15b1f5776ed1cf787504ec75ccf",
+      "source_bytes": 3603,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FiveColumnHeight.olean",
+          "lemmas/FiveColumnHeight.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.402,
+        "stdout": [
+          "'SquareAdditiveSearch.five_roots_product_collision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.five_column_denominator_height' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "96fc6e33a2313fa325f71b6baa3b2b241f912721e10dc8ee6226a45dc80a9017",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FiveColumnHeight"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.52,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FiveColumnEvenHeight",
+      "path": "lemmas/FiveColumnEvenHeight.lean",
+      "imports": [
+        "lemmas.FiveColumnHeight"
+      ],
+      "git_blob": "6c58952fa84d4165527087171ab055cd33f3ba4f",
+      "source_sha256": "7548c8d1c9c74e73df2378e8ad62f9811e61e2b3f296ae740477b54aeb50b1bc",
+      "source_bytes": 6677,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FiveColumnEvenHeight.olean",
+          "lemmas/FiveColumnEvenHeight.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.825,
+        "stdout": [
+          "'SquareAdditiveSearch.Mixed.evenTwoOddFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.Mixed.twiceThreeOddFactors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "605b38d52b45f3b0b445efdada9949bf908906253d22da0cf9ce3ed2b0a6333c",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FiveColumnEvenHeight"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.263,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FourBlockProducts",
+      "path": "lemmas/FourBlockProducts.lean",
+      "imports": [
+        "lemmas.FiveRootSigns",
+        "lemmas.SquareRootCongruences"
+      ],
+      "git_blob": "fd49670d85c92b775802b8ca712d5942dbdb12c9",
+      "source_sha256": "1eda95783ba43febce93b1de5d46a5918264afdec406b3f2cf4d751e5c46c015",
+      "source_bytes": 8450,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FourBlockProducts.olean",
+          "lemmas/FourBlockProducts.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.21,
+        "stdout": [
+          "'SquareAdditiveSearch.signedMod_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.four_block_product_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.integralDoubledNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "eea43ec5b77bb81208ad57b15eb62f6a4b52a5fda5815d2402cf4db4dc307c77",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FourBlockProducts"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.511,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FourCycleInversion",
+      "path": "lemmas/FourCycleInversion.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "de618de924e21ae95d932b22cb29faeb28845215",
+      "source_sha256": "c7e5833f1788995b81f4e6a008ce9c40d1de2bf4e932e9657e6b29473f74a1c4",
+      "source_bytes": 1803,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FourCycleInversion.olean",
+          "lemmas/FourCycleInversion.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 4.339,
+        "stdout": [
+          "'SquareAdditiveSearch.FourCycle.cycleIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.FourCycle.cycleSieve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.FourCycle.cycleInverse' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "a439074f52be55794dff2e4de49dc017f44b197d0ddb008543283428bcb17525",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FourCycleInversion"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.962,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.ThreeOddBlocksHeight",
+      "path": "lemmas/ThreeOddBlocksHeight.lean",
+      "imports": [
+        "lemmas.FiveColumnHeight"
+      ],
+      "git_blob": "6a4d07a5dd2bb31b9b5c06e61f02319485576511",
+      "source_sha256": "9a1c3f00a35e723ed16106df77a6eceb114c290ef054024ecc4a3798a5ebe9fe",
+      "source_bytes": 4332,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/ThreeOddBlocksHeight.olean",
+          "lemmas/ThreeOddBlocksHeight.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.96,
+        "stdout": [
+          "'SquareAdditiveSearch.three_odd_prime_power_height' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "619bba06e6315550d74aa3f244dfa75699b7cc675fd55e1dfef6d91e9d8b72cb",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.ThreeOddBlocksHeight"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.024,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FourFactorDenominators",
+      "path": "lemmas/FourFactorDenominators.lean",
+      "imports": [
+        "lemmas.FourBlockProducts",
+        "lemmas.ThreeOddBlocksHeight"
+      ],
+      "git_blob": "714473dbcc21f9770d3f6c344a1e91d675a58b02",
+      "source_sha256": "5fc746749cc4391aa08a152b88827f7be34a00f15f02b62c2e0a096feced2e7f",
+      "source_bytes": 8010,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FourFactorDenominators.olean",
+          "lemmas/FourFactorDenominators.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.722,
+        "stdout": [
+          "'SquareAdditiveSearch.FourFactors.fourOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.FourFactors.doubledFourOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.FourFactors.evenThreeOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "ae21f0f615c66e5ff0cb353499d86e0f7a56bcfcdcbdf74ee0905643d01ce8ec",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FourFactorDenominators"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.735,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.FourProductElimination",
+      "path": "lemmas/FourProductElimination.lean",
+      "imports": [
+        "Init"
+      ],
+      "git_blob": "b2e083c80743e8049b9fac187cc541a1e563a8c3",
+      "source_sha256": "a259d2f2b1dceeed6d538126d1f28bf5a7fe2fc0613ecae48310cc14dc83021e",
+      "source_bytes": 1979,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/FourProductElimination.olean",
+          "lemmas/FourProductElimination.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.918,
+        "stdout": [
+          "'SquareAdditiveSearch.FourProduct.squareDvdSquare' depends on axioms: [propext, Quot.sound]",
+          "'SquareAdditiveSearch.FourProduct.integralCompanion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'SquareAdditiveSearch.FourProduct.offsetEquation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "d45f43e27a90181d5b6ae5f0d5425bdba2776ec1d7a3bf7afdee1151e066d4e3",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.FourProductElimination"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.965,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "lemmas.SquareDivisorElimination",
+      "path": "lemmas/SquareDivisorElimination.lean",
+      "imports": [
+        "lemmas.SquareDenominatorBound"
+      ],
+      "git_blob": "efbb35cfd705a7a9a2c596b05496a40604e682ff",
+      "source_sha256": "7bd5062176f4b496fdf20262896f5564ba04b98ae866afd0fc774847b0a1f57f",
+      "source_bytes": 3955,
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "700",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SquareDivisorElimination.olean",
+          "lemmas/SquareDivisorElimination.lean"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.668,
+        "stdout": [
+          "'SquareAdditiveSearch.denominator_divisor_equations' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "0ea8d91b2a6381330038b5a39ddb747b9082a4a56907459d2fc5d9229e5d888f",
+      "replay": {
+        "argv": [
+          "leanchecker",
+          "lemmas.SquareDivisorElimination"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 0.661,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ],
+  "completed_utc": "2026-12-08T07:16:30.760788+00:00",
+  "completed_modules": 24,
+  "requested_source_commit": "4524b2d5c459e08cd215c529c72f996714c39eb1",
+  "source_equivalence": {
+    "original_build_commit": "b9c128a444d2b65a2fd8bd8c04487ace4a6c9fba",
+    "requested_immutable_commit": "4524b2d5c459e08cd215c529c72f996714c39eb1",
+    "identical_lemmas_tree": "6d9edc56685b7d5e9b8cef6e790113c60d75d0c7",
+    "comparison": "git rev-parse COMMIT:lemmas at each commit; git ls-tree -r of the requested commit, and Git-blob/SHA-256 recomputation from files in the clean build directory."
+  },
+  "axiom_audit": {
+    "public_theorem_count": 77,
+    "public_theorems": [
+      "SquareAdditiveSearch.ProjectiveMasks.pointwiseProducts",
+      "SquareAdditiveSearch.ProjectiveMasks.fourEdgeDivisors",
+      "SquareAdditiveSearch.ProjectiveMasks.supportEightDivisorLaw",
+      "SquareAdditiveSearch.common_root_block_bound",
+      "SquareAdditiveSearch.Multiplicative.coprimeFromSeparation",
+      "SquareAdditiveSearch.Multiplicative.splitSquaredFactors",
+      "SquareAdditiveSearch.Multiplicative.splitRootEdge",
+      "SquareAdditiveSearch.Multiplicative.splitHalvedRootEdge",
+      "SquareAdditiveSearch.Multiplicative.balancedProduct",
+      "SquareAdditiveSearch.Multiplicative.reducedRatioDivides",
+      "SquareAdditiveSearch.Multiplicative.balancedReducedDivides",
+      "SquareAdditiveSearch.Mixed.evenTwoOddFactors",
+      "SquareAdditiveSearch.Mixed.twiceThreeOddFactors",
+      "SquareAdditiveSearch.five_roots_product_collision",
+      "SquareAdditiveSearch.five_column_denominator_height",
+      "SquareAdditiveSearch.signedMod_relative",
+      "SquareAdditiveSearch.five_roots_same_partition",
+      "SquareAdditiveSearch.signedMod_product",
+      "SquareAdditiveSearch.four_block_dichotomy",
+      "SquareAdditiveSearch.four_block_product_dichotomy",
+      "SquareAdditiveSearch.integralDoubledNumerator",
+      "SquareAdditiveSearch.FourCycle.cycleIdentities",
+      "SquareAdditiveSearch.FourCycle.cycleSieve",
+      "SquareAdditiveSearch.FourCycle.cycleInverse",
+      "SquareAdditiveSearch.FourFactors.fourOddCollision",
+      "SquareAdditiveSearch.FourFactors.doubledFourOddCollision",
+      "SquareAdditiveSearch.FourFactors.evenThreeOddCollision",
+      "SquareAdditiveSearch.FourProduct.squareDvdSquare",
+      "SquareAdditiveSearch.FourProduct.productDifference",
+      "SquareAdditiveSearch.FourProduct.integralCompanion",
+      "SquareAdditiveSearch.FourProduct.offsetEquation",
+      "SquareAdditiveSearch.ProjectiveMasks.allocationFromLocal",
+      "SquareAdditiveSearch.ProjectiveMasks.localSupportEightDivisorLaw",
+      "SquareAdditiveSearch.ProjectiveMasks.batch0",
+      "SquareAdditiveSearch.ProjectiveMasks.batch1",
+      "SquareAdditiveSearch.ProjectiveMasks.batch2",
+      "SquareAdditiveSearch.ProjectiveMasks.batch3",
+      "SquareAdditiveSearch.ProjectiveMasks.batch4",
+      "SquareAdditiveSearch.ProjectiveMasks.batch5",
+      "SquareAdditiveSearch.ProjectiveMasks.batch6",
+      "SquareAdditiveSearch.ProjectiveMasks.batch7",
+      "SquareAdditiveSearch.ProjectiveMasks.batch8",
+      "SquareAdditiveSearch.ProjectiveMasks.batch9",
+      "SquareAdditiveSearch.ProjectiveMasks.batch10",
+      "SquareAdditiveSearch.ProjectiveMasks.batch11",
+      "SquareAdditiveSearch.ProjectiveMasks.batch12",
+      "SquareAdditiveSearch.ProjectiveMasks.batch13",
+      "SquareAdditiveSearch.ProjectiveMasks.batch14",
+      "SquareAdditiveSearch.ProjectiveMasks.batch15",
+      "SquareAdditiveSearch.ProjectiveMasks.geometry",
+      "SquareAdditiveSearch.ProjectiveMasks.missingQuadrant",
+      "SquareAdditiveSearch.ProjectiveMasks.ninePatternExample",
+      "SquareAdditiveSearch.ProjectiveMasks.switchQuadrant",
+      "SquareAdditiveSearch.ProjectiveMasks.uniformFourCycle",
+      "SquareAdditiveSearch.mem_factorPairs",
+      "SquareAdditiveSearch.twoSquares",
+      "SquareAdditiveSearch.denominatorTwoSquares",
+      "SquareAdditiveSearch.squareTest_iff",
+      "SquareAdditiveSearch.mem_rowCandidates",
+      "SquareAdditiveSearch.canonicalFactors",
+      "SquareAdditiveSearch.primePowerSigned",
+      "SquareAdditiveSearch.clearedGapFactors",
+      "SquareAdditiveSearch.dominant_denominator_bound",
+      "SquareAdditiveSearch.pure_prime_power_cap",
+      "SquareAdditiveSearch.downwardOffsetIdentity",
+      "SquareAdditiveSearch.boundedDownwardOffset",
+      "SquareAdditiveSearch.denominatorHeightBound",
+      "SquareAdditiveSearch.highRootOfCollision",
+      "SquareAdditiveSearch.eliminate_orientations",
+      "SquareAdditiveSearch.denominator_divisor_equations",
+      "SquareAdditiveSearch.twoPowerSigned",
+      "SquareAdditiveSearch.even_denominator_bound",
+      "SquareAdditiveSearch.halfFactorAllocation",
+      "SquareAdditiveSearch.oddSquareSigns",
+      "SquareAdditiveSearch.evenSquareSigns",
+      "SquareAdditiveSearch.intDvdProductOfPairwise",
+      "SquareAdditiveSearch.three_odd_prime_power_height"
+    ],
+    "source_sha256": "620e3aede16d08bfa92a330747756e7e667eac32734ac221d3ca1c8f18fe7873",
+    "object_sha256": "75557b54484ccbf6e2979f29cb319cd420918e157af1c632c3c1915c50ccf700",
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compile": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M",
+        "700",
+        "-DwarningAsError=true",
+        "-o",
+        "MseAxiomAudit.olean",
+        "MseAxiomAudit.lean"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.465,
+      "stdout": [
+        "'SquareAdditiveSearch.ProjectiveMasks.pointwiseProducts' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.fourEdgeDivisors' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.supportEightDivisorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.common_root_block_bound' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.coprimeFromSeparation' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.splitSquaredFactors' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.splitRootEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.splitHalvedRootEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.balancedProduct' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.reducedRatioDivides' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Multiplicative.balancedReducedDivides' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.Mixed.evenTwoOddFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.Mixed.twiceThreeOddFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.five_roots_product_collision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.five_column_denominator_height' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.signedMod_relative' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.five_roots_same_partition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.signedMod_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.four_block_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.four_block_product_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.integralDoubledNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourCycle.cycleIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourCycle.cycleSieve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourCycle.cycleInverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourFactors.fourOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourFactors.doubledFourOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourFactors.evenThreeOddCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourProduct.squareDvdSquare' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.FourProduct.productDifference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourProduct.integralCompanion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.FourProduct.offsetEquation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.allocationFromLocal' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.localSupportEightDivisorLaw' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch0' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch1' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch2' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch3' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch4' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch5' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch6' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch7' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch8' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch9' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch10' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch11' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch12' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch13' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch14' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.batch15' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.geometry' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.missingQuadrant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.ninePatternExample' depends on axioms: [propext]",
+        "'SquareAdditiveSearch.ProjectiveMasks.switchQuadrant' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.ProjectiveMasks.uniformFourCycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.mem_factorPairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.twoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.denominatorTwoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.squareTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.mem_rowCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.canonicalFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.primePowerSigned' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.clearedGapFactors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.dominant_denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.pure_prime_power_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.downwardOffsetIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.boundedDownwardOffset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.denominatorHeightBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.highRootOfCollision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.eliminate_orientations' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.denominator_divisor_equations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.twoPowerSigned' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.even_denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.halfFactorAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.oddSquareSigns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.evenSquareSigns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SquareAdditiveSearch.intDvdProductOfPairwise' depends on axioms: [propext, Quot.sound]",
+        "'SquareAdditiveSearch.three_odd_prime_power_height' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": []
+    },
+    "replay": {
+      "argv": [
+        "leanchecker",
+        "MseAxiomAudit"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.594,
+      "stdout": [],
+      "stderr": []
+    },
+    "source_scan": {
+      "process": "Strip line comments and nested block/doc comments. Search remaining sources at token boundaries.",
+      "forbidden_tokens": [
+        "sorry",
+        "admit",
+        "native_decide",
+        "sorryAx",
+        "axiom",
+        "unsafe"
+      ],
+      "occurrences": 0
+    }
+  }
+}
