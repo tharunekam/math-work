@@ -89,6 +89,7 @@ def main():
         "rank22-cores/pair-cover/PairCoverStandalone.lean": "",
         "rank22-cores/punctured-interval/PuncturedInterval.lean": "",
         "rank22-cores/punctured-interval/PuncturedExamples.lean": "",
+        "rank22-cores/punctured-interval/whole-board/OmissionSoundness.lean": "",
     })
     if requested == ["--all"]:
         modules = available.items()

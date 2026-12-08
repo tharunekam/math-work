@@ -28,7 +28,7 @@ function runPart(rank,goal,group) {
       result.worst_nodes=Math.max(result.worst_nodes,checked.nodes);
       if(checked.nodes===1)result.one_node++;
       const line=JSON.stringify([word,encoded])+"\n";
-      if(page.length+line.length>185000){pages.push(page);page="";}
+      if(page.length+line.length>630000){pages.push(page);page="";}
       page+=line;
     },{prefixWidth:8,prefixBits:prefix});
     result.states+=t.states;traversals.push({prefix,words:t.count,states:t.states});
