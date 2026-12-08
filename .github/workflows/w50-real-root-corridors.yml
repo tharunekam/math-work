@@ -1,0 +1,111 @@
+name: W50 exhaustive real-root interval certificates and real soundness
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-real-root-corridors.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the exact released stock Lean binary
+        env:
+          EXPECTED: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "$EXPECTED  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Generate and kernel-check all positive real-root sign and uniqueness intervals
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/positive"
+          mkdir -p "$out"
+          node render-root-corridor-packets.js "$SHARD" "$out/generated" 16 > "$out/render.json"
+          python3 -u grade-real-root-packets.py "$PWD" "$out/generated" "$RUNNER_TEMP/kernel-work" "$out/receipts" | tee "$out/kernel.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-real-root-${{ github.run_id }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/positive
+  semantic:
+    concurrency:
+      group: w50-real-root-cover-soundness
+      cancel-in-progress: true
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 100
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Get the exact real-root coverage theorems
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Enable the long project paths used by Mathlib
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - name: Check out the exact catalogue environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official Lean 4.33.1 Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Lean release digest mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -LiteralPath $archive
+          $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append
+          & (Join-Path $bin 'lean.exe') --version
+      - name: Load the pinned Mathlib build
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content 'lean-toolchain' -Raw).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Wrong Lean toolchain' }
+          lake exe cache get
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
+      - name: Grade exhaustive root localization and divided-difference uniqueness
+        shell: pwsh
+        run: |
+          python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-real-root-soundness.py' formal "$env:RUNNER_TEMP/realrootsound" receipts
+          exit $LASTEXITCODE
+      - name: Preserve version, source blobs, actual stdout and stock Lean objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-real-root-cover-soundness
+          path: receipts/

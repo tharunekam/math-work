@@ -13,7 +13,7 @@ private theorem at_mem {α : Type} {v : α} (p : List α) (i : Nat)
   | nil => cases i <;> simp [atIndex] at h
   | cons a p ih =>
     cases i with
-    | zero => have e : a=v := Option.some.inj h; exact e ▸ List.mem_cons_self
+    | zero => have e : a=v := Option.some.inj h; cases e; exact .head _
     | succ i => exact .tail _ (ih i h)
 
 private theorem carrier_zero (x : ℝ) (positive : 0<x) (nonunit : x ≠ 1)
@@ -93,8 +93,8 @@ theorem root_in_allowed_bay (p : Packet) (grade : valid p=true)
             simpa [hbay] using mode
           exact False.elim (gap_nonzero x p.carrier p.den c.lo c.hi c.sign lower right gapGrade gv)
         | true =>
-          have both : uniqueGuard p.carrier p.den c.lo c.hi &&
-              flagCheck p.den c.lo c.hi p.inputs c.exclusions = true := by
+          have both : (uniqueGuard p.carrier p.den c.lo c.hi &&
+              flagCheck p.den c.lo c.hi p.inputs c.exclusions) = true := by
             simpa [hbay] using mode
           exact ⟨c,.head _,hbay,lower,right,root_flag x p.den c.lo c.hi lower right
             p.inputs c.exclusions (Bool.and_eq_true_iff.mp both).2 slot f hit root⟩
