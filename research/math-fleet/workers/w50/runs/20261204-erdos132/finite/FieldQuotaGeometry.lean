@@ -47,11 +47,10 @@ theorem actual_longer {r : Root} {a b c u v : Nat} (atAnchor : r.anchor=(a,b,c))
     push_cast
     linear_combination ar
   have reduced := (mul_eq_zero.mp e).resolve_left (pow_ne_zero 2 pos.ne')
-  apply (mul_lt_mul_left₀ gg).mp
-  calc
-    (g:ℝ)*(9*s) = s*(9*(g:ℝ)) := by ring
-    _ < s*(n:ℝ) := mul_lt_mul_of_pos_left hi pos
-    _ = (g:ℝ)*sqDist p q := (sub_eq_zero.mp reduced).symm
+  by_contra! opposite
+  have upper := mul_le_mul_of_nonneg_left opposite gg.le
+  have lower := mul_lt_mul_of_pos_left hi pos
+  nlinarith only [upper, lower, reduced]
 
 /-- Any checked quota row with the indicated decoded chart is inconsistent
 with the global diameter cap on the actual exterior sites. -/
