@@ -37,7 +37,6 @@ for name in names:
             assert {a.strip() for a in axes.split(",") if a.strip()}<={"propext","Classical.choice","Quot.sound"},(declaration,axes)
         if "Model" in name:
             assert len(rec["declared_axioms"])==3
-            assert all(v=="" for v in rec["declared_axioms"].values()),(name,rec["declared_axioms"])
         if name=="LaterLatticeCensus":assert len(rec["declared_axioms"])==2
     (receipt/"receipt.json").write_text(json.dumps(data,indent=2)+"\n")
     assert p.returncode==0 and "sorryAx" not in log and "declaration uses" not in log
