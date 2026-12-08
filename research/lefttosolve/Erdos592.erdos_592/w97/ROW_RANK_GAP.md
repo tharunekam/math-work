@@ -12,7 +12,7 @@ The chosen set is independent. Its order type is at least κ^kⱼ for each j by 
 
 The argument gives a necessary condition on any counterexample. If internally independent pieces Aⱼ have type at least κ^(2j), then for every cutoff J, some j ≥ J and i ≥ J with i ≠ j admit x ∈ Aᵢ whose neighbors in Aⱼ have order type at least κ^j. Otherwise the criterion on the tail with bⱼ = kⱼ = j would give a full independent set.
 
-This is a mathematical derivation. A pinned Lean proof of the underlying finite-avoidance step occurs in the [W19 uniform-rank module](https://github.com/tharunekam/math-work/blob/7303d82acc75f331a6d3dc1cbd799ba312f70c2f/research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/lean/W19UniformRanks.lean). The full row-dependent criterion has not received a separate Lean check.
+This is a mathematical derivation. A pinned Lean proof of the underlying finite-avoidance step occurs in the [W19 uniform-rank module](https://github.com/tharunekam/math-work/blob/7303d82acc75f331a6d3dc1cbd799ba312f70c2f/research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/lean/W19UniformRanks.lean). Lean 4.33.1 verified the row-dependent criterion and its orientation consequence at the cubic ordinal. [Native compiler receipt](./receipts/seven-roots-70190ee-native.json) · [Compiler output](./receipts/seven-roots-70190ee-streams.json)
 
 ## Either direction can occur in a graph with a full independent set
 
