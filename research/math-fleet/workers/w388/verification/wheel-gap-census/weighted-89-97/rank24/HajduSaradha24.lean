@@ -55,8 +55,7 @@ private theorem cardinality : modulus.primeFactors.card = 24 := by
     (show Nat.Prime 79 by decide).primeFactors,
     (show Nat.Prime 83 by decide).primeFactors,
     (show Nat.Prime 89 by decide).primeFactors,
-    (show Nat.Prime 101 by decide).primeFactors]
-  decide
+    (show Nat.Prime 101 by decide).primeFactors] <;> decide
 
 private theorem interior :
     (List.range 235).all (fun i => decide (¬(leftUnit + 1 + i).Coprime modulus)) := by decide
