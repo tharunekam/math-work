@@ -10,6 +10,7 @@ UNUSED = {
     "FiniteACorrelation": ("theorem finite_A_of_correlations", "private theorem weighted_row"),
     "MixedDifferenceMVT": ("/-- Uniform bounds transfer from the kth derivative", "#print axioms forwardDiff_mean_value"),
     "ShiftPowerAverage": ("theorem sum_inverse_fourth_root", "#print axioms sum_shift_power"),
+    "IntegerWindowModes": ("theorem seventeen_modes", "#print axioms integer_trapezoid"),
     "CoarseDerivativeMargins": ("theorem derivative_range_overlap", "#print axioms fifth_derivative_error"),
 }
 
@@ -17,7 +18,7 @@ def fragments(files):
     """Return ordered Lean bodies after removing file-only diagnostics."""
     text = {name: data.decode("utf-8") for name, data in files.items()}
     drop_names = ("finite_A_of_correlations", "forwardDiff_magnitude", "sum_inverse_fourth_root",
-                  "derivative_range_overlap")
+                  "derivative_range_overlap", "seventeen_modes")
     for name, (start, end) in UNUSED.items():
         old = text[name]
         if old.count(start) != 1 or old.count(end) != 1:
