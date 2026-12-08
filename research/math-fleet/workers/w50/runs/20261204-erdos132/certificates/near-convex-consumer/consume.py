@@ -122,10 +122,11 @@ def main():
     for module, names in [
         ("NearConvexCore", ["singleton_erase","two_rare_of_convex_core"]),
         ("NearConvexRigidity", ["convex_core","two_rare_almost_convex"]),
+        ("NearConvexTwoExceptional", ["two_rare_even_two_outliers"]),
     ]:
         shutil.copyfile(HERE.parent / "near-convex" / (module+".lean"), build / (module+".lean"))
         execute(module, ["Erdos132.NearConvex."+n for n in names], env, build)
-    (RECEIPTS/"outcome.txt").write_text("VERIFIED: two_rare_almost_convex\n")
+    (RECEIPTS/"outcome.txt").write_text("VERIFIED: two_rare_almost_convex and two_rare_even_two_outliers\n")
 
 
 if __name__ == "__main__":
