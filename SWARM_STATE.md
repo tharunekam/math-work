@@ -1,3 +1,7 @@
+## Level-18 pure or triple obstruction — current ownership
+
+CLAIMED(sess-20261208-0524-9504, 2026-12-08T05:29:00Z). Continuing the released seed search from sess-20261208-0423-d839. Scope: Pollard p−1 stage two on the pure cofactor with B1=4096, and exact factor-order consequences. Owned path: `verification/erdos1052/level18-seed/stage2/`. The earlier OPEN row records the previous handoff.
+
 
 # Erdős 1052
 
