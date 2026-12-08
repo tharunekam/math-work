@@ -62,6 +62,7 @@ try:
             candidate_errors["MassOnlyWindow"] = str(error)
 
     candidates = [
+        ("PhysicalWindowModes", 0, ("FiniteFresnel", "LogWindowPhase", "ShiftedLogDual"), "Fleet687.ClassicalPairs.physical_shifted_mode"),
         ("ShiftedStationaryModes", 3, ("StationaryModeBlock", "ShiftedStationaryIntegral", "StationaryFrequencyBands", "DualFifthDerivative"), "Fleet687.ClassicalPairs.shifted_stationary_modes"),
         ("LogStationaryModes", 3, ("StationaryModeBlock", "LogStationaryIntegral", "StationaryFrequencyBands", "ConjugateLogStationary"), "Fleet687.ClassicalPairs.log_stationary_modes"),
         ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
