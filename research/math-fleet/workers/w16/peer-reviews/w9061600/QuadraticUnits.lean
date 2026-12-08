@@ -39,7 +39,7 @@ private theorem reduce_abs (a b : ℤ) (hb : b ≠ 0)
     (hn : -1 ≤ a*a-82*b*b ∧ a*a-82*b*b ≤ 1) :
     |a-9*b| < |b| ∨ |a+9*b| < |b| := by
   have bp : 1 ≤ |b| := by have := abs_pos.mpr hb; omega
-  have bn : 1 ≤ |b|*|b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
+  have bn : 1 ≤ |b| * |b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
   have hab : -1 ≤ |a|^2-82*|b|^2 ∧ |a|^2-82*|b|^2 ≤ 1 := by
     simpa only [sq_abs, sq, mul_assoc] using hn
   have low : 8*|b| < |a| := by
