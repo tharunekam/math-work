@@ -1,5 +1,5 @@
 "use strict";
-function shellGaps(root){
+function shellGaps(root, observe=null){
  const m=BigInt(root),limit=2n*m,f=[0n,1n];while(f.at(-1)<=64n*m)f.push(f.at(-1)+f.at(-2));
  function tenthPower(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/10));for(;;){let y=(9n*x+n/x**9n)/10n;if(y>=x){if(x**10n>n||(x+1n)**10n<=n)throw Error("integer root");return x;}x=y;}}
  const levels=Array.from({length:11},(_,k)=>tenthPower(m**BigInt(k)));
@@ -15,6 +15,7 @@ function shellGaps(root){
  function record(value,next){
  if(value.v>limit)return;inputs++;pairs+=value.count;if(value.count===1)unique++;else multiple++;
  let dl=previous===null?null:value.v-previous,dr=next-value.v,delta=dl===null||dr<dl?dr:dl;
+ if(observe)observe({f,parity,value,dl,dr});
  if(dr<=0n||(dl!==null&&dl<=0n))throw Error("order");if(dl===null)missingLower++;
  if(delta>maxGap){maxGap=delta;maxAt={offset:String(value.v),prior:previous===null?null:String(previous),next:String(next),indices:value.first};}
  let u=value.v;
