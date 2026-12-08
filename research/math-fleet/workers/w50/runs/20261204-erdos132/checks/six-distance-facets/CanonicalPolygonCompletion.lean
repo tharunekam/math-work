@@ -23,11 +23,15 @@ theorem forced_distance (A : Finset Plane) {v p x : Plane} (hv : v∈A) (hp : p�
     (candidate : (neighbors (insert x (A.erase v)) p (dist p x)).card=2) :
     dist p v=dist p x := by
   classical
-  have xp : x≠p := fun h => missing (h ▸ hp)
+  have xp : x≠p := by
+    intro eq
+    subst x
+    exact missing hp
   have before : (neighbors (A.erase v) p (dist p x)).card=1 := by
     rw [degree_insert _ xp missing,if_pos rfl] at candidate
     omega
-  obtain ⟨q,hq⟩ := card_pos.mp (before ▸ (show 0<1 by decide))
+  have positive : 0<(neighbors (A.erase v) p (dist p x)).card := by omega
+  obtain ⟨q,hq⟩ := card_pos.mp positive
   obtain ⟨mem,edge⟩ := mem_filter.mp hq
   obtain ⟨qp,qs⟩ := mem_erase.mp mem
   have realized : dist p x∈spectrum A := mem_image.mpr ⟨(p,q),
@@ -35,7 +39,9 @@ theorem forced_distance (A : Finset Plane) {v p x : Plane} (hv : v∈A) (hp : p�
   have active := uniform (dist p x) realized
   have insertV := degree_insert (A.erase v) (mem_erase.mp hp).1.symm (notMem_erase v A) (dist p x)
   rw [insert_erase hv,before,active] at insertV
-  split at insertV <;> omega
+  by_contra miss
+  rw [if_neg miss] at insertV
+  omega
 
 /-- Three original circular pins recover the actual missing vertex from
 the canonical degree-two condition. No distance-spectrum identification
