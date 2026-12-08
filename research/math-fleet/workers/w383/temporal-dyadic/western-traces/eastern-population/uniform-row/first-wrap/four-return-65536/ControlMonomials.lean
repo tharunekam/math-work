@@ -1,4 +1,5 @@
-import Init
+prelude
+import Init.Omega
 
 namespace Rule30Control
 
@@ -86,11 +87,11 @@ theorem stable : ∀ xs ys : Support, changes xs ys → legal xs → legal ys
 
 theorem alternating_not_changed : ∀ (n : Nat) (xs : Support),
     legal xs → ¬changes xs (alternating true n)
-  | 0, [], _ => by simp [alternating, changes]
+  | 0, [], _ => by simp [changes]
   | 0, _ :: _, _ => by simp [alternating, changes]
-  | 1, [], _ => by simp [alternating, changes]
+  | 1, [], _ => by simp [changes]
   | 1, b :: xs, _ => by cases b <;> cases xs <;> simp [alternating, changes]
-  | _+2, [], _ => by simp [alternating, changes]
+  | _+2, [], _ => by simp [changes]
   | _+2, false :: _, _ => by simp [alternating, changes]
   | _+2, [true], _ => by simp [alternating, changes]
   | _+2, true :: true :: _, h => False.elim h
