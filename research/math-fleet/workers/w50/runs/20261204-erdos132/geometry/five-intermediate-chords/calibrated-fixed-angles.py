@@ -5,7 +5,7 @@ if actual sites collide, their positive distance gives the eighth color
 residue zero. All positive colors then have distinct residues. Three of the
 five noncollinear pins avoid both sites, and recover the coincident sites.
 """
-from itertools import combinations,product
+from itertools import combinations,product,permutations
 from pathlib import Path
 from collections import Counter
 from functools import lru_cache
@@ -22,18 +22,19 @@ ev=prior['ev']
 ONE=fmpz_poly([1])
 
 
-def phases(ledger,generic):
+def phase_matches(ledger,generic):
     assert (ledger['model'],ledger['seed'])==(generic['model'],generic['seed'])
-    polys=[r['p'] for r in ledger['polynomials']]+generic['phaseEvents']
-    ans=set()
-    for co in polys:
+    polys=[(r['p'],r['pairs']) for r in ledger['polynomials']]+[(q,[]) for q in generic['phaseEvents']]
+    ans={}
+    wild={(t,j) for t,j,_ in ledger['wild']}
+    for co,ids in polys:
         f=fmpz_poly([int(x) for x in co])
         assert f.degree()>0
         for g,_ in f.factor()[1]:
             q=tuple(map(int,g))
             if pair['boundary']['has_real_root'](q):
-                ans.add(q)
-    return sorted(ans)
+                ans.setdefault(q,set(wild)).update(map(tuple,ids))
+    return ans
 
 
 def board_grade(pins,S,hues,k,K):
@@ -89,7 +90,63 @@ def board_grade(pins,S,hues,k,K):
     return dict(extra=len(pts),maximum=best,large=[[a,b,c] for (a,b),c in sorted(hist.items())])
 
 
-def grade_phase(model,S,co):
+def rich_screen(pins,S,hues,possible,bank,val,K,k,threshold):
+    p=K.p;palette=set(hues)
+    patterns=list(product(combinations(range(3),2),permutations(range(3),2)))
+    marked=pins+[S];points=set()
+    def dist(x,y):
+        return K.add(K.square(K.sub(x[0],y[0])),K.scale(K.square(K.sub(x[1],y[1])),k))
+    for idx,j in possible:
+        T=bank[idx]; L=val(T['L'])
+        if not L or not val(T['Q'][2]):
+            return None
+        (i,l),(h,m)=patterns[j]
+        def tgt(at):
+            z,b=T['hues'][at]
+            return val(z),val(b)
+        a,b=tgt(h);A,B=tgt(m)
+        c=K.sub(K.scale(hues[4+i],L),a)
+        C=K.sub(K.scale(hues[4+l],L),A)
+        if b:
+            roots=[K.scale(c,pow(b,-1,p))]
+        elif B:
+            roots=[K.scale(C,pow(B,-1,p))]
+        else:
+            if c or C:
+                continue
+            roots=K.roots(val(T['Q'][2]),val(T['Q'][1]),val(T['Q'][0]))
+        inv=pow(L,-1,p)
+        for v in roots:
+            if K.scale(v,b)!=c or K.scale(v,B)!=C:
+                continue
+            a0,a1,a2=map(val,T['Q'])
+            if K.add(a0,K.add(K.scale(v,a1),K.scale(K.square(v),a2))):
+                continue
+            z=tuple(K.scale(K.add(val(x),K.scale(v,val(y))),inv) for x,y in (T['X'],T['Y']))
+            if z not in marked and len(palette|{dist(z,t) for t in marked})<=8:
+                points.add(z)
+    pts=sorted(points)
+    fresh=[{dist(z,t) for t in marked}-palette for z in pts]
+    edge=[[dist(x,y) for y in pts[:i]] for i,x in enumerate(pts)]
+    best=0
+    def visit(chosen,start,extra):
+        nonlocal best
+        best=max(best,len(chosen))
+        if best>=threshold:
+            return
+        for i in range(start,len(pts)):
+            if len(chosen)+len(pts)-i<=best:
+                break
+            nxt=extra|fresh[i]|({edge[i][j] for j in chosen}-palette)
+            if len(nxt)<=1:
+                visit(chosen+(i,),i+1,nxt)
+                if best>=threshold:
+                    return
+    visit((),0,set())
+    return len(pts),best
+
+
+def grade_phase(model,S,co,possible=None,bank=None):
     pins,D,old,k,_=core['geometry'](model)
     f=fmpz_poly(list(co))
     def zero(g):
@@ -141,6 +198,12 @@ def grade_phase(model,S,co):
                 if len(set(H))!=7 or 0 in H:
                     break
                 center=(K.scale(linear(S['X']),inv),K.scale(linear(S['Y']),inv))
+                if possible is not None:
+                    required=3 if model=='ap' else 1
+                    high=rich_screen(pins0,center,H,possible,bank,val,K,k,required)
+                    if high is not None and high[1]<required:
+                        result.append(dict(seed=r,rich_candidates=high[0],rich_upper=high[1],required=required))
+                        continue
                 grade=board_grade(pins0,center,H,k,K)
                 if grade is None or any(z<2 for _,z,_ in grade['large']):
                     break
@@ -155,8 +218,8 @@ if __name__=='__main__':
     cli.add_argument('ledger');cli.add_argument('generic')
     cli.add_argument('first',type=int);cli.add_argument('end',type=int)
     a=cli.parse_args();d=json.loads(Path(a.ledger).read_text());g=json.loads(Path(a.generic).read_text())
-    fs=phases(d,g)
-    S=pair['templates'](d['model'])[d['seed']]
-    result=[grade_phase(d['model'],S,q) for q in fs[a.first:a.end]]
+    active=phase_matches(d,g);fs=sorted(active)
+    bank=pair['templates'](d['model']);S=bank[d['seed']]
+    result=[grade_phase(d['model'],S,q,active[q],bank) for q in fs[a.first:a.end]]
     print(json.dumps(dict(model=d['model'],seed=d['seed'],factors=len(fs),first=a.first,
                           end=min(len(fs),a.end),results=result),separators=(',',':')))
