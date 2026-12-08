@@ -6,6 +6,7 @@ on:
       - 'lemmas/BinaryResidualFactors.lean'
       - 'lemmas/BinaryResidualFermat.lean'
       - 'lemmas/BinaryResidualComposite.lean'
+      - 'lemmas/BinaryResidualLucasIdentities.lean'
       - 'lemmas/ExtendedSeed53.lean'
       - '.github/workflows/swarm-e1052-binary-residual.yml'
 permissions:
@@ -103,7 +104,7 @@ jobs:
           root="$PWD"
           cd mathlib
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake exe cache get Mathlib/FieldTheory/Finite/Basic.lean
+          lake exe cache get Mathlib/FieldTheory/Finite/Basic.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean
           lake env printenv LEAN_PATH > "$root/results/mathlib.path"
           # Lake can emit relative search paths. Resolve them before changing directory.
           library_path="$(python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in open("../results/mathlib.path").read().strip().split(os.pathsep) if p))')"
@@ -121,6 +122,22 @@ jobs:
           lean -j1 -DwarningAsError=true CompositeAudit.lean | tee ../results/axioms.txt
           grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' ../results/axioms.txt
           sha256sum BinaryResidualComposite.olean > ../results/object.sha256
+          lean -j1 -DwarningAsError=true -o BinaryResidualLucasIdentities.olean BinaryResidualLucasIdentities.lean 2>&1 | tee ../results/lucas-identities-compile.log
+          leanchecker BinaryResidualLucasIdentities 2>&1 | tee ../results/lucas-identities-kernel.log
+          cat > LucasIdentitiesAudit.lean <<'LEAN'
+          import BinaryResidualLucasIdentities
+          #print axioms BinaryResidualLucasIdentities.trace_even
+          #print axioms BinaryResidualLucasIdentities.trace_odd
+          #print axioms BinaryResidualLucasIdentities.trace_two_of_dvd
+          #print axioms BinaryResidualLucasIdentities.unitTrace_even
+          #print axioms BinaryResidualLucasIdentities.unitTrace_odd
+          #print axioms BinaryResidualLucasIdentities.unitTrace_two_of_order
+          LEAN
+          lean -j1 -DwarningAsError=true LucasIdentitiesAudit.lean | tee ../results/lucas-identities-axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/lucas-identities-axioms.txt)" = 4
+          test "$(grep -Fc 'depends on axioms: [propext]' ../results/lucas-identities-axioms.txt)" = 2
+          sha256sum BinaryResidualLucasIdentities.lean >> ../results/source.sha256
+          sha256sum BinaryResidualLucasIdentities.olean >> ../results/object.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
