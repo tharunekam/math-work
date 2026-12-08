@@ -1,0 +1,9 @@
+# A q² bound from two pins in a single residue digit
+
+At a stable F25 place, let distinct pins p,p′ be in one normalized digit and let every site of a distinct digit B have both squared radii to p,p′ in a common q-element palette. Then |B|≤q². If the initial pin-difference direction is parallel to the residue displacement from the pins to B, the stronger bound |B|≤2 floor(q²/4) holds.
+
+Write u for the nonzero leading displacement from either pin to the target digit and v for the first nonzero direction of p′−p after extracting its smaller scale. If u and v are not parallel, each ordered pair of squared radii is realized at most once in B. Two distinct points with those radii would have a midpoint in B because 2 is a unit, and the midpoint belongs to the line through p,p′ as the midpoint of the two circle intersections. Reduction of that line toward the target forces u parallel to v. This proves |B|≤q² in this case, without restrictions on the archimedean position of the circles.
+
+In the parallel case the leading term of |x−p|²−|x−p′|² has the same nonzero residue increment for every x∈B: the linear term is twice the inner product of u and v; it is nonzero by anisotropy, and the quadratic pin-offset term is deeper. The ordered pairs of palette entries giving this increment form a simple oriented graph, with at most one orientation over each unoriented edge. Its underlying graph has no triangle because three increments of the form ±c cannot sum to zero in characteristic five. Mantel's theorem gives at most floor(q²/4) edges. Each ordered radius pair allows at most two plane-circle intersections. This gives the sharper bound and in particular the asserted uniform q² inequality.
+
+For q=3 a target of size ten or larger cannot face a distinct at-least-two-point digit on just three true square values. This directly rules out all three remaining six-deep rows in the 36-extra (3,13,23) case.
