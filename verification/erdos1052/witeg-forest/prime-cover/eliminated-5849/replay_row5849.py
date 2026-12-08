@@ -44,22 +44,30 @@ def main():
     assert manifest['lean_version'] in version and manifest['lean_commit'] in version
     (out/'inputs.json').write_text(json.dumps(dict(lean=version,archive_sha256=digest(args.archive.read_bytes()),modules=len(entries),target=manifest['target']),indent=2)+'\n')
     receipts=(out/'commands.jsonl').open('w',buffering=1)
-    def run(module,kind,cmd):
+    def run(module,kind,cmd,attempt=1):
         started=time.monotonic(); result=subprocess.run(cmd,cwd=suite,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        r=dict(module=module,kind=kind,command=[Path(cmd[0]).name,*cmd[1:]],exit_code=result.returncode,
+        r=dict(module=module,kind=kind,attempt=attempt,command=[Path(cmd[0]).name,*cmd[1:]],exit_code=result.returncode,
                elapsed_seconds=round(time.monotonic()-started,3),stdout=result.stdout)
         if result.returncode==0 and kind=='compile': r['olean_sha256']=digest((suite/(module+'.olean')).read_bytes())
         receipts.write(json.dumps(r,separators=(',',':'))+'\n');print(module,kind,result.returncode,flush=True)
+        if result.returncode in (-9, 137) and attempt < 3:
+            return run(module, kind, cmd, attempt+1)
         if result.returncode: raise RuntimeError(module+': '+result.stdout[-1600:])
         return result.stdout
     for m in entries:
         name=m['module']; run(name,'compile',[str(lean),'-j1','-DElab.async=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean'])
         if args.independent_all: run(name,'replay',[str(checker),'-v',name])
     target=manifest['target']; run(target,'replay',[str(checker),'-v',target]); audit=suite/'FinalAxiomAudit.lean'
-    audit.write_text('import '+target+'\n#print axioms '+target+'.hidden_mass\n#print axioms '+target+'.excludes\n')
-    evidence=run(target,'axioms',[str(lean),'-j1','-DElab.async=false','-DwarningAsError=true',audit.name]);
-    for dec in ('hidden_mass','excludes'):
-        assert f"'{target}.{dec}' depends on axioms: [propext, Classical.choice, Quot.sound]" in evidence
+    declarations = manifest.get('audit_declarations', [target+'.hidden_mass', target+'.excludes'])
+    audit.write_text('import '+target+'\n'+''.join('#print axioms '+dec+'\n' for dec in declarations))
+    evidence = run(target,'axioms',[str(lean),'-j1','-DElab.async=false','-DwarningAsError=true',audit.name])
+    import re
+    for dec in declarations:
+        report = re.search(r"'"+re.escape(dec)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", evidence)
+        assert report, (dec, evidence)
+        assert {item.strip() for item in (report[1] or '').split(',') if item.strip()} <= {
+            'propext', 'Classical.choice', 'Quot.sound'
+        }
     (out/'verified.json').write_text(json.dumps(dict(status='kernel-checked',target=target,compiled_modules=len(entries),lean=version,archive_sha256=digest(args.archive.read_bytes()),axioms=evidence),indent=2)+'\n')
 
 if __name__=='__main__':main()

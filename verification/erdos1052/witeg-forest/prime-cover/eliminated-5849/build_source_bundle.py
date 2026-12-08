@@ -18,6 +18,8 @@ def main():
     parser.add_argument('target')
     parser.add_argument('output', type=Path)
     parser.add_argument('source_dirs', nargs='+', type=Path)
+    parser.add_argument('--scope', default='Genuine 5849 search-root exclusion at the registered multiplier exponents. The public Lean theorem is stated for Realized root states; transferring a registered natural-number example to Realized is separate.')
+    parser.add_argument('--audit', action='append', help='Fully qualified theorem to audit after the independent kernel replay.')
     args = parser.parse_args()
     ordered, visited, stack = [], set(), set()
     entries = {}
@@ -38,8 +40,8 @@ def main():
         stack.remove(module); visited.add(module)
     visit(args.target)
     manifest = dict(target=args.target, lean_version='4.33.1', lean_commit='819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
-                    scope='Genuine 5849 search-root exclusion at the registered multiplier exponents. The public Lean theorem is stated for Realized root states; transferring a registered natural-number example to Realized is separate.',
-                    modules=ordered)
+                    scope=args.scope, modules=ordered)
+    if args.audit: manifest['audit_declarations'] = args.audit
     entries['manifest.json'] = (json.dumps(manifest,indent=2)+'\n').encode()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open('wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0) as gz, tarfile.open(fileobj=gz, mode='w|', format=tarfile.USTAR_FORMAT) as tf:
