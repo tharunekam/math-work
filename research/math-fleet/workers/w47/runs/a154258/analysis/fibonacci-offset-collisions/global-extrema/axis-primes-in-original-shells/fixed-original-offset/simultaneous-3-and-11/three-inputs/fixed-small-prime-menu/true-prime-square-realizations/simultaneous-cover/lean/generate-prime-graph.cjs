@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path');
+const base=path.resolve(__dirname,'../../lean/elliptic');
+const {buildCertifiedGraph}=require(path.join(base,'emit-certified-graph.cjs'));
+const {affineOrderTrace}=require(path.join(base,'affine-order-trace.cjs'));
+const {primeArithmetic}=require('../elliptic-order-factors.cjs');
+const data=JSON.parse(fs.readFileSync(path.join(__dirname,'elementary-44-primes.json'),'utf8'));
+if(data.targets.length!==44||data.certificate.length!==525||data.elliptic!==212)throw Error('incomplete certificate graph');
+const output=process.argv[2];if(!output)throw Error('supply output directory');fs.mkdirSync(output,{recursive:true});
+const graph=buildCertifiedGraph(data.certificate,data.targets,affineOrderTrace,primeArithmetic(),'Optimal');
+for(const [file,content] of Object.entries(graph.files))fs.writeFileSync(path.join(output,file),content);
+console.log(JSON.stringify({modules:graph.moduleNames.length,targets:graph.targets.length}));
