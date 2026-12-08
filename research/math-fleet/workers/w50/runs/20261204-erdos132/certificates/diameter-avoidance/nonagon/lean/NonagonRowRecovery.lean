@@ -1,4 +1,5 @@
-import NonagonArchive
+import Mathlib
+import NonagonOrbitData
 
 namespace Erdos132.NonagonGram
 
