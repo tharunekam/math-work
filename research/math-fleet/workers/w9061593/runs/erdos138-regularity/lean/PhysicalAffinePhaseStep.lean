@@ -5,7 +5,7 @@ open OMA.AP4Counting E138Regularity.CubicFreezing
 
 namespace E138Regularity.PhysicalProbeSampling
 
-private theorem standard_int_phase_displacement {p : ℕ} [NeZero p] (u z : ℤ) :
+theorem standard_int_phase_displacement {p : ℕ} [NeZero p] (u z : ℤ) :
     ‖ZMod.stdAddChar (u:ZMod p)-1‖ ≤ 2*Real.pi*|(u:ℝ)/p-z| := by
   let t := (u:ℝ)/p
   have atT : ZMod.stdAddChar (u:ZMod p)=phase t := by
