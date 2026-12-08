@@ -1,0 +1,88 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "claim": "df89a665893b85c586aea7602c6e4a4487c560ee",
+  "source": {
+    "path": "lemmas/Channel3125Represented.lean",
+    "git_blob": "9502f91aeadf4d310d4f7f076aa47659d9914acd",
+    "sha256": "d62029597f6e605d7047fc04519e34a899bede6518158654d1f40e979250bca1",
+    "bytes": 3606
+  },
+  "original_W105_table": {
+    "source_commit": "270cc32c49e687b22684fbf10478c18538d176e9",
+    "path": "research/pointwise-representability/least-second-3125/small-offset-blockers-3125.json",
+    "git_blob": "8860aafd75e4843119e90c8152bd668bc64ba76f"
+  },
+  "dependency_git_blobs": {
+    "Channel3125": "d58afb2d56e30443a3b65a7ce0d52a5a907af27a",
+    "Channel3125Offsets": "8efd48305cd4695d86b754534a1e679f61772409",
+    "Channel3125Mod": "e7ea408692a43166644f295f19923e29c3d467be"
+  },
+  "geometry_check": {
+    "T": "9765626",
+    "X0": "1743519894367209734282200318910437590464175475905314977960195018784852358966572662743516840565803553039965854655384007664124779762933228595209890971915894624124168257478376009785",
+    "Y0": "320351984615029545500634328844249429907360448739209004505147668352533315884508543799393407122479002000790323661590671293548693890471441479578362041328700304939707611775082088522",
+    "C": "1523016903885990408056202026953134212918923799709795968276981738809015086966996846148596517693953499775149168290106433203164954250194073046888048139842393718737637009600964586743",
+    "M": "2181866993870381476885767369562326932778629533753858337322776038251337395182771453007441383877346568801609175062719232018848952598964115206128661672847720138985719090377676555592",
+    "initialIndex": "1440274326954560708605106199295633620509089104268258404247126243100488296320774017121285728090177177991214660256204198936244256010572896908658193239846951564196010048620404898251",
+    "verified_crt_coordinates": 37,
+    "verified_expansion_at_indices": [
+      0,
+      512
+    ]
+  },
+  "toolchain_bin": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/6a9c5f33a3f9/sun-exception-dec8",
+  "working_directory": "/workspace/scratch/6a9c5f33a3f9/sun-exception-dec8",
+  "audit_input": "import lemmas.Channel3125Represented\n#print axioms SunChannel3125.represented_value\n#print axioms SunChannel3125.attained_3125\n#print axioms SunChannel3125.represented_strictly_increasing\n#print axioms SunChannel3125.least_second_dichotomy\n#print axioms SunChannel3125.least_3125_iff_no_exception\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "seconds": 0.13,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/Channel3125Represented.olean",
+        "lemmas/Channel3125Represented.lean"
+      ],
+      "seconds": 1.415,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.Channel3125Represented"
+      ],
+      "seconds": 0.46,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.Channel3125Represented\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Channel3125RepresentedAudit.lean"
+      ],
+      "seconds": 0.218,
+      "exit_code": 0,
+      "stdout": "'SunChannel3125.represented_value' depends on axioms: [propext, Quot.sound]\n'SunChannel3125.attained_3125' does not depend on any axioms\n'SunChannel3125.represented_strictly_increasing' depends on axioms: [propext]\n'SunChannel3125.least_second_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunChannel3125.least_3125_iff_no_exception' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "verified": true,
+  "completed_utc": "2026-12-08T05:59:28.058162+00:00"
+}
