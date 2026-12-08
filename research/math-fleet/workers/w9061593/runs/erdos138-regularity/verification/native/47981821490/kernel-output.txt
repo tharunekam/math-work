@@ -1,0 +1,571 @@
+﻿2026-12-08T19:37:32.3837300Z Current runner version: '2.338.2'
+2026-12-08T19:37:32.3888390Z ##[group]Runner Image Provisioner
+2026-12-08T19:37:32.3889970Z Hosted Compute Agent
+2026-12-08T19:37:32.3890940Z Version: 20261111.635
+2026-12-08T19:37:32.3892000Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T19:37:32.3893240Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T19:37:32.3894390Z Worker ID: {38647b0f-157f-48fb-8c31-87314a5962db}
+2026-12-08T19:37:32.3895560Z Region: westus
+2026-12-08T19:37:32.3896590Z Cloud: MacCloud
+2026-12-08T19:37:32.3897500Z ##[endgroup]
+2026-12-08T19:37:32.3900140Z ##[group]Operating System
+2026-12-08T19:37:32.3901160Z macOS
+2026-12-08T19:37:32.3901990Z 15.8.2
+2026-12-08T19:37:32.3902810Z 24H232
+2026-12-08T19:37:32.3903610Z ##[endgroup]
+2026-12-08T19:37:32.3904520Z ##[group]Runner Image
+2026-12-08T19:37:32.3905500Z Image: macos-15-arm64
+2026-12-08T19:37:32.3906480Z Version: 20261130.0572.1
+2026-12-08T19:37:32.3908660Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md
+2026-12-08T19:37:32.3911460Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572
+2026-12-08T19:37:32.3913380Z ##[endgroup]
+2026-12-08T19:37:32.3914770Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T19:37:32.3916840Z Contents: read
+2026-12-08T19:37:32.3917200Z Metadata: read
+2026-12-08T19:37:32.3917550Z ##[endgroup]
+2026-12-08T19:37:32.3919250Z Secret source: Actions
+2026-12-08T19:37:32.3919830Z Cache mode: write
+2026-12-08T19:37:32.3920270Z Prepare workflow directory
+2026-12-08T19:37:32.4179270Z Prepare all required actions
+2026-12-08T19:37:32.4290110Z Getting action download info
+2026-12-08T19:37:32.8334260Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T19:37:33.0710440Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T19:37:33.4399240Z Complete job name: verify
+2026-12-08T19:37:33.5179580Z ##[group]Run set -euo pipefail
+2026-12-08T19:37:33.5180200Z [36;1mset -euo pipefail[0m
+2026-12-08T19:37:33.5180710Z [36;1mfor package in coreutils gnu-tar bash zstd; do[0m
+2026-12-08T19:37:33.5181350Z [36;1m  brew list --versions "$package" >/dev/null 2>&1 || brew install "$package"[0m
+2026-12-08T19:37:33.5181920Z [36;1mdone[0m
+2026-12-08T19:37:33.5182390Z [36;1mecho "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"[0m
+2026-12-08T19:37:33.5183030Z [36;1mecho "$(brew --prefix gnu-tar)/libexec/gnubin" >> "$GITHUB_PATH"[0m
+2026-12-08T19:37:33.5183670Z [36;1mecho "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"[0m
+2026-12-08T19:37:33.5232530Z shell: /bin/bash -e {0}
+2026-12-08T19:37:33.5233200Z ##[endgroup]
+2026-12-08T19:37:36.6613520Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-08T19:37:36.6654640Z ✔︎ Bottle Manifest coreutils (9.12_1)
+2026-12-08T19:37:36.8250880Z [32m==>[0m [1mFetching downloads for: [32mcoreutils[39m[0m
+2026-12-08T19:37:39.0954960Z ✔︎ Bottle coreutils (9.12_1)
+2026-12-08T19:37:39.1458110Z [34m==>[0m [1mPouring coreutils--9.12_1.arm64_sequoia.bottle.tar.gz[0m
+2026-12-08T19:37:40.7529710Z 🍺  /opt/homebrew/Cellar/coreutils/9.12_1: 445 files, 15.2MB
+2026-12-08T19:37:40.7572080Z [32m==>[0m [1mCaveats[0m
+2026-12-08T19:37:40.7584080Z [34m==>[0m [1mcoreutils[0m
+2026-12-08T19:37:40.7585360Z Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
+2026-12-08T19:37:40.7591740Z If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
+2026-12-08T19:37:40.7592860Z   PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+2026-12-08T19:37:42.2559580Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-08T19:37:42.2624960Z ✔︎ Bottle Manifest bash (5.3.20)
+2026-12-08T19:37:42.3105660Z [34m==>[0m [1mWould install 1 formula:[0m
+2026-12-08T19:37:42.3134490Z bash 5.3.20 (3.4MB)
+2026-12-08T19:37:42.3139550Z [34m==>[0m [1mWould install 1 dependency for bash:[0m
+2026-12-08T19:37:42.3183880Z ncurses 6.6
+2026-12-08T19:37:42.3269470Z [32m==>[0m [1mFetching downloads for: [32mbash[39m[0m
+2026-12-08T19:37:42.5595650Z ✔︎ Bottle Manifest ncurses (6.6)
+2026-12-08T19:37:44.0697570Z ✔︎ Bottle bash (5.3.20)
+2026-12-08T19:37:44.4855600Z ✔︎ Bottle ncurses (6.6)
+2026-12-08T19:37:44.5209650Z [32m==>[0m [1mInstalling bash dependency: [32mncurses[39m (6.6)[0m
+2026-12-08T19:37:44.5216250Z [34m==>[0m [1mPouring ncurses--6.6.arm64_sequoia.bottle.tar.gz[0m
+2026-12-08T19:37:46.1761910Z 🍺  /opt/homebrew/Cellar/ncurses/6.6: 4,086 files, 10.3MB
+2026-12-08T19:37:46.1892870Z [32m==>[0m [1mInstalling [32mbash[39m[0m
+2026-12-08T19:37:46.1916480Z [34m==>[0m [1mPouring bash--5.3.20.arm64_sequoia.bottle.tar.gz[0m
+2026-12-08T19:37:47.5691750Z 🍺  /opt/homebrew/Cellar/bash/5.3.20: 172 files, 13.1MB
+2026-12-08T19:37:47.5696540Z [32m==>[0m [1mCaveats[0m
+2026-12-08T19:37:47.5697470Z [34m==>[0m [1mbash[0m
+2026-12-08T19:37:47.5698590Z DEFAULT_LOADABLE_BUILTINS_PATH: /opt/homebrew/lib/bash:/usr/local/lib/bash:/usr/lib/bash:/opt/local/lib/bash:/usr/pkg/lib/bash:/opt/pkg/lib/bash:.
+2026-12-08T19:37:47.6774020Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T19:37:47.6774380Z with:
+2026-12-08T19:37:47.6774670Z   ref: e2a2c7addf13ddc5e01e8de245819db530148e00
+2026-12-08T19:37:47.6774900Z   path: worker
+2026-12-08T19:37:47.6775140Z   persist-credentials: false
+2026-12-08T19:37:47.6775420Z   sparse-checkout-cone-mode: false
+2026-12-08T19:37:47.6775770Z   sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/
+
+2026-12-08T19:37:47.6776230Z   repository: tharunekam/math-work
+2026-12-08T19:37:47.6778470Z   token: ***
+2026-12-08T19:37:47.6778610Z   ssh-strict: true
+2026-12-08T19:37:47.6778830Z   ssh-user: git
+2026-12-08T19:37:47.6778980Z   clean: true
+2026-12-08T19:37:47.6779110Z   fetch-depth: 1
+2026-12-08T19:37:47.6779330Z   fetch-tags: false
+2026-12-08T19:37:47.6779520Z   show-progress: true
+2026-12-08T19:37:47.6779750Z   lfs: false
+2026-12-08T19:37:47.6780030Z   submodules: false
+2026-12-08T19:37:47.6780360Z   set-safe-directory: true
+2026-12-08T19:37:47.6780640Z   allow-unsafe-pr-checkout: false
+2026-12-08T19:37:47.6780990Z ##[endgroup]
+2026-12-08T19:37:48.0775220Z Syncing repository: tharunekam/math-work
+2026-12-08T19:37:48.0776670Z ##[group]Getting Git version info
+2026-12-08T19:37:48.0777120Z Working directory is '/Users/runner/work/math-work/math-work/worker'
+2026-12-08T19:37:48.0777650Z [command]/opt/homebrew/bin/git version
+2026-12-08T19:37:48.0968520Z git version 2.56.1
+2026-12-08T19:37:48.0983460Z ##[endgroup]
+2026-12-08T19:37:48.1002010Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5a84bbdd-2dee-458b-b61e-2b1b54120476/.gitconfig'
+2026-12-08T19:37:48.1016800Z Temporarily overriding HOME='/Users/runner/work/_temp/5a84bbdd-2dee-458b-b61e-2b1b54120476' before making global git config changes
+2026-12-08T19:37:48.1020460Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T19:37:48.1023650Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/worker
+2026-12-08T19:37:48.1140860Z ##[group]Initializing the repository
+2026-12-08T19:37:48.1146040Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/worker
+2026-12-08T19:37:48.1590690Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T19:37:48.1603930Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T19:37:48.1605370Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T19:37:48.1606590Z hint: call:
+2026-12-08T19:37:48.1607540Z hint:
+2026-12-08T19:37:48.1608080Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T19:37:48.1613030Z hint:
+2026-12-08T19:37:48.1613680Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T19:37:48.1629020Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T19:37:48.1629440Z hint:
+2026-12-08T19:37:48.1631170Z hint: 	git branch -m <name>
+2026-12-08T19:37:48.1631460Z hint:
+2026-12-08T19:37:48.1631910Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T19:37:48.1635370Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/worker/.git/
+2026-12-08T19:37:48.1637380Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-08T19:37:48.1757000Z ##[endgroup]
+2026-12-08T19:37:48.1760970Z ##[group]Disabling automatic garbage collection
+2026-12-08T19:37:48.1768720Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-08T19:37:48.1876790Z ##[endgroup]
+2026-12-08T19:37:48.1877440Z ##[group]Setting up auth
+2026-12-08T19:37:48.1885600Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T19:37:48.1974850Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T19:37:48.3810620Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T19:37:48.3922690Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T19:37:48.5242810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T19:37:48.5357040Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T19:37:48.6820220Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T19:37:48.6909630Z ##[endgroup]
+2026-12-08T19:37:48.6910230Z ##[group]Fetching the repository
+2026-12-08T19:37:48.6914610Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin e2a2c7addf13ddc5e01e8de245819db530148e00
+2026-12-08T19:37:49.2008960Z From https://github.com/tharunekam/math-work
+2026-12-08T19:37:49.2009470Z  * branch            e2a2c7addf13ddc5e01e8de245819db530148e00 -> FETCH_HEAD
+2026-12-08T19:37:49.2016700Z ##[endgroup]
+2026-12-08T19:37:49.2017600Z ##[group]Determining the checkout info
+2026-12-08T19:37:49.2018650Z ##[endgroup]
+2026-12-08T19:37:49.2019740Z ##[group]Setting up sparse checkout
+2026-12-08T19:37:49.2022860Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-08T19:37:49.2105780Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-08T19:37:49.2180680Z .git/info/sparse-checkout
+2026-12-08T19:37:49.2187840Z ##[endgroup]
+2026-12-08T19:37:49.2189310Z ##[group]Checking out the ref
+2026-12-08T19:37:49.2194700Z [command]/opt/homebrew/bin/git checkout --progress --force e2a2c7addf13ddc5e01e8de245819db530148e00
+2026-12-08T19:37:49.6482730Z HEAD is now at e2a2c7a Erdos138: prove the modeled frequency equals the genuine original mixed-face output with exactly the product list size (0 sorry)
+2026-12-08T19:37:49.6608470Z ##[endgroup]
+2026-12-08T19:37:49.6652550Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-08T19:37:49.6745710Z e2a2c7addf13ddc5e01e8de245819db530148e00
+2026-12-08T19:37:49.6761230Z ##[group]Removing auth
+2026-12-08T19:37:49.6771230Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T19:37:49.6870090Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T19:37:49.7941770Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T19:37:49.8049950Z http.https://github.com/.extraheader
+2026-12-08T19:37:49.8054600Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T19:37:49.8150060Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T19:37:49.9370850Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T19:37:49.9450530Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T19:37:50.0588230Z ##[endgroup]
+2026-12-08T19:37:50.0866520Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T19:37:50.0867000Z with:
+2026-12-08T19:37:50.0867230Z   repository: google-deepmind/formal-conjectures
+2026-12-08T19:37:50.0868890Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T19:37:50.0870130Z   path: formal
+2026-12-08T19:37:50.0870630Z   persist-credentials: false
+2026-12-08T19:37:50.0874070Z   token: ***
+2026-12-08T19:37:50.0874300Z   ssh-strict: true
+2026-12-08T19:37:50.0874510Z   ssh-user: git
+2026-12-08T19:37:50.0874680Z   clean: true
+2026-12-08T19:37:50.0874870Z   sparse-checkout-cone-mode: true
+2026-12-08T19:37:50.0875140Z   fetch-depth: 1
+2026-12-08T19:37:50.0875320Z   fetch-tags: false
+2026-12-08T19:37:50.0875570Z   show-progress: true
+2026-12-08T19:37:50.0875810Z   lfs: false
+2026-12-08T19:37:50.0876280Z   submodules: false
+2026-12-08T19:37:50.0876530Z   set-safe-directory: true
+2026-12-08T19:37:50.0876800Z   allow-unsafe-pr-checkout: false
+2026-12-08T19:37:50.0877200Z ##[endgroup]
+2026-12-08T19:37:50.2800670Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-08T19:37:50.2802600Z ##[group]Getting Git version info
+2026-12-08T19:37:50.2804270Z Working directory is '/Users/runner/work/math-work/math-work/formal'
+2026-12-08T19:37:50.2805500Z [command]/opt/homebrew/bin/git version
+2026-12-08T19:37:50.2956260Z git version 2.56.1
+2026-12-08T19:37:50.2960060Z ##[endgroup]
+2026-12-08T19:37:50.2994730Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e8416816-0b45-4bb2-966b-7b3f758c7a79/.gitconfig'
+2026-12-08T19:37:50.3081170Z Temporarily overriding HOME='/Users/runner/work/_temp/e8416816-0b45-4bb2-966b-7b3f758c7a79' before making global git config changes
+2026-12-08T19:37:50.3083590Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T19:37:50.3087210Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-08T19:37:50.3224730Z ##[group]Initializing the repository
+2026-12-08T19:37:50.3228880Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/formal
+2026-12-08T19:37:50.3434080Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T19:37:50.3436120Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T19:37:50.3438090Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T19:37:50.3438720Z hint: call:
+2026-12-08T19:37:50.3439670Z hint:
+2026-12-08T19:37:50.3440080Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T19:37:50.3440560Z hint:
+2026-12-08T19:37:50.3440990Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T19:37:50.3441550Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T19:37:50.3442100Z hint:
+2026-12-08T19:37:50.3442420Z hint: 	git branch -m <name>
+2026-12-08T19:37:50.3442830Z hint:
+2026-12-08T19:37:50.3443300Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T19:37:50.3444030Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/formal/.git/
+2026-12-08T19:37:50.3451100Z [command]/opt/homebrew/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-08T19:37:50.3545360Z ##[endgroup]
+2026-12-08T19:37:50.3546010Z ##[group]Disabling automatic garbage collection
+2026-12-08T19:37:50.3548550Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-08T19:37:50.3628700Z ##[endgroup]
+2026-12-08T19:37:50.3630760Z ##[group]Setting up auth
+2026-12-08T19:37:50.3632370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T19:37:50.3715670Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T19:37:50.4957740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T19:37:50.5086990Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T19:37:50.6700380Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T19:37:50.6832680Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T19:37:50.8187760Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T19:37:50.8300600Z ##[endgroup]
+2026-12-08T19:37:50.8301910Z ##[group]Fetching the repository
+2026-12-08T19:37:50.8316130Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T19:37:51.3301870Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-08T19:37:51.3303180Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-08T19:37:51.3309320Z ##[endgroup]
+2026-12-08T19:37:51.3309730Z ##[group]Determining the checkout info
+2026-12-08T19:37:51.3312970Z ##[endgroup]
+2026-12-08T19:37:51.3324270Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-08T19:37:51.3422680Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T19:37:51.3495450Z ##[group]Checking out the ref
+2026-12-08T19:37:51.3510010Z [command]/opt/homebrew/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T19:37:51.6666460Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-08T19:37:51.6675390Z ##[endgroup]
+2026-12-08T19:37:51.6772020Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-08T19:37:51.6850390Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T19:37:51.6857930Z ##[group]Removing auth
+2026-12-08T19:37:51.6861650Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T19:37:51.6923310Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T19:37:51.8071750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T19:37:51.8161970Z http.https://github.com/.extraheader
+2026-12-08T19:37:51.8171590Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T19:37:51.8259340Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T19:37:51.9223280Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T19:37:51.9386250Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T19:37:52.0349830Z ##[endgroup]
+2026-12-08T19:37:52.0452510Z ##[group]Run set -euo pipefail
+2026-12-08T19:37:52.0452760Z [36;1mset -euo pipefail[0m
+2026-12-08T19:37:52.0452970Z [36;1mmkdir -p results/modules[0m
+2026-12-08T19:37:52.0453450Z [36;1mtest "$(git -C worker rev-parse HEAD)" = 'e2a2c7addf13ddc5e01e8de245819db530148e00'[0m
+2026-12-08T19:37:52.0454040Z [36;1mtest "$(git -C formal rev-parse HEAD)" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'[0m
+2026-12-08T19:37:52.0459590Z shell: /opt/homebrew/opt/bash/bin/bash -e {0}
+2026-12-08T19:37:52.0459910Z ##[endgroup]
+2026-12-08T19:37:52.1190910Z ##[group]Run set -euo pipefail
+2026-12-08T19:37:52.1191890Z [36;1mset -euo pipefail[0m
+2026-12-08T19:37:52.1192530Z [36;1mcase "$(uname -m)" in[0m
+2026-12-08T19:37:52.1193650Z [36;1m  arm64) platform=darwin_aarch64; digest=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;[0m
+2026-12-08T19:37:52.1195410Z [36;1m  x86_64) platform=darwin; digest=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;[0m
+2026-12-08T19:37:52.1196860Z [36;1m  *) echo "Unsupported architecture $(uname -m)"; exit 2 ;;[0m
+2026-12-08T19:37:52.1197620Z [36;1mesac[0m
+2026-12-08T19:37:52.1198360Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-$platform.tar.zst"[0m
+2026-12-08T19:37:52.1200090Z [36;1mcurl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$platform.tar.zst" -o "$archive"[0m
+2026-12-08T19:37:52.1201850Z [36;1mecho "$digest  $archive" | sha256sum -c -[0m
+2026-12-08T19:37:52.1202970Z [36;1mecho "E138_LEAN_ROOT=$RUNNER_TEMP/lean-4.33.1-$platform" >> "$GITHUB_ENV"[0m
+2026-12-08T19:37:52.1204080Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-08T19:37:52.1204810Z [36;1mrm "$archive"[0m
+2026-12-08T19:37:52.1205570Z [36;1mexport PATH="$RUNNER_TEMP/lean-4.33.1-$platform/bin:$PATH"[0m
+2026-12-08T19:37:52.1206550Z [36;1m(cd formal && lean --version) | tee results/lean-version.txt[0m
+2026-12-08T19:37:52.1215500Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt[0m
+2026-12-08T19:37:52.1215970Z [36;1mgood=0[0m
+2026-12-08T19:37:52.1216200Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-08T19:37:52.1216620Z [36;1m  if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi[0m
+2026-12-08T19:37:52.1217000Z [36;1m  sleep 10[0m
+2026-12-08T19:37:52.1217170Z [36;1mdone[0m
+2026-12-08T19:37:52.1234230Z [36;1mtest "$good" = 1[0m
+2026-12-08T19:37:52.1235280Z [36;1mjq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv[0m
+2026-12-08T19:37:52.1236310Z [36;1mwhile IFS=$'\t' read -r name rev; do[0m
+2026-12-08T19:37:52.1237240Z [36;1m  test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"[0m
+2026-12-08T19:37:52.1238090Z [36;1mdone < results/packages.tsv[0m
+2026-12-08T19:37:52.1239960Z [36;1mtest "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'[0m
+2026-12-08T19:37:52.1243140Z shell: /opt/homebrew/opt/bash/bin/bash -e {0}
+2026-12-08T19:37:52.1243400Z ##[endgroup]
+2026-12-08T19:38:00.0824130Z /Users/runner/work/_temp/lean-4.33.1-darwin_aarch64.tar.zst: OK
+2026-12-08T19:38:11.1216810Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T19:38:11.1272230Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T19:40:43.4287920Z ##[group]Run set -euo pipefail
+2026-12-08T19:40:43.4288770Z [36;1mset -euo pipefail[0m
+2026-12-08T19:40:43.4289190Z [36;1mexport PATH="$E138_LEAN_ROOT/bin:$PATH" LANG=C.UTF-8 LEAN_NUM_THREADS=2[0m
+2026-12-08T19:40:43.4289650Z [36;1mpython3 -I - <<'PYTHON'[0m
+2026-12-08T19:40:43.4289930Z [36;1mfrom pathlib import Path[0m
+2026-12-08T19:40:43.4290860Z [36;1mimport hashlib,json,os,re,subprocess[0m
+2026-12-08T19:40:43.4300520Z [36;1mproject=Path('formal').resolve()[0m
+2026-12-08T19:40:43.4301890Z [36;1msource=Path('worker/research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/').resolve()[0m
+2026-12-08T19:40:43.4303690Z [36;1mresults=Path('results').resolve()[0m
+2026-12-08T19:40:43.4327220Z [36;1mrows=[{"name":"AllDegreeWeylDifference","blob":"70ff3c2263e4d576ec4e2fe844b67d53f113140c","audits":["OMA.AllDegreeSimultaneous.actual_polynomial_difference","OMA.AllDegreeSimultaneous.difference_evaluation"]},{"name":"OriginalModelCellSelection","blob":"d1756debe92419a0b1d15f66e6636ee2567f98c9","audits":["OMA.OriginalChartCover.choose_original_model_cell"]},{"name":"OriginalCoverDegreeLedger","blob":"308d3f9083ed39f1922300feb7a85596c7e18588","audits":["OMA.OriginalChartCover.total_ledger_fits_published"]},{"name":"SingleLiftOriginalSupport","blob":"85acb0dec36d2b310a11f9edca36261bc3c85c07","audits":["E138Regularity.Higher.zero_extended_support_lift"]},{"name":"OriginalDriftHorizon","blob":"3ae52c99c97f4456cc730efa864fc795cf315feb","audits":["E138Regularity.Higher.transfer_drift_horizon_log"]},{"name":"FullCyclicGridPartition","blob":"b63c1e52b39257399a8b4872c99485b7d21ec9a9","audits":["E138Regularity.Higher.full_ordinary_grid_partition","E138Regularity.Higher.full_cyclic_grid_partition"]},{"name":"CompleteSharedAffineBlocks","blob":"1b2781234c788bd5c2e922ffdb0d2597235f869d","audits":["E138Regularity.Higher.complete_shared_affine_blocks"]},{"name":"FullOriginalTorusPartition","blob":"1d9a4fb90bf1abd1b1fa4e2854efff520b26de62","audits":["E138Regularity.Higher.full_original_torus_partition"]},{"name":"ExactOriginalBoxMass","blob":"6fc55515dcbfa7867272dfa1b1ae28bd8e3a1d67","audits":["E138Regularity.Higher.exact_original_box_mass"]},{"name":"AllOrientedPhysicalModels","blob":"0ab0af060d2e53307de37433a6e045907ef17c3f","audits":["OMA.OriginalMultiaffine.assemble_all_oriented_faces"]},{"name":"MixedDifferenceFaces","blob":"1353fe7fac537f2bc71b7112077ee47196643b1f","audits":["OMA.MixedDifferenceFaces.reconstruct_two_heights"]},{"name":"ActualMarkedFaceList","blob":"4f9f1c94aa7e63b10a912f66f5173b9197e7ec45","audits":["OMA.OriginalMultiaffine.actual_marked_face_list"]},{"name":"OriginalTranslateAveraging","blob":"afea93dae6a004b937d56d2dff54e4e9f20a79b5","audits":["E138Regularity.Higher.original_translate_retains_density"]},{"name":"OriginalCyclicGridBasics","blob":"727c68bcc56784d7aaea04a1d070bcbd01a74d9c","audits":["E138Regularity.Higher.original_grid_index_injective"]},{"name":"OriginalTorusGridException","blob":"233de1844daf110210e49d642ec55085af5cc21e","audits":["E138Regularity.Higher.actual_torus_exception_count"]},{"name":"GreedyOriginalCertificateCover","blob":"6bf3ae68155f32cfbbc3d7941298dbd14927c91a","audits":["OMA.OriginalChartCover.bounded_true_cover"]},{"name":"OriginalHeightPairCover","blob":"dd8885f6da480d122ac3c76dc62739bf7c0353e5","audits":["OMA.OriginalChartCover.cover_by_true_height_pairs"]},{"name":"FiniteFourierCubeSeed","blob":"d54a46c0fed07c15dcd5cfac4d1b21bb9c94a11e","audits":["OMA.FiniteFourierCubes.cube_fourier_fourth_moment","OMA.FiniteFourierCubes.cube_direct_frequency_seed"]},{"name":"RegisteredFiniteFourierCubeSeed","blob":"8368be709019ee2432002c4c072600cc86659e85","audits":["OMA.FiniteFourierCubes.Registered.original_registered_frequency_seed"]}][0m
+2026-12-08T19:40:43.4344580Z [36;1mpaths=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],cwd=project,text=True).strip()[0m
+2026-12-08T19:40:43.4345220Z [36;1menv=dict(os.environ)[0m
+2026-12-08T19:40:43.4350010Z [36;1menv['LEAN_PATH']=os.pathsep.join([str(results/'modules'),*(str((project/i).resolve()) for i in paths.split(os.pathsep))])[0m
+2026-12-08T19:40:43.4353050Z [36;1mcompleted=set()[0m
+2026-12-08T19:40:43.4354590Z [36;1mbroken=[][0m
+2026-12-08T19:40:43.4355770Z [36;1mfor row in rows:[0m
+2026-12-08T19:40:43.4356170Z [36;1m    name=row['name'][0m
+2026-12-08T19:40:43.4357090Z [36;1m    data=(source/(name+'.lean')).read_bytes()[0m
+2026-12-08T19:40:43.4358470Z [36;1m    assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==row['blob'][0m
+2026-12-08T19:40:43.4360160Z [36;1m    imports=[s.split()[1] for s in data.decode().splitlines() if s.startswith('import ')][0m
+2026-12-08T19:40:43.4362050Z [36;1m    if any(i!='Mathlib' and i not in completed for i in imports):[0m
+2026-12-08T19:40:43.4363250Z [36;1m        print('Dependency unavailable for '+name,flush=True)[0m
+2026-12-08T19:40:43.4364310Z [36;1m        broken.append(name)[0m
+2026-12-08T19:40:43.4365190Z [36;1m        continue[0m
+2026-12-08T19:40:43.4366730Z [36;1m    suffix='\n'+''.join('#print axioms '+d+'\n' for d in row['audits'])[0m
+2026-12-08T19:40:43.4368170Z [36;1m    (results/(name+'.lean')).write_bytes(data+suffix.encode())[0m
+2026-12-08T19:40:43.4369630Z [36;1m    cmd=['lean','-j2','--root=.','-DwarningAsError=true','-DautoImplicit=false','-o',str(results/'modules'/(name+'.olean')),name+'.lean'][0m
+2026-12-08T19:40:43.4371750Z [36;1m    p=subprocess.run(cmd,cwd=results,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)[0m
+2026-12-08T19:40:43.4373260Z [36;1m    print(name,p.returncode,p.stdout,flush=True)[0m
+2026-12-08T19:40:43.4374230Z [36;1m    valid=p.returncode==0[0m
+2026-12-08T19:40:43.4374860Z [36;1m    audits={}[0m
+2026-12-08T19:40:43.4375540Z [36;1m    for d in row['audits']:[0m
+2026-12-08T19:40:43.4376680Z [36;1m        m=re.search("'"+re.escape(d)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",p.stdout)[0m
+2026-12-08T19:40:43.4378580Z [36;1m        audits[d]=None if m is None else sorted(a.strip() for a in (m.group(1) or '').split(',') if a.strip())[0m
+2026-12-08T19:40:43.4380220Z [36;1m        valid=valid and audits[d] is not None and set(audits[d])<={'propext','Classical.choice','Quot.sound'}[0m
+2026-12-08T19:40:43.4383080Z [36;1m    receipt=dict(row,worker='e2a2c7addf13ddc5e01e8de245819db530148e00',lean=subprocess.check_output(['lean','--version'],env=env,text=True).strip(),command=cmd,exit=p.returncode,stdout_and_stderr=p.stdout,axioms=audits,verified=valid)[0m
+2026-12-08T19:40:43.4385810Z [36;1m    (results/(name+'-receipt.json')).write_text(json.dumps(receipt,indent=2)+'\n')[0m
+2026-12-08T19:40:43.4386900Z [36;1m    if valid: completed.add(name)[0m
+2026-12-08T19:40:43.4391310Z [36;1m    else: broken.append(name)[0m
+2026-12-08T19:40:43.4391770Z [36;1mprint('Accepted:',sorted(completed),'failed or skipped:',broken)[0m
+2026-12-08T19:40:43.4392260Z [36;1mraise SystemExit(bool(broken))[0m
+2026-12-08T19:40:43.4393080Z [36;1mPYTHON[0m
+2026-12-08T19:40:43.4398690Z shell: /opt/homebrew/opt/bash/bin/bash -e {0}
+2026-12-08T19:40:43.4398990Z env:
+2026-12-08T19:40:43.4399590Z   E138_LEAN_ROOT: /Users/runner/work/_temp/lean-4.33.1-darwin_aarch64
+2026-12-08T19:40:43.4399930Z ##[endgroup]
+2026-12-08T19:45:10.2948510Z AllDegreeWeylDifference 1 AllDegreeWeylDifference.lean:18:38: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T19:45:10.2959480Z 
+2026-12-08T19:45:10.2959900Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T19:45:10.2966330Z AllDegreeWeylDifference.lean:39:42: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T19:45:10.2966650Z 
+2026-12-08T19:45:10.2967250Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T19:45:10.2968050Z 'OMA.AllDegreeSimultaneous.actual_polynomial_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T19:45:10.2995560Z 'OMA.AllDegreeSimultaneous.difference_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T19:45:10.3000090Z 
+2026-12-08T19:48:24.2942860Z OriginalModelCellSelection 1 OriginalModelCellSelection.lean:47:30: error: this tactic is never executed
+2026-12-08T19:48:24.3050490Z 
+2026-12-08T19:48:24.3109640Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-08T19:48:24.3112890Z 'OMA.OriginalChartCover.choose_original_model_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T19:48:24.3127560Z 
+2026-12-08T19:51:56.2302110Z OriginalCoverDegreeLedger 0 'OMA.OriginalChartCover.total_ledger_fits_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T19:51:56.2306790Z 
+2026-12-08T19:55:29.7411140Z SingleLiftOriginalSupport 0 'E138Regularity.Higher.zero_extended_support_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T19:55:29.7426290Z 
+2026-12-08T19:58:46.3246800Z OriginalDriftHorizon 1 OriginalDriftHorizon.lean:43:4: error: omega could not prove the goal:
+2026-12-08T19:58:46.3338770Z a possible counterexample may satisfy the constraints
+2026-12-08T19:58:46.3440910Z   m ≥ 0
+2026-12-08T19:58:46.3442050Z   l ≥ 0
+2026-12-08T19:58:46.3442850Z   k ≥ 0
+2026-12-08T19:58:46.3454130Z   k - l ≥ 1
+2026-12-08T19:58:46.3459360Z   j ≥ 0
+2026-12-08T19:58:46.3459920Z   i ≥ 0
+2026-12-08T19:58:46.3467010Z   g ≥ 0
+2026-12-08T19:58:46.3470200Z   e ≥ 0
+2026-12-08T19:58:46.3473640Z   e - f ≥ 1
+2026-12-08T19:58:46.3474170Z   e - i ≤ 0
+2026-12-08T19:58:46.3478160Z   d ≥ 0
+2026-12-08T19:58:46.3484210Z   c ≥ 0
+2026-12-08T19:58:46.3484770Z   b ≥ 2
+2026-12-08T19:58:46.3488390Z   b - c ≥ 0
+2026-12-08T19:58:46.3491780Z   b - d ≥ 0
+2026-12-08T19:58:46.3541770Z   b - g ≤ -1
+2026-12-08T19:58:46.3546850Z   b - j ≤ -1
+2026-12-08T19:58:46.3554140Z   b - m ≤ -1
+2026-12-08T19:58:46.3554820Z   a ≥ 1
+2026-12-08T19:58:46.3555530Z   a - b ≤ 0
+2026-12-08T19:58:46.3555790Z   4*a - c ≤ 0
+2026-12-08T19:58:46.3556340Z where
+2026-12-08T19:58:46.3556730Z  a := ↑C
+2026-12-08T19:58:46.3557260Z  b := ↑p
+2026-12-08T19:58:46.3558070Z  c := ↑((4 * C) ^ 2)
+2026-12-08T19:58:46.3558400Z  d := ↑C * ↑(H ^ 2)
+2026-12-08T19:58:46.3559290Z  e := ↑((H + 1) ^ 2)
+2026-12-08T19:58:46.3559870Z  f := ↑p / ↑C
+2026-12-08T19:58:46.3560190Z  g := ↑C * ↑((H + 1) ^ 2)
+2026-12-08T19:58:46.3560420Z  i := ↑((2 * H) ^ 2)
+2026-12-08T19:58:46.3561020Z  j := ↑(4 * C) * ↑(H ^ 2)
+2026-12-08T19:58:46.3561290Z  k := ↑p * ↑(H ^ 4)
+2026-12-08T19:58:46.3564580Z  l := ↑p * ↑p
+2026-12-08T19:58:46.3565000Z  m := ↑(H ^ 4)
+2026-12-08T19:58:46.3568880Z OriginalDriftHorizon.lean:60:51: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T19:58:46.3569330Z 
+2026-12-08T19:58:46.3569750Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T19:58:46.3570850Z 'E138Regularity.Higher.transfer_drift_horizon_log' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T19:58:46.3571430Z 
+2026-12-08T20:02:02.0773750Z FullCyclicGridPartition 1 FullCyclicGridPartition.lean:92:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-08T20:02:02.0868900Z   ↑z.fst * K + ↑z.snd
+2026-12-08T20:02:02.0872840Z in the target expression
+2026-12-08T20:02:02.0876590Z   (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+2026-12-08T20:02:02.0878310Z 
+2026-12-08T20:02:02.0882280Z case refine_2
+2026-12-08T20:02:02.0883680Z p K : ℕ
+2026-12-08T20:02:02.0885900Z inst✝ : Fact (Nat.Prime p)
+2026-12-08T20:02:02.0886560Z kp : 0 < K
+2026-12-08T20:02:02.0887470Z fit : K ≤ p
+2026-12-08T20:02:02.0888040Z a q : ZMod p
+2026-12-08T20:02:02.0890880Z nz : q ≠ 0
+2026-12-08T20:02:02.0891580Z len : Fin (p / K) → ℕ
+2026-12-08T20:02:02.0894430Z size : ∀ (b : Fin (p / K)), K ≤ len b ∧ len b < 2 * K ∧ ↑b * K + len b ≤ p
+2026-12-08T20:02:02.0904710Z inj : Function.Injective fun z => ↑z.fst * K + ↑z.snd
+2026-12-08T20:02:02.0907020Z onto : ∀ t < p, ∃ z, ↑z.fst * K + ↑z.snd = t
+2026-12-08T20:02:02.0920120Z x : ZMod p
+2026-12-08T20:02:02.0924010Z u : ZMod p := (x - a) / q
+2026-12-08T20:02:02.0954860Z z : (b : Fin (p / K)) × Fin (len b)
+2026-12-08T20:02:02.0962710Z hz : ↑z.fst * K + ↑z.snd = u.val
+2026-12-08T20:02:02.0963790Z ⊢ (fun z => a + q * ↑(↑z.fst * K + ↑z.snd)) z = x
+2026-12-08T20:02:02.0964970Z 'E138Regularity.Higher.full_ordinary_grid_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:02:02.0965890Z 'E138Regularity.Higher.full_cyclic_grid_partition' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T20:02:02.0970690Z 
+2026-12-08T20:02:02.2030010Z Dependency unavailable for CompleteSharedAffineBlocks
+2026-12-08T20:02:02.2051260Z Dependency unavailable for FullOriginalTorusPartition
+2026-12-08T20:02:02.2061670Z Dependency unavailable for ExactOriginalBoxMass
+2026-12-08T20:05:29.7440130Z AllOrientedPhysicalModels 0 'OMA.OriginalMultiaffine.assemble_all_oriented_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:05:29.7529550Z 
+2026-12-08T20:09:03.3218960Z MixedDifferenceFaces 1 MixedDifferenceFaces.lean:34:8: error: automatically included section variable(s) unused in theorem `_private.MixedDifferenceFaces.0.OMA.MixedDifferenceFaces.vertex_update`:
+2026-12-08T20:09:03.3422020Z   [Fintype ι]
+2026-12-08T20:09:03.3440560Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-08T20:09:03.3447850Z   omit [Fintype ι] in theorem ...
+2026-12-08T20:09:03.3448050Z 
+2026-12-08T20:09:03.3448500Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-08T20:09:03.3450690Z MixedDifferenceFaces.lean:105:56: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:09:03.3451180Z 
+2026-12-08T20:09:03.3451370Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:09:03.3452130Z MixedDifferenceFaces.lean:106:64: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T20:09:03.3452620Z 
+2026-12-08T20:09:03.3452820Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T20:09:03.3453530Z 'OMA.MixedDifferenceFaces.reconstruct_two_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:09:03.3454940Z 
+2026-12-08T20:09:03.4208580Z Dependency unavailable for ActualMarkedFaceList
+2026-12-08T20:12:37.8627900Z OriginalTranslateAveraging 1 OriginalTranslateAveraging.lean:34:64: error: unsolved goals
+2026-12-08T20:12:37.8633360Z case this
+2026-12-08T20:12:37.8640470Z G : Type u_1
+2026-12-08T20:12:37.8641570Z J : Type u_2
+2026-12-08T20:12:37.8721280Z inst✝³ : AddCommGroup G
+2026-12-08T20:12:37.8722810Z inst✝² : Fintype G
+2026-12-08T20:12:37.8727490Z inst✝¹ : DecidableEq G
+2026-12-08T20:12:37.8730030Z inst✝ : Fintype J
+2026-12-08T20:12:37.8731610Z A : Finset G
+2026-12-08T20:12:37.8732130Z offset : J → G
+2026-12-08T20:12:37.8732710Z d : ℝ
+2026-12-08T20:12:37.8733450Z mass : d * ↑(Fintype.card G) ≤ ↑(#A)
+2026-12-08T20:12:37.8738260Z score : G → ℝ := fun x => if x ∈ A then 1 else 0
+2026-12-08T20:12:37.8738880Z a : G
+2026-12-08T20:12:37.8739710Z best : ↑(#univ) * ∑ x, score x ≤ ↑(Fintype.card G) * ∑ j, score ((Equiv.addRight (offset j)) a)
+2026-12-08T20:12:37.8740480Z total : ∑ x, score x = ↑(#A)
+2026-12-08T20:12:37.8740950Z ⊢ ?m.74
+2026-12-08T20:12:37.8741180Z 
+2026-12-08T20:12:37.8741260Z G : Type u_1
+2026-12-08T20:12:37.8741840Z J : Type u_2
+2026-12-08T20:12:37.8742360Z inst✝³ : AddCommGroup G
+2026-12-08T20:12:37.8743020Z inst✝² : Fintype G
+2026-12-08T20:12:37.8743440Z inst✝¹ : DecidableEq G
+2026-12-08T20:12:37.8744020Z inst✝ : Fintype J
+2026-12-08T20:12:37.8744580Z A : Finset G
+2026-12-08T20:12:37.8744830Z offset : J → G
+2026-12-08T20:12:37.8745560Z d : ℝ
+2026-12-08T20:12:37.8746340Z mass : d * ↑(Fintype.card G) ≤ ↑(#A)
+2026-12-08T20:12:37.8747370Z score : G → ℝ := fun x => if x ∈ A then 1 else 0
+2026-12-08T20:12:37.8747880Z a : G
+2026-12-08T20:12:37.8749650Z best : ↑(#univ) * ∑ x, score x ≤ ↑(Fintype.card G) * ∑ j, score ((Equiv.addRight (offset j)) a)
+2026-12-08T20:12:37.8751130Z total : ∑ x, score x = ↑(#A)
+2026-12-08T20:12:37.8768050Z this : ?m.74
+2026-12-08T20:12:37.8769020Z ⊢ ∃ a, d * ↑(Fintype.card J) ≤ ↑(#{j | a + offset j ∈ A})
+2026-12-08T20:12:37.8769830Z OriginalTranslateAveraging.lean:40:17: error: This simp argument is unused:
+2026-12-08T20:12:37.8770410Z   ← Finset.sum_filter
+2026-12-08T20:12:37.8770520Z 
+2026-12-08T20:12:37.8770680Z Hint: Omit it from the simp argument list.
+2026-12-08T20:12:37.8771060Z   [apply] simp [score]
+2026-12-08T20:12:37.8780340Z 
+2026-12-08T20:12:37.8784580Z Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+2026-12-08T20:12:37.8787670Z 
+2026-12-08T20:12:37.8787990Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-08T20:12:37.8791510Z OriginalTranslateAveraging.lean:41:12: error: unexpected token ':'; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+2026-12-08T20:12:37.8794940Z OriginalTranslateAveraging.lean:44:29: error: unexpected token ']'; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+2026-12-08T20:12:37.8796550Z 'E138Regularity.Higher.original_translate_retains_density' depends on axioms: [propext,
+2026-12-08T20:12:37.8797080Z  sorryAx,
+2026-12-08T20:12:37.8797520Z  Classical.choice,
+2026-12-08T20:12:37.8798820Z  Quot.sound]
+2026-12-08T20:12:37.8799160Z 
+2026-12-08T20:16:41.2200000Z OriginalCyclicGridBasics 0 'E138Regularity.Higher.original_grid_index_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:16:41.2302840Z 
+2026-12-08T20:20:20.1908440Z OriginalTorusGridException 0 'E138Regularity.Higher.actual_torus_exception_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:20:20.1910850Z 
+2026-12-08T20:23:10.9882750Z GreedyOriginalCertificateCover 0 'OMA.OriginalChartCover.bounded_true_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:23:10.9889120Z 
+2026-12-08T20:26:15.8948340Z OriginalHeightPairCover 1 OriginalHeightPairCover.lean:27:91: error: Application type mismatch: The argument
+2026-12-08T20:26:15.8950440Z   degree
+2026-12-08T20:26:15.8950780Z has type
+2026-12-08T20:26:15.9083270Z   ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+2026-12-08T20:26:15.9083720Z but is expected to have type
+2026-12-08T20:26:15.9084290Z   ∀ x ∈ S, h * (h - 1) ≤ #{a | hit x a}
+2026-12-08T20:26:15.9085070Z in the application
+2026-12-08T20:26:15.9085580Z   bounded_true_cover S hit positive
+2026-12-08T20:26:15.9086630Z     (Eq.mpr
+2026-12-08T20:26:15.9087220Z       (id (congrFun' (congrArg LE.le (congrFun' (congrArg HMul.hMul (Fintype.card_prod H H)) u)) (h * (h - 1) * T)))
+2026-12-08T20:26:15.9088070Z       budget)
+2026-12-08T20:26:15.9088280Z     degree
+2026-12-08T20:26:15.9091680Z 'OMA.OriginalChartCover.cover_by_true_height_pairs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-08T20:26:15.9093420Z 
+2026-12-08T20:29:35.5932860Z FiniteFourierCubeSeed 0 'OMA.FiniteFourierCubes.cube_fourier_fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:29:35.5936610Z 'OMA.FiniteFourierCubes.cube_direct_frequency_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T20:29:35.5938250Z 
+2026-12-08T20:32:53.9402020Z RegisteredFiniteFourierCubeSeed 0 'OMA.FiniteFourierCubes.Registered.original_registered_frequency_seed' depends on axioms: [propext,
+2026-12-08T20:32:53.9500800Z  Classical.choice,
+2026-12-08T20:32:53.9502150Z  Quot.sound]
+2026-12-08T20:32:53.9503230Z 
+2026-12-08T20:32:54.0613720Z Accepted: ['AllOrientedPhysicalModels', 'FiniteFourierCubeSeed', 'GreedyOriginalCertificateCover', 'OriginalCoverDegreeLedger', 'OriginalCyclicGridBasics', 'OriginalTorusGridException', 'RegisteredFiniteFourierCubeSeed', 'SingleLiftOriginalSupport'] failed or skipped: ['AllDegreeWeylDifference', 'OriginalModelCellSelection', 'OriginalDriftHorizon', 'FullCyclicGridPartition', 'CompleteSharedAffineBlocks', 'FullOriginalTorusPartition', 'ExactOriginalBoxMass', 'MixedDifferenceFaces', 'ActualMarkedFaceList', 'OriginalTranslateAveraging', 'OriginalHeightPairCover']
+2026-12-08T20:32:54.1433390Z ##[error]Process completed with exit code 1.
+2026-12-08T20:32:54.2253020Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T20:32:54.2253760Z with:
+2026-12-08T20:32:54.2254070Z   name: w9061593-native-geometry-9fa80a70eef95822cf231c00414ed576d883a6bf
+2026-12-08T20:32:54.2254960Z   path: results/*-receipt.json
+results/lean-version.txt
+results/packages.tsv
+results/cache.log
+
+2026-12-08T20:32:54.2255460Z   retention-days: 30
+2026-12-08T20:32:54.2256510Z   if-no-files-found: warn
+2026-12-08T20:32:54.2257170Z   compression-level: 6
+2026-12-08T20:32:54.2257390Z   overwrite: false
+2026-12-08T20:32:54.2257720Z   include-hidden-files: false
+2026-12-08T20:32:54.2257960Z env:
+2026-12-08T20:32:54.2258490Z   E138_LEAN_ROOT: /Users/runner/work/_temp/lean-4.33.1-darwin_aarch64
+2026-12-08T20:32:54.2259050Z ##[endgroup]
+2026-12-08T20:32:55.5329040Z (node:71635) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T20:32:55.5342490Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T20:32:55.5471590Z With the provided path, there will be 18 files uploaded
+2026-12-08T20:32:55.5473580Z Artifact name is valid!
+2026-12-08T20:32:55.5475390Z Root directory input is valid!
+2026-12-08T20:32:55.9779300Z Beginning upload of artifact content to blob storage
+2026-12-08T20:32:56.0328040Z (node:71635) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T20:32:56.3977200Z Uploaded bytes 15814
+2026-12-08T20:32:56.4798960Z Finished uploading artifact content to blob storage!
+2026-12-08T20:32:56.4801300Z SHA256 digest of uploaded artifact zip is 66af6a2c11b5c5833e30c10b38f0c1ad01c1fde6e5fb78f65b1e17b1682824bd
+2026-12-08T20:32:56.4802870Z Finalizing artifact upload
+2026-12-08T20:32:56.8615050Z Artifact w9061593-native-geometry-9fa80a70eef95822cf231c00414ed576d883a6bf.zip successfully finalized. Artifact ID 16212351529
+2026-12-08T20:32:56.8618440Z Artifact w9061593-native-geometry-9fa80a70eef95822cf231c00414ed576d883a6bf has been successfully uploaded! Final size is 15814 bytes. Artifact ID is 16212351529
+2026-12-08T20:32:56.8641500Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47981821490/artifacts/16212351529
+2026-12-08T20:32:56.9035240Z Post job cleanup.
+2026-12-08T20:32:57.0820950Z [command]/opt/homebrew/bin/git version
+2026-12-08T20:32:57.1585940Z git version 2.56.1
+2026-12-08T20:32:57.1612500Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8f30a1ef-1d8d-49b0-ba54-3a7063ccaf23/.gitconfig'
+2026-12-08T20:32:57.1624420Z Temporarily overriding HOME='/Users/runner/work/_temp/8f30a1ef-1d8d-49b0-ba54-3a7063ccaf23' before making global git config changes
+2026-12-08T20:32:57.1626430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:32:57.1628500Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-08T20:32:57.1803390Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:32:57.1893010Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:32:57.3558490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:32:57.3655920Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:32:57.5131240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:32:57.5307200Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T20:32:57.6788520Z Post job cleanup.
+2026-12-08T20:32:57.8072950Z [command]/opt/homebrew/bin/git version
+2026-12-08T20:32:57.8154980Z git version 2.56.1
+2026-12-08T20:32:57.8181300Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/85b2f3c2-34ab-4c34-971d-d11950e94d0f/.gitconfig'
+2026-12-08T20:32:57.8191040Z Temporarily overriding HOME='/Users/runner/work/_temp/85b2f3c2-34ab-4c34-971d-d11950e94d0f' before making global git config changes
+2026-12-08T20:32:57.8193150Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:32:57.8196640Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/worker
+2026-12-08T20:32:57.8307230Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:32:57.8406780Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:32:57.9628940Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:32:57.9709470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:32:58.0734430Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:32:58.0856980Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T20:32:58.2162760Z Cleaning up orphan processes
+2026-12-08T20:33:00.9557220Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

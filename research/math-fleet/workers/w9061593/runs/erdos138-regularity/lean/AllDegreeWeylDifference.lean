@@ -15,7 +15,7 @@ theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
   have dt:(taylor h P).natDegree≤ s+1:=by rwa [natDegree_taylor]
   have top:(taylor h P).coeff (s+1)=P.coeff (s+1):=by
     by_cases eq:P.natDegree=s+1
-    · rw [←eq,coeff_taylor_natDegree] <;> rfl
+    · simpa only [← eq, coeff_taylor_natDegree]
     · have small:P.natDegree< s+1:=by omega
       rw [coeff_eq_zero_of_natDegree_lt (by rw [natDegree_taylor];exact small),
         coeff_eq_zero_of_natDegree_lt small]
@@ -36,7 +36,8 @@ theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
       · subst j;simp
       · have same:j=s+1:=by omega
         subst j
-        simp [Nat.choose_succ_self_right] <;> ring
+        simp [Nat.choose_succ_self_right]
+        ring
     have sum : F P=∑j∈range (s+2),F (monomial j (P.coeff j)) := by
       have z:=congrArg F (P.as_sum_range' (s+2) (by omega))
       apply z.trans
