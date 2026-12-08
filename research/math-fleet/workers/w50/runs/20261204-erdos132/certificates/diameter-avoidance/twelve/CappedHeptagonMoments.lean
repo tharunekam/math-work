@@ -103,5 +103,5 @@ theorem hept_excludes_of_three_radii {A : Finset Plane} {x : Nat → Plane} {R :
   rw [card_singleton,cardO] at contra
   omega
 
-#print axioms hept_excludes_of_three_radii
+#print axioms Erdos132.CappedEleven.hept_excludes_of_three_radii
 end Erdos132.CappedEleven

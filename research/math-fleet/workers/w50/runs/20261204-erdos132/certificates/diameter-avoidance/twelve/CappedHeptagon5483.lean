@@ -23,6 +23,6 @@ theorem normalized_heptagon {A : Finset Plane} {x : Nat → Plane} {R : Nat → 
   intro i j hij
   simpa only [labels i j hij] using core i j hij
 
-#print axioms normalized_heptagon
+#print axioms Erdos132.CappedEleven.normalized_heptagon
 
 end Erdos132.CappedEleven

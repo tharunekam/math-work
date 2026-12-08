@@ -91,5 +91,5 @@ theorem hex_excludes_of_unit_spoke {A : Finset Plane} {x : Nat → Plane} {R : N
   change edges.card / 2 ≤ 13 at cap
   omega
 
-#print axioms hex_excludes_of_unit_spoke
+#print axioms Erdos132.CappedEleven.hex_excludes_of_unit_spoke
 end Erdos132.CappedEleven

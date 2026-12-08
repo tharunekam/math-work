@@ -211,6 +211,6 @@ theorem twelve_of_capped_roots
     obtain ⟨x,R,ctx,maximal,short⟩ := context_of_maximum B C bsize d bd bu five best capped
     exact model_cases seven eight nine (by omega) ctx maximal short
 
-#print axioms twelve_of_capped_roots
+#print axioms Erdos132.CappedEleven.twelve_of_capped_roots
 
 end Erdos132.CappedEleven

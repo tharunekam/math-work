@@ -62,7 +62,7 @@ theorem norm_row (o a b p : Plane) (s : ℝ) :
       (sqDist p o / s) (sqDist p a / s) (sqDist p b / s) = 0 := by
   simp only [div_eq_mul_inv,norm_scale,physical_norm,zero_mul]
 
-#print axioms source_row
-#print axioms norm_row
+#print axioms Erdos132.CappedStarGeometry.source_row
+#print axioms Erdos132.CappedStarGeometry.norm_row
 
 end Erdos132.CappedStarGeometry
