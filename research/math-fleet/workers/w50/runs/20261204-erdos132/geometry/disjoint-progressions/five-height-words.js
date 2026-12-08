@@ -5,12 +5,12 @@
 const {add,sq,sc}=require('./rectangular-vertical.js');
 const {nztrim,prodZ,diffZ,gcdZ,primitiveZ}=require('../six-higher-model-nine-projection.js');
 const {sf}=require('./five-height-norms.js');
-function grade(h){
+function grade(h,includeGeneric=false){
  const P=[[-2,0],[0,0],[2,0],[h-2,1],[h,1],[h+2,1]],N=P.map(([x,y])=>nztrim([BigInt(x*x),BigInt(y*y)]));
  const m=new Map();for(let j=0;j<6;j++)for(let i=0;i<j;i++){const x=P[j][0]-P[i][0],y=P[j][1]-P[i][1],d=nztrim([BigInt(x*x),BigInt(y*y)]);m.set(d.join(),d);}
- const old=[...m.values()],out=new Map(),summary={},s=[0n,1n];let words=0;
+ const old=[...m.values()],out=new Map(),summary={},generic=[],s=[0n,1n];let words=0;
  function record(cs,tag,w){
-  const rows=cs.filter(x=>x.length);if(!rows.length){summary[tag+'-generic']=(summary[tag+'-generic']||0)+1;return;}
+  const rows=cs.filter(x=>x.length);if(!rows.length){if(includeGeneric)generic.push(w.join(''));summary[tag+'-generic']=(summary[tag+'-generic']||0)+1;return;}
   const p=sf(rows.reduce(gcdZ));if(p.length<=1)return;const k=p.join();if(!out.has(k))out.set(k,{p:p.map(String),words:[]});
   out.get(k).words.push(w.join(''));summary[tag+'-exception']=(summary[tag+'-exception']||0)+1;
  }
@@ -29,7 +29,7 @@ function grade(h){
   record(cs,'r2',w);
  }
  function visit(w,k){if(w.length===6){inspect(w);return;}for(let i=0;i<Math.min(8,6+k);i++)visit([...w,i],Math.max(k,i-4));}
- visit([],0);return {h,words,summary,supports:[...out.values()]};
+ visit([],0);return {h,words,summary,...(includeGeneric?{generic}:{}),supports:[...out.values()]};
 }
 module.exports={grade};
 if(require.main===module)for(const h of [0,1])console.log(JSON.stringify(grade(h)));
