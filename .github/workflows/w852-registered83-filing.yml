@@ -1,0 +1,24 @@
+name: Authenticate current filing order for the three stock-accepted divisor-83 leaves
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-registered83-filing.yml]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/registered83-5382
+      - name: Read three exact desks, the signed queue and both public pending views
+        run: python3 -I research/math-fleet/workers/w852/publication/registered83-5382/filings.py research/math-fleet/workers/w852/publication/registered83-5382/sources.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-83-leaf-filing-order
+          path: publication-priorities/
+          if-no-files-found: error
