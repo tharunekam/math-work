@@ -53,9 +53,9 @@ function diameterOrbits(m){
   }
   explore([],0,pairs.map((_,i)=>i));return {count,records};
 }
-function lowerGrade(m,C,roots,bits,limit,circleCap=8){
+function lowerGrade(m,C,roots,bits,limit,circleCap=8,extra=null){
  const base=congruentFrames(ordinal(bits,96,radial),circleCap),pc=new Map(),cache=new Map(),primary=testPrincipal(perimeter(C));
- function prop(arg){const a=base(arg);if(!a.ok)return a;const why=circlePtolemyCheck(m,a.domains,a.circles,pc);return why?{ok:false,rule:why}:a;}
+ function prop(arg){const a=base(arg);if(!a.ok)return a;const why=extra?.(a.domains,a.circles)??circlePtolemyCheck(m,a.domains,a.circles,pc);return why?{ok:false,rule:why}:a;}
  const check=(m,d,c,g)=>mixed(m,d,c,primary,g),all=[];
  for(const g of roots){
    const a=prop({m,w:g.w});if(!a.ok){all.push({edges:g.w,closed:true,root:a.rule});continue}
@@ -84,7 +84,8 @@ if(argument==="--receipt"){
   if(![7,8].includes(cap)||!Number.isInteger(limit)||limit<1)throw Error("invalid certificate parameters");
   const expected=saved.rows??[saved],byKey=new Map(records.map(g=>[g.w.join(","),g]));
   const roots=expected.map(v=>{const g=byKey.get(v.edges.join(","));if(!g)throw Error("unscheduled diameter graph");return g;});
-  const actual=lowerGrade(m,C,roots,table.bits,limit,cap);
+  const extra=saved.sixPalette?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
+  const actual=lowerGrade(m,C,roots,table.bits,limit,cap,extra);
   actual.forEach((v,i)=>{for(const [key,value] of Object.entries(v)){
     if(JSON.stringify(value)!==JSON.stringify(expected[i][key]))throw Error("receipt mismatch: "+i+" "+key);
   }});
@@ -94,7 +95,8 @@ if(argument==="--receipt"){
   if(!Number.isInteger(limit)||limit<1||![7,8].includes(cap))throw Error("positive node cap and circle cap 7 or 8 required");
   const selection=process.argv.find(v=>v.startsWith("--orbits="));
   const selected=selection?selection.slice(9).split(",").map(v=>{if(!/^[0-9]+$/.test(v)||!records[Number(v)])throw Error("invalid orbit: "+v);return records[Number(v)];}):records;
-  const rows=lowerGrade(m,C,selected,table.bits,limit,cap);
+  const extra=process.argv.includes("--six-palette")?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
+  const rows=lowerGrade(m,C,selected,table.bits,limit,cap,extra);
   for(const row of rows)console.log(JSON.stringify(row));
   console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
 }
