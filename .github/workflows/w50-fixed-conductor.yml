@@ -8,6 +8,11 @@ permissions:
   contents: read
 jobs:
   stock:
+    name: Stock Lean / ${{ matrix.module }}
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [PrimePowerChart, TwelveGrid, ThreeStepDiameter]
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 210
     env:
@@ -45,15 +50,38 @@ jobs:
           lake exe cache get
           lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
           df -h "$GITHUB_WORKSPACE"
-      - name: Grade the three-step disk, cubic chart and twelfth-root norm declarations
-        run: python3 "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/fixed-conductor-grade/grade.py"
+      - name: Read the original PrimePowerChart kernel receipt
+        if: matrix.module == 'PrimePowerChart' && contains(github.event.head_commit.message, '16126731684')
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered-stock
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16126731684/zip" > "$RUNNER_TEMP/fixed-stock.zip"
+          echo "3317114070e58f7dfe7665451c75032ed592ec7cb51783e2f85ef39fcebe716f  $RUNNER_TEMP/fixed-stock.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/fixed-stock.zip" shape-receipts/receipt.json | tee recovered-stock/receipt.json
+          unzip -p "$RUNNER_TEMP/fixed-stock.zip" shape-receipts/PrimePowerChart.log | tee recovered-stock/PrimePowerChart.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path("recovered-stock/receipt.json").read_text())
+          assert receipt["git_sha"] == "59a74af0a9a88badf2fd72f7a12635d64e71f22f"
+          assert receipt["mathlib"] == "0df444a360eaa60ab8c11dca51a86af692955474"
+          checked, = receipt["modules"]
+          assert checked["module"] == "PrimePowerChart"
+          assert checked["source_sha256"] == "39f2ac77fab2c9e8a9ffeac0df862e5e50fc2f4281494b320309b970af90ce59"
+          assert checked["exit_status"] == 0 and checked["verified"]
+          PY
+      - name: Grade the pinned ${{ matrix.module }} source
+        run: python3 "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/fixed-conductor-grade/grade.py" "${{ matrix.module }}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-fixed-conductor-stock-${{ github.run_attempt }}
+          name: w50-fixed-conductor-stock-${{ matrix.module }}-${{ github.run_attempt }}
           path: |
             shape-receipts
             shape-build
+            recovered-stock
           retention-days: 30
   exact-graphs:
     runs-on: ubuntu-26.04-arm
