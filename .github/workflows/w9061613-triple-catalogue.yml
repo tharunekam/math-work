@@ -1,0 +1,111 @@
+name: A214294 complete kernel proof of the 576 three-hole corner profiles
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-triple-catalogue.yml'
+permissions:
+  contents: read
+jobs:
+  base:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 45ecdb333556e439fd8042dd7b0b94da522bcafa
+          path: sector
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061613/signed-colors/finite18/SectorSearch.lean
+      - name: Run the pinned native Lean checker
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/large_nine_std.py triple_base
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-triple-base
+          path: results/
+          retention-days: 30
+  pages:
+    if: github.repository == 'tharunekam/math-work'
+    needs: base
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: A214294-triple-base
+          path: common
+      - name: Run the pinned native Lean checker
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/large_nine_std.py triple_pages ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-triple-pages-${{ matrix.shard }}
+          path: results/
+          retention-days: 30
+  assembled:
+    needs: [base, pages]
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: A214294-triple-*
+          path: incoming
+      - name: Run the pinned native Lean checker
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/large_nine_std.py triple_all
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-triple-complete
+          path: results/
+          retention-days: 30

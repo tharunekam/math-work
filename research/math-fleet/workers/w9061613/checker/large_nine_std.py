@@ -35,6 +35,16 @@ if check.KERNEL not in version or "version 4.33.1" not in version:
 report = {"head": head, "version": version, "stage": stage, "shard": shard, "modules": {}, "complete": False}
 folder = worker / "nine/envelope"
 mods = []
+def import_objects(package, dependency_stage):
+    manifest = json.loads((package / "objects.json").read_text(encoding="utf-8"))
+    if manifest["head"] != head or manifest["version"] != version or manifest["stage"] != dependency_stage:
+        raise ValueError("dependency receipt differs")
+    for name, digest in manifest["objects"].items():
+        source = package / "objects" / name
+        if Path(name).name != name or sha256(source.read_bytes()).hexdigest() != digest:
+            raise ValueError("dependency object digest differs")
+        shutil.copyfile(source, check.BUILD / name)
+
 if stage == "common":
     for name in ["RowScan","LabelledFrontier"]:
         mods.append((worker / "nine", name))
@@ -51,17 +61,33 @@ elif stage == "direct":
     mods.extend((branch, name) for name in ["DoubleData","DoubleShapes"])
     mods.extend((branch, f"DoubleRows{i}") for i in range(9))
     mods.append((branch, "DoubleAll"))
+elif stage == "triple_base":
+    external = repo / "sector/research/math-fleet/workers/w9061613/signed-colors/finite18"
+    direct = worker / "nine/direct"
+    triples = worker / "ten/direct/triples/lean"
+    narrow = worker / "ten/direct"
+    mods.extend([(external, "SectorSearch"),(direct, "CornerSearch")])
+    mods.extend((direct, f"DoubleNodes{i:02d}") for i in range(27))
+    mods.append((direct, "DoubleData"))
+    mods.append((narrow, "NinePairData"))
+    mods.extend((narrow, f"NinePairRows{i}") for i in range(9))
+    mods.append((narrow, "NinePairAll"))
+    mods.extend((triples, f"TripleNodes{i:02d}") for i in range(27))
+    mods.extend((triples, f"TripleRoots{i}") for i in range(9))
+    mods.extend((triples, name) for name in ["TripleData", "TripleCoordinates"])
 elif stage == "pages":
-    package = repo / "common"
-    manifest = json.loads((package / "objects.json").read_text(encoding="utf-8"))
-    if manifest["head"] != head or manifest["version"] != version or manifest["stage"] != "common":
-        raise ValueError("dependency receipt differs")
-    for name, digest in manifest["objects"].items():
-        source = package / "objects" / name
-        if Path(name).name != name or sha256(source.read_bytes()).hexdigest() != digest:
-            raise ValueError("dependency object digest differs")
-        shutil.copyfile(source, check.BUILD / name)
+    import_objects(repo / "common", "common")
     mods.extend((folder / "pages", f"FrontierPage{i:02d}") for i in range(shard, 33, 8))
+elif stage == "triple_pages":
+    import_objects(repo / "common", "triple_base")
+    triples = worker / "ten/direct/triples/lean"
+    mods.extend((triples, f"TripleChecks{i:02d}") for i in range(shard,27,8))
+elif stage == "triple_all":
+    packages = repo / "incoming"
+    import_objects(packages / "A214294-triple-base", "triple_base")
+    for i in range(8):
+        import_objects(packages / f"A214294-triple-pages-{i}", "triple_pages")
+    mods.append((worker / "ten/direct/triples/lean", "TripleAll"))
 else:
     raise ValueError("unknown verification phase")
 
