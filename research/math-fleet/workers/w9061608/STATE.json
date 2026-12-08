@@ -7,7 +7,7 @@
   "run_id": "w9061608-erdos64-publish-20261208",
   "generation": 2,
   "claim_commit": "fac1f5d306a3dc4a15796f4282f828e2d4d08958",
-  "recorded_at": "2026-12-08 04:43:10 UTC",
+  "recorded_at": "2026-12-08 04:52:52 UTC",
   "expires_at": "2026-12-08T05:37:45.637586Z",
   "prior_worker": "w402",
   "prior_worker_head": "25234fbeb2169391cf595b16f03a057935e085fb",
@@ -32,14 +32,29 @@
       52019,
       52020,
       52021
-    ]
+    ],
+    "last_observation": {
+      "observed_utc": "2026-12-08T04:45:00Z",
+      "provider": "https://www.lefttosolve.com/api/submissions/80668e03486b44d69ca1bee1",
+      "files": 6,
+      "accepted_into_queue": 6,
+      "rejected": 0,
+      "queued": [
+        52016,
+        52017,
+        52018,
+        52019,
+        52020,
+        52021
+      ]
+    }
   },
   "prior_direct_jobs": [
     47940126066,
     47941881293
   ],
   "verification": "An independent replay of the finite certificate exists. The stock checker verdict for this standalone proof is pending.",
-  "next": "Reproduce candidate and actual imports at canonical main. Check the exact single file on a clean tree using the unmodified stock checker; diagnose the first real verifier failure before publication.",
+  "next": "Read the unmodified checker verdicts for the original and optimized submissions. Reconcile the live signed queue, current tree and ownership before publishing a verified whole registered statement.",
   "stock": {
     "run": 47984799873,
     "job": 147202520856,
@@ -81,12 +96,36 @@
     "page_leaves": 366,
     "lean": "4.33.1",
     "strict": true,
-    "scope": "Kernel-checked two-hop endpoint identity, page-window equality, code-width bound, conditional byte-order identity and the 19 concrete bounded page tables. Full graph verdict pending."
+    "scope": "Kernel-checked two-hop endpoint identity, page-window equality, code-width bound, conditional byte-order identity and the 19 concrete bounded page tables. Full graph verdict pending.",
+    "archive_reversal": {
+      "source": "7f2a29e05be2cc2c4a6c61e0a98a9b96459643ea",
+      "orders": 19,
+      "leaves": 366,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
   },
   "endpoint_pruning": {
-    "status": "independent replay complete; separate kernel helper awaiting compilation",
+    "status": "The saturated-row theorem and complete three-depth sweep equality passed Lean 4.33.1 with warnings as errors.",
     "dfs_calls": 8924345,
     "child_calls_skipped": 927780,
-    "conclusion": "A saturated row has no unused next vertex. All 1,838,740 endpoint tests agreed across all 132,600 certificate positions."
+    "conclusion": "A saturated row has no unused next vertex. All 1,838,740 endpoint tests agreed across all 132,600 certificate positions.",
+    "proof": "36c1118b55b8902b7ab84a7166f7e5cc148d2768",
+    "whole_sweep": "56de1d51437364579f065907260ea68d3747ef37",
+    "profile_receipt": "verification/saturated-replay.json"
+  },
+  "optimized": {
+    "source": "endpoint-pruning/CandidateWindow.lean",
+    "bytes": 524156,
+    "sha256": "5b62ca0fd14bcbe12a5a3d17d6710426d192a1fb7d39da3ed936707e19538cb3",
+    "blob": "b8813759d9718927a05555685166e8622285b63c",
+    "canonical_base": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+    "stock_lint": "verification/optimized-lint.json",
+    "stock_run": 47989434179,
+    "stock_job": 147217812218,
+    "stock_head": "376d892c289c70b881dbe5b950a719d95d88e12f",
+    "native_verdict": "pending"
   }
 }
