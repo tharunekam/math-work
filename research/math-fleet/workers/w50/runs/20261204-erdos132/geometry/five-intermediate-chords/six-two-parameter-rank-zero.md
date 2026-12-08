@@ -1,0 +1,21 @@
+# Both two-parameter six-chord families have algebraic phases
+
+Consider five distinct points on a circle with exactly six internal distances, in an ambient planar set of size at least 17 with at most eight distances and at most one distance occurring on at most the ambient cardinality of pairs. Apply the existing six-concyclic and four-collinear exclusions. Exactly five sites lie on the chosen circle and each line contains at most three sites. The two two-parameter terminals have normalized phase sets
+`{1,u,1/u,v,1/v}` and `{1,1/u,u,v/u,v}`. On both terminals the two phases must be algebraic.
+
+For an off-axis observer all five spokes are different and at least three are old. Choose its first three old spokes in pin order. Their three distinct labels, together with the three pins, determine the observer by subtraction of squared distances. For an observer on an ordinary pin bisector, four projection levels occur, so at least two spoke values are old. Choose the first two old levels. Their difference and the bisector equation again determine the observer. The signed split coordinates are rational functions in the phases for each record. Exact character sectioning checks that two generic axis directions cannot merge while the pin set still has six old distances.
+
+In the first family, one bisector has three levels; in the second, two do. Count at most three sites on each of these lines, including the center. To reach order 17, respectively nine or six distinct further records must coexist. The exact record counts are 2,640 and 2,280. Each record specifies one site, even after fixing both phases. An earlier skipped pin or level must have a fresh spoke. The nonvanishing guards enforce these exclusions as well as nonzero denominators, the six distinct positive old labels, exclusion of the host circle and the required off-axis or noncentral conditions.
+
+Suppose first that u is transcendental. If also v is algebraically independent of u, the Laurent identity calculation in `two-parameter-six.js` gives no admissible observer off the low-level bisectors, even without imposing compatibility between observers. Otherwise let F be the primitive irreducible minimal relation of v over Q(u), expressed as a polynomial with integral coefficients in u and v. Its v-degree is positive. Every chosen record supplies its norm equation, which F divides. A common factor with a forbidden polynomial cannot vanish on the physical observer and is removed exactly. Contents in the first variable are immaterial under this transcendence hypothesis.
+
+Specialize u to 37 in characteristic 65,521. For every nonconstant surviving row, the primitive norm polynomial keeps its degree in v. Therefore the leading coefficient of F stays nonzero and every record under consideration has a common irreducible residue factor. Taking any such factor puts v in a finite field. If a record denominator vanishes there, its point is counted at full weight as an additional site. Other records are kept separately, including cases in which distinct original coordinates coincide after reduction. Every equality among squared distances survives; a clique allowed in characteristic zero must therefore still satisfy the eight-label budget after reducing. The field grade checks the ten pin edges, all edges from the five pins to eligible observers, and all observer-observer edges. Every high-incidence residue factor fails to support order 17. Swapping the phases proves the same assertion when v is transcendental.
+
+| Model | First variable | All eligible factors meeting the record threshold | Factors admitting 17 sites |
+| --- | --- | ---: | ---: |
+| Reflected pairs | u | 30 | 0 |
+| Reflected pairs | v | 30 | 0 |
+| Adjacent pairs | u | 62 | 0 |
+| Adjacent pairs | v | 86 | 0 |
+
+The split-fiber proof is one-sided: only failure at a residue fiber is used for exclusion. It does not infer a complex or a real realization from a finite-field solution. The per-record polynomials can be reconstructed with `six-observer-pencils.js`, and the pairwise finite-field grade with `six-residue-grade.js`. Each orientation has its own `six-curves-M-S` directory. Physical isolated algebraic configurations of these two families require additional work. This reduction does not provide a completed Lean proof of Erdős 132.
