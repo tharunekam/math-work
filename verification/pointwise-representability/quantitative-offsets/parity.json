@@ -1,0 +1,54 @@
+{
+  "source_sha256": "bddb8ec77cbd225d07e0e75010ed8203f7b183d1a37b37ebff37a914a15aa89e",
+  "audit": "module\nprelude\nimport lemmas.SunOffsetResidues\n#print axioms SunOffsetResidues.coefficient_mod\n#print axioms SunOffsetResidues.term_mod\n#print axioms SunOffsetResidues.offset_mod\n#print axioms SunOffsetResidues.norm_digit\n#print axioms SunOffsetResidues.free_square_residues\n#print axioms SunOffsetResidues.residual_at_input\n#print axioms SunOffsetResidues.representation_allowed\n#print axioms SunOffsetResidues.table_exact\n#print axioms SunOffsetResidues.maximal_degree\n#print axioms SunOffsetResidues.leading_residual\n#print axioms SunOffsetResidues.leading_counts\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.284,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunOffsetResidues.olean",
+        "lemmas/SunOffsetResidues.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.014,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunOffsetResidues"
+      ],
+      "exit": 0,
+      "seconds": 0.841,
+      "stdout": "replaying lemmas.SunOffsetResidues\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.236,
+      "stdout": "'SunOffsetResidues.coefficient_mod' depends on axioms: [propext]\n'SunOffsetResidues.term_mod' depends on axioms: [propext]\n'SunOffsetResidues.offset_mod' depends on axioms: [propext]\n'SunOffsetResidues.norm_digit' depends on axioms: [propext]\n'SunOffsetResidues.free_square_residues' depends on axioms: [propext, Quot.sound]\n'SunOffsetResidues.residual_at_input' depends on axioms: [propext, Quot.sound]\n'SunOffsetResidues.representation_allowed' depends on axioms: [propext, Quot.sound]\n'SunOffsetResidues.table_exact' does not depend on any axioms\n'SunOffsetResidues.maximal_degree' does not depend on any axioms\n'SunOffsetResidues.leading_residual' does not depend on any axioms\n'SunOffsetResidues.leading_counts' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ],
+  "status": "passed"
+}

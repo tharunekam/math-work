@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "lemmas/SunFiniteOffsetCertificates.lean": "88067c184de7a738d3e57b6a653a1b22507250849ef9f796260dd09d5f2753e6",
+    "lemmas/SunSynchronizedLift.lean": "9082b8c34c28135cb280d6d87c8c844248f03515f94e984534e931c81bcc6214",
+    "lemmas/SunPrescribedOffsetLift.lean": "54356d5364806b0737d58f97634a4cb8c25122eaa4beb37c173a9b938298a23c"
+  },
+  "audit_source": "module\nprelude\nimport lemmas.SunFiniteOffsetCertificates\nimport lemmas.SunSynchronizedLift\nimport lemmas.SunPrescribedOffsetLift\n#print axioms SunFiniteOffsetCertificates.Excludes\n#print axioms SunFiniteOffsetCertificates.excludes_exact_one\n#print axioms SunFiniteOffsetCertificates.Covers\n#print axioms SunFiniteOffsetCertificates.periodic\n#print axioms SunFiniteOffsetCertificates.bounded\n#print axioms SunSynchronizedLift.synchronized_choice\n#print axioms SunSynchronizedLift.avoid_affine\n#print axioms SunSynchronizedLift.simultaneous_square_lift\n#print axioms SunPrescribedOffsetLift.bounded_least\n",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.292
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunFiniteOffsetCertificates.olean",
+        "lemmas/SunFiniteOffsetCertificates.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 12.435
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunSynchronizedLift.olean",
+        "lemmas/SunSynchronizedLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.1
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrescribedOffsetLift.olean",
+        "lemmas/SunPrescribedOffsetLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.159
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunFiniteOffsetCertificates"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunFiniteOffsetCertificates\n",
+      "stderr": "",
+      "seconds": 5.621
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunSynchronizedLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunSynchronizedLift\n",
+      "stderr": "",
+      "seconds": 5.298
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "lemmas.SunPrescribedOffsetLift"
+      ],
+      "exit": 0,
+      "stdout": "replaying lemmas.SunPrescribedOffsetLift\n",
+      "stderr": "",
+      "seconds": 2.159
+    },
+    {
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SunFiniteOffsetCertificates.Excludes' does not depend on any axioms\n'SunFiniteOffsetCertificates.excludes_exact_one' depends on axioms: [propext]\n'SunFiniteOffsetCertificates.Covers' does not depend on any axioms\n'SunFiniteOffsetCertificates.periodic' depends on axioms: [propext, Quot.sound]\n'SunFiniteOffsetCertificates.bounded' depends on axioms: [propext, Quot.sound]\n'SunSynchronizedLift.synchronized_choice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSynchronizedLift.avoid_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSynchronizedLift.simultaneous_square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPrescribedOffsetLift.bounded_least' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.206
+    }
+  ]
+}
