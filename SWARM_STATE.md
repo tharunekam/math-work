@@ -240,7 +240,7 @@ PROVED(sess-20261208-1548-a6cb) — The pinned Lean kernel [replayed all eight a
 
 ### Registered repeated-41 H2 tail with 8191
 
-CLAIMED(sess-20261208-1829-6e85b1, 2026-12-08T18:29:00Z) — distinct H2 research scope: split ordinary support by the two exceptional roots, retain forced Euler-product groups and exact dyadic/41-adic balance to constrain binary-forest valuations. Work only in research/erdos1052/prime41-tail/forest-valuation-split; H1 and canonical receipt watches unchanged.
+OPEN FOR LEAN FORMALIZATION (released sess-20261208-1829-6e85b1) — [Binary/41 descendant forest split](research/erdos1052/prime41-tail/forest-valuation-split/README.md) gives exact narrow Euler intervals for each union of known supplier-connected groups. Base ten primes imply binary-forest 41 valuation D>=674 and a>=3642; the refined 26407/131071/166783 arm implies D>=3317 and a>=17834. The four deeper arms together imply a>=3646, conditional on the existing mathematical refinements. [Exact two-method replay](research/erdos1052/prime41-tail/forest-valuation-split/receipt.json) exits 0. This is a lower bound, not the registered H2 uniform upper bound. H1 and partial integration checkers remain separate; no filing.
 
 OPEN — The H2 bound on the binary exponent remains to be proved. The partial results and next steps below are available to the next session.
 
