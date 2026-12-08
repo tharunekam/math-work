@@ -5,11 +5,11 @@ namespace BinaryResidualTripleExclusions
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1 (mem_pf odd_dvd single_dvd pair_dvd)
 
-private abbrev Only (n z : ℕ) := ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → q = z
+private abbrev Supported (n : ℕ) (S : ℕ → Prop) := ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q
 private abbrev C (n q : ℕ) := 1 + q ^ n.factorization q
 
-private theorem simple {n z q : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (only : Only n z) (mem : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : q ≠ z) :
+private theorem simple {n q : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : Supported n S) (mem : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q) :
     n.factorization q = 1 := by
   have pr := Nat.prime_of_mem_primeFactors mem
   have pos := (pr.dvd_iff_one_le_factorization h.2.ne').mp (Nat.dvd_of_mem_primeFactors mem)
@@ -34,13 +34,13 @@ private theorem source {n m d q : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   exact mem_pf h.2.ne' pq (odd_dvd ((Nat.coprime_primes pq Nat.prime_two).mpr q2)
     ((seed.trans lift).trans value))
 
-private theorem edge {n z q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (only : Only n z) (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : q ≠ z)
+private theorem edge {n q r : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : Supported n S) (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q)
     (divisor : r ∣ q+1) : r ∣ C n q := by
   simpa only [C, simple h only qm q2 qz, pow_one, Nat.add_comm 1] using divisor
 
-private theorem child {n z q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (only : Only n z)
-    (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : q ≠ z)
+private theorem child {n q r : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n) (only : Supported n S)
+    (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q)
     (pr : r.Prime) (r2 : r ≠ 2) (divisor : r ∣ q+1) : r ∈ n.primeFactors :=
   mem_pf h.2.ne' pr (odd_dvd ((Nat.coprime_primes pr Nat.prime_two).mpr r2)
     ((edge h only qm q2 qz divisor).trans (single_dvd h qm)))
@@ -138,6 +138,37 @@ private theorem prime91211773 : Nat.Prime 91211773 :=
       · exact (by norm_num : Nat.Prime 3761))
     (by decide +kernel) (by decide +kernel)
 
+/-- The first binary seed at index 7971 excludes that index whenever its
+ordinary chain and its repeated recipient avoid the allowed support. -/
+theorem excludes_7971_of_support {n m : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q)
+    (hb : n.factorization 2 = 2*m) (om : Odd m)
+    (ordinary : ¬ S 159421 ∧ ¬ S 79 ∧ ¬ S 1009 ∧ ¬ S 5) : ¬7971 ∣ m := by
+  rintro hd
+  obtain ⟨h159421, h79, h1009, h5⟩ := ordinary
+  have m159421 : 159421 ∈ n.primeFactors := source h hb om hd prime159421 (by decide) (by decide +kernel)
+  have m79 : 79 ∈ n.primeFactors := child h only m159421 (by decide) h159421 (by norm_num : Nat.Prime 79) (by decide) (by decide)
+  have m1009 : 1009 ∈ n.primeFactors := child h only m159421 (by decide) h159421 (by norm_num : Nat.Prime 1009) (by decide) (by decide)
+  have sqr : 5^2 ∣ n := collide h m79 m1009 (by decide) (by norm_num : Nat.Prime 5) (by decide)
+    (edge h only m79 (by decide) h79 (by decide))
+    (edge h only m1009 (by decide) h1009 (by decide))
+  exact h5 (only 5 (by norm_num : Nat.Prime 5) (by decide) sqr)
+
+/-- The first binary seed at index 11283 excludes that index whenever its
+ordinary chain and its repeated recipient avoid the allowed support. -/
+theorem excludes_11283_of_support {n m : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q)
+    (hb : n.factorization 2 = 2*m) (om : Odd m)
+    (ordinary : ¬ S 781505713 ∧ ¬ S 12539 ∧ ¬ S 11) : ¬11283 ∣ m := by
+  rintro hd
+  obtain ⟨h781505713, h12539, h11⟩ := ordinary
+  have m781505713 : 781505713 ∈ n.primeFactors := source h hb om hd prime781505713 (by decide) (by decide +kernel)
+  have m12539 : 12539 ∈ n.primeFactors := child h only m781505713 (by decide) h781505713 (by norm_num : Nat.Prime 12539) (by decide) (by decide)
+  have sqr : 11^2 ∣ n := collide h m781505713 m12539 (by decide) (by norm_num : Nat.Prime 11) (by decide)
+    (edge h only m781505713 (by decide) h781505713 (by decide))
+    (edge h only m12539 (by decide) h12539 (by decide))
+  exact h11 (only 11 (by norm_num : Nat.Prime 11) (by decide) sqr)
+
 /-- Both triple residuals are excluded for every possible repeated odd prime. -/
 theorem exclusions {n m z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → q = z)
@@ -145,15 +176,7 @@ theorem exclusions {n m z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   constructor
   · intro hd
     by_cases good : 159421 ≠ z ∧ 79 ≠ z ∧ 1009 ≠ z ∧ 5 ≠ z
-    ·
-      have m159421 : 159421 ∈ n.primeFactors := source h hb om hd prime159421 (by decide) (by decide +kernel)
-      have m79 : 79 ∈ n.primeFactors := child h only m159421 (by decide) (by omega) (by norm_num : Nat.Prime 79) (by decide) (by decide)
-      have m1009 : 1009 ∈ n.primeFactors := child h only m159421 (by decide) (by omega) (by norm_num : Nat.Prime 1009) (by decide) (by decide)
-      have sqr : 5^2 ∣ n := collide h m79 m1009 (by decide) (by norm_num : Nat.Prime 5) (by decide)
-        (edge h only m79 (by decide) (by omega) (by decide))
-        (edge h only m1009 (by decide) (by omega) (by decide))
-      have := only 5 (by norm_num : Nat.Prime 5) (by decide) sqr
-      omega
+    · exact excludes_7971_of_support (S := fun q => q = z) h only hb om good hd
     ·
       have m235734677622601 : 235734677622601 ∈ n.primeFactors := source h hb om hd prime235734677622601 (by decide) (by decide +kernel)
       have m17 : 17 ∈ n.primeFactors := child h only m235734677622601 (by decide) (by omega) (by norm_num : Nat.Prime 17) (by decide) (by decide)
@@ -163,14 +186,7 @@ theorem exclusions {n m z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
       omega
   · intro hd
     by_cases good : 781505713 ≠ z ∧ 12539 ≠ z ∧ 11 ≠ z
-    ·
-      have m781505713 : 781505713 ∈ n.primeFactors := source h hb om hd prime781505713 (by decide) (by decide +kernel)
-      have m12539 : 12539 ∈ n.primeFactors := child h only m781505713 (by decide) (by omega) (by norm_num : Nat.Prime 12539) (by decide) (by decide)
-      have sqr : 11^2 ∣ n := collide h m781505713 m12539 (by decide) (by norm_num : Nat.Prime 11) (by decide)
-        (edge h only m781505713 (by decide) (by omega) (by decide))
-        (edge h only m12539 (by decide) (by omega) (by decide))
-      have := only 11 (by norm_num : Nat.Prime 11) (by decide) sqr
-      omega
+    · exact excludes_11283_of_support (S := fun q => q = z) h only hb om good hd
     ·
       have m91211773 : 91211773 ∈ n.primeFactors := source h hb om hd prime91211773 (by decide) (by decide +kernel)
       have m45605887 : 45605887 ∈ n.primeFactors := child h only m91211773 (by decide) (by omega) prime45605887 (by decide) (by decide)

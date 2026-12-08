@@ -39,7 +39,7 @@ function verify(source) {
     requireThat(product === p-1n && powerMod(a,p-1n,p) === 1n, "Lucas certificate "+p);
     primes.add(p);
   }
-  const target = source.split("private theorem impossible")[1].split("/-- None of")[0];
+  const target = source.split("private theorem impossible")[1].split("\n/--")[0];
   const cases = target.split(/^  · /m).slice(1);
   const listed = source.match(/def forbidden : List ℕ :=\s*\[([^\]]+)\]/)[1].split(",").map(Number);
   const candidates = [];
@@ -64,10 +64,11 @@ function verify(source) {
     }
     requireThat(hasSeed, "missing binary seed "+listed[i]);
   }
-  requireThat(primes.size === 285 && orderChecks === 906 && edges === 394 && cases.length === 131 && candidates.length === 133, "coverage totals");
+  const expectedEdges = source.includes("theorem excludes_four ") ? 398 : 394;
+  requireThat(primes.size === 285 && orderChecks === 906 && edges === expectedEdges && cases.length === 131 && candidates.length === 133, "coverage totals");
   return {recursiveLucasCertificates:primes.size, LucasOrderChecks:orderChecks, literalDivisibilityChecks:edges,
     ordinaryPaths:cases.length, primesOneModuloEightThrough4096:candidates.length, remainingBeforeTripleTheorem:missing};
 }
-const result = verify(readFileSync("lemmas/BinaryLeastPrimeCertificates.lean","utf8"));
+const result = verify(readFileSync(process.argv[2] ?? "lemmas/BinaryLeastPrimeCertificates.lean","utf8"));
 assert.equal(result.ordinaryPaths+result.remainingBeforeTripleTheorem.length,result.primesOneModuloEightThrough4096);
 console.log(JSON.stringify(result,null,2));

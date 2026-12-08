@@ -3,7 +3,7 @@ import Unitary53OddPaths
 namespace BinaryLeastPrime53
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
-  (mem_pf odd_dvd single_dvd pair_dvd fac_one)
+  (mem_pf odd_dvd single_dvd pair_dvd)
 
 private abbrev component (n q : ℕ) := 1 + q ^ n.factorization q
 
@@ -13,10 +13,18 @@ private theorem bin_edge {n p u r : ℕ} (factor : n.factorization 2 = (2*p)*u)
   rw [one_pow, ← pow_mul, ← factor] at lift
   simpa only [component, Nat.add_comm 1] using hr.trans lift
 
+/-- The four possible repeated odd primes in the finite-index reduction. -/
+abbrev IsExceptional (q : ℕ) : Prop := q = 23 ∨ q = 41 ∨ q = 53 ∨ q = 97
+
 private theorem ordinary_edge {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (qm : q ∈ n.primeFactors)
-    (q2 : q ≠ 2) (q53 : q ≠ 53) (divisor : r ∣ q+1) : r ∣ component n q := by
-  simpa only [component, fac_one h.2.ne' uniq qm q2 q53, pow_one, Nat.add_comm 1] using divisor
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (qm : q ∈ n.primeFactors)
+    (q2 : q ≠ 2) (ordinary : ¬ IsExceptional q) (divisor : r ∣ q+1) : r ∣ component n q := by
+  have hq := Nat.prime_of_mem_primeFactors qm
+  have positive := (hq.dvd_iff_one_le_factorization h.2.ne').mp (Nat.dvd_of_mem_primeFactors qm)
+  have one : n.factorization q = 1 := by
+    by_contra ne
+    exact ordinary (uniq q hq q2 ((hq.pow_dvd_iff_le_factorization h.2.ne').mpr (by omega)))
+  simpa only [component, one, pow_one, Nat.add_comm 1] using divisor
 
 private theorem successor {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (qm : q ∈ n.primeFactors) (rp : r.Prime) (r2 : r ≠ 2) (edge : r ∣ component n q) :
@@ -25,9 +33,9 @@ private theorem successor {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (edge.trans (single_dvd h qm)))
 
 private theorem no_square {n r : ℕ}
-    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53)
-    (rp : r.Prime) (r2 : r ≠ 2) (r53 : r ≠ 53) (sq : r^2 ∣ 2*n) : False :=
-  r53 ((uniq r).mp ⟨rp, r2, odd_dvd (((Nat.coprime_primes rp Nat.prime_two).mpr r2).pow_left 2) sq⟩)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x)
+    (rp : r.Prime) (r2 : r ≠ 2) (ordinary : ¬ IsExceptional r) (sq : r^2 ∣ 2*n) : False :=
+  ordinary (uniq r rp r2 (odd_dvd (((Nat.coprime_primes rp Nat.prime_two).mpr r2).pow_left 2) sq))
 
 private theorem double_edge {n q z r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (qm : q ∈ n.primeFactors) (zm : z ∈ n.primeFactors) (dif : q ≠ z)
@@ -3515,7 +3523,7 @@ def forbidden : List ℕ :=
 
 set_option maxHeartbeats 12000000 in
 private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x)
     (factor : n.factorization 2 = (2*p)*u) (ou : Odd u)
     (m2 : 2 ∈ n.primeFactors) (m13 : 13 ∈ n.primeFactors) (hp : p ∈ forbidden) : False := by
   simp only [forbidden, List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -3607,9 +3615,10 @@ private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     exact (ordinary_edge h uniq m23360190343863455255753897 (by decide) (by decide) (by decide : 3^2 ∣ 23360190343863455255753897+1)).trans (single_dvd h m23360190343863455255753897)
   · have m7213 : 7213 ∈ n.primeFactors := successor h m2 lucas_7213 (by decide) (bin_edge factor ou (by decide +kernel : 7213 ∣ 2^(2*601)+1))
     have m3607 : 3607 ∈ n.primeFactors := successor h m7213 lucas_3607 (by decide) (ordinary_edge h uniq m7213 (by decide) (by decide) (by decide : 3607 ∣ 7213+1))
-    have m41 : 41 ∈ n.primeFactors := successor h m3607 (by norm_num : Nat.Prime 41) (by decide) (ordinary_edge h uniq m3607 (by decide) (by decide) (by decide : 41 ∣ 3607+1))
-    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
-    exact double_edge h m41 m13 (by decide) (ordinary_edge h uniq m41 (by decide) (by decide) (by decide : 7 ∣ 41+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+    have m11 : 11 ∈ n.primeFactors := successor h m3607 (by norm_num : Nat.Prime 11) (by decide) (ordinary_edge h uniq m3607 (by decide) (by decide) (by decide : 11 ∣ 3607+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*601)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m11 m5 (by decide) (ordinary_edge h uniq m11 (by decide) (by decide) (by decide : 3 ∣ 11+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
   · have m86381 : 86381 ∈ n.primeFactors := successor h m2 lucas_86381 (by decide) (bin_edge factor ou (by decide +kernel : 86381 ∣ 2^(2*617)+1))
     apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
     exact (ordinary_edge h uniq m86381 (by decide) (by decide) (by decide : 3^2 ∣ 86381+1)).trans (single_dvd h m86381)
@@ -3640,8 +3649,9 @@ private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
     exact (ordinary_edge h uniq m593 (by decide) (by decide) (by decide : 3^2 ∣ 593+1)).trans (single_dvd h m593)
   · have m292493 : 292493 ∈ n.primeFactors := successor h m2 lucas_292493 (by decide) (bin_edge factor ou (by decide +kernel : 292493 ∣ 2^(2*881)+1))
-    apply no_square uniq (by norm_num : Nat.Prime 41) (by decide) (by decide)
-    exact (ordinary_edge h uniq m292493 (by decide) (by decide) (by decide : 41^2 ∣ 292493+1)).trans (single_dvd h m292493)
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*881)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m292493 m5 (by decide) (ordinary_edge h uniq m292493 (by decide) (by decide) (by decide : 3 ∣ 292493+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
   · have m7433 : 7433 ∈ n.primeFactors := successor h m2 lucas_7433 (by decide) (bin_edge factor ou (by decide +kernel : 7433 ∣ 2^(2*929)+1))
     apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
     exact (ordinary_edge h uniq m7433 (by decide) (by decide) (by decide : 3^2 ∣ 7433+1)).trans (single_dvd h m7433)
@@ -3908,9 +3918,10 @@ private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
     exact double_edge h m126761 m5 (by decide) (ordinary_edge h uniq m126761 (by decide) (by decide) (by decide : 3 ∣ 126761+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
   · have m77017 : 77017 ∈ n.primeFactors := successor h m2 lucas_77017 (by decide) (bin_edge factor ou (by decide +kernel : 77017 ∣ 2^(2*3209)+1))
-    have m97 : 97 ∈ n.primeFactors := successor h m77017 (by norm_num : Nat.Prime 97) (by decide) (ordinary_edge h uniq m77017 (by decide) (by decide) (by decide : 97 ∣ 77017+1))
-    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
-    exact (ordinary_edge h uniq m97 (by decide) (by decide) (by decide : 7^2 ∣ 97+1)).trans (single_dvd h m97)
+    have m397 : 397 ∈ n.primeFactors := successor h m77017 (by norm_num : Nat.Prime 397) (by decide) (ordinary_edge h uniq m77017 (by decide) (by decide) (by decide : 397 ∣ 77017+1))
+    have m199 : 199 ∈ n.primeFactors := successor h m397 (by norm_num : Nat.Prime 199) (by decide) (ordinary_edge h uniq m397 (by decide) (by decide) (by decide : 199 ∣ 397+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m199 (by decide) (by decide) (by decide : 5^2 ∣ 199+1)).trans (single_dvd h m199)
   · have m4163542550985749 : 4163542550985749 ∈ n.primeFactors := successor h m2 lucas_4163542550985749 (by decide) (bin_edge factor ou (by decide +kernel : 4163542550985749 ∣ 2^(2*3217)+1))
     apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
     exact (ordinary_edge h uniq m4163542550985749 (by decide) (by decide) (by decide : 5^2 ∣ 4163542550985749+1)).trans (single_dvd h m4163542550985749)
@@ -3994,9 +4005,9 @@ private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
     exact (ordinary_edge h uniq m71 (by decide) (by decide) (by decide : 3^2 ∣ 71+1)).trans (single_dvd h m71)
 
-/-- None of the certified primes divides an admissible odd half-exponent. -/
-theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
+/-- The 131 certified primes are excluded when every repeated odd prime lies in the four-element set. -/
+theorem excludes_four {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (hn13 : 13 ∣ n)
     (binary : padicValNat 2 n = 2*m) (om : Odd m) {p : ℕ} (hp : p ∈ forbidden) : ¬p ∣ m := by
   rintro ⟨u, hm⟩
   have ou : Odd u := (Nat.odd_mul.mp (show Odd (p*u) by rwa [← hm])).2
@@ -4006,6 +4017,13 @@ theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   have factor : n.factorization 2 = (2*p)*u := by rw [vm, hm, Nat.mul_assoc]
   exact impossible h uniq factor ou (mem_pf h.2.ne' Nat.prime_two div2)
     (mem_pf h.2.ne' (by norm_num) hn13) hp
+
+/-- None of the certified primes divides an admissible odd half-exponent. -/
+theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) {p : ℕ} (hp : p ∈ forbidden) : ¬p ∣ m :=
+  excludes_four h (fun x hx h2 hs => Or.inr (Or.inr (Or.inl ((uniq x).mp ⟨hx, h2, hs⟩))))
+    hn13 binary om hp
 
 /-- One proper divisor for each composite in the progression 8k+1 below 4097.
 Zero marks either 1 or an entry resolved by the prime table. -/
@@ -4036,6 +4054,16 @@ private theorem covered_residues : ∀ j : Fin 4097, j.val.Prime → j.val % 8 =
   · rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hm) with h | h <;> omega
   · have := hp.two_le
     omega
+  · exact rest
+
+set_option maxHeartbeats 4000000 in
+/-- The four-prime support condition leaves only two possible divisors in this progression through 4096. -/
+theorem finite_alternatives_four {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (hp : p.Prime) (hd : p ∣ m)
+    (le : p ≤ 4096) (res : p % 8 = 1) : p = 2657 ∨ p = 3761 := by
+  rcases covered_residues ⟨p, by omega⟩ hp res with mem | rest
+  · exact (excludes_four h uniq hn13 binary om mem hd).elim
   · exact rest
 
 set_option maxHeartbeats 4000000 in

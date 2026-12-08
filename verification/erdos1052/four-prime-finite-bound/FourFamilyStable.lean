@@ -1,0 +1,4599 @@
+import Mathlib
+
+namespace Erdos1052
+
+/-- A proper unitary divisor of $n$ is a divisor $d$ of $n$
+such that $d$ is coprime to $n/d$, and $d < n$. -/
+def properUnitaryDivisors (n : ℕ) : Finset ℕ :=
+  {d ∈ Finset.Ico 1 n | d ∣ n ∧ d.Coprime (n / d)}
+
+/-- A number $n > 0$ is a unitary perfect number if it is the sum of its proper unitary divisors. -/
+def IsUnitaryPerfect (n : ℕ) : Prop :=
+  ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n
+
+
+end Erdos1052
+
+namespace OMA.R_Erdos1052_erdos_1052_R1
+
+theorem mem_udiv {n d : ℕ} :
+    d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors ↔ d ∣ n ∧ n ≠ 0 ∧ d.Coprime (n / d) := by
+  simp [and_assoc]
+
+theorem self_mem_udiv {n : ℕ} (hn : n ≠ 0) :
+    n ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors := by
+  rw [mem_udiv, Nat.div_self (Nat.pos_of_ne_zero hn)]
+  exact ⟨dvd_rfl, hn, Nat.coprime_one_right n⟩
+
+theorem proper_eq_erase (n : ℕ) :
+    Erdos1052.properUnitaryDivisors n = (Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors).erase n := by
+  ext d
+  simp only [Erdos1052.properUnitaryDivisors, Finset.mem_filter, Finset.mem_Ico, Finset.mem_erase,
+    Nat.mem_divisors]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, hd, hc⟩
+    exact ⟨h2.ne, ⟨hd, by omega⟩, hc⟩
+  · rintro ⟨hne, ⟨hd, hn⟩, hc⟩
+    have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)
+    exact ⟨⟨Nat.pos_of_ne_zero hd0,
+      lt_of_le_of_ne (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hd) hne⟩, hd, hc⟩
+
+theorem sum_udiv_eq_sum_proper_add {n : ℕ} (hn : n ≠ 0) :
+    ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d =
+      (∑ i ∈ Erdos1052.properUnitaryDivisors n, i) + n := by
+  rw [proper_eq_erase, Finset.sum_erase_add _ _ (self_mem_udiv hn)]
+
+-- A unitary perfect number is positive and its unitary divisor sum equals 2 * n.
+theorem sum_udiv_of_isUnitaryPerfect {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n) :
+    0 < n ∧ ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d = 2 * n := by
+  obtain ⟨hs, hpos⟩ := h
+  refine ⟨hpos, ?_⟩
+  rw [sum_udiv_eq_sum_proper_add hpos.ne', hs]
+  ring
+
+theorem factorization_of_mem_udiv {n d : ℕ}
+    (h : d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors) (p : ℕ) :
+    d.factorization p = if p ∈ d.primeFactors then n.factorization p else 0 := by
+  obtain ⟨hd, hn, hc⟩ := mem_udiv.mp h
+  have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)
+  have hq : n / d ≠ 0 :=
+    (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hd) (Nat.pos_of_ne_zero hd0)).ne'
+  have hmul : n = d * (n / d) := (Nat.mul_div_cancel' hd).symm
+  split_ifs with hp
+  · have hpp := Nat.prime_of_mem_primeFactors hp
+    have hpd := Nat.dvd_of_mem_primeFactors hp
+    have hnd : ¬ p ∣ n / d := by
+      intro h'
+      have := Nat.dvd_gcd hpd h'
+      rw [hc.gcd_eq_one] at this
+      exact hpp.not_dvd_one this
+    conv_rhs => rw [hmul]
+    rw [Nat.factorization_mul hd0 hq, Finsupp.add_apply,
+      Nat.factorization_eq_zero_of_not_dvd hnd, add_zero]
+  · by_contra h'
+    exact hp (Nat.support_factorization d ▸ Finsupp.mem_support_iff.mpr h')
+
+theorem ppart_ne_zero {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :
+    ∏ p ∈ S, p ^ n.factorization p ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr fun _p hp =>
+    pow_ne_zero _ (Nat.prime_of_mem_primeFactors (hS hp)).ne_zero
+
+theorem factorization_ppart {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) (q : ℕ) :
+    (∏ p ∈ S, p ^ n.factorization p).factorization q = if q ∈ S then n.factorization q else 0 := by
+  rw [Nat.factorization_prod (fun p hp =>
+    pow_ne_zero _ (Nat.prime_of_mem_primeFactors (hS hp)).ne_zero), Finsupp.finsetSum_apply]
+  rw [Finset.sum_congr rfl (fun p hp => by
+    rw [(Nat.prime_of_mem_primeFactors (hS hp)).factorization_pow, Finsupp.single_apply])]
+  exact Finset.sum_ite_eq' S q _
+
+theorem primeFactors_ppart {n : ℕ} {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :
+    (∏ p ∈ S, p ^ n.factorization p).primeFactors = S := by
+  ext q
+  rw [← Nat.support_factorization, Finsupp.mem_support_iff, factorization_ppart hS]
+  split_ifs with h
+  · simp only [h, iff_true]
+    exact Finsupp.mem_support_iff.mp (by rw [Nat.support_factorization]; exact hS h)
+  · simp [h]
+
+theorem ppart_mem_udiv {n : ℕ} (hn : n ≠ 0) {S : Finset ℕ} (hS : S ⊆ n.primeFactors) :
+    (∏ p ∈ S, p ^ n.factorization p) ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors := by
+  have h0 := ppart_ne_zero hS
+  have hdvd : (∏ p ∈ S, p ^ n.factorization p) ∣ n := by
+    rw [← Nat.factorization_le_iff_dvd h0 hn]
+    intro q
+    rw [factorization_ppart hS]
+    split_ifs <;> simp
+  refine mem_udiv.mpr ⟨hdvd, hn, Nat.coprime_of_dvd fun p hp h1 h2 => ?_⟩
+  have hq : n / (∏ p ∈ S, p ^ n.factorization p) ≠ 0 :=
+    (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hdvd) (Nat.pos_of_ne_zero h0)).ne'
+  have e1 := (hp.dvd_iff_one_le_factorization h0).mp h1
+  have e2 := (hp.dvd_iff_one_le_factorization hq).mp h2
+  rw [factorization_ppart hS] at e1
+  rw [Nat.factorization_div hdvd, Finsupp.tsub_apply, factorization_ppart hS] at e2
+  split_ifs at e1 e2 <;> omega
+
+theorem eq_ppart_of_mem_udiv {n d : ℕ}
+    (h : d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors) :
+    d = ∏ p ∈ d.primeFactors, p ^ n.factorization p := by
+  obtain ⟨hd, hn, -⟩ := mem_udiv.mp h
+  have hd0 : d ≠ 0 := by rintro rfl; exact hn (zero_dvd_iff.mp hd)
+  have hsub := Nat.primeFactors_mono hd hn
+  exact Nat.eq_of_factorization_eq hd0 (ppart_ne_zero hsub) fun q => by
+    rw [factorization_of_mem_udiv h, factorization_ppart hsub]
+
+-- Product formula: the unitary divisor sum of n is the product of (1 + p^a) over p^a || n.
+theorem sum_udiv_eq_prod {n : ℕ} (hn : n ≠ 0) :
+    ∑ d ∈ Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors, d =
+      ∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) := by
+  rw [Finset.prod_one_add]
+  exact Finset.sum_nbij' (fun d => d.primeFactors) (fun S => ∏ p ∈ S, p ^ n.factorization p)
+    (fun d hd => Finset.mem_powerset.mpr (Nat.primeFactors_mono (mem_udiv.mp hd).1 hn))
+    (fun S hS => ppart_mem_udiv hn (Finset.mem_powerset.mp hS))
+    (fun d hd => (eq_ppart_of_mem_udiv hd).symm)
+    (fun S hS => primeFactors_ppart (Finset.mem_powerset.mp hS))
+    (fun d hd => eq_ppart_of_mem_udiv hd)
+
+theorem prod_eq_two_mul {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n) :
+    ∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) = 2 * n := by
+  obtain ⟨hpos, hs⟩ := sum_udiv_of_isUnitaryPerfect h
+  rw [← sum_udiv_eq_prod hpos.ne']
+  exact hs
+
+
+end OMA.R_Erdos1052_erdos_1052_R1
+
+namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+
+theorem mem_pf {n p : ℕ} (hn : n ≠ 0) (hp : p.Prime) (h : p ∣ n) : p ∈ n.primeFactors :=
+  Nat.mem_primeFactors.mpr ⟨hp, h, hn⟩
+
+theorem odd_dvd {n x : ℕ} (hx : Nat.Coprime x 2) (h : x ∣ 2 * n) : x ∣ n :=
+  hx.dvd_of_dvd_mul_left h
+
+theorem single_dvd {n q : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (hq : q ∈ n.primeFactors) :
+    1 + q ^ n.factorization q ∣ 2 * n := by
+  rw [← OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul h]
+  exact Finset.dvd_prod_of_mem (fun p => 1 + p ^ n.factorization p) hq
+
+theorem pair_dvd {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (hq : q ∈ n.primeFactors)
+    (hr : r ∈ n.primeFactors) (hqr : q ≠ r) :
+    (1 + q ^ n.factorization q) * (1 + r ^ n.factorization r) ∣ 2 * n := by
+  rw [← OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul h]
+  have hsub : ({q, r} : Finset ℕ) ⊆ n.primeFactors := by
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl <;> assumption
+  have := Finset.prod_dvd_prod_of_subset _ _ (fun p => 1 + p ^ n.factorization p) hsub
+  rwa [Finset.prod_pair hqr] at this
+
+theorem fac_one {n p : ℕ} (hn : n ≠ 0) (hS : ∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53)
+    (hp : p ∈ n.primeFactors) (h2 : p ≠ 2) (hz : p ≠ 53) : n.factorization p = 1 := by
+  have hpr := Nat.prime_of_mem_primeFactors hp
+  have h1 : 1 ≤ n.factorization p :=
+    (hpr.dvd_iff_one_le_factorization hn).mp (Nat.dvd_of_mem_primeFactors hp)
+  by_contra hne
+  have h2le : 2 ≤ n.factorization p := by omega
+  have hsq : p ^ 2 ∣ n := (hpr.pow_dvd_iff_le_factorization hn).mpr h2le
+  exact hz ((hS p).mp ⟨hpr, h2, hsq⟩)
+end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+
+namespace Repeated53Levels
+
+theorem powMod_eq (v b : ℕ) : ∀ (f e : ℕ), e < 16 ^ f →
+    @Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % v)
+      (fun _ ih n => (ih (n / 16)) ^ 16 * b ^ (n % 16) % v) f e = b ^ e % v
+  | 0, e, h => by
+    have he : e = 0 := by rw [pow_zero] at h; omega
+    rw [he, pow_zero]
+    rfl
+  | f + 1, e, h => by
+    have hlt : e / 16 < 16 ^ f := by rw [pow_succ] at h; omega
+    change (@Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % v)
+      (fun _ ih n => (ih (n / 16)) ^ 16 * b ^ (n % 16) % v) f (e / 16)) ^ 16 * b ^ (e % 16) % v = b ^ e % v
+    rw [powMod_eq v b f (e / 16) hlt]
+    conv_rhs => rw [← Nat.div_add_mod e 16, pow_add, pow_mul']
+    rw [Nat.mul_mod, ← Nat.pow_mod, ← Nat.mul_mod]
+
+theorem prime_dvd_prod_pow {q : ℕ} (hq : q.Prime) :
+    ∀ (es : List (ℕ × ℕ)), (∀ e ∈ es, e.1.Prime) → q ∣ (es.map (fun e => e.1 ^ e.2)).prod →
+      ∃ e ∈ es, q = e.1
+  | [], _, hd => by
+    rw [List.map_nil, List.prod_nil, Nat.dvd_one] at hd
+    exact absurd hd hq.ne_one
+  | e :: t, hp, hd => by
+    rw [List.map_cons, List.prod_cons] at hd
+    rcases hq.dvd_mul.mp hd with h1 | h2
+    · exact ⟨e, List.mem_cons_self,
+        (Nat.prime_dvd_prime_iff_eq hq (hp e List.mem_cons_self)).mp (hq.dvd_of_dvd_pow h1)⟩
+    · obtain ⟨x, hx, rfl⟩ := prime_dvd_prod_pow hq t (fun a ha => hp a (List.mem_cons_of_mem _ ha)) h2
+      exact ⟨x, List.mem_cons_of_mem _ hx, rfl⟩
+
+theorem prime_of_lucas (p g fuel : ℕ) (es : List (ℕ × ℕ)) (hp2 : 2 ≤ p) (hlt : p < 16 ^ fuel)
+    (hfac : p - 1 = (es.map (fun e => e.1 ^ e.2)).prod)
+    (hpr : ∀ e ∈ es, e.1.Prime)
+    (hferm : @Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % p)
+      (fun _ ih n => (ih (n / 16)) ^ 16 * g ^ (n % 16) % p) fuel (p - 1) = 1)
+    (hord : es.all (fun e =>
+      @Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % p)
+        (fun _ ih n => (ih (n / 16)) ^ 16 * g ^ (n % 16) % p) fuel ((p - 1) / e.1) != 1) = true) :
+    p.Prime := by
+  have : NeZero p := ⟨by omega⟩
+  have h1p : 1 % p = 1 := Nat.mod_eq_of_lt (by omega)
+  have hcast : ∀ e : ℕ, (g : ZMod p) ^ e = 1 ↔ g ^ e % p = 1 := fun e => by
+    rw [← Nat.cast_pow, ← Nat.cast_one, ZMod.natCast_eq_natCast_iff]
+    change g ^ e % p = 1 % p ↔ g ^ e % p = 1
+    rw [h1p]
+  refine lucas_primality p (g : ZMod p) ?_ ?_
+  · rw [hcast, ← powMod_eq p g fuel (p - 1) (by omega)]
+    exact hferm
+  · intro q hq hqd
+    rw [hfac] at hqd
+    obtain ⟨e, he, rfl⟩ := prime_dvd_prod_pow hq es hpr hqd
+    have hne := List.all_eq_true.mp hord e he
+    rw [bne_iff_ne] at hne
+    intro heq
+    rw [hcast, ← powMod_eq p g fuel ((p - 1) / e.1) (lt_of_le_of_lt (Nat.div_le_self _ _) (by omega))] at heq
+    exact hne heq
+
+theorem dvd_pow_add_one_of_powMod (b e q f : ℕ) (he : e < 16 ^ f) (hq : 1 ≤ q)
+    (hmod : @Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % q)
+      (fun _ ih n => (ih (n / 16)) ^ 16 * b ^ (n % 16) % q) f e = q - 1) :
+    q ∣ b ^ e + 1 := by
+  rw [powMod_eq q b f e he] at hmod
+  rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, hmod]
+  rcases eq_or_lt_of_le hq with rfl | hgt
+  · simp
+  · rw [Nat.mod_eq_of_lt hgt, Nat.sub_add_cancel hq, Nat.mod_self]
+
+end Repeated53Levels
+
+namespace BinaryResidualTripleExclusions
+
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1 (mem_pf odd_dvd single_dvd pair_dvd)
+
+private abbrev Supported (n : ℕ) (S : ℕ → Prop) := ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q
+private abbrev C (n q : ℕ) := 1 + q ^ n.factorization q
+
+private theorem simple {n q : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : Supported n S) (mem : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q) :
+    n.factorization q = 1 := by
+  have pr := Nat.prime_of_mem_primeFactors mem
+  have pos := (pr.dvd_iff_one_le_factorization h.2.ne').mp (Nat.dvd_of_mem_primeFactors mem)
+  by_contra ne
+  exact qz (only q pr q2 ((pr.pow_dvd_iff_le_factorization h.2.ne').mpr (by omega)))
+
+private theorem source {n m d q : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (hb : n.factorization 2 = 2*m) (om : Odd m) (dm : d ∣ m)
+    (pq : q.Prime) (q2 : q ≠ 2) (seed : q ∣ 2^(2*d)+1) : q ∈ n.primeFactors := by
+  obtain ⟨u, eq⟩ := dm
+  have ou : Odd u := (Nat.odd_mul.mp (show Odd (d*u) by rwa [← eq])).2
+  have positive : 0 < m := by obtain ⟨v, hv⟩ := om; omega
+  have hf : n.factorization 2 = (2*d)*u := by
+    rw [hb, eq, Nat.mul_assoc]
+  have div2 : 2 ∣ n := (Nat.prime_two.dvd_iff_one_le_factorization h.2.ne').mpr (by
+    rw [hb]
+    omega)
+  have value := single_dvd h (mem_pf h.2.ne' Nat.prime_two div2)
+  rw [Nat.add_comm 1] at value
+  have lift := Odd.nat_add_dvd_pow_add_pow (2^(2*d)) 1 ou
+  rw [one_pow, ← pow_mul, ← hf] at lift
+  exact mem_pf h.2.ne' pq (odd_dvd ((Nat.coprime_primes pq Nat.prime_two).mpr q2)
+    ((seed.trans lift).trans value))
+
+private theorem edge {n q r : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : Supported n S) (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q)
+    (divisor : r ∣ q+1) : r ∣ C n q := by
+  simpa only [C, simple h only qm q2 qz, pow_one, Nat.add_comm 1] using divisor
+
+private theorem child {n q r : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n) (only : Supported n S)
+    (qm : q ∈ n.primeFactors) (q2 : q ≠ 2) (qz : ¬ S q)
+    (pr : r.Prime) (r2 : r ≠ 2) (divisor : r ∣ q+1) : r ∈ n.primeFactors :=
+  mem_pf h.2.ne' pr (odd_dvd ((Nat.coprime_primes pr Nat.prime_two).mpr r2)
+    ((edge h only qm q2 qz divisor).trans (single_dvd h qm)))
+
+private theorem collide {n q s r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (qm : q ∈ n.primeFactors) (sm : s ∈ n.primeFactors) (qs : q ≠ s) (pr : r.Prime)
+    (r2 : r ≠ 2) (left : r ∣ C n q) (right : r ∣ C n s) : r^2 ∣ n := by
+  apply odd_dvd (((Nat.coprime_primes pr Nat.prime_two).mpr r2).pow_left 2)
+  rw [sq]
+  exact (mul_dvd_mul left right).trans (pair_dvd h qm sm qs)
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 12000000
+
+private theorem prime11374631 : Nat.Prime 11374631 :=
+  Repeated53Levels.prime_of_lucas 11374631 7 6 [(2,1), (5,1), (41,1), (27743,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 41)
+      · exact (by norm_num : Nat.Prime 27743))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem prime159421 : Nat.Prime 159421 :=
+  Repeated53Levels.prime_of_lucas 159421 6 5 [(2,2), (3,1), (5,1), (2657,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 2657))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem prime235734677622601 : Nat.Prime 235734677622601 :=
+  Repeated53Levels.prime_of_lucas 235734677622601 7 12 [(2,3), (3,1), (5,2), (13,1), (2657,1), (11374631,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 2657)
+      · exact prime11374631)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem prime781505713 : Nat.Prime 781505713 :=
+  Repeated53Levels.prime_of_lucas 781505713 5 8 [(2,4), (3,3), (13,1), (37,1), (3761,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 37)
+      · exact (by norm_num : Nat.Prime 3761))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem prime45605887 : Nat.Prime 45605887 :=
+  Repeated53Levels.prime_of_lucas 45605887 3 7 [(2,1), (3,1), (43,1), (47,1), (3761,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 43)
+      · exact (by norm_num : Nat.Prime 47)
+      · exact (by norm_num : Nat.Prime 3761))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem prime91211773 : Nat.Prime 91211773 :=
+  Repeated53Levels.prime_of_lucas 91211773 5 7 [(2,2), (3,1), (43,1), (47,1), (3761,1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 43)
+      · exact (by norm_num : Nat.Prime 47)
+      · exact (by norm_num : Nat.Prime 3761))
+    (by decide +kernel) (by decide +kernel)
+
+/-- The first binary seed at index 7971 excludes that index whenever its
+ordinary chain and its repeated recipient avoid the allowed support. -/
+theorem excludes_7971_of_support {n m : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q)
+    (hb : n.factorization 2 = 2*m) (om : Odd m)
+    (ordinary : ¬ S 159421 ∧ ¬ S 79 ∧ ¬ S 1009 ∧ ¬ S 5) : ¬7971 ∣ m := by
+  rintro hd
+  obtain ⟨h159421, h79, h1009, h5⟩ := ordinary
+  have m159421 : 159421 ∈ n.primeFactors := source h hb om hd prime159421 (by decide) (by decide +kernel)
+  have m79 : 79 ∈ n.primeFactors := child h only m159421 (by decide) h159421 (by norm_num : Nat.Prime 79) (by decide) (by decide)
+  have m1009 : 1009 ∈ n.primeFactors := child h only m159421 (by decide) h159421 (by norm_num : Nat.Prime 1009) (by decide) (by decide)
+  have sqr : 5^2 ∣ n := collide h m79 m1009 (by decide) (by norm_num : Nat.Prime 5) (by decide)
+    (edge h only m79 (by decide) h79 (by decide))
+    (edge h only m1009 (by decide) h1009 (by decide))
+  exact h5 (only 5 (by norm_num : Nat.Prime 5) (by decide) sqr)
+
+/-- The first binary seed at index 11283 excludes that index whenever its
+ordinary chain and its repeated recipient avoid the allowed support. -/
+theorem excludes_11283_of_support {n m : ℕ} {S : ℕ → Prop} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → S q)
+    (hb : n.factorization 2 = 2*m) (om : Odd m)
+    (ordinary : ¬ S 781505713 ∧ ¬ S 12539 ∧ ¬ S 11) : ¬11283 ∣ m := by
+  rintro hd
+  obtain ⟨h781505713, h12539, h11⟩ := ordinary
+  have m781505713 : 781505713 ∈ n.primeFactors := source h hb om hd prime781505713 (by decide) (by decide +kernel)
+  have m12539 : 12539 ∈ n.primeFactors := child h only m781505713 (by decide) h781505713 (by norm_num : Nat.Prime 12539) (by decide) (by decide)
+  have sqr : 11^2 ∣ n := collide h m781505713 m12539 (by decide) (by norm_num : Nat.Prime 11) (by decide)
+    (edge h only m781505713 (by decide) h781505713 (by decide))
+    (edge h only m12539 (by decide) h12539 (by decide))
+  exact h11 (only 11 (by norm_num : Nat.Prime 11) (by decide) sqr)
+
+/-- Both triple residuals are excluded for every possible repeated odd prime. -/
+theorem exclusions {n m z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (only : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → q = z)
+    (hb : n.factorization 2 = 2*m) (om : Odd m) : (¬7971 ∣ m) ∧ (¬11283 ∣ m) := by
+  constructor
+  · intro hd
+    by_cases good : 159421 ≠ z ∧ 79 ≠ z ∧ 1009 ≠ z ∧ 5 ≠ z
+    · exact excludes_7971_of_support (S := fun q => q = z) h only hb om good hd
+    ·
+      have m235734677622601 : 235734677622601 ∈ n.primeFactors := source h hb om hd prime235734677622601 (by decide) (by decide +kernel)
+      have m17 : 17 ∈ n.primeFactors := child h only m235734677622601 (by decide) (by omega) (by norm_num : Nat.Prime 17) (by decide) (by decide)
+      have sqr : 3^2 ∣ n := odd_dvd (by decide : Nat.Coprime (3^2) 2)
+        ((edge h only m17 (by decide) (by omega) (by decide : 3^2 ∣ 17+1)).trans (single_dvd h m17))
+      have := only 3 Nat.prime_three (by decide) sqr
+      omega
+  · intro hd
+    by_cases good : 781505713 ≠ z ∧ 12539 ≠ z ∧ 11 ≠ z
+    · exact excludes_11283_of_support (S := fun q => q = z) h only hb om good hd
+    ·
+      have m91211773 : 91211773 ∈ n.primeFactors := source h hb om hd prime91211773 (by decide) (by decide +kernel)
+      have m45605887 : 45605887 ∈ n.primeFactors := child h only m91211773 (by decide) (by omega) prime45605887 (by decide) (by decide)
+      have m44537 : 44537 ∈ n.primeFactors := child h only m45605887 (by decide) (by omega) (by norm_num : Nat.Prime 44537) (by decide) (by decide)
+      have m571 : 571 ∈ n.primeFactors := child h only m44537 (by decide) (by omega) (by norm_num : Nat.Prime 571) (by decide) (by decide)
+      have sqr : 13^2 ∣ n := collide h m44537 m571 (by decide) (by norm_num : Nat.Prime 13) (by decide)
+        (edge h only m44537 (by decide) (by omega) (by decide))
+        (edge h only m571 (by decide) (by omega) (by decide))
+      have := only 13 (by norm_num : Nat.Prime 13) (by decide) sqr
+      omega
+
+end BinaryResidualTripleExclusions
+
+namespace BinaryLeastPrime53
+
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+  (mem_pf odd_dvd single_dvd pair_dvd)
+
+private abbrev component (n q : ℕ) := 1 + q ^ n.factorization q
+
+private theorem bin_edge {n p u r : ℕ} (factor : n.factorization 2 = (2*p)*u)
+    (ou : Odd u) (hr : r ∣ 2^(2*p)+1) : r ∣ component n 2 := by
+  have lift := Odd.nat_add_dvd_pow_add_pow (2^(2*p)) 1 ou
+  rw [one_pow, ← pow_mul, ← factor] at lift
+  simpa only [component, Nat.add_comm 1] using hr.trans lift
+
+/-- The four possible repeated odd primes in the finite-index reduction. -/
+abbrev IsExceptional (q : ℕ) : Prop := q = 23 ∨ q = 41 ∨ q = 53 ∨ q = 97
+
+private theorem ordinary_edge {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (qm : q ∈ n.primeFactors)
+    (q2 : q ≠ 2) (ordinary : ¬ IsExceptional q) (divisor : r ∣ q+1) : r ∣ component n q := by
+  have hq := Nat.prime_of_mem_primeFactors qm
+  have positive := (hq.dvd_iff_one_le_factorization h.2.ne').mp (Nat.dvd_of_mem_primeFactors qm)
+  have one : n.factorization q = 1 := by
+    by_contra ne
+    exact ordinary (uniq q hq q2 ((hq.pow_dvd_iff_le_factorization h.2.ne').mpr (by omega)))
+  simpa only [component, one, pow_one, Nat.add_comm 1] using divisor
+
+private theorem successor {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (qm : q ∈ n.primeFactors) (rp : r.Prime) (r2 : r ≠ 2) (edge : r ∣ component n q) :
+    r ∈ n.primeFactors :=
+  mem_pf h.2.ne' rp (odd_dvd ((Nat.coprime_primes rp Nat.prime_two).mpr r2)
+    (edge.trans (single_dvd h qm)))
+
+private theorem no_square {n r : ℕ}
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x)
+    (rp : r.Prime) (r2 : r ≠ 2) (ordinary : ¬ IsExceptional r) (sq : r^2 ∣ 2*n) : False :=
+  ordinary (uniq r rp r2 (odd_dvd (((Nat.coprime_primes rp Nat.prime_two).mpr r2).pow_left 2) sq))
+
+private theorem double_edge {n q z r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (qm : q ∈ n.primeFactors) (zm : z ∈ n.primeFactors) (dif : q ≠ z)
+    (left : r ∣ component n q) (right : r ∣ component n z) : r^2 ∣ 2*n := by
+  rw [sq]
+  exact (mul_dvd_mul left right).trans (pair_dvd h qm zm dif)
+
+
+set_option maxRecDepth 20000
+
+private theorem lucas_1009 : Nat.Prime 1009 :=
+  Repeated53Levels.prime_of_lucas 1009 11 3 [(2, 4), (3, 2), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1033 : Nat.Prime 1033 :=
+  Repeated53Levels.prime_of_lucas 1033 5 3 [(2, 3), (3, 1), (43, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 43))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1049 : Nat.Prime 1049 :=
+  Repeated53Levels.prime_of_lucas 1049 3 3 [(2, 3), (131, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 131))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1063 : Nat.Prime 1063 :=
+  Repeated53Levels.prime_of_lucas 1063 3 3 [(2, 1), (3, 2), (59, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 59))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1069 : Nat.Prime 1069 :=
+  Repeated53Levels.prime_of_lucas 1069 6 3 [(2, 2), (3, 1), (89, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 89))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1097 : Nat.Prime 1097 :=
+  Repeated53Levels.prime_of_lucas 1097 3 3 [(2, 3), (137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 137))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1129 : Nat.Prime 1129 :=
+  Repeated53Levels.prime_of_lucas 1129 11 3 [(2, 3), (3, 1), (47, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 47))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1151 : Nat.Prime 1151 :=
+  Repeated53Levels.prime_of_lucas 1151 17 3 [(2, 1), (5, 2), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1153 : Nat.Prime 1153 :=
+  Repeated53Levels.prime_of_lucas 1153 5 3 [(2, 7), (3, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1193 : Nat.Prime 1193 :=
+  Repeated53Levels.prime_of_lucas 1193 3 3 [(2, 3), (149, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 149))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1201 : Nat.Prime 1201 :=
+  Repeated53Levels.prime_of_lucas 1201 11 3 [(2, 4), (3, 1), (5, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1217 : Nat.Prime 1217 :=
+  Repeated53Levels.prime_of_lucas 1217 3 3 [(2, 6), (19, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 19))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1249 : Nat.Prime 1249 :=
+  Repeated53Levels.prime_of_lucas 1249 7 3 [(2, 5), (3, 1), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1259 : Nat.Prime 1259 :=
+  Repeated53Levels.prime_of_lucas 1259 2 3 [(2, 1), (17, 1), (37, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 37))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1289 : Nat.Prime 1289 :=
+  Repeated53Levels.prime_of_lucas 1289 6 3 [(2, 3), (7, 1), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1297 : Nat.Prime 1297 :=
+  Repeated53Levels.prime_of_lucas 1297 10 3 [(2, 4), (3, 4)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1321 : Nat.Prime 1321 :=
+  Repeated53Levels.prime_of_lucas 1321 13 3 [(2, 3), (3, 1), (5, 1), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1361 : Nat.Prime 1361 :=
+  Repeated53Levels.prime_of_lucas 1361 3 3 [(2, 4), (5, 1), (17, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 17))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1409 : Nat.Prime 1409 :=
+  Repeated53Levels.prime_of_lucas 1409 3 3 [(2, 7), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1433 : Nat.Prime 1433 :=
+  Repeated53Levels.prime_of_lucas 1433 3 3 [(2, 3), (179, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 179))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1451 : Nat.Prime 1451 :=
+  Repeated53Levels.prime_of_lucas 1451 2 3 [(2, 1), (5, 2), (29, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 29))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1481 : Nat.Prime 1481 :=
+  Repeated53Levels.prime_of_lucas 1481 3 3 [(2, 3), (5, 1), (37, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 37))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1489 : Nat.Prime 1489 :=
+  Repeated53Levels.prime_of_lucas 1489 14 3 [(2, 4), (3, 1), (31, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 31))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1511 : Nat.Prime 1511 :=
+  Repeated53Levels.prime_of_lucas 1511 11 3 [(2, 1), (5, 1), (151, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 151))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1553 : Nat.Prime 1553 :=
+  Repeated53Levels.prime_of_lucas 1553 3 3 [(2, 4), (97, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 97))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1601 : Nat.Prime 1601 :=
+  Repeated53Levels.prime_of_lucas 1601 3 3 [(2, 6), (5, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1609 : Nat.Prime 1609 :=
+  Repeated53Levels.prime_of_lucas 1609 7 3 [(2, 3), (3, 1), (67, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 67))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1637 : Nat.Prime 1637 :=
+  Repeated53Levels.prime_of_lucas 1637 2 3 [(2, 2), (409, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 409))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1657 : Nat.Prime 1657 :=
+  Repeated53Levels.prime_of_lucas 1657 11 3 [(2, 3), (3, 2), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1697 : Nat.Prime 1697 :=
+  Repeated53Levels.prime_of_lucas 1697 3 3 [(2, 5), (53, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 53))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1721 : Nat.Prime 1721 :=
+  Repeated53Levels.prime_of_lucas 1721 3 3 [(2, 3), (5, 1), (43, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 43))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1733 : Nat.Prime 1733 :=
+  Repeated53Levels.prime_of_lucas 1733 2 3 [(2, 2), (433, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 433))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1753 : Nat.Prime 1753 :=
+  Repeated53Levels.prime_of_lucas 1753 7 3 [(2, 3), (3, 1), (73, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 73))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1777 : Nat.Prime 1777 :=
+  Repeated53Levels.prime_of_lucas 1777 5 3 [(2, 4), (3, 1), (37, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 37))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1801 : Nat.Prime 1801 :=
+  Repeated53Levels.prime_of_lucas 1801 11 3 [(2, 3), (3, 2), (5, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1873 : Nat.Prime 1873 :=
+  Repeated53Levels.prime_of_lucas 1873 10 3 [(2, 4), (3, 2), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1889 : Nat.Prime 1889 :=
+  Repeated53Levels.prime_of_lucas 1889 3 3 [(2, 5), (59, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 59))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1913 : Nat.Prime 1913 :=
+  Repeated53Levels.prime_of_lucas 1913 3 3 [(2, 3), (239, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 239))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1931 : Nat.Prime 1931 :=
+  Repeated53Levels.prime_of_lucas 1931 2 3 [(2, 1), (5, 1), (193, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 193))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1993 : Nat.Prime 1993 :=
+  Repeated53Levels.prime_of_lucas 1993 5 3 [(2, 3), (3, 1), (83, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 83))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2017 : Nat.Prime 2017 :=
+  Repeated53Levels.prime_of_lucas 2017 5 3 [(2, 5), (3, 2), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2069 : Nat.Prime 2069 :=
+  Repeated53Levels.prime_of_lucas 2069 2 3 [(2, 2), (11, 1), (47, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 47))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2081 : Nat.Prime 2081 :=
+  Repeated53Levels.prime_of_lucas 2081 3 3 [(2, 5), (5, 1), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2089 : Nat.Prime 2089 :=
+  Repeated53Levels.prime_of_lucas 2089 7 3 [(2, 3), (3, 2), (29, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 29))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2113 : Nat.Prime 2113 :=
+  Repeated53Levels.prime_of_lucas 2113 5 3 [(2, 6), (3, 1), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2129 : Nat.Prime 2129 :=
+  Repeated53Levels.prime_of_lucas 2129 3 3 [(2, 4), (7, 1), (19, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 19))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2137 : Nat.Prime 2137 :=
+  Repeated53Levels.prime_of_lucas 2137 10 3 [(2, 3), (3, 1), (89, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 89))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2153 : Nat.Prime 2153 :=
+  Repeated53Levels.prime_of_lucas 2153 3 3 [(2, 3), (269, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 269))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2161 : Nat.Prime 2161 :=
+  Repeated53Levels.prime_of_lucas 2161 23 3 [(2, 4), (3, 3), (5, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2267 : Nat.Prime 2267 :=
+  Repeated53Levels.prime_of_lucas 2267 2 3 [(2, 1), (11, 1), (103, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 103))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2273 : Nat.Prime 2273 :=
+  Repeated53Levels.prime_of_lucas 2273 3 3 [(2, 5), (71, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 71))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2281 : Nat.Prime 2281 :=
+  Repeated53Levels.prime_of_lucas 2281 7 3 [(2, 3), (3, 1), (5, 1), (19, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 19))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2297 : Nat.Prime 2297 :=
+  Repeated53Levels.prime_of_lucas 2297 5 3 [(2, 3), (7, 1), (41, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 41))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2309 : Nat.Prime 2309 :=
+  Repeated53Levels.prime_of_lucas 2309 2 3 [(2, 2), (577, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 577))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2377 : Nat.Prime 2377 :=
+  Repeated53Levels.prime_of_lucas 2377 5 3 [(2, 3), (3, 3), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2393 : Nat.Prime 2393 :=
+  Repeated53Levels.prime_of_lucas 2393 3 3 [(2, 3), (13, 1), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2417 : Nat.Prime 2417 :=
+  Repeated53Levels.prime_of_lucas 2417 3 3 [(2, 4), (151, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 151))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2441 : Nat.Prime 2441 :=
+  Repeated53Levels.prime_of_lucas 2441 6 3 [(2, 3), (5, 1), (61, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 61))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2473 : Nat.Prime 2473 :=
+  Repeated53Levels.prime_of_lucas 2473 5 3 [(2, 3), (3, 1), (103, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 103))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2521 : Nat.Prime 2521 :=
+  Repeated53Levels.prime_of_lucas 2521 17 3 [(2, 3), (3, 2), (5, 1), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2593 : Nat.Prime 2593 :=
+  Repeated53Levels.prime_of_lucas 2593 7 3 [(2, 5), (3, 4)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2609 : Nat.Prime 2609 :=
+  Repeated53Levels.prime_of_lucas 2609 3 3 [(2, 4), (163, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 163))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2617 : Nat.Prime 2617 :=
+  Repeated53Levels.prime_of_lucas 2617 5 3 [(2, 3), (3, 1), (109, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 109))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2633 : Nat.Prime 2633 :=
+  Repeated53Levels.prime_of_lucas 2633 3 3 [(2, 3), (7, 1), (47, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 47))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2677 : Nat.Prime 2677 :=
+  Repeated53Levels.prime_of_lucas 2677 2 3 [(2, 2), (3, 1), (223, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 223))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2689 : Nat.Prime 2689 :=
+  Repeated53Levels.prime_of_lucas 2689 19 3 [(2, 7), (3, 1), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2693 : Nat.Prime 2693 :=
+  Repeated53Levels.prime_of_lucas 2693 2 3 [(2, 2), (673, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 673))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2713 : Nat.Prime 2713 :=
+  Repeated53Levels.prime_of_lucas 2713 5 3 [(2, 3), (3, 1), (113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 113))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2729 : Nat.Prime 2729 :=
+  Repeated53Levels.prime_of_lucas 2729 3 3 [(2, 3), (11, 1), (31, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 31))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2753 : Nat.Prime 2753 :=
+  Repeated53Levels.prime_of_lucas 2753 3 3 [(2, 6), (43, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 43))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2777 : Nat.Prime 2777 :=
+  Repeated53Levels.prime_of_lucas 2777 3 3 [(2, 3), (347, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 347))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2801 : Nat.Prime 2801 :=
+  Repeated53Levels.prime_of_lucas 2801 3 3 [(2, 4), (5, 2), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2833 : Nat.Prime 2833 :=
+  Repeated53Levels.prime_of_lucas 2833 5 3 [(2, 4), (3, 1), (59, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 59))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2857 : Nat.Prime 2857 :=
+  Repeated53Levels.prime_of_lucas 2857 11 3 [(2, 3), (3, 1), (7, 1), (17, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 17))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2887 : Nat.Prime 2887 :=
+  Repeated53Levels.prime_of_lucas 2887 5 3 [(2, 1), (3, 1), (13, 1), (37, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 37))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2897 : Nat.Prime 2897 :=
+  Repeated53Levels.prime_of_lucas 2897 3 3 [(2, 4), (181, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 181))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2903 : Nat.Prime 2903 :=
+  Repeated53Levels.prime_of_lucas 2903 5 3 [(2, 1), (1451, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1451)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2953 : Nat.Prime 2953 :=
+  Repeated53Levels.prime_of_lucas 2953 13 3 [(2, 3), (3, 2), (41, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 41))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2969 : Nat.Prime 2969 :=
+  Repeated53Levels.prime_of_lucas 2969 3 3 [(2, 3), (7, 1), (53, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 53))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3001 : Nat.Prime 3001 :=
+  Repeated53Levels.prime_of_lucas 3001 14 3 [(2, 3), (3, 1), (5, 3)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3041 : Nat.Prime 3041 :=
+  Repeated53Levels.prime_of_lucas 3041 3 3 [(2, 5), (5, 1), (19, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 19))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3049 : Nat.Prime 3049 :=
+  Repeated53Levels.prime_of_lucas 3049 11 3 [(2, 3), (3, 1), (127, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 127))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3089 : Nat.Prime 3089 :=
+  Repeated53Levels.prime_of_lucas 3089 3 3 [(2, 4), (193, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 193))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3121 : Nat.Prime 3121 :=
+  Repeated53Levels.prime_of_lucas 3121 7 3 [(2, 4), (3, 1), (5, 1), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3137 : Nat.Prime 3137 :=
+  Repeated53Levels.prime_of_lucas 3137 3 3 [(2, 6), (7, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3169 : Nat.Prime 3169 :=
+  Repeated53Levels.prime_of_lucas 3169 7 3 [(2, 5), (3, 2), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3209 : Nat.Prime 3209 :=
+  Repeated53Levels.prime_of_lucas 3209 3 3 [(2, 3), (401, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 401))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3217 : Nat.Prime 3217 :=
+  Repeated53Levels.prime_of_lucas 3217 5 3 [(2, 4), (3, 1), (67, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 67))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3257 : Nat.Prime 3257 :=
+  Repeated53Levels.prime_of_lucas 3257 3 3 [(2, 3), (11, 1), (37, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 37))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3313 : Nat.Prime 3313 :=
+  Repeated53Levels.prime_of_lucas 3313 10 3 [(2, 4), (3, 2), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3329 : Nat.Prime 3329 :=
+  Repeated53Levels.prime_of_lucas 3329 3 3 [(2, 8), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3347 : Nat.Prime 3347 :=
+  Repeated53Levels.prime_of_lucas 3347 2 3 [(2, 1), (7, 1), (239, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 239))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3361 : Nat.Prime 3361 :=
+  Repeated53Levels.prime_of_lucas 3361 22 3 [(2, 5), (3, 1), (5, 1), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3373 : Nat.Prime 3373 :=
+  Repeated53Levels.prime_of_lucas 3373 5 3 [(2, 2), (3, 1), (281, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 281))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3433 : Nat.Prime 3433 :=
+  Repeated53Levels.prime_of_lucas 3433 5 3 [(2, 3), (3, 1), (11, 1), (13, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3449 : Nat.Prime 3449 :=
+  Repeated53Levels.prime_of_lucas 3449 3 3 [(2, 3), (431, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 431))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3457 : Nat.Prime 3457 :=
+  Repeated53Levels.prime_of_lucas 3457 7 3 [(2, 7), (3, 3)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3529 : Nat.Prime 3529 :=
+  Repeated53Levels.prime_of_lucas 3529 17 3 [(2, 3), (3, 2), (7, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3593 : Nat.Prime 3593 :=
+  Repeated53Levels.prime_of_lucas 3593 3 3 [(2, 3), (449, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 449))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3607 : Nat.Prime 3607 :=
+  Repeated53Levels.prime_of_lucas 3607 5 3 [(2, 1), (3, 1), (601, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 601))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3617 : Nat.Prime 3617 :=
+  Repeated53Levels.prime_of_lucas 3617 3 3 [(2, 5), (113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 113))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3673 : Nat.Prime 3673 :=
+  Repeated53Levels.prime_of_lucas 3673 5 3 [(2, 3), (3, 3), (17, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 17))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3697 : Nat.Prime 3697 :=
+  Repeated53Levels.prime_of_lucas 3697 5 3 [(2, 4), (3, 1), (7, 1), (11, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 11))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3769 : Nat.Prime 3769 :=
+  Repeated53Levels.prime_of_lucas 3769 7 3 [(2, 3), (3, 1), (157, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 157))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3793 : Nat.Prime 3793 :=
+  Repeated53Levels.prime_of_lucas 3793 5 3 [(2, 4), (3, 1), (79, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 79))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3833 : Nat.Prime 3833 :=
+  Repeated53Levels.prime_of_lucas 3833 3 3 [(2, 3), (479, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 479))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3881 : Nat.Prime 3881 :=
+  Repeated53Levels.prime_of_lucas 3881 13 3 [(2, 3), (5, 1), (97, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 97))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3889 : Nat.Prime 3889 :=
+  Repeated53Levels.prime_of_lucas 3889 11 3 [(2, 4), (3, 5)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3929 : Nat.Prime 3929 :=
+  Repeated53Levels.prime_of_lucas 3929 3 3 [(2, 3), (491, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 491))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4001 : Nat.Prime 4001 :=
+  Repeated53Levels.prime_of_lucas 4001 3 3 [(2, 5), (5, 3)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4049 : Nat.Prime 4049 :=
+  Repeated53Levels.prime_of_lucas 4049 3 3 [(2, 4), (11, 1), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4057 : Nat.Prime 4057 :=
+  Repeated53Levels.prime_of_lucas 4057 5 3 [(2, 3), (3, 1), (13, 2)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4073 : Nat.Prime 4073 :=
+  Repeated53Levels.prime_of_lucas 4073 3 3 [(2, 3), (509, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 509))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4133 : Nat.Prime 4133 :=
+  Repeated53Levels.prime_of_lucas 4133 2 4 [(2, 2), (1033, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1033)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4139 : Nat.Prime 4139 :=
+  Repeated53Levels.prime_of_lucas 4139 2 4 [(2, 1), (2069, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2069)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4481 : Nat.Prime 4481 :=
+  Repeated53Levels.prime_of_lucas 4481 3 4 [(2, 7), (5, 1), (7, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 7))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4517 : Nat.Prime 4517 :=
+  Repeated53Levels.prime_of_lucas 4517 2 4 [(2, 2), (1129, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1129)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4567 : Nat.Prime 4567 :=
+  Repeated53Levels.prime_of_lucas 4567 3 4 [(2, 1), (3, 1), (761, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 761))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_5189 : Nat.Prime 5189 :=
+  Repeated53Levels.prime_of_lucas 5189 2 4 [(2, 2), (1297, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1297)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_5393 : Nat.Prime 5393 :=
+  Repeated53Levels.prime_of_lucas 5393 3 4 [(2, 4), (337, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 337))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_5653 : Nat.Prime 5653 :=
+  Repeated53Levels.prime_of_lucas 5653 5 4 [(2, 2), (3, 2), (157, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 157))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_5807 : Nat.Prime 5807 :=
+  Repeated53Levels.prime_of_lucas 5807 5 4 [(2, 1), (2903, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2903)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_6473 : Nat.Prime 6473 :=
+  Repeated53Levels.prime_of_lucas 6473 3 4 [(2, 3), (809, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 809))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_6607 : Nat.Prime 6607 :=
+  Repeated53Levels.prime_of_lucas 6607 3 4 [(2, 1), (3, 2), (367, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 367))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_7013 : Nat.Prime 7013 :=
+  Repeated53Levels.prime_of_lucas 7013 2 4 [(2, 2), (1753, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1753)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_7109 : Nat.Prime 7109 :=
+  Repeated53Levels.prime_of_lucas 7109 2 4 [(2, 2), (1777, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1777)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_7213 : Nat.Prime 7213 :=
+  Repeated53Levels.prime_of_lucas 7213 5 4 [(2, 2), (3, 1), (601, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 601))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_7433 : Nat.Prime 7433 :=
+  Repeated53Levels.prime_of_lucas 7433 3 4 [(2, 3), (929, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 929))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_8069 : Nat.Prime 8069 :=
+  Repeated53Levels.prime_of_lucas 8069 2 4 [(2, 2), (2017, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2017)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_8179 : Nat.Prime 8179 :=
+  Repeated53Levels.prime_of_lucas 8179 2 4 [(2, 1), (3, 1), (29, 1), (47, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact (by norm_num : Nat.Prime 47))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_9133 : Nat.Prime 9133 :=
+  Repeated53Levels.prime_of_lucas 9133 6 4 [(2, 2), (3, 1), (761, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 761))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_10169 : Nat.Prime 10169 :=
+  Repeated53Levels.prime_of_lucas 10169 3 4 [(2, 3), (31, 1), (41, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 31)
+      · exact (by norm_num : Nat.Prime 41))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_10313 : Nat.Prime 10313 :=
+  Repeated53Levels.prime_of_lucas 10313 3 4 [(2, 3), (1289, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1289)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_10853 : Nat.Prime 10853 :=
+  Repeated53Levels.prime_of_lucas 10853 2 4 [(2, 2), (2713, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2713)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_11161 : Nat.Prime 11161 :=
+  Repeated53Levels.prime_of_lucas 11161 7 4 [(2, 3), (3, 2), (5, 1), (31, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 31))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_11273 : Nat.Prime 11273 :=
+  Repeated53Levels.prime_of_lucas 11273 3 4 [(2, 3), (1409, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1409)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_11549 : Nat.Prime 11549 :=
+  Repeated53Levels.prime_of_lucas 11549 2 4 [(2, 2), (2887, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2887)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_11813 : Nat.Prime 11813 :=
+  Repeated53Levels.prime_of_lucas 11813 2 4 [(2, 2), (2953, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2953)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_12109 : Nat.Prime 12109 :=
+  Repeated53Levels.prime_of_lucas 12109 6 4 [(2, 2), (3, 1), (1009, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1009)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_12197 : Nat.Prime 12197 :=
+  Repeated53Levels.prime_of_lucas 12197 2 4 [(2, 2), (3049, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3049)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_12809 : Nat.Prime 12809 :=
+  Repeated53Levels.prime_of_lucas 12809 3 4 [(2, 3), (1601, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1601)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_13577 : Nat.Prime 13577 :=
+  Repeated53Levels.prime_of_lucas 13577 3 4 [(2, 3), (1697, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1697)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_13829 : Nat.Prime 13829 :=
+  Repeated53Levels.prime_of_lucas 13829 2 4 [(2, 2), (3457, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3457)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_14369 : Nat.Prime 14369 :=
+  Repeated53Levels.prime_of_lucas 14369 3 4 [(2, 5), (449, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 449))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_15077 : Nat.Prime 15077 :=
+  Repeated53Levels.prime_of_lucas 15077 2 4 [(2, 2), (3769, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3769)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_15091 : Nat.Prime 15091 :=
+  Repeated53Levels.prime_of_lucas 15091 2 4 [(2, 1), (3, 1), (5, 1), (503, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 503))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_15173 : Nat.Prime 15173 :=
+  Repeated53Levels.prime_of_lucas 15173 2 4 [(2, 2), (3793, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3793)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_16063 : Nat.Prime 16063 :=
+  Repeated53Levels.prime_of_lucas 16063 5 4 [(2, 1), (3, 1), (2677, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_2677)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_16229 : Nat.Prime 16229 :=
+  Repeated53Levels.prime_of_lucas 16229 2 4 [(2, 2), (4057, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_4057)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_16673 : Nat.Prime 16673 :=
+  Repeated53Levels.prime_of_lucas 16673 3 4 [(2, 5), (521, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 521))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_18149 : Nat.Prime 18149 :=
+  Repeated53Levels.prime_of_lucas 18149 2 4 [(2, 2), (13, 1), (349, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 349))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_19211 : Nat.Prime 19211 :=
+  Repeated53Levels.prime_of_lucas 19211 6 4 [(2, 1), (5, 1), (17, 1), (113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 113))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_19309 : Nat.Prime 19309 :=
+  Repeated53Levels.prime_of_lucas 19309 6 4 [(2, 2), (3, 1), (1609, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1609)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_22409 : Nat.Prime 22409 :=
+  Repeated53Levels.prime_of_lucas 22409 3 4 [(2, 3), (2801, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2801)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_22669 : Nat.Prime 22669 :=
+  Repeated53Levels.prime_of_lucas 22669 2 4 [(2, 2), (3, 1), (1889, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1889)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23099 : Nat.Prime 23099 :=
+  Repeated53Levels.prime_of_lucas 23099 2 4 [(2, 1), (11549, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_11549)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23173 : Nat.Prime 23173 :=
+  Repeated53Levels.prime_of_lucas 23173 5 4 [(2, 2), (3, 1), (1931, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1931)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23633 : Nat.Prime 23633 :=
+  Repeated53Levels.prime_of_lucas 23633 5 4 [(2, 4), (7, 1), (211, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 211))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23753 : Nat.Prime 23753 :=
+  Repeated53Levels.prime_of_lucas 23753 3 4 [(2, 3), (2969, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2969)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23899 : Nat.Prime 23899 :=
+  Repeated53Levels.prime_of_lucas 23899 2 4 [(2, 1), (3, 1), (7, 1), (569, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 569))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_25097 : Nat.Prime 25097 :=
+  Repeated53Levels.prime_of_lucas 25097 3 4 [(2, 3), (3137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3137)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_26513 : Nat.Prime 26513 :=
+  Repeated53Levels.prime_of_lucas 26513 3 4 [(2, 4), (1657, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1657)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_27277 : Nat.Prime 27277 :=
+  Repeated53Levels.prime_of_lucas 27277 6 4 [(2, 2), (3, 1), (2273, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_2273)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_29209 : Nat.Prime 29209 :=
+  Repeated53Levels.prime_of_lucas 29209 7 4 [(2, 3), (3, 1), (1217, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1217)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_30757 : Nat.Prime 30757 :=
+  Repeated53Levels.prime_of_lucas 30757 5 4 [(2, 2), (3, 1), (11, 1), (233, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 233))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_36389 : Nat.Prime 36389 :=
+  Repeated53Levels.prime_of_lucas 36389 3 4 [(2, 2), (11, 1), (827, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 827))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_41389 : Nat.Prime 41389 :=
+  Repeated53Levels.prime_of_lucas 41389 6 4 [(2, 2), (3, 1), (3449, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_3449)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_41621 : Nat.Prime 41621 :=
+  Repeated53Levels.prime_of_lucas 41621 3 4 [(2, 2), (5, 1), (2081, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2081)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_42349 : Nat.Prime 42349 :=
+  Repeated53Levels.prime_of_lucas 42349 2 4 [(2, 2), (3, 1), (3529, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_3529)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_42569 : Nat.Prime 42569 :=
+  Repeated53Levels.prime_of_lucas 42569 3 4 [(2, 3), (17, 1), (313, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 313))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_44497 : Nat.Prime 44497 :=
+  Repeated53Levels.prime_of_lucas 44497 5 4 [(2, 4), (3, 3), (103, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 103))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_44953 : Nat.Prime 44953 :=
+  Repeated53Levels.prime_of_lucas 44953 5 4 [(2, 3), (3, 1), (1873, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1873)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_45329 : Nat.Prime 45329 :=
+  Repeated53Levels.prime_of_lucas 45329 3 4 [(2, 4), (2833, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_2833)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_45337 : Nat.Prime 45337 :=
+  Repeated53Levels.prime_of_lucas 45337 5 4 [(2, 3), (3, 1), (1889, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1889)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_47797 : Nat.Prime 47797 :=
+  Repeated53Levels.prime_of_lucas 47797 5 4 [(2, 2), (3, 1), (7, 1), (569, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 569))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_48017 : Nat.Prime 48017 :=
+  Repeated53Levels.prime_of_lucas 48017 3 4 [(2, 4), (3001, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3001)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_48341 : Nat.Prime 48341 :=
+  Repeated53Levels.prime_of_lucas 48341 3 4 [(2, 2), (5, 1), (2417, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2417)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_48589 : Nat.Prime 48589 :=
+  Repeated53Levels.prime_of_lucas 48589 10 4 [(2, 2), (3, 1), (4049, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_4049)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_51673 : Nat.Prime 51673 :=
+  Repeated53Levels.prime_of_lucas 51673 7 4 [(2, 3), (3, 1), (2153, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_2153)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_52181 : Nat.Prime 52181 :=
+  Repeated53Levels.prime_of_lucas 52181 3 4 [(2, 2), (5, 1), (2609, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2609)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_54581 : Nat.Prime 54581 :=
+  Repeated53Levels.prime_of_lucas 54581 10 4 [(2, 2), (5, 1), (2729, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2729)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_56531 : Nat.Prime 56531 :=
+  Repeated53Levels.prime_of_lucas 56531 2 4 [(2, 1), (5, 1), (5653, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_5653)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_58309 : Nat.Prime 58309 :=
+  Repeated53Levels.prime_of_lucas 58309 6 4 [(2, 2), (3, 1), (43, 1), (113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 43)
+      · exact (by norm_num : Nat.Prime 113))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_58417 : Nat.Prime 58417 :=
+  Repeated53Levels.prime_of_lucas 58417 5 4 [(2, 4), (3, 1), (1217, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1217)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_59561 : Nat.Prime 59561 :=
+  Repeated53Levels.prime_of_lucas 59561 3 4 [(2, 3), (5, 1), (1489, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_1489)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_66071 : Nat.Prime 66071 :=
+  Repeated53Levels.prime_of_lucas 66071 22 5 [(2, 1), (5, 1), (6607, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_6607)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_71293 : Nat.Prime 71293 :=
+  Repeated53Levels.prime_of_lucas 71293 5 5 [(2, 2), (3, 1), (13, 1), (457, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 457))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_71861 : Nat.Prime 71861 :=
+  Repeated53Levels.prime_of_lucas 71861 7 5 [(2, 2), (5, 1), (3593, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_3593)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_73277 : Nat.Prime 73277 :=
+  Repeated53Levels.prime_of_lucas 73277 3 5 [(2, 2), (7, 1), (2617, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact lucas_2617)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_76099 : Nat.Prime 76099 :=
+  Repeated53Levels.prime_of_lucas 76099 7 5 [(2, 1), (3, 1), (11, 1), (1153, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact lucas_1153)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_77017 : Nat.Prime 77017 :=
+  Repeated53Levels.prime_of_lucas 77017 7 5 [(2, 3), (3, 1), (3209, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_3209)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_83561 : Nat.Prime 83561 :=
+  Repeated53Levels.prime_of_lucas 83561 3 5 [(2, 3), (5, 1), (2089, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2089)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_84697 : Nat.Prime 84697 :=
+  Repeated53Levels.prime_of_lucas 84697 11 5 [(2, 3), (3, 1), (3529, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_3529)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_86381 : Nat.Prime 86381 :=
+  Repeated53Levels.prime_of_lucas 86381 3 5 [(2, 2), (5, 1), (7, 1), (617, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 617))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_94531 : Nat.Prime 94531 :=
+  Repeated53Levels.prime_of_lucas 94531 10 5 [(2, 1), (3, 1), (5, 1), (23, 1), (137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 23)
+      · exact (by norm_num : Nat.Prime 137))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_96377 : Nat.Prime 96377 :=
+  Repeated53Levels.prime_of_lucas 96377 3 5 [(2, 3), (7, 1), (1721, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact lucas_1721)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_98057 : Nat.Prime 98057 :=
+  Repeated53Levels.prime_of_lucas 98057 3 5 [(2, 3), (7, 1), (17, 1), (103, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 103))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_99109 : Nat.Prime 99109 :=
+  Repeated53Levels.prime_of_lucas 99109 6 5 [(2, 2), (3, 2), (2753, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_2753)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_99871 : Nat.Prime 99871 :=
+  Repeated53Levels.prime_of_lucas 99871 3 5 [(2, 1), (3, 1), (5, 1), (3329, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_3329)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_108893 : Nat.Prime 108893 :=
+  Repeated53Levels.prime_of_lucas 108893 3 5 [(2, 2), (7, 1), (3889, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact lucas_3889)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_114089 : Nat.Prime 114089 :=
+  Repeated53Levels.prime_of_lucas 114089 3 5 [(2, 3), (13, 1), (1097, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact lucas_1097)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_116833 : Nat.Prime 116833 :=
+  Repeated53Levels.prime_of_lucas 116833 5 5 [(2, 5), (3, 1), (1217, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_1217)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_121441 : Nat.Prime 121441 :=
+  Repeated53Levels.prime_of_lucas 121441 7 5 [(2, 5), (3, 1), (5, 1), (11, 1), (23, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 23))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_124193 : Nat.Prime 124193 :=
+  Repeated53Levels.prime_of_lucas 124193 3 5 [(2, 5), (3881, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3881)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_126761 : Nat.Prime 126761 :=
+  Repeated53Levels.prime_of_lucas 126761 3 5 [(2, 3), (5, 1), (3169, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_3169)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_152197 : Nat.Prime 152197 :=
+  Repeated53Levels.prime_of_lucas 152197 5 5 [(2, 2), (3, 1), (11, 1), (1153, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact lucas_1153)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_157877 : Nat.Prime 157877 :=
+  Repeated53Levels.prime_of_lucas 157877 3 5 [(2, 2), (29, 1), (1361, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_1361)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_162293 : Nat.Prime 162293 :=
+  Repeated53Levels.prime_of_lucas 162293 3 5 [(2, 2), (13, 1), (3121, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact lucas_3121)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_164233 : Nat.Prime 164233 :=
+  Repeated53Levels.prime_of_lucas 164233 5 5 [(2, 3), (3, 2), (2281, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_2281)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_189061 : Nat.Prime 189061 :=
+  Repeated53Levels.prime_of_lucas 189061 10 5 [(2, 2), (3, 1), (5, 1), (23, 1), (137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 23)
+      · exact (by norm_num : Nat.Prime 137))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_199741 : Nat.Prime 199741 :=
+  Repeated53Levels.prime_of_lucas 199741 10 5 [(2, 2), (3, 1), (5, 1), (3329, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_3329)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_237701 : Nat.Prime 237701 :=
+  Repeated53Levels.prime_of_lucas 237701 3 5 [(2, 2), (5, 2), (2377, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2377)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_244381 : Nat.Prime 244381 :=
+  Repeated53Levels.prime_of_lucas 244381 13 5 [(2, 2), (3, 1), (5, 1), (4073, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_4073)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_247613 : Nat.Prime 247613 :=
+  Repeated53Levels.prime_of_lucas 247613 2 5 [(2, 2), (103, 1), (601, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 103)
+      · exact (by norm_num : Nat.Prime 601))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_275641 : Nat.Prime 275641 :=
+  Repeated53Levels.prime_of_lucas 275641 47 5 [(2, 3), (3, 1), (5, 1), (2297, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2297)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_292493 : Nat.Prime 292493 :=
+  Repeated53Levels.prime_of_lucas 292493 3 5 [(2, 2), (83, 1), (881, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 83)
+      · exact (by norm_num : Nat.Prime 881))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_380797 : Nat.Prime 380797 :=
+  Repeated53Levels.prime_of_lucas 380797 5 5 [(2, 2), (3, 1), (13, 1), (2441, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact lucas_2441)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_529577 : Nat.Prime 529577 :=
+  Repeated53Levels.prime_of_lucas 529577 3 5 [(2, 3), (53, 1), (1249, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 53)
+      · exact lucas_1249)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_548557 : Nat.Prime 548557 :=
+  Repeated53Levels.prime_of_lucas 548557 5 5 [(2, 2), (3, 1), (17, 1), (2689, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact lucas_2689)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_621097 : Nat.Prime 621097 :=
+  Repeated53Levels.prime_of_lucas 621097 5 5 [(2, 3), (3, 1), (7, 1), (3697, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact lucas_3697)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_641101 : Nat.Prime 641101 :=
+  Repeated53Levels.prime_of_lucas 641101 6 5 [(2, 2), (3, 1), (5, 2), (2137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2137)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_689713 : Nat.Prime 689713 :=
+  Repeated53Levels.prime_of_lucas 689713 5 5 [(2, 4), (3, 1), (14369, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_14369)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_802073 : Nat.Prime 802073 :=
+  Repeated53Levels.prime_of_lucas 802073 3 5 [(2, 3), (107, 1), (937, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 107)
+      · exact (by norm_num : Nat.Prime 937))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1094417 : Nat.Prime 1094417 :=
+  Repeated53Levels.prime_of_lucas 1094417 3 6 [(2, 4), (73, 1), (937, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 73)
+      · exact (by norm_num : Nat.Prime 937))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1279937 : Nat.Prime 1279937 :=
+  Repeated53Levels.prime_of_lucas 1279937 11 6 [(2, 6), (7, 1), (2857, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact lucas_2857)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1299437 : Nat.Prime 1299437 :=
+  Repeated53Levels.prime_of_lucas 1299437 3 6 [(2, 2), (163, 1), (1993, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 163)
+      · exact lucas_1993)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1320199 : Nat.Prime 1320199 :=
+  Repeated53Levels.prime_of_lucas 1320199 6 6 [(2, 1), (3, 1), (11, 1), (83, 1), (241, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 83)
+      · exact (by norm_num : Nat.Prime 241))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1565867 : Nat.Prime 1565867 :=
+  Repeated53Levels.prime_of_lucas 1565867 2 6 [(2, 1), (19, 1), (89, 1), (463, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 19)
+      · exact (by norm_num : Nat.Prime 89)
+      · exact (by norm_num : Nat.Prime 463))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1696861 : Nat.Prime 1696861 :=
+  Repeated53Levels.prime_of_lucas 1696861 6 6 [(2, 2), (3, 2), (5, 1), (11, 1), (857, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 857))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2282897 : Nat.Prime 2282897 :=
+  Repeated53Levels.prime_of_lucas 2282897 3 6 [(2, 4), (7, 1), (11, 1), (17, 1), (109, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 109))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2288249 : Nat.Prime 2288249 :=
+  Repeated53Levels.prime_of_lucas 2288249 3 6 [(2, 3), (103, 1), (2777, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 103)
+      · exact lucas_2777)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2640397 : Nat.Prime 2640397 :=
+  Repeated53Levels.prime_of_lucas 2640397 13 6 [(2, 2), (3, 1), (11, 1), (83, 1), (241, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 83)
+      · exact (by norm_num : Nat.Prime 241))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2786321 : Nat.Prime 2786321 :=
+  Repeated53Levels.prime_of_lucas 2786321 3 6 [(2, 4), (5, 1), (29, 1), (1201, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_1201)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3125257 : Nat.Prime 3125257 :=
+  Repeated53Levels.prime_of_lucas 3125257 13 6 [(2, 3), (3, 1), (107, 1), (1217, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 107)
+      · exact lucas_1217)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_3424073 : Nat.Prime 3424073 :=
+  Repeated53Levels.prime_of_lucas 3424073 3 6 [(2, 3), (17, 2), (1481, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact lucas_1481)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4113029 : Nat.Prime 4113029 :=
+  Repeated53Levels.prime_of_lucas 4113029 3 6 [(2, 2), (257, 1), (4001, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 257)
+      · exact lucas_4001)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4202269 : Nat.Prime 4202269 :=
+  Repeated53Levels.prime_of_lucas 4202269 6 6 [(2, 2), (3, 1), (7, 1), (19, 1), (2633, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 19)
+      · exact lucas_2633)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4540429 : Nat.Prime 4540429 :=
+  Repeated53Levels.prime_of_lucas 4540429 6 6 [(2, 2), (3, 3), (17, 1), (2473, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact lucas_2473)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4640777 : Nat.Prime 4640777 :=
+  Repeated53Levels.prime_of_lucas 4640777 3 6 [(2, 3), (7, 1), (79, 1), (1049, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 79)
+      · exact lucas_1049)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4654387 : Nat.Prime 4654387 :=
+  Repeated53Levels.prime_of_lucas 4654387 2 6 [(2, 1), (3, 2), (11, 2), (2137, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact lucas_2137)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_6692261 : Nat.Prime 6692261 :=
+  Repeated53Levels.prime_of_lucas 6692261 3 6 [(2, 2), (5, 1), (101, 1), (3313, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 101)
+      · exact lucas_3313)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_13371103 : Nat.Prime 13371103 :=
+  Repeated53Levels.prime_of_lucas 13371103 3 6 [(2, 1), (3, 3), (247613, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_247613)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_13806211 : Nat.Prime 13806211 :=
+  Repeated53Levels.prime_of_lucas 13806211 12 6 [(2, 1), (3, 1), (5, 1), (11, 1), (17, 1), (23, 1), (107, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 23)
+      · exact (by norm_num : Nat.Prime 107))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_17273689 : Nat.Prime 17273689 :=
+  Repeated53Levels.prime_of_lucas 17273689 17 7 [(2, 3), (3, 1), (233, 1), (3089, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 233)
+      · exact lucas_3089)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_19115597 : Nat.Prime 19115597 :=
+  Repeated53Levels.prime_of_lucas 19115597 3 7 [(2, 2), (19, 1), (97, 1), (2593, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 19)
+      · exact (by norm_num : Nat.Prime 97)
+      · exact lucas_2593)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_20360897 : Nat.Prime 20360897 :=
+  Repeated53Levels.prime_of_lucas 20360897 3 7 [(2, 6), (83, 1), (3833, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 83)
+      · exact lucas_3833)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_20464937 : Nat.Prime 20464937 :=
+  Repeated53Levels.prime_of_lucas 20464937 3 7 [(2, 3), (1069, 1), (2393, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_1069
+      · exact lucas_2393)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_28564009 : Nat.Prime 28564009 :=
+  Repeated53Levels.prime_of_lucas 28564009 7 7 [(2, 3), (3, 1), (11, 1), (257, 1), (421, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 257)
+      · exact (by norm_num : Nat.Prime 421))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_53484413 : Nat.Prime 53484413 :=
+  Repeated53Levels.prime_of_lucas 53484413 2 7 [(2, 2), (13371103, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_13371103)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_62248793 : Nat.Prime 62248793 :=
+  Repeated53Levels.prime_of_lucas 62248793 3 7 [(2, 3), (61, 1), (199, 1), (641, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 61)
+      · exact (by norm_num : Nat.Prime 199)
+      · exact (by norm_num : Nat.Prime 641))
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_93757711 : Nat.Prime 93757711 :=
+  Repeated53Levels.prime_of_lucas 93757711 19 7 [(2, 1), (3, 1), (5, 1), (3125257, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_3125257)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_94831441 : Nat.Prime 94831441 :=
+  Repeated53Levels.prime_of_lucas 94831441 7 7 [(2, 4), (3, 1), (5, 1), (11, 1), (17, 1), (2113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact lucas_2113)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_148784749 : Nat.Prime 148784749 :=
+  Repeated53Levels.prime_of_lucas 148784749 10 7 [(2, 2), (3, 1), (7, 1), (17, 1), (31, 1), (3361, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 31)
+      · exact lucas_3361)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_181079753 : Nat.Prime 181079753 :=
+  Repeated53Levels.prime_of_lucas 181079753 3 7 [(2, 3), (7, 1), (823, 1), (3929, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 823)
+      · exact lucas_3929)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_187469921 : Nat.Prime 187469921 :=
+  Repeated53Levels.prime_of_lucas 187469921 13 7 [(2, 5), (5, 1), (11, 1), (29, 1), (3673, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_3673)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_189662881 : Nat.Prime 189662881 :=
+  Repeated53Levels.prime_of_lucas 189662881 29 7 [(2, 5), (3, 1), (5, 1), (11, 1), (17, 1), (2113, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact lucas_2113)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_235838423 : Nat.Prime 235838423 :=
+  Repeated53Levels.prime_of_lucas 235838423 5 7 [(2, 1), (971, 1), (121441, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 971)
+      · exact lucas_121441)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_592880653 : Nat.Prime 592880653 :=
+  Repeated53Levels.prime_of_lucas 592880653 6 8 [(2, 2), (3, 2), (7, 1), (13, 1), (137, 1), (1321, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 137)
+      · exact lucas_1321)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_860772989 : Nat.Prime 860772989 :=
+  Repeated53Levels.prime_of_lucas 860772989 3 8 [(2, 2), (3257, 1), (66071, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact lucas_3257
+      · exact lucas_66071)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1283625913 : Nat.Prime 1283625913 :=
+  Repeated53Levels.prime_of_lucas 1283625913 5 8 [(2, 3), (3, 1), (53484413, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_53484413)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1508116661 : Nat.Prime 1508116661 :=
+  Repeated53Levels.prime_of_lucas 1508116661 3 8 [(2, 2), (5, 1), (769, 1), (98057, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 769)
+      · exact lucas_98057)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_2788854623 : Nat.Prime 2788854623 :=
+  Repeated53Levels.prime_of_lucas 2788854623 5 8 [(2, 1), (101, 1), (13806211, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 101)
+      · exact lucas_13806211)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_14170964957 : Nat.Prime 14170964957 :=
+  Repeated53Levels.prime_of_lucas 14170964957 3 9 [(2, 2), (29, 1), (2161, 1), (56531, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_2161
+      · exact lucas_56531)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_16733127737 : Nat.Prime 16733127737 :=
+  Repeated53Levels.prime_of_lucas 16733127737 3 9 [(2, 3), (13, 1), (313, 1), (331, 1), (1553, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 313)
+      · exact (by norm_num : Nat.Prime 331)
+      · exact lucas_1553)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_20405494957 : Nat.Prime 20405494957 :=
+  Repeated53Levels.prime_of_lucas 20405494957 14 9 [(2, 2), (3, 1), (7, 1), (11, 1), (953, 1), (23173, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 953)
+      · exact lucas_23173)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23233706849 : Nat.Prime 23233706849 :=
+  Repeated53Levels.prime_of_lucas 23233706849 7 9 [(2, 5), (11, 1), (67, 1), (547, 1), (1801, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 67)
+      · exact (by norm_num : Nat.Prime 547)
+      · exact lucas_1801)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_32581404001 : Nat.Prime 32581404001 :=
+  Repeated53Levels.prime_of_lucas 32581404001 23 9 [(2, 5), (3, 2), (5, 3), (359, 1), (2521, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 359)
+      · exact lucas_2521)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_36716449417 : Nat.Prime 36716449417 :=
+  Repeated53Levels.prime_of_lucas 36716449417 11 9 [(2, 3), (3, 1), (977, 1), (1565867, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 977)
+      · exact lucas_1565867)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_55665356141 : Nat.Prime 55665356141 :=
+  Repeated53Levels.prime_of_lucas 55665356141 3 9 [(2, 2), (5, 1), (101, 1), (1193, 1), (23099, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 101)
+      · exact lucas_1193
+      · exact lucas_23099)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_94046224813 : Nat.Prime 94046224813 :=
+  Repeated53Levels.prime_of_lucas 94046224813 6 10 [(2, 2), (3, 1), (3433, 1), (2282897, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_3433
+      · exact lucas_2282897)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_141912771239 : Nat.Prime 141912771239 :=
+  Repeated53Levels.prime_of_lucas 141912771239 13 10 [(2, 1), (7, 1), (503, 1), (1049, 1), (19211, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 503)
+      · exact lucas_1049
+      · exact lucas_19211)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1591150987961 : Nat.Prime 1591150987961 :=
+  Repeated53Levels.prime_of_lucas 1591150987961 3 11 [(2, 3), (5, 1), (19, 1), (1913, 1), (1094417, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 19)
+      · exact lucas_1913
+      · exact lucas_1094417)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4702664630197 : Nat.Prime 4702664630197 :=
+  Repeated53Levels.prime_of_lucas 4702664630197 5 11 [(2, 2), (3, 2), (13, 1), (17, 1), (857, 1), (689713, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 13)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 857)
+      · exact lucas_689713)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_33714884229217 : Nat.Prime 33714884229217 :=
+  Repeated53Levels.prime_of_lucas 33714884229217 5 12 [(2, 5), (3, 1), (523, 1), (15091, 1), (44497, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 523)
+      · exact lucas_15091
+      · exact lucas_44497)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_52021685793601 : Nat.Prime 52021685793601 :=
+  Repeated53Levels.prime_of_lucas 52021685793601 7 12 [(2, 6), (3, 2), (5, 2), (2129, 1), (1696861, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2129
+      · exact lucas_1696861)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_68415036481349 : Nat.Prime 68415036481349 :=
+  Repeated53Levels.prime_of_lucas 68415036481349 3 12 [(2, 2), (29, 1), (3617, 1), (4481, 1), (36389, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_3617
+      · exact lucas_4481
+      · exact lucas_36389)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_76632896469061 : Nat.Prime 76632896469061 :=
+  Repeated53Levels.prime_of_lucas 76632896469061 2 12 [(2, 2), (3, 3), (5, 1), (141912771239, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_141912771239)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_104043371587201 : Nat.Prime 104043371587201 :=
+  Repeated53Levels.prime_of_lucas 104043371587201 11 12 [(2, 7), (3, 2), (5, 2), (2129, 1), (1696861, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_2129
+      · exact lucas_1696861)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_110366155999741 : Nat.Prime 110366155999741 :=
+  Repeated53Levels.prime_of_lucas 110366155999741 10 12 [(2, 2), (3, 1), (5, 1), (1433, 1), (1283625913, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact lucas_1433
+      · exact lucas_1283625913)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_4163542550985749 : Nat.Prime 4163542550985749 :=
+  Repeated53Levels.prime_of_lucas 4163542550985749 10 13 [(2, 2), (7, 1), (17, 1), (29, 1), (3217, 1), (93757711, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 17)
+      · exact (by norm_num : Nat.Prime 29)
+      · exact lucas_3217
+      · exact lucas_93757711)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_541028249071570661 : Nat.Prime 541028249071570661 :=
+  Repeated53Levels.prime_of_lucas 541028249071570661 10 15 [(2, 2), (5, 1), (353, 1), (76632896469061, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 5)
+      · exact (by norm_num : Nat.Prime 353)
+      · exact lucas_76632896469061)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_1814386872997138213 : Nat.Prime 1814386872997138213 :=
+  Repeated53Levels.prime_of_lucas 1814386872997138213 13 16 [(2, 2), (3, 2), (457, 1), (2897, 1), (8179, 1), (4654387, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact (by norm_num : Nat.Prime 457)
+      · exact lucas_2897
+      · exact lucas_8179
+      · exact lucas_4654387)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_6773252811881236867 : Nat.Prime 6773252811881236867 :=
+  Repeated53Levels.prime_of_lucas 6773252811881236867 2 16 [(2, 1), (3, 2), (11161, 1), (33714884229217, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 3)
+      · exact lucas_11161
+      · exact lucas_33714884229217)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_27355152184604175317 : Nat.Prime 27355152184604175317 :=
+  Repeated53Levels.prime_of_lucas 27355152184604175317 3 17 [(2, 2), (7, 1), (11, 1), (37, 1), (3041, 1), (3347, 1), (235838423, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 7)
+      · exact (by norm_num : Nat.Prime 11)
+      · exact (by norm_num : Nat.Prime 37)
+      · exact lucas_3041
+      · exact lucas_3347
+      · exact lucas_235838423)
+    (by decide +kernel) (by decide +kernel)
+
+private theorem lucas_23360190343863455255753897 : Nat.Prime 23360190343863455255753897 :=
+  Repeated53Levels.prime_of_lucas 23360190343863455255753897 3 22 [(2, 3), (593, 1), (727, 1), (6773252811881236867, 1)]
+    (by decide) (by decide) (by decide +kernel)
+    (by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact (by norm_num : Nat.Prime 2)
+      · exact (by norm_num : Nat.Prime 593)
+      · exact (by norm_num : Nat.Prime 727)
+      · exact lucas_6773252811881236867)
+    (by decide +kernel) (by decide +kernel)
+
+/-- Certified prime divisors excluded from the odd half of the binary exponent. -/
+def forbidden : List ℕ :=
+  [17, 41, 73, 89, 97, 113, 137, 193, 233, 241, 257, 281, 313, 337, 353, 401, 409, 433, 449, 457, 521, 569, 577, 593, 601, 617, 641, 673, 761, 769, 809, 857, 881, 929, 937, 953, 977, 1009, 1033, 1049, 1097, 1129, 1153, 1193, 1201, 1217, 1249, 1289, 1297, 1321, 1361, 1409, 1433, 1481, 1489, 1553, 1601, 1609, 1657, 1697, 1721, 1753, 1777, 1801, 1873, 1889, 1913, 1993, 2017, 2081, 2089, 2113, 2129, 2137, 2153, 2161, 2273, 2281, 2297, 2377, 2393, 2417, 2441, 2473, 2521, 2593, 2609, 2617, 2633, 2689, 2713, 2729, 2753, 2777, 2801, 2833, 2857, 2897, 2953, 2969, 3001, 3041, 3049, 3089, 3121, 3137, 3169, 3209, 3217, 3257, 3313, 3329, 3361, 3433, 3449, 3457, 3529, 3593, 3617, 3673, 3697, 3769, 3793, 3833, 3881, 3889, 3929, 4001, 4049, 4057, 4073]
+
+set_option maxHeartbeats 12000000 in
+private theorem impossible {n p u : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x)
+    (factor : n.factorization 2 = (2*p)*u) (ou : Odd u)
+    (m2 : 2 ∈ n.primeFactors) (m13 : 13 ∈ n.primeFactors) (hp : p ∈ forbidden) : False := by
+  simp only [forbidden, List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · have m137 : 137 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 137) (by decide) (bin_edge factor ou (by decide +kernel : 137 ∣ 2^(2*17)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*17)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m137 m5 (by decide) (ordinary_edge h uniq m137 (by decide) (by decide) (by decide : 3 ∣ 137+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m10169 : 10169 ∈ n.primeFactors := successor h m2 lucas_10169 (by decide) (bin_edge factor ou (by decide +kernel : 10169 ∣ 2^(2*41)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m10169 (by decide) (by decide) (by decide : 3^2 ∣ 10169+1)).trans (single_dvd h m10169)
+  · have m293 : 293 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 293) (by decide) (bin_edge factor ou (by decide +kernel : 293 ∣ 2^(2*73)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact (ordinary_edge h uniq m293 (by decide) (by decide) (by decide : 7^2 ∣ 293+1)).trans (single_dvd h m293)
+  · have m1069 : 1069 ∈ n.primeFactors := successor h m2 lucas_1069 (by decide) (bin_edge factor ou (by decide +kernel : 1069 ∣ 2^(2*89)+1))
+    have m107 : 107 ∈ n.primeFactors := successor h m1069 (by norm_num : Nat.Prime 107) (by decide) (ordinary_edge h uniq m1069 (by decide) (by decide) (by decide : 107 ∣ 1069+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m107 (by decide) (by decide) (by decide : 3^2 ∣ 107+1)).trans (single_dvd h m107)
+  · have m389 : 389 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 389) (by decide) (bin_edge factor ou (by decide +kernel : 389 ∣ 2^(2*97)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m389 m2 (by decide) (ordinary_edge h uniq m389 (by decide) (by decide) (by decide : 5 ∣ 389+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*97)+1))
+  · have m58309 : 58309 ∈ n.primeFactors := successor h m2 lucas_58309 (by decide) (bin_edge factor ou (by decide +kernel : 58309 ∣ 2^(2*113)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact (ordinary_edge h uniq m58309 (by decide) (by decide) (by decide : 7^2 ∣ 58309+1)).trans (single_dvd h m58309)
+  · have m189061 : 189061 ∈ n.primeFactors := successor h m2 lucas_189061 (by decide) (bin_edge factor ou (by decide +kernel : 189061 ∣ 2^(2*137)+1))
+    have m94531 : 94531 ∈ n.primeFactors := successor h m189061 lucas_94531 (by decide) (ordinary_edge h uniq m189061 (by decide) (by decide) (by decide : 94531 ∣ 189061+1))
+    have m23633 : 23633 ∈ n.primeFactors := successor h m94531 lucas_23633 (by decide) (ordinary_edge h uniq m94531 (by decide) (by decide) (by decide : 23633 ∣ 94531+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m23633 (by decide) (by decide) (by decide : 3^2 ∣ 23633+1)).trans (single_dvd h m23633)
+  · have m773 : 773 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 773) (by decide) (bin_edge factor ou (by decide +kernel : 773 ∣ 2^(2*193)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m773 (by decide) (by decide) (by decide : 3^2 ∣ 773+1)).trans (single_dvd h m773)
+  · have m30757 : 30757 ∈ n.primeFactors := successor h m2 lucas_30757 (by decide) (bin_edge factor ou (by decide +kernel : 30757 ∣ 2^(2*233)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 13) (by decide) (by decide)
+    exact (ordinary_edge h uniq m30757 (by decide) (by decide) (by decide : 13^2 ∣ 30757+1)).trans (single_dvd h m30757)
+  · have m2640397 : 2640397 ∈ n.primeFactors := successor h m2 lucas_2640397 (by decide) (bin_edge factor ou (by decide +kernel : 2640397 ∣ 2^(2*241)+1))
+    have m1320199 : 1320199 ∈ n.primeFactors := successor h m2640397 lucas_1320199 (by decide) (ordinary_edge h uniq m2640397 (by decide) (by decide) (by decide : 1320199 ∣ 2640397+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1320199 (by decide) (by decide) (by decide : 5^2 ∣ 1320199+1)).trans (single_dvd h m1320199)
+  · have m28564009 : 28564009 ∈ n.primeFactors := successor h m2 lucas_28564009 (by decide) (bin_edge factor ou (by decide +kernel : 28564009 ∣ 2^(2*257)+1))
+    have m71 : 71 ∈ n.primeFactors := successor h m28564009 (by norm_num : Nat.Prime 71) (by decide) (ordinary_edge h uniq m28564009 (by decide) (by decide) (by decide : 71 ∣ 28564009+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m71 (by decide) (by decide) (by decide : 3^2 ∣ 71+1)).trans (single_dvd h m71)
+  · have m3373 : 3373 ∈ n.primeFactors := successor h m2 lucas_3373 (by decide) (bin_edge factor ou (by decide +kernel : 3373 ∣ 2^(2*281)+1))
+    have m241 : 241 ∈ n.primeFactors := successor h m3373 (by norm_num : Nat.Prime 241) (by decide) (ordinary_edge h uniq m3373 (by decide) (by decide) (by decide : 241 ∣ 3373+1))
+    apply no_square uniq (by norm_num : Nat.Prime 11) (by decide) (by decide)
+    exact (ordinary_edge h uniq m241 (by decide) (by decide) (by decide : 11^2 ∣ 241+1)).trans (single_dvd h m241)
+  · have m42569 : 42569 ∈ n.primeFactors := successor h m2 lucas_42569 (by decide) (bin_edge factor ou (by decide +kernel : 42569 ∣ 2^(2*313)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m42569 (by decide) (by decide) (by decide : 3^2 ∣ 42569+1)).trans (single_dvd h m42569)
+  · have m5393 : 5393 ∈ n.primeFactors := successor h m2 lucas_5393 (by decide) (bin_edge factor ou (by decide +kernel : 5393 ∣ 2^(2*337)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*337)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m5393 m5 (by decide) (ordinary_edge h uniq m5393 (by decide) (by decide) (by decide : 3 ∣ 5393+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m541028249071570661 : 541028249071570661 ∈ n.primeFactors := successor h m2 lucas_541028249071570661 (by decide) (bin_edge factor ou (by decide +kernel : 541028249071570661 ∣ 2^(2*353)+1))
+    have m179 : 179 ∈ n.primeFactors := successor h m541028249071570661 (by norm_num : Nat.Prime 179) (by decide) (ordinary_edge h uniq m541028249071570661 (by decide) (by decide) (by decide : 179 ∣ 541028249071570661+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m179 (by decide) (by decide) (by decide : 3^2 ∣ 179+1)).trans (single_dvd h m179)
+  · have m3209 : 3209 ∈ n.primeFactors := successor h m2 lucas_3209 (by decide) (bin_edge factor ou (by decide +kernel : 3209 ∣ 2^(2*401)+1))
+    have m107 : 107 ∈ n.primeFactors := successor h m3209 (by norm_num : Nat.Prime 107) (by decide) (ordinary_edge h uniq m3209 (by decide) (by decide) (by decide : 107 ∣ 3209+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m107 (by decide) (by decide) (by decide : 3^2 ∣ 107+1)).trans (single_dvd h m107)
+  · have m1637 : 1637 ∈ n.primeFactors := successor h m2 lucas_1637 (by decide) (bin_edge factor ou (by decide +kernel : 1637 ∣ 2^(2*409)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1637 (by decide) (by decide) (by decide : 3^2 ∣ 1637+1)).trans (single_dvd h m1637)
+  · have m1733 : 1733 ∈ n.primeFactors := successor h m2 lucas_1733 (by decide) (bin_edge factor ou (by decide +kernel : 1733 ∣ 2^(2*433)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 17) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1733 (by decide) (by decide) (by decide : 17^2 ∣ 1733+1)).trans (single_dvd h m1733)
+  · have m3593 : 3593 ∈ n.primeFactors := successor h m2 lucas_3593 (by decide) (bin_edge factor ou (by decide +kernel : 3593 ∣ 2^(2*449)+1))
+    have m599 : 599 ∈ n.primeFactors := successor h m3593 (by norm_num : Nat.Prime 599) (by decide) (ordinary_edge h uniq m3593 (by decide) (by decide) (by decide : 599 ∣ 3593+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m599 (by decide) (by decide) (by decide : 5^2 ∣ 599+1)).trans (single_dvd h m599)
+  · have m71293 : 71293 ∈ n.primeFactors := successor h m2 lucas_71293 (by decide) (bin_edge factor ou (by decide +kernel : 71293 ∣ 2^(2*457)+1))
+    have m829 : 829 ∈ n.primeFactors := successor h m71293 (by norm_num : Nat.Prime 829) (by decide) (ordinary_edge h uniq m71293 (by decide) (by decide) (by decide : 829 ∣ 71293+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m829 m2 (by decide) (ordinary_edge h uniq m829 (by decide) (by decide) (by decide : 5 ∣ 829+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*457)+1))
+  · have m16673 : 16673 ∈ n.primeFactors := successor h m2 lucas_16673 (by decide) (bin_edge factor ou (by decide +kernel : 16673 ∣ 2^(2*521)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m16673 m13 (by decide) (ordinary_edge h uniq m16673 (by decide) (by decide) (by decide : 7 ∣ 16673+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m47797 : 47797 ∈ n.primeFactors := successor h m2 lucas_47797 (by decide) (bin_edge factor ou (by decide +kernel : 47797 ∣ 2^(2*569)+1))
+    have m23899 : 23899 ∈ n.primeFactors := successor h m47797 lucas_23899 (by decide) (ordinary_edge h uniq m47797 (by decide) (by decide) (by decide : 23899 ∣ 47797+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m23899 (by decide) (by decide) (by decide : 5^2 ∣ 23899+1)).trans (single_dvd h m23899)
+  · have m2309 : 2309 ∈ n.primeFactors := successor h m2 lucas_2309 (by decide) (bin_edge factor ou (by decide +kernel : 2309 ∣ 2^(2*577)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m2309 m2 (by decide) (ordinary_edge h uniq m2309 (by decide) (by decide) (by decide : 5 ∣ 2309+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*577)+1))
+  · have m23360190343863455255753897 : 23360190343863455255753897 ∈ n.primeFactors := successor h m2 lucas_23360190343863455255753897 (by decide) (bin_edge factor ou (by decide +kernel : 23360190343863455255753897 ∣ 2^(2*593)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m23360190343863455255753897 (by decide) (by decide) (by decide : 3^2 ∣ 23360190343863455255753897+1)).trans (single_dvd h m23360190343863455255753897)
+  · have m7213 : 7213 ∈ n.primeFactors := successor h m2 lucas_7213 (by decide) (bin_edge factor ou (by decide +kernel : 7213 ∣ 2^(2*601)+1))
+    have m3607 : 3607 ∈ n.primeFactors := successor h m7213 lucas_3607 (by decide) (ordinary_edge h uniq m7213 (by decide) (by decide) (by decide : 3607 ∣ 7213+1))
+    have m11 : 11 ∈ n.primeFactors := successor h m3607 (by norm_num : Nat.Prime 11) (by decide) (ordinary_edge h uniq m3607 (by decide) (by decide) (by decide : 11 ∣ 3607+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*601)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m11 m5 (by decide) (ordinary_edge h uniq m11 (by decide) (by decide) (by decide : 3 ∣ 11+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m86381 : 86381 ∈ n.primeFactors := successor h m2 lucas_86381 (by decide) (bin_edge factor ou (by decide +kernel : 86381 ∣ 2^(2*617)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m86381 (by decide) (by decide) (by decide : 3^2 ∣ 86381+1)).trans (single_dvd h m86381)
+  · have m62248793 : 62248793 ∈ n.primeFactors := successor h m2 lucas_62248793 (by decide) (bin_edge factor ou (by decide +kernel : 62248793 ∣ 2^(2*641)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*641)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m62248793 m5 (by decide) (ordinary_edge h uniq m62248793 (by decide) (by decide) (by decide : 3 ∣ 62248793+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m2693 : 2693 ∈ n.primeFactors := successor h m2 lucas_2693 (by decide) (bin_edge factor ou (by decide +kernel : 2693 ∣ 2^(2*673)+1))
+    have m449 : 449 ∈ n.primeFactors := successor h m2693 (by norm_num : Nat.Prime 449) (by decide) (ordinary_edge h uniq m2693 (by decide) (by decide) (by decide : 449 ∣ 2693+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m449 (by decide) (by decide) (by decide : 3^2 ∣ 449+1)).trans (single_dvd h m449)
+  · have m9133 : 9133 ∈ n.primeFactors := successor h m2 lucas_9133 (by decide) (bin_edge factor ou (by decide +kernel : 9133 ∣ 2^(2*761)+1))
+    have m4567 : 4567 ∈ n.primeFactors := successor h m9133 lucas_4567 (by decide) (ordinary_edge h uniq m9133 (by decide) (by decide) (by decide : 4567 ∣ 9133+1))
+    have m571 : 571 ∈ n.primeFactors := successor h m4567 (by norm_num : Nat.Prime 571) (by decide) (ordinary_edge h uniq m4567 (by decide) (by decide) (by decide : 571 ∣ 4567+1))
+    have m11 : 11 ∈ n.primeFactors := successor h m571 (by norm_num : Nat.Prime 11) (by decide) (ordinary_edge h uniq m571 (by decide) (by decide) (by decide : 11 ∣ 571+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*761)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m11 m5 (by decide) (ordinary_edge h uniq m11 (by decide) (by decide) (by decide : 3 ∣ 11+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m1508116661 : 1508116661 ∈ n.primeFactors := successor h m2 lucas_1508116661 (by decide) (bin_edge factor ou (by decide +kernel : 1508116661 ∣ 2^(2*769)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1508116661 (by decide) (by decide) (by decide : 3^2 ∣ 1508116661+1)).trans (single_dvd h m1508116661)
+  · have m6473 : 6473 ∈ n.primeFactors := successor h m2 lucas_6473 (by decide) (bin_edge factor ou (by decide +kernel : 6473 ∣ 2^(2*809)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*809)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m6473 m5 (by decide) (ordinary_edge h uniq m6473 (by decide) (by decide) (by decide : 3 ∣ 6473+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m4702664630197 : 4702664630197 ∈ n.primeFactors := successor h m2 lucas_4702664630197 (by decide) (bin_edge factor ou (by decide +kernel : 4702664630197 ∣ 2^(2*857)+1))
+    have m593 : 593 ∈ n.primeFactors := successor h m4702664630197 (by norm_num : Nat.Prime 593) (by decide) (ordinary_edge h uniq m4702664630197 (by decide) (by decide) (by decide : 593 ∣ 4702664630197+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m593 (by decide) (by decide) (by decide : 3^2 ∣ 593+1)).trans (single_dvd h m593)
+  · have m292493 : 292493 ∈ n.primeFactors := successor h m2 lucas_292493 (by decide) (bin_edge factor ou (by decide +kernel : 292493 ∣ 2^(2*881)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*881)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m292493 m5 (by decide) (ordinary_edge h uniq m292493 (by decide) (by decide) (by decide : 3 ∣ 292493+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m7433 : 7433 ∈ n.primeFactors := successor h m2 lucas_7433 (by decide) (bin_edge factor ou (by decide +kernel : 7433 ∣ 2^(2*929)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m7433 (by decide) (by decide) (by decide : 3^2 ∣ 7433+1)).trans (single_dvd h m7433)
+  · have m802073 : 802073 ∈ n.primeFactors := successor h m2 lucas_802073 (by decide) (bin_edge factor ou (by decide +kernel : 802073 ∣ 2^(2*937)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 13) (by decide) (by decide)
+    exact (ordinary_edge h uniq m802073 (by decide) (by decide) (by decide : 13^2 ∣ 802073+1)).trans (single_dvd h m802073)
+  · have m20405494957 : 20405494957 ∈ n.primeFactors := successor h m2 lucas_20405494957 (by decide) (bin_edge factor ou (by decide +kernel : 20405494957 ∣ 2^(2*953)+1))
+    have m139 : 139 ∈ n.primeFactors := successor h m20405494957 (by norm_num : Nat.Prime 139) (by decide) (ordinary_edge h uniq m20405494957 (by decide) (by decide) (by decide : 139 ∣ 20405494957+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m139 m2 (by decide) (ordinary_edge h uniq m139 (by decide) (by decide) (by decide : 5 ∣ 139+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*953)+1))
+  · have m36716449417 : 36716449417 ∈ n.primeFactors := successor h m2 lucas_36716449417 (by decide) (bin_edge factor ou (by decide +kernel : 36716449417 ∣ 2^(2*977)+1))
+    have m59 : 59 ∈ n.primeFactors := successor h m36716449417 (by norm_num : Nat.Prime 59) (by decide) (ordinary_edge h uniq m36716449417 (by decide) (by decide) (by decide : 59 ∣ 36716449417+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m59 m2 (by decide) (ordinary_edge h uniq m59 (by decide) (by decide) (by decide : 5 ∣ 59+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*977)+1))
+  · have m12109 : 12109 ∈ n.primeFactors := successor h m2 lucas_12109 (by decide) (bin_edge factor ou (by decide +kernel : 12109 ∣ 2^(2*1009)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m12109 m2 (by decide) (ordinary_edge h uniq m12109 (by decide) (by decide) (by decide : 5 ∣ 12109+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1009)+1))
+  · have m4133 : 4133 ∈ n.primeFactors := successor h m2 lucas_4133 (by decide) (bin_edge factor ou (by decide +kernel : 4133 ∣ 2^(2*1033)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1033)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m4133 m5 (by decide) (ordinary_edge h uniq m4133 (by decide) (by decide) (by decide : 3 ∣ 4133+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m4640777 : 4640777 ∈ n.primeFactors := successor h m2 lucas_4640777 (by decide) (bin_edge factor ou (by decide +kernel : 4640777 ∣ 2^(2*1049)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m4640777 (by decide) (by decide) (by decide : 3^2 ∣ 4640777+1)).trans (single_dvd h m4640777)
+  · have m114089 : 114089 ∈ n.primeFactors := successor h m2 lucas_114089 (by decide) (bin_edge factor ou (by decide +kernel : 114089 ∣ 2^(2*1097)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m114089 m2 (by decide) (ordinary_edge h uniq m114089 (by decide) (by decide) (by decide : 5 ∣ 114089+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1097)+1))
+  · have m4517 : 4517 ∈ n.primeFactors := successor h m2 lucas_4517 (by decide) (bin_edge factor ou (by decide +kernel : 4517 ∣ 2^(2*1129)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m4517 (by decide) (by decide) (by decide : 3^2 ∣ 4517+1)).trans (single_dvd h m4517)
+  · have m152197 : 152197 ∈ n.primeFactors := successor h m2 lucas_152197 (by decide) (bin_edge factor ou (by decide +kernel : 152197 ∣ 2^(2*1153)+1))
+    have m76099 : 76099 ∈ n.primeFactors := successor h m152197 lucas_76099 (by decide) (ordinary_edge h uniq m152197 (by decide) (by decide) (by decide : 76099 ∣ 152197+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m76099 (by decide) (by decide) (by decide : 5^2 ∣ 76099+1)).trans (single_dvd h m76099)
+  · have m55665356141 : 55665356141 ∈ n.primeFactors := successor h m2 lucas_55665356141 (by decide) (bin_edge factor ou (by decide +kernel : 55665356141 ∣ 2^(2*1193)+1))
+    have m5807 : 5807 ∈ n.primeFactors := successor h m55665356141 lucas_5807 (by decide) (ordinary_edge h uniq m55665356141 (by decide) (by decide) (by decide : 5807 ∣ 55665356141+1))
+    apply no_square uniq (by norm_num : Nat.Prime 11) (by decide) (by decide)
+    exact (ordinary_edge h uniq m5807 (by decide) (by decide) (by decide : 11^2 ∣ 5807+1)).trans (single_dvd h m5807)
+  · have m2786321 : 2786321 ∈ n.primeFactors := successor h m2 lucas_2786321 (by decide) (bin_edge factor ou (by decide +kernel : 2786321 ∣ 2^(2*1201)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m2786321 m13 (by decide) (ordinary_edge h uniq m2786321 (by decide) (by decide) (by decide : 7 ∣ 2786321+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m116833 : 116833 ∈ n.primeFactors := successor h m2 lucas_116833 (by decide) (bin_edge factor ou (by decide +kernel : 116833 ∣ 2^(2*1217)+1))
+    have m58417 : 58417 ∈ n.primeFactors := successor h m116833 lucas_58417 (by decide) (ordinary_edge h uniq m116833 (by decide) (by decide) (by decide : 58417 ∣ 116833+1))
+    have m29209 : 29209 ∈ n.primeFactors := successor h m58417 lucas_29209 (by decide) (ordinary_edge h uniq m58417 (by decide) (by decide) (by decide : 29209 ∣ 58417+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m29209 m2 (by decide) (ordinary_edge h uniq m29209 (by decide) (by decide) (by decide : 5 ∣ 29209+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1217)+1))
+  · have m529577 : 529577 ∈ n.primeFactors := successor h m2 lucas_529577 (by decide) (bin_edge factor ou (by decide +kernel : 529577 ∣ 2^(2*1249)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m529577 (by decide) (by decide) (by decide : 3^2 ∣ 529577+1)).trans (single_dvd h m529577)
+  · have m10313 : 10313 ∈ n.primeFactors := successor h m2 lucas_10313 (by decide) (bin_edge factor ou (by decide +kernel : 10313 ∣ 2^(2*1289)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m10313 (by decide) (by decide) (by decide : 3^2 ∣ 10313+1)).trans (single_dvd h m10313)
+  · have m5189 : 5189 ∈ n.primeFactors := successor h m2 lucas_5189 (by decide) (bin_edge factor ou (by decide +kernel : 5189 ∣ 2^(2*1297)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m5189 m2 (by decide) (ordinary_edge h uniq m5189 (by decide) (by decide) (by decide : 5 ∣ 5189+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1297)+1))
+  · have m592880653 : 592880653 ∈ n.primeFactors := successor h m2 lucas_592880653 (by decide) (bin_edge factor ou (by decide +kernel : 592880653 ∣ 2^(2*1321)+1))
+    have m47 : 47 ∈ n.primeFactors := successor h m592880653 (by norm_num : Nat.Prime 47) (by decide) (ordinary_edge h uniq m592880653 (by decide) (by decide) (by decide : 47 ∣ 592880653+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1321)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m47 m5 (by decide) (ordinary_edge h uniq m47 (by decide) (by decide) (by decide : 3 ∣ 47+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m157877 : 157877 ∈ n.primeFactors := successor h m2 lucas_157877 (by decide) (bin_edge factor ou (by decide +kernel : 157877 ∣ 2^(2*1361)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m157877 (by decide) (by decide) (by decide : 3^2 ∣ 157877+1)).trans (single_dvd h m157877)
+  · have m11273 : 11273 ∈ n.primeFactors := successor h m2 lucas_11273 (by decide) (bin_edge factor ou (by decide +kernel : 11273 ∣ 2^(2*1409)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1409)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m11273 m5 (by decide) (ordinary_edge h uniq m11273 (by decide) (by decide) (by decide : 3 ∣ 11273+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m110366155999741 : 110366155999741 ∈ n.primeFactors := successor h m2 lucas_110366155999741 (by decide) (bin_edge factor ou (by decide +kernel : 110366155999741 ∣ 2^(2*1433)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 19) (by decide) (by decide)
+    exact (ordinary_edge h uniq m110366155999741 (by decide) (by decide) (by decide : 19^2 ∣ 110366155999741+1)).trans (single_dvd h m110366155999741)
+  · have m3424073 : 3424073 ∈ n.primeFactors := successor h m2 lucas_3424073 (by decide) (bin_edge factor ou (by decide +kernel : 3424073 ∣ 2^(2*1481)+1))
+    have m449 : 449 ∈ n.primeFactors := successor h m3424073 (by norm_num : Nat.Prime 449) (by decide) (ordinary_edge h uniq m3424073 (by decide) (by decide) (by decide : 449 ∣ 3424073+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m449 (by decide) (by decide) (by decide : 3^2 ∣ 449+1)).trans (single_dvd h m449)
+  · have m59561 : 59561 ∈ n.primeFactors := successor h m2 lucas_59561 (by decide) (bin_edge factor ou (by decide +kernel : 59561 ∣ 2^(2*1489)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m59561 (by decide) (by decide) (by decide : 3^2 ∣ 59561+1)).trans (single_dvd h m59561)
+  · have m16733127737 : 16733127737 ∈ n.primeFactors := successor h m2 lucas_16733127737 (by decide) (bin_edge factor ou (by decide +kernel : 16733127737 ∣ 2^(2*1553)+1))
+    have m2788854623 : 2788854623 ∈ n.primeFactors := successor h m16733127737 lucas_2788854623 (by decide) (ordinary_edge h uniq m16733127737 (by decide) (by decide) (by decide : 2788854623 ∣ 16733127737+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m2788854623 (by decide) (by decide) (by decide : 3^2 ∣ 2788854623+1)).trans (single_dvd h m2788854623)
+  · have m12809 : 12809 ∈ n.primeFactors := successor h m2 lucas_12809 (by decide) (bin_edge factor ou (by decide +kernel : 12809 ∣ 2^(2*1601)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m12809 m2 (by decide) (ordinary_edge h uniq m12809 (by decide) (by decide) (by decide : 5 ∣ 12809+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1601)+1))
+  · have m19309 : 19309 ∈ n.primeFactors := successor h m2 lucas_19309 (by decide) (bin_edge factor ou (by decide +kernel : 19309 ∣ 2^(2*1609)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m19309 m2 (by decide) (ordinary_edge h uniq m19309 (by decide) (by decide) (by decide : 5 ∣ 19309+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1609)+1))
+  · have m26513 : 26513 ∈ n.primeFactors := successor h m2 lucas_26513 (by decide) (bin_edge factor ou (by decide +kernel : 26513 ∣ 2^(2*1657)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m26513 (by decide) (by decide) (by decide : 3^2 ∣ 26513+1)).trans (single_dvd h m26513)
+  · have m13577 : 13577 ∈ n.primeFactors := successor h m2 lucas_13577 (by decide) (bin_edge factor ou (by decide +kernel : 13577 ∣ 2^(2*1697)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*1697)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m13577 m5 (by decide) (ordinary_edge h uniq m13577 (by decide) (by decide) (by decide : 3 ∣ 13577+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m96377 : 96377 ∈ n.primeFactors := successor h m2 lucas_96377 (by decide) (bin_edge factor ou (by decide +kernel : 96377 ∣ 2^(2*1721)+1))
+    have m16063 : 16063 ∈ n.primeFactors := successor h m96377 lucas_16063 (by decide) (ordinary_edge h uniq m96377 (by decide) (by decide) (by decide : 16063 ∣ 96377+1))
+    have m251 : 251 ∈ n.primeFactors := successor h m16063 (by norm_num : Nat.Prime 251) (by decide) (ordinary_edge h uniq m16063 (by decide) (by decide) (by decide : 251 ∣ 16063+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m251 (by decide) (by decide) (by decide : 3^2 ∣ 251+1)).trans (single_dvd h m251)
+  · have m7013 : 7013 ∈ n.primeFactors := successor h m2 lucas_7013 (by decide) (bin_edge factor ou (by decide +kernel : 7013 ∣ 2^(2*1753)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m7013 m13 (by decide) (ordinary_edge h uniq m7013 (by decide) (by decide) (by decide : 7 ∣ 7013+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m7109 : 7109 ∈ n.primeFactors := successor h m2 lucas_7109 (by decide) (bin_edge factor ou (by decide +kernel : 7109 ∣ 2^(2*1777)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m7109 (by decide) (by decide) (by decide : 3^2 ∣ 7109+1)).trans (single_dvd h m7109)
+  · have m23233706849 : 23233706849 ∈ n.primeFactors := successor h m2 lucas_23233706849 (by decide) (bin_edge factor ou (by decide +kernel : 23233706849 ∣ 2^(2*1801)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m23233706849 (by decide) (by decide) (by decide : 5^2 ∣ 23233706849+1)).trans (single_dvd h m23233706849)
+  · have m44953 : 44953 ∈ n.primeFactors := successor h m2 lucas_44953 (by decide) (bin_edge factor ou (by decide +kernel : 44953 ∣ 2^(2*1873)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 13) (by decide) (by decide)
+    exact (ordinary_edge h uniq m44953 (by decide) (by decide) (by decide : 13^2 ∣ 44953+1)).trans (single_dvd h m44953)
+  · have m45337 : 45337 ∈ n.primeFactors := successor h m2 lucas_45337 (by decide) (bin_edge factor ou (by decide +kernel : 45337 ∣ 2^(2*1889)+1))
+    have m22669 : 22669 ∈ n.primeFactors := successor h m45337 lucas_22669 (by decide) (ordinary_edge h uniq m45337 (by decide) (by decide) (by decide : 22669 ∣ 45337+1))
+    have m2267 : 2267 ∈ n.primeFactors := successor h m22669 lucas_2267 (by decide) (ordinary_edge h uniq m22669 (by decide) (by decide) (by decide : 2267 ∣ 22669+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m2267 (by decide) (by decide) (by decide : 3^2 ∣ 2267+1)).trans (single_dvd h m2267)
+  · have m1591150987961 : 1591150987961 ∈ n.primeFactors := successor h m2 lucas_1591150987961 (by decide) (bin_edge factor ou (by decide +kernel : 1591150987961 ∣ 2^(2*1913)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1591150987961 (by decide) (by decide) (by decide : 3^2 ∣ 1591150987961+1)).trans (single_dvd h m1591150987961)
+  · have m1299437 : 1299437 ∈ n.primeFactors := successor h m2 lucas_1299437 (by decide) (bin_edge factor ou (by decide +kernel : 1299437 ∣ 2^(2*1993)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1299437 (by decide) (by decide) (by decide : 3^2 ∣ 1299437+1)).trans (single_dvd h m1299437)
+  · have m8069 : 8069 ∈ n.primeFactors := successor h m2 lucas_8069 (by decide) (bin_edge factor ou (by decide +kernel : 8069 ∣ 2^(2*2017)+1))
+    have m269 : 269 ∈ n.primeFactors := successor h m8069 (by norm_num : Nat.Prime 269) (by decide) (ordinary_edge h uniq m8069 (by decide) (by decide) (by decide : 269 ∣ 8069+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m269 (by decide) (by decide) (by decide : 3^2 ∣ 269+1)).trans (single_dvd h m269)
+  · have m41621 : 41621 ∈ n.primeFactors := successor h m2 lucas_41621 (by decide) (bin_edge factor ou (by decide +kernel : 41621 ∣ 2^(2*2081)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m41621 m13 (by decide) (ordinary_edge h uniq m41621 (by decide) (by decide) (by decide : 7 ∣ 41621+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m83561 : 83561 ∈ n.primeFactors := successor h m2 lucas_83561 (by decide) (bin_edge factor ou (by decide +kernel : 83561 ∣ 2^(2*2089)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2089)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m83561 m5 (by decide) (ordinary_edge h uniq m83561 (by decide) (by decide) (by decide : 3 ∣ 83561+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m189662881 : 189662881 ∈ n.primeFactors := successor h m2 lucas_189662881 (by decide) (bin_edge factor ou (by decide +kernel : 189662881 ∣ 2^(2*2113)+1))
+    have m94831441 : 94831441 ∈ n.primeFactors := successor h m189662881 lucas_94831441 (by decide) (ordinary_edge h uniq m189662881 (by decide) (by decide) (by decide : 94831441 ∣ 189662881+1))
+    have m79 : 79 ∈ n.primeFactors := successor h m94831441 (by norm_num : Nat.Prime 79) (by decide) (ordinary_edge h uniq m94831441 (by decide) (by decide) (by decide : 79 ∣ 94831441+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m79 m2 (by decide) (ordinary_edge h uniq m79 (by decide) (by decide) (by decide : 5 ∣ 79+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2113)+1))
+  · have m104043371587201 : 104043371587201 ∈ n.primeFactors := successor h m2 lucas_104043371587201 (by decide) (bin_edge factor ou (by decide +kernel : 104043371587201 ∣ 2^(2*2129)+1))
+    have m52021685793601 : 52021685793601 ∈ n.primeFactors := successor h m104043371587201 lucas_52021685793601 (by decide) (ordinary_edge h uniq m104043371587201 (by decide) (by decide) (by decide : 52021685793601 ∣ 104043371587201+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m52021685793601 m13 (by decide) (ordinary_edge h uniq m52021685793601 (by decide) (by decide) (by decide : 7 ∣ 52021685793601+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m641101 : 641101 ∈ n.primeFactors := successor h m2 lucas_641101 (by decide) (bin_edge factor ou (by decide +kernel : 641101 ∣ 2^(2*2137)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m641101 m13 (by decide) (ordinary_edge h uniq m641101 (by decide) (by decide) (by decide : 7 ∣ 641101+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m51673 : 51673 ∈ n.primeFactors := successor h m2 lucas_51673 (by decide) (bin_edge factor ou (by decide +kernel : 51673 ∣ 2^(2*2153)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m51673 m13 (by decide) (ordinary_edge h uniq m51673 (by decide) (by decide) (by decide : 7 ∣ 51673+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m14170964957 : 14170964957 ∈ n.primeFactors := successor h m2 lucas_14170964957 (by decide) (bin_edge factor ou (by decide +kernel : 14170964957 ∣ 2^(2*2161)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m14170964957 (by decide) (by decide) (by decide : 3^2 ∣ 14170964957+1)).trans (single_dvd h m14170964957)
+  · have m27277 : 27277 ∈ n.primeFactors := successor h m2 lucas_27277 (by decide) (bin_edge factor ou (by decide +kernel : 27277 ∣ 2^(2*2273)+1))
+    have m593 : 593 ∈ n.primeFactors := successor h m27277 (by norm_num : Nat.Prime 593) (by decide) (ordinary_edge h uniq m27277 (by decide) (by decide) (by decide : 593 ∣ 27277+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m593 (by decide) (by decide) (by decide : 3^2 ∣ 593+1)).trans (single_dvd h m593)
+  · have m164233 : 164233 ∈ n.primeFactors := successor h m2 lucas_164233 (by decide) (bin_edge factor ou (by decide +kernel : 164233 ∣ 2^(2*2281)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m164233 m13 (by decide) (ordinary_edge h uniq m164233 (by decide) (by decide) (by decide : 7 ∣ 164233+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m275641 : 275641 ∈ n.primeFactors := successor h m2 lucas_275641 (by decide) (bin_edge factor ou (by decide +kernel : 275641 ∣ 2^(2*2297)+1))
+    have m283 : 283 ∈ n.primeFactors := successor h m275641 (by norm_num : Nat.Prime 283) (by decide) (ordinary_edge h uniq m275641 (by decide) (by decide) (by decide : 283 ∣ 275641+1))
+    have m71 : 71 ∈ n.primeFactors := successor h m283 (by norm_num : Nat.Prime 71) (by decide) (ordinary_edge h uniq m283 (by decide) (by decide) (by decide : 71 ∣ 283+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m71 (by decide) (by decide) (by decide : 3^2 ∣ 71+1)).trans (single_dvd h m71)
+  · have m237701 : 237701 ∈ n.primeFactors := successor h m2 lucas_237701 (by decide) (bin_edge factor ou (by decide +kernel : 237701 ∣ 2^(2*2377)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2377)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m237701 m5 (by decide) (ordinary_edge h uniq m237701 (by decide) (by decide) (by decide : 3 ∣ 237701+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m20464937 : 20464937 ∈ n.primeFactors := successor h m2 lucas_20464937 (by decide) (bin_edge factor ou (by decide +kernel : 20464937 ∣ 2^(2*2393)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m20464937 (by decide) (by decide) (by decide : 3^2 ∣ 20464937+1)).trans (single_dvd h m20464937)
+  · have m48341 : 48341 ∈ n.primeFactors := successor h m2 lucas_48341 (by decide) (bin_edge factor ou (by decide +kernel : 48341 ∣ 2^(2*2417)+1))
+    have m1151 : 1151 ∈ n.primeFactors := successor h m48341 lucas_1151 (by decide) (ordinary_edge h uniq m48341 (by decide) (by decide) (by decide : 1151 ∣ 48341+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1151 (by decide) (by decide) (by decide : 3^2 ∣ 1151+1)).trans (single_dvd h m1151)
+  · have m380797 : 380797 ∈ n.primeFactors := successor h m2 lucas_380797 (by decide) (bin_edge factor ou (by decide +kernel : 380797 ∣ 2^(2*2441)+1))
+    have m19 : 19 ∈ n.primeFactors := successor h m380797 (by norm_num : Nat.Prime 19) (by decide) (ordinary_edge h uniq m380797 (by decide) (by decide) (by decide : 19 ∣ 380797+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m19 m2 (by decide) (ordinary_edge h uniq m19 (by decide) (by decide) (by decide : 5 ∣ 19+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2441)+1))
+  · have m4540429 : 4540429 ∈ n.primeFactors := successor h m2 lucas_4540429 (by decide) (bin_edge factor ou (by decide +kernel : 4540429 ∣ 2^(2*2473)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m4540429 m2 (by decide) (ordinary_edge h uniq m4540429 (by decide) (by decide) (by decide : 5 ∣ 4540429+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2473)+1))
+  · have m32581404001 : 32581404001 ∈ n.primeFactors := successor h m2 lucas_32581404001 (by decide) (bin_edge factor ou (by decide +kernel : 32581404001 ∣ 2^(2*2521)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m32581404001 m13 (by decide) (ordinary_edge h uniq m32581404001 (by decide) (by decide) (by decide : 7 ∣ 32581404001+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m19115597 : 19115597 ∈ n.primeFactors := successor h m2 lucas_19115597 (by decide) (bin_edge factor ou (by decide +kernel : 19115597 ∣ 2^(2*2593)+1))
+    have m89 : 89 ∈ n.primeFactors := successor h m19115597 (by norm_num : Nat.Prime 89) (by decide) (ordinary_edge h uniq m19115597 (by decide) (by decide) (by decide : 89 ∣ 19115597+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m89 (by decide) (by decide) (by decide : 3^2 ∣ 89+1)).trans (single_dvd h m89)
+  · have m52181 : 52181 ∈ n.primeFactors := successor h m2 lucas_52181 (by decide) (bin_edge factor ou (by decide +kernel : 52181 ∣ 2^(2*2609)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m52181 (by decide) (by decide) (by decide : 3^2 ∣ 52181+1)).trans (single_dvd h m52181)
+  · have m73277 : 73277 ∈ n.primeFactors := successor h m2 lucas_73277 (by decide) (bin_edge factor ou (by decide +kernel : 73277 ∣ 2^(2*2617)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m73277 (by decide) (by decide) (by decide : 3^2 ∣ 73277+1)).trans (single_dvd h m73277)
+  · have m4202269 : 4202269 ∈ n.primeFactors := successor h m2 lucas_4202269 (by decide) (bin_edge factor ou (by decide +kernel : 4202269 ∣ 2^(2*2633)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m4202269 m2 (by decide) (ordinary_edge h uniq m4202269 (by decide) (by decide) (by decide : 5 ∣ 4202269+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2633)+1))
+  · have m548557 : 548557 ∈ n.primeFactors := successor h m2 lucas_548557 (by decide) (bin_edge factor ou (by decide +kernel : 548557 ∣ 2^(2*2689)+1))
+    have m157 : 157 ∈ n.primeFactors := successor h m548557 (by norm_num : Nat.Prime 157) (by decide) (ordinary_edge h uniq m548557 (by decide) (by decide) (by decide : 157 ∣ 548557+1))
+    have m79 : 79 ∈ n.primeFactors := successor h m157 (by norm_num : Nat.Prime 79) (by decide) (ordinary_edge h uniq m157 (by decide) (by decide) (by decide : 79 ∣ 157+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m79 m2 (by decide) (ordinary_edge h uniq m79 (by decide) (by decide) (by decide : 5 ∣ 79+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*2689)+1))
+  · have m10853 : 10853 ∈ n.primeFactors := successor h m2 lucas_10853 (by decide) (bin_edge factor ou (by decide +kernel : 10853 ∣ 2^(2*2713)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m10853 (by decide) (by decide) (by decide : 3^2 ∣ 10853+1)).trans (single_dvd h m10853)
+  · have m54581 : 54581 ∈ n.primeFactors := successor h m2 lucas_54581 (by decide) (bin_edge factor ou (by decide +kernel : 54581 ∣ 2^(2*2729)+1))
+    have m827 : 827 ∈ n.primeFactors := successor h m54581 (by norm_num : Nat.Prime 827) (by decide) (ordinary_edge h uniq m54581 (by decide) (by decide) (by decide : 827 ∣ 54581+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m827 (by decide) (by decide) (by decide : 3^2 ∣ 827+1)).trans (single_dvd h m827)
+  · have m99109 : 99109 ∈ n.primeFactors := successor h m2 lucas_99109 (by decide) (bin_edge factor ou (by decide +kernel : 99109 ∣ 2^(2*2753)+1))
+    have m17 : 17 ∈ n.primeFactors := successor h m99109 (by norm_num : Nat.Prime 17) (by decide) (ordinary_edge h uniq m99109 (by decide) (by decide) (by decide : 17 ∣ 99109+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m17 (by decide) (by decide) (by decide : 3^2 ∣ 17+1)).trans (single_dvd h m17)
+  · have m2288249 : 2288249 ∈ n.primeFactors := successor h m2 lucas_2288249 (by decide) (bin_edge factor ou (by decide +kernel : 2288249 ∣ 2^(2*2777)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m2288249 (by decide) (by decide) (by decide : 3^2 ∣ 2288249+1)).trans (single_dvd h m2288249)
+  · have m22409 : 22409 ∈ n.primeFactors := successor h m2 lucas_22409 (by decide) (bin_edge factor ou (by decide +kernel : 22409 ∣ 2^(2*2801)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m22409 (by decide) (by decide) (by decide : 3^2 ∣ 22409+1)).trans (single_dvd h m22409)
+  · have m45329 : 45329 ∈ n.primeFactors := successor h m2 lucas_45329 (by decide) (bin_edge factor ou (by decide +kernel : 45329 ∣ 2^(2*2833)+1))
+    have m1511 : 1511 ∈ n.primeFactors := successor h m45329 lucas_1511 (by decide) (ordinary_edge h uniq m45329 (by decide) (by decide) (by decide : 1511 ∣ 45329+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1511 (by decide) (by decide) (by decide : 3^2 ∣ 1511+1)).trans (single_dvd h m1511)
+  · have m1279937 : 1279937 ∈ n.primeFactors := successor h m2 lucas_1279937 (by decide) (bin_edge factor ou (by decide +kernel : 1279937 ∣ 2^(2*2857)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 11) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1279937 (by decide) (by decide) (by decide : 11^2 ∣ 1279937+1)).trans (single_dvd h m1279937)
+  · have m1814386872997138213 : 1814386872997138213 ∈ n.primeFactors := successor h m2 lucas_1814386872997138213 (by decide) (bin_edge factor ou (by decide +kernel : 1814386872997138213 ∣ 2^(2*2897)+1))
+    have m1063 : 1063 ∈ n.primeFactors := successor h m1814386872997138213 lucas_1063 (by decide) (ordinary_edge h uniq m1814386872997138213 (by decide) (by decide) (by decide : 1063 ∣ 1814386872997138213+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m1063 m13 (by decide) (ordinary_edge h uniq m1063 (by decide) (by decide) (by decide : 7 ∣ 1063+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m11813 : 11813 ∈ n.primeFactors := successor h m2 lucas_11813 (by decide) (bin_edge factor ou (by decide +kernel : 11813 ∣ 2^(2*2953)+1))
+    have m179 : 179 ∈ n.primeFactors := successor h m11813 (by norm_num : Nat.Prime 179) (by decide) (ordinary_edge h uniq m11813 (by decide) (by decide) (by decide : 179 ∣ 11813+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m179 (by decide) (by decide) (by decide : 3^2 ∣ 179+1)).trans (single_dvd h m179)
+  · have m23753 : 23753 ∈ n.primeFactors := successor h m2 lucas_23753 (by decide) (bin_edge factor ou (by decide +kernel : 23753 ∣ 2^(2*2969)+1))
+    have m107 : 107 ∈ n.primeFactors := successor h m23753 (by norm_num : Nat.Prime 107) (by decide) (ordinary_edge h uniq m23753 (by decide) (by decide) (by decide : 107 ∣ 23753+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m107 (by decide) (by decide) (by decide : 3^2 ∣ 107+1)).trans (single_dvd h m107)
+  · have m48017 : 48017 ∈ n.primeFactors := successor h m2 lucas_48017 (by decide) (bin_edge factor ou (by decide +kernel : 48017 ∣ 2^(2*3001)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3001)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m48017 m5 (by decide) (ordinary_edge h uniq m48017 (by decide) (by decide) (by decide : 3 ∣ 48017+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m27355152184604175317 : 27355152184604175317 ∈ n.primeFactors := successor h m2 lucas_27355152184604175317 (by decide) (bin_edge factor ou (by decide +kernel : 27355152184604175317 ∣ 2^(2*3041)+1))
+    have m17 : 17 ∈ n.primeFactors := successor h m27355152184604175317 (by norm_num : Nat.Prime 17) (by decide) (ordinary_edge h uniq m27355152184604175317 (by decide) (by decide) (by decide : 17 ∣ 27355152184604175317+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m17 (by decide) (by decide) (by decide : 3^2 ∣ 17+1)).trans (single_dvd h m17)
+  · have m12197 : 12197 ∈ n.primeFactors := successor h m2 lucas_12197 (by decide) (bin_edge factor ou (by decide +kernel : 12197 ∣ 2^(2*3049)+1))
+    have m107 : 107 ∈ n.primeFactors := successor h m12197 (by norm_num : Nat.Prime 107) (by decide) (ordinary_edge h uniq m12197 (by decide) (by decide) (by decide : 107 ∣ 12197+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m107 (by decide) (by decide) (by decide : 3^2 ∣ 107+1)).trans (single_dvd h m107)
+  · have m17273689 : 17273689 ∈ n.primeFactors := successor h m2 lucas_17273689 (by decide) (bin_edge factor ou (by decide +kernel : 17273689 ∣ 2^(2*3089)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m17273689 m2 (by decide) (ordinary_edge h uniq m17273689 (by decide) (by decide) (by decide : 5 ∣ 17273689+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3089)+1))
+  · have m162293 : 162293 ∈ n.primeFactors := successor h m2 lucas_162293 (by decide) (bin_edge factor ou (by decide +kernel : 162293 ∣ 2^(2*3121)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3121)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m162293 m5 (by decide) (ordinary_edge h uniq m162293 (by decide) (by decide) (by decide : 3 ∣ 162293+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m25097 : 25097 ∈ n.primeFactors := successor h m2 lucas_25097 (by decide) (bin_edge factor ou (by decide +kernel : 25097 ∣ 2^(2*3137)+1))
+    have m89 : 89 ∈ n.primeFactors := successor h m25097 (by norm_num : Nat.Prime 89) (by decide) (ordinary_edge h uniq m25097 (by decide) (by decide) (by decide : 89 ∣ 25097+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m89 (by decide) (by decide) (by decide : 3^2 ∣ 89+1)).trans (single_dvd h m89)
+  · have m126761 : 126761 ∈ n.primeFactors := successor h m2 lucas_126761 (by decide) (bin_edge factor ou (by decide +kernel : 126761 ∣ 2^(2*3169)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3169)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m126761 m5 (by decide) (ordinary_edge h uniq m126761 (by decide) (by decide) (by decide : 3 ∣ 126761+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m77017 : 77017 ∈ n.primeFactors := successor h m2 lucas_77017 (by decide) (bin_edge factor ou (by decide +kernel : 77017 ∣ 2^(2*3209)+1))
+    have m397 : 397 ∈ n.primeFactors := successor h m77017 (by norm_num : Nat.Prime 397) (by decide) (ordinary_edge h uniq m77017 (by decide) (by decide) (by decide : 397 ∣ 77017+1))
+    have m199 : 199 ∈ n.primeFactors := successor h m397 (by norm_num : Nat.Prime 199) (by decide) (ordinary_edge h uniq m397 (by decide) (by decide) (by decide : 199 ∣ 397+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m199 (by decide) (by decide) (by decide : 5^2 ∣ 199+1)).trans (single_dvd h m199)
+  · have m4163542550985749 : 4163542550985749 ∈ n.primeFactors := successor h m2 lucas_4163542550985749 (by decide) (bin_edge factor ou (by decide +kernel : 4163542550985749 ∣ 2^(2*3217)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m4163542550985749 (by decide) (by decide) (by decide : 5^2 ∣ 4163542550985749+1)).trans (single_dvd h m4163542550985749)
+  · have m860772989 : 860772989 ∈ n.primeFactors := successor h m2 lucas_860772989 (by decide) (bin_edge factor ou (by decide +kernel : 860772989 ∣ 2^(2*3257)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m860772989 m2 (by decide) (ordinary_edge h uniq m860772989 (by decide) (by decide) (by decide : 5 ∣ 860772989+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3257)+1))
+  · have m6692261 : 6692261 ∈ n.primeFactors := successor h m2 lucas_6692261 (by decide) (bin_edge factor ou (by decide +kernel : 6692261 ∣ 2^(2*3313)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3313)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m6692261 m5 (by decide) (ordinary_edge h uniq m6692261 (by decide) (by decide) (by decide : 3 ∣ 6692261+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m199741 : 199741 ∈ n.primeFactors := successor h m2 lucas_199741 (by decide) (bin_edge factor ou (by decide +kernel : 199741 ∣ 2^(2*3329)+1))
+    have m99871 : 99871 ∈ n.primeFactors := successor h m199741 lucas_99871 (by decide) (ordinary_edge h uniq m199741 (by decide) (by decide) (by decide : 99871 ∣ 199741+1))
+    have m3121 : 3121 ∈ n.primeFactors := successor h m99871 lucas_3121 (by decide) (ordinary_edge h uniq m99871 (by decide) (by decide) (by decide : 3121 ∣ 99871+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m3121 m13 (by decide) (ordinary_edge h uniq m3121 (by decide) (by decide) (by decide : 7 ∣ 3121+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m148784749 : 148784749 ∈ n.primeFactors := successor h m2 lucas_148784749 (by decide) (bin_edge factor ou (by decide +kernel : 148784749 ∣ 2^(2*3361)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m148784749 (by decide) (by decide) (by decide : 5^2 ∣ 148784749+1)).trans (single_dvd h m148784749)
+  · have m94046224813 : 94046224813 ∈ n.primeFactors := successor h m2 lucas_94046224813 (by decide) (bin_edge factor ou (by decide +kernel : 94046224813 ∣ 2^(2*3433)+1))
+    have m1259 : 1259 ∈ n.primeFactors := successor h m94046224813 lucas_1259 (by decide) (ordinary_edge h uniq m94046224813 (by decide) (by decide) (by decide : 1259 ∣ 94046224813+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m1259 (by decide) (by decide) (by decide : 3^2 ∣ 1259+1)).trans (single_dvd h m1259)
+  · have m41389 : 41389 ∈ n.primeFactors := successor h m2 lucas_41389 (by decide) (bin_edge factor ou (by decide +kernel : 41389 ∣ 2^(2*3449)+1))
+    have m4139 : 4139 ∈ n.primeFactors := successor h m41389 lucas_4139 (by decide) (ordinary_edge h uniq m41389 (by decide) (by decide) (by decide : 4139 ∣ 41389+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m4139 (by decide) (by decide) (by decide : 3^2 ∣ 4139+1)).trans (single_dvd h m4139)
+  · have m13829 : 13829 ∈ n.primeFactors := successor h m2 lucas_13829 (by decide) (bin_edge factor ou (by decide +kernel : 13829 ∣ 2^(2*3457)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m13829 m2 (by decide) (ordinary_edge h uniq m13829 (by decide) (by decide) (by decide : 5 ∣ 13829+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3457)+1))
+  · have m84697 : 84697 ∈ n.primeFactors := successor h m2 lucas_84697 (by decide) (bin_edge factor ou (by decide +kernel : 84697 ∣ 2^(2*3529)+1))
+    have m42349 : 42349 ∈ n.primeFactors := successor h m84697 lucas_42349 (by decide) (ordinary_edge h uniq m84697 (by decide) (by decide) (by decide : 42349 ∣ 84697+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m42349 (by decide) (by decide) (by decide : 5^2 ∣ 42349+1)).trans (single_dvd h m42349)
+  · have m71861 : 71861 ∈ n.primeFactors := successor h m2 lucas_71861 (by decide) (bin_edge factor ou (by decide +kernel : 71861 ∣ 2^(2*3593)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m71861 m13 (by decide) (ordinary_edge h uniq m71861 (by decide) (by decide) (by decide : 7 ∣ 71861+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m68415036481349 : 68415036481349 ∈ n.primeFactors := successor h m2 lucas_68415036481349 (by decide) (bin_edge factor ou (by decide +kernel : 68415036481349 ∣ 2^(2*3617)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m68415036481349 (by decide) (by decide) (by decide : 3^2 ∣ 68415036481349+1)).trans (single_dvd h m68415036481349)
+  · have m187469921 : 187469921 ∈ n.primeFactors := successor h m2 lucas_187469921 (by decide) (bin_edge factor ou (by decide +kernel : 187469921 ∣ 2^(2*3673)+1))
+    have m179 : 179 ∈ n.primeFactors := successor h m187469921 (by norm_num : Nat.Prime 179) (by decide) (ordinary_edge h uniq m187469921 (by decide) (by decide) (by decide : 179 ∣ 187469921+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m179 (by decide) (by decide) (by decide : 3^2 ∣ 179+1)).trans (single_dvd h m179)
+  · have m621097 : 621097 ∈ n.primeFactors := successor h m2 lucas_621097 (by decide) (bin_edge factor ou (by decide +kernel : 621097 ∣ 2^(2*3697)+1))
+    have m79 : 79 ∈ n.primeFactors := successor h m621097 (by norm_num : Nat.Prime 79) (by decide) (ordinary_edge h uniq m621097 (by decide) (by decide) (by decide : 79 ∣ 621097+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m79 m2 (by decide) (ordinary_edge h uniq m79 (by decide) (by decide) (by decide : 5 ∣ 79+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3697)+1))
+  · have m15077 : 15077 ∈ n.primeFactors := successor h m2 lucas_15077 (by decide) (bin_edge factor ou (by decide +kernel : 15077 ∣ 2^(2*3769)+1))
+    have m359 : 359 ∈ n.primeFactors := successor h m15077 (by norm_num : Nat.Prime 359) (by decide) (ordinary_edge h uniq m15077 (by decide) (by decide) (by decide : 359 ∣ 15077+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m359 (by decide) (by decide) (by decide : 3^2 ∣ 359+1)).trans (single_dvd h m359)
+  · have m15173 : 15173 ∈ n.primeFactors := successor h m2 lucas_15173 (by decide) (bin_edge factor ou (by decide +kernel : 15173 ∣ 2^(2*3793)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m15173 (by decide) (by decide) (by decide : 3^2 ∣ 15173+1)).trans (single_dvd h m15173)
+  · have m20360897 : 20360897 ∈ n.primeFactors := successor h m2 lucas_20360897 (by decide) (bin_edge factor ou (by decide +kernel : 20360897 ∣ 2^(2*3833)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m20360897 (by decide) (by decide) (by decide : 3^2 ∣ 20360897+1)).trans (single_dvd h m20360897)
+  · have m124193 : 124193 ∈ n.primeFactors := successor h m2 lucas_124193 (by decide) (bin_edge factor ou (by decide +kernel : 124193 ∣ 2^(2*3881)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 7) (by decide) (by decide)
+    exact double_edge h m124193 m13 (by decide) (ordinary_edge h uniq m124193 (by decide) (by decide) (by decide : 7 ∣ 124193+1)) (ordinary_edge h uniq m13 (by decide) (by decide) (by decide : 7 ∣ 13+1))
+  · have m108893 : 108893 ∈ n.primeFactors := successor h m2 lucas_108893 (by decide) (bin_edge factor ou (by decide +kernel : 108893 ∣ 2^(2*3889)+1))
+    have m18149 : 18149 ∈ n.primeFactors := successor h m108893 lucas_18149 (by decide) (ordinary_edge h uniq m108893 (by decide) (by decide) (by decide : 18149 ∣ 108893+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact (ordinary_edge h uniq m18149 (by decide) (by decide) (by decide : 5^2 ∣ 18149+1)).trans (single_dvd h m18149)
+  · have m181079753 : 181079753 ∈ n.primeFactors := successor h m2 lucas_181079753 (by decide) (bin_edge factor ou (by decide +kernel : 181079753 ∣ 2^(2*3929)+1))
+    have m5 : 5 ∈ n.primeFactors := successor h m2 (by norm_num : Nat.Prime 5) (by decide) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*3929)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact double_edge h m181079753 m5 (by decide) (ordinary_edge h uniq m181079753 (by decide) (by decide) (by decide : 3 ∣ 181079753+1)) (ordinary_edge h uniq m5 (by decide) (by decide) (by decide : 3 ∣ 5+1))
+  · have m4113029 : 4113029 ∈ n.primeFactors := successor h m2 lucas_4113029 (by decide) (bin_edge factor ou (by decide +kernel : 4113029 ∣ 2^(2*4001)+1))
+    have m71 : 71 ∈ n.primeFactors := successor h m4113029 (by norm_num : Nat.Prime 71) (by decide) (ordinary_edge h uniq m4113029 (by decide) (by decide) (by decide : 71 ∣ 4113029+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m71 (by decide) (by decide) (by decide : 3^2 ∣ 71+1)).trans (single_dvd h m71)
+  · have m48589 : 48589 ∈ n.primeFactors := successor h m2 lucas_48589 (by decide) (bin_edge factor ou (by decide +kernel : 48589 ∣ 2^(2*4049)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m48589 m2 (by decide) (ordinary_edge h uniq m48589 (by decide) (by decide) (by decide : 5 ∣ 48589+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*4049)+1))
+  · have m16229 : 16229 ∈ n.primeFactors := successor h m2 lucas_16229 (by decide) (bin_edge factor ou (by decide +kernel : 16229 ∣ 2^(2*4057)+1))
+    apply no_square uniq (by norm_num : Nat.Prime 5) (by decide) (by decide)
+    exact double_edge h m16229 m2 (by decide) (ordinary_edge h uniq m16229 (by decide) (by decide) (by decide : 5 ∣ 16229+1)) (bin_edge factor ou (by decide +kernel : 5 ∣ 2^(2*4057)+1))
+  · have m244381 : 244381 ∈ n.primeFactors := successor h m2 lucas_244381 (by decide) (bin_edge factor ou (by decide +kernel : 244381 ∣ 2^(2*4073)+1))
+    have m71 : 71 ∈ n.primeFactors := successor h m244381 (by norm_num : Nat.Prime 71) (by decide) (ordinary_edge h uniq m244381 (by decide) (by decide) (by decide : 71 ∣ 244381+1))
+    apply no_square uniq (by norm_num : Nat.Prime 3) (by decide) (by decide)
+    exact (ordinary_edge h uniq m71 (by decide) (by decide) (by decide : 3^2 ∣ 71+1)).trans (single_dvd h m71)
+
+/-- The 131 certified primes are excluded when every repeated odd prime lies in the four-element set. -/
+theorem excludes_four {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) {p : ℕ} (hp : p ∈ forbidden) : ¬p ∣ m := by
+  rintro ⟨u, hm⟩
+  have ou : Odd u := (Nat.odd_mul.mp (show Odd (p*u) by rwa [← hm])).2
+  have mpos : 0 < m := by obtain ⟨v, hv⟩ := om; omega
+  have vm : n.factorization 2 = 2*m := (show n.factorization 2 = padicValNat 2 n by rw [Nat.factorization_def n Nat.prime_two, Nat.padicValNat_def]).trans binary
+  have div2 : 2 ∣ n := (Nat.prime_two.dvd_iff_one_le_factorization h.2.ne').mpr (by omega)
+  have factor : n.factorization 2 = (2*p)*u := by rw [vm, hm, Nat.mul_assoc]
+  exact impossible h uniq factor ou (mem_pf h.2.ne' Nat.prime_two div2)
+    (mem_pf h.2.ne' (by norm_num) hn13) hp
+
+/-- None of the certified primes divides an admissible odd half-exponent. -/
+theorem excludes {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) {p : ℕ} (hp : p ∈ forbidden) : ¬p ∣ m :=
+  excludes_four h (fun x hx h2 hs => Or.inr (Or.inr (Or.inl ((uniq x).mp ⟨hx, h2, hs⟩))))
+    hn13 binary om hp
+
+/-- One proper divisor for each composite in the progression 8k+1 below 4097.
+Zero marks either 1 or an entry resolved by the prime table. -/
+private def factors : Array ℕ := #[0,3,0,5,3,0,7,3,5,0,3,0,0,3,0,11,3,0,5,3,7,13,3,5,0,3,11,7,3,0,0,3,0,5,3,0,17,3,5,0,3,7,0,3,0,19,3,13,5,3,0,0,3,5,0,3,0,0,3,11,13,3,7,5,3,0,23,3,5,7,3,0,0,3,0,0,3,0,5,3,0,11,3,5,0,3,13,17,3,23,7,3,11,5,3,0,0,3,5,13,3,0,19,3,7,29,3,0,5,3,0,7,3,5,11,3,0,0,3,0,31,3,0,5,3,7,0,3,5,0,3,0,7,3,29,23,3,0,5,3,19,0,3,5,0,3,7,11,3,0,0,3,0,5,3,17,0,3,5,19,3,0,0,3,13,0,3,7,5,3,0,37,3,5,7,3,0,13,3,0,11,3,31,5,3,0,0,3,5,17,3,11,29,3,0,7,3,19,5,3,0,0,3,5,23,3,17,0,3,7,41,3,0,5,3,0,7,3,5,0,3,29,0,3,11,0,3,23,5,3,7,43,3,5,0,3,0,7,3,0,17,3,13,5,3,37,11,3,5,0,3,7,0,3,19,13,3,11,5,3,0,0,3,5,0,3,0,0,3,0,0,3,7,5,3,31,47,3,5,7,3,13,37,3,0,0,3,0,5,3,11,17,3,5,13,3,23,0,3,0,7,3,0,5,3,0,31,3,5,0,3,19,11,3,7,0,3,43,5,3,13,7,3,5,0,3,0,0,3,0,19,3,0,5,3,7,0,3,5,0,3,0,7,3,0,11,3,0,5,3,0,53,3,5,0,3,7,0,3,13,43,3,0,5,3,23,29,3,5,0,3,0,13,3,41,0,3,7,5,3,0,0,3,5,7,3,0,19,3,11,0,3,0,5,3,29,0,3,5,31,3,0,0,3,53,7,3,0,5,3,17,11,3,5,0,3,0,47,3,7,0,3,11,5,3,19,7,3,5,0,3,0,0,3,23,59,3,13,5,3,7,0,3,5,11,3,43,7,3,0,13,3,0,5,3,11,41,3,5,0,3,7,0,3,47,61,3,37,5,3,0,0,3,5,0,3,13,11,3,0,23,3,7,5,3,0,0,3,5,7,3,0,31,3,59,17,3,41,5,3,0,19,3,5,37,3,0,0,3,0,7,3]
+private def verified (k : ℕ) : Bool :=
+  let p := 8*k+1
+  let d := factors[k]?.getD 0
+  decide ((2 ≤ d ∧ d < p ∧ p % d = 0) ∨ p = 1 ∨ p ∈ forbidden ∨ p = 2657 ∨ p = 3761)
+
+set_option maxHeartbeats 4000000 in
+private theorem all_rows : (List.range 512).all verified = true := by decide +kernel
+
+set_option maxHeartbeats 4000000 in
+private theorem covered_residues : ∀ j : Fin 4097, j.val.Prime → j.val % 8 = 1 →
+    j.val ∈ forbidden ∨ j.val = 2657 ∨ j.val = 3761 := by
+  intro j hp res
+  let k := j.val/8
+  let d := factors[k]?.getD 0
+  have bound := j.isLt
+  have hk : k < 512 := by dsimp [k]; omega
+  have eqn : 8*k+1 = j.val := by dsimp [k]; omega
+  have hr := List.all_eq_true.mp all_rows k (List.mem_range.mpr hk)
+  change decide ((2 ≤ d ∧ d < 8*k+1 ∧ (8*k+1) % d = 0) ∨ 8*k+1 = 1 ∨
+    8*k+1 ∈ forbidden ∨ 8*k+1 = 2657 ∨ 8*k+1 = 3761) = true at hr
+  have cases := of_decide_eq_true hr
+  rw [eqn] at cases
+  rcases cases with ⟨hd, lt, hm⟩ | one | rest
+  · rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hm) with h | h <;> omega
+  · have := hp.two_le
+    omega
+  · exact rest
+
+set_option maxHeartbeats 4000000 in
+/-- The four-prime support condition leaves only two possible divisors in this progression through 4096. -/
+theorem finite_alternatives_four {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x : ℕ, x.Prime → x ≠ 2 → x^2 ∣ n → IsExceptional x) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (hp : p.Prime) (hd : p ∣ m)
+    (le : p ≤ 4096) (res : p % 8 = 1) : p = 2657 ∨ p = 3761 := by
+  rcases covered_residues ⟨p, by omega⟩ hp res with mem | rest
+  · exact (excludes_four h uniq hn13 binary om mem hd).elim
+  · exact rest
+
+set_option maxHeartbeats 4000000 in
+/-- The only prime divisors 1 modulo 8 that remain through 4096. -/
+theorem finite_alternatives {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (hp : p.Prime) (hd : p ∣ m)
+    (le : p ≤ 4096) (res : p % 8 = 1) : p = 2657 ∨ p = 3761 := by
+  rcases covered_residues ⟨p, by omega⟩ hp res with mem | rest
+  · exact (excludes h uniq hn13 binary om mem hd).elim
+  · exact rest
+
+end BinaryLeastPrime53
+
+namespace BinaryResidualFiniteBound
+
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1 (mem_pf odd_dvd single_dvd)
+
+/-- The binary component at an odd multiple of six supplies 65. -/
+theorem sixty_five_dvd_of_three {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (binary : n.factorization 2 = 2*m) (om : Odd m) (three : 3 ∣ m) : 65 ∣ n := by
+  obtain ⟨u, hu⟩ := three
+  have ou : Odd u := (Nat.odd_mul.mp (show Odd (3*u) by rwa [← hu])).2
+  have pos : 0 < m := by obtain ⟨v, hv⟩ := om; omega
+  have div2 : 2 ∣ n := (Nat.prime_two.dvd_iff_one_le_factorization h.2.ne').mpr (by omega)
+  have binaryComponent := single_dvd h (mem_pf h.2.ne' Nat.prime_two div2)
+  rw [Nat.add_comm 1] at binaryComponent
+  have hf : n.factorization 2 = 6*u := by omega
+  have lift := Odd.nat_add_dvd_pow_add_pow (2^6 : ℕ) 1 ou
+  rw [one_pow, ← pow_mul, ← hf] at lift
+  exact odd_dvd (by decide : Nat.Coprime 65 2)
+    (((by decide : 65 ∣ 2^6+1).trans lift).trans binaryComponent)
+
+/-- In particular the 13-divisibility used by the finite path table is automatic. -/
+theorem thirteen_dvd_of_three {n m : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (binary : n.factorization 2 = 2*m) (om : Odd m) (three : 3 ∣ m) : 13 ∣ n :=
+  (by decide : 13 ∣ 65).trans (sixty_five_dvd_of_three h binary om three)
+
+/-- When 3 divides the odd half of the binary exponent, all 133 primes up to
+4096 which are 1 modulo 8 are impossible as its divisors on the 53/13 branch. -/
+theorem prime_gt_4096 {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (hn13 : 13 ∣ n)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (three : 3 ∣ m)
+    (hp : p.Prime) (hd : p ∣ m) (res : p % 8 = 1) : 4096 < p := by
+  by_contra! le
+  obtain ⟨left, right⟩ := BinaryResidualTripleExclusions.exclusions h
+    (fun _ hq h2 hs => (uniq _).mp ⟨hq, h2, hs⟩)
+    ((show n.factorization 2 = padicValNat 2 n by rw [Nat.factorization_def n Nat.prime_two, Nat.padicValNat_def]).trans binary) om
+  rcases BinaryLeastPrime53.finite_alternatives h uniq hn13 binary om hp hd le res with rfl | rfl
+  · exact left ((by decide : Nat.Coprime 3 2657).mul_dvd_of_dvd_of_dvd three hd)
+  · exact right ((by decide : Nat.Coprime 3 3761).mul_dvd_of_dvd_of_dvd three hd)
+
+/-- When 53 is the only repeated odd prime, every prime divisor of the odd
+half-exponent that is 1 modulo 8 exceeds 4096 if 3 divides the half-exponent. -/
+theorem prime_gt_4096_of_three {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (three : 3 ∣ m)
+    (hp : p.Prime) (hd : p ∣ m) (res : p % 8 = 1) : 4096 < p :=
+  prime_gt_4096 h uniq
+    (thirteen_dvd_of_three h ((show n.factorization 2 = padicValNat 2 n by rw [Nat.factorization_def n Nat.prime_two, Nat.padicValNat_def]).trans binary) om three)
+    binary om three hp hd res
+
+end BinaryResidualFiniteBound
+
+namespace BinaryFourPrimeFiniteBound
+
+/-- If every repeated odd prime is 23, 41, 53 or 97, and three divides the
+odd half-exponent at two, each of its prime divisors congruent to one modulo
+eight exceeds 4096. Several of the four primes may be repeated. -/
+theorem prime_gt_4096 {n m p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ q : ℕ, q.Prime → q ≠ 2 → q^2 ∣ n → BinaryLeastPrime53.IsExceptional q)
+    (binary : padicValNat 2 n = 2*m) (om : Odd m) (three : 3 ∣ m)
+    (hp : p.Prime) (hd : p ∣ m) (res : p % 8 = 1) : 4096 < p := by
+  have hb : n.factorization 2 = 2*m := (show n.factorization 2 = padicValNat 2 n by rw [Nat.factorization_def n Nat.prime_two, Nat.padicValNat_def]).trans binary
+  have hn13 := BinaryResidualFiniteBound.thirteen_dvd_of_three h hb om three
+  by_contra! le
+  rcases BinaryLeastPrime53.finite_alternatives_four h uniq hn13 binary om hp hd le res with rfl | rfl
+  · exact BinaryResidualTripleExclusions.excludes_7971_of_support
+      (S := BinaryLeastPrime53.IsExceptional) h uniq hb om (by decide)
+      ((by decide : Nat.Coprime 3 2657).mul_dvd_of_dvd_of_dvd three hd)
+  · exact BinaryResidualTripleExclusions.excludes_11283_of_support
+      (S := BinaryLeastPrime53.IsExceptional) h uniq hb om (by decide)
+      ((by decide : Nat.Coprime 3 3761).mul_dvd_of_dvd_of_dvd three hd)
+
+end BinaryFourPrimeFiniteBound
+
+#print axioms BinaryFourPrimeFiniteBound.prime_gt_4096
