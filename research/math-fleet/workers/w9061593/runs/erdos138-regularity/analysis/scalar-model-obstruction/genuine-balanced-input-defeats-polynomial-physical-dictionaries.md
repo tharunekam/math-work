@@ -39,7 +39,7 @@ Every coefficient has magnitude at most one. Averaging again selects one real f 
 
 ## Exact supported binary coloring and registered threshold
 
-Let r₀=floor(p/4) and set f₀(x)=f(x)−f(x−r₀). Both signed copies lie in [1,H], are disjoint, and have zero summed signed mass. The support span is <12N² and the two positive increments together span <2N², below their separation. On each retained pair the true second product therefore consists of two disjoint nonnegative copies of U_h. Its Fourier coefficient has the extra factor 1+e_p(−k₀r₀), of magnitude ≥1 for large N since 4|k₀ and k₀=O(N). Both η₂ and d₂ are retained.
+Let r₀=floor(p/4) and set f₀(x)=f(x)−f(x−r₀). The two copies lie in [1,H] and are disjoint; their signed difference has sum zero. The support span is <12N² and the two positive increments together span <2N², below their separation. On each retained pair the true second product therefore consists of two disjoint nonnegative copies of U_h. Its Fourier coefficient has the extra factor 1+e_p(−k₀r₀), of magnitude ≥1 for large N since 4|k₀ and k₀=O(N). Both η₂ and d₂ are retained.
 
 If a nonnegative true derivative u has a Fourier coefficient of magnitude ≥η at k₀ and u≤1, then
 \[
@@ -69,3 +69,9 @@ Fix every h₃,…,h_n. If a rank-m Bohr dictionary with fixed radius ρ and gen
  s_b=\sum_j n_j\kappa_j(u_1+Mb),\qquad |n_j|\le M_*(m,\rho).
 \]
 For each bounded integer vector a nonconstant resulting polynomial has at most r_* matches in u₁ per b. A constant matches at most one b, since s_b is injective, and hence at most O(N) low digits. Altogether at most O_{m,ρ,r_*}(N) of the p possible h₁ contexts can admit the claimed Bohr patch, uniformly in all coefficients and all later directions. Their proportion vanishes. Meanwhile T's fixed positive density guarantees a fixed positive proportion of contexts with uniformly positive true row densities. The obstruction therefore holds on essentially all of the genuinely occupied rich rows. It rules out the proposed low-complexity transverse polynomial dictionary even for an actual registered nonuniform balanced input.
+
+## A true original increment at the same time
+
+The same binary realization can be selected to exhibit the actual original H2 density increment on a fixed step-one interval. For the chosen unshifted f one genuine second coefficient has magnitude at least 2^−18. Since f≥0, its supremum is at least (2^−18)^(1/4)>1/32. The maximum is attained at one high digit b*, and f is constant at that value on the entire original unwrapped low-digit row I of length 2N. On I the signed weight f₀ is exactly f.
+
+For independent rounding, the expected density of B on I is at least 1/2+1/64, whereas the expected true total interval density is 1/2. Their variances are at most 1/(8N) and 1/(4H). With probability 1−o(1), the actual density on I therefore exceeds the actual density on [1,H] by at least 1/128. Intersect this event with the coefficient selection before taking the final coloring: for every retained nondegenerate mark, the expected genuinely centered coefficient magnitude times the good-event indicator loses at most the probability of its complement, because all magnitudes are bounded by one. It stays at least (2^(−2^n)η_n)/4 for all sufficiently large fields, so some coloring on the good event attains density ≥d_n(2^(−2^n)η_n)/16 at coefficient threshold (2^(−2^n)η_n)/8. The displayed constants 2^(−21·2^n) and 2^(−7·2^n) still hold since n≥3. All of the Bohr-patch exclusion, genuine Freiman relations and registered cube lower bound hold for that very same coloring. The true progression has step one, length 2N≥sqrt(p)/8, and gain 1/128, which dominate the fixed registered θ-requirements for sufficiently large N.
