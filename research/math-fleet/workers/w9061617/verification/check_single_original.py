@@ -23,6 +23,9 @@ record = {"worker": os.environ["GITHUB_SHA"], "original_archive": assembler["SOU
 try:
     inventory = assembler["generate"](archive, result / "proofs")
     record.update(inventory[kind])
+    immutable = (here / "single-file-original/proofs" / record["filename"]).read_bytes()
+    if immutable != (result / "proofs" / record["filename"]).read_bytes():
+        raise ValueError("Regenerated source differs from committed canonical candidate")
     record["ordinary_lint_limit_bytes"] = 524288
     record["excess_bytes"] = max(0, record["source_bytes"] - 524288)
     # The two files have different canonical imports. Compile each from a fresh job.

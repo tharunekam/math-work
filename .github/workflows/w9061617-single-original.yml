@@ -6,12 +6,47 @@ on:
       - '.github/workflows/w9061617-single-original.yml'
       - 'research/math-fleet/workers/w9061617/analytic/assemble_original.py'
       - 'research/math-fleet/workers/w9061617/verification/check_single_original.py'
+      - 'research/math-fleet/workers/w9061617/verification/check_flat_lint.py'
+      - 'research/math-fleet/workers/w9061617/verification/single-file-original/**'
 permissions:
   contents: read
 concurrency:
   group: w9061617-single-original
   cancel-in-progress: false
 jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          sparse-checkout: research/math-fleet/workers/w9061617/verification
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bb9cc61e9485144c21a7be1d75b132ada04e6a4d
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /tools/lint.py
+            /tools/large_proofs.txt
+            /content/proposals/
+            /reductions/Erdos687.erdos_687.parts.iii*.lean
+      - name: Run the unchanged upstream gate on the committed Lean files
+        run: python -I -X utf8 work/research/math-fleet/workers/w9061617/verification/check_flat_lint.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-single-source-static-gate
+          path: receipt
   kernel:
     strategy:
       fail-fast: false
