@@ -41,6 +41,43 @@ theorem no_physical_line (p : Fin 6 → Fin 2 → ℝ) (unitStep doubleStep : Fi
   exact punctured_cycle (fun j => p j k) (unitStep k) (doubleStep k)
     (h01 k) (h12 k) (h23 k) (h34 k) (h45 k) (h02 k) (h50 k)
 
+/-- Five occupied residues contain a translate of every three-point pattern. -/
+theorem three_translates : ∀ mask : Fin 128, 5 ≤ population mask →
+    ∀ d e : Fin 7, ∃ i : Fin 7, occupied mask i.val = true ∧
+      occupied mask (i.val + d.val) = true ∧
+      occupied mask (i.val + d.val + e.val) = true := by
+  decide +kernel
+
+/-- Four occupied residues have every cyclic step difference. -/
+theorem two_translates : ∀ mask : Fin 128, 4 ≤ population mask →
+    ∀ d : Fin 7, ∃ i : Fin 7, occupied mask i.val = true ∧
+      occupied mask (i.val + d.val) = true := by
+  decide +kernel
+
+/-- A physical step vector shared by every represented starting position
+on the dense line would define an additive function on the seven-cycle. -/
+theorem additive_seven_step (v : Fin 7 → ℝ) (h : ∀ a b, v (a+b) = v a + v b) :
+    v 1 = 0 := by
+  have h0 := h 0 0
+  have h1 := h 1 1
+  have h2 := h 2 1
+  have h3 := h 3 1
+  have h4 := h 4 1
+  have h5 := h 5 1
+  have h6 := h 6 1
+  change v 0 = v 0 + v 0 at h0
+  change v 2 = v 1 + v 1 at h1
+  change v 3 = v 2 + v 1 at h2
+  change v 4 = v 3 + v 1 at h3
+  change v 5 = v 4 + v 1 at h4
+  change v 6 = v 5 + v 1 at h5
+  change v 0 = v 6 + v 1 at h6
+  linarith only [h0, h1, h2, h3, h4, h5, h6]
+
+#print axioms three_translates
+#print axioms two_translates
+#print axioms additive_seven_step
+
 #print axioms two_populated
 #print axioms consecutive_six
 #print axioms comparison_step
