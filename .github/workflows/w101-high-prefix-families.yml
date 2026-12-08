@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 1
           sparse-checkout-cone-mode: false
@@ -72,7 +72,7 @@ jobs:
           sha256sum launch/rows.tsv > launch/rows.sha256
           cp "$WORK/run_family_shard.py" "$WORK/check_projected_partners.py" "$WORK/exact-square.mjs" "$WORK/high-prefix-run.json" launch/
           gzip -1 launch/rows.tsv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: high-prefix-launch
           path: launch
@@ -88,7 +88,7 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: high-prefix-launch
           path: launch
@@ -115,7 +115,7 @@ jobs:
           extra=()
           if [ -d previous ]; then extra+=(--resume previous); fi
           python launch/run_family_shard.py launch/rows.tsv launch/solver "$SHARD" --output result "${extra[@]}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: high-prefix-shard-${{ matrix.shard }}
@@ -128,17 +128,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: high-prefix-launch
           path: launch
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: high-prefix-shard-*
           path: shards
       - name: Check new short residuals with the unrestricted solver
         run: python launch/check_projected_partners.py shards launch/exact-square.mjs geometry
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: high-prefix-partner-geometry
           path: geometry
