@@ -1,0 +1,69 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "Repeated41TailRowsPart0",
+  "utc": "2026-12-08T17:00:28.135411+00:00",
+  "source_sha256": "6128d844b9561fc36f142cb9445984cfd9cb8a0da6637574a5346ba0f868a987",
+  "source_git_blob": "1955683eb689bf46df67c60adb73396b055b1224",
+  "input_rows_sha256": "318f84cea96d2e218d38e29eb935f5d5799fa40051f661804f8b388703098580",
+  "imports_sha256": {
+    "Repeated41TailRows": "43c438a313915a3bb4c4a406a9d13c23c32132c64bb1e02643007b21dc7cf8b9"
+  },
+  "object_sha256": "1227c1b21e270e63c49d28e611338d8dc25e1c01a0cddf196c88ae0872d9eb15",
+  "object_bytes": 999160,
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.098
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/74af0096e8dc/lean-runtime/row-kernel-z8m3fzoi/objects/Repeated41TailRowsPart0.olean",
+        "Repeated41TailRowsPart0.lean"
+      ],
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 18.439
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41TailRowsPart0"
+      ],
+      "stdin": "",
+      "stdout": "replaying Repeated41TailRowsPart0\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 16.663
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import Repeated41TailRowsPart0\n#print axioms Repeated41TailRowsPart0.certified\n",
+      "stdout": "'Repeated41TailRowsPart0.certified' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.486
+    }
+  ]
+}
