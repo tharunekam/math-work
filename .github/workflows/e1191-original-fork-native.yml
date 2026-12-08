@@ -1,0 +1,159 @@
+name: Verify the two published E1191 files on the actual named fork and new canonical checker
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: ['.github/workflows/e1191-original-fork-native.yml']
+permissions:
+  contents: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+jobs:
+  stock:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: a67c39dfbb1c1c106afd0db17b4436b79155c866
+          fetch-depth: 3
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.lean
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean
+            /proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 8efada26c95746a7b8000cf1a1aaf6d04a1c5a26
+          fetch-depth: 1
+          path: latest
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.lean
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean
+            /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean
+            /proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 369b02db9bef5ebf9da3d38e0c13d4d6be04a42f
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f5ba53fdc93936e58f3ad6c6f54b2bc03e0224ad
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/e1191-named-head/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean
+      - name: Authenticate the clean ref, two-file diff, original source digests and canonical checker trees
+        id: auth
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-upstream-and-workers/e1191-named-head/authenticate.py
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result results
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+          cp result/lean-version.txt results/lean-version.txt
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
+      - name: Prebuild the genuine parent module and its imported formal conjectures
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          repo="$PWD/canonical"
+          out="$PWD/results"
+          cd formal
+          mkdir -p OMAReductions
+          python3 -I - <<'PYTHON'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          if 'name = "OMAReductions"' not in p.read_text():
+              with p.open("a",encoding="utf-8") as f:
+                  f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PYTHON
+          lean --run "$repo/tools/oma_stage.lean" "$repo" "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3" >"$out/prerequisite-stage.log" 2>&1
+          lake build "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3" >"$out/prerequisite-build.log" 2>&1 || { tail -100 "$out/prerequisite-build.log"; exit 1; }
+          git -C "$repo" diff --exit-code HEAD
+      - name: Run the exact native fork's original two stock commands
+        id: fork
+        run: bash evidence/verification/oma-publication/evidence/20261208-upstream-and-workers/e1191-named-head/check.sh canonical results/named-fork
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() && (steps.fork.outcome == 'success' || steps.fork.outcome == 'failure') }}
+        with:
+          name: E1191-a67c39df-original-named-ref
+          path: results/
+          retention-days: 45
+      - name: Rebuild the same two source bytes using the current canonical checker and its own reduction modules
+        id: current
+        if: ${{ !cancelled() && steps.auth.outcome == 'success' && steps.restore.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/oma-publication/evidence/20261208-upstream-and-workers/e1191-named-head/prepare-current.py
+          bash evidence/verification/oma-publication/evidence/20261208-upstream-and-workers/e1191-named-head/check.sh latest results/current-upstream
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() && (steps.current.outcome == 'success' || steps.current.outcome == 'failure') }}
+        with:
+          name: E1191-a67c39df-8efada26-canonical-replay
+          path: results/
+          retention-days: 45
+      - name: Independently check the new W382 affine unit-completion lemma with the restored Lean release
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir unit-completion
+          cp evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean unit-completion/
+          cd unit-completion
+          lean --version > lean-version.txt
+          printf '%s\n' 'lean -o UnitCompletion.olean UnitCompletion.lean' > command.txt
+          sha256sum UnitCompletion.lean > source.sha256
+          rc=0
+          lean -o UnitCompletion.olean UnitCompletion.lean > compiler.log 2>&1 || rc=$?
+          printf '%d\n' "$rc" > exit.txt
+          cat compiler.log
+          test "$rc" -eq 0
+          ! grep -F -e sorryAx -e native_decide compiler.log
+          grep -F 'WeightedCover.payoff_at_site' compiler.log
+          grep -F 'WeightedCover.transfer_with_unit_completion' compiler.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: W382-affine-unit-completion
+          path: unit-completion/
+          if-no-files-found: ignore
+          retention-days: 45
