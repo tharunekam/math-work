@@ -37,3 +37,17 @@ For an intersection of these families, the modulus must contain $F_J$. The offse
 ## Reproduction
 
 Run `node compressed_multiplicity.mjs` in this directory. The verifier checks all jointly compatible system collections and expands each unrestricted factor as its count of prime divisors at least the half-width plus individual congruence indicators for smaller primes. Each new small prime fixes the start residue uniquely. The signed coefficients of the normalized states are all one after cancellation. At each of the fourteen ranks their complete sorted lists have exactly the archived SHA-256 of the separate balanced-row enumeration. The comparison covers all 12,186 normalized states and retains their multiplicities.
+
+## All moduli at the first physical starts
+
+Exactly one of the 102 congruence systems is active at the first positive start of each of the fourteen ranks. The number of distinct maximizing squarefree moduli at these starts is therefore a single product of ordinary prime-factor counts in each case.
+
+| Rank | 24 | 27 | 30 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Realizing squarefree moduli | 9 | 27 | 36 | 6 | 3 | 1 | 1 | 1 | 1 | 2 | 8 | 1 | 1 | 1 |
+
+At rank 24 the three prime divisors of the first shifted hole are 499, 10,222,585,993,847 and 579,942,410,265,731. The second hole has prime divisors 647, 492,178,331 and 9,290,079,221,958,048,671. Choosing one from each list gives all nine moduli after multiplication by the fixed prime product.
+
+[The complete factorizations](first-multiplicities.json) specify every choice at every rank. Run `node first_multiplicities.mjs` to reconstruct the 98 distinct squarefree moduli and check the gcd at both endpoints and every interior integer. This also checks that every factorization multiplies to its prescribed shifted physical start. The primality check uses trial division for small factors and the recursive Pocklington criterion from [the existing witness certificates](MULTIPLICITIES.md) for larger factors. The new file supplies 68 additional Pocklington certificates. Across new and existing certificates the verifier established primality of 192 distinct integers. Each earlier first-witness radical appears in the enumeration.
+
+[Leading and second-order mean multiplicity coefficients](MEAN-MULTIPLICITY.md)
