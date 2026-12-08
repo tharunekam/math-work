@@ -4,13 +4,17 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-diameter-gap-star.yml
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterGapStar.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterGoldenPhysical.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/grade_diameter_gap.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
 permissions:
   contents: read
 jobs:
   verify:
+    concurrency:
+      group: w50-original-diameter-gap-star-sources
+      cancel-in-progress: true
     runs-on: windows-2025-vs2026
     timeout-minutes: 320
     env:
