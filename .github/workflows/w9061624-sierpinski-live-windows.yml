@@ -1,0 +1,42 @@
+name: Read current Sierpinski filing priority and recover the authenticated historical fork snapshot
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - '.github/workflows/w9061624-sierpinski-live-windows.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/priority-native-objects.py
+            /research/math-fleet/workers/w9061624/research/lookup-r2-sites-and-archive.py
+            /research/math-fleet/workers/w9061624/research/sier-r2-h2-fork-progress-1425.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 48042895780
+          artifact-ids: 16160777375
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Read the official priority and display the original 301 named refs
+        run: python "research/math-fleet/workers/w9061624/research/lookup-r2-sites-and-archive.py"
+      - name: Check both exact Sierpinski proof paths and four child reducers on every live fork tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "research/math-fleet/workers/w9061624/research/priority-native-objects.py" current-fork
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-current-priority-and-past-refs-${{ github.run_id }}
+          path: |
+            site-results
+            result/complete-fork-census.json
+          retention-days: 30
