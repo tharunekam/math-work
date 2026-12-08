@@ -1,0 +1,269 @@
+{
+  "phase": "interfaces",
+  "candidate_sha256": "32c3ffb4be1fc0d5dccfa92e526f795d962ae1d46b100dff3a8d5db32d35da3f",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.202,
+    "exit": 0,
+    "max_sampled_rss_bytes": 20480,
+    "at_peak_rss_bytes": {
+      "RssAnon": 20480,
+      "RssFile": 0,
+      "RssShmem": 0
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+  ],
+  "modules": [
+    {
+      "module": "OMAStatements.S_oeis_a239207",
+      "sha256": "ea9c4902dc3bb0f21dfe9b3f035e3321ab2788cafabd1376d85889c1cc8b8a9a",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "1850",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "OMAStatements/S_oeis_a239207.olean",
+          "OMAStatements/S_oeis_a239207.lean"
+        ],
+        "elapsed_seconds": 1.605,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1843064832,
+        "at_peak_rss_bytes": {
+          "RssAnon": 131006464,
+          "RssFile": 897024,
+          "RssShmem": 1711161344
+        },
+        "memory_guard": null,
+        "stdout": [
+          "OMAStatements/S_oeis_a239207.lean:45:8: warning: declaration uses `sorry`"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "5985ecb2ad844a5d12dd48b9f90fe83784a608d90f2db8ae47c1654454e1c4f8",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "OMAStatements.S_oeis_a239207"
+        ],
+        "elapsed_seconds": 1.002,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1384976384,
+        "at_peak_rss_bytes": {
+          "RssAnon": 67256320,
+          "RssFile": 929792,
+          "RssShmem": 1316790272
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "OMAReductions.R_oeis_a239207_R1",
+      "sha256": "3a0d660922909d4598a0cc60c78e5ffa61a5e7948e8db15238d2cb45f175d992",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "1850",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "OMAReductions/R_oeis_a239207_R1.olean",
+          "OMAReductions/R_oeis_a239207_R1.lean"
+        ],
+        "elapsed_seconds": 1.403,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1830105088,
+        "at_peak_rss_bytes": {
+          "RssAnon": 122527744,
+          "RssFile": 897024,
+          "RssShmem": 1706680320
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "aaed56f317e27d3b199c0fa99979f452fc08060ca2ed6d98ed96f6e574248b6b",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "OMAReductions.R_oeis_a239207_R1"
+        ],
+        "elapsed_seconds": 1.207,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1585057792,
+        "at_peak_rss_bytes": {
+          "RssAnon": 74846208,
+          "RssFile": 929792,
+          "RssShmem": 1509281792
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "NarrowPartitionCounts",
+      "sha256": "bb7cdd77b333368af987a1871d8710bb8257c399d75ee019742f9efa9f7e242d",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "4400",
+          "-o",
+          "NarrowPartitionCounts.olean",
+          "NarrowPartitionCounts.lean"
+        ],
+        "elapsed_seconds": 36.387,
+        "exit": 0,
+        "max_sampled_rss_bytes": 4226785280,
+        "at_peak_rss_bytes": {
+          "RssAnon": 2488983552,
+          "RssFile": 905216,
+          "RssShmem": 1736896512
+        },
+        "memory_guard": null,
+        "stdout": [
+          "NarrowPartitionCounts.lean:701:6: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+          "NarrowPartitionCounts.lean:708:6: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "b155f5d12523eb0ddcf5ce4e47ceafaf31a91b729bae81c638a84d4baa33907e",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowPartitionCounts"
+        ],
+        "elapsed_seconds": 29.846,
+        "exit": 0,
+        "max_sampled_rss_bytes": 3321851904,
+        "at_peak_rss_bytes": {
+          "RssAnon": 1809645568,
+          "RssFile": 933888,
+          "RssShmem": 1511272448
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "NarrowComplete",
+      "sha256": "18527b3ce7c2e832b721c0296a669bb4ee1d8aac7396d9c130ea134949362bce",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "4400",
+          "-o",
+          "NarrowComplete.olean",
+          "NarrowComplete.lean"
+        ],
+        "elapsed_seconds": 1.854,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1866080256,
+        "at_peak_rss_bytes": {
+          "RssAnon": 132939776,
+          "RssFile": 897024,
+          "RssShmem": 1732243456
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "eb2b9b32d645e58cff754ffeaefab34b82dc5cdbceec26bb38a3fd39f39919b7",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowComplete"
+        ],
+        "elapsed_seconds": 1.418,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1586491392,
+        "at_peak_rss_bytes": {
+          "RssAnon": 65200128,
+          "RssFile": 929792,
+          "RssShmem": 1520361472
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "NarrowCompleteAudit",
+      "sha256": "cd05c5953c23337c63dc682d29a255bf37022c6048b31defc6bb8c2c4a9e281d",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "4000",
+          "-o",
+          "NarrowCompleteAudit.olean",
+          "NarrowCompleteAudit.lean"
+        ],
+        "elapsed_seconds": 1.404,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1857232896,
+        "at_peak_rss_bytes": {
+          "RssAnon": 133189632,
+          "RssFile": 897024,
+          "RssShmem": 1723146240
+        },
+        "memory_guard": null,
+        "stdout": [
+          "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "65fbb16959298ee56957adbebd5513e9e76adcb28d2bea2779ecf58589e43468",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowCompleteAudit"
+        ],
+        "elapsed_seconds": 1.212,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1595994112,
+        "at_peak_rss_bytes": {
+          "RssAnon": 74223616,
+          "RssFile": 929792,
+          "RssShmem": 1520840704
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}

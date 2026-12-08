@@ -1,0 +1,68 @@
+{
+  "phase": "numbers",
+  "candidate_sha256": "32c3ffb4be1fc0d5dccfa92e526f795d962ae1d46b100dff3a8d5db32d35da3f",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 98304,
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat"
+  ],
+  "modules": [
+    {
+      "module": "NarrowAll999Prime",
+      "sha256": "5c532b5cce207dbdf7499b329ffae0350c67d26cac11dbe88299cc02a2da9d19",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "1850",
+          "-DwarningAsError=true",
+          "-o",
+          "NarrowAll999Prime.olean",
+          "NarrowAll999Prime.lean"
+        ],
+        "elapsed_seconds": 1.002,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1500573696,
+        "memory_guard": null,
+        "stdout": [
+          "'PartitionPrimeNative.all999Prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "efa6df4064e9eb701df6724284fbdef394d2fa9edfbf06ab173a3b8e2ab9ad9c",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowAll999Prime"
+        ],
+        "elapsed_seconds": 0.802,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1281994752,
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}

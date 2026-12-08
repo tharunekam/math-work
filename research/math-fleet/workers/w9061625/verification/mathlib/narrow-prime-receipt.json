@@ -1,0 +1,104 @@
+{
+  "phase": "prime",
+  "candidate_sha256": "32c3ffb4be1fc0d5dccfa92e526f795d962ae1d46b100dff3a8d5db32d35da3f",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 94208,
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat"
+  ],
+  "modules": [
+    {
+      "module": "PrimeCertificate",
+      "sha256": "279695731ecdda667f8829a9f1c06a3ad09bcbc24996b1bac0980a005c84ac99",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "1850",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificate.olean",
+          "PrimeCertificate.lean"
+        ],
+        "elapsed_seconds": 1.407,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1516421120,
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "e8b55c39af120d9d479ecd79b9057813145dfcacfd30e92385f4d2a3c72298b3",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "PrimeCertificate"
+        ],
+        "elapsed_seconds": 0.802,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1272315904,
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "NarrowPrimeAudit",
+      "sha256": "5fc68afa01de30feb174ff20942085607a033d393a4ba2c36167b9c222a602eb",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "1850",
+          "-DwarningAsError=true",
+          "-o",
+          "NarrowPrimeAudit.olean",
+          "NarrowPrimeAudit.lean"
+        ],
+        "elapsed_seconds": 1.218,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1516781568,
+        "memory_guard": null,
+        "stdout": [
+          "'PartitionPrimeCertificate.primeRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PartitionPrimeCertificate.plus_prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "4e1573e94a018aaed1ca01d3db6a9f5096db95aaf1d493e39cc86b75915f186b",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "NarrowPrimeAudit"
+        ],
+        "elapsed_seconds": 1.003,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1133760512,
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ]
+}
