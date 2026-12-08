@@ -126,7 +126,12 @@ function caseExist(row,quota,maximum){
  let found=null;const order=[],used=Array(s).fill(false);
  function go(){
   if(order.length===s){
-   for(const U of all[s])if(possibleCross(U,order,row.c,quota,maximum)){
+   for(const U of all[s]){
+    if(row.k===2&&w.at(-1)>=4&&row.c<=7&&w.filter(m=>m>=3).length===5){
+     const M=U.filter((_,i)=>order[i]>=3),ax=M[1]%5-M[0]%5,ay=(M[1]/5|0)-(M[0]/5|0);
+     if(M.slice(2).some(v=>mod(ax*((v/5|0)-(M[0]/5|0))-ay*(v%5-M[0]%5))))continue;
+    }
+    if(!possibleCross(U,order,row.c,quota,maximum))continue;
     if(row.k===2&&w.at(-1)>=4&&richMarked(U.filter((z,i)=>order[i]>=3)).minimum>row.c)continue;
     found={U,order:[...order]};return true;
    }
