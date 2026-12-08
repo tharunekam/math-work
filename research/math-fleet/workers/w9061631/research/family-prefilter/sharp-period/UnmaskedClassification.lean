@@ -66,7 +66,7 @@ private theorem family_forces {a m} (hm : 0<m) (avoid : avoids a m)
   obtain ⟨hp,cert⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp familyCheck v mem)
   have prime : v.p.Prime := of_decide_eq_true hp
   have cop := (prime.coprime_iff_not_dvd.mpr hn).pow_left v.e
-  obtain ⟨t,hit⟩ := reaches (Nat.pow_pos prime.pos) hm a v.r (by
+  obtain ⟨t,hit⟩ := reaches (q := v.p^v.e) (Nat.pow_pos prime.pos) hm a v.r (by
     rw [cop.gcd_eq_one]
     exact Nat.modEq_one)
   exact excluded_hit avoid cert hit
@@ -104,12 +104,12 @@ private structure Block where
   deriving DecidableEq
 
 private def ruleOK (b : Block) (v : Rule) : Bool :=
-  ruleCheck v.q v.r v.w && decide (v.g ∣ b.period) &&
+  (ruleCheck v.q v.r v.w && decide (v.g ∣ b.period)) &&
     (List.range (v.q+1)).all (fun d =>
       decide (d ∣ v.q → d ∣ v.g) || b.absent.any (fun z => decide (z ∣ d)))
 
 private def blockOK (b : Block) : Bool :=
-  decide (0<b.period) && b.rules.all (ruleOK b) &&
+  (decide (0<b.period) && b.rules.all (ruleOK b)) &&
     (List.range b.period).all (fun a =>
       b.rules.any (fun v => decide (a%v.g = v.r%v.g)))
 
@@ -127,7 +127,7 @@ private theorem blocked {b : Block} {a m : ℕ} (hm : 0<m)
   obtain ⟨cert,gdiv⟩ := Bool.and_eq_true_iff.mp params
   have valid : v.r<v.q ∧ v.w∈bank ∧ modulus v.w ∣ 278460*v.q ∧
       modulus v.w ∣ 278460*v.r+1+v.w.f := of_decide_eq_true cert
-  have qpos : 0<v.q := by omega
+  have qpos : 0<v.q := lt_of_le_of_lt (Nat.zero_le _) valid.1
   let G := Nat.gcd v.q m
   have hGq : G∣v.q := Nat.gcd_dvd_left _ _
   have hGm : G∣m := Nat.gcd_dvd_right _ _
