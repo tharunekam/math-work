@@ -1,0 +1,14 @@
+module
+
+public import Segment22204001Data
+public import TrialDivisors
+import Init.RCases
+
+@[expose] public section
+namespace A154258.SegmentedPrimeCover.B22204001
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+theorem check36 : (divisorPage 36).all (testPrime flags 22149704 154296) = true := by
+  rw [trial_eq36]
+  decide +kernel
+end A154258.SegmentedPrimeCover.B22204001
