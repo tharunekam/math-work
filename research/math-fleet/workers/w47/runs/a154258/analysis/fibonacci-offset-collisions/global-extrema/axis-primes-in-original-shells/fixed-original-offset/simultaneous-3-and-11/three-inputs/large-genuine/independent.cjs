@@ -1,0 +1,20 @@
+function verifyLargeTriple(root,positive){
+ function insist(x,why){if(!x)throw Error(why)}
+ function power(a,n,p){let y=1n;for(const bit of n.toString(2)){y=y*y%p;if(bit==="1")y=y*a%p}return y}
+ function gcd(a,b){while(b){const x=a%b;a=b;b=x}return a<0n?-a:a}
+ const m=BigInt(root.m),k=BigInt(root.k),T=2n**BigInt(root.n),M=m*m;insist(k>0n&&k<T&&k%2n===1n&&m===k*T+1n&&power(BigInt(root.base),(m-1n)/2n,m)===m-1n,"root Proth proof");
+ const seen=new Map;let factors=0,strong=0;for(const [d,type,b] of root.rejections){insist(!seen.has(d),"repeated displacement");seen.set(d,true);let n=M+BigInt(d),a=BigInt(b);insist(n>=3n&&a>1n&&a<n,"negative domain");
+ if(type==="factor"){insist(n%a===0n,"divisor");factors++;continue}insist(type==="strong"&&n%2n===1n,"strong format");let u=n-1n,e=0;while(u%2n===0n){e++;u/=2n}let v=power(a,u,n);insist(v!==1n&&v!==n-1n,"initial strong congruence");for(let j=1;j<e;j++){v=v*v%n;insist(v!==n-1n,"strong squaring")}strong++}
+ const bound=M+24n,f=[0n,1n];while(f.at(-1)<4n*bound)f.push(f.at(-1)+f.at(-2));const fib=f.slice(2),axes=new Set;for(let arr of [fib,fib.map(n=>n*n)])for(let i=1;i<arr.length&&arr[i]-arr[i-1]<=bound;i++)for(let j=i-1;j>=0;j--){let d=arr[i]-arr[j];if(d>bound)break;axes.add(d)}
+ let shifts=new Set;for(let t=2;f[t]*f[t]<=bound;t++){let square=f[t]*f[t];for(let i=2;i<f.length;i++){let v=f[i]+square;if(v>bound)break;if(v%2n===1n)shifts.add(v)}}
+ const actualAxes=[0,0,0],common=[0,0,0],hh=[3n,11n,27n],pairs=[[0,1],[0,2],[1,2]];for(const v of shifts){for(let j=0;j<3;j++){let d=hh[j]-v;if(M+d<3n||!d)continue;if(axes.has(d>0n?d:-d)){insist(seen.has(String(d)),"uncovered actual axis");actualAxes[j]++}}
+ for(let j=0;j<3;j++){const [a,b]=pairs[j],d=hh[a]-v;if(M+d>=3n&&d!==0n&&shifts.has(v+hh[b]-hh[a])){insist(seen.has(String(d)),"uncovered actual shared prime");common[j]++}}}
+ insist(root.m===positive.m,"positive root");let primes=new Set,edges=0;
+ for(const [s,cert]of positive.certificates){const p=BigInt(s);insist(!primes.has(s)&&p>=2n,"node");if(cert==="trial"){insist(p<100000000n,"trial bound");const n=Number(p);for(let i=2;i*i<=n;i++)insist(n%i!==0,"trial primality")}else{
+ let F=1n,qs=new Set;for(const [j,e,w]of cert){insist(primes.has(j)&&!qs.has(j)&&Number.isInteger(e)&&e>=1,"proved predecessor");qs.add(j);const q=BigInt(j),a=BigInt(w);F*=q**BigInt(e);insist(power(a,p-1n,p)===1n&&gcd(power(a,(p-1n)/q,p)-1n,p)===1n,"Pocklington congruences");edges++}insist((p-1n)%F===0n&&F*F>p,"large known part")}primes.add(s)}
+ const taken=[new Set,new Set,new Set],ct=[0,0,0];for(const {h,p,i,j}of positive.witnesses){const n=BigInt(p),pos=hh.indexOf(BigInt(h)),delta=M-n;
+ insist(pos>=0&&primes.has(p)&&n%2n===1n&&i>1&&j>1&&(f[i]%2n||f[j]%2n)&&n+f[i]+f[j]*f[j]===M+BigInt(h),"original positive equation");
+ insist(!axes.has(delta>0n?delta:-delta)&&delta!==0n,"nonaxis actual prime");[p,i,j].forEach((v,k)=>{insist(!taken[k].has(v),"witness collision");taken[k].add(v)});ct[pos]++}
+ return {root:root.m,root_digits:root.m.length,admissible_distinct_shifts:shifts.size,all_axis_magnitudes:axes.size,original_axis_residuals:actualAxes,paired_common_residuals:common,proper_factors:factors,strong_composites:strong,certified_positive_nodes:primes.size,certified_factor_edges:edges,witnesses_per_input:ct,largest_witness_digits:Math.max(0,...positive.witnesses.map(x=>x.p.length)),exit:0}
+}
+module.exports={verifyLargeTriple};
