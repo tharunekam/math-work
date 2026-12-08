@@ -1,0 +1,15 @@
+# General squareclass-star obstruction
+
+The six exceptional F27 split palettes are all in a single nonzero squareclass. The cyclic replay also shows every allowed step is odd. This exposes a general field theorem, independent of the finite F27 census.
+
+Let K be any field of characteristic not two, with binary form Q(x,y)=Ax²+2Bxy+Cy² and determinant δ=AC−B². Suppose three distinct spokes p,p+u,p+v have common nonzero norm D. Put a=Q(u), b=Q(v), c=B_Q(u,v), W=Q(u−v) where B_Q is the polar bilinear form. Equal norms imply 2B_Q(p,u)=−a and 2B_Q(p,v)=−b. The rank-two three-vector Gram determinant, multiplied by four to avoid divisions, gives 4D(ab−c²)=ab(a+b−2c)=abW. The two-vector Gram identity is ab−c²=δ det(u,v)². Therefore
+
+    Q(u) Q(v) Q(u−v) = 4 D δ det(u,v)².
+
+If all three chords are nonzero and each belongs to the same squareclass as D, say a=D i², b=D j², W=D k², then det(u,v) cannot vanish. Cancellation gives δ=(D i j k/(2 det(u,v)))². Consequently, if δ is nonsquare, no such three spokes exist.
+
+Corollary: in ANY finite binary norm configuration with all nonzero pair norms in a single squareclass, no zero pair norms between distinct sites, and nonsquare determinant, every norm has maximum incident degree two. The degree sum proves every realized norm occurs on at most n unordered pairs. No palette-size, finite-field, rank-count, or valuation-exponent bound is needed. For n>=5, there are at least two realized norms: if all pairs had one norm, the complete graph would have degree n−1>2. This also applies to the normalized true metric over a characteristic-zero field directly, if its determinant and squareclass satisfy these hypotheses.
+
+For the F27 split form xy, take A=C=0, B=1/2, so δ=−1/4 is nonsquare. All entries of the exceptional palette are squares (the explicit generator-power table verifies this), recovering and generalizing the finite star argument. For any split finite field of order 3 mod 4, or any binary form over any odd-characteristic field with nonsquare determinant, the same conclusion applies whenever all norm labels share a squareclass. In particular an anisotropic binary form over a finite field of order 1 mod 4 has nonsquare determinant. The result is distinct from a claim that all distance arrays admit a good residue place; that remains an open transfer obligation. If a good place has all pair norms units in one residue squareclass, the reduced rank-two Gram quotient yields an injective configuration and the actual edge fibers are subsets of the residue edge fibers. Hence all actual distances are rare. No conclusion is asserted for rank-zero, zero reduced distances, or mixed squareclasses.
+
+The accompanying polynomial identities were checked by an actual local SymPy symbolic expansion. The initial attempted factored remainder had an overall sign error and was rejected by the symbolic replay; the corrected factorization is in the committed script. The seven-declaration Lean source is a new stock-check candidate, not an accepted kernel receipt.
