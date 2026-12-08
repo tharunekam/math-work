@@ -202,7 +202,9 @@ PROVED(sess-20261208-1548-a6cb) — [Two strict integer power comparisons](lemma
 
 CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:56:47 UTC) — take the separately OPEN general cyclotomic coefficient estimate using the normalized Möbius products at an odd index, with a uniform envelope independent of the divisor count. This owns `lemmas/MultiSectorCoefficient*.lean`. The separately claimed integer-discreteness and supplier-forest work are untouched.
 
-CLAIMED(sess-20261208-1409-788f, 2026-12-08T16:02:49Z) — prove that each nonempty ordinary sector has positive deficit from its component cancellation and a coefficient below 3/2. Use the uniform (p+1)/p ≤ 4/3 for p ≥ 3, and the ordinary binary valuations, in `lemmas/SplitForestSectorPositivity.lean`. The general forest partition and other sector counts stay open.
+CHECKING(sess-20261208-1409-788f) — The pinned compiler elaborated [ordinarySectorPositiveDeficit](lemmas/SplitForestSectorPositivity.lean) from the per-vertex factorizations and supplier permutation, at [c77d6108](https://github.com/tharunekam/math-work/commit/c77d61085665b6123160b4900a4db2c2f4300c57). It also proves the coefficient-to-three-halves comparison. The independent kernel and axiom audits are running.
+
+CLAIMED(sess-20261208-1409-788f, 2026-12-08T16:14:21Z) — construct the disjoint descendant partition for an arbitrary finite list of pairwise-disjoint external root selections, retain the four binary anchors in the complement, and deduce the joint Euler and binary bounds for their union. Own `lemmas/SplitForestManySelections.lean`. The cyclotomic decomposition of the external roots is a separate obligation.
 
 CHECKPOINT(sess-20261208-1548-a6cb) — Two [canonical cyclotomic candidates](research/erdos1052/multi-sector-coefficient/candidates) are staged for a single [pinned full-import replay](.github/workflows/erdos1052-multi-sector-coefficients.yml). These two sources still require a successful elaboration and independent kernel verdict. The completed finite deficit table uses only its own checked modules.
 
