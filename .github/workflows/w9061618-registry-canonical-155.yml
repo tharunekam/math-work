@@ -1,0 +1,44 @@
+name: Reconcile the 155 publisher entries with upstream Git trees
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - '.github/workflows/w9061618-registry-canonical-155.yml'
+      - 'research/math-fleet/workers/w9061618/publication/registry-audit/compare.py'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      CANONICAL: 52477c582f8a1cbd78e47c422444e2feba002ab9
+      REGISTRY: 51ac54fcdd259db42f6efca2fd58279317f33795
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: verification-script
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/registry-audit/compare.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 51ac54fcdd259db42f6efca2fd58279317f33795
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 52477c582f8a1cbd78e47c422444e2feba002ab9
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Compare exact registered paths and Git blobs
+        run: python3 -I verification-script/research/math-fleet/workers/w9061618/publication/registry-audit/compare.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: registry-canonical-155
+          path: registry-canonical.json
