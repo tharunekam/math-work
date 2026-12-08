@@ -104,12 +104,12 @@ function normalizedCircleCharts(rows,size,regularThreshold){
   return {continuous:[...forms.values()],discrete:[...discrete.values()]};
 }
 
-function sixSmallHosts(census){
+function sixSmallHosts(census,pinnedCount=6){
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),mod=(a,n)=>(a%n+n)%n;
   const hosts=new Map();
   function add(N,pins){
     const O=pins[0];pins=pins.map(x=>mod(x-O,N));const d=pins.reduce(gcd,N);
-    N/=d;pins=pins.map(x=>x/d);if(new Set(pins).size!==6)return;
+    N/=d;pins=pins.map(x=>x/d);if(new Set(pins).size!==pinnedCount)return;
     let best=null;
     for(let k=1;k<N;k++)if(gcd(k,N)===1)for(const anchor of pins){
       const label=pins.map(x=>mod(k*(x-anchor),N)).sort((a,b)=>a-b).join(",");
@@ -128,7 +128,8 @@ function sixSmallHosts(census){
   return [...hosts.values()].sort((a,b)=>a.N-b.N||a.pins.join(",").localeCompare(b.pins.join(",")));
 }
 
-function projectedSixHigh(N,pins,q){
+function projectedSixHigh(N,pins,q,pinnedCount=6){
+ if(pins.length!==pinnedCount)throw Error("wrong host size");
  function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
  const phi=Array.from({length:N},(_,i)=>i+1).filter(i=>gcd(i,N)===1).length;
  const exp=8*phi+2,F=1n<<BigInt(exp);let odd=N;while(!(odd%2))odd/=2;
@@ -148,10 +149,10 @@ function projectedSixHigh(N,pins,q){
  const grades=[];
  for(let u=1;u<=N/2;u++)if(gcd(u,N)===1){
    const B=pins.map(i=>host[i*u%N]),old=[];
-   for(let i=0;i<6;i++)for(let j=0;j<i;j++){const v=d(B[i],B[j]);if(!old.includes(v))old.push(v);}
-   if(old.length!==q||old.includes(0n))throw Error("expected six chords");
+   for(let i=0;i<pinnedCount;i++)for(let j=0;j<i;j++){const v=d(B[i],B[j]);if(!old.includes(v))old.push(v);}
+   if(old.length!==q||old.includes(0n))throw Error("unexpected old chord count");
    const bank=new Map();
-   for(let a=0;a<6;a++)for(let b=a+1;b<6;b++)for(let c=b+1;c<6;c++){
+   for(let a=0;a<pinnedCount;a++)for(let b=a+1;b<pinnedCount;b++)for(let c=b+1;c<pinnedCount;c++){
      const T=B[b][1]-B[a][1],U=B[b][0]-B[a][0],V=B[c][1]-B[a][1],W=B[c][0]-B[a][0];
      const D=mod(T*W-U*V);if(!D)throw Error("singular triple");
      const E=power(D,p-2n,p);
@@ -166,7 +167,7 @@ function projectedSixHigh(N,pins,q){
    const sites=[...bank.values()];let max=0,nodes=0;
    function expand(chosen,next,used){
      nodes++;max=Math.max(max,chosen.length);
-     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&max<10;i++){
+     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&(pinnedCount!==6||max<10);i++){
        const x=next[i],needed=[...used,...x.colors];for(const y of chosen){const a=d(x.point,y.point);if(!old.includes(a))needed.push(a)}
        const colors=[...new Set(needed)];if(colors.length<=8-q)expand([...chosen,x],next.slice(i+1),colors);
      }
