@@ -5,12 +5,13 @@ on:
     paths:
       - .github/workflows/w50-f25-small-leaves.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicSmallCharts.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/split-small-chart-kernel.py
 permissions:
   contents: read
 jobs:
   leaves:
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 65
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -32,13 +33,20 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           git rev-parse HEAD | tee receipt/commit.txt
           lean --version | tee receipt/lean-version.txt
-          cp research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicSmallCharts.lean .
-          sha256sum FiveAdicSmallCharts.lean | tee receipt/source-sha256.txt
-          echo '+ lean -j1 -o FiveAdicSmallCharts.olean FiveAdicSmallCharts.lean' | tee receipt/command.txt
-          lean -j1 -o FiveAdicSmallCharts.olean FiveAdicSmallCharts.lean 2>&1 | tee receipt/lean.log
-          python research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py FiveAdicSmallCharts.lean receipt/lean.log
-          echo 'exit 0' | tee receipt/exit.txt
-          sha256sum FiveAdicSmallCharts.olean | tee receipt/object-sha256.txt
+          root="$GITHUB_WORKSPACE/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          receipt="$GITHUB_WORKSPACE/receipt"
+          sha256sum "$root/incidence/real-metric-orders/FiveAdicSmallCharts.lean" > "$receipt/original-source.sha256"
+          python "$root/checks/split-small-chart-kernel.py" "$root/incidence/real-metric-orders/FiveAdicSmallCharts.lean" "$RUNNER_TEMP/small-charts" > "$receipt/modules.txt"
+          cd "$RUNNER_TEMP/small-charts"
+          export LEAN_PATH="$PWD"
+          while read -r module; do
+            echo "+ lean -j1 -s 65536 -o $module.olean $module.lean" | tee -a "$receipt/commands.txt"
+            lean -j1 -s 65536 -o "$module.olean" "$module.lean" 2>&1 | tee "$receipt/$module.log"
+            python "$root/checks/audit_lean_log.py" "$module.lean" "$receipt/$module.log"
+            sha256sum "$module.lean" "$module.olean" >> "$receipt/kernel-objects.sha256"
+            echo "$module exit 0" >> "$receipt/commands.txt"
+          done < "$receipt/modules.txt"
+          echo 'exit 0' | tee "$receipt/exit.txt"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
