@@ -79,7 +79,7 @@ theorem five_diameter_nonantipodal_data (S : Finset Plane) (size : S.card=13) (D
   have small : 2*(units T O / units T O).card<3*(units T O).card := by omega
   have live : T.Nonempty := ⟨_,hx⟩
   have odd := odd_diameter_quotient pos circle live small (fun p hp q hq=>upper p (sub hp) q (sub hq))
-    (by linarith [lt_of_le_of_ne tri off] : D<2*R)
+    (lt_of_le_of_ne (by linarith only [tri]) off)
   have period : (units T O / units T O).card=13 := by
     by_contra ne
     have twelve : (units T O / units T O).card=12 := by omega
