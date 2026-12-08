@@ -14,7 +14,7 @@ theorem actual_majority_progression_affine {G H : Type*} [AddCommGroup G] [AddCo
     ∃ slope : H, ∀ i∈R, f (base+i•step)=f base+i•slope := by
   classical
   let φ := localQuadValue S f
-  have mark (i : ℕ) (hi : i∈R) : S := ⟨base+i•step,sites i hi⟩
+  let mark (i : ℕ) (hi : i∈R) : S := ⟨base+i•step,sites i hi⟩
   have covered (t : ℕ) (ht : t≤m) : ∃ w : FiberQuad S, w.input=t•step := by
     obtain ⟨a,ha,b,hb,c,hc,d,hd,eq⟩ := majority_diameter_four_difference pos R zero top cap large t ht
     let W : FiberQuad S := ⟨mark a ha,mark b hb,mark c hc,mark d hd⟩
