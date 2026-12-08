@@ -1,0 +1,175 @@
+{
+  "PackedHelpers": {
+    "path": "local-certificates/BoundedThirteen.lean",
+    "sha": "c58330b50df35ff8a561f04ae17e83a27aff3d2a015e6d6865a4f0f3fcf48b8e",
+    "needs": [],
+    "decls": [
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "kind": "prefix"
+  },
+  "LocalRules": {
+    "path": "local-certificates/LocalRules.lean",
+    "sha": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.copy",
+      "W402.LongestPath.Fixed.LocalCertificate.split"
+    ]
+  },
+  "Resolution": {
+    "path": "sat-spanning/Resolution.lean",
+    "sha": "dd7594d4f854f0ce3ce7e7a28dac22fbce65f07806b729a76ab73c7998e157ee",
+    "needs": [],
+    "decls": [
+      "W9061608.GraphResolution.consume_sound",
+      "W9061608.GraphResolution.row_sound",
+      "W9061608.GraphResolution.refutation"
+    ]
+  },
+  "Structural": {
+    "path": "structural-core/Structural.lean",
+    "sha": "f46965eb83aed15a3ccf2472c306b0e1b65b162a92b9a4fa8e5fc228cb27b081",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W9061608.StructuralCore.suffices_on_normalized_graphs"
+    ],
+    "seconds": 900
+  },
+  "EmbeddedCore": {
+    "path": "structural-core/EmbeddedCore.lean",
+    "sha": "c61bb5a51d7c4598f4d8fe7d29891759776293acd896fb5fa870243258d42899",
+    "needs": [
+      "Structural"
+    ],
+    "decls": [
+      "W9061608.StructuralCore.HasCore.mono",
+      "W9061608.StructuralCore.embedded_core"
+    ]
+  },
+  "LongestGeometry": {
+    "path": "sat-exposed/LongestGeometry.lean",
+    "sha": "be4c91979809b9406cd323beb3747617c03588700a846247e9e5c202bbb83f7f",
+    "needs": [
+      "PackedHelpers",
+      "LocalRules",
+      "Resolution"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.LongestGeometry.reason_sound",
+      "W9061608.GraphResolution.LongestGeometry.exclude_path",
+      "W9061608.GraphResolution.LongestGeometry.force_cycle"
+    ]
+  },
+  "CoreTransfer": {
+    "path": "structural-core/CoreTransfer.lean",
+    "sha": "18642a54cccff59404ea966fc1a719e227d2dcc3de81898d2271387266867438",
+    "needs": [
+      "EmbeddedCore",
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.StructuralCore.dyadic_of_bounded_paths"
+    ]
+  },
+  "Order3": {
+    "path": "sat-exposed/Order3.lean",
+    "sha": "f5c1f27e52181ea3e010be94a5b08cb72871f8e67522d8e78acc6bff55ac2fdb",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed3.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order4": {
+    "path": "sat-exposed/Order4.lean",
+    "sha": "102649ba3e75beb4a779511bb02c127c6f8f9f72a897346f1b9a059a16b922be",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed4.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order5": {
+    "path": "sat-exposed/Order5.lean",
+    "sha": "e2b57b5ef977aa71af7e60eb55886d6442a9782e5769cbb834d9bbac3db91c29",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed5.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order6": {
+    "path": "sat-exposed/Order6.lean",
+    "sha": "03a3ccf0f12d6205cc8bf3bd8b324dbe05d686e0ebbc9a47e2f93334898cedb8",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed6.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order7": {
+    "path": "sat-exposed/Order7.lean",
+    "sha": "8799fd684e608d8764e8bc4061c45da453dac9a8d4c1d43809afadc6503b9316",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed7.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order8": {
+    "path": "sat-exposed/Order8.lean",
+    "sha": "a09482c2c72762f5b8d964ce5e93d1fa5298eb87ac5e021281a557abc54cf563",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed8.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "Order9": {
+    "path": "sat-exposed/Order9.lean",
+    "sha": "528c94b8b6118bf4b2c7b06acc4cd1d0017a0c71e661ba8963d75c5d3151eb17",
+    "needs": [
+      "LongestGeometry"
+    ],
+    "decls": [
+      "W9061608.GraphResolution.Exposed9.graph_obstruction"
+    ],
+    "seconds": 180
+  },
+  "ThroughNine": {
+    "path": "structural-core/ThroughNine.lean",
+    "sha": "6e2d579ab71a0541f1371086358bfff638f50e2746ec683a53c3a91f207dfef0",
+    "needs": [
+      "CoreTransfer",
+      "Order3",
+      "Order4",
+      "Order5",
+      "Order6",
+      "Order7",
+      "Order8",
+      "Order9"
+    ],
+    "decls": [
+      "W9061608.StructuralCore.through_nine"
+    ]
+  }
+}
