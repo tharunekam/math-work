@@ -203,7 +203,7 @@ export function screenInterval(parent,lo,hi) {
  const extra=filterIndices(primes,primeRulesComplement(3000));
  const fallback=[],linearCounts={};
  for(const k of extra.survive){const w=linearWitness(278460n*BigInt(k)+1n);if(w)linearCounts[w[0]]=(linearCounts[w[0]]||0)+1;else fallback.push(k);}
- const last=fallback.map(k=>[k,findNested(k,250,250)]);
+ const last=fallback.map(k=>[k,findNested(k,250,250)||findNested(k,2000,2000)]);
  return {lo:String(lo),hi:String(hi),canonical:indices.length,initialCounts:first.counts,
    afterFirst:first.survive.length,afterPrimality:primes.length,afterComplement:extra.survive.length,
    linearCounts,afterLinear:fallback.length,explicit:last,uncovered:last.filter(x=>!x[1]).map(x=>x[0])};
