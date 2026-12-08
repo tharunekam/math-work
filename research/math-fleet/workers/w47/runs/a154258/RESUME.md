@@ -1,3 +1,7 @@
+## December 8, 23:38 UTC — exact original theorem through 10,004,000
+
+Stock Linux Lean 4.33.1 checked `A154258.SegmentedPrimeCover.represent_10004000` with the original `Nat.Prime`, oddness, Fibonacci indices and parity, covering 10,003,996 inputs. The strict terminal check took 10.153 seconds and printed only propext, Classical.choice and Quot.sound. The release verifier independently matched all 489 numerical modules, 60 intervals, joined range, and terminal source/receipt against d9a54c2530e7e4db06e5a99adacc5248b2bf0256. It also checked the exposed `uniform_budget_from_range` bridge. Independent native Windows run 48185532694 remains under observation. The unbounded conjecture is open.
+
 ## December 8, 23:32 UTC — midpoint rigidity proof tree, signed submissions and independent native checks
 
 Two stock runs accepted W9061634’s repair of the final W100 midpoint-rigidity leaf. The 14 leaves and eight reductions have individual accepted proofs, with all 21 child signatures linked at b1778facdf3442423ff64e217f59b6a3b0a7b514. The original source is due to JD Jones and the W100 packaging. Clean fork 0e7338109bacb5fd37ecf50a74084c74c7f01a40 contains the single corrected leaf. Original publisher intake PR 665 and clean-tree replay 48186972845 are in progress. A separate direct Lean proof composes the canonical root type with every leaf at 9008185b2108e9119991b8d119e2656b71de2b80. Integrated job 48187104568 is pending. Check both the signed ledger and canonical tree for publication.
