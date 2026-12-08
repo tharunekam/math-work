@@ -1,0 +1,57 @@
+{
+  "module": "SunNormSequence",
+  "source_sha256": "f44a1b9f6cfd20b825e88a5b7e040dcd540becb8c64564426927ff66d5892038",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:30:29.307194+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunNormSequence\n#print axioms SunNormSequence.shift\n#print axioms SunNormSequence.shift_nine_halves\n#print axioms SunNormSequence.missing\n#print axioms SunNormSequence.injective_coordinate\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 20.26
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunNormSequence.olean",
+        "SunNormSequence.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 19.63
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunNormSequence"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 30.64
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunNormSequence.shift' depends on axioms: [propext, Quot.sound]\n'SunNormSequence.shift_nine_halves' depends on axioms: [propext, Quot.sound]\n'SunNormSequence.missing' depends on axioms: [propext, Quot.sound]\n'SunNormSequence.injective_coordinate' depends on axioms: [propext]\n",
+      "stderr": "",
+      "seconds_with_queue": 32.36
+    }
+  ],
+  "olean_sha256": "35df341e29770cf06b9ee4b402e6014756e96fc617c5ae71c679ceee97c5d7ef"
+}
