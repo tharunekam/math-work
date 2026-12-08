@@ -1,0 +1,5 @@
+# Uniform original-interval polynomial phase partitions
+
+For every integer degree d, the actual Fejér and positive-shift recurrence at degree d+1 has horizon at most Q^(2^(6d+8)) for Q≥2. The explicit overlap loss, shift-product cap and terminal denominator, for starting scale A≤Q^e, each have budget Q^((e+4)8^d). The leading factorial obeys (d+1)!≤Q^(8^(d+1)). Taking D=8^(d+1), the candidate multiplier is at most Q^(3D) and the full horizon is at most Q^((3d+4)D+3)≤Q^(4D²). Since 6d+8≤2^(d+3), the exact registered induction step in CubicFreezing applies in every degree. The result partitions every original integer site into disjoint ordinary APs on which the real polynomial phase differs by at most epsilon from one unit scalar, guaranteeing lengths at least N^(2^(-2^(d+4))).
+
+1620 integer exponent-ledger checks over degrees 0–89. This closes the variable-degree freezing interface used after localization, without assuming a higher-dimensional inverse theorem. The positive-density all-k localization and the canonical Lean verdict are still separate dependencies.
