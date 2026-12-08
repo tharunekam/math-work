@@ -69,6 +69,37 @@ theorem no_opposite (A : Finset Plane) (large : 4≤A.card) {q Q : ℝ} (qpos : 
   exact fourth_site_impossible qpos (sqDist_pos ne₂) (sqDist_pos ne₃)
     (sqDist_pos ne₁) aa bb rr mid
 
+/-- A frequent edge length supplies three actual neighbours at a common pin.
+This is stated with the upstream unordered pair multiplicity. -/
+theorem frequent_pin (A : Finset Plane) {d : ℝ} (many : A.card<pairMultiplicity A d) :
+    ∃ p∈A, ∃ x∈A, ∃ y∈A, ∃ z∈A, x≠y ∧ x≠z ∧ y≠z ∧
+      dist p x=d ∧ dist p y=d ∧ dist p z=d := by
+  classical
+  let E := A.offDiag.filter fun e => dist e.1 e.2=d
+  let N (p : Plane) := A.filter fun x => dist p x=d
+  have pin : ∃ p∈A, 2<(N p).card := by
+    by_contra! low
+    have count : E.card=∑ p∈A, (E.filter (fun e => e.1=p)).card :=
+      card_eq_sum_card_fiberwise (fun e he => (mem_offDiag.mp (mem_filter.mp he).1).1)
+    have bound (p : Plane) (hp : p∈A) : (E.filter (fun e => e.1=p)).card≤2 := by
+      apply le_trans _ (low p hp)
+      apply card_le_card_of_injOn Prod.snd
+      · intro e he
+        obtain ⟨ee,ep⟩ := mem_filter.mp he
+        obtain ⟨ea,dist'e⟩ := mem_filter.mp ee
+        exact mem_filter.mpr ⟨(mem_offDiag.mp ea).2.1,ep ▸ dist'e⟩
+      · intro e he f hf eq
+        exact Prod.ext ((mem_filter.mp he).2.trans (mem_filter.mp hf).2.symm) eq
+    have ordered : E.card ≤ 2*A.card := calc
+      E.card = _ := count
+      _ ≤ ∑ _p∈A, 2 := sum_le_sum bound
+      _ = _ := by simp [Nat.mul_comm]
+    exact many.not_ge (Nat.div_le_of_le_mul ordered)
+  obtain ⟨p,hp,three⟩ := pin
+  obtain ⟨x,hx,y,hy,z,hz,hxy,hxz,hyz⟩ := two_lt_card.mp three
+  exact ⟨p,hp,x,(mem_filter.mp hx).1,y,(mem_filter.mp hy).1,z,(mem_filter.mp hz).1,
+    hxy,hxz,hyz,(mem_filter.mp hx).2,(mem_filter.mp hy).2,(mem_filter.mp hz).2⟩
+
 /-- Encode each ordered realizing pair by its pin and one of two directions.
 If two distinct sites have the same code at a pin, they must be opposite
 there, which is impossible at the second distance. -/
@@ -105,6 +136,7 @@ theorem rare_of_two_directions (A : Finset Plane) (large : 4≤A.card) {d Q : �
 #print axioms midpoint_identity
 #print axioms double_square
 #print axioms fourth_site_impossible
+#print axioms frequent_pin
 #print axioms no_opposite
 #print axioms rare_of_two_directions
 end Erdos132.SecondDirection
