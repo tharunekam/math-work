@@ -1,0 +1,27 @@
+name: Authenticate five previously merged official proof verdicts and attribution
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-historical-official-verdicts.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w852/verification/historical-dec03-dec04/
+          persist-credentials: false
+      - name: Verify original ZIP digests, verdicts and credit on the public ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w852/verification/historical-dec03-dec04/original-verdicts.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: five-official-archive-verdicts-and-credit
+          path: official-originals/
+          if-no-files-found: error
