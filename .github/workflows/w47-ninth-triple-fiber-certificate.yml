@@ -1,0 +1,41 @@
+name: Certify mixed 7 by 11 by 37 fibers over every residual prime
+on:
+  push:
+    branches: [verification/w47-ninth-triple-fiber-certificate]
+    paths: ['.github/workflows/w47-ninth-triple-fiber-certificate.yml']
+permissions:
+  contents: read
+jobs:
+  certificate:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [1,3]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 87d3e73a83982992a9daf90de2006528a55409a0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/cross-difference-fiber-certificate.py
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/triple-7-11-37-initial-orders.json
+      - name: Install the pinned polynomial arithmetic library in an isolated environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fiber-arithmetic"
+          "$RUNNER_TEMP/fiber-arithmetic/bin/python" -m pip install --only-binary=:all: python-flint==0.8.0
+      - name: Evaluate cross-resultants and prove the fiber maxima
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/fiber-arithmetic/bin/python" -I research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/cross-difference-fiber-certificate.py "$MODE" receipt.json
+          cat receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mixed-triple-mode-${{ matrix.mode }}
+          path: receipt.json
+          retention-days: 90
