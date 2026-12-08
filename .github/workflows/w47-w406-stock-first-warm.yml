@@ -1,0 +1,84 @@
+name: Check original W406 first member with its unchanged stock prerequisite
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-w406-stock-first-warm.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: windows-2025
+    timeout-minutes: 300
+    steps:
+      - name: Preserve original file bytes and long Git paths
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4ee9e1aacb20d443351aa3a7d1b6fb840eed150b
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/publication/w406-original-four/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: c667c3e034d95e2b2e7b5fa896179eb3128bc407
+          fetch-depth: 2
+          path: submission
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the pinned complete Mathlib cache for the original proof imports
+        working-directory: formal
+        run: lake exe cache get
+      - name: Run unmodified stock checker for member one after the signed parent build
+        run: python -I -X utf8 'work/research/math-fleet/workers/w47/runs/a154258/publication/w406-original-four/verify-first-warm.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-w406-c667c3e0-first-warm-stock
+          path: results/
+          retention-days: 30
