@@ -31,10 +31,9 @@ theorem keep_all_large_original_atoms {I G V : Type*} [Fintype I] [DecidableEq I
   classical
   let good (x : I → G) := t^(Fintype.card I) ≤ (S.filter (fun y => label y=label x)).card
   have cut := all_small_original_atoms_cost S label t invariant
-  have total := Finset.filter_card_add_filter_neg_card_eq_card good S
-  simpa only [good,not_le] using (show S.card ≤ (S.filter good).card +
-      Fintype.card I*(Fintype.card G)^(Fintype.card I-1)*(t-1) from by
-    rw [← total]
-    exact Nat.add_le_add_left (by simpa only [good,not_le] using cut) _)
+  have total := Finset.card_filter_add_card_filter_not (s := S) good
+  change S.card ≤ (S.filter good).card + _
+  rw [← total]
+  exact Nat.add_le_add_left (by simpa only [good,not_le] using cut) _
 
 end OMA.OriginalRectangleMass
