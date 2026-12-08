@@ -1,0 +1,133 @@
+name: Stock-check the exact Mordell k=82 submission
+on:
+  push:
+    branches: [research/math-fleet/w9061600]
+    paths:
+      - 'research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean'
+      - '.github/workflows/w9061600-mordell82-stock.yml'
+permissions:
+  contents: read
+env:
+  TARGET: proofs/oeis-a075788.R1.H3.R1.H2.lean
+jobs:
+  lint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061600/
+            research/lefttosolve/oeis-a271648/checker/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0378a586ab8232cd612dd5b256201062dc8fd294
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /statements/oeis-a075788.lean
+            /reductions/oeis-a075788.R1.lean
+            /reductions/oeis-a075788.R1.H3.R1.lean
+      - name: Recreate the submitted bytes and run canonical lint
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/proofs receipt
+          node "work/research/math-fleet/workers/w9061600/verification/assemble.mjs" >recreated.lean
+          cmp recreated.lean "work/research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean"
+          cp recreated.lean "canonical/$TARGET"
+          test "$(git -C canonical rev-parse HEAD)" = "0378a586ab8232cd612dd5b256201062dc8fd294"
+          test "$(git hash-object canonical/reductions/oeis-a075788.R1.H3.R1.lean)" = "48c414dd3e2b17cad1f25239cd121e8cb682e5da"
+          git -C work rev-parse HEAD >receipt/worker-commit
+          git -C canonical rev-parse HEAD >receipt/canonical-base
+          sha256sum "canonical/$TARGET" | tee receipt/source.sha256
+          cp "canonical/$TARGET" receipt/Solution.lean
+          cd canonical
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../receipt/lint.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mordell82-exact-lint
+          path: receipt/
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061600/
+            research/lefttosolve/oeis-a271648/checker/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0378a586ab8232cd612dd5b256201062dc8fd294
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /statements/oeis-a075788.lean
+            /reductions/oeis-a075788.R1.lean
+            /reductions/oeis-a075788.R1.H3.R1.lean
+      - name: Recreate the submitted bytes and run canonical lint
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/proofs receipt
+          node "work/research/math-fleet/workers/w9061600/verification/assemble.mjs" >recreated.lean
+          cmp recreated.lean "work/research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean"
+          cp recreated.lean "canonical/$TARGET"
+          test "$(git -C canonical rev-parse HEAD)" = "0378a586ab8232cd612dd5b256201062dc8fd294"
+          test "$(git hash-object canonical/reductions/oeis-a075788.R1.H3.R1.lean)" = "48c414dd3e2b17cad1f25239cd121e8cb682e5da"
+          git -C work rev-parse HEAD >receipt/worker-commit
+          git -C canonical rev-parse HEAD >receipt/canonical-base
+          sha256sum "canonical/$TARGET" | tee receipt/source.sha256
+          cp "canonical/$TARGET" receipt/Solution.lean
+          cd canonical
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../receipt/lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the registered compiler and dependencies
+        run: |
+          set -euo pipefail
+          inst=work/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $inst" | sha256sum -c -
+          bash "$inst" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version.txt
+          lake exe cache get >../receipt/cache.log 2>&1 || { tail -40 ../receipt/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unmodified upstream checker with its exact theorem and kernel audit
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/receipt"
+          echo "bash tools/check.sh $TARGET $out/verdict.json" | tee "$out/command.txt"
+          rc=0
+          bash tools/check.sh "$TARGET" "$out/verdict.json" >"$out/checker.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/exit-status.txt"
+          cat "$out/checker.log" "$out/verdict.json"
+          test "$rc" -eq 0
+          jq -e '.ok and .verdict == "accepted" and (.errors|length) == 0 and .theorem == "OMA.solution"' "$out/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mordell82-exact-stock-455
+          path: receipt/

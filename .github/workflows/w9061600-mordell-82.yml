@@ -47,20 +47,17 @@ jobs:
           lake env lean -j1 -DElab.async=false -o CubicOrder.olean CubicOrder.lean 2>&1 | tee ../receipt/cubic-order.log
           if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' ../receipt/cubic-order.log; then exit 1; fi
           sha256sum "$cub" >../receipt/cubic-order-sha256
-          for mod in CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge QuadraticUnits SmallNormDescent Coprime82; do
+          failed=0
+          for mod in Elementary CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge QuadraticUnits SmallNormDescent UnitExclusion Coprime82; do
             cp "../work/research/math-fleet/workers/w9061600/research/$mod.lean" "$mod.lean"
-            LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" "$(elan which lean)" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipt/$mod.log"
-            if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' "../receipt/$mod.log"; then exit 1; fi
+            if ! LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" "$(elan which lean)" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" >"../receipt/$mod.log" 2>&1; then
+              echo "$mod failed" >&2
+              failed=1
+            fi
+            cat "../receipt/$mod.log"
+            if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' "../receipt/$mod.log"; then failed=1; fi
           done
-          src=../work/research/math-fleet/workers/w9061600/research/Elementary.lean
-          sha256sum "$src" | tee ../receipt/source
-          cp "$src" Elementary.lean
-          for name in residues common_divisor_eq_one coprime_coordinates unweighted_cube positive_unit_coefficient negative_unit_coefficient negative_integral_point; do
-            echo "#print axioms Mordell82.$name" >> Elementary.lean
-          done
-          lake env lean -j1 -DElab.async=false Elementary.lean 2>&1 | tee ../receipt/lean.log
-          test "$(grep -c 'depends on axioms:\|does not depend on any axioms' ../receipt/lean.log)" = 7
-          if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' ../receipt/lean.log; then exit 1; fi
+          test "$failed" -eq 0
           git -C ../work rev-parse HEAD >../receipt/commit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
