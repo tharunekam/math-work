@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Prioritize unrestricted polynomial improvement via dense labels and rough directions or growing-length modular expansion. New near-saturation logarithmic improvement for low-totient moduli is written only. Parent unmerged; file H1 only after exact canonical prerequisite and current stock and signed priority recheck. Monitor native jobs.",
+  "next_mathematical_goal": "Prioritize unrestricted polynomial improvement, dense labels and rough directions or growing-length modular expansion. Digit-box finite-field lift gives near-linear matching only for explicit structured families; no small-cost unrestricted partition established. Parent unmerged; file H1 only after exact canonical prerequisite and current stock and signed priority recheck. Monitor native jobs.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -3181,6 +3181,105 @@
     "lease": "Operations and legacy paths on main absent; branch search did not resolve live registry, no mutation. Local CLAIM retained.",
     "priority": "No new signed priority; canonical parent absent, H1 gated",
     "local_lean": "not on PATH",
+    "root_proved": false
+  },
+  "digit_box_kakeya": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_NATIVE_PYTHON_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/DigitBoxKakeya.md",
+    "proof_commit": "e6a7f3a3bfc984ffeb7a291dbc2d25a3e73b3c68",
+    "proof_blob": "ff056b57399042bfd708a7aa1cbf8f9777549524",
+    "checker": "erdos711/kakeya/check_digit_box.py",
+    "checker_commit": "1481217eabe815c2cd63a775d75581230d2663ae",
+    "checker_blob": "5ab9193dd194a1bbac0fd1a6e36f7e94d3177abc",
+    "checker_sha256": "73c2f26b7365eb5146054c960305cfa51ee6363c470f781cc84be4d74043bd55",
+    "receipt": "erdos711/kakeya/digit-box-receipt.json",
+    "receipt_commit": "88d0e454da644c09fe675149f54e791bbb3591dd",
+    "receipt_blob": "86b514fa551ccebf6ed9ccefbdf08c93a7706cda",
+    "receipt_sha256": "cffee48674ee8d20c39b2b148372f0502e18b5121a3b001c85e822c976157922",
+    "counts": {
+      "collision_families": 59,
+      "exact_probability_rows": 480,
+      "expectation_checks": 60,
+      "failures": 0,
+      "families": 92,
+      "field_cardinality_checks": 5254,
+      "full_digit_checks": 105460,
+      "full_field_lines": 13438,
+      "negative_controls": 1,
+      "negative_start_families": 92,
+      "projective_multiplicity_checks": 6532,
+      "shear_average_checks": 537,
+      "shear_cover_checks": 150,
+      "signed_endpoint_checks": 67616
+    },
+    "replay": "Two byte-identical local native Python runs; immutable checker and receipt fetched and Git blob hashes equal native source and output. Finite tests cover signed mixed radices, huge offsets, normalization and projective collisions; not a kernel check.",
+    "theorem": "For mixed-radix directions d=a_d w_h+sum v_di w_i, a_d nonzero mod prime p, (p-1)|v_di|<B_i, g_d=prod(1-(p-1)|v_di|/B_i), normalized projective multiplicity mu, every arbitrary-phase union of p-term rows satisfies |A|>=p sum g_d/(2^(h+2)(h+1)! mu). If sum carry probabilities<=1/2 and p>=2^(h+3)(h+1)! mu then Hall matching. Explicit family h>=3 with n asymp p^(2h+1), m asymp p^(h+1), width O_h(n^(1+1/(2h+1))). With growing h, m=n^(1/2-o(1)), length n^o(1) along explicit sequence. Exact gap lift transfers to sufficiently large cyclic modulus. No unrestricted polynomial improvement; root open.",
+    "root_proved": false
+  },
+  "latest_digit_box_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "reviews": 0,
+      "mergeable": false,
+      "base": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+      "comparison": "not rerun; normalized mergeability not proof of conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued job 147349618042",
+      "48045662691": "queued job 147406043979",
+      "47804704735": "completed success job 146579505285; prior native result",
+      "47803094931": "completed success job 146573953681; historical priority read",
+      "47812037002": "completed failure; logs show check child failure; already superseded by archived repaired stock run 47970688484",
+      "47810698646": "completed failure, logs show omega errors at lines 61 and 64; replacement signed-spacing run 48029225853 still queued"
+    },
+    "endpoint_replays": {
+      "primary": {
+        "source_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+        "byte_equal": true,
+        "configurations": 375,
+        "progression_indices": 51375
+      },
+      "designated": {
+        "source_blob": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "receipt_blob": "727678b6be6a8052fd5673c1128d04e5f7276df9",
+        "byte_equal": true,
+        "markedPaths": 12784,
+        "fibreChecks": 25901
+      },
+      "folded": {
+        "source_blob": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "receipt_blob": "c921ba57e72a17e9e39ac9c4c23f6f49ad631c5b",
+        "byte_equal": true,
+        "markedPaths": 57225,
+        "leftDecodedFibres": 141815
+      },
+      "decreasing": {
+        "source_blob": "23d4f41835cbfe2d95f37288c682978f6d99793c",
+        "receipt_blob": "7b20886d8a7f4136e0457eb80bdbc566845836a0",
+        "byte_equal": true,
+        "paths": 24717,
+        "fibreChecks": 22532
+      }
+    },
+    "lease": "Live registry locations unresolved in current branch search; no shared registry mutation, CLAIM retained.",
+    "priority": "Not freshly established; canonical gate absent; H1 not filed.",
+    "local_lean": "lean and lake not on PATH, git DNS failure",
     "root_proved": false
   }
 }
