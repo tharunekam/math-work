@@ -1,0 +1,64 @@
+{
+  "job_id": 147218326124,
+  "receipt_count": 10,
+  "passed_modules": 9,
+  "failed_modules": 1,
+  "clean_audits": 22,
+  "passing_ranges": [],
+  "failed_ranges": [],
+  "passed_indices": 0,
+  "failed": [
+    {
+      "module": "W868Draft.ResilientCoreHost",
+      "failures": [
+        "W868.CountableHK.countably_covered_resilient_core uses unapproved axioms: ['sorryAx']",
+        "Compiler emitted output outside the expected axiom reports",
+        "Compiler exited with status 1",
+        "Compiler produced no public module object"
+      ],
+      "stdout": "W868Draft/ResilientCoreHost.lean:5:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nW868Draft/ResilientCoreHost.lean:27:24: error(lean.unknownIdentifier): Unknown identifier `dite_eq_left`\nW868Draft/ResilientCoreHost.lean:23:87: error: unsolved goals\nA : Type\nG : SimpleGraph A\nhard : Escapes G\nn : ℕ\nL : Fin n → SimpleGraph A\nfree : ∀ (i : Fin n), (L i).CliqueFree 3\nno : ¬∃ x y, G.Adj x y ∧ ∀ (i : Fin n), ¬(L i).Adj x y\ncovers : ∀ (x y : A), G.Adj x y → ∃ i, (L i).Adj x y\nchoices : A → A → Finset (Fin n) := fun x y => {i | (L i).Adj x y}\npick : Finset (Fin n) → ℕ := fun s => if h : s.Nonempty then ↑(s.min' h) else 0\nc : A → A → ℕ := fun x y => pick (choices x y)\nx y : A\nxy : G.Adj x y\ni : Fin n\nh : (L i).Adj x y\nsomeChoice : (choices x y).Nonempty\n⊢ (if h : (choices x y).Nonempty then ↑((choices x y).min' h) else 0) = ↑((choices x y).min' someChoice)\nW868Draft/ResilientCoreHost.lean:68:47: error(lean.unknownIdentifier): Unknown identifier `dite_eq_left`\nW868Draft/ResilientCoreHost.lean:68:28: error: Type mismatch: After simplification, term\n  (mem a).right\n has type\n  (if h : e a ∈ S then col ⟨e a, h⟩ else 0) = k\nbut is expected to have type\n  col x = k\nW868Draft/ResilientCoreHost.lean:69:47: error(lean.unknownIdentifier): Unknown identifier `dite_eq_left`\nW868Draft/ResilientCoreHost.lean:69:28: error: Type mismatch: After simplification, term\n  (mem b).right\n has type\n  (if h : e b ∈ S then col ⟨e b, h⟩ else 0) = k\nbut is expected to have type\n  col y = k\n'W868.CountableHK.countably_covered_resilient_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "embedded_receipt_digests": [
+    {
+      "module": "W868Draft.TracePrecolouring",
+      "sha256": "39a7d43fd749e5a72257f373ef4a7cdee1482be15047d60bc89c5a06e97f030d"
+    },
+    {
+      "module": "W868Draft.CountableHKHost",
+      "sha256": "b24640645c5396a860845c1cba3ada66a83915113b4b79ce4dda13274f492b2a"
+    },
+    {
+      "module": "W868Draft.InfinitePaletteCore",
+      "sha256": "b05b0c63de2f5d485e13d2abed3c603ca1737bb6ff75e3b7b85e3e5091b6f286"
+    },
+    {
+      "module": "W868Draft.CanonicalPaletteCore",
+      "sha256": "846b4afeda4bd6d4e4e88ab12297901ff3c3ed6da8617c6b02330ee4da34ee3a"
+    },
+    {
+      "module": "W868Draft.FullChromaticLayers",
+      "sha256": "8ded84ca8d0691281f3e4c2bda808da2b54d8e8dbfa1f5bb7006c0f5b2627567"
+    },
+    {
+      "module": "W868Draft.FiniteColourBlocks",
+      "sha256": "40dbe2f668c498925a739d7aefe0a23f0da156f03483e1830b13082c05788752"
+    },
+    {
+      "module": "W868Draft.FolkmanExact",
+      "sha256": "32c5cd6f3255baacad1c13995fe26ca979d5960d8779d07a5113fc2cc34780bc"
+    },
+    {
+      "module": "W868Draft.CountableHKSeed",
+      "sha256": "08d3128d99ac380429be4de96ad141a268174b55ae73a6e18d10d0422d38ae49"
+    },
+    {
+      "module": "W868Draft.EarlierColouring",
+      "sha256": "69606bc9b869e9f9fb5105f231870c6446d27eddf16b2731393fd0ea80d857d9"
+    },
+    {
+      "module": "W868Draft.ResilientCoreHost",
+      "sha256": "69b0bf57c680f9e90be5510232a9af020ac205f32c2f141da03cc1f475f50179"
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import W868Draft.CountableHKSeed
 import W868Draft.EarlierColouring
 import W868Draft.FullChromaticLayers
 
+/-! # Resilient cores surviving finite triangle-free layer deletions -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 4000000
@@ -24,7 +26,7 @@ theorem finite_escape {A : Type} (G : SimpleGraph A) (hard : Escapes G)
     obtain ⟨i,h⟩ := covers x y xy
     have someChoice : (choices x y).Nonempty := ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩
     refine ⟨_, ?_, (Finset.mem_filter.mp ((choices x y).min'_mem someChoice)).2⟩
-    simp only [c, pick, dite_eq_left someChoice]
+    simp only [c, pick, dif_pos someChoice]
   have good : Good G c := by
     constructor
     · intro x y
@@ -65,8 +67,8 @@ private theorem no_countable_after_deletion {A X : Type} (G : SimpleGraph A) (ha
   let x : S := ⟨e a,(mem a).1⟩
   let y : S := ⟨e b,(mem b).1⟩
   have edge : (remaining H S L).Adj x y := ⟨(adj a b).2 ab,miss⟩
-  have ca : col x = k := by simpa only [paint, dite_eq_left (mem a).1] using (mem a).2
-  have cb : col y = k := by simpa only [paint, dite_eq_left (mem b).1] using (mem b).2
+  have ca : col x = k := by simpa only [paint, dif_pos (mem a).1] using (mem a).2
+  have cb : col y = k := by simpa only [paint, dif_pos (mem b).1] using (mem b).2
   exact col.map_rel' edge (ca.trans cb.symm)
 
 private theorem public_cover {X : Type} (H : SimpleGraph X) {d : X → X → ℕ}
