@@ -1,0 +1,39 @@
+name: Extract exact sources of the three W382 native results
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/read-w382-native-verdicts.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Verify the original artifact digest and read each native result independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16129118345/zip > receipt.zip
+          echo 'eda71255f8289cf944ef39a4c50d65be55312031d66f9717466b3181ceaf9af1  receipt.zip' | sha256sum --check
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import zipfile
+          with zipfile.ZipFile("receipt.zip") as src:
+              for child in ("H1", "H2", "H3"):
+                  verdict = src.read(child + "/verdict.json")
+                  row = {
+                      "child": child,
+                      "binding": src.read(child + "/commit-binding.txt").decode().strip(),
+                      "command": src.read(child + "/command.txt").decode().strip(),
+                      "exit": int(src.read(child + "/exit.txt")),
+                      "checker_output": src.read(child + "/checker.log").decode(),
+                      "verdict_sha256": hashlib.sha256(verdict).hexdigest(),
+                      "verdict": json.loads(verdict),
+                  }
+                  print("W382_ACTUAL_VERDICT " + json.dumps(row, ensure_ascii=True), flush=True)
+          PY
