@@ -46,26 +46,23 @@ private theorem scale_inj {c : ℝ} (cp : 0<c) : Function.Injective (fun x : Pla
   have h := congrArg (fun v : Plane=>c⁻¹ • v) eq
   simpa [smul_smul,cp.ne'] using h
 
-/-- Converts a physical occupied four-child cell into a normalized
-three-spoke witness, allowing the paint scale to be arbitrary. -/
-theorem sample (S : Finset Plane) (g : Plane→Fin 4) {c : ℝ} (pc : 0<c)
-    (many : 9≤S.card) (small : ∀k,(S.filter (fun x=>g x=k)).card≤3)
-    (occ : ∀k,∃x∈S,g x=k) (P : List ℝ)
+/-- Normalize the chosen short three-site child and its sampled outsiders. -/
+theorem sample_at (S : Finset Plane) (g : Plane→Fin 4) {c : ℝ} (pc : 0<c)
+    (P : List ℝ) (d : Fin 4) (v : Fin 3→Plane) (X : Fin 6→Plane) (child : Fin 6→Fin 3)
+    (vi : Function.Injective v) (xi : Function.Injective X) (sur : Function.Surjective child)
+    (ve : ∀j,v j∈S ∧ g (v j)=d) (xe : ∀i,X i∈S ∧ g (X i)=d.succAbove (child i))
     (inside : ∀x∈S,∀y∈S,x≠y→g x=g y→c^2*sqDist x y=1 ∨ c^2*sqDist x y=3)
     (outside : ∀x∈S,∀y∈S,g x≠g y→c^2*sqDist x y∈P)
-    (short : ∀(v : Fin 3→Plane), Function.Injective v→(∀j,v j∈S)→
-      (∀j,g (v j)=g (v 0))→∃i j,i≠j ∧ c^2*sqDist (v i) (v j)=1) :
+    (short : ∃i j,i≠j ∧ c^2*sqDist (v i) (v j)=1) :
     ∃ (h : Shape) (o u v : Plane) (X : Fin 6→Plane) (child : Fin 6→Fin 3),
       Function.Injective X ∧ Function.Surjective child ∧ ShapeAt h o u v ∧
       (∀ i,∀y∈([o,u,v]:List Plane),sqDist (X i) y∈P) ∧
       (∀i j,i≠j→child i=child j→sqDist (X i) (X j)=1 ∨ sqDist (X i) (X j)=3) ∧
       (∀i j,child i≠child j→sqDist (X i) (X j)∈P) := by
   classical
-  obtain ⟨d,v,X,child,vi,xi,sur,ve,xe⟩ := ThreeSpokeSampling.from_four S g many small occ
   let V i := c • v i
   have m (i) := (ve i).1
-  have cl (i) := (ve i).2.trans (ve 0).2.symm
-  obtain ⟨i,j,ne,sh⟩ := short v vi m cl
+  obtain ⟨i,j,ne,sh⟩ := short
   have t : ∃i j,i≠j ∧ sqDist (V i) (V j)=1 :=
     ⟨i,j,ne,by simpa only [V,scaled] using sh⟩
   obtain ⟨h,a,b,e,shape⟩ := identify V (fun i j ne=>by
@@ -90,6 +87,26 @@ theorem sample (S : Finset Plane) (g : Plane→Fin 4) {c : ℝ} (pc : 0<c)
       exact ne (Fin.succAbove_right_injective (((xe i).2.symm.trans eq).trans (xe j).2))
     simpa only [scaled] using outside _ (xe i).1 _ (xe j).1 diff
 
+/-- Converts a physical occupied four-child cell into a normalized
+three-spoke witness, allowing the paint scale to be arbitrary. -/
+theorem sample (S : Finset Plane) (g : Plane→Fin 4) {c : ℝ} (pc : 0<c)
+    (many : 9≤S.card) (small : ∀k,(S.filter (fun x=>g x=k)).card≤3)
+    (occ : ∀k,∃x∈S,g x=k) (P : List ℝ)
+    (inside : ∀x∈S,∀y∈S,x≠y→g x=g y→c^2*sqDist x y=1 ∨ c^2*sqDist x y=3)
+    (outside : ∀x∈S,∀y∈S,g x≠g y→c^2*sqDist x y∈P)
+    (short : ∀(v : Fin 3→Plane), Function.Injective v→(∀j,v j∈S)→
+      (∀j,g (v j)=g (v 0))→∃i j,i≠j ∧ c^2*sqDist (v i) (v j)=1) :
+    ∃ (h : Shape) (o u v : Plane) (X : Fin 6→Plane) (child : Fin 6→Fin 3),
+      Function.Injective X ∧ Function.Surjective child ∧ ShapeAt h o u v ∧
+      (∀ i,∀y∈([o,u,v]:List Plane),sqDist (X i) y∈P) ∧
+      (∀i j,i≠j→child i=child j→sqDist (X i) (X j)=1 ∨ sqDist (X i) (X j)=3) ∧
+      (∀i j,child i≠child j→sqDist (X i) (X j)∈P) := by
+  classical
+  obtain ⟨d,v,X,child,vi,xi,sur,ve,xe⟩ := ThreeSpokeSampling.from_four S g many small occ
+  exact sample_at S g pc P d v X child vi xi sur ve xe inside outside
+    (short v vi (fun i=>(ve i).1) (fun i=>(ve i).2.trans (ve 0).2.symm))
+
+#print axioms sample_at
 #print axioms identify
 #print axioms sample
 end Erdos132.ThreeSpokeCells
