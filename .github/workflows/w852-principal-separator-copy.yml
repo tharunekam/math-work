@@ -1,4 +1,4 @@
-name: Check finite-separator ranks against the Erdős 601 independent spectrum
+name: Check finite pruning at the Erdős–Hajnal–Milner boundary
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 140
     env:
-      PROOF_SHA: 60add29566a73750fcc8ac5b8a81cca1279877f2
+      PROOF_SHA: a7fcfb51b7f92f20c8cec136f20f222d574f7f13
       EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -29,7 +29,7 @@ jobs:
             /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
             /research/lefttosolve/erdos-601/verified-ordinal-families/HomogeneousPairs.lean
             /research/lefttosolve/oeis-a271648/checker/elan-init.sh
-      - name: Check out the exact three new Lean sources
+      - name: Check out the exact four new Lean sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.PROOF_SHA }}
@@ -138,7 +138,9 @@ jobs:
           cp "$new/FiniteSeparatorPruning.lean" stage/
           test "$(git hash-object "$new/PrincipalSeparatorObstruction.lean")" = "934831e686ddb6c243dee8ac8fde37bb2ebbab84"
           cp "$new/PrincipalSeparatorObstruction.lean" stage/
-          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction
+          test "$(git hash-object "$new/HereditaryPruningSpectrum.lean")" = "d62478517a385fdbe43fa1c7f2968aa555659985"
+          cp "$new/HereditaryPruningSpectrum.lean" stage/
+          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
