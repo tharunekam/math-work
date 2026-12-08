@@ -23,7 +23,7 @@ private theorem mask_congr (s t : Nat → Bool) (a n : Nat)
       simpa only [Nat.add_assoc] using same (1+i) (by omega))
     simp only [mask,h,tail]
 
-private theorem mask_insert (s t : Nat → Bool) (a n j : Nat) (room : j < n)
+theorem mask_insert (s t : Nat → Bool) (a n j : Nat) (room : j < n)
     (same : ∀ i < n, i ≠ j → s (a+i) = t (a+i))
     (off : s (a+j) = false) (on : t (a+j) = true) :
     mask t a n = mask s a n + 2^j := by
