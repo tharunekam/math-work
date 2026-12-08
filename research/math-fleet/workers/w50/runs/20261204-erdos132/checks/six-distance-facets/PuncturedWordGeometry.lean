@@ -6,8 +6,8 @@ open Erdos132.CircleChordProgressions (sq sq_pos)
 open Erdos132.PuncturedWalk (displacement twelve_punctured_orbit)
 
 def actual : String := "001232451431032421545545343022544303213501410054112125035201230345"
-def walk : Fin 12 → Fin 12 :=
-  ![9,2,0,1,3,8,11,4,7,10,6,5]
+def walk (i : Fin 12) : Fin 12 :=
+  ([9,2,0,1,3,8,11,4,7,10,6,5] : List (Fin 12))[i.val]?.getD 0
 def hue (a b : Fin 12) : Nat :=
   let i := min a.val b.val
   let j := max a.val b.val
@@ -55,7 +55,8 @@ private theorem interval {site : Fin 12 → ℂ} (hinj : Function.Injective site
     intro eq
     exact pts (congrArg site eq)
   have tags := lag_table (reduce i) (reduce (i+k)) ordered
-  rw [hi',hj',Nat.add_sub_cancel_left] at tags
+  have gap : i+k-i=k := by omega
+  rw [hi',hj',gap] at tags
   exact (observed _ _ different).trans (congrArg value tags)
 
 private theorem partial (site : Fin 12 → ℂ) (i : Nat) :
