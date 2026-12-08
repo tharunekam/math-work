@@ -11,10 +11,10 @@ def var(n):
     out.append(n);return out
 
 def factor_stream(fs,ranks):
-    b=var(len(fs))
+    b=bytearray()
     for q,e in fs:
         assert e>0
-        b+=var(2*ranks[q]+(e>1))
+        b+=var(1+2*ranks[q]+(e>1))
         if e>1:b+=var(e)
     return b
 
@@ -29,9 +29,9 @@ def take(z):
         step*=128
 
 def decode_factors(z,values):
-    n,z=take(z);fs=[]
-    for _ in range(n):
-        t,z=take(z);index,extra=divmod(t,2)
+    fs=[]
+    while z:
+        t,z=take(z);assert t>0;index,extra=divmod(t-1,2)
         if extra:e,z=take(z)
         else:e=1
         fs.append([values[index],e])
@@ -50,7 +50,7 @@ def pack(data):
             for q,e in P[N][1]:need(q)
         else:need(N)
     ordered=sorted(useful);ranks={p:i for i,p in enumerate(ordered)}
-    codes=[natural(var(2)+var(0)+var(0))]
+    codes=[natural(var(2)+var(0))]
     for p in ordered[1:]:
         a,fs=C[p];c=natural(var(p)+var(a)+factor_stream(fs,ranks));codes.append(c)
         pv,z=take(c);av,z=take(z);actual,end=decode_factors(z,ordered)

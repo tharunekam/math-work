@@ -1,0 +1,361 @@
+{
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.035,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "cwd": "/tmp/clean/prime",
+  "LEAN_PATH": "/tmp/clean/prime",
+  "ticket": "00-final-packed-support.request",
+  "modules": [
+    {
+      "name": "PackedRows",
+      "source_sha256": "539b922159b42fff1be6f901942cb7d1fc9a9eb4a7d08fbc7698b0bdaf0e9fe5",
+      "imports": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PackedRows.olean",
+          "PackedRows.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.696,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PackedRows"
+        ],
+        "exit": 0,
+        "seconds": 0.318,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "6d2602c9ce33f59db37dd0e9ba75fe35e0da0dd937d842b7ae0cf4c98565bd3b"
+    },
+    {
+      "name": "PrimeCertificateCore",
+      "source_sha256": "e51e67bcd91e4834196ee9c62808d790b3086eb788ecda5347f50bb50c4905c6",
+      "imports": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificateCore.olean",
+          "PrimeCertificateCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.615,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PrimeCertificateCore"
+        ],
+        "exit": 0,
+        "seconds": 0.744,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "f34a7cecf21a36108b25bec431e2df40f1d1f9cd36e82fed4b7c876dbbdff2a0",
+      "cached": true
+    },
+    {
+      "name": "PrimeCertificateQuadratic",
+      "source_sha256": "9cfe744e3fd1064858678e4af67939030fa8211d6adb749dee6563265253dcb1",
+      "imports": {
+        "PrimeCertificateCore": "f34a7cecf21a36108b25bec431e2df40f1d1f9cd36e82fed4b7c876dbbdff2a0"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificateQuadratic.olean",
+          "PrimeCertificateQuadratic.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.521,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PrimeCertificateQuadratic"
+        ],
+        "exit": 0,
+        "seconds": 0.29,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "1b7b671e936b548f33ba417e5845dc89e05e8e67f5956d9921156006080f2df6",
+      "cached": true
+    },
+    {
+      "name": "PrimeCertificateCounting",
+      "source_sha256": "0fbe9d0029929c83e82f993fa7b00206f1c7acfad4958fd117d9bb3d39791d9f",
+      "imports": {
+        "PrimeCertificateQuadratic": "1b7b671e936b548f33ba417e5845dc89e05e8e67f5956d9921156006080f2df6"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificateCounting.olean",
+          "PrimeCertificateCounting.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.599,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PrimeCertificateCounting"
+        ],
+        "exit": 0,
+        "seconds": 0.437,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "9f23dc92f5698e0767b03bacb224e0b25c2e58f5adca636f1cd8a3c5c5b1e6b6",
+      "cached": true
+    },
+    {
+      "name": "PrimeCertificateQuadraticSound",
+      "source_sha256": "2a8bd1f1c37d0f426c462b01b8ab1b133d20cf320f2923347da887159d1706cc",
+      "imports": {
+        "PrimeCertificateCounting": "9f23dc92f5698e0767b03bacb224e0b25c2e58f5adca636f1cd8a3c5c5b1e6b6"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificateQuadraticSound.olean",
+          "PrimeCertificateQuadraticSound.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.709,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PrimeCertificateQuadraticSound"
+        ],
+        "exit": 0,
+        "seconds": 0.39,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "f9a46a286462ef89e5877ce333dd3b728b16731a44f2f2556e28679668fb9337",
+      "cached": true
+    },
+    {
+      "name": "PrimeCertificateScalarSound",
+      "source_sha256": "94c5a64911952363472a2ba66f12e7be7dafd298cda1a17cfc0e4f110b483eb2",
+      "imports": {
+        "PrimeCertificateQuadraticSound": "f9a46a286462ef89e5877ce333dd3b728b16731a44f2f2556e28679668fb9337"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeCertificateScalarSound.olean",
+          "PrimeCertificateScalarSound.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.742,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PrimeCertificateScalarSound"
+        ],
+        "exit": 0,
+        "seconds": 0.489,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "497f38e75bdb31f5e8dac418aa1c5d8dae0af29ddea926d491925c6c119a3939",
+      "cached": true
+    },
+    {
+      "name": "ProofDataCore",
+      "source_sha256": "b58cd6d62fc59ce58fde4d8619f6445312e28bb4c0ff97d3c081e8cf782f23fb",
+      "imports": {
+        "PrimeCertificateQuadratic": "1b7b671e936b548f33ba417e5845dc89e05e8e67f5956d9921156006080f2df6",
+        "PackedRows": "6d2602c9ce33f59db37dd0e9ba75fe35e0da0dd937d842b7ae0cf4c98565bd3b"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "ProofDataCore.olean",
+          "ProofDataCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.503,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "ProofDataCore"
+        ],
+        "exit": 0,
+        "seconds": 0.239,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "85f0a1abf91b8409a43f4aaf7a115dac458286229dd750c99f260f4e3bd65f64"
+    },
+    {
+      "name": "ChunkKernel",
+      "source_sha256": "7214b243674113edd4a6ef1d2c4df9582501f6cca244be0fa3e0483ba1bf284c",
+      "imports": {
+        "ProofDataCore": "85f0a1abf91b8409a43f4aaf7a115dac458286229dd750c99f260f4e3bd65f64"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "ChunkKernel.olean",
+          "ChunkKernel.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.902,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "ChunkKernel"
+        ],
+        "exit": 0,
+        "seconds": 0.256,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "6b3481ed82005d19984c33e3eea8b8ee13695a700b8c625d98dac97fd4a5349e"
+    },
+    {
+      "name": "PackedCountsCore",
+      "source_sha256": "28d3cfca70d65ef008620fc1152c9972435881b2c64ed550d0e3a71f4dbd2639",
+      "imports": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PackedCountsCore.olean",
+          "PackedCountsCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.939,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PackedCountsCore"
+        ],
+        "exit": 0,
+        "seconds": 0.257,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "2fee3167da63a3265a51de3335a3c561bf00942e98c665cbb909e18dd017b9ad",
+      "cached": true
+    },
+    {
+      "name": "PartitionPrimeSamples",
+      "source_sha256": "ccdba17ef98f29641cf9e1378ab7f2b4cb03e65f3aeb27783cdd0086bb2157a7",
+      "imports": {
+        "ProofDataCore": "85f0a1abf91b8409a43f4aaf7a115dac458286229dd750c99f260f4e3bd65f64",
+        "PackedCountsCore": "2fee3167da63a3265a51de3335a3c561bf00942e98c665cbb909e18dd017b9ad"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PartitionPrimeSamples.olean",
+          "PartitionPrimeSamples.lean"
+        ],
+        "exit": 0,
+        "seconds": 1.523,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PartitionPrimeSamples"
+        ],
+        "exit": 0,
+        "seconds": 1.448,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "2a36d2a492f742e72544fe868b0e73337c3f20754b97eea0b2be48e298c4a410"
+    }
+  ]
+}

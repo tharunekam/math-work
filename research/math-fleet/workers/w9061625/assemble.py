@@ -5,8 +5,9 @@ import hashlib
 def main():
     root=Path(__file__).resolve().parent
     target=root/'submission/proofs/oeis-a239207.R1.H1.lean'
-    names=['PartitionCounts','PrimeCertificateCore','PrimeCertificateQuadratic','PrimeCertificate',
-           'PackedRows','ProofDataCore','ProofDataFinal','CheckedWitnesses']
+    names=['PartitionCountsRepacked','PrimeCertificateCore','PrimeCertificateQuadratic','PrimeCertificateCounting',
+           'PrimeCertificateQuadraticSound','PrimeCertificateScalarSound',
+           'PackedRows','ProofDataCore','ChunkKernel','ProofDataFinal','CheckedWitnesses']
     header="""import OMAReductions.R_oeis_a239207_R1
 
 -- Problem: OEIS A239207, finite prime witnesses for 2 ≤ n ≤ 1000.

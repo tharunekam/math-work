@@ -20,15 +20,15 @@ def takeVar (z : Nat) := readVar 48 z
 
 def readFactors : Nat → Nat → List (Nat × Nat)
   | 0, _ => []
-  | n+1, z =>
-    let f := takeVar z
-    if f.1 % 2 = 0 then (f.1/2,1) :: readFactors n f.2 else
-      let e := takeVar f.2
-      (f.1/2,e.1) :: readFactors n e.2
+  | fuel+1, z =>
+    if z = 0 then [] else
+      let f := takeVar z
+      let tag := f.1 - 1
+      if tag % 2 = 0 then (tag/2,1) :: readFactors fuel f.2 else
+        let e := takeVar f.2
+        (tag/2,e.1) :: readFactors fuel e.2
 
-def factorsAt (z : Nat) : List (Nat × Nat) :=
-  let count := takeVar z
-  readFactors count.1 count.2
+def factorsAt (z : Nat) : List (Nat × Nat) := readFactors 32 z
 
 def ordinaryRow (i : Nat) : Row :=
   let p := takeVar (ordinaryCode i)

@@ -63,15 +63,17 @@ def validAt (rows : Array Row) (i : Fin rows.size) : Bool :=
 /-- The sole number-theoretic primality input is the Lucas test in natural
 residue form. The predicate and its elementary factor properties are supplied
 by the caller, so the certificate traversal only requires Lean core. -/
-structure LucasRules (P : Nat → Prop) : Prop where
-  two : P 2
+structure FactorRules (P : Nat → Prop) : Prop where
   noOne : ∀ q, P q → ¬q ∣ 1
   mul : ∀ q a b, P q → q ∣ a*b → q ∣ a ∨ q ∣ b
   dividesPrime : ∀ q r, P q → P r → q ∣ r → q = r
+
+structure LucasRules (P : Nat → Prop) : Prop extends FactorRules P where
+  two : P 2
   lucas : ∀ p a, 1 < p → a^(p-1)%p = 1 →
     (∀ q, P q → q ∣ p-1 → a^((p-1)/q)%p ≠ 1) → P p
 
-private theorem divisorOfPower {P : Nat → Prop} (rules : LucasRules P)
+private theorem divisorOfPower {P : Nat → Prop} (rules : FactorRules P)
     {q r : Nat} (hq : P q) (e : Nat) (h : q ∣ r ^ e) : q ∣ r := by
   induction e with
   | zero => exact False.elim (rules.noOne q hq (by simpa using h))
@@ -79,7 +81,7 @@ private theorem divisorOfPower {P : Nat → Prop} (rules : LucasRules P)
     rw [Nat.pow_succ] at h
     exact (rules.mul q _ _ hq h).elim ih id
 
-theorem factorMember {P : Nat → Prop} (rules : LucasRules P)
+theorem factorMember {P : Nat → Prop} (rules : FactorRules P)
     {q : Nat} (prime : P q) (fs : List (Nat × Nat))
     (known : ∀ f ∈ fs, P f.1) (div : q ∣ factorProduct fs) :
     ∃ f ∈ fs, f.1 = q := by
@@ -119,7 +121,7 @@ theorem allPrime {P : Nat → Prop} (rules : LucasRules P) (rows : Array Row)
           · rename_i bound
             exact ih a.1 bound.1 bound.2
           · exact rules.two
-        obtain ⟨f, hf, heq⟩ := factorMember rules hq fs known (prod.symm ▸ hd)
+        obtain ⟨f, hf, heq⟩ := factorMember rules.toFactorRules hq fs known (prod.symm ▸ hd)
         have non := noReturn f hf
         rwa [modPow_correct, heq] at non
   exact fun i => step i.val i.isLt
