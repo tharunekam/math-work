@@ -1,0 +1,49 @@
+name: Verify the complete classification of Fibonacci-square offset collisions
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-fibonacci-offset-collisions.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: 4fdd43d2a6016bb7d2102de315a3bce03b02f4b1
+  PYTHONUTF8: '1'
+jobs:
+  proof:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 200
+    steps:
+      - name: Preserve exact Lean sources
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: 4fdd43d2a6016bb7d2102de315a3bce03b02f4b1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/verify-native.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Check the unbounded classification and its axioms
+        run: python -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/verify-native.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fibonacci-offset-collision-native
+          path: result/*.json
+          retention-days: 60
