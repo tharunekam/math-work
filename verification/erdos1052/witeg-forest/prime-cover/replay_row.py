@@ -101,11 +101,36 @@ def make_tree(row):
     if any(sum(x[1]==k for x in out)!=cnt for k,cnt in zip((0,1,3),row['counts'])):raise ValueError('Wrong prune counts')
     return out
 
+def split_arithmetic(work,w,source):
+    """Keep level definitions and checked theorem verbatim, compiling levels in separate modules."""
+    import re
+    levels=list(re.finditer(r'^def lv(\d+) : Level :=',source,re.MULTILINE))
+    if not levels:raise ValueError('Arithmetic row contains no levels.')
+    bottom=source.index('def levels : List Level :=')
+    before=source[:levels[0].start()]
+    namespace=f'namespace WitegPruneRow{w}'
+    scope=source[source.index(namespace):source.index('def cfg : Header :=')]
+    end=f'end\nend WitegPruneRow{w}\n'
+    base=f'ArithmeticBase{w}'
+    (work/(base+'.lean')).write_text(before.replace('private theorem ','theorem ')+end)
+    modules=[base]
+    for j,match in enumerate(levels):
+        if int(match[1])!=j:raise ValueError('Unexpected arithmetic level numbering.')
+        nxt=levels[j+1].start() if j+1<len(levels) else bottom
+        module=f'ArithmeticLevel{w}_{j:03d}'
+        definition=source[match.start():nxt].replace('private theorem ','theorem ')
+        (work/(module+'.lean')).write_text(f'module\nprelude\npublic import {base}\n@[expose] public section\n'+scope+definition+end)
+        modules.append(module)
+    imports=''.join(f'public import {m}\n' for m in modules)
+    (work/f'WitegPruneRow{w}.lean').write_text('module\nprelude\n'+imports+'@[expose] public section\n'+scope+source[bottom:])
+    return modules
+
 def main():
     ap=ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,required=True)
     ap.add_argument('--archive',type=Path);ap.add_argument('--work',type=Path,required=True)
     ap.add_argument('--w',type=int,required=True);ap.add_argument('--lean',default='lean')
     ap.add_argument('--prepare-only',action='store_true')
+    ap.add_argument('--split-arithmetic',action='store_true',help='Compile the arithmetic levels separately to reduce peak memory.')
     args=ap.parse_args();repo=args.repo.resolve();work=args.work.resolve();w=args.w
     if w<2:raise ValueError('The base must exceed one.')
     if work==repo or work.is_relative_to(repo):raise ValueError('Choose an external build directory.')
@@ -121,10 +146,15 @@ def main():
     (work/f'tree-{w}.json').write_text(json.dumps(tree)+'\n')
     maker=find_file(repo,'generate_prune.py');sp=spec_from_file_location('arithmetic_generator',maker)
     gen=module_from_spec(sp);sp.loader.exec_module(gen)
-    (work/f'WitegPruneRow{w}.lean').write_text(gen.lean_row(row))
+    row_source=gen.lean_row(row)
+    if args.split_arithmetic:
+        arithmetic_modules=split_arithmetic(work,w,row_source)
+    else:
+        (work/f'WitegPruneRow{w}.lean').write_text(row_source)
+        arithmetic_modules=[]
     forest=args.repo.resolve()/'verification/erdos1052/witeg-forest'
     for mod in ['Lookup','FinalForest','FastLookup','TinySort','BranchNodes','WitegPruneArithmetic',
-                'WitegTagConsume','WitegTreeTraversal','WitegPruneSound','PrimePoolCover','PrimeFloorSound','CoveredBranch']:
+                'WitegTagConsume','WitegTreeTraversal','WitegPruneSound','CapSound','PrimePoolCover','PrimeFloorSound','PrimeFloorLookup','CoveredBranch']:
         if mod in ['WitegTagConsume','WitegTreeTraversal']:src=repo/'lemmas'/(mod+'.lean')
         elif mod in ['Lookup','FinalForest']:src=forest/(mod+'.lean')
         elif (HERE/(mod+'.lean')).is_file():src=HERE/(mod+'.lean')
@@ -151,7 +181,7 @@ def main():
     def stage(name):
         subprocess.run([sys.executable,'-u',name+'.py'],env=env,cwd=work,check=True)
     for mod in ['Lookup','FastLookup','WitegTagConsume','WitegTreeTraversal','FinalForest','BranchNodes',
-                'TinySort','PrimePoolCover','PrimeFloorSound','WitegPruneArithmetic','WitegPruneSound',f'WitegPruneRow{w}',
+                'TinySort','PrimePoolCover','PrimeFloorSound','PrimeFloorLookup','WitegPruneArithmetic','WitegPruneSound','CapSound',*arithmetic_modules,f'WitegPruneRow{w}',
                 'FloorBridge','CoveredBranch']:compile(mod)
     stage('check_floor_rows');stage('check_bridge');stage('check_covered_branches')
     compile('RowClosure');compile('FlagSound');stage('check_closure')
