@@ -25,7 +25,7 @@ function evalFourFreshSupports(data,S,order,gap,model,modChart,limit,start=0,sto
    for(const h of factors){const rem=v=>A.rem(v,h),red=v=>rem(poly(v)),key=a=>a.join(','),k=m.red(K.k);
     const selected=ordered.filter(q=>q.conds.some(t=>!t.length||!red(t).length)),coords=selected.map(q=>[red(q.x),red(q.y)]);
     const palette=r.palette.map(v=>key(red(v))),vals=new Map(),id=a=>{if(!vals.has(a))vals.set(a,vals.size);return vals.get(a);};
-    if(new Set(palette).size!==7||palette.includes('')){bad=true;break;}const known=new Set(palette.map(id));
+    if(new Set(palette).size!==r.palette.length||palette.includes('')){bad=true;break;}const known=new Set(palette.map(id));
     function diff(a,b){return A.trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>A.mod((a[i]||0)-(b[i]||0))));}
     function sq(a){if(!a.length)return [];const v=Array(2*a.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<a.length;j++)v[i+j]=A.mod(v[i+j]+a[i]*a[j]);return v;}
     const edge=coords.map((a,i)=>coords.slice(0,i).map(b=>{const x=sq(diff(a[0],b[0])),y=sq(diff(a[1],b[1]));return id(key(rem(Array.from({length:Math.max(x.length,y.length)},(_,i)=>A.mod((x[i]||0)+k*(y[i]||0))))));}));
