@@ -80,8 +80,7 @@ theorem forestFamilyCap {ι : Type u} {bin val : Nat → Nat} (tags : List ι)
       53 ^ (M - (U.map val).sum) < 2 ^ ((U.map bin).sum + 1) ∧
         (64 * 53 ^ 10) * 2 ^ ((U.map bin).sum + 1) <
           (65 * (53 ^ 10 + 1)) * 53 ^ (M - (U.map val).sum) := by
-  let U := tags.flatMap (fun j => (F j).vertices)
-  intro room anchor
+  intro U room anchor
   have elements : ∀ q ∈ U, 0 < q := by
     intro q hq
     obtain ⟨j, _, hp⟩ := List.mem_flatMap.mp hq

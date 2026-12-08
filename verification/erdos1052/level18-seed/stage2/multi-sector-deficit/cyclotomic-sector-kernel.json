@@ -1,0 +1,78 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "SplitForestCyclotomicSector helper in the split-forest inequality for Erdos 1052.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Pinned Mathlib, the stated Lean version, and the local Lean source imports listed below",
+  "git_blob": "e9a2e826aea5f88ad7c4e1a84b5098718748e66a",
+  "sha256": "79cc330e2fb31dd7b300f881346e8294403faa13f68d83030790a853b78492ac",
+  "bytes": 4635,
+  "audit_source": "import SplitForestCyclotomicSector\n#print axioms Erdos1052.SplitForestDyadic.cyclotomicIntegerUpper\n#print axioms Erdos1052.SplitForestDyadic.cyclotomicSectorDeficit\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.212
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-math-1409/SplitForestCyclotomicSector.olean",
+        "SplitForestCyclotomicSector.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 297.673
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestCyclotomicSector"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestCyclotomicSector\n",
+      "stderr": "",
+      "seconds": 291.272
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestCyclotomicSectorAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.cyclotomicIntegerUpper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.cyclotomicSectorDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 462.099
+    }
+  ],
+  "source_imports": {
+    "SplitForestCyclotomicCoefficient": "8bad300022b3738a7edf05c69dcca4c9eba69211",
+    "SplitForestSectorPositivity": "e0f82e9aa350c445ac21d04d652b757b5dbb48e6",
+    "SplitForestBound": "5a6d0999f0dcfbf46b7f46c6eae79321e1dd4526"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verified_at": "2026-12-08T17:11:44.590741+00:00",
+  "source_commit": "f66489e6a8831573d8709da3a0ea95723c211b45"
+}
