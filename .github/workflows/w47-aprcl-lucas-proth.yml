@@ -1,0 +1,44 @@
+name: Prove the Lucas cofactor and 596-digit competitors by deterministic APRCL
+on:
+  push:
+    branches: [verification/w47-aprcl-lucas-proth]
+    paths: ['.github/workflows/w47-aprcl-lucas-proth.yml']
+permissions:
+  contents: read
+jobs:
+  aprcl:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ['lucas', '0', '1', '2']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ba4f1b4aeee83202383a57bcdda946ee2dccd235
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-flint-aprcl.c
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/verify-lucas-and-proth-aprcl.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prime-residual-candidates.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/proth-simultaneous.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
+      - name: Compile the direct APRCL entry point
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libflint-dev
+          cc -std=c11 -O3 -Wall -Wextra -Werror 'research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prove-flint-aprcl.c' -o prime-aprcl -lflint
+      - name: Reconstruct every exact input and prove its primality
+        env:
+          MATH_SOURCE: ba4f1b4aeee83202383a57bcdda946ee2dccd235
+          CASE_ID: ${{ matrix.case }}
+        run: python3 -I 'research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/verify-lucas-and-proth-aprcl.py' "$CASE_ID"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-aprcl-${{ matrix.case }}
+          path: receipt/
+          retention-days: 90
