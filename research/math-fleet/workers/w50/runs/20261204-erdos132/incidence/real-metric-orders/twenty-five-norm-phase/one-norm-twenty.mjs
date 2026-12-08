@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 function unitChart(n){
  const mod=x=>(x%5+5)%5,uid=(x,y)=>mod(x)+5*mod(y),xy=Array.from({length:25},(_,i)=>[i%5,i/5|0]);
  const nrm=(x,y)=>x*x+x*y+y*y, bank=(i,j)=>mod(nrm(xy[i][0]-xy[j][0],xy[i][1]-xy[j][1]));
@@ -23,4 +24,7 @@ function unitChart(n){
  function gen(i,rem,m,holes){if(!rem){rep(m,holes);return}for(let k=i;k<=25-rem;k++){holes.push(k);gen(k+1,rem-1,m|1<<k,holes);holes.pop()}}
  gen(0,25-n,0,[]);return {n,sets,reps,hist,wit,records};
 }
-const r=unitChart(20); if(r.sets!==53130||r.reps!==216||r.hist.fold!==208||r.hist.unit!==8||r.records.length!==0)throw Error('twenty-site coverage'); console.log(JSON.stringify(r,null,2));
+export {unitChart};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const r=unitChart(20); if(r.sets!==53130||r.reps!==216||r.hist.fold!==208||r.hist.unit!==8||r.records.length!==0)throw Error('twenty-site coverage'); console.log(JSON.stringify(r,null,2));
+}
