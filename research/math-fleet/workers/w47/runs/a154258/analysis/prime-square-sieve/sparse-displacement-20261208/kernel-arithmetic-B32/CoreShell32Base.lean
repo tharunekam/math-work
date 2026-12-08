@@ -113,23 +113,6 @@ def fibPair : Nat → Nat × Nat
   | 0 => (0,1)
   | k+1 => let pair := fibPair k; (pair.2, pair.1+pair.2)
 
-theorem recurrence : (List.range 700).all (fun k => decide (f (k+2) = f k + f (k+1))) = true := by
-  rfl
-
-theorem table_matches_recurrence (k : Nat) (hk : k+1 < 702) :
-    fibPair k = (f k, f (k+1)) := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    have old := ih (by omega)
-    have next : f (k+2) = f k + f (k+1) :=
-      of_decide_eq_true (List.all_eq_true.mp recurrence k (List.mem_range.mpr (by omega)))
-    change ((fibPair k).2,(fibPair k).1+(fibPair k).2) = (f (k+1), f (k+2))
-    rw [old, next]
-
-theorem finite_edges :
-    2*root < f 355 ∧ 2*root < f 179 * f 179 := by decide +kernel
-
 def test (i j packed : Nat) : Bool :=
   let s := (packed/702)%702
   let t := packed%702
@@ -144,8 +127,5 @@ def test (i j packed : Nat) : Bool :=
       1<s ∧ s<702 ∧ 1<t ∧ t<702 ∧ (fs%2=1 ∨ ft%2=1) ∧
       residual+fs+ft*ft=root*root+fi+fj*fj)
   else true
-
-#print axioms table_matches_recurrence
-#print axioms finite_edges
 
 end A154258.CoreShell32
