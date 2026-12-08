@@ -9,9 +9,9 @@ function pairedWords(names,rows){
  const low=Uint32Array.from(P,v=>Number(v&lo32)),fixedHits=[];for(let i=0;i<P.length;i++)if(words.has(P[i]))fixedHits.push([i,String(P[i])]);const wt=[3n,5n,7n,19n,31n,223n,607n,...names.map(BigInt)].reduce((s,x)=>s+nu(x+1n),0);
  const memo=new Map(),buckets=new Map(),divs=new Map(),out={rows:rows.length,tipSubsets:P.length,fixedHits,wordTests:0,congruences:0,divisions:0,newDivisions:0,maximumCap:0,divisors:[]};
  function solutions(a,b,c){const tag=[a,b,c].join('/');if(memo.has(tag))return memo.get(tag);const t=nu(b),unit=1n<<BigInt(t),P0=N/unit,B=b/unit,D=c/unit;
-  if(c%(2n*unit)!==0n||t>31)throw Error('uncertified derivative');const small=unit-1n,m=Number(small),rem=P0-1n,bInv=inv(B),a32=Number(a&lo32);
+  if(c%(2n*unit)!==0n||t>53)throw Error('uncertified derivative');const small=unit-1n,m=Number(small),rem=P0-1n,bInv=inv(B),a32=Number(a&lo32);
   if(!buckets.has(t)){const dict=new Map();for(const w of words){const z=Number(w&small);if(!dict.has(z))dict.set(z,[]);dict.get(z).push(w);}buckets.set(t,dict);}
-  const bucket=buckets.get(t),roots=[];for(let i=0;i<low.length;i++){const choices=bucket.get((Math.imul(low[i],a32)&m)>>>0);if(!choices)continue;
+  const bucket=buckets.get(t),roots=[];for(let i=0;i<low.length;i++){const key=t<=31?((Math.imul(low[i],a32)&m)>>>0):Number(P[i]*a&small);const choices=bucket.get(key);if(!choices)continue;
    for(const w of choices){const val=(I[i]*w-a)&mask;if(val%unit)throw Error('failed lift compatibility');const e=val/unit;let r=e*bInv&rem;if(D){let count=0;for(;;){const s=(e-D*r*r)*bInv&rem;if(s===r)break;r=s;if(++count>64)throw Error('Hensel contraction');}}
     if(((a+b*r+c*r*r)*P[i]&mask)!==w)throw Error('invalid exact root');roots.push(r);}
   }const result={period:P0,roots};memo.set(tag,result);return result;}
