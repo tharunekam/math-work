@@ -40,13 +40,21 @@ private theorem nine (i : Fin 4) : agrees 9 ⟨5521+i.val,by omega⟩=true := by
 
 theorem correct {n : Nat} {j : Id} (listed : Listed n j) : agrees n j=true := by
   rcases listed with ⟨rfl,lo,hi⟩|⟨rfl,lo,hi⟩|⟨rfl,lo,hi⟩|⟨rfl,lo,hi⟩
-  · have eq : (⟨5359+(j.val-5359),by omega⟩ : Id)=j := Fin.ext (by omega)
+  · have eq : (⟨5359+(j.val-5359),by omega⟩ : Id)=j := Fin.ext (by
+      change 5359+(j.val-5359)=j.val
+      omega)
     exact eq ▸ six ⟨j.val-5359,by omega⟩
-  · have eq : (⟨5471+(j.val-5471),by omega⟩ : Id)=j := Fin.ext (by omega)
+  · have eq : (⟨5471+(j.val-5471),by omega⟩ : Id)=j := Fin.ext (by
+      change 5471+(j.val-5471)=j.val
+      omega)
     exact eq ▸ seven ⟨j.val-5471,by omega⟩
-  · have eq : (⟨5507+(j.val-5507),by omega⟩ : Id)=j := Fin.ext (by omega)
+  · have eq : (⟨5507+(j.val-5507),by omega⟩ : Id)=j := Fin.ext (by
+      change 5507+(j.val-5507)=j.val
+      omega)
     exact eq ▸ eight ⟨j.val-5507,by omega⟩
-  · have eq : (⟨5521+(j.val-5521),by omega⟩ : Id)=j := Fin.ext (by omega)
+  · have eq : (⟨5521+(j.val-5521),by omega⟩ : Id)=j := Fin.ext (by
+      change 5521+(j.val-5521)=j.val
+      omega)
     exact eq ▸ nine ⟨j.val-5521,by omega⟩
 
 end Erdos132.FieldTables.CatalogueWord
