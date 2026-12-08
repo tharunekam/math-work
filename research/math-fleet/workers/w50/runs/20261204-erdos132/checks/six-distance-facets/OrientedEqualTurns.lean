@@ -42,7 +42,7 @@ theorem same_turn {a b u v : ℂ} {L H : ℝ} (pos : 0<L)
       (L:ℂ)*(a*v)=a*((L:ℂ)*v) := by ring
       _=u*(a*(⟨dot u v,det u v⟩ : ℂ)) := by rw [hu]; ring
       _=(L:ℂ)*(u*b) := by rw [←ha]; ring
-  apply mul_left_cancel₀ (show (L:ℂ)≠0 by exact_mod_cast pos.ne') scaled
+  exact mul_left_cancel₀ (show (L:ℂ)≠0 by exact_mod_cast pos.ne') scaled
 
 /-- An equilateral closed walk whose internal signed turns agree is a regular
 orbit even when the angle between the last and first edge has been left free. -/
@@ -76,7 +76,9 @@ theorem closed_open_chain {n : Nat} (two : 2≤n) (u : Nat → ℂ) (L H : ℝ) 
     rw [same,mul_one] at eq
     have positive:=oriented 0 (by omega)
     rw [eq] at positive
-    simpa [det] using positive
+    have flat : det (u 0) (u 0)=0 := by unfold det; ring
+    rw [flat] at positive
+    exact (lt_irrefl 0) positive
   let W:=u 0/(q-1)
   have wne : W≠0 := div_ne_zero nz (sub_ne_zero.mpr different)
   have form (i : Nat) (hi : i≤n) : displacement u i=W*(q^i-1) := by
