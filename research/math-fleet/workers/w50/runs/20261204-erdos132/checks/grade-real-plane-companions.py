@@ -12,17 +12,21 @@ import sys
 packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
+    "finite/DomainTrace.lean": ["fits_pin","sound","excludes","join_branch","join_restriction"],
     "geometry/ConvexRankGeometry.lean": ["circle_from_three","swapped_spokes_circle","opposite_sides","positive_cut","squared_chord_half_angle","positive_chord_half_angle","circle_ptolemy"],
     "geometry/CongruentFrameRanks.lean": ["frame_identity","equal_two_pin_projection","equal_oriented_side","transfer_edge","rotation_preserves_radius","rotation_center"],
     "geometry/HullCircles.lean": ["two_circles_one_side","segment_strict"],
     "geometry/CyclicDiagonal.lean": ["chord_law","half_angle_ptolemy","ratio_from_cosines","physical_ratio","diagonal_comparison"],
     "finite/PlanarGram.lean": ["sqDist_pos", "sqDist_coords", "gram_eq_zero"],
+    "certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean": ["three_measured","scaled_spoke","map_spoke"],
+    "geometry/nineteen-nine/ObserverProfile.lean": ["unique","card_le","nine_core_bound"],
     "finite/MixedGram.lean": ["entry_coords", "minor_zero", "excludes_nonzero_identity"],
     "geometry/nineteen-nine/Leaf198SixPoint.lean": ["gram_identity", "forced_equality", "impossible"],
     "geometry/nineteen-nine/MinimumRankSeparation.lean": ["normalized_three_diameters", "center_gap", "equal_chords", "ptolemy_gap", "ptolemy_separation", "general_ptolemy_gap", "general_ptolemy_separation"],
     "geometry/nineteen-nine/CommonMateGap.lean": ["height_bound", "ordinary_gap", "squared_gap"],
     "geometry/nineteen-nine/CircleCapOrder.lean": ["cap_farthest_endpoint", "long_pair_short_third_impossible"],
     "geometry/nineteen-nine/FivePointGap.lean": ["ordered_centers", "third_contact_short_impossible", "third_contact_diameter", "no_third_contact", "third_contact_with_short_side", "no_third_contact_with_short_side", "three_contact_half_plane", "cone_contact_short", "cone_weights_gt_one", "cone_contact_strict", "diameter_chord_ordered_centers", "no_third_contact_from_diameter_chord"],
+    "geometry/nineteen-nine/ThreeContactGeometry.lean": ["half_plane_middle","unit_three_middle","middle_chords_shorter","short_side_unit_impossible","middle_has_no_diameter_mate","three_contacts_impossible","three_set_contacts_impossible","diameter_contacts_card_le_two"],
     "geometry/nineteen-nine/GoldenLens.lean": ["lens_of_disks","active_caps","same_cap","opposite_caps","close_diameter_mate", "corner_gap_contradiction"],
     "geometry/nineteen-nine/LargeDiameterGap.lean": ["golden_path","short_lens","equality_midpoint","unique_leaf","three_disk_box","antipodal_sum","lens_spoke_identity","small_pair","fiber_card","extremal_four_spokes","tight_lens_rare"],
     "geometry/nineteen-nine/InducedPartners.lean": ["four_cross_sum", "three_common", "rigid_cross", "two_partner_gap", "acute_spokes", "square_location", "pocket_short", "incompatible_tips", "triangle_leaf_height", "triangle_leaf_pair"],
