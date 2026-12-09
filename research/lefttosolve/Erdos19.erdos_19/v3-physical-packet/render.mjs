@@ -1,0 +1,22 @@
+import fs from "node:fs";
+import crypto from "node:crypto";
+function renderData(input){const out=['import E19RefinedRowHints','import E19UnaryPalette','','namespace E19V3HintData'];function add(name,words,numberPerLine){const lines=[];for(let i=0;i<words.length;i+=numberPerLine)lines.push('  '+words.slice(i,i+numberPerLine).map(s=>'0x'+s).join(','));out.push('','set_option maxRecDepth 240000 in','def '+name+' : List Nat := [\n'+lines.join(',\n')+']');}for(const s of input.general)add('general'+s.rank,s.words,12);for(const s of input.triples)add('triples'+s.rank,s.words,12);for(const s of input.finals)add(s.stage+'Words',s.words,12);for(const [name,words] of Object.entries(input.palettes))add(name+'Colors',words,1);for(const [prefix,seq]of [['general',input.general],['triples',input.triples]]){out.push('','def '+prefix+'Words : Nat → List Nat');for(const s of seq)out.push('  | '+(s.rank-1)+' => '+prefix+s.rank);out.push('  | _ => []');}out.push('','end E19V3HintData');return out.join('\n')+'\n';}
+const [basePath,folder,output]=process.argv.slice(2);
+const original=fs.readFileSync(basePath,"utf8");
+const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
+if(sha(original)!=="35a541dec205c6fb00827448554009e227d09626be0694b5a3bee834a4a94d79")throw Error('base child source');
+const read=name=>fs.readFileSync(folder+'/'+name+'.lean','utf8');
+const strip=s=>s.split('\n').filter(l=>!l.startsWith('import ')&&!l.startsWith('#print axioms')).join('\n').trim();
+const file=original.replace(/^import OMAReductions\.[^\n]+\n/,'');
+const prefix=file.slice(0,file.indexOf('namespace E19ExactPartialChildren')).trimEnd();
+const beginV=file.indexOf('theorem visit',file.indexOf('namespace E19PrunedTail'));
+const visit='namespace E19PrunedTail\nopen E19AutomaticExtension E19LayerWitness E19CensusAdvance E19CensusInduction\nopen E19CensusInvariants E19Unordered E19PaletteTransport\n\n'+file.slice(beginV,file.indexOf('def ClosedTail',beginV)).trim()+'\n\nend E19PrunedTail';
+const beginP=file.indexOf('abbrev Family',file.indexOf('namespace E19ProceduralCensus'));
+const basis='namespace E19ProceduralCensus\nopen E19LayerWitness E19Unordered E19PaletteTransport\n\n'+file.slice(beginP,file.indexOf('def cut',beginP)).trim()+'\n\nend E19ProceduralCensus';
+const packet=JSON.parse(fs.readFileSync(folder+'/certificate.json','utf8'));
+if(renderData(packet)!==read('E19V3HintData'))throw Error('static hint literals');
+const modules=['E19RowOrderHints','E19PhysicalPages','E19RefinedRowHints','E19UnaryPalette','E19V3HintData','E19V3FixedBanks','E19V3GeneralSix'];
+const pre=[prefix,visit,basis,...modules.map(k=>strip(read(k)))].join('\n\n')+'\n';
+const checks=read('E19V3FixedChecks').split('\n').filter(l=>!l.startsWith('import ')).join('\n');
+const out=pre+'\n'+strip(read('E19V3FixedCoverage'))+'\n\n'+checks;
+fs.writeFileSync(output,out);console.log(Buffer.byteLength(out),sha(out));
