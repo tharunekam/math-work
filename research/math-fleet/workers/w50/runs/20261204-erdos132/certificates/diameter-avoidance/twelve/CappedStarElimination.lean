@@ -154,7 +154,7 @@ theorem basis_zero {m t} (hr : equation m t=0) (irr : Irreducible (modulusPoly m
   | cons r rest ih =>
     apply ih (fun v h=>known v (List.mem_cons_of_mem _ h))
     intro p hp
-    unfold extend at hp
+    dsimp only [extend] at hp
     split at hp
     · exact start p hp
     · rcases List.mem_append.mp hp with prev|last
