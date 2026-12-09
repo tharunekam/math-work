@@ -40,7 +40,8 @@ original = root / "worker/research/math-fleet/workers/w9061618/research"
 proofs = root / "harness/research/lefttosolve/Erdos19.erdos_19"
 local = {"E19PaletteTransport": "palette-transport", "E19PhysicalPalette": "physical-palette-classification",
          "E19PhysicalCensus": "physical-census-reduction", "E19ArbitraryHole": "physical-census-reduction",
-         "E19RegisteredPalette": "physical-census-reduction"}
+         "E19RegisteredPalette": "physical-census-reduction", "E19PhysicalTwelve": "physical-census-reduction",
+         "E19ExactPaletteTable": "physical-census-reduction", "E19HolePaletteLower": "physical-census-reduction"}
 def source(name):
     return (proofs/local[name] if name in local else original)/(name+".lean")
 
@@ -64,7 +65,10 @@ def visit(name):
         visit(imported.decode())
     modules.append(name)
 visit("E19RegisteredPalette")
-assert len(modules) == 34
+visit("E19PhysicalTwelve")
+assert len(modules) == 37
+hole = source("E19HolePaletteLower").read_bytes()
+assert hashlib.sha1(b"blob " + str(len(hole)).encode() + b"\0" + hole).hexdigest() == "31658008a7cb5e9442ebb68bb86fc2248506305a"
 reports = []
 for module in modules:
     folder = source(module).parent

@@ -70,7 +70,7 @@ jobs:
         run: |
           python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Compile all 34 sources and verify the registered H3 declaration byte for byte
+      - name: Compile all 37 sources, verify literal H3 and check physical twelve-color optimality
         run: python -X utf8 -I harness/research/lefttosolve/Erdos19.erdos_19/physical-census-reduction/check.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
