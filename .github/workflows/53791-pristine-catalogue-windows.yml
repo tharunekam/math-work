@@ -1,0 +1,42 @@
+name: Replay the original 53791 archive on Windows
+on:
+  push:
+    branches: [verification/53791-pristine-original-d20f94]
+    paths:
+      - .github/workflows/53791-pristine-catalogue-windows.yml
+      - research/erdos1052/prime41-53791-catalogue-d20f94/pristine-archive/windows.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source encodings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Check out the verification branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/erdos1052/prime41-53791-catalogue-d20f94/pristine-archive
+      - name: Fetch the original inputs, replay script and authenticated release loader
+        shell: pwsh
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin 9322cd0f539cef7675fccc5ddea5eb2146c7438e 4e60186097bb43fc61ea8c2b0c0188821a9df1be 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile and replay all fifteen archive modules
+        shell: pwsh
+        run: python -X utf8 research/erdos1052/prime41-53791-catalogue-d20f94/pristine-archive/windows.py
+      - name: Retain every available kernel receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-catalogue-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: original-catalogue-results
+          if-no-files-found: warn
+          retention-days: 30
