@@ -100,6 +100,7 @@ write('ApexDefs',['Mathlib'],[
     'def orderedEnergy (w : Weights) : ℝ := '+cost(list(map(w,V))),
     'def Independent (s : List (Fin 14)) : Prop := s.Nodup ∧ '+
         ' ∧ '.join(f'({i} ∉ s ∨ {j} ∉ s)' for i,j in E),
+    'set_option synthInstance.maxSize 4096 in',
     'instance (s : List (Fin 14)) : Decidable (Independent s) := by unfold Independent; infer_instance',
     'def alphaAtMost (w : Weights) (a : ℝ) : Prop := ∀ s : List (Fin 14), Independent s → (s.map w).sum ≤ a',
     'def coreMass (w : Weights) : ℝ := '+plus(map(w,range(8))),
