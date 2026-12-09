@@ -13,6 +13,7 @@ packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
     "finite/DomainTrace.lean": ["fits_pin","sound","excludes","join_branch","join_restriction"],
+    "finite/DomainSupport.lean": ["Table.project_survives","Table.refine_subset","Table.fits_refine","Table.empty_excludes","reject_sound","restrict_sound","excludes"],
     "geometry/ConvexRankGeometry.lean": ["circle_from_three","swapped_spokes_circle","opposite_sides","positive_cut","squared_chord_half_angle","positive_chord_half_angle","circle_ptolemy"],
     "geometry/CongruentFrameRanks.lean": ["frame_identity","equal_two_pin_projection","equal_oriented_side","transfer_edge","rotation_preserves_radius","rotation_center"],
     "geometry/HullCircles.lean": ["two_circles_one_side","segment_strict"],

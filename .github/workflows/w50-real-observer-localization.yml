@@ -10,6 +10,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TrapezoidProduct.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TwoContactUniqueness.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainTrace.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainSupport.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverProfile.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ThreeContactGeometry.lean
@@ -63,6 +64,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TrapezoidProduct.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TwoContactUniqueness.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainTrace.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainSupport.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverProfile.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ThreeContactGeometry.lean
@@ -130,7 +132,19 @@ jobs:
           retention-days: 30
 
   verify_arm:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            architecture: aarch64
+            release: lean-4.33.1-linux_aarch64
+            sha256: f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07
+          - runner: macos-26
+            architecture: arm64
+            release: lean-4.33.1-darwin_aarch64
+            sha256: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 100
     steps:
       - name: Check out the pinned W50 geometry sources
@@ -146,6 +160,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TrapezoidProduct.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/TwoContactUniqueness.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainTrace.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DomainSupport.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverProfile.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ThreeContactGeometry.lean
@@ -176,17 +191,29 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Verify and install the official Lean 4.33.1 Linux ARM release
+      - name: Prepare the native macOS compiler utilities
+        if: runner.os == 'macOS'
         shell: bash
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
-          curl --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst' -o "$archive"
-          printf '%s  %s\n' 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07' "$archive" | sha256sum --check -
+          brew install bash coreutils gnu-tar zstd
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix gnu-tar)/libexec/gnubin" >> "$GITHUB_PATH"
+      - name: Verify and install the official Lean 4.33.1 release
+        shell: bash
+        env:
+          LEAN_RELEASE: ${{ matrix.release }}
+          LEAN_ARCHIVE_SHA256: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/$LEAN_RELEASE.tar.zst"
+          curl --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/$LEAN_RELEASE.tar.zst" -o "$archive"
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$archive" | sha256sum --check -
           tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
           rm -- "$archive"
-          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" --version
+          printf '%s\n' "$RUNNER_TEMP/$LEAN_RELEASE/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/$LEAN_RELEASE/bin/lean" --version
       - name: Load the pinned Mathlib build
         shell: bash
         working-directory: formal
@@ -203,6 +230,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-real-observer-arm-${{ github.run_id }}
+          name: w50-real-observer-${{ matrix.architecture }}-${{ github.run_id }}
           path: receipts/
           retention-days: 30
