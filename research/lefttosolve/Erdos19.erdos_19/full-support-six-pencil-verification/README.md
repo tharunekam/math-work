@@ -1,0 +1,9 @@
+# Full-support six-line pencil verification
+
+The full-support H4 reduction in `reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean` passed the unchanged upstream checker twice. The earlier signed receipt is already in the canonical publisher queue. The independent Windows result for the exact same blob is in `stock-h4.json`; it accepted the registered reduction with only `propext`, `Classical.choice` and `Quot.sound`. The queue's original clean fork branch was restored at its existing verified commit `6057fbb9ecf0e706836d2b735eac70c7c361100b`.
+
+The same Windows run identified two untyped erased-petal functions in H1 while elaborating the disjointness statement and its use in choosing coordinates. The official H1 verdict, including the original kernel diagnostic, is retained in `stock-h1-before-repair.json`.
+
+`RepairedH1.lean` makes the block type explicit at both points. The canonical pencil consists of six triples through a common point and sixty uncovered ordinary pairs. In coordinates whose tips form the pairs (0,1), (2,3), (4,5), (6,7), (8,9), (10,11), the color of an ordinary pair is its endpoint sum modulo 13. The color of a triple is the sum of its two tips modulo 13. The new finite obligation validates the six large masks, all 60 remaining pair masks, and color separation for the 675 intersecting pairs in the resulting 66-line family. The general table-soundness theorem transports those integer checks back to the physical blocks in the exact H1 statement.
+
+The fresh two-file fork `a378db0deebce89c2cf3833df2732e1d99829b06` adds precisely the previously accepted H4 reducer and the repaired H1 proof to upstream base `6e3fe1884c2d18c03764dcb8dbd1d3f6daf75244`. The H1 file has SHA-256 `1ed415b6a9ca1a5f01707d55e8dc8ae360cd447e7539d92d3acd7e39447ad206`. Its original checker is [run 48230037624](https://github.com/tharunekam/math-work/actions/runs/48230037624). The new H1 source awaits that stock result. 
