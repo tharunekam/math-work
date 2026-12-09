@@ -51,9 +51,9 @@ noncomputable def fixedResidueEquiv (d : R) (ρ : Representation R G V)
         change U.mkQ x.val=0
         change x.val∈LinearMap.ker U.mkQ
         rwa [Submodule.ker_mkQ]
-    rw [LinearMap.mem_ker,hzero,scalarMultiples_iff]
-    change (x.val∈scalarMultiples d V) ↔ _
-    rw [scalarMultiples_iff,invariant_saturated d cancel ρ x.property]
+    rw [LinearMap.mem_ker,hzero]
+    change (x.val∈scalarMultiples d V) ↔ x∈scalarMultiples d ρ.invariants
+    rw [scalarMultiples_iff,scalarMultiples_iff,invariant_saturated d cancel ρ x.property]
     constructor
     · rintro ⟨v,hv,he⟩
       exact ⟨⟨v,hv⟩,Subtype.ext he⟩
