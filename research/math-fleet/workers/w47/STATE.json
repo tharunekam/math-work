@@ -10624,13 +10624,13 @@
   },
   "sun_windows_ten_factor_optimality_native": {
     "status": "QUEUED",
-    "run": 48296090170,
+    "run": 48299858886,
     "job": null,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48296090170",
-    "workflow_commit": "4efa94cfd07e03b57fe3305c38434d2e4ba2defa",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48299858886",
+    "workflow_commit": "7a391e023632e8c666e79e05d4b207e367335978",
     "workflow_path": ".github/workflows/w47-sun-ten-factor-optimality-windows.yml",
     "workflow_branch": "verification/w47-sun-optimality-windows",
-    "source_commit": "e17fc2919f490104ab46e2e8d0ac2d6cd36a118d",
+    "source_commit": "e78b7eb86a8aca611be6c0496f3717fafb187bf1",
     "runner": "windows-latest",
     "lean_version": "4.33.1",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -10644,7 +10644,7 @@
     "diagnostic_audits": 373,
     "remaining_proof_placeholders": 0,
     "native_endpoint": "A154258.TenFactorOptimality.exactly_ten_factors",
-    "verification": "Four parser and section-instance repairs are source complete. Fresh native acceptance is pending.",
+    "verification": "Four modules compile cleanly and their complete 27 requested theorem reports use only the approved three axioms. The full 352-module replay remains pending.",
     "proven_installer_run": 48229763691,
     "preserved_runs": [
       48254702567,
@@ -10653,20 +10653,20 @@
       48281428475,
       48284908744
     ],
-    "workflow_sha256": "219609f2894f9cc852a7bdf1e7c0e00d74a8351802af4578a3c75759e27f4d99",
-    "observed_at_utc": "2026-12-09 11:54:47 UTC",
+    "workflow_sha256": "c61e6c8f90308d19577e8810ce040986e964e9b026bed601b915000421e2a5ed",
+    "observed_at_utc": "2026-12-09 12:16:57 UTC",
     "command": "<authenticated lake.exe> env <authenticated lean.exe> -j2 -M6800 -DwarningAsError=true -o .lake/build/lib/lean/<module>.olean <module>.lean",
     "checkpoint": "Each accepted module and its companion files is preserved with source blob, compiler identity, Mathlib pin and SHA256.",
     "workflow_readback_exact": true,
     "previous_run": {
-      "run": 48288277259,
-      "job": 148248663902,
-      "status": "FAILED",
-      "accepted_modules": 2,
-      "accepted_axiom_reports": 7,
-      "raw_archive_commit": "1976d2fc2495706b563d89b0bd6424670fc077e3",
-      "artifact_id": 16279259070,
-      "artifact_sha256": "ae34b66245ea9b1f7e562920bef1ff5f33128a83c759cd56b5c0c44febd25e6d"
+      "run": 48296090170,
+      "job": 148275745981,
+      "status": "WORKFLOW_FAILED_ON_WHITESPACE_PARSER",
+      "native_accepted_modules": 4,
+      "native_accepted_axiom_reports": 27,
+      "raw_archive_commit": "e78b7eb86a8aca611be6c0496f3717fafb187bf1",
+      "artifact_id": 16280597847,
+      "artifact_sha256": "267ac716555656f97ed5219d6b1e99388a86a9efcc9dac8b488886505a50ab7f"
     },
     "repairs": [
       {
@@ -10695,9 +10695,27 @@
       }
     ],
     "source_authentication": {
-      "inputs": 363,
-      "full_caller_modules": 352,
-      "compare_a4b_source_changes": 4
+      "proof_and_numeric_inputs": 363,
+      "operational_inputs": 2,
+      "modules": 352,
+      "unchanged_proof_inputs_from": "e17fc2919f490104ab46e2e8d0ac2d6cd36a118d"
+    },
+    "axiom_parser": {
+      "wrapped_lists": "Comma-separated names are individually stripped.",
+      "identities": "Every requested source theorem must have exactly one actual native report.",
+      "regression_fixtures": 4,
+      "actual_native_reports": 27,
+      "assertions": 20
+    },
+    "queued_pilot_retirement": {
+      "candidate_ids": [
+        48273337466,
+        48280095163,
+        48281428475
+      ],
+      "review_archive": "359e0ed0217107cd5946345649eeb2dbcd96306a",
+      "helper_blob": "cf5b65dbb20c850c51a21599af5baef7cbd76c7f",
+      "status": "Staged in the fresh replay after source authentication. Execution pending."
     }
   },
   "actual_global_real_correspondence": {

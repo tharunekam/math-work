@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Clean foundational native reports and full replay
+
+The repaired Windows run `48296090170` compiled `FiniteDivisibilityProfiles`, `FiniteCoverCertificates`, `TenFactorSampleValues`, and `TenFactorSampleCollisions` with exit status zero. All 27 requested theorem identities were recovered from the complete native stdout and their axiom sets are contained in `propext`, `Classical.choice`, and `Quot.sound`.
+
+The workflow's literal comma-space parser misclassified line-wrapped axiom names. The fresh replay https://github.com/tharunekam/math-work/actions/runs/48299858886 normalizes whitespace, checks each requested theorem identity, and executes 20 parser regression assertions based on the actual native output. It checks the same 352 modules and 7,766 requested reports. Its guarded retirement step addresses only the three reviewed queued predecessor runs after authenticating the complete input set. Full native closure remains pending.
+
+
 ## Native recovery for the ten-factor and six-term proofs
 
 The first complete Windows ten-factor run accepted the two sample modules and all seven of their requested axiom reports. Its two generic foundations exposed parser and section-instance diagnostics. Four source-only repairs now pass the complete 352-module caller scan and preserve 7,766 requested reports. The new source-pinned replay is https://github.com/tharunekam/math-work/actions/runs/48296090170 and remains queued.
