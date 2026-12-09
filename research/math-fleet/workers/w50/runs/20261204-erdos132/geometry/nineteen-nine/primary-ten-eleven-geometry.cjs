@@ -22,6 +22,23 @@ function board(n,i){
  for(const [a,b]of pairs)if(!((old[a]>>b)&1)&&(sides[a]>>b&1)&&(sides[b]>>a&1))H.push(idx[a][b]);
  const base=gradeFor(n,D,nineQuartetTable(gram)),support=exactPaletteSupport(n);
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10),order=arbitraryPriority(n,D);
+ const baseForms=cones.ordinary.length;
+ function withSignature(signature){
+  if(n!==10)throw Error('contact labels use ten-site indexing');
+  cones.ordinary.length=baseForms;
+  const id=code=>idx[Math.floor(code/10)][code%10];
+  for(const entry of signature.split('/').filter(Boolean)){
+   const [op,a,b]=entry.split(':').map(Number),v=Math.floor(op/10),w=op%10;
+   // 100 |VW| < 9 (|AB|+|BC|). A shared mate also forces every
+   // other pin to have nearly equal distances to V and W.
+   const add=tail=>cones.ordinary.push({terms:[[id(a),9],[id(b),9],...tail],strict:true});
+   add([[id(op),-100]]);
+   for(let z=0;z<n;z++)if(z!==v&&z!==w){
+    add([[idx[v][z],100],[idx[w][z],-100]]);
+    add([[idx[w][z],100],[idx[v][z],-100]]);
+   }
+  }
+ }
  function seed(mask){
   if(mask<0||mask>=2**H.length)throw Error('bad penultimate mask');
   const d=pairs.map(()=>127);D.forEach(([a,b])=>d[idx[a][b]]=256);
@@ -55,6 +72,6 @@ function board(n,i){
   return state;
  }
  function start(masks){return {n,i,initial:masks.length,nodes:0,expanded:0,spawned:0,frontier:masks.map(seed),leaves:{},words:[]};}
- return {D,H,start,seed,grade,advance};
+ return {D,H,start,seed,grade,advance,withSignature};
 }
 module.exports={board};
