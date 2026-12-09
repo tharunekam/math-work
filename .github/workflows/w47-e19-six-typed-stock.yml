@@ -1,4 +1,4 @@
-name: Stock-check the six-line H1 bit-mask proof against the original signed-route reduction
+name: Check the exact eleven-color pencil bound and its registered six-line consequence
 on:
   push:
     branches: [verification/w47-e19-six-typed-stock]
@@ -121,24 +121,25 @@ jobs:
           (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
           (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
           PY
-      - name: Stage the independently checked 66-mask H1 variant on the isolated checkout
+      - name: Read the two sharp eleven-color theorem sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d5d0aa601b0b8b7aa809f379b229bc19242af967
+          ref: 4bf4a6da804e6a51dfc3f361ed09a56fee1346c6
           path: replacement
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/h1-bit-certificate.lean
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/registered-six-eleven.lean
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean
       - name: Bind the alternative H1 proof to an exact local Git tree
         run: |
           set -euo pipefail
           target='proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
-          test "$(git -C replacement rev-parse HEAD)" = 'd5d0aa601b0b8b7aa809f379b229bc19242af967'
-          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/h1-bit-certificate.lean" "canonical/$target"
-          echo "642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46  canonical/$target" | shasum -a 256 --check
+          test "$(git -C replacement rev-parse HEAD)" = '4bf4a6da804e6a51dfc3f361ed09a56fee1346c6'
+          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/registered-six-eleven.lean" "canonical/$target"
+          echo "81d03d3a8177809508e2739ac63c8d3c37b723bed2c75430236091e3b8839425  canonical/$target" | shasum -a 256 --check
           git -C canonical add -- "$target"
-          GIT_AUTHOR_DATE='2026-12-09T04:54:42Z' GIT_COMMITTER_DATE='2026-12-09T04:54:42Z' git -C canonical -c user.name='Formal proof verification' -c user.email='verification@users.noreply.github.com' commit -m 'Check the original six-spoke proof with its 66 explicit bit-mask colors'
+          GIT_AUTHOR_DATE='2026-12-09T05:33:00Z' GIT_COMMITTER_DATE='2026-12-09T05:33:00Z' git -C canonical -c user.name='Formal proof verification' -c user.email='verification@users.noreply.github.com' commit -m 'Check the sharp eleven-color pencil proof at the registered H1 signature'
           git -C canonical rev-parse HEAD | tee results/isolated-H1-commit.txt
           git -C canonical diff-tree --no-commit-id --name-status -r HEAD | tee results/isolated-H1-diff.txt
           test "$(git -C canonical diff-tree --no-commit-id --name-only -r HEAD)" = "$target"
@@ -150,10 +151,20 @@ jobs:
           targets=json.loads((out/"registered-targets.json").read_bytes())
           row=targets[path]
           row[0]=subprocess.check_output(["git","-C","canonical","rev-parse","HEAD:"+path],text=True).strip()
-          row[1]="642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46"
+          row[1]="81d03d3a8177809508e2739ac63c8d3c37b723bed2c75430236091e3b8839425"
           (out/"registered-targets.json").write_text(json.dumps({path:row},indent=2))
           (out/"files.txt").write_text(path+"\n")
           PY
+      - name: Check the canonical lower and upper bounds in the pinned Lean kernel
+        id: pencil
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          echo "96e2276a8cea1e640dec9fa064ff4dd4ae4c7d357d787bdf90509535653209c4  replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean" | shasum -a 256 --check
+          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean" formal/E19PencilEleven.lean
+          (cd formal && lake env lean -DwarningAsError=true E19PencilEleven.lean) 2>&1 | tee results/sharp-pencil-kernel.txt
+          grep -F 'E19PencilEleven.exact_eleven' results/sharp-pencil-kernel.txt
+          python3 -I -c 'import pathlib; print("SHARP_PENCIL_KERNEL "+pathlib.Path("results/sharp-pencil-kernel.txt").read_bytes().hex())'
       - name: Run the unchanged stock checker on the isolated H1 proof
         run: |
           set -euo pipefail
@@ -195,11 +206,14 @@ jobs:
             sed -n '1,130p' results/H1-additional-diagnostics.txt
             exit 0
           fi
-      - name: Preserve the two stock verdicts immediately
+      - name: Require the independent lower-bound kernel verdict
+        if: always()
+        run: test "${{ steps.pencil.outcome }}" = success
+      - name: Preserve both sharp-bound and stock verdicts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Erdos19-66-mask-H1-stock-macOS
+          name: Erdos19-sharp-eleven-color-pencil
           path: results/
           if-no-files-found: error
           retention-days: 30
