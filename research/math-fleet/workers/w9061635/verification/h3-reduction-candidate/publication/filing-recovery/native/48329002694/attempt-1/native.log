@@ -1,2 +1,32 @@
 {"stage": "advertised", "open_union": 50972, "pending_git": 49779, "missing_refs": 1194, "already_covered": 0}
 {"stage": "batch", "batch": 0, "records": 1504, "covered": 1504, "remaining_git": 48279, "remaining_missing": 1190, "seconds": 105.346}
+Traceback (most recent call last):
+  File "/home/runner/work/math-work/math-work/source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py", line 375, in <module>
+    main()
+  File "/home/runner/work/math-work/math-work/source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py", line 347, in main
+    row=unavailable_files(number)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/math-work/math-work/source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py", line 202, in unavailable_files
+    rows=api("pulls/"+str(number)+"/files?per_page=100&page="+str(page),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/math-work/math-work/source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py", line 60, in api
+    with urllib.request.urlopen(request, timeout=45) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
