@@ -1,0 +1,44 @@
+name: Verify F81 exact golden-field Gram certificates
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/F81GoldenExact.lean'
+      - '.github/workflows/w50-f81-golden-exact.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Replay exact arithmetic and check Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          packet="$PWD/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir results
+          git rev-parse HEAD | tee results/worker-head.txt
+          sha256sum "$packet/incidence/F81GoldenExact.lean" "$packet/checks/w50_cap11_golden_exact.js" | tee results/source-sha256.txt
+          node "$packet/checks/w50_cap11_golden_exact.js" | tee results/exact-gram.json
+          lean +leanprover/lean4:v4.33.1 --version | tee results/lean-version.txt
+          lean +leanprover/lean4:v4.33.1 -j1 -o results/F81GoldenExact.olean "$packet/incidence/F81GoldenExact.lean" 2>&1 | tee results/lean.log
+          python "$packet/checks/audit_lean_log.py" "$packet/incidence/F81GoldenExact.lean" results/lean.log
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' results/lean.log)" = 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-f81-golden-exact
+          path: results
