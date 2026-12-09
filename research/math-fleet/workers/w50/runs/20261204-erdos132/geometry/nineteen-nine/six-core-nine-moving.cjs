@@ -44,8 +44,8 @@ function sliceSix(pattern,first,last,book=null){
    const s=[...order,j],a=new Set();for(let u=0;u<s.length;u++)for(let v=u+1;v<s.length;v++)a.add(A[s[u]][s[v]]);
    if(a.size>score){score=a.size;next=j;}}order.push(next);}
  const r={word:w.join(''),q,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(7).fill(0),leaves:{}};
- const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec)),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
- const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;
+ const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec),12),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
+ const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;r.maximumSpectrumDimension=12;
  const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book)r.hereditarySix=831;
  const mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h,mask){
@@ -68,7 +68,7 @@ function join(pattern,parts){
 function joinAlgebraic(pattern,parts,book=null){
  const accepts=book?sixIndex.resolver(book):null;
  const w=Array.from(pattern,Number),A=matrix(w),state=anchor(w,7),profiles=[...new Set(parts.flatMap(p=>p.generic))].map(x=>Array.from(x,Number));
- const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec));
+ const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec),12);
  const live=profiles.map(()=>profiles.map(()=>0));
  for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)for(let c=0;c<7;c++){
    const D=A.map((r,k)=>[...r,profiles[i][k],profiles[j][k]]);

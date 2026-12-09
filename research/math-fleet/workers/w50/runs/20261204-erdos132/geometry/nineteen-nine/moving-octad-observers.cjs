@@ -6,13 +6,13 @@ const {rationalFactors}=require('./heptagon-integer-factors.cjs');
 const {reducePalette}=require('./seven-endpoint-six-distance.cjs');
 const {fullOld}=require('./seven-core-exchange-eight-fields.cjs');
 const {prepare}=require('./singleton-octad-next-point.cjs');
-function classifier(base,word,small,result,gradeRecord=rec=>fullOld(word,rec,small)){
+function classifier(base,word,small,result,gradeRecord=rec=>fullOld(word,rec,small),maximumDimension=Infinity){
  const cache=new Map(),spectra=new Map();
  return function evaluate(R){
   const B=echelon(R,base.source).filter(Boolean),key=B.map(r=>r.join(',')).join(';');if(cache.has(key))return cache.get(key);const out={};
   if(!B.length){out.open=true;cache.set(key,out);return out;}
   const cell=saturate(slice(base,B)).cell;
-  if(!cell.source||!cell.target)out.empty=true;else if(cell.source!==cell.target)out.open=true;else{
+  if(!cell.source||!cell.target)out.empty=true;else if(cell.source!==cell.target||cell.source>maximumDimension)out.open=true;else{
    try{const T=alg.projectiveAlgebra(cell);if(!T.rank)out.empty=true;else{const sp=alg.spectralRecord(alg.normalizeByLargest(T)),tag=JSON.stringify([sp.f,sp.polys]);
     if(!spectra.has(tag)){const fs=rationalFactors(pp.squarefree(sp.f.map(BigInt)));const grades=fs.map(p=>{const f=p.map(String);return {f,...gradeRecord(reducePalette(f,sp.polys))};});const i=result.finite.length;spectra.set(tag,i);result.finite.push({rank:T.rank,polynomial:sp.f,grades});}
     out.finite=spectra.get(tag);
