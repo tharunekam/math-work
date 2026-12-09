@@ -1,0 +1,78 @@
+name: Replay the 922 Erdős 1052 table alignments
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-stream-table-324f.yml'
+      - 'verification/erdos1052/witeg-forest/stream-transport-324f/host/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACK: verification/erdos1052/witeg-forest/stream-transport-324f/host
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/witeg-forest/stream-transport-324f/host
+      - run: bash "$PACK/setup.sh"
+      - run: python3 "$PACK/prepare.py" extract "$PACK/table.tar.gz" replay
+      - name: Check five consecutive shards with stock Lean and leanchecker
+        env:
+          LANE: ${{ matrix.lane }}
+        working-directory: replay
+        run: |
+          set -euo pipefail
+          for (( shard=5*LANE; shard<5*LANE+5; shard++ )); do
+            python3 run_shard.py --shard "$shard" --out build
+          done
+      - name: Preserve each completed module and its receipts
+        if: always() && hashFiles('replay/build/**') != ''
+        env:
+          LANE: ${{ matrix.lane }}
+        run: tar -czf "part-$LANE.tar.gz" -C replay/build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('part-*.tar.gz') != ''
+        with:
+          name: table-lane-${{ matrix.lane }}
+          path: part-*.tar.gz
+          if-no-files-found: error
+          retention-days: 5
+  assemble:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/witeg-forest/stream-transport-324f/host
+      - run: bash "$PACK/setup.sh"
+      - run: python3 "$PACK/prepare.py" extract "$PACK/table.tar.gz" replay
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: table-lane-*
+          path: artifacts
+      - run: python3 "$PACK/prepare.py" merge artifacts replay/build
+      - name: Assemble exact original ordinary and six-hole table proofs
+        working-directory: replay
+        run: python3 run_shard.py --assemble --out build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered-table-assembly
+          path: |
+            replay/build/**/*.json
+            replay/build/WitegRegisteredTableAlignment324f.lean
+            replay/build/WitegRegisteredTableAlignment324f.olean
+          if-no-files-found: error
+          retention-days: 7
