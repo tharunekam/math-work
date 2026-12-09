@@ -8,7 +8,7 @@ Every site of \(U\) has at most two distance-\(L\) neighbors in \(E\). The state
 
 ## The middle contact on a short circle arc
 
-Suppose \(uA=uB=uC=L\), with three distinct contacts. Their three circular gaps cannot all be at most \(\pi\). In that case one gap would be at least \(2\pi/3\), and its chord would have length at least \(\sqrt3 L>D\). Thus the three contacts lie on an arc shorter than a semicircle. Label them \(A,B,C\) in that arc order.
+Suppose \(uA=uB=uC=L\), with three distinct contacts, and place \(u\) at the origin. Set \(W=A+B+C\). Each pair satisfies \(X\cdot Y>-L^2/2\), since its squared distance is at most \(D^2<3L^2\). Consequently \(X\cdot W>0\) for each contact \(X\). Thus \(W\ne0\), and all three contacts lie in the open half-plane with normal \(W\). Label them \(A,B,C\) in order on the circle arc in this half-plane.
 
 The outer chord \(AC\) is strictly longer than \(AB\) and \(BC\). Consequently \(AB,BC<D\), so both inner chords are at most \(L\).
 
@@ -53,7 +53,7 @@ On the other hand, \(CA\le D\), \(CB\le1\), and \(D^2<3\), so the same sum is le
 
 The argument proves a stronger local statement. Among any three distance-\(L\) neighbors of an outsider, the middle neighbor on their short circular arc cannot be a primary endpoint. Taking three proposed primary neighbors proves the two-contact theorem.
 
-The normalized short-side calculation is recorded in FivePointGap.third_contact_with_short_side and FivePointGap.no_third_contact_with_short_side at commit1101c70459aef4a7b11f9eb249593de7bc879c52. Its Lean verification is pending native execution.
+The normalized short-side calculation is recorded in FivePointGap.third_contact_with_short_side and FivePointGap.no_third_contact_with_short_side at commit 1101c70459aef4a7b11f9eb249593de7bc879c52. Its Lean verification is pending native execution.
 
 ## Edges incident to the outsiders
 
@@ -72,7 +72,7 @@ All distance-\(L\) edges touching \(U\) therefore number at most
  \le2|U|+\lfloor |U|/2\rfloor.
 \]
 
-For a nineteen-site, nine-distance set with at most one rare distance, the diameter is rare and \(L\) occurs at least twenty times. If there are twelve primary endpoints, then \(|U|=7\), giving
+A distance is rare when its multiplicity is at most the number of sites. For a nineteen-site, nine-distance set with at most one rare distance, the diameter is rare and \(L\) occurs at least twenty times. If there are twelve primary endpoints, then \(|U|=7\), giving
 \[
 e_L(E)\ge20-17=3.
 \]
@@ -81,14 +81,22 @@ If equality \(e_L(E)=3\) holds, the outside contribution is seventeen. The bound
 
 ## Scope of the search constraint
 
-The new primaryPenultimateFrequency propagator applies the last count to the full primary endpoint set in a hypothetical nineteen-site, nine-distance, one-rare board. It checks for an induced pair of diameter edges before using the ratio hypothesis. Four cross distances at most \(L\) give \(D^2\le2L^2<3L^2\). Every one of the340 currently eligible twelve-endpoint orbits passes this guard.
+The new primaryPenultimateFrequency propagator applies the last count to the full primary endpoint set in a hypothetical nineteen-site, nine-distance, one-rare board. It checks for an induced pair of diameter edges before using the ratio hypothesis. Four cross distances at most \(L\) give \(D^2\le2L^2<3L^2\). Every one of the 340 currently eligible twelve-endpoint orbits passes this guard.
 
 The propagator rejects when fewer than three old pairs can carry the penultimate rank. When exactly three pairs can carry it, all three are forced to that rank. Other geometric and frequency exclusions continue to apply.
 
 ## Checks and boundary case
 
-The exact integer-grid check examines all1,805,155 subsets of four through eight sites in the \(5\times5\) integer grid. Among boards satisfying the strict ratio it checks9,159,774 outsider instances and finds no violation. An independent abstract graph check verifies the counting bound through seven outsiders. Its145,800 eligible seven-vertex graphs have maximum outside contribution seventeen, attained precisely by the105 labeled three-edge matchings with an isolated vertex.
+The exact integer-grid check examines all 1,805,155 subsets of four through eight sites in the \(5\times5\) integer grid. Among boards satisfying the strict ratio it checks 9,159,774 outsider instances and finds no violation. An independent abstract graph check verifies the counting bound through seven outsiders. Its 145,800 eligible seven-vertex graphs have maximum outside contribution seventeen, attained precisely by the 105 labeled three-edge matchings with an isolated vertex.
 
 The strict threshold is sharp. An equilateral triangle on the unit circle together with its center has \(D=\sqrt3 L\). The center is an outsider with three primary contacts.
 
 The geometric proof above is an ordinary exact argument. The normalized Lean companions and their transfer to the complete finite-set statement remain subject to native verification.
+
+## Contacts with a common diameter mate
+
+In the residual twelve-endpoint sector, an induced pair of diameters gives \(D^2\le2L^2\), and the primary diameter graph is a forest. Two old contacts \(A,B\) with a common diameter mate therefore satisfy \(AB\le L\). The existing five-point obstruction excludes every third distance-\(L\) neighbor of their outsider center, including another outsider. Such a two-contact outsider is isolated in the outsider distance-\(L\) graph.
+
+Consequently the \(H=3\) equality case requires the six outsiders on its three matching edges to use old contact pairs having no common diameter mate. Only the isolated outsider can use a common-mate pair.
+
+The normalized half-plane and cone lemmas are recorded at commit 59e96bee12cb7294638ffc0508abee61f065f705. The strict cone and positive-weight-mass lemmas are recorded at commit c147de512aa7a01dbfb26b8815992792ed51ba66. Their native verification remains pending.
