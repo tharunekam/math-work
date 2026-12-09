@@ -43,10 +43,10 @@ def visit(module):
     order.append(module)
 
 
-visit("E39ConstantDensity")
+visit("E39ConstantRationalPower")
 expected = {"E39SparseCharges": 3, "E39PrimeWitnesses": 4, "E39ConstantPenalty": 6,
             "E39ConstantGeometry": 3, "E39ConstantPrimeHeight": 4, "E39ConstantDeletion": 5,
-            "E39ConstantSidonSet": 4, "E39ConstantDensity": 2}
+            "E39ConstantSidonSet": 4, "E39ConstantDensity": 2, "E39ConstantRationalPower": 4}
 assert set(expected).issubset(order)
 result = {}
 failed = set()
