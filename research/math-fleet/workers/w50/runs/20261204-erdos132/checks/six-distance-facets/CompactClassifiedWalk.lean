@@ -33,7 +33,9 @@ theorem classified {b : Board} {denied : Nat → Nat → Nat → Bool} {test : L
   | stop => exact green
   | step present asc cuts joined child ih =>
     have row:=List.all_eq_true.mp green _ present
-    rw [if_pos (Bool.and_eq_true_iff.mpr ⟨asc,cuts⟩),joined] at row
+    rw [asc,cuts] at row
+    change (match attachments _ _ _ with | none => true | some hs => grade _ _ _ _ _ (_++rays _++hs))=true at row
+    rw [joined] at row
     exact ih row
 
 theorem divide (b : Board) (denied : Nat → Nat → Nat → Bool) (test : List Nat → Bool) (k : Nat)

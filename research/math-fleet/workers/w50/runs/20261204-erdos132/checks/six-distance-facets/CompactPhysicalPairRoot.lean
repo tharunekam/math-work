@@ -36,6 +36,8 @@ theorem CompactPairRoot.chart_pair {A w} (g : CompactPairRoot w) (q : Chart A) (
   have hb:=g.chart_star q f b a c other
   have avail:=Erdos132.UncappedObserverRegistration.pair (g.joins _ ha) hb asc
     (q.label (chord a b).1 (chord a b).2).isLt (unblocked_pair q f g.old a b c apart g.twoGram)
+  change Arc.mk (code q b) (chordHue q a b)∈next g.old (code q a) at avail
+  rw [chart_chord] at avail
   rcases g.classify _ ha _ avail with hit|excluded
   · exact hit
   · have realizes:=observer_realizes q f a b c apart 9 (Or.inr (Or.inl rfl))
