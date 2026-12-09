@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict');
 const pairs=n=>Array.from({length:n},(_,j)=>Array.from({length:j},(_,i)=>[i,j])).flat();
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-function grade(model,slots,raw){
- const p=raw.prime,w=raw.phase,h=model===0?4:6,c=h===4?0:1;
+function quadratic(h){
+ const c=h===4?0:1;
  // Every centered pin and every defining equation is in Q[w], w²=cw−1.
  const F=(a,b=0,d=1)=>{assert([a,b,d].every(Number.isSafeInteger)&&d!==0);const g=gcd(gcd(a,b),d)*(d<0?-1:1);return [a/g,b/g,d/g];};
  const add=(A,B)=>F(A[0]*B[2]+B[0]*A[2],A[1]*B[2]+B[1]*A[2],A[2]*B[2]);
@@ -11,6 +11,11 @@ function grade(model,slots,raw){
  const mul=(A,B)=>F(A[0]*B[0]-A[1]*B[1],A[0]*B[1]+A[1]*B[0]+c*A[1]*B[1],A[2]*B[2]);
  const conj=A=>F(A[0]+c*A[1],-A[1],A[2]),zero=A=>!A[0]&&!A[1];
  const div=(a,b)=>{const t=mul(b,conj(b));return mul(mul(a,conj(b)),F(t[2],0,t[0]));};
+ return {F,add,sub,mul,div,zero,specialize:(a,w,p,mod,inv)=>mod(mod(a[0]+w*a[1])*inv(a[2]))};
+}
+function grade(model,slots,raw,extra){
+ const p=raw.prime,w=raw.phase,h=extra?extra.h:(model===0?4:6),A=extra||quadratic(h);
+ const {F,add,sub,mul,div,zero}=A;
  const Z=F(0),O=F(1),pow=[O];for(let i=1;i<h;i++)pow.push(mul(pow[i-1],F(0,1)));
  const P=[[Z,Z],...slots.map(t=>[pow[t],pow[(h-t)%h]])],H=[],N=P.map(([a,b])=>mul(a,b));
  const keys=x=>JSON.stringify(x);
@@ -30,7 +35,7 @@ function grade(model,slots,raw){
  }
  const mod=t=>((t%p)+p)%p;
  const fpow=(t,n)=>{let s=1;for(t=mod(t);n;n=Math.floor(n/2)){if(n%2)s=mod(s*t);t=mod(t*t);}return s;};
- const inv=a=>{assert(mod(a));return fpow(a,p-2);},ev=a=>mod(mod(a[0]+w*a[1])*inv(a[2]));
+ const inv=a=>{assert(mod(a));return fpow(a,p-2);},ev=a=>A.specialize(a,w,p,mod,inv);
  let nr=2;while(fpow(nr,(p-1)/2)!==p-1)nr++;
  const sqrt=new Map();for(let a=0;a<p;a++)sqrt.set(mod(a*a),a);
  const kmul=(a,b)=>{const u=a%p,v=Math.floor(a/p),x=b%p,y=Math.floor(b/p);return mod(u*x+nr*v*y)+p*mod(u*y+v*x);};
