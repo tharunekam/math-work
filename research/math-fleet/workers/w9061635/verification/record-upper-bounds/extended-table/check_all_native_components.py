@@ -1,0 +1,103 @@
+"""Compile each independent Wilson result with the pinned native Lean, preserving failures too."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+
+root = Path.cwd()
+formal = root / "formal"
+results = root / "results"
+worker_dir = "research/math-fleet/workers/w9061635/verification/record-upper-bounds"
+source = root / "worker" / worker_dir
+objects = formal / ".lake/build/lib/lean"
+objects.mkdir(parents=True, exist_ok=True)
+results.mkdir(parents=True, exist_ok=True)
+table = "extended-table"
+jacobi = table + "/jacobi"
+extreme = table + "/extreme-neighbours"
+strong = table + "/strong-floors"
+modules = [
+    ("PrimeWindows", "crt", []),
+    ("ExactHigherWitnesses", table, []),
+    ("CoveredPredecessor", jacobi, []),
+    ("OneSidedBlocks", jacobi, []),
+    ("PrimeFractionApproximation", jacobi, []),
+    ("SpareFactors", "crt", []),
+    ("MultiplierCover", jacobi, ["CoveredPredecessor"]),
+    ("PairExcess", "crt", ["SpareFactors"]),
+    ("HigherPrimeFloors", table, ["PrimeWindows"]),
+    ("ResidualSieve", "crt", ["PrimeWindows"]),
+    ("SparseSideWindows", extreme, ["PrimeWindows"]),
+    ("SortedWindow", strong, ["PrimeWindows"]),
+    ("FixedCover3", jacobi, ["MultiplierCover"]),
+    ("FixedCover15", jacobi, ["MultiplierCover"]),
+    ("FixedCover105", jacobi, ["MultiplierCover"]),
+    ("FixedCover1155", jacobi, ["MultiplierCover"]),
+    ("FixedCover15015", jacobi, ["MultiplierCover"]),
+    ("UniformPrimePrefix", jacobi, ["FixedCover15015"]),
+    ("FiniteWindows", table, ["ExactHigherWitnesses", "ResidualSieve", "HigherPrimeFloors"]),
+    ("Odd22Level34", extreme, ["SparseSideWindows"]),
+]
+for ratio in (2,4):
+    for k in range(25,36):
+        modules.append((f"SortedFloor{k}x{ratio}", strong, ["SortedWindow"]))
+expected_axioms = {"propext", "Classical.choice", "Quot.sound"}
+records = {}
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+def save():
+    (results/"component-verdicts.json").write_text(json.dumps(records,indent=2)+"\n", encoding="utf-8")
+def preserve(module):
+    # A real compiler result is the only event that creates a branch checkpoint.
+    evidence = root / "evidence"
+    rel = Path(worker_dir)/"extended-table"/"native-receipts"/os.environ["GITHUB_RUN_ID"]
+    dest = evidence/rel
+    dest.mkdir(parents=True,exist_ok=True)
+    for path in [results/(module+".log"),results/"component-verdicts.json",results/"lean-version.txt"]:
+        if path.exists():
+            shutil.copyfile(path,dest/path.name)
+    run = lambda *cmd,check=True: subprocess.run(cmd,cwd=evidence,check=check,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    run("git","add","--",rel.as_posix())
+    if run("git","diff","--cached","--quiet",check=False).returncode==0: return
+    run("git","commit","-m",f"A059958: preserve {module} native {records[module]['status']} verdict and raw compiler output")
+    for _ in range(4):
+        if run("git","pull","--rebase","--no-tags","origin","research/math-fleet/w9061635",check=False).returncode==0:
+            if run("git","push","origin","HEAD:refs/heads/research/math-fleet/w9061635",check=False).return
+        time.sleep(1)
+    print("Checkpoint push failed; all local result bytes are still retained for the final artifact.",flush=True)
+for name,folder,deps in modules:
+    blocked = [dep for dep in deps if records[dep]["status"]!="passed"]
+    if blocked:
+        records[name]={"status":"blocked","dependencies":blocked}
+        save()
+        continue
+    src = source/folder/(name+".lean")
+    shutil.copyfile(src,formal/src.name)
+    obj = objects/(name+".olean")
+    cmd=["lake","env","lean","-j1","-DElab.async=false","-M6500","-DwarningAsError=true",
+         "-o",obj.relative_to(formal).as_posix(),src.name]
+    when=time.monotonic()
+    cp=subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    log=results/(name+".log")
+    log.write_bytes(cp.stdout)
+    out=cp.stdout.decode("utf-8",errors="replace")
+    print(name, out, flush=True)
+    reports=re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms",out)
+    axioms={a.strip() for r in reports for a in r.split(",") if a.strip()}
+    count=sum(line.startswith("#print axioms ") for line in src.read_text(encoding="utf-8").splitlines())
+    ok=cp.returncode==0 and obj.is_file() and len(reports)==count and count>0 and axioms<=expected_axioms
+    records[name]={"status":"passed" if ok else "failed","command":cmd,"exit":cp.returncode,
+      "math_work_source":os.environ["MATH_SOURCE_PIN"],"upstream":os.environ["CANONICAL_PIN"],
+      "lean":(results/"lean-version.txt").read_text(encoding="utf-8").strip(),"source_sha256":sha(src),
+      "stdout_sha256":sha(log),"seconds":round(time.monotonic()-when,3),
+      "expected_axiom_reports":count,"actual_axiom_reports":len(reports),"axioms":sorted(axioms),
+      "object_sha256":sha(obj) if obj.is_file() else None}
+    save()
+    print(name,records[name],flush=True)
+    preserve(name)
+if any(row["status"]!="passed" for row in records.values()):
+    raise SystemExit(1)
