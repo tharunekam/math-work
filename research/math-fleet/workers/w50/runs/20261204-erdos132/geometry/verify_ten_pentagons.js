@@ -81,7 +81,8 @@ function pentagonPolynomialRing() {
   return {zero,one,root,scale,multiply,plus,minus,times,shift,primitive,gcd,quo,without,constPoly,pack};
 }
 
-function enumeratePentagonExtensions(R,mode,range){
+function enumeratePentagonExtensions(R,mode,range,spare=1){
+  if(spare!==1&&spare!==2)throw Error("expected one or two spare distances");
   const {root,one,plus,minus,times,shift,primitive,gcd,without,constPoly,pack}=R;
   const s=shift([one],2),mono=(k,j)=>shift([root(j)],k);
   const trace=(k,j)=>plus(mono(2+k,j),mono(2-k,-j));
@@ -92,7 +93,7 @@ function enumeratePentagonExtensions(R,mode,range){
   const bad=shift(minus(shift([one],20),[one]),1);
   const verdict=new Map(), generic=[],singular=[];
   let seeds=0;
-  const first=[[0,1],[0,2],[1,2]];
+  const first=spare===1?[[0,1],[0,2],[1,2]]:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
   for(const [a,b] of first) for(let v=0;v<7;v++) for(let w=0;w<7;w++){
     if(v===w)continue;
     const index=seeds++;
@@ -109,8 +110,10 @@ function enumeratePentagonExtensions(R,mode,range){
     genericRoot=clean(genericRoot);
     if(genericRoot.length===1)continue;
     const others=proj.map((_,i)=>i).filter(i=>i!==a&&i!==b);
-    for(const omitted of others){
-      const test=others.filter(i=>i!==omitted);
+    const missing=spare===1?others.map(i=>[i]):others.flatMap((u,i)=>others.slice(i+1).map(v=>[u,v]));
+    for(const omits of missing){
+      const omitted=spare===1?omits[0]:omits;
+      const test=others.filter(i=>!omits.includes(i));
       const visit=(P,k)=>{
         if(P.length===1)return;
         if(k===test.length){
@@ -133,6 +136,8 @@ function enumeratePentagonExtensions(R,mode,range){
   return {mode,range,seeds,verdict:[...verdict.values()],generic};
 }
 
+module.exports={pentagonPolynomialRing,enumeratePentagonExtensions};
+if(require.main===module){
 const R=pentagonPolynomialRing();
 const expected=new Set();
 for(let j=0;j<5;j++){
@@ -148,4 +153,6 @@ for(const mode of [0,1]){
     throw Error("unrecognized two-pentagon extension");
   console.log("axis",mode,"seeds",r.seeds,"remaining polynomial factors",actual.size);
   for(const p of actual)console.log(p);
+}
+
 }
