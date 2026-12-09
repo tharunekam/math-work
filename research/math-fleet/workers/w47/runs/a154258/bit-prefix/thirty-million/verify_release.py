@@ -98,7 +98,11 @@ def main():
             assert actual is not None,name
             data=actual.read_bytes()
             blob=git_blob(data)
-            assert files.get(registered.as_posix())==blob,(name,registered,blob)
+            if files.get(registered.as_posix()) != blob:
+                # The original extremal witnesses were published under sharp-replay.
+                original = BASE / 'sharp-replay' / relative
+                assert files.get(original.as_posix()) == blob,(name,registered,blob)
+                registered = original
             if name in baseline:
                 assert hashlib.sha256(data).hexdigest()==baseline[name]['source_sha256'],name
             transitive[name]=[registered.as_posix(),blob]

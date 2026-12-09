@@ -1,5 +1,9 @@
 ## December 8, 23:38 UTC — exact original theorem through 10,004,000
 
+## Original representation through 30,000,000
+
+Lean verified all 29,999,996 original inputs from 5 through 30,000,000 and proved that the least possible uniform cap on the Fibonacci contribution is 196,443. The lower bound is attained at 17,582,216. The immutable source pin is `7103cf2dc1a31d1071183f7f2447df004977e7c3`. `bit-prefix/thirty-million/complete-release.json` identifies all 299 interval receipts and commits to 3,411 transitive Lean sources, including 178 baseline modules. The smaller range through 4,004,000 has exact budget 121,397, forced at 3,527,890. The unrestricted conjecture remains open.
+
 Stock Linux Lean 4.33.1 checked `A154258.SegmentedPrimeCover.represent_10004000` with the original `Nat.Prime`, oddness, Fibonacci indices and parity, covering 10,003,996 inputs. The strict terminal check took 10.153 seconds and printed only propext, Classical.choice and Quot.sound. The release verifier independently matched all 489 numerical modules, 60 intervals, joined range, and terminal source/receipt against d9a54c2530e7e4db06e5a99adacc5248b2bf0256. It also checked the exposed `uniform_budget_from_range` bridge. Independent native Windows run 48185532694 remains under observation. The unbounded conjecture is open.
 
 ## December 8, 23:32 UTC — midpoint rigidity proof tree, signed submissions and independent native checks
