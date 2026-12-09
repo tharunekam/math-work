@@ -25,7 +25,9 @@ theorem uniform_prime_prefix {n : ℕ} (hn : 24≤n) :
     refine ⟨Nat.count Nat.Prime p,mem_range.mpr ?_,Nat.nth_count (mem_filter.mp hp).2⟩
     have := small p hp
     omega
-  have inA : K⊆A := Finset.Subset.trans (by decide +kernel : K⊆(range 84).filter Nat.Prime) contains
+  have inA : K⊆A := by
+    intro p hp
+    exact contains ((by decide +kernel : K⊆(range 84).filter Nat.Prime) hp)
   have cardA : A.card=n-1 := by
     change ((range (n-1)).image (Nat.nth Nat.Prime)).card=n-1
     rw [card_image_of_injective _ (Nat.nth_injective Nat.infinite_setOfPred_prime),card_range]
