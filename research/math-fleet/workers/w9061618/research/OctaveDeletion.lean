@@ -1,5 +1,6 @@
 import E39WeightedDeletion
 import E39GapDeletion
+import E39SparseCharges
 import OctavePrimeHeight
 import CompleteDeletionBound
 
@@ -173,6 +174,103 @@ theorem erased_budget {k : ℕ} (hk : 256≤k) :
   (Nat.mul_le_mul_left 16 (Nat.mul_le_mul_left (labelBits k) (erased_length k))).trans
     (OneWidth.supply_room geometry hk)
 
+private theorem sparse_label_separation {i j : ℕ} (active : 257 ≤ i) (lt : i < j) :
+    labelBits i + 4 ≤ labelBits j := by
+  have jump := actual_deletion_jump i active
+  have mono := deletion_mono (k := i+1) (K := j) (by omega) (by omega)
+  have wi : LogCritical.width i ≤ LogCritical.width j := by
+    unfold LogCritical.width
+    exact Nat.succ_le_succ (Nat.log2_le_log2 (by omega))
+  have li := OneWidth.label_gap geometry (k := i) (by omega)
+  have lj := OneWidth.label_gap geometry (k := j) (by omega)
+  change labelBits i = deletionBits i + (4*LogCritical.width i+6) at li
+  change labelBits j = deletionBits j + (4*LogCritical.width j+6) at lj
+  omega
+
+private theorem row_active {k s : ℕ} (active : (table k s).length ≠ 0) :
+    257 ≤ k ∧ 257 ≤ s ∧ lowBlock s ≤ cap k*cap s := by
+  classical
+  by_contra h
+  simp [table,h] at active
+
+/-- Keep the two unrounded label exponents in the original collision list.
+This permits summing at the lower height before the common volume is cancelled. -/
+private theorem row_mass_budget {k s : ℕ} (sk : s ≤ k)
+    (active : (table k s).length ≠ 0) :
+    2*(labelBits k+labelBits s) ≤ volume k+deletionBits k ∧
+    (table k s).length*2^(volume k) ≤ 4*2^(2*(labelBits k+labelBits s)) := by
+  classical
+  have yes := row_active active
+  have floor : 2^(volume s) ≤ 2^(labelBits k+labelBits s) := by
+    rw [Nat.pow_add]
+    exact (mass_floor s).trans ((show mass s=lowBlock s from (prime_product s).symm).le.trans yes.2.2)
+  have overlap : volume s ≤ labelBits k + labelBits s := by
+    by_contra! h
+    exact (Nat.not_lt_of_ge floor) (Nat.pow_lt_pow_right (by decide : 1 < 2) h)
+  refine ⟨OneWidth.collision_exponent geometry (by omega) (by omega) overlap,?_⟩
+  rw [table,if_pos yes,divisorOwners_length]
+  have raw := collisionList_volume (lowBlock s) (highBlock k s) (cap k) (cap s)
+    (oneThrough (cap s)) (Nat.le_of_eq (oneThrough_length _))
+  calc
+    (witnesses k s).length * 2^(volume k)
+        ≤ (witnesses k s).length * (lowBlock s*highBlock k s) :=
+      Nat.mul_le_mul_left _ ((mass_floor k).trans (modulus_volume sk))
+    _ ≤ 4*((cap k*cap k)*(cap s*cap s)) := raw
+    _ = 4*2^(2*(labelBits k+labelBits s)) := by
+      simp only [Nat.two_mul,Nat.pow_add,cap]
+      ring
+
+private theorem lower_height_budget (k : ℕ) :
+    15*((List.range (k+1)).flatMap (table k)).length ≤ 64*2^(deletionBits k) := by
+  let charge (s : ℕ) := (table k s).length
+  let bits (s : ℕ) := 2*(labelBits k+labelBits s)
+  have separated (i j : ℕ) (lt : i < j) (ai : charge i ≠ 0) (_aj : charge j ≠ 0) :
+      bits i + 4 ≤ bits j := by
+    have ltBits := sparse_label_separation (row_active ai).2.1 lt
+    dsimp [bits]
+    omega
+  have total := E39SparseCharges.sparse_sum charge bits (2^(volume k)) 4 4 separated
+    (k+1) (volume k+deletionBits k+4) (by
+      intro s hs active
+      obtain ⟨small,bound⟩ := row_mass_budget (k := k) (s := s) (by omega) active
+      exact ⟨Nat.add_le_add_right small 4,bound⟩)
+  rw [E39WeightedDeletion.actual_size]
+  change 15*(E39WeightedDeletion.chargeSum charge (k+1)) ≤ 64*2^(deletionBits k)
+  have scaled : (15*E39WeightedDeletion.chargeSum charge (k+1))*2^(volume k) ≤
+      (64*2^(deletionBits k))*2^(volume k) := calc
+    _ = 15*(E39WeightedDeletion.chargeSum charge (k+1)*2^(volume k)) := Nat.mul_assoc _ _ _
+    _ ≤ 4*2^(volume k+deletionBits k+4) := total
+    _ = (64*2^(deletionBits k))*2^(volume k) := by
+      simp only [Nat.pow_add]
+      ring
+  exact Nat.le_of_mul_le_mul_right scaled (Nat.pow_pos (by decide : 0 < 2))
+
+/-- Summing the actual deletion lists over both heights costs a fixed
+1024/225 factor, uniformly in the terminal height. -/
+theorem erased_two_height (K : ℕ) :
+    225*(erased K).length ≤ 1024*2^(deletionBits K) ∧
+    (erased K).length ≤ 5*2^(deletionBits K) := by
+  let row (k : ℕ) := (List.range (k+1)).flatMap (table k)
+  let charge (k : ℕ) := (row k).length
+  have active (k : ℕ) (nonempty : charge k ≠ 0) : 257 ≤ k := by
+    by_contra! low
+    have nilRow (s : ℕ) : table k s = [] := by
+      classical
+      simp [table,show ¬257 ≤ k by omega]
+    simp [charge,row,nilRow] at nonempty
+  have ht (i j : ℕ) (h : i < j) (a : charge i ≠ 0) (_b : charge j ≠ 0) :
+      deletionBits i + 4 ≤ deletionBits j := by
+    have jump := actual_deletion_jump i (active i a)
+    have rest := deletion_mono (k := i+1) (K := j) (by have p := active i a; omega) (by omega)
+    omega
+  have full := E39SparseCharges.two_height_budget charge deletionBits K ht (by
+    intro k hk nonempty
+    exact ⟨deletion_mono (active k nonempty) hk,lower_height_budget k⟩)
+  have count := E39WeightedDeletion.actual_size row (K+1)
+  change (erased K).length = E39WeightedDeletion.chargeSum charge (K+1) at count
+  rw [count]
+  exact full
+
 private theorem prime_products {a b c d : ℕ} (pa : eligible a) (pc : eligible c) (pd : eligible d)
     (eq : a*b=c*d) : (a=c ∧ b=d) ∨ (a=d ∧ b=c) := by
   have div : a ∣ c*d := eq ▸ (dvd_mul_right a b)
@@ -254,3 +352,4 @@ end DenseSidon.MixedRadix.OctaveVolume
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_geometric
 
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_gap96
+#print axioms DenseSidon.MixedRadix.OctaveVolume.erased_two_height
