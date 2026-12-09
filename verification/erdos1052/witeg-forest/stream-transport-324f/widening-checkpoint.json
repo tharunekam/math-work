@@ -1,0 +1,185 @@
+{
+  "session": "sess-20261209-0520-324f",
+  "status": "checked generic pruning monotonicity, numeric input relation, decoder simulation and remainder selection",
+  "law_modules": {
+    "WitegPruneTransport": {
+      "source": "import PureNumericDefault\n\nnamespace WitegPruneTransport\nopen WitegForest WitegDirective WitegFiniteAbundance WitegRejectedHorizon WitegRejectedDispatch\nopen WitegRawProducts WitegRawTerminals WitegStrictPools WitegRefinedPrices\n\nprivate theorem candidate_lower (F : Nat → Nat → Bool) (c : Config) (L : Nat)\n    (tags : List Nat) {p : Pair} (h : p ∈ WitegHotRun.cands F c L tags) : L ≤ p.1 := by\n  rw [WitegSuperset.cands_eq] at h\n  obtain ⟨d, _, hd⟩ := List.mem_flatMap.mp h\n  obtain ⟨i, _, hi⟩ := List.mem_filterMap.mp hd\n  dsimp only at hi\n  split at hi\n  next cond =>\n    obtain rfl := Option.some.inj hi\n    exact cond.2.1\n  next => contradiction\n\ntheorem floor_le_six (F : Nat → Nat → Bool) (c : Config) (L : Nat)\n    (tags : List Nat) (q k : Nat) :\n    WitegSuperset.floor F c L tags q k ≤ WitegSuperset.floor F c L tags q 6 := by\n  let f := fun j => WitegHotRun.cands F c (L * 2 ^ j) tags\n  let before := charges tags (((List.range 6).take k).flatMap f)\n  let after := charges tags (((List.range 6).drop k).flatMap f)\n  have splitList : before ++ after = charges tags ((List.range 6).flatMap f) := by\n    unfold before after charges\n    rw [← List.filterMap_append, ← List.flatMap_append, List.take_append_drop]\n  have default_le : defaultFloor c L q ≤ L * 2 ^ 6 := by\n    change min (64 * L) (2 * q * min L c.Z - 1) ≤ L * 64\n    rw [Nat.mul_comm L]\n    exact Nat.min_le_left ..\n  have take_all : (List.range 6).take 6 = List.range 6 := by decide\n  unfold WitegSuperset.floor\n  rw [Nat.min_eq_right default_le, take_all]\n  change floorFrom q (min (L * 2 ^ k) (defaultFloor c L q)) before ≤\n    floorFrom q (defaultFloor c L q) (charges tags ((List.range 6).flatMap f))\n  rw [← splitList]\n  apply cutoff_le_full\n  apply charged_lower\n  intro p hp\n  obtain ⟨j, hj, hm⟩ := List.mem_flatMap.mp hp\n  rw [List.range_eq_range', List.drop_range'] at hj\n  have ge : k ≤ j := by simpa using (List.mem_range'_1.mp hj).1\n  exact Nat.le_trans (Nat.mul_le_mul_left L (Nat.pow_le_pow_right (by decide) ge))\n    (candidate_lower F c _ tags hm)\n\nprivate theorem positive {tags : List Nat} {f : Nat → Nat} (hf : ∀ q ∈ tags, 2 ≤ f q) :\n    ∀ x ∈ tags.map (fun q => ceiling (f q)), 0 < x.den := by\n  intro x hx\n  obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hx\n  have := hf q hq\n  change 0 < f q - 1\n  omega\n\nprivate theorem product_nonneg (xs : List Fraction) : 0 ≤ Fraction.ratProduct xs := by\n  induction xs with\n  | nil => decide\n  | cons x xs ih => exact Rat.mul_nonneg (WitegRecordedBlock.nonnegative ..) ih\n\nprivate theorem prices_antitone (tags : List Nat) (f g : Nat → Nat)\n    (hf : ∀ q ∈ tags, 2 ≤ f q) (fg : ∀ q ∈ tags, f q ≤ g q) :\n    Fraction.value (chargesPrice tags g) ≤ Fraction.value (chargesPrice tags f) := by\n  unfold chargesPrice\n  rw [Fraction.value_product _ (positive fun q h => Nat.le_trans (hf q h) (fg q h)),\n      Fraction.value_product _ (positive hf)]\n  induction tags with\n  | nil => exact Rat.le_refl\n  | cons q qs ih =>\n    change Fraction.value (ceiling (g q)) * _ ≤ Fraction.value (ceiling (f q)) * _\n    have hcap : Fraction.value (ceiling (g q)) ≤ Fraction.value (ceiling (f q)) := by\n      simpa only [Fraction.value_eq_div, ceiling, cap] using\n        cap_antitone (hf q (by simp)) (fg q (by simp))\n    have rest := ih (fun p hp => hf p (List.mem_cons_of_mem _ hp))\n      (fun p hp => fg p (List.mem_cons_of_mem _ hp))\n    exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_right hcap (product_nonneg _))\n      (Rat.mul_le_mul_of_nonneg_left rest (WitegRecordedBlock.nonnegative ..))\n\ntheorem cap_six_le (F : Nat → Nat → Bool) (c : Config) {L : Nat} (hL : 2 ≤ L)\n    (tags : List Nat) (k : Nat) :\n    Fraction.value (WitegSuperset.cap F c L tags 6) ≤\n      Fraction.value (WitegSuperset.cap F c L tags k) := by\n  apply prices_antitone\n  · intro q _\n    exact Nat.le_trans hL (Nat.le_max_left ..)\n  · intro q _\n    exact Nat.max_le.mpr ⟨Nat.le_max_left .., Nat.le_trans (Nat.max_le.mpr\n      ⟨Nat.le_max_left ..,Nat.le_trans (floor_le_six F c L tags q k) (Nat.le_max_right ..)⟩)\n      (Nat.le_max_right ..)⟩\n\nprivate theorem shortRaw_den (F : Nat → Nat → Bool) (c : Config) {L : Nat}\n    (hL : 2 ≤ L) (tags : List Nat) (k : Nat) :\n    0 < (WitegHotRun.shortRaw F c L tags k).den := by\n  obtain ⟨a, ha, _, hd⟩ := WitegSuperset.raw_cap F c L tags k\n  rw [hd]\n  apply Nat.mul_pos ha\n  apply (Fraction.product_rep _ _).stored_pos\n  exact positive (fun _ _ => Nat.le_trans hL (Nat.le_max_left ..))\n\ntheorem canPrune_six (F : Nat → Nat → Bool) (price : Nat → Fraction)\n    (c : Config) (s : State) (L k : Nat) (h : WitegPricesRun.canPrune F price c s L k = true) :\n    WitegPricesRun.canPrune F price c s L 6 = true := by\n  simp only [WitegPricesRun.canPrune, forceFraction_eq, Bool.and_eq_true, decide_eq_true_eq] at h ⊢\n  obtain ⟨guards, under⟩ := h\n  obtain ⟨hl, hr, hb, ht⟩ := guards\n  refine ⟨⟨hl, hr, hb, ht⟩, ?_⟩\n  let factor := raw (raw (raw Fraction.one s.ratio) c.base) (price L)\n  have pd : 0 < factor.den :=\n    Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide : 0 < Fraction.one.den) hr) hb) ht\n  have legal (j : Nat) : 0 < (raw factor (WitegHotRun.shortRaw F c L s.tags j)).den :=\n    Nat.mul_pos pd (shortRaw_den F c hl s.tags j)\n  have prev := (Fraction.value_lt (legal k) (by decide : 0 < target.den)).mp under\n  apply (Fraction.value_lt (legal 6) (by decide : 0 < target.den)).mpr\n  apply Rat.not_le.mp\n  intro back\n  apply Rat.not_le.mpr prev\n  apply Rat.le_trans back\n  simp only [raw_value, scaled_value (WitegSuperset.raw_cap F c L s.tags 6),\n    scaled_value (WitegSuperset.raw_cap F c L s.tags k)]\n  exact Rat.mul_le_mul_of_nonneg_left (cap_six_le F c hl s.tags k)\n    (WitegRecordedBlock.nonnegative ..)\n\ntheorem action_done_eight (F : Nat → Nat → Bool) (price : Nat → Fraction)\n    (c : Config) (s : State) (digit : Nat) (hd : 2 ≤ digit)\n    (h : WitegPricesRun.action F price c s digit = .done) :\n    WitegPricesRun.action F price c s 8 = .done := by\n  have h0 : digit ≠ 0 := by omega\n  have h1 : digit ≠ 1 := by omega\n  simp only [WitegPricesRun.action, forceNat_eq, if_neg h0, if_neg h1] at h\n  cases hit : WitegPricesRun.canPrune F price c s (jumpOf s) (digit - 2) with\n  | false => simp [hit] at h\n  | true =>\n    simp [WitegPricesRun.action, forceNat_eq, canPrune_six F price c s _ _ hit]\n\n#print axioms floor_le_six\n#print axioms cap_six_le\n#print axioms canPrune_six\n#print axioms action_done_eight\nend WitegPruneTransport\n",
+      "source_sha256": "65d36cfe7d679003519c0aaf75c7cab066f048a6e11985c05d2ceaca3370390c",
+      "compiler": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/law",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 90,
+        "argv": [
+          "lean",
+          "-j1",
+          "-s",
+          "65536",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "WitegPruneTransport.olean",
+          "WitegPruneTransport.lean"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 1.038,
+        "stdout": "'WitegPruneTransport.floor_le_six' depends on axioms: [propext, Quot.sound]\n'WitegPruneTransport.cap_six_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruneTransport.canPrune_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruneTransport.action_done_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "65d36cfe7d679003519c0aaf75c7cab066f048a6e11985c05d2ceaca3370390c",
+        "object_sha256": "47f0faff24d06806a53725717421895b55b00c5adf038a389541f9274b36c5e4"
+      },
+      "standalone_kernel": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/law",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 90,
+        "argv": [
+          "leanchecker",
+          "-v",
+          "WitegPruneTransport"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 0.451,
+        "stdout": "replaying WitegPruneTransport\n",
+        "stderr": "",
+        "object_sha256": "47f0faff24d06806a53725717421895b55b00c5adf038a389541f9274b36c5e4"
+      }
+    },
+    "StreamRelabel324f": {
+      "source": "import PureNumericDefault\n\n/-! Widen an upper-bound instruction to six slabs. Relating base-nine\nintegers leaves arbitrary trailing zero instructions available to the decoder. -/\n\nnamespace StreamRelabel324f\nopen WitegForest WitegPricesRun WitegDirective\n\ndef mark (d : Nat) : Nat := if d < 2 then d else 8\n\ninductive Rel : Nat → Nat → Prop\n  | zero : Rel 0 0\n  | digit (d : Nat) (hd : d < 9) {a b : Nat} (h : Rel a b) :\n      Rel (d + 9*a) (mark d + 9*b)\n\ntheorem mark_lt (d : Nat) : mark d < 9 := by\n  unfold mark\n  split <;> omega\n\ntheorem Rel.head {a b : Nat} (h : Rel a b) : b % 9 = mark (a % 9) := by\n  cases h with\n  | zero => rfl\n  | digit d hd t =>\n    have hm := mark_lt d\n    rw [show (d + 9 * _) % 9 = d by omega]\n    omega\n\ntheorem Rel.tail {a b : Nat} (h : Rel a b) : Rel (a/9) (b/9) := by\n  cases h with\n  | zero => exact Rel.zero\n  | @digit d hd a b t =>\n    have hm := mark_lt d\n    simpa only [show (d + 9*a)/9=a by omega, show (mark d + 9*b)/9=b by omega] using t\n\ntheorem Rel.zero_right {a b : Nat} (h : Rel a b) (ha : a = 0) : b = 0 := by\n  induction h with\n  | zero => rfl\n  | digit d hd h ih =>\n    have dz : d = 0 := by omega\n    have bz := ih (by omega)\n    simp [dz,bz,mark]\n\ndef normalizeAux : Nat → Nat → Nat\n  | 0, _ => 0\n  | n+1, a => mark (a%9) + 9 * normalizeAux n (a/9)\n\ntheorem rel_of_normalize (n a : Nat) (h : a / 9^n = 0) : Rel a (normalizeAux n a) := by\n  induction n generalizing a with\n  | zero =>\n    have az : a = 0 := by simpa using h\n    subst a\n    exact Rel.zero\n  | succ n ih =>\n    have ht : (a/9) / 9^n = 0 := by simpa only [Nat.div_div_eq_div_mul, Nat.pow_succ', Nat.mul_comm] using h\n    have hr := Rel.digit (a%9) (Nat.mod_lt _ (by decide)) (ih (a/9) ht)\n    rw [Nat.mod_add_div] at hr\n    exact hr\n\n/-! Every successful transition preserves the relation between the remaining\ninput integers. The guard on the transition is supplied by the pruning lemma. -/\n\ndef Sim (f g : State → Nat → Option Nat) : Prop :=\n  ∀ s a b z, Rel a b → f s a = some z → ∃ z', Rel z z' ∧ g s b = some z'\n\ntheorem mapChildren {f g : State → Nat → Option Nat} (h : Sim f g)\n    (xs : List (Option State)) (a b z : Nat) (ab : Rel a b)\n    (hx : children f xs a = some z) : ∃ z', Rel z z' ∧ children g xs b = some z' := by\n  induction xs generalizing a b with\n  | nil =>\n    have az : a = z := Option.some.inj hx\n    exact ⟨b,az ▸ ab,rfl⟩\n  | cons s xs ih =>\n    cases s with\n    | none => simp [children] at hx\n    | some s =>\n      cases hf : f s a with\n      | none => simp [children,hf] at hx\n      | some mid =>\n        have rest : children f xs mid = some z := by simpa [children,hf] using hx\n        obtain ⟨mid', related, hg⟩ := h s a b mid ab hf\n        obtain ⟨z', final, hz⟩ := ih mid mid' related rest\n        exact ⟨z',final,by simpa only [children,hg] using hz⟩\n\ntheorem decode_sim (F : Nat → Nat → Bool) (price : Nat → Fraction) (c : Config)\n    (keep : ∀ s d, d < 9 → action F price c s d ≠ .failed →\n        action F price c s (mark d) = action F price c s d)\n    (depth : Nat) : Sim (decode F price c depth) (decode F price c depth) := by\n  induction depth with\n  | zero =>\n    intro s a b z ab hx\n    change none = some z at hx\n    contradiction\n  | succ depth ih =>\n    intro s a b z ab hx\n    let go := decode F price c depth\n    have unfold_step (x : Nat) :\n        decode F price c (depth+1) s x =\n          (match action F price c s (x%9) with\n           | .failed => none | .done => some (x/9) | .next xs => children go xs (x/9)) := by\n      change WitegStrictPools.forceState s (fun t =>\n        WitegStrictPools.forceNat (x/9) fun tail =>\n          match action F price c t (x%9) with\n          | .failed => none | .done => some tail | .next ys => children go ys tail) = _\n      rw [WitegStrictPools.forceState_eq, WitegStrictPools.forceNat_eq]\n    rw [unfold_step] at hx\n    cases hc : action F price c s (a%9) with\n    | failed => simp [hc] at hx\n    | done =>\n      have hnew := keep s (a%9) (Nat.mod_lt _ (by decide)) (by simp [hc])\n      rw [hc,←ab.head] at hnew\n      have az : a/9 = z := Option.some.inj (by simpa [hc] using hx)\n      exact ⟨b/9,az ▸ ab.tail,by rw [unfold_step,hnew]⟩\n    | next xs =>\n      have hnew := keep s (a%9) (Nat.mod_lt _ (by decide)) (by simp [hc])\n      rw [hc,←ab.head] at hnew\n      obtain ⟨z', rel, finish⟩ := mapChildren ih xs (a/9) (b/9) z ab.tail (by simpa [hc] using hx)\n      exact ⟨z',rel,by simpa [unfold_step,hnew] using finish⟩\n\n#print axioms rel_of_normalize\n#print axioms decode_sim\nend StreamRelabel324f\n",
+      "source_sha256": "4845efccbcb71d8f94c20fe2b8e61a7d648dd018052ff69f89c426701bbd6e6a",
+      "compiler": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/relabel",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 60,
+        "argv": [
+          "lean",
+          "-j1",
+          "-s",
+          "65536",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "StreamRelabel324f.olean",
+          "StreamRelabel324f.lean"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 1.105,
+        "stdout": "'StreamRelabel324f.rel_of_normalize' depends on axioms: [propext]\n'StreamRelabel324f.decode_sim' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "4845efccbcb71d8f94c20fe2b8e61a7d648dd018052ff69f89c426701bbd6e6a",
+        "object_sha256": "4767ade318ce453a4c24ee21f2e8f4439ca05ce9e38b3b2aee071783bf486f2f"
+      },
+      "standalone_kernel": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/relabel",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 90,
+        "argv": [
+          "leanchecker",
+          "-v",
+          "StreamRelabel324f"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 0.427,
+        "stdout": "replaying StreamRelabel324f\n",
+        "stderr": "",
+        "object_sha256": "4767ade318ce453a4c24ee21f2e8f4439ca05ce9e38b3b2aee071783bf486f2f"
+      }
+    },
+    "StreamRemainder324f": {
+      "source": "import PureNumericDefault\n\n/-! Remove individually verified numeric certificates from the original table,\nretaining the order and the packed cell of each remaining base. -/\n\nnamespace WitegNumericRemainder324f\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\ndef accepts (m : Mode) (p : Nat × Nat) := test m p.1 p.2\n\ntheorem verify_zip (m : Mode) (ws cs : List Nat) (h : ws.length = cs.length) :\n    verify m ws cs = (ws.zip cs).all (accepts m) := by\n  induction ws generalizing cs with\n  | nil =>\n    cases cs with\n    | nil => rfl\n    | cons c cs => simp at h\n  | cons w ws ih =>\n    cases cs with\n    | nil => simp at h\n    | cons c cs =>\n      change (test m w c && verify m ws cs) =\n        (test m w c && (ws.zip cs).all (accepts m))\n      rw [ih cs (by simpa using h)]\n\ntheorem remove_checked (m : Mode) (total good : List (Nat × Nat))\n    (checked : good.all (accepts m) = true) :\n    total.all (accepts m) = true ↔\n      (total.filter (fun p => !(good.contains p))).all (accepts m) = true := by\n  constructor\n  · intro h\n    apply List.all_eq_true.mpr\n    intro p hp\n    exact List.all_eq_true.mp h p (List.mem_filter.mp hp).1\n  · intro h\n    apply List.all_eq_true.mpr\n    intro p hp\n    by_cases hg : p ∈ good\n    · exact List.all_eq_true.mp checked p hg\n    · apply List.all_eq_true.mp h p\n      exact List.mem_filter.mpr ⟨hp, by simp [hg]⟩\n\ndef thirty : List (Nat × Nat) := [\n    (23609, 0x1b80fb5d6dfaeadbaf6bb68eb68ddabbb7b7aeef77bdf568ed7db6b5b28),\n    (6073, 0xf007daeb6fd756c6defad1d6d1beaeedf77aeef77bdf568ed7db6b5b28),\n    (19889, 0x780fbeafb6b6cd8dbabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b28),\n    (10061, 0x1e00fb4076d7dabbad8fd756dbb475dad1b7b7bd777bef7d5a37db6b5b2e),\n    (12889, 0x3c07df576b6f5f5f5affb56dbb47d6d1b7b7bd777bef7d5a37db6b5b2a),\n    (13921, 0x3c07db5befabaeb18debedd5b6ed1d6d1b7b7bd777bef7d5a37db6b5b28),\n    (19469, 0x3c01f6bac63aebd751baf5f57683ada3b5bdbdebbbddef7d5a37db6b5b2c),\n    (20441, 0x1e03ed75b75e8fad6dd6eb5d5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2f),\n    (24029, 0x1e03efabadbdd6375d6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2e),\n    (18433, 0x780fbeafb6b6c360dbabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b28),\n    (7949, 0x7803fb5d6fb58e36daea37d7d5da0eb68eb7b7bd777bef7d5a37db6b5b29),\n    (17257, 0x7803ed75b18eaebad756dbb475d6d1b7b7bd777bef7d5d406fb6d7d5aed29),\n    (22093, 0xf01f7d5dadb5f5d6babaeb5da0eb7568fab7b7bd777bef7d5a37db6b5b27),\n    (7109, 0x780fefeaed6dfd7d6bffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b28),\n    (9769, 0x3c07df57f6d6dd75ddaffb56dbb47d6d1b7b7bd777bef7d5a37db6b5b2c),\n    (19753, 0xf0007daf5b07ebab1bbfd5db41d77b5a0dbdbdebbbddef7d5a37db6b5b28),\n    (20233, 0x7803ed756ebad8eba3ead7aeadb768ebad1b7b7bd777bef7d5a37db6b5b2b),\n    (21821, 0x78037daebb5bf46eddbaef5d5b6ed1d6d1b7b7bd777bef7d5a37db6b5b27),\n    (21929, 0x3c07df576b6ebead75d6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2a),\n    (21757, 0x780fbeaeb75afd7fdabaeb5da0eb7568fab7b7bd777bef7d5a37db6b5b27),\n    (11801, 0x1e03efabb5b75d7f5fd6bfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2b),\n    (17189, 0xf01dbeefabedadbeeeaffdd5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2b),\n    (18041, 0x1e03efabedadbad68dbbabfed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2f),\n    (20369, 0x1e00fed758c76bad7aea36f5f57683ada3b5bdbdebbbddef7d5a37db6b5b2b),\n    (20693, 0x1e03fbfabb5b75d75d6bffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2c),\n    (24473, 0xf01fdfd5d6dd75ebffed5badda3aed6d1b7b7bd777bef7d5a37db6b5b2b),\n    (8929, 0x7803ed76b6fd756c75b6dbeda3ada37d5ddbeef5ddeef7bead1d7db6b5b28),\n    (13537, 0x3c7d01f6badbadaebad756dbb475b46dedef5ddefbdf568ec6fb6d6beaed2e),\n    (7001, 0xf01f6badf577aeafabadda009ef7abadf51b7b7bd777bef7d5a37db6b5b2c),\n    (9221, 0x7803ab6bb75f6bafb5bf5f7bab6dda3aed1b7b7bd777bef7d5a37db6b5b2e)]\n\ndef previousThree : List (Nat × Nat) := [\n    (10949, 0x1e03aebafbbeaed7d5beddb5f7fdd5b6ed1d6d1b7b7bd777bef7d5a37db6b5b2b),\n    (15373, 0x780fed75b7fd58dd75afffb56df6bb68ebada36bdbdebbbddef7d5a37db6b5b2d),\n    (15629, 0x780eff7fd5f7b5b433d6ebfffed5b6ed1d6d1b7b7bd777bef7d5a37db6b5b31)]\n\ndef original : List (Nat × Nat) := ordinaryRows.zip ordinaryCells\ndef remaining (good : List (Nat × Nat)) :=\n  original.filter (fun p => !(good.contains p))\n\ntheorem exact_remainder (good : List (Nat × Nat)) (checked : good.all (accepts .ordinary) = true) :\n    verify .ordinary ordinaryRows ordinaryCells = true ↔\n      (remaining good).all (accepts .ordinary) = true := by\n  rw [verify_zip .ordinary ordinaryRows ordinaryCells (by decide +kernel)]\n  exact remove_checked .ordinary original good checked\n\nset_option maxRecDepth 100000 in\ntheorem sizes : (remaining thirty).length = 819 ∧\n    (remaining (thirty ++ previousThree)).length = 816 := by decide +kernel\n\n#print axioms verify_zip\n#print axioms remove_checked\n#print axioms exact_remainder\n#print axioms sizes\nend WitegNumericRemainder324f\n",
+      "source_sha256": "ed3269bfd4c136b5d594f67d50f74117b84c0d8eb7679cecc1a5d7b15ffe2a38",
+      "compiler": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/remainder",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 180,
+        "argv": [
+          "lean",
+          "-j1",
+          "-s",
+          "65536",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "StreamRemainder324f.olean",
+          "StreamRemainder324f.lean"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 14.067,
+        "stdout": "'WitegNumericRemainder324f.verify_zip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericRemainder324f.remove_checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericRemainder324f.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegNumericRemainder324f.sizes' does not depend on any axioms\n",
+        "stderr": "",
+        "source_sha256": "ed3269bfd4c136b5d594f67d50f74117b84c0d8eb7679cecc1a5d7b15ffe2a38",
+        "object_sha256": "bb6ada4419b3a5f6a708d5fd7aa462af825c93f0c3b063860d56f46837dc7f35"
+      },
+      "standalone_kernel": {
+        "cwd": "/workspace/scratch/dd202452f937/transport324f/remainder",
+        "paths": [
+          "/workspace/scratch/dd202452f937/numeric/rows"
+        ],
+        "timeout": 160,
+        "argv": [
+          "leanchecker",
+          "-v",
+          "StreamRemainder324f"
+        ],
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "exit_code": 0,
+        "seconds": 14.591,
+        "stdout": "replaying StreamRemainder324f\n",
+        "stderr": "",
+        "object_sha256": "bb6ada4419b3a5f6a708d5fd7aa462af825c93f0c3b063860d56f46837dc7f35"
+      }
+    }
+  },
+  "encoding_audit": {
+    "rows": 922,
+    "digits": 473317,
+    "raw_sha256": "c024bdb03b71d07773871c911f25573dc878e6508ebbc9f34a1a8945fa1dc85c",
+    "changed_rows": 922,
+    "changed_digits": 261159,
+    "histogram": {
+      "1": 160248,
+      "4": 82700,
+      "3": 22401,
+      "5": 83318,
+      "7": 24779,
+      "6": 47760,
+      "8": 16321,
+      "0": 35589,
+      "2": 201
+    },
+    "registered_blob": "4fa8ce5e4facdc1080fba1160ff4fb08ea1aa086",
+    "pure_sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+    "layout_sha256": "d3ba2718611f990ff5e92b7815d24099f93af4a6533f391cc44aead260aed3cd",
+    "archive_blobs": {
+      "printable-rows-sources.tar.gz": "7e02041db1ee414edba95c857a97415b4fbfb3b1",
+      "dyadic-instruction-reproduction.tar.gz": "e2e9e047e156a1f1227d59d2c1c793ced0dfb2ec"
+    },
+    "modes": {
+      "ordinary": {
+        "rows": 849,
+        "digits": 388088
+      },
+      "sixHoles": {
+        "rows": 73,
+        "digits": 85229
+      }
+    }
+  },
+  "audit_script": "\"\"\"Bind every registered numeric cell to the pinned source table, and audit their command streams.\"\"\"\nfrom __future__ import annotations\nimport hashlib\nimport json\nimport re\nimport tarfile\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nWORKSPACE = HERE.parents[1]\nPINS = {'printable-rows-sources.tar.gz': '7e02041db1ee414edba95c857a97415b4fbfb3b1',\n        'dyadic-instruction-reproduction.tar.gz': 'e2e9e047e156a1f1227d59d2c1c793ced0dfb2ec'}\nMODES = [('ordinary', 'ordinaryRows', 849), ('sixHoles', 'sixHoleRows', 73)]\n\ndef sha(b):\n    return hashlib.sha256(b).hexdigest()\n\ndef blob(b):\n    return hashlib.sha1(f'blob {len(b)}\\0'.encode() + b).hexdigest()\n\ndef unpack_codebook(data):\n    symbols = iter(re.findall(r'\\.branch|\\.token|\\d+', data.split('def book : CodeTree :=')[1].split('end WitegInstructions')[0]))\n    def descend():\n        op = next(symbols)\n        if op == '.branch':\n            return [descend(), descend()]\n        assert op == '.token'\n        scale, value = int(next(symbols)), int(next(symbols))\n        digits = []\n        while scale > 1:\n            assert scale % 9 == 0\n            digits.append(value % 9)\n            scale //= 9\n            value //= 9\n        assert scale == 1 and value == 0\n        return bytes(digits)\n    tree = descend()\n    assert next(symbols, None) is None\n    return tree\n\ndef expand(s, tree):\n    alphabet = ''.join(chr(i) for i in range(33, 126) if i not in (34, 92))\n    vals = [alphabet.index(c) for c in s]\n    head = 8281 * vals[0] + 91 * vals[1] + vals[2]\n    bits = ''\n    for a, b in zip(vals[3::2], vals[4::2], strict=True):\n        value = a*91 + b\n        assert value < 8192\n        bits += f'{value:013b}'\n    pos = 0\n    digits = bytearray()\n    for _ in range(head // 128):\n        node = tree\n        while isinstance(node, list):\n            node = node[int(bits[pos])]\n            pos += 1\n        digits.extend(node)\n    assert '1' not in bits[pos:]\n    return head % 128, bytes(digits)\n\ndef load():\n    for name, ident in PINS.items():\n        assert blob((HERE/name).read_bytes()) == ident\n    with tarfile.open(HERE / 'printable-rows-sources.tar.gz') as a:\n        layout = a.extractfile('WitegPrintableLayout.lean').read().decode()\n    with tarfile.open(HERE / 'dyadic-instruction-reproduction.tar.gz') as a:\n        book = unpack_codebook(a.extractfile('compressed/WitegInstructionBook.lean').read().decode())\n        ref = json.load(a.extractfile('reference.json'))\n        golden = json.load(a.extractfile('compressed/decode-receipt.json'))\n    registered = (WORKSPACE/'numeric/original.lean').read_bytes()\n    assert blob(registered) == '4fa8ce5e4facdc1080fba1160ff4fb08ea1aa086'\n    pd = (WORKSPACE/'numeric/rows/PureNumericDefault.lean').read_bytes()\n    assert sha(pd) == 'a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c'\n    reg, pure = registered.decode(), pd.decode()\n    by_base, out, counts, changed = {}, {}, {}, 0\n    for mode, bases_name, count in MODES:\n        grouped = re.search(r'def '+mode+r'Streams := \\[(.*?)\\]\\.flatMap',layout,re.S)[1]\n        parts = [part.split('~') for part in re.findall(r'\"([^\"]*)\"',grouped)]\n        streams = sum(parts, [])\n        needle = re.search(r'def '+bases_name+r' : List Nat := \\[(.*?)\\]', reg, re.S)[0]\n        assert needle in pure\n        bases = [int(s) for s in re.findall(r'\\d+', needle)]\n        assert bases == sorted(z['w'] for z in ref['rows'] if bool(z['group']) == (mode=='sixHoles'))\n        groups = re.search(r'def '+mode+r'Cells := (.*)',reg)[1]\n        nums = []\n        for name in groups.split(' ++ '):\n            lit = re.search(r'def '+name+r' : List Nat := \\[(.*?)\\]',reg,re.S)\n            assert lit[0] in pure\n            nums.extend(re.findall(r'0x[0-9a-fA-F]+',lit[1]))\n        entries = []\n        for w, cell, stream in zip(bases, nums, streams, strict=True):\n            c = int(cell, 16)\n            cut, digits = expand(stream,book)\n            assert cut == c % 128\n            word = c >> 7\n            for d in digits:\n                counts[d] = counts.get(d, 0) + 1\n                assert (d if d < 2 else 8) == (8 if word & 1 else (word >> 1) & 1), w\n                word >>= 1 if word & 1 else 2\n            assert word == 0, w\n            changed += any(2 <= d < 8 for d in digits)\n            by_base[w] = digits\n            entries.append(dict(w=w,cell=cell,stream=stream,commands=len(digits)))\n        assert len(entries)==count\n        out[mode]=entries\n    all_digits = b''.join(by_base[w] for w in sorted(by_base))\n    assert len(all_digits)==golden['digit_count']==473317\n    assert sha(all_digits)==golden['raw_sha256']\n    results = dict(rows=len(by_base),digits=len(all_digits),raw_sha256=sha(all_digits),\n                   changed_rows=changed, changed_digits=sum(counts.get(d,0) for d in range(2,8)), histogram=counts, registered_blob=blob(registered),pure_sha256=sha(pd),layout_sha256=sha(layout.encode()), archive_blobs=PINS,\n                   modes={m:{'rows': len(rows),'digits': sum(r['commands'] for r in rows)} for m,rows in out.items()})\n    (HERE/'audit.json').write_text(json.dumps(results,indent=2)+'\\n')\n    return out,layout\n\nif __name__ == '__main__':\n    rows,layout = load()\n    print((HERE/'audit.json').read_text())\n    print([(m, max(r['commands'] for r in t), sum(len(r['stream']) for r in t)) for m,t in rows.items()])\n",
+  "historical_credit": "sess-20261208-2219-d425, witeg4 and the prior Witeg verifier authors",
+  "next": "Finish the unconditional run transfer, the per-cell relation, and all thirty original positive witnesses; the full registered H3 remains separate."
+}
