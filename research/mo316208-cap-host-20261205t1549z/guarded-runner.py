@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="256693b27350fe122367a5afd45e8a826b6e539c"
+BASE="9cd0ed5462dd6853671ce4855b67cdb3f4d47cd2"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261208t2334z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t0612z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261209t0612z-row-degree-cover"
+RUN="mo316208-cap-auto-20261209t1812z-conditional-hall"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,7 +81,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=17 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=18 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -171,8 +171,8 @@ with tempfile.TemporaryDirectory() as work:
                 for rec in records:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
-    # Reconcile the four actual unfixed solver receipts and exact model bytes.
-    failed=root/"cap-search/successor-20261208t2334z"
+    # Reconcile the two latest actual unfixed solver receipts and exact model bytes.
+    failed=root/"cap-search/successor-20261209t0612z"
     previous_results=json.loads((failed/"results.json").read_text())
     assert len(previous_results)==2
     for r in previous_results:
@@ -191,7 +191,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261209t0612z"
+        out=root/"cap-search"/"successor-20261209t1812z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -461,9 +461,82 @@ with tempfile.TemporaryDirectory() as work:
             assert complete_rows(gs,product_limit=0) is None
             assert complete_rows(gs,row_limit=0) is None
         (out/"row-channel-controls.json").write_text(json.dumps(dict(brute_assignments=table_checks,seed=316208,product_limit=100000,row_limit=3000),indent=2)+"\n")
+        # A complete row at pole S fixes its own tail/head slots and excludes
+        # every other S arc. Any full cap extending it induces a perfect
+        # matching of the residual slots in the remaining arc graph.
+        # A missing perfect matching is a sound necessary-condition rejection.
+        # Repeat with the union of supported arcs at enumerated poles; an
+        # oversized catalogue is never restricted by this operation.
+        import numpy as np
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.csgraph import maximum_bipartite_matching
+        def has_matching(graph,ts,hs):
+            assert len(ts)==len(hs)
+            if not ts:return True
+            residual=graph[np.ix_(ts,hs)]
+            return bool(np.all(maximum_bipartite_matching(csr_matrix(residual),perm_type="column")>=0))
+        hall_controls=0
+        hrng=random.Random(316208)
+        for n in range(1,7):
+            for _ in range(90):
+                graph=np.array([[hrng.randrange(3) for j in range(n)] for i in range(n)])
+                perm=list(range(n));hrng.shuffle(perm)
+                row=[(i,j) for i,j in enumerate(perm) if graph[i,j]==1 and hrng.randrange(2)]
+                ts=[i for i in range(n) if i not in {a for a,b in row}]
+                hs=[j for j in range(n) if j not in {b for a,b in row}]
+                want=any(all(graph[a,b]==2 for a,b in zip(ts,p)) for p in itertools.permutations(hs))
+                assert has_matching(graph==2,ts,hs)==want
+                hall_controls+=1
+        (out/"conditional-hall-controls.json").write_text(json.dumps(dict(exhaustive_residual_matching_cases=hall_controls,seed=316208),indent=2)+"\n")
+        def hall_catalogues(arcs,poles,rt,rh,contracted):
+            ti={a:j for j,a in enumerate(rt)};hi={b:j for j,b in enumerate(rh)}
+            xy=[(ti[a],hi[b]) for a,b in arcs]
+            cats={}; cycle_rejected=0
+            for S,ix in sorted(poles.items()):
+                L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
+                groups=collections.defaultdict(list)
+                for i in ix:
+                    a,b=arcs[i];groups[abs(b-a)].append((i,L//(b-a)))
+                rows=complete_rows(list(groups.values()))
+                if rows is not None:
+                    assert () in rows
+                    keep=[row for row in rows if forest_ok([(contracted[arcs[i][0]],contracted[arcs[i][1]]) for i in row])]
+                    cycle_rejected+=len(rows)-len(keep);rows=keep
+                cats[S]=rows
+                renew_if_due()
+            initial_counts={str(S):len(rows) if rows is not None else None for S,rows in cats.items()}
+            fallback={i for S,ix in poles.items() if cats[S] is None for i in ix}
+            active=set(range(len(arcs)));audit=[]
+            for iteration in range(2):
+                graph=np.zeros((len(rt),len(rh)),dtype=bool)
+                for i in active:graph[xy[i]]=True
+                next_active=set(fallback); rejected=[];tested=0
+                for S,ix in sorted(poles.items()):
+                    rows=cats[S]
+                    if rows is None:continue
+                    external=graph.copy()
+                    for i in ix:external[xy[i]]=False
+                    keep=[]
+                    for row in rows:
+                        assert set(row)<=active
+                        used_t={xy[i][0] for i in row};used_h={xy[i][1] for i in row}
+                        assert len(used_t)==len(row)==len(used_h)
+                        ts=[j for j in range(len(rt)) if j not in used_t]
+                        hs=[j for j in range(len(rh)) if j not in used_h]
+                        tested+=1
+                        if has_matching(external,ts,hs):
+                            keep.append(row);next_active.update(row)
+                        else:rejected.append([S,list(row)])
+                        if tested%100==0:renew_if_due()
+                    cats[S]=keep
+                assert fallback<=next_active<=active
+                audit.append(dict(iteration=iteration+1,input_active_arcs=len(active),output_active_arcs=len(next_active),tested_rows=tested,rejected_rows=rejected,removed_arc_indices=sorted(active-next_active)))
+                if next_active==active:break
+                active=next_active
+            return cats,cycle_rejected,dict(initial_counts=initial_counts,fallback_arcs=len(fallback),rounds=audit)
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete exact neutral-row selectors as direct degree exact-cover choices, screened for cycles inside each row, circuit channels retained, unrestricted integer fallback for oversized catalogues"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete neutral-row conditional residual Hall screening, two arc-support propagation rounds, direct row degree exact cover, unrestricted exact fallback"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -472,7 +545,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT direct row degree exact cover with forest screening and unrestricted exact integer fallback",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT conditional Hall screened row degree exact cover with unrestricted exact fallback",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -492,6 +565,10 @@ with tempfile.TemporaryDirectory() as work:
                 outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list);poles=collections.defaultdict(list)
                 for i,(a,b) in enumerate(arcs):
                     outgoing[a].append(vs[i]);incoming[b].append(vs[i]);poles[a+b].append(i)
+                catalogues,rejected_rows,hall_audit=hall_catalogues(arcs,poles,rt,rh,contracted)
+                hall_file=dest.with_suffix(".conditional-hall.json")
+                hall_file.write_text(json.dumps(hall_audit,separators=(",",":"))+"\n")
+                info.update(conditional_hall_sha256=sha(hall_file.read_bytes()),conditional_hall_rounds=[{k:v for k,v in row.items() if k not in ("rejected_rows","removed_arc_indices")}|dict(rejected_rows=len(row["rejected_rows"]),removed_arcs=len(row["removed_arc_indices"])) for row in hall_audit["rounds"]])
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -499,18 +576,14 @@ with tempfile.TemporaryDirectory() as work:
                 # Every pole has exact integer weights, regardless of LCM size.
                 # Each row has coefficients in [-16,16]; no big-integer value
                 # ever enters the solver's machine-integer coefficient fields.
-                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0;channel_poles=0;channel_rows=0;channel_records=[]; rejected_rows=0
+                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0;channel_poles=0;channel_rows=0;channel_records=[]
                 for S,ix in sorted(poles.items()):
                     L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
                     w=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
                     groups=collections.defaultdict(list)
                     for i,q in zip(ix,w):groups[abs(arcs[i][1]-arcs[i][0])].append((i,q))
-                    rows=complete_rows(list(groups.values()))
+                    rows=catalogues[S]
                     if rows is not None:
-                        before_count=len(rows)
-                        rows=[row for row in rows if forest_ok([(contracted[arcs[i][0]],contracted[arcs[i][1]]) for i in row])]
-                        rejected_rows+=before_count-len(rows)
-                        assert () in rows
                         weight=dict(zip(ix,w))
                         assert all(sum(weight[i] for i in row)==0 and len({abs(arcs[i][1]-arcs[i][0]) for i in row})==len(row) for row in rows)
                         ys=[model.new_bool_var(f"row{S}_{j}") for j in range(len(rows))]
@@ -653,11 +726,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_row_degree_cover_results"]="cap-search/successor-20261209t0612z/results.json"
+        state["latest_conditional_hall_results"]="cap-search/successor-20261209t1812z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review actual row degree exact-cover and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
+        state["next"]="Review actual conditional Hall row-support and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Direct neutral-row degree exact cover with forest screening\n\nPinned predecessor "+BASE+" contains two actual UNKNOWN exact-row channel models. Reconciled each receipt and frozen model, pruning, channel and source hash. Complete neutral rows are screened against the contracted forest; a cycle in a row cannot extend to a physical forest. Each row selector appears directly in the tail and head exact-cover constraints. Arc literals remain as channels to the physical circuit for enumerated poles; redundant arithmetic rows are removed there. Oversized catalogues use all remaining literals and exact integer/carry constraints. Unlike restricted row-DLX, fallback preserves the full pruned arc universe. Small controls independently check the exact joins and contracted forest screening. Retired W09 and earlier support hosts are fenced by absence of their refs, exact terminal successful workflow receipts, and unchanged parent checkpoint; any new ref or live run blocks claim. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Conditional residual Hall screening of complete neutral rows\n\nPinned predecessor "+BASE+" contains two actual UNKNOWN row-degree exact-cover models. Reconciled each receipt and frozen model, pruning, channel and source hash. For each complete neutral row, delete its occupied tail and head slots and every other arc of that pole. Every extension to a complete cap gives a perfect matching on this residual bipartite graph. A failed matching therefore rejects that row. Iterate the surviving row support twice without restricting oversized fallback catalogues. Exact integer and physical circuit constraints are preserved. Independent small controls compare maximum matching with exhaustive residual permutations; actual row rejection lists and arc support changes are archived. Retired W09 and earlier support hosts are fenced by absence of their refs, exact terminal successful workflow receipts, and unchanged parent checkpoint; any new ref or live run blocks claim. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -679,7 +752,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Direct neutral-row degree exact cover with forest screening")
+        git(research,"commit","-q","-m","Conditional residual Hall screening of neutral cap rows")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
