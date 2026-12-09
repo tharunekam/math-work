@@ -1,0 +1,161 @@
+name: Stock-check the four registered Erdős 687 children on their landed parent
+on:
+  push:
+    branches: [verification/w47-w843-four-registered-proofs]
+    paths: ['.github/workflows/w47-w843-four-registered-proofs.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PROBLEM: Erdos687.erdos_687.parts.iii
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the immutable four-proof submission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: edd72f27ea449ad00965599e47a91ef80f37e11e
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Enable GNU timeout used by the unchanged stock checker
+        run: |
+          set -euo pipefail
+          if ! command -v timeout >/dev/null; then
+            if ! brew list coreutils >/dev/null 2>&1; then brew install coreutils; fi
+            echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          fi
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Verify the fork parent, the four additions and every input byte
+        run: |
+          set -euo pipefail
+          git -C canonical rev-parse HEAD | tee results/submission.sha
+          git -C canonical rev-parse HEAD^ | tee results/upstream.sha
+          test "$(cat results/submission.sha)" = edd72f27ea449ad00965599e47a91ef80f37e11e
+          test "$(cat results/upstream.sha)" = 21653f2f1590315550ff67fe0644a255996734e4
+          git -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, shutil, subprocess
+          sources = {"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":["3818e521f3020643138b22193a0210face07fe30","318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H1","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":["1d07b183165b2eea4a24f12d8e2353ec90e48775","cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H2","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":["0bd838f93913b711aeafb071827763229acdb325","46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H3","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":["32548b70f6d43840966d134c91b5f1ae5d2d7e27","526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H4","OMA.solution"]}
+          parents = {"reductions/Erdos687.erdos_687.parts.iii.R3.lean":"f4a910c71de93d91c9e57afcedd98fec9236aa67","reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean":"3ad861c296e3426a8c942e8afb679f5a3dd6c247","reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean":"6ccecd1c61a7917f93f97794e4f4a866e74cff6b","tools/check.sh":"811104a5e4640936c6756b6af84cebb84c13f9bc","tools/lint.py":"1de1860775096b64aa201a05483e73a5b8309d61"}
+          root = pathlib.Path("canonical")
+          out = pathlib.Path("results")
+          diff = dict((path,kind) for kind,path in (s.split("\t") for s in (out/"diff.txt").read_text().splitlines()))
+          assert diff == {f:"A" for f in sources}, diff
+          for f, expected in (parents | {p:v[0] for p,v in sources.items()}).items():
+              raw = (root/f).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == expected,f
+              if f in sources:
+                  assert hashlib.sha256(raw).hexdigest() == sources[f][1]
+                  target = out / "source" / f
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(raw)
+          (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
+          (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
+          PY
+      - name: Run all four unchanged stock checker invocations
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          export OMA_CHECK_GIT_SOURCE=1
+          cd canonical
+          code=0
+          while IFS= read -r target; do
+            name="$(basename "$target" .lean)"
+            set +e
+            bash tools/check.sh "$target" "../results/$name.verdict.json" > "../results/$name.log" 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > "../results/$name.exit"
+            echo "$target exited $rc"
+            if [ "$rc" -ne 0 ]; then code=1; fi
+          done < ../results/files.txt
+          python3 -I - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("../results")
+          inputs = json.loads((root/"registered-targets.json").read_bytes())
+          for path, (_,_,target,theorem) in inputs.items():
+              name = pathlib.Path(path).stem
+              v = json.loads((root/(name+".verdict.json")).read_bytes())
+              print("EXACT_STOCK " + (root/(name+".verdict.json")).read_bytes().hex(),flush=True)
+              print(v["file"],v["verdict"],v["target"],v["reason"],flush=True)
+              assert v["ok"] and v["verdict"] == "accepted" and v["errors"] == [],v
+              assert (v["file"],v["target"],v["theorem"]) == (path,target,theorem),v
+              assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+          PY
+          test "$code" -eq 0
+      - name: Preserve the four original stock verdicts immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W843-clean-macOS-stock-four
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
