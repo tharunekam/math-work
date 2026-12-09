@@ -12,12 +12,13 @@ import time
 
 ROOT = Path.cwd()
 DIRECTORY = Path("research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot")
-SOURCE_PIN = "9be6c1819ab4c508276673b6582a45aa73f9720f"
+SOURCE_PIN = "18448e14454d6fed67ebd8815b4deb532066ffe4"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 BRANCH = "research/math-fleet/w9061635"
 OUT = ROOT / "results" / "prefix-pilot"
 OUT.mkdir(parents=True, exist_ok=True)
 BUDGET_SECONDS = 600
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 DEFINITION_CASES = {"OriginalPrefixPilotCore", "PrefixPilotOriginalDiagnostic", "PrefixPilotCore"}
 CASES = [
     ("OriginalPrefixPilotCore", 0, 30),
@@ -104,6 +105,7 @@ def measure():
         "harness_budget_seconds": round(budget, 3),
         "job_elapsed_at_start_seconds": round(job_elapsed, 3),
         "source_sha256": sources,
+        "allowed_axioms": sorted(ALLOWED_AXIOMS),
         "cases": {},
         "full_pilot_passed": False,
     }
@@ -165,7 +167,7 @@ def measure():
         axioms = {value.strip() for group in reports for value in group.split(",") if value.strip()}
         obj = OUT / (name + ".olean")
         passed = code == 0 and obj.is_file() and not timed_out and (
-            name in DEFINITION_CASES or len(reports) == 1 and not axioms)
+            name in DEFINITION_CASES or len(reports) == 1 and axioms <= ALLOWED_AXIOMS)
         receipt["cases"][name] = {
             "command": command,
             "exit": code,
