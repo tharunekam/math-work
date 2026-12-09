@@ -4,7 +4,7 @@ const providers={five:()=>require('./primary-five-cover-shell.cjs'),matching:()=
 /* This is the primary diameter of the full 19-site set. The local twelve-pin
    graph must have minimum vertex cover at least four by the 16/8 theorem. */
 function initialize(mode='fast'){const provider=providers[mode];if(!provider)throw Error('unknown geometric propagation mode');
- const solver=provider().engine(12,11,true,false,true,true,false,true,mode==='matching',mode==='midpoint'),ids=solver.graphs.map((e,i)=>coverAtMost(e,(['five','matching','midpoint'].includes(mode))?4:3)?-1:i).filter(i=>i>=0);
+ const solver=provider().engine(12,11,true,false,true,true,false,true,mode==='matching'||mode==='midpoint',mode==='midpoint'),ids=solver.graphs.map((e,i)=>coverAtMost(e,(['five','matching','midpoint'].includes(mode))?4:3)?-1:i).filter(i=>i>=0);
  if(solver.graphs.length!==786||ids.length!==((['five','matching','midpoint'].includes(mode))?340:671))throw Error('twelve-endpoint orbit census mismatch');
  return {ids,one:(i,budget)=>solver.one(i,budget)};}
 module.exports={initialize};
