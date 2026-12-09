@@ -69,24 +69,13 @@ private theorem pencil_bound {F : Finset (Finset α)} {S : Finset α}
     _ = (F.biUnion fun A => A.erase x).card := (Finset.card_biUnion dis).symm
     _ ≤ (S.erase x).card := Finset.card_le_card sub
 
-/-- An intersecting linear family of triples without a common point has
-at most seven members. Choose one triple and count the other triples meeting it. -/
-private theorem nonpencil_bound {F : Finset (Finset α)}
-    (triple : ∀ A∈F, A.card=3)
-    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (meets : ∀ A∈F, ∀ B∈F, ∃ p∈A, p∈B)
-    (nocenter : ¬∃ x, ∀ A∈F, x∈A) (nonempty : F.Nonempty) :
-    F.card≤7 := by
+private theorem count_through_triple {F : Finset (Finset α)} {B : Finset α} (hb : B∈F)
+    (three : B.card=3) (meets : ∀ A∈F, ∀ C∈F, ∃ p∈A, p∈C)
+    (star : ∀ x∈B, (F.filter fun A => x∈A).card≤3) : F.card≤7 := by
   classical
-  obtain ⟨B,hb⟩ := nonempty
   let neighbors (x : α) := (F.filter (fun A => x∈A)).erase B
   have small (x : α) (hx : x∈B) : (neighbors x).card≤2 := by
-    have miss : ∃ A∈F, x∉A := by
-      by_contra! h
-      exact nocenter ⟨x,h⟩
-    obtain ⟨A,ha,notx⟩ := miss
-    have bound := star_le linear meets x ha notx
-    rw [triple A ha] at bound
+    have h:=star x hx
     dsimp [neighbors]
     rw [Finset.card_erase_of_mem (Finset.mem_filter.mpr ⟨hb,hx⟩)]
     omega
@@ -99,9 +88,27 @@ private theorem nonpencil_bound {F : Finset (Finset α)}
     _ ≤ (B.biUnion neighbors).card := Finset.card_le_card sub
     _ ≤ ∑ x∈B,(neighbors x).card := Finset.card_biUnion_le
     _ ≤ ∑ _x∈B, (2:ℕ) := Finset.sum_le_sum small
-    _ = 6 := by simp [triple B hb]
+    _ = 6 := by simp [three]
   have erase := Finset.card_erase_add_one hb
   omega
+
+/-- An intersecting linear family of triples without a common point has
+at most seven members. Choose one triple and count the other triples meeting it. -/
+private theorem nonpencil_bound {F : Finset (Finset α)}
+    (triple : ∀ A∈F, A.card=3)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (meets : ∀ A∈F, ∀ B∈F, ∃ p∈A, p∈B)
+    (nocenter : ¬∃ x, ∀ A∈F, x∈A) (nonempty : F.Nonempty) :
+    F.card≤7 := by
+  classical
+  obtain ⟨B,hb⟩ := nonempty
+  apply count_through_triple hb (triple B hb) meets
+  intro x _
+  have miss : ∃ A∈F, x∉A := by
+    by_contra! h
+    exact nocenter ⟨x,h⟩
+  obtain ⟨A,ha,notx⟩ := miss
+  exact (star_le linear meets x ha notx).trans (triple A ha).le
 
 /-- Eight linear triples on at most twelve sites contain two disjoint triples. -/
 theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
@@ -184,8 +191,57 @@ theorem disjoint_within_budget {F : Finset (Finset α)} {S : Finset α}
   exact ⟨A,(Finset.mem_filter.mp ha).1,B,(Finset.mem_filter.mp hb).1,
     (Finset.mem_filter.mp ha).2,(Finset.mem_filter.mp hb).2,ne,dis⟩
 
+/-- Six triples already force the absence of a common site on at most twelve
+sites. If eight arbitrary large blocks were pairwise intersecting, all their
+point degrees would then be at most three, using an avoiding triple. -/
+theorem some_disjoint_of_six_triples {F : Finset (Finset α)} {S : Finset α}
+    (sites : S.card≤12) (inside : ∀ A∈F, A⊆S)
+    (large : ∀ A∈F, 3≤A.card)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (six : 6≤(F.filter fun A => A.card=3).card) (eight : 8≤F.card) :
+    ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
+  classical
+  let T:=F.filter fun A => A.card=3
+  have size : 6≤T.card := six
+  obtain ⟨B,hb⟩ := Finset.card_pos.mp (show 0<T.card by omega)
+  have b:=Finset.mem_filter.mp hb
+  have avoid (x : α) : ∃ A∈T, x∉A := by
+    by_contra! common
+    have petal := pencil_bound (F:=T) (fun A h => inside A (Finset.mem_filter.mp h).1)
+      (fun A h => (Finset.mem_filter.mp h).2)
+      (fun A h C j => linear A (Finset.mem_filter.mp h).1 C (Finset.mem_filter.mp j).1) x common
+    have xs := inside B b.1 (common B hb)
+    have erase := Finset.card_erase_add_one xs
+    omega
+  by_contra failed
+  have meets (A : Finset α) (ha : A∈F) (C : Finset α) (hc : C∈F) : ∃ p∈A, p∈C := by
+    by_cases same : A=C
+    · subst C
+      obtain ⟨p,h⟩ := Finset.card_pos.mp (show 0<A.card by have n:=large A ha; omega)
+      exact ⟨p,h,h⟩
+    · by_contra! empty
+      apply failed
+      refine ⟨A,ha,C,hc,same,Finset.disjoint_left.mpr ?_⟩
+      intro x hx hy
+      exact empty x hx hy
+  have cap := count_through_triple b.1 b.2 meets (fun x _ => by
+    obtain ⟨A,ha,xmiss⟩ := avoid x
+    have data:=Finset.mem_filter.mp ha
+    exact (star_le linear meets x data.1 xmiss).trans data.2.le)
+  omega
+
+theorem disjoint_at_eight {F : Finset (Finset α)} {S : Finset α}
+    (sites : S.card≤12) (inside : ∀ A∈F, A⊆S) (large : ∀ A∈F, 3≤A.card)
+    (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
+    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (eight : 8≤F.card) :
+    ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
+  apply some_disjoint_of_six_triples sites inside large linear _ eight
+  have bound:=triple_penalty large
+  omega
+
 end E19DisjointTriples
 #print axioms E19DisjointTriples.disjoint_of_eight
 #print axioms E19DisjointTriples.triples_within_budget
 #print axioms E19DisjointTriples.disjoint_within_budget
 #print axioms E19DisjointTriples.all_triples_of_eleven
+#print axioms E19DisjointTriples.disjoint_at_eight

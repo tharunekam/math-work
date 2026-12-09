@@ -64,6 +64,17 @@ private theorem decoded_apart {m n : Nat} (bm : m<2^12)
     cases hn : n.testBit i <;> simp_all [Nat.testBit_and]
   · cases e : m.testBit i <;> simp_all [Nat.testBit_and]
 
+private theorem in_sites {rows : List Nat} (geo : E19CensusOrder.Geometry rows) (A : Block)
+    (ha : A∈decoded rows) : A⊆Finset.univ.erase (12 : Point) := by
+  obtain ⟨m,hm,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp ha)
+  intro x hx
+  refine Finset.mem_erase.mpr ⟨?_,Finset.mem_univ _⟩
+  intro same
+  subst x
+  have bad : m.testBit 12=true := (Finset.mem_filter.mp hx).2
+  rw [Nat.testBit_lt_two_pow (geo.bounded m hm)] at bad
+  contradiction
+
 /-- Any legal geometry of ranks nine through eleven contains two disjoint
 cardinality-three masks, in the original site coordinates. -/
 theorem disjoint_masks {rows : List Nat} (geo : E19CensusOrder.Geometry rows) (nine : 9≤rows.length) :
@@ -71,17 +82,8 @@ theorem disjoint_masks {rows : List Nat} (geo : E19CensusOrder.Geometry rows) (n
   classical
   let S:=Finset.univ.erase (12 : Point)
   have sites : S.card≤12 := by decide
-  have inside (A : Block) (ha : A∈decoded rows) : A⊆S := by
-    obtain ⟨m,hm,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp ha)
-    intro x hx
-    refine Finset.mem_erase.mpr ⟨?_,Finset.mem_univ _⟩
-    intro same
-    subst x
-    have bad : m.testBit 12=true := (Finset.mem_filter.mp hx).2
-    rw [Nat.testBit_lt_two_pow (geo.bounded m hm)] at bad
-    contradiction
   have data:=counts geo.distinct geo.bounded
-  obtain ⟨A,ha,B,hb,sa,sb,ne,dis⟩ := E19DisjointTriples.disjoint_within_budget sites inside
+  obtain ⟨A,ha,B,hb,sa,sb,ne,dis⟩ := E19DisjointTriples.disjoint_within_budget sites (in_sites geo)
     (large geo) (pairwise geo) (data.2.trans_le geo.budget) (by omega : 9≤(decoded rows).card)
   obtain ⟨m,hm,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp ha)
   obtain ⟨n,hn,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hb)
@@ -145,6 +147,65 @@ theorem decompose {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
       · simpa only [Nat.and_comm] using apart
       · exact False.elim (diff rfl)
 
+private theorem some_disjoint_masks {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
+    (eight : 8≤rows.length) : ∃ m∈rows, ∃ n∈rows, m≠n ∧ m &&& n=0 := by
+  let S:=Finset.univ.erase (12 : Point)
+  have sites : S.card≤12 := by decide
+  have data:=counts geo.distinct geo.bounded
+  obtain ⟨A,ha,B,hb,ne,dis⟩ := E19DisjointTriples.disjoint_at_eight sites (in_sites geo)
+    (large geo) (pairwise geo) (data.2.trans_le geo.budget) (by omega : 8≤(decoded rows).card)
+  obtain ⟨m,hm,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp ha)
+  obtain ⟨n,hn,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hb)
+  exact ⟨m,hm,n,hn,fun eq => ne (congrArg decode eq),decoded_apart (geo.bounded m hm) dis⟩
+
+private theorem geo_tail {m : Nat} {rows : List Nat} (geo : E19CensusOrder.Geometry (m::rows)) :
+    E19CensusOrder.Geometry rows := by
+  refine ⟨(List.nodup_cons.mp geo.distinct).2,fun n h => geo.bounded n (.tail _ h),
+    fun n h => geo.size n (.tail _ h),fun n h r j => geo.linear n (.tail _ h) r (.tail _ j),?_⟩
+  have h:=geo.budget
+  change (points m).length*((points m).length-1)/2-1+loss rows≤23 at h
+  omega
+
+/-- With unconditional twelve-color parents, ranks seven and eight only need
+the six-line bank. The six-line parent can be arranged in legal order after the
+matching is removed. -/
+theorem decompose_six {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
+    (rank : rows.length=7 ∨ rows.length=8) :
+    ∃ future old : List Nat, rows.Perm (future++old) ∧ old.length=6 ∧ Legal old ∧
+      old.Nodup ∧ (∀ m∈future, ∀ n∈future, m≠n → m &&& n=0) := by
+  classical
+  rcases rank with seven|eight
+  · obtain ⟨ordered,p,leg⟩ := E19CensusOrder.arrange geo
+    cases ordered with
+    | nil => have size:=p.length_eq; simp at size; omega
+    | cons m old =>
+      have size:=p.length_eq
+      refine ⟨[m],old,p,?_,legal_tail leg,(List.nodup_cons.mp (p.nodup geo.distinct)).2,?_⟩
+      · simp only [List.length_cons] at size;omega
+      · intro a ha b hb ne
+        simp only [List.mem_singleton] at ha hb
+        exact False.elim (ne (ha.trans hb.symm))
+  · obtain ⟨m,hm,n,hn,ne,apart⟩ := some_disjoint_masks geo eight.ge
+    let mid:=rows.erase m
+    let rest:=mid.erase n
+    have hn' : n∈mid := (List.mem_erase_of_ne ne.symm).mpr hn
+    have take : rows.Perm (m::n::rest) :=
+      (List.perm_cons_erase hm).trans ((List.perm_cons_erase hn').cons m)
+    have remain:=geo_tail (geo_tail (geo.perm take))
+    obtain ⟨old,reorder,leg⟩:=E19CensusOrder.arrange remain
+    have perm:=take.trans ((reorder.cons n).cons m)
+    have size:=perm.length_eq
+    refine ⟨[m,n],old,perm,?_,leg,reorder.nodup remain.distinct,?_⟩
+    · simp only [List.length_cons] at size;omega
+    · intro a ha b hb diff
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at ha hb
+      rcases ha with rfl|rfl <;> rcases hb with rfl|rfl
+      · exact False.elim (diff rfl)
+      · exact apart
+      · simpa only [Nat.and_comm] using apart
+      · exact False.elim (diff rfl)
+
 end E19NineParent
 #print axioms E19NineParent.disjoint_masks
 #print axioms E19NineParent.decompose
+#print axioms E19NineParent.decompose_six
