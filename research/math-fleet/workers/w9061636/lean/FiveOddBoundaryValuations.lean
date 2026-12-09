@@ -78,7 +78,8 @@ theorem odd_curve_pole_orders
     P nonzero, degree] at equation
   have finiteY : ν y ≠ ⊤ := by
     intro top
-    simp [top] at equation
+    rw [top, top_add] at equation
+    exact WithTop.coe_ne_top equation.symm
   let b := (ν y).untop finiteY
   have valueY : (b : WithTop ℤ) = ν y := WithTop.coe_untop _ _
   rw [← valueY, ← WithTop.coe_add] at equation

@@ -50,7 +50,9 @@ theorem signed_chart_section_principal {R k : Type*} [CommRing R] [Field k] [Cha
   rw [eval_comm]
   have h₅ : (5:k)=0 := CharP.cast_eq_zero _ 5
   have power : derivative ((X:k[X])^5)=0 := by
-    rw [derivative_X_pow, h₅, C_0, zero_mul]
+    rw [derivative_X_pow]
+    norm_num only [Nat.cast_ofNat]
+    rw [h₅, C_0, zero_mul]
   have ha : derivative ((X:k[X])^5-X)= -1 := by
     rw [derivative_sub, power, derivative_X, zero_sub]
   have hi : derivative (X-(X:k[X])^5)=1 := by
