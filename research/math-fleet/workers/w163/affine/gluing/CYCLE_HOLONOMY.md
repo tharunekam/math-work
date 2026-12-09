@@ -4,7 +4,7 @@ This note sharpens the tree-gluing lemma in `TREE_GLUING.md`: for a connected ov
 
 ## Setup
 
-Let \(X\) be a finite set, \(E\subseteq\binom X2\), and \(g:E\to\mathbb F_2\). Let \((X_i)_{i\in I}\) cover the endpoints of all edges in \(E\), with every edge of \(E\) contained in some \(X_i\). Let \(N\) be the intersection graph: \(ij\in E(N)\) iff \(X_i\cap X_j\ne\varnothing\). Assume \(N\) is connected. For each \(ij\in E(N)\), assume the graph induced by \(E\) on \(X_i\cap X_j\) is connected (a singleton is permitted). Finally assume local primitives \(p_i:X_i\to\mathbb F_2\) exist, so \(g(xy)=p_i(x)+p_i(y)\) on every edge contained in \(X_i\).
+Let \(X\) be a finite set, \(E\subseteq\binom X2\), and \(g:E\to\mathbb F_2\). Let \((X_i)_{i\in I}\) cover the endpoints of all edges in \(E\), with every edge of \(E\) contained in some \(X_i\). Let \(N\) be the intersection graph: \(ij\in E(N)\) iff \(X_i\cap X_j\ne\varnothing\). Assume \(N\) is connected. For each \(ij\in E(N)\), assume the graph induced by \(E\) on \(X_i\cap X_j\) is connected (a singleton is permitted). Also assume (a) the graph induced by \(E\) on each \(X_i\) is connected, and (b) for every \(x\in X\), the subgraph of \(N\) induced by \(I_x=\{i:x\in X_i\}\) is connected. Finally assume local primitives \(p_i:X_i\to\mathbb F_2\) exist, so \(g(xy)=p_i(x)+p_i(y)\) on every edge contained in \(X_i\).
 
 For an oriented nerve edge \(i\to j\), define \(\delta_{ij}\in\mathbb F_2\) by
 \[
@@ -28,6 +28,6 @@ The converse needs only connected overlaps and the cycle condition. The forward 
 
 ## Consequence for the sixteen-point program
 
-The tree case has no cycle conditions and is automatically glueable. For a cyclic nerve with connected local pieces and connected overlaps, one only needs to compute a basis of the cycle space and evaluate the holonomy bits on that basis. Thus the gluing obstruction has dimension exactly the cycle rank \(|E(N)|-|V(N)|+1\), rather than one independent compatibility test per pair of pieces.
+The tree case has no cycle conditions and is automatically glueable. For a cyclic nerve satisfying both local connectedness conditions and connected overlaps, one only needs to compute a basis of the cycle space and evaluate the holonomy bits on that basis. Thus the gluing obstruction has dimension exactly the cycle rank \(|E(N)|-|V(N)|+1\), rather than one independent compatibility test per pair of pieces.
 
 The remaining hard combinatorial task is unchanged: prove that the minimal odd-circuit support at sixteen points admits such a cover with connected local pieces/overlaps, or show that the six-point constraints force the cycle-holonomy vector to vanish. This note does not assert that decomposition and is not a proof of Erdős 161(i).
