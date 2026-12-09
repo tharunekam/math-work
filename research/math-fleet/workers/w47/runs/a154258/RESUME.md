@@ -1540,3 +1540,18 @@ The exceptional correspondence and fixed-infinity-chart modules passed all six a
 The 30-module correspondence run 48306825085 accepted 16 modules and 70 audits. Four direct failures were repaired. Run 48312102859 checks all 126 audits from source 594eee13cc990ecf393393432414888c17be246b.
 
 FiveUnitDiscriminantNormalization and FiveSplitQuadraticNormalization construct actual integral-closure evaluations from a split simple quadratic fibre. Source e62a2cb51ec9e3e7deaa971ebd9c27fb55de1436 is awaiting its two-module, eleven-audit check in run 48311817199. The remaining mathematical work identifies the entire corrected pullback divisor and applies the accepted genuine norm and exceptional-boundary relations to the actual specialized class correspondence. The exact Beal and A154258 targets remain open.
+
+
+## Actual regular-fibre multiplicities and native receipts 2026-12-09T14:01:18Z
+
+The actual geometric prime-norm closure passed five modules and all fifteen audits in run 48311109772. Its complete receipts are committed at 5855475550b98194b62bb80260dbb8958c81db5d.
+
+Boundary run 48313061501 accepted thirty-two modules and ninety-nine audits. All eighty-six receipts and the complete job log are retained at 31fde72fb1490d59b680d7cd3c7a0fc37891e2a6. Eight direct repairs are committed at c6f28e43eb8d5c4ba9a8be3f920976590958bdb0. The actual class-map repair is committed at c9ac34004939bdd62f5146c512a5c8c58215cc20. The other four direct roots are assigned exclusively to the Wilson and publication workers.
+
+Correspondence run 48312102859 accepted eighteen modules and seventy-eight audits. Its three direct repairs and complete log are committed at 867331524b4c3b9827ca2be3777f13b72bd106e7. The exact thirty-module replay is run 48316519026.
+
+The actual normalization and target-prime norm closure is queued as run 48317241082 from source 9052bbbfab51fdb813c518d0caae0da45c841356. It checks eleven modules and thirty-eight audits.
+
+FiveDiscreteValuationUniqueness and FiveDedekindOverringPlaces prove normalized valuation uniqueness, equality of local valuation rings in a birational Dedekind overring, exact principal-order transport and injectivity of surviving-prime contraction. Their source is 02056d8a0ec03742b13e1677c5bb486659e55165. Run 48318104757 checks both modules and seven audits. FiveSplitFibreOrders at bb0204730d8e94da26f948d6e27c5b3dffdd0424 applies that transport to the actual split ideal product and the infinity correction, giving multiplicity one for the full corrected point pullback. Its three audits are awaiting native verification.
+
+The original A154258 theorem and exact Beal leaf remain open. The regular-fibre construction still needs its actual local-ring instantiation and complete positive-support argument. The owner is checking the actual global exceptional-boundary residue-point construction in run 48318051798.
