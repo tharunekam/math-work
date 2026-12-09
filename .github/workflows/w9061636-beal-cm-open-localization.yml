@@ -1,0 +1,137 @@
+name: Check odd-curve localization kernel and common-open actions
+on:
+  push:
+    branches: [research/math-fleet/w9061636]
+    paths: ['.github/workflows/w9061636-beal-cm-open-localization.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-26
+    timeout-minutes: 140
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read 12 immutable localization and coordinate-action modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bf5d9b5be0e7d13423d837d7886c79b2f18141e3
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061636/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get Mathlib > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Compile independent modules and record every result
+        run: |
+          set -euo pipefail
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, time
+          base = pathlib.Path.cwd()
+          results, formal = base / "results", base / "formal"
+          pins = {"FiveDoubleCoverBase":"51e61eea4f0da2c6881402a22190d8a276052efc","FiveOddDomain":"54be890523fa9f7060361073c0c3298ed937a80b","FiveHorizontalSections":"2ef5a0ce79ae88d7d5cba3cf28e65c391c81032d","FiveHorizontalConjugatePair":"2b916d5ccc1a626e5761f7ac07a39dd5c2416ca7","FiveGenericOddPoints":"b31ac563c4c31ee5da4cfb5de23261ed5bb0bd2d","FiveGenericOddDedekind":"78f8eff12cf6d1ee235ecee257342438592d4fb0","FiveLocalizedOddTorsion":"c000b9a1298d9f98a953fa10c5c6c8252c12e9aa","FiveLocalizationKernelSquare":"1d01aff3b05c17b94615219bd478c40a5c2e089f","FiveOddCurveLocalization":"14299ef466014387e31d7c04e168034543f6c833","FiveCommonOpenUnits":"2af847b5243cdd8ca36e888f301d5e6dff730b7f","FiveCommonOpenCoordinates":"22ebe101504f832b80e66107fad1035c983dc4f2","FiveInertiaRealTrace":"590cf98df80f4bc448cc7ef9a99500542948e1d2"}
+          receipts = []
+          for mod, blob in pins.items():
+              source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
+              data = source.read_bytes()
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
+              assert not any(x in data.split() for x in (b"sorry", b"admit", b"axiom", b"unsafe"))
+              (formal / (mod + ".lean")).write_bytes(data)
+              (results / (mod + ".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean") / (mod + ".olean")
+              (formal / output).parent.mkdir(parents=True, exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M7500","-DwarningAsError=true","-o",str(output),mod+".lean"]
+              started = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results / (mod+".log")).write_bytes(run.stdout)
+              print(mod, run.returncode, log, flush=True)
+              receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
+                         "source_commit":subprocess.check_output(["git","-C",str(base/"proof"),"rev-parse","HEAD"],text=True).strip(),"command":cmd,"exit":run.returncode,
+                         "seconds":round(time.monotonic()-started,3),"stdout":log}
+              if run.returncode:
+                  errors = [line for line in log.splitlines() if re.search(r": error(?:\([^)]*\))?:", line)]
+                  lint_only = errors and all(any(key in line for key in ("This simp argument is unused", "Used `tac1", "Try `simp", "automatically included section variable")) for line in errors)
+                  if lint_only:
+                      diagnose = [arg for arg in cmd if arg != "-DwarningAsError=true"]
+                      trial = subprocess.run(diagnose,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                      diag_log = trial.stdout.decode("utf-8",errors="replace")
+                      (results/(mod+".diagnostic.log")).write_bytes(trial.stdout)
+                      diag_axioms = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",diag_log,re.DOTALL)
+                      expected = len(re.findall(rb"(?m)^#print axioms ",data))
+                      used = {entry.strip() for group in diag_axioms for entry in group.split(",") if entry.strip()}
+                      usable = trial.returncode == 0 and bool(expected) and len(diag_axioms) == expected and used <= {"propext","Classical.choice","Quot.sound"}
+                      receipt["diagnostic"] = {"command":diagnose,"exit":trial.returncode,"strict":False,"usable_for_dependency_diagnosis":usable,"axioms":sorted(used),"stdout":diag_log}
+                      if not usable:
+                          (formal/output).unlink(missing_ok=True)
+                      print("Strict-warning failure:",mod,"dependency diagnostic",trial.returncode,usable,flush=True)
+              receipts.append(receipt)
+              (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
+              if not run.returncode:
+                  audits = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)", log, re.DOTALL)
+                  expected = len(re.findall(rb"(?m)^#print axioms ", data))
+                  allowed = {"propext", "Classical.choice", "Quot.sound"}
+                  used = {a.strip() for group in audits for a in group.split(",") if a.strip()}
+                  receipt['axiom_audit'] = {'expected':expected,'reports':len(audits),'used':sorted(used),'ok':bool(expected and len(audits) == expected and used <= allowed)}
+                  (results/'receipts.json').write_text(json.dumps(receipts,indent=2),encoding='utf-8')
+
+          if not all(r['exit']==0 and r.get('axiom_audit',{}).get('ok') for r in receipts): raise SystemExit(1)
+          PY
+      - name: Preserve all original sources, compiler logs and axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beal-cm-open-localization-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
