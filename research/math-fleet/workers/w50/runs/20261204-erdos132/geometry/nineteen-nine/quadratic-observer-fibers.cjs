@@ -3,11 +3,6 @@
 const {pp} = require('../../certificates/nine-core-nine/fields/moving-124-polynomials.js');
 const {field} = require('../../certificates/ten-core-nine/fields/fiber-identities.js');
 
-const modulus = [1n, -9n, 12n];
-const palette = [[0n, 3n], [0n, 9n], [1n, -1n], [-1n, 8n],
-  [-3n, 27n], [0n, 11n], [3n]];
-const coreWord = '000012134314511';
-
 function area(a, b, c) {
   const diagonal = pp.sub(pp.add(a, b), c);
   return pp.sub(pp.scale(pp.mul(a, b), 4n), pp.mul(diagonal, diagonal));
@@ -32,8 +27,15 @@ function spokeNumerator(a, b, c, u, v, ra, rb, rc) {
     pp.mul(right, pp.sub(pp.add(b, ra), rc)));
 }
 
-function run() {
-  const K = field(['1/12', '-3/4', '1']);
+function run(input = {}) {
+  const modulus = (input.polynomial || ['1', '-9', '12']).map(BigInt);
+  const palette = (input.palette || [[0, 3], [0, 9], [1, -1], [-1, 8],
+    [-3, 27], [0, 11], [3]]).map(row => row.map(BigInt));
+  const coreWord = input.coreWord || '000012134314511';
+  const paletteScale = input.paletteScale || 3;
+  const basisScale = modulus.at(-1);
+  if (basisScale <= 0n) throw Error('positive leading coefficient required');
+  const K = field(modulus.map(coefficient => String(coefficient) + '/' + String(basisScale)));
   const parameter = K.coefficients(['0', '1']);
   function reduce(polynomial) {
     let value = K.zero;
@@ -53,8 +55,10 @@ function run() {
     const value = reduce(polynomial);
     if (K.isZero(value)) return null;
     const inverse = K.inv(value);
-    // The exact field stores powers of 12*t. Recover integral polynomials in t.
-    const multiplier = inverse.v.map((coefficient, i) => coefficient * 12n ** BigInt(i));
+    // The exact field stores powers of L*t. The input modulus is primitive,
+    // so its positive leading coefficient is L. The final integer identity
+    // independently verifies this conversion.
+    const multiplier = inverse.v.map((coefficient, i) => coefficient * basisScale ** BigInt(i));
     const numerator = pp.sub(pp.mul(multiplier, polynomial), [inverse.d]);
     const correction = pp.quotient(numerator, modulus);
     const residual = pp.sub(pp.sub(pp.mul(multiplier, polynomial),
@@ -103,8 +107,8 @@ function run() {
   }
   const counts = {};
   for (const item of cases) counts[item.kind] = (counts[item.kind] || 0) + 1;
-  return {schema: 1, coreId: 29, coreWord, polynomial: modulus.map(String),
-    palette: palette.map(row => row.map(String)), paletteScale: 3,
+  return {schema: 1, coreId: input.coreId || 29, coreWord, polynomial: modulus.map(String),
+    palette: palette.map(row => row.map(String)), paletteScale,
     anchor: [0, 1, 2], areaCertificate, cases, counts, survivors,
     status: 'Exact integer Bezout identities checked for all 343 triples. Native Lean emission and compilation pending.'};
 }
