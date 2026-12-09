@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      HARNESS_PIN: 61fb02d76f9034f423c1f67c65f1d8f75b3b2ccf
+      HARNESS_PIN: 741ff1ad0567dfc3e6e9b23d73ccfd7e094fad28
     defaults:
       run:
         shell: bash
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 61fb02d76f9034f423c1f67c65f1d8f75b3b2ccf
+          ref: 741ff1ad0567dfc3e6e9b23d73ccfd7e094fad28
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -149,6 +149,20 @@ jobs:
           PY
       - name: Check the exact candidate and canonical dependencies with native Lean
         run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/verify_windows.py
+      - name: Configure native Windows paths for the unchanged Bash checker
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/timeout.exe
+          cat > stock-compat.sh <<'BASH'
+          pwd() { cygpath -m "$(builtin pwd "$@")"; }
+          python3() { python -X utf8 "$@"; }
+          timeout() { /usr/bin/timeout.exe "$@"; }
+          export -f pwd python3 timeout
+          BASH
+          echo "BASH_ENV=$(cygpath -m "$PWD/stock-compat.sh")" >> "$GITHUB_ENV"
+          echo "OMA_WINDOWS_BASH=$(cygpath -m "$(command -v bash)")" >> "$GITHUB_ENV"
+      - name: Run the unchanged stock checker on the repaired exact candidate
+        run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/verify_stock_windows.py
       - name: Preserve original native output, compiler identity and filing observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -156,6 +170,7 @@ jobs:
           name: W9061635-H3-native-Windows
           path: |
             results/
+            stock-results/
             audit-results/
           if-no-files-found: error
           retention-days: 30
@@ -174,6 +189,8 @@ jobs:
           output="research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/native-windows-receipts/$GITHUB_RUN_ID"
           mkdir -p "evidence/$output"
           if test -d results; then cp -R results "evidence/$output/"; fi
+          if test -d stock-results; then cp -R stock-results "evidence/$output/"; fi
+          if test -f stock-compat.sh; then cp stock-compat.sh "evidence/$output/"; fi
           if test -d audit-results; then cp -R audit-results "evidence/$output/"; fi
           git -C evidence config user.name 'github-actions[bot]'
           git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
