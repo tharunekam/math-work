@@ -1,3 +1,35 @@
+## Continuation checkpoint 2026-12-09T08:31:00Z
+
+### Exact finite Sun lower-bound certificate
+
+The worker now has a complete numerical binary certificate for the nine-choice obstruction on 255 duplicate shifts and 5,148 profiles. Commit 497ae2e6bacc736be4c2b203d489e6b021a03ee3 contains the exact profile JSON, all 4,297 certificate nodes, the generator and a separate proof-rule replay. All 2,149 capacity leaves and 2,148 inclusion/exclusion nodes passed the V8 replay. The concrete Lean kernel evaluation remains pending.
+
+Two complete Lean framework sources at 2e035f4e3a7882b82dd63dec03d76811981aa09d provide eleven gcd/stripping audits and nine finite-cover soundness audits. The gcd closure captures residue classes for arbitrarily large primes after actual small-factor stripping. The covering model enforces one choice per label and permits any pair for each unspent choice. Capacity inequalities and binary branching prove soundness without assumptions about search ordering.
+
+Native run 48258772670 is queued from workflow edf79e205bb8a936f8fce381c4f8545d9736d1a4, path .github/workflows/w47-sun-finite-cover.yml. It verifies six exact source blobs, regenerates the complete certificate, restores pinned Mathlib dependencies and compiles both frameworks with all twenty axiom audits. Dispatch acf03c864eb5ed171c930cff9512d6c41073044e records the exact pins. Concrete kernel certificate assembly and the full original A154258 theorem remain open.
+
+### Actual Beal reciprocal automorphism
+
+The prize owner requested the actual J field/open construction as an independent slice. It now has complete source across five modules under workers/w9061636/lean on W47. Read the corrected versions at b301292dd82e0c35ddfce7f7829f712e301cb23b. The files are FiveClosedInversion, FiveClosedInversionOpen, FiveClosedStandardActions, FiveClosedConjugation and FiveClosedActionRestrictions.
+
+J acts on the actual FractionRing(CurveRing(0)) by X ↦ −1/X, Y ↦ Y/X³. Injectivity follows from the actual quadratic evaluation and reciprocal transcendence. IsFractionRing.lift extends it, the third iterate is its inverse, and its fourth power is one. The equation X⁻¹=(X⁴−1)Y⁻² proves its restriction to the actual common-open subring.
+
+The original negative wildShift and tameReflect are bundled into coordinate-ring and fraction-field equivalences, with orders five and four. Their actual conjugates J T J⁻¹ and J Q J⁻¹ have coordinates X/(1+X), Y/(1+X)³ and −X, −iY. The restricted open-ring conjugates commute with the function-field inclusions and retain the proved orders. There are 31 selected native audits. All remain pending.
+
+Source review checked Lean 4.33.1's recursive ext tactic and replaced six ring-equivalence order proofs with explicit RingEquiv.ext at b301292. The owner is adopting those exact files and preparing a single current-source native revision that stages and topologically compiles the entire local import closure. Continue that owner's registered Galois, common-open reduction and RM/CM work independently.
+
+### Publication and verification followthrough
+
+At 08:29, Sun full interval run 48240653215, consolidated uniqueness run 48254702567 and the new framework run 48258772670 were queued. Central tracking PR785's check 48238660667 and PR771's check 48226949115 were also queued on ubuntu-24.04. These remain root's responsibility. The publication owner retains central PR789, original signed W843/E19 filings, H1 recovery 48253602805, E19 pair 48244923753 and full original signed ledger 48241846656.
+
+The publication owner recovered actual Windows run 48229515471. Six Sun modules passed, including unbounded_genuine_odd_six. ModularOddSix has one actual remainder-equality/ModEq mismatch being repaired. Obtain the owner's complete receipt and corrected source before claiming its final theorem accepted.
+
+The shared V8 runtime reset again at 08:11. Durable code and certificates survived. The first new finite-cover workflow attempt had produced no remote branch update, so it was reconstructed after inspecting the ref and absent workflow. The actual dispatch above is the single resulting run.
+
+### Ownership
+
+Root state checkpoint 9ef74b2295880c3690b516c76a3c4598c459136f records the new certificate and actual J work. Control commit 1b9480b7c82b1fcac9362170c8ea0e93b47632ed renews lefttosolve:oeis-a154258, generation 6, run ID w47-a154258-20261204, through 2026-12-09T10:00:12Z. Preserve current previous_control and all other task entries during CAS renewals. Keep working and committing substantive progress.
+
 ## Continuation checkpoint 2026-12-09T07:49:43Z
 
 The original A154258 universal statement remains open. The root worker owns `research/math-fleet/w47`. The live control key is `lefttosolve:oeis-a154258`, generation 6, run ID `w47-a154258-20261204`. Its lease was renewed through 2026-12-09T09:08:01Z.
