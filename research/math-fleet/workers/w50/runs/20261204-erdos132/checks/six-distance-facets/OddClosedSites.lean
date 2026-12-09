@@ -14,11 +14,11 @@ theorem from_positions (P : Nat → ℂ) {t : Nat} (ht : 1≤t) {L H J : ℝ}
     ∃ C W q : ℂ, W≠0 ∧ q^(2*t+1)=1 ∧ q≠1 ∧
       ∀ i, i≤2*t+1 → P i=C+W*q^i := by
   let u (i : Nat) := P (i+1)-P i
-  have partial (i : Nat) : displacement u i=P i-P 0 := by
+  have displacement_eq (i : Nat) : displacement u i=P i-P 0 := by
     induction i with
     | zero => simp [displacement]
     | succ i ih => rw [displacement,ih]; dsimp [u]; ring
-  have closed' : displacement u (2*t+1)=0 := by rw [partial,closed,sub_self]
+  have closed' : displacement u (2*t+1)=0 := by rw [displacement_eq,closed,sub_self]
   have pos : 0<L := by
     rw [← first 0 (by omega)]
     exact chordNormSq_pos (sub_ne_zero.mpr different)
@@ -34,7 +34,7 @@ theorem from_positions (P : Nat → ℂ) {t : Nat} (ht : 1≤t) {L H J : ℝ}
   refine ⟨P 0-W,W,q,hW,hq,ne,?_⟩
   intro i hi
   have e := shape i hi
-  rw [partial] at e
+  rw [displacement_eq] at e
   linear_combination e
 
 end Erdos132.OddClosedWalk
