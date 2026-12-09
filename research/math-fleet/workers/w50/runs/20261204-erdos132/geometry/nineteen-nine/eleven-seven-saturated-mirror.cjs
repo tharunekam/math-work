@@ -33,7 +33,7 @@ function ranks(w,a,b){
  for(let i=n-1;i;i--){L[i][1]=Math.min(L[i][1],L[i+1][1]);if(!ok(L[i]))return null;}
  return {p,L};
 }
-function admitsFour(p,L,allow=()=>true,fresh=-1){
+function admitsFour(p,L,allow=()=>true,fresh=-1,need=4){
  const x=p[2][0];if(x[0]<S/16)return true;
  const v=L.slice(1,-1),up=floordiv(S*S,4*x[0]),inv=[floordiv(S*S,4*x[1]),up+(up*4*x[0]===S*S?0:1)],C=scale(plus(square(x),one),2),bounds=[-2*S,2*S],found=[];
  for(let i=0;i<v.length;i++)for(let j=0;j<v.length;j++)for(let k=0;k<=j;k++){
@@ -47,10 +47,10 @@ function admitsFour(p,L,allow=()=>true,fresh=-1){
   found.push(q);if(j!==k)found.push([X,scale(Y,-1)]);
   if(found.length>20)return true;
  }
- if(found.length<4)return false;
+ if(found.length<need)return false;
  function clique(count,candidates){
-  if(count===4)return true;
-  for(let i=0;i<=candidates.length-(4-count);i++){
+  if(count===need)return true;
+  for(let i=0;i<=candidates.length-(need-count);i++){
    const q=candidates[i],next=candidates.slice(i+1).filter(t=>{const l=dist(q,t);return v.some(h=>over(l,h));});
    if(clique(count+1,next))return true;
   }
@@ -58,12 +58,12 @@ function admitsFour(p,L,allow=()=>true,fresh=-1){
  }
  return clique(0,found);
 }
-function check(word,depth=12){
+function check(word,depth=12,need=4){
  const w=[...word].map(Number);if(Math.max(...w)!==7)throw Error('saturated metric required');
  const leaves=[],counts={nodes:0,rank:0,exterior:0,open:0};
  function walk(a,b,t){
   counts.nodes++;const q=ranks(w,a,b);if(!q){counts.rank++;return;}
-  if(!admitsFour(q.p,q.L)){counts.exterior++;return;}
+  if(!admitsFour(q.p,q.L,()=>true,-1,need)){counts.exterior++;return;}
   if(t===depth){counts.open++;leaves.push([...a,...b]);return;}
   const A=(a[0]+a[1])/2,B=(b[0]+b[1])/2;
   for(const x of [[a[0],A],[A,a[1]]])for(const y of [[b[0],B],[B,b[1]]])walk(x,y,t+1);
