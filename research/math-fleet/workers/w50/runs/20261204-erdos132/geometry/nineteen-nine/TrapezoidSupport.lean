@@ -16,6 +16,12 @@ open Erdos132.DomainTrace
     levels.orderEmbOfFin rfl i ∈ domains (left pair) ∧
     levels.orderEmbOfFin rfl (Fin.rev i) ∈ domains (right pair)
 
+@[expose] instance compatibleDecidable {n m k : Nat} (left right : Fin m → Fin n)
+    (domains : Domains n k) (levels : Finset (Fin k)) :
+    Decidable (Compatible left right domains levels) := by
+  unfold Compatible
+  infer_instance
+
 @[expose] def viable {n m k : Nat} (left right : Fin m → Fin n)
     (domains : Domains n k) : Finset (Finset (Fin k)) :=
   Finset.univ.filter (fun levels => levels.Nonempty ∧ Compatible left right domains levels)
@@ -28,6 +34,12 @@ open Erdos132.DomainTrace
       levels.orderEmbOfFin rfl (Fin.rev i) ∈ domains (right pair)) ∨
     (right pair = edge ∧ colour = levels.orderEmbOfFin rfl (Fin.rev i) ∧
       levels.orderEmbOfFin rfl i ∈ domains (left pair))
+
+@[expose] instance supportedDecidable {n m k : Nat} (left right : Fin m → Fin n)
+    (domains : Domains n k) (edge : Fin n) (colour : Fin k) :
+    Decidable (Supported left right domains edge colour) := by
+  unfold Supported
+  infer_instance
 
 @[expose] def refine {n m k : Nat} (left right : Fin m → Fin n)
     (domains : Domains n k) : Domains n k :=
