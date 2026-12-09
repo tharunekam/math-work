@@ -1,0 +1,32 @@
+# Odd-prime first-derivative form on the Gram kernel
+
+Independent Erdős 552(ii) research. W103 rounded cuts and preceding parity, circulant and rational norm results retain attribution. No priority claim or root solution.
+
+## General theorem
+For a free integral lattice with symmetric pairing G, let T=R² with R integral and G-self-adjoint. For any odd prime p, write W=ker(T mod p), D=G mod p restricted to W, and define B(x,y)=<X,TY>/p mod p using integral lifts. Changing lifts by pU,pV changes the quotient by <U,TY>+<TX,V>+p<U,TV>, zero modulo p. Thus B is well-defined. Write r=dim rad D, w=Witt index of W/rad D. Necessarily
+
+    rank B <= 2 rank(R mod p restricted to W) <= 2(r+w).
+
+Indeed R mod p squares to zero on W and its image is totally isotropic for D. The kernel K of R mod p lies in W; B vanishes on K×K because <X,TY>=<RX,RY> is divisible by p² for lifts of K. In a basis starting with K, the zero K×K block gives rank B <=2 codim K. These bounds require neither nondegenerate W nor semisimplicity. If D and B are nondegenerate, dim W=2m, K is common maximal isotropic for both forms and equals im(R|W). The operator D^{-1}B preserves K and acts dually on W/K, so its characteristic polynomial is a square over F_p. Both (-1)^m det D and (-1)^m det B must be squares (block determinant with zero K×K block).
+
+Applies to all regular/irregular C4-free graph Gram matrices T=diag(g_i-1)+J-L, with G=I. Also applies to the primitive integral lattice in any intrinsically invariant rational spectral subspace of T, since a square root commutes with T. Only integral roots are excluded, not rational roots with denominators at p.
+
+## Infinite separating family
+For fixed c>=0 take s unbounded through multiples of six, gcd(s+1,5)=1, k=s², t=s+1. Choose M least positive odd integer not divisible by 3 with N=5tM >= (k+c+1)^2. Gap <20t, so N<(k+c+3)^2 eventually. Put r=N-1-k(k-1)=(2c+3)k+O_c(s). Pick l within 15 of 2k/3 with l≡k-1 mod3 and l≡r-6 mod5. Set a2=(r-l-6)/5, a1=a2+3, a0=a2+l, b1=(r+1)/t, b0=b1-1. Use row totals (a0,a1,a2,a2,a1) and column totals (b0,b1,...,b1) on Z5×Zt. Pick symmetric rows 1,2 with entries within O(1) of row mean and exact sums (zero entry of proper parity; paired entries rounded to two adjacent integers). Reflect rows 4,3 and set row 0 by subtraction from column totals. All entries positive O_c(s), n00 even, M=Theta(s³). Sample uniformly in inverse-paired residue classes, and inverse pairs in the zero residue class excluding zero. This gives inverse-closed S of size r.
+
+The order-five Fourier modes of circulant leave L have eigenvalues l+3u±, u±=(-1±sqrt5)/2, each twice. Nonprincipal modes in the order-t subgroup have eigenvalue -1. Mixed modes modulo 5t are O(t) by cancellation of row means. Other modes have mean -n00/(M-1) and are sums of r/2 bounded variables in [-2,2] sampled without replacement in independent pools. The exponential-moment bound for sampling without replacement and Hoeffding yield exp(-Omega_c(k)) probability of absolute value >=k/2. Union bound over O_c(k²) modes proves existence with all unmarked modes of absolute value <k/2, so the two marked irrational eigenvalues are isolated.
+
+P=(k-1)I+J-L has principal k², centered minimum >=k/3-O(1), hence positive definite. Its determinant is an integer square by Galois invariance of product over inverse pairs. Binary normalized target J+I+L has symmetric zero-diagonal root via halving shifts outside S (N odd), even row sum. Zero-trace monic integral real-rooted characteristic polynomial exists: k, t-1 copies of -s, remaining inverse pairs assigned ±sqrt(eigenvalue); k-s(t-1)=0. W103 rounded cut passes: for b<=N/k energy >=kb by nonnegative entries; for N/k<=b<=N/2 centered energy >=(k/3-O(1))(N/k)(1-1/k)>=N/4, which dominates rounding correction; complement symmetry covers rest. These are not rectangular binary Gram or all signed integer norm tests.
+
+The isolated rational marked subspace U consists of vectors constant modulo 5 with sum zero. Its primitive integer lattice has basis repeating e_i-e_4, i=0,...,3, and Gram G=(N/5)(I4+J4), det G=5(N/5)^4≡2 mod3. On U let H be cyclic shift, Z=H+H^{-1}; Z²+Z-I=0 by sum of the five shifts. P|U=(k-1-l)I-3Z=3C0. The integral C0 is invertible mod3 because X²+X-1 has no root over F3. Thus W is the full four-dimensional reduction of U's lattice; D and B=G C0 mod3 are nonsingular. A square root forces a 2D totally isotropic space for D, hence square determinant, contradicting det G≡2 mod3. This excludes prescribed leaves at infinitely many H2 orders for each c, not arbitrary leaves at those orders. Marked eigenvalues irrational; previous rational-eigenvalue-specific theorem cannot test them. Other eigenspaces in the infinite family not exhaustively screened.
+
+## Exact example and audit
+s=18,k=324,t=19,N=106115=5*19*1117,r=1462,l=221, row totals [468,250,247,247,250], seed0. All 53057 inverse pairs certified by integer fixed-point cosine bounds. Centered minimum P >=100.145898031326, marked L >=216.145898030332, unmarked L <=145.406575376050. For every character order d>1 except 19, two primitive-order values are rigorously distinct, so all eigenvalues in that Galois orbit irrational. Thus only rational P eigenvalues are k² and k=324, both squares. Previous rational nonsquare-eigenvalue norm criterion passes vacuously. No nontrivial twins since first Fourier coefficient neither 0 nor -1. New test gives rank B=4, Witt index=1, det D=det B=2 mod3. Contradiction 4<=2.
+
+Exact Python replay checked 217 actual C4-free graphs at 4 odd primes (868 graph/prime checks, 103 nondegenerate even nonsplit kernels, 61 nonzero derivative ranks, 5 common-Lagrangian characteristic-polynomial checks), 729 symmetric 3x3 residue lifts, and 81 orthogonal isotropic pairs for I4+J4. Two runs matched byte-for-byte. Full executable and result supplied as conversation artifacts, with previous Fourier module dependency. Hashes:
+- audit source f0069305f2052cde508dd9693703b89c35de0b028becc2e6d75bda1c30be304e
+- audit result b762646c705cb01164041891323f5faf6f89cf7fd02b5330181aa9b1838ecc12
+- full proof note 3e804e167f3126cfb228468c5971073b734251e03ad17259513e550c5ef47579
+- Lean candidate 451aa4094733fd3ff2fe22bf28e8744bb31c7364a2705fd305de4a847ef7da7c
+
+Lean candidate formalizes second divisibility, lift correction, finite mod3 form and cyclotomic checks; full theorem not kernel-formalized. Await strict checker.
