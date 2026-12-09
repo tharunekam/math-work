@@ -24,10 +24,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read the complete thirty-module proof closure
+      - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 7174fa4ae4dac96e0645898db6cce1602a459b2c
+          ref: 594eee13cc990ecf393393432414888c17be246b
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -107,7 +107,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check the complete correspondence closure and all 126 kernel audits
+      - name: Check 30 modules and all 126 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -116,7 +116,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "7174fa4ae4dac96e0645898db6cce1602a459b2c"
+          source_commit = "594eee13cc990ecf393393432414888c17be246b"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -182,9 +182,9 @@ jobs:
             },
             {
               "module": "FiveRealCorrespondenceGeneric",
-              "bytes": 4261,
-              "git_blob": "fc1e177e5a9c0f2444454392eb0802f52dccc9d5",
-              "sha256": "9649d6b6be446e409ee22d216121555f6cc61125f11b4182a11c30f09cfb256a",
+              "bytes": 4394,
+              "git_blob": "99fb84bf84cfc176ed00a4e75986d7299ccc8066",
+              "sha256": "d5a6baa130bd0031c3e104239e638ff08e4969be310b9025367d73653ad62a72",
               "expected_audits": 5,
               "audit_names": [
                 "generic_abscissa_nonzero",
@@ -314,9 +314,9 @@ jobs:
             },
             {
               "module": "FiveCurveFunctionExt",
-              "bytes": 1934,
-              "git_blob": "5142e5a42c57c32bca2a5c7a530ccd078f69c3e1",
-              "sha256": "212918a0d2a74070c1a855120fb9c5aef9693fe2ae6725e24cfac48ef68183a1",
+              "bytes": 1969,
+              "git_blob": "e75173cbc0d9a3d845a7f880bc35e2996d004fe8",
+              "sha256": "47db6b6218b2412b566527e06fd7d0048501c850ab0d63a04d3c33a3aeabab80",
               "expected_audits": 1,
               "audit_names": [
                 "curve_function_hom_ext"
@@ -407,9 +407,9 @@ jobs:
             },
             {
               "module": "FiveFunctionFieldGenerators",
-              "bytes": 3182,
-              "git_blob": "159f8a6a571b896f19f98e614785b904f4123f9d",
-              "sha256": "416634420bb5cb7326f049bf42d0f7d40825e635b95a8d2ab4065d149cc6df06",
+              "bytes": 3269,
+              "git_blob": "c7825d7e28597e3f277e0945fcf5d7754e926abd",
+              "sha256": "359fac954e4e5a13b1f7a977a014922f9a69cedaeb1049fd73001bb015dde4ca",
               "expected_audits": 2,
               "audit_names": [
                 "curve_function_image_mem",
@@ -473,9 +473,9 @@ jobs:
             },
             {
               "module": "FiveRealCorrespondenceLocalRoots",
-              "bytes": 8162,
-              "git_blob": "4d96d243b02da8ac4a750c914307ca06a973bb1b",
-              "sha256": "5df7837195931e02a9a06202935d4a572db224d5d5c9e57e821fd528bf8f9fe0",
+              "bytes": 8210,
+              "git_blob": "fcff95126ac88dd47d8838fb1b2605285645ccbd",
+              "sha256": "73c39d4861aac6659350b3eeda537d6d5bf0b37d5d0011b1668eb2d7a2cd4daa",
               "expected_audits": 6,
               "audit_names": [
                 "scaled_polynomial_eval",
@@ -620,7 +620,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: beal-correspondence-geometry-${{ github.sha }}
+          name: w47-beal-correspondence-geometry-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
