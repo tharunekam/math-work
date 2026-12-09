@@ -1,0 +1,5 @@
+# Side-specific finite exclusions
+
+Inside a known upper-witness interval, each side of the consecutive pair has a maximum possible number of factors, determined by its parity and the first available primes. We enumerated every support and every positive multiple realizing that extreme cardinality for the 13 recorded level/parity combinations. For each side we tested both neighbours in the interval. No combined pair reached even the designated level. The tests cover 1377242 ordered neighbour pairs; unresolved candidates: zero. Most auxiliary factorizations stop when the product of the number of remaining necessary primes, each exceeding the trial cutoff, would already exceed the entire unfactored cofactor. The level-34 odd-side case has just nine possible odd 22-factor numbers and 18 neighbours. The complete output records their partial prime decompositions and decisive size cutoffs.
+
+This is a complete numerical exclusion for the displayed extreme side/cardinality combinations, not a minimum or an all-level proof. Native Lean checking is separate.
