@@ -1,0 +1,71 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sha256": {
+    "Repeated41SectorGCD.lean": "084ca8772536cc61c54d93ebf17c7147f02c02a4ee2894e821325865c9f100f6",
+    "Repeated41SectorGCD.olean": "6b8911ee95d95f87101b1d0085b37de1e4355ae21c73590a35a331526774204d",
+    "AuditSectorGCD.lean": "6eb83264c7e3296b12eb161f0cb35b05b913387895ec135f5372b3361163d96d"
+  },
+  "axioms": {
+    "Repeated41SectorGCD.five_dvd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Repeated41SectorGCD.sector_gcd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repeated41SectorGCD.stripped_gcd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repeated41SectorGCD.stripped_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "runs": {
+    "compile": {
+      "command": [
+        "lean",
+        "-j1",
+        "-M400",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41SectorGCD.olean",
+        "Repeated41SectorGCD.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.911,
+      "stdout": "",
+      "stderr": ""
+    },
+    "kernel_replay": {
+      "command": [
+        "leanchecker",
+        "Repeated41SectorGCD"
+      ],
+      "exit": 0,
+      "seconds": 3.601,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "command": [
+        "lean",
+        "-j1",
+        "-M400",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditSectorGCD.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.464,
+      "stdout": "'Repeated41SectorGCD.five_dvd' depends on axioms: [propext, Quot.sound]\n'Repeated41SectorGCD.sector_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41SectorGCD.stripped_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41SectorGCD.stripped_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  }
+}
