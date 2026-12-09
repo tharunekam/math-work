@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 17,
   "previous_checkpoint": "495034ba8d857ec35a26df609e69891b1bee0721",
-  "coordination": "G18 stock-planner acquisition run 48403424251 succeeded and read back claim commit 055855e819e17f29263d4909d01b20eb68da4a99. Registry revision 5786 confirms same run ID, generation 18, expiry 2026-12-09T23:29:09.395477Z. G16 worker history retained; independent verification branches remain separate.",
+  "coordination": "G18 stock-planner acquisition run 48403424251 succeeded and read back claim commit 055855e819e17f29263d4909d01b20eb68da4a99. Registry revision 5786 confirms same run ID, generation 18, expiry 2026-12-09T23:29:09.395477Z. G16 worker history retained; independent verification branches remain separate. Latest registry revision 5790 still records generation 18, expiry 2026-12-09T23:29:09.395477Z. Heartbeat requested via 48425639336, not yet confirmed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -117,7 +117,8 @@
       "commit": "70f1776695c24abec8831fdf01bb9f29d791803f",
       "checker_run": 48424646970,
       "lean_source_blob": "6bdd5f01fb9101a13d828389ad4dd42acaa5efd1",
-      "lean_source_sha256": "f8280356519e870400b1c2ff087a609fb44aa947b8bad86b4de51cd3add504e0"
+      "lean_source_sha256": "f8280356519e870400b1c2ff087a609fb44aa947b8bad86b4de51cd3add504e0",
+      "audit_source_blob": "ce36d8e6c88acd320605c6561e942f14f8c7af7a"
     },
     "independent_latest_before_g18": {
       "branch": "verification/w9061569-local-lattice-20261209",
@@ -178,13 +179,38 @@
         "repeat_byte_identical": true
       },
       "scope": "All nonnegative integer offsets, t>=328000 divisible by 5, N=10 ceil((t²+28t/5)/10), masses 1/10,1/2,2/5 on degrees t,t+2,t+4. Passes all nonnegative degree-only tests, fails signed corrected test. Not universal nonexistence.",
-      "lean": "three scalar declarations pending strict checker"
+      "lean": "three scalar declarations pending strict checker",
+      "commit": "26439b2e4dea7d8b87dce2f63344c512e4337093",
+      "checker_run": 48426339959,
+      "lean_source_blob": "4e9c1bbc145546140f9b899f7527e774d44eb53a",
+      "audit_source_blob": "0877cf814fbae5823b3d6454fe6072998ee54d98"
     },
     "g18_heartbeat": {
       "run": 48425639336,
       "commit": "64acfe88641f37daa059c7bd052c41e7abc62aef",
       "requested_checkpoint": "1d032f8ddf14f2640292b6a52ab32c45fe5c8e7d",
       "status": "queued when last inspected; do not infer lease extension without actual receipt"
+    },
+    "g18_publication_reconciliation": {
+      "w103_pr328": {
+        "merged": true,
+        "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
+        "canonical_parent_reduction_blob": "85dabc01ee22d333069987f3206526bf4604fbbd"
+      },
+      "h2_1052": {
+        "receipt": 36646,
+        "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+        "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "credit": "tharunekam"
+      },
+      "h3_1052": {
+        "original_receipt": 36280,
+        "replacement_receipt": 50306,
+        "replacement_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+        "replacement_blob": "3aca2c41407c418682101be0be1ff638353659c2",
+        "replacement_credit": "Cameron-Lyons"
+      },
+      "limitation": "Current canonical H2/H3/W103 H1 file reads returned 429; immutable landing metadata rechecked. Signed API submissions not accessible. No duplicate filing. Root proof absent on canonical main and public problem open. W121 owner run 47718911940 compile failure, independent run 47718378237 compile success; read-only."
     }
   },
   "results": [
@@ -254,6 +280,16 @@
       "status": "success",
       "declarations": 4,
       "receipt_path": "research/math-fleet/workers/w9061569/verification/g18/compiler-receipts.json"
+    },
+    "g18_signed_all_offsets": {
+      "run": 48426339959,
+      "job_status": "queued",
+      "declarations": 3
+    },
+    "rational_norm_repair": {
+      "run": 48414418201,
+      "job_status": "queued",
+      "declarations": 5
     }
   },
   "next_action": [
