@@ -53,7 +53,7 @@ theorem bounded_thickened_roots {R k:Type*} [CommRing R] [IsDomain R] [CommRing 
       linear_combination hu+hv
     have hd:pole (r (u+v))≤d:=by
       have corr:=bounded_root_correction q P Q eq hp hq π hn hz H g (u+v) E m n hc
-        (rH ▸ hh) cut ng (by change (H+t^(n+1)*(u+v))^(m+1)-g=t^(n+2)*E; rw [←add]; exact hE)
+        (by change r H≠0;rw [rH];exact hh) cut ng (by change (H+t^(n+1)*(u+v))^(m+1)-g=t^(n+2)*E; rw [←add]; exact hE)
       exact (show pole (r (u+v))≤pole (r H) from corr).trans (by rw [rH];exact le_rfl)
     obtain ⟨w,hw⟩:=first_high_coefficients q π K P Q eq hq (u+v) d hd
     have ex:t^(n+1)=scalar P (π^(n+1)):=by simp [t]

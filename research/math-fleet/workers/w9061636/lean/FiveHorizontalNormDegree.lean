@@ -50,7 +50,7 @@ theorem horizontal_pole_equality {R k:Type*} [CommRing R] [IsDomain R] [CommRing
   have hi:H^p∣N:=div _ _ e.symm
   have normmap:N.map q=QuadraticAlgebra.norm (r g):=by
     simp [N,r,QuadraticAlgebra.norm_def,doubleCoverMap,eq]
-  have nz:N.map q≠0:=normmap ▸ norm_nonzero Q hq (r g) hg
+  have nz:N.map q≠0:=by rw [normmap];exact norm_nonzero Q hq (r g) hg
   have lg:N.natDegree≤(H^p).natDegree:=natDegree_le_of_dvd lo (pow_ne_zero _ mon.ne_zero)
   obtain ⟨L,hL⟩:=hi
   have rg:(H^p).natDegree≤(N.map q).natDegree:=by

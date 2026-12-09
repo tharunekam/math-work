@@ -27,11 +27,11 @@ theorem normalize_closed_generator {R k:Type*} [CommRing R] [IsDomain R] [Field 
   obtain ⟨v,hv⟩:=Ideal.span_singleton_eq_span_singleton.mp ideals
   obtain ⟨b,hb,eb⟩:=hyperelliptic_unit_constant Q hq (v:doubleCover Q) v.isUnit
   obtain ⟨r,er⟩:=sur b
-  have ur:IsUnit r:=(isUnit_map_iff q r).mp (er ▸ isUnit_iff_ne_zero.mpr hb)
+  have ur:IsUnit r:=(isUnit_map_iff q r).mp (by rw [er];exact isUnit_iff_ne_zero.mpr hb)
   refine ⟨r,a,ur,ha,ea,?_,?_⟩
   · rw [gen,Ideal.span_singleton_mul_right_unit (ur.map (scalar P))]
   · rw [map_mul,map_scalar,er]
-    change h^p=f g*_
+    change h^p=f g*algebraMap k[X] (doubleCover Q) (C b)
     rw [←eb]
     exact hv.symm
 
@@ -51,7 +51,7 @@ theorem integral_root_of_closed_principality {R k:Type*} [CommRing R] [IsDomain 
   letI : IsDomain (doubleCover Q):=odd_chart_domain Q hq
   obtain ⟨b,a,_,ha,ea,span,rel⟩:=normalize_closed_generator q sur P Q eq hq I g (m+1) h gen cl
   let g':=g*scalar P b
-  have nz:f g'≠0:=rel ▸ pow_ne_zero _ hh
+  have nz:f g'≠0:=by rw [←rel];exact pow_ne_zero _ hh
   have hpole:=horizontal_numerator_bound q P Q eq hq H mon I g' (m+1) span pair nz h rel
   obtain ⟨u,hu,ru⟩:=principal_power_factor f I g' a (m+1) ha nz span (by rw [ea]; exact rel)
   have ker:f (u-1)=0:=by rw [map_sub,ru,map_one,sub_self]
@@ -65,8 +65,8 @@ theorem integral_root_of_closed_principality {R k:Type*} [CommRing R] [IsDomain 
   let c:doubleCover P:=↑v⁻¹
   have inv:(m+1:doubleCover P)*c=1:=by rw [←ev];simp [c]
   obtain ⟨G,eG⟩:=root_of_torsion_relation q π hn K P Q eq hp hq m res.ne_zero g' a u c
-    (ea ▸ hh) (by change pole g'≤(m+1)*pole (f a);rw [ea,hpole]) hu du inv
-  exact ⟨G,eG ▸ span⟩
+    (by change f a≠0;rw [ea];exact hh) (by change pole g'≤(m+1)*pole (f a);rw [ea,hpole]) hu du inv
+  exact ⟨G,by rw [eG];exact span⟩
 
 #print axioms normalize_closed_generator
 #print axioms integral_root_of_closed_principality

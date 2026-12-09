@@ -77,7 +77,7 @@ theorem root_of_torsion_relation {R k:Type*} [CommRing R] [IsDomain R]
     ∃H:doubleCover P,H^(m+1)=g := by
   obtain ⟨s,init,hs⟩:=compatible_torsion_root (scalar P π) u c h g m gen unit ord
   have bh:=bounded_thickened_roots q π hn K P Q eq hp hq m hc g s
-    (init ▸ hh) (init ▸ num) (fun n=>(hs n).1) (fun n=>(hs n).2)
+    (by rw [init];exact hh) (by rw [init];exact num) (fun n=>(hs n).1) (fun n=>(hs n).2)
   exact algebraize_root π P g s (m+1) _ (fun n=>(hs n).1) (fun n=>(hs n).2) bh
 
 #print axioms algebraize_root
