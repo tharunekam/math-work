@@ -1,0 +1,77 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "scope": "For each divisor p>1 of the level-19 odd cofactor congruent to 1 modulo 2^20, its half-successor has a smaller prime factor other than 257. If p is 1 modulo 3 and 5 does not divide p+1, the factor also differs from 2, 3 and 5. The registered H1 remains open.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/workspace/scratch/05b17b982b75/research257",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "path_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin",
+  "source_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "NoPureSuccessor"
+  ],
+  "compiler": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "SmallerRootPrime.olean",
+      "SmallerRootPrime.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 27.637,
+    "sampled_high_water_kib": 1068828
+  },
+  "axiom_audit": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout": "'Repeated257.SmallerRootPrime.smaller_prime_in_half_successor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Repeated257.SmallerRootPrime.smaller_prime_outside_exceptional_set' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": "",
+    "elapsed_seconds": 17.898,
+    "sampled_high_water_kib": 1304044,
+    "stdin": "import SmallerRootPrime\n#print axioms Repeated257.SmallerRootPrime.smaller_prime_in_half_successor\n#print axioms Repeated257.SmallerRootPrime.smaller_prime_outside_exceptional_set\n"
+  },
+  "standalone_kernel_replay": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SmallerRootPrime"
+    ],
+    "exit_code": 0,
+    "stdout": "replaying SmallerRootPrime\n",
+    "stderr": "",
+    "elapsed_seconds": 20.239,
+    "sampled_high_water_kib": 1052348
+  },
+  "verified_utc": "2026-12-09T04:39:38+00:00",
+  "files": {
+    "SmallerRootPrime.lean": {
+      "bytes": 3642,
+      "sha256": "03a2d415dc9be028a1bc8515110a5731f8b71b39ba672dedd1f6b01575ec9b43"
+    },
+    "SmallerRootPrime.olean": {
+      "bytes": 344024,
+      "sha256": "516b02d49022134d7981a67bbe6dacc0585e9da52da184535ec9cad5cd77b73f"
+    },
+    "NoPureSuccessor.lean": {
+      "bytes": 6298,
+      "sha256": "892059028ac45c1af1a316ec83e54b93c0d1512095786cb59614b47d401268ed"
+    },
+    "NoPureSuccessor.olean": {
+      "bytes": 307008,
+      "sha256": "4edfe65ae058f13d5351d64efa34248984449478b7f6356d3fc1308766ffe474"
+    }
+  }
+}
