@@ -20,7 +20,7 @@ jobs:
       run:
         shell: bash
     env:
-      SOURCE_COMMIT: 231fd562ab64d656ec5cd74ba70036cc59fab100
+      SOURCE_COMMIT: 4bad743801321f5359f9486352567862126fe4e4
       DRIVER_COMMIT: ${{ github.sha }}
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -46,7 +46,7 @@ jobs:
           ref: ${{ env.SOURCE_COMMIT }}
           path: author
           persist-credentials: false
-          sparse-checkout: verification/e107-reduced-9538/structural-candidate
+          sparse-checkout: verification/e107-reduced-9538/final-candidate
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
