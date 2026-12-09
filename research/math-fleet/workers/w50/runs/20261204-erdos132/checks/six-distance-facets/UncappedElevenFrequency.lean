@@ -36,7 +36,13 @@ theorem Chart.count_eq_frequency {A : Finset Plane} (q : Chart A) (size : A.card
     have sumCounts:=Multiset.sum_count_eq_card (s:=used) (m:=(hues : Multiset (Fin 5))) (by
       intro a ha
       exact List.mem_toFinset.mpr (by simpa using ha))
-    simpa [used,hues,Chart.fullHues,allEdges] using sumCounts
+    calc
+      (∑ a ∈ used, hues.count a) = hues.length := by
+        simpa only [Multiset.coe_count, Multiset.coe_card] using sumCounts
+      _ = 55 := by
+        change (allEdges.map fun e => q.label e.1 e.2).length = 55
+        rw [List.length_map]
+        rfl
   have total:=Erdos132.ThirteenFrequency.total A
   rw [size] at total
   have budget : ∑ a∈used,pairMultiplicity A (q.value a)≤55 := by
