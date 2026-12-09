@@ -23,7 +23,7 @@ with zipfile.ZipFile(archive) as z:
 members={p:{'bytes':len(v),'sha256':hashlib.sha256(v).hexdigest()} for p,v in sorted(names.items())}
 def body(name):return names[name].decode('utf-8-sig',errors='strict').replace('\r\n','\n')
 def src_hash(path):
-    hits=[s.split()[0] for s in body('source-sha256.txt').splitlines() if s.split()[-1]==path]
+    hits=[s.split()[0] for s in body('source-sha256.txt').splitlines() if s.split()[-1].removeprefix('*')==path]
     assert len(hits)==1 and len(hits[0])==64
     return hits[0]
 stem='Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1'
