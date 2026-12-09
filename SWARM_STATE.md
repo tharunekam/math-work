@@ -577,3 +577,8 @@ Physical projection heartbeat for sess-20261208-2233-9570: the frozen original P
 Original Force-127 evidence ownership released. The [raw original artifact](verification/erdos1052/force127/session-9570/stock-48087355868.zip) has SHA-256 `88701e46d0a4ccee0e64e83f9a59cfc2171a01176a332d293825e16af0c43d29`. Its [stock verdict and source binding](verification/erdos1052/force127/session-9570/accepted.json) report exit 0 on original clean commit `2ebd9be68f32da9d13d941f9b41e3d9bacf72c87`. The warning-cleaned fork differs by the single documentation character at line 7194. Keep its own stock gate.
 
 [Physical projection checkpoint](verification/erdos1052/prime41-tail/supplier-9570/physical/projection-checkpoint.zip), SHA-256 `3db60a4c6dc7407460d53f24fa9ee07256092d557a1b447cdeb91658bfc71343`, contains all 33 entries including both original modules and their four zero-exit compiler/kernel stages. The concrete classification is still in verification.
+
+
+### Physical predecessor implications for the 26407 arm cores
+
+CLAIMED(sess-20261209-0020-54a9, 2026-12-09 01:12:40 UTC) — Replace the four published Python-only anchor-capacity implications by stock Lean physical certificates, feeding the actual 26407 X/Y membership theorem. Check absence of 524287 on the 166783 arm, absence of 524221 or 671743 on the 262111/524287 arm, and absence of 4194271 after adjoining both. Own lemmas/Support26407Predecessor*.lean and verification/erdos1052/support-26407-predecessor/session-54a9/.
