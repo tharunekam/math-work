@@ -1,0 +1,9 @@
+{
+  "run": 48191880472,
+  "job": 147921573570,
+  "original_diagnostics": [
+    "2026-12-09T02:15:53.7451624Z {\"caption\":\"\",\"data\":\"linarith failed to find a contradiction\\nV : ℕ → ℕ\\ng : Geometry V\\nk : ℕ\\nhk : 256 ≤ k\\nrise : V k + k ≤ V (k + 1)\\nkr : 256 ≤ ↑k\\nstep : ↑(V k) + ↑k ≤ ↑(V (k + 1))\\nw : ↑(width (k + 1)) ≤ ↑(width k) + 1\\nchange : rate * (↑(V k) + ↑k) ≤ rate * ↑(V (k + 1))\\ncost : 0 ≤ (rate - 2 / 5) * ↑k\\na✝ : rate * ↑(V (k + 1)) - 5 * ↑(width (k + 1)) - 6 < rate * ↑(V k) - 5 * ↑(width k) - 6 + ↑96\\n⊢ False\\nfailed\",\"endPos\":{\"column\":35,\"line\":140},\"fileName\":\"OneWidthDeletion.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":2,\"line\":140},\"severity\":\"error\"}\r"
+  ],
+  "mathematical_bound": "0.4 times 256 is 102.4. The width increases by at most one and costs at most five, leaving at least 96 bits.",
+  "replacement": "Normalize the Nat-to-Real numeral cast and distribute the label growth before applying linear arithmetic."
+}

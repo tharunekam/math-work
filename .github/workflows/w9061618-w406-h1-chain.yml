@@ -1,0 +1,112 @@
+name: Check the four-file Erdős 1052 H1 chain against the original checker and live intake
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-w406-h1-chain.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-stock.sh
+      - research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-priority.py
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    env:
+      BASE: d5335117aeca85f886de87219e57803ce60a0e54
+      CANDIDATE: ae6c6334c21253c56af7669939f24837f080066e
+      EXPECTED_TREE: abaad1bda62d4cf915d0b4d277e148bb58f47458
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/reproducible-forks/
+            /research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-stock.sh
+            /research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-priority.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          fetch-depth: 2
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate-input
+          ref: 2b656bd787f401fc0decbbc82d69e615510a5f68
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /verification/oma-publication/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+      - name: Restore the exact original fork commit and compare its complete tree and diff
+        run: python3 -I worker/research/math-fleet/workers/w9061618/publication/reproducible-forks/restore.py w406
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Read the live signed intake and both pending pull request views
+        id: priority
+        continue-on-error: true
+        run: python3 -I 'worker/research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-priority.py'
+      - name: Install the pinned Intel macOS archive and GNU timeout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          command -v gtimeout >/dev/null || brew install coreutils
+          gnubin="$(brew --prefix coreutils)/libexec/gnubin"
+          test -x "$gnubin/timeout"
+          echo "$gnubin" >>"$GITHUB_PATH"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Apply stock in the dependency order of the four submitted files
+        shell: bash
+        run: bash 'worker/research/math-fleet/workers/w9061618/publication/registry-audit/w406-chain-stock.sh'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos1052-w406-50488-h1-chain-${{ github.run_id }}
+          path: result/
+          retention-days: 30

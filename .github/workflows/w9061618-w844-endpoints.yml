@@ -1,0 +1,101 @@
+name: Check the two A247824 endpoint reductions and six exact prime-count components
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-w844-endpoints.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/w9061618-w844-endpoints.sh
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 300
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      BASE: 13db777727d39a402254fca6eb545dcb5d07f4aa
+      CANDIDATE: 4b985ba07d9361a1ac76595c4416eb5055e3d027
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      EXPECTED_TREE: 12156532de5cde7b4853ac4b829982a405bc71cc
+    steps:
+      - name: Preserve exact file bytes on checkout
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/registry-audit/w9061618-w844-endpoints.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: refs/heads/batch/w844-a247824-h3-h4-components-13db7777
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H4.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H2.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Lean and Mathlib dependencies
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install MSYS Python and the official checker utilities
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run the stock checker on both reduction inputs and all six proofs
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/publication/registry-audit/w9061618-w844-endpoints.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w844-eight-components-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/
+            filing/
+          if-no-files-found: error
+          retention-days: 30

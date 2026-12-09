@@ -1,0 +1,123 @@
+name: Check the dense Sidon sparse-checkpoint fork with the official Windows kernel
+on:
+  push:
+    branches: ['research/math-fleet/w9061618']
+    paths:
+      - '.github/workflows/w9061618-sparse-stock-windows.yml'
+      - 'research/math-fleet/workers/w9061618/verification/check-sparse-windows.sh'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 175
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      BASE: b5ab90e9c430935745f39585ccd95e517bd6a5bd
+      FORK_PARENT: e25a55a0133591e7a1ee62b3104b8cacafc20311
+    steps:
+      - name: Preserve exact file bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/verification/check-sparse-windows.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.FORK_PARENT }}
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean
+            /reductions/Erdos39.erdos_39.R3.H2.R1.lean
+            /reductions/Erdos39.erdos_39.R3.lean
+      - name: Read the immutable corrected worker input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate-input
+          ref: 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/candidate-sparse/reductions/Erdos39.erdos_39.R3.H2.R1.lean
+      - name: Materialize and report the exact corrected candidate tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          root="$PWD"
+          target="reductions/Erdos39.erdos_39.R3.H2.R1.lean"
+          input="$PWD/candidate-input/research/math-fleet/workers/w9061618/candidate-sparse/reductions/Erdos39.erdos_39.R3.H2.R1.lean"
+          test "$(git -C candidate-input rev-parse HEAD)" = 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          test "$(git -C candidate-input hash-object "$input")" = 861478b43905bc954d649d9959f298310b2b3ed7
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$FORK_PARENT"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test -z "$(git status --porcelain)"
+          cp "$input" "$target"
+          git add -- "$target"
+          test "$(git diff --cached --name-status)" = "$(printf 'M\t%s' "$target")"
+          tree="$(git write-tree)"
+          subtree="$(git rev-parse "$tree:reductions")"
+          git -c user.name="Local checker" -c user.email="checker@users.noreply.github.com" -c commit.gpgsign=false commit -m "Materialize the verified worker input for stock replay"
+          commit="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^{tree})" = "$tree"
+          printf 'base %s\nfork-parent %s\nworker-source %s\nlocal-materialization %s\ncandidate-tree %s\nreductions-tree %s\n' "$BASE" "$FORK_PARENT" 895e3748b8664dea6b8ff823dc4f615b12d12f1e "$commit" "$tree" "$subtree" | tee "$root/result/materialized-tree.txt"
+          printf 'PROOF_COMMIT=%s\nEXPECTED_TREE=%s\n' "$commit" "$tree" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Lean and Mathlib dependencies
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install MSYS Python and the official checker utilities
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the read-back fork commit using canonical tools/check.sh
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/verification/check-sparse-windows.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos39-sparse-fork-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 7

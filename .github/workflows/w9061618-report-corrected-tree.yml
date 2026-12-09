@@ -1,0 +1,100 @@
+name: Report the Erdős 39 and A330073 submission Git trees
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-report-corrected-tree.yml
+permissions:
+  contents: read
+jobs:
+  tree:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: repaired
+          ref: 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/candidate-sparse/reductions/Erdos39.erdos_39.R3.H2.R1.lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: submission
+          repository: tharunekam/open-math-agents
+          ref: e25a55a0133591e7a1ee62b3104b8cacafc20311
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos39.erdos_39.R3.H2.R1.lean
+            /proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean
+      - name: Compute the new Git trees from the exact correction
+        id: tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=reductions/Erdos39.erdos_39.R3.H2.R1.lean
+          child=proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean
+          test "$(git -C repaired rev-parse HEAD)" = 895e3748b8664dea6b8ff823dc4f615b12d12f1e
+          cd submission
+          test "$(git rev-parse HEAD^{tree})" = bb6cd786e979e0bf485bbae1f20cc59dcd3a561e
+          test "$(git rev-parse HEAD^)" = b5ab90e9c430935745f39585ccd95e517bd6a5bd
+          test "$(git rev-parse HEAD:reductions)" = 3b6952bd653a162e26449b0fe65dfb7411d64b4e
+          test "$(git hash-object "$child")" = 39e5080c2fb172036013fdb6fe691043113bc82f
+          cp "../repaired/research/math-fleet/workers/w9061618/candidate-sparse/$target" "$target"
+          test "$(git hash-object "$target")" = 861478b43905bc954d649d9959f298310b2b3ed7
+          git add -- "$target"
+          test "$(git diff --cached --name-status)" = "$(printf 'M\t%s' "$target")"
+          tree="$(git write-tree)"
+          reductions="$(git rev-parse "$tree:reductions")"
+          printf 'base %s\nparent %s\nroot %s\nreductions %s\n' "$(git rev-parse HEAD^)" "$(git rev-parse HEAD)" "$tree" "$reductions" | tee ../corrected-trees.txt
+          printf 'root=%s\nreductions=%s\n' "$tree" "$reductions" >> "$GITHUB_OUTPUT"
+      - name: Retain the two independently computed object names
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: trees-${{ steps.tree.outputs.root }}-${{ steps.tree.outputs.reductions }}
+          path: corrected-trees.txt
+          retention-days: 14
+      - name: Read the A330073 worker proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: a330-worker
+          ref: 50f2afbd30e36dc20ac2e5fa72f95ff167c70915
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061628/proofs/oeis-a330073.R1.H1.R1.H1.lean
+      - name: Read the pinned A330073 canonical base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: a330-canonical
+          repository: lefttosolve2/open-math-agents
+          ref: f174bf3fe32504980d836f7fc08fc0063673a3af
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proofs/oeis-a330073.R1.H1.R1.H1.lean
+      - name: Compute the clean A330073 proof tree
+        id: a330
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C a330-worker rev-parse HEAD)" = 50f2afbd30e36dc20ac2e5fa72f95ff167c70915
+          cd a330-canonical
+          file=proofs/oeis-a330073.R1.H1.R1.H1.lean
+          test "$(git rev-parse HEAD)" = f174bf3fe32504980d836f7fc08fc0063673a3af
+          test -z "$(git ls-tree HEAD -- "$file")"
+          mkdir -p proofs
+          cp "../a330-worker/research/math-fleet/workers/w9061628/$file" "$file"
+          test "$(git hash-object "$file")" = 4d9621b2afa70d63667e1005b064896fa78e84b9
+          git add --sparse -- "$file"
+          test "$(git diff --cached --name-status)" = "$(printf 'A\t%s' "$file")"
+          tree="$(git write-tree)"
+          proofs="$(git rev-parse "$tree:proofs")"
+          printf 'base %s\nworker %s\nfile %s\nroot %s\nproofs %s\n' "$(git rev-parse HEAD)" 50f2afbd30e36dc20ac2e5fa72f95ff167c70915 4d9621b2afa70d63667e1005b064896fa78e84b9 "$tree" "$proofs" | tee ../a330073-trees.txt
+          printf 'root=%s\nproofs=%s\n' "$tree" "$proofs" >> "$GITHUB_OUTPUT"
+      - name: Retain the A330073 Git object names
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a330073-${{ steps.a330.outputs.root }}-${{ steps.a330.outputs.proofs }}
+          path: a330073-trees.txt
+          retention-days: 14

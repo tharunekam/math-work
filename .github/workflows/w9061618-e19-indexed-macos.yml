@@ -1,0 +1,136 @@
+name: Prove the unordered six-line census on Apple Silicon
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-indexed-macos.yml
+      - research/math-fleet/workers/w9061618/research/E19IndexedCensus.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19CensusFirst5.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19CensusFirst6.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19UnorderedSix.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/check-indexed-finish.py
+      - research/math-fleet/workers/w9061618/research/check-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/make-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/replay-indexed-consecutive.py
+      - research/math-fleet/workers/w9061618/research/census-indexed/rank-5-witnesses.json.gz
+      - research/math-fleet/workers/w9061618/research/census-indexed/rank-6-witnesses.json.gz
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/math-fleet/workers/w9061618/research
+jobs:
+  rank-five:
+    runs-on: macos-15
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install the stock Lean 4.33.1 arm64 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o lean.tar.zst
+          echo '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  lean.tar.zst' | shasum -a 256 -c -
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+      - name: Check generic prefix and marked-triple proofs before building census tables
+        id: marking
+        continue-on-error: true
+        run: python3 "$SRC/indexed-adapters/check-indexed-arithmetic.py" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" "$SRC/indexed-adapters" marking --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-original-marked-triple-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: marking/
+      - name: Check original rank 5 and join it to the preceding theorem
+        run: python3 "$SRC/replay-indexed-consecutive.py" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" "$SRC" evidence 5 --source-commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-5-mac-sources-and-kernel-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Archive the exact checked five-line environment for its successor
+        run: |
+          tar -C "$GITHUB_WORKSPACE" -cf - evidence | zstd -T0 -3 -o predecessor.tar.zst
+          shasum -a 256 predecessor.tar.zst > predecessor.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mac-rank-five-native-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          compression-level: 0
+          path: |
+            predecessor.tar.zst
+            predecessor.sha256
+  audit-marked:
+    needs: rank-five
+    if: always()
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mac-original-marked-triple-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: marking
+      - name: Require the five original axiom audits and both success receipts
+        run: |
+          test "$(cat marking/E19IndexedPrefix.exit)" = 0
+          test "$(cat marking/E19TripleMarking.exit)" = 0
+          python3 -c 'import json; a=json.load(open("marking/kernel.json")); assert len(a)==2 and sum(len(m["axioms"]) for m in a)==5'
+  rank-six:
+    runs-on: macos-15
+    needs: rank-five
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install the stock Lean 4.33.1 arm64 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o lean.tar.zst
+          echo '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  lean.tar.zst' | shasum -a 256 -c -
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: mac-rank-five-native-environment-${{ github.run_id }}-*
+          path: predecessor
+      - name: Verify and load the preceding environment
+        run: |
+          set -euo pipefail
+          archive=$(python3 -c 'from pathlib import Path; print(max(Path("predecessor").rglob("predecessor.tar.zst"), key=lambda p: int(p.parent.name.rsplit("-",1)[1])))')
+          test -n "$archive"
+          (cd "$(dirname "$archive")" && shasum -a 256 -c predecessor.sha256)
+          zstd -dc "$archive" | tar -xf -
+      - name: Check original rank 6 and join it to the preceding theorem
+        run: python3 "$SRC/replay-indexed-consecutive.py" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" "$SRC" evidence 6 --source-commit "$GITHUB_SHA"
+      - name: Check the cumulative and arbitrary-order six-line theorems
+        run: python3 "$SRC/indexed-adapters/check-indexed-finish.py" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" "$SRC" evidence/indexed evidence/baseline --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-6-mac-sources-and-kernel-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Archive the final native environment for further prefix verification
+        run: |
+          tar -C "$GITHUB_WORKSPACE" -cf - evidence | zstd -T0 -3 -o six-native.tar.zst
+          shasum -a 256 six-native.tar.zst > six-native.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mac-rank-six-native-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          compression-level: 0
+          path: |
+            six-native.tar.zst
+            six-native.sha256

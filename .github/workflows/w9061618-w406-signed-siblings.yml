@@ -1,0 +1,25 @@
+name: Authenticate signed Erdős 1052 sibling receipts 66960 and 66961
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: [.github/workflows/w9061618-w406-signed-siblings.yml, research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-siblings.py]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-siblings.py
+      - name: Verify published envelopes and exact source or pull metadata
+        run: python -I research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-siblings.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-erdos1052-66960-66961-${{ github.run_id }}
+          path: signed-66960-66961/
+          retention-days: 30

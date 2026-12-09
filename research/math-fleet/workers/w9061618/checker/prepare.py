@@ -1,0 +1,68 @@
+"""Check candidate provenance and restore the pinned Formal Conjectures project."""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+root = Path.cwd()
+area = Path(__file__).resolve().parent
+inputs = json.loads((area / "inputs.json").read_bytes())
+canonical, formal, result = (root / name for name in ("canonical", "formal", "result"))
+result.mkdir(exist_ok=True)
+
+
+def git(directory, *args):
+    return subprocess.check_output(["git", "-C", str(directory), *args], text=True).strip()
+
+
+def save(name, data):
+    (result / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def prepare_tree():
+    assert git(canonical, "rev-parse", "HEAD") == inputs["upstream"]
+    parent = "reductions/Erdos39.erdos_39.R3.lean"
+    assert git(canonical, "hash-object", parent) == inputs["parent_blob"]
+    for item in inputs["candidates"]:
+        path = item["path"]
+        data = (area.parent / "candidate" / path).read_bytes()
+        assert sha256(data).hexdigest() == item["sha256"], path
+        out = canonical / path
+        assert not out.exists(), path
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes(data)
+        with (result / (item["key"] + "-lint.json")).open("wb") as lint:
+            subprocess.run([sys.executable, "-X", "utf8", "-I", "tools/lint.py", path, "data/catalog.json"],
+                           check=True, stdout=lint, cwd=canonical)
+    save("candidate-bindings.json", inputs)
+
+
+def prepare_formal():
+    assert git(formal, "rev-parse", "HEAD") == inputs["formal"]
+    loader = root / "native-loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py"
+    assert git(root / "native-loader", "hash-object", str(loader)) == "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f"
+    api = runpy.run_path(str(loader))
+    api["TEMP"].mkdir(exist_ok=True)
+    lean = api["toolchain"]()
+    os.environ["PATH"] = str(lean.parent) + os.pathsep + os.environ["PATH"]
+    version = subprocess.check_output([lean, "--version"], text=True).strip()
+    assert inputs["kernel"] in version and "version 4.33.1" in version
+    with (result / "cache.log").open("wb") as out:
+        subprocess.run([lean.parent / "lake.exe", "exe", "cache", "get"], cwd=formal,
+                       stdout=out, stderr=subprocess.STDOUT, check=True)
+    pkgs = json.loads((formal / "lake-manifest.json").read_bytes())["packages"]
+    pins = {p["name"]: p["rev"] for p in pkgs if p["type"] == "git"}
+    for name, rev in pins.items():
+        assert git(formal / ".lake/packages" / name, "rev-parse", "HEAD") == rev, name
+    assert pins["mathlib"] == inputs["mathlib"]
+    save("platform.json", {"lean": version, "formal": inputs["formal"], "packages": pins})
+    with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as out:
+        print("SIDON_LEAN_BIN=" + str(lean.parent), file=out)
+
+
+if __name__ == "__main__":
+    prepare_tree()
+    prepare_formal()

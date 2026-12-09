@@ -1,0 +1,9 @@
+# Separating the hard index-twelve rows
+
+Every active row with positive required saving has volumes Y and X satisfying 4Y ≤ 3X and X ≤ 2Y. Thus 2Y³ ≤ X³ ≤ 8Y³. Set c(X) = floor(log₂(X³)) mod 4. The two logarithms differ by one, two or three. The high and low volumes always have different colors, even over an unbounded run.
+
+For a positive fixed M and a prime label p put r = p mod M. Append the integer tag r + 2M c(X) r to its original word, using a common radix 4M(4M+1). The tag fits below half a radix, so equality of augmented word sums implies equality of original word sums and of tag sums. Reading the tag in base 2M gives both r_a+r_b=r_c+r_d and c(X)r_a+c(Y)r_b=c(X)r_c+c(Y)r_d. Since the colors differ, the high residues agree separately and so do the low residues.
+
+This forces the two residue congruences for every positive-deficit row without deleting any prime labels. The augmented word scale grows by the displayed fixed radix. To use these congruences for stronger arithmetic bounds, M must be coprime to the relevant coordinate blocks. The previous unused-prime construction supplies such choices. The fixed enlargement supplies a constant-factor benefit in the coefficient bounds. A proof that reaches 5/12 or 1/2 still needs estimates uniform in the volumes and conversion to all integer cutoffs.
+
+The independent replay found 106,762 positive deficits among 5,922,434 active pairs with X up to 4,096. All 106,762 were separated. All 12,180 small tagged mixed pairs decoded uniquely, including every pair of distinct colors. Across fifteen actual prime schedules, the tagged-word oracle tested ten moduli and all 5,566 original nontrivial ordered collisions. With modulus four the full set of 422 labels remained, and 1,658 original collisions survived, including 72 with distinct height colors. Every surviving mixed-color collision separately agreed on both residues.

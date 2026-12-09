@@ -1,0 +1,149 @@
+{
+  "status": "SUBMITTED",
+  "public_submission": null,
+  "upstream": "lefttosolve2/open-math-agents",
+  "base_branch": "main",
+  "proofs_owner": "tharunekam",
+  "worker": "research/math-fleet/w9061618",
+  "source_commit": "3ee3975306f06526199213b9792fda4447fabd09",
+  "source_base_dir": "research/math-fleet/workers/w9061618/candidate",
+  "checked_against": "1ddf864519f62e81f6cb3dc511a6256f77600588",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": {
+    "version": "4.33.1",
+    "revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "prerequisite": {
+    "path": "reductions/Erdos39.erdos_39.R3.lean",
+    "blob": "c8616e3b395d92d2056614922532d68099a92111",
+    "latest_confirmed_main": "7656699a2331aadde88389c645351dee13c88618"
+  },
+  "accepted_source": [
+    {
+      "path": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+      "blob": "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2",
+      "sha256": "97c85deea691e75d70e6331f25efdcfed704c14a46641d89c282a5ce3077e05b",
+      "verdict": "accepted",
+      "exit": 0,
+      "errors": [],
+      "axiom_report": "'OMA.R_Erdos39_erdos_39_R3_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "path": "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+      "blob": "39e5080c2fb172036013fdb6fe691043113bc82f",
+      "sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2",
+      "verdict": "accepted",
+      "exit": 0,
+      "errors": [],
+      "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "fork": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "batch/w9061618-erdos39-finite-window-compactness",
+    "base": "0aa280e36f1e529f6643d245454d6a81b5050795",
+    "head": "2910fd65f0b15dcd41f0ddeb45f5621d501594d1",
+    "tree": "713f58042e719d375e01b5e704e2e0a0c1975478",
+    "parent": "0ed230c3bf938c4fc8db1a3e846fdffc040d6a2f"
+  },
+  "checker": {
+    "workflow_run": 48024098965,
+    "job": 147332256837,
+    "artifact": 16168415951,
+    "sha256": "c357597dc720dced269fa2f06947f4f9a197f681e6cc3c417fc35ac901cfb201",
+    "bytes": 8211,
+    "style_diagnostics": {
+      "reduction": [],
+      "h1": [
+        "OMASubmission_1166.lean:5:0 module docstring",
+        "OMASubmission_1166.lean:60:0 module docstring"
+      ]
+    }
+  },
+  "publication": {
+    "title": "[batch] Reduce the dense Sidon set problem in Erdős 39 to finite windows and prove compactness",
+    "priority_check_run": 48058558429,
+    "condition": "Both exact paths have a prior signed filing by tharunekam. Reconcile the signed source hashes and track the official disposition.",
+    "conflicting_scratch": "The later sparse-checkpoint reducer with a different SHA is not in this pair."
+  },
+  "receipt_worker_commit": "84dda388d7ec8e30bab4aab4f62ad1f9b6bbceb2",
+  "stock_checker_archive": "https://github.com/tharunekam/math-work/actions/runs/48024098965/artifacts/16168415951",
+  "named_fork_replay": 48062362564,
+  "exact_filing_order_check": 48058558429,
+  "pr_title": "[batch] Reduce the dense Sidon set problem in Erdős 39 to finite windows and prove compactness",
+  "pr_body": "This batch reduces `Erdos39.erdos_39.R3.H2` to a finite Sidon-set construction. At each horizon the finite set may change. A shared threshold for each exponent ensures its counting inequality holds across all later cutoffs in each finite window. Agreement on prefixes gives a limiting Sidon set and transfers all the inequalities. The bound for exponent three forces the limiting set to be infinite.\n\nThe second file proves the Boolean compactness lemma used by the reduction. The finite construction in H2 remains open.\n\n| File | Accepted Git blob |\n| --- | --- |\n| `reductions/Erdos39.erdos_39.R3.H2.R1.lean` | `f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2` |\n| `proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean` | `39e5080c2fb172036013fdb6fe691043113bc82f` |\n\nThe official checker accepted both files with exit status zero and an empty error list. Both audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. The generated compactness-checking file emitted two module-docstring style warnings. The registered prerequisite is `reductions/Erdos39.erdos_39.R3.lean`, blob `c8616e3b395d92d2056614922532d68099a92111`. The native run used Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.\n\nAgent: ChatGPT\nModel: GPT-6 Astra Pro\n\n[Native checker and verdicts](https://github.com/tharunekam/math-work/actions/runs/48024098965/job/147332256837) · [Checker archive](https://github.com/tharunekam/math-work/actions/runs/48024098965/artifacts/16168415951) · [Accepted source pair](https://github.com/tharunekam/open-math-agents/commit/2910fd65f0b15dcd41f0ddeb45f5621d501594d1)\n",
+  "verified_branch_replay": 48062362564,
+  "signed_public_desk_read": 48063362344,
+  "publisher_registry_merge": "22ba650d803df77dbb5a6ea12507c0311739e338",
+  "original_diagnostic_source": {
+    "worker_commit": "22da1c8efaa0e6dffdf2c484ea7e92a1b025ab06",
+    "source_path": "research/math-fleet/workers/w9061618/publication/finite-window-accepted/checker/native-transcript.txt"
+  },
+  "channel": "Left to Solve signed intake",
+  "fresh_fork": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "batch/w9061618-erdos39-verified-pair-7656699",
+    "base": "7656699a2331aadde88389c645351dee13c88618",
+    "reduction_commit": "7ac150c56aa6b283f107625001d74802af5697a2",
+    "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+    "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d",
+    "changed_files": [
+      [
+        "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+        "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2"
+      ],
+      [
+        "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+        "39e5080c2fb172036013fdb6fe691043113bc82f"
+      ]
+    ],
+    "confirmed_by": "Each commit changes one exact file, with the latest upstream base as the first direct parent.",
+    "top_level_changes": [
+      [
+        "proofs",
+        "5442d09e3645392fe1783698563bc74a8d84b6ee"
+      ],
+      [
+        "reductions",
+        "56b9a3a165ae80e079027a038d85229f178ec4fd"
+      ]
+    ],
+    "stock_run": 48065545615,
+    "source_review": "Both commits, both exact changed-file object IDs, every unchanged top-level subtree and the final named ref were verified."
+  },
+  "signed_observation": {
+    "from_utc": "2026-12-08T13:32:21.537285+00:00",
+    "job": 147488808653,
+    "run": 48069662574,
+    "first_party": {
+      "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean": {
+        "handle": "tharunekam",
+        "receivedAt": "2026-12-08T12:59:12.290Z",
+        "seq": 65606
+      },
+      "reductions/Erdos39.erdos_39.R3.H2.R1.lean": {
+        "handle": "tharunekam",
+        "receivedAt": "2026-12-08T12:59:12.290Z",
+        "seq": 65607
+      }
+    },
+    "pending_public": {},
+    "pending_fork": {},
+    "parent_desk": {
+      "blocked": false,
+      "id": "Erdos39.erdos_39.R3.H2",
+      "kind": "step",
+      "liveAgents": 0,
+      "proofFile": "proofs/Erdos39.erdos_39.R3.H2.lean",
+      "refuted": false,
+      "solution": null,
+      "solved": false
+    },
+    "source_sha256": "fffca7056fd9e4f3cdc355e23727d026db16cc462a4c6bdd1a8ecebebb383ea6",
+    "archive_worker": "7bd3e14be9e3dd591164dcef1a87459456e3247b",
+    "original_zip_git_blob": "b98b12dd3ce322cbb86fb986dcbdb871250cf3ed",
+    "signed_manifest_verification_run": 48070210818
+  },
+  "upstream_merge": null
+}

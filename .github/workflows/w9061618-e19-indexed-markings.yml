@@ -1,0 +1,47 @@
+name: Kernel-check marked-triple counts and arbitrary census prefixes
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-indexed-markings.yml
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19IndexedPrefix.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19TripleMarking.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/check-indexed-arithmetic.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marked:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Replay all 100 labeled counts and fixed-triple double counts with Node
+        run: |
+          set -euo pipefail
+          dir="research/math-fleet/workers/w9061618/research/census-indexed"
+          mkdir receipt
+          node --version > receipt/node-version.txt
+          node "$dir/five-six-labeled-census/replay-labeled-census.mjs" "$dir" > receipt/labeled-census.json
+          diff -u "$dir/five-six-labeled-census/labeled-census.json" receipt/labeled-census.json
+          sha256sum receipt/labeled-census.json > receipt/labeled-census.sha256
+      - name: Check the prefix and counting theorems on the exact Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          cd "$GITHUB_WORKSPACE"
+          src="research/math-fleet/workers/w9061618/research/indexed-adapters"
+          python "$src/check-indexed-arithmetic.py" "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" "$src" receipt --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-indexed-marking-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/

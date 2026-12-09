@@ -1,0 +1,71 @@
+{
+  "source_run": 48169387819,
+  "job": 147842920993,
+  "conclusion": "failure",
+  "errors": [
+    {
+      "caption": "",
+      "data": "Unused tactic linter: `change\n  (k + 1) * (k + 1 + 1) ≤ 2 * volume (k + 1) ∧ 2 * volume (k + 1) ≤ (k + 1) * (k + 1 + 3)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+      "endPos": {
+        "column": 74,
+        "line": 58
+      },
+      "fileName": "OctaveVolume.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unusedTactic",
+      "pos": {
+        "column": 4,
+        "line": 58
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e - f ≥ -2\n  e - g ≤ -3\n  b ≥ 0\n  b - d ≤ -2\n  a ≥ 0\n  a - 2*c ≤ -2\n  4*a - b ≥ 0\nwhere\n a := ↑s\n b := ↑k\n c := ↑2 ^ (s + 1).log2\n d := ↑2 ^ ((s + 1).log2 + 1 + 2)\n e := ↑(s + 1).log2\n f := ↑k.succ.log2\n g := ↑(k + 1).log2",
+      "endPos": {
+        "column": 7,
+        "line": 28
+      },
+      "fileName": "OneWidthDeletion.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 2,
+        "line": 28
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+      "endPos": {
+        "column": 29,
+        "line": 152
+      },
+      "fileName": "OneWidthDeletion.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unnecessarySeqFocus",
+      "pos": {
+        "column": 26,
+        "line": 152
+      },
+      "severity": "error"
+    }
+  ],
+  "repairs": [
+    "Remove the no-op volume_bounds change.",
+    "Use the same explicit natural-power form as the independently certified E39CoreWidth.bound.",
+    "Use sequential ring normalization for label_gap."
+  ],
+  "new_kernel_verified": [
+    "E39WeightedDeletion.geometric",
+    "E39WeightedDeletion.actual_size"
+  ],
+  "new_native_candidates": [
+    "OneWidth.deletion_jump",
+    "OctaveVolume.erased_geometric"
+  ]
+}

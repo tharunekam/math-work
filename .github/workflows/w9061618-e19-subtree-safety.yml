@@ -1,0 +1,76 @@
+name: Prove safety of entire pruned subtrees on original geometries
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-subtree-safety.yml
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/E19SurvivorSafety.lean
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/E19PaletteTransport.lean
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/check-safety.py
+      - research/math-fleet/workers/w9061618/research/survivor-pruning/E19SurvivorPruning.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/math-fleet/workers/w9061618/research
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install the authenticated native Lean release for this runner
+        shell: python
+        run: |
+          import hashlib, os, platform, subprocess, zipfile
+          from pathlib import Path
+          work=Path(os.environ["RUNNER_TEMP"])
+          config={
+            "macOS":("darwin_aarch64","tar.zst","88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d"),
+            "Windows":("windows","zip","c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d"),
+            "Linux":("linux","tar.zst","890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"),
+          }
+          dist,ext,digest=config[os.environ["RUNNER_OS"]]
+          name="lean-4.33.1-"+dist
+          archive=work/(name+"."+ext)
+          url="https://github.com/leanprover/lean4/releases/download/v4.33.1/"+archive.name
+          subprocess.run(["curl","-fsSL","--retry","3",url,"-o",str(archive)], check=True)
+          with archive.open("rb") as f: assert hashlib.file_digest(f,"sha256").hexdigest()==digest
+          if ext=="zip":
+              with zipfile.ZipFile(archive) as z: z.extractall(work)
+          else:
+              with subprocess.Popen(["zstd","-dc",str(archive)],stdout=subprocess.PIPE) as z:
+                  subprocess.run(["tar","-xf","-","-C",str(work)],stdin=z.stdout,check=True)
+                  z.stdout.close()
+                  assert z.wait()==0
+          archive.unlink()
+          kernel=work/name/"bin"/("lean.exe" if os.name=="nt" else "lean")
+          subprocess.run([str(kernel),"--version"],check=True)
+          with open(os.environ["GITHUB_ENV"],"a") as f: print("KERNEL="+str(kernel),file=f)
+      - name: Rebuild original structural induction and transfer the complete palette bound
+        shell: python
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          src=Path(os.environ["SRC"])
+          lean=os.environ["KERNEL"]
+          rev=os.environ["GITHUB_SHA"]
+          subprocess.run([sys.executable,str(src/"replay-census-closure.py"),lean,str(src),"evidence","--depth","1","--source-commit",rev],check=True)
+          subprocess.run([sys.executable,str(src/"survivor-indexed"/"check-safety.py"),lean,str(src),"evidence","--commit",rev],check=True)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-subtree-safety-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean

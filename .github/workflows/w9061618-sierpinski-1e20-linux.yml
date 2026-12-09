@@ -1,0 +1,93 @@
+name: Recheck the 10^20 Sierpinski proof on Linux after Windows GMP exhausted memory
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-sierpinski-1e20-linux.yml
+      - research/math-fleet/workers/w9061618/verification/check-sierpinski-1e20-linux.sh
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      ELAN_HOME: /mnt/oma/elan
+      BASE: 6b5c4e877143714912d1cee0a861d330ae266d66
+    steps:
+      - name: Preserve exact file bytes on checkout
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/verification/check-sierpinski-1e20-linux.sh
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: aedab38309906832255ea02bb250d0b7dc4a82fe
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          ref: 800da3b5a4bc53f2d67beb7ceb02f1e356844507
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/finite-1e20/token-safe/weighted-1e20.lean
+            /research/math-fleet/workers/w9061631/research/weighted-equivalence/OrderedPrimeDenominators.lean
+      - name: Restore the exact public Lean release and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          mkdir -p result
+          df -h > result/disk.txt
+          free -h > result/memory.txt
+          lscpu > result/cpu.txt
+          if [[ ! -x "$ELAN_HOME/bin/lake" ]]; then
+            curl --fail --show-error --silent --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/oma-elan-init.sh
+            sh /tmp/oma-elan-init.sh -y --default-toolchain none
+          fi
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          mv formal /mnt/oma/formal
+          ln -s /mnt/oma/formal formal
+          cd formal
+          for attempt in 1 2 3; do lake exe cache get && exit 0; sleep 10; done
+          exit 1
+      - name: Run both exact upstream checks and record Linux memory use
+        shell: bash
+        run: bash harness/research/math-fleet/workers/w9061618/verification/check-sierpinski-1e20-linux.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-10-to-20-linux-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

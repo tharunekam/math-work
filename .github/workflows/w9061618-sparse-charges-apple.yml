@@ -1,0 +1,71 @@
+name: Native Apple check of both Sidon heights and the moving label weight
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-sparse-charges-apple.yml
+      - research/math-fleet/workers/w9061618/research/E39SparseCharges.lean
+      - research/math-fleet/workers/w9061618/verification/test-sparse-charges.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E39WeightedDeletion.lean
+            /research/math-fleet/workers/w9061618/research/E39SparseCharges.lean
+            /research/math-fleet/workers/w9061618/verification/test-sparse-charges.py
+      - name: Check finite budgets and audit the two original kernel declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipt
+          src="$PWD/research/math-fleet/workers/w9061618"
+          cp "$src"/research/{E39WeightedDeletion,E39SparseCharges}.lean receipt/
+          cp "$src/verification/test-sparse-charges.py" receipt/
+          python3 receipt/test-sparse-charges.py | tee receipt/finite.json
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o lean.tar.zst
+          echo '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  lean.tar.zst' | shasum -a 256 -c -
+          zstd -dc lean.tar.zst | tar -xf -
+          cd "$GITHUB_WORKSPACE/receipt"
+          kernel="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean"
+          "$kernel" --version | tee version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 version.txt
+          git rev-parse HEAD > commit.txt
+          export LEAN_PATH=.
+          for module in E39WeightedDeletion E39SparseCharges; do
+            cmd=("$kernel" -j1 -DElab.async=false -DwarningAsError=true --json -o "$module.olean" "$module.lean")
+            printf '%q ' "${cmd[@]}" > "$module.command"
+            rc=0
+            "${cmd[@]}" > "$module.stdout" 2> "$module.stderr" || rc=$?
+            echo "$rc" > "$module.exit"
+            cat "$module.stdout" "$module.stderr"
+            test "$rc" = 0
+          done
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          lines = [json.loads(line).get("data", "") for line in Path("E39SparseCharges.stdout").read_text().splitlines() if line.strip()]
+          for theorem in ("sparse_sum", "two_height_budget", "moving_weight"):
+              hits = [line for line in lines if ("'E39SparseCharges." + theorem + "'") in line]
+              assert len(hits) == 1, (theorem, hits)
+              value = hits[0]
+              match = re.search(r"depends on axioms: \[(.*?)\]", value)
+              assert "does not depend on any axioms" in value or (match and set(match[1].split(", ")) <= {"propext", "Quot.sound", "Classical.choice"}), value
+          PY
+          shasum -a 256 *.lean *.olean > sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-two-height-apple-${{ github.run_id }}
+          path: |
+            receipt/
+            !receipt/*.olean

@@ -1,0 +1,13 @@
+{
+  "native": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "command": "LEAN_PATH=. lean -j1 --run RunGreedy.lean",
+  "local_inputs": {
+    "rank_data_module": "E19FastRanks (source content under the durable E19PackedRanks filename)",
+    "driver": "import E19FastRanks\nimport E19Greedy\nopen E19Packed\ndef batches : List (String × List (List Nat × Nat)) := [\n  (\"sixSeven\",sixSeven),\n  (\"rank8part0\",rank8part0),\n  (\"rank8part1\",rank8part1),\n  (\"rank8part2\",rank8part2),\n  (\"rank8part3\",rank8part3),\n  (\"rank8part4\",rank8part4),\n  (\"rank8part5\",rank8part5),\n  (\"rank8part6\",rank8part6),\n  (\"rank8part7\",rank8part7),\n  (\"rank8part8\",rank8part8),\n  (\"rank8part9\",rank8part9),\n  (\"rank8part10\",rank8part10),\n  (\"rank8part11\",rank8part11),\n  (\"rank9part0\",rank9part0),\n  (\"rank9part1\",rank9part1),\n  (\"rank9part2\",rank9part2),\n  (\"rank9part3\",rank9part3),\n  (\"rank9part4\",rank9part4),\n  (\"rank9part5\",rank9part5),\n  (\"rank9part6\",rank9part6),\n  (\"rank9part7\",rank9part7),\n  (\"rank9part8\",rank9part8),\n  (\"rank9part9\",rank9part9),\n  (\"rank9part10\",rank9part10),\n  (\"rank9part11\",rank9part11),\n  (\"rank9part12\",rank9part12),\n  (\"rank9part13\",rank9part13),\n  (\"rank9part14\",rank9part14),\n  (\"rank9part15\",rank9part15),\n  (\"rank9part16\",rank9part16),\n  (\"rank9part17\",rank9part17),\n  (\"rank9part18\",rank9part18),\n  (\"rank9part19\",rank9part19)]\ndef main : IO Unit := do\n  let mut failures := 0\n  for (name,batch) in batches do\n    let succ := batch.filter (fun row => Greedy.checked row.1)\n    IO.println s!\"{name} {succ.length}/{batch.length}\"\n    failures := failures + batch.length - succ.length\n  if failures != 0 then throw (IO.userError s!\"{failures} missing colorings\")\n"
+  },
+  "source_parent": "218f0284d44def35e6d7abd3b3b931cb1f57402c",
+  "exit_status": 0,
+  "stdout": "sixSeven 49/49\nrank8part0 32/32\nrank8part1 32/32\nrank8part2 32/32\nrank8part3 32/32\nrank8part4 32/32\nrank8part5 32/32\nrank8part6 32/32\nrank8part7 32/32\nrank8part8 32/32\nrank8part9 32/32\nrank8part10 32/32\nrank8part11 15/15\nrank9part0 32/32\nrank9part1 32/32\nrank9part2 32/32\nrank9part3 32/32\nrank9part4 32/32\nrank9part5 32/32\nrank9part6 32/32\nrank9part7 32/32\nrank9part8 32/32\nrank9part9 32/32\nrank9part10 32/32\nrank9part11 32/32\nrank9part12 32/32\nrank9part13 32/32\nrank9part14 32/32\nrank9part15 32/32\nrank9part16 32/32\nrank9part17 32/32\nrank9part18 32/32\nrank9part19 12/12\n",
+  "stderr": "",
+  "result": "The Lean executable found and revalidated a coloring for all 1036 fixtures independently of the original color literals. This execution is separate from the kernel check of original certificates and from classification."
+}

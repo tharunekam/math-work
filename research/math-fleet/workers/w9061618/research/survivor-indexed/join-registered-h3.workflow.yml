@@ -1,0 +1,162 @@
+name: Join the registered H3 proof from audited original census and physical matching objects
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Prove the unordered six-line census on Apple Silicon
+      - Check every routed six-line model and the complete pruned seventh layer
+      - Prove the eighth and ninth pruned geometric transitions by independent kernel shards
+      - Prove the palettes on the exact filtered six- and seven-line banks
+      - Classify all 203842 eighth and ninth survivor rows by kernel-checked palettes
+      - Prove 129404 subtree cuts and 27558 physical twelve-color ninth-row completions
+    branches: [research/math-fleet/w9061618]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  ready:
+    runs-on: ubuntu-24.04
+    outputs:
+      ready: ${{ steps.inspect.outputs.ready }}
+    steps:
+      - name: Require all six independent source kernel runs
+        id: inspect
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import os,json,urllib.request
+          needed={
+              48212468870:["mac-rank-six-native-environment"],
+              48215878423:["seven-native-prefix-macos-15"],
+              48218394579:["pruned-8-complete-join-objects","pruned-9-complete-join-objects"],
+              48217537300:["filtered-six-seven-native-macos-15"],
+              48220910877:["palette-8-complete-join-objects","palette-9-complete-join-objects"],
+              48221625744:["spare-nine-complete-join-objects"],
+          }
+          passed=True
+          for run,prefixes in needed.items():
+              url=f"https://api.github.com/repos/tharunekam/math-work/actions/runs/{run}/artifacts?per_page=100"
+              req=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(req) as reply: row=json.load(reply)
+              names=[a["name"] for a in row["artifacts"] if not a["expired"]]
+              missing=[s for s in prefixes if not any(n.startswith(f"{s}-{run}-") for n in names)]
+              print(run,"available" if not missing else "pending "+",".join(missing))
+              passed=passed and not missing
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:print("ready="+str(passed).lower(),file=out)
+  join:
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 345
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve source bytes and long object paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/pruned-h3-assembly
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: 55fa83965d1940ed862cb61ef2c745dc6467462c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48212468870
+          pattern: mac-rank-six-native-environment-48212468870-*
+          path: downloads/6
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48215878423
+          pattern: seven-native-prefix-macos-15-48215878423-*
+          path: downloads/7
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48218394579
+          pattern: pruned-8-complete-join-objects-48218394579-*
+          path: downloads/g8
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48218394579
+          pattern: pruned-9-complete-join-objects-48218394579-*
+          path: downloads/g9
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48217537300
+          pattern: filtered-six-seven-native-macos-15-48217537300-*
+          path: downloads/p67
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48220910877
+          pattern: palette-8-complete-join-objects-48220910877-*
+          path: downloads/p8
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48220910877
+          pattern: palette-9-complete-join-objects-48220910877-*
+          path: downloads/p9
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          run-id: 48221625744
+          pattern: spare-nine-complete-join-objects-48221625744-*
+          path: downloads/sp
+      - name: Restore the pinned formal-conjectures project and Mathlib
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Resolve the actual kernel dependency graph and elaborate the registered H3 proof
+        run: |
+          python -X utf8 -I harness/research/lefttosolve/Erdos19.erdos_19/pruned-h3-assembly/join-objects.py worker/research/math-fleet/workers/w9061618/research downloads formal "$env:GRAPH_LEAN_BIN" joined-receipts --commit 55fa83965d1940ed862cb61ef2c745dc6467462c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered-h3-source-and-kernel-join-${{ github.run_id }}-${{ github.run_attempt }}
+          path: joined-receipts/

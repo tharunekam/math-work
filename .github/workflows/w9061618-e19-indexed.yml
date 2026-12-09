@@ -1,0 +1,94 @@
+name: Check consecutive five- and six-line census theorems
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-indexed.yml
+      - research/math-fleet/workers/w9061618/research/E19IndexedCensus.lean
+      - research/math-fleet/workers/w9061618/research/indexed-adapters/E19CensusFirst5.lean
+      - research/math-fleet/workers/w9061618/research/check-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/make-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/replay-indexed-consecutive.py
+      - research/math-fleet/workers/w9061618/research/census-indexed/rank-5-witnesses.json.gz
+      - research/math-fleet/workers/w9061618/research/census-indexed/rank-6-witnesses.json.gz
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/math-fleet/workers/w9061618/research
+jobs:
+  rank-five:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install the stock Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+      - name: Check original rank 5 and join it to the preceding theorem
+        run: python "$SRC/replay-indexed-consecutive.py" "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" "$SRC" evidence 5 --source-commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-5-sources-and-kernel-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Archive the exact checked five-line environment for its successor
+        run: |
+          tar -C "$GITHUB_WORKSPACE" -cf - evidence | zstd -T0 -3 -o predecessor.tar.zst
+          sha256sum predecessor.tar.zst > predecessor.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rank-five-native-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          compression-level: 0
+          path: |
+            predecessor.tar.zst
+            predecessor.sha256
+  rank-six:
+    runs-on: ubuntu-24.04
+    needs: rank-five
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install the stock Lean 4.33.1 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rank-five-native-environment-${{ github.run_id }}-*
+          path: predecessor
+      - name: Verify and load the preceding environment
+        run: |
+          set -euo pipefail
+          archive=$(find predecessor -name predecessor.tar.zst | sort -V | tail -n1)
+          test -n "$archive"
+          (cd "$(dirname "$archive")" && sha256sum -c predecessor.sha256)
+          tar --zstd -xf "$archive"
+      - name: Check original rank 6 and join it to the preceding theorem
+        run: python "$SRC/replay-indexed-consecutive.py" "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" "$SRC" evidence 6 --source-commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-6-sources-and-kernel-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean

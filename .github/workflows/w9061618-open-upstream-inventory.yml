@@ -1,0 +1,42 @@
+name: Audit exact canonical blobs and signed filings for all open upstream fleet batches
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-open-upstream-inventory.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/open-own-pr-heads.json
+      - research/math-fleet/workers/w9061618/publication/registry-audit/owned-upstream-prs.py
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inventory
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/registry-audit/open-own-pr-heads.json
+            /research/math-fleet/workers/w9061618/publication/registry-audit/owned-upstream-prs.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/check.sh
+      - name: Compare original PR diffs with canonical Git and signed first-party receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I inventory/research/math-fleet/workers/w9061618/publication/registry-audit/owned-upstream-prs.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: open-upstream-batch-state-${{ github.run_id }}
+          path: official-audit/
+          retention-days: 30
