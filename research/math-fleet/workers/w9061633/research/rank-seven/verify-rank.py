@@ -42,7 +42,7 @@ if args.stage=='geometry':
     for n in ['ExactPartition','SevenEnumerate','SevenInput','SevenColumns','SevenPromotion','SevenGeometry','SevenUnique','SevenPrivateSites','SevenSelection']:
         build(n)
 elif args.stage=='common':
-    for n in ['ExactPartition','SevenEnumerate','SevenCoreStep','SevenOrbitTable','SevenOrbitSound']:
+    for n in ['ExactPartition','SevenEnumerate','SevenCoreStep','SevenOrbitTable','SevenOrbitSound','SevenCoreParts']:
         build(n)
     for n in range(14):build(f'SevenCoreLayer{n:02}')
     build('SevenLiteralCores')
