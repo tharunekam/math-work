@@ -1,0 +1,86 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "scope": "If p >= 3, q > 1, q is 1 modulo 2^20, 2*p*q = 257^(2^19)+1, p^2 does not divide (q+1)/2, and the exact exponent of 257 in (q+1)/2 is even, then (q+1)/2 has a prime divisor u < q distinct from p and 257. If p and q are both 1 modulo 3 and 5 does not divide q+1, the second theorem dispenses with the exponent-parity assumption and also excludes 2, 3, and 5. Neither theorem asserts the registered H1 bound.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/workspace/scratch/05b17b982b75/research257",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "path_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin",
+  "source_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "SemiprimeGap",
+    "NoPureSuccessor"
+  ],
+  "compiler": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "LargerRootPrime.olean",
+      "LargerRootPrime.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 18.929,
+    "sampled_high_water_kib": 1156424
+  },
+  "axiom_audit": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout": "'Repeated257.LargerRootPrime.larger_prime_of_even_multiplicity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Repeated257.LargerRootPrime.larger_prime_outside_exceptional_set' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": "",
+    "elapsed_seconds": 10.145,
+    "sampled_high_water_kib": 1271636,
+    "stdin": "import LargerRootPrime\n#print axioms Repeated257.LargerRootPrime.larger_prime_of_even_multiplicity\n#print axioms Repeated257.LargerRootPrime.larger_prime_outside_exceptional_set\n"
+  },
+  "standalone_kernel_replay": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "LargerRootPrime"
+    ],
+    "exit_code": 0,
+    "stdout": "replaying LargerRootPrime\n",
+    "stderr": "",
+    "elapsed_seconds": 24.031,
+    "sampled_high_water_kib": 916680
+  },
+  "verified_utc": "2026-12-09T04:43:32+00:00",
+  "files": {
+    "LargerRootPrime.lean": {
+      "bytes": 6045,
+      "sha256": "c43c433e6fd7f90f640fcad47fa9e009686512344d950d6fbe453c4d16c3d25b"
+    },
+    "LargerRootPrime.olean": {
+      "bytes": 487472,
+      "sha256": "9363d68c425d2859e9fbbd1d9389e4aaf136b238ee4beec52db51063c2195787"
+    },
+    "NoPureSuccessor.lean": {
+      "bytes": 6298,
+      "sha256": "892059028ac45c1af1a316ec83e54b93c0d1512095786cb59614b47d401268ed"
+    },
+    "NoPureSuccessor.olean": {
+      "bytes": 307008,
+      "sha256": "4edfe65ae058f13d5351d64efa34248984449478b7f6356d3fc1308766ffe474"
+    },
+    "SemiprimeGap.lean": {
+      "bytes": 2573,
+      "sha256": "dc8ba9ba4cfcbb52b8af79882de400075be5760c809f22c9e8f1f2e8a314c165"
+    },
+    "SemiprimeGap.olean": {
+      "bytes": 161352,
+      "sha256": "81aad1fb34bd3e2a2b2d9618508459ff007ad1fb78374a77a70dcd868779a6e1"
+    }
+  }
+}
