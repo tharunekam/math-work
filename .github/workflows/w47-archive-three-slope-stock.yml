@@ -1,0 +1,65 @@
+name: Preserve original clean slope 18 and 19 stock checker transcripts
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-archive-three-slope-stock.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Extract complete verdicts, logs, exit codes and command inputs from the first clean stock archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 -I - <<'PY'
+          import base64, hashlib, io, json, pathlib, re, subprocess, time, zipfile
+          repo = "tharunekam/math-work"
+          sources = [(48211092632,"W854-clean-macOS-stock-three"),(48204625940,"W854-new-canonical-parent-three-stock-"),(48209832313,"W854")]
+          targets = ["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean"]
+          names = {pathlib.PurePosixPath(p).stem for p in targets}
+          def api(path):
+              return subprocess.check_output(["gh","api","repos/"+repo+"/"+path])
+          found = None
+          for attempt in range(22):
+              for run, prefix in sources:
+                  entries = json.loads(api(f"actions/runs/{run}/artifacts")).get("artifacts",[])
+                  for entry in entries:
+                      if not entry["name"].startswith(prefix) or entry["expired"]:
+                          continue
+                      raw = api("actions/artifacts/"+str(entry["id"])+"/zip")
+                      digest = "sha256:"+hashlib.sha256(raw).hexdigest()
+                      if digest != entry["digest"] or len(raw) != entry["size_in_bytes"]:
+                          raise RuntimeError("archive length/hash differs from GitHub metadata")
+                      with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                          members = {pathlib.PurePosixPath(n).name:n for n in archive.namelist() if not n.endswith("/")}
+                          if any(t+".verdict.json" not in members for t in names):
+                              continue
+                          reports = {p:json.loads(archive.read(members[pathlib.PurePosixPath(p).stem+".verdict.json"])) for p in targets}
+                          accepted = all(d["ok"] and d["verdict"]=="accepted" and d["file"]==p and d["errors"]==[] for p,d in reports.items())
+                          if not accepted:
+                              print("rejected stock reports",run,{p:(d["verdict"],d["reason"]) for p,d in reports.items()},flush=True)
+                              continue
+                          chosen = {t+ext for t in names for ext in [".verdict.json",".log",".exit"]}
+                          if not chosen <= members.keys():
+                              raise RuntimeError("incomplete raw success receipts")
+                          chosen.update(n for n in members if n in {"lean-version.txt","files.txt","registered-targets.json","upstream-base.txt","fork-head.txt"})
+                          for name in sorted(chosen):
+                              data = archive.read(members[name])
+                              if name.endswith(".exit") and data.strip()!=b"0": raise RuntimeError("nonzero stock exit")
+                              print("W854-FILE",name,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                              value = base64.b64encode(data).decode("ascii")
+                              for index in range(0,len(value),4096):
+                                  print("W854-DATA",name,index//4096,value[index:index+4096],flush=True)
+                          print("W854-ARCHIVE",json.dumps({"run":run,"id":entry["id"],"name":entry["name"],"bytes":len(raw),"digest":digest},sort_keys=True),flush=True)
+                          found = run
+                          break
+                  if found: break
+              if found: break
+              if attempt<21: time.sleep(30)
+          if not found: raise SystemExit("No successful immutable stock archive was available during this attempt")
+          PY
