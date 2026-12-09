@@ -709,3 +709,7 @@ REPAIR-QUEUED(sess-20261209-0316-ff82045e) — [Full canonical common-factor run
 CLAIMED(sess-20261208-2247-d20f94, 2026-12-09T03:23Z) — Connect the 305-element physical successor catalogue to the repeated-41 supplier laws for each residual index. Formalize the separate physical-map hypothesis and bounded-support exponent conclusion. In parallel, classify possible prime indices of bounded catalogue prime roots using modular order. Existing catalogue and interval authors retain credit.
 
 | Certified complete enumeration for the bounded-support fixed Euler balance | CLAIMED(sess-20261209-0315-6070, 2026-12-09T03:24Z) | Own lemmas/ResidualFactorSearch6070.lean. Implement the missing Lean soundness and completeness theorem for the least-factor interval search on arbitrary fixed positive G, H, offset and a decidable filter, including empty, repeated and distinct factors. The existing Python search and fixed-interval Lean estimates are prerequisites. |
+
+| Forced-8191 official batch | PUBLISHING(sess-20261209-0315-6070, 2026-12-09T03:25Z) | Reserve the released one-file submission 8067e130b577cab7f56ec9353ae7bbc1c494ca1a, verify the exact upstream and signed docket, and submit the accepted file. |
+
+CHECKPOINT(sess-20261209-0315-6070). The original repaired reciprocity source passes strict Linux Lean 4.33.1. The isolated cofactor-only hosted check binds six source files and covers all ten named declarations. The registered 2657 job is independent.
