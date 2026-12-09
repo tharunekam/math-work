@@ -3,29 +3,31 @@ const {diameterGraphs}=require('../sparse-shell/thirteen-secondary-diameters.js'
 const {congruentFrames}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 const {rangeProp,decide}=require('./branch-endpoints.cjs');
 
-function inducedPalette(n,edgeColors,palette,K=9,minSites=9,minColors=7){
- const coords=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)coords.push([i,j]);
- const bags=[];for(let mask=1;mask<1<<K;mask++){
-  if(mask&~palette)continue;
-  let rem=palette^mask,count=0;for(;rem;rem&=rem-1)count++;if(count===minColors-1)bags.push(mask);
- }
- function hasCover(adj,k,live){
-  let maxDeg=0,pin=-1,degree;
-  for(let i=0;i<n;i++)if(live&(1<<i)){
-   let v=adj[i]&live;degree=0;for(;v;v&=v-1)degree++;
-   if(degree>maxDeg){pin=i;maxDeg=degree;}
+const subsetChecks=new Map();
+function smallPalette(n,k,palette,minSites,minColors){
+ const id=Array.from({length:n},()=>[]),bits=new Uint8Array(1<<k);
+ for(let i=1;i<bits.length;i++)bits[i]=bits[i>>1]+(i&1);
+ let e=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)id[i][j]=id[j][i]=e++;
+ return function(d){
+  function visit(next,chosen,count,union){
+   const required=minSites-count;
+   for(let x=next;x<=n-required;x++){
+    let colors=union;
+    for(let v=chosen;v;v&=v-1){colors|=d[id[x][31-Math.clz32(v&-v)]]&palette;if(bits[colors]>=minColors)break;}
+    if(bits[colors]>=minColors)continue;
+    if(required===1||visit(x+1,chosen|(1<<x),count+1,colors))return true;
+   }
+   return false;
   }
-  if(!maxDeg)return true;
-  if(!k)return false;
-  if(hasCover(adj,k-1,live^(1<<pin)))return true;
-  return maxDeg<=k&&hasCover(adj,k-maxDeg,live&~adj[pin]);
- }
- const all=(1<<n)-1;
- for(const mask of bags){
-  const adj=new Uint32Array(n);
-  for(let e=0;e<coords.length;e++)if(edgeColors[e]&mask){const [a,b]=coords[e];adj[a]|=1<<b;adj[b]|=1<<a;}
-  if(hasCover(adj,n-minSites,all))return {ok:false,rule:'small-palette-'+minSites};
- }return {ok:true};
+  return visit(0,0,0,0)?{ok:false,rule:'small-palette-'+minSites}:{ok:true};
+ };
+}
+function inducedPalette(n,edgeColors,palette,K=9,minSites=9,minColors=7){
+ const size=palette.toString(2).replace(/0/g,'').length;
+ if(minSites>n||minColors<1||minColors>size)return {ok:true};
+ const tag=[n,K,palette,minSites,minColors].join(',');
+ if(!subsetChecks.has(tag))subsetChecks.set(tag,smallPalette(n,K,palette,minSites,minColors));
+ return subsetChecks.get(tag)(edgeColors);
 }
 
 function secondary(n,edges,cap,components){const {rangeProp,congruentFrames,inducedPalette}=components;const f=congruentFrames(arg=>rangeProp(arg,cap,7),cap,9);return arg=>{const r=f(arg);if(!r.ok)return r;const p=inducedPalette(n,r.domains,127,7,9,7);return p.ok?r:p;};}
