@@ -50,9 +50,9 @@ theorem inversion_preserves_closed_open :
     · obtain ⟨a, rfl⟩ := constant
       rw [(inversion_coordinates k).2.2]
       exact constant_mem (closedConstants k) (closedX k) (closedY k) a
-    · have cases : z = closedX k ∨ z = closedY k ∨ z = (closedY k)⁻¹ := by
+    · have coordinate_cases : z = closedX k ∨ z = closedY k ∨ z = (closedY k)⁻¹ := by
         simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using coordinate
-      rcases cases with rfl | rfl | rfl
+      rcases coordinate_cases with rfl | rfl | rfl
       · rw [(inversion_coordinates k).1]
         simpa only [div_eq_mul_inv, neg_one_mul] using
           (closedOpen k).neg_mem inverse_x
