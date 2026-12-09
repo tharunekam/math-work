@@ -6,13 +6,13 @@ const {chart}=require('./six-number-field.js');
 const {primes}=require('./five-height-residue.js');
 const {unions}=require('./four-color-bank-cliques.js');
 function pow(a,k,p){let v=1;while(k){if(k%2)v=v*a%p;a=a*a%p;k=Math.floor(k/2);}return v;}
-function grade(shape,attempt=0){
+function grade(shape,attempt=0,wordList=null){
  const g=chart(shape),{F,k,m,D,P,N,E,old}=g,{zero,one,add,sub,sc,mul,div,is0,sq}=F;
  const det=(a,b)=>sub(mul(a.a,b.b),mul(a.b,b.a));
  const deps=E.map(a=>E.map(b=>is0(det(a,b))));let selected;
  for(const p of primes){const mod=x=>(x%p+p)%p;
   for(let t=0;t<p;t++){if(shape.p.reduceRight((a,b)=>mod(a*t+b),0))continue;
-   let bad=false;const ev=q=>{const v=Number(q[2]%BigInt(p));if(!v){bad=true;return 0;}return mod(Number(q[0]%BigInt(p))+t*Number(q[1]%BigInt(p)))*pow(mod(v),p-2,p)%p;};
+   let bad=false;const ev=q=>{const v=Number(q.at(-1)%BigInt(p));if(!v){bad=true;return 0;}return q.slice(0,-1).reduceRight((a,c)=>mod(t*a+Number(c%BigInt(p))),0)*pow(mod(v),p-2,p)%p;};
    const e=E.map(r=>({a:ev(r.a),b:ev(r.b),C:ev(r.C)})),o=old.map(ev),w=ev(D);
    if(bad||!w||o.includes(0)||new Set(o).size!==6||e.some((a,i)=>(!a.a&&!a.b)||e.some((b,j)=>(mod(a.a*b.b-a.b*b.a)===0)!==deps[i][j])))continue;
    if(attempt){attempt--;continue;}selected={p,t,w,ev,mod,e,o};break;
@@ -57,7 +57,7 @@ function grade(shape,attempt=0){
   cloc.set(key,arr);
  }
  const wd=[];function dfs(k){if(wd.length===6){inspect(wd);return;}for(let j=0;j<Math.min(8,7+k);j++){wd.push(j);dfs(Math.max(k,j-5));wd.pop();}}
- dfs(0);const all=[...rloc.values(),...cloc.values()].flat(),masks=all.map(a=>a.fresh),U=unions([...new Map(masks.map(x=>[x.join(),x])).values()],2);
+ if(wordList){for(const w of wordList)inspect([...w].map(Number));}else dfs(0);const all=[...rloc.values(),...cloc.values()].flat(),masks=all.map(a=>a.fresh),U=unions([...new Map(masks.map(x=>[x.join(),x])).values()],2);
  let cap=0,tests=0,survive=0;
  const ds=all.map((a,i)=>all.slice(0,i).map(b=>norm(minus(a.v[0],b.v[0]),minus(a.v[1],b.v[1]))));
  for(const u of U){const ix=[];for(let i=0;i<all.length;i++)if(masks[i].every(v=>u.includes(v)))ix.push(i);cap=Math.max(cap,ix.length);
