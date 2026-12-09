@@ -8,6 +8,8 @@ The finite conjecture holds for orders five through eighteen in ordinary mathema
 
 For the active finite search, every counterexample contains [a four-site kite](geometry/two-apex-bisector/necessary-kite.md). The [thirteen- and twenty-site rank reduction](geometry/sparse-shell/universal-thirteen-and-twenty-rank.md) holds without sparsity assumptions. A separate [eighteen- and nineteen-site reduction](geometry/sparse-shell/eighteen-nineteen-rank.md) applies to the sparse residual. The worker's [state](../../STATE.json) records newer checkpoints and current ownership.
 
+For nineteen sites with at most nine distances, a board containing **eight sites with at most six distances** has at least four rare distances. At orders twenty and twenty-one the same hypothesis forces five rare distances, and no such board has more than twenty-one sites. The [eight-site classification and exact extension certificates](certificates/eight-core-nine/README.md) cover all fixed and moving realizations. In a nineteen-site one-rare configuration, [every thirteen sites must determine at least eight distances](geometry/nineteen-nine/thirteen-seven-core.md).
+
 ## Earlier research record
 
 The dated research below describes the results available when the corresponding work was written.
