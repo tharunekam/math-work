@@ -1,0 +1,214 @@
+{
+  "session": "sess-20261209-0448-be24",
+  "input_commit": "fe86e0939c69e5fdb460e2fc42db420736a0ea14",
+  "checked_at": "2026-12-09T05:08:50.793607+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "row_inputs": [
+    {
+      "base": 14629,
+      "receipt_sha256": "b76f5df116eb06d8a64aec91c4ddd2eece45bcba7159739cd818b36e4f2de708",
+      "source_archive_sha256": "5138cb1312170a673179610ad68dbc48bf48556bae0c17476aa04b57179b057c"
+    },
+    {
+      "base": 18493,
+      "receipt_sha256": "f2f0b3b1403a5fe8cc13fd85fbe231726d4f954d9ddbed845f1485dafe0e7ca2",
+      "source_archive_sha256": "d1824e11d274de12b53fa495af67f8114aa4476aa6d6a051f4326525e76c61e4"
+    },
+    {
+      "base": 24317,
+      "receipt_sha256": "c1369fdfd0ba27e82e9c4842a91bf7f521da1e35dca4ee75df021adb497acf19",
+      "source_archive_sha256": "fbf80471e39c96dc356bfe2eca4a6563af941a9269d7501158b56a96a2644e90"
+    }
+  ],
+  "distinct_row_modules": 80,
+  "modules": [
+    {
+      "module": "WitegRankScan",
+      "source_sha256": "0899ffd0a8f623d788a06e48ec28bbbf3fa92944c2246e12965a38cb3be047aa",
+      "git_blob": "eb4292f2061810279ea28869aeb1edbc57ba1131",
+      "commands": [
+        {
+          "command": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--root=.",
+            "-o",
+            "WitegRankScan.olean",
+            "WitegRankScan.lean"
+          ],
+          "seconds": 0.573,
+          "stdout": "",
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "leanchecker",
+            "-v",
+            "WitegRankScan"
+          ],
+          "seconds": 0.584,
+          "stdout": "replaying WitegRankScan\n",
+          "exit_code": 0
+        }
+      ],
+      "object_sha256": "868bde603f580b2a46f764a93efad20e94cc382a91ffa5cfa45482efc391b728"
+    },
+    {
+      "module": "WitegMaskTables",
+      "source_sha256": "1ff8890350ebb2413c916336c5ff80c529d98bf208e6af5899650b0837956f89",
+      "git_blob": "7644f53feb23d567088a3b5d479a5ebb1650d7e2",
+      "commands": [
+        {
+          "command": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--root=.",
+            "-o",
+            "WitegMaskTables.olean",
+            "WitegMaskTables.lean"
+          ],
+          "seconds": 7.806,
+          "stdout": "",
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "leanchecker",
+            "-v",
+            "WitegMaskTables"
+          ],
+          "seconds": 6.689,
+          "stdout": "replaying WitegMaskTables\n",
+          "exit_code": 0
+        }
+      ],
+      "object_sha256": "5c9fed5fd1a0fe83c570991e0caa0881470d3a1c330c104ebbb29d29011191e2"
+    },
+    {
+      "module": "WitegRejectedCover",
+      "source_sha256": "c855558d3cf103bd9324ed4c311455408f0f4b176ae1afac0c9eedf793a2eebc",
+      "git_blob": "71eb8ff717196422ad64458a7c2f7effa1815c59",
+      "commands": [
+        {
+          "command": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--root=.",
+            "-o",
+            "WitegRejectedCover.olean",
+            "WitegRejectedCover.lean"
+          ],
+          "seconds": 3.819,
+          "stdout": "'WitegRejectedCover.covers' depends on axioms: [propext, Quot.sound]\n'WitegRejectedCover.assemble' depends on axioms: [propext, Quot.sound]\n'WitegRejectedCover.splice' depends on axioms: [propext, Quot.sound]\n'WitegRejectedCover.of_rows' depends on axioms: [propext, Quot.sound]\n",
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "leanchecker",
+            "-v",
+            "WitegRejectedCover"
+          ],
+          "seconds": 1.41,
+          "stdout": "replaying WitegRejectedCover\n",
+          "exit_code": 0
+        }
+      ],
+      "object_sha256": "f44772447185ad2bc65d4fe9337b270fb77806aa7bbf7c3e6853169ae5a102fd"
+    },
+    {
+      "module": "WitegRejectedCoverProgress",
+      "source_sha256": "b995ca45c081bcca19c3106ee0e473429b6c9de6b4369456fb69cd32063249bc",
+      "git_blob": "ff9cc7d29695391f71743ca64ea43f746b6f1684",
+      "commands": [
+        {
+          "command": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--root=.",
+            "-o",
+            "WitegRejectedCoverProgress.olean",
+            "WitegRejectedCoverProgress.lean"
+          ],
+          "seconds": 1.712,
+          "stdout": "'WitegRejectedCover.merge_checked' depends on axioms: [propext, Quot.sound]\n",
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "leanchecker",
+            "-v",
+            "WitegRejectedCoverProgress"
+          ],
+          "seconds": 1.719,
+          "stdout": "replaying WitegRejectedCoverProgress\n",
+          "exit_code": 0
+        }
+      ],
+      "object_sha256": "2fa189fc48429708026a623ec687097a732c9d72b9bba13d4a3e9ac545c53452"
+    },
+    {
+      "module": "WitegOrdinaryThreeBe24",
+      "source_sha256": "cc4d9f3c0f1b3e2aebc6b93a4bbd69d3132cfad38b2e92c303c8ea886f4a7e90",
+      "git_blob": "115d706595ca21fb1f32338bf0a3070ad57b2a4f",
+      "commands": [
+        {
+          "command": [
+            "lean",
+            "-j1",
+            "-s",
+            "65536",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--root=.",
+            "-o",
+            "WitegOrdinaryThreeBe24.olean",
+            "WitegOrdinaryThreeBe24.lean"
+          ],
+          "seconds": 1.747,
+          "stdout": "'WitegCertified.ordinaryRows14629_18493_24317' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegCertified.ordinaryRows_of_remaining14629_18493_24317' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "leanchecker",
+            "-v",
+            "WitegOrdinaryThreeBe24"
+          ],
+          "seconds": 4.196,
+          "stdout": "replaying WitegOrdinaryThreeBe24\n",
+          "exit_code": 0
+        }
+      ],
+      "object_sha256": "b40948213bb08d52071f60a4bda928fe47c8db74bb09c1b107e78ba1849f56c1"
+    }
+  ],
+  "axioms": {
+    "WitegCertified.ordinaryRows14629_18493_24317": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WitegCertified.ordinaryRows_of_remaining14629_18493_24317": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "result": "accepted"
+}
