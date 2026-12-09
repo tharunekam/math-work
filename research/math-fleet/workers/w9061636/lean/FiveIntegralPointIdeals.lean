@@ -54,7 +54,10 @@ theorem point_product_conjugate_pair {R k ι : Type*}
       Ideal.span {algebraMap R[X] (doubleCover P) (∏ j : ι, X - C (u j))} := by
   classical
   dsimp only
-  rw [Ideal.map_prod, ← Finset.prod_mul_distrib]
+  have mapped : (∏ j : ι, pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P)) =
+      ∏ j : ι, (pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P)) :=
+    map_prod (Ideal.mapHom (starRingEnd (doubleCover P))) _ _
+  rw [mapped, ← Finset.prod_mul_distrib]
   simp_rw [point_ideal_conjugate_pair P _ _ (points _) (odd_derivative_unit q P model _)]
   rw [Ideal.prod_span_singleton, map_prod]
 
