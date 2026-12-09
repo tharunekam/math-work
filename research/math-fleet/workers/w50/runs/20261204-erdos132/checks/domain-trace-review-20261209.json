@@ -1,0 +1,25 @@
+{
+  "reviewedAtUtc": "2026-12-09T11:06:36.958Z",
+  "sourceCommit": "a4355b82718165c19ff90d7020189511505d7351",
+  "path": "finite/DomainTrace.lean",
+  "gitBlob": "c1aeb4f53e38161b6c0f688e10aec88da9adaeec",
+  "reviewer": "/root/native_transfer",
+  "findings": [
+    "Certificate.branch stores children in the strictly positive codomain of Fin k → Certificate n k.",
+    "Each verified branch covers every color in the selected current domain. Fits supplies membership for the actual selected color.",
+    "fits_pin preserves the selected assignment and every other coordinate.",
+    "The restriction rule requires its semantic oracle to preserve Fits for each Physical assignment.",
+    "Finite recursion is over the certificate. Soundness does not require strict domain shrinking.",
+    "An empty selected domain gives vacuous checked coverage and is incompatible with Fits.",
+    "Fin k bounded universal quantification and membership in Finset (Fin k) admit computable decision procedures.",
+    "join_branch and join_restriction compose checked subtrees without reevaluating their certificate contents."
+  ],
+  "integration": {
+    "domainVariables": 55,
+    "colors": 8,
+    "vertexCount": 11,
+    "reason": "Domains n k indexes assignment variables. A complete eleven-vertex distance word has fifty-five unordered edges."
+  },
+  "result": "No semantic defect or required source edit identified.",
+  "nativeStatus": "Elaboration, structural-recursion acceptance, axiom output, and kernel checking remain pending in the official companion workflow."
+}
