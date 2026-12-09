@@ -1,5 +1,10 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Complete odd-prime capture native dispatch, 2026-12-09 10:13:48 UTC
+
+Run48278910887 is queued against sourcebe94c19440f0ff30cb4443f6a55d4b4c0e4f1638. It authenticates342 exact input files, reruns both numeric source verifiers, checks18 diagnostic Lean modules with370 axiom audits, and then attempts the complete331-module/7,720-audit theorem chain within a four-hour compiler budget. Each compiler call has an explicit timeout and produces a per-file receipt. The existing299-audit baseline48273337466 remains preserved. Two source-identical queued workflow predecessors have exact identity/state retirement guards. No cancellation has been observed.
+
+
 ## Complete odd-prime capture source, 2026-12-09
 
 The original 255-index obstruction now has source-complete capture for every odd prime. The 429 small primes use exact partitions. Arbitrary larger primes use least-index suffix gcd closures and exact full-mask identification. All 3,742 positive and 1,406 negative profiles are preserved. The combined theorem `A154258.TenFactorPrimeCovers.ten_primes_required` uses the original nine-choice obstruction, label uniqueness and free pairs. The 287 new Lean modules contain 3,190 audit commands. Native compilation is pending. The 299-audit baseline remains run48273337466. Independent replay reads the actual generated Lean sources and verifies all65,025 factorizations and5,836,023 closure pairs.
