@@ -81,9 +81,15 @@ theorem orient {P : Nat → Prop} (sidon : PairUnique P) {t : Int} {r s : Row}
   rcases a with pa|ce
   · rcases b with pb|de
     · exact False.elim (distinct (positive_readback sidon hr hs pa pb))
-    · exact Or.inr (de ▸ pa)
+    · right
+      change Positive r s.c
+      rw [← de]
+      exact pa
   · rcases b with pb|de
-    · exact Or.inl (ce ▸ pb)
+    · left
+      change Positive s r.c
+      rw [← ce]
+      exact pb
     · exact False.elim (distinct (negative_readback sidon hr hs (ce.symm.trans de)))
 
 /-- Thus every induced representation graph has at most one outgoing
