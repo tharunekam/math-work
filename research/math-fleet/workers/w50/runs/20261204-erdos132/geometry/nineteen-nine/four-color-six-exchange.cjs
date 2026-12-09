@@ -1,5 +1,6 @@
 'use strict';
-function partitions(pattern){
+function partitions(pattern,requireEquilateral=false){
+ if(pattern.length!==15||new Set(pattern).size!==4||Math.max(...pattern)!==3)throw Error("expected normalized four-color six-point core");
  const A=Array.from({length:6},()=>Array(6).fill(-1));let h=0;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)A[i][j]=A[j][i]=pattern[h++];
  const bits=Array.from({length:128},(_,n)=>{let z=0;for(;n;n&=n-1)z++;return z;});
  const sets=Array.from({length:7},()=>[]);for(let m=0;m<64;m++){const p=[];for(let i=0;i<6;i++)if(m>>i&1)p.push(i);let mask=0;for(let i=0;i<p.length;i++)for(let j=0;j<i;j++)mask|=1<<A[p[i]][p[j]];sets[p.length].push({p,m,old:mask});}
@@ -23,6 +24,7 @@ function partitions(pattern){
    triangles++;
    const seeds=[...sets[3],...sets[4]].map(t=>[t.p.length+3,t.old|names[i].spoke[t.m]|names[j].spoke[t.m]|names[k].spoke[t.m]]);
    for(let x=pair[i][j];x;x&=x-1)for(let y=pair[i][k];y;y&=y-1)for(let z=pair[j][k];z;z&=z-1){
+     if(requireEquilateral&&((x&-x)!==(y&-y)||(x&-x)!==(z&-z)))continue;
      const fresh=(x&-x)|(y&-y)|(z&-z);
      if(seeds.some(([n,m])=>{const l=bits[m|fresh];return n===7?l!==7:l===5||l===6;}))continue;
      boards++;if(wordExamples.length<3)wordExamples.push([names[i].p,names[j].p,names[k].p,[x&-x,y&-y,z&-z]]);
@@ -31,3 +33,4 @@ function partitions(pattern){
  return {profiles:names.length,pairs,triangles,boards,wordExamples};
 }
 module.exports={partitions};
+if(require.main===module){const fs=require('node:fs'),P=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).patterns;const rows=[];for(let i=0;i<P.length;i++)if(new Set(P[i]).size===4)rows.push({i,...partitions(P[i])});console.log(JSON.stringify({rows,regularTriple:partitions(P[15839],true)}));}
