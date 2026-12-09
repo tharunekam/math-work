@@ -35,7 +35,7 @@ PINNED = {
     "research/math-fleet/workers/w58/bridges/AlternatingLayers.lean": "e206231c370da726418e5169363300e783fc5347",
     "research/math-fleet/workers/w58/bridges/RowReplacement.lean": "337038544bccea1c173294cef1eaf6f1e6645520",
     "research/math-fleet/workers/w58/bridges/AdaptiveRowReplacement.lean": "5febecfe04c60806fd82586219816025e8596f38",
-    "research/math-fleet/workers/w58/bridges/TranscriptLikelihoodDebt.lean": "5096fb805ef31de8829e0a75fe1bd93edb7d7bef",
+    "research/math-fleet/workers/w58/bridges/TranscriptLikelihoodDebt.lean": "997128856f4850105ce9e9f48b3ec50a32a99a8f",
 }
 
 REPLAY_PINS = {
