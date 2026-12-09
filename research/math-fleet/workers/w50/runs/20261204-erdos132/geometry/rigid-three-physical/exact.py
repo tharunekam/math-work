@@ -128,8 +128,15 @@ def run(m,rows,case,branch):
     return {'fields':subs,'upper':max(z['upper'] for z in subs)}
 if __name__=='__main__':
     m=int(sys.argv[1]);rows=B['rows'](m);out=[]
-    for f in sorted(P.glob(f'physical-{m}-*.json')):
-        b=json.loads(f.read_text())
+    coordinates=P/f'coordinates-{m}.json'
+    if m in [8,9] and not coordinates.exists():
+        print(m,'covered by the complete frame-7 primitive embeddings')
+        raise SystemExit(0)
+    target=json.loads(coordinates.read_text())
+    assert not target['genericOpen']
+    packets=[json.loads(f.read_text()) for f in sorted(P.glob(f'physical-{m}-*.json'))]
+    assert [c['h'] for b in packets for c in b['rows']]==target['support']
+    for b in packets:
         for c in b['rows']:
             for p in c['tails']:out.append({'h':c['h'],'root':p['root'],'pinPower':p['pinPower'],**run(m,rows,c,p)})
     dst=P/f'exact-{m}.json';dst.write_text(json.dumps(out,separators=(',',':'))+'\n')
