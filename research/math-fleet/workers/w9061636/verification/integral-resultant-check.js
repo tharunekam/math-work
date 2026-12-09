@@ -1,0 +1,6 @@
+// Check a resultant by fraction-free elimination on the integer Sylvester matrix.
+function resultantCheck(x,y){const f=[5n,-12n*y,0n,-10n*x**5n,0n,0n,x**10n],g=f.slice(0,6).map((a,i)=>BigInt(6-i)*a);const a=Array.from({length:11},()=>Array(11).fill(0n));for(let r=0;r<5;r++)f.forEach((n,j)=>a[r][r+j]=n);for(let r=0;r<6;r++)g.forEach((n,j)=>a[r+5][r+j]=n);let scale=1n,sign=1n;for(let i=0;i<10;i++){if(a[i][i]===0n){let q=i+1;while(q<11&&a[q][i]===0n)q++;if(q===11)return check(0n);[a[i],a[q]]=[a[q],a[i]];sign=-sign}const d=a[i][i];for(let j=i+1;j<11;j++){for(let k=i+1;k<11;k++){const v=d*a[j][k]-a[j][i]*a[i][k];if(v%scale)throw Error("division");a[j][k]=v/scale}a[j][i]=0n}scale=d}return check(sign*a[10][10]);function check(r){const expected=-64n*30n**6n*x**40n*(x**5n+y**3n)**2n;if(r!==expected)throw Error("determinant mismatch "+x+" "+y);return {x:String(x),y:String(y),resultant:String(r),discriminant:String(-r/5n)}}}
+let count=0;
+for(let i=-24;i<=24;i++) for(let j=-24;j<=24;j++){resultantCheck(BigInt(i),BigInt(j));count++}
+for(const [x,y] of [[2755n,16n],[31n**16n+1n,-(19n**9n)],[11n**22n,-(23n**13n)]]){resultantCheck(x,y);count++}
+console.log(count+" scalar discriminants confirmed")
