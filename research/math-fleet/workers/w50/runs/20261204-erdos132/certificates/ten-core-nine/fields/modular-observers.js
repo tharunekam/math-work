@@ -6,7 +6,8 @@ function modularField(p){
   function power(a,k){let b=1;for(;k;k=Math.floor(k/2),a=times(a,a))if(k%2)b=times(b,a);return b;}
   const inv=x=>{if(!x)throw Error('singular modular divisor');return power(x,p-2);};
   const div=(x,y)=>times(x,inv(y));
-  const fraction=s=>{let [a,b='1']=String(s).split('/');return div(m(Number(a)),m(Number(b)));};
+  const modulus=BigInt(p);
+  const fraction=s=>{const [a,b='1']=String(s).split('/');return div(m(Number(BigInt(a)%modulus)),m(Number(BigInt(b)%modulus)));};
   function evalPoly(coeff,x){let y=0;for(let i=coeff.length-1;i>=0;i--)y=plus(times(x,y),coeff[i]);return y;}
   const sq=new Int32Array(p);sq.fill(-1);
   for(let a=0;a<=Math.floor(p/2);a++)sq[times(a,a)]=a;
