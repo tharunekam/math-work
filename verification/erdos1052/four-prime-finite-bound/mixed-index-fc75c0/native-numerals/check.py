@@ -5,7 +5,7 @@ b=Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def command(argv):
  t=time.monotonic()
- p=subprocess.run([str(b/'env.sh'),*argv],cwd=b,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+ p=subprocess.run(argv,cwd=b,env={**os.environ,'LEAN_PATH':str(b),'LEAN_NUM_THREADS':'1'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
  return {'argv':argv,'exit':p.returncode,'output':p.stdout,'seconds':round(time.monotonic()-t,3)}
 version=command(['lean','--version'])
 modules=['ResidualNumeralRules','ResidualNumeralRows1','ResidualNumeralRows2','ResidualNumeralRows3','ResidualNumeralWindow','ResidualNumeralAudit']
