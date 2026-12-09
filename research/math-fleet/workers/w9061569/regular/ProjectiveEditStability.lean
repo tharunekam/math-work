@@ -25,7 +25,10 @@ theorem projective_weighted_additions (e l b h lam : ℝ)
         _ ≤ b*((2*lam+1)*e+(h-1)*lam*l) := hpack
         _ ≤ b*(((h+1)*lam+1)*e) := h3
         _ = (b*((h+1)*lam+1))*e := by ring
-    exact hle.trans ((mul_le_mul_right hpos).mp h4)
+    have h5 : e ≤ b*((h+1)*lam+1) := by
+      by_contra! hbad
+      exact (not_lt_of_ge h4) (mul_lt_mul_of_pos_right hbad hpos)
+    exact hle.trans h5
 
 /-- A linear partial-repair bound follows by restoring heavy loop vertices. -/
 theorem projective_repaired_loop_budget (l j b h lam : ℝ)
