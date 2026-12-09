@@ -67,8 +67,9 @@ noncomputable def pairFamily (J : Finset (W × W))
   classical
   exact (univ : Finset (PairCodes J P Q)).image (pairEncode J P Q)
 
-/-- The two-colour code is unique. No disjointness of different clone
+/- The two-colour code is unique. No disjointness of different clone
 subsets in one colour is required: the output recovers the subsets. -/
+omit [Fintype V] in
 theorem pairEncode_injective (f : V → W) (J : Finset (W × W))
     (P Q : W × W → Finset (Finset V))
     (distinct : ∀ p ∈ J, p.1 ≠ p.2)
@@ -131,6 +132,7 @@ noncomputable def repeatColours (f : V → W) (e : Finset V) : Finset W := by
   classical
   exact (e.image f).filter (fun i => 2 ≤ (e.filter (fun x => f x = i)).card)
 
+omit [Fintype V] in
 theorem two_fibres_repeat (f : V → W) {i j : W} (ij : i ≠ j)
     {A T : Finset V} (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x = j)
     (ca : 2 ≤ A.card) (ct : 2 ≤ T.card) :
