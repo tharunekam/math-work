@@ -141,8 +141,153 @@ theorem pencil_color_proper (n : Nat) (marked : Tip n → Tip n → Prop)
   · exact leftDifferent equalEndpoints.1
   · exact rightDifferent equalEndpoints.2
 
+
+/-- The lower endpoint of each edge in the odd-spoke matching. -/
+def oddLower (k : Nat) (index : Fin (2 * k + 1)) : Tip (2 * k) :=
+  ⟨index.val, by have bound := index.isLt; omega⟩
+
+/-- The upper endpoints use the complementary interval and the infinity tip. -/
+def oddUpper (k : Nat) (index : Fin (2 * k + 1)) : Tip (2 * k) :=
+  ⟨if index.val = 0 then 4 * k + 1 else 2 * k + index.val, by
+    have bound := index.isLt
+    split_ifs <;> omega⟩
+
+theorem odd_matching_ordered (k : Nat) (index : Fin (2 * k + 1)) :
+    oddLower k index < oddUpper k index := by
+  change index.val < if index.val = 0 then 4 * k + 1 else 2 * k + index.val
+  have bound := index.isLt
+  split_ifs <;> omega
+
+theorem odd_matching_color (k : Nat) (index : Fin (2 * k + 1)) :
+    (color (2 * k) (oddLower k index) (oddUpper k index)).val =
+      if index.val = 0 then 0 else (2 * k + 2 * index.val) % (4 * k + 1) := by
+  have modulus : 2 * (2 * k) + 1 = 4 * k + 1 := by omega
+  have bound := index.isLt
+  dsimp only [color, oddLower, oddUpper]
+  rw [modulus]
+  by_cases zero : index.val = 0
+  · simp [zero]
+  · have finite_lower : index.val ≠ 4 * k + 1 := by omega
+    have finite_upper : 2 * k + index.val ≠ 4 * k + 1 := by omega
+    simp only [zero, if_false, finite_lower, finite_upper]
+    congr 1
+    omega
+
+private theorem odd_matching_nonzero (k : Nat) (index : Fin (2 * k + 1))
+    (positive : index.val ≠ 0) :
+    (color (2 * k) (oddLower k index) (oddUpper k index)).val ≠ 0 := by
+  rw [odd_matching_color, if_neg positive]
+  have bound := index.isLt
+  have below_twice : 2 * k + 2 * index.val < 2 * (4 * k + 1) := by omega
+  rw [mod_of_lt_twice below_twice]
+  split_ifs <;> omega
+
+/-- The explicit perfect matching has pairwise distinct cyclic colors. -/
+theorem odd_matching_rainbow (k : Nat) (first second : Fin (2 * k + 1))
+    (same : color (2 * k) (oddLower k first) (oddUpper k first) =
+      color (2 * k) (oddLower k second) (oddUpper k second)) :
+    first = second := by
+  by_cases first_zero : first.val = 0
+  · by_cases second_zero : second.val = 0
+    · exact Fin.ext (first_zero.trans second_zero.symm)
+    · have zero_color :
+          (color (2 * k) (oddLower k first) (oddUpper k first)).val = 0 := by
+        rw [odd_matching_color, if_pos first_zero]
+      exact False.elim (odd_matching_nonzero k second second_zero
+        ((congrArg Fin.val same).symm.trans zero_color))
+  · by_cases second_zero : second.val = 0
+    · have zero_color :
+          (color (2 * k) (oddLower k second) (oddUpper k second)).val = 0 := by
+        rw [odd_matching_color, if_pos second_zero]
+      exact False.elim (odd_matching_nonzero k first first_zero
+        ((congrArg Fin.val same).trans zero_color))
+    · apply Fin.ext
+      have first_bound := first.isLt
+      have second_bound := second.isLt
+      have first_twice : 2 * k + 2 * first.val < 2 * (4 * k + 1) := by omega
+      have second_twice : 2 * k + 2 * second.val < 2 * (4 * k + 1) := by omega
+      have residues := congrArg Fin.val same
+      rw [odd_matching_color, odd_matching_color, if_neg first_zero,
+        if_neg second_zero, mod_of_lt_twice first_twice,
+        mod_of_lt_twice second_twice] at residues
+      split_ifs at residues <;> omega
+
+private theorem odd_upper_above (k : Nat) (index : Fin (2 * k + 1)) :
+    2 * k < (oddUpper k index).val := by
+  dsimp only [oddUpper]
+  split_ifs <;> omega
+
+/-- Every tip occurs on one of the distinguished matching edges. -/
+theorem odd_matching_covers (k : Nat) (tip : Tip (2 * k)) :
+    ∃ index : Fin (2 * k + 1), tip = oddLower k index ∨ tip = oddUpper k index := by
+  have bound := tip.isLt
+  by_cases lower : tip.val < 2 * k + 1
+  · exact ⟨⟨tip.val, lower⟩, Or.inl (Fin.ext rfl)⟩
+  · by_cases infinity : tip.val = 4 * k + 1
+    · refine ⟨⟨0, by omega⟩, Or.inr ?_⟩
+      apply Fin.ext
+      simpa only [oddUpper, if_pos rfl] using infinity
+    · let index : Fin (2 * k + 1) :=
+        ⟨tip.val - 2 * k, by omega⟩
+      have nonzero : index.val ≠ 0 := by
+        dsimp only [index]
+        omega
+      refine ⟨index, Or.inr ?_⟩
+      apply Fin.ext
+      dsimp only [oddUpper]
+      rw [if_neg nonzero]
+      dsimp only [index]
+      omega
+
+/-- Distinct distinguished edges have disjoint tip sets. -/
+theorem odd_matching_disjoint (k : Nat) (first second : Fin (2 * k + 1))
+    (meet : oddLower k first = oddLower k second ∨
+      oddLower k first = oddUpper k second ∨
+      oddUpper k first = oddLower k second ∨
+      oddUpper k first = oddUpper k second) :
+    first = second := by
+  have first_bound := first.isLt
+  have second_bound := second.isLt
+  rcases meet with same_lower | crossing | crossing | same_upper
+  · exact Fin.ext (congrArg Fin.val same_lower)
+  · have above := odd_upper_above k second
+    have equal_values := congrArg Fin.val crossing
+    dsimp only [oddLower] at equal_values
+    omega
+  · have above := odd_upper_above k first
+    have equal_values := congrArg Fin.val crossing
+    dsimp only [oddLower] at equal_values
+    omega
+  · apply Fin.ext
+    have equal_values := congrArg Fin.val same_upper
+    dsimp only [oddUpper] at equal_values
+    split_ifs at equal_values <;> omega
+
+def oddMarked (k : Nat) (a b : Tip (2 * k)) : Prop :=
+  ∃ index : Fin (2 * k + 1), a = oddLower k index ∧ b = oddUpper k index
+
+/-- Every completed pencil with this explicit odd-spoke labeling has a proper cyclic coloring. -/
+theorem odd_pencil_proper (k : Nat) (a b c d : Tip (2 * k))
+    (ab : a < b) (cd : c < d) (different : a ≠ c ∨ b ≠ d)
+    (meet : (a = c ∨ a = d ∨ b = c ∨ b = d) ∨
+      (oddMarked k a b ∧ oddMarked k c d)) :
+    color (2 * k) a b ≠ color (2 * k) c d := by
+  apply pencil_color_proper (2 * k) (oddMarked k) ?_ a b c d ab cd different meet
+  intro first_a first_b second_a second_b _ _ first_marked second_marked same
+  obtain ⟨first, rfl, rfl⟩ := first_marked
+  obtain ⟨second, rfl, rfl⟩ := second_marked
+  have same_index := odd_matching_rainbow k first second same
+  subst second
+  exact ⟨rfl, rfl⟩
+
 #print axioms color_symm
 #print axioms neighbor_injective
 #print axioms meeting_edges_equal
 #print axioms pencil_color_proper
+#print axioms odd_matching_ordered
+#print axioms odd_matching_color
+#print axioms odd_matching_rainbow
+#print axioms odd_matching_covers
+#print axioms odd_matching_disjoint
+#print axioms odd_pencil_proper
 end E19RoundRobin
