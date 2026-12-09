@@ -51,7 +51,7 @@ theorem infinity_on_every_principal {k : Type*} [Field k] [CharP k 5] [IsAlgClos
   have bz : algebraMap R K b≠0 := (regularUnit b bn).ne_zero
   have hz : z*regularUnit b bn=regularUnit a an := by
     apply Units.ext
-    exact (div_eq_iff bz).mp hab.symm
+    exact (eq_div_iff bz).mp hab.symm
   have hv := congrArg (fun u:Kˣ => ν(u:K)) hz
   change ν((z:K)*algebraMap R K b)=ν(algebraMap R K a) at hv
   rw [ν.map_mul,infinity_on_regular_principal c ν hc hx hy b bn,
