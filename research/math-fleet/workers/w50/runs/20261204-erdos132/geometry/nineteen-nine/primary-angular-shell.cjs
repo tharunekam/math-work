@@ -1,0 +1,9 @@
+'use strict';
+const {graphOrbits}=require('./diameter-blocks.cjs'),{decide}=require('./branch-endpoints.cjs'),{gradeFor,arbitraryPriority}=require('./primary-diameter-shell.cjs'),{allDiameterDirections}=require('./all-diameter-directions.cjs'),{symmetryOrder}=require('./eleven-seven-short-shells.cjs'),{inducedPalette}=require('./thirteen-secondary-endpoints.cjs'),{nineQuartetTable}=require('./small-secondary-endpoints.cjs'),{gram}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
+function engine(n=13,E=11){const graphs=graphOrbits(n,9,E),table=nineQuartetTable(gram);function one(i,limit=24000){
+ const edges=graphs[i],base=gradeFor(n,edges,table),order=arbitraryPriority(n,edges),angle=allDiameterDirections(n,edges),sym=symmetryOrder(n,edges,order);
+ function grade(arg){let seed=arg.seed;for(;;){const q=base({...arg,seed});if(!q.ok)return q;const dir=angle(q.domains);if(!dir.ok)return dir;const s=sym(q.domains);if(!s.ok)return s;if(dir.changed||s.changed){seed=q.domains;continue;}const p=inducedPalette(n,q.domains,511,9,11,8);return p.ok?q:p;}}
+ return {i,diameters:edges.length,...decide(n,edges,grade,limit,order)};
+ }return {graphs,one};}
+module.exports={engine};
+if(require.main===module){const [n=13,part=0,parts=1,limit=24000]=process.argv.slice(2).map(Number),g=engine(n),rows=[];for(let i=part;i<g.graphs.length;i+=parts)rows.push(g.one(i,limit));console.log(JSON.stringify(rows));}
