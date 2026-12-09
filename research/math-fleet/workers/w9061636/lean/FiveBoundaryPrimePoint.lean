@@ -57,7 +57,7 @@ theorem boundary_prime_geometric_point
     (targetAbscissa : algebraMap R L targetX =
       algebraMap R L (iota shift) +
         algebraMap R L (iota scale) / (z - algebraMap R L (iota s))) :
-    let nu := fractionalPlace q
+    let nu : AddValuation L (WithTop ℤ) := fractionalPlace q
     let c := (algebraMap R L).comp iota
     let units : ∀ a : k, a ≠ 0 → nu (c a) = 0 := fun a ha =>
       fractionalPlace_unit q (iota a) ((isUnit_iff_ne_zero.mpr ha).map iota)
