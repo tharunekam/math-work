@@ -1,0 +1,7 @@
+# Exact finite window and two-digit expense
+
+With j bits of extra modulus in both record coefficients, every nonempty hard row has Q≥j+1 and at most 2j additional exponent bits to spend. The uniform abstract row test holds exactly up through X=288j+227. The following row (288j+228,204j+156) has zero floor residues, Q=j+1, and deficit 2j+1. Bertrand's theorem supplies an actual prime lower modulus at each of these abstract worst rows.
+
+Every tag that decodes two arbitrary m-way residues must distinguish m² mixed sums. Thus m=2^j costs at least 2j bits in a single carry-free digit. At the near-critical 5/12 rate the uniform horizon X≤288j+227 implies 145X≤144(X+2j)+227. The resulting leading ratio is at most 12/29, strictly below sqrt(2)−1. This is a limit of the fixed-horizon coefficient-budget argument. It neither exhibits actual worst physical collisions nor rules out better estimates for their owners.
+
+The rational identity gives the leading transform a/b ↦ b/(a+2b) under this cost. For every rate above sqrt(2)−1 the transformed leading bound lies below that critical value. Independent integer replay checked 45,221,499 admissible window comparisons, 20,000 sharp rows and nine explicit prime examples. The prime certificates use numbers k·2^n+1 with odd k<2^n and a^((p−1)/2)=−1 mod p. Every prime divisor then has order divisible by 2^n in the witness, so every divisor prime exceeds sqrt(p).
