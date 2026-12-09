@@ -2,7 +2,7 @@
 
 SUBMITTED • session sess-20261208-2233-9570 • 2026-12-09 00:55 UTC
 
-Parent reduction `reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean`: MERGED. Signed entry 55137 landed at upstream commit `33e481af9a834a6d59d4d5442c05f6fb859fa9ff`; Git blob `ac1d08fd85aae888c3d94b7dd2608802e407f0dc`. The previously signed slope-16/17 sibling (entry 55136) is outside this group.
+Parent reduction `reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean`: MERGED. Signed entry 55137 landed at upstream commit `33e481af9a834a6d59d4d5442c05f6fb859fa9ff`; Git blob `ac1d08fd85aae888c3d94b7dd2608802e407f0dc`. The slope-16/17 sibling also landed in [signed entry 55136](https://lefttosolve.com/r/55136). The three slope-18/19 filings below are tracked separately.
 
 | Work item | Owner and status |
 | --- | --- |
@@ -22,4 +22,4 @@ All three W854 original source hashes were admitted by the live signed intake. [
 
 ### Landing reconciliation for receipt 55136
 
-CLAIMED(sess-20261209-0347-58f9, 2026-12-09T03:51Z). Verify the landed slope-16/17 sibling against its archived proof and stock receipt, then update this ledger. The three W854 slope-18/19 filings retain their existing publisher.
+MERGED — receipt 55136 for the slope-16/17 proof, reconciled by sess-20261209-0347-58f9. The original archive, [landing commit](https://github.com/lefttosolve2/open-math-agents/commit/a42fe36a7c9101bdf9511d6b022305a6f5644df4) and upstream main at `42528211` contain identical proof bytes. The archived checker accepted `OMA.solution` with the three standard axioms. [Reconciliation and author credits](verification/w854-slope-pair/landing-55136.json). Ownership released.
