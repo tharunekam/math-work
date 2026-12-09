@@ -1,4 +1,5 @@
 'use strict';
+const {tenWitness}=require('./seven-core-ten-witnesses.cjs');
 const alg=require('./seven-endpoint-distance-algebra.cjs');
 const {reducePalette}=require('./seven-endpoint-six-distance.cjs');
 const {pp}=require('../../certificates/nine-core-nine/fields/moving-124-polynomials.js');
@@ -28,7 +29,7 @@ function checkField(pattern,rec,cap){
   let proof;try{proof=verifyFibers(pattern,rec,c,true);}catch(e){if(!/collid|accidental|collapse|residue mismatch/.test(e.message))throw e;p=c.p+2;continue;}
   c.nonpins=c.nonpins.filter(v=>v.fresh.length>=7-q);
   const h=grade(c,cap===7?10:19,cap),k=cap===7?10:19;return {p:c.p,z:c.z,basis:c.basis,positiveSlots:c.nonpins.length,generators:proof.checkedGenerators,
-   maximumThroughTarget:Math.max(...Object.keys(h).map(Number)),atTarget:h[k]||null};
+   maximumThroughTarget:Math.max(...Object.keys(h).map(Number)),atTarget:h[k]||null,...(cap===7&&h[k]?{eightSubsetTest:tenWitness(c)}:{})};
  }
  return {open:'no injective test prime in first 35 reductions'};
 }
