@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-12-09T13:52:00Z",
+  "review_status": "SOURCE_COMPOSITION_AND_FINITE_REGRESSION_ACCEPTED",
+  "native_lean_status": "PENDING",
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/PhysicalOnePointExtension.lean",
+      "commit": "a8a9c2054544e985298fbdf2592c1bbec66f24aa",
+      "blob": "fe65b9b3115713f8db0d629561e0e7a9c524281c"
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CoreTwentyNineCatalogueObserver.lean",
+      "commit": "a8a9c2054544e985298fbdf2592c1bbec66f24aa",
+      "blob": "c82041b2a0dc56cd9530dd30f532f0c51c8c3e65"
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CoreFourCataloguePair.lean",
+      "commit": "c3035c2744ec601c662a5411881f386ad95af8b3",
+      "blob": "4da21d93a3fff972a937932686e2ffd335283eed"
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteRefinement.lean",
+      "commit": "2520546358bae490507ce45f94839a2c196ed7e0",
+      "blob": "a6a9bbe8fd1121aa0e61621e21ee7492a8e5b232"
+    }
+  ],
+  "reviewed_dependencies": [
+    {
+      "path": "finite/PaletteEncoding.lean",
+      "commit": "648ea2fa24b6698c7dce37d6836fa01964368dc8",
+      "blob": "0a4a6b2b6f8f383fc46bcb00fe4298dd4f05fa84"
+    },
+    {
+      "path": "finite/PatternRestriction.lean",
+      "blob": "d6694676f429410b374bea40809198f63d64875c"
+    },
+    {
+      "path": "geometry/nineteen-nine/PhysicalCatalogueTransport.lean",
+      "blob": "81526c8214b537e96cecd8debc215be035c8f294"
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourObserverRows.lean",
+      "blob": "38cc6b80960738ad6af6b3aa05d9a73b257de217"
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreTwentyNineObserverRows.lean",
+      "blob": "f8bd6004c7fc062b976982b463e5ff8d04aa6e91"
+    }
+  ],
+  "pinned_api_checks": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Data/Fin/SuccPred.lean",
+      "blob": "99d0eb5599a338421a1dcb30e40af5b61e1a348b",
+      "declaration": "Fin.castLE_injective",
+      "signature": "(hmn : m ≤ n) : Injective (castLE hmn)"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Init/Data/Function.lean",
+      "blob": "d3526ccde628989d0d4658dbec3c3f334bcb7a7f",
+      "declaration": "Function.Injective.ne"
+    }
+  ],
+  "proof_review": [
+    "The finite image of the existing injective sites has cardinality n. The strict board cardinality supplies a distinct ambient extra site.",
+    "The global board palette covers each nonzero ordinary distance after squaring. The identity-site refinement embeds all old color names into the shared palette.",
+    "The finite standardizing permutation maps every old color injection to its initial target label, including unused colors. Composition with its inverse preserves palette injectivity and every measured old edge.",
+    "The same permutation assigns all fresh spokes. The indexed point extension is injective, stays in the board, and verifies all upper edges.",
+    "Core29 extends its six-site pattern once and uses its existing physical seven-site obstruction.",
+    "Core4 extends twice using a seven-color identity bound on the second step. The exact double-extension upper edges agree with joinedTwo, and each deletion image has exactly seven sites.",
+    "The ambient CoversAmbient premise and the ordinary seven-site palette lower bounds remain explicit in the corresponding public consumer signatures."
+  ],
+  "regression": {
+    "packedCoreEdges": 30,
+    "upperOnePointEdges": 364,
+    "upperTwoPointEdges": 455,
+    "indexedSiteChecks": 91,
+    "core29ExtensionEdges": 21,
+    "core4DoubleExtensionEdges": 28,
+    "sevenSiteDeletionChecks": 8,
+    "paletteInjections": 125673,
+    "normalizedCoreLabels": 860736,
+    "normalizedSpokeLabels": 986400
+  },
+  "packed_core_mutation_rejected": true,
+  "audit_program": {
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit-physical-one-point-extension.cjs",
+    "commit": "ee669e9e305112ba79752bdb597688ba7d9d0ae1"
+  },
+  "held_native_pipelines": {
+    "initial_modules": 13,
+    "prepared_modules": 35,
+    "combined_run": 48312077606
+  },
+  "residual_obligations": [
+    "Native compilation of the new modules and their actual dependency closure.",
+    "Discharge CoversAmbient for the intended ambient configuration."
+  ]
+}
