@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-12-09T13:53:00Z",
+  "status": "NATIVE_NODE_REPLAY_ACCEPTED",
+  "repository": "tharunekam/math-work",
+  "run_id": 48176145079,
+  "job_id": 147866551943,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48176145079",
+  "workflow": ".github/workflows/w50-unequal-antipodal.yml",
+  "workflow_commit": "e2d70b9f8430845a4a440184396c59ee871f72a3",
+  "source_commit": "927dbfb85ebae6b2c5dc48a143ecd2b533a32056",
+  "working_directory": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/unequal-antipodal-frames",
+  "commands": [
+    "node --max-old-space-size=1300 verify.js --recompute > \"$RUNNER_TEMP/antipodal/verified.json\"",
+    "diff -u verified.json \"$RUNNER_TEMP/antipodal/verified.json\""
+  ],
+  "started_at": "2026-12-09T13:43:50Z",
+  "completed_at": "2026-12-09T13:48:19Z",
+  "exit_status": 0,
+  "program_blob": "92d62284ee0a3295108683684bab7ba7da75acc4",
+  "reference_blob": "cb0e44bcd15b6d09129b4be111b64fd24d48b92d",
+  "exact_reference": {
+    "orderAtLeast": 17,
+    "maxSquaredLengths": 8,
+    "maxCollinear": 3,
+    "maxConcyclic": 4,
+    "shapes": {
+      "generic": 1,
+      "exceptional": 11
+    },
+    "strongCharts": 8299,
+    "rationalVertices": 85059091,
+    "lineRootChecks": 147525,
+    "affinePlanes": 173,
+    "weakFlats": 23979,
+    "weakRootChecks": 1600,
+    "unresolved": 0
+  },
+  "artifact": {
+    "id": 16292015466,
+    "name": "w50-unequal-antipodal-48176145079",
+    "size_in_bytes": 628,
+    "sha256": "ef67100e343a8a4d3a58dcdc898a66f4830f2427d7414e0667eff3151c249b5d",
+    "expires_at": "2027-03-08T22:25:08Z"
+  },
+  "full_log": {
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/20261209-unequal-antipodal-native-48176145079.log",
+    "commit": "74011cfa24e34966c9b0e09535408d468d7a50b0"
+  },
+  "validation": [
+    "GitHub authenticated job status is success.",
+    "The shell uses set -euo pipefail, recomputes all strong and weak cases, and requires exact output agreement with the committed reference.",
+    "The preserved native result has zero unresolved cases within its stated order, palette, collinearity and concyclicity hypotheses."
+  ],
+  "native_lean_status": "Separate Lean transport remains pending."
+}
