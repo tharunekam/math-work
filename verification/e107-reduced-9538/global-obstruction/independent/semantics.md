@@ -1,0 +1,15 @@
+# The depth-two encoding and registered H2
+
+The registered parent defines a chain by its first point and its last two points. Its separator compares the last point. An increasing chain of length two has no sign constraint, and its first point equals the first coordinate of its terminal pair.
+
+Suppose a table satisfies H2's hypotheses and has no path of at most two edges from a negative five-chain to a positive four-chain. Assign each orientation variable its table value. Interpret U and V as existence of a positive or negative four-chain with the specified first point and last pair. Interpret Z using a negative five-chain with the same indexing. Set M(a,d) if some positive four-chain goes from a to final point d.
+
+The packet condition on a quadruple is equivalent to absence of alternating length-three subsequences in its ordered orientation word. In particular, equal first and last signs force all four signs to coincide. This gives the shortcut constraints on U and V. The remaining base clauses follow by extending four- or five-chains, or by applying the two registered separator hypotheses to common first and last points. The hypothesis that a negative five-chain exists satisfies the disjunction of Z variables.
+
+At level i, mark precisely the pairs reached from some negative five-chain in at most i edges. A Z variable marks its last pair at level zero. No U variable may have its last pair marked at level two under the assumed counterexample. Marks persist to the next level since the distance is an upper bound.
+
+For an increasing triple (a,b,c) with positive sign the directed path runs (b,c) → (a,c) → (a,b). A negative sign reverses both edges. The three-chain flag at (i,a) asserts that some marked pair terminates a positive three-chain starting at a. It marks the terminal pair of every negative three-chain from a at the next level. The two-chain flag at (i,a) asserts that some marked pair has first coordinate a. It marks the terminal pair of every negative four-chain starting at a at the next level. Each mark is therefore justified by one edge in the registered relation.
+
+This assignment would satisfy the depth-two CNF. An independently checked refutation of the CNF rules out the assumed counterexample. Extra values of the auxiliary variables permitted by one-way implications do not affect the argument, which constructs a specific assignment from every putative counterexample.
+
+The orientation witness in the accompanying check has four distinct seed pairs. At distances at most zero, one and two it reaches 4, 17 and 29 pairs. The only reachable positive terminal by depth two is (11,12). The path (3,14) → (9,13) → (11,12) consists of a two-to-four edge with common first point 3 and a three-to-three edge with common first point 8. Interpreting every auxiliary variable by the semantics above satisfies 27,370 clauses. The remaining four are precisely the level-two terminal exclusions corresponding to the four possible starts of a positive four-chain ending at (11,12).
