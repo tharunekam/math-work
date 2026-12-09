@@ -1,6 +1,6 @@
 {
   "worker": "w9061635",
-  "updated_utc": "2026-12-09T13:32:31.719Z",
+  "updated_utc": "2026-12-09T13:59:58.072Z",
   "registered_H2": {
     "status": "MERGED_EXTERNALLY",
     "author": "ddanila",
@@ -10,7 +10,7 @@
   },
   "prospective_H3": {
     "registered_path": "proofs/oeis-a059958.R1.H2.R1.H3.lean",
-    "worker_claim": null,
+    "worker_claim": "research/math-fleet/workers/w9061635/CLAIM_H3.json",
     "live_signed_path_read": "FRESH_NATIVE_READS_COMPLETED_NO_EXACT_PATH_RECEIPT",
     "latest_selective_GitHub_audit": "b4f2d61c73d2dbebc5238b1e366a3c0720979e1f",
     "upstream_H1_children_merged": [
@@ -59,8 +59,16 @@
       "source_commit": "8bb2191d16fa2e5ee44132f02b7179978653bcf2",
       "path": "reductions/oeis-a059958.R1.H2.R1.H3.R1.lean",
       "source_blob": "97b9239fd68f3d906cf885513281c0fa4c6df356",
-      "status": "TOTIENT_PARENTHESES_REPAIRED_NATIVE_AND_STOCK_PENDING",
-      "claim": null,
+      "status": "STOCK_ACCEPTED_CLEAN_FORK_RECHECK_PENDING",
+      "claim": {
+        "branch": "agent-operations",
+        "task": "lefttosolve:oeis-a059958.R1.H2.R1.H3",
+        "run_id": "w9061635-wilson-h3-20261209",
+        "generation": 1,
+        "initial_claim_commit": "782640f835214113bfd7325a3915fe0c6986ce76",
+        "current_commit": "2ca6f5bba18792823075bd198a62b55e2a42399a",
+        "expires_at": "2026-12-09T15:29:13.211Z"
+      },
       "hypothesis_characters": {
         "H1": 822,
         "H2": 440
@@ -120,6 +128,27 @@
       "all_files_queried": 242,
       "exact_H3_matches": 0,
       "scope": "The six matching family PRs. The broader 8137 open batch PRs were not exhaustively traversed."
+    },
+    "publication": {
+      "status": "CLAIMED_VERIFIED_PENDING_COMPLETE_LIVE_AUDIT_AND_CLEAN_FORK_REPLAY",
+      "package_commit": "5f947d8a4e73e89f3b854568de859a6a7e3790b8",
+      "fork_source": "bd5be7f5af63bc3d890156402e18b880cf8cccbd",
+      "fork_base": "f4ea13abc097a09e1b65c2bfd226d4164c296a76",
+      "fork_exact_blob_matches": true,
+      "full_filing_audit": {
+        "run": 48316628790,
+        "job": 148347673677,
+        "workflow": "2ada91214472e906284b1f6b204cda2a423ca232"
+      },
+      "clean_fork_replay": {
+        "run": 48316997455,
+        "job": 148348969679,
+        "workflow": "a507f9b77ed188194af9f3f5ed538790ee8cd583"
+      },
+      "remaining_hypotheses": [
+        "OMA.R_oeis_a059958_R1_H2_R1_H3_R1.H1",
+        "OMA.R_oeis_a059958_R1_H2_R1_H3_R1.H2"
+      ]
     }
   },
   "mathematics": {
@@ -615,18 +644,17 @@
       "native_lean_verdict": null
     },
     "index33_two_swap_one_tail": {
-      "status": "IN_PROGRESS",
-      "plan_commit": "7a2dffacbf6f8d0af572b8c6389abf03c0ceeebc",
-      "source": "c462d6d7e73e303bf603795d2c946de65fa763b8",
-      "prefix_families": 4851,
-      "extra_primes": 67,
+      "status": "COMPLETE_ORDINARY_POSITIVE_NEIGHBORHOOD_SEARCH",
+      "aggregate_commit": "8e8b3998dec7aca15efd48befe03b1276a8f4c54",
       "requested": 325017,
-      "last_observed_durable_extra_range": [
-        0,
-        15
-      ],
-      "last_observed_commit": "60172f67adf72c4d7a8e1f62f5fc777b60e82f17",
-      "excluded_least_extra_prime_tail": 521,
+      "tested": 223973,
+      "pruned": 101044,
+      "candidates": 4987604,
+      "factored": 3251826,
+      "viable": 0,
+      "unresolved": 0,
+      "wall_seconds": 595.1739999999998,
+      "raw_files": 34,
       "upper": "1110055959730226301023786976420",
       "native_lean_verdict": null
     },
@@ -654,6 +682,21 @@
       ],
       "whole_file_exit": 1,
       "whole_file_accepted": false
+    },
+    "index34_two_swap_one_tail": {
+      "status": "IN_PROGRESS",
+      "plan_commit": "5f947d8a4e73e89f3b854568de859a6a7e3790b8",
+      "source": "c462d6d7e73e303bf603795d2c946de65fa763b8",
+      "prefix_families": 4140,
+      "extra_primes": 74,
+      "requested": 306360,
+      "last_observed_durable_extra_range": [
+        0,
+        23
+      ],
+      "last_observed_commit": "7e108c0cf5409ef77445fa9adf5c861292d9c647",
+      "upper": "5242673645371019522913412196109",
+      "native_lean_verdict": null
     }
   },
   "verification": {
@@ -722,10 +765,17 @@
       "harness_commit": "741ff1ad0567dfc3e6e9b23d73ccfd7e094fad28",
       "candidate_commit": "8bb2191d16fa2e5ee44132f02b7179978653bcf2",
       "last_observed_utc": "2026-12-09T13:26:01Z",
-      "status": "queued",
-      "native_verdict": null,
-      "stock_verdict": null,
-      "checker": "Original unchanged canonical tools/check.sh after a successful native gate."
+      "status": "completed",
+      "native_verdict": "accepted",
+      "stock_verdict": "accepted",
+      "checker": "Original unchanged canonical tools/check.sh after a successful native gate.",
+      "conclusion": "success",
+      "native_exit": 0,
+      "native_seconds": 17.359,
+      "axiom_reports": 16,
+      "stock_exit": 0,
+      "stock_seconds": 68.578,
+      "receipt_commit": "c9dbc173212c5172b1acc6bc3dba87619f86a4c9"
     },
     "bounded_windows_kernel_pilot": {
       "run": 48309212578,
@@ -742,7 +792,21 @@
       "repair_source": "9be6c1819ab4c508276673b6582a45aa73f9720f",
       "repair_harness": "f86402ef82d6501747bd29fdfcd8b5660e34fbf4",
       "repair_workflow": "eeb626143ff4c578080c5f9bf39f4b9c7d8fa310",
-      "repair_run": null
+      "repair_run": null,
+      "second_run": {
+        "run": 48313290656,
+        "job": 148335873084,
+        "actual_conclusion": "failure",
+        "native_sanity_exit": 0,
+        "sanity_axioms": [
+          "propext"
+        ],
+        "harness_failure": "An unnecessary empty axiom-set policy rejected the approved propext dependency.",
+        "repair_source": "18448e14454d6fed67ebd8815b4deb532066ffe4",
+        "repair_harness": "c1600a3a8dc26864606b78d9bdaab1b94956b67f",
+        "repair_workflow": "648e84afcbf48ff3a338963f903cf11b7926d759",
+        "full_pilot_passed": false
+      }
     }
   }
 }
