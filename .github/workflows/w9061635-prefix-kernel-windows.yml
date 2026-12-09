@@ -1,18 +1,17 @@
-name: Measure the unchanged Wilson pure-kernel pilot on native Windows
+name: Measure Wilson structural-sort kernel pilot on native Windows
 'on':
   push:
     branches: ['research/math-fleet/w9061635']
     paths: ['.github/workflows/w9061635-prefix-kernel-windows.yml']
 permissions:
   contents: write
-  actions: write
 jobs:
   measured-pilot:
     runs-on: windows-latest
     timeout-minutes: 20
     env:
-      MATH_SOURCE_PIN: 44af312c4126766c2ff049f505f9ab9a318c6f10
-      HARNESS_SOURCE_PIN: 03f866673830664d0f721d5edbb026290ee7d532
+      MATH_SOURCE_PIN: 9be6c1819ab4c508276673b6582a45aa73f9720f
+      HARNESS_SOURCE_PIN: f86402ef82d6501747bd29fdfcd8b5660e34fbf4
       LEAN_NUM_THREADS: '1'
     defaults:
       run:
@@ -29,17 +28,15 @@ jobs:
           python-version: '3.12'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 03f866673830664d0f721d5edbb026290ee7d532
+          ref: f86402ef82d6501747bd29fdfcd8b5660e34fbf4
           path: harness
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_windows.py
-            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/cancel_superseded_slim.py
-            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/slim-cancellation-manifest.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 44af312c4126766c2ff049f505f9ab9a318c6f10
+          ref: 9be6c1819ab4c508276673b6582a45aa73f9720f
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -56,12 +53,6 @@ jobs:
         run: |
           git -C evidence config user.name 'github-actions[bot]'
           git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-      - name: Retire only the five exactly audited superseded queued jobs
-        continue-on-error: true
-        timeout-minutes: 2
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -X utf8 -I harness/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/cancel_superseded_slim.py
       - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
@@ -115,7 +106,7 @@ jobs:
           record["harness_source"] = os.environ["HARNESS_SOURCE_PIN"]
           Path("results/bootstrap.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
           PY
-      - name: Measure the original pure Lean cases within the bounded budget
+      - name: Measure original reduction diagnostics and the bounded structural-sort cases
         timeout-minutes: 12
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_windows.py
       - name: Preserve all completed native receipts
