@@ -1,0 +1,19 @@
+{
+  "source_sha256": "a8e0bea47bbc03576c85e6ed2c4bf1b0219879fc8f088c2f79b7626d613d685f",
+  "olean_sha256": "516ec6378bdc44b9fc6315f474d224a77633b3dd740d72816adb8df7e7804ff3",
+  "observed_utc": "2026-12-09T04:00:20.251141+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o FiniteCertificateWindows.olean FiniteCertificateWindows.lean",
+      "exit": 0,
+      "output": "'Erdos107.Certificate.window_add_iff' depends on axioms: [propext, Quot.sound]\n'Erdos107.Certificate.covered_iff_window' depends on axioms: [propext, Quot.sound]\n'Erdos107.Certificate.covers_all_990' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": "leanchecker -v FiniteCertificateWindows",
+      "exit": 0,
+      "output": "replaying FiniteCertificateWindows\n"
+    }
+  ],
+  "scope": "For any predicate, a consecutive family of finite windows covers exactly the full interval of length equal to the sum of its widths. The third statement specializes the equivalence to all 990 Fin indices and the chosen thirty 32-case windows plus a final 30-case window. The predicate itself must be verified on each window."
+}
