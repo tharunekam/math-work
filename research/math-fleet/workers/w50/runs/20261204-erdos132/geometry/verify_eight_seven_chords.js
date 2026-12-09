@@ -279,7 +279,7 @@ function extendRootAtoms(data,R){
   const mono=(k,j)=>shift([root(j)],k);
   for(let l=0;l<data.k;l++)for(let j=0;j<data.h;j++)if(!data.miss.includes(l*data.h+j))
     rows.push([mono(degree+2*l,2*j),mono(degree-2*l,-2*j),S]);
-  const pinnedCount=data.pinnedCount??8;
+  const pinnedCount=data.pinnedCount??8, paletteMax=data.paletteMax??8;
   if(rows.length!==pinnedCount)throw Error("incorrect pin count");
   function difference(a,b){
     const D=times(a[2],b[2]);
@@ -329,7 +329,7 @@ function extendRootAtoms(data,R){
     try{
       const host=[];for(let i=0;i<pinnedCount;i++)for(let j=0;j<i;j++)host.push(label(i,j));
       const base=[...new Set(host)];
-      if(base.length>8){leaves.push({p:pack(P),maximum:pinnedCount,wide:true});return}
+      if(base.length>paletteMax){leaves.push({p:pack(P),maximum:pinnedCount,wide:true});return}
       const extra=points.map((_,i)=>i).slice(pinnedCount);
       const banks=new Map();
       for(const x of extra)banks.set(x,union(base,Array.from({length:pinnedCount},(_,i)=>label(x,i))));
@@ -358,10 +358,10 @@ function extendRootAtoms(data,R){
         maximum=Math.max(maximum,pinnedCount+picked.length);visits++;
         for(let j=0;j<remaining.length;j++){
           const x=remaining[j],vals=union(union(colors,banks.get(x)),picked.map(y=>label(x,y)));
-          if(vals.length<=8)expand([...picked,x],remaining.slice(j+1),vals);
+          if(vals.length<=paletteMax)expand([...picked,x],remaining.slice(j+1),vals);
         }
       }
-      expand([],extra.filter(x=>banks.get(x).length>=(data.minPinnedLabels??0)&&banks.get(x).length<=8),base);
+      expand([],extra.filter(x=>banks.get(x).length>=(data.minPinnedLabels??0)&&banks.get(x).length<=paletteMax),base);
       leaves.push({p:pack(P),candidates:sites.length,distinct:spectra.length,visits,maximum,...(data.criticalSize&&maximum>=data.criticalSize?{sites}:{} )});
     }catch(e){
       if(e!==SPLIT)throw e;
