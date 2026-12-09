@@ -1,0 +1,20 @@
+prelude
+import Support26407ZeroComputation
+
+namespace Support26407ZeroX0
+open Support26407ZeroCheck Support26407ZeroValues
+set_option maxRecDepth 131072
+set_option maxHeartbeats 32000000
+
+def rows : List Row :=
+  [⟨0, [99260168356,157713196130,233011464371,114889200472,85130147556,204296180956], [3,5,7,11,13,17,71,83,163,239,1559]⟩,
+    ⟨2, [25782599474,159533895489,41411631590,11652578674,130818612074,12176476332], [3,5,7,11,13,29,71,163,239,773,1559,3917]⟩,
+    ⟨4, [29643738268,88096766042,163395034283,45272770384,15513717468,16401544973], [3,5,7,11,13,17,71,163,239,397,773,1531,1559,3917]⟩,
+    ⟨16, [76908284848,135361312622,210659580863,62778264048,181944297448,122339883603], [3,5,7,11,13,17,83,163,239,1559,3917]⟩]
+
+theorem checked : rows.all (valid .x) = true := by
+  rw [show valid .x = Support26407ZeroComputation.fast .x from
+    funext (Support26407ZeroComputation.valid_eq _)]
+  decide +kernel
+#print axioms checked
+end Support26407ZeroX0
