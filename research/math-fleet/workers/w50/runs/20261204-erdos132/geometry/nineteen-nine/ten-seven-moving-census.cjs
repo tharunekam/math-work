@@ -6,6 +6,12 @@ const {joinThree}=require('./unique-seven-generic-triples.cjs');
 const {octadFilter}=require('./ten-singleton-octad-filter.cjs');
 const {solve}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const pentagons='001223341102324311324230342320556646563653522';
+function singletonInTen(word){
+ const v=Array.from(word,Number),counts=Array(7).fill(0),degrees=Array.from({length:10},()=>Array(7).fill(0)),edges=Array.from({length:10},()=>Array(10).fill(-1));let k=0;
+ for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){const c=v[k++];edges[i][j]=c;counts[c]++;degrees[i][c]++;degrees[j][c]++;}
+ for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)for(let c=0;c<7;c++)if(counts[c]-degrees[i][c]-degrees[j][c]+(edges[i][j]===c?1:0)===1)return {omitted:[i,j],color:c};
+ return null;
+}
 function archive(patterns,read){
  const census=read('seven-core-seven-census.json'),{small,octads,words}=dataFromFiles(patterns,census,read('seven-core-exchange-eight.json'));
  function one(sector,id){
@@ -25,12 +31,13 @@ function archive(patterns,read){
   for(const id of census.open){const r=read('seven-unique-diameter-'+id+'.json');if(r.word!==patterns[id].join('')||r.lo!==0||r.hi!==21)throw Error('incomplete or misindexed unique record');absorb(r,'unique',id);}
   const accept=octadFilter(words),physical=[];for(const w of [...new Set([...sources.sevenfold,...sources.singleton,...sources.unique])].sort()){
    const from=Object.keys(sources).filter(k=>sources[k].has(w));let grade;
-   if(w===pentagons)grade={twoFreshPentagons:'ae01489fe66424eab9f59002aacb66359fc28814'};
+   if(from.length===1&&from[0]==='unique'&&singletonInTen(w))grade={excluded:'already closed singleton-octad sector',witness:singletonInTen(w)};
+   else if(w===pentagons)grade={twoFreshPentagons:'ae01489fe66424eab9f59002aacb66359fc28814'};
    else if(!from.includes('sevenfold')&&!accept(Array.from(w,Number)))grade={excluded:'singleton octad outside retained catalogue'};
    else grade=solve(w,true);physical.push({word:w,from,grade});
   }return {summary,distinct:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v.size])),physical};
  }
  return {one,audit};
 }
-module.exports={archive};
+module.exports={archive,singletonInTen};
 if(require.main===module){const fs=require('node:fs'),path=require('node:path'),[catalog,sector,id]=process.argv.slice(2),P=JSON.parse(fs.readFileSync(catalog,'utf8')).patterns,read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8')),run=archive(P,read);console.log(JSON.stringify(sector==='audit'?run.audit():run.one(sector,+id)));}
