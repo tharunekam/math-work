@@ -50,15 +50,9 @@ private theorem label_eq {N k s : ℕ} {p : ℕ × ℕ} (hp : Valid N k s p) :
   have hab := hp.ordered
   have hlo := hp.dyadic_lo
   have hhi := hp.dyadic_hi
-  have htwo : 1 < (2 : ℕ) := by decide
-  have hlog : Nat.log 2 p.2 ≤ Nat.log 2 p.1 := by
-    first | exact Nat.log_mono_right hab | exact Nat.log_monotone 2 hab | exact?
+  have hlog : Nat.log 2 p.2 ≤ Nat.log 2 p.1 := Nat.log_mono_right hab
   rw [min_eq_right hlog]
-  first | exact Nat.log_eq_of_pow_le_of_lt_pow hlo hhi
-        | exact Nat.log_eq_of_pow_le_of_lt_pow htwo hlo hhi
-        | exact (Nat.log_eq_iff htwo hp.small_pos).2 ⟨hlo, hhi⟩
-        | exact (Nat.log_eq_iff htwo hp.small_pos.ne').2 ⟨hlo, hhi⟩
-        | exact?
+  exact Nat.log_eq_of_pow_le_of_lt_pow hlo hhi
 
 /-- All `L * (2^L - 1)` decoded classes have different encoded sums. -/
 theorem lower_bound {E : ℕ → ℕ} {M L : ℕ} (hdec : Decodes E (2 ^ L))
@@ -70,8 +64,7 @@ theorem lower_bound {E : ℕ → ℕ} {M L : ℕ} (hdec : Decodes E (2 ^ L))
   have hex (x : Cell) : ∃ p : ℕ × ℕ, Valid (2 ^ L) x.1.val (total x) p := by
     have hexp : x.1.val + 1 ≤ L := x.1.isLt
     have hscale : (2 : ℕ) ^ (x.1.val + 1) ≤ 2 ^ L := by
-      first | exact Nat.pow_le_pow_right (by decide) hexp
-            | exact pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hexp
+      exact Nat.pow_le_pow_right (by decide) hexp
     have ht := x.2.isLt
     apply (attainable_iff hscale).2
     dsimp only [total]

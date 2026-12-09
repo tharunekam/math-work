@@ -115,6 +115,8 @@ theorem same_band_order (i : ℕ) (hi : 23 ≤ i) :
     intro hij hj heq
     have h₁ := modulus_mono (show i ≤ j by omega)
     have h₂ := modulus_mono (Nat.le_succ j)
+    change modulus j ≤ modulus (j + 1) at h₂
+    change modulus i = modulus (j + 1) at heq
     have hsame : modulus j = modulus (j + 1) := by omega
     have hstep := adjacent j (by omega) (by omega) hsame
     by_cases h : i = j
@@ -149,7 +151,7 @@ theorem prime_3529 : Nat.Prime 3529 := by norm_num
 theorem prime_571699 : Nat.Prime 571699 := by
   apply lucas_primality 571699 (7 : ZMod 571699)
   · change (7 : ZMod 571699) ^ 571698 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (3 * (3 * (3 * (3 * 3529))))) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_3, Nat.prime_dvd_prime_iff_eq hq prime_3529] at hd
@@ -168,7 +170,7 @@ theorem prime_571699 : Nat.Prime 571699 := by
 theorem prime_6860389 : Nat.Prime 6860389 := by
   apply lucas_primality 6860389 (10 : ZMod 6860389)
   · change (10 : ZMod 6860389) ^ 6860388 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (2 * (3 * 571699))) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_3, Nat.prime_dvd_prime_iff_eq hq prime_571699] at hd
@@ -187,7 +189,7 @@ theorem prime_6860389 : Nat.Prime 6860389 := by
 theorem prime_1689931 : Nat.Prime 1689931 := by
   apply lucas_primality 1689931 (10 : ZMod 1689931)
   · change (10 : ZMod 1689931) ^ 1689930 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (3 * (3 * (3 * (5 * (11 * 569)))))) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_3, Nat.prime_dvd_prime_iff_eq hq prime_5, Nat.prime_dvd_prime_iff_eq hq prime_11, Nat.prime_dvd_prime_iff_eq hq prime_569] at hd
@@ -212,7 +214,7 @@ theorem prime_1689931 : Nat.Prime 1689931 := by
 theorem prime_1439821213 : Nat.Prime 1439821213 := by
   apply lucas_primality 1439821213 (2 : ZMod 1439821213)
   · change (2 : ZMod 1439821213) ^ 1439821212 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (2 * (3 * (71 * 1689931)))) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_3, Nat.prime_dvd_prime_iff_eq hq prime_71, Nat.prime_dvd_prime_iff_eq hq prime_1689931] at hd
@@ -234,7 +236,7 @@ theorem prime_1439821213 : Nat.Prime 1439821213 := by
 theorem prime_8638927279 : Nat.Prime 8638927279 := by
   apply lucas_primality 8638927279 (6 : ZMod 8638927279)
   · change (6 : ZMod 8638927279) ^ 8638927278 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (3 * 1439821213)) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_3, Nat.prime_dvd_prime_iff_eq hq prime_1439821213] at hd
@@ -253,7 +255,7 @@ theorem prime_8638927279 : Nat.Prime 8638927279 := by
 theorem prime_27506344456337 : Nat.Prime 27506344456337 := by
   apply lucas_primality 27506344456337 (3 : ZMod 27506344456337)
   · change (3 : ZMod 27506344456337) ^ 27506344456336 = 1
-    reduce_mod_char <;> decide
+    reduce_mod_char
   · intro q hq hd
     change q ∣ (2 * (2 * (2 * (2 * (199 * 8638927279))))) at hd
     simp only [hq.dvd_mul, Nat.prime_dvd_prime_iff_eq hq prime_2, Nat.prime_dvd_prime_iff_eq hq prime_199, Nat.prime_dvd_prime_iff_eq hq prime_8638927279] at hd

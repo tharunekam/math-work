@@ -11,13 +11,9 @@ def shifted (t : G) (B : Finset G) : Finset G :=
 private theorem indicator_sum {α : Type*} [DecidableEq α] (S : Finset α)
     (P : α → Prop) [DecidablePred P] :
     (∑ x ∈ S, if P x then 1 else 0) = (S.filter P).card := by
-  induction S using Finset.induction_on with
-  | empty => simp
-  | @insert x S hx ih =>
-    have hn : x ∉ S.filter P := by simp [hx]
-    by_cases hp : P x <;>
-      simp [Finset.filter_insert, hx, hn, hp, ih, Nat.add_comm]
+  simpa using (Finset.sum_filter (s := S) P (fun _ => (1 : ℕ))).symm
 
+omit [Fintype G] in
 private theorem intersection_count (A B : Finset G) (t : G) :
     (A ∩ shifted t B).card = (B.filter (fun b => t + b ∈ A)).card := by
   let good := B.filter (fun b => t + b ∈ A)
@@ -63,7 +59,8 @@ theorem sum_intersections (A B : Finset G) :
           rw [intersection_count, indicator_sum]
     _ = ∑ b ∈ B, ∑ t : G, if t + b ∈ A then 1 else 0 := Finset.sum_comm
     _ = A.card * B.card := by
-      simp only [shifts_for_point, Finset.sum_const, nsmul_eq_mul, Nat.mul_comm B.card A.card]
+      simp only [shifts_for_point, Finset.sum_const, nsmul_eq_mul]
+      exact Nat.mul_comm B.card A.card
 
 /-- Pigeonhole lower bound for a translated window in any finite group in
 additive notation. No commutativity assumption is needed. -/
@@ -77,7 +74,7 @@ theorem exists_large_translate (A B : Finset G) :
     A.card * B.card = ∑ s : G, (A ∩ shifted s B).card := (sum_intersections A B).symm
     _ ≤ ∑ _s : G, (A ∩ shifted t B).card := Finset.sum_le_sum (fun s hs => hmax s hs)
     _ = Fintype.card G * (A ∩ shifted t B).card := by
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      simp [Finset.sum_const, nsmul_eq_mul]
 
 /-- The ceiling form, valid also for empty sets and for modulus one. -/
 theorem zmod_window_ceil (m : ℕ) [NeZero m] (A B : Finset (ZMod m)) :
