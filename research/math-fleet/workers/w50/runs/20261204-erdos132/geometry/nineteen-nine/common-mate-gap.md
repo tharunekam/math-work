@@ -1,0 +1,17 @@
+# A short distance from two penultimate contacts
+
+In the nineteen-site one-rare, nine-distance case with bare eleven-cycle diameter graph and no penultimate edge between outsiders, write D for the diameter and L for the penultimate length. There are eight outsiders. At most eleven old pairs have length L, so twenty L-pairs force an outsider u with at least two L-contacts. The five-site and circle-cap arguments bound the contact count by two and place those two contacts at consecutive old vertices A,B. Every consecutive pair on the bare eleven-cycle has a common diameter mate V.
+
+Put s=AB≤L, h=√(L²−s²/4), and k=√(D²−s²/4). The opposite-side placement of u and V gives uV=h+k>√3 L>L, contradicting the outsider distance bound. Therefore uV=t=k−h>0. Since h≥√3 L/2 and k>√3 D/2,
+
+    t=(D−L)(D+L)/(h+k)<2(D−L)/√3<7(D−L)/6.
+
+The minimum global distance d₁ is at most t. Thus 7(D−L)−6d₁>0.
+
+The eleven-cycle has an induced matching of three diameter edges. The established diameter-direction bound gives 3D²≤4L². With Δ=D²−L², the circle equations imply 9k²≤13h². Consequently 99k<119h, since 119²−13·99²/9=4. Multiplying 109(k−h)<10(k+h) by k−h gives
+
+    109d₁²≤109t²<10Δ.
+
+In ordinary length gaps the first row is [-6,0,0,0,0,0,0,0,7]. In squared-length gaps the second is [-109,0,0,0,0,0,0,0,10]. Both inequalities are strict. The endpoint solver applies them only to the bare eleven-cycle sector. Existing callers of the general convex-cone routine receive empty additional row lists.
+
+CommonMateGap.lean contains three scalar lemmas with explicit hypotheses and no proof holes. Its native checker is pending. The geometric reduction and cone integration are ordinary reasoning pending the complete Lean assembly. Independent review of both inequalities was supplied by the primary-endpoint worker before integration.

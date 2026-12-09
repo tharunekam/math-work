@@ -1,7 +1,7 @@
 'use strict';
 const {feasible} = require('./strict-gap-cone.cjs');
 
-function convexLengthCones(n, rankCount, matched = false) {
+function convexLengthCones(n, rankCount, matched = false, extraGapRows = {}) {
   const V = Array.from({length: n}, (_, i) => i);
   const edge = V.map(() => Array(n).fill(-1));
   let serial = 0;
@@ -139,8 +139,13 @@ function convexLengthCones(n, rankCount, matched = false) {
     });
   }
   function run(domains, budget = 100, includeCertificate = false) {
-    for (const [forms,label] of [[ordinary,'convex-length-cone'],[squared,'squared-negative-type-cone']]) {
+    const systems = [
+      [ordinary, 'convex-length-cone', extraGapRows.ordinary || []],
+      [squared, 'squared-negative-type-cone', extraGapRows.squared || []]
+    ];
+    for (const [forms,label,extraRows] of systems) {
       const rows = constraints(forms,domains);
+      rows.push(...extraRows);
       if (matched) rows.push(...perimeter(domains,forms===squared));
       if (matched && forms === squared) rows.push(...jung(domains));
       const cache = witnesses.get(forms);
