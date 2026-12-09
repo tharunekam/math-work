@@ -20,7 +20,7 @@ def read(path):
 def save(path,value):
     path.write_text(json.dumps(value,indent=2)+"\n",encoding="utf-8")
 kernel = subprocess.check_output(["lean","--version"],text=True).strip()
-assert all(t in kernel for t in ["4.33.1","aarch64-apple-darwin","819816b2e0a3bf405af45ae5c7af2491d8f5bee6"]),kernel
+assert all(t in kernel for t in ["4.33.1","arm64-apple-darwin","819816b2e0a3bf405af45ae5c7af2491d8f5bee6"]),kernel
 closure = read(previous/"closure.json")
 assert closure["pins"] == {"upstream":"d6a95d9db605f422997542f66ec56621c49622c6","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"}
 assert closure["build_exit"] == closure["probe_exit"] == 0
@@ -46,7 +46,9 @@ paths = [out,previous/"terminal",previous/"numerical",previous/"modules"]+[(form
 env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,paths)),LEAN_NUM_THREADS="2")
 records = []
 targets = {"ExplicitRecordUpper":["WilsonUpper.counts_24","WilsonUpper.upper_24","WilsonUpper.counts_25","WilsonUpper.upper_25"],
-           "NextTwoWilsonIntervals":["WilsonUpper.next_two_threshold_intervals","WilsonUpper.exact_count_bases_above_table"]}
+           "NextTwoWilsonIntervals":["WilsonUpper.next_two_threshold_intervals","WilsonUpper.exact_count_bases_above_table"],
+           "Wilson25NumericCore":["Wilson25ModularSearch.check_sound","Wilson25ModularSearch.sound","Wilson25ModularSearch.branches"],
+           "Level25Canonical":["Wilson25Core.no_level25_of_reject","Wilson25Core.wilson_at_24_of_search"]}
 for module, names in targets.items():
     path = source/(module+".lean")
     assert not re.search(rb"(?<!\w)(?:sorry|admit|axiom|unsafe)(?!\w)",path.read_bytes())
