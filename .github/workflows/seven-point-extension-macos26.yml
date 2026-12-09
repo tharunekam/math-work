@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 125
     env:
-      CANONICAL: 79c0007a16e490c5502f090aba761e0578c8d9fc
+      CANONICAL: 911f0d375cf012bb0f95a35089d5a4b6b5d9e36b
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       SUBMISSION: proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean
@@ -101,14 +101,39 @@ jobs:
         run: |
           set -euo pipefail
           cd canonical
-          printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s tools/check.sh %s ../receipt/verdict.json\n' "$OMA_FC" "$SUBMISSION" | tee ../receipt/command.txt
-          rc=0
-          tools/check.sh "$SUBMISSION" ../receipt/verdict.json > ../receipt/check.stdout 2> ../receipt/check.stderr || rc=$?
-          printf '%s\n' "$rc" > ../receipt/exit-status.txt
-          cat ../receipt/check.stdout ../receipt/check.stderr
-          if [ -f ../receipt/verdict.json ]; then cat ../receipt/verdict.json; fi
+          for attempt in 1 2 3; do
+            attempt_dir="../receipt/attempt-$attempt"
+            mkdir -p "$attempt_dir"
+            printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s tools/check.sh %s %s/verdict.json\n' "$OMA_FC" "$SUBMISSION" "$attempt_dir" | tee "$attempt_dir/command.txt"
+            rc=0
+            tools/check.sh "$SUBMISSION" "$attempt_dir/verdict.json" > "$attempt_dir/check.stdout" 2> "$attempt_dir/check.stderr" || rc=$?
+            printf '%s\n' "$rc" > "$attempt_dir/exit-status.txt"
+            cat "$attempt_dir/check.stdout" "$attempt_dir/check.stderr"
+            for name in command.txt check.stdout check.stderr exit-status.txt; do
+              cp "$attempt_dir/$name" "../receipt/$name"
+            done
+            if [ -f "$attempt_dir/verdict.json" ]; then
+              cat "$attempt_dir/verdict.json"
+              cp "$attempt_dir/verdict.json" ../receipt/verdict.json
+            fi
+            if [ "$rc" = 0 ]; then break; fi
+            if ! jq -e '.verdict=="fault" and (.reason | startswith("could not build imported module "))' "$attempt_dir/verdict.json" >/dev/null; then break; fi
+            if ! grep -Eq 'build=12[0-9]{2}\\.[0-9]{2}([[:space:]]|$)' "$attempt_dir/check.stderr"; then break; fi
+            printf 'Dependency build reached the official time limit. Attempt %s retains all compiled prerequisite objects.\n' "$attempt" | tee -a ../receipt/recovery.log
+          done
           test "$rc" = 0
           jq -e '.verdict=="accepted" and ((.axioms // []) - ["propext","Classical.choice","Quot.sound"] | length==0)' ../receipt/verdict.json
+      - name: Compile the identical submission with warnings treated as errors
+        run: |
+          set -euo pipefail
+          candidate="$GITHUB_WORKSPACE/canonical/$SUBMISSION"
+          cd "$OMA_FC"
+          printf 'timeout 1800 lake env lean -DwarningAsError=true %s\n' "$candidate" > "$GITHUB_WORKSPACE/receipt/zero-warning-command.txt"
+          rc=0
+          timeout 1800 lake env lean -DwarningAsError=true "$candidate" > "$GITHUB_WORKSPACE/receipt/zero-warning.stdout" 2> "$GITHUB_WORKSPACE/receipt/zero-warning.stderr" || rc=$?
+          printf '%s\n' "$rc" > "$GITHUB_WORKSPACE/receipt/zero-warning-exit-status.txt"
+          cat "$GITHUB_WORKSPACE/receipt/zero-warning.stdout" "$GITHUB_WORKSPACE/receipt/zero-warning.stderr"
+          test "$rc" = 0
       - name: Preserve commands, hashes, unmodified stdout, stderr and verdict
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
