@@ -55,7 +55,8 @@ function place(pattern,labels,F){
 function candidates(pattern,rec,minPrime=100003){
   const {F,z,labels}=chooseField(rec,minPrime), {plus,minus,times,div,add,sub,scale}=F;
   const {pins,A,B,C,delta,dist,basis}=place(pattern,labels,F);
-  if(pins.length-2*(9-labels.length)<2)throw Error('two-old-spoke criterion does not hold');
+  const forcedOld=pins.length-2*(9-labels.length);
+  if(forcedOld<1)throw Error('an old spoke is not forced');
   const known=new Set(labels), buckets=new Map();
   const key=x=>x.join(',');
   function trial(x,gen){
@@ -81,6 +82,21 @@ function candidates(pattern,rec,minPrime=100003){
           const x=[add(P[0],scale(sub(times(h,u),scale(T,b)),den)),add(P[1],scale(add(times(h,v),scale(T,a)),den))];
           if(dist(x,P)!==labels[f]||dist(x,Q)!==labels[g])throw Error('invalid circle');
           trial(x,{kind:'pair',i,j,f,g,root:T});
+        }
+      }
+      if(forcedOld===1){
+        for(let k=0;k<pins.length;k++){
+          const O=pins[k],proj=plus(times(minus(O[0],P[0]),a),times(minus(O[1],P[1]),b));
+          const h=minus(S,plus(proj,proj));
+          for(let f=0;f<labels.length;f++){
+            const h2=div(minus(times(4,times(S,labels[f])),times(h,h)),delta),t=F.sqrt(h2);
+            for(const sign of t?[1,-1]:[1]){
+              const T=sign===1?t:sub(0,t);
+              const x=[add(O[0],scale(sub(times(h,u),scale(T,b)),den)),add(O[1],scale(add(times(h,v),scale(T,a)),den))];
+              if(dist(x,O)!==labels[f]||dist(x,P)!==dist(x,Q))throw Error('invalid circle and bisector');
+              trial(x,{kind:'mixed',i,j,k,f,root:T});
+            }
+          }
         }
       }
       for(let k=j+1;k<pins.length;k++){
