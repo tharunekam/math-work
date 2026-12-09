@@ -46,8 +46,12 @@ def finite(S,H,p):
     norm=lambda a:a[0]*a[1]%p
     dist=lambda a,b:(a[0]-b[0])*(a[1]-b[1])%p
     NN=list(map(norm,S));Hset=set(H);tri={};pool=set()
+    old={dist(S[i],S[j]) for i,j in combinations(range(5),2)}
     def accept(t):
-        if t not in S and len(Hset|{dist(t,s) for s in S})<=8:pool.add(t)
+        if t in S:return
+        spokes=[dist(t,s) for s in S]
+        if len(set(spokes[:5])-old)==5:return
+        if len(Hset|set(spokes))<=8:pool.add(t)
     for tr in triples:
         i,j,k=tr
         a,b=(S[j][1]-S[i][1])%p,(S[j][0]-S[i][0])%p
