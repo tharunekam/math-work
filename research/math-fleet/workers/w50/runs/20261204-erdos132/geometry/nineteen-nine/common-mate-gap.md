@@ -12,6 +12,12 @@ The eleven-cycle has an induced matching of three diameter edges. The establishe
 
     109d₁²≤109t²<10Δ.
 
-In ordinary length gaps the first row is [-6,0,0,0,0,0,0,0,7]. In squared-length gaps the second is [-109,0,0,0,0,0,0,0,10]. Both inequalities are strict. The endpoint solver applies them only to the bare eleven-cycle sector. Existing callers of the general convex-cone routine receive empty additional row lists.
+In ordinary length gaps the first row is [-6,0,0,0,0,0,0,0,7]. In squared-length gaps the second is [-109,0,0,0,0,0,0,0,10]. Both inequalities are strict. The endpoint solver applies them to the bare eleven-cycle and the two surviving ten-endpoint diagrams. Existing callers of the general convex-cone routine receive empty additional row lists.
 
 CommonMateGap.lean contains three scalar lemmas with explicit hypotheses and no proof holes. Its native checker is pending. The geometric reduction and cone integration are ordinary reasoning pending the complete Lean assembly. Independent review of both inequalities was supplied by the primary-endpoint worker before integration.
+
+## The two ten-endpoint diagrams
+
+For the path diagram 194 and the nine-cycle with a pendant 198, work in the already established sector with no penultimate edge between outsiders. Each outsider has at most two penultimate contacts. Every old endpoint is active, so the cyclic-interval theorem makes a two-contact mask an actual adjacent pair. At most nine old pairs have length L. The twenty-pair lower bound and the nine outsiders force a two-contact outsider.
+
+Every adjacent pair in diagram 198 has a common diameter mate. For diagram 194 the only exceptions are {0,1} and {5,6}. The complete remaining contact catalogue contains 34549 profiles, and every one contains a two-contact mask among {6,12,24,48,192,384,513,768}, each having a common mate. The exhaustive audit retains all old chord masks, including the full mask. Both diameter diagrams have an induced matching of size three, giving the same squared-radius bound. The two gap rows therefore apply throughout both retained ten-endpoint sectors. The catalogue audit and its immutable input reference are recorded in primary-ten-common-mate-audit.json.

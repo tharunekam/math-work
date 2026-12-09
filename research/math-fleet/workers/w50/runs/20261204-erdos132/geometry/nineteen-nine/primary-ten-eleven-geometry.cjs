@@ -22,12 +22,13 @@ function board(n,i){
  });
  for(const [a,b]of pairs)if(!((old[a]>>b)&1)&&(sides[a]>>b&1)&&(sides[b]>>a&1))H.push(idx[a][b]);
  const base=gradeFor(n,D,nineQuartetTable(gram)),support=exactPaletteSupport(n);
- // In the bare eleven-cycle case, twenty penultimate pairs force a
- // two-contact outsider. Its adjacent contacts have a common diameter mate.
- const mateGaps=n===11?{
+ // All three supported diagrams force a two-contact outsider whose pins
+ // have a common diameter mate. See the complete ten-site contact audit
+ // and the odd-cycle argument in common-mate-gap.md.
+ const mateGaps={
   ordinary:[{a:[-6,0,0,0,0,0,0,0,7],strict:true}],
   squared:[{a:[-109,0,0,0,0,0,0,0,10],strict:true}]
- }:{};
+ };
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10,mateGaps),order=arbitraryPriority(n,D);
  const products=trapezoidProducts(n,D,9);
  const baseForms=cones.ordinary.length;
