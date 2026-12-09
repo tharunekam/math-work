@@ -1,0 +1,144 @@
+name: Kernel coverage of all 947556 ten- and eleven-line palettes
+on:
+  push:
+    branches: [research/erdos19-complete-kernel-palettes]
+    paths:
+      - .github/workflows/erdos19-complete-kernel-palettes.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HARNESS: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated Linux Lean release
+        run: bash "$HARNESS/install-lean.sh"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c93507485d0b276bdba9605f4094c92578363fc0
+          persist-credentials: false
+          path: packet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos19.erdos_19/ten-line-census/
+            /research/lefttosolve/Erdos19.erdos_19/eleven-line-census/
+            /research/lefttosolve/Erdos19.erdos_19/support-twelve-kernel-colorings/rank-ten/sources-and-complete-checker-receipts.zip
+            /research/lefttosolve/Erdos19.erdos_19/support-twelve-kernel-colorings/rank-eleven/sources-and-complete-checker-receipts.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          persist-credentials: false
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19Packed.lean
+            /research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+      - name: Authenticate both original corpora, color codes and all four Lean dependencies
+        run: |
+          python -I "$HARNESS/complete-palette.py" prepare --kernel "$KERNEL" --stage inputs
+          tar --zstd -cf inputs.tar.zst inputs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: palette-inputs
+          path: inputs.tar.zst
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: preparation-diagnostics
+          path: inputs/deps/
+  shard:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [10, 11]
+        index: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated Linux Lean release
+        run: bash "$HARNESS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: palette-inputs
+      - name: Kernel-check all records in the consecutive interval and join their declarations
+        env:
+          RANK: ${{ matrix.rank }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          tar --zstd -xf inputs.tar.zst
+          python -I "$HARNESS/complete-palette.py" shard --kernel "$KERNEL" --stage part --rank "$RANK" --index "$INDEX"
+          tar --zstd -cf "rank-$RANK-shard-$INDEX.tar.zst" -C part .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rank-${{ matrix.rank }}-shard-${{ matrix.index }}
+          path: rank-*.tar.zst
+          compression-level: 0
+          retention-days: 30
+      - name: Archive partial kernel diagnostics after a failure
+        if: failure()
+        run: |
+          if test -d part; then tar --zstd --exclude='*.olean' -cf partial.tar.zst -C part .; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: partial-rank-${{ matrix.rank }}-shard-${{ matrix.index }}
+          path: partial.tar.zst
+  join:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated Linux Lean release
+        run: bash "$HARNESS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: palette-inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rank-${{ matrix.rank }}-shard-*
+          path: bundles
+          merge-multiple: true
+      - name: Check the full aggregate theorem and signed-off page and module hashes
+        env:
+          RANK: ${{ matrix.rank }}
+        run: |
+          set -euo pipefail
+          tar --zstd -xf inputs.tar.zst
+          for idx in 0 1 2 3; do
+            mkdir -p "shards/$idx"
+            tar --zstd -xf "bundles/rank-$RANK-shard-$idx.tar.zst" -C "shards/$idx"
+          done
+          python -I "$HARNESS/complete-palette.py" join --kernel "$KERNEL" --stage final --rank "$RANK"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-palette-theorem-rank-${{ matrix.rank }}
+          path: |
+            final/complete-receipt.json
+            final/E19Complete*
+            inputs/provenance.json
+            inputs/deps/dependencies.json
+          retention-days: 30
