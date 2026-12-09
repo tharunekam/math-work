@@ -1,0 +1,4 @@
+import ResidualSixFinsetFourCases4d7f
+#print axioms ResidualEffectiveBound.six_prime_finset_four_cases_iff
+#print axioms ResidualEffectiveBound.six_prime_four_cases_iff
+#print axioms ResidualEffectiveBound.six_prime_list_of_finset
