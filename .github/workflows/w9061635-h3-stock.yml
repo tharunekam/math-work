@@ -1,0 +1,124 @@
+name: Verify the exact Wilson H3 CRT reduction with the stock checker
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-h3-stock.yml']
+permissions:
+  contents: write
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PYTHONUTF8: '1'
+      HARNESS_PIN: 1da7bfb2249a83a17ced927a9070c9b6cd1e48c9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1da7bfb2249a83a17ced927a9070c9b6cd1e48c9
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/
+            /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Prepare exact source and checker receipt directories
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -m py_compile worker/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/verify_stock.py
+      - name: Preserve current public filing responses for the prospective target
+        continue-on-error: true
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 011441f1e7a48845896ec6527c08d583be64330e
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact stock Linux Lean release
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          sudo apt-get update -qq
+          sudo apt-get install -y zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          compiler="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$compiler" >> "$GITHUB_PATH"
+          "$compiler/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 > results/lean-archive.sha256
+      - name: Install the catalogue-pinned Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum -c -
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json
+          import pathlib
+          import subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Run the unchanged stock checker and exact statement guard
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/verify_stock.py
+      - name: Preserve complete source and checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-H3-stock-${{ github.sha }}
+          path: |
+            results/
+            audit-results/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: always()
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/native-receipts/
+      - name: Commit original native verdicts and public filing observations
+        if: always()
+        run: |
+          set -euo pipefail
+          output="research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/native-receipts/$GITHUB_RUN_ID"
+          mkdir -p "evidence/$output"
+          if test -d results; then cp -R results "evidence/$output/"; fi
+          if test -d audit-results; then cp -R audit-results "evidence/$output/"; fi
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd evidence
+          git add -- "$output"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'A059958: preserve exact stock H3 candidate output and filing observations'
+          for attempt in $(seq 1 32); do
+            if git pull --rebase --no-tags origin research/math-fleet/w9061635 && git push origin HEAD:refs/heads/research/math-fleet/w9061635; then exit 0; fi
+            sleep 2
+          done
+          exit 1
