@@ -22,7 +22,8 @@ theorem unit_localized_square_principal {R S:Type*} [CommRing R] [IsDedekindDoma
     | h₂ I hi=>
       intro _
       rw [Ideal.isUnit_iff.mp hi]
-      infer_instance
+      refine ⟨1,?_⟩
+      simp
     | h₃ A P ha hp ih=>
       intro e
       have mapP:P.map f=⊤:=top_le_iff.mp (by rw [←e,Ideal.map_mul];exact Ideal.mul_le_left)
@@ -78,7 +79,7 @@ theorem localization_kernel_square {R S:Type*} [CommRing R] [IsDedekindDomain R]
   have top:J.map f=⊤:=by
     rw [←Ideal.one_eq_top]
     apply mul_left_cancel₀ nzI
-    calc (I.val.map f)*(J.map f)=(I.val*J).map f:=(Ideal.map_mul f).symm
+    calc (I.val.map f)*(J.map f)=(I.val*J).map f:=by rw [Ideal.map_mul]
          _=(Ideal.span {a}).map f:=by rw [←pair]
          _=I.val.map f:=by rw [Ideal.map_span,Set.image_singleton,←ag]
          _=(I.val.map f)*1:=(mul_one _).symm
