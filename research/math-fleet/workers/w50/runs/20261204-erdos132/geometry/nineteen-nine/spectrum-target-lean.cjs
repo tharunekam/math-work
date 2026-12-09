@@ -112,8 +112,7 @@ function emit(equations, namespace) {
       '  simp only [target, eval_add, eval_mul, eval_constant,',
       Array.from({length: record.colors}, (_, i) =>
         '    key_value (by decide : ' + record.colors + ' ≤ 8) x (' + i + ' : Fin ' + record.colors + ')')
-        .join(',\n') + ']',
-      '  norm_num <;> ring', '',
+        .join(',\n') + '] <;> norm_num <;> ring', '',
       'theorem forced (p : Fin ' + record.sites + ' → Plane) (hp : Function.Injective p)',
       '    (x : Fin ' + record.colors + ' → ℝ) (hx : Function.Injective x)',
       '    (measured : ∀ i j, i < j → sqDist (p i) (p j) =',

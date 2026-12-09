@@ -236,8 +236,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
@@ -461,8 +460,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
@@ -741,8 +739,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
@@ -996,8 +993,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
@@ -1286,8 +1282,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
@@ -1546,8 +1541,7 @@ theorem target_value (x : Fin 7 → ℝ) :
     key_value (by decide : 7 ≤ 8) x (3 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (4 : Fin 7),
     key_value (by decide : 7 ≤ 8) x (5 : Fin 7),
-    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)]
-  norm_num <;> ring
+    key_value (by decide : 7 ≤ 8) x (6 : Fin 7)] <;> norm_num <;> ring
 
 theorem forced (p : Fin 7 → Plane) (hp : Function.Injective p)
     (x : Fin 7 → ℝ) (hx : Function.Injective x)
