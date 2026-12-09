@@ -4,7 +4,7 @@ This submission reduces `OMA.R_oeis_a059958_R1_H2_R1.H3` through the new file `r
 
 ## Discharged mathematical work
 
-The source proves the ordered CRT cut construction, a finite-rank cyclic-residue lemma, an ordered bucket argument, the resulting short-root construction, and a uniform restriction on any first record. For disjoint finite prime sets `T` and `B`, write `k = T.card`, `C = ∏ p ∈ B, (p - 1)`, and `m * (m + 1) = (∏ p ∈ T, p) * q`. If `2 ≤ k`, `C ≤ k`, and no earlier consecutive product has `k + B.card` distinct prime factors, the proved restriction is `(k / C) * q ≤ m`. This applies uniformly to every choice of the two prime sets.
+The source proves the ordered CRT cut construction, a finite-rank cyclic-residue lemma, an ordered bucket argument, the resulting short-root construction, and a uniform restriction on any first record. For disjoint finite prime sets `T` and `B`, write `k = T.card`, `C = ∏ p ∈ B, (p - 1)`, and `m * (m + 1) = (∏ p ∈ T, p) * q`. If `2 ≤ k`, `C ≤ k`, and no earlier consecutive product has at least `k + B.card` distinct prime factors, the proved restriction is `(k / C) * q ≤ m`. This applies uniformly to every choice of the two prime sets.
 
 The source also proves explicit consecutive-product witnesses for every level from 24 through 34. It discharges the entire region above each corresponding upper witness. The eleven upper endpoints, in level order, are
 
@@ -27,7 +27,7 @@ The source also proves explicit consecutive-product witnesses for every level fr
 - `OMA.R_oeis_a059958_R1_H2_R1_H3_R1.H1` covers the eleven bounded intervals for levels 24 through 34, under the proved uniform cofactor restrictions.
 - `OMA.R_oeis_a059958_R1_H2_R1_H3_R1.H2` covers all levels at least 35 under those same restrictions.
 
-The root conjecture and these two child obligations remain open. The reduction contains the complete proofs of its CRT, rank, bucket, cofactor, and explicit-witness assertions.
+Completing the conjecture requires proofs of these two children. The reduction contains the complete proofs of its CRT, rank, bucket, cofactor, and explicit-witness assertions.
 
 ## Verification
 
