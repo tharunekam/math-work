@@ -11,7 +11,9 @@ noncomputable section
 theorem tail_normalized_monic {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (u:R)
     (v:Rˣ) (hv:(v:R)=quinticLead P u) :
     (C (↑v⁻¹:R)*quinticTail P u).Monic ∧ (C (↑v⁻¹:R)*quinticTail P u).natDegree=5 := by
-  have cf:(quinticTail P u).coeff 5=quinticLead P u:=by simp [quinticTail,quinticLead]
+  have cf : (quinticTail P u).coeff 5 = quinticLead P u := by
+    simp only [quinticTail, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+    norm_num [quinticLead]
   have deg:(quinticTail P u).natDegree=5:=natDegree_eq_of_le_of_coeff_ne_zero
     (by unfold quinticTail;compute_degree!) (by rw [cf,←hv];exact v.ne_zero)
   have lc:(quinticTail P u).leadingCoeff=(v:R):=by rw [leadingCoeff,deg,cf,←hv]
@@ -48,7 +50,7 @@ theorem lift_simple_roots {R k ι:Type*} [CommRing R] [IsDomain R] [Field k] [Fi
 theorem monic_factor_from_distinct_roots {R ι:Type*} [CommRing R] [IsDomain R] [Fintype ι]
     (P:R[X]) (mon:P.Monic) (e:ι→R) (inj:Function.Injective e)
     (he:∀j,P.eval (e j)=0) (deg:P.natDegree=Fintype.card ι) :
-    P=∏j:ι,X-C (e j) := by
+    P = Finset.univ.prod (fun j : ι => X - C (e j)) := by
   classical
   let E:ι↪R:=⟨e,inj⟩
   let U:=Finset.univ.map E
@@ -70,7 +72,7 @@ theorem moved_tail_splits {R k:Type*} [CommRing R] [IsDomain R] [Field k]
     (deriv:∀j,(P.map q).derivative.eval (E j)≠0) (u:R) (zero:q u=0) :
     ∃(v:Rˣ) (e:Fin 5→R), (v:R)=quinticLead P u ∧
       (∀j,q (e j)=E j) ∧ Function.Injective e ∧
-      quinticTail P u=C (v:R)*(∏j:Fin 5,X-C (e j)) := by
+      quinticTail P u=C (v:R)*Finset.univ.prod (fun j : Fin 5 => X - C (e j)) := by
   obtain ⟨v,hv,red⟩:=normalized_tail q P mon deg u zero
   obtain ⟨mono,dgr⟩:=tail_normalized_monic P u v hv
   let Q:=C (↑v⁻¹:R)*quinticTail P u
@@ -81,7 +83,7 @@ theorem moved_tail_splits {R k:Type*} [CommRing R] [IsDomain R] [Field k]
   refine ⟨v,e,hv,er,ie,?_⟩
   calc quinticTail P u=C (v:R)*Q:=by
          dsimp [Q];rw [←mul_assoc,←map_mul,Units.mul_inv,C_1,one_mul]
-       _=C (v:R)*(∏j:Fin 5,X-C (e j)):=by rw [fac]
+       _=C (v:R)*Finset.univ.prod (fun j : Fin 5 => X - C (e j)):=by rw [fac]
 
 #print axioms tail_normalized_monic
 #print axioms lift_simple_roots

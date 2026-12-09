@@ -19,7 +19,8 @@ theorem cyclotomic_five_uniformizer (zeta u : R)
   have identity : 5 * (zeta * (zeta ^ 2 - zeta + 1)) = -(zeta - 1) ^ 4 := by
     linear_combination cyclotomic
   rw [← uniformizer] at identity
-  convert identity using 1 <;> ring
+  convert identity using 1
+  ring
 
 def freyDerivativeFactor (A B beta x fiveFactor u : R) : R :=
   fiveFactor * (-6 * B + 3 * beta ^ 5 * u ^ 2 * x +
@@ -46,7 +47,7 @@ theorem real_root_quotient_residue
     {R k : Type*} [CommRing R] [CommRing k]
     (red : R →+* k) (zeta : R) (specialization : red zeta = 1) :
     red (zeta * (zeta + 1)) = 2 := by
-  simp [specialization, map_ofNat]
+  norm_num [specialization]
 
 #print axioms real_root_tame_uniformizer
 #print axioms cyclotomic_five_uniformizer
