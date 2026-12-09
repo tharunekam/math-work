@@ -1,0 +1,108 @@
+name: Verify Wilson CRT record spacing and both supersingular elliptic quotient maps
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-wilson-short-crt-and-even-x.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: c5c471d886baa7a9352a95bb979a72dad89ec3e2
+          path: proofs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/FreyEllipticQuotients.lean
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/EvenXFreyEllipticQuotients.lean
+            /research/math-fleet/workers/w47/runs/wilson-crt-spacing/ShortGap.lean
+            /research/math-fleet/workers/w47/runs/wilson-crt-spacing/OddShortGap.lean
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/even-x-frey-field-counts.js
+            /research/math-fleet/workers/w47/runs/beal-cm-assist/even-x-frey-field-counts.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check every even-X finite-field fibre through degree sixteen
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          node "proofs/research/math-fleet/workers/w47/runs/beal-cm-assist/even-x-frey-field-counts.js" > results/even-x.json
+          diff -u "proofs/research/math-fleet/workers/w47/runs/beal-cm-assist/even-x-frey-field-counts.json" results/even-x.json
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore the pinned catalog Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get Mathlib.Algebra.BigOperators.Associated Mathlib.Data.Finset.Card Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.Prime.Basic Mathlib.Algebra.Group.Nat.Even Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the two CRT witness bounds and the two even-X quotient maps
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, time
+          root = pathlib.Path.cwd()
+          formal, results = root/"formal", root/"results"
+          directories = {"FreyEllipticQuotients":"research/math-fleet/workers/w47/runs/beal-cm-assist/","EvenXFreyEllipticQuotients":"research/math-fleet/workers/w47/runs/beal-cm-assist/","ShortGap":"research/math-fleet/workers/w47/runs/wilson-crt-spacing/","OddShortGap":"research/math-fleet/workers/w47/runs/wilson-crt-spacing/"}
+          pins = {"FreyEllipticQuotients":"44850f84ac46b41b30bdf1eb2b85db064a415cdc","EvenXFreyEllipticQuotients":"bf8c119775ff5581470a36233b3f50b0b7f18717","ShortGap":"1794f3c01e1bcd82e6afeda4a908f467dfda0c41","OddShortGap":"2db1e5dfb2f36f0511fbae8150bbe119b65b45fe"}
+          version = (results/"lean-version.txt").read_text().strip()
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          expected = {"FreyEllipticQuotients":5,"EvenXFreyEllipticQuotients":5,"ShortGap":4,"OddShortGap":3}
+          reports = []
+          for name, blob in pins.items():
+              data = (root/"proofs"/directories[name]/(name+".lean")).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob
+              assert not re.search(rb"\b(sorry|admit|native_decide|axiom|unsafe)\b", data)
+              (formal/(name+".lean")).write_bytes(data)
+              (results/(name+".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean")/(name+".olean")
+              (formal/output).parent.mkdir(parents=True,exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M6800","-DwarningAsError=true","-o",str(output),name+".lean"]
+              start = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results/(name+".log")).write_bytes(run.stdout)
+              audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+              audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
+              valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
+              valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
+              report = {"name":name,"source_pin":"c5c471d886baa7a9352a95bb979a72dad89ec3e2","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              reports.append(report)
+              (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
+              print(name,run.returncode,valid,log,flush=True)
+          if not all(report["valid"] for report in reports):
+              raise SystemExit(1)
+          PY
+      - name: Preserve all source modules, theorem audits and counts on eight finite fields
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-Wilson-short-CRT-and-even-X
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
