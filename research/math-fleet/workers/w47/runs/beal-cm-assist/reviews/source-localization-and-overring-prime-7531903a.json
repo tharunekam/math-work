@@ -1,0 +1,79 @@
+{
+  "source_commit": "7531903ac9126df062ac950e2e0cfcf60f3dbd13",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "native_run": 48322782662,
+  "native_status": "PENDING",
+  "source_identity": {
+    "FiveSourcePointLocalization": {
+      "git_blob": "6c1a994ba14166784b9fb3cdfcf0527f7b5d3ff9",
+      "sha256": "f20a947396c45c49a36434a44466305c05708d4b05983527a28bbfd3eacbfce4"
+    },
+    "FiveOverringPrimeExistence": {
+      "git_blob": "7b97c4aef8f16c03f34a41275e5e74773cb598f9",
+      "sha256": "498cebca9f62b181f61278cd922a739d785acbb6bc454c9a7c484188b28f6f32"
+    }
+  },
+  "review": {
+    "FiveSourcePointLocalization": {
+      "mathematical_result": "The valuation maximal ideal contracts to a proper prime containing the actual evaluation point ideal. Maximality forces equality. Every source-local denominator therefore has valuation exactly one, and the IsLocalization.surj fraction equation proves regularity of every localized value.",
+      "api_findings": "The supplied valuation ring membership, ideal comap, maximality, and localization-surjectivity directions match the pinned APIs. The two chosen point generators occur in the definition of pointIdeal in the same order. No definite source defect found."
+    },
+    "FiveOverringPrimeExistence": {
+      "mathematical_result": "The normalization lies in the valuation ring because the coefficient image is regular and the valuation ring is integrally closed. Pulling back its maximal ideal constructs a prime of the actual overring. Its contraction is p. Injectivity of the coefficient map and p.ne_bot force the constructed prime to be nonzero.",
+      "definite_repair": {
+        "location": "square, after Subtype.ext",
+        "old": "exact IsScalarTower.algebraMap_apply R S L r",
+        "new": "exact (IsScalarTower.algebraMap_apply R S L r).symm",
+        "reason": "The pinned theorem equates the direct map with the composite. The goal has the composite on its left."
+      },
+      "explicit_middle_ring_repair": {
+        "old": "simpa only [IsScalarTower.algebraMap_apply] using",
+        "new": "simpa only [← IsScalarTower.algebraMap_apply R S L] using",
+        "reason": "Fixes the middle ring explicitly and contracts the nested map in the congrArg equality."
+      }
+    }
+  },
+  "pinned_api_evidence": [
+    {
+      "path": "Mathlib/Algebra/Algebra/Tower.lean",
+      "line": 131,
+      "signature": "algebraMap_apply (x : R) : algebraMap R A x = algebraMap S A (algebraMap R S x)"
+    },
+    {
+      "path": "Mathlib/RingTheory/Localization/Defs.lean",
+      "line": 133,
+      "signature": "surj : ∀ z : S, ∃ x : R × M, z * algebraMap R S x.2 = algebraMap R S x.1"
+    },
+    {
+      "path": "Mathlib/RingTheory/Valuation/ValuationSubring.lean",
+      "line": 882,
+      "signature": "mem_maximalIdeal_iff {a : v.valuationSubring} : a ∈ IsLocalRing.maximalIdeal v.valuationSubring ↔ v a < 1"
+    },
+    {
+      "path": "Mathlib/RingTheory/IntegralClosure/IntegrallyClosed.lean",
+      "line": 150,
+      "signature": "integralClosure_le_iff {T : Subring A} [IsIntegrallyClosedIn T A] : (integralClosure R A).toSubring ≤ T ↔ ∀ r, algebraMap R A r ∈ T"
+    },
+    {
+      "path": "Mathlib/RingTheory/DedekindDomain/AdicValuation.lean",
+      "line": 484,
+      "signature": "Algebra R (valuationSubringAtPrime K v), IsScalarTower R (valuationSubringAtPrime K v) K, IsDedekindDomain and IsLocalization v.asIdeal.primeCompl instances"
+    },
+    {
+      "path": "Mathlib/RingTheory/Localization/AtPrime/Basic.lean",
+      "line": 171,
+      "signature": "under_maximalIdeal (S) (I) : (IsLocalRing.maximalIdeal S).under R = I"
+    },
+    {
+      "path": "Mathlib/RingTheory/Ideal/Maps.lean",
+      "line": 166,
+      "signature": "comap_comap (f) (g) : (I.comap g).comap f = I.comap (g.comp f)"
+    },
+    {
+      "path": "Mathlib/RingTheory/Ideal/Maps.lean",
+      "line": 460,
+      "signature": "comap_bot_of_injective (f) (hf : Function.Injective f) : Ideal.comap f ⊥ = ⊥"
+    }
+  ],
+  "source_edits": false
+}
