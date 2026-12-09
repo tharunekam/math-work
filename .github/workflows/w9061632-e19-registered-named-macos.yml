@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 180
     env:
       BASE: 7029e4297cb049f737f6b91b53cc5fdaa52c939e
-      CANDIDATE: 7cc0596e7632a28b5c05221f0bfe018b5cef1810
+      CANDIDATE: 08a0bfcd534135cf79f010171146779bfbfeb1ad
       LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -21,7 +21,7 @@ jobs:
           path: canonical
           repository: tharunekam/open-math-agents
           ref: submit/w9061632-e19-support12-critical-reduction
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -45,11 +45,12 @@ jobs:
           set -euo pipefail
           mkdir -p result
           test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
-          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD^)" = '7cc0596e7632a28b5c05221f0bfe018b5cef1810'
+          test "$(git -C canonical rev-parse HEAD^^)" = "$BASE"
           git -C canonical diff --name-status "$BASE" HEAD | tee result/files.txt
           test "$(git -C canonical diff --name-only "$BASE" HEAD)" = 'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.lean'
-          test "$(git -C canonical hash-object 'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.lean')" = '03d9de4256da798508ceed0840beb5266b5ea05a'
-          echo '57a00590ae6e602bfbe77f26d3d5aab66a48ae4a160c641c25c0f56726dc32ce  canonical/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.lean' | shasum -a 256 -c - | tee result/candidate.sha256
+          test "$(git -C canonical hash-object 'reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.lean')" = '4d2af9cb334c0ae2f5ba196359fce3133a22ba19'
+          echo 'f402e815692ff328a5e4eb89cd83a76778c13f55355bfde431d69cd3c4811367  canonical/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.R1.lean' | shasum -a 256 -c - | tee result/candidate.sha256
           test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
           test "$(git -C canonical rev-parse HEAD:tools/leanfast.py)" = b83ad35b2e8b11f58c03521870ddc55d6b7c14fd
           test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
