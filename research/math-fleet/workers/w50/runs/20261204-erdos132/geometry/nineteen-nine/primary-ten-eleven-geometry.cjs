@@ -7,6 +7,7 @@ const {exactPaletteSupport}=require('./exact-subset-palette-matching.cjs');
 const {directionSystem}=require('./diameter-direction-chords.cjs');
 const {convexLengthCones}=require('./convex-length-cones.cjs');
 const {arbitraryPriority}=require('./primary-diameter-shell.cjs');
+const {trapezoidProducts}=require('./trapezoid-products.cjs');
 
 function board(n,i){
  if(n!==10&&n!==11)throw Error('ten or eleven endpoints required');
@@ -22,6 +23,7 @@ function board(n,i){
  for(const [a,b]of pairs)if(!((old[a]>>b)&1)&&(sides[a]>>b&1)&&(sides[b]>>a&1))H.push(idx[a][b]);
  const base=gradeFor(n,D,nineQuartetTable(gram)),support=exactPaletteSupport(n);
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10),order=arbitraryPriority(n,D);
+ const products=trapezoidProducts(n,D,9);
  const baseForms=cones.ordinary.length;
  function withSignature(signature){
   if(n!==10)throw Error('contact labels use ten-site indexing');
@@ -50,6 +52,8 @@ function board(n,i){
    const r=base({m:n,w:D,seed});if(!r.ok)return r;
    const p=support(r.domains);if(!p.ok)return p;
    if(p.changed){seed=r.domains;continue;}
+   const t=products.test(r.domains);if(!t.ok)return t;
+   if(t.changed){seed=r.domains;continue;}
    const a=angles.test(r.domains);if(!a.ok)return a;
    const c=cones.run(r.domains);if(!c.ok)return c;
    return r;

@@ -27,6 +27,7 @@ function tablesFor(ranks) {
 }
 
 function trapezoidProducts(n, diameters, ranks) {
+  if (!Number.isInteger(ranks) || ranks < 2 || ranks > 9) throw Error("two to nine ranks required");
   const index = Array.from({length: n}, () => Array(n).fill(-1));
   let serial = 0;
   for (let a = 0; a < n; a++) {
