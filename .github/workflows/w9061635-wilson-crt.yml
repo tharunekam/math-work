@@ -1,19 +1,22 @@
-name: Check Wilson prime-product CRT descent and cofactor bound
+name: Check the repaired Wilson CRT descent and reflected prime-prefix verification
 on:
   push:
     branches: [research/math-fleet/w9061635]
     paths: ['.github/workflows/w9061635-wilson-crt.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   stock:
     runs-on: windows-latest
-    timeout-minutes: 140
+    timeout-minutes: 240
     defaults:
       run:
         shell: bash
     env:
       PYTHONUTF8: '1'
+      MATH_LANE: crt
+      MATH_SOURCE_PIN: 780fe534fd6cccd236834a6724091962528e313a
+      CANONICAL_PIN: 7779b2a26c130619b022534a2c01b42bcd878432
     steps:
       - name: Preserve original source bytes
         run: |
@@ -25,12 +28,14 @@ jobs:
           python-version: '3.12'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 58f0d79fb103174a6c00be44c8f9dacb63c1f2cf
+          ref: 780fe534fd6cccd236834a6724091962528e313a
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w9061635/verification/record-upper-bounds/crt/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/*.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ac1161ab4eebeb018a98e47c00851719222e3388
@@ -39,6 +44,27 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w47/runs/wilson-crt-spacing/ShortGap.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/native-receipts/
+      - name: Configure durable individual receipts
+        run: |
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 7779b2a26c130619b022534a2c01b42bcd878432
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -84,8 +110,10 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Compile prime-product descent proofs, retaining every native verdict
-        run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/crt/check_crt.py
+      - name: Prepare the canonically pinned Wilson ancestor library
+        run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/prepare_pinned_ancestors.py
+      - name: Compile both CRT routes and retain every actual native verdict
+        run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/check_current_native.py
       - name: Preserve module command lines, original output and digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
