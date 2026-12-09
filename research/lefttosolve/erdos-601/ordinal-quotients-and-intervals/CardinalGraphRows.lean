@@ -2,6 +2,8 @@ import SmallCardinalUnions
 import CardinalReservoirs
 import RowInteraction
 
+/-! # Cardinality bounds on connected components -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

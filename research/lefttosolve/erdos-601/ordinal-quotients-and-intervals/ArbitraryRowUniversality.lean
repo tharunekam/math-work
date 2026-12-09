@@ -1,5 +1,7 @@
 import MixedRowWidths
 
+/-! # Universal crossing graphs for arbitrary row widths -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Cardinal

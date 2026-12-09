@@ -1,6 +1,8 @@
 import ConnectedPortRows
 import HomogeneousPairs
 
+/-! # Components incident to external edges -/
+
 namespace OrdinalRay
 
 open SimpleGraph Set

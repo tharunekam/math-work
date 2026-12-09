@@ -2,6 +2,8 @@ import LimitComponentPartitions
 import Mathlib.SetTheory.Cardinal.Pigeonhole
 import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
+/-! # Point colorings obtained from cofinal subsets -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

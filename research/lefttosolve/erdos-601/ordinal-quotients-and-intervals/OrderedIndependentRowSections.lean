@@ -1,5 +1,7 @@
 import PrescribedRowProfiles
 
+/-! # Independent row sections retaining their order type -/
+
 namespace OrdinalRay
 
 open Set Cardinal Ordinal SimpleGraph

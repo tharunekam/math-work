@@ -1,5 +1,7 @@
 import PrincipalChromaticObstructions
 
+/-! # Disjoint finite chromatic obstructions in induced suborders -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal SimpleGraph Set

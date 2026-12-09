@@ -1,6 +1,8 @@
 import SuccessorStar
 import UncountablePartCriterion
 
+/-! # Reduction of the ordinal graph partition classification -/
+
 namespace OrdinalRay
 
 open Ordinal Erdos601 SimpleGraph

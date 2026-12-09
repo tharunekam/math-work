@@ -2,6 +2,8 @@ import ForestOrderStructure
 import DominatingCliquePartition
 import Mathlib.Order.Antichain
 
+/-! # Antichain partitions in finite-ancestor forests -/
+
 namespace OrdinalRay
 
 open Erdos601 Ordinal Set SimpleGraph

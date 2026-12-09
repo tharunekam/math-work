@@ -1,6 +1,8 @@
 import OrdinalForestLabels
 import ForestAntichainPartition
 
+/-! # Partitions induced by finite ordinal labels -/
+
 namespace OrdinalRay
 
 open Ordinal Cardinal Set SimpleGraph Erdos601

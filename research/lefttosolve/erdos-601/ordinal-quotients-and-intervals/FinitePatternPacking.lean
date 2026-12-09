@@ -1,5 +1,7 @@
 import FiniteRowIndependentFamilies
 
+/-! # Packing finite patterns of fixed cardinality -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Cardinal

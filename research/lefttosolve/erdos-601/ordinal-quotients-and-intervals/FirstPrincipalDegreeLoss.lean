@@ -1,6 +1,8 @@
 import TransfiniteDegreePruning
 import PrincipalDegreeThresholds
 
+/-! # The first loss of degree under pruning -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal SimpleGraph Set

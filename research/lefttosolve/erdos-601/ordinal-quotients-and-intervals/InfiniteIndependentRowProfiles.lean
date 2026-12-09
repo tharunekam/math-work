@@ -1,5 +1,7 @@
 import FullFiniteRowIndependence
 
+/-! # Profiles of infinite independent row families -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

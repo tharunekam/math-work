@@ -1,6 +1,8 @@
 import LocallyCountableOrdinals
 import OrdinalClassificationReduction
 
+/-! # The locally countable ordinal partition relation -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

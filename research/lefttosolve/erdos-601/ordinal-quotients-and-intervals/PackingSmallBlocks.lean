@@ -1,5 +1,7 @@
 import CardinalBlockSchedule
 
+/-! # Disjoint packing outside small forbidden sets -/
+
 namespace OrdinalRay
 
 open Cardinal Set

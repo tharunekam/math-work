@@ -1,5 +1,7 @@
 import BoundedForestUniversality
 
+/-! # Finite-height branching trees in rayless counterexamples -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

@@ -1,6 +1,8 @@
 import UncountableReservoirs
 import RowInteraction
 
+/-! # Independent sets across uncountable rows -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

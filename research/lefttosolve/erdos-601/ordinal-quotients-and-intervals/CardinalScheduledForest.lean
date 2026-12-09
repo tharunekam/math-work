@@ -1,5 +1,7 @@
 import RegularCardinalDegreeCore
 
+/-! # Embedding scheduled forests into degree layers -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Ordinal Cardinal

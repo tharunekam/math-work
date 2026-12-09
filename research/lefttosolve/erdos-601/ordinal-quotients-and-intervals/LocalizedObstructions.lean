@@ -1,5 +1,7 @@
 import CardinalRemainderClassification
 
+/-! # Localizing obstructions in ordinal suborders -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph Set

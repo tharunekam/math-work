@@ -1,6 +1,8 @@
 import SparseGraphPartition
 import DegreeThresholds
 
+/-! # Continuity of degree thresholds at uncountable cardinals -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601

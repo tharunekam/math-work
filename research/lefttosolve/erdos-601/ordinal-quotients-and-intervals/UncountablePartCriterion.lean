@@ -1,6 +1,8 @@
 import CountableTailClosure
 import ShortTailGraphReflection
 
+/-! # The uncountable quotient criterion at limit ordinals -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601

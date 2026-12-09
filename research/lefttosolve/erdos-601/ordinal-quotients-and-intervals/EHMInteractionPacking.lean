@@ -1,6 +1,8 @@
 import DisjointWitnessPacking
 import EHMInteractionCliques
 
+/-! # Packing row-interaction cliques at the Erdős–Hajnal–Milner boundary -/
+
 namespace OrdinalRay
 
 open Set Cardinal Ordinal SimpleGraph

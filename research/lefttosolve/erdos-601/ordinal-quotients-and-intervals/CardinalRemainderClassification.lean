@@ -2,6 +2,8 @@ import CardinalPositiveTail
 import IsolatedPrefixSpectrum
 import RayMapEmbedding
 
+/-! # Partition relations with small neighborhood unions -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

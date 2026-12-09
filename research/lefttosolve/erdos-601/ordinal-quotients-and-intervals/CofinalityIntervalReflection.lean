@@ -4,6 +4,8 @@ import ShortTailGraphReflection
 import GraphRows
 import Mathlib.SetTheory.Cardinal.Regular
 
+/-! # Reflection on intervals controlled by cofinality -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

@@ -2,6 +2,8 @@ import RaylessFiniteDegree
 import RegularCardinalDegreeCore
 import Mathlib.SetTheory.Ordinal.FixedPointApproximants
 
+/-! # Transfinite pruning by internal degree -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

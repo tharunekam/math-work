@@ -1,6 +1,8 @@
 import LargeShortComponents
 import DegreeThresholds
 
+/-! # Degree thresholds for principal ordinal targets -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal SimpleGraph Erdos601 Set

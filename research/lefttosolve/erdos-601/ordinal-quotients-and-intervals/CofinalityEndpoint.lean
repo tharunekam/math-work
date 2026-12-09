@@ -1,6 +1,8 @@
 import CofinalityIntervalReflection
 import RestrictedLexRows
 
+/-! # Bounds at the initial-ordinal cofinality endpoint -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

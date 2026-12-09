@@ -1,6 +1,8 @@
 import ForestPrefixCode
 import ForestAntichainPartition
 
+/-! # Ordinal partitions in the tree of finite words -/
+
 namespace OrdinalRay
 
 open Ordinal Erdos601 SimpleGraph Set

@@ -1,5 +1,7 @@
 import SeparatedChromaticObstructions
 
+/-! # Vertex-critical chromatic obstructions -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph

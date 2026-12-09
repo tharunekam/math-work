@@ -1,6 +1,8 @@
 import NatLexSubsetType
 import GraphRows
 
+/-! # Reflection from omega-fold ordinal products -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph

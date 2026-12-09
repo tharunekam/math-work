@@ -1,6 +1,8 @@
 import InducedMatchingObstructions
 import UncountableFinitePatternPacking
 
+/-! # Cardinal vertex covers and induced matchings -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

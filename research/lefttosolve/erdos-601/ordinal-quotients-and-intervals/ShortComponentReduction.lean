@@ -1,6 +1,8 @@
 import RaylessComponentInduction
 import DisjointChromaticObstructions
 
+/-! # Reduction to components of smaller order type -/
+
 namespace OrdinalRay
 
 open Erdos601 Ordinal Set SimpleGraph

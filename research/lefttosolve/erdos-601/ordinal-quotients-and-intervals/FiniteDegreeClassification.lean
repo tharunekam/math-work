@@ -1,6 +1,8 @@
 import LocalizedObstructions
 import DegreeThresholds
 
+/-! # Classification at finite maximum degree -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph Set

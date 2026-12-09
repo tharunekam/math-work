@@ -1,6 +1,8 @@
 import SmallerPrincipalForests
 import PackingSmallBlocks
 
+/-! # Simultaneous forest embeddings at principal ordinals -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

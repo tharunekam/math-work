@@ -1,6 +1,8 @@
 import RaylessNatColoring
 import PrincipalChromaticObstructions
 
+/-! # Countable point colorings of well-orders -/
+
 namespace OrdinalRay
 
 open Set SimpleGraph Ordinal Erdos601

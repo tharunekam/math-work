@@ -1,5 +1,7 @@
 import FullFiniteRowIndependence
 
+/-! # Contracting disjoint connected parts in rayless graphs -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

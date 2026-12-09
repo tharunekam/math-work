@@ -2,6 +2,8 @@ import RowLevelRepresentation
 import RowWidthClasses
 import FiniteWidthUniversality
 
+/-! # Crossing graphs with both finite and infinite rows -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

@@ -1,6 +1,8 @@
 import IndependentSpectrum
 import LexSumSubsetType
 
+/-! # Independent spectra after adjoining an isolated prefix -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

@@ -1,5 +1,7 @@
 import CardinalForestUniversality
 
+/-! # Embedding smaller forests outside a forbidden set -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph

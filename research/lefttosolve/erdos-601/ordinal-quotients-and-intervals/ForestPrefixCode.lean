@@ -1,4 +1,5 @@
 import ForestOrderStructure
+import Mathlib.Data.Set.Card
 
 namespace OrdinalRay
 
@@ -10,8 +11,8 @@ The reserved blank makes the coding valid without a choice of a default vertex. 
 theorem FiniteAncestorOrder.embeds_in_prefix_tree {V : Type} (t : FiniteAncestorOrder V) :
     ∃ e : V ↪ List (Option V), ∀ x y, (e y).IsPrefix (e x) ↔ t.le x y := by
   classical
-  let U (x : V) := {y : V | t.le x y}
-  let d (x : V) := (U x).ncard
+  let U (x : V) : Set V := {y : V | t.le x y}
+  let d (x : V) := Set.ncard (U x)
   have sub {x y : V} (xy : t.le x y) : U y ⊆ U x := fun z yz => t.le_trans x y z xy yz
   have strict {x y : V} (xy : t.le x y) (ne : x ≠ y) : d y < d x :=
     Set.ncard_lt_ncard ⟨sub xy,fun rev => ne (t.le_antisymm _ _ xy (rev (t.le_refl x)))⟩ (t.upper_finite x)

@@ -1,6 +1,8 @@
 import ConnectedPieceContractions
 import UncountableFinitePatternPacking
 
+/-! # Packing connected finite patterns of varying sizes -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

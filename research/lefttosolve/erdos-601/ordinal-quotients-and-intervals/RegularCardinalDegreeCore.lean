@@ -1,6 +1,8 @@
 import CardinalRemainderClassification
 import DisjointChromaticObstructions
 
+/-! # Degree cores at regular cardinal thresholds -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 Set SimpleGraph
