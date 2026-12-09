@@ -50,7 +50,7 @@ theorem prime_cut_family {n : ℕ} (hn : 2 ≤ n) (S : Finset ℕ) (card : S.car
     by_cases hlast : j=n
     · rw [hlast,xn]
       exact positive
-    simpa only [x,if_neg hj,if_neg hlast] using
+    simpa only [x,c,D,if_neg hj,if_neg hlast,id_eq] using
       (Nat.chineseRemainderOfFinset_lt_prod (pick j) id nz cop)
   · intro j _ p hp
     by_cases hj : j=0
