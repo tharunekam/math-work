@@ -5,6 +5,8 @@ open scoped nonZeroDivisors
 namespace BealCM.FiveFibre
 noncomputable section
 
+attribute [local instance] FractionRing.liftAlgebra
+
 variable (R S : Type*) [CommRing R] [CommRing S]
     [IsDedekindDomain R] [IsDedekindDomain S]
     [Algebra R S] [Module.Finite R S] [Module.IsTorsionFree R S]
@@ -29,8 +31,8 @@ theorem class_norm_respects (I J : (Ideal S)⁰)
     ClassGroup.mk0_eq_mk0_iff.mp same
   apply ClassGroup.mk0_eq_mk0_iff.mpr
   refine ⟨Algebra.intNorm R S a, Algebra.intNorm R S b, ?_, ?_, ?_⟩
-  · simpa only [Algebra.intNorm_eq_zero] using a_nonzero
-  · simpa only [Algebra.intNorm_eq_zero] using b_nonzero
+  · exact (Algebra.intNorm_ne_zero (A := R) (B := S)).mpr a_nonzero
+  · exact (Algebra.intNorm_ne_zero (A := R) (B := S)).mpr b_nonzero
   · change Ideal.span {Algebra.intNorm R S a} * Ideal.relNorm R I.val =
       Ideal.span {Algebra.intNorm R S b} * Ideal.relNorm R J.val
     simpa only [map_mul, Ideal.relNorm_singleton] using
