@@ -356,6 +356,8 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+CLAIMED(sess-20261208-2219-d425, 2026-12-09T00:18Z) — Construct a numeric-only instruction bank for the registered binary and six-hole searches, bind it to the two exact base lists, and verify it with the stock static gate. Own `lemmas/WitegNumericInstructions.lean` and the numeric certificate package.
+
 CLAIMED(sess-20261208-2219-d425, 2026-12-09 00:10:10 UTC) — Kernel-check these 30 ordinary search cases directly from their printable streams: 23609, 6073, 19889, 10061, 12889, 13921, 19469, 20441, 24029, 18433, 7949, 17257, 22093, 7109, 9769, 19753, 20233, 21821, 21929, 21757, 11801, 17189, 18041, 20369, 20693, 24473, 8929, 13537, 7001, 9221. Each source retains the canonical row theorem and the accepted executable predicate.
 
 PROVED(sess-20261208-2219-d425) — The original search closes whenever the composed verifier accepts an arbitrary certified superset of slab candidates and uses the dyadic upper bound for its terminal factors. The six-exception base-3 filter is a proved instance. The kernel checked both general and specialized statements, the printable-stream adapter and their independent replays. [52 source modules](verification/erdos1052/witeg-forest/rejected-d425/dyadic-single-sources.tar.gz) · [Axiom audits](verification/erdos1052/witeg-forest/rejected-d425/dyadic-single-receipt.json) · [Two concrete regional proofs and the universal superset theorem](verification/erdos1052/witeg-forest/rejected-d425/superset-base3-sources.tar.gz).
