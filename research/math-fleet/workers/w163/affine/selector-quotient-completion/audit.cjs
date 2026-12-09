@@ -98,6 +98,10 @@ function audit() {
   for(let s=1;s<16;s++){const labels=ids(4).filter(i=>(s>>i)&1),b=labels.length,e=b*(b-1)/2;for(let m=0;m<(1<<e);m++){const A=mat(b,b);let h=0;for(let i=0;i<b;i++)for(let j=i+1;j<b;j++)A[i][j]=A[j][i]=(m>>h++)&1;run(labels,ids(b).map(()=>1),2,A);}}
   for(let z=0;z<270;z++){const d=2+rnd(5),b=Math.min(2**d,3+rnd(15)),labels=[];while(labels.length<b){const x=rnd(2**d);if(!labels.includes(x))labels.push(x);}const sizes=ids(b).map(()=>1+rnd(3));const kind=z%3;run(labels,sizes,d,matrix(sizes,kind));}
   for(let z=0;z<90;z++){const d=5+(z%2),labels=[0,1,4,6,8,11];while(labels.length<12+(z%5)){const x=rnd(2**d);if(!labels.includes(x))labels.push(x);}const sizes=ids(labels.length).map(()=>1+rnd(3));run(labels,sizes,d,matrix(sizes,3,[[0,1],[2,3],[4,5]]));}
+  // Exercise the half-rank correction independently: actual quotient cases above
+  // happened to have symmetric L, so this separate exhaustive test is necessary.
+  for(let n=1;n<=5;n++){const e=n*(n-1)/2;for(let mask=0;mask<(1<<e);mask++){let h=0;const D=mat(n,n);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)D[i][j]=D[j][i]=(mask>>h++)&1;half(D);}}
+  ok(count.halfRankChecks>0,"nonvacuous alternating correction");
   ok(count.nonzeroResidual>0&&count.nontrivialClasses>0&&count.separatorChecks>0,"nonvacuous coverage");
   return count;
 }
