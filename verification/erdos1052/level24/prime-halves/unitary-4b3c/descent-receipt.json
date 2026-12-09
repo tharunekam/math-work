@@ -1,0 +1,127 @@
+{
+  "source_sha256": {
+    "ModThreeElementary.lean": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+    "Level24SeedArithmetic.lean": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+    "Level24PrimeHalves.lean": "9a2cdb02445fe26fdda49a29d6eb10dcf4c6ebf1cc8a85488f9e0cbd0897b602",
+    "PrimeHalfDescent.lean": "a378db90997e96ede9d981d3c4f4afffdf59c6f05644d2f9336c695599702988"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ModThreeElementary.olean",
+        "ModThreeElementary.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "ModThreeElementary"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24SeedArithmetic.olean",
+        "Level24SeedArithmetic.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Level24SeedArithmetic"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24PrimeHalves.olean",
+        "Level24PrimeHalves.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Level24PrimeHalves"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeHalfDescent.olean",
+        "PrimeHalfDescent.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "PrimeHalfDescent"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "stdout": "'PrimeHalfDescent.halfIter_succ' does not depend on any axioms\n'PrimeHalfDescent.first_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "PrimeHalfDescent.halfIter_succ": [],
+    "PrimeHalfDescent.first_composite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified": true
+}
