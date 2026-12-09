@@ -1,0 +1,80 @@
+name: Replay the Erdős 1052 unitary prime-half descent
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-unitary-half-descent-4b3c.yml
+      - verification/erdos1052/level24/prime-halves/unitary-4b3c/check.py
+      - verification/erdos1052/level24/prime-halves/unitary-4b3c/request.json
+      - lemmas/PrimeHalfDescent.lean
+      - lemmas/Level24ActiveComponents.lean
+      - lemmas/CanonicalHalves.lean
+      - lemmas/SectorSeedArithmetic.lean
+      - lemmas/SectorSeed.lean
+      - lemmas/UnitaryPrimeHalfDescent.lean
+      - lemmas/PrimeHalfNineteen.lean
+      - lemmas/PrimeHalfNineteenSectors.lean
+      - lemmas/UnitaryPrimeHalfNineteen.lean
+permissions:
+  contents: read
+jobs:
+  canonical:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Preserve exact Git bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the mathematical sources at the triggering revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/level24/prime-halves/unitary-4b3c
+            verification/erdos1052/level24/common-successor
+            verification/erdos1052/coprime-cofactors/session-be95/power
+      - name: Check out the original product formula and catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1882668d352f15e95a738eca70988fa54994827
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /data/catalog.json
+      - name: Check out the original Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out the verified native Windows loader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Compile, replay and audit the complete application against canonical R1
+        run: python -X utf8 -I work/verification/erdos1052/level24/prime-halves/unitary-4b3c/check.py
+      - name: Archive the exact sources and kernel diagnostics
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unitary-half-descent-4b3c-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

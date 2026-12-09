@@ -1,0 +1,111 @@
+{
+  "scope": "Native compile, independent Lean kernel replay and named exported-theorem axiom audit of the two source modules. The downstream canonical Mathlib application has separate verification.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": {
+    "Level24ActiveComponents": "e3ede4474c06620b5dfcfa0d70a044696d254dd78090dfd9967c8daab15623d5",
+    "SectorSeedArithmetic": "b651405bd81c36f70d48126690c9aa2f13209c0b4e8ea2d2f2d3ca37693d03a2"
+  },
+  "dependencyProvenance": {
+    "Level24PrimeHalves": {
+      "sha256": "9a2cdb02445fe26fdda49a29d6eb10dcf4c6ebf1cc8a85488f9e0cbd0897b602",
+      "git_blob": "0333e8ee2cfd89091895477d6ba13d57f288c11c",
+      "path": "lemmas/Level24PrimeHalves.lean"
+    },
+    "Level24SeedArithmetic": {
+      "sha256": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+      "git_blob": "cbd29d759830a1c0ce2c19fa25d99d7b2adf50b1",
+      "path": "lemmas/Level24SeedArithmetic.lean"
+    },
+    "ModThreeElementary": {
+      "sha256": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+      "git_blob": "d081bb05c23047803b07b09cb323ba7e2ef1907c",
+      "path": "lemmas/ModThreeElementary.lean"
+    },
+    "OddPowerSeedLift": {
+      "sha256": "f8fd823351d7041c655470f845acc9163aca58d2b38429dc38fe67f7fb425d4b",
+      "git_blob": "a0cfc00b9d061e721d276c825aab1fb2e998bf38",
+      "path": "verification/erdos1052/coprime-cofactors/session-be95/power/OddPowerSeedLift.lean"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SectorSeedArithmetic.olean",
+        "SectorSeedArithmetic.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SectorSeedArithmetic"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditSector.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SectorSeedArithmetic.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SectorSeedOrder.residue512' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24ActiveComponents.olean",
+        "Level24ActiveComponents.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "approx_seconds": 104.4
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Level24ActiveComponents"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "approx_seconds": 2.9
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditConcrete.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Level24ActiveComponents.odd_lift' depends on axioms: [propext, Quot.sound]\n'Level24ActiveComponents.actual_quotient' depends on axioms: [propext, Quot.sound]\n'Level24ActiveComponents.half_of_multiple' depends on axioms: [propext]\n'Level24ActiveComponents.lift_to_half' depends on axioms: [propext, Quot.sound]\n'Level24ActiveComponents.quotient_seed' depends on axioms: [propext, Quot.sound]\n'Level24ActiveComponents.residues' depends on axioms: [propext, Quot.sound]\n'Level24ActiveComponents.one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ActiveComponents.five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ActiveComponents.seven' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 60.54
+    }
+  ],
+  "auditSource": {
+    "AuditSector.lean": "import SectorSeedArithmetic\nimport SectorSeedOrder\n#print axioms SectorSeedArithmetic.select\n#print axioms SectorSeedOrder.residue512\n",
+    "AuditConcrete.lean": "import Level24ActiveComponents\n#print axioms Level24ActiveComponents.odd_lift\n#print axioms Level24ActiveComponents.actual_quotient\n#print axioms Level24ActiveComponents.half_of_multiple\n#print axioms Level24ActiveComponents.lift_to_half\n#print axioms Level24ActiveComponents.quotient_seed\n#print axioms Level24ActiveComponents.residues\n#print axioms Level24ActiveComponents.one\n#print axioms Level24ActiveComponents.five\n#print axioms Level24ActiveComponents.seven\n"
+  },
+  "auditSectorAdditionalInput": {
+    "SectorSeedOrder.lean": "6f702eb45fabf2ac3f24f1405dd8c6483fc2dda019d2af1165e1d5332d905243",
+    "SeedResidues": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee",
+    "SeedExponent": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
+    "SeedOrder": "91fb9269d5c499a96909d4d4a9608b738ea1fd239e2a741ae9b191439612caac"
+  }
+}
