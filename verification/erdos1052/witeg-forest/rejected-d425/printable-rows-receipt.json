@@ -1,0 +1,89 @@
+{
+  "session": "sess-20261208-2219-d425",
+  "rows": 922,
+  "matched_canonical_digits": 473317,
+  "source_binding": "every row cutoff and decoded base-nine instruction integer equals its prior independent complete Lean replay",
+  "total_source_bytes": 150356,
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M820",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegPrintableRows.olean",
+        "WitegPrintableRows.lean"
+      ],
+      "seconds": 0.5,
+      "exit": 0,
+      "stdout_sha256": "542cb4dd5d1de3f5ab2f0988075f80f60bac3574d2d2fd020d3935dcec49e1f7",
+      "stdout": "'WitegPrintableRows.rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegPrintableRows"
+      ],
+      "seconds": 0.479,
+      "exit": 0,
+      "stdout_sha256": "4e9d5a760accf4e97bddd5b7b29e278974b512ece861f2b057b4b8edf6142c3d",
+      "stdout": "replaying WitegPrintableRows\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M820",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegPrintableLayout.olean",
+        "WitegPrintableLayout.lean"
+      ],
+      "seconds": 0.325,
+      "exit": 0,
+      "stdout_sha256": "422b60fafc1f25261ea4c4874d1f463fcb3a9494d5691128f31d91079cab5a71",
+      "stdout": "'WitegPrintableRows.close' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegPrintableLayout"
+      ],
+      "seconds": 0.487,
+      "exit": 0,
+      "stdout_sha256": "a1d53d37c44621871816fbb7407baddc406234a25cbe74f9ecaec12d4aec8900",
+      "stdout": "replaying WitegPrintableLayout\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M850",
+        "--run",
+        "ReplayPrintable.lean"
+      ],
+      "seconds": 1.63,
+      "exit": 0,
+      "stdout_sha256": "794b4e9aa9b7351b97beab553e9713625dc83f7966098d13ce92bea6c395376d",
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sha256": {
+    "WitegPrintableRows.lean": "9ddf9891312532149b421d4387cd18bae2770b92351648cb64dd00c82e6cbe32",
+    "WitegPrintableLayout.lean": "d3ba2718611f990ff5e92b7815d24099f93af4a6533f391cc44aead260aed3cd",
+    "ReplayPrintable.lean": "e2e01bf93d1d75c123d2c7de93d60bf5c9836df57ca28a4bdea71fe0579a039b",
+    "build_layout.py": "4d15d7cb725f679e2176fc277466e6517ca951f646357b3ae533357491f36688",
+    "check.py": "5dc22d3aed8866a5f0736fd428c21907833c1b616a022afd0cc47d8beda54afc",
+    "replay.tsv": "794b4e9aa9b7351b97beab553e9713625dc83f7966098d13ce92bea6c395376d"
+  }
+}
