@@ -1,0 +1,153 @@
+name: Recheck the original twelve-site theorem with the corrected pivot extension
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-coordinate-twelve-recovered.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/coordinate_twelve_join.py
+concurrency:
+  group: w50-coordinate-twelve-recovered
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+jobs:
+  canonical-twelve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      SCOPE: canonical12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: runner
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: interface
+          ref: 3ad1202e9bf3d21e45c73841cc89ae004b9f8510
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: coord-own
+          ref: 0ca47941e4167d872dc9e6103b1b0690d5d1b3ba
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: coord-canonical
+          ref: 226d2a5d3e680b67ea2c3a18ffacc8b31b426df7
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: coord-repairs
+          ref: 1e2b06376ef660334d3eca8a8c4a14f58ad8877f
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: coord-upstream
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          persist-credentials: false
+          sparse-checkout: statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a86523e635e106a995ea5c41a8dad65e30060727
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: primary
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dc65c2b4647c2d9499a95f19e8661699111293bc
+          path: provider
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          path: original
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          ref: dde0471714c987887996ecbb8989461db8fb15ef
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f375e8523687d2cdeed653cba81a10d9228a38b9
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: coordinate-repair
+          ref: 58a71f6e2b702863fba8edd154b9cb9578b947c1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedStarElimination.lean
+      - name: Verify the 54 canonical model exclusions and their original twelve-point consequence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd "$RUNNER_TEMP" && lean --version)
+          lake exe cache get Mathlib
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          worker="$GITHUB_WORKSPACE/runner/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          python "$worker/coordinate_twelve_join.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/diameter" "$GITHUB_WORKSPACE/results" "$SCOPE" | tee "$GITHUB_WORKSPACE/results/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-coordinate-canonical-twelve-recovered-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
