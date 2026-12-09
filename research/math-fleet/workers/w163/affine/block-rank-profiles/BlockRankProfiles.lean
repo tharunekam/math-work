@@ -35,7 +35,11 @@ theorem pair_envelope (u v w c : ℝ) (hw : 0 ≤ w)
   by_cases hz : w = 0
   · subst w
     linarith
-  · exact (mul_le_mul_left (lt_of_le_of_ne hw (Ne.symm hz))).mp h'
+  · have hwpos : 0 < w := lt_of_le_of_ne hw (Ne.symm hz)
+    by_contra hle
+    have hgap : 0 < u + v - w * (1 + c) := by linarith
+    have hprod := mul_pos hwpos hgap
+    nlinarith [hprod]
 
 #print axioms cheap_unique
 #print axioms pair_count
