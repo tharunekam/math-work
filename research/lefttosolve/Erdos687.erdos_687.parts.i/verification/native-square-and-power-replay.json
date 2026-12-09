@@ -1,0 +1,110 @@
+{
+  "head": "11053989be033d6e44c37ab93849e7c8095f1ea7",
+  "authenticatedGitBlobs": {
+    "power-exponents/minimum-ranks.json": "a926517e80952b683dbe5a090a26c05b30f31eb8",
+    "power-exponents/power-exponents.json": "59d90981d6aa347d61b404f12b6ea6e2022ba6b2",
+    "power-exponents/verify_exponents.py": "15871b3f27c156705a3a6c21d7a5771d7830da2c",
+    "power-exponents/verify_minimum.py": "e557607feb0899bc8d7b3f05fc4e816ffca0ae1a",
+    "square-restricted-jacobsthal/ordinary-starts.json": "f7877daf4ae1579da9ea0c69c8f4022a49811ad5",
+    "square-restricted-jacobsthal/square-ranks.json": "a6aed0958e52afe6b3e23a24699ee778aede18af",
+    "square-restricted-jacobsthal/verify.py": "5b278dee117010cf861944a695b873e1fded017f",
+    "square-restricted-jacobsthal/verify_upper.cpp": "794be2561953926511774fadc8e78a2d861b13cb"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "verify_exponents.py"
+      ],
+      "dir": "power-exponents",
+      "exit": 0,
+      "seconds": 0.4103,
+      "stdout": "43 ranks, 57 irredundant coprimality conditions, 8600 independent exponent comparisons\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "verify_minimum.py"
+      ],
+      "dir": "power-exponents",
+      "exit": 0,
+      "seconds": 27.9537,
+      "stdout": "100 universal-exponent ranks; 50064 independently ordered upper states\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "verify.py"
+      ],
+      "dir": "square-restricted-jacobsthal",
+      "exit": 0,
+      "seconds": 13.3308,
+      "stdout": "25 exact lower witnesses, 296 CRT start classes, 3 square-compatible\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-march=native",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "verify_upper.cpp",
+        "-o",
+        "/home/agent/.cache/w388-548-native/verify-upper"
+      ],
+      "dir": "square-restricted-jacobsthal",
+      "exit": 0,
+      "seconds": 8.5496,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "verify.py",
+        "--upper-input"
+      ],
+      "dir": "square-restricted-jacobsthal",
+      "exit": 0,
+      "seconds": 0.0987,
+      "stdout": "1 2\n2 4\n3 6\n4 10\n5 13\n6 18\n7 23\n8 28\n9 35\n10 42\n11 52\n12 58\n13 65\n14 73\n15 82\n16 97\n17 107\n18 114\n19 128\n20 142\n21 159\n22 166\n23 190\n24 202\n25 223\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/agent/.cache/w388-548-native/verify-upper"
+      ],
+      "dir": "square-restricted-jacobsthal",
+      "exit": 0,
+      "seconds": 13.6218,
+      "stdout": "1 2 1\n2 4 1\n3 6 3\n4 10 3\n5 13 3\n6 18 10\n7 23 13\n8 28 23\n9 35 22\n10 42 22\n11 52 41\n12 58 24\n13 65 112\n14 73 145\n15 82 187\n16 97 441\n17 107 724\n18 114 1371\n19 128 2577\n20 142 4576\n21 159 8960\n22 166 29876\n23 190 30265\n24 202 68988\n25 223 110682\n",
+      "stderr": ""
+    }
+  ],
+  "originalRunnerFailures": [
+    {
+      "run": 47987232440,
+      "job": 147210529555,
+      "diagnostic": [
+        "2026-12-08T21:30:36.1897404Z ##[error]The actions actions/checkout@v4 and actions/upload-artifact@v4 are not allowed in tharunekam/math-work because all actions must be pinned to a full-length commit SHA."
+      ]
+    },
+    {
+      "run": 47988094239,
+      "job": 147213363768,
+      "diagnostic": [
+        "2026-12-08T18:48:18.0326002Z ##[error]The action actions/checkout@v4 is not allowed in tharunekam/math-work because all actions must be pinned to a full-length commit SHA."
+      ]
+    }
+  ],
+  "correctedHostedRuns": [
+    48203875898,
+    48203875793
+  ],
+  "verification": "The six commands ran in a local native Linux environment using the eight exact frozen input blobs. The two older hosted jobs stopped before executing the mathematical programs; they used moving action tags prohibited by repository settings."
+}
