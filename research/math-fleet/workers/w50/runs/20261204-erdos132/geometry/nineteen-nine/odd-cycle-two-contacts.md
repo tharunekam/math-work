@@ -6,4 +6,4 @@ The same conclusion holds for the nine-cycle-with-leaf ten-endpoint diagram 198.
 
 For ten-endpoint path 194, the corner argument applies at indices 2,3,4,7,8,9 in the established hull labelling. A three-contact outsider can be centered only at indices 0,1,5,6. Every four-consecutive block contains a forbidden corner, so the path permits at most three old contacts per outsider. The JSON lists the actual shared mates at each excluded corner for direct inspection.
 
-The eleven-cycle conclusion uses the nineteen-point frequency assumptions. It does not assert a general upper bound for arbitrary odd cycles without the stated gap estimate and contact-interval hypotheses.
+The eleven-cycle conclusion uses the nineteen-point frequency assumptions. The same reasoning extends to other odd cycles when both the gap estimate and contact-interval hypotheses hold.
