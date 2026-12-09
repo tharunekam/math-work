@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T12:44:00Z",
+  "reviewer": "native_transfer",
+  "status": "EXACT_FINITE_AND_SOURCE_REVIEW_PASSED_NATIVE_PENDING",
+  "program": {
+    "commit": "ba25519ceff3232d8b56dedf8ac83e127b1d75e6",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit-core-twenty-nine-support.cjs"
+  },
+  "execution": "V8 auditCoreTwentyNineSupport on the emitted Lean source bytes",
+  "sources": [
+    {
+      "path": "geometry/nineteen-nine/FiveSpokeEncoding.lean",
+      "blob": "be084c8e6d142b0ccd108a3f5bd8d2a566e575b2",
+      "bytes": 1353
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreTwentyNineObserverRows.lean",
+      "blob": "3df39a453689ff3789511a33bcfc71b5f6364d62",
+      "bytes": 15457
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreTwentyNineSupport.lean",
+      "blob": "092e2d0adf74e89e2f69c13e028ebfc4dc4761c5",
+      "bytes": 29256
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreTwentyNineSupportedObserver.lean",
+      "blob": "5db5c63b76030be48211b52ad0ee8afe8a7b16dc",
+      "bytes": 1177
+    }
+  ],
+  "result": {
+    "relabeling_identities": 8736,
+    "joined_profile_identities": 4368,
+    "five_digit_roundtrips": 16807,
+    "spoke_assignments": 117649,
+    "retained_fresh_profiles": 208,
+    "first_digit_counts": [
+      6,
+      4,
+      53,
+      4,
+      30,
+      57,
+      54
+    ],
+    "supported_profiles_without_color_six": 0,
+    "support_rows_per_omitted_pin": [
+      4630,
+      4382,
+      4382,
+      4382,
+      4382,
+      4636
+    ],
+    "all_relabelings_valid": true,
+    "all_joined_profiles_valid": true,
+    "exact_support_coverage": true
+  },
+  "proof_review": [
+    "FiveSpokeEncoding uses the complete base-seven representation with place values 2401, 343, 49, 7 and 1. Its inverse and rebuild arguments cover every six-spoke assignment.",
+    "Every table omits exactly one core pin and tests the corresponding five ordered spokes. The six support masks have been replayed over the entire 117649-assignment domain.",
+    "The 208 retained profiles are unique and coincide with all supported assignments using color six. Each first-digit subdomain has been checked independently.",
+    "Each entry restricts to the displayed six-site core, and every mirror embedding preserves all 42 directed off-diagonal labels.",
+    "The final physical wrapper transports the exact measured coloring through entry_agrees, then applies the previously stated entry exclusion without changing board size or the ordinary-distance cap."
+  ],
+  "outstanding_premise": "Membership of each physical five-spoke row in its hereditary six-site support table.",
+  "native_verification": "Stock Lean elaboration, kernel reduction, import closure and axiom reports are pending."
+}
