@@ -1,0 +1,85 @@
+{
+  "status": "BLOCKED_LOCAL_EXECUTOR_NO_LEAN_OR_DNS",
+  "request": "ae2d508ef20580d6b60c85584dd33b9abc12c80f",
+  "request_blob": "9804d8bfe3b0eeb5924dbd2d1c918b7afc20b869",
+  "observed": "2026-12-09T07:37:20Z",
+  "canonical_requested": "771fc5de8853852951d2a1b26ec4b7fa485a8211",
+  "formal_requested": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_requested": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_requested": "4.33.1",
+  "sources": [
+    {
+      "commit": "6c9f00c97f691b0e392004b76049fae60e675e4a",
+      "target": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean",
+      "blob": "850b5baea4db5eaeb39f4c4e03614cd5c83c6c6b",
+      "bytes": 370345,
+      "sha256": "98afef58be057cfdf73c1cc4003258ab411eedce9b67a61847c04c3759211d40",
+      "matched": true
+    },
+    {
+      "commit": "0027ef131f92159da621665ce71fe6901e9f1391",
+      "target": "proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean",
+      "blob": "078c9bf9a070071e168b93f8f15540ca5f5ba15c",
+      "bytes": 440653,
+      "sha256": "2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478",
+      "matched": true
+    }
+  ],
+  "source_hash_method": "SHA-256 independently calculated over UTF-8 fetched exact source; abc standard vector checked",
+  "shell": [
+    {
+      "cmd": "command -v lean lake elan git",
+      "stdout": "/usr/bin/git\n",
+      "note": "no lean, lake or elan; ~/.elan/toolchains absent"
+    },
+    {
+      "cmd": "timeout 12 git ls-remote https://github.com/lefttosolve2/open-math-agents.git HEAD",
+      "exit": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/lefttosolve2/open-math-agents.git/': Could not resolve host: github.com\n"
+    },
+    {
+      "cmd": "curl -IL --max-time 12 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+      "stderr": "curl: (6) Could not resolve host: github.com",
+      "note": "curl error 6; diagnostic progress display omitted"
+    }
+  ],
+  "official_checker_executed": false,
+  "accepted_verdict": null,
+  "hosted_queued": [
+    48238651196,
+    48241293044,
+    48246454626,
+    48253113261,
+    48242548030,
+    48242548055,
+    48245352731,
+    48248807765
+  ],
+  "other_queued": [
+    48237822591,
+    48237954664
+  ],
+  "stock_passed": [
+    47717898983
+  ],
+  "claims": {
+    "foreground": "generation 3 through 2026-12-09T09:05:43Z",
+    "seven": "through 2026-12-09T09:05:43Z",
+    "eight": "through 2026-12-09T08:38:39Z",
+    "operations_blob": "5b0857ce510cc6c8418d571664e88ad0ba4f27ce",
+    "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd"
+  },
+  "publication": {
+    "canonical": "3f56474936ad2cc60c8d3dd4954b9c02eadda922",
+    "fork": "429441df1bc1a4d6af6888be626d54947b133522",
+    "root_both": "404",
+    "comparisons": "530 and 432 commits, both 300 paths capped; no erdos-132 path in returned comparisons",
+    "signed_endpoints": "inaccessible",
+    "w116_fork_head": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+    "w116_five_paths_match": true,
+    "w116_archive_rehash": false,
+    "w116_pr206831": "open, exact covering parent proof",
+    "publication_attempted": false
+  }
+}
