@@ -150,7 +150,7 @@ end
 
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
-private theorem registered_parameter_unit (y : ℤ)
+theorem registered_parameter_unit (y : ℤ)
     (hc : y^4 % 25 = 11 ∨ y^4 % 25 = 21) :
     IsUnit (((-12*y : ℤ) : ℤ_[5])) := by
   by_contra h
