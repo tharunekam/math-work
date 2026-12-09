@@ -54,7 +54,7 @@ class Project:
     return self.nc[k]
  def rational(self,q):
     if q.degrees()[1]:raise ValueError('not a vertical condition')
-    z=ZZ([q.to_dict().get((i,0),0) for i in range(q.degrees()[0]+1)])
+    coeff=q.to_dict();z=ZZ([coeff.get((i,0),0) for i in range(q.degrees()[0]+1)])
     v=z.coeffs();rec=ZZ(list(reversed(v)));z=z.gcd(rec)
     return {tuple(map(int,f.coeffs())) for f,k in z.factor()[1] if f.degree()>0 and f[0]}
  def pair(self,i,j):
