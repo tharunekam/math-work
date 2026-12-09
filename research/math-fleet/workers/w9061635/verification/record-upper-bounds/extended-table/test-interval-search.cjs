@@ -81,12 +81,47 @@ function validateSearch(legacySource, currentSource) {
     independently_verified_large_witnesses:large.map(x => x.expected)};
 }
 
+function validateExcludedFamilies(legacySource, currentSource) {
+  const load = source => new Function(source.split("\nif (require.main === module)")[0] +
+    "\nreturn {findHigher,makePrimeFamilyIndex,primesThrough};")();
+  const legacy = load(legacySource), current = load(currentSource);
+  const primes = current.primesThrough(12000);
+  let comparisons = 0;
+  function compare(expected, actual) {
+    if (expected.best?.m !== actual.best?.m || expected.ranges !== actual.ranges) {
+      throw new Error("The excluded-prime search differs from the explicit full-catalog projection");
+    }
+    comparisons++;
+  }
+  for (const initial of [4,6,8]) {
+    for (const fixed of [2,3]) {
+      for (const excluded of [[],[3],[3,5],[257],[2],[5,5]]) {
+        const full = legacy.makePrimeFamilyIndex(primes.slice(0,initial),fixed,[2]);
+        const mapping = [];
+        for (let index = 0; index < full.total; index++) {
+          if (full.at(index).every(prime => !excluded.includes(prime))) mapping.push(index);
+        }
+        for (const slice of [[0,Infinity],[-3,Infinity],[1,3],[NaN,-1]]) {
+          compare(
+            legacy.findHigher(5,initial,fixed,"10000",0,Infinity,[2],mapping.slice(...slice)),
+            current.findHigher(5,initial,fixed,"10000",slice[0],slice[1],[2],undefined,excluded));
+        }
+        const selected = mapping.length > 1 ? [0,mapping.length-1] : mapping.length ? [0] : [];
+        compare(
+          legacy.findHigher(5,initial,fixed,"10000",0,Infinity,[2],selected.map(index => mapping[index])),
+          current.findHigher(5,initial,fixed,"10000",0,Infinity,[2],selected,excluded));
+      }
+    }
+  }
+  return {status:"passed",projected_family_comparisons:comparisons};
+}
+
 if (require.main === module) {
   const fs = require("node:fs");
   const path = require("node:path");
   if (!process.argv[2]) throw new Error("Pass the pinned legacy source file as the first argument");
   const legacy = fs.readFileSync(process.argv[2], "utf8");
   const current = fs.readFileSync(process.argv[3] || path.join(__dirname, "enumerate-witnesses.cjs"), "utf8");
-  console.log(JSON.stringify(validateSearch(legacy, current), null, 2));
+  console.log(JSON.stringify({legacy:validateSearch(legacy,current),excluded:validateExcludedFamilies(legacy,current)},null,2));
 }
-module.exports = { validateSearch };
+module.exports = {validateSearch,validateExcludedFamilies};

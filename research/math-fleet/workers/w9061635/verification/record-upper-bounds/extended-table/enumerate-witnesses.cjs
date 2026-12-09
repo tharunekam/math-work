@@ -164,11 +164,12 @@ function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount, lowerB
   return { m: String(m), left: leftFactors, right: rightFactors };
 }
 
-function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity, requiredPrimes = [], familyIndices) {
+function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity, requiredPrimes = [], familyIndices, excludedPrimes = []) {
   const primes = primesThrough(12000);
   const initial = primes.slice(0, initialCount);
   const remaining = primes.slice(initialCount).map(BigInt);
-  const families = makePrimeFamilyIndex(initial, fixedCount, requiredPrimes);
+  const permitted = initial.filter(prime => !excludedPrimes.includes(prime));
+  const families = makePrimeFamilyIndex(permitted, fixedCount, requiredPrimes);
   const lowerProducts = remaining.map(() => [1n]);
   function lowerBoundAfter(index, needed) {
     const products = lowerProducts[index];
@@ -239,7 +240,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     }
     ranges++;
   }
-  return {level, initialCount, fixedCount, requiredPrimes, familyIndices, totalFamilies: families.total,
+  return {level, initialCount, fixedCount, requiredPrimes, familyIndices, excludedPrimes, totalFamilies: families.total,
     ranges, candidates, factored, viable, best};
 }
 
