@@ -1,0 +1,108 @@
+{
+  "above": 1839572,
+  "below": 1105378,
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "exit": 0,
+  "extreme": [
+    2427043,
+    20749,
+    5890477049021
+  ],
+  "github_run": "48030973146",
+  "inputs": {
+    "duplicate_labels": 142170,
+    "even_shift": 1489400,
+    "hi": 2500000,
+    "lo": 2400001,
+    "odd_shift": 1455550,
+    "originals": 2944950,
+    "roots": 6770
+  },
+  "logs": [
+    {
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "/home/runner/work/math-work/math-work/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/independent-shell-2000001-2100000/scan.cpp",
+        "-o",
+        "result/scan"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "/home/runner/work/math-work/math-work/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/independent-shell-2000001-2100000/cert.cpp",
+        "-o",
+        "result/cert"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "/home/runner/work/math-work/math-work/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/independent-shell-2000001-2100000/verify.cpp",
+        "-lgmpxx",
+        "-lgmp",
+        "-o",
+        "result/verify"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "command": [
+        "result/scan",
+        "2400001",
+        "2500000",
+        "result/witnesses.txt"
+      ],
+      "exit": 0,
+      "stdout": "roots 6770 targets 2944950 distinct_by_root 1183212 below 1105378 above 1839572 tested 17952776 maxdist 60674828 root 2427043 shift 20749 prime 5890477049021\n"
+    },
+    {
+      "command": [
+        "result/cert",
+        "result/witnesses.txt",
+        "result/lucas.txt"
+      ],
+      "exit": 0,
+      "stdout": "Lucas nodes 2349012 including recursive factors; base prime 2 separate\n"
+    },
+    {
+      "command": [
+        "result/verify",
+        "2400001",
+        "2500000",
+        "result/witnesses.txt",
+        "result/lucas.txt"
+      ],
+      "exit": 0,
+      "stdout": "Lucas nodes 2349012; roots 6770; targets 2944950; below 1105378; above 1839572; maxdist 60674828; root 2427043; shift 20749; prime 5890477049021\n"
+    }
+  ],
+  "max_distance": 60674828,
+  "nodes": 2349012,
+  "original_source": "81db01ec50a124830e8f8ebb0d84f399a0de2950",
+  "roots": 6770,
+  "sha256": {
+    "lucas.txt": "d4da962ac8d993ff8a1649ccb1ff99cbf77378f6b93ad9425a1e1e7f7d9e6c9b",
+    "witnesses.txt": "8e5f86196d37f14554de41261549938154600d232deb6c38eb10e9b035c47e82"
+  },
+  "source_commit": "0c05b1752710b7bd56304868d2d09cc132e0b46d",
+  "targets": 2944950
+}
