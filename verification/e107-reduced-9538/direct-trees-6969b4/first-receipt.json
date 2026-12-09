@@ -1,0 +1,81 @@
+{
+  "session": "sess-20261209-0442-6969b4",
+  "branch_base": "eeb3655635e783c36dcdfd44907803671f8ed7e0",
+  "registered_ancestor": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sources": {
+    "DirectTree.lean": "ac984369164395938503ae418a3156dbe58df64fcaefd75ea6a1e4d217f73164",
+    "FirstMulti.lean": "57c5dc22233a4d5b529b9ab495fb7008c8085fbb5b6431060b76d55550e09635",
+    "AuditDirectTree.lean": "91c9ae288a19852e7050630e4a37b69b97a5b091839333a57c92c6b51d2303e7"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "seconds": 0.252
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "DirectTree.olean",
+        "DirectTree.lean"
+      ],
+      "exit": 0,
+      "output": "",
+      "seconds": 1.476
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DirectTree"
+      ],
+      "exit": 0,
+      "output": "replaying DirectTree\n",
+      "seconds": 1.07
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "FirstMulti.olean",
+        "FirstMulti.lean"
+      ],
+      "exit": 0,
+      "output": "'E107.DirectTree.excludes_case577' depends on axioms: [propext, Quot.sound]\n",
+      "seconds": 10.102
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "FirstMulti"
+      ],
+      "exit": 0,
+      "output": "replaying FirstMulti\n",
+      "seconds": 10.869
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditDirectTree.lean"
+      ],
+      "exit": 0,
+      "output": "'E107.DirectTree.refute' depends on axioms: [propext, Quot.sound]\n'E107.DirectTree.excludes_case577' depends on axioms: [propext, Quot.sound]\n",
+      "seconds": 0.846
+    }
+  ],
+  "result": "accepted"
+}
