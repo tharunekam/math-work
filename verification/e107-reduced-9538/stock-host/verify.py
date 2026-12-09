@@ -33,6 +33,13 @@ elif VARIANT == "hybrid":
     BLOB = "1a3aa2219b5107c50d3250f73a970304d3cea47d"
     SIZE = 522886
     MANIFEST_NAME = "hybrid-replay.json"
+elif VARIANT == "optimized-32":
+    SOURCE = "verification/e107-reduced-9538/optimized-decisions/sess-20261209-0333-bdd2/partitioned"
+    SOURCE_COMMIT = "698545d07be170beed0b892efae8ac858d6c4979"
+    DIGEST = "cff669a938fbfd4241e7d4efafb65f59e1b6a52157dc684268cd51004c36e258"
+    BLOB = "01edc713254014bdc2e59d9920dd8bdddfc06a00"
+    SIZE = 383326
+    MANIFEST_NAME = "manifest.json"
 else:
     raise ValueError(f"Unknown Erdős 107 certificate: {VARIANT}")
 FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"

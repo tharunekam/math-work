@@ -1,0 +1,66 @@
+{
+  "as_of_utc": "2026-12-09T03:54:23.297727+00:00",
+  "source": {
+    "input_sha256": "af6d6b48dae8b7fcdbd35a570a155189585e9195ecea82a47cf3abfbc35a88c8",
+    "output_sha256": "cff669a938fbfd4241e7d4efafb65f59e1b6a52157dc684268cd51004c36e258",
+    "input_bytes": 372785,
+    "output_bytes": 383326,
+    "official_file_cap": 524288,
+    "width": 32,
+    "windows": 31,
+    "dispatcher_bytes": 10681,
+    "standalone_index_probe": false,
+    "exact_original_recovered_by_reversing_one_substitution": true,
+    "unchanged_prefix_bytes": 372386,
+    "unchanged_prefix_sha256": "2a7448cacffbbfe69dd4bb9299a375789afc928af2d95de62bd2ded8e69bb692",
+    "unchanged_suffix_bytes": 259,
+    "unchanged_suffix_sha256": "20afbd156025540cdf885de0879f3ec545d87b0804791c9ac208e3aebc1947be",
+    "replaced_original_declaration": "set_option maxHeartbeats 0 in\nset_option maxRecDepth 131072 in\nprivate theorem every_case : \u2200 i : Fin 990, complete i := by decide +kernel",
+    "replacement_sha256": "b04b93c3ac3934fd093f670644f48af8354d2393ea18dbc8d2165a1aadac92b8",
+    "full_registered_theorem_check": "pending; generation records the source change only"
+  },
+  "lean": "4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "independent_kernel": {
+    "DispatchProof": {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DispatchProof"
+      ],
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "scope": "31 joined windows cover the exact 990-index type, tested with a bounded-index predicate"
+    },
+    "CompactControl": {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "CompactControl"
+      ],
+      "exit": 0,
+      "axioms": [],
+      "scope": "Independent term proves the 12 source-projected clauses of case 0 jointly unsatisfiable. The projection from the full 9538 rows is performed by probe_control.py, outside Lean."
+    },
+    "negative_control": "Mutating the predicate to reject index 989 makes the final window [960,990) fail with Lean exit code 1."
+  },
+  "full_single_case_CDCL": "The 9538-clause projected case 0 with empty choices received SIGKILL after 16.889 s at 1435848 KiB peak RSS. The full 990-case stock result is pending.",
+  "files_sha256": {
+    "make_chunks.py": "543b312661a710b73793742d936b0e49c9440ec0c540b2d8c67993f2353867ea",
+    "final-source-receipt.json": "87fdd61c67d764666e72b078fe572cd79b753cb44065e8417dc8641e889cb45d",
+    "FinalChunked.lean": "cff669a938fbfd4241e7d4efafb65f59e1b6a52157dc684268cd51004c36e258",
+    "DispatchProof.lean": "8d396b962c862a0f7f6c6de48760ebccb88c8958c97482f271b0e29fd9ddff73",
+    "DispatchProof-receipt.json": "44ab9774fad7fcae94302b8d837baf032b2d4ff31f07e78a46807facc1f9aa8b",
+    "dispatch-kernel.log": "598baad5e1eedc492807949020f65b6db12fea8d6d4ee51cbe2dc7b67466adb1",
+    "probe_control.py": "6a12a2f0c764cb5f18b682aef3d2f9cfabf2cc2f91bdc80bb62a5dc3506d39c5",
+    "CompactControl.lean": "1168ffb5a42375407980a8cf34a8cc8a4727188e94581e1fc35533c6cf4bb78a",
+    "CompactControl-receipt.json": "1f371757db85aa94c4febe341474acf8f85e7e000f7e8ca7760831540de41e45",
+    "control-kernel.log": "5b7478ff085e0226aa26161e35ab7c83f78ec5aa5c5a2c4e07d3105ab24ef661",
+    "control-case.json": "ac5dcf4ca0b605ddbebd93de56fd9c78185661d3d1eee8de198a6b01b06f0510",
+    "OneCase.lean": "6571edd8df62d9c6144b00f996c0a8a8086e55a6b9704b630fac923f3aa21d5a",
+    "OneCase-receipt.json": "b46323e385bc5c2e1897b5144946aeff28da88b7677fa4b952cf0d74b4d23766",
+    "NegativeControl-receipt.json": "6e94ea671a5f197c99165c14fdc8baaa55e66c71674bc10ebc28650ebe68de34"
+  }
+}

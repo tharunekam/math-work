@@ -1,4 +1,4 @@
-name: Pinned Windows stock checker for the hybrid Erdős 107 H2 certificate
+name: Pinned Windows stock checker for the partitioned Erdős 107 H2 certificate
 on:
   push:
     branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
@@ -20,8 +20,8 @@ jobs:
       run:
         shell: bash
     env:
-      E107_VARIANT: hybrid
-      SOURCE_COMMIT: 5fefbeb63f7ea739a4251fd308abdab91d36c05b
+      E107_VARIANT: optimized-32
+      SOURCE_COMMIT: 698545d07be170beed0b892efae8ac858d6c4979
       DRIVER_COMMIT: ${{ github.sha }}
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -47,7 +47,7 @@ jobs:
           ref: ${{ env.SOURCE_COMMIT }}
           path: author
           persist-credentials: false
-          sparse-checkout: verification/e107-reduced-9538/hybrid-candidate
+          sparse-checkout: verification/e107-reduced-9538/optimized-decisions/sess-20261209-0333-bdd2/partitioned
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: e107-hybrid-101-stock-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: e107-partitioned-990-stock-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
