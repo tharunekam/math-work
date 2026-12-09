@@ -1,0 +1,381 @@
+{
+  "checked_worker_head": "eb177a5d5117fe15380950bcdd5330c1ae1104ea",
+  "registry": "b270178b24ac7f7844723cfff5cc2ac33cb57ed5",
+  "runs": [
+    {
+      "run": 47834728075,
+      "job": 146682489628,
+      "source_commit": "db3623d7a4dc21f4f92881472549fa9ffe8da6b2",
+      "compiler": "Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "artifact_id": 16115268080,
+      "api_digest": "sha256:13336c99cddcb8a284a61eabab4082b6d7ce43acad2a11a127e0f69d7de4c542",
+      "upload_digest_matches": true,
+      "compiled": 7,
+      "audits": 13,
+      "original_pins_match": false,
+      "current_passing_pins_match": 1,
+      "details": [
+        {
+          "name": "WordSampling",
+          "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.WordSampling.total_add",
+            "FleetHelpers.WordSampling.total_scale"
+          ]
+        },
+        {
+          "name": "IntegerBoxCertificate",
+          "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "original": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "live": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.IntegerBoxCertificate.weighted_sum",
+            "FleetHelpers.IntegerBoxCertificate.excludes"
+          ]
+        },
+        {
+          "name": "TenHoleSubsetCertificate",
+          "blob": "f4525b5435f7020f8da5c1d6472b32f9c1ce92eb",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleSubsetCertificate.impossible"
+          ]
+        },
+        {
+          "name": "TenHoleOrbit1",
+          "blob": "964cef9ee727a7f3d270dfdd1e08d092dcf125f5",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleOrbit1.strictCertificate",
+            "FleetHelpers.TenHoleOrbit1.impossible"
+          ]
+        },
+        {
+          "name": "TenHoleOrbit2",
+          "blob": "9de14642c33babce5e0ccb6d9b9f5c9174e5874f",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleOrbit2.strictCertificate",
+            "FleetHelpers.TenHoleOrbit2.impossible"
+          ]
+        },
+        {
+          "name": "TenHoleOrbit3",
+          "blob": "42d4b38eb4597d787a03a172242142f4d5d6f052",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleOrbit3.strictCertificate",
+            "FleetHelpers.TenHoleOrbit3.impossible"
+          ]
+        },
+        {
+          "name": "TenHoleOrbit4",
+          "blob": "98150cdfa4c0468ff4ac69640613041bf1b0d5bb",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleOrbit4.strictCertificate",
+            "FleetHelpers.TenHoleOrbit4.impossible"
+          ]
+        },
+        {
+          "name": "TenHoleHereditaryBounds",
+          "blob": "0041c72f54bb61d887bd07565673772ebe8a7cf8",
+          "compile": 1,
+          "audit": null,
+          "clean": false,
+          "names": [],
+          "diagnostic": "FleetHelpers/TenHoleHereditaryBounds.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'List.flatMap', which is 'noncomputable'\nFleetHelpers/TenHoleHereditaryBounds.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'triples13', which is 'noncomputable'\nFleetHelpers/TenHoleHereditaryBounds.lean:24:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'faces', which is 'noncomputable'\nFleetHelpers/TenHoleHereditaryBounds.lean:61:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'faces', which is 'noncomputable'\nFleetHelpers/TenHoleHereditaryBounds.lean:75:46: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b - c - d ≤ -1\n  a ≥ 0\nwhere\n a := ↑t\n b := total (List.filter (inside r.mask) (t :: ts)) v\n c := v t\n d := total (List.filter (inside r.mask) ts) v\nFleetHelpers/TenHoleHereditaryBounds.lean:75:46: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\n  a - b ≥ 1\nwhere\n a := total (List.filter (inside r.mask) (t :: ts)) v\n b := total (List.filter (inside r.mask) ts) v\n c := ↑t\n d := ↑(t &&& r.mask)\nFleetHelpers/TenHoleHereditaryBounds.lean:75:46: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b - c - d ≥ 1\n  a ≥ 0\nwhere\n a := ↑t\n b := total (List.filter (inside r.mask) (t :: ts)) v\n c := v t\n d := total (List.filter (inside r.mask) ts) v\nFleetHelpers/TenHoleHereditaryBounds.lean:75:46:"
+        }
+      ]
+    },
+    {
+      "run": 47817529454,
+      "job": 146623372659,
+      "source_commit": "859f3b0ad665862f250dbe2545511501965b96dd",
+      "compiler": "Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "artifact_id": 16101921275,
+      "api_digest": "sha256:08a8c725d3c0c679911049be610887432b801d543713440029f160a20a5e22ed",
+      "upload_digest_matches": true,
+      "compiled": 15,
+      "audits": 96,
+      "original_pins_match": false,
+      "current_passing_pins_match": 6,
+      "details": [
+        {
+          "name": "WordSampling",
+          "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.WordSampling.total_add",
+            "FleetHelpers.WordSampling.total_scale"
+          ]
+        },
+        {
+          "name": "WordCloning",
+          "blob": "962f9bb98d70ab5e556289b7c0aea676b7e519b6",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.WordSampling.clone_identity",
+            "FleetHelpers.WordSampling.clone_maximal",
+            "FleetHelpers.WordSampling.clone_addition",
+            "FleetHelpers.WordSampling.thirteen_extension",
+            "FleetHelpers.WordSampling.thirteen_replacement",
+            "FleetHelpers.WordSampling.clone_orientation_cut"
+          ]
+        },
+        {
+          "name": "HoleSensitiveCloning",
+          "blob": "a6f3749fd27adf928b887c732020f86105d9164b",
+          "original": "a6f3749fd27adf928b887c732020f86105d9164b",
+          "live": "a6f3749fd27adf928b887c732020f86105d9164b",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.WordSampling.subscore_linear",
+            "FleetHelpers.WordSampling.subscore_hole_adjusted",
+            "FleetHelpers.WordSampling.hole_adjusted_upper",
+            "FleetHelpers.WordSampling.hole_adjusted_attainment",
+            "FleetHelpers.WordSampling.hole_adjusted_replacement",
+            "FleetHelpers.WordSampling.hole_adjusted_orientation_cut"
+          ]
+        },
+        {
+          "name": "LexicographicCloning",
+          "blob": "337e577fd944a141aab864da2b9759298bd837ad",
+          "original": "337e577fd944a141aab864da2b9759298bd837ad",
+          "live": "337e577fd944a141aab864da2b9759298bd837ad",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.LexicographicCloning.bounded_maximum",
+            "FleetHelpers.LexicographicCloning.pair_clone_difference",
+            "FleetHelpers.LexicographicCloning.arc_difference_bound",
+            "FleetHelpers.LexicographicCloning.maximal_arc_clone",
+            "FleetHelpers.LexicographicCloning.orientation_cut"
+          ]
+        },
+        {
+          "name": "MixedSquareArithmetic",
+          "blob": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+          "original": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+          "live": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.MixedSquareArithmetic.selected_nonnegative",
+            "FleetHelpers.MixedSquareArithmetic.three_face_charge",
+            "FleetHelpers.MixedSquareArithmetic.square_charge",
+            "FleetHelpers.MixedSquareArithmetic.stationary_charge",
+            "FleetHelpers.MixedSquareArithmetic.eliminate_witness_weight"
+          ]
+        },
+        {
+          "name": "IntegerBoxCertificate",
+          "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "original": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "live": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.IntegerBoxCertificate.weighted_sum",
+            "FleetHelpers.IntegerBoxCertificate.excludes"
+          ]
+        },
+        {
+          "name": "TwelveRowHistograms",
+          "blob": "4f063360f7183c6a3c9d00a06ae6a5558f85b002",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TwelveRowHistograms.six_large_rows",
+            "FleetHelpers.TwelveRowHistograms.low_degree_facet",
+            "FleetHelpers.TwelveRowHistograms.total_arc_bounds",
+            "FleetHelpers.TwelveRowHistograms.few_low_rows",
+            "FleetHelpers.TwelveRowHistograms.low_rows_not_two"
+          ]
+        },
+        {
+          "name": "TwelveRowIndegree",
+          "blob": "104de1a301ec42b3ce3c5b8b302d87e0394ef257",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TwelveRowIndegree.minimumIndegree",
+            "FleetHelpers.TwelveRowIndegree.weightedZeroThree",
+            "FleetHelpers.TwelveRowIndegree.weightedOneThree",
+            "FleetHelpers.TwelveRowIndegree.weightedIsolateThree",
+            "FleetHelpers.TwelveRowIndegree.weightedTwoRow",
+            "FleetHelpers.TwelveRowIndegree.fourSupported",
+            "FleetHelpers.TwelveRowIndegree.noFourRowArcBudget"
+          ]
+        },
+        {
+          "name": "TwelveRowPrices",
+          "blob": "44ef2713f0b28c9402d72c4fb28356fd1a4de45b",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TwelveRowPrices.localPrice",
+            "FleetHelpers.TwelveRowPrices.totalPrice",
+            "FleetHelpers.TwelveRowPrices.noHistogramB"
+          ]
+        },
+        {
+          "name": "SixHoleDeletion",
+          "blob": "288d354caed00fc173417b4c9024295e62cb2b5e",
+          "original": "288d354caed00fc173417b4c9024295e62cb2b5e",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.SixHoleDeletion.orderElevenTilt",
+            "FleetHelpers.SixHoleDeletion.orderTwelveTilt",
+            "FleetHelpers.SixHoleDeletion.tightPair",
+            "FleetHelpers.SixHoleDeletion.tightTriple",
+            "FleetHelpers.SixHoleDeletion.tightCounts",
+            "FleetHelpers.SixHoleDeletion.atMostOneShared",
+            "FleetHelpers.SixHoleDeletion.projectedDegrees",
+            "FleetHelpers.SixHoleDeletion.projectedPair",
+            "FleetHelpers.SixHoleDeletion.outsiderTen",
+            "FleetHelpers.SixHoleDeletion.outsiderDegree"
+          ]
+        },
+        {
+          "name": "SignedTenSixtySix",
+          "blob": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+          "original": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.SignedTenSixtySix.tenPointScore",
+            "FleetHelpers.SignedTenSixtySix.ninePointRootOfFortySeven",
+            "FleetHelpers.SignedTenSixtySix.oneHoleRootAlternative",
+            "FleetHelpers.SignedTenSixtySix.oneHoleTwoLargeRoots",
+            "FleetHelpers.SignedTenSixtySix.elevenPointScore",
+            "FleetHelpers.SignedTenSixtySix.twelvePointScore",
+            "FleetHelpers.SignedTenSixtySix.thirteenPointScore",
+            "FleetHelpers.SignedTenSixtySix.fourteenPointScore",
+            "FleetHelpers.SignedTenSixtySix.fifteenPointScore",
+            "FleetHelpers.SignedTenSixtySix.sixteenPointScore",
+            "FleetHelpers.SignedTenSixtySix.seventeenPointScore",
+            "FleetHelpers.SignedTenSixtySix.eighteenPointScore",
+            "FleetHelpers.SignedTenSixtySix.lowHoleEleven",
+            "FleetHelpers.SignedTenSixtySix.lowHoleTwelve"
+          ]
+        },
+        {
+          "name": "MarkedNinetyFour",
+          "blob": "de3c30cd011d4e12a205feeffe99efb325927d10",
+          "original": "de3c30cd011d4e12a205feeffe99efb325927d10",
+          "live": "de3c30cd011d4e12a205feeffe99efb325927d10",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.MarkedNinetyFour.linkIdentity",
+            "FleetHelpers.MarkedNinetyFour.unmarkedForkDegree",
+            "FleetHelpers.MarkedNinetyFour.markedForkDegree",
+            "FleetHelpers.MarkedNinetyFour.disjointDegreeRanges",
+            "FleetHelpers.MarkedNinetyFour.uniqueMarkedBit",
+            "FleetHelpers.MarkedNinetyFour.rootOfSixtyFour",
+            "FleetHelpers.MarkedNinetyFour.rootOfSixtyFive",
+            "FleetHelpers.MarkedNinetyFour.ninePointRoot",
+            "FleetHelpers.MarkedNinetyFour.newForks"
+          ]
+        },
+        {
+          "name": "TerminalFiveHoleMatrix",
+          "blob": "c472ac81bcca3fe986c9d0d7376dc5395d24fadc",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TerminalFiveHoleMatrix.checkedLower",
+            "FleetHelpers.TerminalFiveHoleMatrix.excludesAssignment"
+          ]
+        },
+        {
+          "name": "FourHoleDeck",
+          "blob": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+          "original": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+          "live": "b1a23f1f4ab32ddc3aaf66cd903d5aff03e984d0",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.FourHoleDeck.uncoveredDeletion",
+            "FleetHelpers.FourHoleDeck.equalityForcesTilt",
+            "FleetHelpers.FourHoleDeck.improvedTwelve",
+            "FleetHelpers.FourHoleDeck.equalityTwelve",
+            "FleetHelpers.FourHoleDeck.improvedThirteen",
+            "FleetHelpers.FourHoleDeck.equalityThirteen",
+            "FleetHelpers.FourHoleDeck.sevenHoleImprovement",
+            "FleetHelpers.FourHoleDeck.regularForkDegree",
+            "FleetHelpers.FourHoleDeck.regularPairDeficit",
+            "FleetHelpers.FourHoleDeck.deficitBudget"
+          ]
+        },
+        {
+          "name": "TenHoleDeck",
+          "blob": "35bed39f7b04aad37756de80c715119ac6664158",
+          "compile": 0,
+          "audit": 0,
+          "clean": true,
+          "names": [
+            "FleetHelpers.TenHoleDeck.slackPatterns",
+            "FleetHelpers.TenHoleDeck.tightFive",
+            "FleetHelpers.TenHoleDeck.separatedProfile",
+            "FleetHelpers.TenHoleDeck.retainedDegree",
+            "FleetHelpers.TenHoleDeck.retainedCeiling",
+            "FleetHelpers.TenHoleDeck.sharedHoleDegree",
+            "FleetHelpers.TenHoleDeck.pairDeletion",
+            "FleetHelpers.TenHoleDeck.twoDoubleParents",
+            "FleetHelpers.TenHoleDeck.mixedParents",
+            "FleetHelpers.TenHoleDeck.sharedHoleTriple"
+          ]
+        },
+        {
+          "name": "OneTypeSix",
+          "blob": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
+          "original": "13a200bfc73db5eb9dfd76123ec509b416b5ca69",
+          "live": "1cf5d6d4bb1b8b10c5ab8a2b5e85030c4a4bffc5",
+          "compile": 1,
+          "audit": null,
+          "clean": false,
+          "names": [],
+          "diagnostic": "FleetHelpers/OneTypeSix.lean:55:2: error: No goals to be solved\n"
+        }
+      ]
+    }
+  ],
+  "new_core_credit": 0,
+  "limitations": "Log and artifact metadata authenticated against official API; ZIP bytes not rehashed. Previously reported verification only."
+}
