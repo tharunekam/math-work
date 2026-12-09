@@ -126,7 +126,7 @@ function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount) {
   return { m: String(m), left: leftFactors, right: rightFactors };
 }
 
-function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity, requiredPrimes = []) {
+function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity, requiredPrimes = [], familyIndices) {
   const primes = primesThrough(12000);
   const initial = primes.slice(0, initialCount);
   const remaining = primes.slice(initialCount).map(BigInt);
@@ -135,7 +135,15 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
   let upper = BigInt(initialMaximum), best;
   let candidates = 0, factored = 0, viable = 0, ranges = 0;
 
-  for (const fixed of families.slice(start, stop)) {
+  if (familyIndices !== undefined &&
+      (new Set(familyIndices).size !== familyIndices.length ||
+        familyIndices.some(index => !Number.isSafeInteger(index) || index < 0 || index >= families.length))) {
+    throw new Error("invalid explicit family indices");
+  }
+  const chosenFamilies = familyIndices === undefined
+    ? families.slice(start, stop)
+    : familyIndices.map(index => families[index]);
+  for (const fixed of chosenFamilies) {
     const selected = new Set(fixed);
     const omitted = initial.filter(p => !selected.has(p)).map(BigInt);
     const divisors = fixed.map(BigInt);
@@ -177,7 +185,7 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     }
     ranges++;
   }
-  return {level, initialCount, fixedCount, requiredPrimes, totalFamilies: families.length,
+  return {level, initialCount, fixedCount, requiredPrimes, familyIndices, totalFamilies: families.length,
     ranges, candidates, factored, viable, best};
 }
 
