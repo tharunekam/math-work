@@ -1,0 +1,1 @@
+'use strict';const F=require('../verify_eight_seven_chords.js');function run(){const R=F.circleField(6),rows=[];for(let a=0;a<=4;a++)for(let p=0;p<3;p++){const r=F.axialCircleFamily(3,3,[3],a,p,R,8,false,0);if(r)rows.push({a,p,seeds:r.seeds,records:r.records});}return rows;}module.exports={run};if(require.main===module)console.log(JSON.stringify(run()));
