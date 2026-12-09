@@ -1,5 +1,18 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Full public signed ledger and original publication custody at 2026-12-09 09:01:05 UTC
+
+Native run 48241846656 completed successfully at 08:53:13 UTC. It verified all 71,758 canonical receipt records from the genesis hash through the frozen public head at 08:44:01.259 UTC. The 72 raw HTTP pages are retained in artifact 16264097835. The complete canonical receipt log, all 280 owner records, 146 historical path indices, both pending views, live signed maps and 73 exact dispositions are durable in archive commit 7803282d2009b2d46e11c2307489c8e5476ab9f8 and copied into this worker branch under publication/verified-public-receipts.
+
+The first four native pushes failed with the server's workflow-scope timeout. Precreating the exact destination branch at the original workflow commit allowed the final native evidence push to succeed. The final output and recovery are archived in publication/signed-ledger-71758-native.log and publication/signed-ledger-71758-reconciliation.json.
+
+The frozen 146-row source index matches every one of the 138 rows on central main cf1f679a5b8da89b9cad42cd7ea805bdd6b7d523. Of those current rows, 64 have exact original owner receipt history, 74 have a current signed entry and 12 have a pending filing. The 54 rows with empty history and both live filing views include 12 archived batch holds. The remaining 42 require exact prerequisite, current batch-diff and original checker checks before publication.
+
+The original W843 receipts 69731–69734 and E19 reducer 69517 remain queued. Tracking PR789 is merged at e91802d9b8a7690698cf056f58fa61e1bd44ae5c. Root merged central785 and771 afterward. The ledger also identifies original Green14 receipt59843 as landed at7ed570f6da89164f6fbe37da740caa0a9b4f3b8d, which root is reconciling.
+
+W843 H1 recovery48253602805, E19 repaired child48244923753 and the corrected12-module44-audit Sun run48261671788 were queued at08:55:26UTC. Sun's independent finite-cover source replay is archived atfa152a356d73a1455d2eda5df8558011f4b2f6a9. Its native279-audit pilot48264763818 remains pending.
+
+
 ### Exact finite Sun lower-bound certificate
 
 The worker now has a complete numerical binary certificate for the nine-choice obstruction on 255 duplicate shifts and 5,148 profiles. Commit 497ae2e6bacc736be4c2b203d489e6b021a03ee3 contains the exact profile JSON, all 4,297 certificate nodes, the generator and a separate proof-rule replay. All 2,149 capacity leaves and 2,148 inclusion/exclusion nodes passed the V8 replay. The concrete Lean kernel evaluation remains pending.
