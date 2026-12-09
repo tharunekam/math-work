@@ -146,6 +146,49 @@ theorem ptolemy_separation {E P : Type*}
   apply ptolemy_gap radius_positive radius_order
   nlinarith only [ptolemy, first, second]
 
+
+/-- Ptolemy with a diameter-length far edge separates arbitrary endpoint pairs
+when the two largest lengths differ by at most half the diameter. -/
+theorem general_ptolemy_gap {D L s : ℝ}
+    (radius_positive : 0 < L) (radius_order : L < D)
+    (radius_ratio : D ≤ 2*L)
+    (ptolemy_bound : D^2 ≤ s*D+L^2) :
+    4*(D-L)^2 < 3*s^2 := by
+  have diameter_positive : 0 < D := by linarith
+  have gap_positive : 0 < D-L := by linarith
+  have ratio_product := mul_nonneg gap_positive.le
+    (show 0 ≤ 2*L-D by linarith)
+  have linear_bound : 3*(D-L) ≤ 2*s := by
+    by_contra! contrary
+    have product := mul_pos diameter_positive
+      (show 0 < 3*(D-L)-2*s by linarith)
+    nlinarith only [ptolemy_bound, ratio_product, product]
+  have squared_bound := mul_nonneg
+    (show 0 ≤ 2*s-3*(D-L) by linarith)
+    (show 0 ≤ 2*s+3*(D-L) by linarith)
+  have positive_square := mul_pos gap_positive gap_positive
+  nlinarith only [squared_bound, positive_square]
+
+/-- Two endpoints with no common diameter neighbor have short crossed pairs. -/
+theorem general_ptolemy_separation {E P : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MetricSpace P]
+    [NormedAddTorsor E P] (a b v w : P) {D L : ℝ}
+    (radius_positive : 0 < L) (radius_order : L < D)
+    (radius_ratio : D ≤ 2*L)
+    (first_diameter : dist a v = D) (second_diameter : dist b w = D)
+    (far_bound : dist v w ≤ D) (short_first : dist b v ≤ L)
+    (short_second : dist a w ≤ L) :
+    4*(D-L)^2 < 3*(dist a b)^2 := by
+  have ptolemy := EuclideanGeometry.mul_dist_le_mul_dist_add_mul_dist
+    (V := E) a b v w
+  rw [first_diameter, second_diameter] at ptolemy
+  have first := mul_le_mul_of_nonneg_left far_bound
+    (dist_nonneg (x := a) (y := b))
+  have second := mul_le_mul short_first short_second
+    (dist_nonneg (x := a) (y := w)) radius_positive.le
+  apply general_ptolemy_gap radius_positive radius_order radius_ratio
+  nlinarith only [ptolemy, first, second]
+
 end Erdos132.MinimumRankSeparation
 
 #print axioms Erdos132.MinimumRankSeparation.normalized_three_diameters
@@ -154,3 +197,6 @@ end Erdos132.MinimumRankSeparation
 
 #print axioms Erdos132.MinimumRankSeparation.ptolemy_gap
 #print axioms Erdos132.MinimumRankSeparation.ptolemy_separation
+
+#print axioms Erdos132.MinimumRankSeparation.general_ptolemy_gap
+#print axioms Erdos132.MinimumRankSeparation.general_ptolemy_separation
