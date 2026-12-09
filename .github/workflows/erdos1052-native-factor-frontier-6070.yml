@@ -1,0 +1,318 @@
+name: Replay the Erdős 1052 prime-factor and bounded-exponent theorems
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: ['.github/workflows/erdos1052-native-factor-frontier-6070.yml']
+permissions:
+  contents: read
+jobs:
+  factor-frontier:
+    runs-on: windows-2022
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Keep source bytes and long cache paths intact
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: baseline
+          ref: 69a11b3712a4d89f0d9cb9e09a41edd1c8206969
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/residual-cardinality/registered-growth-6070/unregistered-child/prime-frontier/registered-odd-prime-523-full-sources.tar.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: checkpoint
+          ref: 9b08646b95b48d65124a756c52108cdbd3014cde
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-6070-factor-form-checkpoint.json
+      - name: Write verifier and authenticate all 28 source modules
+        run: |
+          cat > check-factor-frontier.py <<'PYTHON'
+          """Replay the pinned Erdős 1052 factor bounds as research theorems."""
+          import argparse
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tarfile
+          import time
+          
+          BASE = '69a11b3712a4d89f0d9cb9e09a41edd1c8206969'
+          HEAD = '9b08646b95b48d65124a756c52108cdbd3014cde'
+          FORMAL = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
+          KERNEL = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+          ARCHIVE = 'verification/erdos1052/residual-cardinality/registered-growth-6070/unregistered-child/prime-frontier/registered-odd-prime-523-full-sources.tar.gz'
+          CHECKPOINT = 'verification/erdos1052/session-6070-factor-form-checkpoint.json'
+          ARCHIVE_HASH = '2a07cbcf76ecb02c5d9e3fab54ff43f32061b9f94d17723bc5154599d5ada6f7'
+          CHECKPOINT_HASH = '5fe7007eb514e6481f6a219a96dc1f70a7fe784ec85c4a9f3f1f2618c4c6330a'
+          AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+          THEOREMS = {'ResidualOddChains6070': ['ResidualOddChains6070.successor_mem_or_eq',
+                                     'ResidualOddChains6070.successor_forces',
+                                     'ResidualOddChains6070.seed_mem',
+                                     'ResidualOddChains6070.seven_forces_eleven',
+                                     'ResidualOddChains6070.thirteen_forces_683',
+                                     'ResidualOddChains6070.ninety_one_excluded'],
+           'ResidualOddFurther6070': ['ResidualOddChains6070.thirty_one_excluded',
+                                      'ResidualOddChains6070.forty_nine_excluded',
+                                      'ResidualOddChains6070.sixty_seven_excluded'],
+           'ResidualOddExponentSieve6070': ['ResidualOddExponentSieve6070.divisor_one_mod_six'],
+           'ResidualOddTableCases6070': ['ResidualOddChains6070.index_19_forces',
+                                         'ResidualOddChains6070.index_37_forces',
+                                         'ResidualOddChains6070.index_43_excluded',
+                                         'ResidualOddChains6070.index_61_excluded',
+                                         'ResidualOddChains6070.index_73_excluded',
+                                         'ResidualOddChains6070.index_79_excluded',
+                                         'ResidualOddChains6070.index_109_excluded',
+                                         'ResidualOddChains6070.index_127_excluded',
+                                         'ResidualOddChains6070.support_residue',
+                                         'ResidualOddChains6070.index_97_excluded'],
+           'ResidualOddExactSupports6070': ['ResidualOddChains6070.exact_two_roots',
+                                            'ResidualOddChains6070.seven_balance_iff',
+                                            'ResidualOddChains6070.thirteen_balance_iff'],
+           'ResidualOddComplete6070': ['ResidualOddChains6070.nineteen_balance_iff',
+                                       'ResidualOddChains6070.divisors_through_127',
+                                       'ResidualOddChains6070.repeated_forces',
+                                       'ResidualOddChains6070.two_successors_force',
+                                       'ResidualOddChains6070.index_37_excluded',
+                                       'ResidualOddChains6070.index_103_excluded',
+                                       'ResidualOddChains6070.sharp_divisors_through_127',
+                                       'ResidualOddChains6070.classify_odd_through_127',
+                                       'ResidualOddChains6070.feasible_odd_through_127',
+                                       'ResidualOddChains6070.registered_odd_cases_through_127'],
+           'ResidualEulerExtremum6070': ['ResidualEulerExtremum6070.extremal_product',
+                                         'ResidualEulerExtremum6070.fifteen_prime_ratio'],
+           'ResidualOuterSupport6070': ['ResidualOuterSupport6070.no_successor',
+                                        'ResidualOuterSupport6070.outer_residues',
+                                        'ResidualOuterSupport6070.exceptional_683_support'],
+           'ResidualNineteenOuter6070': ['ResidualNineteenOuter6070.core_43691_impossible'],
+           'ResidualSevenRatio6070': ['ResidualSevenRatio6070.small_prime_product_ratio',
+                                      'ResidualSevenRatio6070.eleven_core_impossible'],
+           'ResidualThirteenRatio6070': ['ResidualThirteenRatio6070.small_prime_product_ratio',
+                                         'ResidualThirteenRatio6070.core_683_impossible'],
+           'SevenBudget': ['SevenBudget.support_bound', 'SevenBudget.seven_not_mem'],
+           'DyadicSupportBudget': ['SevenBudget.dyadic_support_bound'],
+           'ResidualOddGap6070': ['ResidualOddGap6070.registered_odd_gt_127'],
+           'ResidualPrimeFrontier199': ['ResidualOddChains6070.forced_factor_of_successor',
+                                        'ResidualOddChains6070.index_199_excluded',
+                                        'ResidualOddChains6070.direct_components_through_499',
+                                        'ResidualOddChains6070.direct_indices_through_499'],
+           'ResidualPrimeFrontierRemaining': ['ResidualOddChains6070.index_277_excluded',
+                                              'ResidualOddChains6070.index_313_excluded',
+                                              'ResidualOddChains6070.index_433_excluded',
+                                              'ResidualOddChains6070.index_457_excluded'],
+           'ResidualLargePrime6070': ['ResidualOddChains6070.large_prime_of_small_divisors',
+                                      'ResidualOddChains6070.residual_large_prime'],
+           'ResidualOdd169Sq6070': ['ResidualOddChains6070.index_169_excluded',
+                                    'ResidualOddChains6070.thirteen_powers_excluded'],
+           'ResidualOdd361Sq6070': ['ResidualOddChains6070.index_361_excluded',
+                                    'ResidualOddChains6070.nineteen_powers_excluded'],
+           'ResidualOddDichotomy6070': ['ResidualOddChains6070.residual_prime_at_least_139',
+                                        'ResidualOddChains6070.residual_odd_dichotomy'],
+           'ResidualOddPrime1996070': ['ResidualOddChains6070.component_two_mod_three_excluded',
+                                       'ResidualOddChains6070.index_139_excluded',
+                                       'ResidualOddChains6070.index_151_excluded',
+                                       'ResidualOddChains6070.index_157_excluded',
+                                       'ResidualOddChains6070.index_163_excluded',
+                                       'ResidualOddChains6070.index_181_excluded',
+                                       'ResidualOddChains6070.index_193_excluded',
+                                       'ResidualOddChains6070.residual_prime_at_least_199',
+                                       'ResidualOddChains6070.residual_odd_dichotomy_199'],
+           'ResidualPrimeFrontier523': ['ResidualOddChains6070.residual_prime_at_least_523'],
+           'RegisteredOddPrime5236070': ['ResidualOddGap6070.registered_odd_has_prime_ge_523'],
+           'ResidualAllPrimeFactors523': ['ResidualOddChains6070.all_prime_factors_523'],
+           'ResidualSmallPrimePredicate523': ['ResidualSmallPrimePredicate523.factor'],
+           'ResidualSmallDistinguishedPredicate523': ['ResidualSmallDistinguishedPredicate523.tag',
+                                                      'ResidualSmallDistinguishedPredicate523.ordinary'],
+           'RegisteredOddFactorForm5236070': ['ResidualOddGap6070.registered_odd_factor_form_523',
+                                              'ResidualOddGap6070.registered_odd_factor_with_q_523',
+                                              'ResidualOddGap6070.registered_ordinary_prime_factors_523'],
+           'RegisteredOddBoundedFactor5236070': ['ResidualOddChains6070.prime_below_factor_square',
+                                                 'ResidualOddChains6070.small_cofactor_forms',
+                                                 'ResidualOddGap6070.registered_odd_below_square_523',
+                                                 'ResidualOddGap6070.registered_odd_prime_below_square_523']}
+          
+          
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          
+          
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          
+          
+          def write_json(path, data):
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          
+          
+          def git_head(path):
+              return subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD'], text=True).strip()
+          
+          
+          def sources(archive, checkpoint):
+              require(sha(archive.read_bytes()) == ARCHIVE_HASH, 'baseline archive SHA256 mismatch')
+              raw = checkpoint.read_bytes()
+              require(sha(raw) == CHECKPOINT_HASH, 'checkpoint SHA256 mismatch')
+              supplement = json.loads(raw)
+              require(supplement['baseline_sha256'] == ARCHIVE_HASH, 'checkpoint baseline mismatch')
+              inputs = {}
+              with tarfile.open(archive, 'r:gz') as packet:
+                  manifest = json.load(packet.extractfile('manifest.json'))
+                  require((manifest['lean_commit'], manifest['mathlib']) == (KERNEL, MATHLIB), 'archive pins mismatch')
+                  require(manifest['module_order'] == list(THEOREMS)[:23], 'immutable baseline module order mismatch')
+                  for module in manifest['module_order']:
+                      filename = f'stage/{module}.lean'
+                      data = packet.extractfile(filename).read()
+                      require(sha(data) == manifest['sha256'][filename], 'source digest differs: ' + filename)
+                      inputs[module] = data
+              for filename, entry in supplement['supplement'].items():
+                  module = filename.removesuffix('.lean')
+                  require(module not in inputs and filename == module + '.lean', 'duplicate or unexpected module: ' + module)
+                  data = entry['source'].encode('utf-8')
+                  require(sha(data) == entry['sha256'], 'source digest differs: ' + filename)
+                  inputs[module] = data
+              require(list(inputs) == list(THEOREMS), 'unexpected modules or order')
+              seen = set()
+              for module, data in inputs.items():
+                  imports = re.findall(r'^(?:public\s+|private\s+|meta\s+)*import\s+(\S+)', data.decode(), re.MULTILINE)
+                  require(all(name not in inputs or name in seen for name in imports), 'unsatisfied local import: ' + module)
+                  seen.add(module)
+              return inputs
+          
+          
+          def audit_names(text, names):
+              pattern = r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$"
+              matches = re.findall(pattern, text, flags=re.MULTILINE)
+              require([name for name, _ in matches] == names, 'missing or unexpected named axiom result')
+              results = {}
+              for name, raw in matches:
+                  found = [item.strip() for item in raw.split(',') if item.strip()]
+                  require(set(found) <= AXIOMS, f'{name} depends on {set(found) - AXIOMS}')
+                  results[name] = found
+              return results
+          
+          
+          def replay(workspace, inputs, result):
+              formal = workspace / 'formal'
+              require(git_head(formal) == FORMAL, 'formal-conjectures commit differs')
+              require(git_head(formal / '.lake/packages/mathlib') == MATHLIB, 'mathlib commit differs')
+              tool = Path(os.environ['GRAPH_LEAN_BIN']).resolve()
+              suffix = '.exe' if os.name == 'nt' else ''
+              lean, checker, lake = [str(tool / (name + suffix)) for name in ['lean', 'leanchecker', 'lake']]
+              version = subprocess.check_output([lean, '--version'], text=True).strip()
+              require(KERNEL in version and 'version 4.33.1' in version, 'Lean toolchain differs')
+              stage = workspace / 'factor-frontier-stage'
+              stage.mkdir(exist_ok=False)
+              for module, data in inputs.items():
+                  (stage / f'{module}.lean').write_bytes(data)
+              environment = os.environ.copy()
+              environment.pop('LEAN_PATH', None)
+              environment['PATH'] = str(tool) + os.pathsep + environment['PATH']
+              # Lake computes the search path relative to the pinned project. Our external source directory is the only additional root.
+              env_command = [lake, 'env', sys.executable, '-I', '-c', "import json,os; print(json.dumps(os.environ['LEAN_PATH']))"]
+              raw_path = json.loads(subprocess.check_output(env_command, env=environment, cwd=formal, text=True))
+              paths = [str((formal / component).resolve()) for component in raw_path.split(os.pathsep) if component]
+              require(any(str(formal / '.lake/packages/mathlib/.lake/build/lib/lean').lower() == p.lower() for p in paths), 'missing pinned Mathlib path')
+              environment['LEAN_PATH'] = os.pathsep.join([str(stage), *paths])
+              receipt = {'kind': 'native research verification', 'baselineCommit': BASE, 'checkpointCommit': HEAD,
+                         'lean': version, 'mathlib': MATHLIB, 'formalConjectures': FORMAL, 'searchPath': paths, 'modules': {}, 'completed': False}
+              report = result / 'factor-frontier-verdict.json'
+              write_json(report, receipt)
+              for module, names in THEOREMS.items():
+                  log_dir = result / 'factor-frontier' / module
+                  log_dir.mkdir(parents=True)
+                  audit = f'Audit{module}.lean'
+                  commands = [('strict', [lean, '-j1', '-DwarningAsError=true', '-o', f'{module}.olean', f'{module}.lean']),
+                              ('kernel', [checker, '--verbose', module]), ('axioms', [lean, '-j1', '-DwarningAsError=true', audit])]
+                  (stage / audit).write_text(f'import {module}\n' + ''.join(f'#print axioms {name}\n' for name in names), encoding='utf-8')
+                  item = {'sourceSHA256': sha(inputs[module]), 'commands': []}
+                  receipt['modules'][module] = item
+                  for kind, argv in commands:
+                      print(f'{module} {kind}', flush=True)
+                      start = time.monotonic()
+                      record = {'kind': kind, 'command': argv, 'startedUtc': datetime.now(timezone.utc).isoformat()}
+                      item['commands'].append(record)
+                      write_json(report, receipt)
+                      proc = subprocess.run(argv, cwd=stage, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                      (log_dir / (kind + '.log')).write_bytes(proc.stdout)
+                      record.update(exit=proc.returncode, seconds=round(time.monotonic() - start, 3), outputSHA256=sha(proc.stdout))
+                      write_json(report, receipt)
+                      require(proc.returncode == 0, f'{module} {kind} exited {proc.returncode}: {proc.stdout[-4000:]!r}')
+                      if kind == 'kernel':
+                          require(f'replaying {module}' in proc.stdout.decode('utf-8'), f'kernel replay did not name {module}')
+                      if kind == 'axioms':
+                          item['namedAxioms'] = audit_names(proc.stdout.decode('utf-8'), names)
+                  item['objectSHA256'] = sha((stage / f'{module}.olean').read_bytes())
+                  write_json(report, receipt)
+              receipt['completed'] = True
+              write_json(report, receipt)
+          
+          
+          def main():
+              args = argparse.ArgumentParser()
+              args.add_argument('--inputs-only', action='store_true')
+              args.add_argument('--workspace', type=Path, default=Path.cwd())
+              config = args.parse_args()
+              root = config.workspace.resolve()
+              require(git_head(root / 'baseline') == BASE, 'wrong baseline checkout')
+              require(git_head(root / 'checkpoint') == HEAD, 'wrong checkpoint checkout')
+              inputs = sources(root / 'baseline' / ARCHIVE, root / 'checkpoint' / CHECKPOINT)
+              result = root / 'result'
+              result.mkdir(exist_ok=True)
+              write_json(result / 'factor-source-manifest.json', {m: {'sha256': sha(v), 'theorems': THEOREMS[m]} for m, v in inputs.items()})
+              if not config.inputs_only:
+                  replay(root, inputs, result)
+          
+          
+          if __name__ == '__main__':
+              main()
+          PYTHON
+          python -X utf8 -I check-factor-frontier.py --inputs-only
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Windows Lean distribution and Mathlib cache
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+      - name: Elaborate, kernel-replay and audit the 28 research modules
+        run: python -X utf8 -I check-factor-frontier.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos1052-factor-frontier-6070-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
