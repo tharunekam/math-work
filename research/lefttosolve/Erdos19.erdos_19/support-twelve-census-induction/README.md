@@ -26,3 +26,13 @@ The archive includes the exact 103 Lean files, the compiler version, commands, s
 ## Finite depth bound
 
 The companion `sources/E19CensusBound.lean` derives the exact loss $2r+3q+7f$, where $r$ counts all large lines, $q$ counts four-point lines and $f$ counts five-point lines. It follows that every legal family has at most eleven large lines. The theorem `E19CensusBound.complete` reduces unrestricted coverage to eleven certified geometric transitions. The first four are discharged here. The companion file has its own four-declaration receipt.
+
+## Families in arbitrary row order
+
+The checked theorem `E19UnorderedFour.covers` covers every family satisfying the geometry and loss conditions above in any input order. `E19CensusOrder.arrange` sorts the lines by cardinality and proves that both the permutation and the sorted legality certificate describe the original family. `E19CensusOrder.of_legal` transports the checked catalogue representative back to the original row order. The same transport applies to later finite layers.
+
+After the four-layer replay finishes, run the following command against its compiled evidence directory. The order extension checks all ten declarations in the bound, ordering and final coverage modules, with warnings treated as errors.
+
+```sh
+python sources/replay-order.py /path/to/lean-4.33.1-linux/bin/lean sources evidence
+```
