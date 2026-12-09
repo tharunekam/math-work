@@ -8,7 +8,7 @@ function times(a,b){return frac(safe(a[0]*b[0]),safe(a[1]*b[1]));}
 function div(a,b){return times(a,[b[1],b[0]]);}
 function factSquare(n){let s=1;for(let p=2;p*p<=n;p++)while(n%(p*p)===0){s*=p;n/=p*p;}return [s,n];}
 function rationalChart(pattern,solution){
- const lengths=solution.lengths.map(s=>frac(...s.split('/').map(Number))),N=10;
+ const lengths=solution.lengths.map(s=>frac(...s.split('/').map(Number))),N=(1+Math.sqrt(1+8*pattern.length))/2;
  const D=Array.from({length:N},()=>Array(N).fill(null));
  let k=0;for(let i=0;i<N;i++){D[i][i]=frac(0);for(let j=i+1;j<N;j++)D[j][i]=D[i][j]=lengths[pattern[k++]];}
  const U=D[0][1];if(U.join()!=='1,1')throw Error('initial edge must be unit');
