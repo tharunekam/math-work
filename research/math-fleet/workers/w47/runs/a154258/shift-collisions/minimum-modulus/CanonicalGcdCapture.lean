@@ -4,7 +4,7 @@ namespace A154258.CanonicalGcdCapture
 
 open FiniteDivisibilityProfiles FiniteGcdCapture
 
-variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
+variable {ι κ : Type*} [DecidableEq ι]
 
 /-- A support containing the complete prime class suffices for its gcd closure. -/
 theorem prime_class_captured
