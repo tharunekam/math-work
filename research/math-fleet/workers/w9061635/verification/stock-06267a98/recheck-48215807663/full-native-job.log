@@ -1,0 +1,572 @@
+﻿2026-12-09T05:23:11.7146940Z Current runner version: '2.338.2'
+2026-12-09T05:23:11.7163920Z ##[group]Runner Image Provisioner
+2026-12-09T05:23:11.7164510Z Hosted Compute Agent
+2026-12-09T05:23:11.7164900Z Version: 20261111.635
+2026-12-09T05:23:11.7165330Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T05:23:11.7165800Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T05:23:11.7166290Z Worker ID: {b102f7d8-212b-4b37-8934-0f14bb9db54b}
+2026-12-09T05:23:11.7166810Z Region: westus
+2026-12-09T05:23:11.7167160Z Cloud: MacCloud
+2026-12-09T05:23:11.7167530Z ##[endgroup]
+2026-12-09T05:23:11.7168340Z ##[group]Operating System
+2026-12-09T05:23:11.7168730Z macOS
+2026-12-09T05:23:11.7169060Z 15.8.2
+2026-12-09T05:23:11.7169400Z 24H232
+2026-12-09T05:23:11.7169760Z ##[endgroup]
+2026-12-09T05:23:11.7170130Z ##[group]Runner Image
+2026-12-09T05:23:11.7170500Z Image: macos-15-arm64
+2026-12-09T05:23:11.7170910Z Version: 20261130.0572.1
+2026-12-09T05:23:11.7171780Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md
+2026-12-09T05:23:11.7172810Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572
+2026-12-09T05:23:11.7173480Z ##[endgroup]
+2026-12-09T05:23:11.7174230Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T05:23:11.7175180Z Contents: read
+2026-12-09T05:23:11.7175550Z Metadata: read
+2026-12-09T05:23:11.7175920Z ##[endgroup]
+2026-12-09T05:23:11.7177190Z Secret source: Actions
+2026-12-09T05:23:11.7177760Z Cache mode: write
+2026-12-09T05:23:11.7178210Z Prepare workflow directory
+2026-12-09T05:23:11.7536530Z Prepare all required actions
+2026-12-09T05:23:11.7584500Z Getting action download info
+2026-12-09T05:23:12.2777300Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T05:23:12.5519510Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T05:23:12.6368190Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T05:23:12.8402350Z Complete job name: stock
+2026-12-09T05:23:12.8806220Z ##[group]Run git config --global core.autocrlf false
+2026-12-09T05:23:12.8806800Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T05:23:12.8807300Z [36;1mtest "$(uname -m)" = arm64[0m
+2026-12-09T05:23:12.8822950Z [36;1mif ! brew list --versions coreutils > /dev/null; then brew install coreutils; fi[0m
+2026-12-09T05:23:12.8823700Z [36;1mecho "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"[0m
+2026-12-09T05:23:12.8824240Z [36;1mmkdir -p results[0m
+2026-12-09T05:23:12.8859160Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T05:23:12.8859750Z env:
+2026-12-09T05:23:12.8860060Z   PYTHONUTF8: 1
+2026-12-09T05:23:12.8860420Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:12.8860820Z ##[endgroup]
+2026-12-09T05:23:15.6078020Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-09T05:23:15.6180940Z ✔︎ Bottle Manifest coreutils (9.12_1)
+2026-12-09T05:23:15.6924460Z [32m==>[0m [1mFetching downloads for: [32mcoreutils[39m[0m
+2026-12-09T05:23:17.3531570Z ✔︎ Bottle coreutils (9.12_1)
+2026-12-09T05:23:17.3849960Z [34m==>[0m [1mPouring coreutils--9.12_1.arm64_sequoia.bottle.tar.gz[0m
+2026-12-09T05:23:18.7712350Z 🍺  /opt/homebrew/Cellar/coreutils/9.12_1: 445 files, 15.2MB
+2026-12-09T05:23:18.7714350Z [32m==>[0m [1mCaveats[0m
+2026-12-09T05:23:18.7715490Z [34m==>[0m [1mcoreutils[0m
+2026-12-09T05:23:18.7716940Z Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
+2026-12-09T05:23:18.7719000Z If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
+2026-12-09T05:23:18.7720640Z   PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+2026-12-09T05:23:18.8192660Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-09T05:23:18.8193740Z with:
+2026-12-09T05:23:18.8194080Z   python-version: 3.12
+2026-12-09T05:23:18.8194360Z   check-latest: false
+2026-12-09T05:23:18.8196800Z   token: ***
+2026-12-09T05:23:18.8197040Z   update-environment: true
+2026-12-09T05:23:18.8197280Z   allow-prereleases: false
+2026-12-09T05:23:18.8197530Z   freethreaded: false
+2026-12-09T05:23:18.8197740Z env:
+2026-12-09T05:23:18.8197950Z   PYTHONUTF8: 1
+2026-12-09T05:23:18.8198210Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:18.8198580Z ##[endgroup]
+2026-12-09T05:23:19.2520450Z ##[group]Installed versions
+2026-12-09T05:23:19.2599370Z (node:1558) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T05:23:19.2600810Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T05:23:19.2601620Z Successfully set up CPython (3.12.10)
+2026-12-09T05:23:19.2602520Z ##[endgroup]
+2026-12-09T05:23:19.2801330Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T05:23:19.2801700Z with:
+2026-12-09T05:23:19.2801890Z   repository: tharunekam/open-math-agents
+2026-12-09T05:23:19.2802140Z   ref: 02677ecfb31d64522a56920cd898312fef179431
+2026-12-09T05:23:19.2802370Z   fetch-depth: 2
+2026-12-09T05:23:19.2802530Z   path: canonical
+2026-12-09T05:23:19.2802720Z   persist-credentials: false
+2026-12-09T05:23:19.2802920Z   sparse-checkout-cone-mode: false
+2026-12-09T05:23:19.2803780Z   sparse-checkout: /tools/
+/data/catalog.json
+/data/extra.json
+/data/extra2.json
+/data/extra3.json.gz
+/data/placeholders.json
+/statements/oeis-a059958.lean
+/reductions/oeis-a059958.R1.lean
+/reductions/oeis-a059958.R1.H2.R1.lean
+/proofs/oeis-a059958.R1.H2.R1.H2.lean
+
+2026-12-09T05:23:19.2806500Z   token: ***
+2026-12-09T05:23:19.2806660Z   ssh-strict: true
+2026-12-09T05:23:19.2806820Z   ssh-user: git
+2026-12-09T05:23:19.2806950Z   clean: true
+2026-12-09T05:23:19.2807090Z   fetch-tags: false
+2026-12-09T05:23:19.2807280Z   show-progress: true
+2026-12-09T05:23:19.2807450Z   lfs: false
+2026-12-09T05:23:19.2807600Z   submodules: false
+2026-12-09T05:23:19.2807790Z   set-safe-directory: true
+2026-12-09T05:23:19.2807990Z   allow-unsafe-pr-checkout: false
+2026-12-09T05:23:19.2808210Z env:
+2026-12-09T05:23:19.2808340Z   PYTHONUTF8: 1
+2026-12-09T05:23:19.2808550Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:19.2808870Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:19.2809340Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:23:19.2809740Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:19.2810100Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:19.2810460Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:19.2810770Z ##[endgroup]
+2026-12-09T05:23:19.3719100Z Syncing repository: tharunekam/open-math-agents
+2026-12-09T05:23:19.3719850Z ##[group]Getting Git version info
+2026-12-09T05:23:19.3720190Z Working directory is '/Users/runner/work/math-work/math-work/canonical'
+2026-12-09T05:23:19.3748530Z [command]/opt/homebrew/bin/git version
+2026-12-09T05:23:19.3826670Z git version 2.56.1
+2026-12-09T05:23:19.3837350Z ##[endgroup]
+2026-12-09T05:23:19.3847330Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/944d96b3-4055-418a-8b4f-77f7585f3ea9/.gitconfig'
+2026-12-09T05:23:19.3851220Z Temporarily overriding HOME='/Users/runner/work/_temp/944d96b3-4055-418a-8b4f-77f7585f3ea9' before making global git config changes
+2026-12-09T05:23:19.3851910Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T05:23:19.3858800Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/canonical
+2026-12-09T05:23:19.3942600Z ##[group]Initializing the repository
+2026-12-09T05:23:19.3949020Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/canonical
+2026-12-09T05:23:19.4182690Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T05:23:19.4184090Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T05:23:19.4185370Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T05:23:19.4186240Z hint: call:
+2026-12-09T05:23:19.4186640Z hint:
+2026-12-09T05:23:19.4187300Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T05:23:19.4188040Z hint:
+2026-12-09T05:23:19.4188710Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T05:23:19.4189840Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T05:23:19.4191010Z hint:
+2026-12-09T05:23:19.4191430Z hint: 	git branch -m <name>
+2026-12-09T05:23:19.4191630Z hint:
+2026-12-09T05:23:19.4192030Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T05:23:19.4202650Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/canonical/.git/
+2026-12-09T05:23:19.4215720Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/open-math-agents
+2026-12-09T05:23:19.4291700Z ##[endgroup]
+2026-12-09T05:23:19.4292640Z ##[group]Disabling automatic garbage collection
+2026-12-09T05:23:19.4293580Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-09T05:23:19.4362460Z ##[endgroup]
+2026-12-09T05:23:19.4363420Z ##[group]Setting up auth
+2026-12-09T05:23:19.4365310Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:23:19.4445410Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:23:19.5260490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:23:19.5318030Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:23:19.6001320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:23:19.6056710Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:23:19.7460250Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T05:23:19.7471010Z ##[endgroup]
+2026-12-09T05:23:19.7473010Z ##[group]Fetching the repository
+2026-12-09T05:23:19.7475130Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin 02677ecfb31d64522a56920cd898312fef179431
+2026-12-09T05:23:21.4035550Z From https://github.com/tharunekam/open-math-agents
+2026-12-09T05:23:21.4036010Z  * branch            02677ecfb31d64522a56920cd898312fef179431 -> FETCH_HEAD
+2026-12-09T05:23:21.4043160Z ##[endgroup]
+2026-12-09T05:23:21.4044000Z ##[group]Determining the checkout info
+2026-12-09T05:23:21.4045360Z ##[endgroup]
+2026-12-09T05:23:21.4046220Z ##[group]Setting up sparse checkout
+2026-12-09T05:23:21.4047740Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-09T05:23:21.4120180Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-09T05:23:21.4171200Z .git/info/sparse-checkout
+2026-12-09T05:23:21.4177960Z ##[endgroup]
+2026-12-09T05:23:21.4178740Z ##[group]Checking out the ref
+2026-12-09T05:23:21.4181390Z [command]/opt/homebrew/bin/git checkout --progress --force 02677ecfb31d64522a56920cd898312fef179431
+2026-12-09T05:23:24.3529490Z Updating files:   1% (1/96)
+2026-12-09T05:23:24.3792750Z Updating files:   2% (2/96)
+2026-12-09T05:23:24.4021230Z Updating files:   3% (3/96)
+2026-12-09T05:23:24.4041410Z Updating files:   4% (4/96)
+2026-12-09T05:23:24.4126530Z Updating files:   5% (5/96)
+2026-12-09T05:23:24.4151480Z Updating files:   6% (6/96)
+2026-12-09T05:23:24.4151890Z Updating files:   7% (7/96)
+2026-12-09T05:23:24.4152180Z Updating files:   8% (8/96)
+2026-12-09T05:23:24.4152580Z Updating files:   9% (9/96)
+2026-12-09T05:23:24.4161460Z Updating files:  10% (10/96)
+2026-12-09T05:23:24.4181400Z Updating files:  11% (11/96)
+2026-12-09T05:23:24.4182790Z Updating files:  12% (12/96)
+2026-12-09T05:23:24.4183510Z Updating files:  13% (13/96)
+2026-12-09T05:23:24.4183930Z Updating files:  14% (14/96)
+2026-12-09T05:23:24.4184210Z Updating files:  15% (15/96)
+2026-12-09T05:23:24.4184550Z Updating files:  16% (16/96)
+2026-12-09T05:23:24.4185600Z Updating files:  17% (17/96)
+2026-12-09T05:23:24.4185980Z Updating files:  18% (18/96)
+2026-12-09T05:23:24.4186940Z Updating files:  19% (19/96)
+2026-12-09T05:23:24.4187750Z Updating files:  20% (20/96)
+2026-12-09T05:23:24.4190420Z Updating files:  21% (21/96)
+2026-12-09T05:23:24.4191360Z Updating files:  22% (22/96)
+2026-12-09T05:23:24.4191580Z Updating files:  23% (23/96)
+2026-12-09T05:23:24.4191940Z Updating files:  25% (24/96)
+2026-12-09T05:23:24.4192130Z Updating files:  26% (25/96)
+2026-12-09T05:23:24.4192330Z Updating files:  27% (26/96)
+2026-12-09T05:23:24.4192650Z Updating files:  28% (27/96)
+2026-12-09T05:23:24.4192840Z Updating files:  29% (28/96)
+2026-12-09T05:23:24.4193080Z Updating files:  30% (29/96)
+2026-12-09T05:23:24.4193400Z Updating files:  31% (30/96)
+2026-12-09T05:23:24.4193600Z Updating files:  32% (31/96)
+2026-12-09T05:23:24.4193780Z Updating files:  33% (32/96)
+2026-12-09T05:23:24.4194140Z Updating files:  34% (33/96)
+2026-12-09T05:23:24.4194350Z Updating files:  35% (34/96)
+2026-12-09T05:23:24.4194550Z Updating files:  36% (35/96)
+2026-12-09T05:23:24.4194720Z Updating files:  37% (36/96)
+2026-12-09T05:23:24.4194910Z Updating files:  38% (37/96)
+2026-12-09T05:23:24.4195110Z Updating files:  39% (38/96)
+2026-12-09T05:23:24.4195410Z Updating files:  40% (39/96)
+2026-12-09T05:23:24.4195620Z Updating files:  41% (40/96)
+2026-12-09T05:23:24.4195810Z Updating files:  42% (41/96)
+2026-12-09T05:23:24.4195990Z Updating files:  43% (42/96)
+2026-12-09T05:23:24.4196180Z Updating files:  44% (43/96)
+2026-12-09T05:23:24.4196380Z Updating files:  45% (44/96)
+2026-12-09T05:23:24.4196560Z Updating files:  46% (45/96)
+2026-12-09T05:23:24.4196780Z Updating files:  47% (46/96)
+2026-12-09T05:23:24.4196990Z Updating files:  48% (47/96)
+2026-12-09T05:23:24.4197180Z Updating files:  50% (48/96)
+2026-12-09T05:23:24.4197360Z Updating files:  51% (49/96)
+2026-12-09T05:23:24.4197580Z Updating files:  52% (50/96)
+2026-12-09T05:23:24.4197780Z Updating files:  53% (51/96)
+2026-12-09T05:23:24.4197970Z Updating files:  54% (52/96)
+2026-12-09T05:23:24.4198170Z Updating files:  55% (53/96)
+2026-12-09T05:23:24.4198640Z Updating files:  56% (54/96)
+2026-12-09T05:23:24.4200510Z Updating files:  57% (55/96)
+2026-12-09T05:23:24.4201190Z Updating files:  58% (56/96)
+2026-12-09T05:23:24.4201590Z Updating files:  59% (57/96)
+2026-12-09T05:23:24.4202290Z Updating files:  60% (58/96)
+2026-12-09T05:23:24.4202890Z Updating files:  61% (59/96)
+2026-12-09T05:23:24.4203420Z Updating files:  62% (60/96)
+2026-12-09T05:23:24.4204280Z Updating files:  63% (61/96)
+2026-12-09T05:23:24.4205250Z Updating files:  64% (62/96)
+2026-12-09T05:23:24.4205820Z Updating files:  65% (63/96)
+2026-12-09T05:23:24.4206960Z Updating files:  66% (64/96)
+2026-12-09T05:23:24.4208500Z Updating files:  67% (65/96)
+2026-12-09T05:23:24.4209200Z Updating files:  68% (66/96)
+2026-12-09T05:23:24.4209890Z Updating files:  69% (67/96)
+2026-12-09T05:23:24.4210530Z Updating files:  70% (68/96)
+2026-12-09T05:23:24.4211110Z Updating files:  71% (69/96)
+2026-12-09T05:23:24.4211550Z Updating files:  72% (70/96)
+2026-12-09T05:23:24.4211840Z Updating files:  73% (71/96)
+2026-12-09T05:23:24.4212480Z Updating files:  75% (72/96)
+2026-12-09T05:23:24.4213310Z Updating files:  76% (73/96)
+2026-12-09T05:23:24.4214930Z Updating files:  77% (74/96)
+2026-12-09T05:23:24.4216050Z Updating files:  78% (75/96)
+2026-12-09T05:23:24.4216380Z Updating files:  79% (76/96)
+2026-12-09T05:23:24.4216680Z Updating files:  80% (77/96)
+2026-12-09T05:23:24.4216970Z Updating files:  81% (78/96)
+2026-12-09T05:23:24.4217920Z Updating files:  82% (79/96)
+2026-12-09T05:23:24.4220500Z Updating files:  83% (80/96)
+2026-12-09T05:23:24.4221270Z Updating files:  84% (81/96)
+2026-12-09T05:23:24.4222130Z Updating files:  85% (82/96)
+2026-12-09T05:23:24.4226440Z Updating files:  86% (83/96)
+2026-12-09T05:23:24.4228600Z Updating files:  87% (84/96)
+2026-12-09T05:23:24.4229860Z Updating files:  88% (85/96)
+2026-12-09T05:23:24.4231100Z Updating files:  89% (86/96)
+2026-12-09T05:23:24.4233440Z Updating files:  90% (87/96)
+2026-12-09T05:23:24.4236070Z Updating files:  91% (88/96)
+2026-12-09T05:23:24.4237420Z Updating files:  92% (89/96)
+2026-12-09T05:23:24.4238230Z Updating files:  93% (90/96)
+2026-12-09T05:23:24.4250280Z Updating files:  94% (91/96)
+2026-12-09T05:23:24.4251130Z Updating files:  95% (92/96)
+2026-12-09T05:23:24.4251480Z Updating files:  96% (93/96)
+2026-12-09T05:23:24.4251760Z Updating files:  97% (94/96)
+2026-12-09T05:23:24.4252040Z Updating files:  98% (95/96)
+2026-12-09T05:23:24.4252330Z Updating files: 100% (96/96)
+2026-12-09T05:23:24.4252600Z Updating files: 100% (96/96), done.
+2026-12-09T05:23:24.5142170Z HEAD is now at 02677ec Prove the registered OEIS A059958 24-prime exclusion by a finite certificate
+2026-12-09T05:23:24.5185960Z ##[endgroup]
+2026-12-09T05:23:24.5335260Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-09T05:23:24.5430490Z 02677ecfb31d64522a56920cd898312fef179431
+2026-12-09T05:23:24.5440420Z ##[group]Removing auth
+2026-12-09T05:23:24.5444920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:23:24.5591080Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:23:24.6496260Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:23:24.6553060Z http.https://github.com/.extraheader
+2026-12-09T05:23:24.6562910Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T05:23:24.6621560Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:23:24.7590340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:23:24.7660820Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:23:24.8907510Z ##[endgroup]
+2026-12-09T05:23:24.9029590Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T05:23:24.9029890Z with:
+2026-12-09T05:23:24.9030050Z   repository: google-deepmind/formal-conjectures
+2026-12-09T05:23:24.9030300Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T05:23:24.9030500Z   path: formal
+2026-12-09T05:23:24.9030650Z   persist-credentials: false
+2026-12-09T05:23:24.9032720Z   token: ***
+2026-12-09T05:23:24.9032850Z   ssh-strict: true
+2026-12-09T05:23:24.9032980Z   ssh-user: git
+2026-12-09T05:23:24.9033110Z   clean: true
+2026-12-09T05:23:24.9033260Z   sparse-checkout-cone-mode: true
+2026-12-09T05:23:24.9033440Z   fetch-depth: 1
+2026-12-09T05:23:24.9033570Z   fetch-tags: false
+2026-12-09T05:23:24.9033710Z   show-progress: true
+2026-12-09T05:23:24.9033850Z   lfs: false
+2026-12-09T05:23:24.9033980Z   submodules: false
+2026-12-09T05:23:24.9034120Z   set-safe-directory: true
+2026-12-09T05:23:24.9034300Z   allow-unsafe-pr-checkout: false
+2026-12-09T05:23:24.9034480Z env:
+2026-12-09T05:23:24.9034620Z   PYTHONUTF8: 1
+2026-12-09T05:23:24.9034780Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:24.9035300Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:24.9035700Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:23:24.9036090Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:24.9036430Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:24.9036770Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:24.9037030Z ##[endgroup]
+2026-12-09T05:23:24.9979060Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T05:23:24.9979910Z ##[group]Getting Git version info
+2026-12-09T05:23:24.9980220Z Working directory is '/Users/runner/work/math-work/math-work/formal'
+2026-12-09T05:23:25.0006860Z [command]/opt/homebrew/bin/git version
+2026-12-09T05:23:25.0064340Z git version 2.56.1
+2026-12-09T05:23:25.0074660Z ##[endgroup]
+2026-12-09T05:23:25.0080440Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4d656f69-d627-4ebf-886f-b1c95bc3d385/.gitconfig'
+2026-12-09T05:23:25.0087300Z Temporarily overriding HOME='/Users/runner/work/_temp/4d656f69-d627-4ebf-886f-b1c95bc3d385' before making global git config changes
+2026-12-09T05:23:25.0088910Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T05:23:25.0092090Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-09T05:23:25.0156120Z ##[group]Initializing the repository
+2026-12-09T05:23:25.0223580Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/formal
+2026-12-09T05:23:25.0308990Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T05:23:25.0314650Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T05:23:25.0318090Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T05:23:25.0320160Z hint: call:
+2026-12-09T05:23:25.0320400Z hint:
+2026-12-09T05:23:25.0320670Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T05:23:25.0321080Z hint:
+2026-12-09T05:23:25.0323320Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T05:23:25.0323810Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T05:23:25.0324200Z hint:
+2026-12-09T05:23:25.0324400Z hint: 	git branch -m <name>
+2026-12-09T05:23:25.0324820Z hint:
+2026-12-09T05:23:25.0325130Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T05:23:25.0325630Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/formal/.git/
+2026-12-09T05:23:25.0339120Z [command]/opt/homebrew/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T05:23:25.0450230Z ##[endgroup]
+2026-12-09T05:23:25.0451360Z ##[group]Disabling automatic garbage collection
+2026-12-09T05:23:25.0451750Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-09T05:23:25.0487650Z ##[endgroup]
+2026-12-09T05:23:25.0487990Z ##[group]Setting up auth
+2026-12-09T05:23:25.0496680Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:23:25.0559910Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:23:25.1323750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:23:25.1374510Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:23:25.3048400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:23:25.3253750Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:23:25.4559530Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T05:23:25.4601280Z ##[endgroup]
+2026-12-09T05:23:25.4601670Z ##[group]Fetching the repository
+2026-12-09T05:23:25.4602330Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T05:23:25.9106320Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T05:23:25.9107370Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T05:23:25.9110670Z ##[endgroup]
+2026-12-09T05:23:25.9110980Z ##[group]Determining the checkout info
+2026-12-09T05:23:25.9113440Z ##[endgroup]
+2026-12-09T05:23:25.9120410Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-09T05:23:25.9201330Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T05:23:25.9255530Z ##[group]Checking out the ref
+2026-12-09T05:23:25.9258610Z [command]/opt/homebrew/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T05:23:26.1781290Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T05:23:26.1784170Z ##[endgroup]
+2026-12-09T05:23:26.1890600Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-09T05:23:26.1955420Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T05:23:26.1975910Z ##[group]Removing auth
+2026-12-09T05:23:26.1982360Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:23:26.2034920Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:23:26.3113500Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:23:26.3222120Z http.https://github.com/.extraheader
+2026-12-09T05:23:26.3341460Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T05:23:26.3342990Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:23:26.4027520Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:23:26.4089490Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:23:26.5301030Z ##[endgroup]
+2026-12-09T05:23:26.5353750Z ##[group]Run set -euo pipefail
+2026-12-09T05:23:26.5354010Z [36;1mset -euo pipefail[0m
+2026-12-09T05:23:26.5354220Z [36;1mtest "$(uname -m)" = arm64[0m
+2026-12-09T05:23:26.5354440Z [36;1mmkdir -p results[0m
+2026-12-09T05:23:26.5354690Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"[0m
+2026-12-09T05:23:26.5355260Z [36;1mcurl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst[0m
+2026-12-09T05:23:26.5355970Z [36;1mecho "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check[0m
+2026-12-09T05:23:26.5356440Z [36;1mzstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"[0m
+2026-12-09T05:23:26.5356700Z [36;1mrm -- "$archive"[0m
+2026-12-09T05:23:26.5356950Z [36;1mbin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"[0m
+2026-12-09T05:23:26.5357210Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-09T05:23:26.5357510Z [36;1m"$bin/lean" --version | tee results/lean-version.txt[0m
+2026-12-09T05:23:26.5357900Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt[0m
+2026-12-09T05:23:26.5420200Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T05:23:26.5420490Z env:
+2026-12-09T05:23:26.5420630Z   PYTHONUTF8: 1
+2026-12-09T05:23:26.5420820Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:26.5421140Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:26.5421600Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:23:26.5422020Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:26.5422400Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:26.5422750Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:26.5423020Z ##[endgroup]
+2026-12-09T05:23:37.4667780Z /Users/runner/work/_temp/lean-4.33.1-darwin_aarch64.tar.zst: OK
+2026-12-09T05:23:47.4781990Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T05:23:47.4854290Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T05:23:47.4977510Z ##[group]Run set -euo pipefail
+2026-12-09T05:23:47.4977940Z [36;1mset -euo pipefail[0m
+2026-12-09T05:23:47.4978200Z [36;1mcd formal[0m
+2026-12-09T05:23:47.4978540Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T05:23:47.4979150Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-09T05:23:47.4979630Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-09T05:23:47.4980320Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-09T05:23:47.4980910Z [36;1mlake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-09T05:23:47.4981750Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-09T05:23:47.4982350Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T05:23:47.4982810Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-09T05:23:47.4983300Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-09T05:23:47.4983710Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-09T05:23:47.4984240Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-09T05:23:47.4984680Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-09T05:23:47.4985230Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T05:23:47.4985840Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-09T05:23:47.4986250Z [36;1mPY[0m
+2026-12-09T05:23:47.5070030Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T05:23:47.5070550Z env:
+2026-12-09T05:23:47.5071590Z   PYTHONUTF8: 1
+2026-12-09T05:23:47.5072750Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:23:47.5075160Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:47.5075730Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:23:47.5076470Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:47.5077930Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:47.5078480Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:23:47.5078830Z ##[endgroup]
+2026-12-09T05:23:47.6207650Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T05:25:48.9002940Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T05:25:49.2114430Z ##[group]Run set -euo pipefail
+2026-12-09T05:25:49.2114860Z [36;1mset -euo pipefail[0m
+2026-12-09T05:25:49.2115240Z [36;1mgit -C canonical rev-parse HEAD | tee results/submission.sha[0m
+2026-12-09T05:25:49.2116150Z [36;1mgit -C canonical rev-parse HEAD^ | tee results/upstream.sha[0m
+2026-12-09T05:25:49.2116780Z [36;1mtest "$(cat results/submission.sha)" = 02677ecfb31d64522a56920cd898312fef179431[0m
+2026-12-09T05:25:49.2119250Z [36;1mtest "$(cat results/upstream.sha)" = 5bdf08930aa8edd41c8f0b201b6ee31ad433ba5e[0m
+2026-12-09T05:25:49.2120470Z [36;1mgit -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt[0m
+2026-12-09T05:25:49.2121180Z [36;1mtest "$(cut -f1 results/diff.txt)" = A[0m
+2026-12-09T05:25:49.2123740Z [36;1mtest "$(cut -f2 results/diff.txt)" = "$LEAF"[0m
+2026-12-09T05:25:49.2125520Z [36;1mgit -C canonical ls-tree -r HEAD -- "$LEAF" tools/check.sh tools/lint.py statements/oeis-a059958.lean reductions/oeis-a059958.R1.lean reductions/oeis-a059958.R1.H2.R1.lean > results/inputs.git-tree[0m
+2026-12-09T05:25:49.2126400Z [36;1mtest "$(git -C canonical hash-object "$LEAF")" = 2979767c099d6e4470f2df4701656ddee2373181[0m
+2026-12-09T05:25:49.2128840Z [36;1mtest "$(git -C canonical hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc[0m
+2026-12-09T05:25:49.2130290Z [36;1mtest "$(git -C canonical hash-object tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61[0m
+2026-12-09T05:25:49.2130930Z [36;1mtest "$(git -C canonical hash-object statements/oeis-a059958.lean)" = fe4e716a04fa26f262fb30eaf81328526fa26b8f[0m
+2026-12-09T05:25:49.2131560Z [36;1mtest "$(git -C canonical hash-object reductions/oeis-a059958.R1.lean)" = 8efcf8bcbf8b14ce590069f834e99af796798c4d[0m
+2026-12-09T05:25:49.2132300Z [36;1mtest "$(git -C canonical hash-object reductions/oeis-a059958.R1.H2.R1.lean)" = b8d508954554bbba9d39d0d481867810149f8d3b[0m
+2026-12-09T05:25:49.2132880Z [36;1mcp "canonical/$LEAF" results/original.lean[0m
+2026-12-09T05:25:49.2133290Z [36;1msha256sum results/original.lean | tee results/source.sha256[0m
+2026-12-09T05:25:49.2133900Z [36;1mtest "$(cut -d' ' -f1 results/source.sha256)" = e54dc40e01772e1edfdbfa436e1c752852a2f81d8b980706009fcc0801a9a27d[0m
+2026-12-09T05:25:49.3700930Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T05:25:49.3701190Z env:
+2026-12-09T05:25:49.3701410Z   PYTHONUTF8: 1
+2026-12-09T05:25:49.3701650Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:25:49.3702010Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.3702410Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:25:49.3702920Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.3703370Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.3703720Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.3704000Z ##[endgroup]
+2026-12-09T05:25:49.4576480Z 02677ecfb31d64522a56920cd898312fef179431
+2026-12-09T05:25:49.4701510Z 5bdf08930aa8edd41c8f0b201b6ee31ad433ba5e
+2026-12-09T05:25:49.9171620Z e54dc40e01772e1edfdbfa436e1c752852a2f81d8b980706009fcc0801a9a27d  results/original.lean
+2026-12-09T05:25:49.9240030Z ##[group]Run set -euo pipefail
+2026-12-09T05:25:49.9240340Z [36;1mset -euo pipefail[0m
+2026-12-09T05:25:49.9240630Z [36;1mexport LEAN_NUM_THREADS=1[0m
+2026-12-09T05:25:49.9241280Z [36;1m{ uname -a; sysctl hw.memsize hw.ncpu; echo "LEAN_NUM_THREADS=$LEAN_NUM_THREADS"; lean --version; command -v timeout; } | tee results/runner.txt[0m
+2026-12-09T05:25:49.9241880Z [36;1mexport OMA_FC="$(pwd)/formal"[0m
+2026-12-09T05:25:49.9242180Z [36;1mcd canonical[0m
+2026-12-09T05:25:49.9242440Z [36;1mset +e[0m
+2026-12-09T05:25:49.9242810Z [36;1m/usr/bin/time -l bash tools/check.sh "$LEAF" ../results/verdict.json > ../results/check.log 2>&1[0m
+2026-12-09T05:25:49.9243170Z [36;1mrc=$?[0m
+2026-12-09T05:25:49.9243420Z [36;1mset -e[0m
+2026-12-09T05:25:49.9243680Z [36;1mecho "$rc" > ../results/check.exit[0m
+2026-12-09T05:25:49.9244030Z [36;1mcat ../results/check.log[0m
+2026-12-09T05:25:49.9244360Z [36;1mtest -f ../results/verdict.json[0m
+2026-12-09T05:25:49.9245060Z [36;1mcat ../results/verdict.json[0m
+2026-12-09T05:25:49.9245410Z [36;1mtest "$rc" -eq 0[0m
+2026-12-09T05:25:49.9245630Z [36;1mpython3 -I - <<'PYTHON'[0m
+2026-12-09T05:25:49.9245860Z [36;1mimport json, os, pathlib[0m
+2026-12-09T05:25:49.9246160Z [36;1mv = json.loads(pathlib.Path("../results/verdict.json").read_bytes())[0m
+2026-12-09T05:25:49.9246680Z [36;1massert v["file"] == os.environ["LEAF"] and v["ok"] and v["verdict"] == "accepted", v[0m
+2026-12-09T05:25:49.9247140Z [36;1massert v["target"] == "OMA.R_oeis_a059958_R1_H2_R1.H2", v[0m
+2026-12-09T05:25:49.9247770Z [36;1massert v["errors"] == [] and v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v[0m
+2026-12-09T05:25:49.9248290Z [36;1mPYTHON[0m
+2026-12-09T05:25:49.9293590Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T05:25:49.9293940Z env:
+2026-12-09T05:25:49.9294110Z   PYTHONUTF8: 1
+2026-12-09T05:25:49.9294450Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:25:49.9294820Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.9295370Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:25:49.9295840Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.9296220Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.9296650Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:25:49.9296930Z ##[endgroup]
+2026-12-09T05:25:49.9715770Z Darwin sjc20-bb712-6e8dc0f6-2885-4edd-876b-b1686a967db2-26372CA14DCC.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64 arm Darwin
+2026-12-09T05:25:49.9750220Z hw.memsize: 7516192768
+2026-12-09T05:25:49.9751140Z hw.ncpu: 3
+2026-12-09T05:25:49.9751790Z LEAN_NUM_THREADS=1
+2026-12-09T05:25:50.0287870Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T05:25:50.0291560Z /opt/homebrew/opt/coreutils/libexec/gnubin/timeout
+2026-12-09T05:52:02.8975160Z      1572.79 real       639.34 user       664.80 sys
+2026-12-09T05:52:02.8995670Z           3666788352  maximum resident set size
+2026-12-09T05:52:02.9000390Z                    0  average shared memory size
+2026-12-09T05:52:02.9007250Z                    0  average unshared data size
+2026-12-09T05:52:02.9017610Z                    0  average unshared stack size
+2026-12-09T05:52:02.9018330Z              4317468  page reclaims
+2026-12-09T05:52:02.9018770Z              2132697  page faults
+2026-12-09T05:52:02.9019190Z                    0  swaps
+2026-12-09T05:52:02.9024740Z                    0  block input operations
+2026-12-09T05:52:02.9031780Z                    0  block output operations
+2026-12-09T05:52:02.9032470Z                    0  messages sent
+2026-12-09T05:52:02.9059060Z                    0  messages received
+2026-12-09T05:52:02.9060640Z                   22  signals received
+2026-12-09T05:52:02.9103460Z               286468  voluntary context switches
+2026-12-09T05:52:02.9109060Z             31195764  involuntary context switches
+2026-12-09T05:52:02.9111160Z              1934144  peak memory footprint
+2026-12-09T05:52:02.9113280Z {"file": "proofs/oeis-a059958.R1.H2.R1.H2.lean", "type": "step", "problem": "oeis-a059958.R1.H2.R1.H2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a059958_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a059958_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a059958.R1.H2.R1.lean", "needsReduction": "oeis-a059958.R1.H2.R1", "verdict": "rejected", "reason": "does not compile (exit 137: killed)", "log": ""}
+2026-12-09T05:52:02.9952210Z ##[error]Process completed with exit code 1.
+2026-12-09T05:52:03.1435450Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T05:52:03.1436160Z with:
+2026-12-09T05:52:03.1436670Z   name: A059958-clean-fork-macos-serial-8f8c68334170e5f0d75ec96788cad2b81e5ba52b-1
+2026-12-09T05:52:03.1450140Z   path: results/
+2026-12-09T05:52:03.1450770Z   if-no-files-found: error
+2026-12-09T05:52:03.1451150Z   retention-days: 30
+2026-12-09T05:52:03.1451500Z   compression-level: 6
+2026-12-09T05:52:03.1451790Z   overwrite: false
+2026-12-09T05:52:03.1452230Z   include-hidden-files: false
+2026-12-09T05:52:03.1453650Z env:
+2026-12-09T05:52:03.1454190Z   PYTHONUTF8: 1
+2026-12-09T05:52:03.1454670Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T05:52:03.1455620Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:52:03.1456280Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T05:52:03.1457510Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:52:03.1457950Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:52:03.1589300Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T05:52:03.1590370Z ##[endgroup]
+2026-12-09T05:52:04.4420160Z (node:35913) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T05:52:04.4526360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T05:52:04.4681860Z With the provided path, there will be 13 files uploaded
+2026-12-09T05:52:04.4683220Z Artifact name is valid!
+2026-12-09T05:52:04.4683620Z Root directory input is valid!
+2026-12-09T05:52:04.8837920Z Beginning upload of artifact content to blob storage
+2026-12-09T05:52:04.9350940Z (node:35913) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T05:52:05.3607160Z Uploaded bytes 74311
+2026-12-09T05:52:05.4399820Z Finished uploading artifact content to blob storage!
+2026-12-09T05:52:05.4400800Z SHA256 digest of uploaded artifact zip is bf59952e4b805821742030988fdd7a5d54d25b2603d4f4a79aadb3ba16db0cb6
+2026-12-09T05:52:05.4401630Z Finalizing artifact upload
+2026-12-09T05:52:05.8389220Z Artifact A059958-clean-fork-macos-serial-8f8c68334170e5f0d75ec96788cad2b81e5ba52b-1.zip successfully finalized. Artifact ID 16253886214
+2026-12-09T05:52:05.8390950Z Artifact A059958-clean-fork-macos-serial-8f8c68334170e5f0d75ec96788cad2b81e5ba52b-1 has been successfully uploaded! Final size is 74311 bytes. Artifact ID is 16253886214
+2026-12-09T05:52:05.8395800Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48215807663/artifacts/16253886214
+2026-12-09T05:52:05.8900450Z Post job cleanup.
+2026-12-09T05:52:06.1289100Z [command]/opt/homebrew/bin/git version
+2026-12-09T05:52:06.1576440Z git version 2.56.1
+2026-12-09T05:52:06.1596680Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/69f64989-90ec-408f-9236-200566a8026a/.gitconfig'
+2026-12-09T05:52:06.1605490Z Temporarily overriding HOME='/Users/runner/work/_temp/69f64989-90ec-408f-9236-200566a8026a' before making global git config changes
+2026-12-09T05:52:06.1606720Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T05:52:06.1611270Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-09T05:52:06.1742840Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:52:06.1869710Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:52:06.3714690Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:52:06.3803380Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:52:06.5015140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:52:06.5094310Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:52:06.6814950Z Post job cleanup.
+2026-12-09T05:52:06.8892610Z [command]/opt/homebrew/bin/git version
+2026-12-09T05:52:06.9006200Z git version 2.56.1
+2026-12-09T05:52:06.9027540Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c323196d-2355-48c7-b9d8-91803827c826/.gitconfig'
+2026-12-09T05:52:06.9036420Z Temporarily overriding HOME='/Users/runner/work/_temp/c323196d-2355-48c7-b9d8-91803827c826' before making global git config changes
+2026-12-09T05:52:06.9039390Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T05:52:06.9041640Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/canonical
+2026-12-09T05:52:06.9153610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T05:52:06.9253390Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T05:52:07.1573420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T05:52:07.1860040Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T05:52:07.3783600Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T05:52:07.3954570Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T05:52:07.5943090Z Cleaning up orphan processes
+2026-12-09T05:52:10.8923570Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
