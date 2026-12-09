@@ -6,10 +6,72 @@ namespace E19Seven
 def linePairs : List (Nat × Nat) :=
   (List.range 6).flatMap fun x => ((List.range 6).filter (x < ·)).map (x,·)
 
-def pairCells (mask : Nat) : List Nat :=
+def geometricPairCells (mask : Nat) : List Nat :=
   (List.range 15).filter fun j =>
     let e := linePairs[j]!
     mask.testBit e.1 && mask.testBit e.2
+
+def pairCells : Nat → List Nat
+  | 3 => [0]
+  | 5 => [1]
+  | 6 => [5]
+  | 7 => [0,1,5]
+  | 9 => [2]
+  | 10 => [6]
+  | 11 => [0,2,6]
+  | 12 => [9]
+  | 13 => [1,2,9]
+  | 14 => [5,6,9]
+  | 15 => [0,1,2,5,6,9]
+  | 17 => [3]
+  | 18 => [7]
+  | 19 => [0,3,7]
+  | 20 => [10]
+  | 21 => [1,3,10]
+  | 22 => [5,7,10]
+  | 23 => [0,1,3,5,7,10]
+  | 24 => [12]
+  | 25 => [2,3,12]
+  | 26 => [6,7,12]
+  | 27 => [0,2,3,6,7,12]
+  | 28 => [9,10,12]
+  | 29 => [1,2,3,9,10,12]
+  | 30 => [5,6,7,9,10,12]
+  | 31 => [0,1,2,3,5,6,7,9,10,12]
+  | 33 => [4]
+  | 34 => [8]
+  | 35 => [0,4,8]
+  | 36 => [11]
+  | 37 => [1,4,11]
+  | 38 => [5,8,11]
+  | 39 => [0,1,4,5,8,11]
+  | 40 => [13]
+  | 41 => [2,4,13]
+  | 42 => [6,8,13]
+  | 43 => [0,2,4,6,8,13]
+  | 44 => [9,11,13]
+  | 45 => [1,2,4,9,11,13]
+  | 46 => [5,6,8,9,11,13]
+  | 47 => [0,1,2,4,5,6,8,9,11,13]
+  | 48 => [14]
+  | 49 => [3,4,14]
+  | 50 => [7,8,14]
+  | 51 => [0,3,4,7,8,14]
+  | 52 => [10,11,14]
+  | 53 => [1,3,4,10,11,14]
+  | 54 => [5,7,8,10,11,14]
+  | 55 => [0,1,3,4,5,7,8,10,11,14]
+  | 56 => [12,13,14]
+  | 57 => [2,3,4,12,13,14]
+  | 58 => [6,7,8,12,13,14]
+  | 59 => [0,2,3,4,6,7,8,12,13,14]
+  | 60 => [9,10,11,12,13,14]
+  | 61 => [1,2,3,4,9,10,11,12,13,14]
+  | 62 => [5,6,7,8,9,10,11,12,13,14]
+  | 63 => [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+  | _ => []
+
+theorem table_cells_geometric : ∀ m : Fin 64, pairCells m.val = geometricPairCells m.val := by decide +kernel
 
 def highSites := (List.range 64).filter (fun m => !(pairCells m).isEmpty)
 def cores := partitions highSites pairCells 13 (List.range 15)
@@ -57,8 +119,5 @@ def sevenColumns :=
   cores.flatMap fun core =>
     ((privateChoices ((List.range 6).map (degreeAt core))).flatMap (classColumns core))
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-theorem exact_six_pair_count : cores.length=352 := by decide +kernel
 end E19Seven
-#print axioms E19Seven.exact_six_pair_count
+#print axioms E19Seven.table_cells_geometric

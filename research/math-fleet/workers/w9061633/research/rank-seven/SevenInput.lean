@@ -23,13 +23,13 @@ theorem site_choices_complete {allowed selected : List Nat} (used : Nat)
     selected∈siteChoices allowed used selected.length := by
   induction sub generalizing used with
   | slnil => simp [siteChoices]
-  | @cons a ls rs h ih =>
+  | @cons ls rs a h ih =>
     cases ls with
     | nil => simp [siteChoices]
     | cons x xs =>
       apply List.mem_append.mpr
       exact Or.inr (ih used safe separate)
-  | @cons_cons a xs ys h ih =>
+  | @cons_cons xs ys a h ih =>
     have zero := safe a (by simp)
     have sep := List.pairwise_cons.mp separate
     have newSafe (x : Nat) (hx : x∈xs) : (used ||| a) &&& x=0 := by
