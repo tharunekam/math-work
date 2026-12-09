@@ -13,3 +13,9 @@ The subsequent classifier uses exact rational saturation and field arithmetic. I
 Three noncollinear marked sites determine a point from its full squared-distance profile. The six-collinear cutoff therefore permits the three-observer search to use three distinct profiles.
 
 The accompanying audit compares thirty deterministic profiles across six anchor types with the full exact cubic row calculation. Every modular row selection had the same rational rank as the full row space. The full seven-variable palette is asserted by the solver. These are computational research certificates. Native Lean integration remains pending, and the root theorem still has one unresolved proof placeholder.
+
+## Cached exact projection
+
+The reduced anchor basis now supplies an integer matrix for projection to the free cubic monomials. Its common denominator is the least common multiple of the pivot coefficients. A raw Gram row is projected by one matrix multiplication, followed by primitive integer normalization. The implementation checks that the anchor basis is reduced. Every selected row agrees exactly with the earlier fraction-free elimination algorithm in the deterministic comparison audit, including a nine-site eight-variable chart.
+
+A trial that applied one colon kernel at a time gave the same results on the checked cases but addressed a small fraction of total running time. A trial using marked-frame minors before the full cubic rows added work on the representative cases. The production solver continues to use the full cubic constraints and now caches their exact projection matrix.
