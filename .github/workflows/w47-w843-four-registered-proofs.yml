@@ -1,14 +1,15 @@
-name: Verify W843 on macOS 26 with official source priority at both ends of the stock run
+name: Recheck original W843 H1 after prebuilding its exact canonical prerequisite
 on:
   push:
     branches: [verification/w47-w843-four-registered-proofs]
     paths: ['.github/workflows/w47-w843-four-registered-proofs.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   stock:
     runs-on: macos-26
-    timeout-minutes: 180
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -181,7 +182,53 @@ jobs:
           (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
           (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
           PY
-      - name: Run all four unchanged stock checker invocations
+      - name: Prebuild the exact imported canonical module with the stock library options
+        run: |
+          set -euo pipefail
+          cd formal
+          python3 -I <<'PY'
+          from pathlib import Path
+          config = Path('lakefile.toml')
+          text = config.read_text(encoding='utf-8')
+          for library in ('OMAReductions', 'OMAStatements'):
+              options = 'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }'
+              globs = 'globs = ["%s.+"]' % library
+              if 'name = "%s"' % library not in text:
+                  text += '\n[[lean_lib]]\nname = "%s"\n%s\n%s\n' % (library, globs, options)
+              elif globs + '\n' + options not in text:
+                  text = text.replace(globs + '\n', globs + '\n' + options + '\n', 1)
+              Path(library).mkdir(exist_ok=True)
+          config.write_text(text, encoding='utf-8')
+          PY
+          module='OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2'
+          lean --run "$GITHUB_WORKSPACE/canonical/tools/oma_stage.lean" "$GITHUB_WORKSPACE/canonical" "$module" --git 2>&1 | tee ../results/exact-dependency-stage.txt
+          python3 -I - <<'PY' 2>&1 | tee ../results/exact-dependency-prebuild.txt
+          import json
+          import os
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          command = ['lake', 'build', 'OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2']
+          started_at = datetime.now(timezone.utc).isoformat()
+          result = subprocess.run(command, timeout=3600)
+          receipt = {'command': command, 'timeout_seconds': 3600, 'exit_status': result.returncode, 'started_at': started_at, 'finished_at': datetime.now(timezone.utc).isoformat(), 'workflow_commit': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'], 'original_source_blob': '3818e521f3020643138b22193a0210face07fe30', 'canonical_prerequisite_blob': '6ccecd1c61a7917f93f97794e4f4a866e74cff6b'}
+          Path('../results/exact-dependency-prebuild.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+          result.check_returncode()
+          PY
+      - name: Select the unchanged original H1 for its fresh stock invocation
+        run: |
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('results')
+          targets = json.loads((root / 'registered-targets.json').read_bytes())
+          selected = {path: data for path, data in targets.items() if path.endswith('.R2.H1.lean')}
+          assert len(selected) == 1
+          (root / 'registered-targets-all-four.json').write_bytes((root / 'registered-targets.json').read_bytes())
+          (root / 'registered-targets.json').write_text(json.dumps(selected, indent=2) + '\n', encoding='utf-8')
+          (root / 'files.txt').write_text('\n'.join(selected) + '\n', encoding='utf-8', newline='\n')
+          PY
+      - name: Run the unchanged original H1 stock checker invocation
         run: |
           set -euo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
@@ -215,11 +262,73 @@ jobs:
       - name: Recheck current signed source and pending PR priority after Lean
         if: always()
         run: python3 -I "$RUNNER_TEMP/read-filing.py" after
-      - name: Preserve the four original stock verdicts immediately
+      - name: Preserve all four prior native raw stock verdicts
+        if: always()
+        env:
+          ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import urllib.error
+          import urllib.request
+          import zipfile
+          
+          repository = 'tharunekam/math-work'
+          artifact_id = 16258945051
+          expected_run = 48239020506
+          expected_digest = 'd9f170510eeb23f091b27f4da0abf4210627d8a17a3c468ee473c48699ad303b'
+          destination = Path('results/previous-48239020506')
+          destination.mkdir(parents=True, exist_ok=True)
+          headers = {'Authorization': 'Bearer ' + os.environ['ARTIFACT_READ_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'w47-original-stock-receipt-archive'}
+          api_url = 'https://api.github.com/repos/' + repository + '/actions/artifacts/' + str(artifact_id)
+          with urllib.request.urlopen(urllib.request.Request(api_url, headers=headers), timeout=60) as response:
+              metadata_bytes = response.read()
+          metadata = json.loads(metadata_bytes)
+          assert metadata['workflow_run']['id'] == expected_run, metadata['workflow_run']
+          assert metadata['digest'] == 'sha256:' + expected_digest, metadata.get('digest')
+          (destination / 'artifact-metadata.json').write_bytes(metadata_bytes)
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, file, code, message, response_headers, new_url):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect())
+          try:
+              with opener.open(urllib.request.Request(api_url + '/zip', headers=headers), timeout=60) as response:
+                  archive = response.read()
+          except urllib.error.HTTPError as response:
+              if response.code not in (301, 302, 303, 307, 308):
+                  raise
+              location = response.headers['Location']
+              with urllib.request.urlopen(urllib.request.Request(location, headers={'User-Agent': 'w47-original-stock-receipt-archive'}), timeout=120) as download:
+                  archive = download.read()
+          assert hashlib.sha256(archive).hexdigest() == expected_digest
+          (destination / 'raw.zip').write_bytes(archive)
+          rows = []
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              names = bundle.namelist()
+              (destination / 'zip-file-index.json').write_text(json.dumps(names, indent=2) + '\n', encoding='utf-8')
+              for name in names:
+                  if name.endswith('.verdict.json'):
+                      raw = bundle.read(name)
+                      verdict = json.loads(raw)
+                      target = destination / Path(name).name
+                      target.write_bytes(raw)
+                      print('IMPORTED_STOCK_VERDICT ' + name + ' ' + raw.hex(), flush=True)
+                      rows.append({'zip_path': name, 'sha256': hashlib.sha256(raw).hexdigest(), 'verdict': verdict})
+          (destination / 'all-raw-verdicts.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
+          assert len(rows) == 4, {'verdict_count': len(rows), 'zip_paths': names}
+          print('IMPORTED_STOCK_ARTIFACT ' + json.dumps({'artifact_id': artifact_id, 'run_id': expected_run, 'zip_sha256': expected_digest, 'verdict_count': len(rows)}), flush=True)
+          PY
+      - name: Preserve the fresh H1 stock receipt and original four-verdict artifact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: W843-clean-macOS-stock-four
+          name: W843-H1-canonical-prebuild-stock
           path: results/
           if-no-files-found: error
           retention-days: 30
