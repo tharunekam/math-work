@@ -1,0 +1,137 @@
+name: Check stock Lean algebraization of horizontal odd-chart torsion
+on:
+  push:
+    branches: [research/math-fleet/w9061636]
+    paths: ['.github/workflows/w9061636-beal-cm-odd-torsion.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-26
+    timeout-minutes: 140
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+    steps:
+      - name: Preserve original source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read 16 immutable odd-chart divisibility and algebraization modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ec6d2dc2c256bb25e7349d95819b55d0bdc111b9
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061636/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Coeff Mathlib.Algebra.Polynomial.Degree.Domain Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Algebra.Polynomial.Laurent Mathlib.Algebra.Polynomial.Monic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.AdicCompletion.Basic Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.Localization.Ideal Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Compile independent modules and record every result
+        run: |
+          set -euo pipefail
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, time
+          base = pathlib.Path.cwd()
+          results, formal = base / "results", base / "formal"
+          pins = {"FiveOddPoleFiltration":"3760fb09cc3c0886f277c3d5d9914067b96a5aac","FiveDoubleCoverBase":"51e61eea4f0da2c6881402a22190d8a276052efc","FivePoleBaseChange":"94724d1a5944d3348b58311a6c830c4c766448af","FiveSaturatedRelations":"93e6bfcdec5185468ac4eea271ae67385c9b6aad","FiveThickenedGenerators":"60ff85c5320f7c7ffcfc8239b6a10adfaf98d8c3","FivePoleRootStep":"cfb4f268c6b7a1cdb856eed34c2b2238e0aaef36","FivePoleTruncation":"18cdcd5514e34adc764eed43cf493aa239e2bced","FiveTorsionRootSequence":"e56762766593e844651b446576848aa64e8ecd1c","FiveBoundedThickenedRoots":"7597c0bc568c262d931239cd7315e94a54213a48","FiveBoundedSections":"2bcc1e56afe1a1ae8f09b118e0570941b12597f8","FiveSectionAlgebraization":"cd1674fac21616b631ff31280a2fe549c05ac95d","FiveOddRootAlgebraization":"e3db529abc06b9a845a23782f101af5b4383bb7c","FiveHorizontalNormDegree":"83b71e84c9f88257f774a8816e50d817781efe7c","FiveOddDomain":"ab8deaaf217f1116412861aa3001aa17850bec44","FiveAffineChartUnits":"67a8f215b8efbb6ab104d75dbd837772a5b06751","FiveHorizontalTorsionRoot":"80cd4d9a58e19b6cc8bae467fe05290517a67d95"}
+          receipts = []
+          for mod, blob in pins.items():
+              source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
+              data = source.read_bytes()
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
+              assert not any(x in data.split() for x in (b"sorry", b"admit", b"axiom", b"unsafe"))
+              (formal / (mod + ".lean")).write_bytes(data)
+              (results / (mod + ".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean") / (mod + ".olean")
+              (formal / output).parent.mkdir(parents=True, exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M7500","-DwarningAsError=true","-o",str(output),mod+".lean"]
+              started = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results / (mod+".log")).write_bytes(run.stdout)
+              print(mod, run.returncode, log, flush=True)
+              receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
+                         "source_commit":subprocess.check_output(["git","-C",str(base/"proof"),"rev-parse","HEAD"],text=True).strip(),"command":cmd,"exit":run.returncode,
+                         "seconds":round(time.monotonic()-started,3),"stdout":log}
+              if run.returncode:
+                  errors = [line for line in log.splitlines() if re.search(r": error(?:\\([^)]*\\))?:", line)]
+                  lint_only = errors and all(any(key in line for key in ("This simp argument is unused", "Used `tac1", "Try `simp", "automatically included section variable")) for line in errors)
+                  if lint_only:
+                      diagnose = [arg for arg in cmd if arg != "-DwarningAsError=true"]
+                      trial = subprocess.run(diagnose,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                      diag_log = trial.stdout.decode("utf-8",errors="replace")
+                      (results/(mod+".diagnostic.log")).write_bytes(trial.stdout)
+                      diag_axioms = re.findall(r"(?:depends on axioms: \\[([^\\]]*)\\]|does not depend on any axioms|required no axioms)",diag_log,re.DOTALL)
+                      expected = len(re.findall(rb"(?m)^#print axioms ",data))
+                      used = {entry.strip() for group in diag_axioms for entry in group.split(",") if entry.strip()}
+                      usable = trial.returncode == 0 and bool(expected) and len(diag_axioms) == expected and used <= {"propext","Classical.choice","Quot.sound"}
+                      receipt["diagnostic"] = {"command":diagnose,"exit":trial.returncode,"strict":False,"usable_for_dependency_diagnosis":usable,"axioms":sorted(used),"stdout":diag_log}
+                      if not usable:
+                          (formal/output).unlink(missing_ok=True)
+                      print("Strict-warning failure:",mod,"dependency diagnostic",trial.returncode,usable,flush=True)
+              receipts.append(receipt)
+              (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
+              if not run.returncode:
+                  audits = re.findall(r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)", log, re.DOTALL)
+                  expected = len(re.findall(rb"(?m)^#print axioms ", data))
+                  allowed = {"propext", "Classical.choice", "Quot.sound"}
+                  used = {a.strip() for group in audits for a in group.split(",") if a.strip()}
+                  receipt['axiom_audit'] = {'expected':expected,'reports':len(audits),'used':sorted(used),'ok':bool(expected and len(audits) == expected and used <= allowed)}
+                  (results/'receipts.json').write_text(json.dumps(receipts,indent=2),encoding='utf-8')
+
+          if not all(r['exit']==0 and r.get('axiom_audit',{}).get('ok') for r in receipts): raise SystemExit(1)
+          PY
+      - name: Preserve all original sources, compiler logs and axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beal-cm-odd-torsion-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
