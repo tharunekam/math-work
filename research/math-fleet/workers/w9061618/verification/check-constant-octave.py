@@ -43,26 +43,23 @@ def visit(module):
     order.append(module)
 
 
-visit("E39ConstantRationalPower")
-visit("E39ActiveScales")
-visit("E39OddPrimeWitness")
-visit("E39ParityRationalPower")
-visit("E39IndexTwelveDeficit")
-visit("E39PrunedPrimeOwners")
-visit("E39PhysicalPrimeOwners")
-visit("E39OneSidedDeletion")
-visit("E39HeightClassSelection")
-visit("E39IntervalSelection")
-visit("E39ResidueSelection")
-visit("E39UnusedPrimeModuli")
-visit("E39IndexTwelveTags")
-visit("E39ThreeHeightColors")
-visit("E39ThreeStrideTags")
+full_roots = ("E39ConstantRationalPower", "E39ActiveScales", "E39OddPrimeWitness", "E39ParityRationalPower", "E39IndexTwelveDeficit", "E39PrunedPrimeOwners", "E39PhysicalPrimeOwners", "E39OneSidedDeletion", "E39HeightClassSelection", "E39IntervalSelection", "E39ResidueSelection", "E39UnusedPrimeModuli", "E39IndexTwelveTags", "E39ThreeHeightColors", "E39ThreeStrideTags")
+
 expected = {"E39ThreeStrideTags": 4, "E39ThreeHeightColors": 3, "E39IndexTwelveTags": 5, "E39UnusedPrimeModuli": 3, "E39ResidueSelection": 7, "E39IntervalSelection": 5, "E39HeightClassSelection": 2, "E39PhysicalPrimeOwners": 5, "E39OneSidedDeletion": 7, "E39PrimeReconstruction": 5, "E39PrunedPrimeOwners": 5, "E39IndexTwelveDeficit": 14, "E39ParityPenalty": 6, "E39ParityGeometry": 3, "E39ParityPrimeHeight": 4, "E39ParityDeletion": 5,
             "E39ParitySidonSet": 4, "E39ParityDensity": 2, "E39ParityRationalPower": 4, "E39OddPrimeWitness": 4, "E39ActiveScales": 4, "E39SparseCharges": 3, "E39PrimeWitnesses": 4, "E39ConstantPenalty": 6,
             "E39ConstantGeometry": 3, "E39ConstantPrimeHeight": 4, "E39ConstantDeletion": 5,
             "E39ConstantSidonSet": 4, "E39ConstantDensity": 2, "E39ConstantRationalPower": 4}
-assert set(expected).issubset(order)
+requested_roots = sys.argv[4:]
+if requested_roots:
+    for module in requested_roots:
+        if module not in expected:
+            raise ValueError(f"Unknown audited entry point: {module}")
+        visit(module)
+    expected = {module: count for module, count in expected.items() if module in order}
+else:
+    for module in full_roots:
+        visit(module)
+    assert set(expected).issubset(order)
 result = {}
 failed = set()
 for module in order:

@@ -1,4 +1,3 @@
-import E39ResidueSelection
 import E39IndexTwelveDeficit
 
 namespace DenseSidon.MixedRadix.IndexTwelveTags
