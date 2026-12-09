@@ -1,0 +1,69 @@
+// Recover actual nontrivial prime-word collisions, independent of the pair-sum oracle.
+// Prime bases and digits use the exact Cilleruelo intervals q < digit < 2*q and radix 4*q.
+const prime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+function digitMap(q){
+ for(let g=2;g<q;g++){
+  let x=1;const all=new Set();for(let e=0;e<q-1;e++){all.add(x);x=x*g%q;}
+  if(all.size!==q-1)continue;
+  x=1;const digits=new Map();for(let e=0;e<2*q;e++){
+   if(e>q)digits.set(x,e);x=x*g%q;
+  }if(digits.size!==q-1)throw Error('bad digit base');return digits;
+ }throw Error('no primitive root');
+}
+const product=xs=>xs.reduce((a,b)=>a*b,1);
+const tuples=(a,b,c,d)=>[a,b,c,d].join(',');
+let schedules=0,rows=0,records=0,divisor_hits=0,plausible=0,physical=0,atLeastOne=0,
+  owners=0,survivorWords=0,retainedPairs=0,unionRows=0;
+for(const mod of [[3,5,7],[3,7,11],[5,7,11],[5,11,13],[7,11,13]])
+ for(const caps of [[31,67,109],[43,83,137],[47,97,163]]){
+  const primes=Array.from({length:caps.at(-1)+1},(_,i)=>i).filter(x=>prime(x)&&x>Math.max(...mod));
+  const H=x=>caps.findIndex(c=>x<=c)+1,level=[[],[],[],[]],words=new Map(),logs=mod.map(digitMap);
+  for(const p of primes){
+   let x=0,place=1;for(let j=0;j<H(p);j++){x+=place*logs[j].get(p%mod[j]);place*=4*mod[j];}
+   words.set(p,x);level[H(p)].push(p);
+  }
+  const buckets=new Map(),oracle=new Set(),kept=new Set(),oracleOwners=new Set(),checkedOwners=new Set();
+  const word=x=>words.get(x),nt=(a,b,c,d)=>!((word(a)===word(c)&&word(b)===word(d))||
+                                             (word(a)===word(d)&&word(b)===word(c)));
+  for(const a of primes)for(const b of primes){if(H(b)>H(a))continue;const sum=word(a)+word(b);
+   if(!buckets.has(sum))buckets.set(sum,[]);buckets.get(sum).push([a,b]);
+  }
+  for(const bucket of buckets.values())for(const [a,b] of bucket)for(const [c,d] of bucket){
+   if(!nt(a,b,c,d))continue;
+   if(H(a)!==H(c)||H(b)!==H(d))throw Error('mismatched collision heights');
+   oracle.add(tuples(a,b,c,d));oracleOwners.add(a);
+  }
+  for(let k=1;k<=3;k++)for(let s=1;s<=k;s++){
+   const A=caps[k-1],B=caps[s-1],q=2*product(mod.slice(0,s)),r=2*product(mod.slice(s,k));
+   const U=Math.floor(A*B/q),V=Math.floor(A/r);
+   const divs=Array.from({length:2*A*B+1},()=>[]);
+   for(const a of level[k])for(let i=a;i<divs.length;i+=a)divs[i].push(a);
+   const big=new Set(level[k]),small=new Set(level[s]),rowOwners=new Set();
+   for(let j=1;j<=U;j++)for(const u of [j,-j])for(let v=1;v<=V;v++)for(const d of small){
+    records++;const w=q*u+r*v*d;if(w===0)continue;
+    for(const a of divs[Math.abs(w)]){
+     divisor_hits++;for(const sign of [1,-1]){
+      const b=d+sign*w/a,c=a+sign*r*v;
+      if(!small.has(b)||!big.has(c))continue;plausible++;
+      if(word(a)+word(b)!==word(c)+word(d)||!nt(a,b,c,d))continue;
+      const key=tuples(a,b,c,d);
+      if(kept.has(key))throw Error('one physical tuple reconstructed twice');
+      kept.add(key);rowOwners.add(a);checkedOwners.add(a);
+     }
+    }
+   }
+   rows++;unionRows+=rowOwners.size;
+  }
+  if(kept.size!==oracle.size||[...oracle].some(x=>!kept.has(x)))throw Error('physical set mismatch');
+  if(oracleOwners.size!==checkedOwners.size||[...oracleOwners].some(x=>!checkedOwners.has(x)))throw Error('owner mismatch');
+  const surviving=[...new Set(primes.filter(x=>!checkedOwners.has(x)).map(word))],sums=new Set();
+  for(let i=0;i<surviving.length;i++)for(let j=i;j<surviving.length;j++){
+   const z=surviving[i]+surviving[j];if(sums.has(z))throw Error('surviving word collision');sums.add(z);
+  }
+  physical+=kept.size;owners+=checkedOwners.size;survivorWords+=surviving.length;
+  retainedPairs+=sums.size;schedules++;if(kept.size)atLeastOne++;
+ }
+if(!physical||!retainedPairs)throw Error('vacuous test');
+console.log(JSON.stringify({schedules,nonempty_schedules:atLeastOne,height_rows:rows,oriented_records:records,
+ divisor_hits,eligible_prime_completions:plausible,exact_physical_ordered_collisions:physical,per_row_owners:unionRows,
+ distinct_owners:owners,distinct_surviving_words:survivorWords,distinct_surviving_unordered_sums:retainedPairs}));
