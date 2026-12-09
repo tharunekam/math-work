@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261209t0009z",
+  "run_id": "w39-recovery-20261209t0204z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T00:16:08Z",
+  "updated_at": "2026-12-09T02:20:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 26,
-  "operations_claim_commit": "781f79f115407cbfd7277b29fd9e7dd7aadf21c3",
+  "operations_generation": 27,
+  "operations_claim_commit": "6f18ad3106a31effd9bd8b73c76ff1ec77b813cc",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Combine group peeling and zero-residue unit-index certificate with conditioned weights on remaining primes; pursue three-coordinate support or exact full-target proof/counterexample. No repeat of finished ECPP or finite censuses.",
+  "next_action": "Refine even nonzero-residue cutoff 13 by subtree pruning and compressed deficit witnesses; combine period peeling with conditioned weights. Full original root unresolved; avoid duplicate completed ECPP/finite census.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 25 conditional wheel: infinitely many local admissible Catalan rows for odd R with <=20 and even R with <=28 odd prime factors. Full root unresolved.",
+  "research_checkpoint": "Generation 27 correlation/deficit wheel: infinitely many local admissible Catalan rows for odd R with <=10 or even R with <=12 nonzero-residue odd prime factors of M; arbitrary zero-residue prime factors; not Lean or universal.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Generation 25 adaptive conditional weight distributions, exact rational certificate and independent direct joint-period arithmetic replay across 23 exhaustive leaves; written deduction, not Lean or independent analytic review.",
+  "theory_checkpoint": "Generation 27 written deduction and two exact arithmetic implementations for each refined cutoff, shared certified prime inventory; no independent analytical review or Lean verification.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1391,5 +1391,32 @@
     "script_git_blob": "d4f5345628f2b330dd8d23afffeca01e772236d4",
     "script_sha256": "ed8812e1705f17bbecf9ba8a5947449257f6780ce17810569f95334c52e1ebfd",
     "verification": "Exact arithmetic replay and written proof; not Lean or independently analytically reviewed."
+  },
+  "recovery_generation27": {
+    "claim_commit": "6f18ad3106a31effd9bd8b73c76ff1ec77b813cc",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "artifact": 16226322324,
+    "artifact_sha256": "d80735b5d001203a6dd7044f2a4a7d699e41dccaadf73753dfb4585faf12252e",
+    "expected_head": "96bac736b96615597e651e6d925965234ce43715",
+    "expected_blob": "065ab98e39f723aef90043a7dbe85daf92493ffd",
+    "legacy_head": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+    "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+    "proposal_blob": "6cf0027749fc63b595c3612e702fdfeaf813b482",
+    "method": "Original unmodified Python planner from hash-verified archive executed on exact reconstructed fresh registry bytes; proposed blob identity matched, fresh heads checked, CAS and remote readback passed."
+  },
+  "generation27_correlation_wheel": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation27-correlation-wheel",
+    "proof_commit": "4028a3c23036eea8dbf5cf8ac186df23e7c97bd1",
+    "odd_extension_commit": "da15456d3469afed1a7959a0dea10d195a067205",
+    "odd_nonzero_cutoff": 10,
+    "even_nonzero_cutoff": 12,
+    "odd_high_mean_cases": 722208,
+    "even_high_mean_cases": 635904,
+    "odd_unknown_deficit_margins": [
+      "67/960",
+      "11/240"
+    ],
+    "status": "written theorem, two exact arithmetic implementations, shared certified prime inventory; not Lean or independent analytical review",
+    "root_proved": false
   }
 }
