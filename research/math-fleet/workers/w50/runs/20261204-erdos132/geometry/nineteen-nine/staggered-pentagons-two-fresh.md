@@ -1,0 +1,21 @@
+# The center is the only nine-distance extension of two axial regular pentagons
+
+Let ten distinct pins consist of two concentric regular pentagons with common reflection axes and seven distinct interpoint distances. Every point that can be added while keeping at most nine distances is the center. In particular the maximal possible extension has eleven sites. The statement applies to both aligned and oppositely oriented pentagons and uses no rarity hypothesis.
+
+Write the pins as ζ^j and −sζ^j with ζ a primitive fifth root of unity, s real and |s|>1. The sign covers the two orientations, and swapping the pentagons normalizes the smaller radius to one. Put φ=(1+sqrt(5))/2 and T={2,φ−1,−φ}. The old squared palette consists of 3−φ,2+φ, their multiples by s² and 1+s²+st for t in T. All seven are distinct by hypothesis. A prospective point must have at most two distinct fresh squared spoke lengths to the pins.
+
+## Off the five reflection axes
+
+All five spokes to the unit pentagon are different. Indeed equality puts the point on a perpendicular bisector of two of its vertices, hence on one of the five axes. At least three of the five spokes are consequently old. Every triple of unit pins is dihedrally equivalent to 1,ζ^a,ζ^(−a) for a=1 or 2. In the coordinates of `staggered-pentagons-one-fresh.md`, its three old labels determine the prospective point and its necessary norm equation as polynomials in s over Q(φ).
+
+Enumerate 392 anchor assignments as before. Select two of the ten spoke indices to represent the two available fresh values, allowing equality of the indices. For every pin require that its spoke equal an old value or one of those representatives. As in the one-fresh computation, each requirement is a vanishing product. Intersect the norm and spoke equations by polynomial gcd, excluding palette collisions and zeros of unit-pin spoke differences that put the candidate on an axis. Exactly 192 anchor assignments reach the pair-of-fresh-values test; none has an identically valid solution or any remaining nonconstant factor. Replay `node staggered-pentagons-two-fresh-off-axis.cjs`.
+
+## On a reflection axis
+
+Rotation reduces the point to a real coordinate x. Exclude x=0,1,−s, which are the center or existing pins. The distinct squared spoke values on each pentagon are respectively A_i=x²+1−t_i x and B_j=x²+s²+s t_j x with t_i,t_j in T. Each triple has three different values because x and s are nonzero. Each triple therefore contains at least one old value.
+
+If A_i=p and B_j=q are old and H=t_i+st_j is nonzero, their difference gives x=N/H with N=q−p−s²+1. There are 9×7² such rational charts. Whenever at least two A values or at least two B values are old, one can choose a nonzero H because the three t values are distinct. Otherwise each triple has exactly one old value. Its other two values are the same two fresh sizes as on the other pentagon. If the two old values have H=0, match the remaining fresh values in pairs. At least one of these fresh pairs must have nonzero H: if H vanished on all three pairs, multiplication of t_i=−s t_(π(i)) over all three distinct nonzero t_i would give (−s)^3=1, contrary to |s|>1. For that pair A_i=B_j we use N=1−s². Enumerating its nine slope choices and the 3×7 possible old unit-spoke constraints gives another 189 charts.
+
+For each of the 630 charts, the scaled spoke numerators are N²+H²−t_i NH and N²+s²H²+s t_j NH. Their common denominator is H². Impose an old anchor equation and enumerate two fresh representatives among the six spoke values. Each of the six numerators must equal one of the seven old values times H² or one of those representatives. Strip only factors coming from a zero denominator, x=0, x=1, x=−s, |s|=1, s=0 or a collision in the prescribed seven-color palette. Exact normalized polynomial gcd yields zero surviving generic charts and zero finite factors. Replay `node staggered-pentagons-two-fresh-axes.cjs`.
+
+The center introduces at most the two radial lengths, so it always gives an eleven-site extension with at most nine distances. Both exact receipts are stored beside their checkers. The five-axis and off-axis cases exclude every other location individually, hence also exclude all larger extensions.
