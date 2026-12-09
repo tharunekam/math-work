@@ -1,5 +1,16 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Completed registered-original eligibility audit at 2026-12-09 09:05:24 UTC
+
+The current138-row registry was reconciled against the complete signed ledger and both live pending views. All54 rows with empty receipt history and empty live filing views have a concrete existing publication condition.
+
+Forty-two rows form dependency trees behind ten exact original signed parent receipts. Each parent was reported queued in the native public-state read and returned canonical404 at mained24ffd25772bd2c8983b52da1ce7ff6e5e38983. The preserved receipts are69300,69149,68950,69299,69298,52020,61614,64510,64509 and69084. All original paired and multi-file groups remain recorded.
+
+The other12 rows are covered by three existing openPRs. PR105856 has head265180407f94aa3eca97e2ce60e039c5dfd3085d. OriginalMO489584 PR193210 has headbd332363295700b0587aa050c96aaf824f571b6c. OriginalErdos107 PR221254 has head8dd93141f51645a2642cf3b84fc797755e07028f. Fresh GitHub changed-file lists match all12 retained holds.
+
+The resulting immediately publishable unfiled count is zero at this audit. The next publication opportunity occurs when one of those exact original parents lands or an existing originalPR completes. The complete dependency forest, raw canonical404 responses, openPR heads and exact changed-file lists are archived in publication/signed-ledger-71758-eligibility.json.
+
+
 ## Full public signed ledger and original publication custody at 2026-12-09 09:01:05 UTC
 
 Native run 48241846656 completed successfully at 08:53:13 UTC. It verified all 71,758 canonical receipt records from the genesis hash through the frozen public head at 08:44:01.259 UTC. The 72 raw HTTP pages are retained in artifact 16264097835. The complete canonical receipt log, all 280 owner records, 146 historical path indices, both pending views, live signed maps and 73 exact dispositions are durable in archive commit 7803282d2009b2d46e11c2307489c8e5476ab9f8 and copied into this worker branch under publication/verified-public-receipts.
