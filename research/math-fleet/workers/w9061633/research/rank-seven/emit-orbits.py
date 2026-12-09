@@ -19,6 +19,15 @@ def tree(vals):
     if not vals:return '.leaf'
     i=len(vals)//2;k,v=vals[i]
     return f'(.node {k} {v} {tree(vals[:i])} {tree(vals[i+1:])})'
+parts=[]
+def factored(vals):
+    if len(vals)<=31:
+        name=f'orbitPart{len(parts)}'
+        parts.append(f'private def {name} : OrbitTree := '+tree(vals))
+        return name
+    i=len(vals)//2;k,v=vals[i]
+    return f'(.node {k} {v} {factored(vals[:i])} {factored(vals[i+1:])})'
+top=factored(sorted(db.items()))
 rows='[\n'+',\n'.join(' ['+','.join(map(str,ms))+']' for ms in models)+'\n]'
 src="""import SevenEnumerate
 namespace E19Seven
@@ -33,7 +42,8 @@ def OrbitTree.lookup : OrbitTree → Nat → Nat
   | .node key code l r,x => if x<key then l.lookup x else if key<x then r.lookup x else code
 
 def sevenModels : List (List Nat) := """+rows+"""
-def orbitTable : OrbitTree := """+tree(sorted(db.items()))+"""
+"""+'\n'.join(parts)+"""
+def orbitTable : OrbitTree := """+top+"""
 def orbitKey (cols : List Nat) := cols.foldl (fun acc x => 128*acc+x) 0
 def lineOrder (code : Nat) := (List.range 7).map (fun i => (code / 16 / 8^i)%8)
 def columnsOf (rows : List Nat) :=

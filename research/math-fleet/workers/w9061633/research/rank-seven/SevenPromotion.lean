@@ -44,7 +44,7 @@ theorem split_columns_sound (cols : List Nat) :
       exact (ih.cons p).trans List.perm_middle.symm
     · by_cases eq : p=64
       · subst p
-        simp only [splitColumns,if_neg lo,if_pos rfl,List.replicate_succ]
+        simp only [splitColumns,if_neg lo]
         exact (ih.cons 64).trans
           (List.perm_middle.symm.trans
             (List.perm_middle.symm.append_left _))

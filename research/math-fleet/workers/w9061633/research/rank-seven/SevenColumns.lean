@@ -75,7 +75,7 @@ theorem six_clique_capture (points : List Nat) (signature : Nat → Nat)
     have nonempty := (List.mem_filter.mp high).2
     cases e : pairCells r with
     | nil => simp [e] at nonempty
-    | cons q qs => exact ⟨q,by simp [e]⟩
+    | cons q qs => exact ⟨q,by simp⟩
   · intro r hr q hq
     obtain ⟨⟨p,hp,rfl⟩,_⟩ := (type_mem _ _ _).mp hr
     exact geometric_pair_range (small p hp) hq
