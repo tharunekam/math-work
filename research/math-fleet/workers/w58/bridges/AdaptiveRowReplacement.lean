@@ -32,11 +32,13 @@ theorem kept_flip (T : RetentionTree n) (v : Cube n) (i : Fin n) :
       by_cases h : i = k
       · subst k
         simp [kept]
-      · have hflip : (flip v i) k = v k := by
-          simp [AlternatingLayers.flip, h.symm]
+      · have hki : k ≠ i := fun he => h he.symm
+        have ht : (i ≠ k) = True := propext ⟨fun _ => True.intro, fun _ => h⟩
+        have hflip : (flip v i) k = v k := by
+          simp [AlternatingLayers.flip, hki]
         by_cases hv : v k = true
-        · simpa only [kept, hflip, if_pos hv, h, true_and] using hh
-        · simpa only [kept, hflip, if_neg hv, h, true_and] using hl
+        · simpa only [kept, hflip, if_pos hv, ht, true_and] using hh
+        · simpa only [kept, hflip, if_neg hv, ht, true_and] using hl
 
 def allKept (T : RetentionTree n) (v : Cube n) (i j : Fin n) : Prop :=
   kept T v i ∧ kept T (flip v j) i ∧ kept T v j ∧ kept T (flip v i) j
@@ -61,15 +63,19 @@ theorem square_cases (T : RetentionTree n) (v : Cube n) (i j : Fin n) :
       · by_cases hj : j = k
         · subst k
           exact Or.inr (Or.inr (by simp [allReplaced, kept]))
-        · have hvi : (flip v i) k = v k := by
-            simp [AlternatingLayers.flip, hi.symm]
+        · have hki : k ≠ i := fun he => hi he.symm
+          have hkj : k ≠ j := fun he => hj he.symm
+          have hit : (i ≠ k) = True := propext ⟨fun _ => True.intro, fun _ => hi⟩
+          have hjt : (j ≠ k) = True := propext ⟨fun _ => True.intro, fun _ => hj⟩
+          have hvi : (flip v i) k = v k := by
+            simp [AlternatingLayers.flip, hki]
           have hvj : (flip v j) k = v k := by
-            simp [AlternatingLayers.flip, hj.symm]
+            simp [AlternatingLayers.flip, hkj]
           by_cases hv : v k = true
           · simpa only [allKept, allReplaced, kept, hvi, hvj, if_pos hv,
-              hi, hj, true_and] using hh
+              hit, hjt, true_and] using hh
           · simpa only [allKept, allReplaced, kept, hvi, hvj, if_neg hv,
-              hi, hj, true_and] using hl
+              hit, hjt, true_and] using hl
 
 noncomputable def adaptiveRow (H : SimpleGraph (Cube n)) (T : RetentionTree n)
     (v : Cube n) (i : Fin n) : SimpleGraph (Cube n) :=

@@ -31,18 +31,11 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/helpers/RowContraction.lean": "0db76d10e2bcc782343e53e7962dbf16959e2926",
-    "research/math-fleet/workers/w58/helpers/MultilinearRounding.lean": "f5fff3b47f450772151399681558952f113cdbd6",
     "research/math-fleet/workers/w58/bridges/EmptySquare.lean": "67d86a8587ae324c9c27cb26c3ad6b111e5ba5eb",
     "research/math-fleet/workers/w58/bridges/AlternatingLayers.lean": "e206231c370da726418e5169363300e783fc5347",
     "research/math-fleet/workers/w58/bridges/RowReplacement.lean": "337038544bccea1c173294cef1eaf6f1e6645520",
-    "research/math-fleet/workers/w58/bridges/RowReplacementEdges.lean": "5a0098d64bba7e7834962e74f8f40e3db00d702a",
-    "research/math-fleet/workers/w58/bridges/VacancyPrice.lean": "8fbad325e0d3f4a061e69c73b9b99d524c57c18b",
-    "research/math-fleet/workers/w58/bridges/ReplacementVacancies.lean": "51f1157124e74d61724ab56e104a8e1767db31f5",
-    "research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean": "eb1815b3ffce5483126140004911665a0438d726",
-    "research/math-fleet/workers/w58/bridges/ReplacementBound.lean": "abe7a6bdbdfa608c2e1db46002047ae136fa069b",
-    "research/math-fleet/workers/w58/bridges/MarkedReplacement.lean": "d9492d5c7a567a22ee9ec79a11b237a1683fb9d7",
-    "research/math-fleet/workers/w58/bridges/MarginalVacancyDebt.lean": "461200532d87155fb80f211017b69cbee1ee9aed",
+    "research/math-fleet/workers/w58/bridges/AdaptiveRowReplacement.lean": "5febecfe04c60806fd82586219816025e8596f38",
+    "research/math-fleet/workers/w58/bridges/TranscriptLikelihoodDebt.lean": "5096fb805ef31de8829e0a75fe1bd93edb7d7bef",
 }
 
 REPLAY_PINS = {
