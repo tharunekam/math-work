@@ -71,6 +71,19 @@ theorem wildShift_injective {k : Type*} [Field k] [CharP k 5] (c t : k) (ht : t^
   have hnt : (-t)^5= -t := by simpa using congrArg Neg.neg ht
   exact (shift_then_opposite c t ht hnt).injective
 
+theorem wildShift_add {k : Type*} [Field k] [CharP k 5] (c s t : k)
+    (hs : s^5=s) (ht : t^5=t) (hst : (s+t)^5=s+t) (a : CurveRing c) :
+    wildShift c s hs (wildShift c t ht a)=wildShift c (s+t) hst a := by
+  have comp (P : k[X]) : (P.comp (X+C t)).comp (X+C s)=P.comp (X+C (s+t)) := by
+    rw [Polynomial.comp_assoc]
+    congr 1
+    simp [add_assoc]
+  ext <;> simp [wildShift,curveSubst,substPoly,comp]
+
+theorem wildShift_zero {k : Type*} [Field k] [CharP k 5] (c : k) (a : CurveRing c) :
+    wildShift c 0 (by norm_num) a=a := by
+  ext <;> simp [wildShift,curveSubst,substPoly]
+
 /-- TQT=Q on the entire coordinate ring, hence the tame inertia automorphism
 reverses the wild translation, including its action on y. -/
 theorem five_curve_reverse {k : Type*} [Field k] [CharP k 5]
