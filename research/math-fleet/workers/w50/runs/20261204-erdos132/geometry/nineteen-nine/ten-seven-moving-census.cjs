@@ -1,4 +1,5 @@
 'use strict';
+const {anchor}=require('./moving-spectrum-slices.cjs');
 const {movingObserver,dataFromFiles}=require('./moving-octad-observers.cjs');
 const {joinGeneric}=require('./moving-octad-generic-pairs.cjs');
 const {uniqueObservers}=require('./unique-seven-diameter-observers.cjs');
@@ -28,7 +29,7 @@ function archive(patterns,read){
    const join=r.joint||(sector==='unique'?joinThree(r,small):null);if(!join)throw Error('missing generic join');for(const w of join.words){a.rawTenWords++;words.add(w);}
   }
   for(let i=0;i<words.length;i+=2){const block=read('moving-singleton-octads-'+i+'.json');if(block.length!==Math.min(2,words.length-i))throw Error('incomplete singleton block');for(let j=0;j<block.length;j++){if(block[j].index!==i+j||block[j].word!==words[i+j]||block[j].first!==0||block[j].last!==7)throw Error('incomplete or misindexed singleton record');absorb(block[j],'singleton',i+j);}}
-  for(const id of census.open){const r=read('seven-unique-diameter-'+id+'.json');if(r.word!==patterns[id].join('')||r.lo!==0||r.hi!==21)throw Error('incomplete or misindexed unique record');absorb(r,'unique',id);}
+  for(const id of census.open){const r=read('seven-unique-diameter-'+id+'.json');if(r.word!==patterns[id].join('')||r.lo!==0||r.hi!==21)throw Error('incomplete or misindexed unique record');if(r.base){const state=anchor(patterns[id],7);if(state.q!==7||state.cell.coeff.length!==7||state.cell.source!==r.base[0]||state.cell.target!==r.base[1])throw Error('incorrect seven-label anchor at '+id);}absorb(r,'unique',id);}
   const accept=octadFilter(words),physical=[];for(const w of [...new Set([...sources.sevenfold,...sources.singleton,...sources.unique])].sort()){
    const from=Object.keys(sources).filter(k=>sources[k].has(w));let grade;
    if(from.length===1&&from[0]==='unique'&&singletonInTen(w))grade={excluded:'already closed singleton-octad sector',witness:singletonInTen(w)};
