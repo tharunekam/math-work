@@ -1,0 +1,978 @@
+﻿2026-12-09T14:17:16.6308157Z Current runner version: '2.338.2'
+2026-12-09T14:17:16.6333024Z ##[group]Runner Image Provisioner
+2026-12-09T14:17:16.6333861Z Hosted Compute Agent
+2026-12-09T14:17:16.6334388Z Version: 20261207.648
+2026-12-09T14:17:16.6335014Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-09T14:17:16.6335661Z Build Date: 2026-12-07T12:11:09Z
+2026-12-09T14:17:16.6336260Z Worker ID: {9f844bcb-90f8-4b8c-b9a4-90f2b3bf7760}
+2026-12-09T14:17:16.6336899Z Region: westus3
+2026-12-09T14:17:16.6337494Z Cloud: Azure
+2026-12-09T14:17:16.6338044Z ##[endgroup]
+2026-12-09T14:17:16.6340122Z ##[group]Operating System
+2026-12-09T14:17:16.6340744Z Microsoft Windows Server 2025
+2026-12-09T14:17:16.6341300Z 10.0.26100
+2026-12-09T14:17:16.6341793Z Datacenter
+2026-12-09T14:17:16.6342241Z ##[endgroup]
+2026-12-09T14:17:16.6342730Z ##[group]Runner Image
+2026-12-09T14:17:16.6343259Z Image: windows-2025-vs2026
+2026-12-09T14:17:16.6343808Z Version: 20261207.335.1
+2026-12-09T14:17:16.6345256Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T14:17:16.6346717Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-09T14:17:16.6347589Z ##[endgroup]
+2026-12-09T14:17:16.6348730Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T14:17:16.6350798Z Actions: read
+2026-12-09T14:17:16.6351414Z Contents: read
+2026-12-09T14:17:16.6351910Z Metadata: read
+2026-12-09T14:17:16.6352381Z ##[endgroup]
+2026-12-09T14:17:16.6354685Z Secret source: Actions
+2026-12-09T14:17:16.6355489Z Cache mode: write
+2026-12-09T14:17:16.6356070Z Prepare workflow directory
+2026-12-09T14:17:16.6785118Z Prepare all required actions
+2026-12-09T14:17:16.6855853Z Getting action download info
+2026-12-09T14:17:17.0832740Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T14:17:17.2175314Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T14:17:17.5636305Z Complete job name: check
+2026-12-09T14:17:17.7869418Z ##[group]Run git config --global core.longpaths true
+2026-12-09T14:17:17.7870487Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T14:17:17.7871427Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T14:17:17.8281154Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:17:17.8282254Z env:
+2026-12-09T14:17:17.8282672Z   PYTHONUTF8: 1
+2026-12-09T14:17:17.8283101Z ##[endgroup]
+2026-12-09T14:17:19.1125030Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T14:17:19.1125664Z with:
+2026-12-09T14:17:19.1125977Z   ref: e007146b575453c52efe27f6577d1246323e54a2
+2026-12-09T14:17:19.1126353Z   path: evidence
+2026-12-09T14:17:19.1126656Z   persist-credentials: false
+2026-12-09T14:17:19.1127305Z   sparse-checkout: research/math-fleet/workers/w58
+research/lefttosolve/Erdos86.erdos_86/continuations/w58
+
+2026-12-09T14:17:19.1127985Z   repository: tharunekam/math-work
+2026-12-09T14:17:19.1131176Z   token: ***
+2026-12-09T14:17:19.1131551Z   ssh-strict: true
+2026-12-09T14:17:19.1131841Z   ssh-user: git
+2026-12-09T14:17:19.1132093Z   clean: true
+2026-12-09T14:17:19.1132371Z   sparse-checkout-cone-mode: true
+2026-12-09T14:17:19.1132692Z   fetch-depth: 1
+2026-12-09T14:17:19.1132954Z   fetch-tags: false
+2026-12-09T14:17:19.1133554Z   show-progress: true
+2026-12-09T14:17:19.1133866Z   lfs: false
+2026-12-09T14:17:19.1134121Z   submodules: false
+2026-12-09T14:17:19.1134452Z   set-safe-directory: true
+2026-12-09T14:17:19.1134777Z   allow-unsafe-pr-checkout: false
+2026-12-09T14:17:19.1135116Z env:
+2026-12-09T14:17:19.1135384Z   PYTHONUTF8: 1
+2026-12-09T14:17:19.1135650Z ##[endgroup]
+2026-12-09T14:17:19.2589854Z Syncing repository: tharunekam/math-work
+2026-12-09T14:17:19.2591495Z ##[group]Getting Git version info
+2026-12-09T14:17:19.2592035Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-09T14:17:19.3407760Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T14:17:19.3746850Z git version 2.56.1.windows.2
+2026-12-09T14:17:19.3789292Z ##[endgroup]
+2026-12-09T14:17:19.3802699Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\906eef4e-185a-45b8-987d-f3046b4b50f9\.gitconfig'
+2026-12-09T14:17:19.3823692Z Temporarily overriding HOME='D:\a\_temp\906eef4e-185a-45b8-987d-f3046b4b50f9' before making global git config changes
+2026-12-09T14:17:19.3824825Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T14:17:19.3833764Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-09T14:17:19.4202997Z ##[group]Initializing the repository
+2026-12-09T14:17:19.4212731Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-09T14:17:19.5214345Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-09T14:17:19.5278654Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T14:17:19.6187510Z ##[endgroup]
+2026-12-09T14:17:19.6199079Z ##[group]Disabling automatic garbage collection
+2026-12-09T14:17:19.6199926Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T14:17:19.6668600Z ##[endgroup]
+2026-12-09T14:17:19.6669004Z ##[group]Setting up auth
+2026-12-09T14:17:19.6682248Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:17:19.7049438Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:17:22.1324928Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:17:22.1685836Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:17:22.7110550Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:17:22.7481247Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:17:23.2896001Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T14:17:23.3280486Z ##[endgroup]
+2026-12-09T14:17:23.3280898Z ##[group]Fetching the repository
+2026-12-09T14:17:23.3298352Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin e007146b575453c52efe27f6577d1246323e54a2
+2026-12-09T14:17:25.1928142Z From https://github.com/tharunekam/math-work
+2026-12-09T14:17:25.1931654Z  * branch            e007146b575453c52efe27f6577d1246323e54a2 -> FETCH_HEAD
+2026-12-09T14:17:25.1971580Z ##[endgroup]
+2026-12-09T14:17:25.1972215Z ##[group]Determining the checkout info
+2026-12-09T14:17:25.1975948Z ##[endgroup]
+2026-12-09T14:17:25.1976554Z ##[group]Setting up sparse checkout
+2026-12-09T14:17:25.1986068Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w58 research/lefttosolve/Erdos86.erdos_86/continuations/w58
+2026-12-09T14:17:25.2653125Z ##[endgroup]
+2026-12-09T14:17:25.2653734Z ##[group]Checking out the ref
+2026-12-09T14:17:25.2670206Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force e007146b575453c52efe27f6577d1246323e54a2
+2026-12-09T14:17:26.4432995Z Updating files:   0% (1/699)
+2026-12-09T14:17:26.4451500Z Updating files:   1% (7/699)
+2026-12-09T14:17:26.4463973Z Updating files:   2% (14/699)
+2026-12-09T14:17:26.4479192Z Updating files:   3% (21/699)
+2026-12-09T14:17:26.4497627Z Updating files:   4% (28/699)
+2026-12-09T14:17:26.4511128Z Updating files:   5% (35/699)
+2026-12-09T14:17:26.4524870Z Updating files:   6% (42/699)
+2026-12-09T14:17:26.4544884Z Updating files:   7% (49/699)
+2026-12-09T14:17:26.4577394Z Updating files:   8% (56/699)
+2026-12-09T14:17:26.4598100Z Updating files:   9% (63/699)
+2026-12-09T14:17:26.4617193Z Updating files:  10% (70/699)
+2026-12-09T14:17:26.4637412Z Updating files:  11% (77/699)
+2026-12-09T14:17:26.4657121Z Updating files:  12% (84/699)
+2026-12-09T14:17:26.4675324Z Updating files:  13% (91/699)
+2026-12-09T14:17:26.4694275Z Updating files:  14% (98/699)
+2026-12-09T14:17:26.4713549Z Updating files:  15% (105/699)
+2026-12-09T14:17:26.4732289Z Updating files:  16% (112/699)
+2026-12-09T14:17:26.4745995Z Updating files:  17% (119/699)
+2026-12-09T14:17:26.4760958Z Updating files:  18% (126/699)
+2026-12-09T14:17:26.4780857Z Updating files:  19% (133/699)
+2026-12-09T14:17:26.4795380Z Updating files:  20% (140/699)
+2026-12-09T14:17:26.4812057Z Updating files:  21% (147/699)
+2026-12-09T14:17:26.4825947Z Updating files:  22% (154/699)
+2026-12-09T14:17:26.4844490Z Updating files:  23% (161/699)
+2026-12-09T14:17:26.4860970Z Updating files:  24% (168/699)
+2026-12-09T14:17:26.4876241Z Updating files:  25% (175/699)
+2026-12-09T14:17:26.4899170Z Updating files:  26% (182/699)
+2026-12-09T14:17:26.4915901Z Updating files:  27% (189/699)
+2026-12-09T14:17:26.4932778Z Updating files:  28% (196/699)
+2026-12-09T14:17:26.4955314Z Updating files:  29% (203/699)
+2026-12-09T14:17:26.4971615Z Updating files:  30% (210/699)
+2026-12-09T14:17:26.4993097Z Updating files:  31% (217/699)
+2026-12-09T14:17:26.5006720Z Updating files:  32% (224/699)
+2026-12-09T14:17:26.5019337Z Updating files:  33% (231/699)
+2026-12-09T14:17:26.5032200Z Updating files:  34% (238/699)
+2026-12-09T14:17:26.5046472Z Updating files:  35% (245/699)
+2026-12-09T14:17:26.5062358Z Updating files:  36% (252/699)
+2026-12-09T14:17:26.5083258Z Updating files:  37% (259/699)
+2026-12-09T14:17:26.5098588Z Updating files:  38% (266/699)
+2026-12-09T14:17:26.5112181Z Updating files:  39% (273/699)
+2026-12-09T14:17:26.5125518Z Updating files:  40% (280/699)
+2026-12-09T14:17:26.5139156Z Updating files:  41% (287/699)
+2026-12-09T14:17:26.5152728Z Updating files:  42% (294/699)
+2026-12-09T14:17:26.5177993Z Updating files:  43% (301/699)
+2026-12-09T14:17:26.5192168Z Updating files:  44% (308/699)
+2026-12-09T14:17:26.5267781Z Updating files:  45% (315/699)
+2026-12-09T14:17:26.5280427Z Updating files:  46% (322/699)
+2026-12-09T14:17:26.5309791Z Updating files:  47% (329/699)
+2026-12-09T14:17:26.5323612Z Updating files:  48% (336/699)
+2026-12-09T14:17:26.5336497Z Updating files:  49% (343/699)
+2026-12-09T14:17:26.5351156Z Updating files:  50% (350/699)
+2026-12-09T14:17:26.5365522Z Updating files:  51% (357/699)
+2026-12-09T14:17:26.5388737Z Updating files:  52% (364/699)
+2026-12-09T14:17:26.5413362Z Updating files:  53% (371/699)
+2026-12-09T14:17:26.5430851Z Updating files:  54% (378/699)
+2026-12-09T14:17:26.5449062Z Updating files:  55% (385/699)
+2026-12-09T14:17:26.5466266Z Updating files:  56% (392/699)
+2026-12-09T14:17:26.5479109Z Updating files:  57% (399/699)
+2026-12-09T14:17:26.5492652Z Updating files:  58% (406/699)
+2026-12-09T14:17:26.5513202Z Updating files:  59% (413/699)
+2026-12-09T14:17:26.5528844Z Updating files:  60% (420/699)
+2026-12-09T14:17:26.5544080Z Updating files:  61% (427/699)
+2026-12-09T14:17:26.5560607Z Updating files:  62% (434/699)
+2026-12-09T14:17:26.5605814Z Updating files:  63% (441/699)
+2026-12-09T14:17:26.5624967Z Updating files:  64% (448/699)
+2026-12-09T14:17:26.5643054Z Updating files:  65% (455/699)
+2026-12-09T14:17:26.5658207Z Updating files:  66% (462/699)
+2026-12-09T14:17:26.5685108Z Updating files:  67% (469/699)
+2026-12-09T14:17:26.5699854Z Updating files:  68% (476/699)
+2026-12-09T14:17:26.5714618Z Updating files:  69% (483/699)
+2026-12-09T14:17:26.5729730Z Updating files:  70% (490/699)
+2026-12-09T14:17:26.5746276Z Updating files:  71% (497/699)
+2026-12-09T14:17:26.5760999Z Updating files:  72% (504/699)
+2026-12-09T14:17:26.5774255Z Updating files:  73% (511/699)
+2026-12-09T14:17:26.5793293Z Updating files:  74% (518/699)
+2026-12-09T14:17:26.5809202Z Updating files:  75% (525/699)
+2026-12-09T14:17:26.5823326Z Updating files:  76% (532/699)
+2026-12-09T14:17:26.5837343Z Updating files:  77% (539/699)
+2026-12-09T14:17:26.5857075Z Updating files:  78% (546/699)
+2026-12-09T14:17:26.5873018Z Updating files:  79% (553/699)
+2026-12-09T14:17:26.5886537Z Updating files:  80% (560/699)
+2026-12-09T14:17:26.5900592Z Updating files:  81% (567/699)
+2026-12-09T14:17:26.5914032Z Updating files:  82% (574/699)
+2026-12-09T14:17:26.6015451Z Updating files:  83% (581/699)
+2026-12-09T14:17:26.6409650Z Updating files:  84% (588/699)
+2026-12-09T14:17:26.6425490Z Updating files:  85% (595/699)
+2026-12-09T14:17:26.6440369Z Updating files:  86% (602/699)
+2026-12-09T14:17:26.6458921Z Updating files:  87% (609/699)
+2026-12-09T14:17:26.6471747Z Updating files:  88% (616/699)
+2026-12-09T14:17:26.6485705Z Updating files:  89% (623/699)
+2026-12-09T14:17:26.6499633Z Updating files:  90% (630/699)
+2026-12-09T14:17:26.6518878Z Updating files:  91% (637/699)
+2026-12-09T14:17:26.6534705Z Updating files:  92% (644/699)
+2026-12-09T14:17:26.6550902Z Updating files:  93% (651/699)
+2026-12-09T14:17:26.6568580Z Updating files:  94% (658/699)
+2026-12-09T14:17:26.6586046Z Updating files:  95% (665/699)
+2026-12-09T14:17:26.6599936Z Updating files:  96% (672/699)
+2026-12-09T14:17:26.6615322Z Updating files:  97% (679/699)
+2026-12-09T14:17:26.6629988Z Updating files:  98% (686/699)
+2026-12-09T14:17:26.6646295Z Updating files:  99% (693/699)
+2026-12-09T14:17:26.6646706Z Updating files: 100% (699/699)
+2026-12-09T14:17:26.6647064Z Updating files: 100% (699/699), done.
+2026-12-09T14:17:26.6812606Z Note: switching to 'e007146b575453c52efe27f6577d1246323e54a2'.
+2026-12-09T14:17:26.6813083Z 
+2026-12-09T14:17:26.6813321Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T14:17:26.6813771Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T14:17:26.6814214Z state without impacting any branches by switching back to a branch.
+2026-12-09T14:17:26.6814469Z 
+2026-12-09T14:17:26.6814642Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T14:17:26.6815046Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T14:17:26.6815288Z 
+2026-12-09T14:17:26.6815677Z   git switch -c <new-branch-name>
+2026-12-09T14:17:26.6815905Z 
+2026-12-09T14:17:26.6816047Z Or undo this operation with:
+2026-12-09T14:17:26.6816257Z 
+2026-12-09T14:17:26.6816371Z   git switch -
+2026-12-09T14:17:26.6816533Z 
+2026-12-09T14:17:26.6816855Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T14:17:26.6817342Z 
+2026-12-09T14:17:26.6817754Z HEAD is now at e007146 Pin W58 repaired adaptive geometry and scalar transcript likelihood debt
+2026-12-09T14:17:26.7049839Z ##[endgroup]
+2026-12-09T14:17:26.7612125Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T14:17:26.7948526Z e007146b575453c52efe27f6577d1246323e54a2
+2026-12-09T14:17:26.7993936Z ##[group]Removing auth
+2026-12-09T14:17:26.8005558Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:17:26.8373500Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:17:27.3995814Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:17:27.4319037Z http.https://github.com/.extraheader
+2026-12-09T14:17:27.4363542Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T14:17:27.4740769Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:17:28.0551635Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:17:28.0933234Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:17:28.6198001Z ##[endgroup]
+2026-12-09T14:17:28.6549628Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T14:17:28.6550060Z with:
+2026-12-09T14:17:28.6550281Z   repository: google-deepmind/formal-conjectures
+2026-12-09T14:17:28.6550576Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T14:17:28.6550845Z   path: formal
+2026-12-09T14:17:28.6551030Z   persist-credentials: false
+2026-12-09T14:17:28.6553851Z   token: ***
+2026-12-09T14:17:28.6554029Z   ssh-strict: true
+2026-12-09T14:17:28.6554451Z   ssh-user: git
+2026-12-09T14:17:28.6554627Z   clean: true
+2026-12-09T14:17:28.6554832Z   sparse-checkout-cone-mode: true
+2026-12-09T14:17:28.6555062Z   fetch-depth: 1
+2026-12-09T14:17:28.6555244Z   fetch-tags: false
+2026-12-09T14:17:28.6555434Z   show-progress: true
+2026-12-09T14:17:28.6555618Z   lfs: false
+2026-12-09T14:17:28.6555789Z   submodules: false
+2026-12-09T14:17:28.6555980Z   set-safe-directory: true
+2026-12-09T14:17:28.6556200Z   allow-unsafe-pr-checkout: false
+2026-12-09T14:17:28.6556473Z env:
+2026-12-09T14:17:28.6556632Z   PYTHONUTF8: 1
+2026-12-09T14:17:28.6556803Z ##[endgroup]
+2026-12-09T14:17:28.7714270Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T14:17:28.7722648Z ##[group]Getting Git version info
+2026-12-09T14:17:28.7723053Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-09T14:17:28.8484683Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T14:17:28.8821362Z git version 2.56.1.windows.2
+2026-12-09T14:17:28.8862940Z ##[endgroup]
+2026-12-09T14:17:28.8874151Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\f5d7c0c2-0fae-49d9-92e3-8eec3d4da1f9\.gitconfig'
+2026-12-09T14:17:28.8895560Z Temporarily overriding HOME='D:\a\_temp\f5d7c0c2-0fae-49d9-92e3-8eec3d4da1f9' before making global git config changes
+2026-12-09T14:17:28.8896779Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T14:17:28.8905817Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T14:17:28.9269798Z ##[group]Initializing the repository
+2026-12-09T14:17:28.9279884Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-09T14:17:28.9681537Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-09T14:17:28.9730261Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T14:17:29.0098537Z ##[endgroup]
+2026-12-09T14:17:29.0099379Z ##[group]Disabling automatic garbage collection
+2026-12-09T14:17:29.0109080Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T14:17:29.0463806Z ##[endgroup]
+2026-12-09T14:17:29.0464374Z ##[group]Setting up auth
+2026-12-09T14:17:29.0478330Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:17:29.0851114Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:17:29.6349736Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:17:29.6715023Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:17:30.2431764Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:17:30.2804698Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:17:30.8343870Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T14:17:30.8716724Z ##[endgroup]
+2026-12-09T14:17:30.8717208Z ##[group]Fetching the repository
+2026-12-09T14:17:30.8729403Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T14:17:31.7292676Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T14:17:31.7293201Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T14:17:31.7333655Z ##[endgroup]
+2026-12-09T14:17:31.7334074Z ##[group]Determining the checkout info
+2026-12-09T14:17:31.7336179Z ##[endgroup]
+2026-12-09T14:17:31.7345860Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-09T14:17:31.7739425Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-09T14:17:31.8102727Z ##[group]Checking out the ref
+2026-12-09T14:17:31.8113473Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T14:17:32.3616974Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T14:17:32.3617461Z 
+2026-12-09T14:17:32.3617783Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T14:17:32.3618573Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T14:17:32.3619317Z state without impacting any branches by switching back to a branch.
+2026-12-09T14:17:32.3619737Z 
+2026-12-09T14:17:32.3620039Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T14:17:32.3620706Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T14:17:32.3621104Z 
+2026-12-09T14:17:32.3621252Z   git switch -c <new-branch-name>
+2026-12-09T14:17:32.3621507Z 
+2026-12-09T14:17:32.3621641Z Or undo this operation with:
+2026-12-09T14:17:32.3621885Z 
+2026-12-09T14:17:32.3622008Z   git switch -
+2026-12-09T14:17:32.3622212Z 
+2026-12-09T14:17:32.3622548Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T14:17:32.3623036Z 
+2026-12-09T14:17:32.3623589Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T14:17:32.3683140Z ##[endgroup]
+2026-12-09T14:17:32.4072138Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T14:17:32.4397519Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T14:17:32.4442258Z ##[group]Removing auth
+2026-12-09T14:17:32.4450854Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:17:32.4820464Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:17:33.1183430Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:17:33.1594102Z http.https://github.com/.extraheader
+2026-12-09T14:17:33.1646371Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T14:17:33.2031031Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:17:33.7950948Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:17:33.8312722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:17:34.3615647Z ##[endgroup]
+2026-12-09T14:17:34.3906631Z ##[group]Run python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py recover
+2026-12-09T14:17:34.3907499Z [36;1mpython -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py recover[0m
+2026-12-09T14:17:34.3908022Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:17:34.3975739Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:17:34.3976096Z env:
+2026-12-09T14:17:34.3976278Z   PYTHONUTF8: 1
+2026-12-09T14:17:34.3979307Z   GH_TOKEN: ***
+2026-12-09T14:17:34.3979497Z ##[endgroup]
+2026-12-09T14:17:37.6470231Z ##[group]Run $bundle = Join-Path $env:RUNNER_TEMP "w58-elan-win.zip"
+2026-12-09T14:17:37.6470843Z [36;1m$bundle = Join-Path $env:RUNNER_TEMP "w58-elan-win.zip"[0m
+2026-12-09T14:17:37.6471241Z [36;1m$installer = Join-Path $env:RUNNER_TEMP "w58-elan-win"[0m
+2026-12-09T14:17:37.6542404Z [36;1mInvoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle[0m
+2026-12-09T14:17:37.6545350Z [36;1mif ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }[0m
+2026-12-09T14:17:37.6546616Z [36;1mExpand-Archive $bundle -DestinationPath $installer[0m
+2026-12-09T14:17:37.6547337Z [36;1m& "$installer/elan-init.exe" -y --default-toolchain none --no-modify-path[0m
+2026-12-09T14:17:37.6548041Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:17:37.6548647Z [36;1m$leanBin = Join-Path $env:USERPROFILE ".elan/bin"[0m
+2026-12-09T14:17:37.6549274Z [36;1m$leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH[0m
+2026-12-09T14:17:37.6549919Z [36;1m$version = (Get-Content lean-toolchain -Raw).Trim()[0m
+2026-12-09T14:17:37.6550712Z [36;1mif ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }[0m
+2026-12-09T14:17:37.6551510Z [36;1m& "$leanBin/elan.exe" toolchain install $version[0m
+2026-12-09T14:17:37.6552088Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:17:37.6622877Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:17:37.6623202Z env:
+2026-12-09T14:17:37.6623379Z   PYTHONUTF8: 1
+2026-12-09T14:17:37.6623562Z ##[endgroup]
+2026-12-09T14:17:39.9012417Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-windows.tar.zst
+2026-12-09T14:17:46.8233242Z info: installing C:\Users\runneradmin\.elan\toolchains\leanprover--lean4---v4.33.1
+2026-12-09T14:18:19.8642423Z 
+2026-12-09T14:18:19.9642995Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T14:18:19.9643988Z 
+2026-12-09T14:18:20.0127715Z ##[group]Run python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py cache
+2026-12-09T14:18:20.0128574Z [36;1mpython -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py cache[0m
+2026-12-09T14:18:20.0129088Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:18:20.0208752Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:18:20.0209093Z env:
+2026-12-09T14:18:20.0209288Z   PYTHONUTF8: 1
+2026-12-09T14:18:20.0209479Z ##[endgroup]
+2026-12-09T14:20:31.0237836Z Current branch: HEAD
+2026-12-09T14:20:31.0239564Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-09T14:20:31.0241180Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-09T14:20:31.0242493Z Decompressed 8690 file(s)
+2026-12-09T14:20:31.0242932Z Already decompressed 8690 file(s)
+2026-12-09T14:20:31.0243744Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-09T14:20:31.0244491Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-09T14:20:31.0245110Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-09T14:20:31.0245652Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-09T14:20:31.0246644Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-09T14:20:31.0247248Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-09T14:20:31.0247875Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-09T14:20:31.0248433Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-09T14:20:31.0248994Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-09T14:20:31.0249562Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-09T14:20:31.0250102Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-09T14:20:31.0250624Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-09T14:20:31.0251109Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-09T14:20:31.0251568Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-09T14:20:31.0252092Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-09T14:20:31.0252611Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-09T14:20:31.0253100Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-09T14:20:31.0253547Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-09T14:20:31.0254425Z ✔ [2/6] Built Cache.Cli (1.1s)
+2026-12-09T14:20:31.0254844Z ✔ [3/6] Built Cache.Lean (1.1s)
+2026-12-09T14:20:31.0255180Z ✔ [7/27] Built Cache.Infra (1.9s)
+2026-12-09T14:20:31.0255516Z ✔ [8/27] Built Cache.Cli:c.o (1.9s)
+2026-12-09T14:20:31.0255872Z ✔ [9/27] Built Cache.Lean:c.o (1.9s)
+2026-12-09T14:20:31.0256277Z ✔ [10/27] Built Batteries.Tactic.OpenPrivate (1.9s)
+2026-12-09T14:20:31.0256697Z ✔ [11/27] Built Cache.Infra:c.o (264ms)
+2026-12-09T14:20:31.0257019Z ✔ [12/27] Built Cache.IO (3.1s)
+2026-12-09T14:20:31.0257657Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (3.1s)
+2026-12-09T14:20:31.0258256Z ✔ [14/27] Built Cache.IO:c.o (1.9s)
+2026-12-09T14:20:31.0258776Z ✔ [15/27] Built Cache.Hashing (1.0s)
+2026-12-09T14:20:31.0259343Z ✔ [16/27] Built Cache.Requests (3.1s)
+2026-12-09T14:20:31.0259912Z ✔ [17/27] Built Cache.Hashing:c.o (3.1s)
+2026-12-09T14:20:31.0260461Z ✔ [18/27] Built Cache.Marker (1.7s)
+2026-12-09T14:20:31.0261007Z ✔ [19/27] Built Cache.Requests:c.o (3.1s)
+2026-12-09T14:20:31.0261533Z ✔ [20/27] Built Cache.Marker:c.o (1.8s)
+2026-12-09T14:20:31.0264314Z ✔ [21/27] Built Cache.Query (1.9s)
+2026-12-09T14:20:31.0264803Z ✔ [22/27] Built Cache.Warning (1.7s)
+2026-12-09T14:20:31.0265148Z ✔ [23/27] Built Cache.Query:c.o (1.7s)
+2026-12-09T14:20:31.0265475Z ✔ [24/27] Built Cache.Main (2.3s)
+2026-12-09T14:20:31.0265800Z ✔ [25/27] Built Cache.Warning:c.o (2.2s)
+2026-12-09T14:20:31.0266455Z ✔ [26/27] Built Cache.Main:c.o (1.1s)
+2026-12-09T14:20:31.0266796Z ✔ [27/27] Built cache:exe (1.7s)
+2026-12-09T14:20:31.0266989Z 
+2026-12-09T14:20:31.0267191Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 81 KB/s], Decompressed: 0
+2026-12-09T14:20:31.0267703Z Downloaded: 49 file(s) [attempted 49/8690 = 0%, 212 KB/s], Decompressed: 1
+2026-12-09T14:20:31.0268411Z Downloaded: 107 file(s) [attempted 107/8690 = 1%, 152 KB/s], Decompressed: 17
+2026-12-09T14:20:31.0268898Z Downloaded: 190 file(s) [attempted 190/8690 = 2%, 111 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0269375Z Downloaded: 231 file(s) [attempted 231/8690 = 2%, 591 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0269869Z Downloaded: 296 file(s) [attempted 296/8690 = 3%, 1522 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0270361Z Downloaded: 352 file(s) [attempted 352/8690 = 4%, 290 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0270843Z Downloaded: 387 file(s) [attempted 387/8690 = 4%, 290 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0271322Z Downloaded: 428 file(s) [attempted 428/8690 = 4%, 169 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0271801Z Downloaded: 473 file(s) [attempted 473/8690 = 5%, 385 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0272299Z Downloaded: 540 file(s) [attempted 540/8690 = 6%, 372 KB/s], Decompressed: 50
+2026-12-09T14:20:31.0272780Z Downloaded: 600 file(s) [attempted 600/8690 = 6%, 114 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0273259Z Downloaded: 652 file(s) [attempted 652/8690 = 7%, 544 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0273741Z Downloaded: 705 file(s) [attempted 705/8690 = 8%, 326 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0274229Z Downloaded: 758 file(s) [attempted 758/8690 = 8%, 625 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0274713Z Downloaded: 804 file(s) [attempted 804/8690 = 9%, 173 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0275186Z Downloaded: 851 file(s) [attempted 851/8690 = 9%, 839 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0275668Z Downloaded: 903 file(s) [attempted 903/8690 = 10%, 206 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0276179Z Downloaded: 953 file(s) [attempted 953/8690 = 10%, 514 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0276825Z Downloaded: 1002 file(s) [attempted 1002/8690 = 11%, 92 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0277336Z Downloaded: 1044 file(s) [attempted 1044/8690 = 12%, 1785 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0277852Z Downloaded: 1114 file(s) [attempted 1114/8690 = 12%, 161 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0278362Z Downloaded: 1165 file(s) [attempted 1165/8690 = 13%, 1794 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0278868Z Downloaded: 1237 file(s) [attempted 1237/8690 = 14%, 2237 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0279491Z Downloaded: 1309 file(s) [attempted 1309/8690 = 15%, 200 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0280297Z Downloaded: 1381 file(s) [attempted 1381/8690 = 15%, 573 KB/s], Decompressed: 187
+2026-12-09T14:20:31.0281128Z Downloaded: 1449 file(s) [attempted 1449/8690 = 16%, 1083 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0281987Z Downloaded: 1507 file(s) [attempted 1507/8690 = 17%, 2125 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0282855Z Downloaded: 1583 file(s) [attempted 1583/8690 = 18%, 789 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0283654Z Downloaded: 1602 file(s) [attempted 1602/8690 = 18%, 209 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0284592Z Downloaded: 1653 file(s) [attempted 1653/8690 = 19%, 1565 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0285485Z Downloaded: 1697 file(s) [attempted 1697/8690 = 19%, 2629 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0286721Z Downloaded: 1748 file(s) [attempted 1748/8690 = 20%, 731 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0288420Z Downloaded: 1817 file(s) [attempted 1817/8690 = 20%, 555 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0289321Z Downloaded: 1876 file(s) [attempted 1876/8690 = 21%, 397 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0290187Z Downloaded: 1946 file(s) [attempted 1946/8690 = 22%, 2914 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0291013Z Downloaded: 1999 file(s) [attempted 1999/8690 = 23%, 2006 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0291884Z Downloaded: 2071 file(s) [attempted 2071/8690 = 23%, 368 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0292739Z Downloaded: 2138 file(s) [attempted 2138/8690 = 24%, 1901 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0294563Z Downloaded: 2216 file(s) [attempted 2216/8690 = 25%, 173 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0295420Z Downloaded: 2280 file(s) [attempted 2280/8690 = 26%, 326 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0296297Z Downloaded: 2283 file(s) [attempted 2283/8690 = 26%, 73 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0297153Z Downloaded: 2336 file(s) [attempted 2336/8690 = 26%, 376 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0297999Z Downloaded: 2394 file(s) [attempted 2394/8690 = 27%, 1292 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0298872Z Downloaded: 2444 file(s) [attempted 2444/8690 = 28%, 672 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0299756Z Downloaded: 2504 file(s) [attempted 2504/8690 = 28%, 1094 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0300591Z Downloaded: 2577 file(s) [attempted 2577/8690 = 29%, 96 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0301428Z Downloaded: 2634 file(s) [attempted 2634/8690 = 30%, 746 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0302316Z Downloaded: 2698 file(s) [attempted 2698/8690 = 31%, 1219 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0303210Z Downloaded: 2781 file(s) [attempted 2781/8690 = 32%, 662 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0304092Z Downloaded: 2851 file(s) [attempted 2851/8690 = 32%, 1365 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0304928Z Downloaded: 2903 file(s) [attempted 2903/8690 = 33%, 116 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0305822Z Downloaded: 2973 file(s) [attempted 2973/8690 = 34%, 1503 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0306875Z Downloaded: 3041 file(s) [attempted 3041/8690 = 34%, 1169 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0307416Z Downloaded: 3113 file(s) [attempted 3113/8690 = 35%, 2674 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0307916Z Downloaded: 3194 file(s) [attempted 3194/8690 = 36%, 381 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0308414Z Downloaded: 3262 file(s) [attempted 3262/8690 = 37%, 92 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0308933Z Downloaded: 3320 file(s) [attempted 3320/8690 = 38%, 466 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0309436Z Downloaded: 3389 file(s) [attempted 3389/8690 = 38%, 451 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0309951Z Downloaded: 3468 file(s) [attempted 3468/8690 = 39%, 881 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0310452Z Downloaded: 3538 file(s) [attempted 3538/8690 = 40%, 1424 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0310977Z Downloaded: 3591 file(s) [attempted 3591/8690 = 41%, 1362 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0311445Z Downloaded: 3659 file(s) [attempted 3659/8690 = 42%, 172 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0311993Z Downloaded: 3733 file(s) [attempted 3733/8690 = 42%, 657 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0312494Z Downloaded: 3803 file(s) [attempted 3803/8690 = 43%, 96 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0312980Z Downloaded: 3824 file(s) [attempted 3824/8690 = 44%, 158 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0313476Z Downloaded: 3875 file(s) [attempted 3875/8690 = 44%, 96 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0313970Z Downloaded: 3928 file(s) [attempted 3928/8690 = 45%, 218 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0314467Z Downloaded: 4002 file(s) [attempted 4002/8690 = 46%, 416 KB/s], Decompressed: 544
+2026-12-09T14:20:31.0315323Z Downloaded: 4070 file(s) [attempted 4070/8690 = 46%, 74 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0316179Z Downloaded: 4131 file(s) [attempted 4131/8690 = 47%, 1645 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0317054Z Downloaded: 4182 file(s) [attempted 4182/8690 = 48%, 715 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0317819Z Downloaded: 4254 file(s) [attempted 4254/8690 = 48%, 1852 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0318332Z Downloaded: 4294 file(s) [attempted 4294/8690 = 49%, 710 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0318832Z Downloaded: 4339 file(s) [attempted 4339/8690 = 49%, 118 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0319350Z Downloaded: 4408 file(s) [attempted 4408/8690 = 50%, 1325 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0320031Z Downloaded: 4464 file(s) [attempted 4464/8690 = 51%, 2680 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0320530Z Downloaded: 4523 file(s) [attempted 4523/8690 = 52%, 156 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0321067Z Downloaded: 4573 file(s) [attempted 4573/8690 = 52%, 168 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0321589Z Downloaded: 4612 file(s) [attempted 4612/8690 = 53%, 506 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0322091Z Downloaded: 4662 file(s) [attempted 4662/8690 = 53%, 289 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0322594Z Downloaded: 4705 file(s) [attempted 4705/8690 = 54%, 530 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0323190Z Downloaded: 4772 file(s) [attempted 4772/8690 = 54%, 451 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0324034Z Downloaded: 4835 file(s) [attempted 4835/8690 = 55%, 475 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0325944Z Downloaded: 4897 file(s) [attempted 4897/8690 = 56%, 912 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0326857Z Downloaded: 4948 file(s) [attempted 4948/8690 = 56%, 57 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0327712Z Downloaded: 5022 file(s) [attempted 5022/8690 = 57%, 245 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0328547Z Downloaded: 5072 file(s) [attempted 5072/8690 = 58%, 259 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0329489Z Downloaded: 5130 file(s) [attempted 5130/8690 = 59%, 670 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0330363Z Downloaded: 5187 file(s) [attempted 5187/8690 = 59%, 358 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0331266Z Downloaded: 5237 file(s) [attempted 5237/8690 = 60%, 1462 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0332139Z Downloaded: 5291 file(s) [attempted 5291/8690 = 60%, 1412 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0333031Z Downloaded: 5357 file(s) [attempted 5357/8690 = 61%, 183 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0333893Z Downloaded: 5429 file(s) [attempted 5429/8690 = 62%, 550 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0334785Z Downloaded: 5496 file(s) [attempted 5496/8690 = 63%, 1453 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0335615Z Downloaded: 5554 file(s) [attempted 5554/8690 = 63%, 600 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0336481Z Downloaded: 5559 file(s) [attempted 5559/8690 = 63%, 95 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0337347Z Downloaded: 5621 file(s) [attempted 5621/8690 = 64%, 1815 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0338262Z Downloaded: 5682 file(s) [attempted 5682/8690 = 65%, 437 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0339130Z Downloaded: 5733 file(s) [attempted 5733/8690 = 65%, 230 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0340005Z Downloaded: 5804 file(s) [attempted 5804/8690 = 66%, 396 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0340953Z Downloaded: 5851 file(s) [attempted 5851/8690 = 67%, 714 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0341771Z Downloaded: 5894 file(s) [attempted 5894/8690 = 67%, 549 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0342604Z Downloaded: 5963 file(s) [attempted 5963/8690 = 68%, 258 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0343418Z Downloaded: 6032 file(s) [attempted 6032/8690 = 69%, 426 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0344767Z Downloaded: 6063 file(s) [attempted 6063/8690 = 69%, 347 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0345786Z Downloaded: 6096 file(s) [attempted 6096/8690 = 70%, 142 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0346669Z Downloaded: 6149 file(s) [attempted 6149/8690 = 70%, 270 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0347605Z Downloaded: 6203 file(s) [attempted 6203/8690 = 71%, 1039 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0348476Z Downloaded: 6274 file(s) [attempted 6274/8690 = 72%, 2812 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0349325Z Downloaded: 6355 file(s) [attempted 6355/8690 = 73%, 640 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0350202Z Downloaded: 6425 file(s) [attempted 6425/8690 = 73%, 1082 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0351339Z Downloaded: 6498 file(s) [attempted 6498/8690 = 74%, 940 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0352163Z Downloaded: 6562 file(s) [attempted 6562/8690 = 75%, 917 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0353008Z Downloaded: 6622 file(s) [attempted 6622/8690 = 76%, 1788 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0353674Z Downloaded: 6682 file(s) [attempted 6682/8690 = 76%, 668 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0354180Z Downloaded: 6715 file(s) [attempted 6715/8690 = 77%, 1120 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0354713Z Downloaded: 6790 file(s) [attempted 6790/8690 = 78%, 196 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0355217Z Downloaded: 6853 file(s) [attempted 6853/8690 = 78%, 479 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0355733Z Downloaded: 6908 file(s) [attempted 6908/8690 = 79%, 67 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0356412Z Downloaded: 6963 file(s) [attempted 6963/8690 = 80%, 452 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0356923Z Downloaded: 7024 file(s) [attempted 7024/8690 = 80%, 1735 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0357498Z Downloaded: 7094 file(s) [attempted 7094/8690 = 81%, 596 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0358041Z Downloaded: 7156 file(s) [attempted 7156/8690 = 82%, 1134 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0358549Z Downloaded: 7226 file(s) [attempted 7226/8690 = 83%, 2515 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0359081Z Downloaded: 7282 file(s) [attempted 7282/8690 = 83%, 389 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0359601Z Downloaded: 7347 file(s) [attempted 7347/8690 = 84%, 1247 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0360119Z Downloaded: 7414 file(s) [attempted 7414/8690 = 85%, 927 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0360626Z Downloaded: 7488 file(s) [attempted 7488/8690 = 86%, 360 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0361144Z Downloaded: 7518 file(s) [attempted 7518/8690 = 86%, 1772 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0361655Z Downloaded: 7598 file(s) [attempted 7598/8690 = 87%, 644 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0362156Z Downloaded: 7665 file(s) [attempted 7665/8690 = 88%, 151 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0362693Z Downloaded: 7727 file(s) [attempted 7727/8690 = 88%, 1901 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0363353Z Downloaded: 7772 file(s) [attempted 7772/8690 = 89%, 113 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0363883Z Downloaded: 7823 file(s) [attempted 7823/8690 = 90%, 1143 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0364399Z Downloaded: 7876 file(s) [attempted 7876/8690 = 90%, 141 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0365134Z Downloaded: 7939 file(s) [attempted 7939/8690 = 91%, 425 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0365740Z Downloaded: 8011 file(s) [attempted 8011/8690 = 92%, 91 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0366241Z Downloaded: 8087 file(s) [attempted 8087/8690 = 93%, 375 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0366761Z Downloaded: 8130 file(s) [attempted 8130/8690 = 93%, 900 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0367299Z Downloaded: 8138 file(s) [attempted 8138/8690 = 93%, 98 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0367798Z Downloaded: 8179 file(s) [attempted 8179/8690 = 94%, 36 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0369031Z Downloaded: 8242 file(s) [attempted 8242/8690 = 94%, 483 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0369569Z Downloaded: 8287 file(s) [attempted 8287/8690 = 95%, 1377 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0370095Z Downloaded: 8349 file(s) [attempted 8349/8690 = 96%, 834 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0370620Z Downloaded: 8422 file(s) [attempted 8422/8690 = 96%, 84 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0371137Z Downloaded: 8471 file(s) [attempted 8471/8690 = 97%, 681 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0371736Z Downloaded: 8533 file(s) [attempted 8533/8690 = 98%, 403 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0372358Z Downloaded: 8607 file(s) [attempted 8607/8690 = 99%, 199 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0372874Z Downloaded: 8675 file(s) [attempted 8675/8690 = 99%, 218 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.0373386Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 218 KB/s], Decompressed: 1421
+2026-12-09T14:20:31.3907276Z ##[group]Run python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py check
+2026-12-09T14:20:31.3908266Z [36;1mpython -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py check[0m
+2026-12-09T14:20:31.3908862Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:20:31.3989339Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:20:31.3989884Z env:
+2026-12-09T14:20:31.3990137Z   PYTHONUTF8: 1
+2026-12-09T14:20:31.3990393Z ##[endgroup]
+2026-12-09T14:20:38.5137173Z {
+2026-12-09T14:20:38.5137511Z   "legal_q3": 2902,
+2026-12-09T14:20:38.5137828Z   "eligible_graphs": 92,
+2026-12-09T14:20:38.5138145Z   "eligible_by_dimension": {
+2026-12-09T14:20:38.5138422Z     "3": 24,
+2026-12-09T14:20:38.5138646Z     "4": 32,
+2026-12-09T14:20:38.5138873Z     "5": 36
+2026-12-09T14:20:38.5139088Z   },
+2026-12-09T14:20:38.5139309Z   "face_families": 288,
+2026-12-09T14:20:38.5139675Z   "face_count": 5940,
+2026-12-09T14:20:38.5139933Z   "actual_replacements": 36352,
+2026-12-09T14:20:38.5140230Z   "weighted_mark_tests": 108344,
+2026-12-09T14:20:38.5140518Z   "finite_bounds": 1728,
+2026-12-09T14:20:38.5140800Z   "small_gap_families": 0,
+2026-12-09T14:20:38.5141081Z   "quantization_checks": 268
+2026-12-09T14:20:38.5141333Z }
+2026-12-09T14:20:38.6884281Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T14:39:50.9050083Z ✔ [8705/8712] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (20s)
+2026-12-09T14:39:50.9051743Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (22s)
+2026-12-09T14:39:50.9053251Z ✔ [8707/8714] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (21s)
+2026-12-09T14:39:50.9054633Z ✔ [8708/8714] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (22s)
+2026-12-09T14:39:50.9056103Z ✔ [8709/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (7.5s)
+2026-12-09T14:39:50.9057282Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (10s)
+2026-12-09T14:39:50.9058624Z ✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (16s)
+2026-12-09T14:39:50.9059947Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (25s)
+2026-12-09T14:39:50.9060931Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (15s)
+2026-12-09T14:39:50.9061780Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (30s)
+2026-12-09T14:39:50.9062615Z ✔ [8715/8721] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (14s)
+2026-12-09T14:39:50.9063389Z ✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (17s)
+2026-12-09T14:39:50.9064199Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (15s)
+2026-12-09T14:39:50.9065082Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (24s)
+2026-12-09T14:39:50.9065945Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (17s)
+2026-12-09T14:39:50.9066710Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Powerfree (15s)
+2026-12-09T14:39:50.9067459Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (13s)
+2026-12-09T14:39:50.9068295Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (17s)
+2026-12-09T14:39:50.9069110Z ✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (15s)
+2026-12-09T14:39:50.9069964Z ✔ [8724/8732] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (19s)
+2026-12-09T14:39:50.9071353Z ✔ [8725/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (21s)
+2026-12-09T14:39:50.9072664Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (21s)
+2026-12-09T14:39:50.9075986Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (19s)
+2026-12-09T14:39:50.9077069Z ✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (17s)
+2026-12-09T14:39:50.9078203Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (20s)
+2026-12-09T14:39:50.9079159Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (21s)
+2026-12-09T14:39:50.9080328Z ✔ [8731/8739] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (16s)
+2026-12-09T14:39:50.9081151Z ✔ [8732/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (18s)
+2026-12-09T14:39:50.9082160Z ✔ [8733/8741] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (20s)
+2026-12-09T14:39:50.9083311Z ✔ [8734/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (16s)
+2026-12-09T14:39:50.9084728Z ✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (22s)
+2026-12-09T14:39:50.9086105Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (16s)
+2026-12-09T14:39:50.9087642Z ✔ [8737/8743] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (19s)
+2026-12-09T14:39:50.9089079Z ✔ [8738/8743] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (23s)
+2026-12-09T14:39:50.9090820Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (21s)
+2026-12-09T14:39:50.9092193Z ✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (16s)
+2026-12-09T14:39:50.9093189Z ✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (18s)
+2026-12-09T14:39:50.9094358Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (17s)
+2026-12-09T14:39:50.9095700Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (22s)
+2026-12-09T14:39:50.9097047Z ✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (25s)
+2026-12-09T14:39:50.9098256Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (18s)
+2026-12-09T14:39:50.9099463Z ✔ [8746/8753] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (17s)
+2026-12-09T14:39:50.9100763Z ✔ [8747/8753] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (13s)
+2026-12-09T14:39:50.9101803Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (15s)
+2026-12-09T14:39:50.9102587Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (13s)
+2026-12-09T14:39:50.9103568Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (17s)
+2026-12-09T14:39:50.9104682Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (16s)
+2026-12-09T14:39:50.9105843Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (12s)
+2026-12-09T14:39:50.9106636Z ✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (38s)
+2026-12-09T14:39:50.9107293Z ✔ [8754/8761] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (14s)
+2026-12-09T14:39:50.9107968Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (14s)
+2026-12-09T14:39:50.9108694Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (13s)
+2026-12-09T14:39:50.9109374Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Basic (25s)
+2026-12-09T14:39:50.9110075Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (14s)
+2026-12-09T14:39:50.9111042Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (18s)
+2026-12-09T14:39:50.9111704Z ✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (15s)
+2026-12-09T14:39:50.9112399Z ✔ [8761/8771] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (12s)
+2026-12-09T14:39:50.9113785Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (13s)
+2026-12-09T14:39:50.9114419Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (12s)
+2026-12-09T14:39:50.9115093Z ✔ [8764/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (14s)
+2026-12-09T14:39:50.9115796Z ✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (20s)
+2026-12-09T14:39:50.9116460Z ✔ [8766/8775] Built FormalConjecturesForMathlib.Combinatorics.Roommates (13s)
+2026-12-09T14:39:50.9117151Z ✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (13s)
+2026-12-09T14:39:50.9118268Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (14s)
+2026-12-09T14:39:50.9119398Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (14s)
+2026-12-09T14:39:50.9120870Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (17s)
+2026-12-09T14:39:50.9121944Z ✔ [8771/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (14s)
+2026-12-09T14:39:50.9123153Z ✔ [8772/8779] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (13s)
+2026-12-09T14:39:50.9124429Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (20s)
+2026-12-09T14:39:50.9125338Z ✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (16s)
+2026-12-09T14:39:50.9126383Z ✔ [8775/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (13s)
+2026-12-09T14:39:50.9127112Z ✔ [8776/8783] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (13s)
+2026-12-09T14:39:50.9127846Z ✔ [8777/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (13s)
+2026-12-09T14:39:50.9128808Z ✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (14s)
+2026-12-09T14:39:50.9130098Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (13s)
+2026-12-09T14:39:50.9131013Z ✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (14s)
+2026-12-09T14:39:50.9131786Z ✔ [8781/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (16s)
+2026-12-09T14:39:50.9132588Z ✔ [8782/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (13s)
+2026-12-09T14:39:50.9133785Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (13s)
+2026-12-09T14:39:50.9135287Z ✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (14s)
+2026-12-09T14:39:50.9136499Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (18s)
+2026-12-09T14:39:50.9137269Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (16s)
+2026-12-09T14:39:50.9138589Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (14s)
+2026-12-09T14:39:50.9139794Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (13s)
+2026-12-09T14:39:50.9141422Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (12s)
+2026-12-09T14:39:50.9142720Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (12s)
+2026-12-09T14:39:50.9143982Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (13s)
+2026-12-09T14:39:50.9144817Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (14s)
+2026-12-09T14:39:50.9145565Z ✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (14s)
+2026-12-09T14:39:50.9146580Z ✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (18s)
+2026-12-09T14:39:50.9147380Z ✔ [8795/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (15s)
+2026-12-09T14:39:50.9148371Z ✔ [8796/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (15s)
+2026-12-09T14:39:50.9149213Z ✔ [8797/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (12s)
+2026-12-09T14:39:50.9149963Z ✔ [8798/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (15s)
+2026-12-09T14:39:50.9150724Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (17s)
+2026-12-09T14:39:50.9151489Z ✔ [8800/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (17s)
+2026-12-09T14:39:50.9152265Z ✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (13s)
+2026-12-09T14:39:50.9153019Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (14s)
+2026-12-09T14:39:50.9153754Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (14s)
+2026-12-09T14:39:50.9154402Z ✔ [8804/8812] Built FormalConjecturesForMathlib.Data.Finset.Card (12s)
+2026-12-09T14:39:50.9155101Z ✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (15s)
+2026-12-09T14:39:50.9155884Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (16s)
+2026-12-09T14:39:50.9156643Z ✔ [8807/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (22s)
+2026-12-09T14:39:50.9157363Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (14s)
+2026-12-09T14:39:50.9158115Z ✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (15s)
+2026-12-09T14:39:50.9159072Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (14s)
+2026-12-09T14:39:50.9159795Z ✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (13s)
+2026-12-09T14:39:50.9160687Z ✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (13s)
+2026-12-09T14:39:50.9161491Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (15s)
+2026-12-09T14:39:50.9162332Z ✔ [8814/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (14s)
+2026-12-09T14:39:50.9163076Z ✔ [8815/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (13s)
+2026-12-09T14:39:50.9163805Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (14s)
+2026-12-09T14:39:50.9164529Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (15s)
+2026-12-09T14:39:50.9165262Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (13s)
+2026-12-09T14:39:50.9166062Z ✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (13s)
+2026-12-09T14:39:50.9166848Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (15s)
+2026-12-09T14:39:50.9213591Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (17s)
+2026-12-09T14:39:50.9214846Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (13s)
+2026-12-09T14:39:50.9216084Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (13s)
+2026-12-09T14:39:50.9217341Z ✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (12s)
+2026-12-09T14:39:50.9218803Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (18s)
+2026-12-09T14:39:50.9219834Z ✔ [8826/8833] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (17s)
+2026-12-09T14:39:50.9221272Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (13s)
+2026-12-09T14:39:50.9222343Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (12s)
+2026-12-09T14:39:50.9223408Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (21s)
+2026-12-09T14:39:50.9224595Z ✔ [8830/8836] Built FormalConjecturesForMathlib.Computability.DFA (14s)
+2026-12-09T14:39:50.9225632Z ✔ [8831/8838] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (14s)
+2026-12-09T14:39:50.9226698Z ✔ [8832/8839] Built FormalConjecturesForMathlib.Computability.Primrec (13s)
+2026-12-09T14:39:50.9227533Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (20s)
+2026-12-09T14:39:50.9228187Z ✔ [8834/8842] Built FormalConjecturesForMathlib.Data.Bool.Basic (5.7s)
+2026-12-09T14:39:50.9228866Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (13s)
+2026-12-09T14:39:50.9229618Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Computability.Complexity (14s)
+2026-12-09T14:39:50.9230323Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (20s)
+2026-12-09T14:39:50.9230993Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Data.Finset.Powerset (12s)
+2026-12-09T14:39:50.9231584Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (13s)
+2026-12-09T14:39:50.9232207Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (6.8s)
+2026-12-09T14:39:50.9232917Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (15s)
+2026-12-09T14:39:50.9233587Z ✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (6.2s)
+2026-12-09T14:39:50.9234175Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (13s)
+2026-12-09T14:39:50.9234702Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (4.0s)
+2026-12-09T14:39:50.9235265Z ✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (13s)
+2026-12-09T14:39:50.9235835Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (15s)
+2026-12-09T14:39:50.9236440Z ✔ [8847/8853] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (16s)
+2026-12-09T14:39:50.9237210Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (13s)
+2026-12-09T14:39:50.9237958Z ✔ [8849/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (12s)
+2026-12-09T14:39:50.9238805Z ✔ [8850/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (12s)
+2026-12-09T14:39:50.9239405Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (12s)
+2026-12-09T14:39:50.9240068Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (23s)
+2026-12-09T14:39:50.9240849Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (12s)
+2026-12-09T14:39:50.9241442Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (14s)
+2026-12-09T14:39:50.9242034Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (14s)
+2026-12-09T14:39:50.9242642Z ✔ [8856/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (19s)
+2026-12-09T14:39:50.9243215Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (23s)
+2026-12-09T14:39:50.9243801Z ✔ [8858/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (13s)
+2026-12-09T14:39:50.9244353Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (12s)
+2026-12-09T14:39:50.9244962Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (13s)
+2026-12-09T14:39:50.9245611Z ✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (13s)
+2026-12-09T14:39:50.9246196Z ✔ [8862/8868] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (12s)
+2026-12-09T14:39:50.9246958Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (13s)
+2026-12-09T14:39:50.9247562Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (12s)
+2026-12-09T14:39:50.9249344Z ✔ [8865/8871] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (19s)
+2026-12-09T14:39:50.9250071Z ✔ [8866/8875] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (16s)
+2026-12-09T14:39:50.9251217Z ✔ [8867/8876] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (18s)
+2026-12-09T14:39:50.9251823Z ✔ [8868/8877] Built FormalConjecturesForMathlib.Data.Set.Density (26s)
+2026-12-09T14:39:50.9252591Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (14s)
+2026-12-09T14:39:50.9253654Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (15s)
+2026-12-09T14:39:50.9254662Z ✔ [8871/8879] Built FormalConjecturesForMathlib.Geometry.Metric (16s)
+2026-12-09T14:39:50.9255773Z ✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (20s)
+2026-12-09T14:39:50.9256871Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (18s)
+2026-12-09T14:39:50.9257956Z ✔ [8874/8882] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (18s)
+2026-12-09T14:39:50.9259369Z ✔ [8875/8882] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (14s)
+2026-12-09T14:39:50.9260338Z ✔ [8876/8883] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (35s)
+2026-12-09T14:39:50.9261379Z ✔ [8877/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (14s)
+2026-12-09T14:39:50.9262459Z ✔ [8878/8884] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (15s)
+2026-12-09T14:39:50.9263932Z ✔ [8879/8885] Built FormalConjecturesForMathlib.Geometry.«3d» (19s)
+2026-12-09T14:39:50.9265010Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (13s)
+2026-12-09T14:39:50.9266365Z ✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (13s)
+2026-12-09T14:39:50.9267748Z ✔ [8882/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (13s)
+2026-12-09T14:39:50.9268843Z ✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (14s)
+2026-12-09T14:39:50.9269549Z ✔ [8884/8890] Built FormalConjecturesForMathlib.Geometry.«2d» (23s)
+2026-12-09T14:39:50.9270608Z ✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (16s)
+2026-12-09T14:39:50.9271788Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (16s)
+2026-12-09T14:39:50.9272713Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (14s)
+2026-12-09T14:39:50.9273392Z ✔ [8888/8894] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (13s)
+2026-12-09T14:39:50.9274026Z ✔ [8889/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (1.6s)
+2026-12-09T14:39:50.9274634Z ✔ [8890/8896] Built FormalConjecturesForMathlib.GroupTheory.Torsion (14s)
+2026-12-09T14:39:50.9275297Z ✔ [8891/8899] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (15s)
+2026-12-09T14:39:50.9276044Z ✔ [8892/8901] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (20s)
+2026-12-09T14:39:50.9276737Z ✔ [8893/8902] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (16s)
+2026-12-09T14:39:50.9277492Z ✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (17s)
+2026-12-09T14:39:50.9278396Z ✔ [8895/8903] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (12s)
+2026-12-09T14:39:50.9279480Z ✔ [8896/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (12s)
+2026-12-09T14:39:50.9280460Z ✔ [8897/8905] Built FormalConjecturesForMathlib.ModelTheory.Encoding (15s)
+2026-12-09T14:39:50.9281489Z ✔ [8898/8905] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (16s)
+2026-12-09T14:39:50.9282589Z ✔ [8899/8906] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (14s)
+2026-12-09T14:39:50.9283634Z ✔ [8900/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (15s)
+2026-12-09T14:39:50.9284852Z ✔ [8901/8906] Built FormalConjecturesForMathlib.NumberTheory.Amicable (15s)
+2026-12-09T14:39:50.9285868Z ✔ [8902/8908] Built FormalConjecturesForMathlib.ModelTheory.Decidability (15s)
+2026-12-09T14:39:50.9286970Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (15s)
+2026-12-09T14:39:50.9288181Z ✔ [8904/8913] Built FormalConjecturesForMathlib.ModelTheory.Real (18s)
+2026-12-09T14:39:50.9289395Z ✔ [8905/8913] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (19s)
+2026-12-09T14:39:50.9290657Z ✔ [8906/8915] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (15s)
+2026-12-09T14:39:50.9291804Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (14s)
+2026-12-09T14:39:50.9293145Z ✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (26s)
+2026-12-09T14:39:50.9294731Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (28s)
+2026-12-09T14:39:50.9296119Z ✔ [8910/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (18s)
+2026-12-09T14:39:50.9297273Z ✔ [8911/8918] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (13s)
+2026-12-09T14:39:50.9298554Z ✔ [8912/8919] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (14s)
+2026-12-09T14:39:50.9300017Z ✔ [8913/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (36s)
+2026-12-09T14:39:50.9301041Z ✔ [8914/8921] Built FormalConjecturesForMathlib.NumberTheory.Divisors (13s)
+2026-12-09T14:39:50.9302174Z ✔ [8915/8922] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (15s)
+2026-12-09T14:39:50.9303424Z ✔ [8916/8923] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (19s)
+2026-12-09T14:39:50.9304553Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (15s)
+2026-12-09T14:39:50.9305590Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (18s)
+2026-12-09T14:39:50.9306980Z ✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (38s)
+2026-12-09T14:39:50.9308380Z ✔ [8920/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (17s)
+2026-12-09T14:39:50.9309732Z ✔ [8921/8927] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (18s)
+2026-12-09T14:39:50.9311132Z ✔ [8922/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (15s)
+2026-12-09T14:39:50.9312458Z ✔ [8923/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (17s)
+2026-12-09T14:39:50.9313214Z ✔ [8924/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (14s)
+2026-12-09T14:39:50.9313898Z ✔ [8925/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (15s)
+2026-12-09T14:39:50.9314590Z ✔ [8926/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (9.6s)
+2026-12-09T14:39:50.9315336Z ✔ [8927/8933] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (26s)
+2026-12-09T14:39:50.9316040Z ✔ [8928/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (21s)
+2026-12-09T14:39:50.9316704Z ✔ [8929/8934] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (14s)
+2026-12-09T14:39:50.9317355Z ✔ [8930/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (15s)
+2026-12-09T14:39:50.9317987Z ✔ [8931/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (14s)
+2026-12-09T14:39:50.9318815Z ✔ [8932/8938] Built FormalConjecturesForMathlib.NumberTheory.Primitive (14s)
+2026-12-09T14:39:50.9319708Z ✔ [8933/8939] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (12s)
+2026-12-09T14:39:50.9320465Z ✔ [8934/8940] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (13s)
+2026-12-09T14:39:50.9321143Z ✔ [8935/8941] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (12s)
+2026-12-09T14:39:50.9321799Z ✔ [8936/8942] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (17s)
+2026-12-09T14:39:50.9322676Z ✔ [8937/8943] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (22s)
+2026-12-09T14:39:50.9323327Z ✔ [8938/8944] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (14s)
+2026-12-09T14:39:50.9324054Z ✔ [8939/8945] Built FormalConjecturesForMathlib.Order.Bounds.Basic (9.0s)
+2026-12-09T14:39:50.9324656Z ✔ [8940/8946] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (12s)
+2026-12-09T14:39:50.9325326Z ✔ [8941/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (20s)
+2026-12-09T14:39:50.9325996Z ✔ [8942/8948] Built FormalConjecturesForMathlib.Order.Nat (8.2s)
+2026-12-09T14:39:50.9326550Z ✔ [8943/8950] Built FormalConjecturesForMathlib.Order.Unimodular (13s)
+2026-12-09T14:39:50.9327160Z ✔ [8944/8953] Built FormalConjecturesForMathlib.Probability.FiniteMethod (13s)
+2026-12-09T14:39:50.9327853Z ✔ [8945/8954] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (18s)
+2026-12-09T14:39:50.9328603Z ✔ [8946/8956] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (16s)
+2026-12-09T14:39:50.9329264Z ✔ [8947/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (12s)
+2026-12-09T14:39:50.9329906Z ✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (17s)
+2026-12-09T14:39:50.9330675Z ✔ [8949/8958] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (16s)
+2026-12-09T14:39:50.9331401Z ✔ [8950/8958] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (17s)
+2026-12-09T14:39:50.9332096Z ✔ [8951/8958] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (14s)
+2026-12-09T14:39:50.9332771Z ✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (19s)
+2026-12-09T14:39:50.9333429Z ✔ [8953/8960] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (13s)
+2026-12-09T14:39:50.9334044Z ✔ [8954/8960] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (17s)
+2026-12-09T14:39:50.9334680Z ✔ [8955/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (13s)
+2026-12-09T14:39:50.9335327Z ✔ [8956/8962] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (13s)
+2026-12-09T14:39:50.9336067Z ✔ [8957/8964] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (19s)
+2026-12-09T14:39:50.9336732Z ✔ [8958/8965] Built FormalConjecturesForMathlib.Tactic.Linter.Term (2.3s)
+2026-12-09T14:39:50.9337335Z ✔ [8959/8966] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (14s)
+2026-12-09T14:39:50.9338057Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (13s)
+2026-12-09T14:39:50.9339162Z ✔ [8961/8968] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (13s)
+2026-12-09T14:39:50.9340098Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (13s)
+2026-12-09T14:39:50.9340834Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (16s)
+2026-12-09T14:39:50.9341554Z ✔ [8964/8970] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (13s)
+2026-12-09T14:39:50.9342192Z ✔ [8965/8972] Built FormalConjecturesForMathlib.Topology.Discrete (13s)
+2026-12-09T14:39:50.9342848Z ✔ [8966/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (14s)
+2026-12-09T14:39:50.9343429Z ✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.GDelta (13s)
+2026-12-09T14:39:50.9343980Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.Homogeneous (12s)
+2026-12-09T14:39:50.9344574Z ✔ [8969/8980] Built FormalConjecturesUtil.Linters.CopyrightLinter (1.0s)
+2026-12-09T14:39:50.9345206Z ✔ [8970/8982] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (12s)
+2026-12-09T14:39:50.9345899Z ✔ [8971/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (1.0s)
+2026-12-09T14:39:50.9346482Z ✔ [8972/8984] Built FormalConjecturesUtil.Linters.ImportLinter (2.6s)
+2026-12-09T14:39:50.9347304Z ✔ [8974/8987] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (12s)
+2026-12-09T14:39:50.9348007Z ✔ [8975/8987] Built FormalConjecturesUtil.Linters.NamespaceLinter (1.5s)
+2026-12-09T14:39:50.9348610Z ✔ [8976/8987] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (12s)
+2026-12-09T14:39:50.9349332Z ✔ [8977/8987] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (11s)
+2026-12-09T14:39:50.9349833Z ✔ [8978/8987] Built FormalConjecturesUtil.Attributes.AMS (19s)
+2026-12-09T14:39:50.9350309Z ✔ [8979/8987] Built FormalConjecturesUtil.Linters.StubLinter (1.9s)
+2026-12-09T14:39:50.9350820Z ✔ [8980/8987] Built FormalConjecturesForMathlib (20s)
+2026-12-09T14:39:50.9351308Z ✔ [8981/8987] Built FormalConjecturesUtil.Attributes.Basic (10s)
+2026-12-09T14:39:50.9351885Z ✔ [8982/8987] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (5.2s)
+2026-12-09T14:39:50.9352517Z ✔ [8983/8987] Built FormalConjecturesUtil.Linters.CategoryLinter (5.2s)
+2026-12-09T14:39:50.9353115Z ✔ [8984/8987] Built FormalConjecturesUtil.Linters.FormalProofLinter (5.2s)
+2026-12-09T14:39:50.9353680Z ✔ [8985/8987] Built FormalConjecturesUtil.Linters.AMSLinter (5.4s)
+2026-12-09T14:39:50.9354145Z ✔ [8986/8987] Built FormalConjecturesUtil (19s)
+2026-12-09T14:39:50.9354646Z ✔ [8987/8987] Built FormalConjectures.ErdosProblems.«86» (19s)
+2026-12-09T14:39:50.9355017Z Build completed successfully (8987 jobs).
+2026-12-09T14:41:06.0325970Z CubeFaceBridge.lean:63:41: warning: try 'simp' instead of 'simpa'
+2026-12-09T14:41:06.0326599Z 
+2026-12-09T14:41:06.0327059Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-09T14:41:34.5433192Z 'MathFleet.W58.EmptySquare.empty_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:41:34.5434086Z 'MathFleet.W58.EmptySquare.no_empty_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:41:34.5434885Z 'MathFleet.W58.EmptySquare.root_without_empty_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:41:34.5435731Z 'MathFleet.W58.EmptySquare.reduce_to_many_empty_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:41:34.5436485Z 'MathFleet.W58.EmptySquare.dense_forces_many_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:41:34.5437297Z 'MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:42:00.0418694Z TranscriptLikelihoodDebt.lean:25:15: error: unsolved goals
+2026-12-09T14:42:00.0419472Z u w theta alpha : ℝ
+2026-12-09T14:42:00.0419823Z hw : 0 ≤ w
+2026-12-09T14:42:00.0420078Z ha : alpha = 1 + theta - 2 * u + w
+2026-12-09T14:42:00.0420493Z hcap : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → u * t - w * t ^ 2 ≤ (1 + theta) / 4
+2026-12-09T14:42:00.0420852Z hd : 0 < w + 1
+2026-12-09T14:42:00.0421127Z ht0 : 0 ≤ 1 / (w + 1)
+2026-12-09T14:42:00.0421406Z ht1 : 1 / (w + 1) ≤ 1
+2026-12-09T14:42:00.0421709Z hm : 1 / (w + 1) * (w + 1) = 1
+2026-12-09T14:42:00.0422184Z ⊢ u * ((w + 1)⁻¹ * (w + 1)) * (w + 1) - w * ((w + 1)⁻¹ * (w + 1)) ^ 2 = u * (w + 1) - w
+2026-12-09T14:42:00.0422686Z TranscriptLikelihoodDebt.lean:25:24: error: This simp argument is unused:
+2026-12-09T14:42:00.0423104Z   hm
+2026-12-09T14:42:00.0423218Z 
+2026-12-09T14:42:00.0423383Z Hint: Omit it from the simp argument list.
+2026-12-09T14:42:00.0423685Z   [apply] simp
+2026-12-09T14:42:00.0423833Z 
+2026-12-09T14:42:00.0424050Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T14:42:00.0424669Z 'MathFleet.W58.TranscriptLikelihoodDebt.triangular_pointwise' depends on axioms: [propext,
+2026-12-09T14:42:00.0425150Z  sorryAx,
+2026-12-09T14:42:00.0425386Z  Classical.choice,
+2026-12-09T14:42:00.0425623Z  Quot.sound]
+2026-12-09T14:42:26.1479072Z 'MathFleet.W58.TranscriptLikelihoodDebt.triangular_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:42:26.1479938Z 'MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square' depends on axioms: [propext,
+2026-12-09T14:42:26.1481160Z  Classical.choice,
+2026-12-09T14:42:26.1481418Z  Quot.sound]
+2026-12-09T14:42:53.3703942Z 'MathFleet.W58.RowReplacement.graph_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:42:53.3707035Z 'MathFleet.W58.RowReplacement.emptyCount_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:42:53.3708936Z 'MathFleet.W58.RowReplacement.oppositeCount_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5075573Z 'MathFleet.W58.AdaptiveRowReplacement.kept_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5077087Z 'MathFleet.W58.AdaptiveRowReplacement.square_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5078549Z 'MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5080018Z 'MathFleet.W58.AdaptiveRowReplacement.adaptive_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5081351Z 'MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5082919Z 'MathFleet.W58.AdaptiveRowReplacement.adaptive_emptyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T14:43:24.5687768Z ##[error]Process completed with exit code 1.
+2026-12-09T14:43:24.5906981Z ##[group]Run python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py receipt
+2026-12-09T14:43:24.5907995Z [36;1mpython -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py receipt[0m
+2026-12-09T14:43:24.5908578Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T14:43:24.6057072Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T14:43:24.6057486Z env:
+2026-12-09T14:43:24.6057785Z   PYTHONUTF8: 1
+2026-12-09T14:43:24.6058054Z ##[endgroup]
+2026-12-09T14:43:24.9946296Z W58_CURRENT_RECEIPT_BEGIN
+2026-12-09T14:43:25.0238457Z {"members": {"AdaptiveRowReplacement.command.json": {"bytes": 326, "sha256": "65ac86da2c380e72b693ce1a1933bab30a51be3eeb4f16476ab124093c93306d", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-DwarningAsError=true\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\AdaptiveRowReplacement.olean\",\r\n    \"AdaptiveRowReplacement.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "AdaptiveRowReplacement.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "AdaptiveRowReplacement.process.json": {"bytes": 68, "sha256": "2e4ea110ff31d5b6c6aec10ce2ce71dfaed0c74ae1e9bf44f8570b27eccde818", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 31.141000000000076\r\n}\r\n"}, "AdaptiveRowReplacement.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "AdaptiveRowReplacement.stdout.log": {"bytes": 681, "sha256": "5f45539881ff6aac7597474042a2ee0531bdf038cf517cf32fb1d3769511e67e", "utf8": "'MathFleet.W58.AdaptiveRowReplacement.kept_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.AdaptiveRowReplacement.square_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.AdaptiveRowReplacement.adaptive_flag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.AdaptiveRowReplacement.adaptive_emptyCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}, "AlternatingLayers.command.json": {"bytes": 316, "sha256": "ad5f01ad6d450ee9c960e11445290f3e390096206cbb3b2e3a0e0f074dbe4243", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-DwarningAsError=true\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\AlternatingLayers.olean\",\r\n    \"AlternatingLayers.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "AlternatingLayers.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "AlternatingLayers.process.json": {"bytes": 68, "sha256": "22f2eb8138d234eefeb0dcb1af47fc55a2cd6e28d343c7397fea44b6140f89f2", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 26.108999999999924\r\n}\r\n"}, "AlternatingLayers.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "AlternatingLayers.stdout.log": {"bytes": 128, "sha256": "d6d7b7a2b785a92d470f43f4f29c49c0687379cdebdc76392f51dabb10abbdc3", "utf8": "'MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"}, "CubeFaceBridge.command.json": {"bytes": 280, "sha256": "083ad5179b09291ee18879d550ffb754472681cfa4608b9ae0f7b2909e50f30e", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\CubeFaceBridge.olean\",\r\n    \"CubeFaceBridge.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "CubeFaceBridge.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "CubeFaceBridge.process.json": {"bytes": 68, "sha256": "3c55adb562b9da92e5d37a870743521702a2ec7073e2bf2605a6cb82cc49ceb9", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 26.016000000000076\r\n}\r\n"}, "CubeFaceBridge.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "CubeFaceBridge.stdout.log": {"bytes": 149, "sha256": "07373d8d6c17cce4189b72fe02556e82d4846c7a917b40a3e9f25ffd0cf5f7a4", "utf8": "CubeFaceBridge.lean:63:41: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n"}, "EmptySquare.command.json": {"bytes": 304, "sha256": "ef9a59ebca89b5b81d21cd7d70468d5fdf7a8989562a8e5ab00589c0e430de2a", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-DwarningAsError=true\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\EmptySquare.olean\",\r\n    \"EmptySquare.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "EmptySquare.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "EmptySquare.process.json": {"bytes": 54, "sha256": "785df9dbabd3fbbe128e93e036430f8c5dd6ec5e6af75853f556827ec12f79ce", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 28.5\r\n}\r\n"}, "EmptySquare.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "EmptySquare.stdout.log": {"bytes": 670, "sha256": "c3ceb8fe40550aab27ea17e458c910bd0092b4b02b73c9c1d340f2c96d38ef66", "utf8": "'MathFleet.W58.EmptySquare.empty_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.EmptySquare.no_empty_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.EmptySquare.root_without_empty_faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.EmptySquare.reduce_to_many_empty_faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.EmptySquare.dense_forces_many_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}, "FaceRatioStationarityReplay.command.json": {"bytes": 258, "sha256": "2798d07969a8976cabca6d485276e8e0b08c372bce8556a411cc7154dc1737c4", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Program Files\\\\nodejs\\\\node.EXE\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\evidence\\\\research\\\\lefttosolve\\\\Erdos86.erdos_86\\\\continuations\\\\w58\\\\face_ratio_stationarity_replay.js\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "FaceRatioStationarityReplay.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "FaceRatioStationarityReplay.process.json": {"bytes": 67, "sha256": "c1c211b5b27a41e243b3f674b95de69ab57947f00f4cc6d3861697e379341dde", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 6.219000000000051\r\n}\r\n"}, "FaceRatioStationarityReplay.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "FaceRatioStationarityReplay.stdout.log": {"bytes": 313, "sha256": "f576e892a3ac4d9ea207ce7b8fc3adf4d5f7f96e217ce6f00f8473101e7caa3e", "utf8": "{\n  \"legal_q3\": 2902,\n  \"eligible_graphs\": 92,\n  \"eligible_by_dimension\": {\n    \"3\": 24,\n    \"4\": 32,\n    \"5\": 36\n  },\n  \"face_families\": 288,\n  \"face_count\": 5940,\n  \"actual_replacements\": 36352,\n  \"weighted_mark_tests\": 108344,\n  \"finite_bounds\": 1728,\n  \"small_gap_families\": 0,\n  \"quantization_checks\": 268\n}\n"}, "LeanVersion.command.json": {"bytes": 143, "sha256": "1363a4d9bdbe711dd46d0bf52775ab90edd07f4fbc2795e6b8651171ecdd9ba2", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lean.EXE\",\r\n    \"--version\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "LeanVersion.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "LeanVersion.process.json": {"bytes": 69, "sha256": "e69efb97c375c6237460226ad955bf5add1792dfe07fc642b6e3011d9f55b308", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 0.09400000000005093\r\n}\r\n"}, "LeanVersion.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "LeanVersion.stdout.log": {"bytes": 104, "sha256": "89c79d9c5b24343255f93bb0203ae89e6b8715c652def77008a34f37656c9c82", "utf8": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"}, "MathlibCache.command.json": {"bytes": 163, "sha256": "66069d2c8e62fc95fef35bb7a1864da1e1ed1cec131f98479a8072129cf80007", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"exe\",\r\n    \"cache\",\r\n    \"get\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "MathlibCache.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "MathlibCache.process.json": {"bytes": 68, "sha256": "1d080ba6089e24b69cc1a34424c80fe1914740f50dd991ba1d14df9047fccf46", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 129.84399999999994\r\n}\r\n"}, "MathlibCache.stderr.log": {"bytes": 14736, "sha256": "928da40cbf0e14a77d6ac13811ca6a0edf28688b6c214ea52a4dbb44b8d04639", "utf8": "info: mathlib: cloning https://github.com/leanprover-community/mathlib4\ninfo: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'\ninfo: plausible: cloning https://github.com/leanprover-community/plausible\ninfo: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'\ninfo: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient\ninfo: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'\ninfo: importGraph: cloning https://github.com/leanprover-community/import-graph\ninfo: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'\ninfo: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4\ninfo: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'\ninfo: aesop: cloning https://github.com/leanprover-community/aesop\ninfo: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'\ninfo: Qq: cloning https://github.com/leanprover-community/quote4\ninfo: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'\ninfo: batteries: cloning https://github.com/leanprover-community/batteries\ninfo: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'\ninfo: Cli: cloning https://github.com/leanprover/lean4-cli\ninfo: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'\n✔ [2/6] Built Cache.Cli (1.1s)\n✔ [3/6] Built Cache.Lean (1.1s)\n✔ [7/27] Built Cache.Infra (1.9s)\n✔ [8/27] Built Cache.Cli:c.o (1.9s)\n✔ [9/27] Built Cache.Lean:c.o (1.9s)\n✔ [10/27] Built Batteries.Tactic.OpenPrivate (1.9s)\n✔ [11/27] Built Cache.Infra:c.o (264ms)\n✔ [12/27] Built Cache.IO (3.1s)\n✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (3.1s)\n✔ [14/27] Built Cache.IO:c.o (1.9s)\n✔ [15/27] Built Cache.Hashing (1.0s)\n✔ [16/27] Built Cache.Requests (3.1s)\n✔ [17/27] Built Cache.Hashing:c.o (3.1s)\n✔ [18/27] Built Cache.Marker (1.7s)\n✔ [19/27] Built Cache.Requests:c.o (3.1s)\n✔ [20/27] Built Cache.Marker:c.o (1.8s)\n✔ [21/27] Built Cache.Query (1.9s)\n✔ [22/27] Built Cache.Warning (1.7s)\n✔ [23/27] Built Cache.Query:c.o (1.7s)\n✔ [24/27] Built Cache.Main (2.3s)\n✔ [25/27] Built Cache.Warning:c.o (2.2s)\n✔ [26/27] Built Cache.Main:c.o (1.1s)\n✔ [27/27] Built cache:exe (1.7s)\n\rDownloaded: 1 file(s) [attempted 1/8690 = 0%, 81 KB/s], Decompressed: 0\rDownloaded: 49 file(s) [attempted 49/8690 = 0%, 212 KB/s], Decompressed: 1\rDownloaded: 107 file(s) [attempted 107/8690 = 1%, 152 KB/s], Decompressed: 17\rDownloaded: 190 file(s) [attempted 190/8690 = 2%, 111 KB/s], Decompressed: 50\rDownloaded: 231 file(s) [attempted 231/8690 = 2%, 591 KB/s], Decompressed: 50\rDownloaded: 296 file(s) [attempted 296/8690 = 3%, 1522 KB/s], Decompressed: 50\rDownloaded: 352 file(s) [attempted 352/8690 = 4%, 290 KB/s], Decompressed: 50\rDownloaded: 387 file(s) [attempted 387/8690 = 4%, 290 KB/s], Decompressed: 50\rDownloaded: 428 file(s) [attempted 428/8690 = 4%, 169 KB/s], Decompressed: 50\rDownloaded: 473 file(s) [attempted 473/8690 = 5%, 385 KB/s], Decompressed: 50\rDownloaded: 540 file(s) [attempted 540/8690 = 6%, 372 KB/s], Decompressed: 50\rDownloaded: 600 file(s) [attempted 600/8690 = 6%, 114 KB/s], Decompressed: 187\rDownloaded: 652 file(s) [attempted 652/8690 = 7%, 544 KB/s], Decompressed: 187\rDownloaded: 705 file(s) [attempted 705/8690 = 8%, 326 KB/s], Decompressed: 187\rDownloaded: 758 file(s) [attempted 758/8690 = 8%, 625 KB/s], Decompressed: 187\rDownloaded: 804 file(s) [attempted 804/8690 = 9%, 173 KB/s], Decompressed: 187\rDownloaded: 851 file(s) [attempted 851/8690 = 9%, 839 KB/s], Decompressed: 187\rDownloaded: 903 file(s) [attempted 903/8690 = 10%, 206 KB/s], Decompressed: 187\rDownloaded: 953 file(s) [attempted 953/8690 = 10%, 514 KB/s], Decompressed: 187\rDownloaded: 1002 file(s) [attempted 1002/8690 = 11%, 92 KB/s], Decompressed: 187\rDownloaded: 1044 file(s) [attempted 1044/8690 = 12%, 1785 KB/s], Decompressed: 187\rDownloaded: 1114 file(s) [attempted 1114/8690 = 12%, 161 KB/s], Decompressed: 187\rDownloaded: 1165 file(s) [attempted 1165/8690 = 13%, 1794 KB/s], Decompressed: 187\rDownloaded: 1237 file(s) [attempted 1237/8690 = 14%, 2237 KB/s], Decompressed: 187\rDownloaded: 1309 file(s) [attempted 1309/8690 = 15%, 200 KB/s], Decompressed: 187\rDownloaded: 1381 file(s) [attempted 1381/8690 = 15%, 573 KB/s], Decompressed: 187\rDownloaded: 1449 file(s) [attempted 1449/8690 = 16%, 1083 KB/s], Decompressed: 544\rDownloaded: 1507 file(s) [attempted 1507/8690 = 17%, 2125 KB/s], Decompressed: 544\rDownloaded: 1583 file(s) [attempted 1583/8690 = 18%, 789 KB/s], Decompressed: 544\rDownloaded: 1602 file(s) [attempted 1602/8690 = 18%, 209 KB/s], Decompressed: 544\rDownloaded: 1653 file(s) [attempted 1653/8690 = 19%, 1565 KB/s], Decompressed: 544\rDownloaded: 1697 file(s) [attempted 1697/8690 = 19%, 2629 KB/s], Decompressed: 544\rDownloaded: 1748 file(s) [attempted 1748/8690 = 20%, 731 KB/s], Decompressed: 544\rDownloaded: 1817 file(s) [attempted 1817/8690 = 20%, 555 KB/s], Decompressed: 544\rDownloaded: 1876 file(s) [attempted 1876/8690 = 21%, 397 KB/s], Decompressed: 544\rDownloaded: 1946 file(s) [attempted 1946/8690 = 22%, 2914 KB/s], Decompressed: 544\rDownloaded: 1999 file(s) [attempted 1999/8690 = 23%, 2006 KB/s], Decompressed: 544\rDownloaded: 2071 file(s) [attempted 2071/8690 = 23%, 368 KB/s], Decompressed: 544\rDownloaded: 2138 file(s) [attempted 2138/8690 = 24%, 1901 KB/s], Decompressed: 544\rDownloaded: 2216 file(s) [attempted 2216/8690 = 25%, 173 KB/s], Decompressed: 544\rDownloaded: 2280 file(s) [attempted 2280/8690 = 26%, 326 KB/s], Decompressed: 544\rDownloaded: 2283 file(s) [attempted 2283/8690 = 26%, 73 KB/s], Decompressed: 544\rDownloaded: 2336 file(s) [attempted 2336/8690 = 26%, 376 KB/s], Decompressed: 544\rDownloaded: 2394 file(s) [attempted 2394/8690 = 27%, 1292 KB/s], Decompressed: 544\rDownloaded: 2444 file(s) [attempted 2444/8690 = 28%, 672 KB/s], Decompressed: 544\rDownloaded: 2504 file(s) [attempted 2504/8690 = 28%, 1094 KB/s], Decompressed: 544\rDownloaded: 2577 file(s) [attempted 2577/8690 = 29%, 96 KB/s], Decompressed: 544\rDownloaded: 2634 file(s) [attempted 2634/8690 = 30%, 746 KB/s], Decompressed: 544\rDownloaded: 2698 file(s) [attempted 2698/8690 = 31%, 1219 KB/s], Decompressed: 544\rDownloaded: 2781 file(s) [attempted 2781/8690 = 32%, 662 KB/s], Decompressed: 544\rDownloaded: 2851 file(s) [attempted 2851/8690 = 32%, 1365 KB/s], Decompressed: 544\rDownloaded: 2903 file(s) [attempted 2903/8690 = 33%, 116 KB/s], Decompressed: 544\rDownloaded: 2973 file(s) [attempted 2973/8690 = 34%, 1503 KB/s], Decompressed: 544\rDownloaded: 3041 file(s) [attempted 3041/8690 = 34%, 1169 KB/s], Decompressed: 544\rDownloaded: 3113 file(s) [attempted 3113/8690 = 35%, 2674 KB/s], Decompressed: 544\rDownloaded: 3194 file(s) [attempted 3194/8690 = 36%, 381 KB/s], Decompressed: 544\rDownloaded: 3262 file(s) [attempted 3262/8690 = 37%, 92 KB/s], Decompressed: 544\rDownloaded: 3320 file(s) [attempted 3320/8690 = 38%, 466 KB/s], Decompressed: 544\rDownloaded: 3389 file(s) [attempted 3389/8690 = 38%, 451 KB/s], Decompressed: 544\rDownloaded: 3468 file(s) [attempted 3468/8690 = 39%, 881 KB/s], Decompressed: 544\rDownloaded: 3538 file(s) [attempted 3538/8690 = 40%, 1424 KB/s], Decompressed: 544\rDownloaded: 3591 file(s) [attempted 3591/8690 = 41%, 1362 KB/s], Decompressed: 544\rDownloaded: 3659 file(s) [attempted 3659/8690 = 42%, 172 KB/s], Decompressed: 544\rDownloaded: 3733 file(s) [attempted 3733/8690 = 42%, 657 KB/s], Decompressed: 544\rDownloaded: 3803 file(s) [attempted 3803/8690 = 43%, 96 KB/s], Decompressed: 544\rDownloaded: 3824 file(s) [attempted 3824/8690 = 44%, 158 KB/s], Decompressed: 544\rDownloaded: 3875 file(s) [attempted 3875/8690 = 44%, 96 KB/s], Decompressed: 544\rDownloaded: 3928 file(s) [attempted 3928/8690 = 45%, 218 KB/s], Decompressed: 544\rDownloaded: 4002 file(s) [attempted 4002/8690 = 46%, 416 KB/s], Decompressed: 544\rDownloaded: 4070 file(s) [attempted 4070/8690 = 46%, 74 KB/s], Decompressed: 1421\rDownloaded: 4131 file(s) [attempted 4131/8690 = 47%, 1645 KB/s], Decompressed: 1421\rDownloaded: 4182 file(s) [attempted 4182/8690 = 48%, 715 KB/s], Decompressed: 1421\rDownloaded: 4254 file(s) [attempted 4254/8690 = 48%, 1852 KB/s], Decompressed: 1421\rDownloaded: 4294 file(s) [attempted 4294/8690 = 49%, 710 KB/s], Decompressed: 1421\rDownloaded: 4339 file(s) [attempted 4339/8690 = 49%, 118 KB/s], Decompressed: 1421\rDownloaded: 4408 file(s) [attempted 4408/8690 = 50%, 1325 KB/s], Decompressed: 1421\rDownloaded: 4464 file(s) [attempted 4464/8690 = 51%, 2680 KB/s], Decompressed: 1421\rDownloaded: 4523 file(s) [attempted 4523/8690 = 52%, 156 KB/s], Decompressed: 1421\rDownloaded: 4573 file(s) [attempted 4573/8690 = 52%, 168 KB/s], Decompressed: 1421\rDownloaded: 4612 file(s) [attempted 4612/8690 = 53%, 506 KB/s], Decompressed: 1421\rDownloaded: 4662 file(s) [attempted 4662/8690 = 53%, 289 KB/s], Decompressed: 1421\rDownloaded: 4705 file(s) [attempted 4705/8690 = 54%, 530 KB/s], Decompressed: 1421\rDownloaded: 4772 file(s) [attempted 4772/8690 = 54%, 451 KB/s], Decompressed: 1421\rDownloaded: 4835 file(s) [attempted 4835/8690 = 55%, 475 KB/s], Decompressed: 1421\rDownloaded: 4897 file(s) [attempted 4897/8690 = 56%, 912 KB/s], Decompressed: 1421\rDownloaded: 4948 file(s) [attempted 4948/8690 = 56%, 57 KB/s], Decompressed: 1421\rDownloaded: 5022 file(s) [attempted 5022/8690 = 57%, 245 KB/s], Decompressed: 1421\rDownloaded: 5072 file(s) [attempted 5072/8690 = 58%, 259 KB/s], Decompressed: 1421\rDownloaded: 5130 file(s) [attempted 5130/8690 = 59%, 670 KB/s], Decompressed: 1421\rDownloaded: 5187 file(s) [attempted 5187/8690 = 59%, 358 KB/s], Decompressed: 1421\rDownloaded: 5237 file(s) [attempted 5237/8690 = 60%, 1462 KB/s], Decompressed: 1421\rDownloaded: 5291 file(s) [attempted 5291/8690 = 60%, 1412 KB/s], Decompressed: 1421\rDownloaded: 5357 file(s) [attempted 5357/8690 = 61%, 183 KB/s], Decompressed: 1421\rDownloaded: 5429 file(s) [attempted 5429/8690 = 62%, 550 KB/s], Decompressed: 1421\rDownloaded: 5496 file(s) [attempted 5496/8690 = 63%, 1453 KB/s], Decompressed: 1421\rDownloaded: 5554 file(s) [attempted 5554/8690 = 63%, 600 KB/s], Decompressed: 1421\rDownloaded: 5559 file(s) [attempted 5559/8690 = 63%, 95 KB/s], Decompressed: 1421\rDownloaded: 5621 file(s) [attempted 5621/8690 = 64%, 1815 KB/s], Decompressed: 1421\rDownloaded: 5682 file(s) [attempted 5682/8690 = 65%, 437 KB/s], Decompressed: 1421\rDownloaded: 5733 file(s) [attempted 5733/8690 = 65%, 230 KB/s], Decompressed: 1421\rDownloaded: 5804 file(s) [attempted 5804/8690 = 66%, 396 KB/s], Decompressed: 1421\rDownloaded: 5851 file(s) [attempted 5851/8690 = 67%, 714 KB/s], Decompressed: 1421\rDownloaded: 5894 file(s) [attempted 5894/8690 = 67%, 549 KB/s], Decompressed: 1421\rDownloaded: 5963 file(s) [attempted 5963/8690 = 68%, 258 KB/s], Decompressed: 1421\rDownloaded: 6032 file(s) [attempted 6032/8690 = 69%, 426 KB/s], Decompressed: 1421\rDownloaded: 6063 file(s) [attempted 6063/8690 = 69%, 347 KB/s], Decompressed: 1421\rDownloaded: 6096 file(s) [attempted 6096/8690 = 70%, 142 KB/s], Decompressed: 1421\rDownloaded: 6149 file(s) [attempted 6149/8690 = 70%, 270 KB/s], Decompressed: 1421\rDownloaded: 6203 file(s) [attempted 6203/8690 = 71%, 1039 KB/s], Decompressed: 1421\rDownloaded: 6274 file(s) [attempted 6274/8690 = 72%, 2812 KB/s], Decompressed: 1421\rDownloaded: 6355 file(s) [attempted 6355/8690 = 73%, 640 KB/s], Decompressed: 1421\rDownloaded: 6425 file(s) [attempted 6425/8690 = 73%, 1082 KB/s], Decompressed: 1421\rDownloaded: 6498 file(s) [attempted 6498/8690 = 74%, 940 KB/s], Decompressed: 1421\rDownloaded: 6562 file(s) [attempted 6562/8690 = 75%, 917 KB/s], Decompressed: 1421\rDownloaded: 6622 file(s) [attempted 6622/8690 = 76%, 1788 KB/s], Decompressed: 1421\rDownloaded: 6682 file(s) [attempted 6682/8690 = 76%, 668 KB/s], Decompressed: 1421\rDownloaded: 6715 file(s) [attempted 6715/8690 = 77%, 1120 KB/s], Decompressed: 1421\rDownloaded: 6790 file(s) [attempted 6790/8690 = 78%, 196 KB/s], Decompressed: 1421\rDownloaded: 6853 file(s) [attempted 6853/8690 = 78%, 479 KB/s], Decompressed: 1421\rDownloaded: 6908 file(s) [attempted 6908/8690 = 79%, 67 KB/s], Decompressed: 1421\rDownloaded: 6963 file(s) [attempted 6963/8690 = 80%, 452 KB/s], Decompressed: 1421\rDownloaded: 7024 file(s) [attempted 7024/8690 = 80%, 1735 KB/s], Decompressed: 1421\rDownloaded: 7094 file(s) [attempted 7094/8690 = 81%, 596 KB/s], Decompressed: 1421\rDownloaded: 7156 file(s) [attempted 7156/8690 = 82%, 1134 KB/s], Decompressed: 1421\rDownloaded: 7226 file(s) [attempted 7226/8690 = 83%, 2515 KB/s], Decompressed: 1421\rDownloaded: 7282 file(s) [attempted 7282/8690 = 83%, 389 KB/s], Decompressed: 1421\rDownloaded: 7347 file(s) [attempted 7347/8690 = 84%, 1247 KB/s], Decompressed: 1421\rDownloaded: 7414 file(s) [attempted 7414/8690 = 85%, 927 KB/s], Decompressed: 1421\rDownloaded: 7488 file(s) [attempted 7488/8690 = 86%, 360 KB/s], Decompressed: 1421\rDownloaded: 7518 file(s) [attempted 7518/8690 = 86%, 1772 KB/s], Decompressed: 1421\rDownloaded: 7598 file(s) [attempted 7598/8690 = 87%, 644 KB/s], Decompressed: 1421\rDownloaded: 7665 file(s) [attempted 7665/8690 = 88%, 151 KB/s], Decompressed: 1421\rDownloaded: 7727 file(s) [attempted 7727/8690 = 88%, 1901 KB/s], Decompressed: 1421\rDownloaded: 7772 file(s) [attempted 7772/8690 = 89%, 113 KB/s], Decompressed: 1421\rDownloaded: 7823 file(s) [attempted 7823/8690 = 90%, 1143 KB/s], Decompressed: 1421\rDownloaded: 7876 file(s) [attempted 7876/8690 = 90%, 141 KB/s], Decompressed: 1421\rDownloaded: 7939 file(s) [attempted 7939/8690 = 91%, 425 KB/s], Decompressed: 1421\rDownloaded: 8011 file(s) [attempted 8011/8690 = 92%, 91 KB/s], Decompressed: 1421\rDownloaded: 8087 file(s) [attempted 8087/8690 = 93%, 375 KB/s], Decompressed: 1421\rDownloaded: 8130 file(s) [attempted 8130/8690 = 93%, 900 KB/s], Decompressed: 1421\rDownloaded: 8138 file(s) [attempted 8138/8690 = 93%, 98 KB/s], Decompressed: 1421\rDownloaded: 8179 file(s) [attempted 8179/8690 = 94%, 36 KB/s], Decompressed: 1421\rDownloaded: 8242 file(s) [attempted 8242/8690 = 94%, 483 KB/s], Decompressed: 1421\rDownloaded: 8287 file(s) [attempted 8287/8690 = 95%, 1377 KB/s], Decompressed: 1421\rDownloaded: 8349 file(s) [attempted 8349/8690 = 96%, 834 KB/s], Decompressed: 1421\rDownloaded: 8422 file(s) [attempted 8422/8690 = 96%, 84 KB/s], Decompressed: 1421\rDownloaded: 8471 file(s) [attempted 8471/8690 = 97%, 681 KB/s], Decompressed: 1421\rDownloaded: 8533 file(s) [attempted 8533/8690 = 98%, 403 KB/s], Decompressed: 1421\rDownloaded: 8607 file(s) [attempted 8607/8690 = 99%, 199 KB/s], Decompressed: 1421\rDownloaded: 8675 file(s) [attempted 8675/8690 = 99%, 218 KB/s], Decompressed: 1421\rDownloaded: 8690 file(s) [attempted 8690/8690 = 100%, 218 KB/s], Decompressed: 1421\n"}, "MathlibCache.stdout.log": {"bytes": 279, "sha256": "23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579", "utf8": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nAttempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master\nDecompressed 8690 file(s)\nAlready decompressed 8690 file(s)\n"}, "OfficialStatement.command.json": {"bytes": 186, "sha256": "85fa17aa3e3a18449907fbde3581177cb41ebd0eb1b40b02263f5c1f03bce621", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"build\",\r\n    \"FormalConjectures.ErdosProblems.«86»\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "OfficialStatement.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "OfficialStatement.process.json": {"bytes": 68, "sha256": "be8ebcb7786b473fe643d8a38a7c49955cf6855439ac6963869350045ef39332", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 1152.2179999999998\r\n}\r\n"}, "OfficialStatement.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "OfficialStatement.stdout.log": {"bytes": 24438, "sha256": "ae6990fe26559e889facde3f6d5df96aff7141b6edc9efc901e73d0f591052a9", "utf8": "✔ [8705/8712] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (20s)\n✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (22s)\n✔ [8707/8714] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (21s)\n✔ [8708/8714] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (22s)\n✔ [8709/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (7.5s)\n✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (10s)\n✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (16s)\n✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (25s)\n✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (15s)\n✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (30s)\n✔ [8715/8721] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (14s)\n✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (17s)\n✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (15s)\n✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (24s)\n✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (17s)\n✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Powerfree (15s)\n✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (13s)\n✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (17s)\n✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (15s)\n✔ [8724/8732] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (19s)\n✔ [8725/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (21s)\n✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (21s)\n✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (19s)\n✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (17s)\n✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (20s)\n✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (21s)\n✔ [8731/8739] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (16s)\n✔ [8732/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (18s)\n✔ [8733/8741] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (20s)\n✔ [8734/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (16s)\n✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (22s)\n✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (16s)\n✔ [8737/8743] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (19s)\n✔ [8738/8743] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (23s)\n✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (21s)\n✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (16s)\n✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (18s)\n✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (17s)\n✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (22s)\n✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (25s)\n✔ [8745/8752] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (18s)\n✔ [8746/8753] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (17s)\n✔ [8747/8753] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (13s)\n✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (15s)\n✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (13s)\n✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (17s)\n✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (16s)\n✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (12s)\n✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (38s)\n✔ [8754/8761] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (14s)\n✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (14s)\n✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (13s)\n✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Basic (25s)\n✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (14s)\n✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (18s)\n✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (15s)\n✔ [8761/8771] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (12s)\n✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (13s)\n✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (12s)\n✔ [8764/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (14s)\n✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (20s)\n✔ [8766/8775] Built FormalConjecturesForMathlib.Combinatorics.Roommates (13s)\n✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (13s)\n✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (14s)\n✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (14s)\n✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (17s)\n✔ [8771/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (14s)\n✔ [8772/8779] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (13s)\n✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (20s)\n✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (16s)\n✔ [8775/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (13s)\n✔ [8776/8783] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (13s)\n✔ [8777/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (13s)\n✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (14s)\n✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (13s)\n✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (14s)\n✔ [8781/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (16s)\n✔ [8782/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (13s)\n✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (13s)\n✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (14s)\n✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (18s)\n✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (16s)\n✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (14s)\n✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (13s)\n✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (12s)\n✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (12s)\n✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (13s)\n✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (14s)\n✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (14s)\n✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (18s)\n✔ [8795/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (15s)\n✔ [8796/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (15s)\n✔ [8797/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (12s)\n✔ [8798/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (15s)\n✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (17s)\n✔ [8800/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (17s)\n✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (13s)\n✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (14s)\n✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (14s)\n✔ [8804/8812] Built FormalConjecturesForMathlib.Data.Finset.Card (12s)\n✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (15s)\n✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (16s)\n✔ [8807/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (22s)\n✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (14s)\n✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (15s)\n✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (14s)\n✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (13s)\n✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (13s)\n✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (15s)\n✔ [8814/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (14s)\n✔ [8815/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (13s)\n✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (14s)\n✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (15s)\n✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (13s)\n✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (13s)\n✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (15s)\n✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (17s)\n✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (13s)\n✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (13s)\n✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (12s)\n✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (18s)\n✔ [8826/8833] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (17s)\n✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (13s)\n✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (12s)\n✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (21s)\n✔ [8830/8836] Built FormalConjecturesForMathlib.Computability.DFA (14s)\n✔ [8831/8838] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (14s)\n✔ [8832/8839] Built FormalConjecturesForMathlib.Computability.Primrec (13s)\n✔ [8833/8841] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (20s)\n✔ [8834/8842] Built FormalConjecturesForMathlib.Data.Bool.Basic (5.7s)\n✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (13s)\n✔ [8836/8843] Built FormalConjecturesForMathlib.Computability.Complexity (14s)\n✔ [8837/8844] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (20s)\n✔ [8838/8845] Built FormalConjecturesForMathlib.Data.Finset.Powerset (12s)\n✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (13s)\n✔ [8840/8847] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (6.8s)\n✔ [8841/8848] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (15s)\n✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (6.2s)\n✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (13s)\n✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (4.0s)\n✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (13s)\n✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (15s)\n✔ [8847/8853] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (16s)\n✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (13s)\n✔ [8849/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (12s)\n✔ [8850/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (12s)\n✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (12s)\n✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (23s)\n✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (12s)\n✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (14s)\n✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (14s)\n✔ [8856/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (19s)\n✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (23s)\n✔ [8858/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (13s)\n✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (12s)\n✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (13s)\n✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (13s)\n✔ [8862/8868] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (12s)\n✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (13s)\n✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (12s)\n✔ [8865/8871] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (19s)\n✔ [8866/8875] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (16s)\n✔ [8867/8876] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (18s)\n✔ [8868/8877] Built FormalConjecturesForMathlib.Data.Set.Density (26s)\n✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (14s)\n✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (15s)\n✔ [8871/8879] Built FormalConjecturesForMathlib.Geometry.Metric (16s)\n✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (20s)\n✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (18s)\n✔ [8874/8882] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (18s)\n✔ [8875/8882] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (14s)\n✔ [8876/8883] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (35s)\n✔ [8877/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (14s)\n✔ [8878/8884] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (15s)\n✔ [8879/8885] Built FormalConjecturesForMathlib.Geometry.«3d» (19s)\n✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (13s)\n✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (13s)\n✔ [8882/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (13s)\n✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (14s)\n✔ [8884/8890] Built FormalConjecturesForMathlib.Geometry.«2d» (23s)\n✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (16s)\n✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (16s)\n✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (14s)\n✔ [8888/8894] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (13s)\n✔ [8889/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (1.6s)\n✔ [8890/8896] Built FormalConjecturesForMathlib.GroupTheory.Torsion (14s)\n✔ [8891/8899] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (15s)\n✔ [8892/8901] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (20s)\n✔ [8893/8902] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (16s)\n✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (17s)\n✔ [8895/8903] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (12s)\n✔ [8896/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (12s)\n✔ [8897/8905] Built FormalConjecturesForMathlib.ModelTheory.Encoding (15s)\n✔ [8898/8905] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (16s)\n✔ [8899/8906] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (14s)\n✔ [8900/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (15s)\n✔ [8901/8906] Built FormalConjecturesForMathlib.NumberTheory.Amicable (15s)\n✔ [8902/8908] Built FormalConjecturesForMathlib.ModelTheory.Decidability (15s)\n✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (15s)\n✔ [8904/8913] Built FormalConjecturesForMathlib.ModelTheory.Real (18s)\n✔ [8905/8913] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (19s)\n✔ [8906/8915] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (15s)\n✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (14s)\n✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (26s)\n✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (28s)\n✔ [8910/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (18s)\n✔ [8911/8918] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (13s)\n✔ [8912/8919] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (14s)\n✔ [8913/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (36s)\n✔ [8914/8921] Built FormalConjecturesForMathlib.NumberTheory.Divisors (13s)\n✔ [8915/8922] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (15s)\n✔ [8916/8923] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (19s)\n✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (15s)\n✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (18s)\n✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (38s)\n✔ [8920/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (17s)\n✔ [8921/8927] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (18s)\n✔ [8922/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (15s)\n✔ [8923/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (17s)\n✔ [8924/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (14s)\n✔ [8925/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (15s)\n✔ [8926/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (9.6s)\n✔ [8927/8933] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (26s)\n✔ [8928/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (21s)\n✔ [8929/8934] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (14s)\n✔ [8930/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (15s)\n✔ [8931/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (14s)\n✔ [8932/8938] Built FormalConjecturesForMathlib.NumberTheory.Primitive (14s)\n✔ [8933/8939] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (12s)\n✔ [8934/8940] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (13s)\n✔ [8935/8941] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (12s)\n✔ [8936/8942] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (17s)\n✔ [8937/8943] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (22s)\n✔ [8938/8944] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (14s)\n✔ [8939/8945] Built FormalConjecturesForMathlib.Order.Bounds.Basic (9.0s)\n✔ [8940/8946] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (12s)\n✔ [8941/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (20s)\n✔ [8942/8948] Built FormalConjecturesForMathlib.Order.Nat (8.2s)\n✔ [8943/8950] Built FormalConjecturesForMathlib.Order.Unimodular (13s)\n✔ [8944/8953] Built FormalConjecturesForMathlib.Probability.FiniteMethod (13s)\n✔ [8945/8954] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (18s)\n✔ [8946/8956] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (16s)\n✔ [8947/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (12s)\n✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (17s)\n✔ [8949/8958] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (16s)\n✔ [8950/8958] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (17s)\n✔ [8951/8958] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (14s)\n✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (19s)\n✔ [8953/8960] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (13s)\n✔ [8954/8960] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (17s)\n✔ [8955/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (13s)\n✔ [8956/8962] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (13s)\n✔ [8957/8964] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (19s)\n✔ [8958/8965] Built FormalConjecturesForMathlib.Tactic.Linter.Term (2.3s)\n✔ [8959/8966] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (14s)\n✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (13s)\n✔ [8961/8968] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (13s)\n✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (13s)\n✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (16s)\n✔ [8964/8970] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (13s)\n✔ [8965/8972] Built FormalConjecturesForMathlib.Topology.Discrete (13s)\n✔ [8966/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (14s)\n✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.GDelta (13s)\n✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.Homogeneous (12s)\n✔ [8969/8980] Built FormalConjecturesUtil.Linters.CopyrightLinter (1.0s)\n✔ [8970/8982] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (12s)\n✔ [8971/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (1.0s)\n✔ [8972/8984] Built FormalConjecturesUtil.Linters.ImportLinter (2.6s)\n✔ [8974/8987] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (12s)\n✔ [8975/8987] Built FormalConjecturesUtil.Linters.NamespaceLinter (1.5s)\n✔ [8976/8987] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (12s)\n✔ [8977/8987] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (11s)\n✔ [8978/8987] Built FormalConjecturesUtil.Attributes.AMS (19s)\n✔ [8979/8987] Built FormalConjecturesUtil.Linters.StubLinter (1.9s)\n✔ [8980/8987] Built FormalConjecturesForMathlib (20s)\n✔ [8981/8987] Built FormalConjecturesUtil.Attributes.Basic (10s)\n✔ [8982/8987] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (5.2s)\n✔ [8983/8987] Built FormalConjecturesUtil.Linters.CategoryLinter (5.2s)\n✔ [8984/8987] Built FormalConjecturesUtil.Linters.FormalProofLinter (5.2s)\n✔ [8985/8987] Built FormalConjecturesUtil.Linters.AMSLinter (5.4s)\n✔ [8986/8987] Built FormalConjecturesUtil (19s)\n✔ [8987/8987] Built FormalConjectures.ErdosProblems.«86» (19s)\nBuild completed successfully (8987 jobs).\n"}, "RowReplacement.command.json": {"bytes": 310, "sha256": "76607f4a31b82bc83270962588a192ee164743ec68c3d5265fbd640ec0de9a63", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-DwarningAsError=true\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\RowReplacement.olean\",\r\n    \"RowReplacement.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "RowReplacement.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "RowReplacement.process.json": {"bytes": 67, "sha256": "72a9abf4ab9c1b7e653f66950c39c20d0f5e97c106d5f727a77a92eaef4e2364", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 27.21900000000005\r\n}\r\n"}, "RowReplacement.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "RowReplacement.stdout.log": {"bytes": 318, "sha256": "36751d97e3ea078d6865b0bd5d556328d9c2d863056bcded0fd64ad8e7dd8109", "utf8": "'MathFleet.W58.RowReplacement.graph_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.RowReplacement.emptyCount_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W58.RowReplacement.oppositeCount_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}, "TranscriptLikelihoodDebt.command.json": {"bytes": 330, "sha256": "f33a60546bff9299480065062c7dffc1bd5ff5c0a054dd5c75051f48e585dddb", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-DwarningAsError=true\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\TranscriptLikelihoodDebt.olean\",\r\n    \"TranscriptLikelihoodDebt.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "TranscriptLikelihoodDebt.exit-status.txt": {"bytes": 3, "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04", "utf8": "1\r\n"}, "TranscriptLikelihoodDebt.process.json": {"bytes": 68, "sha256": "c62627c9b6533c4f7c17fb24848f5e2edff59507dc372b5076693cff8c2e52a2", "utf8": "{\r\n  \"exit_status\": 1,\r\n  \"elapsed_seconds\": 25.483999999999924\r\n}\r\n"}, "TranscriptLikelihoodDebt.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "TranscriptLikelihoodDebt.stdout.log": {"bytes": 870, "sha256": "a50c8118ee672754a4869a190b9a0af22bf1b3f3bf038e91b09c49c0dc6efecc", "utf8": "TranscriptLikelihoodDebt.lean:25:15: error: unsolved goals\nu w theta alpha : ℝ\nhw : 0 ≤ w\nha : alpha = 1 + theta - 2 * u + w\nhcap : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → u * t - w * t ^ 2 ≤ (1 + theta) / 4\nhd : 0 < w + 1\nht0 : 0 ≤ 1 / (w + 1)\nht1 : 1 / (w + 1) ≤ 1\nhm : 1 / (w + 1) * (w + 1) = 1\n⊢ u * ((w + 1)⁻¹ * (w + 1)) * (w + 1) - w * ((w + 1)⁻¹ * (w + 1)) ^ 2 = u * (w + 1) - w\nTranscriptLikelihoodDebt.lean:25:24: error: This simp argument is unused:\n  hm\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'MathFleet.W58.TranscriptLikelihoodDebt.triangular_pointwise' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleet.W58.TranscriptLikelihoodDebt.triangular_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}, "UpstreamReduction.command.json": {"bytes": 323, "sha256": "8627214e3e0f7baa3bb10f441142d6a5160e090b598b1452ea7feed2d393247c", "utf8": "{\r\n  \"argv\": [\r\n    \"C:\\\\Users\\\\runneradmin\\\\.elan\\\\bin\\\\lake.EXE\",\r\n    \"env\",\r\n    \"lean\",\r\n    \"-o\",\r\n    \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\\\\.lake\\\\build\\\\lib\\\\lean\\\\OMAReductions\\\\R_Erdos86_erdos_86_R2.olean\",\r\n    \"OMAReductions/R_Erdos86_erdos_86_R2.lean\"\r\n  ],\r\n  \"cwd\": \"D:\\\\a\\\\math-work\\\\math-work\\\\formal\"\r\n}\r\n"}, "UpstreamReduction.exit-status.txt": {"bytes": 3, "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354", "utf8": "0\r\n"}, "UpstreamReduction.process.json": {"bytes": 56, "sha256": "1455540495d5db233a02d2c73725e8bbb2fd371de0a0022669c2490e45b621f3", "utf8": "{\r\n  \"exit_status\": 0,\r\n  \"elapsed_seconds\": 49.125\r\n}\r\n"}, "UpstreamReduction.stderr.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "UpstreamReduction.stdout.log": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": ""}, "audited-axioms.json": {"bytes": 2272, "sha256": "5c7383f4952ff4be98ce9653473b6433b7a9896848a4a08d1a0297b6146a591b", "utf8": "{\r\n  \"EmptySquare\": {\r\n    \"MathFleet.W58.EmptySquare.empty_square_bound\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.EmptySquare.no_empty_square_bound\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.EmptySquare.root_without_empty_faces\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.EmptySquare.reduce_to_many_empty_faces\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.EmptySquare.dense_forces_many_empty\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ]\r\n  },\r\n  \"AlternatingLayers\": {\r\n    \"MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ]\r\n  },\r\n  \"RowReplacement\": {\r\n    \"MathFleet.W58.RowReplacement.graph_free\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.RowReplacement.emptyCount_graph\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.RowReplacement.oppositeCount_graph\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ]\r\n  },\r\n  \"AdaptiveRowReplacement\": {\r\n    \"MathFleet.W58.AdaptiveRowReplacement.kept_flip\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.AdaptiveRowReplacement.square_cases\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_le\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.AdaptiveRowReplacement.adaptive_flag\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.AdaptiveRowReplacement.adaptiveGraph_free\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ],\r\n    \"MathFleet.W58.AdaptiveRowReplacement.adaptive_emptyCount\": [\r\n      \"propext\",\r\n      \"Classical.choice\",\r\n      \"Quot.sound\"\r\n    ]\r\n  }\r\n}\r\n"}, "environment.json": {"bytes": 461, "sha256": "85c5979a1895a5d83fe7bfb39e3f88b209d7e4a58631969f7171a6ec9c22ce5e", "utf8": "{\r\n  \"verification_commit\": \"e007146b575453c52efe27f6577d1246323e54a2\",\r\n  \"formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\r\n  \"mathlib_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\r\n  \"toolchain\": \"leanprover/lean4:v4.33.1\",\r\n  \"platform\": \"Windows-2025Server-10.0.26100-SP0\",\r\n  \"machine\": \"AMD64\",\r\n  \"python\": \"3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]\",\r\n  \"root_verified\": false\r\n}\r\n"}, "face-ratio-stationarity-replay.json": {"bytes": 811, "sha256": "8c2d454d7b8f484b2d94164b43b2dc744d7ad9ab1600006d8edb4d4ab2d0044c", "utf8": "{\r\n  \"source_pins\": {\r\n    \"research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.js\": {\r\n      \"git_blob\": \"412c8dafcbcacff7d29bbfe35b288d7c58efc0e9\",\r\n      \"sha256\": \"a1d1bfc378db110ae8474bb944d8c920c289303a6df0f655e4f8b3bf781aa8a6\",\r\n      \"bytes\": 7700\r\n    },\r\n    \"research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.json\": {\r\n      \"git_blob\": \"bf79c87acc12c2a8f2eef14f3c7dbe45d4533593\",\r\n      \"sha256\": \"f576e892a3ac4d9ea207ce7b8fc3adf4d5f7f96e217ce6f00f8473101e7caa3e\",\r\n      \"bytes\": 313\r\n    }\r\n  },\r\n  \"exit_status\": 0,\r\n  \"stdout_matches\": true,\r\n  \"actual_sha256\": \"f576e892a3ac4d9ea207ce7b8fc3adf4d5f7f96e217ce6f00f8473101e7caa3e\",\r\n  \"expected_sha256\": \"f576e892a3ac4d9ea207ce7b8fc3adf4d5f7f96e217ce6f00f8473101e7caa3e\"\r\n}\r\n"}, "mathlib-checkout.json": {"bytes": 135, "sha256": "0a5995c4f10e39c3ab237173505aa1c323042597f00759450e94d30235fa4e40", "utf8": "{\r\n  \"actual_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\r\n  \"expected_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\"\r\n}\r\n"}, "module-order.json": {"bytes": 128, "sha256": "785dfd2f87d211b5617682076467e0acef4b4e3615f202a56294d1f58bd654d8", "utf8": "[\r\n  \"EmptySquare\",\r\n  \"TranscriptLikelihoodDebt\",\r\n  \"AlternatingLayers\",\r\n  \"RowReplacement\",\r\n  \"AdaptiveRowReplacement\"\r\n]\r\n"}, "module-status.json": {"bytes": 533, "sha256": "1c936dd2187a549f8aee01b096662a37f26990a130c1ef32c33dbba5a0f1521a", "utf8": "{\r\n  \"EmptySquare\": {\r\n    \"status\": \"compiled\",\r\n    \"exit_status\": 0,\r\n    \"axiom_audit\": \"passed\"\r\n  },\r\n  \"TranscriptLikelihoodDebt\": {\r\n    \"status\": \"compiled\",\r\n    \"exit_status\": 1\r\n  },\r\n  \"AlternatingLayers\": {\r\n    \"status\": \"compiled\",\r\n    \"exit_status\": 0,\r\n    \"axiom_audit\": \"passed\"\r\n  },\r\n  \"RowReplacement\": {\r\n    \"status\": \"compiled\",\r\n    \"exit_status\": 0,\r\n    \"axiom_audit\": \"passed\"\r\n  },\r\n  \"AdaptiveRowReplacement\": {\r\n    \"status\": \"compiled\",\r\n    \"exit_status\": 0,\r\n    \"axiom_audit\": \"passed\"\r\n  }\r\n}\r\n"}, "prior-recovery-status.json": {"bytes": 22, "sha256": "40856fa0455b8c247b3bee47720e1996f63abae0c39b88cf26a615c823bbe2a5", "utf8": "{\r\n  \"errors\": []\r\n}\r\n"}, "source-manifest.json": {"bytes": 2234, "sha256": "1724345457e55fdfc74f47d3b3f26ec4e833f8554cfcd6bdacffdee2f882e76c", "utf8": "[\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/verification_inputs/Erdos86.erdos_86.R2.lean\",\r\n    \"compiled_path\": \"OMAReductions/R_Erdos86_erdos_86_R2.lean\",\r\n    \"git_blob\": \"209a0b86384547bb6285d239afe6b11b314ab2cb\",\r\n    \"sha256\": \"486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be\",\r\n    \"bytes\": 59131\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/verification_inputs/CubeFaceBridge.lean\",\r\n    \"compiled_path\": \"CubeFaceBridge.lean\",\r\n    \"git_blob\": \"a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede\",\r\n    \"sha256\": \"fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891\",\r\n    \"bytes\": 3580\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/bridges/EmptySquare.lean\",\r\n    \"compiled_path\": \"EmptySquare.lean\",\r\n    \"git_blob\": \"67d86a8587ae324c9c27cb26c3ad6b111e5ba5eb\",\r\n    \"sha256\": \"ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc\",\r\n    \"bytes\": 9312\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/bridges/AlternatingLayers.lean\",\r\n    \"compiled_path\": \"AlternatingLayers.lean\",\r\n    \"git_blob\": \"e206231c370da726418e5169363300e783fc5347\",\r\n    \"sha256\": \"57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1\",\r\n    \"bytes\": 5470\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/bridges/RowReplacement.lean\",\r\n    \"compiled_path\": \"RowReplacement.lean\",\r\n    \"git_blob\": \"337038544bccea1c173294cef1eaf6f1e6645520\",\r\n    \"sha256\": \"92b135640f6b57124566125ef082d8593be260816ed62a0ac0ca5c575dd97cf5\",\r\n    \"bytes\": 7543\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/bridges/AdaptiveRowReplacement.lean\",\r\n    \"compiled_path\": \"AdaptiveRowReplacement.lean\",\r\n    \"git_blob\": \"5febecfe04c60806fd82586219816025e8596f38\",\r\n    \"sha256\": \"f01ddaba974a47b84787e06d49079fa347c539e9929be11f4b15d613dc346f77\",\r\n    \"bytes\": 8714\r\n  },\r\n  {\r\n    \"repository_path\": \"research/math-fleet/workers/w58/bridges/TranscriptLikelihoodDebt.lean\",\r\n    \"compiled_path\": \"TranscriptLikelihoodDebt.lean\",\r\n    \"git_blob\": \"5096fb805ef31de8829e0a75fe1bd93edb7d7bef\",\r\n    \"sha256\": \"035ce515c3aa5b42b6f3079ad4d34c05dc8214b6a223990c206ad1ba4e1d88d6\",\r\n    \"bytes\": 2194\r\n  }\r\n]\r\n"}}, "root_verified": false, "run_attempt": 1, "run_id": 48230934459, "verification_commit": "e007146b575453c52efe27f6577d1246323e54a2"}
+2026-12-09T14:43:25.0439175Z W58_CURRENT_RECEIPT_END
+2026-12-09T14:43:25.1554135Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T14:43:25.1554702Z with:
+2026-12-09T14:43:25.1555048Z   name: w58-portable-kernel-e007146b575453c52efe27f6577d1246323e54a2-1
+2026-12-09T14:43:25.1555487Z   path: D:\a\_temp/w58-kernel-receipts/
+2026-12-09T14:43:25.1555803Z   if-no-files-found: warn
+2026-12-09T14:43:25.1556072Z   retention-days: 30
+2026-12-09T14:43:25.1556348Z   compression-level: 6
+2026-12-09T14:43:25.1556596Z   overwrite: false
+2026-12-09T14:43:25.1556857Z   include-hidden-files: false
+2026-12-09T14:43:25.1557126Z env:
+2026-12-09T14:43:25.1557349Z   PYTHONUTF8: 1
+2026-12-09T14:43:25.1557594Z ##[endgroup]
+2026-12-09T14:43:25.7785598Z (node:6888) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T14:43:25.7786832Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T14:43:25.8017939Z With the provided path, there will be 64 files uploaded
+2026-12-09T14:43:25.8023559Z Artifact name is valid!
+2026-12-09T14:43:25.8025066Z Root directory input is valid!
+2026-12-09T14:43:26.2457566Z Beginning upload of artifact content to blob storage
+2026-12-09T14:43:26.3460561Z (node:6888) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T14:43:26.6132851Z Uploaded bytes 36938
+2026-12-09T14:43:26.6720741Z Finished uploading artifact content to blob storage!
+2026-12-09T14:43:26.6721701Z SHA256 digest of uploaded artifact zip is 546bf44085b416395f129dacb39ea979b61b0e257c8cbd6ce6cccc67dcb70e3f
+2026-12-09T14:43:26.6724397Z Finalizing artifact upload
+2026-12-09T14:43:27.0521038Z Artifact w58-portable-kernel-e007146b575453c52efe27f6577d1246323e54a2-1.zip successfully finalized. Artifact ID 16297104953
+2026-12-09T14:43:27.0523115Z Artifact w58-portable-kernel-e007146b575453c52efe27f6577d1246323e54a2-1 has been successfully uploaded! Final size is 36938 bytes. Artifact ID is 16297104953
+2026-12-09T14:43:27.0539749Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48230934459/artifacts/16297104953
+2026-12-09T14:43:27.0997654Z Post job cleanup.
+2026-12-09T14:43:27.2835776Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T14:43:27.3191712Z git version 2.56.1.windows.2
+2026-12-09T14:43:27.3252489Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\dbd6113e-d8da-497f-9147-c817e1354a09\.gitconfig'
+2026-12-09T14:43:27.3279169Z Temporarily overriding HOME='D:\a\_temp\dbd6113e-d8da-497f-9147-c817e1354a09' before making global git config changes
+2026-12-09T14:43:27.3280324Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T14:43:27.3290973Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T14:43:27.3684691Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:43:27.4065585Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:43:28.0689135Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:43:28.1071469Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:43:28.6553435Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:43:28.6918810Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:43:29.3079681Z Post job cleanup.
+2026-12-09T14:43:29.4907453Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T14:43:29.5247044Z git version 2.56.1.windows.2
+2026-12-09T14:43:29.5305829Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\b078eaa0-c2ea-47a2-948b-6b5f26817d87\.gitconfig'
+2026-12-09T14:43:29.5327454Z Temporarily overriding HOME='D:\a\_temp\b078eaa0-c2ea-47a2-948b-6b5f26817d87' before making global git config changes
+2026-12-09T14:43:29.5328759Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T14:43:29.5338705Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-09T14:43:29.5718057Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T14:43:29.6102280Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T14:43:30.1448675Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T14:43:30.1810988Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T14:43:30.7366376Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T14:43:30.7737567Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T14:43:31.3538557Z Cleaning up orphan processes
+2026-12-09T14:43:31.3745293Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

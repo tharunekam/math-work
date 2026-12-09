@@ -22,7 +22,9 @@ theorem triangular_pointwise (u w theta alpha : ℝ)
     calc
       _ = u * (1 / (w + 1) * (w + 1)) * (w + 1) -
           w * (1 / (w + 1) * (w + 1)) ^ 2 := by ring
-      _ = _ := by simp [hm]
+      _ = _ := by
+        rw [hm]
+        ring
   have hs := mul_le_mul_of_nonneg_right (hcap _ ht0 ht1) (sq_nonneg (w + 1))
   rw [he] at hs
   apply (div_le_iff₀ hd).2

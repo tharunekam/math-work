@@ -34,7 +34,7 @@
     "verified_checkpoint": "59300d8bfa2f805374dbea6b3d89f41241e19ea6",
     "resume_from": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T1336Z-cofinal-release-donors-handoff.json",
     "next_obligation": "Unrestricted CofinalSparseWitnesses; donor concentration for uniquely witnessed edges is not control of detour-rich edges.",
-    "next_research": "Use conditional block budget to search for positive-gain block modifications of price optimizers; recover pending compiler outputs. CofinalSparseWitnesses remains open.",
+    "next_research": "Rerun direct TranscriptLikelihoodDebt rewrite/ring repair; adaptive geometry now kernel checked. Seek a positive average block gain under cofinal priced stability.",
     "acquisition": "Recovered expired generation 13 via guarded registry claim 477c559ec1583cb2155d2087a0860687375d8691; exact readback; specialized planner claim replay with both registry Git blob IDs validated.",
     "research_objective": "Prove CofinalSparseWitnesses or narrow an unrestricted construction. Check actual CI receipts, repair direct diagnostics, renew the live official assignment.",
     "latest_research": {
@@ -459,8 +459,8 @@
         "job_id": 148054265995,
         "stage": "e007146b575453c52efe27f6577d1246323e54a2",
         "branch": "verify/w58-portable-kernel-20261206",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "root_verified": false,
         "kind": "Lean",
         "pins": {
@@ -474,7 +474,41 @@
         "workflow_blob": "0f24aee1fde79215d034895a00dbac89fd249c65",
         "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
         "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-        "toolchain": "leanprover/lean4:v4.33.1"
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "module_status": {
+          "EmptySquare": {
+            "status": "compiled",
+            "exit_status": 0,
+            "axiom_audit": "passed"
+          },
+          "TranscriptLikelihoodDebt": {
+            "status": "compiled",
+            "exit_status": 1
+          },
+          "AlternatingLayers": {
+            "status": "compiled",
+            "exit_status": 0,
+            "axiom_audit": "passed"
+          },
+          "RowReplacement": {
+            "status": "compiled",
+            "exit_status": 0,
+            "axiom_audit": "passed"
+          },
+          "AdaptiveRowReplacement": {
+            "status": "compiled",
+            "exit_status": 0,
+            "axiom_audit": "passed"
+          }
+        },
+        "audited_declarations": 16,
+        "receipt": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48230934459-recovered-20261209.json",
+        "audit": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48230934459-independent-audit.json",
+        "raw_log": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48230934459-job.log",
+        "artifact": 16297104953,
+        "artifact_digest": "sha256:546bf44085b416395f129dacb39ea979b61b0e257c8cbd6ce6cccc67dcb70e3f",
+        "diagnostic": "TranscriptLikelihoodDebt.lean:25:15: error: unsolved goals\nu w theta alpha : ℝ\nhw : 0 ≤ w\nha : alpha = 1 + theta - 2 * u + w\nhcap : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → u * t - w * t ^ 2 ≤ (1 + theta) / 4\nhd : 0 < w + 1\nht0 : 0 ≤ 1 / (w + 1)\nht1 : 1 / (w + 1) ≤ 1\nhm : 1 / (w + 1) * (w + 1) = 1\n⊢ u * ((w + 1)⁻¹ * (w + 1)) * (w + 1) - w * ((w + 1)⁻¹ * (w + 1)) ^ 2 = u * (w + 1) - w\nTranscriptLikelihoodDebt.lean:25:24: error: This simp argument is unused:\n  hm\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'MathFleet.W58.TranscriptLikelihoodDebt.triangular_pointwise' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleet.W58.TranscriptLikelihoodDebt.triangular_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+        "repair_candidate": "research/math-fleet/workers/w58/bridges/TranscriptLikelihoodDebt.lean"
       },
       "48230971326": {
         "run_id": 48230971326,
