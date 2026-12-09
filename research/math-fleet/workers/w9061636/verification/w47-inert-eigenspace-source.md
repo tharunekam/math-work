@@ -1,0 +1,1 @@
+The source `CMInertiaSubspace.lean` is reused byte-for-byte from W47's original file at `research/math-fleet/workers/w47/runs/beal-cm-assist/CMInertiaSubspace.lean`, commit `731ebeb400112118d15f4a2f6ca09bc89cfb45da`, blob `d9d2eef6ec5eb3e2c99985733e74880aa4881f3e`. W9061636 combines it with the elliptic tame/wild point-group identities in `ThreeWildCMExclusion.lean`.
