@@ -1,0 +1,24 @@
+from pathlib import Path
+import hashlib
+
+payload = """/8OYUmJgTxJ/ldDaOiN/74za4xN6ieG+eT5NR7m1+nHY+XTQqiZ1KiNhv3OTdkjsd8SXGCY5wyJHmvfrKHm3XecFF3av3+ldZEjm
+seG1GCav9fTudIZjLy9+P091f19QwUEsx2tzLuryimDtiM76uMeaYTsGMT4waKdF9HRZHybp9TtmM9DY8DKJo9fqNW7XErfaPcjv
+sYcgEu05xggPdfHskuR3BBT3G7jiekG/U/eg27HA919LdQKnV8hd0EvpcowhJ6FhlDlsyG4PX4gw+gZeO+Rb2mNXTHcPgxf4h0n1
+Xg8rjd9+fP3V7hFe1EeGNs97PV0VO+y0t4WBeC/E4hnCTfsU+hCM2FCbPR2bYvZKe5vn9xtvL2O1Y4q/hrOw7xwkLCZtET/dIQjR
+N/Dl9OI+Mr4pmhjC44GSSZu/Ztw+MO/VDNywsRzGwFt4iNvL7YTOgXu4YJtKLvOMMy3n1QH0wZ54lX1Bte1T6kVpA4OZRAaHDw5i
+JqxNJ3L2zOiVgcDsn0pL22G+a1avtT/4vaR0U7H1dcZ/oF7b5hLjHeZ33U6CD3RY8PtZ072GMck1jjmcQ0WcVn/7DnXkgEXoCMuP
+v0bP8r6RnpW8rOX6hxKQXkcA5POj+QMZohrr66dguimw/SGK7aP3w9ezRqc/a2wZoxv1EVh8/yu8S5njHOpeuldMpND0Lv+rr89v
+ELr/XF/v7kPnFonB917QXfx+UfOmsc4InGGH2eq6XdW99vitF7JL9KFQkaHxezqPicLXnjy44au5fi9x3rTPe7owH71alumHzkE/
+o6fJD4zzfHYgO/AOcokhEajpIur2mxn7Cpu1Ex9qs96hTYnBFeL2hDpt7q8tB3W9Zhz28zYxZU7DR4gdJnR2I37bcZ7/ggU77Od2
+0bCE+f0tYd15zFi73LnHw+nVNpewl6j51ZEPbXqC18vCEvYyyVKkr66DGpZ6/yD+Ejrt53KH6KCv3ZReVhmTdBjOdtFryXin0zU7
+UIeJegGWax5nNT1IgtfuU7TPM6EP8gTtc+zl4hqYHq5G2qbXSs8s3O/Z9KJNJ+p1AOCakQANF8fgUFPz4Qdfr8+iEn6N6yY71HWz
+Ze3bTgQOoPrJS64y7TlIeqGZ6adlBLwm7LXiaueMwgNV6Lifp7jTTe6SV7vQeQdm00p6hf+EplO7zi9D59VjTQ4/pGhPpNHrAI2Z
+C9448+sRmRCy3kEvrE9aCub0Ol6mGMouU4zbJ+DAzHvoH844DWGhIzFDP2Xa7ZapD0PwNuexIOie0j5/q3ZHOaeXBaeZnsY5ND2N
+Jhe0uQG04VDcuRvT5/8DYkYHbEw8AgA=""".replace("\n", "")
+assert len(payload) == 1332
+assert hashlib.sha256(payload.encode("ascii")).hexdigest() == "f190362bd78269108e67f7e690b905f5fb1ef8bb2220ad00a502457667f2f6f4"
+folder = Path("/tmp/w50-c11-transfer")
+folder.mkdir(parents=True, exist_ok=True)
+path = folder / "part-11.b64"
+path.write_text(payload, encoding="ascii")
+print("Verified capsule part 11", path, len(payload))
