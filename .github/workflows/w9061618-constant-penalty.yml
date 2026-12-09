@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w9061618-constant-penalty.yml
       - research/math-fleet/workers/w9061618/research/E39ConstantPenalty.lean
+      - research/math-fleet/workers/w9061618/research/E39ActiveScales.lean
+      - research/math-fleet/workers/w9061618/verification/test-active-scale-barrier.js
       - research/math-fleet/workers/w9061618/verification/check-constant-penalty.py
       - research/math-fleet/workers/w9061618/verification/test-prime-height-envelopes.js
 permissions:
@@ -30,6 +32,7 @@ jobs:
             /research/math-fleet/workers/w9061618/research/
             /research/math-fleet/workers/w9061618/verification/check-constant-penalty.py
             /research/math-fleet/workers/w9061618/verification/test-prime-height-envelopes.js
+            /research/math-fleet/workers/w9061618/verification/test-active-scale-barrier.js
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: formal
@@ -59,6 +62,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Replay 302400 octave height pairs across exact label schedules
         run: node harness/research/math-fleet/workers/w9061618/verification/test-prime-height-envelopes.js
+      - name: Independently test 752500 active-volume ratios
+        run: node harness/research/math-fleet/workers/w9061618/verification/test-active-scale-barrier.js
       - name: Compile and audit the constant-penalty prime schedule
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061618/verification/check-constant-penalty.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
