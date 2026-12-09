@@ -4359,7 +4359,7 @@
     "root": "IN_PROGRESS"
   },
   "cylinder_entropy_corruption": {
-    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_V8_BIGINT_AUDIT_NOT_LEAN",
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_V8_AND_NATIVE_NODE_BIGINT_AUDIT_NOT_LEAN",
     "proof": "erdos711/prime-widths/phase-entropy/CylinderEntropyCorruption.md",
     "proof_commit": "3e3af0ea697c2ead48768f1f6ffcfe2a3b2cc886",
     "proof_blob": "7c25989fef543ef8917ae7cc0f6bb2226d787546",
@@ -4384,8 +4384,15 @@
       "nontrivialProbabilityChecks": 2,
       "failures": 0
     },
-    "replay": "Two exact V8 BigInt runs matched; independently fetched immutable checker and executed it in V8, exact counts matched archived receipt. Remote proof/checker/receipt UTF-8 exact readback. Direct raw GitHub DNS unavailable, no local Node replay or Lean verdict.",
-    "root_proved": false
+    "replay": "Two exact V8 BigInt runs matched; independently fetched immutable checker and executed it in V8; two local native Node v22.16.0 runs of reconstructed source with identical remote Git blob hash produced byte-identical stdout matching the archived counts. Remote proof/checker/receipt UTF-8 exact readback. No Lean verdict.",
+    "root_proved": false,
+    "native_replay": {
+      "path": "erdos711/prime-widths/phase-entropy/cylinder-entropy-node-replay.json",
+      "commit": "b028305c40a64a94412a25f294e77156cd40177b",
+      "blob": "d857cdadcd07ca2c5baaccbe28d1aff5f60de2d4",
+      "source_sha256": "162489f70ddd80774c25e7838a243e0249f55dbfc577c2d319819efecfd17265",
+      "stdout_sha256": "d32c1b32e5dde2fb217c5447464da5efdfe02ce203ba17178290a136eb5803df"
+    }
   },
   "latest_cylinder_entropy_publication": {
     "date_utc": "2026-12-09",
