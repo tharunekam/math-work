@@ -23,7 +23,7 @@ theorem fibonacci_rank (q : ℕ) (hq : q ≠ 0) :
       ⟨Nat.gcd_pos_of_pos_right n spec.1,common⟩
     exact Nat.gcd_eq_right_iff_dvd.mp (Nat.le_antisymm (Nat.gcd_le_right n spec.1) smallest)
   · intro hr
-    exact dvd_trans spec.2 (Nat.fib_dvd hr)
+    exact dvd_trans spec.2 (Nat.fib_dvd r n hr)
 
 #print axioms fibonacci_rank
 end A154258.MaximumCommonPrime
