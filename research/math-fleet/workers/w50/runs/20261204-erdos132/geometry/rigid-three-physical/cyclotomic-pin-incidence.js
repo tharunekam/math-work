@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {grade}=require('./quadratic-pin-incidence.js');
 function field(h){
- const table={4:[1,0,1],5:[1,1,1,1,1],6:[1,-1,1],7:[1,1,1,1,1,1,1],24:[1,0,0,0,-1,0,0,0,1],12:[1,0,-1,0,1],18:[1,0,0,-1,0,0,1]};
+ const table={1:[-1,1],2:[1,1],4:[1,0,1],5:[1,1,1,1,1],6:[1,-1,1],7:[1,1,1,1,1,1,1],24:[1,0,0,0,-1,0,0,0,1],12:[1,0,-1,0,1],18:[1,0,0,-1,0,0,1]};
  const phi=table[h].map(BigInt),d=phi.length-1,gg=(a,b)=>b?gg(b,a%b):a<0n?-a:a;
  function make(v,n=1n){
   assert(n!==0n);v=v.slice();
