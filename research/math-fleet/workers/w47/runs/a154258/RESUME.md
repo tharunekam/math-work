@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Sun full native replay and scoped queue retirement
+
+The source-authenticated Windows replay 48299858886 is running as job 148288937517. All 365 input guards, the three-run retirement step and numeric certificate replays succeeded. Exact run readbacks confirm the authorized queued pilots 48273337466, 48280095163 and 48281428475 were cancelled at 12:17 UTC. Complete 352-module theorem compilation remains pending. The exact retirement readback is archived under `shift-collisions/minimum-modulus/native-48296090170/retirement-readback.json`.
+
+The three Beal modules at cd7ae5256e7b618116cf138b8fbd61c3808fb3fa have a source-pinned mathematical and API review covering the conjugate ideal pair, actual finite divisor degree and principal boundary pole formula. Their seven requested native reports remain pending.
+
+
 ## Clean foundational native reports and full replay
 
 The repaired Windows run `48296090170` compiled `FiniteDivisibilityProfiles`, `FiniteCoverCertificates`, `TenFactorSampleValues`, and `TenFactorSampleCollisions` with exit status zero. All 27 requested theorem identities were recovered from the complete native stdout and their axiom sets are contained in `propext`, `Classical.choice`, and `Quot.sound`.

@@ -10378,7 +10378,7 @@
     "native_baseline_run": 48273337466
   },
   "sun_complete_odd_prime_native": {
-    "status": "QUEUED",
+    "status": "SUPERSEDED_CANCELLED",
     "run": 48280095163,
     "source_pin": "e0b16722d00e2892bd00d7f70830390c4c4652ca",
     "workflow_commit": "d2d71df25e55e28c7a855ff48d15370b291206ed",
@@ -10386,7 +10386,9 @@
     "axiom_audits_pending": 7726,
     "diagnostic_modules": 19,
     "compiler_budget_seconds": 14400,
-    "preserved_baseline": 48273337466
+    "preserved_baseline": 48273337466,
+    "replacement_run": 48299858886,
+    "cancelled_at": "2026-12-09T12:17:10Z"
   },
   "sun_ten_factor_arithmetic_application": {
     "observed_utc": "2026-12-09 10:18:27 UTC",
@@ -10417,7 +10419,7 @@
     "new_audits_pending": 6
   },
   "sun_ten_factor_optimality": {
-    "status": "NATIVE_QUEUED",
+    "status": "SUPERSEDED_NATIVE_RUN_CANCELLED",
     "run": 48281428475,
     "source_commit": "f0a238cb3878111698bc7eb92df49a419e7a6c6f",
     "workflow_commit": "f23d35b67bab5c2b9c931d3dde8e63f08ba01427",
@@ -10429,7 +10431,9 @@
       48254702567,
       48273337466,
       48280095163
-    ]
+    ],
+    "replacement_run": 48299858886,
+    "cancelled_at": "2026-12-09T12:17:14Z"
   },
   "actual_closed_torsion_and_geometric_principality": {
     "timestamp_utc": "2026-12-09 10:28:58 UTC",
@@ -10623,9 +10627,9 @@
     "finite_verified_upper_endpoint": 30000000
   },
   "sun_windows_ten_factor_optimality_native": {
-    "status": "QUEUED",
+    "status": "IN_PROGRESS",
     "run": 48299858886,
-    "job": null,
+    "job": 148288937517,
     "run_url": "https://github.com/tharunekam/math-work/actions/runs/48299858886",
     "workflow_commit": "7a391e023632e8c666e79e05d4b207e367335978",
     "workflow_path": ".github/workflows/w47-sun-ten-factor-optimality-windows.yml",
@@ -10648,13 +10652,13 @@
     "proven_installer_run": 48229763691,
     "preserved_runs": [
       48254702567,
-      48273337466,
-      48280095163,
-      48281428475,
-      48284908744
+      48284908744,
+      48244923753,
+      48253602805,
+      48295169160
     ],
     "workflow_sha256": "c61e6c8f90308d19577e8810ce040986e964e9b026bed601b915000421e2a5ed",
-    "observed_at_utc": "2026-12-09 12:16:57 UTC",
+    "observed_at_utc": "2026-12-09 12:22:01 UTC",
     "command": "<authenticated lake.exe> env <authenticated lean.exe> -j2 -M6800 -DwarningAsError=true -o .lake/build/lib/lean/<module>.olean <module>.lean",
     "checkpoint": "Each accepted module and its companion files is preserved with source blob, compiler identity, Mathlib pin and SHA256.",
     "workflow_readback_exact": true,
@@ -10715,7 +10719,41 @@
       ],
       "review_archive": "359e0ed0217107cd5946345649eeb2dbcd96306a",
       "helper_blob": "cf5b65dbb20c850c51a21599af5baef7cbd76c7f",
-      "status": "Staged in the fresh replay after source authentication. Execution pending."
+      "status": "All three exact previously queued pilots are cancelled. Each exact run readback matches the authorized head and branch.",
+      "native_step": "Retire only the three exact superseded pilots that remain queued",
+      "native_step_conclusion": "success",
+      "cancelled": [
+        {
+          "id": 48273337466,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_sha": "9ef25173ceac8e700b0ac8d80993dff5adc6c1cc",
+          "head_branch": "verification/w47-windows-40-digit-shell-pilot",
+          "path": ".github/workflows/w47-sun-finite-cover-kernel-pilot.yml",
+          "updated_at": "2026-12-09T12:17:06Z",
+          "html_url": "https://github.com/tharunekam/math-work/actions/runs/48273337466"
+        },
+        {
+          "id": 48280095163,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_sha": "d2d71df25e55e28c7a855ff48d15370b291206ed",
+          "head_branch": "verification/w47-sun-complete-prime-capture",
+          "path": ".github/workflows/w47-sun-complete-prime-capture.yml",
+          "updated_at": "2026-12-09T12:17:10Z",
+          "html_url": "https://github.com/tharunekam/math-work/actions/runs/48280095163"
+        },
+        {
+          "id": 48281428475,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_sha": "f23d35b67bab5c2b9c931d3dde8e63f08ba01427",
+          "head_branch": "verification/w47-sun-complete-prime-capture",
+          "path": ".github/workflows/w47-sun-ten-factor-optimality.yml",
+          "updated_at": "2026-12-09T12:17:14Z",
+          "html_url": "https://github.com/tharunekam/math-work/actions/runs/48281428475"
+        }
+      ]
     }
   },
   "actual_global_real_correspondence": {

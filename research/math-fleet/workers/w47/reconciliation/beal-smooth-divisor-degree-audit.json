@@ -1,0 +1,83 @@
+{
+  "reviewed_at_utc": "2026-12-09 12:22:01 UTC",
+  "source_commit": "cd7ae5256e7b618116cf138b8fbd61c3808fb3fa",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "status": "STATIC_REVIEW_COMPLETE_NATIVE_PENDING",
+  "source_files": [
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveSmoothPointPair.lean",
+      "sha256": "67d3621b3ca06692e19d69f84bd00ef6c9f3802d78905aa0bd2f6593987ca1c2",
+      "requested_axiom_reports": [
+        "conjugate_pair_of_unit_difference",
+        "smooth_point_conjugate_pair"
+      ]
+    },
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveSmoothDivisorDegree.lean",
+      "sha256": "c233e9a2aa6ff766cd30392dbc5de903570294bbbdf6309544dcedf0b9d6c048",
+      "requested_axiom_reports": [
+        "ideal_conjugate_norm_degree",
+        "smooth_finite_zeros_eq_norm_degree"
+      ]
+    },
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveOddPrincipalPoles.lean",
+      "sha256": "0f2572997d84041494a2f660f51f581455004b3507b35b30839e0ccc4c39f1ed",
+      "requested_axiom_reports": [
+        "odd_star_preserves_pole",
+        "odd_regular_function_pole",
+        "odd_principal_boundary_degree"
+      ]
+    }
+  ],
+  "mathematical_findings": [
+    "Conjugate ideal multiplication covers the derivative-unit case and the ordinate-unit case. In the latter, z*w=t*b gives one inclusion and the unit w-z recovers t in the product for the reverse inclusion.",
+    "The ideal norm induction retains multiplicities in normalizedFactors. Algebraic closedness identifies every maximal ideal with a geometric point, and the smooth point pair contributes one monic linear factor per prime occurrence.",
+    "Ideal.mem_normalizedFactors_iff yields M.IsPrime and I <= M. The nonzero I condition excludes M=bottom, enabling M.IsMaximal.",
+    "For a principal ideal, algebraMap_norm_eq_mul_star gives equality with the span of the quadratic norm. Equality of the two principal ideals yields polynomial divisibility in both directions by applying QuadraticAlgebra.re to the actual divisor equation.",
+    "The forward degree inequality uses nonzero norm. The backward degree inequality uses the monic factor's nonzero condition. The orientation of both principal-ideal rewrites and both natDegree_le_of_dvd applications matches the target degree equality.",
+    "The pole proof separates real and imaginary summands by their even and odd integer pole weights. Their values cannot coincide because e>0. Hyperelliptic conjugation therefore preserves the valuation.",
+    "The norm has valuation twice that of the function. Nonzero norm and the negative abscissa calculation make that value finite, and cancellation in integers gives minus e times norm degree. Substitution of the finite divisor degree gives the claimed principal boundary identity."
+  ],
+  "pinned_api_evidence": [
+    {
+      "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+      "declarations": [
+        "Ideal.mem_normalizedFactors_iff",
+        "Ideal.prod_normalizedFactors_eq_self"
+      ],
+      "detail": "The first returns p.IsPrime and I <= p for nonzero I. The second returns the product of normalizedFactors I equal to I."
+    },
+    {
+      "path": "Mathlib/Algebra/Polynomial/Degree/Domain.lean",
+      "declarations": [
+        "Polynomial.natDegree_le_of_dvd"
+      ],
+      "detail": "Arguments are p divides q and q nonzero, concluding natDegree p <= natDegree q."
+    },
+    {
+      "path": "Mathlib/Algebra/QuadraticAlgebra/Basic.lean",
+      "declarations": [
+        "QuadraticAlgebra.algebraMap_norm_eq_mul_star",
+        "QuadraticAlgebra.norm_mem_nonZeroDivisors_iff"
+      ],
+      "detail": "The norm maps to a*star a. Regularity of the norm is equivalent to regularity of a."
+    },
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveGenericOddPoints.lean",
+      "declarations": [
+        "maximal_is_point"
+      ],
+      "detail": "Uses Field and IsAlgClosed, returning v^2=P.eval u and M=pointIdeal P u v."
+    },
+    {
+      "path": "research/math-fleet/workers/w9061636/lean/FiveOddBoundaryValuations.lean",
+      "declarations": [
+        "negative_polynomial_value"
+      ],
+      "detail": "For coefficient valuation zero and negative X valuation m, gives m*natDegree of a nonzero polynomial."
+    }
+  ],
+  "additional_static_defects": [],
+  "native_acceptance": "Pending for these three exact sources."
+}
