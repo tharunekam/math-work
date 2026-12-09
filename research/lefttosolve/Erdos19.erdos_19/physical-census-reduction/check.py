@@ -71,6 +71,15 @@ visit("E19SpokeNormalization")
 assert len(modules) == 38
 hole = source("E19HolePaletteLower").read_bytes()
 assert hashlib.sha1(b"blob " + str(len(hole)).encode() + b"\0" + hole).hexdigest() == "31658008a7cb5e9442ebb68bb86fc2248506305a"
+standalone = root / "standalone-result" / "E19StandaloneInterface.lean"
+shutil.copyfile(standalone, formal / standalone.name)
+standalone_out = run("standalone-interface", [native/"lake.exe", "env", native/"lean.exe", "-j1",
+                     "-DElab.async=false", "-DwarningAsError=true", "--json", standalone.name], formal)
+messages = [json.loads(line) for line in standalone_out.splitlines() if line.strip()]
+assert len(messages) == 1 and messages[0]["severity"] == "information"
+report = re.fullmatch(r"'E19RegisteredPalette\.classified_H3' depends on axioms: \[([^\]]+)\]", messages[0]["data"])
+assert report and set(report[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
+assert not (evidence/"standalone-interface.stderr").read_bytes()
 reports = []
 for module in modules:
     folder = source(module).parent
