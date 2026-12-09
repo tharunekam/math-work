@@ -1,0 +1,34 @@
+name: W50 native six-core nine-site batch
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-six-core-batch-request.json'
+      - '.github/workflows/w50-six-core-nine-batch.yml'
+permissions:
+  contents: read
+jobs:
+  exact-case:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        id: [16801, 16804, 16805, 16806, 16807, 16808, 16809, 16810, 16811, 16812, 16854, 16855, 16858, 16861, 16863, 16868, 16869, 16870, 16875, 16876, 16881, 16882, 16883, 16884, 16886, 16887, 16889, 16890, 16891, 16892, 16893, 16894, 16895, 16896, 16897, 16898, 16899, 16900, 16901, 16902, 16903, 16940, 17252, 17253, 17265, 17269, 17317, 17318]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-six-core-ci-runner.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-six-core-batch-request.json
+      - name: Check all root-spoke ranges and the joint observer conditions
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          node native-six-core-ci-runner.cjs ${{ matrix.id }}
