@@ -90,7 +90,8 @@ smoothness hypotheses over any algebraically closed field of odd
 characteristic. -/
 theorem split_odd_dedekind {k:Type*} [Field k] [IsAlgClosed k] (two:(2:k)≠0)
     (E:Fin 5→k) (inj:Function.Injective E) :
-    IsDedekindDomain (doubleCover (∏j:Fin 5,X-C (E j))) := by
+    IsDedekindDomain
+      (doubleCover (Finset.univ.prod (fun j : Fin 5 => X - C (E j)))) := by
   classical
   let P : k[X] := Finset.univ.prod (fun j : Fin 5 => X - C (E j))
   have deg:P.natDegree=5:=by

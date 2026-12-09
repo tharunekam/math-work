@@ -26,10 +26,20 @@ theorem point_ideal_conjugate {R : Type*} [CommRing R] (P : R[X]) (u v : R) :
     (pointIdeal P u v).map (starRingEnd (doubleCover P)) = pointIdeal P u (-v) := by
   have ordinate : starRingEnd (doubleCover P) (ycoord P - scalar P v) =
       -(ycoord P + scalar P v) := by
-    apply QuadraticAlgebra.ext <;> simp [ycoord, scalar]
+    change star (ycoord P - scalar P v) = -(ycoord P + scalar P v)
+    apply QuadraticAlgebra.ext
+    · change (0 - C v) + 0 * (1 - 0) = -(0 + C v)
+      ring
+    · change -(1 - 0 : R[X]) = -(1 + 0)
+      ring
   have abscissa : starRingEnd (doubleCover P) (xcoord P - scalar P u) =
       xcoord P - scalar P u := by
-    apply QuadraticAlgebra.ext <;> simp [xcoord, scalar]
+    change star (xcoord P - scalar P u) = xcoord P - scalar P u
+    apply QuadraticAlgebra.ext
+    · change (X - C u) + 0 * (0 - 0) = X - C u
+      ring
+    · change -(0 - 0 : R[X]) = 0 - 0
+      ring
   simp only [pointIdeal, Ideal.map_sup, Ideal.map_span, Set.image_singleton,
     ordinate, abscissa, Ideal.span_singleton_neg, map_neg, sub_neg_eq_add]
 
@@ -49,13 +59,14 @@ theorem point_product_conjugate_pair {R k ι : Type*}
     [CommRing R] [Field k] [CharP k 5] [Fintype ι]
     (q : R →+* k) [IsLocalHom q] (P : R[X]) (model : P.map q = X ^ 5 - X)
     (u v : ι → R) (points : ∀ j, (v j) ^ 2 = P.eval (u j)) :
-    let I := ∏ j : ι, pointIdeal P (u j) (v j)
+    let I := Finset.univ.prod (fun j : ι => pointIdeal P (u j) (v j))
     I * I.map (starRingEnd (doubleCover P)) =
-      Ideal.span {algebraMap R[X] (doubleCover P) (∏ j : ι, X - C (u j))} := by
+      Ideal.span {algebraMap R[X] (doubleCover P) (Finset.univ.prod (fun j : ι => X - C (u j)))} := by
   classical
   dsimp only
-  have mapped : (∏ j : ι, pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P)) =
-      ∏ j : ι, (pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P)) :=
+  have mapped : (Finset.univ.prod (fun j : ι => pointIdeal P (u j) (v j))).map (starRingEnd (doubleCover P)) =
+      Finset.univ.prod (fun j : ι =>
+        (pointIdeal P (u j) (v j)).map (starRingEnd (doubleCover P))) :=
     map_prod (Ideal.mapHom (starRingEnd (doubleCover P))) _ _
   rw [mapped, ← Finset.prod_mul_distrib]
   simp_rw [point_ideal_conjugate_pair P _ _ (points _) (odd_derivative_unit q P model _)]
