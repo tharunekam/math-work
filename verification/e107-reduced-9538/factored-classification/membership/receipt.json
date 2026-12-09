@@ -1,0 +1,62 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "utc": "2026-12-09T00:55:14.923341+00:00",
+  "cases": 990,
+  "candidate_sha256": "beb025d50e57fe2386c443437081ffdd682de3be256e6454fa26b090c63c9300",
+  "results": [
+    {
+      "stage": "compile",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M620",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E107WordMembership.olean",
+        "E107WordMembership.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.423,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "kernel",
+      "argv": [
+        "leanchecker",
+        "E107WordMembership"
+      ],
+      "exit": 0,
+      "seconds": 6.044,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "axioms",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M620",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.466,
+      "output_sha256": "709c5077e3494df0e369cf848eccfaf252d7ac0e961ebe1a21d63c5f9ea34f38"
+    }
+  ],
+  "axiom_reports": [
+    "'OMA.E107CompactProof.validWords_ordered_product' does not depend on any axioms",
+    "'OMA.E107CompactProof.word_mem_of_allowed' depends on axioms: [propext, Quot.sound]"
+  ],
+  "sha256": {
+    "E107WordMembership.lean": "4ea80eb3f2e37b40048ebf3311d86c4cf570df071c58023ba538aecb00e30036",
+    "E107WordMembership.olean": "4ed7205b99ffa0167d8acbeb1830fcc45d4bc90c508e4d3759f588dc7e3c9667",
+    "word-membership.inc": "c9ec33848c6fb175998f54cada3e3366a55dc8ce1a6f713074f54e03d82cf0b1",
+    "product-input.json": "cb2ce495c6b4b9a76b42753598eb43701d8db2776ae8885509723630c41a9df2",
+    "Audit.lean": "70a23b6359336f6d2e2ff9a75303e28657a844a9176f45ee51bf82f796c67228",
+    "replay.py": "5fd1c2fe30ff627c53377914e117064dce99b0af7f34fd746c13025ca8752f54",
+    "make-product.py": "41636a6bd9f8790cf2f3f5b57b5b3964029178d5a41b4ed081f56838511823fa",
+    "product.inc": "7d9eb477bb19e8b2c423a8b3aeff415302b3671ca1bb421677ffaa9c68a1c30b"
+  }
+}

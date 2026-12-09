@@ -1,0 +1,5 @@
+# The 990 admissible sign choices
+
+The actual fourteen-sign encoding has fixed bits at indices 6 and 7. Each admissible word is exactly `256 * high + 64 + low`. The original table enumerates a Cartesian product of 33 legal high parts with 30 legal low parts, in that order. Lean proves equality of the entire ordered list without axioms. The lookup proof identifies the original `List.idxOf` index and recovers exactly the given unit literals at that index.
+
+The pinned native Lean 4.33.1 compiler accepted the private `classify` theorem in ExactClassify.lean with warnings treated as errors. Its axiom report contains only propext, Classical.choice and Quot.sound. Membership and index modules individually passed standalone kernel checking. The initial additional independent replay of the combined object exited 137 on the shared host. The classification candidate retains the original inputs, index calculation, and certificate. Canonical static lint passed. Full registered-target verification is tracked separately.
