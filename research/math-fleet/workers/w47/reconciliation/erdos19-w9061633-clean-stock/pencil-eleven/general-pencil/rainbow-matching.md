@@ -58,7 +58,7 @@ The single-spoke completion has one line and chromatic number one. With two spok
 
 ## Source and verification
 
-The accompanying RoundRobin.lean supplies the cyclic coloring, explicit odd-spoke and even-spoke matchings, the four-spoke finite case, perfect-matching coverage and disjointness, and the rainbow property. Its uniform existence theorem covers every spoke count except two. It also proves proper coloring of all completed-pencil intersections and the matching tip-star lower bound. All 21 public theorem audits await native elaboration. The all-$m$ construction is independently implemented by check.cjs.
+The accompanying RoundRobin.lean supplies the cyclic coloring, explicit odd-spoke and even-spoke matchings, the four-spoke finite case, perfect-matching coverage and disjointness, and the rainbow property. Its uniform existence theorem covers every spoke count except two. It also proves proper coloring of all completed-pencil intersections and the matching tip-star lower bound. The two-spoke exception has a separate four-color construction and a four-line clique lower bound. All 24 public theorem audits await native elaboration. The all-$m$ construction is independently implemented by check.cjs.
 
 The exact saved JavaScript replay checks 2,000,997 distinguished pairs over $3\leq m\leq2000$, every incident color at 10,302 tips over $1\leq m\leq101$, and 1,355,787 pairs of completed lines over $3\leq m\leq20$. Running node check.cjs reproduces replay.json.
 

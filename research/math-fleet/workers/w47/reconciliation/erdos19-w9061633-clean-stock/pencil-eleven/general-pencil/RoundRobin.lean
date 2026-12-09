@@ -569,7 +569,7 @@ theorem two_spokes_no_rainbow :
     ¬ ∃ lower upper : Fin 2 → Tip 1, RainbowMatching 1 lower upper := by
   decide +kernel
 
-def twoMarked (a b : Tip 1) : Prop :=
+abbrev twoMarked (a b : Tip 1) : Prop :=
   (a = 0 ∧ b = 1) ∨ (a = 2 ∧ b = 3)
 
 def twoColor (a b : Tip 1) : Fin 4 :=
