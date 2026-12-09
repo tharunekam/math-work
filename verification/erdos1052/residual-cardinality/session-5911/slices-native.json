@@ -1,0 +1,150 @@
+{
+  "session": "sess-20261209-0345-5911",
+  "inputs": {
+    "ResidualFiveSlices5911.lean": "c4f2673b6ba6dd4e6326d1bbbb767276ac16e7b2fc76c0e8afb59eec7ce00e97",
+    "ResidualFiveSlicesAudit5911.lean": "c698cecc99ad65feabb9ee9f63ff5ed1cef3544a5239e87feb092594b95024af",
+    "make-range-slices.py": "c3e6693d4c7678e907a77e983e2b2c700bff953b87ff74925b28ca7acc9f25f7"
+  },
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "started_utc": "2026-12-09T03:57:13.862160+00:00",
+      "seconds": 0.12,
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualFiveSlices5911.olean",
+        "ResidualFiveSlices5911.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:13.987109+00:00",
+      "seconds": 1.37,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "ResidualFiveSlicesAudit5911.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:15.356271+00:00",
+      "seconds": 2.07,
+      "exit": 0,
+      "stdout": "'ResidualEffectiveBound.joinSlices5911' depends on axioms: [propext]\n'ResidualEffectiveBound.finishSlices5911' does not depend on any axioms\n'ResidualEffectiveBound.isolatedSlice5911' depends on axioms: [propext]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixtureDefs.olean",
+        "SliceGlueFixtureDefs.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:17.433561+00:00",
+      "seconds": 1.07,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixturePart0.olean",
+        "SliceGlueFixturePart0.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:18.504931+00:00",
+      "seconds": 1.04,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixturePart4.olean",
+        "SliceGlueFixturePart4.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:19.547662+00:00",
+      "seconds": 0.89,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixturePart8.olean",
+        "SliceGlueFixturePart8.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:20.434798+00:00",
+      "seconds": 1.71,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixturePart12.olean",
+        "SliceGlueFixturePart12.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:22.145894+00:00",
+      "seconds": 0.99,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SliceGlueFixture.olean",
+        "SliceGlueFixture.lean"
+      ],
+      "started_utc": "2026-12-09T03:57:23.134328+00:00",
+      "seconds": 2.91,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ResidualFiveSlices5911"
+      ],
+      "started_utc": "2026-12-09T03:57:26.049213+00:00",
+      "seconds": 2.62,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
