@@ -1,5 +1,7 @@
 import SixSupport12Model
 import E19ColorTransport
+import E19PairBudget
+import E19SmallCore
 
 /-! A direct coloring of the six-line support-twelve case. The carrier has
 thirteen points. Each block, including every residual double, receives one
@@ -88,5 +90,26 @@ theorem six_twelve_colors (L : Family)
     obtain ⟨r,_,rfl⟩ := Finset.mem_image.mp ha
     exact Finset.mem_image.mpr ⟨row r,Finset.mem_image.mpr ⟨r,Finset.mem_univ _,rfl⟩,roweq r⟩
 
+/-- The six-large-block case of the registered twelve-support target, with its
+original obstruction to a five-coloring on the large blocks. -/
+theorem registered_six_twelve (L : Family)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ x y : Point, x ≠ y → ∃ b ∈ L, x ∈ b ∧ y ∈ b)
+    (blocks : 55 ≤ L.card) (maxsize : ∀ b ∈ L, b.card ≤ 5)
+    (six : (large L).card = 6) (support : ((large L).biUnion id).card = 12)
+    (hard : ¬ ∃ c : large L → Fin 5, ∀ A B, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B) :
+    ∃ c : L → Fin 12, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  classical
+  obtain ⟨T,sub,count,clique⟩ := E19SmallCore.six_meeting_blocks (large L) (Or.inl six) hard
+  have same := Finset.eq_of_subset_of_card_le sub (le_of_eq (six.trans count.symm))
+  subst T
+  have sizes (a) (ha : a ∈ large L) : 3 ≤ a.card ∧ a.card ≤ 5 :=
+    ⟨(Finset.mem_filter.mp ha).2,maxsize a (Finset.mem_filter.mp ha).1⟩
+  have budget := E19PairBudget.budget_23 L minimum linear cover blocks
+  exact six_twelve_colors L minimum linear six clique sizes support
+    (E19PairBudget.six_size_sum (large L) sizes six budget)
+
 #print axioms six_twelve_colors
+#print axioms registered_six_twelve
 end E19Twelve
