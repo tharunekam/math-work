@@ -3,7 +3,7 @@ const {graphOrbits}=require('./diameter-blocks.cjs');
 const {catalogue}=require('./primary-ten-no-outsider-catalog.cjs');
 const {orderedCatalogue}=require('./primary-ten-cyclic-outsiders.cjs');
 const {solve}=require('./primary-ten-global-spokes.cjs');
-function survey(i){
+function survey(i,applyGlobalBudget=false){
  const D=graphOrbits(10,9,11)[i],adj=Array(10).fill(0);
  for(const [a,b]of D){adj[a]|=1<<b;adj[b]|=1<<a;}
  const bits=m=>Array.from({length:10},(_,j)=>j).filter(j=>(m>>j)&1);
@@ -22,14 +22,16 @@ function survey(i){
  });
  const C=catalogue([197,200]),O=orderedCatalogue([197,200]);
  return H=>{
-  const groups=new Map();let commonCenter=0;
-  const q=solve(i,H,C,true,O,row=>{
+  const groups=new Map(),byFrequency={};let commonCenter=0,overBudget=0;
+  const q=solve(i,H,C,true,O,(row,total)=>{
+   byFrequency[total]=(byFrequency[total]||0)+1;
+   if(applyGlobalBudget&&total>31-D.length){overBudget++;return;}
    if(row.some(w=>cache[w]===null)){commonCenter++;return;}
    const signature=[...new Set(row.flatMap(w=>cache[w]))].sort().join('/');
    groups.set(signature,(groups.get(signature)||0)+1);
   });
-  if(commonCenter+[...groups.values()].reduce((a,b)=>a+b,0)!==q.models)throw Error('survey count mismatch');
-  return {H,models:q.models,commonCenter,groups:Object.fromEntries(groups)};
+  if(overBudget+commonCenter+[...groups.values()].reduce((a,b)=>a+b,0)!==q.models)throw Error('survey count mismatch');
+  return {H,models:q.models,byFrequency,overBudget,commonCenter,groups:Object.fromEntries(groups)};
  };
 }
 module.exports={survey};
