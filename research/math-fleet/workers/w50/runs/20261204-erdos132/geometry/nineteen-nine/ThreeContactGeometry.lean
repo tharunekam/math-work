@@ -254,7 +254,8 @@ theorem short_side_unit_impossible {r a b c d e f x y : ℝ}
     by_contra! contrary
     have zero : n = 0 := le_antisymm contrary n_nonnegative
     rw [zero, zero_mul] at gram
-    nlinarith only [gram, z_negative]
+    have positive_square := mul_pos_of_neg_of_neg z_negative z_negative
+    nlinarith only [gram, positive_square]
   have vc_positive : 0 < vc := by
     have bound : n ≤ 2*vc := by
       dsimp [n, vc]

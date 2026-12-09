@@ -1,6 +1,6 @@
 # Coordinate transport for the three-contact obstruction
 
-The companion ThreeContactGeometry.lean imports the existing FivePointGap and PlanarGram modules. Its final theorem, three_contacts_impossible, concerns three distinct points on the unit circle about an observer at the origin. The diameter ratio r satisfies 1 < r and r² < 3. Every relevant pair distance has squared length at most one or exactly r². Each of the three contacts is assumed to have a diameter mate within the closed unit disk about the observer. The theorem derives False.
+The companion ThreeContactGeometry.lean imports the existing FivePointGap and PlanarGram modules. Its normalized theorem, three_contacts_impossible, concerns three distinct points on the unit circle about an observer at the origin. The diameter ratio r satisfies 1 < r and r² < 3. Every relevant pair distance has squared length at most one or exactly r². Each of the three contacts is assumed to have a diameter mate within the closed unit disk about the observer. The theorem derives False.
 
 The diameter mates may coincide with one another. The short-or-diameter palette also admits a zero distance when a mate equals a different contact. These coincidences require no additional exclusion hypothesis.
 

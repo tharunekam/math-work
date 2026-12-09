@@ -16,7 +16,7 @@ The executable primary-twelve-cover-six.cjs reconstructs graphOrbits(12,9,11). I
 
 Exactly forty orbits remain, with indices 746 through 785. Each has an explicit cover of size six and contains every opposite pair (i,i+6), for i from zero through five. Thus each contains an opposite perfect matching.
 
-The earlier cover-at-least-five workload had 340 orbits. This implication removes all 300 cover-five orbits from that workload. Among the forty cover-six orbits, complete certificates close 748, 760, and 785. The remaining thirty-seven rank trees continue on their durable checkpoints.
+The earlier cover-at-least-five workload had 340 orbits. This implication removes all 300 cover-five orbits from that workload. Among the forty cover-six orbits, complete certificates close 747, 748, 752, 760, and 785. The remaining thirty-five rank trees continue on their durable checkpoints.
 
 The certificate audit supports minimum covers four, five, and six, with respective universes of 671, 340, and forty orbits. Run node primary-twelve-certificate-audit.cjs . 6 for a full local receipt audit.
 
