@@ -32,7 +32,8 @@ theorem point_family_class_transport
       classMap affine injective (moved.toClass f) := by
   have mapped := congrArg (fun I : Ideal A => I.map fibre) transport
   simp only [Ideal.map_map] at mapped
-  rw [← RingHom.comp_assoc, action_square, RingHom.comp_assoc, base_square] at mapped
+  rw [← RingHom.comp_assoc, action_square, RingHom.comp_assoc] at mapped
+  simp only [base_square] at mapped
   have ideals :
       ((∏ j, pointIdeal (P.map f) (f (family.abscissae j))
         (f (family.ordinates j))).map affine).map action.toRingHom =
@@ -47,7 +48,7 @@ theorem point_family_class_transport
   rw [classMap_integral, classMap_integral]
   apply congrArg ClassGroup.mk0
   apply Subtype.ext
-  exact (Ideal.map_map _ _ _).symm.trans ideals
+  simpa only [Ideal.map_map] using ideals
 
 /-- Semilinear transport on the integral ordinate open constructs one
 actual good family whose classes satisfy both the generic and reduced
