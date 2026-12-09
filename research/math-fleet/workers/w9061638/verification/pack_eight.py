@@ -8,10 +8,28 @@ from pathlib import Path
 TARGET = "erdos-132.R1.H1.R2.H3.R1.H2.R1.H1"
 REDUCTION = "R_erdos_132_R1_H1_R2_H3_R1_H2_R1"
 SOURCE_COMMIT = "7b0a1f4f2ec0ffd04cf65e0cbe8461c311b33ecd"
-OUTPUT_SHA256 = "0c66510e353b23f9da7f7f736245d5256947b526a5be766646ba84d4acb1ba53"
+OUTPUT_SHA256 = "2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478"
 IMPORT = re.compile(r"^(?:public )?import (\S+)[ \t]*$", re.M)
 DECL = re.compile(r"^(?:(?:private|noncomputable|protected) )*(?:theorem|lemma|def|abbrev|inductive|instance|structure)\b")
 SET_OPTION = re.compile(r"^set_option (maxRecDepth|maxHeartbeats) (\d+)( in)?$")
+
+
+def clean_historical_warnings(name, source, edits):
+    """Apply recorded Lean diagnostics at their original, checksum-bound positions."""
+    spec = edits.get(name)
+    if spec is None:
+        return source
+    lines = source.split("\n")
+    for number, replacement in spec["newlines"].items():
+        lines[int(number) - 1] = replacement
+    theorem_name = ""
+    for idx, line in enumerate(lines):
+        head = re.match(r"^(?:private )?theorem ([^ (:{]+)", line)
+        if head:
+            theorem_name = head[1]
+        for binder in spec["binders"].get(theorem_name, []):
+            lines[idx] = re.sub(r"\b" + re.escape(binder) + r"\b", "_" + binder, lines[idx])
+    return "\n".join(lines)
 
 
 def specialize(name, source):
@@ -75,6 +93,7 @@ def pack(root, receipt, output):
     manifest = json.loads(receipt.read_bytes())
     assert manifest["source_commit"] == SOURCE_COMMIT
     assert manifest["closure_count"] == len(manifest["modules"]) == 75
+    edits = json.loads(Path(__file__).with_name("historical-warning-edits.json").read_bytes())
     sources = {}
     for item in manifest["modules"]:
         data = (root / item["source"]).read_bytes()
@@ -86,7 +105,7 @@ def pack(root, receipt, output):
         if name in visited:
             return
         visited.add(name)
-        source = specialize(name, sources[name])
+        source = specialize(name, clean_historical_warnings(name, sources[name], edits))
         for dep in IMPORT.findall(source):
             if dep in sources:
                 add(dep)
@@ -101,7 +120,7 @@ def pack(root, receipt, output):
     header = [f"import OMAReductions.{REDUCTION}"] + ["import " + dep for dep in sorted(imports)]
     content = "\n".join(header) + "\n\n-- Credit: @tharunekam\n" + "\n".join(bodies) + WRAPPER
     data = content.encode("utf-8")
-    assert len(data) == 440600 and hashlib.sha256(data).hexdigest() == OUTPUT_SHA256
+    assert len(data) == 440653 and hashlib.sha256(data).hexdigest() == OUTPUT_SHA256
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(data)
     print(f"{len(visited)} source modules, {len(data)} bytes, SHA-256 {OUTPUT_SHA256}")

@@ -241,8 +241,8 @@ theorem rhombus_code_table (y a b c d : ℝ) (hy : 3 < y)
          done)
       | (have h4 : y=4 := by linarith only [hs]
          subst y
-         norm_num
-         done)
+         exact (by norm_num))
+
       | (have h6 : y=6 := by linarith only [hs]
          subst y
          norm_num at hq)
@@ -502,50 +502,50 @@ open Erdos132.PlanarGram
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0000 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 1 1 = 0) :
+theorem certificate_000011_0000 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hg - (((-1 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0001 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 1 x = 0) :
+theorem certificate_000011_0001 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-5 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0002 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 1 y = 0) :
+theorem certificate_000011_0002 (x y : ℝ) (_hm : x^2-4*x+1=0)
+    (hf : fourCodeF 1 1 1 1 1 1 = 0) (_hg : fourCodeG 1 1 1 1 x x 1 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-1 : ℝ) / 2)) * hf
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0010 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 x = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 x 1 = 0) :
+theorem certificate_000011_0010 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 1 x = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hg - (((-1 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0011 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 x = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 x x = 0) :
+theorem certificate_000011_0011 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 1 x = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-5 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_0012 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 1 x = 0) (hg : fourCodeG 1 1 1 1 x x 1 1 x y = 0) :
+    (hf : fourCodeF 1 1 1 1 1 x = 0) (_hg : fourCodeG 1 1 1 1 x x 1 1 x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 2) + ((1 : ℝ) / 2) * x^1) * hf - (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -574,50 +574,50 @@ theorem certificate_000011_0022 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0100 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 x 1 1 = 0) :
+theorem certificate_000011_0100 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 x 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 x 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hg - (((-1 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0101 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 x 1 x = 0) :
+theorem certificate_000011_0101 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 x 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-5 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_0102 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x 1 = 0) (hg : fourCodeG 1 1 1 1 x x 1 x 1 y = 0) :
+    (hf : fourCodeF 1 1 1 1 x 1 = 0) (_hg : fourCodeG 1 1 1 1 x x 1 x 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 2) + ((1 : ℝ) / 2) * x^1) * hf - (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0110 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x 1 = 0) :
+theorem certificate_000011_0110 (x _y : ℝ) (_hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 3)) * hg
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0111 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x x = 0) :
+theorem certificate_000011_0111 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 3) + ((1 : ℝ) / 3) * x^1) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_0112 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x y = 0) :
+theorem certificate_000011_0112 (x y : ℝ) (_hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 1 x x = 0) (hg : fourCodeG 1 1 1 1 x x 1 x x y = 0) :
     (((1 : ℝ) / 1) * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 3)) * hg
 
 set_option maxHeartbeats 2000000 in
@@ -718,50 +718,50 @@ theorem certificate_000011_0222 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1000 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x x 1 1 1 = 0) :
+theorem certificate_000011_1000 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x x 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-29 : ℝ) / 23) + ((8 : ℝ) / 23) * x^1) * hg - (((-52 : ℝ) / 23) + ((32 : ℝ) / 23) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1001 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x x 1 1 x = 0) :
+theorem certificate_000011_1001 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x x 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 5) + ((-1 : ℝ) / 5) * x^1) * hg - (((11 : ℝ) / 5) + ((-4 : ℝ) / 5) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_1002 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 1 = 0) (hg : fourCodeG 1 1 1 1 x x x 1 1 y = 0) :
+    (hf : fourCodeF 1 1 1 x 1 1 = 0) (_hg : fourCodeG 1 1 1 1 x x x 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 2) + ((1 : ℝ) / 2) * x^1) * hf - (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1010 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x 1 = 0) :
+theorem certificate_000011_1010 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 9) + ((2 : ℝ) / 9) * x^1) * hg - (((-1 : ℝ) / 1) + ((2 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1011 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x x = 0) :
+theorem certificate_000011_1011 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 3) + ((-1 : ℝ) / 3) * x^1) * hg - (((3 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_1012 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x y = 0) :
+    (_hf : fourCodeF 1 1 1 x 1 x = 0) (hg : fourCodeG 1 1 1 1 x x x 1 x y = 0) :
     (((1 : ℝ) / 1) * y^1 + ((-2 : ℝ) / 1) * x^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 3)) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -790,50 +790,50 @@ theorem certificate_000011_1022 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1100 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 1 = 0) :
+theorem certificate_000011_1100 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 9) + ((2 : ℝ) / 9) * x^1) * hg - (((-1 : ℝ) / 1) + ((2 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1101 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 x = 0) :
+theorem certificate_000011_1101 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 3) + ((-1 : ℝ) / 3) * x^1) * hg - (((3 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_1102 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 y = 0) :
+    (_hf : fourCodeF 1 1 1 x x 1 = 0) (hg : fourCodeG 1 1 1 1 x x x x 1 y = 0) :
     (((1 : ℝ) / 1) * y^1 + ((-2 : ℝ) / 1) * x^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 3)) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1110 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x x = 0) (hg : fourCodeG 1 1 1 1 x x x x x 1 = 0) :
+theorem certificate_000011_1110 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x x x = 0) (hg : fourCodeG 1 1 1 1 x x x x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hg - (((-1 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_000011_1111 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x x = 0) (hg : fourCodeG 1 1 1 1 x x x x x x = 0) :
+theorem certificate_000011_1111 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 1 x x x = 0) (hg : fourCodeG 1 1 1 1 x x x x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-5 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_1112 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 x x x = 0) (hg : fourCodeG 1 1 1 1 x x x x x y = 0) :
+    (hf : fourCodeF 1 1 1 x x x = 0) (_hg : fourCodeG 1 1 1 1 x x x x x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((11 : ℝ) / 2) + ((-3 : ℝ) / 2) * x^1) * hf - (((9 : ℝ) / 2)) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -1127,17 +1127,17 @@ theorem certificate_000011_2212 (x y : ℝ) (hm : x^2-4*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_2220 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 y y y = 0) (hg : fourCodeG 1 1 1 1 x x y y y 1 = 0) :
+    (_hf : fourCodeF 1 1 1 y y y = 0) (hg : fourCodeG 1 1 1 1 x x y y y 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hg - (((-1 : ℝ) / 11) + ((2 : ℝ) / 11) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_000011_2221 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 1 y y y = 0) (hg : fourCodeG 1 1 1 1 x x y y y x = 0) :
+    (_hf : fourCodeF 1 1 1 y y y = 0) (hg : fourCodeG 1 1 1 1 x x y y y x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-5 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -1421,50 +1421,50 @@ open Erdos132.PlanarGram
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0000 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x x x 1 1 1 1 = 0) :
+theorem certificate_001111_0000 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x x x 1 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0001 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x x x 1 1 1 x = 0) :
+theorem certificate_001111_0001 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x x x 1 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-1 : ℝ) / 1) + ((-4 : ℝ) / 1) * x^1 + ((1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_0002 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x x x 1 1 1 y = 0) :
+    (hf : fourCodeF 1 1 x 1 1 1 = 0) (_hg : fourCodeG 1 1 x x x x 1 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 2) + ((1 : ℝ) / 2) * x^1) * hf - (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0010 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x 1 = 0) :
+theorem certificate_001111_0010 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 3) + ((2 : ℝ) / 3) * x^1) * hg - (((-10 : ℝ) / 3) + ((4 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0011 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x x = 0) :
+theorem certificate_001111_0011 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hg - (((3 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1 + ((-1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_0012 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x y = 0) :
+    (_hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x x x 1 1 x y = 0) :
     (((1 : ℝ) / 1) * y^1 + ((-2 : ℝ) / 1) * x^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1) + ((-1 : ℝ) / 1) * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -1493,50 +1493,50 @@ theorem certificate_001111_0022 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0100 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 1 = 0) :
+theorem certificate_001111_0100 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 3) + ((2 : ℝ) / 3) * x^1) * hg - (((-10 : ℝ) / 3) + ((4 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0101 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 x = 0) :
+theorem certificate_001111_0101 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hg - (((3 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1 + ((-1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_0102 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 y = 0) :
+    (_hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x x x 1 x 1 y = 0) :
     (((1 : ℝ) / 1) * y^1 + ((-2 : ℝ) / 1) * x^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1) + ((-1 : ℝ) / 1) * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0110 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x x x 1 x x 1 = 0) :
+theorem certificate_001111_0110 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x x x 1 x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-29 : ℝ) / 23) + ((8 : ℝ) / 23) * x^1) * hg - (((-1 : ℝ) / 1) + ((-5 : ℝ) / 23) * x^1 + ((8 : ℝ) / 23) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_0111 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x x x 1 x x x = 0) :
+theorem certificate_001111_0111 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x x x 1 x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-26 : ℝ) / 3) + ((7 : ℝ) / 3) * x^1) * hg - (((-1 : ℝ) / 1) + ((-38 : ℝ) / 3) * x^1 + ((14 : ℝ) / 3) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_0112 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x x x 1 x x y = 0) :
+    (hf : fourCodeF 1 1 x 1 x x = 0) (_hg : fourCodeG 1 1 x x x x 1 x x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-11 : ℝ) / 2) + ((3 : ℝ) / 2) * x^1) * hf - (((-1 : ℝ) / 1) + ((-4 : ℝ) / 1) * x^1 + ((3 : ℝ) / 2) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -1637,50 +1637,50 @@ theorem certificate_001111_0222 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1000 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x x x x 1 1 1 = 0) :
+theorem certificate_001111_1000 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x x x x 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-29 : ℝ) / 23) + ((8 : ℝ) / 23) * x^1) * hg - (((-1 : ℝ) / 1) + ((-5 : ℝ) / 23) * x^1 + ((8 : ℝ) / 23) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1001 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x x x x 1 1 x = 0) :
+theorem certificate_001111_1001 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x x x x 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-26 : ℝ) / 3) + ((7 : ℝ) / 3) * x^1) * hg - (((-1 : ℝ) / 1) + ((-38 : ℝ) / 3) * x^1 + ((14 : ℝ) / 3) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_1002 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x x x x 1 1 y = 0) :
+    (hf : fourCodeF 1 1 x x 1 1 = 0) (_hg : fourCodeG 1 1 x x x x x 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-13 : ℝ) / 3) + ((7 : ℝ) / 6) * x^1) * hf - (((-1 : ℝ) / 1) + ((-4 : ℝ) / 1) * x^1 + ((7 : ℝ) / 3) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1010 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x x x x 1 x 1 = 0) :
+theorem certificate_001111_1010 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x x x x 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 3) + ((2 : ℝ) / 3) * x^1) * hg - (((-10 : ℝ) / 3) + ((4 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1011 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x x x x 1 x x = 0) :
+theorem certificate_001111_1011 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x x x x 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hg - (((3 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1 + ((-1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_1012 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x x x x 1 x y = 0) :
+    (hf : fourCodeF 1 1 x x 1 x = 0) (_hg : fourCodeG 1 1 x x x x x 1 x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((19 : ℝ) / 6) + ((-5 : ℝ) / 6) * x^1) * hf - (((13 : ℝ) / 6) + ((3 : ℝ) / 2) * x^1 + ((-5 : ℝ) / 6) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -1709,50 +1709,50 @@ theorem certificate_001111_1022 (x y : ℝ) (hm : x^2-4*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1100 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x x x x x 1 1 = 0) :
+theorem certificate_001111_1100 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x x x x x 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-7 : ℝ) / 3) + ((2 : ℝ) / 3) * x^1) * hg - (((-10 : ℝ) / 3) + ((4 : ℝ) / 3) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1101 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x x x x x 1 x = 0) :
+theorem certificate_001111_1101 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x x x x x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((4 : ℝ) / 1) + ((-1 : ℝ) / 1) * x^1) * hg - (((3 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1 + ((-1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_1102 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x x x x x 1 y = 0) :
+    (hf : fourCodeF 1 1 x x x 1 = 0) (_hg : fourCodeG 1 1 x x x x x x 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((19 : ℝ) / 6) + ((-5 : ℝ) / 6) * x^1) * hf - (((13 : ℝ) / 6) + ((3 : ℝ) / 2) * x^1 + ((-5 : ℝ) / 6) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1110 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x 1 = 0) :
+theorem certificate_001111_1110 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001111_1111 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x x = 0) :
+theorem certificate_001111_1111 (x _y : ℝ) (hm : x^2-4*x+1=0)
+    (_hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-1 : ℝ) / 1) + ((-4 : ℝ) / 1) * x^1 + ((1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_1112 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x y = 0) :
+    (_hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x x x x x x y = 0) :
     (((1 : ℝ) / 1) * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1) * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2046,17 +2046,17 @@ theorem certificate_001111_2212 (x y : ℝ) (hm : x^2-4*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_2220 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x x x y y y 1 = 0) :
+    (_hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x x x y y y 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001111_2221 (x y : ℝ) (hm : x^2-4*x+1=0)
-    (hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x x x y y y x = 0) :
+    (_hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x x x y y y x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-1 : ℝ) / 1) + ((-4 : ℝ) / 1) * x^1 + ((1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2340,50 +2340,50 @@ open Erdos132.PlanarGram
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0000 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 1 1 = 0) :
+theorem certificate_001101_0000 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-2 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0001 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 1 x = 0) :
+theorem certificate_001101_0001 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-8 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1) * hg - (((-9 : ℝ) / 1) + ((-8 : ℝ) / 1) * x^1 + ((3 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_0002 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 1 y = 0) :
+    (hf : fourCodeF 1 1 x 1 1 1 = 0) (_hg : fourCodeG 1 1 x x 1 x 1 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-1 : ℝ) / 1)) * hf - (((-1 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0010 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 x 1 = 0) :
+theorem certificate_001101_0010 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^1) * hg - (((-1 : ℝ) / 1) + ((1 : ℝ) / 2) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0011 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 x x = 0) :
+theorem certificate_001101_0011 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-3 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hg - (((-1 : ℝ) / 1) + ((-6 : ℝ) / 1) * x^1 + ((2 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_0012 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 x = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 x y = 0) :
+    (hf : fourCodeF 1 1 x 1 1 x = 0) (_hg : fourCodeG 1 1 x x 1 x 1 1 x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hf - (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2405,57 +2405,57 @@ theorem certificate_001101_0021 (x y : ℝ) (hm : x^2-3*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_0022 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 1 y = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 y y = 0) :
+    (_hf : fourCodeF 1 1 x 1 1 y = 0) (hg : fourCodeG 1 1 x x 1 x 1 1 y y = 0) :
     (((-2 : ℝ) / 1) * y^1 + ((1 : ℝ) / 1) * y^2 + ((1 : ℝ) / 1) * x^1 + ((-1 : ℝ) / 1) * x^1 * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((1 : ℝ) / 1)) * hg - (((2 : ℝ) / 1) * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0100 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 x 1 1 = 0) :
+theorem certificate_001101_0100 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 x 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((8 : ℝ) / 1) + ((-3 : ℝ) / 1) * x^1) * hg - (((31 : ℝ) / 1) + ((-15 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0101 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 x 1 x = 0) :
+theorem certificate_001101_0101 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((1 : ℝ) / 1)) * hg - (((3 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_0102 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x 1 = 0) (hg : fourCodeG 1 1 x x 1 x 1 x 1 y = 0) :
+    (hf : fourCodeF 1 1 x 1 x 1 = 0) (_hg : fourCodeG 1 1 x x 1 x 1 x 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hf - (((-4 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0110 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x 1 x 1 x x 1 = 0) :
+theorem certificate_001101_0110 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x 1 x 1 x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-5 : ℝ) / 3) + ((2 : ℝ) / 3) * x^1) * hg - (((-8 : ℝ) / 3) + ((-2 : ℝ) / 3) * x^1 + ((4 : ℝ) / 3) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_0111 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x 1 x 1 x x x = 0) :
+theorem certificate_001101_0111 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x 1 x 1 x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((8 : ℝ) / 1) + ((-3 : ℝ) / 1) * x^1) * hg - (((7 : ℝ) / 1) + ((18 : ℝ) / 1) * x^1 + ((-9 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_0112 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x 1 x x = 0) (hg : fourCodeG 1 1 x x 1 x 1 x x y = 0) :
+    (hf : fourCodeF 1 1 x 1 x x = 0) (_hg : fourCodeG 1 1 x x 1 x 1 x x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-3 : ℝ) / 1) + ((1 : ℝ) / 1) * x^1) * hf - (((-1 : ℝ) / 1) + ((-3 : ℝ) / 1) * x^1 + ((1 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2556,50 +2556,50 @@ theorem certificate_001101_0222 (x y : ℝ) (hm : x^2-3*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1000 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x x 1 1 1 = 0) :
+theorem certificate_001101_1000 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x x 1 1 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-2 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1001 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x x 1 1 x = 0) :
+theorem certificate_001101_1001 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x x 1 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-8 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1) * hg - (((-9 : ℝ) / 1) + ((-8 : ℝ) / 1) * x^1 + ((3 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_1002 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 1 = 0) (hg : fourCodeG 1 1 x x 1 x x 1 1 y = 0) :
+    (hf : fourCodeF 1 1 x x 1 1 = 0) (_hg : fourCodeG 1 1 x x 1 x x 1 1 y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-5 : ℝ) / 2) + ((1 : ℝ) / 1) * x^1) * hf - (((-1 : ℝ) / 1) + ((-3 : ℝ) / 1) * x^1 + ((2 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1010 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x 1 = 0) :
+theorem certificate_001101_1010 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 5) + ((1 : ℝ) / 5) * x^1) * hg - (((-1 : ℝ) / 1) + ((1 : ℝ) / 5) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1011 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x x = 0) :
+theorem certificate_001101_1011 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-11 : ℝ) / 5) + ((4 : ℝ) / 5) * x^1) * hg - (((-1 : ℝ) / 1) + ((-3 : ℝ) / 1) * x^1 + ((4 : ℝ) / 5) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_1012 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x y = 0) :
+    (_hf : fourCodeF 1 1 x x 1 x = 0) (hg : fourCodeG 1 1 x x 1 x x 1 x y = 0) :
     (((1 : ℝ) / 1) * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 5) + ((1 : ℝ) / 5) * x^1) * hg - (((-1 : ℝ) / 1) * y^1 + ((1 : ℝ) / 5) * x^1 * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2628,7 +2628,7 @@ theorem certificate_001101_1022 (x y : ℝ) (hm : x^2-3*x+1=0)
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1100 (x y : ℝ) (hm : x^2-3*x+1=0) :
+theorem certificate_001101_1100 (x _y : ℝ) (hm : x^2-3*x+1=0) :
     fourCodeF 1 1 x x x 1 = 0 ∧ fourCodeG 1 1 x x 1 x x x 1 1 = 0 := by
   constructor
   · simp only [fourCodeF,residual,ipCode]
@@ -2638,42 +2638,42 @@ theorem certificate_001101_1100 (x y : ℝ) (hm : x^2-3*x+1=0) :
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1101 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x 1 x x x 1 x = 0) :
+theorem certificate_001101_1101 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x 1 x x x 1 x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((7 : ℝ) / 5) + ((-3 : ℝ) / 5) * x^1) * hg - (((23 : ℝ) / 5) + ((-6 : ℝ) / 5) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_1102 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x 1 x x x 1 y = 0) :
+    (_hf : fourCodeF 1 1 x x x 1 = 0) (hg : fourCodeG 1 1 x x 1 x x x 1 y = 0) :
     (((-1 : ℝ) / 1) + ((1 : ℝ) / 1) * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 5) + ((1 : ℝ) / 5) * x^1) * hg - (((-11 : ℝ) / 5) + ((-1 : ℝ) / 1) * y^1 + ((7 : ℝ) / 5) * x^1 + ((1 : ℝ) / 5) * x^1 * y^1 + ((-1 : ℝ) / 5) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1110 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x 1 x x x x 1 = 0) :
+theorem certificate_001101_1110 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x 1 x x x x 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-2 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
-theorem certificate_001101_1111 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x 1 x x x x x = 0) :
+theorem certificate_001101_1111 (x _y : ℝ) (hm : x^2-3*x+1=0)
+    (_hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x 1 x x x x x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-8 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1) * hg - (((-9 : ℝ) / 1) + ((-8 : ℝ) / 1) * x^1 + ((3 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_1112 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x x = 0) (hg : fourCodeG 1 1 x x 1 x x x x y = 0) :
+    (hf : fourCodeF 1 1 x x x x = 0) (_hg : fourCodeG 1 1 x x 1 x x x x y = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf _hg
   linear_combination (((-8 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1) * hf - (((-1 : ℝ) / 1) + ((-11 : ℝ) / 1) * x^1 + ((3 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2695,9 +2695,9 @@ theorem certificate_001101_1121 (x y : ℝ) (hm : x^2-3*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_1122 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x x x y = 0) (hg : fourCodeG 1 1 x x 1 x x x y y = 0) :
+    (_hf : fourCodeF 1 1 x x x y = 0) (hg : fourCodeG 1 1 x x 1 x x x y y = 0) :
     (((-1 : ℝ) / 1) + ((1 : ℝ) / 1) * y^2 + ((3 : ℝ) / 1) * x^1 + ((-3 : ℝ) / 1) * x^1 * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((1 : ℝ) / 1)) * hg - (((2 : ℝ) / 1) + ((2 : ℝ) / 1) * y^1 + ((-1 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2919,9 +2919,9 @@ theorem certificate_001101_2122 (x y : ℝ) (hm : x^2-3*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_2200 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x y y 1 = 0) (hg : fourCodeG 1 1 x x 1 x y y 1 1 = 0) :
+    (_hf : fourCodeF 1 1 x y y 1 = 0) (hg : fourCodeG 1 1 x x 1 x y y 1 1 = 0) :
     (((1 : ℝ) / 1) + ((-3 : ℝ) / 1) * y^1 + ((1 : ℝ) / 1) * y^2) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((1 : ℝ) / 1)) * hg - (((3 : ℝ) / 1) + ((-1 : ℝ) / 1) * y^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2951,9 +2951,9 @@ theorem certificate_001101_2210 (x y : ℝ) (hm : x^2-3*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_2211 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x y y x = 0) (hg : fourCodeG 1 1 x x 1 x y y x x = 0) :
+    (_hf : fourCodeF 1 1 x y y x = 0) (hg : fourCodeG 1 1 x x 1 x y y x x = 0) :
     (((-1 : ℝ) / 1) * y^1 + ((1 : ℝ) / 1) * y^2 + ((1 : ℝ) / 1) * x^1 + ((-2 : ℝ) / 1) * x^1 * y^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((1 : ℝ) / 1)) * hg - (((1 : ℝ) / 1) + ((-1 : ℝ) / 1) * y^1 + ((2 : ℝ) / 1) * x^1) * hm
 
 set_option maxHeartbeats 2000000 in
@@ -2967,25 +2967,25 @@ theorem certificate_001101_2212 (x y : ℝ) (hm : x^2-3*x+1=0)
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_2220 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y 1 = 0) :
+    (_hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y 1 = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-1 : ℝ) / 1)) * hg - (((-2 : ℝ) / 1)) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_2221 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y x = 0) :
+    (_hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y x = 0) :
     (((1 : ℝ) / 1)) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-8 : ℝ) / 1) + ((3 : ℝ) / 1) * x^1) * hg - (((-9 : ℝ) / 1) + ((-8 : ℝ) / 1) * x^1 + ((3 : ℝ) / 1) * x^2) * hm
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 10000 in
 theorem certificate_001101_2222 (x y : ℝ) (hm : x^2-3*x+1=0)
-    (hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y y = 0) :
+    (_hf : fourCodeF 1 1 x y y y = 0) (hg : fourCodeG 1 1 x x 1 x y y y y = 0) :
     (((-1 : ℝ) / 5) + ((1 : ℝ) / 1) * y^1 + ((-1 : ℝ) / 5) * x^1) = 0 := by
-  simp only [fourCodeF,fourCodeG,residual,ipCode] at hf hg
+  simp only [fourCodeF,fourCodeG,residual,ipCode] at _hf hg
   linear_combination (((-4 : ℝ) / 5) + ((1 : ℝ) / 5) * x^1) * hg - (((-3 : ℝ) / 5) + ((-1 : ℝ) / 1) * y^1 + ((1 : ℝ) / 5) * x^1 + ((1 : ℝ) / 5) * x^1 * y^1) * hm
 
 /- Complete code restrictions, obtained by the 81 polynomial certificates. -/
@@ -3899,32 +3899,32 @@ theorem sqrt3_adjacent_chart_forbidden (x l : ℝ) (hx : 3 < x) (hm : x^2-4*x+1=
     subst i
     subst j
     apply sqrt3_adjacent_bad_03 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_03 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_12 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_12 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_23 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_23 x l hx hm hl
-    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢; linear_combination h
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -3938,27 +3938,27 @@ theorem sqrt3_adjacent_code_chart (x a b c d : ℝ)
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨0, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_adjacent_P] <;> ring
+      simp [sqrt3_adjacent_P]; ring
     · rw [ha,hc]
-      simp [sqrt3_adjacent_Q] <;> ring
+      simp [sqrt3_adjacent_Q]
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨1, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_adjacent_P] <;> ring
+      simp [sqrt3_adjacent_P]
     · rw [ha,hc]
-      simp [sqrt3_adjacent_Q] <;> ring
+      simp [sqrt3_adjacent_Q]; ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨2, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_adjacent_P] <;> ring
+      simp [sqrt3_adjacent_P]
     · rw [ha,hc]
-      simp [sqrt3_adjacent_Q] <;> ring
+      simp [sqrt3_adjacent_Q]; ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨3, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_adjacent_P] <;> ring
+      simp [sqrt3_adjacent_P]; ring
     · rw [ha,hc]
-      simp [sqrt3_adjacent_Q] <;> ring
+      simp [sqrt3_adjacent_Q]
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -3995,42 +3995,42 @@ theorem sqrt3_complement_chart_forbidden (x l : ℝ) (hx : 3 < x) (hm : x^2-4*x+
     subst i
     subst j
     apply sqrt3_complement_bad_01 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_01 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_03 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_03 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_12 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_12 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_23 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_23 x l hx hm hl
-    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢; linear_combination h
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -4044,27 +4044,27 @@ theorem sqrt3_complement_code_chart (x a b c d : ℝ)
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨0, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_complement_P] <;> ring
+      simp [sqrt3_complement_P]
     · rw [ha,hc]
-      simp [sqrt3_complement_Q] <;> ring
+      simp [sqrt3_complement_Q]; ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨1, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_complement_P] <;> ring
+      simp [sqrt3_complement_P]; ring
     · rw [ha,hc]
-      simp [sqrt3_complement_Q] <;> ring
+      simp [sqrt3_complement_Q]
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨2, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_complement_P] <;> ring
+      simp [sqrt3_complement_P]; ring
     · rw [ha,hc]
-      simp [sqrt3_complement_Q] <;> ring
+      simp [sqrt3_complement_Q]; ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨3, ?_, ?_⟩
     · rw [ha,hb]
-      simp [sqrt3_complement_P] <;> ring
+      simp [sqrt3_complement_P]; ring
     · rw [ha,hc]
-      simp [sqrt3_complement_Q] <;> ring
+      simp [sqrt3_complement_Q]; ring
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -6760,7 +6760,7 @@ theorem centered_anchor_unique (o u v z t : Plane) {a : ℝ}
   have h := pair_residual o u v z t
   rw [hou,hov,huv,h0,h1,h2] at h
   simp only [residual,ipCode,sub_self,zero_pow (by decide : (2:ℕ)≠0),mul_zero,
-    zero_mul,zero_add,add_zero,sub_zero,zero_sub,neg_eq_zero] at h
+    add_zero,zero_sub,neg_eq_zero] at h
   have hp : 0<4*a*a-(a+a-3*a)^2 := by nlinarith
   have hz : sqDist z t=0 := (mul_eq_zero.mp h).resolve_left hp.ne'
   exact dist_eq_zero.mp ((sq_eq_zero_iff).mp hz)
@@ -6826,8 +6826,8 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
       sqDist (q i) (q j) = a * Erdos132.FiveColors.weight (lab i j) x := by
     rcases anchor i j ne with h|h
     · simp [lab,h,Erdos132.FiveColors.weight]
-    · have hn : sqDist (q i) (q j) ≠ a := by rw [h]; nlinarith
-      simp [lab,hn,Erdos132.FiveColors.weight,h]
+    · have _hn : sqDist (q i) (q j) ≠ a := by rw [h]; nlinarith
+      simp [lab,Erdos132.FiveColors.weight,h]
   rcases four_anchor_ratios q lab ha hx labels with h2|h3|hr|hg
   · apply ratio_two_seven_impossible q P ha (h2 ▸ hy) Pi
     · intro i j ne
@@ -8011,7 +8011,7 @@ theorem seven_spanning_row_profile (A : Finset Plane) (hn : A.card=7)
   rw [← sum_erase_add A (fun y => sqDist x y) hx,partition x hx,
     sum_union (disjoint_union_left.mpr ⟨disj x a D abD.ne,disj x b D hbD.ne⟩),
     sum_union (disj x a b hab.ne),rowWeight,rowWeight,rowWeight,hra,hrb,hC]
-  simp [sqDist] <;> ring
+  simp [sqDist]; ring
 
 /- A diameter-spanning seven-site set with three distances is concyclic. -/
 theorem seven_spanning_circle (A : Finset Plane) (hn : A.card=7)
@@ -8214,8 +8214,8 @@ theorem four_anchor_seven_short (A : Finset Plane) (hn : A.card=7)
       sqDist (q i) (q k)=s*weight (lab i k) x := by
     rcases anchor i k ne with h|h
     · simp [lab,h,weight]
-    · have hne : sqDist (q i) (q k)≠s := by rw [h]; nlinarith
-      simp [lab,hne,weight,h]
+    · have _hne : sqDist (q i) (q k)≠s := by rw [h]; nlinarith
+      simp [lab,weight,h]
   rcases four_anchor_ratios q lab hs hx labels with h2|h3|hr|hg
   · exfalso
     have h2y : 2<y := h2 ▸ hy
@@ -8455,7 +8455,7 @@ theorem seven_circle_or_twelve (A : Finset Plane) (hn : A.card=7)
   by_cases span : ∀ x ∈ A, ∃ y ∈ A, dist x y=D
   · exact Or.inl (seven_spanning_circle A hn ha hab hbD upper span spec)
   right
-  push_neg at span
+  push Not at span
   obtain ⟨o,ho,isolated⟩ := span
   have upperSq (x : Plane) (hx : x∈A) (y : Plane) (hy : y∈A) : sqDist x y≤D^2 :=
     pow_le_pow_left₀ dist_nonneg (upper x hx y hy) 2
@@ -8623,7 +8623,7 @@ theorem unique_pair (A : Finset Plane) {d : ℝ} (h : pairMultiplicity A d=1)
 Deleting either endpoint of its unique largest edge gives two seven-site
 sets on circles. Six shared sites determine their common circle. -/
 theorem eight_saturated_impossible (A : Finset Plane) (hn : A.card=8)
-    {a b c D : ℝ} (ha : 0<a) (hab : a<b) (hbc : b<c) (hcD : c<D)
+    {a b c D : ℝ} (ha : 0<a) (hab : a<b) (hbc : b<c) (_hcD : c<D)
     (spec : ∀ x ∈ A, ∀ y ∈ A, x≠y →
       dist x y=a ∨ dist x y=b ∨ dist x y=c ∨ dist x y=D)
     (short : pairMultiplicity A a=9) (single : pairMultiplicity A D=1)

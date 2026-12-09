@@ -9,11 +9,11 @@ permissions:
   contents: read
 concurrency:
   group: w9061638-eight-site-source
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   official-check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 110
     env:
       PROOF: proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
       PACKET: research/math-fleet/workers/w9061638
@@ -49,7 +49,7 @@ jobs:
           git -C checker switch -c w9061638-verify-eight
           test -z "$(git -C checker status --porcelain)"
           mkdir -p results/proofs
-          expected=0c66510e353b23f9da7f7f736245d5256947b526a5be766646ba84d4acb1ba53
+          expected=2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478
           mkdir -p checker/proofs
           cp "evidence/$PACKET/submission/$PROOF" "checker/$PROOF"
           printf '%s  %s\n' "$expected" "checker/$PROOF" | sha256sum --check
@@ -95,6 +95,37 @@ jobs:
           echo "Checker exit ${status[0]}" | tee ../results/status.txt
           cat ../results/verdict.json || exit 1
           (( status[0] == 0 && status[1] == 0 ))
+      - name: Recheck identical source and retain all Lean diagnostics
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          cp "$GITHUB_WORKSPACE/checker/$PROOF" OMAStandaloneEight.lean
+          cmp OMAStandaloneEight.lean "$GITHUB_WORKSPACE/checker/$PROOF"
+          echo "lake env lean --json OMAStandaloneEight.lean" | tee "$results/standalone-command.txt"
+          status=0
+          lake env lean --json OMAStandaloneEight.lean > "$results/lean-messages.jsonl" 2> "$results/lean-stderr.txt" || status=$?
+          echo "Lean exit $status" | tee "$results/standalone-status.txt"
+          cat "$results/lean-stderr.txt"
+          python3 -I - "$results/lean-messages.jsonl" "$results/lean-stderr.txt" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          warnings = 0
+          for line in Path(sys.argv[1]).read_text().splitlines():
+              if not line.strip():
+                  continue
+              msg = json.loads(line)
+              if msg["severity"] in {"warning", "error"}:
+                  warnings += 1
+                  print(f'{msg["pos"]["line"]}:{msg["pos"]["column"]}: {msg["severity"]}: {msg["data"]}')
+          stderr = Path(sys.argv[2]).read_text()
+          print(f"{warnings} source errors or warnings; {len(stderr)} stderr characters")
+          sys.exit(bool(warnings or stderr))
+          PY
+          test "$status" -eq 0
       - name: Save the single proof and checker evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
