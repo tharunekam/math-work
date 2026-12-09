@@ -1,0 +1,11 @@
+import QueueReverseBarrier
+#print axioms WastlundReverseBarrier.complex_step
+#print axioms WastlundReverseBarrier.triangular
+#print axioms WastlundReverseBarrier.uniform_deletion
+#print axioms WastlundReverseBarrier.independent_deletion
+#print axioms WastlundReverseBarrier.extinction_bound
+#print axioms WastlundReverseBarrier.drift_identity
+#print axioms WastlundReverseBarrier.drift_bound
+#print axioms WastlundReverseBarrier.intercept_formula
+#print axioms WastlundReverseBarrier.intercept_nonnegative
+#print axioms WastlundReverseBarrier.numerical_margin

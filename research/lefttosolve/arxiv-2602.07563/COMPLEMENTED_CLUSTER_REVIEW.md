@@ -1,0 +1,13 @@
+# Independent review of the complemented cluster disk
+
+The root independently read [COMPLEMENTED_CLUSTER_DISK.md](COMPLEMENTED_CLUSTER_DISK.md), checked its constants against the primary theorem, and reproduced the [exact finite identity](COMPLEMENTED_CLUSTER_REPLAY.json). The result covers the full closed normalized unit disk with a fixed neighborhood of the first pole removed, at the displayed dimension threshold linear in rank. It is ordinary mathematics, with no Lean or official checker verdict.
+
+The survival reference expands into the stated terminal corrections. Their simultaneous coverage changes each horizon rate by precisely minus a times its correction count. Thus the finite partition formula has the correct normalization and denominator. The exact replay uses separate backward physical recursion, and all 324 comparisons passed.
+
+The potential can be attractive. The applicable result is [Poghosyan–Ueltschi Theorem 2.1](https://arxiv.org/pdf/0811.4281), with stability and criterion 2', not a purely repulsive criterion. Coverage at stage l is at most l on every hard-core-compatible tuple. Identity (3) bounds the total attraction per jump by 3t/4; tuples with a conflict have zero Boltzmann weight. The activity bound gives lambda exp(B) at most 1/(16D), so the jump criterion costs at most t/16, below its t/8 allowance. The correction criterion costs at most 1+8D.
+
+The auxiliary integrability condition involving the larger stability weight would fail for unbounded jumps under this crude allowance. Both lower and upper cutoffs are therefore essential before applying the theorem, and the manuscript retains them. After singleton jumps are subtracted, each connected term can be rooted at a correction, whose stability weight is zero. The resulting bound is uniform in both cutoffs. The finite correction formula and the lower bound on the real part of every denominator identify the limit and retain its positive modulus lower bound.
+
+For the inner circle, the auxiliary activity homotopy is nonvanishing throughout. It proves zero winding of the finite normalized correction factor without assuming an analytic logarithm inside the spurious reference poles. The reference's k zeros and k poles are both inside that circle. The remaining reference factors have neither. The physical transform is holomorphic inside, so the argument principle fills the circle with no zeros. The proof excludes the first pole throughout its outer region.
+
+The large constant depends on the excluded cap. Its divergence as that cap shrinks is explicit; the argument does not give a uniform linear threshold for the entire open unit disk.

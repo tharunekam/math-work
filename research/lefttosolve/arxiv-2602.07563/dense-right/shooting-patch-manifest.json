@@ -1,0 +1,81 @@
+{
+  "files": [
+    [
+      "dense_right_shoot_physical_patch.md",
+      4164,
+      "3135843fbb549d47b354acb85063f41896f341a3"
+    ],
+    [
+      "dense_right_shoot_physical.cpp",
+      10812,
+      "458432611e54789bc294a860e66934d140afe12a"
+    ],
+    [
+      "dense_right_mass_conditioner.hpp",
+      3751,
+      "f4efbb72465d65afc74294df2822166d5f1dff8f"
+    ],
+    [
+      "dense_right_fast_tail.hpp",
+      4430,
+      "f4dc7ad14a69b5a8b5133b94a65bc3a2c0fcc3cd"
+    ],
+    [
+      "dense_right_conditional_age.md",
+      4001,
+      "edf736bc2474a8b5c5aa5d9dd446043587255030"
+    ],
+    [
+      "dense_right_conditional_central.md",
+      3490,
+      "c4fa0d5946d42c1f91d3be9a59867fad1cad5e2f"
+    ],
+    [
+      "dense_right_shoot_physical2_t75.log",
+      147,
+      "96de20d2da9de5e3a8fa33a373613425bebe422f"
+    ],
+    [
+      "dense_right_pole_pressure_shoot.md",
+      7710,
+      "e12f0c2def5d7cd2fb1570e996d738093b61c5f8"
+    ],
+    [
+      "dense_right_pole_pressure_shoot.cpp",
+      11297,
+      "855b706b601e3795732e1cbedc2c29f76aad0fa8"
+    ],
+    [
+      "dense_right_pole_pressure_shoot_a.log",
+      163,
+      "86db8b95506f2b62bb9dbe81e752e6cc3bb4a1da"
+    ],
+    [
+      "dense_right_pole_pressure_shoot_b.log",
+      157,
+      "da93676f973b79888eb29b581c55799e67ed224e"
+    ],
+    [
+      "dense_right_pole_pressure_shoot_c.log",
+      156,
+      "8cd9b253d835add1d132889d10eb24fc92fd2cd3"
+    ],
+    [
+      "dense_right_pole_pressure_shoot_join.log",
+      40,
+      "4bb49b3da0131d235e95e2c1893271efdd76fe84"
+    ],
+    [
+      "dense_right_pole_pressure_shoot_join2.log",
+      40,
+      "165e0a862b70089182c24cdabe77ef3c2b8a8b15"
+    ]
+  ],
+  "dependency_manifests": [
+    "35b6597bdff8ce3a3ebfa960af930a172a25533d",
+    "49fc9f4d011cdcb9f6f38404a38ed62481d21135"
+  ],
+  "compile": "g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math dense_right_shoot_physical.cpp -o dense_right_shoot_physical2",
+  "check": "./dense_right_shoot_physical2 8192 1.92 .56 .0000077 512 1 > dense_right_shoot_physical2_t75.log",
+  "exit_code": 0
+}

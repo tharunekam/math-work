@@ -1,0 +1,33 @@
+# Independent review of the fixed-polynomial endpoint bound
+
+I verified the [polynomial extension](../affine-positive/polynomial-endpoint-extension.md), SHA-256 `534f58c296715cdf9948c3d842fb2e7f122e67436f885b33a9efe2aaaa374ccc` (10,189 bytes). Fix $P\in\mathbb Q[X]$ of degree $r\ge1$ with positive leading coefficient $a$. Let $d>1$ be the part of its reduced leading denominator coprime to ten. If arbitrarily many eligible exponents $k$ yield triangular $D(T_{P(10^k)})$, and $\Gamma(a^2/2)>0$, then $8\Gamma(a^2/2)$ is a positive rational square. Write $e^2$ for the prime-to-ten part of its reduced denominator. The largest prime of $de$ strictly exceeds $56{,}598{,}313$. Eligibility means $P(10^k)$ is a nonnegative integer. The result permits arbitrarily sparse successes and arbitrary denominators in the lower coefficients.
+
+## Base blocks and signed borrows
+
+For $N=A/q$ of positive degree $m$ and positive leading coefficient, integrality is eventually periodic in $k$. The powers of ten modulo any fixed denominator are eventually periodic, including denominators divisible by two or five. Fixing their residues also imposes $P(10^k)\in\mathbb Z$ when $N=P(P+1)/2$. Eventual positivity makes the omitted finite prefix immaterial.
+
+The formula for $\lfloor N/X^j\rfloor$ follows from $A=X^jH_j+E_j$ and $E_j/X^j\to0$. At a nonzero residue, $H_j/q$ has distance at least $1/q$ from either neighboring integer. At residue zero, the floor falls by one precisely if $E_j$ is eventually negative. A fixed polynomial has a stable sign at large positive $X$, including the identically zero case. The cases $j=0,m+1$ follow from integrality and $0<N<X^{m+1}$ eventually. Subtracting $X$ times the next floor and using $H_j-XH_{j+1}=A_j$ gives the stated exact base-$X$ digit $W_j$.
+
+In a padded block $W=(b10^k+s)/q$, one has $0\le b\le q$. With $10^C>|s|$, the perturbation in the high part is strictly below $1/q$. Fixing $10^k\bmod q10^C$ fixes the integer $W\bmod10^C$. A nonintegral $b10^{k-C}/q$ cannot cross an integer under the perturbation. If it is integral and $s<0$, its prefix is precisely one less than the terminating prefix, as supplied by the expansion ending in nines. At $b=0$ or $q$, the constraints $0\le W<10^k$ force long zero or nine prefixes, respectively. This reasoning includes an identically zero block and negative terminal coefficients.
+
+The top block $W_m$ is constant. If it vanishes, $W_{m-1}/10^k\to A_m/q>0$ by the displayed block formula. The nonzero limiting prefix guarantees that the length of leading padding to strip is fixed after enlarging $k_0$. This also covers the borrow at leading value one, where the prefix begins with nines. Internal padding is retained.
+
+## Progressions and word boundaries
+
+Taking a common multiple $h$ of all residue and digit periods refines the eligible set into **all** applicable residues modulo $h$. Once every preperiod is in the fixed prefix, an increase of $h$ appends the same $h$ digits to that prefix before the fixed suffix, in each block. There are at most $m$ growing runs because the top block is constant.
+
+Increasing $k_0$ once by $h$ provides an initial fixed copy of every growing word. The entry edge into that copy and the outgoing edge into the next fixed portion are now fixed. Every extra copy gives precisely $h$ difference digits, including the edge from the preceding copy's last digit to its own first digit. The first input digit has no incoming edge. With $Y=(10^h)^\ell$, repetition of a length-$h$ word of value $w$ sends a prior value $v$ to $Yv+w(Y-1)/(10^h-1)$. This and fixed-word concatenation prove the exact polynomial $F(Y)$ on the entire phase, with degree at most $m$. All changes to $k_0$ precede the leading coefficient comparison.
+
+## Square class and strict joint bound
+
+For $N=P(P+1)/2$, the input degree is $2r$ and $m_k/10^{2rk}\to U=a^2/2$. The reduced denominator of $U$ away from ten is $d^2>1$, so $U$ is nonterminating. Its digits down to any fixed place eventually agree with those of the scaled integer. Taking one additional digit if needed, the adjacent differences also agree down to any specified place. Each remaining tail is bounded by its cut place value. Hence the normalized outputs converge to $\Gamma(U)$, which is rational by eventual periodicity. Its positivity gives $\deg F=2r$ and $\operatorname{lc}(F)=10^{2rk_0}\Gamma(U)$.
+
+Some phase has infinitely many successes. The sparse-square lemma yields $1+8F=cY^\epsilon H^2$ with $\epsilon\in\{0,1\}$. Even degree forces $\epsilon=0$ with no condition on $F(0)$. At a success the value is a positive odd square, so $H$ is nonzero there and $c$ is a rational square. The leading coefficient is a square, and dividing it by $(10^{rk_0})^2$ gives the claimed square for $8\Gamma(U)$. [Square-at-powers lemma](../pell/sparse-exponents.md) · [Prior independent review](pell-and-transfer-review.md)
+
+Choose $t\ge0$ with $10^ta=A/d$ in lowest terms. This clears only powers of two and five. The decimal point shift multiplies $\Gamma$ by $10^{2t}$, preserving its square class and prime-to-ten denominator. The rescaled input $A^2/(2d^2)$ satisfies the precise hypotheses of the [strict joint bound](affine-final-suppliers-review.md). Finally, $\Gamma(U)=0$ for a nonterminating input forces every significant digit to be the same nonzero digit $b$, by nonnegativity of all the differences. Thus $U=b10^j/9$, and $d^2\mid9$. The full-degree condition is automatic for $d>3$. At $a=4/3$, $U=8/9$ gives the stated zero endpoint.
+
+## Independent finite checks
+
+I checked direct integer differences, the floor decomposition and padded block reassembly at **70 sample exponents in ten phases**. These included the internal zero block in the note, $X^3-X-1$ with a borrow at the top integer, a terminating half approached from below, three eligible residues for a polynomial over sevenths, and actual triangular indices of leading coefficient $1/7$, $2/3$ and $1/12$. Each phase used its first $m+1$ points for exact interpolation and three further points for evaluation, giving **30 held-out checks**, all passed. The $2/3$ example lost output degree as predicted. These checks supplement the all-exponent argument from stable words. The auxiliary script that ran had SHA-256 `864da4ca0389f9467900f1902abe3e26ab9de51ad45d9b0ce99b271ae83af571`.
+
+The theorem provides a necessary condition, including for sparse successes. It gives no effective bound on the last exceptional exponent and no positive construction. The condition concerns the joint input and output leading denominators. The zero-endpoint branch at $d=3$, larger joint primes and the original A087597 infinitude remain open. I performed no Lean run or official checker submission.

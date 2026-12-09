@@ -1,0 +1,16 @@
+import Lean
+import HELPER_MODULE
+open Lean Elab Command
+run_cmd
+  let env ← getEnv
+  let some idx := env.getModuleIdx? `HELPER_MODULE | throwError "missing helper module"
+  let mut theoremCount := 0
+  for ci in env.header.moduleData[idx]!.constants do
+    if ci.isTheorem then theoremCount := theoremCount + 1
+    if ci matches .axiomInfo _ then throwError "new axiom {ci.name}"
+    let axs ← Lean.collectAxioms ci.name
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{ci.name} depends on disallowed axiom {ax}"
+    logInfo m!"{ci.name} axioms: {axs}"
+  if theoremCount == 0 then throwError "helper module defines no theorem"

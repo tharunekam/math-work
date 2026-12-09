@@ -1,0 +1,128 @@
+name: Check shared Alspach verifier for orders 22, 24 and 26
+
+on:
+  push:
+    branches: [research/math-fleet/w57]
+    paths:
+      - '.github/workflows/w57-alspach-pr181010.yml'
+      - 'research/math-fleet/workers/w57/cleanup/pr181010/proofs/*.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      UPSTREAM: c3dbd6187abc4e83976157e7f6c11050d4de6bea
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKET: research/math-fleet/workers/w57/cleanup/pr181010
+      FILE: proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w57/cleanup/pr181010
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.lean
+            /reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.lean
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Check source, prerequisites and shortest-proof eligibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = "$FORMAL"
+          test "$(git -C upstream rev-parse "HEAD:$FILE")" = ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5
+          test "$(git -C evidence rev-parse "HEAD:$PACKET/$FILE")" = 1a4dc42bc36a0a5afba3e9ab7e2fb2c828a037e0
+          sha256sum upstream/reductions/*.lean upstream/tools/{check.sh,lint.py,prooflen.py,oma_stage.lean} > results/checker-inputs.sha256
+          printf '%s  %s\n' d6b8281555b343f11230069207c79890082fc31055cad17f563619415df4f525 "evidence/$PACKET/$FILE" | sha256sum --strict --check
+          printf '%s  %s\n' d9f4f9f7c916380285060c2ac9c01df810517f165f5f3217c9911c530fec4883 "upstream/$FILE" | sha256sum --strict --check
+          python3 -I upstream/tools/prooflen.py "upstream/$FILE" "evidence/$PACKET/$FILE" | tee results/prooflen.txt
+          grep -Fx 'shorter 345759 453705' results/prooflen.txt
+          cp "evidence/$PACKET/$FILE" "upstream/$FILE"
+          git -C upstream diff --name-only > results/changed-files.txt
+          test "$(cat results/changed-files.txt)" = "$FILE"
+          (cd upstream && python3 -I tools/lint.py "$FILE" data/catalog.json) | tee results/lint.json
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          printf '%s\n' "$UPSTREAM" > results/checker-commit.txt
+          printf '%s\n' "$FORMAL" > results/formal-conjectures-commit.txt
+          sha256sum "upstream/$FILE" > results/proof.sha256
+          git -C upstream hash-object "$FILE" > results/proof-blob.txt
+
+      - name: Install the pinned Lean toolchain and Mathlib objects
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --strict --check
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$out/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$out/lean-version.txt"
+          lake exe cache get > "$out/cache.log" 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Check the exact statement and audit its axioms
+        working-directory: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$FILE" "$out/verdict.json" > "$out/command.txt"
+          rc=0
+          bash tools/check.sh "$FILE" "$out/verdict.json" > "$out/stdout.log" 2> "$out/stderr.log" || rc=$?
+          printf '%s\n' "$rc" | tee "$out/exit.txt"
+          cat "$out/stdout.log" "$out/stderr.log"
+          cat "$out/verdict.json"
+          test "$rc" = 0
+          jq -e '.ok and .verdict == "accepted" and .polarity == "proof" and .theorem == "OMA.solution" and .errors == [] and .target == "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1.H2"' "$out/verdict.json"
+
+      - name: Preserve checker receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alspach-pr181010-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

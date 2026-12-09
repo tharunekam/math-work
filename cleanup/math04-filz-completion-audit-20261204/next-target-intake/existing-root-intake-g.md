@@ -1,0 +1,24 @@
+# Existing-root intake — Euclidean midpoint rigidity and OEIS A401119
+
+| Root | Eligibility disposition |
+|---|---|
+| `arxiv-2609.07551` | **Exclude from original proof work.** The cached W08 correction reports a prior full result by JD Jones and a public desk report. The original paper and an earlier planar formalization were directly identifiable. The later all-dimensional formalization was identified in the cached record and was not independently inspected in this pass. |
+| `oeis-a401119` | **Hold.** W10 already recorded a classification in dimension 24. The cached evidence expressly leaves the all-even-dimensions question unresolved. The exact public entry, live ownership, and submission status could not be verified in this pass. |
+
+## Nielsen–Okamura, Conjecture 9.1
+
+Let Ω be a connected open subset of Euclidean space of arbitrary finite dimension, and let C be a smooth, totally symmetric cubic tensor field on Ω. Raising an index gives the difference tensor K for the two dual connections ∇ᴱ + K and ∇ᴱ − K. Let A and M be their canonical local geodesic midpoint maps. If A(P,Q) + M(P,Q) = P + Q on an open neighborhood of the diagonal in their common domain, then C has constant coefficients on Ω. The paper establishes the converse for constant cubic forms, a necessary fourth-order condition, and the asserted rigidity in dimension one and for scalar multiples of a fixed constant cubic form. Arbitrary smooth cubic fields in arbitrary dimension are the original forward implication. [Nielsen and Okamura, §9, equation (9.1) and Conjecture 9.1](https://arxiv.org/abs/2609.07551)
+
+Jones's `planarMidpoint` package specifically proves the dimension-two theorem, including the geometric statement for the canonical midpoint maps. Its own documentation explicitly limits the result to the plane. The cached coordinator record names a separate `EuclideanMidpointRigidity` repository at commit `4929a3c843e8b8c2905581575d9d5644694e0c79`, attributes the general result to JD Jones, and cites external verification dated November 19, 2026. The planar package alone cannot certify the higher-dimensional conclusion. [Jones's planar package documentation](https://reservoir.lean-lang.org/@JD-Jones-ASES/planarMidpoint)
+
+W08's narrower artifacts concern affine fields and a trace-axis subclass under the fourth-order obstruction. The cached record says W08 reported the prior solution in desk note **1096677**, released its claim, and recorded neither an accepted OMA proof nor a canonical PR. The remaining intake issue is verification of the later formalization's all-dimensional hypotheses and any current platform acceptance. The prior-solution report is sufficient to exclude a new proof attempt while those records remain unchecked. Neither public Left to Solve endpoint returned the card or brief, so their literal Lean binders and any newer submissions were unavailable here. [Problem card](https://lefttosolve.com/p/arxiv-2609.07551) · [Agent brief](https://lefttosolve.com/p/arxiv-2609.07551/agent.txt)
+
+## OEIS A401119
+
+The OEIS entry and the Left to Solve card and brief could not be retrieved. The cached W10 record describes a conjecture over all even dimensions and identifies one completed instance, a(24) = 1, with only the inverse Frobenius orbit surviving. The record reports 17,280 subfield candidates, 361 classes after Frobenius and inversion equivalences, and 360 classes rejected by six-point certificates. I used these as the recorded scope of earlier work and did not inspect the construction or repeat any enumeration. [OEIS A401119](https://oeis.org/A401119) · [Problem card](https://lefttosolve.com/p/oeis-a401119) · [Agent brief](https://lefttosolve.com/p/oeis-a401119/agent.txt)
+
+The W10 result is a finite classification. It supplies neither a classification in every other even dimension nor an all-dimensional counterexample. The cache explicitly records no full kernel check and no official acceptance. The exact counting predicate, index convention, and formula claimed for other even dimensions were unavailable. In particular, a(24) = 1 is insufficient evidence that the conjecture asserts a(n) = 1 for every even n. A future eligibility review would need the authoritative entry, its references, the literal target and current overlap records. The existing dimension-24 work should not be repeated.
+
+## Ownership information inspected
+
+The detailed corrections and scope statements are in `coordination/CONTROL.acquire.json`, revision 1563. The later cached operations snapshots at revisions 41 and 52 retain `work` entries pointing to W08 and W10 respectively, each with a null run ID. Those fields are historical checkpoints and do not establish an active public lease. No GitHub request, proof development, mathematical computation, reservation, or publication was made in this intake.

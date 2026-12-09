@@ -1,0 +1,117 @@
+name: Savage Go official checker preflight
+on:
+  push:
+    branches: [publication/mo455291-c9e7-20261204]
+    paths:
+      - research/lefttosolve/mo-455291/solution/official/**
+      - research/lefttosolve/mo-455291/solution/SourceStatement.lean
+      - research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - .github/workflows/mo455291-official.yml
+permissions:
+  contents: read
+concurrency:
+  group: mo455291-official-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    env:
+      PACKET: research/lefttosolve/mo-455291/solution
+      CANONICAL: c063d51d872ec4f4c64998fc5a2f96341a316090
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the published evidence packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-455291/solution
+      - name: Check out the pinned official checker, catalog and existing target files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-455291.lean
+            /proofs/mo-455291.lean
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the canonical sources and stage the existing statement proposal
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          python3 -I "evidence/$PACKET/official/stage.py" "evidence/$PACKET" canonical results 2>&1 | tee results/stage.log
+          sha256sum "evidence/$PACKET/official/"{stage.py,run.sh,record.py,assemble.py} "evidence/$PACKET/checker/elan-init.sh" > results/preflight-inputs.sha256
+      - name: Restore Lean and verify every dependency revision
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/checker/elan-init.sh" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$PACKET/checker/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee results/elan-install.log
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/toolchain-install.log
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          test -s results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          cp formal/lake-manifest.json results/
+          # No Git auth headers or credential helpers belong in the offline checkouts.
+          if git -C formal config --local --get-regexp '(^http\..*extraheader$|^credential\.helper$)' >/dev/null ||
+             git -C canonical config --local --get-regexp '(^http\..*extraheader$|^credential\.helper$)' >/dev/null; then
+            echo 'Unexpected persisted checkout credentials' >&2
+            exit 1
+          fi
+      - name: Run the original official checker in a network-disabled sandbox
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/mo455291-official-rootfs"
+          out="$RUNNER_TEMP/mo455291-official-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - mo455291-official:local > results/rootfs-image.txt
+          rc=0
+          timeout -k 20 6600 docker run --rm --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/evidence/$PACKET/official/run.sh:/preflight.sh:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            -e OMA_FC="$PWD/formal" -w /repo mo455291-official:local \
+            bash /preflight.sh > results/check-console.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > results/runner.exit
+          cp -a "$out/." results/
+          python3 -I "evidence/$PACKET/official/record.py" results
+      - name: Preserve source hashes, actual exits, lint, official verdicts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo455291-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

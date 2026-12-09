@@ -1,0 +1,14 @@
+{
+  "failure": "200000 default heartbeat limit on witness mesh literal",
+  "candidate_sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+  "change": "A scoped maxHeartbeats 2000000 applies only to worldMeshes.",
+  "smoke_sha256": "04bc6c6af8eeba4bd2e08581731ad369bfce0fabc3b17efe346680a31bf86bc3",
+  "smoke_exit": 0,
+  "checks": [
+    "all 171 witness mesh lists elaborate",
+    "range records 240-263 verify against the real witness geometry",
+    "four rod checks starting at 88, both endpoints",
+    "exhaustive complete projection rows 0, 1 and 2 under separation-first disjunction"
+  ],
+  "command": "lake env lean -j1 -DElab.async=false -DmaxErrors=1 fixed-worldmesh-smoke.lean"
+}

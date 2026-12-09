@@ -1,0 +1,119 @@
+name: Check Erdős 99 exterior bounds
+
+on:
+  push:
+    branches: [research/math-fleet/w57]
+    paths:
+      - '.github/workflows/w57-exterior.yml'
+      - 'research/math-fleet/workers/w57/erdos99/outer/**'
+      - 'research/math-fleet/workers/w57/erdos99/lean/W57OuterDiameter.lean'
+      - 'research/math-fleet/workers/w57/erdos99/lean/W57Active.lean'
+      - 'research/math-fleet/workers/w57/erdos99/lean/W57GraphBall.lean'
+      - 'research/math-fleet/workers/w57/erdos99/row/*.lean'
+
+concurrency:
+  group: w57-exterior-worker-w57
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SOURCE: research/math-fleet/workers/w57/erdos99
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      UPSTREAM: 08673a086d873c7356819d670227d6bc3c7516d8
+      PRIOR: 6ac62e9246e8433fd5cec887b956282201c992be
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w57/erdos99/lean
+            research/math-fleet/workers/w57/erdos99/outer
+            research/math-fleet/workers/w57/erdos99/row
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Check out the published skeleton and stress proofs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: factory-ahmet-demirbas/erdos99-reduction
+          ref: ${{ env.PRIOR }}
+          path: prior
+          sparse-checkout: |
+            SRC/SkeletonChain
+            SRC/Reduction
+          persist-credentials: false
+
+      - name: Check out the pinned published R2 reduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          sparse-checkout: |
+            reductions/Erdos99.erdos_99.R2.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Restore pinned Lean and Mathlib and compile the source statement module
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          exec > >(tee "$out/setup.log") 2>&1
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' "$MANIFEST_SHA256" lake-manifest.json | sha256sum --strict --check
+          test "$(jq -er '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_SHA256" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$out/lean-version.txt"
+          grep -F "$LEAN_COMMIT" "$out/lean-version.txt"
+          lake exe cache get
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$out/packages.tsv"
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < "$out/packages.tsv"
+          lake build FormalConjectures/ErdosProblems/99.lean
+
+      - name: Replay the planar drawing and exterior-bound proofs
+        working-directory: formal
+        shell: bash
+        run: bash "$GITHUB_WORKSPACE/evidence/$SOURCE/outer/check.sh"
+
+      - name: Keep pinned checker output and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos99-exterior-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

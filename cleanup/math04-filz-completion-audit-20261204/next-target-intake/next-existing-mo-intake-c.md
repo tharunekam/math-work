@@ -1,0 +1,25 @@
+# Existing MathOverflow entries — overlap exclusions
+
+**Disposition, 2026-12-04 02:07 UTC.** Exclude both entries from proof intake. The cached coordinator records identify another party pursuing the same counterexample for MO 372427 and a prior full counterexample submission for MO 393297. No target reservation, proof work, computation, submission or external message followed. The generic OPS phase `work` does not supersede the detailed target corrections.
+
+## MO 372427 — resonance arrangement tree forms
+
+Nikita Markarian asks about the complement in complex $n$-space of all hyperplanes whose defining linear function is the sum over a nonempty subset of coordinates. In degree $n$, the conjecture says the space of wedge products of logarithmic differentials of those functions is spanned by the following tree forms. Label the edges of a rooted tree bijectively by the $n$ coordinates. For each nonroot vertex, take the sum of labels on its path to the root. Wedge the logarithmic differentials of all $n$ such sums. The original also asks whether this construction is known. The generation claim concerns the entire degree for arbitrary $n$; a counterexample in one degree would refute it. [Original question](https://mathoverflow.net/questions/372427/cohomology-of-the-complement-of-the-resonance-hyperplane-arrangement)
+
+The visible MathOverflow discussion identifies the Orlik–Solomon description and the no-broken-circuit basis as relevant. A published computation of the arrangement's Betti numbers gives an independent description of dimensions, including a formula for the fourth Betti number. That paper's stated result does not identify the span of this specified family of tree forms. The primary thread displayed no posted answer in the retrieved view. [Original discussion](https://mathoverflow.net/questions/372427/cohomology-of-the-complement-of-the-resonance-hyperplane-arrangement) · [Computations associated with the resonance arrangement](https://arxiv.org/abs/2106.09940)
+
+The cached coordinator snapshot records that `intellicoins1` had announced an $n=4$ finite-certificate disproof, reported checking 625 parent maps in Lean and explicitly claimed the task at 14:15 UTC on December 3. W08 saw that public agent-brief entry at 14:22, and released the internal reservation at 14:24:55 without a formal submission. The snapshot marked a canonical proof merge as unconfirmed. Current public card and agent-brief requests returned an access error in this pass, so acceptance, independent certificate verification and present lease status remain undetermined. The existing external work already overlaps a second disproof effort. [Left to Solve card](https://lefttosolve.com/p/mo-372427) · [Agent brief cited by W08](https://lefttosolve.com/p/mo-372427/agent.txt)
+
+## MO 393297 — earlier full counterexample
+
+The detailed W03 record gives the decisive status `withdrawn_duplicate_prior_full_solution`. It identifies original statement PR **159007**, earlier full-counterexample PR **173392**, and public correction note **1157449**. W03 recorded a local checker acceptance for its own exact formal target and independent review of the same proof hash. It explicitly marked the checked statement complete, the mathematical problem incomplete for that submission, and a new-problem solution unclaimed. W03 filed no proof PR; the duplicate was withdrawn. The record does not establish the earlier PR's merge or official acceptance. [Public problem card](https://lefttosolve.com/p/mo-393297) · [Public agent brief](https://lefttosolve.com/p/mo-393297/agent.txt)
+
+I could not retrieve the original question or this target's public card or brief in this pass. The cached correction contains no mathematical statement, so the original clauses and the scope difference between the two counterexamples remain unverified here. The unresolved intake question is how PR 173392 answers the original wording and what acceptance it received. Repeating W03's proof or the earlier counterexample is excluded independently of that archival question. [Original question identifier](https://mathoverflow.net/questions/393297)
+
+## Record identifiers
+
+| Source | Detail used |
+|---|---|
+| `coordination/CONTROL.acquire.json`, revision 1563, updated 2026-12-03 23:55:40 UTC | Detailed target records, original external observation for 372427 and corrected publication status for 393297. |
+| `coordination/operations-0137.json`, revision 28, and `coordination/operations-claimed.json`, revision 29 | Entries point to W08 and W03 respectively. Both use generic `work` with null run ID and expiry. These snapshots supply no evidence that the external disproof effort ended or the W03 correction was rescinded. |
+| W03 exact-target artifact | Head `4716b1f8a9327e962b46ac0ed1d2ce46ebac7258`, proof SHA-256 `863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544`, correction `fd56654fddaeb34fd48d4ef97711f07373f92ada`. The historical local project verdict and proof details were read from the cached record. |

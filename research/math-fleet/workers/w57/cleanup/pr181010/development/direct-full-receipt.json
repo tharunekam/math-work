@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-06T23:08:17Z",
+  "candidate_sha256": "d6b8281555b343f11230069207c79890082fc31055cad17f563619415df4f525",
+  "candidate_blob": "1a4dc42bc36a0a5afba3e9ab7e2fb2c828a037e0",
+  "diagnostic_sha256": "287d4c208dd7878461fbc1f8da20442eecf61137056e5a5089bfcb01054d6faf",
+  "checked_sha256": "1faf1e342705f2ee0988afc7d310d2cd924fef6fd3758e4060ea4bc07e6fe0f8",
+  "lean": "4.37.0-rc2",
+  "project": "MathlibDemo",
+  "site": "https://live.lean-lang.org/",
+  "warnings": 8,
+  "errors": 0,
+  "target": "OMA.solution",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "extra_assumptions": 0,
+  "complete_orders": [
+    22,
+    24,
+    26
+  ],
+  "exact_cycle_certificates": 462,
+  "candidate_normalized_characters": 345759,
+  "incumbent_normalized_characters": 453705,
+  "single_source_lines": 6079,
+  "source_reconstruction": "patch -o AlspachDirectFullDiagnostic.lean <candidate-proof-path> direct-full.patch",
+  "actual_replay_source": "Reconstructed diagnostic plus a newline, #eval Lean.versionString and newline. All five Sym2.ind branches use the 4.37 mk label instead of the pinned 4.33 h label. Upstream graph definitions and target are flattened for MathlibDemo.",
+  "canonical_workflow": {
+    "source_worker_commit": "7d8879530c5c9813295af93995da3757529e4fb1",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47713670564",
+    "status_at_receipt": "queued",
+    "required_lean": "4.33.1"
+  },
+  "earlier_signed_submission": "Distinct earlier package still queued. Recheck its canonical bytes, submission status, upstream PRs, and shortest-proof eligibility before a new filing.",
+  "replay_patch": "--- candidate.lean\n+++ AlspachDirectFullDiagnostic.lean\n@@ -1,4 +1,67 @@\n-import OMAReductions.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1\n+import Mathlib\n+\n+-- Full diagnostic of the three orders sharing one verifier and direct certificate applications.\n+namespace SimpleGraph\n+\n+variable {V : Type*}\n+\n+/-- A cycle of `G`, carrying its basepoint. Bundling the basepoint makes the cycles of `G` into a\n+type, so they can be collected into a `Finset` or a `Multiset`. -/\n+structure Cycle (G : SimpleGraph V) where\n+  /-- The vertex the cycle starts and ends at. -/\n+  base : V\n+  /-- The closed walk tracing the cycle. -/\n+  walk : G.Walk base base\n+  /-- That walk is a cycle. -/\n+  isCycle : walk.IsCycle\n+\n+/-- The edges a cycle traverses. -/\n+def Cycle.edges {G : SimpleGraph V} (c : Cycle G) : List (Sym2 V) := c.walk.edges\n+\n+/-- The length of a cycle, its number of edges. -/\n+def Cycle.length {G : SimpleGraph V} (c : Cycle G) : ℕ := c.walk.length\n+end SimpleGraph\n+open SimpleGraph Finset\n+\n+namespace AlspachConjecture\n+\n+variable {V : Type*} [Fintype V] [DecidableEq V]\n+\n+open Classical in\n+/-- A multiset of cycles `C` is a **cycle decomposition** of `G` if every edge of `G` lies on\n+exactly one of the cycles. -/\n+def IsCycleDecomposition (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) :\n+    Prop :=\n+  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 1\n+\n+/-- The multiset of cycle lengths of a family of cycles. -/\n+def lengths {G : SimpleGraph V} (C : Multiset (Cycle G)) : Multiset ℕ :=\n+  C.map SimpleGraph.Cycle.length\n+end AlspachConjecture\n+namespace OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1\n+\n+open SimpleGraph Multiset AlspachConjecture\n+open scoped Classical\n+def H2 : Prop :=\n+  ∀ (n : ℕ), 15 ≤ n →\n+    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n+      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n+      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsPerfectMatching →\n+        ∃ C : Multiset (Cycle (completeGraph (Fin k) \\ I.spanningCoe)), IsCycleDecomposition _ C ∧ lengths C = m)\n+    let holds := fun k : ℕ => ∀ m : Multiset ℕ, (∀ x ∈ m, 3 ≤ x ∧ x ≤ k) →\n+      m.sum = (if Odd k then k.choose 2 else k.choose 2 - k / 2) → realizes k m\n+    holds (n - 1) → holds (n - 2) → holds (n - 3) →\n+    ∀ a : Multiset ℕ, (∀ x ∈ a, 3 ≤ x ∧ x ≤ n) →\n+      a.sum = (if Odd n then n.choose 2 else n.choose 2 - n / 2) → a.count n ≤ 1 →\n+      ((a.filter (fun x => 6 ≤ x ∧ x < n)).card ≤ 1 ∧\n+       (3 ≤ a.count 5 → 2 * a.count 4 + 6 ≤ n) ∧\n+       (2 ≤ a.count 5 → 3 * a.count 3 + 10 ≤ n) ∧\n+       (1 ≤ a.count 4 → 1 ≤ a.count 5 → 3 * a.count 3 + 9 ≤ n) ∧\n+       (1 ≤ a.count 4 → ∀ x : ℕ, n ≤ x + 2 → x < n → a.count x = 0) ∧\n+       (1 ≤ a.count 5 → ∀ x : ℕ, n ≤ x + 4 → x < n → a.count x = 0)) →\n+      (a.count n = 1 ∧ (n ∈ ([15,16,17,18,19,20,22,24,26] : List ℕ) ∧ 3 ≤ a.count 5 ∧ (n = 24 → 2 ≤ a.count 4))) → 20 < n → realizes n a\n+\n+end OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1\n section RedScope\n namespace OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1_H2_R1\n open SimpleGraph Multiset AlspachConjecture\n@@ -153,7 +216,7 @@\n   intro e he\n   rw [coverage_lift f r.injective hc, if_pos]\n   induction e using Sym2.ind with\n-  | h x y =>\n+  | mk x y =>\n     refine ⟨s(r.symm x,r.symm y), (hr _ _).mpr ?_, ?_⟩\n     · simpa using (mem_edgeFinset.mp he : H.Adj x y)\n     · change s(r (r.symm x), r (r.symm y)) = _\n@@ -183,7 +246,7 @@\n     IsCycleDecomposition G C := by\n   intro e\n   induction e using Sym2.ind with\n-  | h x y => exact fun he => hc x y (mem_edgeFinset.mp he)\n+  | mk x y => exact fun he => hc x y (mem_edgeFinset.mp he)\n end BHP.Certificate\n end\n section\n@@ -364,9 +427,9 @@\n private theorem code_inj {n : ℕ} : Function.Injective (@code n) := by\n   intro e d h\n   induction e using Sym2.ind with\n-  | h a b =>\n+  | mk a b =>\n     induction d using Sym2.ind with\n-    | h c d =>\n+    | mk c d =>\n       change Nat.pair (min a.val b.val) (max a.val b.val) =\n         Nat.pair (min c.val d.val) (max c.val d.val) at h\n       rw [Nat.pair_eq_pair] at h\n@@ -515,7 +578,7 @@\n   refine ⟨C,(decomposition_iff_coverage _).mpr ?_,hL⟩\n   intro e he\n   induction e using Sym2.ind with\n-  | h u v =>\n+  | mk u v =>\n     have hm : (mask (expected n)).testBit (code s(u,v)) = true :=\n       (mem_mask _ _).2 (List.count_pos_iff.mp (by rw [expected_count (mem_edgeFinset.mp he)]; decide))\n     rw [hE, count_consume hc, hm]\n@@ -6011,3 +6074,6 @@\n end ChildH2\n theorem OMA.solution : OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1.H2 :=\n   OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H4_R1_H2_R1_H2_R1.main ChildH2.solution22 ChildH2.solution ChildH2.solution26\n+\n+#print axioms OMA.solution\n+#eval Lean.versionString\n",
+  "development_diagnostics": "  - generic \"All Messages (  8  3)  \" [active]:\n    - text: All Messages (\n  - text: \"'OMA.solution' depends on axioms: [\"\n  - generic: propext\n  - generic: Classical.choice\n  - generic: Quot.sound\n  - generic: \"\\\"4.37.0-rc2\\\"\"\n  - generic: \"\\\"4.37.0-rc2\\\"\"\n",
+  "reconstruct_note": "Write replay_patch literally to direct-full.patch, then execute the recorded source_reconstruction command against the exact SHA-256 candidate."
+}

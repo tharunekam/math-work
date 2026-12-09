@@ -1,0 +1,16 @@
+# What is proved about the Wästlund matching disk here
+
+Let \(C_k\) be the minimum cost of a size-\(k\) matching in an \(m\)-by-\(n\) array of independent rate-one exponential costs. The parent conjecture asks whether \(\mathbb E e^{zC_k}\) can ever vanish for \(|z|<mn/k\). The following results have different scopes and verification methods.
+
+| Result | Scope | Evidence |
+|---|---|---|
+| The original integral is nonzero on \(|z|<mn/5\). | **Every** integer rectangle \(m,n\ge5\), with \(k=5\). | [Literal integral declaration](lean/RankFivePhysical.lean), [physical checker receipt](rank-five-physical-rectangle-lean-receipt.json) and [reproduction guide](rank-five/rectangular-disk/README.md). |
+| The cleared numerator is nonzero on \(|z|\le26mn/125\). | Every **real** \(m,n\ge5\), including the closed boundary; this larger disk is a numerator theorem. | [Spectral declaration](lean/RankFiveDirectDiskJoined.lean), [recurrence receipt](rank-five-full-equation-lean-receipt.json) and [algebraic proof](rank-five/rectangular-disk/proof.md). |
+| The full conjectured disk is zero-free when \(\max(m,n)\ge18000\,k^{3/2}\). | Effective, for every integer \(k\ge2\) and all feasible shorter sides. | [Mathematical proof](uniform-three-halves-rectangle.md), [explicit constant](three-halves-constant.md), [independent review](independent-review/UNIFORM_THREE_HALVES_RECTANGLE_REVIEW.md). The [complete Lean proof and reproduction](THREE_HALVES_LEAN.md) cover the literal physical integral and the finite remaining dimension set: [144-module checker receipt](long-dimension-full-lean-receipt.json), [two-file reproduction receipt](long-dimension-bundled-lean-receipt.json). |
+| Every fixed positive \(c\) suffices in place of 18,000 for all sufficiently large \(k\). | Uniform in price and shorter dimension; the resulting rank threshold depends on \(c\). | [Gaussian limiting argument](three-halves-gaussian-crossover.md) and [independent endpoint review and explicit profile](independent-review/GAUSSIAN_CROSSOVER_REVIEW.md). |
+
+The rank-five Lean proof first eliminates all twenty original array equations. Its polynomial identity uses a determining grid together with exact degree bounds; it is not an inference from sampled rectangles. The numerical disk certificate controls all complex points by inequalities on coefficients. The physical step supplies the original array from the actual matching integral and applies the checked numerator theorem. The modules are pinned to Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. The [raw physical log](rank-five-physical-rectangle-lean-log.txt) lists compile exits and individual standard-axiom audits.
+
+Two related results have separate evidence. The [upper atom history receipt](upper-atom-history-lean-receipt.json) checks a scalar queue recurrence with total mass \(k!/k^k\) and an exact binomial survivor law; its [bridge to the physical transform](ALL_BOARD_COMPLEMENT.md) is ordinary mathematics. The [tilted Poisson approximation](tilted-death-count-crossover.md) and [sharp error bounds](independent-review/SHARP_TILTED_POISSON_RATES.md) are ordinary probability theorems.
+
+The all-rank dimension proofs do not cover every board. In particular, the unrestricted sequence of square boards is not resolved. This is a research archive, not a verdict from the LeftToSolve submission checker.

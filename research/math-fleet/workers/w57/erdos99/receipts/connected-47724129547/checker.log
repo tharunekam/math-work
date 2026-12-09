@@ -1,0 +1,945 @@
+2026-12-07T12:25:51.4207084Z $ (cd /home/runner/work/math-work/math-work/evidence && git rev-parse HEAD)
+2026-12-07T12:25:51.4223110Z 188723badb8a8f4682ed4c05c90c5dbd991b2159
+2026-12-07T12:25:51.4223483Z 
+2026-12-07T12:25:51.4223772Z $ (cd /home/runner/work/math-work/math-work/prior && git rev-parse HEAD)
+2026-12-07T12:25:51.4238169Z 6ac62e9246e8433fd5cec887b956282201c992be
+2026-12-07T12:25:51.4238519Z 
+2026-12-07T12:25:51.4238812Z $ (cd /home/runner/work/math-work/math-work/formal && git rev-parse HEAD)
+2026-12-07T12:25:51.4252956Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T12:25:51.4255500Z 
+2026-12-07T12:25:51.4256022Z $ (cd /home/runner/work/math-work/math-work/formal && git rev-parse HEAD:FormalConjectures/ErdosProblems/99.lean)
+2026-12-07T12:25:51.4272662Z 5852004d58359a72eb4adf9181c01746616508ef
+2026-12-07T12:25:51.4273011Z 
+2026-12-07T12:25:51.4273547Z $ (cd /home/runner/work/math-work/math-work/formal && git hash-object FormalConjectures/ErdosProblems/99.lean)
+2026-12-07T12:25:51.4286607Z 5852004d58359a72eb4adf9181c01746616508ef
+2026-12-07T12:25:51.4402075Z 
+2026-12-07T12:25:51.4403421Z $ (cd /home/runner/work/_temp && curl -fsSL --retry 3 -o /home/runner/work/_temp/lean-4.33.1-linux.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst)
+2026-12-07T12:25:56.5938880Z 
+2026-12-07T12:25:56.5940030Z $ (cd /home/runner/work/_temp && tar --zstd -xf /home/runner/work/_temp/lean-4.33.1-linux.tar.zst -C /home/runner/work/_temp)
+2026-12-07T12:26:01.5302102Z 
+2026-12-07T12:26:01.5302918Z $ (cd /home/runner/work/math-work/math-work/formal && lean --version)
+2026-12-07T12:26:01.5684338Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-07T12:26:01.5685113Z 
+2026-12-07T12:26:01.5685431Z $ (cd /home/runner/work/math-work/math-work/formal && lake exe cache get)
+2026-12-07T12:26:01.6100993Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-07T12:26:35.8223048Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-07T12:26:38.0585017Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-07T12:26:38.6597051Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-07T12:26:38.6713890Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-07T12:26:39.2696599Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-07T12:26:39.2808795Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-07T12:26:40.0287757Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-07T12:26:40.0461741Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-07T12:26:41.0245585Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-07T12:26:41.6705104Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-07T12:26:42.7121922Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-07T12:26:42.7294683Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-07T12:26:43.4039393Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-07T12:26:43.4164995Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-07T12:26:46.8028326Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-07T12:26:46.8357304Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-07T12:26:47.3804159Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-07T12:26:48.1983528Z ✔ [5/27] Built Cache.Cli (339ms)
+2026-12-07T12:26:48.2073571Z ✔ [6/27] Built Cache.Lean (415ms)
+2026-12-07T12:26:48.2958168Z ✔ [7/27] Built Cache.Cli:c.o (177ms)
+2026-12-07T12:26:48.3964190Z ✔ [8/27] Built Cache.Lean:c.o (192ms)
+2026-12-07T12:26:48.4964199Z ✔ [9/27] Built Cache.Infra (470ms)
+2026-12-07T12:26:48.6966297Z ✔ [10/27] Built Cache.Infra:c.o (210ms)
+2026-12-07T12:26:48.9970354Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (941ms)
+2026-12-07T12:26:50.2992108Z ✔ [12/27] Built Cache.IO (1.3s)
+2026-12-07T12:26:50.2992901Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (1.3s)
+2026-12-07T12:26:51.0016268Z ✔ [14/27] Built Cache.Hashing (694ms)
+2026-12-07T12:26:51.7011944Z ✔ [15/27] Built Cache.Hashing:c.o (636ms)
+2026-12-07T12:26:52.2018415Z ✔ [16/27] Built Cache.IO:c.o (1.8s)
+2026-12-07T12:26:52.9025601Z ✔ [17/27] Built Cache.Requests (1.9s)
+2026-12-07T12:26:53.4035417Z ✔ [18/27] Built Cache.Marker (486ms)
+2026-12-07T12:26:53.6037941Z ✔ [19/27] Built Cache.Marker:c.o (161ms)
+2026-12-07T12:26:54.1046519Z ✔ [20/27] Built Cache.Query (689ms)
+2026-12-07T12:26:54.4050663Z ✔ [21/27] Built Cache.Query:c.o (291ms)
+2026-12-07T12:26:54.8055697Z ✔ [22/27] Built Cache.Warning (722ms)
+2026-12-07T12:26:55.2061003Z ✔ [23/27] Built Cache.Warning:c.o (369ms)
+2026-12-07T12:26:55.9068186Z ✔ [24/27] Built Cache.Requests:c.o (3.0s)
+2026-12-07T12:26:56.1070500Z ✔ [25/27] Built Cache.Main (1.2s)
+2026-12-07T12:26:57.1083886Z ✔ [26/27] Built Cache.Main:c.o (1.0s)
+2026-12-07T12:26:57.7108686Z ✔ [27/27] Built cache:exe (687ms)
+2026-12-07T12:26:59.5338697Z Current branch: HEAD
+2026-12-07T12:26:59.5339295Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-07T12:26:59.5340655Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-07T12:27:00.7840738Z 
+2026-12-07T12:27:00.8913972Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 20 KB/s], Decompressed: 0
+2026-12-07T12:27:00.9914730Z Downloaded: 69 file(s) [attempted 69/8690 = 0%, 1267 KB/s], Decompressed: 28
+2026-12-07T12:27:01.0906907Z Downloaded: 155 file(s) [attempted 155/8690 = 1%, 338 KB/s], Decompressed: 64
+2026-12-07T12:27:01.1945612Z Downloaded: 253 file(s) [attempted 253/8690 = 2%, 1043 KB/s], Decompressed: 64
+2026-12-07T12:27:01.2952849Z Downloaded: 365 file(s) [attempted 365/8690 = 4%, 614 KB/s], Decompressed: 64
+2026-12-07T12:27:01.3966938Z Downloaded: 465 file(s) [attempted 465/8690 = 5%, 1916 KB/s], Decompressed: 143
+2026-12-07T12:27:01.5003905Z Downloaded: 570 file(s) [attempted 570/8690 = 6%, 174 KB/s], Decompressed: 143
+2026-12-07T12:27:01.6083250Z Downloaded: 678 file(s) [attempted 678/8690 = 7%, 149 KB/s], Decompressed: 143
+2026-12-07T12:27:01.7056727Z Downloaded: 788 file(s) [attempted 788/8690 = 9%, 1116 KB/s], Decompressed: 143
+2026-12-07T12:27:01.8069694Z Downloaded: 897 file(s) [attempted 897/8690 = 10%, 3166 KB/s], Decompressed: 143
+2026-12-07T12:27:01.9066896Z Downloaded: 1005 file(s) [attempted 1005/8690 = 11%, 4127 KB/s], Decompressed: 143
+2026-12-07T12:27:02.0083347Z Downloaded: 1105 file(s) [attempted 1105/8690 = 12%, 2762 KB/s], Decompressed: 143
+2026-12-07T12:27:02.1083057Z Downloaded: 1226 file(s) [attempted 1226/8690 = 14%, 336 KB/s], Decompressed: 143
+2026-12-07T12:27:02.2085819Z Downloaded: 1340 file(s) [attempted 1340/8690 = 15%, 539 KB/s], Decompressed: 391
+2026-12-07T12:27:02.3094826Z Downloaded: 1447 file(s) [attempted 1447/8690 = 16%, 2164 KB/s], Decompressed: 391
+2026-12-07T12:27:02.4144133Z Downloaded: 1552 file(s) [attempted 1552/8690 = 17%, 922 KB/s], Decompressed: 391
+2026-12-07T12:27:02.5140127Z Downloaded: 1660 file(s) [attempted 1660/8690 = 19%, 1011 KB/s], Decompressed: 391
+2026-12-07T12:27:02.6194902Z Downloaded: 1773 file(s) [attempted 1773/8690 = 20%, 828 KB/s], Decompressed: 391
+2026-12-07T12:27:02.7206986Z Downloaded: 1879 file(s) [attempted 1879/8690 = 21%, 3043 KB/s], Decompressed: 391
+2026-12-07T12:27:02.8228141Z Downloaded: 1981 file(s) [attempted 1981/8690 = 22%, 2025 KB/s], Decompressed: 391
+2026-12-07T12:27:02.9293742Z Downloaded: 2091 file(s) [attempted 2091/8690 = 24%, 715 KB/s], Decompressed: 391
+2026-12-07T12:27:03.0363553Z Downloaded: 2193 file(s) [attempted 2193/8690 = 25%, 371 KB/s], Decompressed: 391
+2026-12-07T12:27:03.1339190Z Downloaded: 2301 file(s) [attempted 2301/8690 = 26%, 575 KB/s], Decompressed: 391
+2026-12-07T12:27:03.2365822Z Downloaded: 2410 file(s) [attempted 2410/8690 = 27%, 75 KB/s], Decompressed: 391
+2026-12-07T12:27:03.3377186Z Downloaded: 2522 file(s) [attempted 2522/8690 = 29%, 711 KB/s], Decompressed: 391
+2026-12-07T12:27:03.4379641Z Downloaded: 2632 file(s) [attempted 2632/8690 = 30%, 3639 KB/s], Decompressed: 391
+2026-12-07T12:27:03.5391263Z Downloaded: 2737 file(s) [attempted 2737/8690 = 31%, 1934 KB/s], Decompressed: 391
+2026-12-07T12:27:03.6492960Z Downloaded: 2825 file(s) [attempted 2825/8690 = 32%, 725 KB/s], Decompressed: 391
+2026-12-07T12:27:03.7513434Z Downloaded: 2935 file(s) [attempted 2935/8690 = 33%, 810 KB/s], Decompressed: 391
+2026-12-07T12:27:03.8513631Z Downloaded: 3042 file(s) [attempted 3042/8690 = 35%, 3737 KB/s], Decompressed: 391
+2026-12-07T12:27:03.9563616Z Downloaded: 3147 file(s) [attempted 3147/8690 = 36%, 474 KB/s], Decompressed: 391
+2026-12-07T12:27:04.0532776Z Downloaded: 3249 file(s) [attempted 3249/8690 = 37%, 206 KB/s], Decompressed: 391
+2026-12-07T12:27:04.1553450Z Downloaded: 3354 file(s) [attempted 3354/8690 = 38%, 691 KB/s], Decompressed: 391
+2026-12-07T12:27:04.2563501Z Downloaded: 3466 file(s) [attempted 3466/8690 = 39%, 4126 KB/s], Decompressed: 391
+2026-12-07T12:27:04.3591255Z Downloaded: 3559 file(s) [attempted 3559/8690 = 40%, 124 KB/s], Decompressed: 391
+2026-12-07T12:27:04.4609125Z Downloaded: 3662 file(s) [attempted 3662/8690 = 42%, 247 KB/s], Decompressed: 391
+2026-12-07T12:27:04.5618041Z Downloaded: 3765 file(s) [attempted 3765/8690 = 43%, 177 KB/s], Decompressed: 391
+2026-12-07T12:27:04.6701765Z Downloaded: 3867 file(s) [attempted 3867/8690 = 44%, 3268 KB/s], Decompressed: 391
+2026-12-07T12:27:04.7773582Z Downloaded: 3970 file(s) [attempted 3970/8690 = 45%, 3305 KB/s], Decompressed: 391
+2026-12-07T12:27:04.8813393Z Downloaded: 4075 file(s) [attempted 4075/8690 = 46%, 718 KB/s], Decompressed: 391
+2026-12-07T12:27:04.9920528Z Downloaded: 4177 file(s) [attempted 4177/8690 = 48%, 2539 KB/s], Decompressed: 391
+2026-12-07T12:27:05.0897790Z Downloaded: 4273 file(s) [attempted 4273/8690 = 49%, 315 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.1963418Z Downloaded: 4375 file(s) [attempted 4375/8690 = 50%, 708 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.3010681Z Downloaded: 4478 file(s) [attempted 4478/8690 = 51%, 304 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.3993464Z Downloaded: 4580 file(s) [attempted 4580/8690 = 52%, 206 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.5003836Z Downloaded: 4681 file(s) [attempted 4681/8690 = 53%, 4146 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.6011228Z Downloaded: 4786 file(s) [attempted 4786/8690 = 55%, 168 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.7033626Z Downloaded: 4898 file(s) [attempted 4898/8690 = 56%, 1079 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.8088012Z Downloaded: 5009 file(s) [attempted 5009/8690 = 57%, 4703 KB/s], Decompressed: 1291
+2026-12-07T12:27:05.9083936Z Downloaded: 5126 file(s) [attempted 5126/8690 = 58%, 353 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.0077073Z Downloaded: 5219 file(s) [attempted 5219/8690 = 60%, 277 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.1103671Z Downloaded: 5324 file(s) [attempted 5324/8690 = 61%, 347 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.2111169Z Downloaded: 5438 file(s) [attempted 5438/8690 = 62%, 1343 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.3141174Z Downloaded: 5543 file(s) [attempted 5543/8690 = 63%, 374 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.4208954Z Downloaded: 5648 file(s) [attempted 5648/8690 = 64%, 372 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.5223461Z Downloaded: 5737 file(s) [attempted 5737/8690 = 66%, 121 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.6227749Z Downloaded: 5839 file(s) [attempted 5839/8690 = 67%, 150 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.7286374Z Downloaded: 5954 file(s) [attempted 5954/8690 = 68%, 566 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.8314328Z Downloaded: 6058 file(s) [attempted 6058/8690 = 69%, 1078 KB/s], Decompressed: 1291
+2026-12-07T12:27:06.9326028Z Downloaded: 6170 file(s) [attempted 6170/8690 = 71%, 541 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.0323809Z Downloaded: 6278 file(s) [attempted 6278/8690 = 72%, 616 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.1308213Z Downloaded: 6392 file(s) [attempted 6392/8690 = 73%, 817 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.2353592Z Downloaded: 6490 file(s) [attempted 6490/8690 = 74%, 493 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.3390848Z Downloaded: 6588 file(s) [attempted 6588/8690 = 75%, 857 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.4385143Z Downloaded: 6702 file(s) [attempted 6702/8690 = 77%, 803 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.5385944Z Downloaded: 6811 file(s) [attempted 6811/8690 = 78%, 950 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.6413448Z Downloaded: 6923 file(s) [attempted 6923/8690 = 79%, 95 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.7437687Z Downloaded: 7035 file(s) [attempted 7035/8690 = 80%, 598 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.8447145Z Downloaded: 7079 file(s) [attempted 7079/8690 = 81%, 2723 KB/s], Decompressed: 1291
+2026-12-07T12:27:07.9504032Z Downloaded: 7164 file(s) [attempted 7164/8690 = 82%, 921 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.0493667Z Downloaded: 7240 file(s) [attempted 7240/8690 = 83%, 310 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.1470307Z Downloaded: 7355 file(s) [attempted 7355/8690 = 84%, 666 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.2473571Z Downloaded: 7464 file(s) [attempted 7464/8690 = 85%, 297 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.3467352Z Downloaded: 7569 file(s) [attempted 7569/8690 = 87%, 387 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.4493738Z Downloaded: 7674 file(s) [attempted 7674/8690 = 88%, 271 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.5517806Z Downloaded: 7788 file(s) [attempted 7788/8690 = 89%, 4321 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.6519400Z Downloaded: 7895 file(s) [attempted 7895/8690 = 90%, 142 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.7533618Z Downloaded: 8003 file(s) [attempted 8003/8690 = 92%, 2354 KB/s], Decompressed: 1291
+2026-12-07T12:27:08.8522098Z Downloaded: 8098 file(s) [attempted 8098/8690 = 93%, 731 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.0292455Z Downloaded: 8198 file(s) [attempted 8198/8690 = 94%, 861 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.1354131Z Downloaded: 8261 file(s) [attempted 8261/8690 = 95%, 147 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.2318270Z Downloaded: 8336 file(s) [attempted 8336/8690 = 95%, 742 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.3306338Z Downloaded: 8443 file(s) [attempted 8443/8690 = 97%, 1283 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.4309110Z Downloaded: 8548 file(s) [attempted 8548/8690 = 98%, 64 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.5148095Z Downloaded: 8656 file(s) [attempted 8656/8690 = 99%, 182 KB/s], Decompressed: 1291
+2026-12-07T12:27:09.5173869Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 182 KB/s], Decompressed: 1291
+2026-12-07T12:27:27.6015159Z Decompressed 8690 file(s)
+2026-12-07T12:27:27.6015457Z Already decompressed 8690 file(s)
+2026-12-07T12:27:27.6462191Z 
+2026-12-07T12:27:27.6462990Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/mathlib && git rev-parse HEAD)
+2026-12-07T12:27:27.6474894Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-07T12:27:27.6475401Z 
+2026-12-07T12:27:27.6476136Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/plausible && git rev-parse HEAD)
+2026-12-07T12:27:27.6492656Z b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2026-12-07T12:27:27.6493164Z 
+2026-12-07T12:27:27.6493919Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient && git rev-parse HEAD)
+2026-12-07T12:27:27.6508585Z 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2026-12-07T12:27:27.6508884Z 
+2026-12-07T12:27:27.6509248Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/importGraph && git rev-parse HEAD)
+2026-12-07T12:27:27.6524818Z 16f02aa7642864af59f1ff0e384a015994db9118
+2026-12-07T12:27:27.6525313Z 
+2026-12-07T12:27:27.6525635Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets && git rev-parse HEAD)
+2026-12-07T12:27:27.6538885Z 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2026-12-07T12:27:27.6539115Z 
+2026-12-07T12:27:27.6539397Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/aesop && git rev-parse HEAD)
+2026-12-07T12:27:27.6552469Z 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2026-12-07T12:27:27.6554468Z 
+2026-12-07T12:27:27.6555038Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/Qq && git rev-parse HEAD)
+2026-12-07T12:27:27.6566943Z 92c15be17b7caf78c2ad767ec40f89052d908d81
+2026-12-07T12:27:27.6569339Z 
+2026-12-07T12:27:27.6570003Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/batteries && git rev-parse HEAD)
+2026-12-07T12:27:27.6581103Z 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2026-12-07T12:27:27.6581665Z 
+2026-12-07T12:27:27.6582734Z $ (cd /home/runner/work/math-work/math-work/formal/.lake/packages/Cli && git rev-parse HEAD)
+2026-12-07T12:27:27.6595381Z 6130a47896ce867c6a4a55373441e59e565bad0f
+2026-12-07T12:27:27.6595853Z 
+2026-12-07T12:27:27.6596575Z $ (cd /home/runner/work/math-work/math-work/formal && lake build FormalConjectures/ErdosProblems/99.lean)
+2026-12-07T12:27:32.1034400Z ✔ [8704/8711] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (1.0s)
+2026-12-07T12:27:32.2054440Z ✔ [8705/8712] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (1.1s)
+2026-12-07T12:27:32.3029403Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (1.2s)
+2026-12-07T12:27:33.3041757Z ✔ [8708/8716] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (1.2s)
+2026-12-07T12:27:33.3083990Z ✔ [8709/8716] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (1.1s)
+2026-12-07T12:27:33.5054103Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (1.2s)
+2026-12-07T12:27:35.0117068Z ✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (1.7s)
+2026-12-07T12:27:35.3134122Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (1.0s)
+2026-12-07T12:27:38.0193914Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (2.8s)
+2026-12-07T12:27:38.7234169Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (5.2s)
+2026-12-07T12:27:38.8233661Z ✔ [8715/8722] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (6.4s)
+2026-12-07T12:27:38.8256011Z ✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (3.8s)
+2026-12-07T12:27:39.4254083Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (1.4s)
+2026-12-07T12:27:40.1304412Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (1.4s)
+2026-12-07T12:27:40.5279748Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Powerfree (1.7s)
+2026-12-07T12:27:40.6281979Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (1.8s)
+2026-12-07T12:27:41.7344117Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (1.6s)
+2026-12-07T12:27:41.9338927Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (2.5s)
+2026-12-07T12:27:42.6333865Z ✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (2.2s)
+2026-12-07T12:27:43.2344155Z ✔ [8724/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (2.7s)
+2026-12-07T12:27:43.8374099Z ✔ [8725/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (2.1s)
+2026-12-07T12:27:44.5394652Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (2.6s)
+2026-12-07T12:27:45.6433995Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (3.0s)
+2026-12-07T12:27:45.7444172Z ✔ [8728/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (2.5s)
+2026-12-07T12:27:46.3494036Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (2.5s)
+2026-12-07T12:27:46.9489522Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (2.4s)
+2026-12-07T12:27:47.5543739Z ✔ [8731/8739] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (1.9s)
+2026-12-07T12:27:48.5606522Z ✔ [8732/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (2.2s)
+2026-12-07T12:27:49.4645397Z ✔ [8733/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (1.9s)
+2026-12-07T12:27:49.5621399Z ✔ [8734/8742] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (3.7s)
+2026-12-07T12:27:50.0626927Z ✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (3.2s)
+2026-12-07T12:27:50.3633920Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (1.9s)
+2026-12-07T12:27:51.4642004Z ✔ [8737/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.0s)
+2026-12-07T12:27:52.0694007Z ✔ [8738/8744] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (1.7s)
+2026-12-07T12:27:52.7703219Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (3.3s)
+2026-12-07T12:27:53.3724083Z ✔ [8740/8746] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (3.3s)
+2026-12-07T12:27:53.8729160Z ✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (1.8s)
+2026-12-07T12:27:54.4754112Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (3.0s)
+2026-12-07T12:27:56.2782138Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (3.5s)
+2026-12-07T12:27:56.4804391Z ✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (2.6s)
+2026-12-07T12:27:57.4848887Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (4.1s)
+2026-12-07T12:27:57.7864707Z ✔ [8746/8754] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (3.2s)
+2026-12-07T12:27:57.7866254Z ✔ [8747/8754] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (1.5s)
+2026-12-07T12:27:58.3895776Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (1.9s)
+2026-12-07T12:27:59.2024104Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (1.4s)
+2026-12-07T12:27:59.8034330Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (2.0s)
+2026-12-07T12:28:00.4046737Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.3s)
+2026-12-07T12:28:01.4074137Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.6s)
+2026-12-07T12:28:02.0104941Z ✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (3.6s)
+2026-12-07T12:28:03.6193635Z ✔ [8754/8760] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (2.2s)
+2026-12-07T12:28:04.2174098Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (6.8s)
+2026-12-07T12:28:05.3174166Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (1.7s)
+2026-12-07T12:28:06.1194050Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (4.1s)
+2026-12-07T12:28:06.2213923Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (1.0s)
+2026-12-07T12:28:07.6233921Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (2.2s)
+2026-12-07T12:28:07.8224233Z ✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (1.7s)
+2026-12-07T12:28:08.1237997Z ✔ [8761/8770] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (1.9s)
+2026-12-07T12:28:09.3283906Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (1.2s)
+2026-12-07T12:28:09.6281918Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.8s)
+2026-12-07T12:28:10.0320851Z ✔ [8764/8774] Built FormalConjecturesForMathlib.Combinatorics.Basic (9.6s)
+2026-12-07T12:28:10.0322465Z ✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (2.4s)
+2026-12-07T12:28:11.5335227Z ✔ [8766/8774] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (2.2s)
+2026-12-07T12:28:11.5343771Z ✔ [8767/8774] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (1.6s)
+2026-12-07T12:28:11.6354371Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (1.6s)
+2026-12-07T12:28:11.7354088Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Roommates (2.1s)
+2026-12-07T12:28:13.0393232Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.3s)
+2026-12-07T12:28:13.4404759Z ✔ [8771/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (1.8s)
+2026-12-07T12:28:13.5413753Z ✔ [8772/8780] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (1.0s)
+2026-12-07T12:28:14.0468394Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (2.5s)
+2026-12-07T12:28:14.6514061Z ✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.2s)
+2026-12-07T12:28:14.7506166Z ✔ [8775/8782] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (1.2s)
+2026-12-07T12:28:15.3534155Z ✔ [8776/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.3s)
+2026-12-07T12:28:15.3594233Z ✔ [8777/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.3s)
+2026-12-07T12:28:16.0503018Z ✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (1.3s)
+2026-12-07T12:28:16.5526394Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.9s)
+2026-12-07T12:28:16.9586231Z ✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (1.6s)
+2026-12-07T12:28:17.3610046Z ✔ [8781/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (2.0s)
+2026-12-07T12:28:17.3613883Z ✔ [8782/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (1.3s)
+2026-12-07T12:28:17.7624110Z ✔ [8783/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (1.3s)
+2026-12-07T12:28:18.8703745Z ✔ [8784/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (1.8s)
+2026-12-07T12:28:18.8724873Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (1.6s)
+2026-12-07T12:28:18.9722597Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (1.6s)
+2026-12-07T12:28:20.1824149Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (1.3s)
+2026-12-07T12:28:20.3786402Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (1.4s)
+2026-12-07T12:28:20.4794408Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (1.6s)
+2026-12-07T12:28:21.3834203Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (3.5s)
+2026-12-07T12:28:21.4813961Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.3s)
+2026-12-07T12:28:21.9824168Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.7s)
+2026-12-07T12:28:22.7925924Z ✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (1.4s)
+2026-12-07T12:28:23.0875049Z ✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (1.7s)
+2026-12-07T12:28:23.7884245Z ✔ [8795/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (3.3s)
+2026-12-07T12:28:23.8894416Z ✔ [8796/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (1.9s)
+2026-12-07T12:28:24.0881269Z ✔ [8797/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (1.4s)
+2026-12-07T12:28:25.0974008Z ✔ [8798/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (1.0s)
+2026-12-07T12:28:25.3959279Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (1.2s)
+2026-12-07T12:28:25.7984302Z ✔ [8800/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (1.0s)
+2026-12-07T12:28:26.0004125Z ✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (2.0s)
+2026-12-07T12:28:26.7004315Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (1.6s)
+2026-12-07T12:28:27.0003877Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (1.7s)
+2026-12-07T12:28:27.3153948Z ✔ [8804/8812] Built FormalConjecturesForMathlib.Data.Finset.Card (1.3s)
+2026-12-07T12:28:28.4214148Z ✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (2.6s)
+2026-12-07T12:28:28.9253948Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (1.9s)
+2026-12-07T12:28:29.6354177Z ✔ [8807/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (2.4s)
+2026-12-07T12:28:30.2342017Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (1.9s)
+2026-12-07T12:28:30.5355999Z ✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (1.6s)
+2026-12-07T12:28:30.6363806Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (3.9s)
+2026-12-07T12:28:32.1394097Z ✔ [8811/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (1.6s)
+2026-12-07T12:28:32.1463882Z ✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (1.5s)
+2026-12-07T12:28:32.3403996Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (2.1s)
+2026-12-07T12:28:32.5392459Z ✔ [8814/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (2.9s)
+2026-12-07T12:28:33.6424680Z ✔ [8815/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (1.5s)
+2026-12-07T12:28:33.6426932Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (1.5s)
+2026-12-07T12:28:33.8444443Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (1.3s)
+2026-12-07T12:28:34.1431922Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (1.7s)
+2026-12-07T12:28:35.0444164Z ✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (1.3s)
+2026-12-07T12:28:35.1444210Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (1.5s)
+2026-12-07T12:28:35.3464715Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (1.3s)
+2026-12-07T12:28:35.8483962Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (1.0s)
+2026-12-07T12:28:36.2484249Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (1.3s)
+2026-12-07T12:28:36.5494555Z ✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (1.2s)
+2026-12-07T12:28:37.1494039Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (2.0s)
+2026-12-07T12:28:37.7514095Z ✔ [8826/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (1.1s)
+2026-12-07T12:28:37.9504309Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (2.2s)
+2026-12-07T12:28:38.3534176Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (1.2s)
+2026-12-07T12:28:39.8644161Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Computability.DFA (1.5s)
+2026-12-07T12:28:40.0591062Z ✔ [8830/8839] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (3.8s)
+2026-12-07T12:28:40.1596481Z ✔ [8831/8839] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (2.5s)
+2026-12-07T12:28:40.4627312Z ✔ [8832/8841] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (2.5s)
+2026-12-07T12:28:41.0673988Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Computability.Primrec (1.2s)
+2026-12-07T12:28:41.5674674Z ✔ [8834/8842] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (1.4s)
+2026-12-07T12:28:41.8784031Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.Complexity (1.4s)
+2026-12-07T12:28:41.8804970Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Data.Bool.Basic (742ms)
+2026-12-07T12:28:42.8777611Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Data.Finset.Powerset (1.3s)
+2026-12-07T12:28:43.1795931Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (3.1s)
+2026-12-07T12:28:43.4830852Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (1.6s)
+2026-12-07T12:28:43.8843985Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (2.1s)
+2026-12-07T12:28:44.1863902Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (1.3s)
+2026-12-07T12:28:44.1885215Z ✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (981ms)
+2026-12-07T12:28:44.2863988Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (796ms)
+2026-12-07T12:28:44.9883737Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (755ms)
+2026-12-07T12:28:45.5903943Z ✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (1.7s)
+2026-12-07T12:28:45.8903772Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (1.7s)
+2026-12-07T12:28:46.7934141Z ✔ [8847/8853] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (1.7s)
+2026-12-07T12:28:47.0953861Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (1.2s)
+2026-12-07T12:28:47.7945569Z ✔ [8849/8856] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (3.6s)
+2026-12-07T12:28:47.7973911Z ✔ [8850/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (1.0s)
+2026-12-07T12:28:48.1938738Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (1.2s)
+2026-12-07T12:28:48.7948061Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (3.2s)
+2026-12-07T12:28:48.8949831Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (1.1s)
+2026-12-07T12:28:50.1044053Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (2.4s)
+2026-12-07T12:28:50.5058003Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (1.6s)
+2026-12-07T12:28:51.2073747Z ✔ [8856/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (2.9s)
+2026-12-07T12:28:51.2103616Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Real.Constants (2.4s)
+2026-12-07T12:28:51.5069769Z ✔ [8858/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (1.3s)
+2026-12-07T12:28:51.6093681Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (1.1s)
+2026-12-07T12:28:52.3074347Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.2s)
+2026-12-07T12:28:52.4073067Z ✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (1.3s)
+2026-12-07T12:28:52.6075325Z ✔ [8862/8869] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (1.1s)
+2026-12-07T12:28:52.8077626Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.3s)
+2026-12-07T12:28:53.4114021Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.1s)
+2026-12-07T12:28:55.9276474Z ✔ [8865/8875] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (3.5s)
+2026-12-07T12:28:55.9298017Z ✔ [8866/8875] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (2.5s)
+2026-12-07T12:28:56.8344196Z ✔ [8867/8876] Built FormalConjecturesForMathlib.Data.Set.Density (4.2s)
+2026-12-07T12:28:57.1353961Z ✔ [8868/8877] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (4.2s)
+2026-12-07T12:28:57.6373774Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (1.7s)
+2026-12-07T12:28:58.0394021Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (2.1s)
+2026-12-07T12:28:58.8414032Z ✔ [8871/8879] Built FormalConjecturesForMathlib.Geometry.Metric (1.7s)
+2026-12-07T12:28:59.8444078Z ✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (3.0s)
+2026-12-07T12:29:00.0453851Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (2.0s)
+2026-12-07T12:29:00.6454174Z ✔ [8874/8882] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (1.8s)
+2026-12-07T12:29:00.9574263Z ✔ [8875/8883] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (1.1s)
+2026-12-07T12:29:02.5593913Z ✔ [8876/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (1.9s)
+2026-12-07T12:29:02.6604052Z ✔ [8877/8883] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (1.8s)
+2026-12-07T12:29:04.1668462Z ✔ [8878/8884] Built FormalConjecturesForMathlib.Geometry.«3d» (4.1s)
+2026-12-07T12:29:04.5672979Z ✔ [8879/8885] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (2.1s)
+2026-12-07T12:29:05.9903999Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (1.7s)
+2026-12-07T12:29:06.5924047Z ✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (1.0s)
+2026-12-07T12:29:07.8984006Z ✔ [8882/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (1.9s)
+2026-12-07T12:29:08.8986144Z ✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (2.3s)
+2026-12-07T12:29:09.2993743Z ✔ [8884/8890] Built FormalConjecturesForMathlib.Geometry.«2d» (6.6s)
+2026-12-07T12:29:09.6023869Z ✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (1.7s)
+2026-12-07T12:29:10.3003986Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (1.4s)
+2026-12-07T12:29:10.5094382Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (1.3s)
+2026-12-07T12:29:11.0093944Z ✔ [8888/8895] Built FormalConjecturesForMathlib.GroupTheory.Torsion (1.5s)
+2026-12-07T12:29:11.0123766Z ✔ [8889/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (435ms)
+2026-12-07T12:29:12.5106700Z ✔ [8890/8896] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (1.5s)
+2026-12-07T12:29:12.7126874Z ✔ [8891/8896] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (1.7s)
+2026-12-07T12:29:13.7164027Z ✔ [8892/8899] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (3.4s)
+2026-12-07T12:29:14.4214180Z ✔ [8893/8901] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (1.7s)
+2026-12-07T12:29:14.7274085Z ✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (2.2s)
+2026-12-07T12:29:15.3283771Z ✔ [8895/8903] Built FormalConjecturesForMathlib.ModelTheory.Encoding (1.6s)
+2026-12-07T12:29:15.4284379Z ✔ [8896/8904] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (17s)
+2026-12-07T12:29:15.8314090Z ✔ [8897/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (1.1s)
+2026-12-07T12:29:16.0277729Z ✔ [8898/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (1.6s)
+2026-12-07T12:29:17.5348076Z ✔ [8899/8906] Built FormalConjecturesForMathlib.ModelTheory.Real (2.1s)
+2026-12-07T12:29:17.5354001Z ✔ [8900/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (1.5s)
+2026-12-07T12:29:17.7374098Z ✔ [8901/8906] Built FormalConjecturesForMathlib.ModelTheory.Decidability (1.9s)
+2026-12-07T12:29:17.8374291Z ✔ [8902/8908] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (2.4s)
+2026-12-07T12:29:18.8384041Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.Amicable (1.3s)
+2026-12-07T12:29:19.5453961Z ✔ [8904/8913] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.8s)
+2026-12-07T12:29:19.7553977Z ✔ [8905/8914] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (2.2s)
+2026-12-07T12:29:20.1564376Z ✔ [8906/8914] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.5s)
+2026-12-07T12:29:21.1555571Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (1.4s)
+2026-12-07T12:29:21.4615197Z ✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (1.4s)
+2026-12-07T12:29:23.2663928Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (1.7s)
+2026-12-07T12:29:26.1734318Z ✔ [8910/8918] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (2.9s)
+2026-12-07T12:29:27.1741385Z ✔ [8911/8919] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (7.6s)
+2026-12-07T12:29:27.6763776Z ✔ [8912/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (6.5s)
+2026-12-07T12:29:28.4763884Z ✔ [8913/8921] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (2.3s)
+2026-12-07T12:29:28.8781808Z ✔ [8914/8922] Built FormalConjecturesForMathlib.NumberTheory.Divisors (1.7s)
+2026-12-07T12:29:29.5814100Z ✔ [8915/8923] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (10s)
+2026-12-07T12:29:29.9784870Z ✔ [8916/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (1.5s)
+2026-12-07T12:29:30.2783783Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (2.6s)
+2026-12-07T12:29:30.8783959Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (1.0s)
+2026-12-07T12:29:31.4793911Z ✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (1.8s)
+2026-12-07T12:29:32.3874303Z ✔ [8920/8927] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (2.1s)
+2026-12-07T12:29:32.5898932Z ✔ [8921/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (1.7s)
+2026-12-07T12:29:33.3894127Z ✔ [8922/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (1.9s)
+2026-12-07T12:29:33.8895817Z ✔ [8923/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (1.5s)
+2026-12-07T12:29:33.9904113Z ✔ [8924/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (1.4s)
+2026-12-07T12:29:34.9908358Z ✔ [8925/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (1.0s)
+2026-12-07T12:29:35.1932888Z ✔ [8926/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (1.2s)
+2026-12-07T12:29:35.9034074Z ✔ [8927/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (2.5s)
+2026-12-07T12:29:36.5036377Z ✔ [8928/8935] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (1.5s)
+2026-12-07T12:29:36.8068800Z ✔ [8929/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (1.6s)
+2026-12-07T12:29:37.3109692Z ✔ [8930/8937] Built FormalConjecturesForMathlib.NumberTheory.Primitive (1.4s)
+2026-12-07T12:29:37.6123977Z ✔ [8931/8938] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (1.1s)
+2026-12-07T12:29:38.1194152Z ✔ [8932/8939] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (1.2s)
+2026-12-07T12:29:38.5194904Z ✔ [8933/8940] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (995ms)
+2026-12-07T12:29:39.8233979Z ✔ [8934/8941] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (2.5s)
+2026-12-07T12:29:39.9226597Z ✔ [8935/8942] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (1.8s)
+2026-12-07T12:29:40.0229495Z ✔ [8936/8943] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (1.4s)
+2026-12-07T12:29:40.8334659Z ✔ [8937/8944] Built FormalConjecturesForMathlib.Order.Bounds.Basic (890ms)
+2026-12-07T12:29:41.2456144Z ✔ [8938/8945] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (1.3s)
+2026-12-07T12:29:41.6423871Z ✔ [8939/8946] Built FormalConjecturesForMathlib.Order.Nat (826ms)
+2026-12-07T12:29:42.7467885Z ✔ [8940/8946] Built FormalConjecturesForMathlib.Order.Unimodular (1.5s)
+2026-12-07T12:29:42.9474009Z ✔ [8941/8948] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (3.1s)
+2026-12-07T12:29:43.2483931Z ✔ [8942/8950] Built FormalConjecturesForMathlib.Probability.FiniteMethod (1.5s)
+2026-12-07T12:29:44.7484096Z ✔ [8943/8953] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (2.0s)
+2026-12-07T12:29:44.9513926Z ✔ [8944/8955] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (1.0s)
+2026-12-07T12:29:45.2523865Z ✔ [8945/8955] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (1.0s)
+2026-12-07T12:29:45.8524082Z ✔ [8946/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (1.1s)
+2026-12-07T12:29:47.7554161Z ✔ [8947/8957] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (1.9s)
+2026-12-07T12:29:47.8713987Z ✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (2.6s)
+2026-12-07T12:29:49.0734207Z ✔ [8949/8957] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (4.2s)
+2026-12-07T12:29:49.3746774Z ✔ [8950/8959] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (19s)
+2026-12-07T12:29:49.3754048Z ✔ [8951/8959] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (1.5s)
+2026-12-07T12:29:49.7739634Z ✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (2.1s)
+2026-12-07T12:29:50.4753981Z ✔ [8953/8960] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (1.4s)
+2026-12-07T12:29:50.7754167Z ✔ [8954/8960] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (1.4s)
+2026-12-07T12:29:51.1823976Z ✔ [8955/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (1.4s)
+2026-12-07T12:29:51.6816545Z ✔ [8956/8962] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (2.3s)
+2026-12-07T12:29:52.0826092Z ✔ [8957/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (1.3s)
+2026-12-07T12:29:52.4864195Z ✔ [8958/8965] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (1.3s)
+2026-12-07T12:29:52.7884972Z ✔ [8959/8966] Built FormalConjecturesForMathlib.Tactic.Linter.Term (702ms)
+2026-12-07T12:29:53.0894665Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (1.4s)
+2026-12-07T12:29:54.0928210Z ✔ [8961/8967] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (1.6s)
+2026-12-07T12:29:54.7964283Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (2.0s)
+2026-12-07T12:29:54.9937989Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (1.9s)
+2026-12-07T12:29:55.8945924Z ✔ [8964/8970] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (1.8s)
+2026-12-07T12:29:55.9946958Z ✔ [8965/8972] Built FormalConjecturesForMathlib.Topology.Discrete (1.2s)
+2026-12-07T12:29:56.4996675Z ✔ [8966/8972] Built FormalConjecturesForMathlib.Topology.GDelta (1.5s)
+2026-12-07T12:29:57.1005954Z ✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.Homogeneous (1.2s)
+2026-12-07T12:29:57.4010167Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (1.4s)
+2026-12-07T12:29:57.8014384Z ✔ [8969/8980] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (1.3s)
+2026-12-07T12:29:58.0016255Z ✔ [8970/8982] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (7.6s)
+2026-12-07T12:29:58.1017148Z ✔ [8971/8982] Built FormalConjecturesUtil.Linters.CopyrightLinter (654ms)
+2026-12-07T12:29:58.5033779Z ✔ [8972/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (716ms)
+2026-12-07T12:29:58.7042117Z ✔ [8973/8984] Built FormalConjecturesUtil.Attributes.AMS (1.5s)
+2026-12-07T12:29:59.3044858Z ✔ [8975/8987] Built FormalConjecturesUtil.Linters.ImportLinter (1.3s)
+2026-12-07T12:29:59.4044068Z ✔ [8976/8987] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (937ms)
+2026-12-07T12:29:59.6063792Z ✔ [8977/8987] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (968ms)
+2026-12-07T12:30:00.0046906Z ✔ [8978/8987] Built FormalConjecturesUtil.Linters.NamespaceLinter (585ms)
+2026-12-07T12:30:00.3050537Z ✔ [8979/8987] Built FormalConjecturesUtil.Linters.StubLinter (692ms)
+2026-12-07T12:30:01.7074237Z ✔ [8980/8987] Built FormalConjecturesForMathlib (3.7s)
+2026-12-07T12:30:01.9137549Z ✔ [8981/8987] Built FormalConjecturesUtil.Attributes.Basic (2.6s)
+2026-12-07T12:30:03.2200568Z ✔ [8982/8987] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (1.2s)
+2026-12-07T12:30:03.5206218Z ✔ [8983/8987] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.5s)
+2026-12-07T12:30:03.6208559Z ✔ [8984/8987] Built FormalConjecturesUtil.Linters.CategoryLinter (1.7s)
+2026-12-07T12:30:03.8210373Z ✔ [8985/8987] Built FormalConjecturesUtil.Linters.AMSLinter (1.8s)
+2026-12-07T12:30:06.5240856Z ✔ [8986/8987] Built FormalConjecturesUtil (2.8s)
+2026-12-07T12:30:09.8277084Z ✔ [8987/8987] Built FormalConjectures.ErdosProblems.«99» (3.1s)
+2026-12-07T12:30:09.8473598Z Build completed successfully (8987 jobs).
+2026-12-07T12:30:09.8723182Z 
+2026-12-07T12:30:09.8724589Z $ (cd /home/runner/work/math-work/math-work/formal && lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ['"'"'LEAN_PATH'"'"'].split(os.pathsep)))')
+2026-12-07T12:30:10.4116647Z /home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/_temp/lean-4.33.1-linux/lib/lean
+2026-12-07T12:30:10.4119556Z 
+2026-12-07T12:30:10.4119919Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57VerticalSlice.olean W57VerticalSlice.lean)
+2026-12-07T12:30:14.5613449Z W57VerticalSlice.lean:90:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T12:30:14.5613985Z 
+2026-12-07T12:30:14.5614430Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T12:30:14.5615124Z 'W57.VerticalSlice.slice_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:14.5615801Z 'W57.VerticalSlice.axis_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:14.7254604Z 
+2026-12-07T12:30:14.7255149Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57VerticalSlice)
+2026-12-07T12:30:19.6393003Z 
+2026-12-07T12:30:19.6395735Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57DiameterChart.olean W57DiameterChart.lean)
+2026-12-07T12:30:24.1850451Z W57DiameterChart.lean:73:13: warning: This simp argument is unused:
+2026-12-07T12:30:24.1850989Z   norm_div
+2026-12-07T12:30:24.1851154Z 
+2026-12-07T12:30:24.1851289Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:24.1851693Z   [apply] simp [u, norm_ne_zero_iff.mpr hn]
+2026-12-07T12:30:24.1851965Z 
+2026-12-07T12:30:24.1852424Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:24.1853247Z 'W57.DiameterChart.lens_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:24.1853846Z 'W57.DiameterChart.endpoints_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:24.1854464Z 'W57.DiameterChart.normalized_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:24.3493631Z 
+2026-12-07T12:30:29.0859658Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57DiameterChart)
+2026-12-07T12:30:29.0860399Z 
+2026-12-07T12:30:29.0860822Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57ComponentSweep.olean W57ComponentSweep.lean)
+2026-12-07T12:30:33.0933258Z 'W57.ComponentSweep.separated_segments_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:33.0934240Z 'W57.ComponentSweep.intersection_forces_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:33.0935039Z 'W57.ComponentSweep.finite_sweep_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:33.2565502Z 
+2026-12-07T12:30:33.2566385Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57ComponentSweep)
+2026-12-07T12:30:38.0107487Z 
+2026-12-07T12:30:38.0108486Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57VerticalCut.olean W57VerticalCut.lean)
+2026-12-07T12:30:41.7407108Z 
+2026-12-07T12:30:41.7407763Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57VerticalCut)
+2026-12-07T12:30:46.4160054Z 
+2026-12-07T12:30:46.4161307Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57ActiveConnectivity.olean W57ActiveConnectivity.lean)
+2026-12-07T12:30:50.5650522Z W57ActiveConnectivity.lean:153:12: warning: This simp argument is unused:
+2026-12-07T12:30:50.5651102Z   norm_div
+2026-12-07T12:30:50.5651246Z 
+2026-12-07T12:30:50.5651397Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:50.5652394Z   [apply] simp [ξ, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg b), hb0.ne']
+2026-12-07T12:30:50.5652826Z 
+2026-12-07T12:30:50.5653114Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:50.5653804Z W57ActiveConnectivity.lean:153:39: warning: This simp argument is unused:
+2026-12-07T12:30:50.5654338Z   Real.norm_of_nonneg (norm_nonneg b)
+2026-12-07T12:30:50.5654580Z 
+2026-12-07T12:30:50.5654755Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:50.5655330Z   [apply] simp [ξ, norm_div, Complex.norm_real, hb0.ne']
+2026-12-07T12:30:50.5655653Z 
+2026-12-07T12:30:50.5655946Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:50.5656617Z W57ActiveConnectivity.lean:157:12: warning: This simp argument is unused:
+2026-12-07T12:30:50.5657113Z   norm_div
+2026-12-07T12:30:50.5657259Z 
+2026-12-07T12:30:50.5657396Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:50.5658129Z   [apply] simp [z, norm_mul, hnξ, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg a), ha0.ne']
+2026-12-07T12:30:50.5658606Z 
+2026-12-07T12:30:50.5658890Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:50.5659572Z W57ActiveConnectivity.lean:157:21: warning: This simp argument is unused:
+2026-12-07T12:30:50.5660068Z   norm_mul
+2026-12-07T12:30:50.5660207Z 
+2026-12-07T12:30:50.5660350Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:50.5661324Z   [apply] simp [z, norm_div, hnξ, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg a), ha0.ne']
+2026-12-07T12:30:50.5661814Z 
+2026-12-07T12:30:50.5662088Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:50.5662895Z W57ActiveConnectivity.lean:157:52: warning: This simp argument is unused:
+2026-12-07T12:30:50.5663424Z   Real.norm_of_nonneg (norm_nonneg a)
+2026-12-07T12:30:50.5663663Z 
+2026-12-07T12:30:50.5663803Z Hint: Omit it from the simp argument list.
+2026-12-07T12:30:50.5664400Z   [apply] simp [z, norm_div, norm_mul, hnξ, Complex.norm_real, ha0.ne']
+2026-12-07T12:30:50.5664751Z 
+2026-12-07T12:30:50.5665038Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T12:30:50.5665830Z 'W57.ActiveConnectivity.exists_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:50.5666730Z 'W57.ActiveConnectivity.motion_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:50.5667642Z 'W57.ActiveConnectivity.edge_across_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:50.5668793Z 'W57.ActiveConnectivity.edge_across_cut_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:50.7324196Z 
+2026-12-07T12:30:50.7325235Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57ActiveConnectivity)
+2026-12-07T12:30:55.5202483Z 
+2026-12-07T12:30:55.5203608Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57RelativeMaximal.olean W57RelativeMaximal.lean)
+2026-12-07T12:30:59.0505937Z W57RelativeMaximal.lean:17:0: warning: automatically included section variable(s) unused in theorem `W57.ActiveConnectivity.KeepsUnitVectors.unit_dist`:
+2026-12-07T12:30:59.0507325Z   [Fintype ι]
+2026-12-07T12:30:59.0508104Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:30:59.0509083Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:30:59.0509360Z 
+2026-12-07T12:30:59.0509789Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:30:59.0510976Z 'W57.ActiveConnectivity.exists_triangleFreeMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:30:59.2155438Z 
+2026-12-07T12:30:59.2156531Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57RelativeMaximal)
+2026-12-07T12:31:03.9573038Z 
+2026-12-07T12:31:03.9574294Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57UnitComponentLists.olean W57UnitComponentLists.lean)
+2026-12-07T12:31:07.5434648Z 'W57.ActiveConnectivity.component_lists_of_unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:31:07.5435601Z 'W57.ActiveConnectivity.exists_maximal_fixing_diameter_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:31:07.7093578Z 
+2026-12-07T12:31:07.7094890Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57UnitComponentLists)
+2026-12-07T12:31:12.3968315Z 
+2026-12-07T12:31:12.3969250Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57StrictBallHull.olean W57StrictBallHull.lean)
+2026-12-07T12:31:16.1965857Z 'W57.StrictBallHull.uniform_chord_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:31:16.1973914Z 'W57.StrictBallHull.strictConvex_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:31:16.1975151Z 'W57.StrictBallHull.exists_strict_container' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:31:16.3616244Z 
+2026-12-07T12:31:16.3616827Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57StrictBallHull)
+2026-12-07T12:31:21.0994000Z 
+2026-12-07T12:31:21.0995023Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o SkeletonChain/Interface.olean SkeletonChain/Interface.lean)
+2026-12-07T12:31:25.1576054Z 
+2026-12-07T12:31:25.1576822Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker SkeletonChain.Interface)
+2026-12-07T12:31:30.1374417Z 
+2026-12-07T12:31:30.1375925Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o SkeletonChain/ContactMinimal.olean SkeletonChain/ContactMinimal.lean)
+2026-12-07T12:31:39.7737087Z 
+2026-12-07T12:31:39.7737960Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker SkeletonChain.ContactMinimal)
+2026-12-07T12:31:44.7556046Z 
+2026-12-07T12:31:44.7557214Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o SkeletonChain/StrictStress.olean SkeletonChain/StrictStress.lean)
+2026-12-07T12:31:51.3175211Z SkeletonChain/StrictStress.lean:46:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:31:51.3176117Z 
+2026-12-07T12:31:51.3176556Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:31:51.4924113Z 
+2026-12-07T12:31:51.4924863Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker SkeletonChain.StrictStress)
+2026-12-07T12:31:56.7255629Z 
+2026-12-07T12:31:56.7256726Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o SkeletonChain/SkeletonRelease.olean SkeletonChain/SkeletonRelease.lean)
+2026-12-07T12:32:48.3349060Z SkeletonChain/SkeletonRelease.lean:49:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:32:48.3349961Z 
+2026-12-07T12:32:48.3350336Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:32:48.3351386Z SkeletonChain/SkeletonRelease.lean:130:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3352610Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3353257Z ```
+2026-12-07T12:32:48.3353559Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3354020Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3354557Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3355009Z ```
+2026-12-07T12:32:48.3355945Z SkeletonChain/SkeletonRelease.lean:170:4: warning: `IsEmbedding.isDiscrete_range` has been deprecated: Use `Topology.IsInducing.isDiscrete_range` instead
+2026-12-07T12:32:48.3356944Z 
+2026-12-07T12:32:48.3357925Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.isDiscrete_range` to `Topology.IsInducing.isDiscrete_range x`).
+2026-12-07T12:32:48.3359577Z SkeletonChain/SkeletonRelease.lean:381:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3360754Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3361477Z ```
+2026-12-07T12:32:48.3361816Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3362524Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3363133Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3363614Z ```
+2026-12-07T12:32:48.3364448Z SkeletonChain/SkeletonRelease.lean:784:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3365653Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3366398Z ```
+2026-12-07T12:32:48.3366739Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3367319Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3367962Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3368470Z ```
+2026-12-07T12:32:48.3369300Z SkeletonChain/SkeletonRelease.lean:788:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3370553Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3371293Z ```
+2026-12-07T12:32:48.3371660Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3372422Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3373486Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3374066Z ```
+2026-12-07T12:32:48.3375001Z SkeletonChain/SkeletonRelease.lean:1042:25: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+2026-12-07T12:32:48.3376516Z SkeletonChain/SkeletonRelease.lean:1045:21: warning: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+2026-12-07T12:32:48.3378059Z SkeletonChain/SkeletonRelease.lean:1055:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3379340Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3380073Z ```
+2026-12-07T12:32:48.3380419Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3381013Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3381668Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3382445Z ```
+2026-12-07T12:32:48.3383375Z SkeletonChain/SkeletonRelease.lean:1064:22: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-07T12:32:48.3385172Z SkeletonChain/SkeletonRelease.lean:1119:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3386507Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3387266Z ```
+2026-12-07T12:32:48.3387624Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3388185Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3388899Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3389464Z ```
+2026-12-07T12:32:48.3390309Z SkeletonChain/SkeletonRelease.lean:1140:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3391669Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3392633Z ```
+2026-12-07T12:32:48.3392998Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3393552Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3394259Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3394741Z ```
+2026-12-07T12:32:48.3395533Z SkeletonChain/SkeletonRelease.lean:1151:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3396674Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3397375Z ```
+2026-12-07T12:32:48.3397697Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3398206Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3398822Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3399313Z ```
+2026-12-07T12:32:48.3400078Z SkeletonChain/SkeletonRelease.lean:1158:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.3401349Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.3402109Z ```
+2026-12-07T12:32:48.3402631Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.3403210Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.3403743Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.3404139Z ```
+2026-12-07T12:32:48.8613747Z SkeletonChain/SkeletonRelease.lean:1179:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8614956Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8615636Z ```
+2026-12-07T12:32:48.8616432Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8617098Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8617610Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8617910Z ```
+2026-12-07T12:32:48.8618430Z SkeletonChain/SkeletonRelease.lean:1200:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8619192Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8620000Z ```
+2026-12-07T12:32:48.8620233Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8620577Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8620974Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8621280Z ```
+2026-12-07T12:32:48.8621769Z SkeletonChain/SkeletonRelease.lean:1608:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8622762Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8623228Z ```
+2026-12-07T12:32:48.8623450Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8623777Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8624168Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8624469Z ```
+2026-12-07T12:32:48.8624952Z SkeletonChain/SkeletonRelease.lean:1610:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8625710Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8626286Z ```
+2026-12-07T12:32:48.8626501Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8626828Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8627221Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8627521Z ```
+2026-12-07T12:32:48.8628011Z SkeletonChain/SkeletonRelease.lean:1664:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8628755Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8629214Z ```
+2026-12-07T12:32:48.8629430Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8629752Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8630139Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8630444Z ```
+2026-12-07T12:32:48.8630948Z SkeletonChain/SkeletonRelease.lean:1670:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8631709Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8632184Z ```
+2026-12-07T12:32:48.8632594Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8632930Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8633312Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8633610Z ```
+2026-12-07T12:32:48.8634128Z SkeletonChain/SkeletonRelease.lean:1675:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8634889Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8635335Z ```
+2026-12-07T12:32:48.8635551Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8635887Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8636276Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8636566Z ```
+2026-12-07T12:32:48.8637056Z SkeletonChain/SkeletonRelease.lean:1729:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8658659Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8659193Z ```
+2026-12-07T12:32:48.8659416Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8659730Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8660098Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8660366Z ```
+2026-12-07T12:32:48.8660793Z SkeletonChain/SkeletonRelease.lean:1734:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-07T12:32:48.8661420Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-07T12:32:48.8661802Z ```
+2026-12-07T12:32:48.8661995Z open Lean.Parser.Tactic in
+2026-12-07T12:32:48.8662648Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-07T12:32:48.8663299Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-07T12:32:48.8663574Z ```
+2026-12-07T12:32:49.0482862Z 
+2026-12-07T12:32:49.0483610Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker SkeletonChain.SkeletonRelease)
+2026-12-07T12:32:54.9407519Z 
+2026-12-07T12:32:54.9408766Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57CircleTranslations.olean W57CircleTranslations.lean)
+2026-12-07T12:32:58.5535962Z 'W57.CircleTranslations.stepPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:32:58.7187111Z 
+2026-12-07T12:32:58.7188386Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57CircleTranslations)
+2026-12-07T12:33:03.4030549Z 
+2026-12-07T12:33:03.4031516Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57GenericTranslation.olean W57GenericTranslation.lean)
+2026-12-07T12:33:07.4618979Z 'W57.GenericTranslation.exists_clean_translation_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:07.4620795Z 'W57.GenericTranslation.exists_clean_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:07.6245157Z 
+2026-12-07T12:33:07.6245995Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57GenericTranslation)
+2026-12-07T12:33:12.3202570Z 
+2026-12-07T12:33:12.3203443Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57TriangleFreeFirstContact.olean W57TriangleFreeFirstContact.lean)
+2026-12-07T12:33:18.0153525Z W57TriangleFreeFirstContact.lean:34:0: warning: automatically included section variable(s) unused in theorem `W57.ActiveConnectivity.dist_cutTranslate_cross`:
+2026-12-07T12:33:18.0154386Z   [Fintype ι]
+2026-12-07T12:33:18.0154826Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:33:18.0155361Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:33:18.0155526Z 
+2026-12-07T12:33:18.0155779Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:33:18.0156739Z W57TriangleFreeFirstContact.lean:86:8: warning: automatically included section variable(s) unused in theorem `_private.W57TriangleFreeFirstContact.0.W57.ActiveConnectivity.matching_preserves_triangle_free`:
+2026-12-07T12:33:18.0157572Z   [Fintype ι]
+2026-12-07T12:33:18.0157991Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:33:18.0158508Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:33:18.0158671Z 
+2026-12-07T12:33:18.0158876Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:33:18.0159469Z 'W57.ActiveConnectivity.exists_first_unit_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:18.0160176Z 'W57.ActiveConnectivity.exists_first_matching_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:18.0202351Z 
+2026-12-07T12:33:18.0203052Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57TriangleFreeFirstContact)
+2026-12-07T12:33:22.6872991Z 
+2026-12-07T12:33:22.6873787Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57UnitComponentBarrier.olean W57UnitComponentBarrier.lean)
+2026-12-07T12:33:29.5317014Z W57UnitComponentBarrier.lean:129:8: warning: automatically included section variable(s) unused in theorem `_private.W57UnitComponentBarrier.0.W57.ActiveConnectivity.exists_site_center`:
+2026-12-07T12:33:29.5318371Z   [Fintype ι]
+2026-12-07T12:33:29.5318986Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:33:29.5319754Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:33:29.5319991Z 
+2026-12-07T12:33:29.5320287Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:33:29.5321138Z 'W57.ActiveConnectivity.unit_motion_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:29.5322672Z 'W57.ActiveConnectivity.exists_far_across_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:29.5323724Z 'W57.ActiveConnectivity.diameter_lt_siteRadius_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:29.5324720Z 'W57.ActiveConnectivity.component_span_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:29.6935369Z 
+2026-12-07T12:33:29.6936227Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57UnitComponentBarrier)
+2026-12-07T12:33:34.4234592Z 
+2026-12-07T12:33:34.4235569Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57UnitComponentEnclosure.olean W57UnitComponentEnclosure.lean)
+2026-12-07T12:33:38.2324979Z W57UnitComponentEnclosure.lean:12:0: warning: automatically included section variable(s) unused in theorem `W57.ActiveConnectivity.component_enclosingRadius_of_barrier`:
+2026-12-07T12:33:38.2333248Z   [Fintype ι]
+2026-12-07T12:33:38.2333979Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:33:38.2334871Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:33:38.2335073Z 
+2026-12-07T12:33:38.2335339Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:33:38.2336048Z 'W57.ActiveConnectivity.component_enclosingRadius_of_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:38.2336857Z 'W57.ActiveConnectivity.component_enclosingRadius_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:38.3953145Z 
+2026-12-07T12:33:38.3953893Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57UnitComponentEnclosure)
+2026-12-07T12:33:43.0954506Z 
+2026-12-07T12:33:43.0955664Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57TranslationMargin.olean W57TranslationMargin.lean)
+2026-12-07T12:33:46.9897246Z W57TranslationMargin.lean:46:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T12:33:46.9923352Z 
+2026-12-07T12:33:46.9923896Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T12:33:46.9924824Z 'W57.TranslationMargin.exists_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:46.9925490Z 'W57.TranslationMargin.exists_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:47.1522757Z 
+2026-12-07T12:33:47.1523544Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57TranslationMargin)
+2026-12-07T12:33:51.8586883Z 
+2026-12-07T12:33:51.8588069Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57TriangleFreeTranslationBarrier.olean W57TriangleFreeTranslationBarrier.lean)
+2026-12-07T12:33:55.5437839Z W57TriangleFreeTranslationBarrier.lean:13:8: warning: automatically included section variable(s) unused in theorem `_private.W57TriangleFreeTranslationBarrier.0.W57.ActiveConnectivity.cross_distance`:
+2026-12-07T12:33:55.5439709Z   [Fintype ι]
+2026-12-07T12:33:55.5440430Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-07T12:33:55.5441399Z   omit [Fintype ι] in theorem ...
+2026-12-07T12:33:55.5441694Z 
+2026-12-07T12:33:55.5442078Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-07T12:33:55.5443162Z 'W57.ActiveConnectivity.triangleFree_cross_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:55.5443845Z 'W57.ActiveConnectivity.triangleFree_component_enclosingRadius' depends on axioms: [propext,
+2026-12-07T12:33:55.5444283Z  Classical.choice,
+2026-12-07T12:33:55.5444482Z  Quot.sound]
+2026-12-07T12:33:55.5444941Z 'W57.ActiveConnectivity.triangleFree_translation_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:55.5445948Z 'W57.ActiveConnectivity.triangleFree_far_across_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:33:55.7122453Z 
+2026-12-07T12:33:55.7123188Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57TriangleFreeTranslationBarrier)
+2026-12-07T12:34:00.5129135Z 
+2026-12-07T12:34:00.5130082Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57UnitSweepMotion.olean W57UnitSweepMotion.lean)
+2026-12-07T12:34:04.5841263Z W57UnitSweepMotion.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:34:04.5841758Z 
+2026-12-07T12:34:04.5842000Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:34:04.5842854Z 'W57.UnitSweepMotion.sweep_disjoint_of_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:04.7649764Z 
+2026-12-07T12:34:04.7650386Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57UnitSweepMotion)
+2026-12-07T12:34:09.8198181Z 
+2026-12-07T12:34:09.8199526Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57SweepCrossing.olean W57SweepCrossing.lean)
+2026-12-07T12:34:13.8704749Z 'W57.SweepCrossing.polylines_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:13.8705753Z 'W57.SweepCrossing.polylines_meet_of_container' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:14.0577093Z 
+2026-12-07T12:34:14.0577967Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57SweepCrossing)
+2026-12-07T12:34:18.9741573Z 
+2026-12-07T12:34:18.9742963Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57SweepIncompatibility.olean W57SweepIncompatibility.lean)
+2026-12-07T12:34:22.9437851Z W57SweepIncompatibility.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:34:22.9438735Z 
+2026-12-07T12:34:22.9439150Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:34:22.9440228Z 'W57.UnitSweepMotion.no_crossing_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:23.1275229Z 
+2026-12-07T12:34:23.1276282Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57SweepIncompatibility)
+2026-12-07T12:34:27.9898636Z 
+2026-12-07T12:34:27.9899932Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57NormalizedConnectivity.olean W57NormalizedConnectivity.lean)
+2026-12-07T12:34:32.1710742Z W57NormalizedConnectivity.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:34:32.1711478Z 
+2026-12-07T12:34:32.1712062Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:34:32.1712997Z W57NormalizedConnectivity.lean:54:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-07T12:34:32.1713508Z 
+2026-12-07T12:34:32.1714111Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-07T12:34:32.1715126Z 'W57.ActiveConnectivity.normalized_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:32.3506784Z 
+2026-12-07T12:34:32.3507606Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57NormalizedConnectivity)
+2026-12-07T12:34:37.3009697Z 
+2026-12-07T12:34:37.3011365Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57NormalizeDiameter.olean W57NormalizeDiameter.lean)
+2026-12-07T12:34:40.9476545Z 'W57.ActiveConnectivity.normalize_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:40.9477620Z 'W57.ActiveConnectivity.connected_from_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:34:41.1134341Z 
+2026-12-07T12:34:41.1135101Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57NormalizeDiameter)
+2026-12-07T12:34:45.8552615Z 
+2026-12-07T12:34:45.8554360Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o SkeletonChain/SkeletonEHyp.olean SkeletonChain/SkeletonEHyp.lean)
+2026-12-07T12:35:07.5944958Z SkeletonChain/SkeletonEHyp.lean:111:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:35:07.5945857Z 
+2026-12-07T12:35:07.5946267Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:35:07.7790279Z 
+2026-12-07T12:35:07.7791172Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker SkeletonChain.SkeletonEHyp)
+2026-12-07T12:35:13.5749142Z 
+2026-12-07T12:35:13.5750538Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57TriangleFreeLexicographic.olean W57TriangleFreeLexicographic.lean)
+2026-12-07T12:35:16.9617672Z 'W57.ActiveConnectivity.exists_triangleFreeLexMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:17.1255902Z 
+2026-12-07T12:35:17.1256914Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57TriangleFreeLexicographic)
+2026-12-07T12:35:21.8162185Z 
+2026-12-07T12:35:21.8163713Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57RelativeOptimizer.olean W57RelativeOptimizer.lean)
+2026-12-07T12:35:26.0817111Z W57RelativeOptimizer.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:35:26.0819234Z 
+2026-12-07T12:35:26.0819988Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:35:26.0820770Z 'W57.ActiveConnectivity.exists_relative_lex_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:26.0821434Z 'W57.ActiveConnectivity.exists_relative_triangle_free_optimizer' depends on axioms: [propext,
+2026-12-07T12:35:26.0821869Z  Classical.choice,
+2026-12-07T12:35:26.0822079Z  Quot.sound]
+2026-12-07T12:35:26.2606390Z 
+2026-12-07T12:35:26.2607134Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57RelativeOptimizer)
+2026-12-07T12:35:31.2177889Z 
+2026-12-07T12:35:31.2178932Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57SkeletonDiameterPath.olean W57SkeletonDiameterPath.lean)
+2026-12-07T12:35:35.2828119Z W57SkeletonDiameterPath.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:35:35.2832955Z 
+2026-12-07T12:35:35.2833363Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:35:35.2834066Z W57SkeletonDiameterPath.lean:54:2: warning: Try this: 
+2026-12-07T12:35:35.2834537Z   letI̵
+2026-12-07T12:35:35.2834640Z 
+2026-12-07T12:35:35.2834809Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-07T12:35:35.2835219Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-07T12:35:35.2835640Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-07T12:35:35.2835913Z 
+2026-12-07T12:35:35.2836130Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-07T12:35:35.2836548Z W57SkeletonDiameterPath.lean:86:2: warning: Try this: 
+2026-12-07T12:35:35.2836854Z   letI̵
+2026-12-07T12:35:35.2836956Z 
+2026-12-07T12:35:35.2837102Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-07T12:35:35.2837507Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-07T12:35:35.2837918Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-07T12:35:35.2838148Z 
+2026-12-07T12:35:35.2838348Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-07T12:35:35.2838954Z 'W57.ActiveConnectivity.diameter_path_of_contactMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:35.2839675Z 'W57.ActiveConnectivity.contactGraph_of_label_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:35.2840599Z 'W57.ActiveConnectivity.completion_of_span_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:35.4588616Z 
+2026-12-07T12:35:35.4589674Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57SkeletonDiameterPath)
+2026-12-07T12:35:40.3800756Z 
+2026-12-07T12:35:40.3801641Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57ConnectedOptimizer.olean W57ConnectedOptimizer.lean)
+2026-12-07T12:35:44.0867440Z W57ConnectedOptimizer.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:35:44.0868179Z 
+2026-12-07T12:35:44.0870576Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:35:44.0871749Z 'W57.ActiveConnectivity.connected_of_diameter_unit_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:44.0872954Z 'W57.ActiveConnectivity.connected_completion_of_contactMinimal' depends on axioms: [propext,
+2026-12-07T12:35:44.0883209Z  Classical.choice,
+2026-12-07T12:35:44.0883639Z  Quot.sound]
+2026-12-07T12:35:44.0884480Z 'W57.ActiveConnectivity.exists_connected_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:44.0885795Z 'W57.ActiveConnectivity.no_connected_counterexamples_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:44.2640590Z 
+2026-12-07T12:35:44.2641378Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57ConnectedOptimizer)
+2026-12-07T12:35:49.1736770Z 
+2026-12-07T12:35:49.1737878Z $ (cd /home/runner/work/_temp/w57-connected-modules && lean --root=. -o W57ConnectedAudit.olean W57ConnectedAudit.lean)
+2026-12-07T12:35:52.8695961Z W57ConnectedAudit.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-07T12:35:52.8713380Z 
+2026-12-07T12:35:52.8713880Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-07T12:35:52.8714624Z audited W57VerticalSlice (2 theorems)
+2026-12-07T12:35:52.8715090Z audited W57DiameterChart (6 theorems)
+2026-12-07T12:35:52.8715556Z audited W57ComponentSweep (6 theorems)
+2026-12-07T12:35:52.8715984Z audited W57VerticalCut (1 theorems)
+2026-12-07T12:35:52.8716447Z audited W57ActiveConnectivity (9 theorems)
+2026-12-07T12:35:52.8716940Z audited W57RelativeMaximal (3 theorems)
+2026-12-07T12:35:52.8717468Z audited W57UnitComponentLists (8 theorems)
+2026-12-07T12:35:52.8717984Z audited W57StrictBallHull (16 theorems)
+2026-12-07T12:35:52.8718498Z audited W57CircleTranslations (9 theorems)
+2026-12-07T12:35:52.8718957Z audited W57GenericTranslation (16 theorems)
+2026-12-07T12:35:52.8719330Z audited W57TriangleFreeFirstContact (18 theorems)
+2026-12-07T12:35:52.8719704Z audited W57UnitComponentBarrier (14 theorems)
+2026-12-07T12:35:52.8720056Z audited W57UnitComponentEnclosure (5 theorems)
+2026-12-07T12:35:52.8720406Z audited W57TranslationMargin (3 theorems)
+2026-12-07T12:35:52.8720813Z audited W57TriangleFreeTranslationBarrier (7 theorems)
+2026-12-07T12:35:52.8721193Z audited W57UnitSweepMotion (4 theorems)
+2026-12-07T12:35:52.8721499Z audited W57SweepCrossing (5 theorems)
+2026-12-07T12:35:52.8721818Z audited W57SweepIncompatibility (1 theorems)
+2026-12-07T12:35:52.8722176Z audited W57NormalizedConnectivity (1 theorems)
+2026-12-07T12:35:52.8722841Z audited W57NormalizeDiameter (8 theorems)
+2026-12-07T12:35:52.8723194Z audited W57TriangleFreeLexicographic (1 theorems)
+2026-12-07T12:35:52.8723566Z audited W57RelativeOptimizer (2 theorems)
+2026-12-07T12:35:52.8723872Z audited W57SkeletonDiameterPath (4 theorems)
+2026-12-07T12:35:52.8724166Z audited W57ConnectedOptimizer (4 theorems)
+2026-12-07T12:35:52.8724687Z verified W57.ActiveConnectivity.connected_of_diameter_unit_path with axioms [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:52.8725357Z verified W57.ActiveConnectivity.connected_completion_of_contactMinimal with axioms [propext,
+2026-12-07T12:35:52.8725778Z  Classical.choice,
+2026-12-07T12:35:52.8726271Z  Quot.sound]
+2026-12-07T12:35:52.8726704Z verified W57.ActiveConnectivity.exists_connected_optimizer with axioms [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:52.8727420Z verified W57.ActiveConnectivity.no_connected_counterexamples_iff with axioms [propext, Classical.choice, Quot.sound]
+2026-12-07T12:35:53.0586397Z 
+2026-12-07T12:35:53.0587404Z $ (cd /home/runner/work/_temp/w57-connected-modules && leanchecker W57ConnectedAudit)
+2026-12-07T12:35:57.9333112Z Native connected-optimizer check passed, exit 0.

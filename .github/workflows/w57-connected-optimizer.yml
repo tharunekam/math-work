@@ -1,0 +1,87 @@
+name: Check the Erdős 99 connected-optimizer reduction
+
+on:
+  push:
+    branches: [research/math-fleet/w57]
+    paths:
+      - '.github/workflows/w57-connected-optimizer.yml'
+      - 'research/math-fleet/workers/w57/erdos99/outer/W57ConnectedDependencies.json'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SOURCE: research/math-fleet/workers/w57/erdos99/outer
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - id: worker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w57/erdos99/outer
+          persist-credentials: false
+
+      - id: statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - id: prior
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: factory-ahmet-demirbas/erdos99-reduction
+          ref: 6ac62e9246e8433fd5cec887b956282201c992be
+          path: prior
+          sparse-checkout: SRC/SkeletonChain
+          persist-credentials: false
+
+      - name: Compile, kernel-replay and audit the reduction
+        id: replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          set +e
+          python3 -u "evidence/$SOURCE/check-connected-optimizer.py" 2>&1 | tee results/checker.log
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${codes[0]}" > results/checker-exit.txt
+          if (( codes[0] )); then exit "${codes[0]}"; fi
+          exit "${codes[1]}"
+
+      - name: Preserve step outcomes even if a checkout fails
+        if: always()
+        env:
+          WORKER_OUTCOME: ${{ steps.worker.outcome }}
+          STATEMENT_OUTCOME: ${{ steps.statement.outcome }}
+          PRIOR_OUTCOME: ${{ steps.prior.outcome }}
+          REPLAY_OUTCOME: ${{ steps.replay.outcome }}
+        shell: bash
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          keys = ['GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'WORKER_OUTCOME',
+                  'STATEMENT_OUTCOME', 'PRIOR_OUTCOME', 'REPLAY_OUTCOME']
+          Path('results/steps.json').write_text(json.dumps({k: os.environ[k] for k in keys}, indent=2) + '\n')
+          PY
+
+      - name: Retain the exact inputs, command log, signatures and kernel receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos99-connected-optimizer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

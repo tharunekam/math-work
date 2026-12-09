@@ -1,0 +1,569 @@
+{
+  "target": "lefttosolve:mse-69180",
+  "reviewed_at_utc": "2026-12-04 02:19:38 UTC",
+  "construction_and_original_certificate": "W06 research team, tharunekam/math-work",
+  "original_worker_checkpoint": "851335f56d78650ed78d5cb93aca5b8215d36769",
+  "scope": "Independent source review and exact mathematical replay. Native-renderer evidence comes from the W06 receipts. This review did not run a Lean compiler or a vZome binary.",
+  "status": {
+    "exact_witness_replay": "passed",
+    "historical_types": "All 17 selected families appear among the 19 names in the original XML.",
+    "renderer": "Pinned stock vZome core 0.14.0 and the maintainer's 2018 solid-connectors catalogue.",
+    "original_2011_revision_842_mesh_byte_identity": "unverified",
+    "all_family_length_menu_values_in_2011": "unverified",
+    "prior_submission_content": "unavailable to this reviewer",
+    "publication": "hold for earlier submission",
+    "lean_or_upstream_acceptance": "The unmodified local official checker accepted both the paired statement compilation and the full repaired proof on the recorded inputs. Axiom audit confirms exactly propext, Classical.choice and Quot.sound for OMA.solution. Canonical upstream landing and historical filing priority require separate evidence."
+  },
+  "queue_priority": {
+    "source": "Coordinator reported a direct LeftToSolve submission lookup. No earlier source bytes were inspected in this review.",
+    "account": "AlexxRussell",
+    "submission_id": "3d9e2b1472b5d5d9ed2d132e",
+    "received_at": "2026-12-03T21:11:17.910Z",
+    "status_at_observation": "queued",
+    "files": [
+      {
+        "path": "proofs/mse-69180.lean",
+        "sequence": 13067,
+        "git_blob": "2a94784bdf73f900bb542702b85e2faed62b1058",
+        "sha256": "47ea62b3cf732d8f4a0fcc124ab2af3115e6df477679a676a6dd684aeb009670"
+      },
+      {
+        "path": "statements/mse-69180.lean",
+        "sequence": 13068,
+        "git_blob": "447872f3dbc1caff8ac31860ee166d528780cf32",
+        "sha256": "06ab67cd29ad6057597bc52c24a17138f7a5ea0be4fcd49da1beece66ee735c1"
+      }
+    ],
+    "url": "https://lefttosolve.com/api/submissions/3d9e2b1472b5d5d9ed2d132e"
+  },
+  "primary_sources": [
+    {
+      "url": "https://math.stackexchange.com/questions/69180/can-the-57-cell-be-made-in-vzome-without-strut-crossings",
+      "evidence": "Pegg's 2011 question and follow-up comment. The page presents no posted answer. The linked original example visibly has crossings."
+    },
+    {
+      "url": "https://www.mathpuzzle.com/57cell.vZome",
+      "evidence": "Author's original model URL. Its archived W06 copy was inspected and rehashed. This review did not download fresh bytes from this URL."
+    },
+    {
+      "url": "https://aeb.win.tue.nl/graphs/Perkel.html",
+      "evidence": "Brouwer's cyclic construction of the Perkel graph."
+    },
+    {
+      "url": "https://math.stackexchange.com/questions/2677961/vertices-of-the-57-cell-perkel-graph",
+      "evidence": "Pegg's December 2024 answer uses Brouwer's abstract graph description."
+    },
+    {
+      "url": "https://www.vzome.com/docs/quick-start/",
+      "evidence": "Official guide documents native-only directions, golden-ratio scaling, and ordinary Join and Hide commands."
+    },
+    {
+      "url": "https://gist.github.com/vorth/b6294348ebfb7846d7cbe29f1ec38b9f",
+      "evidence": "Maintainer's coordinate and solid-connector tables, September 2018. The local copies and reconstructed integer-scaled arrays were compared entry by entry."
+    },
+    {
+      "url": "https://github.com/vZome/vzome-core/blob/4949704f0de0d598fd6c5f2535fececb086b3471/src/regression/files/2008/08-Aug/03-Brendo-bugReport2/convertedTo300.vZome",
+      "git_blob": "9ddb4b1e580a493e07cad802c4a2e1e46e4b5d35",
+      "evidence": "Archive labels the model 2008 and its XML identifies v3.0 beta 2. Checked actual StrutCreation records: red raw (34,55) twice, yellow (21,34) and (13,21) once each."
+    },
+    {
+      "url": "https://github.com/vZome/vzome-core/blob/4949704f0de0d598fd6c5f2535fececb086b3471/src/regression/files/2008/08-Aug/11-Brian-foam/weairePhelan5.vZome",
+      "git_blob": "b9e1355e92fc985ad016afb4995847ed77c8f857",
+      "evidence": "Archive labels the model 2008 and its XML identifies v2.1.1. Blue and yellow LengthModel elements save scale 7 with unit multipliers 1 and 2 respectively."
+    }
+  ],
+  "reviewed_statement": {
+    "path": "submission/statements/mse-69180.lean",
+    "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+    "main": "∃ m : PerkelCertificate.Model, PerkelCertificate.GoldenLattice m ∧ PerkelCertificate.Combinatorial m ∧ PerkelCertificate.GeometryValid m ∧ PerkelCertificate.SolidSafe m",
+    "native_execution_encoded_in_statement": false,
+    "distinct_socket_indices_per_node_explicit_in_statement": false,
+    "caveat": "The standalone statement allows unbounded nonnegative exponents and does not claim a universal 2011 length menu. Native execution and renderer twist dispatch for the exhibited witness are externally evidenced. The replay reports its eight actual length factors and verifies distinct sockets.",
+    "physical_center_lattice": "GoldenLattice requires every one of the six integer coefficients of each stored center to be divisible by eight. Physical coordinates therefore belong to Z[φ].",
+    "public_length_predicate": "∃ n : Nat, factor = φ^n or factor = 2φ^n in the family unit",
+    "concrete_finite_factor_theorem_in_integration_source": "PerkelCertificate.factorCertificates_witness requires n in List.range 11 for every rod in the same witness. It is a separate closed lemma.",
+    "fixed_catalogue_declarations": {
+      "identical_original_text": [
+        "familyData",
+        "rotations",
+        "connector",
+        "connectorFaces"
+      ],
+      "identical_19_values_and_order": [
+        "familyNames"
+      ],
+      "familyNames_encoding": "String.ofList character arrays; all characters decoded independently."
+    },
+    "transformation_trace": {
+      "previous_sha256": "14a0cff59bf9e7e9bca94db7b7634c329c78bfdc02c20b25006355648aba39c0",
+      "previous_bytes": 40235,
+      "current_bytes": 40797,
+      "verified": "Replacing only the 19-name character-list declaration with its original string-literal declaration reproduces the previous public statement bytes and SHA-256 exactly. Scoped resource options affect only proof declarations."
+    }
+  },
+  "source_model_line_endings": {
+    "stored_lf_lines": 294,
+    "stored_sha256": "8c7bd14a4f3a7068431d7a32570e3b0af8a079ea3cccc95e4e111e29a14f4636",
+    "after_reinstating_crlf_sha256": "756ba39925a292d3c2caac0f40143dd2d97037e4bb14e265a091e85ed76e886e",
+    "meaning": "Exactly the W06 ingestion digest, with equivalent XML after standard line-ending normalization."
+  },
+  "input_files": {
+    "source-original.vZome": {
+      "sha256": "8c7bd14a4f3a7068431d7a32570e3b0af8a079ea3cccc95e4e111e29a14f4636",
+      "bytes": 12644
+    },
+    "source-review/2011-named-directions.json": {
+      "sha256": "d00faa4838fad354fa46546b3955f720bfda0abbb63bd0b68aac6acabb7ad307",
+      "bytes": 90612
+    },
+    "source-review/golden-icosahedral-symmetry.json": {
+      "sha256": "63960b1c586eb9938b3898ac4f733bec1afd31abb24bda3704ac541654ebe914",
+      "bytes": 26743
+    },
+    "source-review/solid-connectors-shapes.json": {
+      "sha256": "3bba06821310db9b857f9186a25206b3242f70a8cd8e1f6da4b7892bd8270549",
+      "bytes": 29201
+    },
+    "reconstruct/Perkel-57.vZome": {
+      "sha256": "8d9575e649e2c103d4c13433f1c31e6360792feb615530144cf3df8829c97e5a",
+      "bytes": 258145
+    },
+    "reconstruct/Perkel-57-reopen.json": {
+      "sha256": "e497738d894ce40eb7ebef6e0c9472aeb49ec37d0b64029700d2c725bf31be75",
+      "bytes": 951
+    },
+    "reconstruct/Perkel-57-lean-input.json": {
+      "sha256": "00c3a660eaa51c7b53a37940f75092d8c3f7a3040221715225d7979c053af9fc",
+      "bytes": 582
+    },
+    "reconstruct/witness-solid-phi4-native-poses.json": {
+      "sha256": "02135e6a1b41f24cf9104376fccf97b91cf97734a8613beb56b16834acaa37da",
+      "bytes": 63057
+    },
+    "reconstruct/witness-solid-phi4.json": {
+      "sha256": "33941d6ffe767d753d136cfce8197fd37d2f56431020659f8a725b62f4c83264",
+      "bytes": 13560
+    },
+    "lean/data/solid-phi4.json": {
+      "sha256": "5709d3ed21e7ee2c9e12d02f106a1dc66291537a921d883749abec4aacdbfc71",
+      "bytes": 218960
+    },
+    "lean/data/planes-phi4.json": {
+      "sha256": "28679153de255dfb905d9eb63f75cf42ec3f050349aff2e84ba4b241b04f242b",
+      "bytes": 20326
+    },
+    "lean/data/global-projections.json": {
+      "sha256": "d350b26a0c351720014ba55f27008936be18cbf81092ec4f216ac3cd20dd4adb",
+      "bytes": 63377
+    },
+    "lean/data/projection-ranges.json": {
+      "sha256": "a3eba235b0ddedc1c7d80dcac33bccbcc893d5f46432537a48191acb83e1fa14",
+      "bytes": 68711
+    },
+    "submission/statements/mse-69180.lean": {
+      "bytes": 40797,
+      "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21"
+    },
+    "lean/FinalCertificate.lean": {
+      "sha256": "b29de83c2fd5b549ae66306d859fb80bee013866346277e6e40d22094631aba1",
+      "bytes": 1543
+    }
+  },
+  "w06_renderer_receipt": {
+    "stock_release": "vZome/vzome-core 0.14.0",
+    "published_catalogue": "vorth, September 2018",
+    "crosscheck": "W06 matched 57 connectors and 171 rods both by face-used vertex set and by polygon boundary cycle. Its presentation file matches the preset construction outside camera metadata.",
+    "raw_mesh_dump_sha256": "3ac301e8f0c4f0ca05e883ff417912d7cdc1931edc043d4495f581ce94c87e86",
+    "raw_mesh_dump_available_in_this_extracted_packet": false,
+    "recompiled_or_reopened_in_this_review": false
+  },
+  "exact_arithmetic_replay": {
+    "input_directory": "research/lefttosolve/mse-69180 within the math-work research branch",
+    "implementation": "Python 3 standard library only. Review the embedded source before running. No network, third-party packages, or file writes.",
+    "commands": {
+      "verify_source_digest": "python3 -B -c 'import hashlib,json; d=json.load(open(\"independent/completion-source-evidence.json\")); s=d[\"exact_arithmetic_replay\"][\"python_source\"]; print(hashlib.sha256(s.encode()).hexdigest())'",
+      "replay": "python3 -B -c 'import json; d=json.load(open(\"independent/completion-source-evidence.json\")); exec(d[\"exact_arithmetic_replay\"][\"python_source\"])'",
+      "output": "The two JSON lines match geometry_and_pairs and native_history below."
+    },
+    "python_source_sha256": "5316ec5789955387a8af67be43e4d471e3c52633e127d3190beb8301d0d2718d",
+    "geometry_and_pairs": {
+      "adjacency_pairs_checked": 1596,
+      "all_center_coefficients_divisible_by_8": true,
+      "all_unordered_pairs": 25878,
+      "catalogue_families_checked": 19,
+      "catalogue_rotations_checked": 60,
+      "connector_mesh_faces": 62,
+      "connector_mesh_vertices": 60,
+      "coordinate_denominator": 8,
+      "distinct_sockets_per_node": 6,
+      "edge_count": 171,
+      "endpoint_socket_intersections": 342,
+      "face_used_rod_vertex_rows_reconstructed": 2502,
+      "final_family_relative_length_counts": {
+        "2*phi^7": 5,
+        "2*phi^8": 13,
+        "2*phi^9": 4,
+        "phi^10": 2,
+        "phi^6": 8,
+        "phi^7": 14,
+        "phi^8": 55,
+        "phi^9": 70
+      },
+      "global_scale_phi_power": 4,
+      "historic_example_joins": 16,
+      "incident_plane_vertex_sign_checks": 25020,
+      "incident_rod_pairs_checked": 855,
+      "mesh_end_rims_matching_socket_face_cycles": 342,
+      "nonincident_cached_intervals_recomputed": 1909,
+      "nonincident_normals": 112,
+      "nonincident_pairs": {
+        "connector_connector": 1596,
+        "connector_rod": 9405,
+        "rod_rod": 13680
+      },
+      "nonincident_vertex_projections_checked": 38916,
+      "one_correct_two_point_join_per_edge": true,
+      "original_sha256": "8c7bd14a4f3a7068431d7a32570e3b0af8a079ea3cccc95e4e111e29a14f4636",
+      "source_2011_named_families": 19,
+      "source_version": {
+        "edition": "vZome",
+        "field": "golden",
+        "revision": "842",
+        "version": "4.0 beta 78"
+      },
+      "stock_model_version": {
+        "edition": "vZome",
+        "field": "golden",
+        "revision": "842",
+        "version": "4.0 beta 78"
+      },
+      "temporary_preset_struts_by_phi_exponent": {
+        "2": 410,
+        "3": 662
+      },
+      "vertex_count": 57,
+      "visible_strut_count_by_family": {
+        "apple": 6,
+        "black": 6,
+        "blue": 33,
+        "cinnamon": 1,
+        "coral": 2,
+        "green": 16,
+        "maroon": 14,
+        "navy": 11,
+        "orange": 6,
+        "purple": 5,
+        "red": 14,
+        "rose": 16,
+        "sand": 10,
+        "spruce": 1,
+        "sulfur": 1,
+        "turquoise": 11,
+        "yellow": 18
+      },
+      "witness_sha256": "8d9575e649e2c103d4c13433f1c31e6360792feb615530144cf3df8829c97e5a"
+    },
+    "native_history": {
+      "temporary_rods": 1072,
+      "reached_points": 1073,
+      "hidden_auxiliary_points": 1016,
+      "surviving_points": 57,
+      "distinct_consistent_native_axis_and_sense_records": 55
+    },
+    "python_source": "\"\"\"Recheck the W06 Perkel witness and the native XML with exact integer and rational arithmetic.\"\"\"\nif not __debug__:\n    raise RuntimeError('Run Python without -O so every certificate assertion is checked.')\nimport json, itertools, hashlib, math, collections, xml.etree.ElementTree as ET\nfrom fractions import Fraction as F\nfrom pathlib import Path\n\ndef read_json(f):\n    return json.loads(Path(f).read_bytes())\n\ndef sha256_file(f):\n    return hashlib.sha256(Path(f).read_bytes()).hexdigest()\n\ndef cast(a):\n    return tuple(map(tuple, a))\n\ndef add(a, b):\n    return (a[0] + b[0], a[1] + b[1])\n\ndef neg(a):\n    return (-a[0], -a[1])\n\ndef sub(a, b):\n    return add(a, neg(b))\n\ndef mul(a, b):\n    return (a[0] * b[0] + a[1] * b[1], a[0] * b[1] + a[1] * b[0] + a[1] * b[1])\n\ndef integer_scale(k, a):\n    return tuple((i * k for i in a))\n\ndef vadd(u, v):\n    return tuple((add(a, b) for a, b in zip(u, v)))\n\ndef vsub(u, v):\n    return tuple((sub(a, b) for a, b in zip(u, v)))\n\ndef scale(k, u):\n    return tuple((mul(k, a) for a in u))\n\ndef dot(u, v):\n    return tuple(map(sum, zip(*(mul(a, b) for a, b in zip(u, v)))))\n\ndef apply_matrix(m, p):\n    return tuple((dot(row, p) for row in m))\n\ndef cross(x, y):\n    return tuple((sub(mul(x[i - 2], y[i - 1]), mul(x[i - 1], y[i - 2])) for i in range(3)))\n\ndef golden_sign(p):\n    a, b = p\n    x = 2 * a + b\n    if b == 0:\n        return (x > 0) - (x < 0)\n    if x * b >= 0:\n        return 1 if b > 0 else -1\n    s = x * x - 5 * b * b\n    assert s\n    return (1 if x > 0 else -1) * (1 if s > 0 else -1)\n\ndef eight(x):\n    if isinstance(x, list):\n        return list(map(eight, x))\n    n = 8 * F(x)\n    assert n.denominator == 1\n    return n.numerator\n\ndef evaluate_plane(plane, pt):\n    return add(dot((plane[:2], plane[2:4], plane[4:6]), pt), plane[6:])\n\ndef tag(e):\n    return e.tag.rsplit('}', 1)[-1]\n\ndef point(xml):\n    a = list(map(F, xml.split()))\n    assert len(a) == 6\n    return tuple(zip(a[::2], a[1::2]))\ns = read_json('lean/data/solid-phi4.json')\np = read_json('lean/data/planes-phi4.json')\ng = read_json('lean/data/global-projections.json')\nc = read_json('lean/data/projection-ranges.json')\nsrc = read_json('source-review/solid-connectors-shapes.json')\nsym = read_json('source-review/golden-icosahedral-symmetry.json')\nex = ET.parse('source-original.vZome').getroot()\nw = ET.parse('reconstruct/Perkel-57.vZome').getroot()\noldnames = {a.attrib['name'] for a in ex.iter() if tag(a) == 'Direction' and (not a.attrib['name'].isdigit())}\nassert oldnames == set(s['families']) and len(oldnames) == 19\nnative_units = {a['name']: tuple(map(F, a['unitLength'])) for a in sym['orbits']}\nassert s['rotationMatrices8'] == eight(sym['symmetry']['matrices'])\nassert len({str(a) for a in s['rotationMatrices8']}) == 60\nfor m in s['rotationMatrices8']:\n    for i, j in itertools.product(range(3), repeat=2):\n        assert dot(m[i], m[j]) == (64 if i == j else 0, 0)\n    assert dot(m[0], cross(m[1], m[2])) == (512, 0)\nassert s['connectorVertices8'] == eight(src['connectorShape']['vertices'])\nassert s['connectorFaces'] == src['connectorShape']['polygons']\norig_orbits = {v['name']: v for v in sym['orbits']}\nfor name, fam in s['families'].items():\n    f = src['strutGeometries'][name]\n    o = orig_orbits[name]\n    assert fam['orbitPrototype8'] == eight(o['prototype']) and fam['unitLength8'] == eight(o['unitLength'])\n    assert fam['meshPrototype8'] == eight(f['prototypeVector']) and fam['vertices8'] == eight(f['vertices'])\n    assert fam['faceIndices'] == f['polygons'] and sorted({v for face in f['polygons'] for v in face}) == fam['usedIndices']\n    assert fam['halfScaleVertices'] == f['halfScaleVertices'] and fam['fullScaleVertices'] == f['fullScaleVertices']\ncenters = list(map(cast, s['nodeCoordinates8']))\nlabels = list(map(tuple, s['brouwerNodeLabels']))\nrods = s['rods']\nedges = [(r['u'], r['v']) for r in rods]\nwraw = read_json('reconstruct/witness-solid-phi4.json')\nassert centers == [cast(eight(v['point'])) for v in wraw['vertices']] and labels == [tuple(v['brouwer']) for v in wraw['vertices']] and (edges == list(map(tuple, wraw['edges'])))\nassert len(centers) == len(set(centers)) == 57 and len(labels) == len(set(labels)) == 57 and (set(labels) == set(itertools.product(range(3), range(19))))\nassert all((x % 8 == 0 for pt in centers for z in pt for x in z))\nassert all((type(x) == int for pt in centers for z in pt for x in z))\n\ndef edge(a, b):\n    return (a[0] + 1) % 3 == b[0] and pow(b[1] - a[1], 3, 19) == pow(2, 6 * a[0], 19)\nassert len(edges) == len(set(edges)) == 171 and set(edges) == {(i, j) for i, j in itertools.combinations(range(57), 2) if edge(labels[i], labels[j]) or edge(labels[j], labels[i])}\nwitness_centers = [cast(v['point']) for v in wraw['vertices']]\nedit_history = next((e for e in w.iter() if tag(e) == 'EditHistory'))\nhist = list(edit_history)\nassert set((tag(e) for e in hist)) == {'StrutCreation', 'SelectManifestation', 'DeselectAll', 'JoinPoints', 'Hide'}\njoins = []\npresets = collections.Counter()\nfor i, e in enumerate(hist):\n    if tag(e) == 'JoinPoints':\n        rows = hist[i - 3:i]\n        assert list(map(tag, rows)) == ['DeselectAll', 'SelectManifestation', 'SelectManifestation']\n        uu, vv = [witness_centers.index(point(t.attrib['point'])) for t in rows[1:]]\n        joins.append(tuple(sorted([uu, vv])))\n    if tag(e) == 'StrutCreation':\n        name = e.get('dir', 'blue')\n        assert name in oldnames\n        raw = tuple(map(F, e.get('len').split()))\n        k = next((k for k, n in [(2, (1, 1)), (3, (1, 2))] if mul(native_units[name], n) == raw))\n        presets[str(k)] += 1\nassert sorted(joins) == sorted(edges)\nphis = [(1, 0)]\nfor _ in range(10):\n    phis.append(mul(phis[-1], (0, 1)))\nfactors = {integer_scale(8 * k, x): ('2*' if k == 2 else '') + 'phi^' + str(n) for n, x in enumerate(phis) for k in (1, 2)}\ntally = collections.Counter()\nfams = collections.Counter()\nstars = collections.defaultdict(list)\nports = collections.defaultdict(set)\nconnector_vertices = list(map(cast, s['connectorVertices8']))\nfaces = s['connectorFaces']\nassert len(connector_vertices) == len(set(connector_vertices)) == 60 and len(faces) == 62\nfor plane, face in zip(p['nodeFacePlanes'], faces):\n    vals = [golden_sign(evaluate_plane(plane, v)) for v in connector_vertices]\n    assert max(vals) == 0 and {i for i, z in enumerate(vals) if z == 0} == set(face)\nfor plane, face in zip(p['nodeFacePlanes'], faces):\n    N = (plane[:2], plane[2:4], plane[4:6])\n    for a, b in zip(face, face[1:] + face[:1]):\n        signs = {golden_sign(dot(N, cross(vsub(connector_vertices[b], connector_vertices[a]), vsub(connector_vertices[h], connector_vertices[a])))) for h in face if h not in (a, b)}\n        assert signs in ({1}, {-1})\nobjects = [[vadd(v, ctr) for v in connector_vertices] for ctr in centers]\nattachments = 0\nmesh_verts = 0\nincident_verts = 0\nrims = 0\nfor j, r in enumerate(rods):\n    u, v = edges[j]\n    f = s['families'][r['family']]\n    d = vsub(centers[v], centers[u])\n    fac = tuple(r['nativeFactor8'])\n    tally[factors[fac]] += 1\n    fams[r['family']] += 1\n    M = s['rotationMatrices8'][r['nativeRotation']]\n    assert r['nativeSense'] in (-1, 1)\n    assert scale((512, 0), d) == scale(mul(integer_scale(r['nativeSense'], fac), f['unitLength8']), apply_matrix(M, f['orbitPrototype8']))\n    rot, rev = r['meshPose']\n    M = s['rotationMatrices8'][rot]\n    assert rev in (0, 1)\n    ray = scale((-1 if rev else 1, 0), apply_matrix(M, f['meshPrototype8']))\n    assert cross(ray, d) == ((0, 0),) * 3 and golden_sign(dot(ray, d)) == 1\n    assert [row[0] for row in r['worldRows']] == f['usedIndices']\n    world = []\n    sourceidx = {}\n    for idx, off, t, wp, capu, capv in r['worldRows']:\n        k = 2 if idx in f['fullScaleVertices'] else 1 if idx in f['halfScaleVertices'] else 0\n        if rev:\n            k = 2 - k\n        assert t == k and apply_matrix(M, f['vertices8'][idx]) == scale((8, 0), off)\n        wp = cast(wp)\n        assert scale((8, 0), vsub(wp, centers[u])) == vadd(apply_matrix(M, f['vertices8'][idx]), scale((4 * t, 0), d))\n        world.append(wp)\n        sourceidx[idx] = wp\n    mesh_verts += len(world)\n    objects.append(world)\n    mesh_edges = collections.Counter((tuple(sorted([a, b])) for ff in f['faceIndices'] for a, b in zip(ff, ff[1:] + ff[:1])))\n    assert set(mesh_edges.values()) == {1, 2}\n    open_edges = {tuple(sorted([sourceidx[a], sourceidx[b]])) for (a, b), n in mesh_edges.items() if n == 1}\n    cap_edges = set()\n    for vertex, port in zip((u, v), r['socketUV']):\n        assert port not in ports[vertex]\n        ports[vertex].add(port)\n        stars[vertex].append(j)\n        plane = p['nodeFacePlanes'][port]\n        pp = [vadd(centers[vertex], connector_vertices[ix]) for ix in faces[port]]\n        assert len(set(pp)) == len(pp) >= 3\n        diffs = [golden_sign(evaluate_plane(plane, vsub(x, centers[vertex]))) for x in world]\n        assert min(diffs) == 0 and {wp for wp, z in zip(world, diffs) if z == 0} == set(pp)\n        cap_edges.update((tuple(sorted([a, b])) for a, b in zip(pp, pp[1:] + pp[:1])))\n        attachments += 1\n    assert open_edges == cap_edges\n    rims += 2\nassert all((len(stars[i]) == len(ports[i]) == 6 for i in range(57)))\nexpected = {(v, a, b) for v, st in stars.items() for a, b in itertools.combinations(sorted(st), 2)}\nseen = set()\nfor v, i, j, k in p['incidentRows']:\n    assert (v, i, j) in expected and (v, i, j) not in seen\n    seen.add((v, i, j))\n    for rod, side in [(i, 1), (j, -1)]:\n        end_ind = edges[rod].index(v)\n        cap = {vadd(centers[v], connector_vertices[h]) for h in faces[rods[rod]['socketUV'][end_ind]]}\n        vals = [(x, side * golden_sign(evaluate_plane(p['incidentRelativePlanes'][k], vsub(x, centers[v])))) for x in objects[57 + rod]]\n        assert all((z >= 0 and (z > 0 or x in cap) for x, z in vals))\n        incident_verts += len(vals)\nassert expected == seen\nslots = {}\nverts = 0\nfor obj, axis, imin, imax, lo, hi in c['rows']:\n    norm = [(z, 0) for z in g['normals'][axis]]\n    values = [dot(norm, x) for x in objects[obj]]\n    assert values[imin] == tuple(lo) and values[imax] == tuple(hi) and all((golden_sign(sub(x, lo)) >= 0 and golden_sign(sub(hi, x)) >= 0 for x in values))\n    assert (obj, axis) not in slots\n    slots[obj, axis] = (tuple(lo), tuple(hi))\n    verts += len(values)\npnext = iter(g['axisIndex'])\ncounts = collections.Counter()\nfor i, j in itertools.combinations(range(228), 2):\n    if j >= 57:\n        if i < 57 and i in edges[j - 57]:\n            continue\n        if i >= 57 and set(edges[i - 57]) & set(edges[j - 57]):\n            continue\n    axis = next(pnext)\n    assert axis != 0\n    k = abs(axis) - 1\n    (lo1, hi1), (lo2, hi2) = (slots[i, k], slots[j, k])\n    assert golden_sign(sub(lo2, hi1) if axis > 0 else sub(lo1, hi2)) > 0\n    counts['connector_connector' if j < 57 else 'connector_rod' if i < 57 else 'rod_rod'] += 1\nassert next(pnext, None) is None\nassert len(seen) == 855 and attachments == 342 and (sum(counts.values()) == 24681) and (sum(counts.values()) + len(seen) + attachments == math.comb(228, 2))\nprint(json.dumps(dict(original_sha256=sha256_file('source-original.vZome'), witness_sha256=sha256_file('reconstruct/Perkel-57.vZome'), source_2011_named_families=len(oldnames), source_version=ex.attrib, stock_model_version=w.attrib, global_scale_phi_power=s['phiPower'], coordinate_denominator=s['coordinateDenominator'], all_center_coefficients_divisible_by_8=True, vertex_count=len(centers), adjacency_pairs_checked=math.comb(57, 2), edge_count=len(edges), one_correct_two_point_join_per_edge=True, historic_example_joins=sum((tag(e) == 'JoinPoints' for e in ex.iter())), temporary_preset_struts_by_phi_exponent=presets, final_family_relative_length_counts=tally, visible_strut_count_by_family=fams, catalogue_rotations_checked=60, catalogue_families_checked=19, connector_mesh_vertices=len(connector_vertices), connector_mesh_faces=len(faces), face_used_rod_vertex_rows_reconstructed=mesh_verts, distinct_sockets_per_node=6, nonincident_pairs=counts, nonincident_normals=len(g['normals']), nonincident_cached_intervals_recomputed=len(slots), nonincident_vertex_projections_checked=verts, endpoint_socket_intersections=attachments, mesh_end_rims_matching_socket_face_cycles=rims, incident_rod_pairs_checked=len(seen), incident_plane_vertex_sign_checks=incident_verts, all_unordered_pairs=math.comb(228, 2)), sort_keys=True))\nhidx = next((i for i, e in enumerate(hist) if tag(e) == 'Hide'))\nbuilt = [e for e in hist[:hidx] if tag(e) == 'StrutCreation']\nhids = [e for e in hist[:hidx] if tag(e) == 'SelectManifestation' and 'endSegment' in e.attrib]\nhidden = [point(e.attrib['point']) for e in hist[:hidx] if tag(e) == 'SelectManifestation' and 'point' in e.attrib]\nassert len(built) == len(hids) == 1072\navailable = {((0, 0),) * 3}\nseg = set()\norient = {}\nfor command, sel in zip(built, hids):\n    a, b = (point(sel.attrib['startSegment']), point(sel.attrib['endSegment']))\n    assert a in available and a == point(command.attrib['anchor'])\n    name = command.get('dir', 'blue')\n    fac = tuple(map(F, command.get('len').split()))\n    diff = scale((64, 0), vsub(b, a))\n    sense = command.get('sense')\n    key = (name, int(command.get('index')), sense)\n    if key not in orient:\n        orient[key] = next(((rx, si) for rx, matrix in enumerate(s['rotationMatrices8']) for si in (1, -1) if scale(integer_scale(si, fac), apply_matrix(matrix, s['families'][name]['orbitPrototype8'])) == diff))\n    rx, si = orient[key]\n    assert scale(integer_scale(si, fac), apply_matrix(s['rotationMatrices8'][rx], s['families'][name]['orbitPrototype8'])) == diff\n    ordered = tuple(sorted((a, b)))\n    assert a != b and ordered not in seg\n    seg.add(ordered)\n    available.add(b)\nassert len(available) == 1073 and len(seg) == 1072 and (len(hidden) == len(set(hidden)) == 1016) and (available - set(hidden) == set(witness_centers)) and (set(hidden) <= available)\nprint(json.dumps(dict(temporary_rods=1072, reached_points=1073, hidden_auxiliary_points=1016, surviving_points=57, distinct_consistent_native_axis_and_sense_records=len(orient))))\n"
+  },
+  "packaging_review": {
+    "statement_sha": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+    "proof_sha": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+    "proof_bytes": 502167,
+    "assembler_sha": "1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636",
+    "manifest_sha": "8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b",
+    "reviewed_modules": {
+      "GoldenCertificate": "981afba71bb1651f36590b387f13d692881833b7c3357ac17425cceb24032834",
+      "ConvexCertificate": "9437ebd275661aaf068184c5d4ca72b12fea0c650a50c58ec818d213df95bd21",
+      "PolytopeCertificate": "58df1c1f79598f6890f09e51e4002c4f8ef50dae0f43be1615d786cb526d8d73",
+      "RawData": "b52169152fa32089419862d66b0e29151057013384d9fd991397fb87a44baead",
+      "ModelCertificate": "eb8a4e383047ec3df5566585dad781499cf8502060ad617170d75c0d11a9fc6d",
+      "ProjectionsData": "04aebb68823a49eba33fde82ad413d6a67a39745d8cd5ad8c49092de83798044",
+      "ProjectionCertificate": "14d071c5635e7b210a49c15500a001e313e38104c8b5a86c7d9a20384971f9d6",
+      "ProjectionChecks": "3375f145f88cc718aba1424b1e23d6440982e98ed2a597ae8510b93ac6bfbb35",
+      "IncidentCertificate": "6d408804739e339e9602cf6d434b41119b5b1f5ebdc07c7367e24fbd2bef3533",
+      "IncidentChecks": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "SourceChecks": "8ca4664898375305bf7b710249100170f468f35065b7d835fa698d508721d355",
+      "FinalCertificate": "b29de83c2fd5b549ae66306d859fb80bee013866346277e6e40d22094631aba1"
+    },
+    "normalized_declarations": 978,
+    "per_module": {
+      "GoldenCertificate": 20,
+      "ConvexCertificate": 5,
+      "PolytopeCertificate": 30,
+      "RawData": 16,
+      "ModelCertificate": 39,
+      "ProjectionsData": 65,
+      "ProjectionCertificate": 20,
+      "ProjectionChecks": 315,
+      "IncidentCertificate": 15,
+      "IncidentChecks": 398,
+      "SourceChecks": 49,
+      "FinalCertificate": 6
+    },
+    "packed_cc": {
+      "unrelated": 24681,
+      "related": 1197
+    },
+    "cols": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        96,
+        32
+      ],
+      [
+        128,
+        32
+      ],
+      [
+        160,
+        32
+      ],
+      [
+        192,
+        32
+      ],
+      [
+        224,
+        4
+      ]
+    ],
+    "row_leaves": 76,
+    "cache_leaves": 80,
+    "incident_leaves": {
+      "AttachmentCheck": 43,
+      "IncidentIndex": 107,
+      "LocalCoverage": 43
+    },
+    "fidelity_receipt_sha": "3f4395aec4fbdd004cdf1eb79ece1ed4a51be86e81da7a97a6d0ecec57a7fc7d",
+    "oldflat_sha": "b20e2fbc270ddd81bdcfda53da391ce993bca12f85eeda28a3a5166e5a22d2e3",
+    "normalized_projection_range_literals_sha": "da2697cc9abaab3386a1cd05953d8663393276ba419431ae4f0e0c61cd8ce70a",
+    "global_options_scoped": true,
+    "comparison_scope": "Independent source, packed-data and assembly review, followed by byte comparisons of both staged files, their prerequisite and the checker implementation, and direct verification of the successful fourth-attempt receipt. This reviewer did not invoke Lean.",
+    "physical_branches": [
+      "nonincident convex-hull disjointness",
+      "both socket attachments for every rod",
+      "both orders of shared-endpoint rod pairs"
+    ],
+    "previous_proof_equivalence": {
+      "bytes": 501877,
+      "sha256": "406ca69da8f4d258afc424a969df42df39c97388a5d233aafe35856b7043400c",
+      "trace": "Recovered exact earlier bytes by removing +kernel from 193 IncidentChecks decision proofs and restoring the two inferred array/index arguments to getElem!_pos.",
+      "applies_after_recovering": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a"
+    },
+    "proof_git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
+    "final_candidate_roundtrip": {
+      "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "bytes": 502131,
+      "old_assembly_exactly_recovered": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a",
+      "old_projection_source_recovered": "7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176",
+      "current_projection_source": "3375f145f88cc718aba1424b1e23d6440982e98ed2a597ae8510b93ac6bfbb35",
+      "incident_checked_source": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "assembler_sha": "c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7",
+      "manifest_sha": "a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d",
+      "incident_leaf_counts": [
+        43,
+        107,
+        43
+      ],
+      "projection_checked_cache_leaves": 80,
+      "projection_checked_row_leaves": 76,
+      "disjunction_integer_column_counts": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        4
+      ],
+      "incident_receipt_sha": "76b846f6642e66885985a390a0a6167eb7a90cbf2858876b8d72f3f8b1673715",
+      "statement_receipt_sha": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+      "baseline_commit": "77587c9095f427342deab3c7b647438a75ab7ada",
+      "result": "Reversing the 193 incident-leaf declaration kinds, 80 cache- and 76 row-leaf declaration kinds, and the coverByChunks disjunction bridge reproduced the full prior assembled file byte-for-byte. No other changes were needed. The declaration counts in this review are for the normalized baseline after this reversal.",
+      "logic": "For each i < j in each of eight column intervals, verify PairCheck i j ∨ related witness i j. Given ¬related witness i j, the right disjunct is impossible, so resolve_right returns PairCheck i j."
+    },
+    "post_rejection_packaging_delta": {
+      "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+      "bytes": 502167,
+      "git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
+      "parent_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "parent_bytes": 502131,
+      "scope": "one 36-byte declaration-local heartbeat limit immediately before Data.worldMeshes",
+      "manifest_sha": "8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b",
+      "assembler_sha": "1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636"
+    },
+    "official_outcome": "accepted by local unmodified official checker",
+    "official_receipt": "verification/official/attempt4/proofs.verdict.json",
+    "official_receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c"
+  },
+  "compiler_evidence": {
+    "statement": {
+      "bytes": 40797,
+      "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+      "verdict_path": "verification/official/statements.verdict.json",
+      "verdict_sha256": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+      "outcome": "accepted for compilation; human source-translation review remains",
+      "expected_placeholder_axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "incident_component": {
+      "module": "IncidentChecks",
+      "source_sha256": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "receipt_path": "verification/incident-checks-compiler.json",
+      "receipt_sha256": "76b846f6642e66885985a390a0a6167eb7a90cbf2858876b8d72f3f8b1673715",
+      "exit": 0,
+      "wall_seconds": 381.32,
+      "max_rss_kib": 3274912,
+      "coverage": "171 rods × 2 endpoint attachments and 855 shared-connector rod pairs"
+    },
+    "assembled_proof": {
+      "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+      "bytes": 502167,
+      "git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
+      "outcome": "accepted by local unmodified official checker",
+      "change_from_rejected_attempt_3": "36-byte declaration-local maxHeartbeats 2000000 setting on worldMeshes; predecessor rejection applies only to predecessor SHA.",
+      "attempt": 4,
+      "target": "type_of% @OMA.S_mse_69180.main",
+      "theorem": "OMA.solution",
+      "proof_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "verification/official/attempt4/proofs.verdict.json",
+      "receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c",
+      "usage_receipt": "verification/official/attempt4/proofs.usage.json",
+      "usage_receipt_sha256": "052eaf776dd4b986a7601e1bb7723632610e81b5b49b3d8527ab29ba7c3662e4",
+      "exit": 0,
+      "wall_seconds": 1260.39,
+      "max_rss_kib": 4186220,
+      "min_free_mib": 55,
+      "independent_input_and_checker_verification": {
+        "candidate": {
+          "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+          "bytes": 502167,
+          "git_blob": "a5913f6dd221050f621483fe421158dba166ea15"
+        },
+        "prerequisite": {
+          "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+          "bytes": 40797,
+          "git_blob": "ea22b3cef1cf743737d4f3c4b8e9c1ba55c040b3"
+        },
+        "staged_files_match_packet": true,
+        "generated_OMAStatements_prerequisite_matches": true,
+        "checker_commit": "271f40e28ba4df7fa86e8dcaac21c66f0147f7a4",
+        "checked_working_file_git_blobs": {
+          "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+          "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+          "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+          "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+          "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996"
+        },
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "lean_commit_checked_in": "installed libleanshared.so; version checked in installed include/lean/version.h",
+        "proof_theorem": "OMA.solution",
+        "proof_target": "type_of% @OMA.S_mse_69180.main",
+        "proof_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "statement_placeholder_axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "status": "accepted by local unmodified official checker",
+        "proof_receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c",
+        "statement_receipt_sha256": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+        "accepted_pair_sha256": "55de90c7d51d8d28e70ea8b8d4cccdfa1281b5ecfaa8d7cbcc80373a9d147f2b",
+        "attempt_usage_sha256": "052eaf776dd4b986a7601e1bb7723632610e81b5b49b3d8527ab29ba7c3662e4",
+        "exit": 0,
+        "wall_seconds": 1260.39,
+        "max_rss_kib": 4186220,
+        "min_free_mib": 55,
+        "git_index_scope": "The temporary checker index does not track the materialized files as a clean checkout. All five active checker/catalogue files were compared directly, byte-for-byte, to the blobs at pinned HEAD."
+      }
+    },
+    "superseded_assembled_proof": {
+      "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "bytes": 502131,
+      "git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
+      "outcome": "Official attempt 3 rejected these exact bytes: does not compile. No OMA.solution axiom audit was produced.",
+      "official_checker_input_digest_record": "verification/official/attempt3/proofs.sha256",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "Lake prerequisite build",
+          "receipt": "verification/official/attempt1/diagnosis.json",
+          "verdict_emitted": false,
+          "worker_stop": "23 MiB of workspace disk free"
+        },
+        {
+          "attempt": 2,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "Lake prerequisite build",
+          "verdict": "fault",
+          "reason": "could not build imported module OMAStatements.S_mse_69180",
+          "receipt": "verification/official/attempt2/proofs.verdict.json",
+          "receipt_sha256": "ad692abc5225c705d53d579d61d0fa8bdd6db9141bd323dc7d9f398e9cd2d9ac",
+          "proof_elaboration_started": false,
+          "proof_axiom_audit_produced": false
+        },
+        {
+          "attempt": 3,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "assembled proof elaboration",
+          "verdict": "rejected",
+          "reason": "does not compile",
+          "receipt": "verification/official/attempt3/proofs.verdict.json",
+          "receipt_sha256": "136317bf61f74b47efcb44f432f16f1e871abfb4f2bfbd73f6932c7af6a79af3",
+          "theorem": "OMA.solution",
+          "target": "type_of% @OMA.S_mse_69180.main",
+          "prerequisite": "statements/mse-69180.lean",
+          "proof_elaboration_started": true,
+          "proof_axiom_audit_produced": false,
+          "exit": 1,
+          "wall_seconds": 724.22,
+          "max_rss_kib": 3430024,
+          "checker_commit": "271f40e28ba4df7fa86e8dcaac21c66f0147f7a4",
+          "permitted_proof_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "Separate first-error reproduction reached the 200,000-heartbeat default during worldMeshes literal elaboration at line 617, column 327. The truncated official log shows downstream undecidable Support expressions involving witness.meshes.",
+          "first_error_reproduction": "verification/official/attempt3/first-error.log"
+        }
+      ]
+    }
+  }
+}

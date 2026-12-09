@@ -1,0 +1,168 @@
+name: Check W24 square queue lemmas
+
+'on':
+  push:
+    branches: [research/math-fleet/w24]
+    paths:
+      - '.github/workflows/w24-square-queue-check.yml'
+      - 'research/lefttosolve/arxiv-2602.07563/lean/*.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_COMMIT: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
+      MODULES_JSON: |
+        [{"name":"RankFourMobius","sha256":"34c75621d2912903e363e35ca9243fe8c389c074b27bdea69372d685ffbadbc7","declarations":["WastlundRankFourMobius.denominator_ne_zero","WastlundRankFourMobius.diskMap_norm_le","WastlundRankFourMobius.inverse_denominator_ne_zero","WastlundRankFourMobius.diskMap_identity","WastlundRankFourMobius.normalized_norm_le","WastlundRankFourMobius.physical_disk"]},{"name":"RankFourSeparator","sha256":"5df12c324b9f142f063510e403716e067caf2e60999dca1762776feef1bc7ee6","declarations":["WastlundRankFourSeparator.separator_re","WastlundRankFourSeparator.weighted_ne_zero"]},{"name":"RouthRightHalfPlane","sha256":"e9c11507276e48f1b20c4486e63849fe811dabe4e9c23362bfc7dec5c0c3568e","declarations":["WastlundRouth.pairing_step","WastlundRouth.step_admissible","WastlundRouth.sum_ne_zero","WastlundRouth.chain_sum_ne_zero","WastlundRouth.polynomial_chain_ne_zero"]},{"name":"RankFourTable","sha256":"d06cc94e0c258912bc0962af39edd6ef58b8c37524fc9a6ee9fde43289394099","declarations":["WastlundRankFourTable.table_checked","WastlundRankFourTable.combined_ne_zero"]},{"name":"RankFourRecurrence","sha256":"4981edd34d8ed796b06d934fe3cc97dc8b731bafe895fc6794114c4afb6773f7","declarations":["WastlundRankFourRecurrence.forwardNumerator_eq"]},{"name":"RankFourFormula","sha256":"e2b0cc39679468d51bbcf3eaa294134c5262a71328e2f1b02dad28ccb63a4709","declarations":["WastlundRankFourFormula.numerator_identity"]},{"name":"RankFourTableIdentity","sha256":"a400cc2e394530087f344fa7fd53ad8a8fe51dea65a73bfd8936f385333a1c72","declarations":["WastlundRankFourTableIdentity.homogenize","WastlundRankFourTableIdentity.evaluated"]},{"name":"RankFourTransfer","sha256":"9cef052241fa685f3700134a3fa2d6d3661741771367bdef43e40e3c50c7765f","declarations":["WastlundRankFourTransfer.transfer"]},{"name":"RankFourDisk","sha256":"6b421e6da938271d440cd12e28bbd7ac8a5dff61dcc84833e8ff8206625ba2c7","declarations":["WastlundRankFourDisk.enlarged","WastlundRankFourDisk.denominator_zero_arg","WastlundRankFourDisk.r1_H2"]},{"name":"GhostAggregate","sha256":"bcc6a4d5e2a43747f70f34cc8eef58dbb4e8ad41d0476df928300d8e40d0530a","declarations":["WastlundGhostAggregate.scaled_rare_error","WastlundGhostAggregate.stratum_sum_error","WastlundGhostAggregate.scaled_total_error"]},{"name":"GhostPartition","sha256":"e89aba9a93ea51641cc4d17cbd458ba888e9479b44534bf2de3bfd1fc3dab50f","declarations":["WastlundGhostPartition.partition","WastlundGhostPartition.remainder_norm_le"]},{"name":"GhostAverage","sha256":"7fe6e06311756a8bdb9f7d0b4a1ff893cc882aeb257ba5839c31616a79265a85","declarations":["WastlundGhostAverage.averageError","WastlundGhostAverage.rightLimit"]},{"name":"GhostColumnShare","sha256":"7bc56bb3675b4bb123486b080db5d8e7b1dd4f2f790b6116ec4b51e063f8460d","declarations":["WastlundGhostColumnShare.count","WastlundGhostColumnShare.relabel","WastlundGhostColumnShare.fraction"]},{"name":"ComplexGhostEdge","sha256":"3c0679ed43fad17ec8ff59e3ab904d7e981cf0efcb7fcbbb4aae55aeb262beee","declarations":["WastlundComplexGhostEdge.costDomination","WastlundComplexGhostEdge.integrateEdge"]},{"name":"ExponentialBoard","sha256":"e7a6ee9a19b4beb5d05c84b409244e6e3c926fa4135c7811eae1240baebe639d","declarations":["WastlundExponentialBoard.productDensity","WastlundExponentialBoard.unitExponentialDensity","WastlundExponentialBoard.axisIntegrable","WastlundExponentialBoard.boardDensity","WastlundExponentialBoard.registeredIntegral"]},{"name":"GhostBoardMoments","sha256":"a71b80a0b8c0d7ed7dee0579169196be1be45e9d7b5c8b5fd18de11107de4249","declarations":["WastlundGhostBoardMoments.axis_exp_integrable","WastlundGhostBoardMoments.board_exp_integrable","WastlundGhostBoardMoments.board_pow_integrable"]},{"name":"GhostTiltMoment","sha256":"d7263d927320bf7b4908686ab7fa8a56920ad38b380b09a10de9762f26bd0a5c","declarations":["WastlundGhostTiltMoment.board_mem_interior","WastlundGhostTiltMoment.tilted_abs_pow_integrable"]},{"name":"ExponentialRace","sha256":"c6e4bb9b757a98dac5ec49fbf0bf580fffdb2ebe5ff4a392386fde9818e42780","declarations":["WastlundExponentialRace.tail","WastlundExponentialRace.survive","WastlundExponentialRace.winner"]},{"name":"ExponentialMinimum","sha256":"f5a44bf14632da605e646b9c90b1827b1f1ac8b1b81bac943b041ebc542ddf78","declarations":["WastlundExponentialMinimum.lt_firstTime","WastlundExponentialMinimum.measurableTime","WastlundExponentialMinimum.law","WastlundExponentialMinimum.winningTime","WastlundExponentialMinimum.sliceWinner","WastlundExponentialMinimum.backgroundWinner"]},{"name":"AdaptiveRace","sha256":"9c2eb97a24aca5b07362493dda35d02307a58d6bf47a275bb67ccc95a153262c","declarations":["WastlundAdaptiveRace.measurableObs","WastlundAdaptiveRace.measurableWin","WastlundAdaptiveRace.vectorWinner","WastlundAdaptiveRace.vectorEvent","WastlundAdaptiveRace.markedBackground","WastlundAdaptiveRace.selectedWinner","WastlundAdaptiveRace.selectedLaw"]},{"name":"GhostBoardRace","sha256":"7e2b9ab39ce2b16e4483ece659a721994c4ead72d813b45b7a31f1b37d4c7b5d","declarations":["WastlundGhostBoardRace.swapFirst","WastlundGhostBoardRace.splitColumn","WastlundGhostBoardRace.splitBoard","WastlundGhostBoardRace.selectedOriginal"]},{"name":"GhostVolume","sha256":"4af6fdadcaa74e1af6fd919d2b1a759b23ce222204d5a9468db1ba7696a8947d","declarations":["WastlundGhostVolume.weight_error","WastlundGhostVolume.stratum_error","WastlundGhostVolume.cheap_axis","WastlundGhostVolume.cheap_subset","WastlundGhostVolume.many_cheap"]},{"name":"GhostDisintegration","sha256":"2638e71ba2ee7ab2534ba528eda07d4f487f7a24a7a253e55356546524bdf379","declarations":["WastlundGhostDisintegration.axisDensity","WastlundGhostDisintegration.cubeDensity","WastlundGhostDisintegration.cubeIntegral","WastlundGhostDisintegration.splitStratum"]},{"name":"GhostClassifier","sha256":"3972b2d73eae5df513f7e5ef7eea4b4a6647d851f795409b9aabc0ec52a4fbe6","declarations":["WastlundGhostClassifier.mem_cheap","WastlundGhostClassifier.measurable_cheap","WastlundGhostClassifier.ae_nonneg","WastlundGhostClassifier.rare_event_eq","WastlundGhostClassifier.fiber_ae_eq_split"]},{"name":"GhostLimit","sha256":"7caf6c5e7d4b02a7f9e8fb4476d94a49e00b7fb78317406c4483ae0831e19bdd","declarations":["WastlundGhostLimit.weightedError","WastlundGhostLimit.expansion"]},{"name":"MatchingExchange","sha256":"84021da89694a7896e82f225b89f160ea222c0aaf373369a47526cec1c369c1c","declarations":["WastlundMatchingExchange.next_of_row","WastlundMatchingExchange.next_missing","WastlundMatchingExchange.shared_block","WastlundMatchingExchange.missing_unique","WastlundMatchingExchange.flip_common","WastlundMatchingExchange.flip_one_new","WastlundMatchingExchange.improvingExchange"]},{"name":"GhostLocality","sha256":"3bccfdcb9db488a441ead22933680553f64ef20639977cccf79eb46dd34769e9","declarations":["WastlundGhostLocality.reduced_le","WastlundGhostLocality.realizeSingle","WastlundGhostLocality.optimalityCertificate"]},{"name":"MatchingPadding","sha256":"766e890a9ab7e40a1d1db11afc1f4e975c2a3a15e4c858f80333da64ddd9ea05","declarations":["WastlundMatchingPadding.pad_used","WastlundMatchingPadding.pad_unused","WastlundMatchingPadding.pad_dummies","WastlundMatchingPadding.pad_cost","WastlundMatchingPadding.decodeEquiv","WastlundMatchingPadding.activeCard","WastlundMatchingPadding.activeCost","WastlundMatchingPadding.paddedExchange","WastlundMatchingPadding.pad_real","WastlundMatchingPadding.partialExchange","WastlundMatchingPadding.knownRowsOptimality"]},{"name":"ObservedMatching","sha256":"100349b4df1d9ff8e6d309940cad125f1c3a5c9eb30f0be8c7b4024638c7e1d2","declarations":["WastlundObservedMatching.measurableReported","WastlundObservedMatching.measurableSmallTest","WastlundObservedMatching.smallOptimality","WastlundObservedMatching.measurablePrice","WastlundObservedMatching.fillPrice","WastlundObservedMatching.priceLe","WastlundObservedMatching.realizeOptimal","WastlundObservedMatching.supportCost","WastlundObservedMatching.selectedEdge","WastlundObservedMatching.chooseAttains","WastlundObservedMatching.chooseLeast","WastlundObservedMatching.measurableChoice"]},{"name":"MatchingNesting","sha256":"eec1cf076d904942d669571210918d5e0433a61f6b6b66e33884c9e347501fd8","declarations":["WastlundMatchingNesting.other_common","WastlundMatchingNesting.conserve","WastlundMatchingNesting.one_lost","WastlundMatchingNesting.dropped","WastlundMatchingNesting.nested"]},{"name":"PartialNesting","sha256":"2f16d538f9a1f5369c572d8e6545c9a1b66e8c2a22cc502e137aac2a3930df6f","declarations":["WastlundPartialNesting.decodePartial","WastlundPartialNesting.partialNested"]},{"name":"GhostEdge","sha256":"9fabc4bed62e7c8732de510b07dbb81816654e178c45f2f71113e526711ccc41","declarations":["WastlundGhostEdge.Legal.mono","WastlundGhostEdge.Legal.insertGhost","WastlundGhostEdge.costFamilies","WastlundGhostEdge.leastEnabled","WastlundGhostEdge.integrateEdge"]},{"name":"GhostDeletion","sha256":"3aa170bc2e1269f19a5b46cec276c09a7514b279b9a867128049fdd2626d237e","declarations":["WastlundGhostDeletion.ghostLe","WastlundGhostDeletion.cheapWhenBounded","WastlundGhostDeletion.deleteExpensive","WastlundGhostDeletion.samePrice","WastlundGhostDeletion.readStratum","WastlundGhostDeletion.ghostCountCutoff"]},{"name":"PhysicalUniqueness","sha256":"8342122d4977ef3026f95c8e42c47a76ac7fa98ac1ddff6bad9b29e1843c1060","declarations":["WastlundPhysicalUniqueness.tieVolume","WastlundPhysicalUniqueness.allDistinct","WastlundPhysicalUniqueness.uniqueMin"]},{"name":"SquareQueue","sha256":"b8c46c7e864ad3c368b4eec9950c13984acc51cb8c10f5c7810dc9463b70fd42","declarations":["WastlundSquareQueue.stepBound","WastlundSquareQueue.triangleBound","WastlundSquareQueue.tailBound","WastlundSquareQueue.terminalNonzero"]},{"name":"SquareCap","sha256":"4f3b40231f801e8001f97098dceb33c9225b3cc0ceba348250e0fc223687842c","declarations":["WastlundSquareQueue.affineNormLower","WastlundSquareQueue.squareBounds","WastlundSquareQueue.capCoordinates","WastlundSquareQueue.squareCapTerminal"]},{"name":"SaturatedColumns","sha256":"08f6fe3deb42aef96e764eec25788049ebbb48f59f21d78cb54bc7e6cb0fec91","declarations":["WastlundSaturatedColumns.columnsPermute","WastlundSaturatedColumns.costShift","WastlundSaturatedColumns.rangeInfShift","WastlundSaturatedColumns.costRange","WastlundSaturatedColumns.registeredColumnShift"]},{"name":"PolymerDeletion","sha256":"1089af5fc0c0ce5b23b992e73adb30eca5a58aacc9c95d1653b2256c479c4066","declarations":["WastlundPolymers.prefixControl","WastlundPolymers.partitionNonzero"]}]
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: ${{ env.SOURCE_DIR }}
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+
+      - name: Check sources and install the pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
+          printf '%s' "$MODULES_JSON" > results/modules.json
+          jq -er '.[] | "\(.sha256)  \(.name).lean"' results/modules.json > results/source-sha256.txt
+          (cd "evidence/$SOURCE_DIR" && sha256sum --strict --check "$GITHUB_WORKSPACE/results/source-sha256.txt")
+          cd formal
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' "$MANIFEST_SHA256" lake-manifest.json | sha256sum --strict --check
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB_COMMIT"
+          cp lake-manifest.json "$GITHUB_WORKSPACE/results/"
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F "$LEAN_COMMIT" "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$GITHUB_WORKSPACE/results/packages.tsv"
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < "$GITHUB_WORKSPACE/results/packages.tsv"
+
+      - name: Compile each module and audit each named declaration
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess, tempfile
+          from pathlib import Path
+
+          env = os.environ
+          root = Path(env["GITHUB_WORKSPACE"])
+          out = root / "results"
+          work = Path(tempfile.mkdtemp(dir=env["RUNNER_TEMP"]))
+          env["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          receipt = {
+              "scope": "standalone auxiliary Lean declarations",
+              "repository": env["GITHUB_REPOSITORY"], "commit": env["GITHUB_SHA"],
+              "run_id": env["GITHUB_RUN_ID"], "attempt": env["GITHUB_RUN_ATTEMPT"],
+              "formal_commit": env["FORMAL_COMMIT"], "mathlib_commit": env["MATHLIB_COMMIT"],
+              "lean_commit": env["LEAN_COMMIT"], "lean_archive_sha256": env["LEAN_ARCHIVE_SHA256"],
+              "manifest_sha256": env["MANIFEST_SHA256"], "modules": [],
+          }
+
+          def lean(args, log):
+              run = subprocess.run(["lean", "--root=" + str(work), *args],
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              log.write_bytes(run.stdout)
+              if run.returncode:
+                  print(run.stdout.decode(errors="replace"), flush=True)
+                  raise SystemExit(f"{log.name}: Lean exited {run.returncode}")
+              return run.stdout.decode()
+
+          failed_modules = []
+          for spec in json.loads(env["MODULES_JSON"]):
+              name = spec["name"]
+              filename = name + ".lean"
+              path = Path(env["SOURCE_DIR"]) / filename
+              src = (root / "evidence" / path).read_bytes()
+              digest = hashlib.sha256(src).hexdigest()
+              if digest != spec["sha256"]:
+                  raise SystemExit(f"{path}: SHA-256 mismatch")
+              (work / filename).write_bytes(src)
+              (out / filename).write_bytes(src)
+              try:
+                  lean(["-o", str(work / (name + ".olean")), str(work / filename)], out / (name + ".compile.log"))
+              except SystemExit as exc:
+                  print(str(exc), flush=True)
+                  failed_modules.append(name)
+                  continue
+              print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
+              record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
+              decls = spec["declarations"]
+              driver = f"import {name}\n" + "".join(f"#print axioms {d}\n" for d in decls)
+              audit = work / (name + "AxiomAudit.lean")
+              audit.write_text(driver)
+              (out / (name + ".audit.lean")).write_text(driver)
+              raw = lean([str(audit)], out / (name + ".axioms.log"))
+              print(raw.rstrip(), flush=True)
+              chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
+              if chunks[0].strip() or len(chunks) != 1 + len(decls):
+                  raise SystemExit(f"{name}: incomplete or unexpected combined axiom audit")
+              for decl, raw in zip(decls, chunks[1:], strict=True):
+                  (out / (decl + ".axioms.log")).write_text(raw)
+                  message = " ".join(raw.split())
+                  match = re.fullmatch(re.escape(f"'{decl}' depends on axioms: ") + r"\[([^\]]*)\]", message)
+                  if match:
+                      axioms = [s.strip() for s in match[1].split(",") if s.strip()]
+                  elif message == f"'{decl}' does not depend on any axioms":
+                      axioms = []
+                  else:
+                      raise SystemExit(f"unrecognized output for {decl}: {message}")
+                  if set(axioms) - allow:
+                      raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
+                  record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].append(record)
+          if failed_modules:
+              raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
+          receipt["audit_mode"] = "one driver per module, one #print axioms command per declaration"
+          receipt["result"] = "standalone_compile_and_axiom_checks_passed"
+          raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
+          (out / "receipt.json").write_bytes(raw)
+          print("HELPER_RECEIPT_SHA256:" + hashlib.sha256(raw).hexdigest())
+          print("HELPER_RECEIPT_BASE64:" + base64.b64encode(raw).decode())
+          PY
+
+      - name: Preserve sources, diagnostics, declaration audits and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w24-square-queue-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
