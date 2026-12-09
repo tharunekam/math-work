@@ -172,4 +172,98 @@ theorem ordered_iff_divisor_pair {p x f : ℕ} (hp : p.Prime) (p5 : 5<p)
       omega
     exact ⟨y,t,xy,yt,(offset_equation total).mpr ((factor_balance hf ey.symm et.symm).mpr ab)⟩
 
+
+/-- A solution with p not dividing its middle denominator has positive
+parameters k and u with xt=yk, and 5xu=pu+5k+1. -/
+private theorem ratio_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
+    (hx : 0<x) (xy : x≤y) (yz : y≤z) (miss : ¬p∣y)
+    (eqn : 5*x*y*z=p*(y*z+x*z+x*y)) :
+    ∃ t k u : ℕ, 0<t ∧ 0<k ∧ 0<u ∧ z=p*t ∧ t*x=y*k ∧
+      5*x*u=p*u+5*k+1 ∧ 5*x≤p+5*k+1 := by
+  have hy : 0<y := by omega
+  obtain ⟨t,et⟩ := largest_denominator hp p5 hx hy (by omega) xy yz eqn
+  have ht : 0<t := by by_contra! bad; have : t=0 := by omega; simp [et,this] at yz; omega
+  have swapped : 5*x*(p*t)*y=p*((p*t)*y+x*y+x*(p*t)) := by
+    calc 5*x*(p*t)*y = 5*x*y*z := by rw [et]; ring
+         _ = p*(y*z+x*z+x*y) := eqn
+         _ = p*((p*t)*y+x*y+x*(p*t)) := by rw [et]; ring
+  obtain ⟨k,ek⟩ := (hp.coprime_iff_not_dvd.mpr miss).symm.dvd_of_dvd_mul_left
+    (drop_shared hp.pos swapped)
+  have hk : 0<k := by
+    by_contra! bad
+    have : k=0 := by omega
+    have pos := Nat.mul_pos ht hx
+    simp [this] at ek
+    omega
+  have small : 5*x*t=p*t+p*k+x := by
+    apply Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hp.pos hy)
+    calc
+      (p*y)*(5*x*t) = 5*x*y*z := by rw [et]; ring
+      _ = p*(y*z+x*z+x*y) := eqn
+      _ = p*(y*(p*t)+p*(t*x)+x*y) := by rw [et]; ring
+      _ = (p*y)*(p*t+p*k+x) := by rw [ek]; ring
+  have diff : 5*t=(5*t-1)+1 := by omega
+  have prod : (5*t-1)*x=p*(t+k) := by
+    have a : (5*t)*x=p*(t+k)+x := by
+      calc (5*t)*x=5*x*t := by ring
+           _ = p*t+p*k+x := small
+           _ = p*(t+k)+x := by ring
+    rw [diff,Nat.add_mul,Nat.one_mul] at a
+    omega
+  have xp : x<p := by have := first_bound hp xy yz hy (by omega) eqn; omega
+  have nox : ¬p∣x := fun h => (Nat.not_le_of_lt xp) (Nat.le_of_dvd hx h)
+  have div : p∣(5*t-1)*x := ⟨t+k,prod⟩
+  obtain ⟨u,eu⟩ := (hp.dvd_mul.mp div).resolve_right nox
+  have hu : 0<u := by
+    by_contra! bad
+    have : u=0 := by omega
+    simp [this] at eu
+    omega
+  have xu : x*u=t+k := by
+    apply Nat.eq_of_mul_eq_mul_left hp.pos
+    calc p*(x*u) = (p*u)*x := by ring
+         _ = (5*t-1)*x := by rw [eu]
+         _ = p*(t+k) := prod
+  have recn : 5*x*u=p*u+5*k+1 := by
+    calc 5*x*u = 5*(t+k) := by rw [←xu]; ring
+         _ = p*u+5*k+1 := by omega
+  refine ⟨t,k,u,ht,hk,hu,et,ek,recn,?_⟩
+  by_contra! bad
+  have opp := Nat.mul_lt_mul_of_pos_right bad hu
+  have floor := Nat.le_mul_of_pos_right (5*k+1) hu
+  nlinarith only [opp,recn,floor]
+
+/-- The sharp global ratio is attained by the ordered triple (2,6,21) for 5/7. -/
+theorem sharp_middle_gap {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
+    (hx : 0<x) (xy : x≤y) (yz : y≤z) (miss : ¬p∣y)
+    (eqn : 5*x*y*z=p*(y*z+x*z+x*y)) : 7*y≤2*z := by
+  obtain ⟨t,k,u,ht,hk,hu,ez,ek,recn,cap⟩ := ratio_parameters hp p5 hx xy yz miss eqn
+  have p7 : 7≤p := by
+    by_contra! bad
+    have : p=6 := by omega
+    subst p
+    exact (by decide : ¬ Nat.Prime 6) hp
+  have coeff : 7*x≤2*p*k := by
+    by_cases small : k=1
+    · subst k
+      by_cases large : 14≤p
+      · omega
+      have primes : ∀ q : Fin 14, 5<q.val → q.val.Prime →
+          q.val=7 ∨ q.val=11 ∨ q.val=13 := by decide
+      rcases primes ⟨p,by omega⟩ p5 hp with h|h|h <;> change p=_ at h <;> omega
+    · have h1 := Nat.mul_le_mul_left p (show 7≤4*k by omega)
+      have h2 := Nat.mul_le_mul_right k (show 35≤5*p by omega)
+      have h3 := Nat.le_mul_of_pos_right p hk
+      nlinarith only [cap,h1,h2,h3,p7]
+  have scaled : x*(7*y)≤x*(2*z) := by
+    calc
+      x*(7*y) = (7*x)*y := by ring
+      _ ≤ (2*p*k)*y := Nat.mul_le_mul_right y coeff
+      _ = 2*p*(y*k) := by ring
+      _ = x*(2*z) := by rw [←ek,ez]; ring
+  exact Nat.le_of_mul_le_mul_left scaled hx
+
+theorem sharp_middle_gap_equality :
+    5*2*6*21 = 7*(6*21+2*21+2*6) ∧ ¬(7:ℕ)∣6 ∧ 7*6=2*21 := by decide
+
 end SierpinskiOrderedEgyptian
