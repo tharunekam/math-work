@@ -59,14 +59,9 @@ theorem registered_inertia_fixed_lift {p : ℕ} [Fact (Nat.Prime p)] {G V : Type
     (stable : ∀ g, U ≤ U.comap (ρ g)) :
     ∀ x ∈ (ρ.quotient U stable).invariants, ∃ v ∈ ρ.invariants, U.mkQ v=x := by
   apply quotient_fixed_lift ρ U stable
-  by_contra h
-  obtain ⟨w,hw⟩ := (PadicInt.norm_lt_one_iff_dvd (Fintype.card G : ℤ_[p])).mp
-    (PadicInt.not_isUnit_iff.mp h)
-  have hh : (Fintype.card G : ZMod p)=0 := by
-    have hr := congrArg (PadicInt.toZMod (p := p)) hw
-    simpa only [map_natCast,map_mul,ZMod.natCast_self,zero_mul] using hr
-  have hle := Nat.le_of_dvd (by decide : 0<20)
-    ((ZMod.natCast_eq_zero_iff (Fintype.card G) p).mp hh |>.trans hord)
+  apply prime_to_p_natCast_isUnit
+  intro h
+  have hle := Nat.le_of_dvd (by decide : 0<20) (dvd_trans h hord)
   omega
 
 #print axioms equivariant_fixed_vector_lift

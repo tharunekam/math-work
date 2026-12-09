@@ -16,6 +16,11 @@ private theorem unit_of_residue_unit {z : ℤ_[p]} (h : IsUnit (PadicInt.toZMod 
   apply h.ne_zero
   rw [hw,map_mul,map_natCast,ZMod.natCast_self,zero_mul]
 
+theorem prime_to_p_natCast_isUnit (m : ℕ) (hm : ¬p∣m) : IsUnit (m : ℤ_[p]) := by
+  apply unit_of_residue_unit
+  rw [map_natCast]
+  exact isUnit_iff_ne_zero.mpr (fun h => hm ((ZMod.natCast_eq_zero_iff m p).mp h))
+
 /-- A prime-to-p torsion matrix in the kernel of reduction over the p-adic
 integers is the identity. The geometric sum reduces to m times the identity. -/
 theorem prime_to_p_matrix_torsion {n : Type*} [Fintype n] [DecidableEq n]
