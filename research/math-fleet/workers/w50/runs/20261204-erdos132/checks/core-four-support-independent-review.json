@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T13:01:15Z",
+  "status": "EXACT_EMITTED_SUPPORT_REPLAY_PASSED_NATIVE_PENDING",
+  "reviewer": "native_transfer",
+  "source_commit": "160916fac83fc2b027bd7de46840f5045306f42f",
+  "sources": [
+    {
+      "path": "geometry/nineteen-nine/CoreFourObserverRows.lean",
+      "blob": "b0c158934961af994b7a5d584063248ab3d6db94"
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourSupport.lean",
+      "blob": "8664001dada0cb94e7c844d411b7207418983590"
+    }
+  ],
+  "reproducer": {
+    "commit": "a0a35b550425b11f459e31b242d61e2559879773",
+    "path": "checks/audit-core-four-support.cjs",
+    "entry_point": "auditCoreFourSupport(rowsSource, supportSource)",
+    "runtime": "V8 JavaScript with exact BigInt packed labels and masks"
+  },
+  "result": {
+    "directed_relabeling_identities": 27426,
+    "joined_profile_identities": 13713,
+    "generic_profile_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target_words": 337,
+    "algebraic_target_words": 331,
+    "all_targets_used": true,
+    "five_digit_roundtrips": 16807,
+    "all_spoke_assignments": 117649,
+    "supported_profiles": 653,
+    "supported_without_color_six": 0,
+    "first_digit_counts": [
+      30,
+      18,
+      18,
+      138,
+      138,
+      144,
+      167
+    ],
+    "support_rows_per_omitted_pin": [
+      9058,
+      9043,
+      4398,
+      4398,
+      2028,
+      2028
+    ],
+    "exact_support_coverage": true
+  },
+  "mutation_checks": [
+    {
+      "name": "entry_word_bit",
+      "rejected": true,
+      "reason": "Error: Relabeling disagreement at entry 0"
+    },
+    {
+      "name": "selected_target",
+      "rejected": true,
+      "reason": "Error: Relabeling disagreement at entry 0"
+    },
+    {
+      "name": "supported_profile_bit",
+      "rejected": true,
+      "reason": "Error: Support coverage count"
+    }
+  ],
+  "physical_wrapper_review": "f0614aac41d69796ae2fd1438222fed73ca73508",
+  "scope": "The replay reads the emitted Lean arrays directly. It verifies every retained entry relabeling, every joined upper edge, generic profile recognition, all five-digit encoding roundtrips and the complete support-table intersection over seven to the sixth assignments.",
+  "remaining": [
+    "Native Lean elaboration and kernel reductions.",
+    "Physical admissibility of the six hereditary support tables."
+  ]
+}
