@@ -21,13 +21,13 @@ Six new modules through f053f09525dca31147087026ddd73997a504c60e construct the e
 - FiveBoundaryTargetCoordinates identifies the exact residues of the target affine X and Y generators.
 - FiveBoundaryFixedChart identifies the affine reciprocal formula with the local exceptional fixed-infinity formula and proves its nonintegrality.
 
-All 15 new boundary audits await native acceptance. Root's two exceptional modules were adopted after their Git blobs matched the clean native receipts from run48308213526. The argument does not require an identification of the whole valuation residue field with the geometric coefficient field.
+All 15 new boundary audits await native acceptance. Root's two exceptional modules were adopted after their Git blobs matched the clean native receipts from run48308213526. Individual algebraicity supplies both geometric coordinates directly.
 
 ## Native verification
 
 Run48313062431 checked34 modules and118 audits. Fourteen modules and47 audits passed cleanly. Full raw log and all34 per-module receipts are under verification/native-48313062431.
 
-The five direct repairs are at a6e95af582c305deac95d6be142ada02d30d4356. They align the actual polynomial map, type the valuation, avoid a reserved identifier, keep ideals fixed when rewriting a generator, omit one unused instance, explicitly select the semilinear algebra module for a self-ring class map, and expose subgroup membership equations. The next coherent closure contains44 modules and153 audits, incorporating the new genuine global boundary construction.
+The five direct repairs are at a6e95af582c305deac95d6be142ada02d30d4356. They align the actual polynomial map, type the valuation, avoid a reserved identifier, keep ideals fixed when rewriting a generator, omit one unused instance, explicitly select the semilinear algebra module for a self-ring class map, and expose subgroup membership equations. The dispatched coherent closure contains44 modules and153 audits, incorporating the new genuine global boundary construction. Its source is d829bd18d210fe3ee78158757d00f49fd7ae2e0b and workflow is 1c6d44b8019cab874bb7f423008aeaaada7f1dfa. The run identity is being recorded after GitHub registers the dispatch.
 
 Preserve completed jobs and all source-distinct baseline checks. Current native runs and source hashes are recorded in verification/projective-class-pullback-current.json and the dispatch receipts.
 
