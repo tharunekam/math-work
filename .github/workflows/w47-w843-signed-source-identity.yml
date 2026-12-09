@@ -52,7 +52,8 @@ jobs:
         run: python3 -I code/.github/scripts/w47-public-receipt-audit.py focus
       - name: Publish the first exact priority observation
         continue-on-error: true
-        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: record first-party filing priority before the complete history replay'
+        run: |
+          bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: record first-party filing priority before the complete history replay'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 8fea828753a51440c1e10add99488990db73eb1a
@@ -66,19 +67,22 @@ jobs:
         run: python3 -I code/.github/scripts/w47-public-receipt-audit.py chain
       - name: Publish the complete canon, every owner receipt, and all 146 historical path maps
         continue-on-error: true
-        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Archive the complete hash-verified signed ledger and map every registered source identity'
+        run: |
+          bash code/.github/scripts/w47-persist-public-receipts.sh 'Archive the complete hash-verified signed ledger and map every registered source identity'
       - name: Recover the official disposition of each focused historical source
         continue-on-error: true
         run: python3 -I code/.github/scripts/w47-public-receipt-audit.py focus-states
       - name: Publish W843 and E19 original signed dispositions immediately
         continue-on-error: true
-        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: preserve official historical receipt dispositions and original source hashes'
+        run: |
+          bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: preserve official historical receipt dispositions and original source hashes'
       - name: Read all-author current signed priority and both earliest PR maps for 146 paths
         continue-on-error: true
         run: python3 -I code/.github/scripts/w47-public-receipt-audit.py live
       - name: Publish the 146-path live filing indices
         continue-on-error: true
-        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Bind the 146 historical identity maps to all-author signed and both live PR views'
+        run: |
+          bash code/.github/scripts/w47-persist-public-receipts.sh 'Bind the 146 historical identity maps to all-author signed and both live PR views'
       - name: Read the official state of matching author receipts for the registered sources
         continue-on-error: true
         run: python3 -I code/.github/scripts/w47-public-receipt-audit.py states
