@@ -4172,5 +4172,105 @@
     },
     "priority": "No fresh signed priority; H1 gate closed; no upstream filing.",
     "root": "IN_PROGRESS"
+  },
+  "partial_direction_certificates": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_NATIVE_NODE_BIGINT_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/PartialDirectionCertificates.md",
+    "proof_commit": "bd61c5c595880698635983875980dcc6967b4440",
+    "proof_blob": "8731f0454b43bc2a851246e8dcccac8117eeba0d",
+    "checker": "erdos711/prime-widths/phase-entropy/check_partial_direction.js",
+    "checker_commit": "d0f9d5c4a77197dcb690097e852eeb945a2a11e5",
+    "checker_blob": "9d3aad1ae55e548485bc9fd225ce4c8e1df70f5e",
+    "receipt": "erdos711/prime-widths/phase-entropy/partial-direction-receipt.json",
+    "receipt_commit": "26cf580f165083882494f309a781bed6e4edc7e1",
+    "receipt_blob": "96885e9d23f58b2a632bec0326d72ae7ec41057f",
+    "theorem": "If g k-term rows have s<qg sites, k>=6, integer q>=1, a partial certificate T has <=floor(12qg/k) sites with >=ceil(g/2) rows hit twice; sample probability 6/k and exact conditional expectation cost k|T|+24q B_bad. Fold mod Q=4P(k-1)+1. For random G-subset of N directions in (P,2P], 2(k-1)<P, J bounded-multiplier pair capacity, g0=max(floor(k/q)+1,floor(k(k-1)/(Jq^2))+1), h0=ceil(g0/2), h1=ceil(G/2), t_h=min(Q,floor(24qh/k)); probability of ANY placements with |U|<q|E| <=sum_h binom(Q,t_h) binom(J binom(t_h,2),h) (G)_h/(N)_h. At G=sqrt(P), k=ceil(100 log P/log log P) suffices w.h.p. for both prime and integer pools, improving previous log^2 P. Prime pool fixed theta>1/2 gives k=O(P^(theta-1/2) sqrt(log P)) without arbitrary exponent slack. True quota expansion |U|>=q|E| for sparse random directions, simultaneous all starts; gives q disjoint representatives per direction and resilience to q-1 deletions per row. No dense unrestricted claim.",
+    "audit": {
+      "badProbability": 507,
+      "synthetic": 84,
+      "arithmetic": 90,
+      "conditionalSteps": 20522,
+      "partialCertificates": 174,
+      "nontrivialCertificates": 171,
+      "coveredRows": 7107,
+      "pairCapacity": 133156,
+      "circularDecoding": 1643,
+      "labelMembership": 1247,
+      "quotaFloor": 90,
+      "containmentChecks": 363,
+      "negativeControls": 1,
+      "failures": 0
+    },
+    "replay": "Two separate native Node 22.16.0 executions byte-identical; immutable checker/receipt Git blobs match local git hash-object. No Lean or official acceptance.",
+    "root_proved": false
+  },
+  "partial_certificate_barriers": {
+    "status": "WRITTEN_ELEMENTARY_CONSTRUCTION_NATIVE_PYTHON_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/PartialCertificateBarriers.md",
+    "proof_commit": "540d10c5eb63f5440c3c364c186fce18a6c9b107",
+    "proof_blob": "e20622971a897c3ffd7b7a91957417fd1e10ccb7",
+    "checker": "erdos711/prime-widths/phase-entropy/check_certificate_barriers.py",
+    "checker_commit": "88bde209ab69ce8cbf33da17a7deca5c64a59ce3",
+    "checker_blob": "23b4704da30c9b37efd4d7d12d4eb25f3471a1af",
+    "receipt": "erdos711/prime-widths/phase-entropy/barrier-receipt.json",
+    "receipt_commit": "52226b5f84c9b13d8f2dc0619ccb03f258f77ab5",
+    "receipt_blob": "930e48ce61344b04de834071ff046c428f5898bc",
+    "theorem": "For fixed r>=2 explicit base-B digit planes with B^r>2P support r consecutive points for every direction in (P,2P], cardinality <=rB^(r-1), span O_r(P). For primes CRT realizes these starts in one global offset. For k>=4r partial r-hit certificate budget <=floor(8rqg/k) with >=ceil(g/2) rows. In dense prime pool at k=P^(1/3-delta) for fixed delta>0, r=2,3 explicit digit planes fit the budget and carry every label even with consecutive hits/global phases. Hence excluding such small certificates alone cannot establish strict polynomial improvement. Does NOT assert Hall counterexample or lower bound on k-term union.",
+    "audit": {
+      "bad_probabilities": 671,
+      "budget_examples": 8,
+      "crt_phases": 775,
+      "directions": 4730,
+      "failures": 0,
+      "families": 40,
+      "folded_pairs": 33110,
+      "plane_sizes": 160,
+      "progression_sites": 18920,
+      "window_checks": 4730
+    },
+    "replay": "Two separate native Python outputs byte-identical; immutable source/receipt Git blobs match local files.",
+    "root_proved": false
+  },
+  "latest_partial_certificate_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "additions": 115,
+      "comments": 0,
+      "mergeable": false,
+      "limitation": "No actual source conflict established; normalized mergeable false alone insufficient."
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404
+    },
+    "other_prs": {
+      "193210": "open unmerged, two existing review/checker comments",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48045662691": "completed failure, prior 29/40 partial preserved",
+      "48029225853": "completed success, earlier source-only signed spacing",
+      "47804704735": "completed success, historical",
+      "47803094931": "completed success, historical priority read"
+    },
+    "registries": {
+      "operations_blob": "36419443901df28b57e836b603f22ee9f05219de",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "result": "No exact active 711 lease; W116 reconciliation not touched."
+    },
+    "endpoint": {
+      "primary_blob": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blocks_blob": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "fresh_execution": false,
+      "prior_four_replays_preserved": true
+    },
+    "priority": "No fresh signed priority. H1 canonical prerequisite absent; no new filing.",
+    "limitation": "No local Lean or direct git DNS. Written restricted results and method barrier, not universal exponent.",
+    "root": "IN_PROGRESS"
   }
 }
