@@ -35,7 +35,7 @@ theorem square_degree_six_coefficient_gap
   have coefficient5 : q.coeff 5 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 5 = 0 := by
       rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero11
-      simp only [Finset.sum_map, Function.Embedding.coeFn_mk] at zero11
+      simp only [Finset.sum_map] at zero11
       change (∑ i ∈ Finset.range 12, q.coeff i * q.coeff (11 - i)) = 0 at zero11
       norm_num [Finset.sum_range_succ, above] at zero11
       linear_combination zero11
@@ -43,7 +43,7 @@ theorem square_degree_six_coefficient_gap
   have coefficient4 : q.coeff 4 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 4 = 0 := by
       rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero10
-      simp only [Finset.sum_map, Function.Embedding.coeFn_mk] at zero10
+      simp only [Finset.sum_map] at zero10
       change (∑ i ∈ Finset.range 11, q.coeff i * q.coeff (10 - i)) = 0 at zero10
       norm_num [Finset.sum_range_succ, above, coefficient5] at zero10
       linear_combination zero10
@@ -51,13 +51,13 @@ theorem square_degree_six_coefficient_gap
   have coefficient2 : q.coeff 2 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 2 = 0 := by
       rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero8
-      simp only [Finset.sum_map, Function.Embedding.coeFn_mk] at zero8
+      simp only [Finset.sum_map] at zero8
       change (∑ i ∈ Finset.range 9, q.coeff i * q.coeff (8 - i)) = 0 at zero8
       norm_num [Finset.sum_range_succ, above, coefficient5, coefficient4] at zero8
       linear_combination zero8
     exact (mul_eq_zero.mp product).resolve_left twice_leading
   rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map]
-  simp only [Finset.sum_map, Function.Embedding.coeFn_mk]
+  simp only [Finset.sum_map]
   change (∑ i ∈ Finset.range 4, q.coeff i * q.coeff (3 - i)) = 0
   norm_num [Finset.sum_range_succ, coefficient0, coefficient2]
 

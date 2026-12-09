@@ -48,9 +48,13 @@ theorem signed_chart_section_principal {R k : Type*} [CommRing R] [Field k] [Cha
   have eval_comm : red (F.derivative.eval u)=(F.map red).derivative.eval (red u) := by
     rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
   rw [eval_comm]
-  have h₅ : (5:k[X])=0 := CharP.cast_eq_zero _ 5
-  have ha : derivative ((X:k[X])^5-X)= -1 := by simp [derivative_X_pow,h₅]
-  have hi : derivative (X-(X:k[X])^5)=1 := by simp [derivative_X_pow,h₅]
+  have h₅ : (5:k)=0 := CharP.cast_eq_zero _ 5
+  have power : derivative ((X:k[X])^5)=0 := by
+    rw [derivative_X_pow, h₅, C_0, zero_mul]
+  have ha : derivative ((X:k[X])^5-X)= -1 := by
+    rw [derivative_sub, power, derivative_X, zero_sub]
+  have hi : derivative (X-(X:k[X])^5)=1 := by
+    rw [derivative_sub, derivative_X, power, sub_zero]
   rcases hF with h|h <;> rw [h]
   · simp [ha]
   · simp [hi]

@@ -66,8 +66,8 @@ theorem scaled_correspondence_residue (red : R →+* k)
     red (scaledCorrespondence A rho s V d fiveFactor u) =
       4 * (red s) ^ 2 * (red d - 2 * red s) * (red d + 2 * red s) := by
   have five : (5 : k) = 0 := CharP.cast_eq_zero k 5
-  simp [scaledCorrespondence, map_ofNat, uniformizer, parameter, root] <;>
-    linear_combination 4 * (red s) ^ 4 * five
+  simp [scaledCorrespondence, map_ofNat, uniformizer, parameter, root]
+  linear_combination 4 * (red s) ^ 4 * five
 
 theorem scaled_correspondence_two_residues (red : R →+* k)
     (A rho s V d fiveFactor u : R)
@@ -87,7 +87,7 @@ theorem scaled_correspondence_two_residues (red : R →+* k)
       uniformizer parameter root).symm.trans relation
   have factors := (mul_eq_zero.mp product).resolve_left
     (mul_ne_zero four (pow_ne_zero 2 abscissa_nonzero))
-  exact factors.elim
+  exact (mul_eq_zero.mp factors).elim
     (fun zero => Or.inl (sub_eq_zero.mp zero))
     (fun zero => Or.inr (add_eq_zero_iff_eq_neg.mp zero))
 
@@ -99,7 +99,7 @@ variable {R k : Type*} [CommRing R] [Field k]
 theorem scaled_denominator_residue (red : R →+* k)
     (A rho s V d u : R) (uniformizer : red u = 0) :
     red (scaledDenominator A rho s V d u) = (red s) ^ 2 * red d := by
-  simp [scaledDenominator, map_ofNat, uniformizer]
+  simp [scaledDenominator, uniformizer]
 
 theorem normalized_ordinate_residue (red : R →+* k)
     (u h W V error : R) (uniformizer : red u = 0)

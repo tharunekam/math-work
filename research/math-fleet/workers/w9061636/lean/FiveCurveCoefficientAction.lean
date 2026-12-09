@@ -17,6 +17,8 @@ def coefficientStabilizer (P : R[X]) : Subgroup (R ≃+* R) where
     have hs := congrArg (fun Q : R[X] => Q.coeff n) hσ
     have ht := congrArg (fun Q : R[X] => Q.coeff n) hτ
     simp only [coeff_map] at hs ht ⊢
+    change σ (P.coeff n) = P.coeff n at hs
+    change τ (P.coeff n) = P.coeff n at ht
     change σ (τ (P.coeff n)) = P.coeff n
     rw [ht, hs]
   inv_mem' := by
@@ -24,8 +26,9 @@ def coefficientStabilizer (P : R[X]) : Subgroup (R ≃+* R) where
     ext n
     have hs := congrArg (fun Q : R[X] => Q.coeff n) hσ
     simp only [coeff_map] at hs ⊢
+    change σ (P.coeff n) = P.coeff n at hs
     change σ.symm (P.coeff n) = P.coeff n
-    rw [← hs, σ.symm_apply_apply]
+    simpa only [σ.symm_apply_apply] using (congrArg σ.symm hs).symm
 
 def coefficientCurveEquiv (P : R[X]) (σ : coefficientStabilizer P) :
     IntegralTower.doubleCover P ≃+* IntegralTower.doubleCover P where

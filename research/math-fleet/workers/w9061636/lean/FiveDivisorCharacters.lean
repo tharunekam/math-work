@@ -73,7 +73,7 @@ theorem finite_prime_factorization (I : (Ideal R)⁰) :
         obtain ⟨nonzeroP, primeP⟩ := prime P (by simp)
         obtain ⟨n, q, factors⟩ := ih (fun Q member => prime Q (by simp [member]))
         refine ⟨n + 1, Fin.cons ⟨P, primeP, nonzeroP⟩ q, ?_⟩
-        simpa [Fin.prod_univ_succ, factors]
+        simp [Fin.prod_univ_succ, factors]
   have nonzeroI : (I : Ideal R) ≠ ⊥ := nonZeroDivisors.ne_zero I.property
   obtain ⟨n, q, factors⟩ := finite_factors
     (UniqueFactorizationMonoid.normalizedFactors (I : Ideal R)) (by

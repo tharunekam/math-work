@@ -14,7 +14,9 @@ def valuationIdeal (ν : AddValuation L (WithTop ℤ)) (j : R →+* L)
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
-    simpa only [map_add] using ν.map_le_add ha hb
+    change (n : WithTop ℤ) ≤ ν (j (a + b))
+    rw [map_add]
+    exact ν.map_le_add ha hb
   smul_mem' := by
     intro a b hb
     change (n : WithTop ℤ) ≤ ν (j (a * b))
@@ -106,7 +108,7 @@ theorem principal_pair_product_value
   have upper : ν (j f) ≤ ((∑ i, n i : ℤ) : WithTop ℤ) := by
     calc
       ν (j f) = ν (j f) + 0 := (add_zero _).symm
-      _ ≤ ν (j f) + ν (j d) := add_le_add_left (regular d) _
+      _ ≤ ν (j f) + ν (j d) := add_le_add le_rfl (regular d)
       _ = ν (j (f * d)) := by rw [map_mul, ν.map_mul]
       _ = ((∑ i, n i : ℤ) : WithTop ℤ) := by
         rw [← factorization]

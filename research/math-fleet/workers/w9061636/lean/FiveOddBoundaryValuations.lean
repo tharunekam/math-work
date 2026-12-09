@@ -46,7 +46,7 @@ theorem nonnegative_polynomial_value
     by_cases zero : a = 0
     · simp [zero]
     · rw [coefficients a zero]
-  apply Polynomial.induction_on' P
+  refine Polynomial.induction_on' P ?_ ?_
   · intro U V hU hV
     rw [map_add]
     exact ν.map_le_add hU hV
@@ -74,16 +74,16 @@ theorem odd_curve_pole_orders
   have valueX : (a : WithTop ℤ) = ν (g X) := WithTop.coe_untop _ _
   have negative : a < 0 := WithTop.coe_lt_coe.mp (by rwa [valueX])
   have equation := congrArg ν point
-  rw [ν.map_pow, negative_polynomial_value ν g coefficients a negative valueX.symm
+  rw [ν.map_pow, two_nsmul, negative_polynomial_value ν g coefficients a negative valueX.symm
     P nonzero, degree] at equation
   have finiteY : ν y ≠ ⊤ := by
     intro top
     simp [top] at equation
   let b := (ν y).untop finiteY
   have valueY : (b : WithTop ℤ) = ν y := WithTop.coe_untop _ _
-  rw [← valueY, ← WithTop.coe_nsmul] at equation
-  have integer_equation : 2 * b = a * 5 := by
-    simpa only [nsmul_eq_mul] using WithTop.coe_injective equation
+  rw [← valueY, ← WithTop.coe_add] at equation
+  have integer_equation := WithTop.coe_injective equation
+  norm_num at integer_equation
   let e : ℤ := -a / 2
   have positive : 0 < e := by dsimp [e]; omega
   have abscissa_order : a = -2 * e := by dsimp [e]; omega
@@ -105,9 +105,10 @@ theorem odd_curve_integral_coordinates
   have valueY : (b : WithTop ℤ) = ν y := WithTop.coe_untop _ _
   have negativeB : b < 0 := WithTop.coe_lt_coe.mp (by rwa [valueY])
   have square_negative : ν (y ^ 2) < 0 := by
-    rw [ν.map_pow, ← valueY, ← WithTop.coe_nsmul]
-    exact WithTop.coe_lt_coe.mpr (by simpa only [nsmul_eq_mul] using
-      (show 2 * b < 0 by omega))
+    rw [ν.map_pow, two_nsmul, ← valueY, ← WithTop.coe_add]
+    apply WithTop.coe_lt_coe.mpr
+    change b + b < 0
+    omega
   rw [point] at square_negative
   exact not_lt_of_ge (nonnegative_polynomial_value ν g coefficients abscissa P) square_negative
 
