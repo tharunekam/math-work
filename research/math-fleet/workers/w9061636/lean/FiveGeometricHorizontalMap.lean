@@ -29,6 +29,13 @@ variable [IsDedekindDomain (doubleCover
       (P.map ((algebraMap (IsLocalRing.ResidueField R) Ωc).comp
         (IsLocalRing.residue R))))]
 
+/-- The actual geometric affine subgroup represented by integral good sections. -/
+abbrev geometricHorizontalClasses :=
+  goodHorizontalClasses P
+    ((algebraMap (IsLocalRing.ResidueField R) Ωc).comp (IsLocalRing.residue R))
+    (geometric_residue_model P model)
+    ((algebraMap K Ωg).comp (algebraMap R K))
+
 /-- Actual reduction of good horizontal families depends only on
 their geometric generic affine ideal class. -/
 theorem geometric_horizontal_family_class_reduces
@@ -86,10 +93,21 @@ theorem geometric_horizontal_specialization_family (family : GoodPointFamily P) 
       (IsLocalRing.residue R)) :=
   good_horizontal_specialization_family P _ _ _ _ family
 
+theorem geometric_horizontal_specialization_apply
+    (x : geometricHorizontalClasses (K := K) (Ωg := Ωg) (Ωc := Ωc) P model)
+    (family : GoodPointFamily P)
+    (represents : family.toClass ((algebraMap K Ωg).comp (algebraMap R K)) = x.val) :
+    geometricHorizontalSpecialization P monic degree model x =
+      family.toClass ((algebraMap (IsLocalRing.ResidueField R) Ωc).comp
+        (IsLocalRing.residue R)) :=
+  good_horizontal_specialization_apply P _ _ _ _ x family represents
+
 #print axioms geometric_residue_model
 #print axioms geometric_horizontal_family_class_reduces
+#print axioms geometricHorizontalClasses
 #print axioms geometricHorizontalSpecialization
 #print axioms geometric_horizontal_specialization_family
+#print axioms geometric_horizontal_specialization_apply
 
 end
 end BealCM.FiveFibre.GeometricOdd
