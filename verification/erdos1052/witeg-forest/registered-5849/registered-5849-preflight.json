@@ -1,11 +1,11 @@
 {
-  "role": "static validation and local feasibility; registered adapter has not yet passed the stock kernel",
+  "role": "Verified candidate source manifest and unchanged registered w=5849 signature. Full clean compiler and named audit verdict pending.",
   "toolchain": "leanprover/lean4:v4.33.1",
   "upstream_commit": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
   "upstream_parent_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
   "parent_source_sha256": "708988dcadb83915d26350370cdff2562b5d67608e1d9f5b2580059d718a7df4",
-  "registered_source_sha256": "7b20eba4b2f4d32a232acedfdc5774509bd8f7156c4b299b3bf6d33545fcd653",
-  "registered_archive_sha256": "469e02d41a2b155d0a966e3321913590bb91f5360e88bbcce8f7464d1dbd584f",
+  "registered_source_sha256": "3c9521a0965196435a53992d6caafc9b2f8d18888fc2ba403812c442f28ce51a",
+  "registered_archive_sha256": "9e298111617ceb3b627d35789d50fc80ceb4ec571c3d0742e404f501f73e9e65",
   "exact_statement": "Verified byte-for-byte against the ancestor H3 type after replacing the w binder with local w := 5849. The mask and rank expression match.",
   "pure_archive_v2_sha256": "b2551f6f0f1268010e403fc0e51f5834b79b6487ee5f06662f463c6395aa12e4",
   "pure_sources_equal": 293,
@@ -41,5 +41,38 @@
       "Quot.sound",
       "propext"
     ]
+  },
+  "original_preflight": {
+    "commit": "84076304accce8ef2131902f583e2a77b2cbffeb",
+    "path": "verification/erdos1052/witeg-forest/registered-5849/registered-5849-preflight.json"
+  },
+  "previous_hosted_run": {
+    "run": 48012158188,
+    "job": 147292433921,
+    "source_commit": "534464fa20bea4ac68ab54eb0bcd3f569521a2cd",
+    "upstream_commit": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+    "artifact": {
+      "id": 16244895066,
+      "digest": "sha256:cd85c3af79d18195e01d6665156796c2fd9cba640aacbf6362aa0fead9b345ea",
+      "size_in_bytes": 100187,
+      "name": "erdos1052-h3-registered-5849-534464fa20bea4ac68ab54eb0bcd3f569521a2cd-1"
+    },
+    "exit": 1,
+    "compiled_modules_before_failure": 294,
+    "failure_module": "RegisteredBridge",
+    "diagnostics": "RegisteredBridge.lean:4:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nRegisteredBridge.lean:41:55: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n",
+    "published_artifact_archive": "session-5911/hosted-48012158188.zip"
+  },
+  "integration": {
+    "source_manifest": "session-5911/source-bindings.json",
+    "regenerator": "session-5911/prepare_candidate.py",
+    "deterministic_archive_sha256": "9e298111617ceb3b627d35789d50fc80ceb4ec571c3d0742e404f501f73e9e65",
+    "reproduced": true
+  },
+  "validation": {
+    "exit": 0,
+    "stdout": "Validated 305 source modules, one source per name; exact 5849 registered signature.\n",
+    "stderr": "",
+    "timestamp": "2026-12-09T03:53:33.736335+00:00"
   }
 }

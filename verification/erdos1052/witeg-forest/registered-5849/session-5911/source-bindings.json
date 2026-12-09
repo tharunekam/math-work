@@ -1,0 +1,52 @@
+{
+  "session": "sess-20261209-0345-5911",
+  "original": {
+    "repo": "tharunekam/math-work",
+    "commit": "84076304accce8ef2131902f583e2a77b2cbffeb",
+    "directory": "verification/erdos1052/witeg-forest/registered-5849",
+    "archive": "registered-5849-sources.tar.gz",
+    "archive_sha256": "469e02d41a2b155d0a966e3321913590bb91f5360e88bbcce8f7464d1dbd584f",
+    "modules": 305
+  },
+  "bridge": {
+    "repo": "tharunekam/math-work",
+    "commit": "dde33ef138a05ef2d58055648af44143a7438834",
+    "path": "lemmas/RegisteredBridge.lean",
+    "author_session": "sess-20261209-0342-53e6",
+    "git_blob": "119b1ca85d45e90904a7d3e85829d61b53ce174e"
+  },
+  "official_parent": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean",
+    "git_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a"
+  },
+  "candidate": {
+    "changed_modules": {
+      "RegisteredBridge": {
+        "before_sha256": "88c39ceb115c13231ca5f74657ff98b8b4494e87a41f8fcc55fd2f0dd83751e2",
+        "after_sha256": "7eb70a2ac523764c7b1af8a1998084fd6db15e2d80302e84d9b4f21767a1be67",
+        "after_blob": "119b1ca85d45e90904a7d3e85829d61b53ce174e"
+      },
+      "WitegRegisteredLive": {
+        "before_sha256": "037a4dd84f406d04ae179219df0588a80c305c1c06ca21124b3c5a52988a36aa",
+        "after_sha256": "66784f5cf1af1e6979809b20170a39546c35f59d85396e86b6a0e33b533a8f6e",
+        "after_blob": "40c3bce5c44ddd00edbc5bbd85e73eb5c28f3788"
+      },
+      "WitegRegistered5849": {
+        "before_sha256": "7b20eba4b2f4d32a232acedfdc5774509bd8f7156c4b299b3bf6d33545fcd653",
+        "after_sha256": "3c9521a0965196435a53992d6caafc9b2f8d18888fc2ba403812c442f28ce51a",
+        "after_blob": "b665c18e19687fc3e77ee8ca7c79efeaa2e1dfb5"
+      }
+    },
+    "archive_sha256": "9e298111617ceb3b627d35789d50fc80ceb4ec571c3d0742e404f501f73e9e65",
+    "archive_git_blob": "5720f9de26d02d1aee066230f5ac7031936d7a2f",
+    "byte_identical_modules": 302,
+    "own_source_edits": "one module docstring each in WitegRegisteredLive and WitegRegistered5849; declaration bytes preserved"
+  },
+  "hosted_replay": {
+    "workflow": ".github/workflows/erdos1052-h3-registered-5849.yml",
+    "command": "python -u verification/erdos1052/witeg-forest/registered-5849/replay_registered_5849.py --work \"$RUNNER_TEMP/registered-5849\" --official \"$GITHUB_WORKSPACE/official\"",
+    "required_result": "all 305 modules and the nine named axiom audits pass, including WitegRegistered5849.registered_case"
+  }
+}

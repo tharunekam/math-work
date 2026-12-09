@@ -1,6 +1,8 @@
 import WitegEliminated5849
 import WitegRegisteredLive
 
+/-! Exclude the repeated-prime base 5849 under the exact hypotheses of the registered H3 step. -/
+
 namespace WitegRegistered5849
 open WitegForest
 
