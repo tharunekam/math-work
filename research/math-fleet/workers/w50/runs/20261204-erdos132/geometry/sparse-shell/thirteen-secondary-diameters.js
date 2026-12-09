@@ -18,7 +18,6 @@ function diameterGraphs(m){
   if(allowed.reduce((u,i)=>u|end[i],vertices)!==all)return;
   for(let j=0;j<allowed.length;j++){const i=allowed[j];graph.push(i);visit(vertices|end[i],allowed.slice(j+1).filter(k=>adj[i][k]));graph.pop();}
  }
- if(m===11){const w=e.flatMap(([a,b],i)=>[5,6].includes(b-a)?[i]:[]);return [{w,cover:6}];}
  visit(0,e.map((_,i)=>i));return records;
 }
 function makeGrade(m,bits,limit){
@@ -28,7 +27,7 @@ function makeGrade(m,bits,limit){
  const C={11:11,12:13,13:16}[m];if(!(m*m*49>(C+1)*484))throw Error('perimeter inequality');
  const charge=testPrincipal(perimeter(C)),angles=angleTest(m,5),pc=new Map(),cache=new Map();
  const base=congruentFrames(bits?ordinal(bits,96,radial):radial,5),check=(m,ds,f,g)=>mixed(m,ds,f,charge,g);
- return g=>{const seed=ed.map(()=>63);g.w.forEach(i=>seed[i]=128);
+ return g=>{const seed=g.seed?g.seed.slice():ed.map(()=>63);g.w.forEach(i=>seed[i]=128);
   function prop(arg){const z=base(arg);if(!z.ok)return z;const why=subpalette(z.domains)??angles(z.domains,z.circles)??circlePtolemyCheck(m,z.domains,z.circles,pc);return why?{ok:false,rule:why}:z;}
   const a=prop({m,w:g.w,seed});if(!a.ok)return {closed:true,root:a.rule};
   const why=check(m,a.domains,cache,gram);if(why)return {closed:true,root:why};
