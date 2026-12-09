@@ -34,7 +34,7 @@ function orbitGrade(cell){
      }
    }else parameters.set('quadratic:'+C+','+constant,{r:[F.times(C,half),half],D:disc});
  }
- const stat={distinctL:allL.size,parameterOrbits:parameters.size,quadratic:0,maxCardinalityUpperBound:0,selections19:0,minRare19:null,exceptional:[]};
+ const stat={distinctL:allL.size,parameterOrbits:parameters.size,quadratic:0,maxCardinalityUpperBound:0,selections19:0,minRare19:null,large:{},exceptional:[]};
  const encode=(x,y)=>x+':'+y;
  for(const {r,D} of parameters.values()){
    if(D)stat.quadratic++;
@@ -64,11 +64,14 @@ function orbitGrade(cell){
    let deepest=10,bad=0;
    function visit(start){
      const n=9+selected.length;deepest=Math.max(deepest,n);
-     if(n===19){
-       stat.selections19++;let rare=0;for(const c of m)if(c>0&&c<=19)rare++;
-       stat.minRare19=stat.minRare19===null?rare:Math.min(stat.minRare19,rare);
+     if(n>=19){
+       let rare=0;for(const c of m)if(c>0&&c<=n)rare++;
+       const tally=stat.large[n]??={count:0,minRare:100};tally.count++;tally.minRare=Math.min(tally.minRare,rare);
+       if(n===19){
+         stat.selections19++;
+         stat.minRare19=stat.minRare19===null?rare:Math.min(stat.minRare19,rare);
+       }
        if(rare<2)bad++;
-       return;
      }
      for(let j=start;j<compatible.length;j++){
        if(!selected.every(i=>matrix[j][i]>=0))continue;
