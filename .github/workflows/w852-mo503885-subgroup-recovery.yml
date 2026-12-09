@@ -1,0 +1,117 @@
+name: Verify unique subgroup recovery from the accepted finite-group proof
+on:
+  pull_request:
+    paths:
+      - research/math-fleet/workers/w852/research/mo503885-recovery/**
+      - .github/workflows/w852-mo503885-subgroup-recovery.yml
+  push:
+    branches: [main, research/math-fleet/w852]
+    paths: [.github/workflows/w852-mo503885-subgroup-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - name: Check out the frozen research files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: sources
+          sparse-checkout: research/math-fleet/workers/w852/research/mo503885-recovery
+          persist-credentials: false
+      - name: Read the merged proof and registered statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1789ce62c01b9e126bdc1332eda9fa4dd79173a1
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/mo-503885.lean
+            /statements/mo-503885.lean
+      - name: Check out the pinned registered conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate exact files and exercise the finite models
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          target=sources/research/math-fleet/workers/w852/research/mo503885-recovery
+          git -C sources rev-parse HEAD | tee receipts/source-commit.txt
+          git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
+          test "$(cat receipts/source-commit.txt)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git -C canonical rev-parse HEAD)" = "1789ce62c01b9e126bdc1332eda9fa4dd79173a1"
+          test "$(git hash-object canonical/statements/mo-503885.lean)" = "766d846a1bee1d8243bebf7234a2685affe18723"
+          test "$(git hash-object canonical/proofs/mo-503885.lean)" = "6182ecee0a8841732843a756b59befad1ba12d0e"
+          test "$(git hash-object "$target/SubgroupRecovery.lean")" = "783e454799bd44171882821605eb96d8a7f24992"
+          node "$target/recover.mjs" > receipts/rational-checks.json
+          cmp "$target/rational-checks.json" receipts/rational-checks.json
+          mkdir -p formal/OMAStatements
+          cp canonical/statements/mo-503885.lean formal/OMAStatements/S_mo_503885.lean
+          cp canonical/proofs/mo-503885.lean formal/MergedMeasureProof.lean
+          cp "$target/SubgroupRecovery.lean" formal/
+      - name: Install the exact Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=lean-4.33.1-linux_aarch64.tar.zst
+          curl --fail --retry 3 -L -o "$RUNNER_TEMP/$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07'"  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Compile the canonical proof and audit four recovery declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipts/lean-version.txt
+          grep -F '819816b2e0a3' receipts/lean-version.txt
+          cd formal
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "0df444a360eaa60ab8c11dca51a86af692955474"
+          lake env bash -euo pipefail -c '
+          export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+          echo "lean -j1 -DElab.async=false -o OMAStatements/S_mo_503885.olean OMAStatements/S_mo_503885.lean" > ../receipts/commands.txt
+          lean -j1 -DElab.async=false -o OMAStatements/S_mo_503885.olean OMAStatements/S_mo_503885.lean 2>&1 | tee ../receipts/registered-statement.log
+          for mod in MergedMeasureProof SubgroupRecovery; do
+            echo "lean -j1 -DElab.async=false -DwarningAsError=true -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
+            lean -j1 -DElab.async=false -DwarningAsError=true -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.log"
+          done
+          '
+          cd ..
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          expected = ["SubgroupRecovery.tv_shift","SubgroupRecovery.haar_translate","SubgroupRecovery.shift_bounds","SubgroupRecovery.recovered_subgroup"]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = {}
+          for name in expected:
+              module = name.split(".")[0]
+              log = Path("receipts", module + ".log").read_text()
+              pattern = re.escape(chr(39) + name + chr(39)) + r" (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              match = re.search(pattern, log)
+              assert match, (name, log)
+              axioms = {x.strip() for x in (match.group(1) or "").split(",") if x.strip()}
+              assert axioms <= allowed, (name, axioms)
+              reports[name] = sorted(axioms)
+          Path("receipts/axioms.json").write_text(json.dumps(reports, indent=2))
+          PY
+          echo 0 > receipts/exit.txt
+      - name: Save command, native stdout, proof hashes and finite checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo503885-exact-recovery
+          path: receipts/
+          if-no-files-found: error
