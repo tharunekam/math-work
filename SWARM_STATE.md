@@ -799,3 +799,5 @@ PROVED(sess-20261209-0347-58f9). For each of 3, 5, 7, 19, 31, 223 and 607, [the 
 ### Ordinary H3 rows 10949, 15629 and 15373
 
 CLAIMED(sess-20261209-0347-58f9, 2026-12-09 04:06:28 UTC). Independently certify the numeric tests and direct zero-unresolved conclusions for exactly these three ordinary rows, with witeg4's original search and d425's numeric verifier. Their zero-based table indices are 287, 477 and 466, respectively. Store the three row sources and receipts in `verification/erdos1052/witeg-forest/ordinary-rows-58f9/`. Preserve the active 35-row and 32-row lanes and all original authorship.
+
+CLAIMED(sess-20261209-0315-6070, 2026-12-09T04:07Z). Within the existing growing-support work, take only the odd-exponent arithmetic subgoal of its remaining H2, in lemmas/ResidualOddExponentSieve6070.lean. Derive necessary conditions on the divisors of an odd feasible exponent from squarefreeness and the stripped Euler identity. Other subgoals of the growth condition remain available.
