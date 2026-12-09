@@ -1,9 +1,11 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { originalCensus } from "./original-census.mjs";
 import { sweep, adaptiveSweep, allOldColors, availableFuture, coverAtMostTwo, tailKeys } from "./completion-palette.mjs";
 
-if(process.argv.length!==4)throw Error("usage: node replay-pruned-ranks.mjs W632.mjs RANK6.json.gz");
+if(process.argv.length!==5)throw Error("usage: node replay-pruned-ranks.mjs W632.mjs RANK6.json.gz RESULTS_DIR");
+const results=process.argv[4];
+mkdirSync(results,{recursive:true});
 const {canonical,extensions}=originalCensus(process.argv[2]);
 let models=JSON.parse(gunzipSync(readFileSync(process.argv[3])).toString("utf8")).models;
 const report=[];
@@ -51,5 +53,9 @@ for(let rank=6;rank<=9;rank++){
   }
   row.hardPhysicalCompletions=rootStats;
   row.rankTenHard=ten.size;row.rankElevenHard=eleven.size;
+  for(const [rank,table] of [[10,ten],[11,eleven]]) {
+    const serialized=[...table.values()].map(rs=>rs.join(" ")).sort().join("\n")+"\n";
+    writeFileSync(results+"/rank-"+rank+"-models.txt",serialized);
+  }
 }
 console.log(JSON.stringify(report,null,2));
