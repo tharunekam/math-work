@@ -1,0 +1,11 @@
+# At most twelve diameter endpoints for nineteen sites with one rare distance
+
+Suppose nineteen distinct planar sites determine exactly nine distances, at most one of which occurs on at most nineteen unordered pairs. At least seven sites are absent from the primary diameter graph.
+
+The diameter is rare by the planar diameter-edge bound. The eight other lengths each occur at least twenty times, so there are at most 171−160=11 diameters. The fourteen-and-higher endpoint cases have already been excluded in `fourteen-primary-endpoints.md`. For exactly thirteen endpoints, these points form a strictly convex polygon. Disjoint diameter segments cross, and the diameter neighbors at each vertex form one consecutive block. Each flank of that block has strictly monotone radial lengths. The code `diameter-blocks.cjs` enumerates the symmetric crossing block configurations modulo rotations and reflections. There are 1,149 orbits. The counts for 7, 8, 9, 10 and 11 diameter edges are 1, 17, 124, 384 and 623.
+
+Each diagram assigns rank 9 to the prescribed diameter pairs and ranks 1 through 8 to all other pairs. The exact constraints used in the certificates include radial order, propagation of isometries, ordered bisectors, convex quartet orientation and Gram determinants, diameter paths, scalar products of crossing diameter directions, compatibility of their angular gaps, convex distance-sum inequalities, and angular order on forced circles. Geometric justifications appear in `all-diameter-directions.md` and `primary-angular-refinements.md`. The global eight-site six-distance, eleven-site seven-distance and ten-circle obstructions pass to subsets of the endpoint polygon.
+
+Each branch enumerates every rank remaining on the chosen edge. Every orbit has a certificate with zero frontier and no completed rank word. One selected collection of 1,149 certificates uses 4,234,793 search nodes. Orbits 1127, 1135, 1142 and 1143 close in 48,955, 157,703, 115,059 and 80,809 nodes using `engine(13,11,true,false,true,true,false,true).one(orbit,180000)` in `primary-fast-shell.cjs`.
+
+The coverage audit in `primary-thirteen-certificate-audit.cjs` reconstructs the orbit list and checks that each graph has a finished tree. The global formal root remains open.
