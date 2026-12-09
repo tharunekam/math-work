@@ -115,7 +115,7 @@ function physicalSupports(){
    // Each identically collinear triple comes from one of the triangle's sides.
    const ux=u.length?u:v, wx=u.length?w:z;
    for(const r of old)for(const s of old)for(const t of old){
-    const h=add(U,sub(r,s)),j=add(W,sub(r,t)),equal=sub(mul(wx,h),mul(ux,j));
+    const h=add(U,sub(r,s)),h2=add(W,sub(r,t)),equal=sub(mul(wx,h),mul(ux,h2));
     if(equal.length){support(equal);continue;}
     sideIdentities++;
     const root=sqrtPoly(scale(sub(scale(mul(U,r),4),square(h)),3)),den=scale(U,6);
