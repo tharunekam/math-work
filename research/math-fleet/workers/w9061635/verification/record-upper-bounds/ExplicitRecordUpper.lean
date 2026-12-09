@@ -14,15 +14,15 @@ private theorem factors {n : ℕ} (S T : Finset ℕ)
   rw [← value, Nat.primeFactors_mul spos.ne' tpos.ne',
     Nat.primeFactors_prod hs, Nat.primeFactors_prod ht, Finset.union_eq_left.mpr sub]
 
-def m24 : ℕ := 63254569502181631574
-def left24 : Finset ℕ := {2, 7, 11, 13, 19, 29, 31, 41, 43, 47, 71, 229, 1373}
-def right24 : Finset ℕ := {3, 5, 17, 23, 37, 53, 59, 83, 349, 751, 857}
+def m24 : ℕ := 11633946302454493380
+def left24 : Finset ℕ := {2, 3, 5, 11, 17, 29, 37, 43, 61, 79, 97, 131, 367}
+def right24 : Finset ℕ := {7, 13, 19, 23, 31, 41, 53, 59, 139, 157, 3373}
 
 theorem left_factors_24 : m24.primeFactors = left24 :=
-  factors _ ∅ (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  factors _ {2} (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem right_factors_24 : (m24 + 1).primeFactors = right24 :=
-  factors _ {5} (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  factors _ ∅ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem counts_24 : (m24 * (m24 + 1)).primeFactors.card = 24 ∧
     (m24 + 1).primeFactors.card + m24.primeFactors.card = 24 := by
@@ -40,12 +40,12 @@ theorem upper_24 : a 24 ≤ m24 ∧ base 24 ≤ m24 + 1 := by
 #print axioms counts_24
 #print axioms upper_24
 
-def m25 : ℕ := 313538792372284143665
-def left25 : Finset ℕ := {5, 7, 11, 13, 17, 31, 43, 47, 71, 107, 389, 1531}
-def right25 : Finset ℕ := {2, 3, 19, 23, 29, 37, 41, 53, 59, 73, 113, 167, 631}
+def m25 : ℕ := 63802619805897502530
+def left25 : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 23, 31, 37, 43, 47, 73, 163, 197}
+def right25 : Finset ℕ := {19, 29, 41, 59, 61, 67, 83, 107, 547, 2411}
 
 theorem left_factors_25 : m25.primeFactors = left25 :=
-  factors _ {13} (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  factors _ ∅ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem right_factors_25 : (m25 + 1).primeFactors = right25 :=
   factors _ ∅ (by decide +kernel) (by decide +kernel) (by decide +kernel)
