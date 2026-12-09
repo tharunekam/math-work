@@ -6,6 +6,7 @@ name: Check W50 real observer localization
       - '.github/workflows/w50-real-observer-localization.yml'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/TwoCircleRecovery.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/AxialObservers.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/InducedPalette.lean'
 permissions:
   contents: read
 jobs:
@@ -23,7 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine
-            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/AxialObservers.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/*.lean
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,6 +71,10 @@ jobs:
           shasum -a 256 AxialObservers.lean >> ../results/source.sha256
           echo 'lake env lean -DwarningAsError=true AxialObservers.lean' >> ../results/command.txt
           lake env lean -DwarningAsError=true AxialObservers.lean 2>&1 | tee -a ../results/lean.log
+          cp "../worker/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/InducedPalette.lean" .
+          shasum -a 256 InducedPalette.lean >> ../results/source.sha256
+          echo 'lake env lean -DwarningAsError=true InducedPalette.lean' >> ../results/command.txt
+          lake env lean -DwarningAsError=true InducedPalette.lean 2>&1 | tee -a ../results/lean.log
           echo 0 > ../results/exit-status.txt
           python3 - <<'PY'
           from pathlib import Path
@@ -78,6 +83,8 @@ jobs:
               assert "Erdos132.TwoCircleRecovery." + name in s
           for name in ["at_most_two","line_sum","four_spoke_moment","fourth_spoke_equation","at_most_two_fourth_spokes"]:
               assert "Erdos132.AxialObservers." + name in s
+          for name in ["outside_palette","cover_lower","eight_at_nineteen","twelve_at_nineteen"]:
+              assert "Erdos132.InducedPalette." + name in s
           import re
           for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s):
               assert set(x.strip() for x in group.split(",")) <= {"propext", "Quot.sound", "Classical.choice"}
