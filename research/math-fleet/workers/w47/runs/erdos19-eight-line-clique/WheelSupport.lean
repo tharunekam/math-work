@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Basic
 
 namespace Erdos19.EightLines
 

@@ -1,5 +1,4 @@
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
+import Std
 
 namespace Erdos19.EightGraph
 
