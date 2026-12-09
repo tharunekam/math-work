@@ -1,0 +1,26 @@
+LocalCyclicBuckets.lean:21:4: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.prod_pos`
+  0 < ∏ i ∈ ?s, ?f i
+with the goal
+  0 < C
+
+Note: The full type of `@Finset.prod_pos` is
+  ∀ {ι : Type ?u.120} {R : Type ?u.119} [inst : CommMonoidWithZero R] [inst_1 : PartialOrder R] [ZeroLEOneClass R]
+    [PosMulStrictMono R] [Nontrivial R] {f : ι → R} {s : Finset ι}, (∀ i ∈ s, 0 < f i) → 0 < ∏ i ∈ s, f i
+
+B : Finset ℕ
+hB : ∀ p ∈ B, 2 ≤ p
+k H : ℕ
+x : ℕ → ℕ
+inside : ∀ j ≤ k, x j ≤ H
+enough : ∏ p ∈ B, p - 1 ≤ k
+C : ℕ := ∏ p ∈ B, p - 1
+q : ℕ := k / C
+L : ℕ := H / q + 1
+⊢ 0 < C
+LocalCyclicBuckets.lean:42:40: error: Type mismatch
+  Finset.prod_coe_sort B fun p => p - 1
+has type
+  ∏ i, (↑i - 1) = ∏ i ∈ B, (i - 1)
+but is expected to have type
+  ∏ p, width p = C
+'WilsonCRT.close_forward_moduli' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
