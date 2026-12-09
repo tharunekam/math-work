@@ -1,0 +1,77 @@
+{
+  "validated_utc": "2026-12-09T04:40:20.500084+00:00",
+  "scope": "Exact publication import, checkout and structural lint. Full Lean stock verification is assigned to the workflow.",
+  "base": "578b150be16eb022fc12e9d83cb7318afd74460c",
+  "bundle_sha256": "a06d7e4bd422d668743fbb7d448d07227b9921a9e51a99ca2cacbec55ec7e120",
+  "driver_sha256": "f98be971f73721024dfbb97982cfa57f49a35ad9a601b09769ce965078f76283",
+  "checks": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+      "commit": "694b868ad567680c6ca7344474f34263ed060663",
+      "source_sha256": "231f4116f4aa75a8e505a9dfebf6e3714ec135f24e00dda70e55f3fe3b19d9cc",
+      "blob": "3d8f0b7ed2372eaee944a85f790f7960df4c148c",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-I",
+            "tools/proof_checkout.py",
+            "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python3",
+            "-I",
+            "tools/lint.py",
+            "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+            "data/catalog.json"
+          ],
+          "exit": 0,
+          "stdout": "{\"file\": \"reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean\", \"type\": \"reduction\", \"problem\": \"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1\", \"hypotheses\": [\"\u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\\n    n.factorization 53 % 524288 = 262144 \u2192\\n    (\u2200 d \u2208 ([9, 19, 37, 73, 107, 109, 113, 197, 281, 467, 827, 853, 1033, 1129, 1597, 1613, 1873, 2141, 2307, 2571, 3153, 3651, 3821] : List \u2115),\\n      n.factorization 53 % (2 * (262144 * d)) \u2260 262144 * d) \u2227\\n    (\u2200 d q : \u2115, q.Prime \u2192 q = 524288 * d + 1 \u2192 q % 53 = 2 \u2192 9 \u2223 q + 1 \u2192\\n      n.factorization 53 % (2 * (262144 * d)) \u2260 262144 * d)\", \"\u2203 B : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 53) \u2192\\n    n.factorization 53 % 524288 = 262144 \u2192\\n    padicValNat 2 n % 20 \u2260 10 \u2192\\n    padicValNat 2 n % 28 \u2260 14 \u2192\\n    padicValNat 2 n % 4 = 2 \u2192\\n    (\u2200 p \u2208 ({7, 13, 127, 211, 421} : Finset \u2115), p \u2223 n) \u2192\\n    ((\u2200 d \u2208 ([9, 19, 37, 73, 107, 109, 113, 197, 281, 467, 827, 853, 1033, 1129, 1597, 1613, 1873, 2141, 2307, 2571, 3153, 3651, 3821] : List \u2115),\\n       n.factorization 53 % (2 * (262144 * d)) \u2260 262144 * d) \u2227\\n     (\u2200 d q : \u2115, q.Prime \u2192 q = 524288 * d + 1 \u2192 q % 53 = 2 \u2192 9 \u2223 q + 1 \u2192\\n       n.factorization 53 % (2 * (262144 * d)) \u2260 262144 * d)) \u2192\\n    let t := padicValNat 2 n / 2\\n    let p := (if 3 \u2223 t then t / 3 else t).minFac\\n    p % 8 = 1  \u2192 p \u2264 B\"], \"module\": \"OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.main\", \"imports\": \"OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H1\", \"prerequisite\": \"reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean\", \"needsReduction\": \"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1\"}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+      "commit": "29ba855a1c0b0eb5a8d47fa0c0edf86d87c08cd1",
+      "source_sha256": "68793cb87d5bd4fb1c35c5455057919738f4f3601c0066338edbb2b34823f1e3",
+      "blob": "7cd943429ee2aade8c811824fd38e29bb981dcd6",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-I",
+            "tools/proof_checkout.py",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python3",
+            "-I",
+            "tools/lint.py",
+            "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+            "data/catalog.json"
+          ],
+          "exit": 0,
+          "stdout": "{\"file\": \"proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean\", \"type\": \"step\", \"problem\": \"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1.H1\", \"prerequisite\": \"reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean\", \"needsReduction\": \"Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1\"}\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "fail_closed": {
+    "wrong_base": "publication bundle requires the exact canonical base 578b150be16eb022fc12e9d83cb7318afd74460c",
+    "changed_bundle": "publication bundle digest mismatch",
+    "changed_proof": "publication source differs from the research packet: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean"
+  },
+  "exact_tip": "29ba855a1c0b0eb5a8d47fa0c0edf86d87c08cd1"
+}

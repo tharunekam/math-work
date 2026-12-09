@@ -1,5 +1,6 @@
 """Replay the reduction and its dependent proof on successive clean upstream commits."""
 import argparse
+import base64
 from hashlib import sha256
 import json
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 
 PARENT = 'Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1'
 RID = PARENT + '.R1'
@@ -15,9 +17,48 @@ TARGETS = ('OMA.R_' + PARENT.rsplit('.', 1)[0].replace('.', '_') + '.H1', 'OMA.R
 NAMES = ('OMA.R_' + RID.replace('.', '_') + '.main', 'OMA.solution')
 ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
 PACKET = Path(__file__).resolve().parent
+PUBLICATION_BASE = '578b150be16eb022fc12e9d83cb7318afd74460c'
+PUBLICATION_REF = 'refs/heads/batch/erdos1052-level18-cross-seed-sess-20261209-0342-53e6'
+PUBLICATION_HEADS = ('694b868ad567680c6ca7344474f34263ed060663', '29ba855a1c0b0eb5a8d47fa0c0edf86d87c08cd1')
+PUBLICATION_BLOBS = ('3d8f0b7ed2372eaee944a85f790f7960df4c148c', '7cd943429ee2aade8c811824fd38e29bb981dcd6')
+PUBLICATION_SHA256 = 'a06d7e4bd422d668743fbb7d448d07227b9921a9e51a99ca2cacbec55ec7e120'
 
 def git(directory, *args):
     return subprocess.check_output(['git', *args], cwd=directory, text=True).strip()
+
+def load_publication(checkout, base):
+    if base != PUBLICATION_BASE or git(checkout, 'rev-parse', 'HEAD') != PUBLICATION_BASE:
+        raise ValueError('publication bundle requires the exact canonical base ' + PUBLICATION_BASE)
+    encoded = (PACKET/'verification-53e6'/'two-files.bundle.b64').read_bytes()
+    raw = base64.b64decode(b''.join(encoded.splitlines()), validate=True)
+    if sha256(raw).hexdigest() != PUBLICATION_SHA256:
+        raise ValueError('publication bundle digest mismatch')
+    with tempfile.TemporaryDirectory() as tmp:
+        bundle = str(Path(tmp)/'two-files.bundle')
+        Path(bundle).write_bytes(raw)
+        if git(checkout, 'bundle', 'list-heads', bundle) != PUBLICATION_HEADS[-1] + ' ' + PUBLICATION_REF:
+            raise ValueError('unexpected publication ref or head')
+        git(checkout, 'bundle', 'verify', bundle)
+        git(checkout, 'bundle', 'unbundle', bundle)
+    parent = base
+    for path, head, blob in zip(FILES, PUBLICATION_HEADS, PUBLICATION_BLOBS):
+        if git(checkout, 'show', '-s', '--format=%P', head) != parent:
+            raise ValueError('publication parent mismatch: ' + path)
+        if git(checkout, 'diff', '--no-renames', '--name-status', parent, head) != 'A\t'+path:
+            raise ValueError('publication commit must add exactly ' + path)
+        if git(checkout, 'rev-parse', head+':'+path) != blob:
+            raise ValueError('publication source object mismatch: ' + path)
+        data = subprocess.check_output(['git', 'cat-file', 'blob', blob], cwd=checkout)
+        if data != (PACKET/path).read_bytes():
+            raise ValueError('publication source differs from the research packet: ' + path)
+        parent = head
+
+
+def checkout_publication(checkout, i):
+    # The official sparse checkout includes reductions, but excludes new proofs.
+    git(checkout, 'checkout', '--quiet', '--detach', PUBLICATION_HEADS[i])
+    git(checkout, 'restore', '--ignore-skip-worktree-bits', '--source=HEAD', '--worktree', '--', FILES[i])
+
 
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -25,6 +66,8 @@ def run():
     parser.add_argument('formal', type=Path)
     parser.add_argument('results', type=Path)
     parser.add_argument('base')
+    parser.add_argument('--exact-publication', action='store_true',
+                        help='verify the two bundled submission commits at their recorded canonical base')
     args = parser.parse_args()
     checkout, formal, results = (p.resolve() for p in (args.checkout, args.formal, args.results))
     results.mkdir(parents=True, exist_ok=True)
@@ -40,6 +83,10 @@ def run():
     lean = subprocess.check_output(['lean', '--version'], env=env, text=True).strip()
     assert '4.33.1' in lean and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in lean
     record = {'base': args.base, 'formal': pin, 'mathlib': mathlib, 'lean': lean, 'files': []}
+    if args.exact_publication:
+        load_publication(checkout, args.base)
+        record['publication'] = {'bundle_sha256': PUBLICATION_SHA256, 'ref': PUBLICATION_REF,
+                                 'commits': list(PUBLICATION_HEADS)}
     tip = args.base
     def save():
         (results/'summary.json').write_text(json.dumps(record, indent=2)+'\n')
@@ -48,12 +95,15 @@ def run():
         if git(checkout, 'ls-tree', tip, '--', path):
             raise ValueError('path already exists on the parent: ' + path)
         dst = checkout/path
-        dst.parent.mkdir(exist_ok=True)
-        shutil.copyfile(PACKET/path, dst)
-        git(checkout, 'add', '--sparse', '--', path)
-        git(checkout, '-c', 'user.name=tharunekam', '-c', 'user.email=tharunekam@users.noreply.github.com',
-            'commit', '-qm', '[problem-Erdos1052.erdos_1052][sess-20261208-0432-5ef6] '+
-            ('reduce the least-prime bound using cofactor exclusions' if i==0 else 'prove the level-18 cofactor exclusions'))
+        if args.exact_publication:
+            checkout_publication(checkout, i)
+        else:
+            dst.parent.mkdir(exist_ok=True)
+            shutil.copyfile(PACKET/path, dst)
+            git(checkout, 'add', '--sparse', '--', path)
+            git(checkout, '-c', 'user.name=tharunekam', '-c', 'user.email=tharunekam@users.noreply.github.com',
+                'commit', '-qm', '[problem-Erdos1052.erdos_1052][sess-20261208-0432-5ef6] '+
+                ('reduce the least-prime bound using cofactor exclusions' if i==0 else 'prove the level-18 cofactor exclusions'))
         head = git(checkout, 'rev-parse', 'HEAD')
         assert git(checkout, 'rev-parse', 'HEAD^') == tip
         assert git(checkout, 'diff', '--name-status', tip, head) == 'A\t'+path

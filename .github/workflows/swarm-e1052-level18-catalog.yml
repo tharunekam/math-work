@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      CANONICAL: da6831aa0b9bbe22aad54b567a6f26f02aaf0647
+      CANONICAL: 578b150be16eb022fc12e9d83cb7318afd74460c
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
@@ -33,6 +33,10 @@ jobs:
           sparse-checkout: |
             /tools/
             /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
             /reductions/Erdos1052.erdos_1052*.lean
             /statements/Erdos1052.erdos_1052*.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -64,7 +68,7 @@ jobs:
       - name: Read signed priority for the two exact paths
         run: python3 evidence/verification/erdos1052/level18-cross-seed/catalog/priority.py
       - name: Run both unmodified stock checks on clean sequential commits
-        run: python3 -u evidence/verification/erdos1052/level18-cross-seed/catalog/check.py checker formal results "$CANONICAL"
+        run: python3 -u evidence/verification/erdos1052/level18-cross-seed/catalog/check.py checker formal results "$CANONICAL" --exact-publication
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
