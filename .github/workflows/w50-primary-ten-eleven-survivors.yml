@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-primary-ten-eleven-survivors.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ten-eleven-resume.cjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ten-eleven-geometry.cjs
 concurrency:
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        diagram: ['10 194','10 198','11 0']
+        diagram: ['10 194','10 198']
         part: [0,1,2,3]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -44,3 +45,28 @@ jobs:
         with:
           name: primary-ten-eleven-${{ strategy.job-index }}-${{ github.run_id }}
           path: results/
+
+  c11:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
+      - name: Replay every bare eleven-cycle mask from the immutable source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git rev-parse HEAD > results/worker-commit.txt
+          node --version | tee results/node-version.txt
+          echo '43f5b114795606c105816438a1d99e7511b2143ea193bb3e1eec6b4defc3d7fa  research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs' | sha256sum --check | tee results/source-check.log
+          node research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs results/c11.json 20000 | tee results/complete-stdout.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: primary-c11-${{ github.run_id }}
+          path: results/
+          retention-days: 30
