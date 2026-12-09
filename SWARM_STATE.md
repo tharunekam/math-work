@@ -13,3 +13,5 @@ Remaining sorrys: counted by the checker on the complete candidate. Upstream pub
 The 83-file repair is on existing PR #406 at `ef899154feaada7e0c9497f50294808bb17dc874`. All 194 source-manifest hashes matched. The pinned native graph check is pending. Work on the full Erdős problem remains open.
 
 Strict pinned style requires `let` for the local well-founded instance. The superseding PR commit is `5ccabd17786ad904144c19c607da8bed003b0b14`. The focused prefix-code theorem passed. Both independent support modules passed compiler and kernel replay. Whole-graph checking continues.
+
+sess-20261209-0503-6ed6 — The canonical 601 prerequisite was subsequently attempted with the exact registered Formal Conjectures and Mathlib pins; its Lean process terminated with signal 9 (shell exit 137) after the canonical donor checksum passed. The subsequent donor and whole 194-module verifier remain pending hosted execution. [Native diagnostic](receipts/sess-20261209-0503-6ed6/canonical-graph-diagnostic.json). No exclusive repair ownership retained.
