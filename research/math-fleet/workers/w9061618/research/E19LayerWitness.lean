@@ -5,7 +5,9 @@ namespace E19LayerWitness
 open E19MaskKey E19Transpose E19Unordered E19Select E19AutomaticExtension
 
 def support (rows : List Nat) := rows.foldl (· ||| ·) 0
-def width (rows : List Nat) := let u := support rows; if u = 0 then 0 else u.log2 + 1
+def width (rows : List Nat) :=
+  let occupied := support rows
+  (List.range 12).foldl (fun previous i => if occupied.testBit i then i+1 else previous) 0
 def minimum (rows : List Nat) := rows.foldl (fun n m => max n (points m).length) 3
 def loss (rows : List Nat) := (rows.map fun m =>
   let n := (points m).length; n * (n-1) / 2 - 1).sum
