@@ -63,7 +63,7 @@ def write(out, name, imports, namespace, lines):
         'set_option maxHeartbeats 0',*lines,'end '+namespace,'']))
 
 
-def bank(out,depth,models,chunk):
+def bank(out,depth,models,chunk,definitions_per_module):
     prefix=f'E19IndexedRank{depth}'
     group=lambda lo,hi:f'bank{lo}to{hi}'
     ranges=list(segments(0,len(models),chunk))
@@ -71,24 +71,29 @@ def bank(out,depth,models,chunk):
         return expression(lo,hi,lambda i:'(.leaf '+natlist(models[i])+')',
                           lambda l,r:'(.branch '+l+' '+r+')',cut,group)
     modules=[]
-    for lo,hi in ranges:
-        name=prefix+'Bank'+str(lo)
-        write(out,name,['E19IndexedCensus'],prefix,
-              ['def '+group(lo,hi)+' : Bank := '+tree(lo,hi,0)])
+    owners={}
+    for start in range(0,len(ranges),definitions_per_module):
+        block=ranges[start:start+definitions_per_module]
+        name=prefix+'Bank'+str(block[0][0])
+        definitions=[]
+        for lo,hi in block:
+            owners[lo]=name
+            definitions.append('def '+group(lo,hi)+' : Bank := '+tree(lo,hi,0))
+        write(out,name,['E19IndexedCensus'],prefix,definitions)
         modules.append(name)
     name=prefix+'Bank'
     write(out,name,modules,prefix,['def bank : Bank := '+tree(0,len(models),chunk)])
-    return modules+[name]
+    return modules+[name],owners
 
 
-def generate(out,depth,data,chunk):
+def generate(out,depth,data,chunk,definitions_per_module=32):
     parents=data['parents']
     old=[p for p,es in parents]
     next_models=data['models']
     prefix=f'E19IndexedRank{depth}'
     previous=f'E19IndexedRank{depth-1}'
-    left=bank(out,depth-1,old,chunk)
-    right=bank(out,depth,next_models,chunk)
+    left,left_owner=bank(out,depth-1,old,chunk,definitions_per_module)
+    right,_=bank(out,depth,next_models,chunk,definitions_per_module)
     addresses=codebook(next_models)
     pages=[]
     all_audits={}
@@ -109,7 +114,7 @@ def generate(out,depth,data,chunk):
         term=expression(lo,hi,lambda i:'leaf'+str(i),lambda l,r:'(branch_entries '+l+' '+r+')',0,None)
         th=pg(lo,hi)
         lines += [f'theorem {th} : Transition ({previous}.bank{lo}to{hi}) bank :=', '  '+term, '#print axioms '+th]
-        write(out,name,[previous+'Bank'+str(lo),right[-1]],prefix,lines)
+        write(out,name,[left_owner[lo],right[-1]],prefix,lines)
         pages.append(name);all_audits[name]=prefix+'.'+th
     term=expression(0,len(old),None,lambda l,r:'(branch_entries '+l+' '+r+')',chunk,pg)
     result=prefix+'Transition'
@@ -146,10 +151,12 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('rank',type=int)
     parser.add_argument('--chunk',type=int,default=12)
+    parser.add_argument('--definitions-per-module',type=int,default=32)
     args=parser.parse_args()
-    if args.chunk<1 or args.rank<1:parser.error('positive rank and chunk size required')
+    if min(args.chunk,args.rank,args.definitions_per_module)<1:
+        parser.error('rank, chunk size and definitions per module must be positive')
     args.out.mkdir(exist_ok=True,parents=True)
     data=json.loads(args.rows.read_bytes())
-    result=generate(args.out,args.rank,data,args.chunk)
+    result=generate(args.out,args.rank,data,args.chunk,args.definitions_per_module)
     (args.out/f'indexed-rank-{args.rank}.json').write_text(json.dumps(result,indent=2)+'\n')
     print({k:v for k,v in result.items() if k not in ['modules','audits']},len(result['modules']),'modules')
