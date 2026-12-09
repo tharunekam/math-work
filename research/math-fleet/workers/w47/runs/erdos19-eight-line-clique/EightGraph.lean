@@ -4,23 +4,23 @@ namespace Erdos19.EightGraph
 
 /-- Edges are numbered 0 through 27, by increasing larger endpoint. A true
 bit means disjointness of the corresponding pair of large lines. -/
-def edge (a b : ℕ) : ℕ :=
+def edge (a b : Nat) : Nat :=
   let j := max a b
   j*(j-1)/2 + min a b
 
-abbrev Literal := ℕ × Bool
+abbrev Literal := Nat × Bool
 
-def pairs : List (ℕ × ℕ) :=
+def pairs : List (Nat × Nat) :=
   (List.range 8).flatMap fun j => (List.range j).map fun i => (i,j)
 
 inductive Outcome where
-  | cover (a b : ℕ)
-  | matching (a b c d e f : ℕ)
-  | triangleEdge (a b c d e : ℕ)
-  | four (a b c d : ℕ)
-  | cycle (a b c d e : ℕ)
+  | cover (a b : Nat)
+  | matching (a b c d e f : Nat)
+  | triangleEdge (a b c d e : Nat)
+  | four (a b c d : Nat)
+  | cycle (a b c d e : Nat)
 
-def Outcome.vertices : Outcome → List ℕ
+def Outcome.vertices : Outcome → List Nat
   | .cover a b => [a,b]
   | .matching a b c d e f => [a,b,c,d,e,f]
   | .triangleEdge a b c d e => [a,b,c,d,e]
@@ -41,26 +41,26 @@ def Outcome.required : Outcome → List Literal
     let cycle := [edge a b,edge b c,edge c d,edge d e,edge e a]
     pairs.map fun p => (edge p.1 p.2,cycle.contains (edge p.1 p.2))
 
-def Holds (g : ℕ → Bool) (facts : List Literal) : Prop :=
+def Holds (g : Nat → Bool) (facts : List Literal) : Prop :=
   ∀ p ∈ facts, g p.1 = p.2
 
 inductive Tree where
   | leaf (w : Outcome)
-  | fork (i : ℕ) (no yes : Tree)
+  | fork (i : Nat) (no yes : Tree)
 
 def Tree.check : Tree → List Literal → Bool
   | .leaf w, facts => w.valid && w.required.all facts.contains
   | .fork i no yes, facts => no.check ((i,false)::facts) && yes.check ((i,true)::facts)
 
-private theorem holds_cons {g : ℕ → Bool} {facts : List Literal} (good : Holds g facts)
-    {i : ℕ} {b : Bool} (value : g i=b) : Holds g ((i,b)::facts) := by
+private theorem holds_cons {g : Nat → Bool} {facts : List Literal} (good : Holds g facts)
+    {i : Nat} {b : Bool} (value : g i=b) : Holds g ((i,b)::facts) := by
   intro p hp
   rcases List.mem_cons.mp hp with h|h
   · subst p
     exact value
   · exact good p h
 
-theorem Tree.sound (t : Tree) (g : ℕ → Bool) (facts : List Literal)
+theorem Tree.sound (t : Tree) (g : Nat → Bool) (facts : List Literal)
     (pass : t.check facts=true) (known : Holds g facts) :
     ∃ w : Outcome, w.valid=true ∧ Holds g w.required := by
   induction t generalizing facts with
@@ -113,7 +113,7 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem normalized_pass : certificate.check normalized=true := by decide +kernel
 
-theorem normalized_eight_graph_classification (g : ℕ → Bool) (h : Holds g normalized) :
+theorem normalized_eight_graph_classification (g : Nat → Bool) (h : Holds g normalized) :
     ∃ w : Outcome, w.valid=true ∧ Holds g w.required :=
   certificate.sound g normalized normalized_pass h
 

@@ -2,20 +2,20 @@ import EightGraph
 
 namespace Erdos19.EightGraph
 
-def ValidOrder (order : List ℕ) : Bool :=
+def ValidOrder (order : List Nat) : Bool :=
   order.length == 8 && decide order.Nodup && order.all (· < 8) &&
     (List.range 8).all order.contains
 
 /-- Read a disjointness bit after giving the eight large lines new indices. -/
-def originalEdge (order : List ℕ) (k : ℕ) : ℕ :=
+def originalEdge (order : List Nat) (k : Nat) : Nat :=
   let ends := (pairs[k]?).getD (0,0)
   edge ((order[ends.1]?).getD 0) ((order[ends.2]?).getD 0)
 
-def relabel (g : ℕ → Bool) (order : List ℕ) (k : ℕ) := g (originalEdge order k)
+def relabel (g : Nat → Bool) (order : List Nat) (k : Nat) := g (originalEdge order k)
 
 inductive FirstStep where
   | direct (w : Outcome)
-  | renumber (order : List ℕ)
+  | renumber (order : List Nat)
 
 def FirstStep.required : FirstStep → List Literal
   | .direct w => w.required
@@ -27,13 +27,13 @@ def FirstStep.valid : FirstStep → Bool
 
 inductive Setup where
   | leaf (target : FirstStep)
-  | fork (k : ℕ) (no yes : Setup)
+  | fork (k : Nat) (no yes : Setup)
 
 def Setup.check : Setup → List Literal → Bool
   | .leaf target, facts => target.valid && target.required.all facts.contains
   | .fork k no yes, facts => no.check ((k,false)::facts) && yes.check ((k,true)::facts)
 
-theorem Setup.sound (t : Setup) (g : ℕ → Bool) (facts : List Literal)
+theorem Setup.sound (t : Setup) (g : Nat → Bool) (facts : List Literal)
     (pass : t.check facts=true) (known : Holds g facts) :
     ∃ w : FirstStep, w.valid=true ∧ Holds g w.required := by
   induction t generalizing facts with
@@ -130,9 +130,9 @@ private theorem universal_pass : allGraphs.check []=true := by decide +kernel
 
 /-- Every one of the 2^28 graphs has a witnessed outcome, possibly after
 renumbering its vertices. The permutation and the outcome are both checked. -/
-theorem all_eight_graphs (g : ℕ → Bool) :
+theorem all_eight_graphs (g : Nat → Bool) :
     (∃ w : Outcome, w.valid=true ∧ Holds g w.required) ∨
-    ∃ order : List ℕ, ValidOrder order=true ∧
+    ∃ order : List Nat, ValidOrder order=true ∧
       ∃ w : Outcome, w.valid=true ∧ Holds (relabel g order) w.required := by
   obtain ⟨target,valid,known⟩ := allGraphs.sound g [] universal_pass (by simp [Holds])
   cases target with
