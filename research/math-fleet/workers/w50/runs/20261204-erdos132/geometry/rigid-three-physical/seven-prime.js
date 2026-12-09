@@ -3,8 +3,8 @@ const {field}=require('./cyclotomic-pin-incidence.js');
 const assert=require('node:assert/strict');
 const comb=(n,k)=>{const result=[];function visit(a,i){if(a.length===k){result.push(a);return;}for(let j=i;j<n;j++)visit(a.concat(j),j+1);}visit([],0);return result;};
 const pairs=comb(6,2),triples=comb(6,3),quads=comb(6,4),fives=comb(6,5);
-function algebra(h){
- const K=field(h),{F,add,sub,mul,div,zero}=K,O=F(1),Z=F(0),W=F(0,1);
+function algebra(h,supplied){
+ const K=supplied||field(h),{F,add,sub,mul,div,zero}=K,O=F(1),Z=F(0),W=F(0,1);
  const pw=[O];for(let i=1;i<h;i++)pw.push(mul(pw.at(-1),W));
  const trim=a=>{while(a.length&&zero(a.at(-1)))a.pop();return a;},plus=(a,b)=>trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>add(a[i]||Z,b[i]||Z)));
  const minus=(a,b)=>trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>sub(a[i]||Z,b[i]||Z)));
@@ -21,8 +21,8 @@ function algebra(h){
  return {...K,O,Z,pw,trim,plus,minus,times,sc,mon,quotient,gcd,key,parse};
 }
 function chart(M,name,expected=7){
- const K=algebra(M.torsion),{F,O,Z,pw,add,sub,mul,trim,plus,minus,times,sc,mon,gcd,key}=K;
- const P=[[Z,Z],...M.pins.map(([,k])=>[pw[k],pw[(M.torsion-k)%M.torsion]])],old=[];
+ const K=algebra(M.torsion,M.ground),{F,O,Z,pw,add,sub,mul,trim,plus,minus,times,sc,mon,gcd,key}=K;
+ const P=M.pinPoints||[[Z,Z],...M.pins.map(([,k])=>[pw[k],pw[(M.torsion-k)%M.torsion]])],old=[];
  for(const [i,j] of comb(5,2)){const n=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!old.some(t=>K.zero(sub(t,n))))old.push(n);}
  const [kind,aa,bb]=name.split('-'),i=Number(aa),j=Number(bb),[u,v]=P[i],x=[Z,O];let J,Y;
  if(kind==='circle'){J=[sub(Z,u),O];Y=plus(sc(v,J),[old[j]]);}
