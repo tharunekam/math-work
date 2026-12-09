@@ -29,12 +29,26 @@ function rationalChart(pattern,solution){
  const gcd=pts.flat().reduce(agcd,0)||1;
  return {metric:t,points:pts.map(p=>p.map(x=>x/gcd)),palette:[...actual].map(x=>x/(gcd*gcd)).sort((a,b)=>a-b)};
 }
+function triangular(c){
+ if(c.metric!==3)throw Error('unexpected metric');
+ let best;
+ for(let i=0;i<c.points.length;i++)for(let j=0;j<i;j++){
+   const u=c.points[i][0]-c.points[j][0],v=c.points[i][1]-c.points[j][1];
+   const points=c.points.map(([x,y])=>{const a=u*x+3*v*y,b=u*y-v*x;return [a-b,2*b];});
+   const g=points.flat().reduce(agcd,0);
+   const current=points.map(p=>p.map(x=>x/g));
+   const palette=c.palette.map(d=>safe(d*(u*u+3*v*v))/(g*g));
+   if(!palette.every(Number.isSafeInteger))throw Error('nonintegral palette');
+   if(!best||palette.at(-1)<best.palette.at(-1))best={pattern:c.pattern,solution:c.solution,points:current,palette};
+ }
+ return best;
+}
 function charts(patterns,solutions){
  const out=[];for(let i=0;i<patterns.length;i++)for(let j=0;j<solutions[i].length;j++){
   const s=solutions[i][j];if(s.f===null)out.push({pattern:i,solution:j,...rationalChart(patterns[i],s)});
- }return out;
+ }return out.map(triangular);
 }
-module.exports={charts,rationalChart};
+module.exports={charts,rationalChart,triangular};
 if(require.main===module){
  const fs=require('fs');
  const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),s=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
