@@ -1,0 +1,74 @@
+{
+  "run": 47998329056,
+  "job": 147247066246,
+  "source_commit": "d36f92a668760803d3634bab0b84127d7ebf8756",
+  "source_blob": "d6522b1080b5d099b01e3d3f74f613ab80563dcc",
+  "conclusion": "failure",
+  "compiler": "Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "upstream_statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "archive": {
+    "path": "w9061619-signed-residue-receipt.zip",
+    "artifact_id": 16241101296,
+    "bytes": 4455,
+    "sha256": "9043c72ceb3fb40c2aa57492125928421016cb909e5dca1d6e5b3821afed4bc4",
+    "git_blob": "eddccc68f4655a0db931f686044b6b94cace8d9a",
+    "result_member_sha256": "cb720aaa212a261e82673a4f986ae0ec6e1688ca3b10008c1de7c94f373d538d"
+  },
+  "modules": {
+    "SignedWeights.lean": {
+      "exit_status": 0,
+      "source_sha256": "033634d3b307e0fd81992525494ec4f0a39487bf162ae8c63a7f03da6c1c4e11",
+      "axioms": {},
+      "accepted": true
+    },
+    "BranchTables.lean": {
+      "exit_status": 0,
+      "source_sha256": "92a5f404a47f63752a21de34eed75f597f51c523348fb45945b16c88d6608e34",
+      "axioms": {
+        "PentominoSigned.odd_lines": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PentominoSigned.ten_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PentominoSigned.eleven_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted": true
+    },
+    "TileCharges.lean": {
+      "exit_status": 1,
+      "source_sha256": "d35cac8c8d63043bd6dee818ec57952dd086c3b728b619e304e65eec8d42b6f6",
+      "axioms": {
+        "PentominoSigned.tile_row_weight": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PentominoSigned.tile_col_weight": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "accepted": false
+    }
+  },
+  "diagnostic": "Line 31, term small has a printed type indistinguishable from goal after simp; replace whole-sum simpa with typed finite table result and explicit pointwise Finset.sum_congr. No statement change. Corrected check pending.",
+  "remaining_modules": "not reached",
+  "claim": {
+    "commit": "36026cff120d35a1460b10d90b195ef70652aae5",
+    "generation": 4,
+    "run_id": "w9061619-residual-repair-20261208"
+  },
+  "credit": "lania980, A214294, 2026-12-03, revision 8d97b0a90ad3ee2b2d66776a613508d090fcb2b9"
+}

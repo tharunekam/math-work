@@ -25,10 +25,19 @@ theorem tile_row_weight (i j a b : ℕ) (ha : a ≤ 1) (hb : b ≤ 1) (k : Fin 3
     weight (rowWeight k) (vCells i j a b) = paritySign j := by
   let u : Fin 3 := ⟨i % 3, Nat.mod_lt _ (by decide)⟩
   let v : Fin 2 := ⟨j % 2, Nat.mod_lt _ (by decide)⟩
-  have small := row_table u v ⟨a, by omega⟩ ⟨b, by omega⟩ k
+  have small :
+      (∑ p ∈ vCells 0 0 a b, rowWeight k (shift u.val v.val p)) = paritySign v.val :=
+    row_table u v ⟨a, by omega⟩ ⟨b, by omega⟩ k
   unfold weight
   rw [translate_tile i j a b, Finset.sum_image (shift_injective i j).injOn]
-  simpa only [shift, rowWeight, paritySign, u, v, Nat.mod_add_mod, Nat.mod_mod] using small
+  calc
+    _ = (∑ p ∈ vCells 0 0 a b, rowWeight k (shift u.val v.val p)) := by
+      apply Finset.sum_congr rfl
+      intro p _
+      simp only [shift, rowWeight, paritySign, u, v, Nat.mod_add_mod, Nat.mod_mod]
+    _ = paritySign v.val := small
+    _ = paritySign j := by
+      simp only [paritySign, v, Nat.mod_mod]
 
 private theorem transpose_tile (i j a b : ℕ) :
     (vCells i j a b).image Prod.swap = vCells j i b a := by
