@@ -46,7 +46,10 @@ theorem close_forward_moduli (B : Finset ℕ) (hB : ∀ p∈B, 2≤p)
     omega
   let v (a : Fin cell.card) (p : B) : Fin (width p+1) :=
     ⟨x (idx a)%(width p+1),Nat.mod_lt _ (Nat.succ_pos _)⟩
-  obtain ⟨a,z,haz,coordinates⟩ := forward_cyclic_residues width pos v (widths.symm ▸ many)
+  have dimension : (∏ p : B, width p)<cell.card := by
+    rw [widths]
+    exact many
+  obtain ⟨a,z,haz,coordinates⟩ := forward_cyclic_residues width pos v dimension
   have ha := Finset.mem_filter.mp (belongs a)
   have hz := Finset.mem_filter.mp (belongs z)
   have same : x (idx a)/L=x (idx z)/L := ha.2.trans hz.2.symm
