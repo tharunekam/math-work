@@ -6,6 +6,8 @@ on:
       - .github/workflows/w9061618-e19-terminal-successors.yml
       - research/math-fleet/workers/w9061618/research/survivor-indexed/E19TailCertificate.lean
       - research/math-fleet/workers/w9061618/research/survivor-indexed/terminal-model-15.json
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/physical-model-15.json
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/E19SixPriorities.lean
       - research/math-fleet/workers/w9061618/research/survivor-indexed/check-terminal.py
       - research/math-fleet/workers/w9061618/research/survivor-indexed/terminal-pages.py
   workflow_dispatch:
@@ -64,6 +66,7 @@ jobs:
           from pathlib import Path
           src=Path(os.environ["SRC"]); code=src/"survivor-indexed"
           subprocess.run([sys.executable,str(code/"terminal-pages.py"),str(code/"terminal-model-15.json"),"terminal"],check=True)
+          subprocess.run([sys.executable,str(code/"terminal-pages.py"),str(code/"physical-model-15.json"),"physical"],check=True)
       - name: Check the capture, ordinary cuts, and terminal soundness
         shell: python
         run: |
@@ -78,6 +81,7 @@ jobs:
           import os,subprocess,sys
           from pathlib import Path
           subprocess.run([sys.executable,str(Path(os.environ["SRC"])/"check-indexed-layer.py"),os.environ["KERNEL"],"terminal","evidence","10","--resume","--memory-retries","2"],check=True)
+          subprocess.run([sys.executable,str(Path(os.environ["SRC"])/"check-indexed-layer.py"),os.environ["KERNEL"],"physical","evidence","10","--resume","--memory-retries","2"],check=True)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -85,4 +89,5 @@ jobs:
           path: |
             evidence/
             terminal/
+            physical/
           compression-level: 3

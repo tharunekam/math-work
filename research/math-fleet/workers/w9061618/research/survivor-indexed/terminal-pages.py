@@ -1,5 +1,6 @@
 """Generate independent Lean proofs for every first candidate of a nine-row model."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -7,7 +8,8 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("packet", type=Path)
 p.add_argument("out", type=Path)
 options=p.parse_args()
-packet=json.loads(options.packet.read_bytes())
+bytes_=options.packet.read_bytes()
+packet=json.loads(gzip.decompress(bytes_) if options.packet.suffix==".gz" else bytes_)
 out=options.out
 out.mkdir(parents=True,exist_ok=True)
 
@@ -26,6 +28,8 @@ def split(items, leaf, branch, empty):
 def outcome(a):
     if a[0]==-1:
         return "(.smaller)"
+    if a[0]==-3:
+        return "(.physical "+str(a[1])+")"
     if a[0]==-2:
         return f"(.archive {a[1]} {nums(a[2])})"
     return f"(.five {a[0]})"
@@ -38,7 +42,7 @@ def write(name, imports, lines):
     (out/(name+".lean")).write_text(source)
     modules.append(name)
 
-prefix="E19TailModel"+str(packet["index"])
+prefix="E19"+packet.get("variant","")+"TailModel"+str(packet["index"])
 modules=[]
 audits={}
 archive=sorted(packet["archive"])
