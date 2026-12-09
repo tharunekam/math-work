@@ -7,3 +7,5 @@ Existing research PR [#619](https://github.com/tharunekam/math-work/pull/619). T
 CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 05:10:32 UTC) — Repair the final Nat.cast in the registered first-moment source and its generated copy, and replay the checker on research PR #619. The signed filing 66091 belongs to seionwon.
 
 Remaining sorrys: counted by the checker on the complete candidate. Upstream publication is gated on the original registered checker and signed queue status.
+
+The single cast repair regenerated the immutable worker candidate at `94ea1232ff2f70e5e3ab4f8e315e5ddc45d342e2`, Git blob `b1832fd18fb07d00e03df3810943a624bb013287`. The upstream parent reduction at `0279d7b5dd3bbb3d2fe01f4ae202e7db91d91124` matches the prior signed target. The original hosted checker is attached to research PR commit `9c88f875ef355e82e9c1e8dc82bc2dc346c6ee79`.
