@@ -34,6 +34,19 @@ theorem point_product_ordinate_power_basechange {R S ι : Type*}
   rw [point_product_basechange] at result
   exact result
 
+/-- A principal power of a full affine point product survives the actual
+coefficient base-change homomorphism. -/
+theorem point_product_affine_power_basechange {R S ι : Type*}
+    [CommRing R] [CommRing S] [Fintype ι]
+    (f : R →+* S) (P : R[X]) (Q : S[X]) (polynomial : P.map f = Q)
+    (u v : ι → R) (m : ℕ)
+    (principal : ((∏ j, pointIdeal P (u j) (v j)) ^ m).IsPrincipal) :
+    ((∏ j, pointIdeal Q (f (u j)) (f (v j))) ^ m).IsPrincipal := by
+  let I := ∏ j, pointIdeal P (u j) (v j)
+  have : (I ^ m).IsPrincipal := principal
+  have mapped : ((I ^ m).map (doubleCoverMap f P Q polynomial)).IsPrincipal := inferInstance
+  simpa only [Ideal.map_pow, point_product_basechange] using mapped
+
 /-- A point product principal on the concrete closed common-open
 subring is principal on the canonical ordinate localization of every
 specified polynomial model reducing to that curve. -/
@@ -58,6 +71,7 @@ theorem closed_point_product_canonical_principal {R k ι : Type*}
 
 #print axioms point_product_basechange
 #print axioms point_product_ordinate_power_basechange
+#print axioms point_product_affine_power_basechange
 #print axioms closed_point_product_canonical_principal
 
 end
