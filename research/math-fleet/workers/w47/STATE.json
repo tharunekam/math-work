@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-09 11:54:09 UTC",
+  "updated_utc": "2026-12-09 13:02:07 UTC",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "fb4c478733fb3056ff8e98e8a745ff72942a51ff",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -10793,7 +10793,7 @@
   },
   "actual_global_real_correspondence": {
     "observed_at": "2026-12-09 11:54:09 UTC",
-    "manifest_commit": "4de5b3745aa5c59e6a6558dbae0db0b6737863cf",
+    "manifest_commit": "1ae0076d5aa70ad8f34ac4040c6d6963de5f3331",
     "source_modules": [
       {
         "name": "FiveRealCorrespondencePolynomials",
@@ -10817,23 +10817,22 @@
     "integer_replay_commit": "b81f1a607602e5b9827c392052020e001028425d",
     "integer_replay_residual": 0,
     "native": {
-      "run": 48295573618,
-      "source_commit": "5055262976d652309e49bb5e6605a40382ba1750",
-      "workflow_commit": "87230bc402b78a0d54a9820d5eb5cf68c9926ed9",
+      "run": 48306825085,
+      "job": 148313271312,
+      "source_commit": "7174fa4ae4dac96e0645898db6cce1602a459b2c",
+      "workflow_commit": "2570faafbbad53e165e4deb7dd903c4c028cf41a",
       "status": "QUEUED",
-      "modules": 15,
-      "expected_axiom_audits": 59,
-      "workflow_sha256": "a522e6544ea315d45649d9769a9df410ec295f6431b9084d2993cc7f92df0b4f"
+      "modules": 30,
+      "expected_axiom_audits": 126,
+      "workflow_sha256": "94bd723597e064fad94c8ead722f6419971b27249ac29c8a122d4889c3443e5e"
     },
     "remaining": [
-      "Native acceptance of the current full correspondence source closure",
-      "Finite degree of the second function-field projection",
-      "Normalization and projective extension at the boundary and infinity",
-      "Full divisor-class pullback and pushforward for the actual correspondence",
-      "Induced quadratic real-multiplication relation",
-      "Identification with the actual local torsion trace operator"
+      "Native acceptance of the current correspondence closure and new boundary-support modules",
+      "Actual projective correspondence specialization through corrected pullback and class norm",
+      "Global semilinear naturality on the fixed-infinity model, assembled by the problem owner",
+      "Identification with the actual closed torsion trace and completion of the registered Beal target"
     ],
-    "source_status": "NATIVE_PENDING",
+    "source_status": "PARTIAL_NATIVE_ACCEPTANCE",
     "manifest_path": "research/math-fleet/workers/w47/runs/beal-cm-assist/real-correspondence-sources.json",
     "source_result": "Actual irreducible quadratic AdjoinRoot field, first projection of degree two, and injective second function-field map with exact coordinate values.",
     "independent_integer_replay": {
@@ -10848,87 +10847,197 @@
       "native_lean_status": "PENDING"
     },
     "boundary": "The naive affine equation contains a vertical component over (s,v)=(0,r*A). The global construction uses the normalization of its irreducible generic component.",
-    "updated_at": "2026-12-09 12:43:53 UTC",
-    "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
-    "native_run": 48304578746,
+    "updated_at": "2026-12-09 13:02:07 UTC",
+    "source_commit": "7174fa4ae4dac96e0645898db6cce1602a459b2c",
+    "native_run": 48306825085,
     "native_modules": 30,
     "native_axiom_audits": 126,
     "native_status": "QUEUED",
     "accepted_modules": [
       {
         "module": "FiveDoubleCoverBase",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",
-        "audits": 2
+        "audits": 2,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveDoubleCoverBase.receipt.json"
       },
       {
         "module": "FiveOddDomain",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",
-        "audits": 1
+        "audits": 1,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveOddDomain.receipt.json"
       },
       {
         "module": "FiveRealCorrespondencePolynomials",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "16bf6196d9d935942d472258d1641e772f607ac5dbb8189b81dbbbcf0096b568",
-        "audits": 5
+        "audits": 5,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondencePolynomials.receipt.json"
       },
       {
         "module": "FiveRealCorrespondenceNorm",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "089da6191dfeda72de90b2122bf02b57ad9dda6db2f41cf00b388ef7b218d860",
-        "audits": 7
+        "audits": 7,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondenceNorm.receipt.json"
       },
       {
         "module": "FivePolynomialSquareGap",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "743a11f016fb7e5a3c8ede1347c11389248f549e200d917605aef25a39d00fed",
-        "audits": 1
+        "audits": 1,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FivePolynomialSquareGap.receipt.json"
+      },
+      {
+        "module": "FiveCorrespondenceDiscriminant",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
+        "sha256": "7cdd5aaad28e92204b3ba71275fd50e150fdb4cfa62e50e0456b3ec26daa00e8",
+        "audits": 5,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveCorrespondenceDiscriminant.receipt.json"
       },
       {
         "module": "FiveFractionSquareNorm",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "a7546229f528cb5258b34d0eabe5a17880ae70e12744339ed080949412ba62d7",
-        "audits": 2
+        "audits": 2,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveFractionSquareNorm.receipt.json"
       },
       {
         "module": "FiveRealCorrespondenceBoundary",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "29df8533cbf1ce7a0d4daac948fd4c7cef54a906034453262c8795002b310416",
-        "audits": 6
+        "audits": 6,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondenceBoundary.receipt.json"
       },
       {
         "module": "FiveCurveCoefficientAction",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "5206fe29f097cec7e14a4938b6f0b206966ebbd0021f5ae462d7af72f24e18cb",
-        "audits": 3
+        "audits": 3,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveCurveCoefficientAction.receipt.json"
       },
       {
         "module": "FiveRealCorrespondenceScaled",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "1f0a67f42a69d908f6b336f9c28617cc4c940fc0d974075cabb1dcc69c5f055b",
-        "audits": 9
+        "audits": 9,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondenceScaled.receipt.json"
+      },
+      {
+        "module": "FiveRealCorrespondenceDerivative",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
+        "sha256": "d3bf1766c36ae7082b95a2c8258d63ae2400f0214e3a73bac43ba9d04305ea7e",
+        "audits": 4,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondenceDerivative.receipt.json"
       },
       {
         "module": "FiveCorrespondenceReversePolynomial",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "a540c48a9e61f4471bd3d713fb74853de6241ba26ba04f10e3f3ad6e9560c4c9",
-        "audits": 6
+        "audits": 6,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveCorrespondenceReversePolynomial.receipt.json"
       },
       {
         "module": "FiveRealCorrespondenceSaturation",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "8245dc04013a9d999770bba57a6000be5b8d7a3f52b46a260ea575676a488f87",
-        "audits": 11
+        "audits": 11,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveRealCorrespondenceSaturation.receipt.json"
       },
       {
         "module": "FiveMoveInfinityPolynomial",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
         "sha256": "bc6aa7167655b198cfcc25f96c49b3d42e6331f5ee6fad793e2c83c5a3fd573d",
-        "audits": 3
+        "audits": 3,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveMoveInfinityPolynomial.receipt.json"
+      },
+      {
+        "module": "FiveMoveInfinityHensel",
+        "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
+        "sha256": "fddb924d92532c3816182f0a9275fee94692b03944e24d8a8f329cace68eb7a8",
+        "audits": 3,
+        "receipt": "research/math-fleet/workers/w47/runs/beal-cm-assist/native-48304578746/FiveMoveInfinityHensel.receipt.json"
       }
     ],
     "latest_local_root_source": "288a08bc7533d464180035247136e6abb9182343",
     "local_root_status": "SOURCE_COMPLETE_NATIVE_PENDING",
     "actual_goal_status": "OPEN",
-    "native_workflow_commit": "f602a963e6aa57a7bb8dee33df9861422004175f",
+    "native_workflow_commit": "2570faafbbad53e165e4deb7dd903c4c028cf41a",
     "previous_native": {
-      "run": 48302452890,
+      "run": 48304578746,
+      "job": 148305479456,
       "status": "FAILURE",
-      "archive": "7b8cff95c5e5bffe374b79cca6c8e580e08c8f71"
+      "archive_commit": "7174fa4ae4dac96e0645898db6cce1602a459b2c",
+      "accepted_modules": 15,
+      "accepted_audits": 68
     },
-    "accepted_axiom_audits": 56,
-    "registered_local_branches_source": "e5a8cc432608c445faadd298921b8addb8a68947",
+    "accepted_axiom_audits": 68,
+    "registered_local_branches_source": "ec687aa2529e9b378b037d2e89c07462e8aca726",
     "registered_local_status": "SOURCE_COMPLETE_NATIVE_PENDING",
-    "current_task": "Boundary fibre over the base-field small root, to identify its actual norm specialization with twice infinity"
+    "current_task": "Native checking and actual exceptional-boundary specialization using nonintegral good support",
+    "pending_extensions": [
+      {
+        "module": "FiveRegisteredCorrespondenceScales",
+        "source_commit": "186feb6c99a70092f8af6715531a6d01708c7ee1",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveRegisteredCorrespondenceScales.lean",
+        "bytes": 2775,
+        "git_blob": "ae2172366aa947816a6c2eb1f25edd284fc651f7",
+        "sha256": "68520bdbfc6d41e2d355a52b57f4e3799159fff7dd1f1015854fdae3ec5a4d5f",
+        "expected_audits": 2,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      },
+      {
+        "module": "FiveRegisteredLocalCorrespondence",
+        "source_commit": "ec687aa2529e9b378b037d2e89c07462e8aca726",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveRegisteredLocalCorrespondence.lean",
+        "bytes": 4799,
+        "git_blob": "8be4913af580426d68628f0065a819e395ab534b",
+        "sha256": "3df60ccaf6f07c7916fc6544c871fdbf4168ed87f83552e2e00dfa92fa10e36d",
+        "expected_audits": 1,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      },
+      {
+        "module": "FiveExceptionalCorrespondence",
+        "source_commit": "e7d9ce57f7de0b385272f7af4c085e4680730086",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveExceptionalCorrespondence.lean",
+        "bytes": 3959,
+        "git_blob": "7a2a1e1e81b4361e367e492fc4d3e86fb7e85665",
+        "sha256": "6f464268c269b3d3a6e77a1a57c3d1f8c0ab2f6c618b59abc1abf6089c067578",
+        "expected_audits": 4,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      },
+      {
+        "module": "FiveExceptionalFixedChart",
+        "source_commit": "ed85486d2b79254c20beaf283e8b37bf15a81f8c",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveExceptionalFixedChart.lean",
+        "bytes": 4390,
+        "git_blob": "659e38c00526323d4d07215363fbeb460bde9314",
+        "sha256": "0c593c9cb6e583df8e840de3df06f5c8465abe3eb88d47f6e87e6a7bfce862cb",
+        "expected_audits": 2,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      },
+      {
+        "module": "FiveBranchOpenSpecialization",
+        "source_commit": "8b454469b718913340d51618040d24afc2921979",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveBranchOpenSpecialization.lean",
+        "bytes": 5487,
+        "git_blob": "d9844026d9967a1733017305bded7f7c8a7ff6ea",
+        "sha256": "93d5737350c893ab04d7826a9b66dc9d2680e0681676ac50e5c2e2dc936b6023",
+        "expected_audits": 3,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      },
+      {
+        "module": "FiveNonintegralGoodSupport",
+        "source_commit": "ee6a601d16cc199a618a3a1adc205f1e63554757",
+        "path": "research/math-fleet/workers/w9061636/lean/FiveNonintegralGoodSupport.lean",
+        "bytes": 9236,
+        "git_blob": "c3917702a922eb6928458ab93edcfb44578be326",
+        "sha256": "3764f10a23576794f177908d236f24965b9a0e4b94449f86a8638dc096fd1142",
+        "expected_audits": 2,
+        "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+      }
+    ]
   },
   "owned_original_prs_193210_221254": {
     "observed_at": "2026-12-09 11:35:21 UTC",
