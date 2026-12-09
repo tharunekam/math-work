@@ -64,6 +64,28 @@ theorem twelve_at_nineteen {f : α → α → β} {A C : Finset α} {T : Finset 
   have h := cover_lower rich inside (by omega) hit
   omega
 
+/-- The 11-site core theorem at nineteen forces a 9-vertex cover for two colors. -/
+theorem eleven_at_nineteen {f : α → α → β} {A C : Finset α} {T : Finset β}
+    (n : A.card=19) (k : (palette f A).card=9) (t : T.card=2)
+    (rich : ∀ B ⊆ A, B.card=11 → 7 < (palette f B).card)
+    (inside : T ⊆ palette f A)
+    (hit : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → f x y ∈ T → x ∈ C ∨ y ∈ C) :
+    9 ≤ C.card := by
+  have h := cover_lower rich inside (by omega) hit
+  omega
+
+/-- The 16-site core theorem at nineteen forces a 4-vertex cover for one color. -/
+theorem sixteen_at_nineteen {f : α → α → β} {A C : Finset α} {T : Finset β}
+    (n : A.card=19) (k : (palette f A).card=9) (t : T.card=1)
+    (rich : ∀ B ⊆ A, B.card=16 → 8 < (palette f B).card)
+    (inside : T ⊆ palette f A)
+    (hit : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → f x y ∈ T → x ∈ C ∨ y ∈ C) :
+    4 ≤ C.card := by
+  have h := cover_lower rich inside (by omega) hit
+  omega
+
+#print axioms eleven_at_nineteen
+#print axioms sixteen_at_nineteen
 #print axioms outside_palette
 #print axioms cover_lower
 #print axioms eight_at_nineteen
