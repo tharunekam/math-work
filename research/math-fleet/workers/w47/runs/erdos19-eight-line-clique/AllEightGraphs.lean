@@ -126,7 +126,7 @@ def allGraphs : Setup := (.fork 0 (.fork 1 (.fork 2 (.fork 3 (.fork 4 (.fork 5 p
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem universal_pass : allGraphs.check []=true := by decide +kernel
+theorem universal_pass : allGraphs.check []=true := by decide +kernel
 
 /-- Every one of the 2^28 graphs has a witnessed outcome, possibly after
 renumbering its vertices. The permutation and the outcome are both checked. -/

@@ -111,7 +111,7 @@ def certificate : Tree := (.fork 6 (.fork 10 (.fork 15 (.fork 21 branch0 branch1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem normalized_pass : certificate.check normalized=true := by decide +kernel
+theorem normalized_pass : certificate.check normalized=true := by decide +kernel
 
 theorem normalized_eight_graph_classification (g : Nat → Bool) (h : Holds g normalized) :
     ∃ w : Outcome, w.valid=true ∧ Holds g w.required :=
