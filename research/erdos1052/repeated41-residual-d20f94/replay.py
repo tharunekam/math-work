@@ -111,7 +111,7 @@ def main():
                 relevant = [(name, ax) for name, _, ax in messages if name == decl or name.endswith('.' + decl)]
                 assert len(relevant) == 1, (module, decl, output)
                 name, ax = relevant[0]
-                names = ax.split(', ') if ax else []
+                names = [token.strip() for token in ax.split(',')] if ax else []
                 assert set(names) <= ALLOWED, name
                 receipt['axioms'][name] = names
         print(module, kind, row['exit'], row['seconds'], flush=True)
