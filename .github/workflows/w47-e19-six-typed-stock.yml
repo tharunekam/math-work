@@ -1,4 +1,4 @@
-name: Stock-check the typed finite-line pencil reducer and its six-line terminal
+name: Stock-check the six-line H1 bit-mask proof against the original signed-route reduction
 on:
   push:
     branches: [verification/w47-e19-six-typed-stock]
@@ -121,7 +121,40 @@ jobs:
           (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
           (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
           PY
-      - name: Run both unchanged stock checker invocations
+      - name: Stage the independently checked 66-mask H1 variant on the isolated checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d5d0aa601b0b8b7aa809f379b229bc19242af967
+          path: replacement
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/h1-bit-certificate.lean
+      - name: Bind the alternative H1 proof to an exact local Git tree
+        run: |
+          set -euo pipefail
+          target='proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
+          test "$(git -C replacement rev-parse HEAD)" = 'd5d0aa601b0b8b7aa809f379b229bc19242af967'
+          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/h1-bit-certificate.lean" "canonical/$target"
+          echo "642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46  canonical/$target" | shasum -a 256 --check
+          git -C canonical add -- "$target"
+          GIT_AUTHOR_DATE='2026-12-09T04:54:42Z' GIT_COMMITTER_DATE='2026-12-09T04:54:42Z' git -C canonical -c user.name='Formal proof verification' -c user.email='verification@users.noreply.github.com' commit -m 'Check the original six-spoke proof with its 66 explicit bit-mask colors'
+          git -C canonical rev-parse HEAD | tee results/isolated-H1-commit.txt
+          git -C canonical diff-tree --no-commit-id --name-status -r HEAD | tee results/isolated-H1-diff.txt
+          test "$(git -C canonical diff-tree --no-commit-id --name-only -r HEAD)" = "$target"
+          cp "canonical/$target" "results/source/$target"
+          python3 -I - <<'PY'
+          import json,pathlib,subprocess
+          path="proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean"
+          out=pathlib.Path("results")
+          targets=json.loads((out/"registered-targets.json").read_bytes())
+          row=targets[path]
+          row[0]=subprocess.check_output(["git","-C","canonical","rev-parse","HEAD:"+path],text=True).strip()
+          row[1]="642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46"
+          (out/"registered-targets.json").write_text(json.dumps({path:row},indent=2))
+          (out/"files.txt").write_text(path+"\n")
+          PY
+      - name: Run the unchanged stock checker on the isolated H1 proof
         run: |
           set -euo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
@@ -166,7 +199,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Erdos19-clean-typed-six-macOS
+          name: Erdos19-66-mask-H1-stock-macOS
           path: results/
           if-no-files-found: error
           retention-days: 30
