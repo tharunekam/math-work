@@ -1,0 +1,4 @@
+import DonorCatalogElementary5911
+
+#print axioms DonorCatalogElementary5911.divisorPrime_iff
+#print axioms DonorCatalogElementary5911.elementary_catalog_iff

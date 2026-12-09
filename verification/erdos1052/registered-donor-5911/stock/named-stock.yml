@@ -1,0 +1,81 @@
+name: Check the registered Erdős 1052 donor reduction and its finite-search child
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-donor-stock-5911.yml'
+      - 'verification/erdos1052/registered-donor-5911/stock/named-fork.json'
+      - 'verification/erdos1052/registered-donor-5911/stock/run_stock.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    env:
+      PACKET: verification/erdos1052/registered-donor-5911/stock
+      GIT_TERMINAL_PROMPT: '0'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/registered-donor-5911/stock
+      - id: inputs
+        run: |
+          set -euo pipefail
+          file="harness/$PACKET/named-fork.json"
+          test -f "$file"
+          head=$(jq -er '.head | select(test("^[a-f0-9]{40}$"))' "$file")
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.inputs.outputs.head }}
+          path: submission
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052.R2.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean
+            /proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the catalogue toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the stock checker on both exact files
+        run: |
+          set -euo pipefail
+          python3 "harness/$PACKET/run_stock.py" --repo submission --formal formal --binding "harness/$PACKET/named-fork.json" --out results
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: donor-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error

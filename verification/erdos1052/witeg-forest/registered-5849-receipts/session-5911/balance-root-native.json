@@ -1,0 +1,46 @@
+{
+  "session": "sess-20261209-0345-5911",
+  "module": "WitegBalanceRoot",
+  "sha256": "092b7b1b04e0039c3d3b6d20bcb677d4e52ca80cf42f9d8df7d3da573b05c5ea",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checks": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/math-0333/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegBalanceRoot.olean",
+        "WitegBalanceRoot.lean"
+      ],
+      "exit": 0,
+      "stdout": "'WitegBalance.initial_of_unitary_kernel' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.22
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/math-0333/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "WitegBalanceRoot"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "uncaught exception: process 'lean' exited with code 255\nstderr:\ncould not execute external process 'lean'\n\n",
+      "seconds": 0.087
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/math-0333/lean-4.33.1-linux/bin/leanchecker",
+        "--fresh",
+        "WitegBalanceRoot"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 119.491,
+      "path_prepend": "/home/agent/.codex/.arcade-git/aggregate-skills/math-0333/lean-4.33.1-linux/bin"
+    }
+  ]
+}

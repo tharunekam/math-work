@@ -1,0 +1,304 @@
+From f01188aa490b25155ca27c9a4b63d0194e69f173 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 8 Dec 2026 20:30:10 -0800
+Subject: [PATCH] [problem-Erdos1052.erdos_1052][sess-20261209-0345-5911]
+ checkpoint: stage registered donor reduction and complete H1 on fresh main |
+ remaining sorrys: 0 in candidate
+
+---
+ ...52.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean | 135 +++++++++++++++++
+ ...s1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean | 140 ++++++++++++++++++
+ 2 files changed, 275 insertions(+)
+ create mode 100644 proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean
+ create mode 100644 reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean
+
+diff --git a/proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean b/proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean
+new file mode 100644
+index 000000000..da916c82f
+--- /dev/null
++++ b/proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean
+@@ -0,0 +1,135 @@
++import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1
++
++/-!
++# Exact finite enumeration of residual prime supports
++
++In a strictly increasing list of odd primes the successor of the least prime
++is coprime to their product. It divides the current right coefficient, so
++one cancellation leaves a smaller integral instance. Induction on the
++support bound proves both directions, including the empty support.
++
++The cancellation argument extends the swarm's five-factor Euler balance.
++The original stripped equation is due to the contributors credited in R4.
++-/
++
++open OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1
++
++/-- Enumerate candidate primes whose successors divide the current coefficient. -/
++private def supportCatalogHeads (B lower : ℕ) : List ℕ :=
++  (List.range' lower (B-lower)).filter fun p => decide (p.Prime ∧ p+1 ∣ B)
++
++/-- Each entry records the terminal coefficient and the sorted support producing it.
++The empty extension is available at every step. -/
++private def supportCatalog : ℕ → ℕ → ℕ → List (ℕ × List ℕ)
++  | 0, B, _ => [(B, [])]
++  | k+1, B, lower => (B, []) :: (supportCatalogHeads B lower).flatMap fun p =>
++    (supportCatalog k (B/(p+1)*p) (p+1)).map fun z => (z.1, p :: z.2)
++
++private theorem head_mem_iff {B lower p : ℕ} : p ∈ supportCatalogHeads B lower ↔
++    lower ≤ p ∧ p < B ∧ p.Prime ∧ p+1 ∣ B := by
++  simp only [supportCatalogHeads, List.mem_filter, List.mem_range'_1, decide_eq_true_eq]
++  constructor
++  · rintro ⟨⟨lo, hi⟩, rest⟩
++    exact ⟨lo, by omega, rest⟩
++  · rintro ⟨lo, hi, rest⟩
++    exact ⟨⟨lo, by omega⟩, rest⟩
++
++private theorem catalog_nil_iff {slots B lower C : ℕ} :
++    (C, ([] : List ℕ)) ∈ supportCatalog slots B lower ↔ C = B := by
++  cases slots <;> simp [supportCatalog, List.mem_flatMap, List.mem_map]
++
++private theorem catalog_cons_iff {slots B lower C p : ℕ} {xs : List ℕ} :
++    (C, p :: xs) ∈ supportCatalog (slots+1) B lower ↔
++      (lower ≤ p ∧ p < B ∧ p.Prime ∧ p+1 ∣ B) ∧
++      (C,xs) ∈ supportCatalog slots (B/(p+1)*p) (p+1) := by
++  simp only [supportCatalog, List.mem_cons, Prod.mk.injEq, List.cons_ne_nil, and_false,
++    false_or, List.mem_flatMap, List.mem_map]
++  constructor
++  · rintro ⟨q, hq, ⟨D,ys⟩, hy, hc, hcons⟩
++    change D = C at hc
++    change q :: ys = p :: xs at hcons
++    cases hcons
++    cases hc
++    exact ⟨head_mem_iff.mp hq, hy⟩
++  · rintro ⟨hh, ht⟩
++    exact ⟨p, head_mem_iff.mpr hh, (C,xs), ht, rfl, rfl⟩
++
++private theorem catalog_coprime_prod {d : ℕ} (xs : List ℕ) (h : ∀ q ∈ xs, d.Coprime q) :
++    d.Coprime xs.prod := by
++  induction xs with
++  | nil => simp
++  | cons p ps ih => exact (h p (by simp)).mul_right (ih fun q hq => h q (by simp [hq]))
++
++private theorem head_successor_dvd {p C B lower : ℕ} {xs : List ℕ}
++    (hlo : 3 ≤ lower) (primes : ∀ q ∈ p::xs, q.Prime ∧ lower ≤ q)
++    (ordered : (p::xs).Pairwise (· < ·))
++    (bal : C * ((p::xs).map (fun q => 1+q)).prod = B * (p::xs).prod) : p+1 ∣ B := by
++  have cop : (p+1).Coprime (p::xs).prod := by
++    apply catalog_coprime_prod
++    intro q hq
++    rcases List.mem_cons.mp hq with rfl | hq
++    · exact (Nat.gcd_self_add_left _ 1).trans (Nat.gcd_one_left _)
++    · obtain ⟨qprime, qlo⟩ := primes q (List.mem_cons_of_mem _ hq)
++      obtain ⟨pprime, plo⟩ := primes p List.mem_cons_self
++      have op := pprime.mod_two_eq_one_iff_ne_two.mpr (by omega)
++      have oq := qprime.mod_two_eq_one_iff_ne_two.mpr (by omega)
++      have lt := (List.pairwise_cons.mp ordered).1 q hq
++      exact (qprime.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))).symm
++  apply cop.dvd_of_dvd_mul_right
++  rw [← bal]
++  refine ⟨C * (xs.map (fun q => 1+q)).prod, ?_⟩
++  simp only [List.map_cons, List.prod_cons, Nat.add_comm 1 p]
++  ac_rfl
++
++private theorem tail_balance_iff {C B p : ℕ} {xs : List ℕ} (divides : p+1 ∣ B) :
++    C * ((p::xs).map (fun q => 1+q)).prod = B * (p::xs).prod ↔
++    C * (xs.map (fun q => 1+q)).prod = B/(p+1)*p * xs.prod := by
++  obtain ⟨b, rfl⟩ := divides
++  rw [Nat.mul_div_cancel_left _ (Nat.zero_lt_succ p)]
++  simp only [List.map_cons, List.prod_cons, Nat.add_comm 1 p]
++  have l : C * ((p+1)*(xs.map (fun q => 1+q)).prod) =
++      (p+1) * (C * (xs.map (fun q => 1+q)).prod) := by ac_rfl
++  have r : (p+1)*b * (p*xs.prod) = (p+1) * ((b*p)*xs.prod) := by ac_rfl
++  rw [l, r]
++  exact ⟨Nat.eq_of_mul_eq_mul_left (Nat.zero_lt_succ p), congrArg ((p+1) * ·)⟩
++
++/-- A complete list characterization, including order, primality and distinctness. -/
++private theorem supportCatalog_list_iff (slots B lower C : ℕ) (ps : List ℕ)
++    (hB : 0 < B) (hlo : 3 ≤ lower) : (C,ps) ∈ supportCatalog slots B lower ↔
++    ps.length ≤ slots ∧ (∀ p ∈ ps, p.Prime ∧ lower ≤ p) ∧ ps.Pairwise (· < ·) ∧
++    C * (ps.map (fun p => 1+p)).prod = B * ps.prod := by
++  induction slots generalizing B lower ps with
++  | zero =>
++    cases ps <;> simp [supportCatalog]
++  | succ k ih =>
++    cases ps with
++    | nil => simp [catalog_nil_iff]
++    | cons p xs =>
++      rw [catalog_cons_iff]
++      constructor
++      · rintro ⟨⟨floor, _, hp, dvd⟩, mem⟩
++        have next := Nat.mul_pos (Nat.div_pos (Nat.le_of_dvd hB dvd) (Nat.zero_lt_succ _)) hp.pos
++        obtain ⟨length, primes, order, bal⟩ := (ih _ _ _ next (by omega)).mp mem
++        refine ⟨by simpa using Nat.succ_le_succ length, ?_, ?_, (tail_balance_iff dvd).mpr bal⟩
++        · intro q hq
++          rcases List.mem_cons.mp hq with rfl | hq
++          · exact ⟨hp, floor⟩
++          · exact ⟨(primes q hq).1, by have h := (primes q hq).2; omega⟩
++        · exact List.pairwise_cons.mpr ⟨fun q hq => (primes q hq).2, order⟩
++      · rintro ⟨length, primes, order, bal⟩
++        obtain ⟨hp, floor⟩ := primes p List.mem_cons_self
++        have dvd := head_successor_dvd hlo primes order bal
++        have small := Nat.le_of_dvd hB dvd
++        have next := Nat.mul_pos (Nat.div_pos small (Nat.zero_lt_succ _)) hp.pos
++        obtain ⟨head,tail⟩ := List.pairwise_cons.mp order
++        refine ⟨⟨floor, by omega, hp, dvd⟩, (ih _ _ _ next (by omega)).mpr ?_⟩
++        exact ⟨Nat.le_of_succ_le_succ length,
++          fun q hq => ⟨(primes q (List.mem_cons_of_mem _ hq)).1, head q hq⟩,
++          tail, (tail_balance_iff dvd).mp bal⟩
++
++theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1.H1 := by
++  refine ⟨supportCatalog, ?_, ?_, supportCatalog_list_iff⟩
++  · intro B lower
++    rfl
++  · intro n B lower
++    rfl
+diff --git a/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean b/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean
+new file mode 100644
+index 000000000..2374e0aeb
+--- /dev/null
++++ b/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean
+@@ -0,0 +1,140 @@
++import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4
++
++/-!
++# Enumerating the residual prime support in the binary-divisible branch
++
++The original squarefreeness, Graham window, valuation and closure conditions
++are due to @lettucrisp and the contributors credited in the parent reduction.
++For a sorted list of odd primes, the successor of its least element p is
++coprime to every remaining prime: each other prime is at least p+2. The
++successor must therefore divide the current right coefficient B. Cancelling
++it replaces B by (B/(p+1))*p. Repeated division enumerates candidate supports
++of every admissible cardinality and determines their exact terminal coefficient.
++
++H1 gives soundness and completeness for the finite enumeration. H2 asks for
++finiteness of exponents passing the specified computable test. The equivalence
++below preserves every filter on the original residual support.
++-/
++
++namespace OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1
++
++
++private theorem products_of_nodup (xs : List ℕ) (nd : xs.Nodup) :
++    (∏ p ∈ xs.toFinset, (1+p)) = (xs.map (fun p => 1+p)).prod ∧
++    (∏ p ∈ xs.toFinset, p) = xs.prod := by
++  refine ⟨List.prod_toFinset _ nd, ?_⟩
++  simpa using (List.prod_toFinset (fun p : ℕ => p) nd)
++
++private theorem detected_iff (search : ℕ → ℕ → ℕ → List (ℕ × List ℕ))
++    (catalog : ∀ slots B lower C : ℕ, ∀ ps : List ℕ, 0 < B → 3 ≤ lower →
++    ((C, ps) ∈ search slots B lower ↔
++      ps.length ≤ slots ∧ (∀ p ∈ ps, p.Prime ∧ lower ≤ p) ∧
++      ps.Pairwise (· < ·) ∧ C * (ps.map (fun p => 1 + p)).prod = B * ps.prod)) {slots B C F q : ℕ}
++    (hB : 0 < B) (T : Finset ℕ) :
++    (search slots B 3).any (fun x =>
++      decide (x.1 = C ∧ x.2 ≠ [] ∧ F ∣ x.2.prod) &&
++      x.2.all (fun p => decide (p ≠ q ∧ p ∉ T))) = true ↔
++      ∃ S : Finset ℕ, 1 ≤ S.card ∧ S.card ≤ slots ∧
++        (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧
++        F ∣ ∏ p ∈ S, p ∧ C * (∏ p ∈ S, (1+p)) = B * ∏ p ∈ S, p := by
++  simp only [List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq,
++    List.all_eq_true]
++  constructor
++  · rintro ⟨⟨b,xs⟩, mem, ⟨rfl, nonempty, divides⟩, outside⟩
++    obtain ⟨size, prime, ordered, balance⟩ := (catalog _ _ _ _ xs hB (by decide)).mp mem
++    have nd := ordered.imp Nat.ne_of_lt
++    have card : xs.toFinset.card = xs.length := List.toFinset_card_of_nodup nd
++    have positive : 0 < xs.length := List.length_pos_iff.mpr nonempty
++    obtain ⟨hn, hd⟩ := products_of_nodup xs nd
++    refine ⟨xs.toFinset, by omega, by omega, ?_, hd ▸ divides, ?_⟩
++    · intro p hp
++      have inXs := List.mem_toFinset.mp hp
++      obtain ⟨hprime, low⟩ := prime p inXs
++      exact ⟨hprime, by omega, outside p inXs⟩
++    · rwa [hn, hd]
++  · rintro ⟨S, pos, size, member, divides, balance⟩
++    have length : S.sort.length = S.card := Finset.length_sort ..
++    have nonempty : S.sort ≠ [] := by
++      intro eqn
++      rw [eqn] at length
++      simp at length
++      omega
++    obtain ⟨hn, hd⟩ := products_of_nodup S.sort (S.sort_nodup (· ≤ ·))
++    rw [Finset.sort_toFinset] at hn hd
++    refine ⟨(C, S.sort), (catalog _ _ _ _ _ hB (by decide)).mpr ?_,
++      ⟨rfl, nonempty, hd ▸ divides⟩, ?_⟩
++    · refine ⟨by omega, ?_, S.sortedLT_sort.pairwise, ?_⟩
++      · intro p hp
++        have good := member p (by simpa using hp)
++        have different := good.2.1
++        have lower := good.1.two_le
++        exact ⟨good.1, by omega⟩
++      · rwa [← hn, ← hd]
++    · intro p hp
++      exact (member p (by simpa using hp)).2.2
++
++/-- A search with the given executable recurrence enumerates exactly the balanced sorted prime supports. -/
++def H1 : Prop :=
++  ∃ search : ℕ → ℕ → ℕ → List (ℕ × List ℕ),
++    (∀ B lower, search 0 B lower = [(B, [])]) ∧
++    (∀ n B lower, search (n+1) B lower =
++      (B, []) :: ((List.range' lower (B-lower)).filter
++        (fun p => decide (p.Prime ∧ p+1 ∣ B))).flatMap
++        (fun p => (search n (B/(p+1)*p) (p+1)).map (fun z => (z.1, p :: z.2)))) ∧
++    (∀ slots B lower C : ℕ, ∀ ps : List ℕ, 0 < B → 3 ≤ lower →
++    ((C, ps) ∈ search slots B lower ↔
++      ps.length ≤ slots ∧ (∀ p ∈ ps, p.Prime ∧ lower ≤ p) ∧
++      ps.Pairwise (· < ·) ∧ C * (ps.map (fun p => 1 + p)).prod = B * ps.prod))
++
++/-- Finiteness of the binary exponents whose residual search passes the exact test. -/
++def H2 : Prop :=
++  ∀ search : ℕ → ℕ → ℕ → List (ℕ × List ℕ),
++    (∀ B lower, search 0 B lower = [(B, [])]) →
++    (∀ n B lower, search (n+1) B lower =
++      (B, []) :: ((List.range' lower (B-lower)).filter
++        (fun p => decide (p.Prime ∧ p+1 ∣ B))).flatMap
++        (fun p => (search n (B/(p+1)*p) (p+1)).map (fun z => (z.1, p :: z.2)))) →
++  ∀ q k k₀ j : ℕ, ∀ T : Finset ℕ, q.Prime → q ≠ 2 → 2 ≤ k → q ^ k ≠ 9 →
++    q ^ k ∉ ({27, 81, 19321, 39601} : Finset ℕ) →
++    T.Nonempty → (∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q) →
++    (ordCompl[2] (1 + q ^ k)).primeFactors.erase q ⊆ T →
++    (∀ p ∈ T, (ordCompl[2] (1 + p)).primeFactors.erase q ⊆ T) →
++    2 ≤ k₀ → 1 ≤ j → 2 ^ (k₀ - 1) < q ^ j →
++    q ^ j * ((1 + q ^ k) * ∏ p ∈ T, (1 + p)) = 2 ^ k₀ * q ^ k * ∏ p ∈ T, p →
++    Even (orderOf (2 : ZMod q)) →
++    let d := orderOf (2 : ZMod q) / 2
++    let v₀ := (2 ^ d + 1).factorization q
++    let D₀ := ordCompl[q] (2 ^ d + 1)
++    v₀ ≤ j → Squarefree D₀ → (∀ r ∈ T, ¬ r ∣ D₀) →
++    (q : ℚ) ^ j / (2 : ℚ) ^ (k₀ - 1) ≤
++      ((2048 : ℚ) / 2047) *
++        (∏ m ∈ (({3, 7, 31, 127} : Finset ℕ).filter fun m => m ≠ q ∧ m ∉ T),
++          (((m : ℚ) + 1) / ((m : ℚ) - 1))) *
++        min (((q : ℚ) / ((q : ℚ) - 1)) ^ (j - v₀))
++          (if q % 3 = 2 ∧ 5 ≤ q then (((2 * (q : ℚ)) / (2 * (q : ℚ) - 1)) ^ (j - v₀))
++           else if q % 3 = 1 ∧ 7 ≤ q ∧ 2 ≤ j - v₀ then
++             ((q : ℚ) / ((q : ℚ) - 1)) * ((4 * (q : ℚ)) / (4 * (q : ℚ) - 1)) *
++               ((((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) + 1) /
++                 (((min (32 * q - 1) (2 * q ^ 2 - 1) : ℕ) : ℚ) - 1)) ^ (j - v₀ - 2)
++           else ∏ t ∈ Finset.Icc 1 (j - v₀), ((q : ℚ) ^ t / ((q : ℚ) ^ t - 2))) →
++    {a : ℕ | 5 ≤ a ∧ k₀ ≤ a ∧ q ∣ 2 ^ a + 1 ∧ (2 ^ a + 1).factorization q ≤ j ∧
++      Squarefree (ordCompl[q] (2 ^ a + 1)) ∧ (∀ r ∈ T, ¬ r ∣ 2 ^ a + 1) ∧
++      (search (a+1-k₀) (2^(a+1-k₀)*q^j) 3).any (fun x =>
++      decide (x.1 = 2^a+1 ∧ x.2 ≠ [] ∧ ordCompl[q] (2^a+1) ∣ x.2.prod) &&
++      x.2.all (fun p => decide (p ≠ q ∧ p ∉ T))) = true}.Finite
++
++theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4.H2 := by
++  intro existsCatalog finite q k k₀ j T prime odd hk core outside occupied members forced closed
++    hk₀ hj gap identity order
++  dsimp only
++  intro initial squarefree avoids weight
++  obtain ⟨search, zero, step, catalog⟩ := existsCatalog
++  have fin := finite search zero step q k k₀ j T prime odd hk core outside occupied members forced closed
++    hk₀ hj gap identity order initial squarefree avoids weight
++  apply fin.subset
++  intro a ha
++  obtain ⟨ha₅, ha₀, source, val, sf, disjoint, support⟩ := ha
++  exact ⟨ha₅, ha₀, source, val, sf, disjoint,
++    (detected_iff search catalog (Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos prime.pos)) T).2 support⟩
++
++end OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1
+-- 
+2.56.1
+

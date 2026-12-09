@@ -1,0 +1,157 @@
+{
+  "session": "sess-20261209-0345-5911",
+  "claim": "d46139598e6a9883e23f3e8b3af279019aa8d1ac",
+  "canonical": "dfdf38c4cdd9c0c10008d295937585ae119926c2",
+  "utc": "2026-12-09T04:27:24.444081+00:00",
+  "sources": {
+    "CatalogDefs.lean": {
+      "bytes": 761,
+      "sha256": "1ee0e8770e83be0a42faae250805ce06c39d2c32d3e0c40979a9acb83799eaed",
+      "git_blob": "0cac6e141d2bdfcb909c5ab32eac61eb2945c492"
+    },
+    "CatalogProof.lean": {
+      "bytes": 6380,
+      "sha256": "df8871352b3204b98925d38bea877492f1eed39e90a6de2faa4516f7d1943943",
+      "git_blob": "5c1955cf2910f3ee296a325b9e5fbaadce8cf434"
+    },
+    "AssembleChild.py": {
+      "bytes": 1765,
+      "sha256": "4b5717c34563240aac4f1d92386d3224cd727a2ba42e5265f6acd50683ada598",
+      "git_blob": "9769160a2e67631645f822038f17c77c6743040d"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "AssembleChild.py"
+      ],
+      "cwd": "reduction",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean",
+        "data/catalog.json"
+      ],
+      "cwd": "fresh canonical snapshot plus exactly the two candidate paths",
+      "exit": 0,
+      "stdout": {
+        "file": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1",
+        "hypotheses": [
+          "\u2203 search : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 List (\u2115 \u00d7 List \u2115),\n    (\u2200 B lower, search 0 B lower = [(B, [])]) \u2227\n    (\u2200 n B lower, search (n+1) B lower =\n      (B, []) :: ((List.range' lower (B-lower)).filter\n        (fun p => decide (p.Prime \u2227 p+1 \u2223 B))).flatMap\n        (fun p => (search n (B/(p+1)*p) (p+1)).map (fun z => (z.1, p :: z.2)))) \u2227\n    (\u2200 slots B lower C : \u2115, \u2200 ps : List \u2115, 0 < B \u2192 3 \u2264 lower \u2192\n    ((C, ps) \u2208 search slots B lower \u2194\n      ps.length \u2264 slots \u2227 (\u2200 p \u2208 ps, p.Prime \u2227 lower \u2264 p) \u2227\n      ps.Pairwise (\u00b7 < \u00b7) \u2227 C * (ps.map (fun p => 1 + p)).prod = B * ps.prod))",
+          "\u2200 search : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 List (\u2115 \u00d7 List \u2115),\n    (\u2200 B lower, search 0 B lower = [(B, [])]) \u2192\n    (\u2200 n B lower, search (n+1) B lower =\n      (B, []) :: ((List.range' lower (B-lower)).filter\n        (fun p => decide (p.Prime \u2227 p+1 \u2223 B))).flatMap\n        (fun p => (search n (B/(p+1)*p) (p+1)).map (fun z => (z.1, p :: z.2)))) \u2192\n  \u2200 q k k\u2080 j : \u2115, \u2200 T : Finset \u2115, q.Prime \u2192 q \u2260 2 \u2192 2 \u2264 k \u2192 q ^ k \u2260 9 \u2192\n    q ^ k \u2209 ({27, 81, 19321, 39601} : Finset \u2115) \u2192\n    T.Nonempty \u2192 (\u2200 p \u2208 T, p.Prime \u2227 p \u2260 2 \u2227 p \u2260 q) \u2192\n    (ordCompl[2] (1 + q ^ k)).primeFactors.erase q \u2286 T \u2192\n    (\u2200 p \u2208 T, (ordCompl[2] (1 + p)).primeFactors.erase q \u2286 T) \u2192\n    2 \u2264 k\u2080 \u2192 1 \u2264 j \u2192 2 ^ (k\u2080 - 1) < q ^ j \u2192\n    q ^ j * ((1 + q ^ k) * \u220f p \u2208 T, (1 + p)) = 2 ^ k\u2080 * q ^ k * \u220f p \u2208 T, p \u2192\n    Even (orderOf (2 : ZMod q)) \u2192\n    let d := orderOf (2 : ZMod q) / 2\n    let v\u2080 := (2 ^ d + 1).factorization q\n    let D\u2080 := ordCompl[q] (2 ^ d + 1)\n    v\u2080 \u2264 j \u2192 Squarefree D\u2080 \u2192 (\u2200 r \u2208 T, \u00ac r \u2223 D\u2080) \u2192\n    (q : \u211a) ^ j / (2 : \u211a) ^ (k\u2080 - 1) \u2264\n      ((2048 : \u211a) / 2047) *\n        (\u220f m \u2208 (({3, 7, 31, 127} : Finset \u2115).filter fun m => m \u2260 q \u2227 m \u2209 T),\n          (((m : \u211a) + 1) / ((m : \u211a) - 1))) *\n        min (((q : \u211a) / ((q : \u211a) - 1)) ^ (j - v\u2080))\n          (if q % 3 = 2 \u2227 5 \u2264 q then (((2 * (q : \u211a)) / (2 * (q : \u211a) - 1)) ^ (j - v\u2080))\n           else if q % 3 = 1 \u2227 7 \u2264 q \u2227 2 \u2264 j - v\u2080 then\n             ((q : \u211a) / ((q : \u211a) - 1)) * ((4 * (q : \u211a)) / (4 * (q : \u211a) - 1)) *\n               ((((min (32 * q - 1) (2 * q ^ 2 - 1) : \u2115) : \u211a) + 1) /\n                 (((min (32 * q - 1) (2 * q ^ 2 - 1) : \u2115) : \u211a) - 1)) ^ (j - v\u2080 - 2)\n           else \u220f t \u2208 Finset.Icc 1 (j - v\u2080), ((q : \u211a) ^ t / ((q : \u211a) ^ t - 2))) \u2192\n    {a : \u2115 | 5 \u2264 a \u2227 k\u2080 \u2264 a \u2227 q \u2223 2 ^ a + 1 \u2227 (2 ^ a + 1).factorization q \u2264 j \u2227\n      Squarefree (ordCompl[q] (2 ^ a + 1)) \u2227 (\u2200 r \u2208 T, \u00ac r \u2223 2 ^ a + 1) \u2227\n      (search (a+1-k\u2080) (2^(a+1-k\u2080)*q^j) 3).any (fun x =>\n      decide (x.1 = 2^a+1 \u2227 x.2 \u2260 [] \u2227 ordCompl[q] (2^a+1) \u2223 x.2.prod) &&\n      x.2.all (fun p => decide (p \u2260 q \u2227 p \u2209 T))) = true}.Finite"
+        ],
+        "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4.H2",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4"
+      },
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean",
+        "data/catalog.json"
+      ],
+      "cwd": "fresh canonical snapshot plus exactly the two candidate paths",
+      "exit": 0,
+      "stdout": {
+        "file": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean",
+        "needsReduction": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1"
+      },
+      "stderr": ""
+    }
+  ],
+  "prior_child": {
+    "bytes": 6480,
+    "sha256": "3fca71d33a90e0b203b4ce55fad939804ab9bee1de7a60ca4be3d8febecd54f4",
+    "git_blob": "12e53245d136b1d3631eff084debe34ed9f81bc5"
+  },
+  "files": {
+    "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean": {
+      "bytes": 7572,
+      "sha256": "59c2760bfdb7b58f41f437e1013666f5c9b645d1f9570079910a7ec2651c650e",
+      "git_blob": "2374e0aebe6f58c8c4b070f5a76a8c3333ec7a8f"
+    },
+    "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean": {
+      "bytes": 6536,
+      "sha256": "088f0c9a775a63d9ddef41fc3b875538efd4febc65f40412e210e872d0e24e8c",
+      "git_blob": "da916c82f3654bd6841882d867524c71bfcde86f"
+    }
+  },
+  "stock_inputs": {
+    "data/catalog.json": {
+      "blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+      "bytes": 3585891,
+      "sha256": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015"
+    },
+    "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean": {
+      "blob": "f7e1afa1db209db34aa8dbc480226de513d3d223",
+      "bytes": 166333,
+      "sha256": "e288bbf880310e87d97753dc35d3319d86d72d9e94e1ef35585c4d736e4e7187"
+    },
+    "reductions/Erdos1052.erdos_1052.R2.H2.R1.lean": {
+      "blob": "5279d321075d0772bcda0c358a0aa773154fe878",
+      "bytes": 66806,
+      "sha256": "0de696a283728bf90140c18eb57c53ba42f61103a3b20f3cab3734ba6984d5d5"
+    },
+    "reductions/Erdos1052.erdos_1052.R2.lean": {
+      "blob": "c5f40fc45e3bbb0fe864d5dab587d9088818cec6",
+      "bytes": 37886,
+      "sha256": "d22ada805ea361664505630e17ebba79bddbf2f84bfce4b5f2f684668f135539"
+    },
+    "tools/check.sh": {
+      "blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+      "bytes": 20865,
+      "sha256": "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a"
+    },
+    "tools/lint.py": {
+      "blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "bytes": 36509,
+      "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f"
+    },
+    "tools/oma_audit.lean": {
+      "blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "bytes": 2563,
+      "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f"
+    },
+    "tools/oma_stage.lean": {
+      "blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "bytes": 3990,
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4"
+    },
+    "tools/proof_checkout.py": {
+      "blob": "a76434322d636a059bee6892d474ebcd23d03242",
+      "bytes": 2185,
+      "sha256": "138598dcd3775f86855808a73f195787438758b8ad52289a773706e3bde853b1"
+    }
+  },
+  "native_status": "Static source and canonical lint passed. No full stock-checker verdict is claimed; native import and canonical prewarm were still running at the time of this receipt."
+}
