@@ -53,10 +53,8 @@ theorem prime_fraction_approximation {K p a : ℕ} (Kpos : 0 < K) (hp : p.Prime)
   have expand : (p:ℝ)*((q:ℝ)*x-b)=(q:ℝ)*a-(b:ℝ)*p := by
     dsimp [x]
     field_simp
-    <;> ring
   have normalized : (q:ℝ)*(x-(b:ℝ)/q)=(q:ℝ)*x-b := by
     field_simp
-    <;> ring
   have mag : |(q:ℝ)*x-b|=(q:ℝ)*|x-(b:ℝ)/q| := by
     rw [←normalized,abs_mul,abs_of_pos qR]
   refine ⟨q,qpos,qle,b,b0,bq,?_,?_⟩
