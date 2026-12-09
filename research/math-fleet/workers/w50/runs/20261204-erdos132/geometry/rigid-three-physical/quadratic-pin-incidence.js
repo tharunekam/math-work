@@ -17,7 +17,7 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
  const p=raw.prime,w=raw.phase,h=extra?extra.h:(model===0?4:6),A=extra||quadratic(h);
  const {F,add,sub,mul,div,zero}=A;
  const Z=F(0),O=F(1),pow=[O];for(let i=1;i<h;i++)pow.push(mul(pow[i-1],F(0,1)));
- const P=[[Z,Z],...slots.map(t=>[pow[t],pow[(h-t)%h]])],H=[],N=P.map(([a,b])=>mul(a,b));
+ const P=opt.explicitPins||[[Z,Z],...slots.map(t=>[pow[t],pow[(h-t)%h]])],H=[],N=P.map(([a,b])=>mul(a,b));
  const keys=x=>JSON.stringify(x);
  for(const [i,j] of pairs(5)){const x=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!H.some(t=>zero(sub(t,x))))H.push(x);}
  assert.equal(H.length,opt.oldCount??3);
@@ -110,9 +110,9 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
    for(let i=0;i<tail.length;i++){const j=tail[i],x=bank[j];
     if(5+sel.length+tail.length-i<=finite&&at+tail.length-i<=max)break;
     if(x.gg.some(z=>!caps[z]))continue;
-    const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(pinOnly?1:8-H.length))continue;
+    const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(opt.pinBudget??(pinOnly?1:8-H.length)))continue;
     const cc=caps.slice();x.gg.forEach(g=>cc[g]--);
-    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(pinOnly||old.has(edge[k][j])?[]:[edge[k][j]])]).size<=(pinOnly?1:8-H.length));
+    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(pinOnly||old.has(edge[k][j])?[]:[edge[k][j]])]).size<=(opt.pinBudget??(pinOnly?1:8-H.length)));
     rec(sel.concat(j),next,col,cc);
    }
   }
