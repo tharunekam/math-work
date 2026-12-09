@@ -1,5 +1,5 @@
 "use strict";
-function sevenCalibrated(input,sets) {
+function sevenCalibrated(input,sets,joinFreeShell=false) {
   const order=input.n,n=order/2,{exp,degree}=input,p=BigInt(input.p),k=BigInt(input.k),w=BigInt(input.w),g=BigInt(input.g);
   const mod=x=>(x%p+p)%p;
   function power(a,j){let r=1n;for(;j;j>>=1n,a=a*a%p)if(j&1n)r=r*a%p;return r}
@@ -85,16 +85,19 @@ function sevenCalibrated(input,sets) {
       if(fresh.length+old.length<=8)pool.push({index:q,fresh});
     }
     let maximum=0,visits=0;
+    const need=n===7?3:4;
+    const shell=joinFreeShell?require('./thirteen-low-circle-shells.js').lowShellCheck({n,p,order,U,host,points,B,oldSet,dist,mod,mul,plus,minus,power}):null;
     function grow(picked,free,colors){
       visits++;maximum=Math.max(maximum,picked.length);
-      for(let i=0;i<free.length&&picked.length+free.length-i>maximum;i++){
+      if(shell&&picked.length===need){shell.visit(picked,colors);return;}
+      for(let i=0;i<free.length&&(shell?picked.length+free.length-i>=need:picked.length+free.length-i>maximum);i++){
         const x=free[i],other=picked.map(y=>dist(points[x.index],points[y.index])).filter(v=>!oldSet.has(v));
         const palette=union(union(colors,x.fresh),other);
         if(palette.length+old.length<=8)grow([...picked,x],free.slice(i+1),palette);
       }
     }
     grow([],pool,[]);
-    answers.push({ix,individual:pool.length,maximum,visits});
+    answers.push({ix,individual:pool.length,maximum,visits,...(shell?shell.result():{})});
   }
   return {n,cramerSize,total:points.length,answers};
 }
@@ -240,8 +243,6 @@ function octagonScale(R,steps=[1,2,3,4]){
   function visit(P,i){if(i===steps.length){out.add(pack(P));return;}for(const pol of holes[i]){const q=P?gcd(P,pol):without(pol,circle);if(q.length>1)visit(q,i+1);}}
   visit(null,0);return [...out];
 }
-module.exports={circleField,octagonScale};
-if(require.main===module){
 const inputs=[
   {
     "n": 14,
@@ -290,6 +291,8 @@ const inputs=[
     "g": "6218977970791870959135825815358022535701"
   }
 ];
+module.exports={circleField,octagonScale,sevenCalibrated,inputs};
+if(require.main===module){
 const fs=require("node:fs"),path=require("node:path");
 const lock=JSON.parse(fs.readFileSync(path.join(__dirname,"seven-low-hosts.json"),"utf8"));
 for(const [i,input] of inputs.entries()){
