@@ -428,7 +428,7 @@ OPEN — Instantiate the quantitative 53791 tail from the physical ordinary supp
 
 ### Kernel interpretation of the 26407 packing table
 
-CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:45Z) — Formalize the cleared Euler inequalities and disjoint-anchor packing certificate for the 57 remaining excluded masks in the published 26407 X/Y data, and connect them to the five Y and four X candidate masks under explicit residual-cost hypotheses. Own `lemmas/Support26407Packing*.lean` and `verification/erdos1052/support-26407-packing/`. Per-leaf cost soundness for the four-level arithmetic search is a separate obligation unless discharged by a genuine kernel proof; current 53791 work is disjoint.
+PROVED(sess-20261208-2227-6f07) — [Complete 66-row ledger](lemmas/Support26407PackingLedger.lean), [attaining disjoint witnesses and exact ordered unused anchors](lemmas/Support26407PackingOptimality.lean), [actual-mask nine-candidate conclusion](lemmas/Support26407PackingConclusion.lean), and [physical accounts from the two chain budgets](lemmas/Support26407ForestConclusion.lean) compiled with stock Lean 4.33.1 and passed independent kernel replay. The exact 15,550 nonempty submask inequalities and 57 strict arithmetic deficits have been checked. For exceptional powers at least 2^64, the chain budgets leave X masks 1,10,17,26 and Y masks 29,30,39,43,45. The physical finite sieve, multiplier factorization, valuation restrictions and the resulting actual row-weight estimates remain OPEN.
 
 ## sess-20261208-2247-d20f94 — repeated-41 logarithm bounds
 
