@@ -2794,6 +2794,54 @@
         "original_scheme_cancelled": 47731455756,
         "scope": "Job metadata only; no new compiler verdict. W390 remains merged at existing reconciliation."
       }
+    },
+    "nearest_polynomial_native_successor": {
+      "run": 48076478746,
+      "job": 147512708104,
+      "worker": "4b5441b35ba5d58e36a2eb34d1f9c1642e06d5af",
+      "observed_base": "a57ce67933f44195da46c9814ac0829b8a2acc9d",
+      "completed_utc": "2026-12-08T23:37:43Z",
+      "platform": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "raw_receipt_blob": "072ebe9ae23c6ae9d802d72a9f0d71923ff00159",
+      "raw_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48076478746/native-receipt.json",
+      "artifact": 16229908855,
+      "artifact_digest": "sha256:4b005f6799566ea9d6513aafcec29e717554a41355906795c91cc5bc27676d0f",
+      "artifact_archive_independently_downloaded": false,
+      "source_binding": "Complete comparison from run worker to observed base had 10 commits and no changes to checked root modules, manifest, check_helpers.py, or workflows. Both failed source blobs also directly matched at run worker and observed base.",
+      "passed_modules": 11,
+      "distinct_replayed_named_declarations": 202,
+      "additional_distinct_named_declarations": 0,
+      "additional_distinct_public_theorems": 0,
+      "failed_modules": [
+        {
+          "module": "W863NearestPoints",
+          "compile_exit": 0,
+          "object_ready": true,
+          "strict_audit": "not run because two deprecated names emitted warnings",
+          "diagnostics": "W863NearestPoints.lean:40:25: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).\nW863NearestPoints.lean:41:27: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).\n",
+          "old_blob": "e792f2ef2a4bb5c79572099c9ee0b95f26cf7035",
+          "proposed_blob": "f34b4905e0625f89be39328ffb8958608d7bf037",
+          "repair": "Use recommended generic add_apply and zero_apply lemmas. No proof-body logic changed."
+        },
+        {
+          "module": "W863UnivariateSamples",
+          "compile_exit": 1,
+          "diagnostics": "W863UnivariateSamples.lean:72:76: error: unsolved goals\np : ℝ[X]\nhp : p ≠ 0\nx : ℝ\ns : Finset ℝ := realRoots p\nhx : x ∉ s\nlo : Finset ℝ := {t ∈ s | t < x}\nhi : Finset ℝ := {t ∈ s | x < t}\nhlo : lo.Nonempty\nhhi : ¬hi.Nonempty\n⊢ radius s = -radius (realRoots p) ∨ radius s = radius (realRoots p)\nW863UnivariateSamples.lean:78:75: error: unsolved goals\np : ℝ[X]\nhp : p ≠ 0\nx : ℝ\ns : Finset ℝ := realRoots p\nhx : x ∉ s\nlo : Finset ℝ := {t ∈ s | t < x}\nhi : Finset ℝ := {t ∈ s | x < t}\nhlo : ¬lo.Nonempty\n⊢ radius s = radius (realRoots p) ∨ -radius s = radius (realRoots p)\n",
+          "old_blob": "f1c3963e588f11d12fa20b26e1eab34760e11b47",
+          "proposed_blob": "e317043c79157c93e67e8e82eea40703d42780a0",
+          "repair": "Unfold local let s in both explicit tail sample membership goals with simp [s]."
+        },
+        {
+          "module": "W863SampleTails",
+          "blocked_by": [
+            "W863UnivariateSamples"
+          ]
+        }
+      ],
+      "status": "reproduced native diagnostic; source repairs not yet compiled",
+      "full_stock_verdict": null,
+      "stock_checker_changed": false,
+      "source_bound_receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/48076478746/source-bound-repair.json"
     }
   },
   "postclaim_race": {

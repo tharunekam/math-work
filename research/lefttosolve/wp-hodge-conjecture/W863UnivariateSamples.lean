@@ -69,13 +69,13 @@ theorem sample_interval (p : ℝ[X]) (hp : p ≠ 0) (x : ℝ) :
       refine ⟨y, Finset.mem_union_right _ (Finset.mem_union_left _ hy), Or.inr ?_⟩
       intro t ht
       exact clear t ((lt_min ha.2 ay).trans_le ht.1) (ht.2.trans_lt (max_lt hb.2 yb))
-    · refine ⟨radius s, Finset.mem_union_right _ (Finset.mem_union_right _ (by simp)), Or.inr ?_⟩
+    · refine ⟨radius s, Finset.mem_union_right _ (Finset.mem_union_right _ (by simp [s])), Or.inr ?_⟩
       intro t ht root
       have tx : t < x := lt_of_le_of_ne
         (le_of_not_gt (fun h => hhi ⟨t, Finset.mem_filter.mpr ⟨root,h⟩⟩))
         (fun eqn => hx (eqn ▸ root))
       exact (not_lt_of_ge ht.1) (lt_min tx (inside_radius s root).2)
-  · refine ⟨-radius s, Finset.mem_union_right _ (Finset.mem_union_right _ (by simp)), Or.inr ?_⟩
+  · refine ⟨-radius s, Finset.mem_union_right _ (Finset.mem_union_right _ (by simp [s])), Or.inr ?_⟩
     intro t ht root
     have xt : x < t := lt_of_le_of_ne
       (le_of_not_gt (fun h => hlo ⟨t, Finset.mem_filter.mpr ⟨root,h⟩⟩))
