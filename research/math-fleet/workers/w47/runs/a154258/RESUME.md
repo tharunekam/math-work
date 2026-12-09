@@ -1346,3 +1346,14 @@ Six new source modules at 884f37e42010e603924dd4eb99daebe4cbcf850a contain ninet
 The construction captures the two polynomial coordinate supports of an actual localized principal generator, reflects ideal equality through a normalized curve projection, realizes the finitely many coefficients in the actual integral closure of a finite field extension, and proves principality of the actual closed point product over its residue field. The actual normal-closure constructor then produces a finite Galois extension of the original ground field, its complete discrete valuation integral order, an injective local map from the preceding order and principality over the resulting actual residue field.
 
 All eleven modules remain native-pending. The owner is assembling simultaneous finite generic-point support and torsion specialization. The original Beal root and global RM and CM comparison remain open. The source package has been sent to the owner for adoption.
+
+
+## Actual Beal geometric torsion support at 2026-12-09 10:41:00 UTC
+
+The W47 assistance sources construct the actual ZMod torsion module, quadratic coefficient action, split residue quotient, and both split and inert no-invariant-line results. The coefficient package is recorded at 1a158d33b0679a1ef2248c17b68c1738281942ca. The split no-line source is 4af552a5f567faa0743e0b8dc754a8a647a42bf3.
+
+Geometric horizontal principal relations descend through an actual finite complete order and reduce on the closed fibre. The strengthened odd-torsion kernel starts with geometric affine principal-power input and recovers full affine principality. The exact two-module manifest is ab22d562afe95fc19027b35336d3f407d280ac99.
+
+Source 03a0b6819fb8ea0fed8e96ba5160f6370f5f243f constructs actual finite good representatives for arbitrary geometric affine torsion point divisors. It returns the concrete iterated integral closure, complete DVR and fraction-field structures, finite field and order, specified geometric embedding, full affine torsion, and equality with the original geometric class. Its manifest is f21c286db94c651b6bb0a05f3e5fb6d1db39e3c4.
+
+Every new module remains NATIVE_PENDING. The owner's actual injective torsion specialization is f3442e69de9a5545a4ce30271122c9cb644327dc. Continue with finite Galois enlargement over the original ground field, preserving the selected embedding and full reduction map. Intrinsic rank, trace, global real multiplication, and registered arithmetic and modularity obligations remain open.
