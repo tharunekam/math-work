@@ -13,6 +13,10 @@ arg.add_argument('kernel',type=Path);arg.add_argument('stage',type=Path)
 arg.add_argument('structural',type=Path);arg.add_argument('rank',type=int)
 arg.add_argument('--join',action='store_true',
     help='also check that the previous explicitly verified census proves coverage of every original family')
+arg.add_argument('--resume',action='store_true',
+    help='reuse only recorded successful builds with matching source, imported objects and output hashes')
+arg.add_argument('--memory-retries',type=int,default=0,
+    help='retry only externally killed compiler processes without diagnostics')
 args=arg.parse_args()
 stage=args.stage.resolve(); structural=args.structural.resolve(); kernel=args.kernel.resolve()
 info=json.loads((stage/f'indexed-rank-{args.rank}.json').read_bytes())
@@ -30,9 +34,31 @@ for name in modules:
           '-o',name+'.olean',name+'.lean']
     leanpath='.'+os.pathsep+str(structural)
     (stage/(name+'.command')).write_text('LEAN_PATH='+shlex.quote(leanpath)+' '+shlex.join(argv)+'\n')
-    with (stage/(name+'.stdout')).open('wb') as stdout,(stage/(name+'.stderr')).open('wb') as stderr:
-        rc=subprocess.run(argv,cwd=stage,env={**os.environ,'LEAN_PATH':leanpath},stdout=stdout,stderr=stderr).returncode
-    (stage/(name+'.exit')).write_text(str(rc)+'\n')
+    source=(stage/(name+'.lean')).read_bytes()
+    imports={}
+    for imp in re.findall(rb'^import (\w+)\s*$',source,re.M):
+        module=imp.decode()
+        candidate=stage/(module+'.olean')
+        if not candidate.exists():candidate=structural/(module+'.olean')
+        if candidate.exists():imports[module]=sha256(candidate.read_bytes()).hexdigest()
+    stamp=stage/(name+'.build.json')
+    binding={'version':version,'source':sha256(source).hexdigest(),'imports':imports}
+    def outputs():
+        return {ext:sha256((stage/(name+'.'+ext)).read_bytes()).hexdigest()
+                for ext in ['olean','exit','stdout','stderr']}
+    reuse=False
+    if args.resume and stamp.exists():
+        try:reuse=json.loads(stamp.read_text())=={'input':binding,'output':outputs()}
+        except FileNotFoundError:pass
+    if reuse:
+        rc=int((stage/(name+'.exit')).read_text())
+    else:
+        for attempt in range(args.memory_retries+1):
+            with (stage/(name+'.stdout')).open('wb') as stdout,(stage/(name+'.stderr')).open('wb') as stderr:
+                rc=subprocess.run(argv,cwd=stage,env={**os.environ,'LEAN_PATH':leanpath},stdout=stdout,stderr=stderr).returncode
+            (stage/(name+'.exit')).write_text(str(rc)+'\n')
+            if rc not in (-9,137) or any((stage/(name+'.'+ext)).stat().st_size for ext in ['stdout','stderr']):
+                break
     msgs=[json.loads(s) for s in (stage/(name+'.stdout')).read_text().splitlines()]
     if rc or (stage/(name+'.stderr')).stat().st_size:
         raise RuntimeError((name,rc,[(m['severity'],m['data'][:460]) for m in msgs[:3]]))
@@ -43,6 +69,8 @@ for name in modules:
         match=re.search(r'depends on axioms: \[([^\]]*)\]',msg['data'])
         assert ('does not depend on any axioms' in msg['data'] or
                 match and set(match[1].split(', '))<={'propext','Classical.choice','Quot.sound'})
+    if not reuse:
+        stamp.write_text(json.dumps({'input':binding,'output':outputs()},sort_keys=True)+'\n')
     results.append(dict(module=name,source_sha256=sha256((stage/(name+'.lean')).read_bytes()).hexdigest(),
                         audits=[row['data'] for row in msgs]))
     if expected: print(', '.join(expected),flush=True)
