@@ -49,7 +49,9 @@ theorem finite_complete_dvr {R C:Type*} [CommRing R] [IsDomain R] [IsDiscreteVal
     apply le_antisymm _ bot_le
     rw [←eq]
     exact IsLocalRing.le_maximalIdeal proper)
-  have:IsDiscreteValuationRing C:=((IsDiscreteValuationRing.TFAE C nf).out 2 0).mp inferInstance
+  have : IsDiscreteValuationRing C :=
+    ((IsDiscreteValuationRing.TFAE C nf).out 2 0).mp
+      (inferInstance : IsDedekindDomain C)
   obtain ⟨n,hn⟩:=exists_maximalIdeal_pow_eq_of_principal C
     (inferInstance:(IsLocalRing.maximalIdeal C).IsPrincipal) J nz
   have pos:0<n:=by

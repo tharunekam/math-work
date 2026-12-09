@@ -81,7 +81,7 @@ theorem registered_quintic_five_adic (y : ℤ)
     intro hd
     apply h₂₅
     have h := (PadicInt.pow_p_dvd_int_iff (p := 5) 2 (a ^ 5 - a)).mp
-      (by norm_num at hd ⊢ <;> simpa using hd)
+      (by norm_num at hd ⊢; simpa using hd)
     norm_num [a] at h ⊢
     exact h
   have hirr := kummer_quintic_irreducible (a : ℤ_[5])
@@ -107,7 +107,8 @@ theorem registered_quintic_rational (y : ℤ)
       (kummer_quintic_irreducible (-12*y) hp h₅ h₂₅)
   have coefficient_image :
       algebraMap ℤ ℚ (-12 * y) = -12 * (y : ℚ) := by
-    simp only [_root_.map_mul, _root_.map_neg, _root_.map_ofNat, _root_.map_intCast]
+    change ((-12 * y : ℤ) : ℚ) = -12 * (y : ℚ)
+    simp only [Int.cast_mul, Int.cast_neg, Int.cast_ofNat]
   rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
     coefficient_image] at hfield
   exact hfield

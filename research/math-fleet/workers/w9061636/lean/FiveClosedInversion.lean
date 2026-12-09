@@ -66,8 +66,8 @@ theorem inversion_curve_constant (a : k) :
   simp [inversionCurveMap, evaluateDoubleCover, evalPoint, doubleCoverMap, constantMap]
 
 theorem inversion_curve_injective : Function.Injective (inversionCurveMap k) := by
-  letI : IsDomain (doubleCover (branchPolynomial (0 : k))) :=
-    inferInstanceAs (IsDomain (CurveRing (0 : k)))
+  have : IsDomain (doubleCover (branchPolynomial (0 : k))) :=
+    NoZeroDivisors.to_isDomain (CurveRing (0 : k))
   let : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
   have original : Transcendental k (closedX k) :=
     fraction_abscissa_transcendental (F := ClosedFunctionField k)
@@ -77,8 +77,11 @@ theorem inversion_curve_injective : Function.Injective (inversionCurveMap k) := 
       original (neg_ne_zero.mpr one_ne_zero)
   apply evaluate_double_cover_injective (closedConstants k) (branchPolynomial (0 : k))
     (-1 / closedX k) (closedY k / closedX k ^ 3) (inverted_equation k)
-  simpa only [Polynomial.eval_map_algebraMap] using
-    (transcendental_iff_injective.mp reciprocal)
+  intro P Q equal
+  apply (transcendental_iff_injective.mp reciprocal)
+  change P.eval₂ (closedConstants k) (-1 / closedX k) =
+    Q.eval₂ (closedConstants k) (-1 / closedX k)
+  simpa only [Polynomial.eval_map] using equal
 
 /-- The reciprocal chart gives an actual homomorphism of the fraction field. -/
 def inversionHom : ClosedFunctionField k →+* ClosedFunctionField k :=

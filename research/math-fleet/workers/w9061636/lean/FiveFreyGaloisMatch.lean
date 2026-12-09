@@ -7,7 +7,7 @@ private theorem near_expansion {R : Type*} [CommRing R] (u b e : R) :
     (b+5*e)^6+50*u*(b+5*e)^3-b^5*(b+5*e)+125*u^2 =
       25*(2*u*b^3+b^5*e+5*(BealCM.clusteredError u b).eval e) := by
   simp [BealCM.clusteredError]
-  <;> ring
+  ring
 
 /-- The same Kummer centre determines the Hensel root uniquely. Cancelling
 25 in the sextic and reducing the linear coefficient b^5 shows the difference
@@ -30,9 +30,12 @@ theorem unique_frey_match {R k : Type*} [CommRing R] [IsDomain R] [Field k] [Cha
   have hdiv : (e-f)*(b^5+5*v)=0 := by linear_combination hr'-hs'-5*hv
   have nonzero : b^5+5*v≠0 := by
     intro hx
-    have hi := congrArg red hx
+    have hi : red b ^ 5 + (5 : k) * red v = 0 := by
+      simpa only [_root_.map_add, _root_.map_pow, _root_.map_mul,
+        _root_.map_ofNat, _root_.map_zero] using congrArg red hx
     have hchar : (5:k)=0 := CharP.cast_eq_zero k 5
-    simpa [hchar,hb] using hi
+    rw [hchar, zero_mul, add_zero] at hi
+    exact pow_ne_zero 5 hb hi
   have eq := sub_eq_zero.mp ((mul_eq_zero.mp hdiv).resolve_right nonzero)
   rw [rform,sform,eq]
 
@@ -45,8 +48,12 @@ theorem galois_frey_match {R k : Type*} [CommRing R] [IsDomain R] [Field k] [Cha
     (hFr : r^6+50*u*r^3-a*r+125*u^2=0) (hFs : s^6+50*u*s^3-a*s+125*u^2=0) : σ r=s := by
   have hp : (σ b)^5=a := by rw [←map_pow,hpow,ha]
   refine unique_frey_match red u (σ b) (σ r) s h₅ hb ?_ hs ?_ ?_
-  · have hd := map_dvd (σ : R→+*R) hr
-    simpa only [map_sub,map_ofNat] using hd
+  · obtain ⟨w, hw⟩ := hr
+    refine ⟨σ w, ?_⟩
+    calc
+      σ r - σ b = σ (r - b) := (_root_.map_sub σ r b).symm
+      _ = σ (5 * w) := congrArg σ hw
+      _ = 5 * σ w := by rw [_root_.map_mul, _root_.map_ofNat]
   · have he := congrArg σ hFr
     simpa only [map_add,map_sub,map_pow,map_mul,map_ofNat,map_zero,hf,ha,hp] using he
   · simpa only [hp] using hFs
