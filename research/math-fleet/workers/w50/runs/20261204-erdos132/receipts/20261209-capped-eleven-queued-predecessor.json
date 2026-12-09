@@ -1,0 +1,73 @@
+{
+  "recordedAtUtc": "2026-12-09T10:51:41.135Z",
+  "scope": "Owned capped-eleven and twelve-site native workflow concurrency recovery",
+  "workflow": ".github/workflows/w50-capped-eleven-native-closure.yml",
+  "concurrencyGroup": "w50-complete-capped-eleven",
+  "blockedSuccessor": {
+    "run": 48256830287,
+    "source": "c711312ecd538c69e3638c9eb289f66d309773ba",
+    "status": "pending"
+  },
+  "predecessor": {
+    "run": 48101838895,
+    "source": "ba58792d81da6a8272dd588e7e9c46957e62bf2d",
+    "jobs": [
+      {
+        "id": 147602946117,
+        "name": "render",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147602946477,
+        "name": "basis",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 148064157774,
+        "name": "roots (0)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148064157778,
+        "name": "roots (1)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148064157803,
+        "name": "roots (2)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "verifiedPartialModules": 567,
+    "remainingQueuedJobs": [
+      148064157774,
+      148064157778,
+      148064157803
+    ],
+    "artifact": 16250169773,
+    "diagnostic": "SevenDirectWordIndex references the old DirectSixNormalization.Normal name. The original full basis ended with exit1.",
+    "repair": "fc08e2e26b0bb3c47793ac0a7d76ddb346f586aa"
+  },
+  "policyChange": {
+    "from": "cancel-in-progress: false",
+    "to": "cancel-in-progress: true",
+    "downstreamCondition": "!cancelled()",
+    "activePredecessorJobsAtInspection": 0
+  },
+  "otherCurrentPolicies": {
+    "uncappedEleven": {
+      "group": "w50-uncapped-eleven-complete-windows-latest",
+      "cancelInProgress": true
+    },
+    "compactTwelve": {
+      "group": "w50-compact-twelve-canonical-windows-2022-six-pin-counts",
+      "cancelInProgress": true
+    }
+  },
+  "result": "Pending dispatch of the repaired concurrency policy"
+}
