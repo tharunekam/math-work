@@ -7,8 +7,9 @@ Canonical destination `lefttosolve2/open-math-agents:main`. Source `tharunekam:b
 Recheck current priority, acquire the publishing lease on this branch, and open the single batch using the [exact title](upstream-title.txt) and [body](upstream-body.md). If an earlier filing appears, preserve its priority and update the tracker. If GitHub times out, inspect open PRs for this head before another attempt.
 
 ```bash
-gh pr create --repo lefttosolve2/open-math-agents --base main \\
-  --head tharunekam:batch/erdos1052-three-registered11-d20f94 \\
-  --title "$(cat verification/erdos1052/registered11-a091/session-d20f94/upstream-title.txt)" \\
-  --body-file verification/erdos1052/registered11-a091/session-d20f94/upstream-body.md
+packet=verification/erdos1052/registered11-a091/session-d20f94
+batch_title=$(cat "$packet/upstream-title.txt")
+gh pr create --repo lefttosolve2/open-math-agents --base main --head tharunekam:batch/erdos1052-three-registered11-d20f94 --title "$batch_title" --body-file "$packet/upstream-body.md"
 ```
+
+The command was executed with a local argument recorder to verify all arguments, the literal batch title, and the exact body file. [Source-bound priority refresh](live-clearance.json).
