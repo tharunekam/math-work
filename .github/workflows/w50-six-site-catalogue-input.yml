@@ -1,0 +1,35 @@
+name: W50 six-site catalogue input
+on:
+  workflow_dispatch:
+  push:
+    branches: ["research/math-fleet/w50"]
+    paths:
+      - ".github/workflows/w50-six-site-catalogue-input.yml"
+      - "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/six-catalogue-release.py"
+permissions:
+  contents: write
+concurrency:
+  group: w50-six-site-catalogue-input
+  cancel-in-progress: false
+jobs:
+  integer-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/math-fleet/w50
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/six-catalogue-release.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/six-catalogue-release/
+      - name: Download, index, and verify every pinned certificate
+        run: python "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/six-catalogue-release.py" --workers 3 --publish
+      - name: Preserve the complete index and checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w50-six-site-catalogue-input-${{ github.run_id }}
+          path: "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/six-catalogue-release"
+          if-no-files-found: warn
