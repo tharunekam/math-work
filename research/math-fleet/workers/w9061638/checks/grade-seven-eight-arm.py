@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -179,6 +180,61 @@ def verify_environment():
     return record
 
 
+
+def import_build_timeout(official, verdict, receipt):
+    if official["exit_status"] != 2 or verdict.get("verdict") != "fault":
+        return False
+    if not verdict.get("reason", "").startswith("could not build imported module "):
+        return False
+    if re.search(r"(?im)^\s*(?:error:|[^\n]*:\d+:\d+:\s*error:)", verdict.get("log", "")):
+        return False
+    stderr = (receipt / official["stderr"]).read_text(errors="replace")
+    timing = re.search(r"(?:^|[ \t])build=([0-9]+(?:\.[0-9]+)?)", stderr)
+    return timing is not None and float(timing.group(1)) >= 1190
+
+
+def official_with_import_recovery(candidate, receipt, environment):
+    attempts = []
+    warmups = []
+    for attempt in (1, 2):
+        verdict_path = receipt / f"verdict-{attempt}.json"
+        official = captured(
+            ["bash", "tools/check.sh", candidate["target_path"], str(verdict_path)],
+            CHECKER, receipt, f"official-{attempt}", environment
+        )
+        official["environment"] = {
+            "OMA_FC": str(PROJECT), "OMA_CHECK_GIT_SOURCE": "1"
+        }
+        write_json(receipt / f"official-{attempt}.command.json", official)
+        verdict = json.loads(verdict_path.read_text()) if verdict_path.exists() else {}
+        attempts.append({"command": official, "verdict": verdict})
+        if attempt == 2 or not import_build_timeout(official, verdict, receipt):
+            break
+        lint = json.loads((receipt / "lint.stdout").read_text())
+        module = lint["imports"]
+        assert verdict["reason"] == f"could not build imported module {module}"
+        warmup = captured(
+            ["timeout", "3600", "lake", "build", module],
+            PROJECT, receipt, f"warm-imports-{attempt}", environment
+        )
+        warmups.append(warmup)
+        write_json(receipt / "import-recovery.json", {
+            "reason": "canonical imported-module build exceeded its 1200-second window",
+            "module": module,
+            "formal_commit": FORMAL,
+            "attempts": attempts,
+            "warmups": warmups,
+        })
+        if warmup["exit_status"] != 0:
+            break
+    write_json(receipt / "official.command.json", official)
+    write_json(receipt / "verdict.json", verdict)
+    write_json(receipt / "official-attempts.json", {
+        "attempts": attempts, "warmups": warmups
+    })
+    return official, verdict, attempts, warmups
+
+
 def verify():
     environment_receipt = verify_environment()
     environment = dict(os.environ, OMA_FC=str(PROJECT), OMA_CHECK_GIT_SOURCE="1")
@@ -187,12 +243,9 @@ def verify():
         receipt = RESULTS / candidate["name"]
         target = CHECKER / candidate["target_path"]
         assert sha256(target) == candidate["sha256"]
-        verdict_path = receipt / "verdict.json"
-        command = ["bash", "tools/check.sh", candidate["target_path"], str(verdict_path)]
-        official = captured(command, CHECKER, receipt, "official", environment)
-        official["environment"] = {"OMA_FC": str(PROJECT), "OMA_CHECK_GIT_SOURCE": "1"}
-        write_json(receipt / "official.command.json", official)
-        verdict = json.loads(verdict_path.read_text()) if verdict_path.exists() else {}
+        official, verdict, attempts, warmups = official_with_import_recovery(
+            candidate, receipt, environment
+        )
         accepted = official["exit_status"] == 0 and verdict.get("verdict") == "accepted"
         accepted = accepted and set(verdict.get("axioms", [])) <= STANDARD_AXIOMS
         summary = {
@@ -201,6 +254,8 @@ def verify():
             "workflow_commit": os.environ["GITHUB_SHA"],
             "lean_version": environment_receipt["lean_version"],
             "official": official,
+            "official_attempts": attempts,
+            "import_warmups": warmups,
             "verdict": verdict,
             "accepted": bool(accepted),
             "clean_diagnostics": False,
@@ -210,7 +265,7 @@ def verify():
             shutil.copyfile(target, standalone)
             assert sha256(standalone) == candidate["sha256"]
             diagnostic = captured(
-                ["lake", "env", "lean", "--json", candidate["standalone"]],
+                ["timeout", "1800", "lake", "env", "lean", "--json", candidate["standalone"]],
                 PROJECT, receipt, "standalone", environment
             )
             messages = []
