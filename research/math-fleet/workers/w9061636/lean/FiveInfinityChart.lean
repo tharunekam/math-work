@@ -49,7 +49,7 @@ theorem infinity_ramification {k : Type*} [Field k] (ν : AddValuation k (WithTo
   have hpow : 0<ν(t^4) := by rw [ν.map_pow]; exact nsmul_pos ht (by decide)
   have hprod : 0<ν(t^4*(c*t-1)) := by rw [ν.map_mul]; exact add_pos_of_pos_of_nonneg hpow hn
   have hu : ν(1+t^4*(c*t-1))=0 := by
-    rw [ν.map_add_eq_of_lt_right (by simpa using hprod),ν.map_one]
+    rw [ν.map_add_eq_of_lt_left (by simpa using hprod),ν.map_one]
   have hv := congrArg ν (infinity_relation c t s hh)
   rw [ν.map_pow,ν.map_mul,hs,hu,add_zero] at hv
   simpa using hv.symm
