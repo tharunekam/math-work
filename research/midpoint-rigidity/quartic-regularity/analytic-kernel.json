@@ -1,0 +1,81 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "a05ec920f25796f3d18ba2680489a7f2f789fdc11de37a8201e3543edf0dc593",
+  "setup_sha256": "dd50273f374d83f9ddb35720f3b9e9d7aa041cd3acb0b05377218666b4fc1ff9",
+  "declarations": [
+    "MidpointRegularFiber.constant_of_regular_value",
+    "MidpointRegularFiber.constant_of_injective_symbol"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--setup=setup.json",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "RegularFiberRigidity.olean",
+        "RegularFiberRigidity.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "--setup=audit-setup.json",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditRegularFiberRigidity.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "'MidpointRegularFiber.constant_of_regular_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MidpointRegularFiber.constant_of_injective_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "--setup=replay-setup.json",
+        "-j1",
+        "-DwarningAsError=true",
+        "--run",
+        "ReplayAudit.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "Kernel replay accepted both target theorem bodies.\n"
+    }
+  ],
+  "olean_sha256": "053178d0891aa4d17244cea42a4f126a0817dc7d3a99f27db052b74645683ecc",
+  "axiom_audit": "accepted",
+  "recovery_attempts": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--run",
+        "ReplayAudit.lean"
+      ],
+      "exit": 1,
+      "stdout_stderr": "ReplayAudit.lean:6:0: error: failed to open file '/workspace/scratch/ab85b1765295/lean-local/lean-4.33.1-linux/lib/lean/Lean/Environment.olean.private': No such file or directory\n"
+    }
+  ],
+  "source_git_blob_sha1": "8614e5770f892edaf29a3a2cb36dde5185f75b21",
+  "compiled_artifacts_sha256": {
+    "RegularFiberRigidity.ir": "04c38d0dedcb90a426c9bc461aaedc0c4d58d35e2f16d7af81099ad5745bc4ea",
+    "RegularFiberRigidity.ir.sig": "55dd9e9f33fd8e5540e83db5140d5e6105a7ee8f59914fe0e30679473d7ded24",
+    "RegularFiberRigidity.olean": "053178d0891aa4d17244cea42a4f126a0817dc7d3a99f27db052b74645683ecc",
+    "RegularFiberRigidity.olean.private": "a3c2839106d4060f2dec6c7e049d3b35115efefde9853f9dbeabacdb4496540c",
+    "RegularFiberRigidity.olean.server": "fddb009040384fffa9ddb906eb6ab96f62330f0dd85322eee950cca0d08430b9"
+  },
+  "kernel_replay": "accepted",
+  "replay_method": "Proof bodies were loaded from the actual private compilation part, explicitly identified as theorem declarations, and replayed using Lean.Environment.replay at trust level zero. Dependency loading used Lean 4.33.1 public module artifacts. The stock leanchecker binary has a separate default import mode.",
+  "replay_driver_sha256": "ba61b880d5b61e67776a8fadc0286a59c235423917a216252c162f4dd55bbbe1",
+  "official_leanchecker_source_sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f",
+  "audit_source_sha256": "b47db575720a52fb97edd4700de7cdda53adcb1b7d02f8ac61e31aa9fc518232",
+  "auxiliary_setup_sha256": {
+    "audit-setup.json": "87b276c206204eea0cb116790411c6bff20dad92f90b18b0d5bd1408eb4683f4",
+    "replay-setup.json": "a215ecd82585ec4fc52c7ed6118b88d94b9df185796427f93b03b61116441ad4"
+  },
+  "completed_utc": "2026-12-09T04:33:35.220929+00:00"
+}
