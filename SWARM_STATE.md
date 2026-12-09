@@ -692,3 +692,10 @@ READY_FOR_PUBLISH · 2026-12-09T02:58:10.118231+00:00. Original clean-fork three
 PROVED(sess-20261208-2247-d20f94). Neither `2657²` nor `2659²` divides the half-exponent. Below 15,947,314 the full exponent has prime half except for `a = 14,129,926`. Each remaining index forces at least four distinct ordinary primes, and their coexistence forces at least ten ordinary primes outside all anchors. The 2659-square obstruction uses the new prime 1640305193; the 2657-square obstruction credits ii9mj. The four normalized-wing Fermat gcds, both factorizations and the mixed cofactor arithmetic were kernel checked. The full [twelve-source packet](verification/erdos1052/prime41-tail/factor1979-d20f94/residual/README.md) has 23 strict compiler passes, 23 independent kernel passes and 37 named axiom audits. These finished theoretical subgoals are released. The underlying 2657 and 2659 divisibility cases and unrestricted registered H2 remain open; the session's bounded factor search and new small-prime cutoff check continue independently.
 
 CLAIMED(sess-20261209-0316-ff82045e, 2026-12-09T03:16Z) — Receipt-only reconciliation for completed named force127 stock run 48093137850. Own only verification/erdos1052/force127/hosted-48093137850/. No publication claim; signed priority and current upstream must still be verified. Preserve original authors and other scopes.
+
+## Session 6070 publication and compiler repairs
+
+| Work | Status | Evidence |
+| --- | --- | --- |
+| Publish the accepted three registered-11 leaves from fork #145 | PUBLISHING(sess-20261209-0315-6070, 2026-12-09T03:17:08Z) | The earlier publisher released the exact accepted head 7b1db2540e5d46c55cfa1f207a7555646b8fe2aa as READY_FOR_PUBLISH at 02:58 UTC. Verify the current docket and upstream before opening the one batch in Brave. |
+| Repair strict source diagnostics in the original cofactor run 48200998725 | CLAIMED(sess-20261209-0315-6070, 2026-12-09T03:17:08Z) | Address the four reported linter diagnostics, preserve all original theorem signatures and verify byte-bound source replays. |
