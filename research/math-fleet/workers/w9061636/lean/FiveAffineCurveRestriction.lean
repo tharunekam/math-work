@@ -53,8 +53,8 @@ theorem ring_action_of_range_stability
       invFun := fun z => ⟨Phi.symm z, backward z z.property⟩
       left_inv := fun z => Subtype.ext (Phi.symm_apply_apply z)
       right_inv := fun z => Subtype.ext (Phi.apply_symm_apply z)
-      map_mul' := fun z w => Subtype.ext (map_mul Phi z w)
-      map_add' := fun z w => Subtype.ext (map_add Phi z w) }
+      map_mul' := fun z w => Subtype.ext (map_mul Phi (z : F) (w : F))
+      map_add' := fun z w => Subtype.ext (map_add Phi (z : F) (w : F)) }
   let alpha := e.trans (beta.trans e.symm)
   have backwards (z : S) : j (e.symm z) = (z : F) :=
     congrArg Subtype.val (e.apply_symm_apply z)

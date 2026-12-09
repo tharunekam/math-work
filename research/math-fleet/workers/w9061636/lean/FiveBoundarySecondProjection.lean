@@ -67,8 +67,11 @@ theorem boundary_second_coordinates_integral
     simpa only [map_ofNat] using four
   have equation :
       (4 * U ^ 2) * z ^ 2 + (linear : L) * z + (constant : L) = 0 := by
-    simpa only [correspondence, linear, constant, C, boundaryCoefficientMap,
-      u, v, Subtype.coe_mk] using relation
+    change (4 * U ^ 2) * z ^ 2 +
+      (-(c r + 1) * V + (c r - 3) * U ^ 3 + (c r + 5) * c A) * z +
+      ((c r - 1) * U * V + (c r - 1) * U ^ 4 + (3 * c r + 5) * c A * U) = 0
+    dsimp only [correspondence] at relation
+    linear_combination relation
   have regularZ : 0 ≤ nu z :=
     quadratic_root_nonnegative nu (4 * U ^ 2) (linear : L) (constant : L) z
       leading linear.property constant.property equation
