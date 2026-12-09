@@ -70,7 +70,8 @@ private theorem row_order {k e i i' j j' : ℕ} (hi : i < i') (hj : j < k) (he :
   have positive : 0 < Nat.fib (t+1) := Nat.fib_pos.mpr (by omega)
   have small : Nat.fib t ^ 2 < Nat.fib (2*t+1) := by
     rw [Nat.fib_two_mul_add_one]
-    nlinarith [Nat.mul_self_pos.mpr positive]
+    have square_pos : 0 < Nat.fib (t+1)^2 := pow_pos positive 2
+    omega
   have idx : 2*t+1 ≤ s+1 := by dsimp [t,s,squaredIndex,ordinaryIndex]; omega
   have next : s+2 ≤ ordinaryIndex k i' := by dsimp [s,ordinaryIndex]; omega
   calc
