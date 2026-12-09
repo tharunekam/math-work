@@ -40,9 +40,8 @@ private theorem padded_base (points : List Nat) (old : Nat → Nat) (base : List
   rw [zeros] at split
   exact split.trans (nonzero.symm.append (List.Perm.refl _))
 
-/-- Any eight-line registered geometry after choosing a six-clique enters
-the two-step marking search over the exact list of viable six-line bases. -/
-theorem registered_eight_extensions (points : List Nat) (inc : Nat → Nat → Bool)
+/-- Recover the exact six-clique seed, including its physical incidence multiset and cost. -/
+theorem registered_six_seed (points : List Nat) (inc : Nat → Nat → Bool)
     (seventh eighth : Nat → Bool) (distinct : points.Nodup) (thirteen : points.length=13)
     (meet : ∀ i j : Nat,i<j → j<6 → ∃ p∈points,inc i p=true ∧ inc j p=true)
     (linear : ∀ i j : Nat,i<j → j<6 → ∀ x∈points,∀ y∈points,
@@ -52,8 +51,10 @@ theorem registered_eight_extensions (points : List Nat) (inc : Nat → Nat → B
     (s8 : 3≤points.countP eighth ∧ points.countP eighth≤5)
     (budget : ((earlierSizes points inc).map cost).sum+cost (points.countP seventh)+
       cost (points.countP eighth)≤23) :
-    ∃ base∈sixBases, ∃ mid∈markings 64 base, ∃ last∈markings 128 mid,
-      (points.map fun p => promote (promote (signature inc p) 64 (seventh p)) 128 (eighth p)).Perm last := by
+    ∃ core counts,core∈cores ∧ counts∈privateChoices (degrees core) ∧
+      (baseSites core counts).length≤13 ∧ spentCost core counts+4≤23 ∧
+      (baseSites core counts).Perm (occupiedBase points (signature inc)) ∧
+      spentCost core counts=((earlierSizes points inc).map cost).sum := by
   let old:=signature inc
   let occupied:=occupiedBase points old
   let low:=occupied.filter (fun x => !(decide (x∈highSites)))
@@ -88,6 +89,25 @@ theorem registered_eight_extensions (points : List Nat) (inc : Nat → Nat → B
     rw [reduced.length_eq]
     have h:= List.length_filter_le (fun x : Nat => x!=0) (points.map old)
     simpa [occupied,occupiedBase,thirteen] using h
+  exact ⟨core,counts,found,priv,countLe,reserve,reduced,costEq⟩
+
+/-- Any eight-line registered geometry after choosing a six-clique enters
+the two-step marking search over the exact list of viable six-line bases. -/
+theorem registered_eight_extensions (points : List Nat) (inc : Nat → Nat → Bool)
+    (seventh eighth : Nat → Bool) (distinct : points.Nodup) (thirteen : points.length=13)
+    (meet : ∀ i j : Nat,i<j → j<6 → ∃ p∈points,inc i p=true ∧ inc j p=true)
+    (linear : ∀ i j : Nat,i<j → j<6 → ∀ x∈points,∀ y∈points,
+      inc i x=true → inc j x=true → inc i y=true → inc j y=true → x=y)
+    (early : ∀ i : Fin 6,3≤points.countP (inc i.val) ∧ points.countP (inc i.val)≤5)
+    (s7 : 3≤points.countP seventh ∧ points.countP seventh≤5)
+    (s8 : 3≤points.countP eighth ∧ points.countP eighth≤5)
+    (budget : ((earlierSizes points inc).map cost).sum+cost (points.countP seventh)+
+      cost (points.countP eighth)≤23) :
+    ∃ base∈sixBases, ∃ mid∈markings 64 base, ∃ last∈markings 128 mid,
+      (points.map fun p => promote (promote (signature inc p) 64 (seventh p)) 128 (eighth p)).Perm last := by
+  let old:=signature inc
+  obtain ⟨core,counts,found,priv,countLe,reserve,reduced,_⟩:=
+    registered_six_seed points inc seventh eighth distinct thirteen meet linear early s7 s8 budget
   let base:=(baseSites core counts)++List.replicate (13-(baseSites core counts).length) 0
   have enumerate : base∈sixBases := by
     apply List.mem_flatMap.mpr
