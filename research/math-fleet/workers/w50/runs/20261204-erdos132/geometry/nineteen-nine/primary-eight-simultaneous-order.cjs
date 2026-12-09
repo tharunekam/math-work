@@ -1,8 +1,8 @@
 'use strict';
 const {graphOrbits,coverAtMost}=require('./diameter-blocks.cjs');
 const pop=x=>{let k=0;for(;x;x&=x-1)k++;return k;};
-function setup(){
- const graphs=graphOrbits(10,8,10).map((e,i)=>({i,e})).filter(v=>v.i!==197&&coverAtMost(v.e,5)&&!coverAtMost(v.e,4)).map(({i,e})=>{let a=Array(10).fill(0);for(const [j,k]of e){a[j]|=1<<k;a[k]|=1<<j;} return {i,a,deg:a.map(pop)};});
+function setup(excluded=[197]){
+ const graphs=graphOrbits(10,8,10).map((e,i)=>({i,e})).filter(v=>!excluded.includes(v.i)&&coverAtMost(v.e,5)&&!coverAtMost(v.e,4)).map(({i,e})=>{let a=Array(10).fill(0);for(const [j,k]of e){a[j]|=1<<k;a[k]|=1<<j;} return {i,a,deg:a.map(pop)};});
  function allOrders(g,labels){const n=g.length,deg=g.map(pop),out=new Map();for(const h of graphs){
   if(deg.slice().sort().join()!==h.deg.slice().sort().join())continue;
   const options=deg.map(d=>h.deg.flatMap((v,j)=>v===d?[j]:[])),seq=Array.from({length:n},(_,j)=>j).sort((a,b)=>options[a].length-options[b].length||deg[b]-deg[a]),m=[];

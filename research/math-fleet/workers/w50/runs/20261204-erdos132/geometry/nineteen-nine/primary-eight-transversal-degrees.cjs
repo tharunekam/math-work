@@ -10,9 +10,9 @@ function forestKey(A){const seen=new Set(),keys=[];let count=0;
   function rooted(v,p){return '('+bits(A[v],A.length).filter(j=>j!==p).map(j=>rooted(j,v)).sort().join('')+')';}
   keys.push(component.map(v=>rooted(v,-1)).sort()[0]);
  }return {id:keys.sort().join('|'),count};}
-function table(){
+function table(excluded=[197]){
  const data=Array.from({length:64},()=>new Map()),oldPairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
- const shapes=graphOrbits(10,8,10).map((e,i)=>({i,e})).filter(x=>x.i!==197&&!coverAtMost(x.e,4)&&coverAtMost(x.e,5));
+ const shapes=graphOrbits(10,8,10).map((e,i)=>({i,e})).filter(x=>!excluded.includes(x.i)&&!coverAtMost(x.e,4)&&coverAtMost(x.e,5));
  for(const {e,i} of shapes){let adj=Array(10).fill(0);for(const [a,b]of e){adj[a]|=1<<b;adj[b]|=1<<a;}
   for(let sites=0;sites<1024;sites++){const ids=bits(sites,10),r=ids.length;if(r>4)continue;
    const F=forestKey(adj.map((a,j)=>(sites>>j&1)?0:a&~sites));if(!F||!F.count)continue;

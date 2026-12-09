@@ -8,9 +8,9 @@ function permutationsAgree(g,h){
   if(ok){map[u]=v;if(assign(k+1,used|1<<v))return true;}
  }return false;}return assign(0,0);
 }
-function setup(){
+function setup(excluded=[197]){
  const {graphOrbits,coverAtMost}=require('./diameter-blocks.cjs');const n=10;
- const family=graphOrbits(n,8,n).map((e,i)=>({e,i})).filter(r=>r.i!==197&&coverAtMost(r.e,5)&&!coverAtMost(r.e,4)).map(({i,e})=>{
+ const family=graphOrbits(n,8,n).map((e,i)=>({e,i})).filter(r=>!excluded.includes(r.i)&&coverAtMost(r.e,5)&&!coverAtMost(r.e,4)).map(({i,e})=>{
   const g=Array(n).fill(0);for(const [a,b] of e){g[a]|=1<<b;g[b]|=1<<a;}return {i,g};});
  const T=Array.from({length:16},(_,j)=>j|((15^j)<<4)),pop=x=>{let n=0;for(;x;x&=x-1)n++;return n;};
  const cache=new Map();function allowable(g){let key=g.join(',');if(cache.has(key))return cache.get(key);let f=family.filter(q=>permutationsAgree(g,q.g)).map(r=>r.i);cache.set(key,f);return f;}
