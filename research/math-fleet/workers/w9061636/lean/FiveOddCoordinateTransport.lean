@@ -91,7 +91,15 @@ theorem tame_coordinates (σ : F ≃+* F) (z i L x v : F)
 theorem reduced_wild (X Y : F) :
     (1 : F) * (-1) * X / (-1 - 1 * X) = X / (1 + X) ∧
     (-1 : F) ^ 2 * (-1) * Y / (-1 - 1 * X) ^ 3 = Y / (1 + X) ^ 3 := by
-  constructor <;> ring_nf
+  by_cases h : 1 + X = 0
+  · have he : X = -1 := by linear_combination h
+    subst X
+    simp
+  · have hn : (-1 : F) - 1 * X ≠ 0 := by
+      intro he
+      apply h
+      linear_combination -he
+    constructor <;> field_simp <;> ring
 
 /-- Reduction of the tame formula at L = σL = -1 and z = 1. -/
 theorem reduced_tame (i X Y : F) :
