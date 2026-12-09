@@ -1,0 +1,131 @@
+name: Verify the one-file 8191 submission branch
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-forced8191-clean.yml
+      - verification/erdos1052/prime41-8191/check-clean.py
+      - verification/erdos1052/prime41-8191/clean-input.json
+
+permissions:
+  contents: read
+
+jobs:
+  forced-8191:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+      MSYSTEM: MSYS
+      CHERE_INVOKING: '1'
+    steps:
+      - name: Preserve exact source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/four-registered-stock/run.py
+            /verification/erdos1052/prime41-8191/clean-input.json
+            /verification/erdos1052/prime41-8191/check-clean.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: '8067e130b577cab7f56ec9353ae7bbc1c494ca1a'
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H1.lean
+            /data/
+            /tools/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Windows Lean release and Mathlib cache
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install the official checker's POSIX utilities
+        run: |
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore compiled Formal Conjectures dependencies
+        id: restore-fc
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formal/.lake/build
+          key: forced-8191-winlatest-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
+      - name: Verify the checker and build the shared Formal Conjectures module
+        id: warm
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/check-clean.py warm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: forced-8191-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/common/
+            result/platform.json
+            result/cache.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Run the original stock checker for h1
+        id: h1
+        if: ${{ !cancelled() && steps.warm.outcome == 'success' }}
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/check-clean.py case h1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.h1.outcome != 'skipped' }}
+        with:
+          name: forced-8191-clean-verdict-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/clean/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save compiled Formal Conjectures dependencies for subsequent checks
+        if: ${{ always() && steps.warm.outcome == 'success' && steps.restore-fc.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formal/.lake/build
+          key: forced-8191-winlatest-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
