@@ -1,0 +1,80 @@
+name: Check W50 real observer localization
+'on':
+  push:
+    branches: ['research/math-fleet/w50']
+    paths:
+      - '.github/workflows/w50-real-observer-localization.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/TwoCircleRecovery.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      SOURCE: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          mkdir ../results
+          lean --version | tee ../results/lean-version.txt
+          test "$(uname -m)" = arm64
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Verify both real circle branches and the finite pin count
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          cp "../worker/$SOURCE/TwoCircleRecovery.lean" .
+          echo "$GITHUB_SHA" > ../results/worker-commit.txt
+          shasum -a 256 TwoCircleRecovery.lean > ../results/source.sha256
+          echo 'lake env lean -DwarningAsError=true TwoCircleRecovery.lean' > ../results/command.txt
+          lake env lean -DwarningAsError=true TwoCircleRecovery.lean 2>&1 | tee ../results/lean.log
+          echo 0 > ../results/exit-status.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path("../results/lean.log").read_text()
+          for name in ["three_equal_or_two_outside","circle_coordinates","signed_radical","norm_pos"]:
+              assert "Erdos132.TwoCircleRecovery." + name in s
+          import re
+          for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s):
+              assert set(x.strip() for x in group.split(",")) <= {"propext", "Quot.sound", "Classical.choice"}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-real-observer-${{ github.run_id }}
+          path: results/
+          retention-days: 30
