@@ -11,7 +11,7 @@ def upper (i : Fin 11) : ℕ :=
     52947359934592422422045, 497808175970941461312609,
     6764261324039879014442009, 58230191320850426443427939,
     1918481460488968448250429329, 10554943949396025018696859470,
-    1546016031123787394331698024564, 5242673645371019522913412196109] i
+    1110055959730226301023786976420, 5242673645371019522913412196109] i
 
 theorem upper_family (i : Fin 11) :
     a (i.val + 24) ≤ upper i ∧ base (i.val + 24) ≤ upper i + 1 := by
@@ -25,7 +25,7 @@ theorem upper_family (i : Fin 11) :
   · exact WilsonExpandedWitnesses.improved_upper_exact_30.2
   · exact WilsonExpandedWitnesses.sharper_upper_exact_31.2
   · exact WilsonNewTable.upper_exact_32.2
-  · exact WilsonExpandedWitnesses.improved_upper_exact_33.2
+  · exact WilsonExpandedWitnesses.sharper_upper_exact_33.2
   · exact WilsonExpandedWitnesses.sharper_upper_exact_34.2
 
 /-- Every index beyond an explicit upper witness has the exact earlier
