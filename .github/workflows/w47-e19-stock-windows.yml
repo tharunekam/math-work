@@ -33,7 +33,7 @@ jobs:
           grep -F 'GNU coreutils' results/gnu-timeout.txt
           python --version | tee results/python-version.txt
           cat > results/windows-stock-env.bash <<'SH'
-          python3() { python "$@"; }
+          python3() { python -X utf8 "$@"; }
           pwd() { cygpath -m "$(builtin pwd "$@")"; }
           timeout() { /usr/bin/timeout.exe "$@"; }
           export -f python3 pwd timeout
