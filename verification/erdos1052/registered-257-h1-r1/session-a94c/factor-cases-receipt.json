@@ -1,0 +1,80 @@
+{
+  "source": "FactorCases.lean",
+  "sha256": "ed74b904060ac178eee5f7479db61808ab25905da325c6034be05d1b4e723803",
+  "compile_scope": "narrow Mathlib imports",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "declaration": "Level19Cofactor.factor_cases_of_squarefree",
+  "started_utc": "2026-12-09T06:24:26.982262+00:00",
+  "stages": {
+    "compiler": {
+      "command": [
+        "nice",
+        "-n",
+        "15",
+        "ionice",
+        "-c",
+        "3",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--root=.",
+        "-o",
+        "FactorCases.olean",
+        "FactorCases.lean"
+      ],
+      "stdin": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 1.88
+    },
+    "axioms": {
+      "command": [
+        "nice",
+        "-n",
+        "15",
+        "ionice",
+        "-c",
+        "3",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import FactorCases\n#print axioms Level19Cofactor.factor_cases_of_squarefree\n",
+      "exit": 0,
+      "stdout": "'Level19Cofactor.factor_cases_of_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds": 1.663
+    },
+    "kernel": {
+      "command": [
+        "nice",
+        "-n",
+        "15",
+        "ionice",
+        "-c",
+        "3",
+        "leanchecker",
+        "-v",
+        "FactorCases"
+      ],
+      "stdin": null,
+      "exit": 0,
+      "stdout": "replaying FactorCases\n",
+      "stderr": "",
+      "elapsed_seconds": 3.829
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified": true,
+  "finished_utc": "2026-12-09T06:24:34.357690+00:00",
+  "object_sha256": "da077069ab72033ae8750190434154a04ae5c1f131676b515bf7633ef8472207"
+}
