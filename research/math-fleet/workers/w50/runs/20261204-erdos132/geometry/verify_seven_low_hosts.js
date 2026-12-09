@@ -230,16 +230,18 @@ function heptagonScale(R){
   }
   return {identityTripleMatches:maps.length,extraScalePolynomials:[...keys]};
 }
-function octagonScale(R){
+function octagonScale(R,steps=[1,2,3,4]){
   const {one,root,scale,plus,minus,gcd,without,pack}=R;
   const t=i=>root(i).map((x,j)=>x+root(-i)[j]),sub=(a,b)=>a.map((x,j)=>x-b[j]);
   const T=[1,3,5,7].map(t),O=[2,4,6,8].map(i=>sub(scale(one,2n),t(i)));
-  const holes=O.map(o=>[...O.map(v=>[scale(v,-1n),scale(one,0n),o]),
+  const holes=steps.map(k=>O[k-1]).map(o=>[...O.map(v=>[scale(v,-1n),scale(one,0n),o]),
                        ...T.map(v=>[scale(one,-1n),v,sub(o,one)])]);
   const circle=[scale(one,-1n),scale(one,0n),one],out=new Set();
-  function visit(P,i){if(i===4){out.add(pack(P));return;}for(const pol of holes[i]){const q=P?gcd(P,pol):without(pol,circle);if(q.length>1)visit(q,i+1);}}
+  function visit(P,i){if(i===steps.length){out.add(pack(P));return;}for(const pol of holes[i]){const q=P?gcd(P,pol):without(pol,circle);if(q.length>1)visit(q,i+1);}}
   visit(null,0);return [...out];
 }
+module.exports={circleField,octagonScale};
+if(require.main===module){
 const inputs=[
   {
     "n": 14,
@@ -298,3 +300,5 @@ for(const [i,input] of inputs.entries()){
 const triple=heptagonScale(circleField(7));
 if(triple.identityTripleMatches!==24||triple.extraScalePolynomials.length||octagonScale(circleField(16)).length)throw Error("unaccounted uncalibrated shell");
 console.log("Seven- and eight-fold uncalibrated scale eliminations both empty off the unit circle.");
+
+}
