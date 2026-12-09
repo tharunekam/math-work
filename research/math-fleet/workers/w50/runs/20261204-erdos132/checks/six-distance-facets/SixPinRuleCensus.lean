@@ -21,7 +21,8 @@ private theorem pack5_injective {a b : List Nat}
       have en : x+5*pack5 xs=y+5*pack5 ys := equal
       have hd : x=y := by omega
       have tl : pack5 xs=pack5 ys := by omega
-      exact congrArg₂ List.cons hd (ih (by simpa using len) (fun z hz=>smallA z (by simp [hz]))
+      subst y
+      exact congrArg (List.cons x) (ih (by simpa using len) (fun z hz=>smallA z (by simp [hz]))
         (fun z hz=>smallB z (by simp [hz])) tl)
 
 def pins (mask : Nat) : List Nat := (List.range 6).filter (mask.testBit ·)
@@ -38,10 +39,10 @@ theorem matching_of_key (r : Rule) {raw : Nat} (h : project r.mask raw=project r
   apply List.all_eq_true.mpr
   intro i hi
   cases active : r.mask.testBit i with
-  | false => simp [active]
+  | false => simp
   | true =>
     have equal:=List.map_inj_left.mp same i (List.mem_filter.mpr ⟨hi,active⟩)
-    simp [active,equal]
+    simp [equal]
 
 def keyBits : List Nat → Nat
   | [] => 0
@@ -97,7 +98,7 @@ theorem SingleBank.classifies {b : SingleBank} (ok : b.valid=true) (all : b.exha
     {raw : Nat} (small : raw<15625) (possible : b.eligible raw=true) :
     raw∈b.accepted ∨ ∃g∈b.columns,∃r∈g.rules,0<r.palette ∧ r.valid b.base=true ∧ r.matches raw=true := by
   have tested:=List.all_eq_true.mp all raw (List.mem_range.mpr small)
-  have choices : b.accepted.contains raw || b.columns.any (fun g=>g.hits raw)=true := by
+  have choices : (b.accepted.contains raw || b.columns.any (fun g=>g.hits raw)) = true := by
     simpa only [SingleBank.covers,possible,Bool.not_true,Bool.false_or] using tested
   rcases Bool.or_eq_true_iff.mp choices with known|banned
   · exact Or.inl (List.contains_iff_mem.mp known)

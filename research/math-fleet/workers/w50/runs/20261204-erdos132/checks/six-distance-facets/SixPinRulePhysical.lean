@@ -25,7 +25,7 @@ private def placement {m n : Nat} (code : Nat)
 /-- One subchart rules out all assignments of the unused spokes. The equality
 on the selected spokes is all that enters the geometric proof. -/
 theorem Rule.forces_subchart (r : Rule) [NeZero r.palette] {base raw : Nat}
-    (valid : r.valid base=true) (matches : r.matches raw=true)
+    (valid : r.valid base=true) (matching : r.matches raw=true)
     (actual : Model base raw) : Realizes r.order r.palette r.word := by
   obtain ⟨p,x,inj,pos,seen⟩:=actual
   obtain ⟨vb,h⟩:=Bool.and_eq_true_iff.mp valid
@@ -40,7 +40,7 @@ theorem Rule.forces_subchart (r : Rule) [NeZero r.palette] {base raw : Nat}
     have h:=singles_spec pinned i
     change decide ((s i).val=6) || r.mask.testBit (s i).val = true at h
     have chosen : r.mask.testBit (s i).val=true := by simpa [old] using h
-    exact matched_at r matches bound chosen
+    exact matched_at r matching bound chosen
   refine ⟨p ∘ s,x ∘ c,inj.comp c.injective,(fun a=>pos (c a)),?_⟩
   intro i j lt
   have ne := s.injective.ne (ne_of_lt lt)
@@ -59,9 +59,9 @@ theorem Rule.forces_subchart (r : Rule) [NeZero r.palette] {base raw : Nat}
   rw [seen _ _ ne,labels]
 
 theorem Rule.excludes (r : Rule) [NeZero r.palette] {base raw : Nat}
-    (valid : r.valid base=true) (matches : r.matches raw=true)
+    (valid : r.valid base=true) (matching : r.matches raw=true)
     (forbidden : ¬Realizes r.order r.palette r.word) : ¬Model base raw :=
-  fun actual=>forbidden (r.forces_subchart valid matches actual)
+  fun actual=>forbidden (r.forces_subchart valid matching actual)
 
 end Erdos132.SixPinRules
 #print axioms Erdos132.SixPinRules.Rule.forces_subchart

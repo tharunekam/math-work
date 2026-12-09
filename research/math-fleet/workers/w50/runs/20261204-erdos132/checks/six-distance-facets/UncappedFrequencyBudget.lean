@@ -1,6 +1,8 @@
-import Init.Data.List.FinRange
-import Init.Omega
+module
+public import Init.Data.List.FinRange
+public import Init.Omega
 
+@[expose] public section
 namespace Erdos132.UncappedFrequencyBudget
 abbrev Counts := Fin 5 → Nat
 def total (f : Counts) : Nat := f 0+f 1+f 2+f 3+f 4

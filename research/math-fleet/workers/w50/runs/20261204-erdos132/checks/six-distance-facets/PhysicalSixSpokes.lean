@@ -1,7 +1,6 @@
 import SixPinRuleCore
 import DistinctAnchorStars
 import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
 namespace Erdos132.PhysicalSixSpokes
@@ -32,7 +31,9 @@ theorem read (f : Fin 6 → Fin 5) (i : Fin 6) : spoke (code f) i.val=(f i).val 
   have h3:=(f 3).isLt
   have h4:=(f 4).isLt
   have h5:=(f 5).isLt
-  fin_cases i <;> norm_num [spoke,code] <;> omega
+  have cases_i : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
+  rcases cases_i with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    norm_num [spoke, code] <;> omega
 
 theorem injective : Function.Injective code := by
   intro f g eq

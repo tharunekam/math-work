@@ -67,7 +67,7 @@ theorem read_pair (b : Bank) (s t h : Nat) (width : h<5) (i j : Fin 8) (lt : i<j
   rw [observed_map]
   apply read_edge _ ?_ (eight_slots i j lt)
   intro e _
-  unfold pairHue
+  dsimp only [pairHue]
   split
   · exact Nat.mod_lt _ (by decide)
   · split
