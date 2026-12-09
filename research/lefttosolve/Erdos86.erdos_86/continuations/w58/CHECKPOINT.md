@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — exact unrestricted deletion-label cut
+
+[Written theorem](priced_unrestricted_label_cut.md) proves cancellation of cubic terms and an exact ordinary nonnegative weighted MaxCut representation for every literal conflict deletion label. Exact replay: {"schema":1,"graphs":{"2":15,"3":2902,"4":12,"5":12},"masks":153684,"assignments":245400,"literal_checks":245400,"paired_triples":511,"cut_identities":245400,"strict_phase_improvements":0,"strict_price_improvements":0,"first":null}. No root proof or kernel acceptance. Pinned replay to follow.
+
 ## 2026-12-09 recovery — pinned component replay and accepted scalar audit
 
 Substantive checkpoint c9e4bafffdd7dbfa30b985a6e09f5656a12c3344. [Pinned replay 48388766478](https://github.com/tharunekam/math-work/actions/runs/48388766478) at 56fcfe715557b31e011ff59f1b5d0b5f6dc10b89 is queued; source, expected output and workflow blobs read back. [Independent audit](receipts/48328783203-independent-audit.json) validates all 63 embedded member SHA-256 values and lengths, all seven pinned source blobs, SHA-256 values and lengths; the five modules and 18 approved declarations passed. ZIP not independently downloaded. [Exclusive successor handoff](receipts/20261209T1936Z-component-deletion-handoff.json) for generation sixteen through 2026-12-09T21:06:14Z. No further registry renewal this turn. Consume only after checking live generation and expected-head update. The component phase optimum is strictly better for 22 tested masks, but no strict optimized price improvement was detected. Root remains open.
