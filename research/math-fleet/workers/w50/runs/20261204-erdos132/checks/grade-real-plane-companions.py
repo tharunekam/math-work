@@ -33,6 +33,7 @@ modules = {
     "geometry/nineteen-nine/InducedPartners.lean": ["four_cross_sum", "three_common", "rigid_cross", "two_partner_gap", "acute_spokes", "square_location", "pocket_short", "incompatible_tips", "triangle_leaf_height", "triangle_leaf_pair"],
     "geometry/nineteen-nine/TwoContactUniqueness.lean": ["contact_chord_sum","common_contact_cases","diameter_bound","diameter_pair_cases","endpoint_card_le_two","observer_unique"],
     "geometry/nineteen-nine/ThreeMatchingSpokeGap.lean": ["quadrant_determinant_bound", "upper_half_plane_gap", "three_directions_gap"],
+    "geometry/nineteen-nine/ThreeMatchingGeometry.lean": ["four_cross_dot_bound", "direction_norm", "directions_dot", "three_segments_edge_gap"],
     "geometry/nineteen-nine/HalfLens.lean": ["cartesian", "same_side_short", "opposite_sides", "cut_counts"],
     "certificates/ten-core-nine/TwoCircleRecovery.lean": ["three_equal_or_two_outside", "circle_coordinates", "signed_radical", "norm_pos"],
     "certificates/eight-core-nine/AxialObservers.lean": ["four_spoke_moment", "fourth_spoke_equation", "at_most_two_fourth_spokes", "at_most_two", "line_sum"],
