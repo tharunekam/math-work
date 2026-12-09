@@ -19,7 +19,7 @@ function slice(cell,rows){
 }
 function saturate(cell){const rounds=[];for(let i=0;i<30;i++){if(!cell.source||!cell.target)break;const next=alg.extraColon(cell);rounds.push([cell.source,cell.target,next.length]);if(!next.length)break;
  cell=slice(cell,next.map(r=>cell.Ufree.map(j=>r[j])));}return {cell,rounds};}
-function anchor(word){const W=Array.from(word,Number),n=(1+Math.sqrt(1+8*W.length))/2,q=1+Math.max(...W),order=Array.from({length:q},(_,j)=>j),raw=mixedRows(W,n,true),extra=[];let cell;
+function anchor(word,ambient=null){const W=Array.from(word,Number),n=(1+Math.sqrt(1+8*W.length))/2,q=ambient??(1+Math.max(...W)),order=Array.from({length:q},(_,j)=>j),raw=mixedRows(W,n,true,q),extra=[];let cell;
  for(let h=0;h<12;h++){cell=alg.algebraMatrices(W,order,extra,raw,true);if(!cell.source||!cell.target)break;const next=alg.extraColon(cell);if(!next.length)break;extra.push(...next);}return {cell,A:matrix(W,n),q};
 }
 function observerRows(state,pins,spokes){
