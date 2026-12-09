@@ -29,7 +29,7 @@ function geometricMasks(i,q,original,H,edges){
  const valid=original.filter(w=>pop(w&~left(w))<=1&&cuts.every(({inside,eligible})=>!(w&eligible&inside)||!(w&eligible&~inside)));
  return reduce({...q,patterns:valid});
 }
-function solve(i,H,cat,geometric=false,ordered=null){
+function solve(i,H,cat,geometric=false,ordered=null,onModel=null){
  const {q,W:original}=board(i),T=q.signed;
  const E=q.H.filter((e,j)=>(H>>j)&1),edges=new Set(E),adj=bits(1023).map(v=>E.reduce((s,e)=>e&(1<<v)?s|(e^(1<<v)):s,0));
  const orderOK=ordered?matcher(T,E,ordered):null;
@@ -73,7 +73,7 @@ function solve(i,H,cat,geometric=false,ordered=null){
    if(orderOK&&!orderOK(row))return;
    const total=E.length+row.reduce((n,s)=>n+pop(s),0);
    maxEdges=Math.max(total,maxEdges);
-   if(total>=20){models++;if(!sample)sample=row.slice();}
+   if(total>=20){models++;if(onModel)onModel(row,total);if(!sample)sample=row.slice();}
    return;
   }
   const {v,cur,filters,allowed}=plans[j],bit=1<<v;
