@@ -1,0 +1,141 @@
+name: Verify all 44 six-term residue, rank and common-divisor audits
+on:
+  push:
+    branches: [verification/w47-modular-odd-six]
+    paths: ['.github/workflows/w47-modular-odd-six.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 65
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b291e1e600f74312b5d00d52244fe68ebc230a26
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean
+            /research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the pinned compiled Mathlib imports
+        working-directory: formal
+        run: lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite Mathlib.Tactic.LinearCombination Mathlib.Algebra.Field.ZMod Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum
+      - name: Check twelve pinned modules and all forty-four axiom reports
+        shell: bash
+        env:
+          SOURCE_PIN: 'b291e1e600f74312b5d00d52244fe68ebc230a26'
+          PYTHONUTF8: 1
+        run: |
+          set -euo pipefail
+          python -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/check-composite-classes.py' --modular-and-offset
+      - name: Preserve every fresh native checker receipt
+        if: always()
+        shell: bash
+        run: |
+          python -I - <<'PY'
+          from pathlib import Path
+          for path in sorted(Path('results').glob('*.json')):
+              print('SUN_NATIVE_RECEIPT ' + path.name + ' ' + path.read_bytes().hex(), flush=True)
+          PY
+      - name: Recover all original seven-module raw native receipts
+        if: always()
+        shell: bash
+        env:
+          ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          python -I - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import urllib.error
+          import urllib.request
+          import zipfile
+          
+          artifact_id = 16261417874
+          expected_sha256 = "6d710f338a108c534845bff5d0e88e9738fa1943cd59e5bf3374b98c02cdf35a"
+          destination = Path("results/previous-48229515471")
+          destination.mkdir(parents=True, exist_ok=True)
+          headers = {"Authorization": "Bearer " + os.environ["ARTIFACT_READ_TOKEN"],
+                     "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          endpoint = "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/" + str(artifact_id)
+          with urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), timeout=60) as response:
+              metadata_bytes = response.read()
+          metadata = json.loads(metadata_bytes)
+          assert metadata["workflow_run"]["id"] == 48229515471
+          assert metadata["digest"] == "sha256:" + expected_sha256
+          (destination / "artifact-metadata.json").write_bytes(metadata_bytes)
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, file, code, message, response_headers, new_url):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect())
+          try:
+              with opener.open(urllib.request.Request(endpoint + "/zip", headers=headers), timeout=60) as response:
+                  archive = response.read()
+          except urllib.error.HTTPError as response:
+              if response.code not in (301, 302, 303, 307, 308):
+                  raise
+              with urllib.request.urlopen(response.headers["Location"], timeout=120) as download:
+                  archive = download.read()
+          assert hashlib.sha256(archive).hexdigest() == expected_sha256
+          (destination / "raw.zip").write_bytes(archive)
+          receipts = []
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              for name in bundle.namelist():
+                  if name.endswith(".json"):
+                      raw = bundle.read(name)
+                      (destination / Path(name).name).write_bytes(raw)
+                      print("SUN_PRIOR_NATIVE_RECEIPT " + Path(name).name + " " + raw.hex(), flush=True)
+                      receipts.append(json.loads(raw))
+          assert len(receipts) == 8, len(receipts)
+          modules = [row for row in receipts if "module" in row]
+          assert len(modules) == 7
+          assert all(row["source"] == "b583989e945d3f28a6bcbd37fea671aefe1e9469" for row in modules)
+          assert sum(row["exit"] == 0 for row in modules) == 6
+          assert next(row for row in modules if row["module"] == "ModularOddSix")["exit"] == 1
+          for row in modules:
+              if row["exit"] == 0:
+                  assert all(set(used) <= {"propext", "Classical.choice", "Quot.sound"} for used in row["axioms"].values())
+          
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sun-six-modular-rank-gcd-checks
+          path: |
+            results/
+          retention-days: 30

@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Native recovery for the ten-factor and six-term proofs
+
+The first complete Windows ten-factor run accepted the two sample modules and all seven of their requested axiom reports. Its two generic foundations exposed parser and section-instance diagnostics. Four source-only repairs now pass the complete 352-module caller scan and preserve 7,766 requested reports. The new source-pinned replay is https://github.com/tharunekam/math-work/actions/runs/48296090170 and remains queued.
+
+The twelve-module residue, rank and gcd replay is https://github.com/tharunekam/math-work/actions/runs/48295169160. Its checker now recognizes nine fully qualified theorem names, preserving all 44 requested reports. Every Lean source matches the previous pin. The recovered historical six-module stdout supports 16 approved-axiom reports. Fresh acceptance of the twelve-module closure remains pending.
+
+
 ## Original PR source and merge verification on December 9, 2026
 
 Both #193210 and #221254 have exact accepted native sources and matching canonical theorem prerequisites. All eleven PR source hashes and nine prerequisite identities were checked. GitHub reported both original heads mergeable and clean. Ordinary expected-head merge requests returned HTTP 403 with `Resource not accessible by integration` at 11:33:43 and 11:34:06 UTC. Post-request readback confirms both PRs remain open. The full raw stock and upstream batch logs, source comparisons and precise responses are in `research/math-fleet/workers/w47/publication/owned-prs-193210-221254`. Existing PR priorities remain recorded. The older central MO proof and its newer warning-clean PR source are identified separately in the audit.
