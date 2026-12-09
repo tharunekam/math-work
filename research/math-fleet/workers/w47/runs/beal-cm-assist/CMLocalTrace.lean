@@ -27,7 +27,7 @@ theorem two_dvd_of_frobenius {K ι : Type*} [Field K] [Fintype ι] [DecidableEq 
     intro divide
     have bad := trace_on_even_Y divide
     rw [tr] at bad
-    exact one_ne_zero (by linear_combination bad)
+    exact (one_ne_zero : (1:K) ≠ 0) (by linear_combination bad)
   by_contra notX
   have odd_of_not_two (w : ℤ) (hw : ¬ (2:ℤ) ∣ w) : Odd w := by
     refine ⟨w/2, ?_⟩
