@@ -29,7 +29,7 @@ theorem selected_gcd_mem (values : List Nat) (predicate : Nat → Prop)
 variable {ι : Type*}
 
 /-- A divisor's exact class is recovered by the gcd of all values in that class. -/
-theorem class_eq_gcd_profile (indices : Finset ι) (value : ι → Nat) (q : Nat) :
+theorem class_eq_gcd_profile [DecidableEq ι] (indices : Finset ι) (value : ι → Nat) (q : Nat) :
     let hits := indices.filter (fun i => q ∣ value i)
     hits = indices.filter (fun i => hits.gcd value ∣ value i) := by
   dsimp only
@@ -47,7 +47,7 @@ theorem class_eq_gcd_profile (indices : Finset ι) (value : ι → Nat) (q : Nat
       divides_gcd.trans (Finset.mem_filter.mp member).2⟩
 
 /-- The exact indexed class has a representative in the computable gcd closure. -/
-theorem indexed_gcd_mem (indices : Finset ι) (value : ι → Nat) (q : Nat)
+theorem indexed_gcd_mem [DecidableEq ι] (indices : Finset ι) (value : ι → Nat) (q : Nat)
     (values : List Nat) (enumerates : values.toFinset = indices.image value) :
     (indices.filter (fun i => q ∣ value i)).gcd value ∈ gcdValues values := by
   have member := selected_gcd_mem values (fun x => q ∣ x)
@@ -55,7 +55,7 @@ theorem indexed_gcd_mem (indices : Finset ι) (value : ι → Nat) (q : Nat)
   simpa only [Function.comp_def, id_eq] using member
 
 /-- A nonzero member and a divisor greater than one exclude gcd zero and one. -/
-theorem class_gcd_gt_one (indices : Finset ι) (value : ι → Nat) {q : Nat}
+theorem class_gcd_gt_one [DecidableEq ι] (indices : Finset ι) (value : ι → Nat) {q : Nat}
     (large : 1 < q) (witness : ∃ i ∈ indices, q ∣ value i ∧ value i ≠ 0) :
     1 < (indices.filter (fun i => q ∣ value i)).gcd value := by
   obtain ⟨i, member, divides, nonzero⟩ := witness
@@ -81,7 +81,7 @@ theorem prime_dvd_stripped_iff {p original removed stripped : Nat} (prime : p.Pr
   simp only [avoids, false_or]
 
 /-- Exact classes are retained after any divisibility-preserving stripping step. -/
-theorem stripped_residue_profile (indices : Finset ι) (value stripped : ι → Nat)
+theorem stripped_residue_profile [DecidableEq ι] (indices : Finset ι) (value stripped : ι → Nat)
     (anchor q : Nat)
     (preserves : ∀ i ∈ indices,
       q ∣ ((anchor : Int) - (value i : Int)).natAbs ↔ q ∣ stripped i) :
@@ -155,7 +155,7 @@ theorem prime_dvd_strip_small_factors_iff {p : Nat} (prime : p.Prime)
   exact (not_le_of_gt bounds.2) (Nat.le_of_dvd bounds.1 divides)
 
 /-- The finite gcd construction captures residue classes for primes of arbitrary size. -/
-theorem residue_profile_after_small_factors (indices : Finset ι) (value : ι → Nat)
+theorem residue_profile_after_small_factors [DecidableEq ι] (indices : Finset ι) (value : ι → Nat)
     (anchor : Nat) {p : Nat} (prime : p.Prime) (factors : List Nat)
     (small : ∀ q ∈ factors, 0 < q ∧ q < p) :
     let differences := fun i => stripFactors factors
