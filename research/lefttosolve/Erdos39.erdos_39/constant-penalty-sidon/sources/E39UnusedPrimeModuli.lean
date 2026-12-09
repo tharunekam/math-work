@@ -1,4 +1,3 @@
-import E39ResidueSelection
 import OctaveVolume
 import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.Data.Nat.Totient

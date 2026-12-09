@@ -1,4 +1,3 @@
-import E39OddPrimeWitness
 import Mathlib.Tactic
 
 namespace DenseSidon.MixedRadix.IndexTwelve
