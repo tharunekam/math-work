@@ -9,7 +9,7 @@ function make(n,D,L){
   }}terms.set(tag,rows);return rows;}
  const root=inequalities(Array.from({length:8},(_,j)=>j),ds),pc=Array.from({length:512},(_,v)=>{let n=0;for(;v;v&=v-1)n++;return n;});
  function clique(adj,mask,k){if(!k)return true;while(mask){if(pc[mask&511]+pc[mask>>9&511]+pc[mask>>18]<k)return false;const b=mask&-mask,j=31-Math.clz32(b);mask^=b;if(clique(adj,mask&adj[j],k-1))return true;}return false;}
- function propagate(orders,subsets=true){const dom=initial.slice(),rows=[...root];for(const o of orders)rows.push(...inequalities(o,ls));
+ function propagate(orders,subsets=true,seed=null){const dom=seed?initial.map((x,j)=>x&seed[j]):initial.slice(),rows=[...root];for(const o of orders)rows.push(...inequalities(o,ls));
   for(;;){let change=false;for(const [a,b]of rows){const x=dom[a],y=dom[b],u=x&((1<<(31-Math.clz32(y)))-1),v=y&~(2*(x&-x)-1);
    if(!u||!v)return {ok:false,rule:'shared-radial-chain'};if(u!==x||v!==y){dom[a]=u;dom[b]=v;change=true;}}
    const sub=Array(128).fill(0);let total=0;for(const d of dom)if(d<128){sub[d]++;total++;}for(let k=1;k<128;k*=2)for(let m=0;m<128;m++)if(m&k)sub[m]+=sub[m^k];
