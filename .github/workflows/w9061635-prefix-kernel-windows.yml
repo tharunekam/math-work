@@ -10,8 +10,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     env:
-      MATH_SOURCE_PIN: 9be6c1819ab4c508276673b6582a45aa73f9720f
-      HARNESS_SOURCE_PIN: f86402ef82d6501747bd29fdfcd8b5660e34fbf4
+      MATH_SOURCE_PIN: 18448e14454d6fed67ebd8815b4deb532066ffe4
+      HARNESS_SOURCE_PIN: c1600a3a8dc26864606b78d9bdaab1b94956b67f
       LEAN_NUM_THREADS: '1'
     defaults:
       run:
@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f86402ef82d6501747bd29fdfcd8b5660e34fbf4
+          ref: c1600a3a8dc26864606b78d9bdaab1b94956b67f
           path: harness
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -36,7 +36,7 @@ jobs:
             /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_windows.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9be6c1819ab4c508276673b6582a45aa73f9720f
+          ref: 18448e14454d6fed67ebd8815b4deb532066ffe4
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
