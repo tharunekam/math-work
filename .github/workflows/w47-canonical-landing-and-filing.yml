@@ -1,0 +1,41 @@
+name: Replay mo-341854's queue closure and read the live A247824 filing map
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-canonical-landing-and-filing.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 73f99726e76f58a11cd234309a73b9f05f80ed7e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/landings/verify_mo341854_operations.py
+            /research/math-fleet/workers/w47/runs/landings/mo-341854-operations.json
+            /research/math-fleet/workers/w47/runs/w854-slope-publication/read_filing_priority.py
+            /research/math-fleet/workers/w47/runs/w854-slope-publication/clean-fork-preflight.json
+      - name: Replay the original operations planner on the exact pre- and post-transition Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I research/math-fleet/workers/w47/runs/landings/verify_mo341854_operations.py research/math-fleet/workers/w47/runs/landings/mo-341854-operations.json | tee results/queue-replay.ndjson
+      - name: Read both PR priority maps and the signed queue directly from Left to Solve
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I research/math-fleet/workers/w47/runs/w854-slope-publication/read_filing_priority.py research/math-fleet/workers/w47/runs/w854-slope-publication/clean-fork-preflight.json | tee results/filing-map.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mo341854-operations-and-a247824-filing-map
+          path: results/
+          if-no-files-found: error
