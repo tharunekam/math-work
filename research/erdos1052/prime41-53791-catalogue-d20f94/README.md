@@ -15,3 +15,7 @@ The [finite Lean proof](Catalogue53791Exclusion.lean) checks the full directed f
 ## Reproduction
 
 Run `python3 realization.py native-inputs.zip --check realization.json` to regenerate the mathematical certificate. With Lean 4.33.1 on PATH, run `python3 replay.py native-inputs.zip request.json /path/to/empty-build` for the original fifteen modules. The [isolated ARM check](https://github.com/tharunekam/math-work/actions/runs/48194780411) also retains individual module results. The [original handoff](https://github.com/tharunekam/math-work/blob/swarm/problem-Erdos1052.erdos_1052/verification/erdos1052/prime41-tail/finite-classification-4763/HANDOFF.md) describes how these lemmas fit the registered H2 problem.
+
+## Direct application of the original successor law
+
+The [Lean application](Catalogue53791Physical.lean) assumes the original `SuccessorLaw`, that 41,983 does not occur, that `p` occurs, and that `p ≤ 10^12`. It proves `p ∈ kept`, where `kept` has length 290. Each forced edge follows from the given successor product. If the child were absent, every other candidate factor and both 2 and 41 would be coprime to it. The whole successor would then be coprime to a known nontrivial divisor. The [native receipt](physical-receipt.json) and [named axioms](physical-axioms.txt) record the check. Run `python3 realization.py native-inputs.zip --check realization.json --check-lean Catalogue53791Exclusion.lean` to recompute and compare every edge in the finite proof.
