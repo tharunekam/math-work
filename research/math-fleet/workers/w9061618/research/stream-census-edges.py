@@ -11,11 +11,20 @@ import tempfile
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('original',type=Path);parser.add_argument('previous',type=Path)
 parser.add_argument('out',type=Path);parser.add_argument('depth',type=int)
+parser.add_argument('--prune-large-orbits',action='store_true',
+    help='use prefix lower bounds for large color classes, preserving first minimizing order')
 args=parser.parse_args()
 out=args.out.resolve();out.mkdir(exist_ok=True,parents=True)
 loader=importlib.util.spec_from_file_location('capture',Path(__file__).with_name('make-census-edges.py'))
 module=importlib.util.module_from_spec(loader);loader.loader.exec_module(module)
-scanner=module.canonicalizer(args.original).split("import { writeFileSync }")[0]+"""
+scanner=module.canonicalizer(args.original).split("import { writeFileSync }")[0]
+if args.prune_large_orbits:
+    anchor='  let best = null;'
+    assert scanner.count(anchor)==1
+    accelerator=Path(__file__).with_name('canonical-large-orbit.js').read_text()
+    scanner=accelerator+'\n'+scanner.replace(anchor,
+        '  if (groups.some(group => group.length >= 7)) return canonicalLargeOrbit(blocks,supports,inc,groups);\n'+anchor)
+scanner+="""
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
 for await (const line of createInterface({input:createReadStream(process.argv[2]),crlfDelay:Infinity})) {
@@ -84,7 +93,8 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
             done+=1
             if done%256==0:db.commit()
             if done%10000==0:print(done,total,count,flush=True)
-        assert child.wait()==0
+        exit_code=child.wait()
+        if exit_code:raise RuntimeError(f'original enumeration process exited {exit_code} at parent {done}')
     finally:
         if child.poll() is None:child.terminate(); child.wait()
         db.commit()
