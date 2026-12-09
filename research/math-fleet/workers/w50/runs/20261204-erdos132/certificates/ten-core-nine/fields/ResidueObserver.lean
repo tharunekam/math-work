@@ -24,13 +24,11 @@ theorem affineAtSelectedRoot {F G : Type*} [Field F] (residue : F → G)
     (hseparate : residue (-(-a / b)) ≠ residue (-a / b) ∨ -a / b = 0) :
     a + b * t = 0 := by
   have hsquare : t ^ 2 = (-a / b) ^ 2 := by
-    rw [div_pow, neg_sq]
-    apply (eq_div_iff (pow_ne_zero 2 hb)).2
-    rw [ht, hnorm]
-    ring
+    rw [div_pow, neg_sq, ht, hnorm]
+    field_simp [hb] <;> ring
   have hroot := selectedSquareRoot residue hsquare himage hseparate
   rw [hroot]
-  field_simp
+  field_simp [hb] <;> ring
 
 def occurrences {α : Type*} [DecidableEq α] (x : α) : List α → Nat
   | [] => 0
