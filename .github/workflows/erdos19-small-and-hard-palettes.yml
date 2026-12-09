@@ -1,0 +1,77 @@
+name: Kernel-check arbitrary small ranks and all 1036 lower hard twelve-color completions
+on:
+  push:
+    branches: [research/erdos19-transport-checked-palettes]
+    paths:
+      - .github/workflows/erdos19-small-and-hard-palettes.yml
+      - research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/E19PalettePigeonhole.lean
+      - research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/E19HardTwelveJoin.lean
+      - research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/check-small-and-hard.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lower-palette-small-and-hard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: macos-26
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources
+            research/lefttosolve/Erdos19.erdos_19/palette-transport
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/research/E19*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 72dcb59b57adc64d1d728485c065d18789731e6c
+          path: lower
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original/manifest.json
+            /research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original/*-twelve-color-bank.ndjson
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Verify the original Apple Silicon compiler release
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          command -v zstd >/dev/null || brew install zstd
+          asset="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$asset"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $asset" | shasum -a 256 -c -
+          zstd -dq -c "$asset" | tar -x -f - -C "$RUNNER_TEMP"
+          rm "$asset"
+          kernel="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean"
+          "$kernel" --version | tee compiler.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' compiler.txt
+          echo "KERNEL=$kernel" >> "$GITHUB_ENV"
+      - name: Rebuild the geometric prefix and the complete hard-color table joins
+        run: python3 -I research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/check-small-and-hard.py
+      - name: Archive all source files, objects, commands and actual checker output
+        if: always()
+        run: |
+          if test -d evidence; then tar -cf - evidence | zstd -q -o lower-hard-evidence.tar.zst; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lower-1036-hard-kernel-${{ github.run_id }}
+          path: |
+            compiler.txt
+            lower-hard-evidence.tar.zst
+          compression-level: 0
+          retention-days: 30
