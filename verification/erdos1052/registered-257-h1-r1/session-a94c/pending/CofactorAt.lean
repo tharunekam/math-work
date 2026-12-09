@@ -1,6 +1,8 @@
 import NumericArithmetic
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1
 
+/-! Prime divisors of the odd cofactor at level 19 of the repeated prime 257. -/
+
 namespace Level19Cofactor
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (prod_eq_two_mul)
