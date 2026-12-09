@@ -1,0 +1,46 @@
+name: Read all three W854 official filing-priority maps on the lightweight runner
+on:
+  push:
+    branches: [verification/w47-w854-official-priority]
+    paths: ['.github/workflows/w47-w854-official-priority.yml']
+permissions: {}
+jobs:
+  lookup:
+    runs-on: ubuntu-slim
+    timeout-minutes: 4
+    steps:
+      - name: Preserve the official HTTPS payloads for every exact candidate path
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const fs = require('node:fs');
+            const crypto = require('node:crypto');
+            fs.mkdirSync('results', {recursive:true});
+            const paths = ["proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean","reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean"];
+            const endpoints = [
+              ['signed-queue', '/api/queue', {}],
+              ['pending-excluding-owner', '/api/pending', {by:'tharunekam'}],
+              ['pending-excluding-upstream', '/api/pending', {by:'lefttosolve2'}],
+            ];
+            const observations = await Promise.all(endpoints.map(async ([key, pathname, extra]) => {
+              const url = new URL(pathname, 'https://www.lefttosolve.com');
+              url.search = new URLSearchParams({view:'earliest', ...extra, paths:paths.join(',')});
+              const started_at = new Date().toISOString();
+              const response = await fetch(url, {signal:AbortSignal.timeout(20000),headers:{'Accept':'application/json','Cache-Control':'no-cache'}});
+              const raw = Buffer.from(await response.arrayBuffer());
+              const asof = new Date().toISOString();
+              fs.writeFileSync('results/'+key+'.json',raw);
+              const record = {key,requested:url.href,final_url:response.url,started_at,completed_at:asof,status:response.status,date:response.headers.get('date'),sha256:crypto.createHash('sha256').update(raw).digest('hex'),body:raw.toString('utf8')};
+              console.log('OFFICIAL_PRIORITY '+JSON.stringify(record));
+              if (!response.ok) throw Error(key+' HTTPS '+response.status);
+              const v = JSON.parse(record.body);
+              if (!v.earliest || typeof v.earliest!=='object' || Array.isArray(v.earliest) || (key==='signed-queue' && v.live!==true)) throw Error(key+' invalid official schema');
+              return record;
+            }));
+            fs.writeFileSync('results/observations.json',JSON.stringify({paths,observations},null,2)+'\n');
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W854-official-filing-readback
+          path: results/
+          retention-days: 14
