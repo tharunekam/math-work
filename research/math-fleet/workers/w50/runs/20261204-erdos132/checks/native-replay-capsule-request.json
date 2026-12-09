@@ -1,0 +1,31 @@
+{
+  "purpose": "Dedicated native replay after the independent helper's failed run",
+  "previous_run": "c665684e-6254-8324-a064-a7d652cdc6dd",
+  "previous_run_status": "failed",
+  "previous_run_completed_at": "2026-12-09T10:01:59.705221Z",
+  "previous_v8_partial": "1375435efc5a820206c9d453ff5c02beca71f6ed",
+  "capsules": [
+    "checks/native-six-replay-capsule.py",
+    "checks/native-c11-replay-capsule.py"
+  ],
+  "compression_builder": {
+    "repository": "nodeca/pako",
+    "ref": "2.1.0",
+    "blob": "2535eafcc30cfc6bf138e8861723cdb8fd491a80"
+  },
+  "transfer": "Fetch each Python capsule string through the GitHub connector, then pass that string directly to exec_command as the body of a quoted Python heredoc. Each entire command stays below120000 characters. The native Python program verifies and materializes the original source bundle, runs native Node, and writes complete receipts and checkpoints.",
+  "expected": {
+    "six": [
+      4,
+      29,
+      308
+    ],
+    "c11": {
+      "masks": 109,
+      "nodes": 24724
+    }
+  },
+  "evidence_branch": "evidence/w50-integral-profile-20261206",
+  "evidence_prefix": "research/math-fleet/workers/w50/evidence/native-capsule-20261209/",
+  "ownership": "W50 and the exact seven/eight workers retain source and publication ownership."
+}
