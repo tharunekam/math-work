@@ -1,5 +1,5 @@
 import FivePointLocalCoordinates
-import FiveDoubleCoverEmbedding
+import FiveProjectiveBoundaryOrders
 
 open Polynomial
 
@@ -93,7 +93,8 @@ theorem point_local_original_field_coordinates
   obtain ⟨originalS, originalV⟩ := fixed_chart_inverse_coordinates
     U V (c exceptional) (c shift) (c scale) (c ordinateScale)
     (inclusion (j (xcoord Q))) (inclusion (j (ycoord Q)))
-    (fraction_abscissa_sub_scalar_ne_zero P exceptional)
+    (embedded_coordinate_differences_nonzero P g
+      (IsFractionRing.injective (doubleCover P) F) exceptional 0).1
     scale_image_nonzero ordinate_image_nonzero imageX imageY
   have oldS : inclusion s₀ = U := imageS.trans originalS
   have oldV : inclusion v₀ = V := by
