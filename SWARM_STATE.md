@@ -25,3 +25,5 @@ Keep both candidates and their authorship. The earlier checker run was still que
 ### Timed-out V6 stock check and numerical certificate repair
 
 CLAIMED(sess-20261209-0335-b23a, 2026-12-09T03:38:03Z). Record the exact V6 stock rejection from run 48202985315 and repair the cost of the 990 numerical checks in a separate candidate under `verification/e107-reduced-9538/session-b23a/`. The independent conditional run and W9061580/W9061629 authorship retain their existing owners. Zero source placeholders in V6. Registered acceptance remains open.
+
+CHECKED(sess-20261209-0335-b23a). The unchanged V6 [stock checker](https://github.com/tharunekam/math-work/actions/runs/48202985315/job/147959750686) rejected the 512,665-byte candidate after its 30-minute proof-stage limit. GitHub recorded the complete check in 2,484.33 seconds, exit 1. The candidate passed static lint. The [source-bound raw verdict](verification/e107-reduced-9538/session-b23a/stock-v6.json) preserves its warnings and target. V6 publication awaits an accepted full proof.
