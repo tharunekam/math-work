@@ -107,7 +107,9 @@ class Chart:
                 if L is not None and l in (i,j,k):continue
                 if sp[l] not in H:groups.append([sp[l]-r for r in H])
             rid=(tuple(missing),None if L is None else L)
-            yield rid,groups,(U,V,D),sp[missing[0]] if missing else None
+            fresh=[i for i in range(5) if all(sp[i]!=self.red(D*D*q) for q in self.old)]
+            canHigh=any(len({str(sp[i]) for i in I})==4 for I in itertools.combinations(fresh,4))
+            yield rid,groups,(U,V,D),sp[missing[0]] if missing else None,canHigh
     def support(self,groups):
         if not groups:return None
         # A degree-preserved required color group makes all its possible roots
@@ -129,22 +131,30 @@ class Chart:
             if not allowed:break
         return allowed
     def run(self):
-        G=[];rows=[];count=0
+        G=[];rows=[];count=0;genHigh=0;hirows=[]
         for n in range(7):
             for M in itertools.combinations(range(6),n):
-                for word,groups,uvw,F in self.loc(M):
+                for word,groups,uvw,F,high in self.loc(M):
                     count+=1;support=self.support(groups)
-                    if support is None:G.append((word,uvw,F))
-                    elif support:rows.append((word,support))
+                    if support is None:
+                        G.append((word,uvw,F));genHigh+=int(high)
+                    elif support:
+                        rows.append((word,support))
+                        if high:hirows.append(support)
         cnt=Counter(h for _,s in rows for h in s)
         cand={h for h,n in cnt.items() if n+len(G)>=11}|self.exceptional
+        shallow=[14,11,14,12,14,13,13,13,13,13][self.model]
+        hiNeed=16-shallow;hiCount=Counter(h for S in hirows for h in S)
+        highGate=None if genHigh>=hiNeed else {h for h,n in hiCount.items() if n+genHigh>=hiNeed}
         generic=None
         if len(G)>=11:
             # For each distinct generic candidate compute all 6 distances and
             # a candidate eighth hue when it has one. Color-coincidence walls
             # recover every exceptional value where generic compatibility can grow.
             generic,extra=self.generic_walls(G);cand.update(extra)
+        if highGate is not None:cand=(cand&highGate)|self.exceptional
         return dict(model=self.model,chart=self.name,prime=self.p,phase=self.w,templates=count,
+            shallowBound=shallow,requiredOtherSevenMarkers=hiNeed,possiblyGenericSevenMarkers=genHigh,
             genericWords=[w for w,_,_ in G],generic=generic,finiteRowCount=len(rows),
             supportThreshold=11,determinantSupports=sorted(self.exceptional),polynomials=sorted(cand,key=lambda s:(len(s),s)),
             incidence=[(w,sorted(s&cand)) for w,s in rows if s&cand])
