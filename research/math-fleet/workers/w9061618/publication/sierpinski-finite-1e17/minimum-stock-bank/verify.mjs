@@ -84,7 +84,7 @@ function verifyLowerBound(lean, cert) {
   const masks=[...maskRows.matchAll(/\((\d+),(\d+)\)/g)].map(m=>m.slice(1).map(BigInt));
   const used=new Set(), min=BigInt(cert.interval_min_exclusive), max=BigInt(cert.interval_max_inclusive);
   const sizes={};
-  if(min!==10n**15n||max!==10n**17n||masks.length!==25||
+  if(![1n,10n**15n].includes(min)||max!==10n**17n||masks.length!==25||
      new Set(cert.disjoint_inputs).size!==cert.disjoint_inputs.length||bank.length!==cert.original_size||
      cert.disjoint_inputs.length!==cert.selected.length||cert.selected.length!==cert.family_count)throw Error("certificate shape");
   for(const entry of cert.disjoint_inputs) {
