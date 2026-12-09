@@ -32,17 +32,35 @@ class Chart:
             if h not in self.H:self.H.append(h)
         assert len(self.H)==7
         self.old=[self.red(t*self.J*self.J) for t in old]
+        self.invalidRoots=[ZERO]+[self.red(W**k) for k in range(row['torsion'])]
+        self.simple_mod_cache={};self.stripped={}
         self.norm_cache={};self.mod_cache={};self.norm_factors={};self.fibers={};self.exceptional=set()
     def red(self,f):return f%self.phi
-    def mod(self,f):
+    def raw_mod(self,f):
         key=str(f)
-        if key in self.mod_cache:return self.mod_cache[key]
+        if key in self.simple_mod_cache:return self.simple_mod_cache[key]
         p=self.p; vals=[0]*(max(0,f.degrees()[0])+1)
         for (i,k),v in f.to_dict().items():vals[i]=(vals[i]+self.pw[k]*int(v))%p
-        g=nmod_poly(vals,p);self.mod_cache[key]=g;return g
+        g=nmod_poly(vals,p);self.simple_mod_cache[key]=g;return g
+    def strip_forbidden(self,f):
+        # The marker cannot be the center or a point on the original unit
+        # circle. Divide exact linear factors only at those forbidden values.
+        key=str(f)
+        if key in self.stripped:return self.stripped[key]
+        for r in self.invalidRoots:
+            if f.degrees()[0]<=0:break
+            rm=int(self.raw_mod(r)(0))
+            if self.raw_mod(f)(rm):continue
+            divisor=X-r
+            while f.degrees()[0]>0:
+                q,rem=divmod(f,divisor)
+                if self.red(rem):break
+                f=self.red(q)
+        self.stripped[key]=f;return f
+    def mod(self,f):return self.raw_mod(self.strip_forbidden(f))
     def roots(self,f):
         assert f
-        s=str(f)
+        f=self.strip_forbidden(f);s=str(f)
         if s not in self.norm_cache:
             z=f.resultant(self.phi,'w');c=z.to_dict();pol=ZP([c.get((i,0),0) for i in range(z.degrees()[0]+1)])
             assert pol
@@ -100,7 +118,7 @@ class Chart:
             H=nmod_poly([1],self.p);good=True
             for t in g:
                 q=self.mod(t);H*=q
-                if q.degree()!=t.degrees()[0]:good=False
+                if q.degree()!=self.strip_forbidden(t).degrees()[0]:good=False
             intPossible|=good
             g0=H if g0 is None else H.gcd(g0)
             if intPossible and g0.degree()==0:return set()
