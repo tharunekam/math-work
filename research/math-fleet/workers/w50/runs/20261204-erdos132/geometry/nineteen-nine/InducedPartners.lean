@@ -81,6 +81,47 @@ theorem acute_spokes (p a b : Point) {L D : ℝ} (ha : sq p a=L) (hb : sq p b=L)
   have e : 2*X p a b=sq p a+sq p b-sq a b := by unfold X sq; ring
   linarith
 
+/-- In square coordinates, sort the absolute coordinate magnitudes as v ≤ u.
+Both extreme squared distances to square vertices avoid the open interval (2,4). -/
+theorem square_location {u v : ℝ} (hv : 0 ≤ v) (hvu : v ≤ u) (hu : u ≤ 1)
+    (a : 1+u^2+v^2+2*u ≤ 2 ∨ 1+u^2+v^2+2*u=4)
+    (b : 1+u^2+v^2+2*v ≤ 2 ∨ 1+u^2+v^2+2*v=4) :
+    u^2+v^2+2*u ≤ 1 ∨ (u=1 ∧ v=0) ∨ (u=v ∧ 2*u^2+2*u=3) := by
+  rcases a with low | high
+  · exact Or.inl (by linarith)
+  rcases b with low | high'
+  · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
+  · have same : u=v := by linarith
+    exact Or.inr (Or.inr ⟨same, by rw [← same] at high; linarith⟩)
+
+theorem pocket_short {u v x y : ℝ} (hv : 0 ≤ v) (hvu : v ≤ u)
+    (hx : -1 ≤ x ∧ x ≤ 1) (hy : -1 ≤ y ∧ y ≤ 1)
+    (pocket : u^2+v^2+2*u ≤ 1) : (u-x)^2+(v-y)^2 < 4 := by
+  have small : v < 1/2 := by
+    by_contra! h
+    nlinarith [sq_nonneg u, sq_nonneg (v-1/2)]
+  have a := mul_nonneg (show 0 ≤ 1+x by linarith [hx.1])
+    (show 0 ≤ 2*u+1-x by linarith [hx.2])
+  have b := mul_nonneg (show 0 ≤ 1+y by linarith [hy.1])
+    (show 0 ≤ 2*v+1-y by linarith [hy.2])
+  nlinarith
+
+/-- Distinct additional square tips have a forbidden distance, either inside
+the open gap or above the diameter. The displayed quantities are squared. -/
+theorem incompatible_tips {u : ℝ} (lo : 0 ≤ u) (hi : u ≤ 1)
+    (tip : 2*u^2+2*u=3) : 2 < 4*u^2 ∧ 4*u^2 < 4 ∧ 4 < 8*u^2 := by
+  have lt : u < 1 := by
+    by_contra! h
+    have eq : u=1 := by linarith
+    rw [eq] at tip
+    norm_num at tip
+  have bound := mul_pos (show 0 < 1-u by linarith) (show 0 < 1+u by linarith)
+  exact ⟨by linarith, by nlinarith, by linarith⟩
+
+#print axioms square_location
+#print axioms pocket_short
+#print axioms incompatible_tips
+
 #print axioms four_cross_sum
 #print axioms three_common
 #print axioms rigid_cross
