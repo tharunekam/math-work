@@ -1,0 +1,43 @@
+name: Retire twelve exact superseded queued runs after confirming their retained checks
+on:
+  push:
+    branches: [verification/w47-retire-superseded-queued-checks]
+    paths: ['.github/workflows/w47-retire-superseded-queued-checks.yml']
+permissions:
+  actions: write
+  contents: write
+jobs:
+  retire:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/verification/superseded-queue-20261209/
+      - name: Retire only queued, exact-run matches with a healthy retained replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_FILE: 'research/math-fleet/workers/w47/verification/superseded-queue-20261209/plan.json'
+        run: python3 -I 'research/math-fleet/workers/w47/verification/superseded-queue-20261209/retire.py'
+      - name: Persist the actual cancellation or preservation receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f retirement-results.json
+          target='research/math-fleet/workers/w47/verification/superseded-queue-20261209/actual-results.json'
+          cp retirement-results.json "$target"
+          git add -- "$target"
+          if ! git diff --cached --quiet; then
+            git -c user.name='Formal verification runner' -c user.email='verification@users.noreply.github.com' commit -m 'Record actual cancellation and preservation outcomes for twelve superseded checks'
+            git push origin 'HEAD:refs/heads/verification/w47-retire-superseded-queued-checks'
+          fi
+          git rev-parse HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: superseded-queued-run-outcomes
+          path: retirement-results.json
+          retention-days: 30
