@@ -3,6 +3,8 @@ import Mathlib.Tactic
 
 namespace Erdos19.EightLines
 
+open scoped BigOperators
+
 variable {V : Type*} [DecidableEq V]
 
 private theorem two_mem {s : Finset V} {a b : V}
@@ -73,12 +75,10 @@ private theorem union_save (s t : Finset V) {k : ℕ} (h : k ≤ (s ∩ t).card)
   omega
 
 theorem Rim.support_bound (R : Rim V) : R.support.card+5 ≤ R.incidences := by
-  obtain ⟨x,hx⟩:=R.ab
   obtain ⟨y,hy⟩:=R.bc
   obtain ⟨z,hz⟩:=R.cd
   obtain ⟨t,ht⟩:=R.de
   obtain ⟨u,hu⟩:=R.ea
-  rcases Finset.mem_inter.mp hx with ⟨xa,xb⟩
   rcases Finset.mem_inter.mp hy with ⟨yb,yc⟩
   rcases Finset.mem_inter.mp hz with ⟨zc,zd⟩
   rcases Finset.mem_inter.mp ht with ⟨td,te⟩
@@ -144,6 +144,23 @@ theorem wheel_support_at_most_twelve (R : Rim V) (h i j : Finset V)
     rcases Finset.mem_inter.mp hx with ⟨xa,xb⟩
     exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ (Finset.mem_union_left _ xa),xb⟩)
   omega
+
+/-- The exact pair loss forces the incidence bound for eight large lines. -/
+theorem eight_line_incidence_budget (S : Finset (Finset V)) (eight : S.card=8)
+    (sizes : ∀ b ∈ S, 3 ≤ b.card ∧ b.card ≤ 5)
+    (loss : (∑ b ∈ S, b.card.choose 2 - 1) ≤ 23) : (∑ b ∈ S, b.card) ≤ 26 := by
+  have single (b : Finset V) (hb : b ∈ S) : 3*b.card ≤ (b.card.choose 2 - 1)+7 := by
+    obtain ⟨lo,hi⟩ := sizes b hb
+    have choices : b.card=3 ∨ b.card=4 ∨ b.card=5 := by omega
+    rcases choices with h|h|h <;> rw [h] <;> decide
+  have total : 3 * (∑ b ∈ S, b.card) ≤ (∑ b ∈ S, b.card.choose 2 - 1)+56 := by
+    calc
+      _ = ∑ b ∈ S, 3*b.card := Finset.mul_sum ..
+      _ ≤ ∑ b ∈ S, ((b.card.choose 2 - 1)+7) := Finset.sum_le_sum single
+      _ = _ := by simp [Finset.sum_add_distrib,eight]
+  omega
+
+#print axioms eight_line_incidence_budget
 
 #print axioms wheel_support_at_most_twelve
 end Erdos19.EightLines
