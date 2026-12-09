@@ -1,0 +1,59 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "verified_dependencies": "https://github.com/tharunekam/math-work/commit/8129ac8e600d451b79a3194cd71a217bd9020648",
+  "sha256": {
+    "CertifiedBinaryPairs.olean": "e9cd77018a6c798782a00c52c0f6c68c8ac143197f032ca7630cf699980d7324",
+    "CertifiedBinaryPairsAudit.lean": "ce575418d2122ecdc88e52054e78289912f5e44ac872ba531c50c2da6d9f2870",
+    "CertifiedBinaryPairs.lean": "5ca855ea5d1a434e8858eba64bd1941b461e0a741e452cb990c881181aab977a"
+  },
+  "runs": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.049
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CertifiedBinaryPairs.olean",
+        "CertifiedBinaryPairs.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.31
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "CertifiedBinaryPairs"
+      ],
+      "exit": 0,
+      "stdout": "replaying CertifiedBinaryPairs\n",
+      "stderr": "",
+      "seconds": 0.241
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CertifiedBinaryPairsAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'BinaryCofactorCertificates.certified_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.292
+    }
+  ]
+}
