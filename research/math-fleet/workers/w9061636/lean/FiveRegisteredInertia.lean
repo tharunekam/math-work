@@ -14,7 +14,7 @@ private theorem tame_centre_identity {A : Type*} [CommRing A] (r₀ z b x : A)
     (hz : z^5=1) : r₀+(z^4-1)*b*(-z*x)=r₀+(z-1)*b*x := by
   linear_combination -(b*x)*hz
 
-private theorem inverse_beta {R : Type*} [CommRing R] (a : R) (ha : IsUnit a) :
+theorem inverse_beta {R : Type*} [CommRing R] (a : R) (ha : IsUnit a) :
     ∃ bi : BinaryRing a, betaB a*bi=1 := by
   obtain ⟨u,hu⟩ := ha
   refine ⟨(betaB a)^4*constantHom a (↑(u⁻¹):R),?_⟩
