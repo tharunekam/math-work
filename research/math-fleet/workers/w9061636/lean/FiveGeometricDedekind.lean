@@ -18,12 +18,12 @@ theorem local_point_uniformizer {k : Type*} [Field k] [CharP k 5]
     IsLocalRing.maximalIdeal L = Ideal.span {algebraMap (CurveRing c) L
       (fibreY c-constantMap c v)} := by
   let M := pointIdeal c u v
-  letI : M.IsPrime := (point_ideal_maximal c u v h).isPrime
+  haveI : M.IsPrime := (point_ideal_maximal c u v h).isPrime
   let L := Localization.AtPrime M
   let q := algebraMap (CurveRing c) L
   let t := fibreX c-constantMap c u
   let z := fibreY c-constantMap c v
-  letI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
+  haveI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
   have hprod : t*(t^4-1)=z*(fibreY c+constantMap c v) := by
     have hp := congrArg (constantMap c) h
     simp only [map_pow,map_add,map_sub] at hp
@@ -49,19 +49,19 @@ theorem local_point_uniformizer {k : Type*} [Field k] [CharP k 5]
   rw [←IsLocalization.AtPrime.map_eq_maximalIdeal M L]
   change Ideal.map q (Ideal.span {z} ⊔ Ideal.span {t})=_
   rw [Ideal.map_sup,Ideal.map_span,Ideal.map_span,Set.image_singleton,Set.image_singleton]
-  exact sup_eq_left.mpr (Ideal.span_singleton_le_iff_mem.mpr hm)
+  exact sup_eq_left.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hm)
 
 /-- The affine special fibre is Dedekind over every algebraically closed
 characteristic-five field. This supplies ideal factorization and ClassGroup.mk0
 for the actual model, with each nonzero prime already identified as a point. -/
 theorem geometric_curve_dedekind {k : Type*} [Field k] [CharP k 5] [IsAlgClosed k]
     (c : k) : IsDedekindDomain (CurveRing c) := by
-  letI : IsNoetherianRing (CurveRing c) := IsNoetherianRing.of_finite k[X] (CurveRing c)
-  letI : Ring.DimensionLEOne (CurveRing c) := Ring.DimensionLEOne.of_isIntegral k[X] (CurveRing c)
-  letI : IsDedekindDomainDvr (CurveRing c) := {
+  haveI : IsNoetherianRing (CurveRing c) := IsNoetherianRing.of_finite k[X] (CurveRing c)
+  haveI : Ring.DimensionLEOne (CurveRing c) := Ring.DimensionLEOne.of_isIntegral k[X] (CurveRing c)
+  haveI : IsDedekindDomainDvr (CurveRing c) := {
     is_dvr_at_nonzero_prime := by
       intro P hp hP
-      letI : P.IsMaximal := hP.isMaximal hp
+      haveI : P.IsMaximal := hP.isMaximal hp
       obtain ⟨u,v,he,peq⟩ := every_maximal_is_point c P
       have hn := IsLocalization.AtPrime.not_isField (CurveRing c) hp (Localization.AtPrime P)
       apply ((IsDiscreteValuationRing.TFAE (Localization.AtPrime P) hn).out 4 0).mp

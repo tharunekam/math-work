@@ -32,15 +32,15 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
   have prime (j:ι):(I j).IsMaximal:=point_maximal P (e j) _ (rel j)
   have distinct {i j:ι} (neq:i≠j):I i≠I j:=by
     intro H
-    have t:xcoord P-scalar P (e i)∈I i:=le_sup_right (Ideal.subset_span rfl)
+    have t:xcoord P-scalar P (e i)∈I i:=Submodule.mem_sup_right (Ideal.subset_span rfl)
     rw [H,show I j=RingHom.ker (evalPoint P (e j) _ (rel j)) from point_kernel _ _ _ _] at t
     have zero:e j-e i=0:=by simpa [evalPoint,xcoord,scalar] using t
     exact neq ((inj (sub_eq_zero.mp zero)).symm)
   have prod:(∏j:ι,I j)=⨅j:ι,I j:=by
     simpa using Ideal.prod_eq_iInf_of_pairwise_isCoprime
       (s:=Finset.univ) (J:=I) (fun i _ j _ neq=>by
-        letI: (I i).IsMaximal:=prime i
-        letI: (I j).IsMaximal:=prime j
+        haveI: (I i).IsMaximal:=prime i
+        haveI: (I j).IsMaximal:=prime j
         exact Ideal.isCoprime_of_isMaximal (distinct neq))
   change (∏j:ι,I j)=Ideal.span {z}
   rw [prod]
@@ -83,7 +83,7 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
     refine ⟨w*a (C c⁻¹*V)+a s.im,?_⟩
     rw [dec,←clear,map_mul,←norm]
     ring
-  · apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply (Ideal.span_singleton_le_iff_mem _).mpr
     exact (Submodule.mem_iInf).mpr zn
 
 #print axioms graph_principal_product

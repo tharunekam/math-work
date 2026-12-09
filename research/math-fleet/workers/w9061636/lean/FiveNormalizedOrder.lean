@@ -20,6 +20,7 @@ theorem adjoin_residue_scalar {R F : Type*} [CommRing R] [CommRing F] [Algebra R
   let s : S := ⟨π,Algebra.subset_adjoin rfl⟩
   let I := Ideal.span ({s}:Set S)
   let q := Ideal.Quotient.mk I
+  change ∀ z : S, ∃ r : R, q z = q (algebraMap R S r)
   rintro ⟨z,hz⟩
   apply Algebra.adjoin_induction (p:=fun z hz=>∃r:R,q ⟨z,hz⟩=q (algebraMap R S r))
     (s:=({π}:Set F)) _ _ _ _ hz
@@ -48,9 +49,9 @@ theorem integral_jacobson_power {R S : Type*} [CommRing R] [CommRing S] [Algebra
   apply Ideal.mul_mem_right
   apply Ideal.mem_sInf.mpr
   rintro M ⟨_,hm⟩
-  letI : M.IsMaximal := hm
+  haveI : M.IsMaximal := hm
   have hmR := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R:=R) M
-  exact (Ideal.mem_sInf.mp hp) (M.comap (algebraMap R S)) ⟨bot_le,hmR⟩
+  exact (Ideal.mem_sInf.mp hp) ⟨bot_le,hmR⟩
 
 /-- A principal ideal in the Jacobson radical with field residue is the
 unique maximal ideal. The noetherian local criterion then gives a DVR. -/
@@ -59,12 +60,12 @@ theorem dvr_of_scalar_residue {S k : Type*} [CommRing S] [IsDomain S]
     (f:k→+*(S ⧸ Ideal.span ({π}:Set S))) (hf:Function.Surjective f) :
     IsDiscreteValuationRing S := by
   let I := Ideal.span ({π}:Set S)
-  have leJ : I≤(⊥:Ideal S).jacobson := Ideal.span_singleton_le_iff_mem.mpr hj
+  have leJ : I≤(⊥:Ideal S).jacobson := (Ideal.span_singleton_le_iff_mem _).mpr hj
   have hproper : I≠⊤ := by
     intro H
     have E := top_le_iff.mp (H ▸ leJ)
     exact bot_ne_top (Ideal.jacobson_eq_top_iff.mp E)
-  letI : Nontrivial (S ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hproper
+  haveI : Nontrivial (S ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hproper
   have hI : I.IsMaximal := by
     apply Ideal.Quotient.maximal_of_isField
     refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
@@ -73,15 +74,18 @@ theorem dvr_of_scalar_residue {S k : Type*} [CommRing S] [IsDomain S]
     have ha : a≠0 := fun e=>hx (e ▸ map_zero f)
     refine ⟨f a⁻¹,?_⟩
     rw [←map_mul,mul_inv_cancel₀ ha,map_one]
-  letI : IsLocalRing S := IsLocalRing.of_unique_max_ideal ⟨I,hI,by
+  haveI : IsLocalRing S := IsLocalRing.of_unique_max_ideal ⟨I,hI,by
     intro M hm
-    have hπ := (Ideal.mem_sInf.mp hj) M ⟨bot_le,hm⟩
-    exact (hI.eq_of_le hm.ne_top (Ideal.span_singleton_le_iff_mem.mpr hπ)).symm⟩
+    have hπ := (Ideal.mem_sInf.mp hj) ⟨bot_le,hm⟩
+    exact (hI.eq_of_le hm.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hπ)).symm⟩
   have eq : IsLocalRing.maximalIdeal S=I := (IsLocalRing.eq_maximalIdeal hI).symm
   have hn : ¬IsField S := IsLocalRing.isField_iff_maximalIdeal_eq.not.mpr (by
     rw [eq]
     exact fun h=>hne (Ideal.span_singleton_eq_bot.mp h))
-  exact ((IsDiscreteValuationRing.TFAE S hn).out 0 4).mpr ⟨π,eq⟩
+  apply ((IsDiscreteValuationRing.TFAE S hn).out 0 4).mpr
+  change (IsLocalRing.maximalIdeal S).IsPrincipal
+  rw [eq]
+  infer_instance
 
 /-- Every intermediate order has the original fraction field. -/
 theorem intermediate_fraction_field {R F : Type*} [CommRing R] [IsDomain R] [Field F]

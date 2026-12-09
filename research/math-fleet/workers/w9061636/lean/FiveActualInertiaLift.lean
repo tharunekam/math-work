@@ -34,11 +34,11 @@ theorem corrected_integral_inertia_lift (R K S F E B : Type*)
       (∀ b : B, Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) (ρB b) =
         Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b) ∧
       ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
-  letI : Algebra.IsIntegral S B := IsIntegralClosure.isIntegral_algebra S E
-  letI : Algebra.IsIntegral R B := Algebra.IsIntegral.trans S
-  letI : IsIntegralClosure B R E := IsIntegralClosure.of_isIntegrallyClosed B R E
-  letI : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
-  letI : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
+  haveI : Algebra.IsIntegral S B := IsIntegralClosure.isIntegral_algebra S E
+  haveI : Algebra.IsIntegral R B := Algebra.IsIntegral.trans S
+  haveI : IsIntegralClosure B R E := IsIntegralClosure.of_isIntegrallyClosed B R E
+  haveI : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
+  haveI : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
   obtain ⟨σF, on_coefficients⟩ :=
     coefficient_fraction_automorphism (R := R) (K := K) (F := F) τ fixed
   let σE : E ≃ₐ[K] E := σF.liftNormal E

@@ -10,9 +10,9 @@ local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 /-- The integral tower is an iterated quotient of three polynomial rings. -/
 theorem binary_noetherian (a:ℤ_[5]) : IsNoetherianRing (BinaryRing a) := by
-  letI : IsNoetherianRing (Cyclo ℤ_[5]) := inferInstanceAs
+  haveI : IsNoetherianRing (Cyclo ℤ_[5]) := inferInstanceAs
     (IsNoetherianRing ((ℤ_[5])[X] ⧸ Ideal.span {fifthCycloPoly ℤ_[5]}))
-  letI : IsNoetherianRing (KummerRing a) := inferInstanceAs
+  haveI : IsNoetherianRing (KummerRing a) := inferInstanceAs
     (IsNoetherianRing ((Cyclo ℤ_[5])[X] ⧸ Ideal.span {radicalPoly 5 (baseMap ℤ_[5] a)}))
   exact inferInstanceAs
     (IsNoetherianRing ((KummerRing a)[X] ⧸ Ideal.span {radicalPoly 2 (zetaK a-1)}))
@@ -35,7 +35,7 @@ theorem registered_normalization_data (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
       Associated (5:S) (s^40) ∧ Nonempty (ZMod 5≃+*(S ⧸ Ideal.span ({s}:Set S))) := by
   let a := -12*(y:ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   let f := algebraMap A F
   let d := betaB a-constant a a
@@ -55,13 +55,13 @@ theorem registered_normalization_data (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
          _=f (5*(w:A))*(f v)^15 := by simp [mul_assoc]
   have hi : IsIntegral A π := ⟨X^40-C (5*(w:A)),monic_X_pow_sub_C _ (by decide : 40≠0),
     by simp [eint]⟩
-  letI : Module.Finite A S := Algebra.finite_adjoin_simple_of_isIntegral hi
-  letI : IsNoetherianRing A := binary_noetherian a
-  letI : IsNoetherianRing S := IsNoetherianRing.of_finite A S
+  haveI : Module.Finite A S := Algebra.finite_adjoin_simple_of_isIntegral hi
+  haveI : IsNoetherianRing A := binary_noetherian a
+  haveI : IsNoetherianRing S := IsNoetherianRing.of_finite A S
   have hs5 : s^5*(g v)^2=g e*(g u)^2 := Subtype.ext h5π
   have hs8 : s^8*(g v)^3=g d*(g u)^3 := Subtype.ext h8π
   have hs40 : s^40=g 5*g w := Subtype.ext (by simpa only [map_mul] using eint)
-  letI := binary_complete a
+  haveI := binary_complete a
   have hJ : (5:A)∈(⊥:Ideal A).jacobson :=
     IsAdicComplete.le_jacobson_bot (Ideal.span ({5}:Set A)) (Ideal.subset_span (by simp))
   have hsJ := Normalization.integral_jacobson_power hJ s (g w) 40 hs40
@@ -98,10 +98,10 @@ theorem registered_normalization_data (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
     obtain ⟨r,hr⟩ := Normalization.adjoin_residue_scalar (R:=A) π z
     exact ⟨residue a r,(DFunLike.congr_fun factors r).symm.trans hr.symm⟩
   have hI : I≠⊤ := by
-    have L : I≤(⊥:Ideal S).jacobson := Ideal.span_singleton_le_iff_mem.mpr hsJ
+    have L : I≤(⊥:Ideal S).jacobson := (Ideal.span_singleton_le_iff_mem _).mpr hsJ
     intro Htop
     exact bot_ne_top (Ideal.jacobson_eq_top_iff.mp (top_le_iff.mp (Htop ▸ L)))
-  letI : Nontrivial Q := Ideal.Quotient.nontrivial_iff.mpr hI
+  haveI : Nontrivial Q := Ideal.Quotient.nontrivial_iff.mpr hI
   exact ⟨Normalization.dvr_of_scalar_residue s hs0 hsJ _ hsur,
     Normalization.intermediate_fraction_field S,inferInstance,
     ⟨Units.map g.toMonoidHom w,by simpa only [map_ofNat] using hs40.symm⟩,

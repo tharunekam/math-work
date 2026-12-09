@@ -40,25 +40,25 @@ theorem registered_support_automorphism (y : ℤ)
             ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   letI : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
-  letI : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
-  letI : Module.Finite ℤ_[5] A := binary_finite a
+  haveI : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : Module.Finite ℤ_[5] A := binary_finite a
   let f := algebraMap A F
   let π := (f (betaB a - constant a a)) ^ 2 / (f (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨groundAlgebra, tower, finite⟩ := registered_fraction_field_data y hc
   letI : Algebra ℚ_[5] F := groundAlgebra
-  letI : IsScalarTower ℤ_[5] ℚ_[5] F := tower
-  letI : FiniteDimensional ℚ_[5] F := finite
+  haveI : IsScalarTower ℤ_[5] ℚ_[5] F := tower
+  haveI : FiniteDimensional ℚ_[5] F := finite
   obtain ⟨dvr, fraction, finiteModule, complete, ⟨residue⟩⟩ :=
     registered_complete_maximal_order y hc
-  letI : IsDiscreteValuationRing S := dvr
-  letI : IsFractionRing S F := fraction
-  letI : Module.Finite A S := finiteModule
-  letI : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
+  haveI : IsDiscreteValuationRing S := dvr
+  haveI : IsFractionRing S F := fraction
+  haveI : Module.Finite A S := finiteModule
+  haveI : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
   have normalized := Normalization.normalized_eq_integralClosure S
   let τ : S ≃+* S := Normalization.continueAutomorphism S normalized σ
   have on_order (x : A) : τ (algebraMap A S x) = algebraMap A S (σ x) := by

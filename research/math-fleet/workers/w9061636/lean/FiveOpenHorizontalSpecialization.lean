@@ -22,7 +22,7 @@ theorem split_odd_ideal_principal_of_localized_principal {k S : Type*}
     (power : (I ^ p).IsPrincipal)
     (localized : (I.map (algebraMap (doubleCover P) S)).IsPrincipal) :
     I.IsPrincipal := by
-  letI : IsDedekindDomain (doubleCover P) := by
+  haveI : IsDedekindDomain (doubleCover P) := by
     rw [factor]
     exact split_odd_dedekind_over_field two E distinct
   let J : (Ideal (doubleCover P))⁰ :=
@@ -76,7 +76,7 @@ theorem generic_torsion_principal_of_open_closed_principality {R K D S : Type*}
   let q := Ideal.Quotient.mk J
   let B := doubleCover (P.map q)
   let red := doubleCoverMap q P (P.map q) rfl
-  letI : J.IsMaximal := by
+  haveI : J.IsMaximal := by
     dsimp [J]
     rw [← (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp irreducible]
     infer_instance

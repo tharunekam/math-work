@@ -67,13 +67,13 @@ theorem uniformizer_equations {K : Type*} [Field K] (p d e u v : K)
     apply mul_right_cancel₀ (pow_ne_zero 2 hp)
     calc π^5*v^2*p^2=π^5*(p^2*v^2) := by ring
          _=π^5*e^16 := by rw [e2]
-         _=e*(d^5)^2 := by dsimp [π]; field_simp [he0]; ring
+         _=e*(d^5)^2 := by dsimp [π]; field_simp [he0]
          _=e*u^2*p^2 := by rw [hd]; ring
   have B : π^8*v^3=d*u^3 := by
     apply mul_right_cancel₀ (pow_ne_zero 3 hp)
     calc π^8*v^3*p^3=π^8*(p^3*v^3) := by ring
          _=π^8*e^24 := by rw [e3]
-         _=d*(d^5)^3 := by dsimp [π]; field_simp [he0]; ring
+         _=d*(d^5)^3 := by dsimp [π]; field_simp [he0]
          _=d*u^3*p^3 := by rw [hd]; ring
   refine ⟨A,B,?_⟩
   apply mul_right_cancel₀ hv

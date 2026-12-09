@@ -36,7 +36,7 @@ theorem matched_five_residues {R k : Type*} [CommRing R] [Field k] [CharP k 5]
   refine ⟨D,?_,?_⟩
   · intro j
     dsimp [D]
-    simp only [Fin.val_zero,pow_zero,mul_one]
+    simp only [pow_zero,mul_one]
     linear_combination b*(geometric_diff z j.val) - (e j-e 0)*h₅
   · intro j
     simp [D,map_sum,hz₀,mul_comm]
@@ -45,24 +45,34 @@ theorem matched_five_residues {R k : Type*} [CommRing R] [Field k] [CharP k 5]
 sextic follow by polynomial identities. The six-branch polynomial is
 written as one separated root and five clustered roots. -/
 theorem scaled_frey_chart {R : Type*} [CommRing R]
-    (rₛ r₀ λ γ μ : R) (r D : Fin 5→R)
-    (hγ : (r₀-rₛ)*γ=λ) (hμ : μ^2=λ^5*(r₀-rₛ))
-    (hD : ∀ j, λ*D j=r j-r₀) (z : R) :
-    (r₀+λ*z-rₛ)*(∏ j:Fin 5,r₀+λ*z-r j)=
+    (rₛ r₀ lambda γ μ : R) (r D : Fin 5→R)
+    (hγ : (r₀-rₛ)*γ=lambda) (hμ : μ^2=lambda^5*(r₀-rₛ))
+    (hD : ∀ j, lambda*D j=r j-r₀) (z : R) :
+    (r₀+lambda*z-rₛ)*(∏ j:Fin 5,r₀+lambda*z-r j)=
       μ^2*((1+γ*z)*(∏ j:Fin 5,z-D j)) := by
-  have hr (j : Fin 5) : r₀+λ*z-r j=λ*(z-D j) := by linear_combination hD j
-  simp_rw [hr]
-  rw [Finset.prod_mul_distrib]
-  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-  rw [hμ]
-  linear_combination -(λ^5*z*(∏ j:Fin 5,z-D j))*hγ
+  have hr (j : Fin 5) : r₀+lambda*z-r j=lambda*(z-D j) := by linear_combination hD j
+  have product : (∏ j : Fin 5, r₀ + lambda * z - r j) =
+      lambda ^ 5 * (∏ j : Fin 5, z - D j) := by
+    calc
+      _ = ∏ j : Fin 5, lambda * (z - D j) :=
+        Finset.prod_congr rfl (fun j _ => hr j)
+      _ = _ := by
+        rw [Finset.prod_mul_distrib]
+        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [product, hμ]
+  linear_combination -(lambda^5*z*(∏ j:Fin 5,z-D j))*hγ
 
 theorem scaled_infinity_chart {R : Type*} [CommRing R] (γ z t : R) (D : Fin 5→R) (ht : t*z=1) :
     (t+γ)*(∏ j:Fin 5, 1-D j*t)=t^6*((1+γ*z)*(∏ j:Fin 5,z-D j)) := by
   have hf (j:Fin 5) : 1-D j*t=t*(z-D j) := by linear_combination -ht
-  simp_rw [hf]
-  rw [Finset.prod_mul_distrib]
-  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+  have product : (∏ j : Fin 5, 1 - D j * t) = t ^ 5 * (∏ j : Fin 5, z - D j) := by
+    calc
+      _ = ∏ j : Fin 5, t * (z - D j) :=
+        Finset.prod_congr rfl (fun j _ => hf j)
+      _ = _ := by
+        rw [Finset.prod_mul_distrib]
+        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [product]
   linear_combination -(t^5*γ*(∏ j:Fin 5,z-D j))*ht
 
 #print axioms cyclotomic_five_uniformizer

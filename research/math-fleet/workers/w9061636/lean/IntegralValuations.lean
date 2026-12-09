@@ -8,7 +8,7 @@ private theorem val_from_formula {q p : ℕ} (hq : q.Prime) (large : 5 < q)
     {d x z : ℤ} (hx : x ≠ 0) (hz : z ≠ 0)
     (formula : d = 2^12 * 3^6 * 5^5 * x^40 * z^(2*p)) :
     padicValInt q d = 40 * padicValInt q x + (2*p) * padicValInt q z := by
-  letI : Fact q.Prime := ⟨hq⟩
+  haveI : Fact q.Prime := ⟨hq⟩
   have small {n : ℕ} (lo : 0 < n) (hi : n ≤ 5) : q.Coprime n :=
     hq.coprime_iff_not_dvd.mpr fun h => by have := Nat.le_of_dvd lo h; omega
   have fixed := ((((small (by decide : 0 < 2) (by decide)).pow_right 12).mul_right

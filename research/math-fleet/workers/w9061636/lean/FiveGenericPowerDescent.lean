@@ -66,16 +66,16 @@ theorem horizontal_integral_power_generator {R K:Type*} [CommRing R] [IsDomain R
   let red:=doubleCoverMap q P (P.map q) rfl
   let τ:=scalar P π
   let a:=algebraMap R[X] B H
-  letI:IsDomain B:=odd_chart_domain P deg
+  haveI:IsDomain B:=odd_chart_domain P deg
   letI:Algebra B D:=inc.toAlgebra
-  letI:IsLocalization.Away π K:=dvr_fraction_away hp
-  letI:IsLocalization.Away τ D:=double_cover_generic_localization π (IsFractionRing.injective R K) P
+  haveI:IsLocalization.Away π K:=dvr_fraction_away hp
+  haveI:IsLocalization.Away τ D:=double_cover_generic_localization π (IsFractionRing.injective R K) P
   have maximal:(Ideal.span ({π}:Set R)).IsMaximal:=by
     rw [←(IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hp]
     infer_instance
-  letI:(Ideal.span ({π}:Set R)).IsMaximal:=maximal
+  haveI:(Ideal.span ({π}:Set R)).IsMaximal:=maximal
   letI:Field (R⧸Ideal.span ({π}:Set R)):=Ideal.Quotient.field _
-  letI:IsDomain (doubleCover (P.map q)):=odd_chart_domain _ ((mon.natDegree_map q).trans deg)
+  haveI:IsDomain (doubleCover (P.map q)):=odd_chart_domain _ ((mon.natDegree_map q).trans deg)
   have nonτ:τ≠0:=by
     intro e
     have re:=congrArg QuadraticAlgebra.re e

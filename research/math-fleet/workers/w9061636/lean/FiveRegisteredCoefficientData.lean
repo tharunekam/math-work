@@ -31,7 +31,7 @@ theorem registered_complete_coefficient_data (y : ℤ)
           (∀ x : A, Q (algebraMap A S x) = algebraMap A S (binaryTame a i hi x)) := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   letI : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
@@ -42,7 +42,7 @@ theorem registered_complete_coefficient_data (y : ℤ)
   letI : Algebra ℚ_[5] F := groundAlgebra
   obtain ⟨dvr, fraction, finiteModule, complete, residue⟩ :=
     registered_complete_maximal_order y hc
-  letI : IsDiscreteValuationRing S := dvr
+  haveI : IsDiscreteValuationRing S := dvr
   obtain ⟨_, T, Q, reversal, wild, tame⟩ := registered_normalization_action y hc i hi
   exact ⟨groundAlgebra, tower, finite, dvr, fraction, finiteModule, complete, residue,
     T, Q, reversal, wild, tame⟩

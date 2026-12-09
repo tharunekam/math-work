@@ -22,7 +22,7 @@ theorem normal_of_linear_retraction {R S : Type*}
     simpa only [retract] using congrArg projection equation
   letI : Algebra R (FractionRing S) :=
     ((algebraMap S (FractionRing S)).comp (algebraMap R S)).toAlgebra
-  letI : IsScalarTower R S (FractionRing S) :=
+  haveI : IsScalarTower R S (FractionRing S) :=
     IsScalarTower.of_algebraMap_eq' rfl
   let g : R →ₐ[R] FractionRing S := Algebra.ofId R (FractionRing S)
   have ginjective : Function.Injective g :=

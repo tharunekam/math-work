@@ -15,7 +15,7 @@ theorem lift_line_trivialization {R M : Type*} [CommRing R] [AddCommGroup M] [Mo
   obtain ⟨f,hf⟩ := Module.projective_lifting_property π g sπ
   obtain ⟨v,hv⟩ := sg 1
   have eq (x:M) : Ideal.Quotient.mk I (f x)=g x := DFunLike.congr_fun hf x
-  letI : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=R) (I:=I))
+  haveI : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson (HenselianRing.jac (R:=R) (I:=I))
   have unit : IsUnit (f v) := (isUnit_map_iff _ _).mp (by rw [eq,hv]; exact isUnit_one)
   obtain ⟨u,hu⟩ := unit
   let w := (↑(u⁻¹):R) • v

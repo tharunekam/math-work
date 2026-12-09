@@ -5,11 +5,14 @@ import Mathlib.RingTheory.Ideal.Maps
 open Polynomial
 
 namespace BealCM.FiveFibre
+noncomputable section
 
 def evalPoint {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c) : CurveRing c →+* k where
   toFun s := s.re.eval u+s.im.eval u*v
   map_zero' := by simp
-  map_one' := by simp
+  map_one' := by
+    change (1 : k[X]).eval u + (0 : k[X]).eval u * v = 1
+    simp
   map_add' s t := by simp; ring
   map_mul' s t := by
     simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,branchPolynomial]
@@ -27,7 +30,7 @@ private theorem polynomial_difference_mem {k : Type*} [Field k] (c u v : k) (P :
     apply Polynomial.dvd_iff_isRoot.mpr
     simp [Polynomial.IsRoot]
   have hx : fibreX c-constantMap c u∈pointIdeal c u v :=
-    le_sup_right (Ideal.subset_span (Set.mem_singleton _))
+    Submodule.mem_sup_right (Ideal.subset_span (Set.mem_singleton _))
   change algebraMap k[X] (CurveRing c) P -
     algebraMap k[X] (CurveRing c) (C (P.eval u)) ∈ _
   rw [←map_sub,hq,map_mul,map_sub]
@@ -40,7 +43,7 @@ theorem eval_difference_mem {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c)
   let J := pointIdeal c u v
   have decomp : s=a s.re+a s.im*fibreY c := by
     ext <;> simp [a,fibreY]
-  have hy : fibreY c-ι v ∈ J := le_sup_left (Ideal.subset_span (Set.mem_singleton _))
+  have hy : fibreY c-ι v ∈ J := Submodule.mem_sup_left (Ideal.subset_span (Set.mem_singleton _))
   have H := J.add_mem ((polynomial_difference_mem c u v s.re))
     (J.add_mem (J.mul_mem_right (fibreY c) (polynomial_difference_mem c u v s.im))
       (J.mul_mem_left (ι (s.im.eval u)) hy))
@@ -54,7 +57,7 @@ theorem eval_difference_mem {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c)
 theorem pointIdeal_eq_ker {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c) :
     pointIdeal c u v=RingHom.ker (evalPoint c u v h) := by
   apply le_antisymm
-  · apply sup_le <;> apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply sup_le <;> apply (Ideal.span_singleton_le_iff_mem _).mpr
     · change evalPoint c u v h (fibreY c-constantMap c v)=0
       simp [evalPoint,fibreY,constantMap]
     · change evalPoint c u v h (fibreX c-constantMap c u)=0
@@ -65,4 +68,5 @@ theorem pointIdeal_eq_ker {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c) :
 
 #print axioms evalPoint
 #print axioms pointIdeal_eq_ker
+end
 end BealCM.FiveFibre

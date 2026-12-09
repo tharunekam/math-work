@@ -10,11 +10,11 @@ local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 /-- The five new integral branch labels are 0,4,2,3,1 in order. -/
 theorem odd_branch_reduction {R:Type*} [CommRing R] (red:R→+*ZMod 5)
-    (λ:R) (A:Rˣ) (V:Fin 4→Rˣ) (hλ:red λ=0) (hA:red (A:R)=1)
+    (lambda:R) (A:Rˣ) (V:Fin 4→Rˣ) (hλ:red lambda=0) (hA:red (A:R)=1)
     (hV:∀j,red (V j:R)=(j.succ.val:ZMod 5)) :
     red (oddScale A V:R)= -1 ∧
-    (∀j:Fin 5,red (oddRoots λ A V j)=(show ZMod 5 from Equiv.swap (1:Fin 5) 4 j)) ∧
-    (oddBranch λ A V).map red=X^5-X := by
+    (∀j:Fin 5,red (oddRoots lambda A V j)=(show ZMod 5 from Equiv.swap (1:Fin 5) 4 j)) ∧
+    (oddBranch lambda A V).map red=X^5-X := by
   have valL : (oddScale A V:R)=(A:R)*∏j:Fin 4,-(V j:R) := by simp [oddScale]
   have scale : red (oddScale A V:R)= -1 := by
     rw [valL,map_mul,hA,one_mul,map_prod]
@@ -24,7 +24,7 @@ theorem odd_branch_reduction {R:Type*} [CommRing R] (red:R→+*ZMod 5)
     have h := congrArg red (Units.val_inv (V j))
     simp only [map_mul,map_one,hV] at h
     exact (show ∀u v:ZMod 5,u*v=1→v=u⁻¹ by decide) _ _ h
-  have labels (j:Fin 5) : red (oddRoots λ A V j)=(show ZMod 5 from Equiv.swap (1:Fin 5) 4 j) := by
+  have labels (j:Fin 5) : red (oddRoots lambda A V j)=(show ZMod 5 from Equiv.swap (1:Fin 5) 4 j) := by
     fin_cases j <;> simp only [oddRoots,map_mul,scale,reciprocalRoots,Fin.cases_zero,
       Fin.cases_succ,map_neg,hλ,neg_zero,zero_mul,entry] <;> decide
   refine ⟨scale,labels,?_⟩
@@ -40,20 +40,20 @@ are pairwise disjoint over the original order. -/
 theorem registered_split_odd_model (y k:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) :
     let a := -12*(y:ℤ_[5])
     let R := BinaryRing a
-    let λ := zetaB a-1
+    let lambda := zetaB a-1
     let b := betaB a
     let u := constant a (k:ℤ_[5])
     ∃ (r₀:R) (A:Rˣ) (E:Fin 5→R) (V:Fin 4→Rˣ),
       let L:R := oddScale A V
-      let P := oddBranch λ A V
+      let P := oddBranch lambda A V
       P.Monic ∧ P.natDegree=5 ∧ P.map (residue a)=X^5-X ∧
-      (∀i j:Fin 5,i≠j→IsUnit (oddRoots λ A V i-oddRoots λ A V j)) ∧
-      (∀x,(sextic u (constant a a)).eval (r₀+λ*b*x)=λ^5*b^6*(affineBranch (A:R) λ E).eval x) ∧
-      (∀t,P.eval (L*t)=L^4*(infinityBranch (A:R) λ E).eval t) := by
+      (∀i j:Fin 5,i≠j→IsUnit (oddRoots lambda A V i-oddRoots lambda A V j)) ∧
+      (∀x,(sextic u (constant a a)).eval (r₀+lambda*b*x)=lambda^5*b^6*(affineBranch (A:R) lambda E).eval x) ∧
+      (∀t,P.eval (L*t)=L^4*(infinityBranch (A:R) lambda E).eval t) := by
   let a := -12*(y:ℤ_[5])
   let R := BinaryRing a
-  letI : IsDomain R := registered_integral_domain y hc
-  let λ := zetaB a-1
+  haveI : IsDomain R := registered_integral_domain y hc
+  let lambda := zetaB a-1
   let b := betaB a
   have ha : IsUnit a := by simpa [a] using BealCM.registered_parameter_unit y hc
   obtain ⟨s,r,D,fac,hs,hr,_,hD,he,_,_⟩ := registered_full_sextic y k hc
@@ -77,7 +77,7 @@ theorem registered_split_odd_model (y k:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) :
     rw [hE]; fin_cases j <;> decide)
   choose V hV using eu
   have Vred (j:Fin 4) : residue a (V j:R)=(j.succ.val:ZMod 5) := by rw [hV,hE]
-  obtain ⟨_,labels,redP⟩ := odd_branch_reduction (residue a) λ A V (by simp [λ])
+  obtain ⟨_,labels,redP⟩ := odd_branch_reduction (residue a) lambda A V (by simp [lambda])
     (hAu ▸ hA) Vred
   refine ⟨r 0,A,E,V,oddBranch_monic _ _ _,oddBranch_degree _ _ _,redP,?_,?_,?_⟩
   · intro i j hij
@@ -86,7 +86,7 @@ theorem registered_split_odd_model (y k:ℤ) (hc:y^4%25=11 ∨ y^4%25=21) :
     exact (Equiv.swap (1:Fin 5) 4).injective.ne hij
   · rw [hAu]
     exact normalized_branch_evaluation _ _ _ _ _ _ _ r D hbi hD fac
-  · exact odd_chart_evaluation λ A E V h0 (fun j=>(hV j).symm)
+  · exact odd_chart_evaluation lambda A E V h0 (fun j=>(hV j).symm)
 
 #print axioms odd_branch_reduction
 #print axioms registered_split_odd_model

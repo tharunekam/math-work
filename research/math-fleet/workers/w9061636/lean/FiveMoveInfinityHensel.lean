@@ -31,7 +31,7 @@ theorem lift_simple_roots {R k ι:Type*} [CommRing R] [IsDomain R] [Field k] [Fi
       rw [←K,RingHom.mem_ker,←Polynomial.eval₂_at_apply,←Polynomial.eval_map,ha]
       exact roots j
     have unit:IsUnit (Ideal.Quotient.mk I (P.derivative.eval a)):=by
-      letI:I.IsMaximal:=by rw [←K];exact RingHom.ker_isMaximal_of_surjective q sur
+      haveI:I.IsMaximal:=by rw [←K];exact RingHom.ker_isMaximal_of_surjective q sur
       letI:Field (R⧸I):=Ideal.Quotient.field I
       apply isUnit_iff_ne_zero.mpr
       intro z

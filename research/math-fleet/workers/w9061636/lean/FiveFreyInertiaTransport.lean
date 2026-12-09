@@ -5,8 +5,8 @@ namespace BealCM.FiveFibre
 /-- Coordinate changes between a pointed Frey chart and its Galois conjugate.
 The three cross-multiplications give the integral equations in both charts. -/
 theorem transport_frey_chart {R : Type*} [CommRing R] (σ : R≃+*R)
-    (r₀ λ μ L M D z y : R) (hL : σ λ*L=λ) (hM : σ μ*M=μ) (hr : λ*D=σ r₀-r₀) :
-    σ r₀+σ λ*(L*(z-D))=r₀+λ*z ∧ σ μ*(M*y)=μ*y := by
+    (r₀ lambda μ L M D z y : R) (hL : σ lambda*L=lambda) (hM : σ μ*M=μ) (hr : lambda*D=σ r₀-r₀) :
+    σ r₀+σ lambda*(L*(z-D))=r₀+lambda*z ∧ σ μ*(M*y)=μ*y := by
   constructor
   · linear_combination (z-D)*hL-hr
   · linear_combination y*hM
@@ -16,13 +16,13 @@ by its square. This is proved upstairs, so no cancellation of the zero
 residue of the chart denominator is involved. -/
 theorem residue_ordinate_multiplier {R k : Type*} [CommRing R] [IsDomain R] [Field k]
     (red : R→+*k) (σ : R≃+*R) (inertia : ∀a,red (σ a)=red a)
-    (r₀ rs λ μ L M : R) (hλ : λ≠0) (hsep : red (r₀-rs)≠0)
-    (hL : σ λ*L=λ) (hM : σ μ*M=μ) (hμ : μ^2=λ^5*(r₀-rs)) :
+    (r₀ rs lambda μ L M : R) (hλ : lambda≠0) (hsep : red (r₀-rs)≠0)
+    (hL : σ lambda*L=lambda) (hM : σ μ*M=μ) (hμ : μ^2=lambda^5*(r₀-rs)) :
     (red M)^2=(red L)^5 := by
-  have hσλ : σ λ≠0 := by simpa using hλ
+  have hσλ : σ lambda≠0 := by simpa using hλ
   have hσμ := congrArg σ hμ
   simp only [map_pow,map_mul,map_sub] at hσμ
-  have h : (σ λ)^5*(M^2*(σ r₀-σ rs))=(σ λ)^5*(L^5*(r₀-rs)) := calc
+  have h : (σ lambda)^5*(M^2*(σ r₀-σ rs))=(σ lambda)^5*(L^5*(r₀-rs)) := calc
     _ = (σ μ*M)^2 := by rw [mul_pow,hσμ]; ring
     _ = _ := by rw [hM,hμ,←hL,mul_pow]; ring
   have e := congrArg red (mul_left_cancel₀ (pow_ne_zero _ hσλ) h)
@@ -62,10 +62,10 @@ theorem fifth_order_multiplier {R k : Type*} [CommRing R] [IsDomain R] [Field k]
 ordinate lift has odd order, the only residue multiplier is one. -/
 theorem wild_ordinate_fixed {R k : Type*} [CommRing R] [IsDomain R] [Field k]
     (red : R→+*k) (σ : R≃+*R) (inertia : ∀a,red (σ a)=red a)
-    (r₀ rs λ μ M : R) (hλ : λ≠0) (hμ₀ : μ≠0) (hsep : red (r₀-rs)≠0)
-    (hfix : σ λ=λ) (hM : σ μ*M=μ) (hμ : μ^2=λ^5*(r₀-rs))
+    (r₀ rs lambda μ M : R) (hλ : lambda≠0) (hμ₀ : μ≠0) (hsep : red (r₀-rs)≠0)
+    (hfix : σ lambda=lambda) (hM : σ μ*M=μ) (hμ : μ^2=lambda^5*(r₀-rs))
     (ht : σ (σ (σ (σ (σ μ))))=μ) : red M=1 := by
-  have h₂ := residue_ordinate_multiplier red σ inertia r₀ rs λ μ 1 M hλ hsep (by simp [hfix]) hM hμ
+  have h₂ := residue_ordinate_multiplier red σ inertia r₀ rs lambda μ 1 M hλ hsep (by simp [hfix]) hM hμ
   have h₅ := fifth_order_multiplier red σ inertia μ M hμ₀ hM ht
   simp only [map_one,one_pow] at h₂
   calc red M = ((red M)^2)^2*red M := by rw [h₂]; ring

@@ -133,13 +133,13 @@ theorem split_odd_dedekind_over_field {k : Type*} [Field k] (two : (2 : k) ≠ 0
     intro zero
     apply two
     exact f.injective (by simpa using zero)
-  letI : IsDomain (doubleCover P) := odd_chart_domain P degree
-  letI : IsDedekindDomain (doubleCover (P.map f)) := by
+  haveI : IsDomain (doubleCover P) := odd_chart_domain P degree
+  haveI : IsDedekindDomain (doubleCover (P.map f)) := by
     rw [factor]
     exact split_odd_dedekind twoK (fun j => f (E j)) distinct
-  letI : IsIntegrallyClosed (doubleCover P) := curve_normal_descent (K := K) P
-  letI : IsNoetherianRing (doubleCover P) := IsNoetherianRing.of_finite k[X] (doubleCover P)
-  letI : Ring.DimensionLEOne (doubleCover P) := Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
+  haveI : IsIntegrallyClosed (doubleCover P) := curve_normal_descent (K := K) P
+  haveI : IsNoetherianRing (doubleCover P) := IsNoetherianRing.of_finite k[X] (doubleCover P)
+  haveI : Ring.DimensionLEOne (doubleCover P) := Ring.DimensionLEOne.of_isIntegral k[X] (doubleCover P)
   exact { }
 
 #print axioms polynomialProjection_mul

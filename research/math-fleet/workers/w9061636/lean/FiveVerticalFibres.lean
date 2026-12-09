@@ -12,21 +12,21 @@ theorem vertical_pair {R : Type*} [CommRing R] (d y v : R)
     (Ideal.span {y-v} ⊔ Ideal.span {d}) * (Ideal.span {y+v} ⊔ Ideal.span {d}) = Ideal.span {d} := by
   let I : Ideal R := Ideal.span {y-v} ⊔ Ideal.span {d}
   let J : Ideal R := Ideal.span {y+v} ⊔ Ideal.span {d}
-  have di : d∈I := le_sup_right (Ideal.subset_span (Set.mem_singleton _))
-  have dj : d∈J := le_sup_right (Ideal.subset_span (Set.mem_singleton _))
-  have yi : y-v∈I := le_sup_left (Ideal.subset_span (Set.mem_singleton _))
-  have yj : y+v∈J := le_sup_left (Ideal.subset_span (Set.mem_singleton _))
+  have di : d∈I := Submodule.mem_sup_right (Ideal.subset_span (Set.mem_singleton _))
+  have dj : d∈J := Submodule.mem_sup_right (Ideal.subset_span (Set.mem_singleton _))
+  have yi : y-v∈I := Submodule.mem_sup_left (Ideal.subset_span (Set.mem_singleton _))
+  have yj : y+v∈J := Submodule.mem_sup_left (Ideal.subset_span (Set.mem_singleton _))
   apply le_antisymm
   · rw [Ideal.sup_mul,Ideal.mul_sup,Ideal.mul_sup]
     apply sup_le
     · apply sup_le
       · rw [Ideal.span_singleton_mul_span_singleton]
-        apply Ideal.span_singleton_le_iff_mem.mpr
+        apply (Ideal.span_singleton_le_iff_mem _).mpr
         apply Ideal.mem_span_singleton.mpr
         exact ⟨d^4-1,by linear_combination h⟩
       · exact Ideal.mul_le_right
     · exact sup_le Ideal.mul_le_left Ideal.mul_le_left
-  · apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply (Ideal.span_singleton_le_iff_mem _).mpr
     have hd₂ : d*d∈I*J := Ideal.mul_mem_mul di dj
     have hd₅ : d^5∈I*J := by
       rw [show d^5=(d*d)*d^3 by ring]
@@ -54,7 +54,7 @@ theorem conjugate_point {k : Type*} [Field k] (c u v : k) :
 theorem vertical_fibre {k : Type*} [Field k] [CharP k 5] (c u v : k) (he : v^2=u^5-u+c) :
     pointIdeal c u v * Ideal.map (verticalConjugate c) (pointIdeal c u v)=
       Ideal.span {fibreX c-constantMap c u} := by
-  letI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
+  haveI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
   rw [conjugate_point]
   simp only [pointIdeal,map_neg,sub_neg_eq_add]
   apply vertical_pair

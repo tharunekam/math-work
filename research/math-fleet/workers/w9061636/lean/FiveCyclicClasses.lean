@@ -11,7 +11,7 @@ theorem canonical_complete_principal {k : Type*} [Field k] [CharP k 5] [IsAlgClo
     (c : k) (z : (FractionRing (CurveRing c))ˣ) :
     letI := geometric_curve_dedekind c
     infinityPlace c z = ((-(finiteDivisorDegree (toPrincipalIdeal _ _ z)).toAdd:ℤ):WithTop ℤ) := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   obtain ⟨hc,hx,hy⟩ := infinityPlace_coordinates c
   exact infinity_on_every_principal c (infinityPlace c) hc hx hy z
 
@@ -47,13 +47,13 @@ private theorem shift_id {k : Type*} [Field k] [CharP k 5] (c : k) :
 theorem classShift_add {k : Type*} [Field k] [CharP k 5] [IsAlgClosed k] (c : k)
     (j l : ZMod 5) (D : ClassGroup (CurveRing c)) :
     wildClassShift c j (wildClassShift c l D)=wildClassShift c (j+l) D := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   unfold wildClassShift
   rw [classEnd_comp,shift_comp]
 
 theorem classShift_zero {k : Type*} [Field k] [CharP k 5] [IsAlgClosed k] (c : k)
     (D : ClassGroup (CurveRing c)) : wildClassShift c 0 D=D := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   unfold wildClassShift
   rw [shift_id,classEnd_id]
 

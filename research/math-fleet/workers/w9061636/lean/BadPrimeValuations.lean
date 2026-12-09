@@ -8,7 +8,7 @@ private theorem val_at_any_prime {q p : ℕ} (hq : q.Prime) {x y z : ℤ}
     (hx : x ≠ 0) (hz : z ≠ 0) (eqn : x^5+y^3=z^p) :
     padicValInt q (F x y).discr =
       padicValNat q (2^12*3^6*5^5) + 40 * padicValInt q x + (2*p) * padicValInt q z := by
-  letI : Fact q.Prime := ⟨hq⟩
+  haveI : Fact q.Prime := ⟨hq⟩
   have hxn := Int.natAbs_pos.mpr hx
   have hzn := Int.natAbs_pos.mpr hz
   have natForm : (F x y).discr.natAbs =

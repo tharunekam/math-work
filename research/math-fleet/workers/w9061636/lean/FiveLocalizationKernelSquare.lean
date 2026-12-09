@@ -71,7 +71,7 @@ theorem localization_kernel_square {R S:Type*} [CommRing R] [IsDedekindDomain R]
   have nzI:I.val.map f≠⊥:=mem_nonZeroDivisors_iff_ne_zero.mp N.property
   have hprincipal: (I.val.map f).IsPrincipal:=(ClassGroup.mk0_eq_one_iff N.property).mp hx
   obtain ⟨a,an,ai,ag⟩:=localized_generator_in_ideal (Submonoid.powers y) I.val nzI hprincipal
-  obtain ⟨J,pair⟩:=Ideal.dvd_iff_le.mpr (Ideal.span_singleton_le_iff_mem.mpr ai)
+  obtain ⟨J,pair⟩:=Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem _).mpr ai)
   have Jnz:J≠0:=by
     intro z
     have eq:Ideal.span {a}=(⊥:Ideal R):=by rw [pair,z,mul_zero];rfl

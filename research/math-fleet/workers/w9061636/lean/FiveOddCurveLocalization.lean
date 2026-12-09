@@ -15,7 +15,7 @@ theorem prime_containing_ordinate_square {k : Type*} [Field k] [IsAlgClosed k]
     (simple : ∀ u : k, P.eval u = 0 → P.derivative.eval u ≠ 0)
     (M : Ideal (doubleCover P)) (prime : M.IsPrime) (nonzero : M ≠ ⊥)
     (ordinate : ycoord P ∈ M) : (M ^ 2).IsPrincipal := by
-  letI : M.IsMaximal := prime.isMaximal nonzero
+  haveI : M.IsMaximal := prime.isMaximal nonzero
   obtain ⟨u, v, relation, equation⟩ := maximal_is_point P M
   have vzero : v = 0 := by
     rw [equation, point_kernel P u v relation] at ordinate

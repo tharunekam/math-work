@@ -79,15 +79,15 @@ theorem registered_normalization_action (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21)
       (∀x:A,Q (algebraMap A S x)=algebraMap A S (binaryTame a i hi x)) := by
   let a := -12*(y:ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   let f := algebraMap A F
   let π := (f (betaB a-constant a a))^2/(f (eta a))^3
   let S := Algebra.adjoin A ({π}:Set F)
   obtain ⟨hD,hF,hfin⟩ := registered_normalized_order y hc
-  letI : IsDiscreteValuationRing S := hD
-  letI : IsFractionRing S F := hF
-  letI : Module.Finite A S := hfin
+  haveI : IsDiscreteValuationRing S := hD
+  haveI : IsFractionRing S F := hF
+  haveI : Module.Finite A S := hfin
   have H := Normalization.normalized_eq_integralClosure S
   let G := Normalization.continueAction S H
   let t := wildAutomorphism a

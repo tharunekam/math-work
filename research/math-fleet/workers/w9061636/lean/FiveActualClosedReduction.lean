@@ -34,7 +34,7 @@ theorem actual_closed_reduction {R k F : Type*}
         abscissa (closedConstants k) (closedX k) (closedY k) ∧
       q ⟨Y, ordinate_mem f X Y⟩ = ⟨closedY k,
         ordinate_mem (closedConstants k) (closedX k) (closedY k)⟩ := by
-  letI : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
+  haveI : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
   have closed_polynomial : P.map red = branchPolynomial (0 : k) := by
     simpa [branchPolynomial] using reduced
   have closed_curve : closedY k ^ 2 =

@@ -42,7 +42,7 @@ theorem finite_zeros_eq_norm_degree {k : Type*} [Field k] [CharP k 5] [IsAlgClos
     letI := geometric_curve_dedekind c
     (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})).card =
       (QuadraticAlgebra.norm a).natDegree := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   let I : Ideal (CurveRing c) := Ideal.span {a}
   have hI : I≠⊥ := by simpa [I] using ha
   let l := UniqueFactorizationMonoid.normalizedFactors I

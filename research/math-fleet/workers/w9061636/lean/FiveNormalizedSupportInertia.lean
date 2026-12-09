@@ -35,19 +35,19 @@ theorem normalized_support_inertia_lift (R A K F E : Type*)
           Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b) ∧
         ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
   letI : Algebra R S := ((algebraMap A S).comp (algebraMap R A)).toAlgebra
-  letI : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsScalarTower R S F := IsScalarTower.of_algebraMap_eq fun r => by
+  haveI : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower R S F := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap R F r =
       algebraMap S F (algebraMap A S (algebraMap R A r))
     rw [← IsScalarTower.algebraMap_apply A S F, ← IsScalarTower.algebraMap_apply R A F]
-  letI : Module.Finite R S := Module.Finite.trans A S
+  haveI : Module.Finite R S := Module.Finite.trans A S
   letI : Algebra R E := ((algebraMap F E).comp (algebraMap R F)).toAlgebra
-  letI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq fun r => by
+  haveI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap F E (algebraMap R F r) = algebraMap K E (algebraMap R K r)
     rw [IsScalarTower.algebraMap_apply R K F, ← IsScalarTower.algebraMap_apply K F E]
   letI : Algebra S E := ((algebraMap F E).comp (algebraMap S F)).toAlgebra
-  letI : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsScalarTower R S E := IsScalarTower.of_algebraMap_eq fun r => by
+  haveI : IsScalarTower S F E := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower R S E := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap F E (algebraMap R F r) =
       algebraMap F E (algebraMap S F (algebraMap R S r))
     exact congrArg (algebraMap F E) (IsScalarTower.algebraMap_apply R S F r)

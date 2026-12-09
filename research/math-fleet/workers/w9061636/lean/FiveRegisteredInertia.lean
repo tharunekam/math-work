@@ -4,11 +4,11 @@ namespace BealCM.FiveFibre.IntegralTower
 noncomputable section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
-private theorem wild_centre_identity {A : Type*} [CommRing A] (r₀ r₁ λ z b d D x : A)
-    (hz : z^5=1) (hD : λ*D=r₁-r₀) (hd : b*d=D) :
-    r₁+λ*(z*b)*(z^4*(x-d))=r₀+λ*b*x := by
-  calc _=r₁+z^5*(λ*b*(x-d)) := by ring
-       _=_ := by rw [hz]; linear_combination -hD-λ*hd
+private theorem wild_centre_identity {A : Type*} [CommRing A] (r₀ r₁ lambda z b d D x : A)
+    (hz : z^5=1) (hD : lambda*D=r₁-r₀) (hd : b*d=D) :
+    r₁+lambda*(z*b)*(z^4*(x-d))=r₀+lambda*b*x := by
+  calc _=r₁+z^5*(lambda*b*(x-d)) := by ring
+       _=_ := by rw [hz]; linear_combination -hD-lambda*hd
 
 private theorem tame_centre_identity {A : Type*} [CommRing A] (r₀ z b x : A)
     (hz : z^5=1) : r₀+(z^4-1)*b*(-z*x)=r₀+(z-1)*b*x := by
@@ -41,7 +41,7 @@ theorem registered_galois_roots (y k : ℤ) (hc : y^4%25=11 ∨ y^4%25=21)
   let u := constant a (k:ℤ_[5])
   let T := wildAutomorphism a
   let Q := tameAutomorphism a i hi
-  letI : IsDomain (BinaryRing a) := registered_integral_domain y hc
+  haveI : IsDomain (BinaryRing a) := registered_integral_domain y hc
   obtain ⟨s,r,D,hfac,_,_,hb,hD,hD₀,hmod,hF⟩ := registered_full_sextic y k hc
   have eq0 : (5:BinaryRing a)∣r 0-b := by simpa [b] using hmod 0
   have tc (t:ℤ_[5]) : T (constant a t)=constant a t := binaryWild_constant _ _

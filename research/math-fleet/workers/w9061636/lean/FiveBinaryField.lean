@@ -71,8 +71,8 @@ theorem registered_generic_fibre (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   let T := Cyclo K
   let E := KummerRing a
   let L := BinaryRing a
-  letI : Fact (Irreducible (fifthCycloPoly K)) := ⟨registered_cyclo_irreducible⟩
-  letI : FiniteDimensional K T := cyclo_monic.finite_adjoinRoot
+  haveI : Fact (Irreducible (fifthCycloPoly K)) := ⟨registered_cyclo_irreducible⟩
+  haveI : FiniteDimensional K T := cyclo_monic.finite_adjoinRoot
   have h4 : Module.finrank K T=4 := by
     change Module.finrank K (K[X] ⧸ Ideal.span {fifthCycloPoly K})=4
     rw [finrank_quotient_span_eq_natDegree]
@@ -82,9 +82,9 @@ theorem registered_generic_fibre (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   have hP : Irreducible (radicalPoly 5 (baseMap K a)) :=
     (X_pow_sub_C_irreducible_iff_of_prime (by decide : Nat.Prime 5)).mpr
       (BealCM.no_fifth_root_in_quartic h4 a no5)
-  letI : Fact (Irreducible (radicalPoly 5 (baseMap K a))) := ⟨hP⟩
-  letI : FiniteDimensional T E := (monic_X_pow_sub_C _ (by decide : 5≠0)).finite_adjoinRoot
-  letI : FiniteDimensional K E := Module.Finite.trans T E
+  haveI : Fact (Irreducible (radicalPoly 5 (baseMap K a))) := ⟨hP⟩
+  haveI : FiniteDimensional T E := (monic_X_pow_sub_C _ (by decide : 5≠0)).finite_adjoinRoot
+  haveI : FiniteDimensional K E := Module.Finite.trans T E
   have h5 : Module.finrank T E=5 := by
     change Module.finrank T (T[X] ⧸ Ideal.span {radicalPoly 5 (baseMap K a)})=5
     rw [finrank_quotient_span_eq_natDegree,natDegree_X_pow_sub_C]
@@ -94,8 +94,8 @@ theorem registered_generic_fibre (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   have hQ : Irreducible (radicalPoly 2 (zetaK a-1)) :=
     (X_pow_sub_C_irreducible_iff_of_prime (by decide : Nat.Prime 2)).mpr
       (no_square_cyclotomic_uniformizer h20 (zetaK a) hζ)
-  letI : Fact (Irreducible (radicalPoly 2 (zetaK a-1))) := ⟨hQ⟩
-  letI : FiniteDimensional E L := (monic_X_pow_sub_C _ (by decide : 2≠0)).finite_adjoinRoot
+  haveI : Fact (Irreducible (radicalPoly 2 (zetaK a-1))) := ⟨hQ⟩
+  haveI : FiniteDimensional E L := (monic_X_pow_sub_C _ (by decide : 2≠0)).finite_adjoinRoot
   have h2 : Module.finrank E L=2 := by
     change Module.finrank E (E[X] ⧸ Ideal.span {radicalPoly 2 (zetaK a-1)})=2
     rw [finrank_quotient_span_eq_natDegree,natDegree_X_pow_sub_C]
@@ -106,12 +106,12 @@ theorem registered_integral_domain (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   let a := -12*(y:ℤ_[5])
   let f := algebraMap ℤ_[5] ℚ_[5]
   let F := mapBinary f a
-  letI : IsDomain (BinaryRing (f a)) := by
+  haveI : IsDomain (BinaryRing (f a)) := by
     simpa [f,a] using (registered_generic_fibre y hc).1
   have inj : Function.Injective F := mapBinary_injective _ _ (IsFractionRing.injective _ _)
-  letI : Nontrivial (BinaryRing a) :=
+  haveI : Nontrivial (BinaryRing a) :=
     ⟨⟨0,1,fun h => zero_ne_one (by simpa only [map_zero,map_one] using congrArg F h)⟩⟩
-  letI : NoZeroDivisors (BinaryRing a) := {
+  haveI : NoZeroDivisors (BinaryRing a) := {
     eq_zero_or_eq_zero_of_mul_eq_zero := by
       intro x v H
       have eq := congrArg F H

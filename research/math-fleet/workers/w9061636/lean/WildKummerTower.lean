@@ -90,7 +90,7 @@ theorem registered_wild_kummer_tower (y : ℤ) (hc : y^4 % 25=11 ∨ y^4 % 25=21
   let aT := algebraMap K T a
   let P : T[X] := X^5-C aT
   let L := AdjoinRoot P
-  letI : FiniteDimensional K T := IsCyclotomicExtension.finiteDimensional ({5}:Set ℕ) K T
+  haveI : FiniteDimensional K T := IsCyclotomicExtension.finiteDimensional ({5}:Set ℕ) K T
   have h4 : Module.finrank K T=4 := by
     rw [IsCyclotomicExtension.finrank T cyclotomic_five_irreducible]; decide
   have hp : Nat.Prime 5 := by decide
@@ -98,12 +98,12 @@ theorem registered_wild_kummer_tower (y : ℤ) (hc : y^4 % 25=11 ∨ y^4 % 25=21
     (registered_quintic_five_adic y hc)
   have hP : Irreducible P := (X_pow_sub_C_irreducible_iff_of_prime hp).mpr
     (no_fifth_root_in_quartic h4 a hno)
-  letI : Fact (Irreducible P) := ⟨hP⟩
+  haveI : Fact (Irreducible P) := ⟨hP⟩
   have hζ : (primitiveRoots 5 T).Nonempty :=
     ⟨_,(mem_primitiveRoots (by decide : 0<5)).mpr (IsCyclotomicExtension.zeta_spec 5 K T)⟩
-  letI : IsSplittingField T L P := isSplittingField_AdjoinRoot_X_pow_sub_C hζ hP
-  letI : IsGalois T L := isGalois_of_isSplittingField_X_pow_sub_C hζ hP L
-  letI : FiniteDimensional T L := IsSplittingField.finiteDimensional L P
+  haveI : IsSplittingField T L P := isSplittingField_AdjoinRoot_X_pow_sub_C hζ hP
+  haveI : IsGalois T L := isGalois_of_isSplittingField_X_pow_sub_C hζ hP L
+  haveI : FiniteDimensional T L := IsSplittingField.finiteDimensional L P
   have h5 : Module.finrank T L=5 := finrank_of_isSplittingField_X_pow_sub_C hζ hP L
   have hall : Module.finrank K L=20 := by
     rw [← Module.finrank_mul_finrank K T L,h4,h5]; decide

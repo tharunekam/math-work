@@ -16,11 +16,11 @@ theorem finite_complete_domain_local {R C:Type*} [CommRing R] [IsNoetherianRing 
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R] : IsLocalRing C := by
   let m:=IsLocalRing.maximalIdeal R
   let J:=m.map (algebraMap R C)
-  letI:IsAdicComplete m C:=complete_finite_module m
-  letI:IsAdicComplete J C:=(IsAdicComplete.map_algebraMap_iff (I:=m) (S:=C) (M:=C)).2 inferInstance
+  haveI:IsAdicComplete m C:=complete_finite_module m
+  haveI:IsAdicComplete J C:=(IsAdicComplete.map_algebraMap_iff (I:=m) (S:=C) (M:=C)).2 inferInstance
   letI:Field (R⧸m):=Ideal.Quotient.field m
-  letI:Module.Finite (R⧸m) (C⧸J):=Module.Finite.of_restrictScalars_finite R (R⧸m) (C⧸J)
-  letI:IsArtinianRing (C⧸J):=IsArtinianRing.of_finite (R⧸m) (C⧸J)
+  haveI:Module.Finite (R⧸m) (C⧸J):=Module.Finite.of_restrictScalars_finite R (R⧸m) (C⧸J)
+  haveI:IsArtinianRing (C⧸J):=IsArtinianRing.of_finite (R⧸m) (C⧸J)
   exact complete_domain_local J
 
 /-- Every finite faithful Dedekind extension of a complete DVR is again
@@ -33,9 +33,9 @@ theorem finite_complete_dvr {R C:Type*} [CommRing R] [IsDomain R] [IsDiscreteVal
       IsAdicComplete (IsLocalRing.maximalIdeal C) C := by
   let m:=IsLocalRing.maximalIdeal R
   let J:=m.map (algebraMap R C)
-  letI:IsAdicComplete m C:=complete_finite_module m
-  letI:IsAdicComplete J C:=(IsAdicComplete.map_algebraMap_iff (I:=m) (S:=C) (M:=C)).2 inferInstance
-  letI:IsLocalRing C:=finite_complete_domain_local (R:=R)
+  haveI:IsAdicComplete m C:=complete_finite_module m
+  haveI:IsAdicComplete J C:=(IsAdicComplete.map_algebraMap_iff (I:=m) (S:=C) (M:=C)).2 inferInstance
+  haveI:IsLocalRing C:=finite_complete_domain_local (R:=R)
   have nz:J≠⊥:=(Ideal.map_eq_bot_iff_of_injective
     (FaithfulSMul.algebraMap_injective R C)).not.mpr
       (IsLocalRing.isField_iff_maximalIdeal_eq.not.mp (IsDiscreteValuationRing.not_isField R))
@@ -49,7 +49,7 @@ theorem finite_complete_dvr {R C:Type*} [CommRing R] [IsDomain R] [IsDiscreteVal
     apply le_antisymm _ bot_le
     rw [←eq]
     exact IsLocalRing.le_maximalIdeal proper)
-  letI:IsDiscreteValuationRing C:=((IsDiscreteValuationRing.TFAE C nf).out 2 0).mp inferInstance
+  haveI:IsDiscreteValuationRing C:=((IsDiscreteValuationRing.TFAE C nf).out 2 0).mp inferInstance
   obtain ⟨n,hn⟩:=exists_maximalIdeal_pow_eq_of_principal C
     (inferInstance:(IsLocalRing.maximalIdeal C).IsPrincipal) J nz
   have pos:0<n:=by
@@ -57,7 +57,7 @@ theorem finite_complete_dvr {R C:Type*} [CommRing R] [IsDomain R] [IsDiscreteVal
     have n0:n=0:=by omega
     rw [n0,pow_zero,Ideal.one_eq_top] at hn
     exact proper hn
-  letI:IsAdicComplete ((IsLocalRing.maximalIdeal C)^n) C:=by rw [←hn];infer_instance
+  haveI:IsAdicComplete ((IsLocalRing.maximalIdeal C)^n) C:=by rw [←hn];infer_instance
   exact ⟨inferInstance,complete_of_power (IsLocalRing.maximalIdeal C) n pos⟩
 
 /-- The required coefficient ring exists for every finite separable
@@ -72,10 +72,10 @@ theorem finite_extension_complete_order (R K L:Type*) [CommRing R] [IsDomain R]
     ∃dvr:IsDiscreteValuationRing C, letI:=dvr
       IsFractionRing C L ∧ IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧ Module.Finite R C := by
   let C:=integralClosure R L
-  letI:Module.Finite R C:=IsIntegralClosure.finite R K L C
-  letI:IsDedekindDomain C:=integralClosure.isDedekindDomain R K L
-  letI:IsFractionRing C L:=IsIntegralClosure.isFractionRing_of_finite_extension R K L C
-  letI:Module.IsTorsionFree R C:=IsIntegralClosure.isTorsionFree R L
+  haveI:Module.Finite R C:=IsIntegralClosure.finite R K L C
+  haveI:IsDedekindDomain C:=integralClosure.isDedekindDomain R K L
+  haveI:IsFractionRing C L:=IsIntegralClosure.isFractionRing_of_finite_extension R K L C
+  haveI:Module.IsTorsionFree R C:=IsIntegralClosure.isTorsionFree R L
   obtain ⟨dvr,complete⟩:=finite_complete_dvr (R:=R) (C:=C)
   exact ⟨dvr,inferInstance,complete,inferInstance⟩
 

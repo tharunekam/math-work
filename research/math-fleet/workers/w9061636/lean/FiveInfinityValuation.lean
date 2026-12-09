@@ -8,7 +8,9 @@ open scoped nonZeroDivisors
 namespace BealCM.FiveFibre
 
 private noncomputable def weight {k : Type*} [Field k] (b : ℕ) (p : k[X]) :=
-  if p=0 then 0 else b+2*p.natDegree
+  by
+    classical
+    exact if p=0 then 0 else b+2*p.natDegree
 
 private theorem weight_add {k : Type*} [Field k] (b : ℕ) (p q : k[X]) :
     weight b (p+q)≤max (weight b p) (weight b q) := by
@@ -38,7 +40,7 @@ theorem norm_degree_weight {k : Type*} [Field k] (c : k) (a : CurveRing c) :
   · simp [hr,hi,weight,natDegree_mul hb (pow_ne_zero _ hi),natDegree_pow,branch_degree]
   have hL : (a.re^2).natDegree=2*a.re.natDegree := by simp [natDegree_pow]
   have hR : (branchPolynomial c*a.im^2).natDegree=5+2*a.im.natDegree := by
-    rw [natDegree_mul hb (pow_ne_zero _ hi),branch_degree,natDegree_pow]; omega
+    rw [natDegree_mul hb (pow_ne_zero _ hi),branch_degree,natDegree_pow]
   simp only [weight,if_neg hi,if_neg hr,zero_add]
   rcases lt_or_gt_of_ne (show 2*a.re.natDegree≠5+2*a.im.natDegree by omega) with lt|gt
   · rw [natDegree_sub_eq_right_of_natDegree_lt (by omega),hR,max_eq_right (by omega)]
@@ -54,7 +56,9 @@ theorem norm_degree_add_le {k : Type*} [Field k] (c : k) (a b : CurveRing c) :
   omega
 
 noncomputable def regularInfinityValue {k : Type*} [Field k] (c : k) (a : CurveRing c) : WithTop ℤ :=
-  if a=0 then ⊤ else ((-((QuadraticAlgebra.norm a).natDegree : ℤ)):WithTop ℤ)
+  by
+    classical
+    exact if a=0 then ⊤ else ((-((QuadraticAlgebra.norm a).natDegree : ℤ)):WithTop ℤ)
 
 noncomputable def ringInfinity {k : Type*} [Field k] (c : k) : AddValuation (CurveRing c) (WithTop ℤ) := by
   classical
@@ -98,14 +102,18 @@ noncomputable def infinityPlace {k : Type*} [Field k] (c : k) :
 
 theorem infinityPlace_regular {k : Type*} [Field k] (c : k) (a : CurveRing c) :
     infinityPlace c (algebraMap _ _ a)=regularInfinityValue c a := by
-  exact Valuation.extendToLocalization_apply_map_apply _ _ _ _
+  change OrderDual.ofDual (Multiplicative.toAdd
+      ((AddValuation.toValuation (ringInfinity c)).extendToLocalization
+        (infinity_support c) (FractionRing (CurveRing c)) (algebraMap _ _ a))) = _
+  rw [Valuation.extendToLocalization_apply_map_apply]
+  rfl
 
 theorem infinityPlace_coordinates {k : Type*} [Field k] (c : k) :
     (∀ a:k, a≠0 → infinityPlace c (algebraMap _ _ (constantMap c a))=0) ∧
     infinityPlace c (algebraMap _ _ (fibreX c))=((-2:ℤ):WithTop ℤ) ∧
     infinityPlace c (algebraMap _ _ (fibreY c))=((-5:ℤ):WithTop ℤ) := by
-  have hX : fibreX c≠0 := by intro h; have := congrArg QuadraticAlgebra.re h; simpa [fibreX] using this
-  have hY : fibreY c≠0 := by intro h; have := congrArg QuadraticAlgebra.im h; simpa [fibreY] using this
+  have hX : fibreX c≠0 := by intro h; have := congrArg QuadraticAlgebra.re h; simp [fibreX] at this
+  have hY : fibreY c≠0 := by intro h; have := congrArg QuadraticAlgebra.im h; simp [fibreY] at this
   refine ⟨?_,?_,?_⟩
   · intro a ha
     rw [infinityPlace_regular]

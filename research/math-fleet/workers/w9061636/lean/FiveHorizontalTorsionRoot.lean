@@ -18,7 +18,7 @@ theorem normalize_closed_generator {R k:Type*} [CommRing R] [IsDomain R] [Field 
     ∃(r:R) (a:doubleCover P),IsUnit r ∧ a∈I ∧ doubleCoverMap q P Q eq a=h ∧
       I^p=Ideal.span {g*scalar P r} ∧ h^p=doubleCoverMap q P Q eq (g*scalar P r) := by
   let f:=doubleCoverMap q P Q eq
-  letI : IsDomain (doubleCover Q):=odd_chart_domain Q hq
+  haveI : IsDomain (doubleCover Q):=odd_chart_domain Q hq
   obtain ⟨a,ha,ea⟩:=(Ideal.mem_map_iff_of_surjective f (doubleCoverMap_surjective q sur P Q eq)).mp
     (show h∈I.map f by rw [cl];exact Ideal.subset_span rfl)
   have ideals:Ideal.span {f g}=Ideal.span {h^p}:=by
@@ -48,7 +48,7 @@ theorem integral_root_of_closed_principality {R k:Type*} [CommRing R] [IsDomain 
     (h:doubleCover Q) (hh:h≠0) (cl:I.map (doubleCoverMap q P Q eq)=Ideal.span {h}) :
     ∃G:doubleCover P,I^(m+1)=Ideal.span {G^(m+1)} := by
   let f:=doubleCoverMap q P Q eq
-  letI : IsDomain (doubleCover Q):=odd_chart_domain Q hq
+  haveI : IsDomain (doubleCover Q):=odd_chart_domain Q hq
   obtain ⟨b,a,_,ha,ea,span,rel⟩:=normalize_closed_generator q sur P Q eq hq I g (m+1) h gen cl
   let g':=g*scalar P b
   have nz:f g'≠0:=by rw [←rel];exact pow_ne_zero _ hh

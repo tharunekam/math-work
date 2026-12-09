@@ -42,24 +42,24 @@ theorem registered_support_pair (y : ℤ)
             ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ T ^ m = 1 ∧ Q ^ n = 1 := by
   let a := -12 * (y : ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let F := FractionRing A
   letI : Algebra ℤ_[5] F :=
     ((algebraMap A F).comp (algebraMap ℤ_[5] A)).toAlgebra
-  letI : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
-  letI : Module.Finite ℤ_[5] A := binary_finite a
+  haveI : IsScalarTower ℤ_[5] A F := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : Module.Finite ℤ_[5] A := binary_finite a
   let f := algebraMap A F
   let π := (f (betaB a - constant a a)) ^ 2 / (f (eta a)) ^ 3
   let S := Algebra.adjoin A ({π} : Set F)
   obtain ⟨groundAlgebra, tower, finite, dvr, fraction, finiteModule, complete,
     ⟨residue⟩, T₀, Q₀, _, wild, tame⟩ := registered_complete_coefficient_data y hc i hi
   letI : Algebra ℚ_[5] F := groundAlgebra
-  letI : IsScalarTower ℤ_[5] ℚ_[5] F := tower
-  letI : FiniteDimensional ℚ_[5] F := finite
-  letI : IsDiscreteValuationRing S := dvr
-  letI : IsFractionRing S F := fraction
-  letI : Module.Finite A S := finiteModule
-  letI : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
+  haveI : IsScalarTower ℤ_[5] ℚ_[5] F := tower
+  haveI : FiniteDimensional ℚ_[5] F := finite
+  haveI : IsDiscreteValuationRing S := dvr
+  haveI : IsFractionRing S F := fraction
+  haveI : Module.Finite A S := finiteModule
+  haveI : IsAdicComplete (IsLocalRing.maximalIdeal S) S := complete
   have wild_base (r : ℤ_[5]) :
       wildAutomorphism a (algebraMap ℤ_[5] A r) = algebraMap ℤ_[5] A r := by
     simpa only [binary_algebraMap] using binaryWild_constant a r
@@ -74,7 +74,7 @@ theorem registered_support_pair (y : ℤ)
     m, positiveT, orderT⟩ :=
       InertiaSupport.normalized_support_inertia_lift ℤ_[5] A ℚ_[5] F E S
         residue (wildAutomorphism a) T₀ wild_base wild
-  letI : IsDiscreteValuationRing B := dvrB
+  haveI : IsDiscreteValuationRing B := dvrB
   obtain ⟨_, _, _, Q, QB, integralQ, originalQ, residueQ,
     n, positiveQ, orderQ⟩ :=
       InertiaSupport.normalized_support_inertia_lift ℤ_[5] A ℚ_[5] F E S

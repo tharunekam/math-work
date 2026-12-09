@@ -36,14 +36,14 @@ theorem complete_integral_inertia_lift (R K S F E : Type*)
           Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) b) ∧
         ∃ d : ℕ, 0 < d ∧ ρ ^ d = 1 := by
   let B := integralClosure S E
-  letI : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
-  letI : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
+  haveI : FiniteDimensional F E := Module.Finite.of_restrictScalars_finite K F E
+  haveI : IsGalois F E := IsGalois.tower_top_of_isGalois K F E
   obtain ⟨dvr, fraction, complete, _⟩ := finite_extension_complete_order S F E
-  letI : IsDiscreteValuationRing B := dvr
-  letI : IsFractionRing B E := fraction
+  haveI : IsDiscreteValuationRing B := dvr
+  haveI : IsFractionRing B E := fraction
   letI : Algebra R B := ((algebraMap S B).comp (algebraMap R S)).toAlgebra
-  letI : IsScalarTower R S B := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsScalarTower R B E := IsScalarTower.of_algebraMap_eq fun r =>
+  haveI : IsScalarTower R S B := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower R B E := IsScalarTower.of_algebraMap_eq fun r =>
     (IsScalarTower.algebraMap_apply R S E r).trans
       (IsScalarTower.algebraMap_apply S B E (algebraMap R S r))
   have faithful : Function.Injective (algebraMap S B) := by
@@ -53,10 +53,10 @@ theorem complete_integral_inertia_lift (R K S F E : Type*)
     simpa only [← IsScalarTower.algebraMap_apply S F E,
       IsScalarTower.algebraMap_apply S B E] using
       congrArg (algebraMap B E) equation
-  letI : FaithfulSMul S B :=
+  haveI : FaithfulSMul S B :=
     (faithfulSMul_iff_algebraMap_injective S B).mpr faithful
-  letI : IsLocalHom (algebraMap S B) := inferInstance
-  letI : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal S) := inferInstance
+  haveI : IsLocalHom (algebraMap S B) := inferInstance
+  haveI : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal S) := inferInstance
   exact ⟨dvr, fraction, complete,
     corrected_integral_inertia_lift R K S F E B (IsLocalRing.maximalIdeal S)
       residue τ fixed⟩

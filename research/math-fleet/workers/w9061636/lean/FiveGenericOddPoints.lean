@@ -31,15 +31,15 @@ theorem point_kernel {k:Type*} [CommRing k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) 
   let a:=algebraMap k[X] (doubleCover P)
   let s:=scalar P
   let J:=pointIdeal P u v
-  have ht:xcoord P-s u∈J:=le_sup_right (Ideal.subset_span rfl)
-  have hy:ycoord P-s v∈J:=le_sup_left (Ideal.subset_span rfl)
+  have ht:xcoord P-s u∈J:=Submodule.mem_sup_right (Ideal.subset_span rfl)
+  have hy:ycoord P-s v∈J:=Submodule.mem_sup_left (Ideal.subset_span rfl)
   have diff (F:k[X]):a F-s (F.eval u)∈J:=by
     obtain ⟨Q,hQ⟩:=(Polynomial.dvd_iff_isRoot.mpr (show (F-C (F.eval u)).IsRoot u by simp [Polynomial.IsRoot]))
     change a F-a (C (F.eval u))∈J
     rw [←map_sub,hQ,map_mul,map_sub]
     exact J.mul_mem_right _ ht
   apply le_antisymm
-  · apply sup_le <;> apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply sup_le <;> apply (Ideal.span_singleton_le_iff_mem _).mpr
     · change evalPoint P u v rel (ycoord P-scalar P v)=0
       simp [evalPoint,ycoord,scalar]
     · change evalPoint P u v rel (xcoord P-scalar P u)=0
@@ -69,10 +69,10 @@ theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (
     [hM:M.IsMaximal] : ∃u v:k,v^2=P.eval u ∧ M=pointIdeal P u v := by
   let a:=algebraMap k[X] (doubleCover P)
   letI : Algebra k (doubleCover P):=(scalar P).toAlgebra
-  letI : IsScalarTower k k[X] (doubleCover P):=IsScalarTower.of_algebraMap_eq' rfl
-  letI : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
+  haveI : IsScalarTower k k[X] (doubleCover P):=IsScalarTower.of_algebraMap_eq' rfl
+  haveI : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
   letI : Field (doubleCover P ⧸ M):=Ideal.Quotient.field M
-  letI : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
+  haveI : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
   let q:=Ideal.Quotient.mk M
   let f:=q.comp (scalar P)
   have bij:Function.Bijective f:=IsAlgClosed.algebraMap_bijective_of_isIntegral (k:=k) (K:=doubleCover P ⧸ M)
@@ -90,7 +90,7 @@ theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (
     rw [map_pow,hv,←map_pow,sq]
     exact RingHom.congr_fun ev P
   have inc:pointIdeal P u v≤M:=by
-    apply sup_le <;> apply Ideal.span_singleton_le_iff_mem.mpr <;> apply Ideal.Quotient.eq_zero_iff_mem.mp
+    apply sup_le <;> apply (Ideal.span_singleton_le_iff_mem _).mpr <;> apply Ideal.Quotient.eq_zero_iff_mem.mp
     · simpa [map_sub] using sub_eq_zero.mpr hv.symm
     · simpa [map_sub] using sub_eq_zero.mpr hu.symm
   exact ⟨u,v,rel,((point_maximal P u v rel).eq_of_le hM.ne_top inc).symm⟩

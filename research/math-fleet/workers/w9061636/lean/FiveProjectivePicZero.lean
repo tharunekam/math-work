@@ -48,7 +48,7 @@ noncomputable def projectiveWildShift {k : Type*} [Field k] [CharP k 5] [IsAlgCl
     (c : k) (j : ZMod 5) :
     letI := geometric_curve_dedekind c
     ProjectivePicZero (CurveRing c) →* ProjectivePicZero (CurveRing c) := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   let e := forgetInfinity (CurveRing c)
   exact e.symm.toMonoidHom.comp ((wildClassShift c j).comp e.toMonoidHom)
 
@@ -58,7 +58,7 @@ theorem geometric_pic_zero_wild_norm {k : Type*} [Field k] [CharP k 5] [IsAlgClo
     (c : k) :
     letI := geometric_curve_dedekind c
     ∀ D : ProjectivePicZero (CurveRing c), (∏ j : ZMod 5, projectiveWildShift c j D)=1 := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   intro D
   let e := forgetInfinity (CurveRing c)
   apply e.injective

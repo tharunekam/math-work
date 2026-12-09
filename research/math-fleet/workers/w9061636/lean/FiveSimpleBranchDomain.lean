@@ -34,7 +34,7 @@ theorem simple_branch_domain {R : Type*} [CommRing R] [IsDomain R]
       pow_two, rootMultiplicity_mul (mul_ne_zero hr hr),
       pow_two, rootMultiplicity_mul (mul_ne_zero hi hi)] at order
     omega
-  letI : NoZeroDivisors B := {
+  haveI : NoZeroDivisors B := {
     eq_zero_or_eq_zero_of_mul_eq_zero := by
       intro u v h
       have e := congrArg QuadraticAlgebra.norm h

@@ -16,16 +16,16 @@ theorem registered_pointed_units (y : ℤ) (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 
       residue _ (betaB (-12 * (y : ℤ_[5]))) * (j.val : ZMod 5)) :
     let a := -12 * (y : ℤ_[5])
     let R := BinaryRing a
-    let λ := zetaB a - 1
+    let lambda := zetaB a - 1
     ∃ (bi : R) (A : Rˣ) (V : Fin 4 → Rˣ),
       betaB a * bi = 1 ∧ D 0 = 0 ∧
       (A : R) = (r 0 - constant a s) * bi ∧
       (∀ j, (V j : R) = D j.succ * bi) ∧
-      (oddBranch λ A V).map (residue a) = X ^ 5 - X ∧
-      (D 1 * bi) * oddRoots λ A V 1 = (oddScale A V : R) := by
+      (oddBranch lambda A V).map (residue a) = X ^ 5 - X ∧
+      (D 1 * bi) * oddRoots lambda A V 1 = (oddScale A V : R) := by
   let a := -12 * (y : ℤ_[5])
   let R := BinaryRing a
-  letI : IsDomain R := registered_integral_domain y hc
+  haveI : IsDomain R := registered_integral_domain y hc
   have unit : IsUnit a := by
     simpa [a] using BealCM.registered_parameter_unit y hc
   obtain ⟨bi, inverse⟩ := inverse_beta a unit

@@ -27,7 +27,7 @@ theorem double_cover_vertical_kernel {R k:Type*} [CommRing R] [CommRing k]
     apply QuadraticAlgebra.ext
     · simpa [QuadraticAlgebra.re_mul] using ha
     · simpa [QuadraticAlgebra.im_mul] using hb
-  · apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply (Ideal.span_singleton_le_iff_mem _).mpr
     apply RingHom.mem_ker.mpr
     apply QuadraticAlgebra.ext
     · simp [doubleCoverMap,hπ]

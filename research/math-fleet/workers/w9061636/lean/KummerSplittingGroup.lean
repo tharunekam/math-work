@@ -13,7 +13,7 @@ theorem registered_quartic_parameter_irreducible (y : ℤ)
     Irreducible ((X : T[X])^5 - C (algebraMap K T (-12*(y:K)))) := by
   let K := ℚ_[5]
   let T := CyclotomicField 5 K
-  letI : FiniteDimensional K T := IsCyclotomicExtension.finiteDimensional ({5}:Set ℕ) K T
+  haveI : FiniteDimensional K T := IsCyclotomicExtension.finiteDimensional ({5}:Set ℕ) K T
   have h4 : Module.finrank K T=4 := by
     rw [IsCyclotomicExtension.finrank T cyclotomic_five_irreducible]
     decide
@@ -34,7 +34,7 @@ theorem kummer_roots_generate_tower {K T : Type*} [Field K] [Field T] [Algebra K
   classical
   let P := (X:T[X])^5-C (algebraMap K T a)
   let L := AdjoinRoot P
-  letI : Fact (Irreducible P) := ⟨hirr⟩
+  haveI : Fact (Irreducible P) := ⟨hirr⟩
   let β : L := AdjoinRoot.root P
   let γ : L := algebraMap T L ζ
   let F : K[X] := X^5-C a
@@ -90,7 +90,7 @@ theorem registered_local_splitting_group (y : ℤ) (hc : y^4 % 25=11 ∨ y^4 % 2
   let P := (X:T[X])^5-C (algebraMap K T a)
   let L := AdjoinRoot P
   have hi : Irreducible P := registered_quartic_parameter_irreducible y hc
-  letI : Fact (Irreducible P) := ⟨hi⟩
+  haveI : Fact (Irreducible P) := ⟨hi⟩
   have hirr : Irreducible ((X:K[X])^5-C a) := registered_quintic_five_adic y hc
   have ha : a≠0 := by
     intro h
@@ -98,9 +98,9 @@ theorem registered_local_splitting_group (y : ℤ) (hc : y^4 % 25=11 ∨ y^4 % 2
   let ζ := IsCyclotomicExtension.zeta 5 K T
   have hz := IsCyclotomicExtension.zeta_spec 5 K T
   have hgen : Algebra.adjoin K ({ζ}:Set T)=⊤ := IsCyclotomicExtension.adjoin_primitive_root_eq_top hz
-  letI hsplit : IsSplittingField K L ((X:K[X])^5-C a) := kummer_roots_generate_tower a ha ζ hz hgen hi
-  letI : IsGalois K L := IsGalois.of_separable_splitting_field hirr.separable
-  letI : FiniteDimensional K L := IsSplittingField.finiteDimensional L ((X:K[X])^5-C a)
+  haveI hsplit : IsSplittingField K L ((X:K[X])^5-C a) := kummer_roots_generate_tower a ha ζ hz hgen hi
+  haveI : IsGalois K L := IsGalois.of_separable_splitting_field hirr.separable
+  haveI : FiniteDimensional K L := IsSplittingField.finiteDimensional L ((X:K[X])^5-C a)
   obtain ⟨_,_,h20,_,hcyc,h5⟩ := registered_wild_kummer_tower y hc
   exact ⟨hsplit,(IsGalois.card_aut_eq_finrank K L).trans h20,hcyc,h5⟩
 

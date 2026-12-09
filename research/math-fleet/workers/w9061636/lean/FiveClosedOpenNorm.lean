@@ -107,7 +107,7 @@ variable [IsAlgClosed k]
 /-- The five-translate norm is one for every class on the actual common open. -/
 theorem standard_open_class_norm (D : ClassGroup (closedOpen k)) :
     (∏ j : ZMod 5, classEquiv (standardWildOpen k ^ j.val) D) = 1 := by
-  letI := geometric_curve_dedekind (0 : k)
+  haveI := geometric_curve_dedekind (0 : k)
   have norm (C : ClassGroup (CurveRing (0 : k))) :
       (∏ j : ZMod 5, classEnd (pullShift (0 : k) j)
         (pullShift_injective (0 : k) j) C) = 1 := by

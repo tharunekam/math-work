@@ -35,7 +35,7 @@ def orbitNorm {k : Type*} [Field k] [CharP k 5] (c : k) :
 theorem point_orbitNorm {k : Type*} [Field k] [CharP k 5]
     (c u v : k) (he : v^2=u^5-u+c) :
     orbitNorm c (pointIdeal c u v)=Ideal.span {fibreY c-constantMap c v} := by
-  letI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
+  haveI : CharP (CurveRing c) 5 := charP_of_injective_ringHom (constantMap c).injective 5
   let m := (constantMap c).comp (ZMod.castHom (dvd_refl 5) k)
   have hh := translation_orbit_principal m (fibreX c) (fibreY c) (constantMap c u)
     (constantMap c v) (constantMap c c) (genuine_curve_equation c)
@@ -48,10 +48,10 @@ extends the explicit horizontal divisor identity to the full ideal monoid. -/
 theorem all_orbit_norms_principal {k : Type*} [Field k] [CharP k 5] [IsAlgClosed k]
     (c : k) (I : Ideal (CurveRing c)) (hI : I≠⊥) :
     ∃ z : CurveRing c, orbitNorm c I=Ideal.span {z} := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   have hp (P : Ideal (CurveRing c)) (hP : P.IsMaximal) :
       ∃ z : CurveRing c, orbitNorm c P=Ideal.span {z} := by
-    letI := hP
+    haveI := hP
     obtain ⟨u,v,he,rfl⟩ := every_maximal_is_point c P
     exact ⟨_,point_orbitNorm c u v he⟩
   have list (l : Multiset (Ideal (CurveRing c))) (h : ∀ P∈l,P.IsMaximal) :

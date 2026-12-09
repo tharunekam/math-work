@@ -28,12 +28,12 @@ theorem polynomial_integral_at {K : Type*} [Field K] (O : ValuationSubring K)
   exact (P.eval u).property
 
 private theorem affine_map {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
-    (A λ : R) (E : Fin 5→R) :
-    (affineBranch A λ E).map f=affineBranch (f A) (f λ) (fun j=>f (E j)) := by
+    (A lambda : R) (E : Fin 5→R) :
+    (affineBranch A lambda E).map f=affineBranch (f A) (f lambda) (fun j=>f (E j)) := by
   simp [affineBranch]
 private theorem infinity_map {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
-    (A λ : R) (E : Fin 5→R) :
-    (infinityBranch A λ E).map f=infinityBranch (f A) (f λ) (fun j=>f (E j)) := by
+    (A lambda : R) (E : Fin 5→R) :
+    (infinityBranch A lambda E).map f=infinityBranch (f A) (f lambda) (fun j=>f (E j)) := by
   simp [infinityBranch]
 
 /-- Every finite generic point of the two-chart cover extends to an
@@ -41,31 +41,31 @@ integral point of one chart over every valuation subring of its field.
 For a nonintegral abscissa the extension is forced onto the reciprocal
 chart. This is the existence calculation for the valuative criterion. -/
 theorem valuative_extension {K : Type*} [Field K] (O : ValuationSubring K)
-    (A λ : O) (E : Fin 5→O) (x v : K)
-    (he : v^2=(affineBranch (A:K) (λ:K) (fun j=>(E j:K))).eval x) :
+    (A lambda : O) (E : Fin 5→O) (x v : K)
+    (he : v^2=(affineBranch (A:K) (lambda:K) (fun j=>(E j:K))).eval x) :
     (x∈O ∧ v∈O) ∨ (x≠0 ∧ x⁻¹∈O ∧ v*(x⁻¹)^3∈O ∧
-      (v*(x⁻¹)^3)^2=(infinityBranch (A:K) (λ:K) (fun j=>(E j:K))).eval x⁻¹) := by
+      (v*(x⁻¹)^3)^2=(infinityBranch (A:K) (lambda:K) (fun j=>(E j:K))).eval x⁻¹) := by
   by_cases hx : x∈O
   · left
     refine ⟨hx,square_mem_of_square_in_valuation_ring O v ?_⟩
-    rw [he,←affine_map O.toSubring.subtype A λ E]
+    rw [he,←affine_map O.toSubring.subtype A lambda E]
     exact polynomial_integral_at O _ x hx
   · right
     have n : x≠0 := by intro h; exact hx (h ▸ O.zero_mem)
     have hinv := (O.mem_or_inv_mem x).resolve_left hx
-    have tr := binary_chart_overlap (A:K) (λ:K) (fun j=>(E j:K)) x x⁻¹ (inv_mul_cancel₀ n)
-    have hsq : (v*(x⁻¹)^3)^2=(infinityBranch (A:K) (λ:K) (fun j=>(E j:K))).eval x⁻¹ := by
+    have tr := binary_chart_overlap (A:K) (lambda:K) (fun j=>(E j:K)) x x⁻¹ (inv_mul_cancel₀ n)
+    have hsq : (v*(x⁻¹)^3)^2=(infinityBranch (A:K) (lambda:K) (fun j=>(E j:K))).eval x⁻¹ := by
       rw [tr,←he]; ring
     refine ⟨n,hinv,square_mem_of_square_in_valuation_ring O _ ?_,hsq⟩
-    rw [hsq,←infinity_map O.toSubring.subtype A λ E]
+    rw [hsq,←infinity_map O.toSubring.subtype A lambda E]
     exact polynomial_integral_at O _ _ hinv
 
 /-- The points already lying over infinity have integral ordinate. -/
 theorem valuative_infinity {K : Type*} [Field K] (O : ValuationSubring K)
-    (A λ : O) (E : Fin 5→O) (s : K)
-    (hs : s^2=(infinityBranch (A:K) (λ:K) (fun j=>(E j:K))).eval 0) : s∈O := by
+    (A lambda : O) (E : Fin 5→O) (s : K)
+    (hs : s^2=(infinityBranch (A:K) (lambda:K) (fun j=>(E j:K))).eval 0) : s∈O := by
   apply square_mem_of_square_in_valuation_ring O
-  rw [hs,←infinity_map O.toSubring.subtype A λ E]
+  rw [hs,←infinity_map O.toSubring.subtype A lambda E]
   exact polynomial_integral_at O _ _ O.zero_mem
 
 /-- Two integral extensions in different charts overlap at a unit

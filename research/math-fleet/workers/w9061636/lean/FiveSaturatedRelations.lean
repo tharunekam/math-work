@@ -45,7 +45,7 @@ theorem factor_of_saturated_principal {R:Type*} [CommRing R] [IsDomain R]
     apply sat
     rw [←pair,←mul_assoc]
     exact Ideal.mul_mem_mul hx hz
-  apply Ideal.span_singleton_le_iff_mem.mp
+  apply (Ideal.span_singleton_le_iff_mem _).mp
   apply (Ideal.span_singleton_mul_left_mono hne).mp
   calc Ideal.span {x}*Ideal.span {h}=(Ideal.span {x}*J)*I := by rw [←pair]; ac_rfl
        _≤Ideal.span {h}*I:=mul_le_mul' bound le_rfl

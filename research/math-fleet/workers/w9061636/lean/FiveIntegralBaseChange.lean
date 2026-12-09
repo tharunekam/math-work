@@ -22,9 +22,9 @@ theorem cyclo_monic {R : Type*} [CommRing R] : (fifthCycloPoly R).Monic := by
 
 theorem binary_complete {R : Type*} [CommRing R] [IsAdicComplete (Ideal.span ({5}:Set R)) R]
     (a : R) : IsAdicComplete (Ideal.span ({5}:Set (BinaryRing a))) (BinaryRing a) := by
-  letI : IsAdicComplete (Ideal.span ({5}:Set (Cyclo R))) (Cyclo R) :=
+  haveI : IsAdicComplete (Ideal.span ({5}:Set (Cyclo R))) (Cyclo R) :=
     complete_adjoin _ cyclo_monic
-  letI : IsAdicComplete (Ideal.span ({5}:Set (KummerRing a))) (KummerRing a) :=
+  haveI : IsAdicComplete (Ideal.span ({5}:Set (KummerRing a))) (KummerRing a) :=
     complete_adjoin _ (monic_X_pow_sub_C _ (by decide : 5≠0))
   exact complete_adjoin _ (monic_X_pow_sub_C _ (by decide : 2≠0))
 

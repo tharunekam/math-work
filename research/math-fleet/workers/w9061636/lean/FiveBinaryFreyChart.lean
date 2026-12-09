@@ -3,27 +3,27 @@ import FiveFreyInertiaTransport
 open scoped BigOperators
 namespace BealCM.FiveFibre
 
-theorem normal_frey_chart {R : Type*} [CommRing R] (rs r₀ λ b x : R) (r D : Fin 5→R)
-    (hD : ∀j,λ*D j=r j-r₀) :
-    (r₀+λ*b*x-rs)*(∏ j:Fin 5,r₀+λ*b*x-r j)=
-      λ^5*((r₀-rs+λ*b*x)*(∏ j:Fin 5,b*x-D j)) := by
-  have hr (j : Fin 5) : r₀+λ*b*x-r j=λ*(b*x-D j) := by linear_combination hD j
+theorem normal_frey_chart {R : Type*} [CommRing R] (rs r₀ lambda b x : R) (r D : Fin 5→R)
+    (hD : ∀j,lambda*D j=r j-r₀) :
+    (r₀+lambda*b*x-rs)*(∏ j:Fin 5,r₀+lambda*b*x-r j)=
+      lambda^5*((r₀-rs+lambda*b*x)*(∏ j:Fin 5,b*x-D j)) := by
+  have hr (j : Fin 5) : r₀+lambda*b*x-r j=lambda*(b*x-D j) := by linear_combination hD j
   simp_rw [hr]
   rw [Finset.prod_mul_distrib]
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
   ring
 
-theorem normal_ordinate {R : Type*} [CommRing R] (η λ b : R) (hh : η^2=λ) :
-    (η^5*b^3)^2=λ^5*b^6 := by rw [←hh]; ring
+theorem normal_ordinate {R : Type*} [CommRing R] (η lambda b : R) (hh : η^2=lambda) :
+    (η^5*b^3)^2=lambda^5*b^6 := by rw [←hh]; ring
 
-/-- Choosing the integral denominators λβ and η⁵β³, η²=λ, removes the
+/-- Choosing the integral denominators λβ and η⁵β³, η²=lambda, removes the
 square root of the unit factor at the sixth branch altogether. After
 reduction both sides have the same nonzero β⁶ coefficient. -/
 theorem normalized_geometric_frey {R k : Type*} [CommRing R] [Field k] [CharP k 5]
-    (red : R→+*k) (b r₀ rs λ : R) (D : Fin 5→R) (hb : red b≠0)
-    (hλ : red λ=0) (hr₀ : red r₀=red b) (hs : red rs=0)
+    (red : R→+*k) (b r₀ rs lambda : R) (D : Fin 5→R) (hb : red b≠0)
+    (hλ : red lambda=0) (hr₀ : red r₀=red b) (hs : red rs=0)
     (hD : ∀j, red (D j)=red b*(j.val:k)) (x v : k) :
-    ((red b)^6*v^2=(red r₀-red rs+red λ*red b*x)*(∏ j:Fin 5,red b*x-red (D j))) ↔
+    ((red b)^6*v^2=(red r₀-red rs+red lambda*red b*x)*(∏ j:Fin 5,red b*x-red (D j))) ↔
       v^2=x^5-x := by
   have H := residue_branch_polynomial red b 0 D (map_zero _) hD x
   simp only [map_zero,zero_mul,add_zero,one_mul] at H

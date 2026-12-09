@@ -22,7 +22,7 @@ theorem chosen_galois_roots (y k : ℤ) (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 = 2
   let u := constant a (k : ℤ_[5])
   let T := wildAutomorphism a
   let Q := tameAutomorphism a i hi
-  letI : IsDomain (BinaryRing a) := registered_integral_domain y hc
+  haveI : IsDomain (BinaryRing a) := registered_integral_domain y hc
   have parameter_unit : IsUnit a := by
     simpa [a] using BealCM.registered_parameter_unit y hc
   have hb : residue a b ≠ 0 := by

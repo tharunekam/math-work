@@ -20,7 +20,7 @@ theorem classEnd_integral {R : Type*} [CommRing R] [IsDedekindDomain R]
     (f : R→+*R) (hf : Function.Injective f) (I : (Ideal R)⁰) :
     classEnd f hf (ClassGroup.mk0 I)=ClassGroup.mk0 (mappedIdeal f hf I) := by
   letI : Algebra R R := f.toAlgebra
-  letI : Module.IsTorsionFree R R := Module.isTorsionFree_iff_algebraMap_injective.mpr hf
+  haveI : Module.IsTorsionFree R R := Module.isTorsionFree_iff_algebraMap_injective.mpr hf
   exact ClassGroup.extendedHom_mk0 R R I
 
 theorem pullShift_injective {k : Type*} [Field k] [CharP k 5] (c : k) (j : ZMod 5) :
@@ -34,7 +34,7 @@ noncomputable def wildClassShift {k : Type*} [Field k] [CharP k 5] (c : k) (j : 
 the product of the five translates of every divisor class is one. -/
 theorem wild_class_norm {k : Type*} [Field k] [CharP k 5] [IsAlgClosed k]
     (c : k) (D : ClassGroup (CurveRing c)) : (∏ j : ZMod 5, wildClassShift c j D)=1 := by
-  letI := geometric_curve_dedekind c
+  haveI := geometric_curve_dedekind c
   obtain ⟨I,rfl⟩ := ClassGroup.mk0_surjective D
   simp_rw [wildClassShift,classEnd_integral]
   rw [← map_prod]

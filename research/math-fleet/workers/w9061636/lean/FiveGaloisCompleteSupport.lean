@@ -25,13 +25,13 @@ theorem finite_galois_complete_support_order (R K L : Type*)
           Module.Finite R C := by
   let Ω := AlgebraicClosure L
   letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
   let E := IntermediateField.normalClosure K L Ω
   obtain ⟨finite, galois⟩ := finite_galois_support (K := K) (L := L)
-  letI : FiniteDimensional K E := finite
-  letI : IsGalois K E := galois
+  haveI : FiniteDimensional K E := finite
+  haveI : IsGalois K E := galois
   letI : Algebra R E := ((algebraMap K E).comp (algebraMap R K)).toAlgebra
-  letI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower R K E := IsScalarTower.of_algebraMap_eq' rfl
   exact ⟨finite, galois, finite_extension_complete_order R K E⟩
 
 #print axioms finite_galois_complete_support_order

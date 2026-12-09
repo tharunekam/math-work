@@ -22,7 +22,7 @@ theorem classMap_integral {R S : Type*} [CommRing R] [CommRing S]
         ((Ideal.map_eq_bot_iff_of_injective injective).not.mpr
           (mem_nonZeroDivisors_iff_ne_zero.mp I.property))⟩ := by
   letI : Algebra R S := f.toAlgebra
-  letI : Module.IsTorsionFree R S :=
+  haveI : Module.IsTorsionFree R S :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr injective
   exact ClassGroup.extendedHom_mk0 R S I
 
@@ -83,6 +83,19 @@ theorem classEquiv_identity {R : Type*} [CommRing R] [IsDedekindDomain R]
     classEquiv (1 : R ≃+* R) D = D :=
   classMap_identity D
 
+/-- A commuting square of injective ring maps induces a commuting class-group square. -/
+theorem classMap_intertwines {R S : Type*} [CommRing R] [CommRing S]
+    [IsDedekindDomain R] [IsDedekindDomain S]
+    (f : R →+* S) (hf : Function.Injective f)
+    (sourceAction : R →+* R) (sourceInjective : Function.Injective sourceAction)
+    (targetAction : S →+* S) (targetInjective : Function.Injective targetAction)
+    (compatible : targetAction.comp f = f.comp sourceAction) (D : ClassGroup R) :
+    classEnd targetAction targetInjective (classMap f hf D) =
+      classMap f hf (classEnd sourceAction sourceInjective D) := by
+  change classMap targetAction targetInjective (classMap f hf D) =
+    classMap f hf (classMap sourceAction sourceInjective D)
+  rw [classMap_comp, classMap_comp, compatible]
+
 /-- A finite norm identity descends along a surjective map of actual class groups. -/
 theorem class_norm_descends {R S ι : Type*} [CommRing R] [CommRing S]
     [IsDedekindDomain R] [IsDedekindDomain S] [Fintype ι]
@@ -98,9 +111,8 @@ theorem class_norm_descends {R S ι : Type*} [CommRing R] [CommRing S]
   have commute (j : ι) :
       classEnd (targetActions j) (targetInjective j) (classMap f hf C) =
         classMap f hf (classEnd (sourceActions j) (sourceInjective j) C) := by
-    change classMap (targetActions j) (targetInjective j) (classMap f hf C) =
-      classMap f hf (classMap (sourceActions j) (sourceInjective j) C)
-    rw [classMap_comp, classMap_comp, compatible]
+    exact classMap_intertwines f hf (sourceActions j) (sourceInjective j)
+      (targetActions j) (targetInjective j) (compatible j) C
   simp_rw [commute]
   rw [← map_prod, norm, map_one]
 
@@ -119,6 +131,7 @@ theorem class_norm_conjugates {R ι : Type*} [CommRing R] [IsDedekindDomain R]
 #print axioms classEquiv_apply
 #print axioms classEquiv_mul
 #print axioms classEquiv_identity
+#print axioms classMap_intertwines
 #print axioms class_norm_descends
 #print axioms class_norm_conjugates
 

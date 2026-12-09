@@ -29,7 +29,7 @@ theorem registered_radical_units (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
       (betaB a-constant a a)^5=5*(u:BinaryRing a) ∧
       (eta a)^8=5*(v:BinaryRing a) := by
   let a := -12*(y:ℤ_[5])
-  letI := binary_complete a
+  haveI := binary_complete a
   obtain ⟨c,HC,hcunit⟩ := registered_defect_unit y hc
   have hcA : (constant a a)^5-constant a a=5*constant a c := by
     simpa only [map_sub,map_pow,map_mul,map_ofNat,constantHom_apply] using
@@ -55,7 +55,7 @@ theorem registered_uniformizer (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
       π^8*(f v)^3=d*(f u)^3 ∧ π^40*(f v)^15=5*(f u)^16 := by
   let a := -12*(y:ℤ_[5])
   let A := BinaryRing a
-  letI : IsDomain A := registered_integral_domain y hc
+  haveI : IsDomain A := registered_integral_domain y hc
   let f := algebraMap A (FractionRing A)
   obtain ⟨u,v,hu,hv⟩ := registered_radical_units y hc
   have h5 := (IsFractionRing.injective A (FractionRing A)).ne (registered_five_ne_zero y hc)

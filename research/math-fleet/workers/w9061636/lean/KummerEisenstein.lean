@@ -11,12 +11,12 @@ namespace BealCM
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 section
-variable {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+variable {R : Type*} [CommRing R]
 
 /-- The translation of the type-B Kummer quintic at its unique root in characteristic five. -/
 noncomputable def translatedQuintic (a : R) : R[X] := (taylor a) (X ^ 5 - C a)
 
-private theorem translated_degree (a : R) : (translatedQuintic a).natDegree = 5 := by
+private theorem translated_degree [Nontrivial R] (a : R) : (translatedQuintic a).natDegree = 5 := by
   rw [translatedQuintic, natDegree_taylor, natDegree_X_pow_sub_C]
 
 private theorem translated_monic (a : R) : (translatedQuintic a).Monic := by
@@ -31,6 +31,8 @@ private theorem translated_expansion (a : R) :
     C_ofNat]
   ring
 
+variable [IsDomain R]
+
 /-- The two constant-term tests give an explicit Eisenstein certificate of degree five. -/
 theorem translated_eisenstein (a : R) (hp : Prime (5 : R))
     (h₅ : (5 : R) ∣ a ^ 5 - a) (h₂₅ : ¬ (25 : R) ∣ a ^ 5 - a) :
@@ -40,16 +42,16 @@ theorem translated_eisenstein (a : R) (hp : Prime (5 : R))
   · intro k hk
     rw [translated_degree] at hk
     rw [translated_expansion, Ideal.mem_span_singleton]
-    interval_cases k <;> norm_num [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C] <;>
-      first
-      | exact h₅
-      | exact ⟨a ^ 4, by ring⟩
-      | exact ⟨2 * a ^ 3, by ring⟩
-      | exact ⟨2 * a ^ 2, by ring⟩
-      | exact ⟨a, by ring⟩
+    simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+    interval_cases k
+    · simpa using h₅
+    · simpa using (show (5 : R) ∣ 5 * a ^ 4 from ⟨a ^ 4, rfl⟩)
+    · simpa using (show (5 : R) ∣ 10 * a ^ 3 from ⟨2 * a ^ 3, by ring⟩)
+    · simpa using (show (5 : R) ∣ 10 * a ^ 2 from ⟨2 * a ^ 2, by ring⟩)
+    · simpa using (show (5 : R) ∣ 5 * a from ⟨a, rfl⟩)
   · rw [translated_expansion, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-    convert h₂₅ using 1 <;>
-      norm_num [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+    simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+    convert h₂₅ using 1 <;> norm_num
 
 /-- Irreducibility of the original, unshifted Kummer quintic over the base ring. -/
 theorem kummer_quintic_irreducible (a : R) (hp : Prime (5 : R))
@@ -79,12 +81,13 @@ theorem registered_quintic_five_adic (y : ℤ)
     apply h₂₅
     have h := (PadicInt.pow_p_dvd_int_iff (p := 5) 2 (a ^ 5 - a)).mp
       (by norm_num at hd ⊢ <;> simpa using hd)
-    simpa only [show (5 : ℤ)^2 = 25 by decide, a] using h
+    norm_num [a] at h ⊢
+    exact h
   have hirr := kummer_quintic_irreducible (a : ℤ_[5])
       (by simpa using (PadicInt.prime_p (p := 5))) h₅' h₂₅'
   have hprim := (monic_X_pow_sub_C (a : ℤ_[5]) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ_[5])).mp hirr
-  simpa [a] using hfield
+  convert hfield using 1 <;> norm_num [a]
 
 /-- The same registered quintic is irreducible over the rational numbers. -/
 theorem registered_quintic_rational (y : ℤ)
@@ -95,7 +98,7 @@ theorem registered_quintic_rational (y : ℤ)
   have hprim := (monic_X_pow_sub_C (-12*y) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).mp
       (kummer_quintic_irreducible (-12*y) hp h₅ h₂₅)
-  simpa using hfield
+  convert hfield using 1 <;> norm_num
 
 #print axioms translated_eisenstein
 #print axioms kummer_quintic_irreducible

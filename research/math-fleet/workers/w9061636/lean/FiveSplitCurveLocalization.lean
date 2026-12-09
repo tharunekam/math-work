@@ -39,9 +39,9 @@ theorem split_prime_containing_ordinate_square {k : Type*} [Field k]
   have relation : (0 : k) ^ 2 = P.eval (E j) := by simp [root]
   have contained : pointIdeal P (E j) 0 ≤ M := by
     apply sup_le
-    · apply Ideal.span_singleton_le_iff_mem.mpr
+    · apply (Ideal.span_singleton_le_iff_mem _).mpr
       simpa using ordinate
-    · exact Ideal.span_singleton_le_iff_mem.mpr member
+    · exact (Ideal.span_singleton_le_iff_mem _).mpr member
   have equation : pointIdeal P (E j) 0 = M :=
     (point_maximal P (E j) 0 relation).eq_of_le prime.ne_top contained
   have derivative : P.derivative.eval (E j) ≠ 0 := by

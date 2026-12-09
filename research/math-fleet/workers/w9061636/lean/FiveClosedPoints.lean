@@ -19,10 +19,10 @@ theorem every_maximal_is_point {k : Type*} [Field k] [IsAlgClosed k]
     (c : k) (M : Ideal (CurveRing c)) [hM : M.IsMaximal] :
     ∃ u v : k, v^2=u^5-u+c ∧ M=pointIdeal c u v := by
   letI : Algebra k (CurveRing c) := (constantMap c).toAlgebra
-  letI : IsScalarTower k k[X] (CurveRing c) := IsScalarTower.of_algebraMap_eq' rfl
-  letI : Algebra.FiniteType k (CurveRing c) := Algebra.FiniteType.trans k k[X] (CurveRing c)
+  haveI : IsScalarTower k k[X] (CurveRing c) := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : Algebra.FiniteType k (CurveRing c) := Algebra.FiniteType.trans k k[X] (CurveRing c)
   letI : Field (CurveRing c ⧸ M) := Ideal.Quotient.field M
-  letI : Module.Finite k (CurveRing c ⧸ M) :=
+  haveI : Module.Finite k (CurveRing c ⧸ M) :=
     finite_of_finite_type_of_isJacobsonRing k (CurveRing c ⧸ M)
   let q := Ideal.Quotient.mk M
   let f := q.comp (constantMap c)
@@ -35,7 +35,7 @@ theorem every_maximal_is_point {k : Type*} [Field k] [IsAlgClosed k]
     rw [map_pow,map_add,map_sub,map_pow,hu,hv]
     simpa only [map_pow,map_add,map_sub] using congrArg q (genuine_curve_equation c)
   have incl : pointIdeal c u v≤M := by
-    apply sup_le <;> apply Ideal.span_singleton_le_iff_mem.mpr <;>
+    apply sup_le <;> apply (Ideal.span_singleton_le_iff_mem _).mpr <;>
       apply Ideal.Quotient.eq_zero_iff_mem.mp
     · simpa [map_sub] using sub_eq_zero.mpr hv.symm
     · simpa [map_sub] using sub_eq_zero.mpr hu.symm

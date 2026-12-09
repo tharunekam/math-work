@@ -14,19 +14,19 @@ theorem integral_conjugate_pair {R:Type*} [CommRing R] (t z w b c:R)
     (Ideal.span {z} ⊔ Ideal.span {t})*(Ideal.span {w} ⊔ Ideal.span {t})=Ideal.span {t} := by
   let I:Ideal R:=Ideal.span {z} ⊔ Ideal.span {t}
   let J:Ideal R:=Ideal.span {w} ⊔ Ideal.span {t}
-  have ti:t∈I:=le_sup_right (Ideal.subset_span rfl)
-  have tj:t∈J:=le_sup_right (Ideal.subset_span rfl)
-  have zi:z∈I:=le_sup_left (Ideal.subset_span rfl)
-  have wj:w∈J:=le_sup_left (Ideal.subset_span rfl)
+  have ti:t∈I:=Submodule.mem_sup_right (Ideal.subset_span rfl)
+  have tj:t∈J:=Submodule.mem_sup_right (Ideal.subset_span rfl)
+  have zi:z∈I:=Submodule.mem_sup_left (Ideal.subset_span rfl)
+  have wj:w∈J:=Submodule.mem_sup_left (Ideal.subset_span rfl)
   apply le_antisymm
   · rw [Ideal.sup_mul,Ideal.mul_sup,Ideal.mul_sup]
     apply sup_le
     · apply sup_le
       · rw [Ideal.span_singleton_mul_span_singleton]
-        exact Ideal.span_singleton_le_iff_mem.mpr (Ideal.mem_span_singleton.mpr ⟨_,eq⟩)
+        exact (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.mem_span_singleton.mpr ⟨_,eq⟩)
       · exact Ideal.mul_le_right
     · exact sup_le Ideal.mul_le_left Ideal.mul_le_left
-  · apply Ideal.span_singleton_le_iff_mem.mpr
+  · apply (Ideal.span_singleton_le_iff_mem _).mpr
     have h : t*b∈I*J := by
       rw [show t*b=z*w-(t*t)*c by linear_combination -eq]
       exact (I*J).sub_mem (Ideal.mul_mem_mul zi wj) ((I*J).mul_mem_right _ (Ideal.mul_mem_mul ti tj))

@@ -14,8 +14,8 @@ theorem finite_galois_support {K L : Type*}
     FiniteDimensional K E ∧ IsGalois K E := by
   let Ω := AlgebraicClosure L
   letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
+  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsAlgClosure K Ω := IsAlgClosure.ofAlgebraic K L Ω
   exact ⟨inferInstance, inferInstance⟩
 
 /-- The normal closure of a finite point-coordinate field is a concrete
@@ -37,15 +37,15 @@ theorem finite_galois_support_with_lift {K F L : Type*}
         ∃ n : ℕ, 0 < n ∧ ρ ^ n = 1 := by
   let Ω := AlgebraicClosure L
   letI : Algebra K Ω := ((algebraMap L Ω).comp (algebraMap K L)).toAlgebra
-  letI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
+  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq' rfl
   let E := IntermediateField.normalClosure K L Ω
   obtain ⟨finite, galois⟩ := finite_galois_support (K := K) (L := L)
-  letI : FiniteDimensional K E := finite
-  letI : IsGalois K E := galois
+  haveI : FiniteDimensional K E := finite
+  haveI : IsGalois K E := galois
   let embedding : F →ₐ[K] E :=
     (IsScalarTower.toAlgHom K L E).comp (IsScalarTower.toAlgHom K F L)
   letI : Algebra F E := embedding.toRingHom.toAlgebra
-  letI : IsScalarTower K F E :=
+  haveI : IsScalarTower K F E :=
     IsScalarTower.of_algebraMap_eq (fun x => (embedding.commutes x).symm)
   let ρ : E ≃ₐ[K] E := σ.liftNormal E
   letI : Fintype (E ≃ₐ[K] E) := Fintype.ofFinite _

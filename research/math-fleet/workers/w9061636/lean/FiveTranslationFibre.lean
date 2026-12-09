@@ -51,15 +51,17 @@ theorem orbit_factor {R : Type*} [CommRing R] [CharP R 5]
     (m : ZMod 5 →+* R) (t : R) :
     (∏ j : ZMod 5, (t-m j)) = t^5-t := by
   have h₅ : (5:R)=0 := CharP.cast_eq_zero R 5
-  let a : Fin 5 → R := ![0,1,2,3,4]
-  have entries : (fun j : Fin 5 => m (show ZMod 5 from j))=a := by
+  have entries : (fun j : Fin 5 => m (show ZMod 5 from j)) =
+      (fun j : Fin 5 => (j.val : R)) := by
     funext j
-    have cj : (show ZMod 5 from j)=(j.val:ZMod 5) := (ZMod.natCast_zmod_val _).symm
-    rw [cj,map_natCast]
-    fin_cases j <;> norm_num [a]
-  change (∏ j : Fin 5, (t - (fun j : Fin 5 => m (show ZMod 5 from j)) j))=_
+    have cast_identity : (show ZMod 5 from j) = (j.val : ZMod 5) :=
+      (ZMod.natCast_zmod_val _).symm
+    calc
+      m (show ZMod 5 from j) = m (j.val : ZMod 5) := congrArg m cast_identity
+      _ = (j.val : R) := map_natCast m j.val
+  change (∏ j : Fin 5, (t - (fun j : Fin 5 => m (show ZMod 5 from j)) j)) = _
   rw [entries]
-  simp [a, Fin.prod_univ_succ]
+  norm_num [Fin.prod_univ_succ]
   <;> linear_combination (-2*t^4+7*t^3-10*t^2+5*t)*h₅
 
 /-- On y²=x⁵−x+c, the product of the five affine point ideals in a

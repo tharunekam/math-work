@@ -44,7 +44,7 @@ theorem registered_common_open_actions (y k : ℤ)
     (orderT : T ^ m = 1) (orderQ : Q ^ n = 1) :
     let a := -12 * (y : ℤ_[5])
     let R := BinaryRing a
-    let λ := zetaB a - 1
+    let lambda := zetaB a - 1
     let b := betaB a
     let P := sextic (k : E) (-12 * (y : E))
     letI : IsDomain (doubleCover P) :=
@@ -58,9 +58,9 @@ theorem registered_common_open_actions (y k : ℤ)
     let U := g (xcoord P)
     let W := g (ycoord P)
     ∃ (r₀ : R) (A : Rˣ) (V : Fin 4 → Rˣ),
-      (oddBranch λ A V).map (residue a) = X ^ 5 - X ∧
+      (oddBranch lambda A V).map (residue a) = X ^ 5 - X ∧
       residue a (oddScale A V : R) = -1 ∧ residue a (V 0 : R) = 1 ∧
-      let x := (U - h r₀) / h (λ * b)
+      let x := (U - h r₀) / h (lambda * b)
       let v := W / h (eta a ^ 5 * b ^ 3)
       let L : Bˣ := Units.map jA (oddScale A V)
       let z : Bˣ := Units.map jA (zetaBUnit a)
@@ -68,7 +68,7 @@ theorem registered_common_open_actions (y k : ℤ)
       let d : Bˣ := Units.map jA (V 0)
       let X := f (L : B) / x
       let Y := f (L : B) ^ 2 * v / x ^ 3
-      Y ^ 2 = (((oddBranch λ A V).map jA).map f).eval X ∧
+      Y ^ 2 = (((oddBranch lambda A V).map jA).map f).eval X ∧
       Y ≠ 0 ∧ Transcendental E X ∧
       ∃ ΦT ΦQ : F ≃+* F,
         (∀ e, ΦT (c e) = c (T e)) ∧ (∀ e, ΦQ (c e) = c (Q e)) ∧
@@ -90,11 +90,11 @@ theorem registered_common_open_actions (y k : ℤ)
             ((DQ : openChart f X Y) : F) ^ 3 := by
   let a := -12 * (y : ℤ_[5])
   let R := BinaryRing a
-  let λ := zetaB a - 1
+  let lambda := zetaB a - 1
   let b := betaB a
   let P := sextic (k : E) (-12 * (y : E))
   have injective : Function.Injective (jB.comp jA) := injectiveB.comp injectiveA
-  letI : IsDomain (doubleCover P) :=
+  haveI : IsDomain (doubleCover P) :=
     registered_original_curve_domain y k hc (jB.comp jA) injective
   let F := FractionRing (doubleCover P)
   let g := algebraMap (doubleCover P) F
@@ -108,7 +108,7 @@ theorem registered_common_open_actions (y k : ℤ)
     wild_root, tame_root, closed, residueL, residueD, pole, equation, x_nonzero, v_nonzero,
     Y_nonzero, transcendental⟩ :=
       registered_reciprocal_model y k hc i hi (jB.comp jA) injective
-  let x := (U - h (r 0)) / h (λ * b)
+  let x := (U - h (r 0)) / h (lambda * b)
   let v := W / h (eta a ^ 5 * b ^ 3)
   let L : Bˣ := Units.map jA (oddScale A V)
   let z : Bˣ := Units.map jA (zetaBUnit a)
@@ -135,10 +135,10 @@ theorem registered_common_open_actions (y k : ℤ)
   obtain ⟨scaleT, centreT, ordinateT, scaleQ, centreQ, ordinateQ⟩ :=
     chosen_pointed_scales a i hi (r 0) (r 1) (D 1) bi
       wild_root tame_root (differences 1) inverse
-  have abscissa_scale : h (λ * b) ≠ 0 := by
+  have abscissa_scale : h (lambda * b) ≠ 0 := by
     intro zero
     apply x_nonzero
-    change (U - h (r 0)) / h (λ * b) = 0
+    change (U - h (r 0)) / h (lambda * b) = 0
     rw [zero, div_zero]
   have ordinate_scale : h (eta a ^ 5 * b ^ 3) ≠ 0 := by
     intro zero
@@ -146,11 +146,11 @@ theorem registered_common_open_actions (y k : ℤ)
     change W / h (eta a ^ 5 * b ^ 3) = 0
     rw [zero, div_zero]
   obtain ⟨pointedTX, pointedTY⟩ := mapped_pointed_action h (wildAutomorphism a)
-    ΦT radicalT U W fixTU fixTW (r 0) (λ * b) (eta a ^ 5 * b ^ 3)
+    ΦT radicalT U W fixTU fixTW (r 0) (lambda * b) (eta a ^ 5 * b ^ 3)
     (zetaB a ^ 4) (zetaB a ^ 2) (D 1 * bi) abscissa_scale ordinate_scale
     scaleT centreT ordinateT
   obtain ⟨pointedQX, pointedQY⟩ := mapped_pointed_action h (tameAutomorphism a i hi)
-    ΦQ radicalQ U W fixQU fixQW (r 0) (λ * b) (eta a ^ 5 * b ^ 3)
+    ΦQ radicalQ U W fixQU fixQW (r 0) (lambda * b) (eta a ^ 5 * b ^ 3)
     (-zetaB a) (-constant a i) 0 abscissa_scale ordinate_scale
     scaleQ centreQ ordinateQ
   have wild_x : ΦT x = f (z : B) ^ 4 * (x - f (d : B)) := by
@@ -168,16 +168,16 @@ theorem registered_common_open_actions (y k : ℤ)
   have fifth : (z : B) ^ 5 = 1 := by
     change jA (zetaB a) ^ 5 = 1
     rw [← map_pow, zetaB_fifth, map_one]
-  have branch_pole : (d : B) * jA (oddRoots λ A V 1) = (L : B) := by
-    change jA (V 0 : R) * jA (oddRoots λ A V 1) = jA (oddScale A V : R)
+  have branch_pole : (d : B) * jA (oddRoots lambda A V 1) = (L : B) := by
+    change jA (V 0 : R) * jA (oddRoots lambda A V 1) = jA (oddScale A V : R)
     rw [← map_mul, valueV 0, pole]
   have branch_equation : Y ^ 2 =
-      ∏ j : Fin 5, X - f (jA (oddRoots λ A V j)) := by
+      ∏ j : Fin 5, X - f (jA (oddRoots lambda A V j)) := by
     simpa only [oddBranch, map_prod, Polynomial.map_sub, map_X, map_C,
       eval_prod, eval_sub, eval_X, eval_C] using equation
   obtain ⟨DT, χT, denominatorT, restrictionT, actionTX, actionTY⟩ :=
     reciprocal_wild_action f σT ΦT coefficientT z L d
-      (fun j => jA (oddRoots λ A V j)) fifth branch_pole x v
+      (fun j => jA (oddRoots lambda A V j)) fifth branch_pole x v
       x_nonzero v_nonzero wild_x wild_y branch_equation m positiveT finiteT
   obtain ⟨DQ, χQ, denominatorQ, restrictionQ, actionQX, actionQY⟩ :=
     reciprocal_tame_action f σQ ΦQ coefficientQ z t L fifth x v

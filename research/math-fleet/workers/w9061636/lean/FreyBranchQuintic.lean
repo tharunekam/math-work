@@ -189,7 +189,7 @@ theorem registered_frey_five_adic_factor (k y : ℤ)
     have hi := (PadicInt.pow_p_dvd_int_iff (p := 5) 2 (ai^5-ai)).mp
       (by norm_num [a] at hd ⊢ <;> simpa using hd)
     simpa only [show (5 : ℤ)^2 = 25 by decide, ai] using hi
-  letI : HenselianRing ℤ_[5] (Ideal.span ({5} : Set ℤ_[5])) := by
+  haveI : HenselianRing ℤ_[5] (Ideal.span ({5} : Set ℤ_[5])) := by
     rw [← PadicInt.maximalIdeal_eq_span_p (p := 5)]
     infer_instance
   obtain ⟨r,Q,hr,hm,hd,hf,he,hq⟩ := branch_sextic_factor (k : ℤ_[5]) a ha
