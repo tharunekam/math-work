@@ -9,6 +9,7 @@ const {convexLengthCones}=require('./convex-length-cones.cjs');
 const {arbitraryPriority}=require('./primary-diameter-shell.cjs');
 const {trapezoidProducts}=require('./trapezoid-products.cjs');
 const {repeatedRank}=require('./repeated-boundary-rank.cjs');
+const {diameterSixPoint}=require('./diameter-six-point-equality.cjs');
 
 function board(n,i){
  if(n!==10&&n!==11)throw Error('ten or eleven endpoints required');
@@ -32,6 +33,7 @@ function board(n,i){
  };
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10,mateGaps),order=arbitraryPriority(n,D);
  const products=trapezoidProducts(n,D,9);
+ const transfer=diameterSixPoint(n,D,9);
  const boundary=Array.from({length:n},(_,a)=>idx[a][(a+1)%n]);
  const commonBoundary=n===10&&i===194?boundary.filter((_,a)=>a!==0&&a!==5):boundary;
  const baseForms=cones.ordinary.length;
@@ -65,6 +67,8 @@ function board(n,i){
    const r=base({m:n,w:D,seed});if(!r.ok)return r;
    const p=support(r.domains);if(!p.ok)return p;
    if(p.changed){seed=r.domains;continue;}
+   const equality=transfer(r.domains);if(!equality.ok)return equality;
+   if(equality.changed){seed=r.domains;continue;}
    const t=products.test(r.domains);if(!t.ok)return t;
    if(t.changed){seed=r.domains;continue;}
    const oldChords=r.domains.filter(mask=>mask===128).length;
