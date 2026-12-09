@@ -1,0 +1,107 @@
+name: Check Sun representation moments, exact incidence counts and separated shifts
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-full-sun-representation-count.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: c668025f710d6408aa2e80a8c6c9d5ea60a71114
+          path: proofs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/full-summatory/*
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay exact incidence counts and independently count all four CRT phase grids
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          folder="proofs/research/math-fleet/workers/w47/runs/a154258/full-summatory"
+          node "$folder/check-distinct-incidences.cjs" > results/distinct-incidences.json
+          diff -u "$folder/distinct-incidences.json" results/distinct-incidences.json
+          node "$folder/verify-classes.cjs" "$folder/optimized-classes.json" > results/optimized-independent-counts.json
+          diff -u "$folder/optimized-independent-counts.json" results/optimized-independent-counts.json
+          python3 "$folder/verify-density-thresholds.py" "$folder/optimized-classes.json"
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore the pinned catalog Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Algebra.Order.Chebyshev Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Kernel-check summatory geometry, shift separation and second-moment transfer
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, time
+          root = pathlib.Path.cwd()
+          formal, results = root/"formal", root/"results"
+          directories = {"SummatoryGeometry":"research/math-fleet/workers/w47/runs/a154258/full-summatory/","SeparatedShifts":"research/math-fleet/workers/w47/runs/a154258/full-summatory/","SecondMomentTransfer":"research/math-fleet/workers/w47/runs/a154258/full-summatory/"}
+          pins = {"SummatoryGeometry":"39942228421146cef82091ef49af64718c6c9f53","SeparatedShifts":"f8b24d3f28eb5c15b472e66d9540cf922385eaf1","SecondMomentTransfer":"8364245b90c2ffc93bf888446459df224a2e6bbc"}
+          version = (results/"lean-version.txt").read_text().strip()
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          expected = {"SummatoryGeometry":6,"SeparatedShifts":2,"SecondMomentTransfer":2}
+          reports = []
+          for name, blob in pins.items():
+              data = (root/"proofs"/directories[name]/(name+".lean")).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob
+              assert not re.search(rb"\b(sorry|admit|native_decide|axiom|unsafe)\b", data)
+              (formal/(name+".lean")).write_bytes(data)
+              (results/(name+".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean")/(name+".olean")
+              (formal/output).parent.mkdir(parents=True,exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M6800","-DwarningAsError=true","-o",str(output),name+".lean"]
+              start = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results/(name+".log")).write_bytes(run.stdout)
+              audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+              audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
+              valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
+              valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
+              report = {"name":name,"source_pin":"c668025f710d6408aa2e80a8c6c9d5ea60a71114","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              reports.append(report)
+              (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
+              print(name,run.returncode,valid,log,flush=True)
+          if not all(report["valid"] for report in reports):
+              raise SystemExit(1)
+          PY
+      - name: Preserve every Lean transcript and independent numerical certificate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-A154258-mean-distinct-primes-and-second-moments
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
