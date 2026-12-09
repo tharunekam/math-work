@@ -1,5 +1,10 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Original PR source and merge verification on December 9, 2026
+
+Both #193210 and #221254 have exact accepted native sources and matching canonical theorem prerequisites. All eleven PR source hashes and nine prerequisite identities were checked. GitHub reported both original heads mergeable and clean. Ordinary expected-head merge requests returned HTTP 403 with `Resource not accessible by integration` at 11:33:43 and 11:34:06 UTC. Post-request readback confirms both PRs remain open. The full raw stock and upstream batch logs, source comparisons and precise responses are in `research/math-fleet/workers/w47/publication/owned-prs-193210-221254`. Existing PR priorities remain recorded. The older central MO proof and its newer warning-clean PR source are identified separately in the audit.
+
+
 ## Windows workflow checksum readback
 
 The published workflow at 5cb566ec4ef8e9966508fb162fac94a7202aea3b was read back byte for byte and its final SHA256 is e167fc8facfa7736dd1d6cf4c8c67e6e464bacedcfdc0c0da862adb72a5e7c57. The readback matches the checksum already recorded in the dispatch packet. The native run is 48288277259, and all 363 proof inputs retain their recorded identities.
