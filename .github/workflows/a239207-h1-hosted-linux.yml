@@ -1,0 +1,106 @@
+name: Check the repaired A239207 H1 proof on hosted Linux
+
+on:
+  push:
+    branches: [verification/a239207-linux-stock-d20f94]
+    paths:
+      - '.github/workflows/a239207-h1-hosted-linux.yml'
+      - 'verification/registered-fork-lexical-d20f94/check.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    env:
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/registered-fork-lexical-d20f94/check.sh
+            /research/lefttosolve/mo-489584/continuations/mo-review-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the exact submission fork and its parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 519d2b2bcb7151671f086cc7846c9f760dda167b
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a239207.lean
+            /reductions/oeis-a239207.R1.lean
+            /proofs/oeis-a239207.R1.H1.lean
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reserve space for the full Mathlib cache and extra swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          free -h | tee result/memory-before.txt
+          df -h . | tee result/disk-before.txt
+          if [[ $(df -B1 --output=avail . | tail -1) -lt 42949672960 ]]; then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          swap_path=/mnt/a239207-stock-swap
+          [[ ! -e "$swap_path" ]]
+          sudo install -m 600 /dev/null "$swap_path"
+          sudo dd if=/dev/zero of="$swap_path" bs=1M count=8192 status=none
+          sudo mkswap "$swap_path"
+          sudo swapon "$swap_path"
+          swapon --show --bytes | tee result/swap.txt
+          df -h . | tee result/disk-ready.txt
+          free -h | tee result/memory-ready.txt
+      - name: Install and check the official pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/research/lefttosolve/mo-489584/continuations/mo-review-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Restore the locked Mathlib dependency cache
+        shell: bash
+        timeout-minutes: 100
+        run: |
+          set -euo pipefail
+          cd formal
+          locked=$(sha256sum lake-manifest.json)
+          lake exe cache get Mathlib 2>&1 | tee ../result/cache.log
+          echo "$locked" | sha256sum --check
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          df -h . | tee ../result/disk-after-cache.txt
+      - name: Run the clean registered proof through the original full checker
+        shell: bash
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o result/stock-resource-usage.txt bash harness/verification/registered-fork-lexical-d20f94/check.sh
+      - name: Preserve the exact source, checker inputs, verdict and axiom output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a239207-h1-hosted-linux
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export PATH="/usr/bin:$(cygpath -u "$GRAPH_LEAN_BIN"):$PATH"
+if [[ -n ${GRAPH_LEAN_BIN:-} ]]; then
+  export PATH="/usr/bin:$(cygpath -u "$GRAPH_LEAN_BIN"):$PATH"
+fi
 export LC_ALL=C.UTF-8 PYTHONUTF8=1
 
 workspace=$PWD
