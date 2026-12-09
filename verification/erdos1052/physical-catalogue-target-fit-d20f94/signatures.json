@@ -1,0 +1,63 @@
+{
+  "commit": "42528211a260008d77f34ba3f93b0ca4f8bc0bbb",
+  "tree": "58275bab9622621fc316f1c0d850580d78ead018",
+  "latest_commit_timestamp": "2026-12-09T03:45:02Z",
+  "reduction_files": 5459,
+  "distinct_reduction_blobs": 5459,
+  "total_source_bytes": 156770990,
+  "h_definitions": 14007,
+  "sorted_git_blob_and_path_sha256": "bff4267fd1fac0571d1772c96aea30df1792081a915327d4b99181de75d2c622",
+  "ordered_normalized_h_signature_sha256": "0977fe8609598ab8a48da44209612a8d20bbc15774b9d2d0c09ef3256d82ba59",
+  "raw_source_files_containing_369541363": [],
+  "direct_signature_hits": {
+    "specific_index": [],
+    "low_support_cutoff": [
+      "R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H2"
+    ],
+    "catalogue_anchor": [
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R1.H3.R2.H1.R1.H2.R1.H1",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R1.H3.R2.H1.R1.H2.R1.H2",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R1.H3.R2.H1.R1.H1",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R1.H3.R2.H1.R1.H2",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R3.H2.R1.H1",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R3.H2.R1.H2",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R3.H1",
+      "R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R3.H2"
+    ],
+    "single_trillion": [
+      "R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+      "R2.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+      "R2.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H4"
+    ]
+  },
+  "reviewed_examples": {
+    "R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1": {
+      "statement": "def H1 : Prop := ∀ q : ℕ, q.Prime → 4096<q → q%8=1 → ∀ P : Set ℕ, (∀ j : ℕ, Squarefree (2^(2*q^j)+1 : ℕ)) → (∀ j p : ℕ, p.Prime → 3<p → p∣2^(2*q^j)+1 → p∈P) → (∀ p∈P, ∀ r : ℕ, r.Prime → 3<r → r∣p+1 → r∈P) → (∀ p∈P, ¬5∣p+1 ∧ (7∣p+1 → p=41) ∧ ¬41∣p+1) → (∀ j : ℕ, let M := q^(j+1) let x := 2^((M-1)/2) ∃ r∈P, ∃ s∈P, r≠s ∧ r.Prime ∧ s.Prime ∧ 3<r ∧ 3<s ∧ r∣2*x*(x-1)+1 ∧ s∣2*x*(x+1)+1 ∧ r∣2^(2*M)+1 ∧ s∣2^(2*M)+1 ∧ ¬r∣2^(2*q^j)+1 ∧ ¬s∣2^(2*q^j)+1 ∧ orderOf (-(4:ZMod r))=M ∧ orderOf (-(4:ZMod s))=M ∧ 4*M∣r-1 ∧ 4*M∣s-1) → False",
+      "parent_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "parent_blob": "276bcdfdb0245323526d2cb0af200fbb5647251b",
+      "direct_proof": null,
+      "child_reductions": []
+    },
+    "R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2": {
+      "statement": "def H2 : Prop := ∀ q : ℕ, q.Prime → 4096<q → q%8=3 → ∀ P : Set ℕ, (∀ j : ℕ, Squarefree (2^(2*q^j)+1 : ℕ)) → (∀ j p : ℕ, p.Prime → 3<p → p∣2^(2*q^j)+1 → p∈P) → (∀ p∈P, ∀ r : ℕ, r.Prime → 3<r → r∣p+1 → r∈P) → (∀ p∈P, ¬5∣p+1 ∧ (7∣p+1 → p=41) ∧ ¬41∣p+1) → (∀ j : ℕ, let M := q^(j+1) let x := 2^((M-1)/2) ∃ r∈P, ∃ s∈P, r≠s ∧ r.Prime ∧ s.Prime ∧ 3<r ∧ 3<s ∧ r∣2*x*(x-1)+1 ∧ s∣2*x*(x+1)+1 ∧ r∣2^(2*M)+1 ∧ s∣2^(2*M)+1 ∧ ¬r∣2^(2*q^j)+1 ∧ ¬s∣2^(2*q^j)+1 ∧ orderOf (-(4:ZMod r))=M ∧ orderOf (-(4:ZMod s))=M ∧ 4*M∣r-1 ∧ 4*M∣s-1) → False",
+      "parent_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "parent_blob": "276bcdfdb0245323526d2cb0af200fbb5647251b",
+      "direct_proof": null,
+      "child_reductions": []
+    },
+    "R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H1": {
+      "statement": "def H1 : Prop := ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 41) → padicValNat 2 n % 4 = 2 → 64 ≤ padicValNat 2 n → 1048576 ∣ n.factorization 41 → 13 ∣ n → 127 ∣ n → 163 ∣ n → 1303 ∣ n → 3301 ∣ n → 3361 ∣ n → (∀ q : ℕ, q.Prime → q ∣ n → q ≤ 5641 → q ≠ 2 → q ≠ 41 → q ∈ ([3, 5, 7, 13, 127, 163, 1303, 3301, 3361] : List ℕ)) → 8191 ∣ n",
+      "parent_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+      "parent_blob": "8c0262b39c929c656f937c54e255ff106da63e8b",
+      "direct_proof": null,
+      "child_reductions": []
+    },
+    "R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H2": {
+      "statement": "def H2 : Prop := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 41) → padicValNat 2 n % 4 = 2 → padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 → 64 ≤ padicValNat 2 n → 1048576 ∣ n.factorization 41 → 13 ∣ n → 127 ∣ n → 163 ∣ n → 1303 ∣ n → 3301 ∣ n → 3361 ∣ n → ¬ 3 ∣ padicValNat 2 n → 8191 ∣ n → (∀ q : ℕ, q.Prime → q ∣ n → 13 ∣ q + 1 → q = 3301) → (∀ q : ℕ, q.Prime → q ∣ n → q ≤ 18128 → q ≠ 2 → q ≠ 41 → q ∈ ([8191, 3, 5, 7, 13, 127, 163, 1303, 3301, 3361] : List ℕ)) → padicValNat 2 n ≤ A",
+      "parent_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+      "parent_blob": "8c0262b39c929c656f937c54e255ff106da63e8b",
+      "direct_proof": null,
+      "child_reductions": []
+    }
+  }
+}
