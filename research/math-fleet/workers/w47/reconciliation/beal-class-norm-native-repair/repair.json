@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-12-09 12:35:07 UTC",
+  "native_run": 48301289712,
+  "native_job": 148293957034,
+  "original_source_commit": "08ae0d40ec2a788f1d02012634a8317943dfd037",
+  "source_path": "research/math-fleet/workers/w9061636/lean/FiveClassNorm.lean",
+  "original_sha256": "3c198f39b27985ce69fa92aeaf30b6430691aa4bbbfa50ab4e20c8933bac93fc",
+  "repaired_sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "api_path": "Mathlib/RingTheory/IntegralClosure/IntegralRestrict.lean",
+  "api_lines": "lemma Algebra.intNorm_eq_zero [FiniteDimensional (FractionRing A) (FractionRing B)] {x : B} :\n    Algebra.intNorm A B x = 0 ↔ x = 0 := by\n  rw [← (IsFractionRing.injective A (FractionRing A)).eq_iff,\n    ← (IsFractionRing.injective B (FractionRing B)).eq_iff]\n  simp only [algebraMap_intNorm_fractionRing, map_zero, norm_eq_zero_iff]\n\nlemma Algebra.intNorm_ne_zero [FiniteDimensional (FractionRing A) (FractionRing B)] {x : B} :\n    Algebra.intNorm A B x ≠ 0 ↔ x ≠ 0 := by simp\n\nvariable [IsDomain Aₘ] [IsIntegrallyClosed Aₘ] [IsDomain Bₘ] [IsIntegrallyClosed Bₘ]\nvariable [IsTorsionFree Aₘ Bₘ] [Algebra.IsIntegral Aₘ Bₘ]\n\nset_option backward.isDefEq",
+  "repair": "Activate the same local FractionRing.liftAlgebra instance used by pinned Ideal.Norm.RelNorm, then apply Algebra.intNorm_ne_zero with explicit A=R and B=S to each existing nonzero witness.",
+  "public_declarations": [
+    "nonzeroIdealNorm",
+    "class_norm_respects",
+    "classNorm",
+    "classNorm_integral",
+    "class_norm_extension",
+    "class_norm_integral_algEquiv",
+    "class_norm_tower"
+  ],
+  "source_changes": [
+    "One local instance attribute.",
+    "Two direct nonzero norm proof terms."
+  ],
+  "status": "SOURCE_REPAIRED_NATIVE_REPLAY_PENDING",
+  "remaining_placeholders": 0
+}
