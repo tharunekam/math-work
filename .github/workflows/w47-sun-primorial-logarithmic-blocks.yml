@@ -27,7 +27,7 @@ jobs:
       - name: Read the two exact proofs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: bd81e0be360a4147f3194497694aee29bdc9b0cd
+          ref: c886fbc9d486550bc1f6c03aee7627e7eebf517b
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -86,7 +86,7 @@ jobs:
           import hashlib, json, os, pathlib, subprocess, time
           base = pathlib.Path.cwd()
           results, formal = base / "results", base / "formal"
-          pins = {"PrimorialBlocks":"14a1afafff4133bbd5735d31696e93b7adbb7814","LogarithmicPrimeGaps":"e79c3cb5e951cafb7deb10ccb7e7d9cfcf7f33e1"}
+          pins = {"PrimorialBlocks":"0dfaaee46781ad9b5f463fcdd787fb0a7bd988b6","LogarithmicPrimeGaps":"b77269163e6b7da9efe13107643bfbd5cbc1acf2"}
           receipts = []
           for mod, blob in pins.items():
               source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
@@ -104,7 +104,7 @@ jobs:
               (results / (mod+".log")).write_bytes(run.stdout)
               print(mod, run.returncode, log, flush=True)
               receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
-                         "source_commit":"bd81e0be360a4147f3194497694aee29bdc9b0cd","command":cmd,"exit":run.returncode,
+                         "source_commit":"c886fbc9d486550bc1f6c03aee7627e7eebf517b","command":cmd,"exit":run.returncode,
                          "seconds":round(time.monotonic()-started,3),"stdout":log}
               receipts.append(receipt)
               (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
