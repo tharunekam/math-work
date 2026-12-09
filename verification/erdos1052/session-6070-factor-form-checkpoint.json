@@ -1,0 +1,234 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "observed": "2026-12-09T05:30:37.929467+00:00",
+  "baseline": "https://github.com/tharunekam/math-work/blob/69a11b3712a4d89f0d9cb9e09a41edd1c8206969/verification/erdos1052/residual-cardinality/registered-growth-6070/unregistered-child/prime-frontier/registered-odd-prime-523-full-sources.tar.gz",
+  "baseline_sha256": "2a07cbcf76ecb02c5d9e3fab54ff43f32061b9f94d17723bc5154599d5ada6f7",
+  "supplement": {
+    "ResidualAllPrimeFactors523.lean": {
+      "sha256": "7303be2fa44abcf7b70467d28f0d2cd47770880c56f17afd093eefd3e49c63eb",
+      "source": "import ResidualPrimeFrontier523\n\n/-! All prime factors of an admissible odd exponent are 7, 13, 19 or at least 523. -/\n\nnamespace ResidualOddChains6070\n\ntheorem all_prime_factors_523 {a q j b : ℕ} (S : Finset ℕ) (ha : Odd a)\n    (hq : q.Prime) (avoid : ¬q ∣ 2^a+1) (pr : ∀ p ∈ S, p.Prime)\n    (supply : 2^a+1 ∣ ∏ p ∈ S, p)\n    (bal : (2^a+1)*(∏ p ∈ S, (1+p)) = 2^b*q^j*(∏ p ∈ S, p)) {p : ℕ} (hp : p.Prime) (hd : p ∣ a) :\n    p=7 ∨ p=13 ∨ p=19 ∨ (523 ≤ p ∧ p%6=1) := by\n  have res := ResidualOddExponentSieve6070.divisor_one_mod_six S ha hq avoid pr supply bal p hd\n  by_cases low : p ≤ 127\n  · rcases sharp_divisors_through_127 S ha hq avoid pr supply bal hd low with h | h | h | h\n    · exact (hp.ne_one h).elim\n    · exact Or.inl h\n    · exact Or.inr (Or.inl h)\n    · exact Or.inr (Or.inr (Or.inl h))\n  refine Or.inr (Or.inr (Or.inr ⟨?_,res⟩))\n  by_contra! bad\n  have lb : 128 ≤ p := by omega\n  have e139 : p ≠ 139 := by rintro rfl; exact index_139_excluded S ha hq avoid pr supply bal hd\n  have e151 : p ≠ 151 := by rintro rfl; exact index_151_excluded S ha hq avoid pr supply bal hd\n  have e157 : p ≠ 157 := by rintro rfl; exact index_157_excluded S ha hq avoid pr supply bal hd\n  have e163 : p ≠ 163 := by rintro rfl; exact index_163_excluded S ha hq avoid pr supply bal hd\n  have e181 : p ≠ 181 := by rintro rfl; exact index_181_excluded S ha hq avoid pr supply bal hd\n  have e193 : p ≠ 193 := by rintro rfl; exact index_193_excluded S ha hq avoid pr supply bal hd\n  have e199 : p ≠ 199 := by rintro rfl; exact index_199_excluded S ha hq avoid pr supply bal hd\n  have e277 : p ≠ 277 := by rintro rfl; exact index_277_excluded S ha hq avoid pr supply bal hd\n  have e313 : p ≠ 313 := by rintro rfl; exact index_313_excluded S ha hq avoid pr supply bal hd\n  have e433 : p ≠ 433 := by rintro rfl; exact index_433_excluded S ha hq avoid pr supply bal hd\n  have e457 : p ≠ 457 := by rintro rfl; exact index_457_excluded S ha hq avoid pr supply bal hd\n  have nonzero (m : ℕ) (hm : m ≠ 1) (hle : m < p) : p%m ≠ 0 := by\n    intro zero\n    have eq := (hp.dvd_iff_eq hm).mp (Nat.dvd_of_mod_eq_zero zero)\n    omega\n  have r5 : p%5 ≠ 0 := nonzero 5 (by decide) (by omega)\n  have r7 : p%7 ≠ 0 := nonzero 7 (by decide) (by omega)\n  have r11 : p%11 ≠ 0 := nonzero 11 (by decide) (by omega)\n  have r13 : p%13 ≠ 0 := nonzero 13 (by decide) (by omega)\n  have r17 : p%17 ≠ 0 := nonzero 17 (by decide) (by omega)\n  have r19 : p%19 ≠ 0 := nonzero 19 (by decide) (by omega)\n  have r23 : p%23 ≠ 0 := nonzero 23 (by decide) (by omega)\n  let keep (n : ℕ) : Bool := decide (128 ≤ n) && (n%6 == 1) &&\n    (n%5 != 0) && (n%7 != 0) && (n%11 != 0) && (n%13 != 0) && (n%17 != 0) && (n%19 != 0) && (n%23 != 0) &&\n    (n != 139) && (n != 151) && (n != 157) && (n != 163) && (n != 181) && (n != 193) &&\n    (n != 199) && (n != 277) && (n != 313) && (n != 433) && (n != 457)\n  have table : (List.range 523).filter keep = [211, 223, 229, 241, 271, 283, 307, 331, 337, 349, 367, 373, 379, 397, 409, 421, 439, 463, 487, 499] := by decide +kernel\n  have yes : keep p = true := by simp [keep,lb,res,r5, r7, r11, r13, r17, r19, r23, e139, e151, e157, e163, e181, e193, e199, e277, e313, e433, e457]\n  have mem := List.mem_filter.mpr (show p ∈ List.range 523 ∧ keep p = true from ⟨List.mem_range.mpr bad,yes⟩)\n  rw [table] at mem\n  exact direct_indices_through_499 S ha hq avoid pr supply bal mem hd\n\nend ResidualOddChains6070\n",
+      "verification": "strict native, independent kernel and named axioms accepted",
+      "receipt": {
+        "session": "sess-20261209-0315-6070",
+        "module": "ResidualAllPrimeFactors523",
+        "source_sha256": "7303be2fa44abcf7b70467d28f0d2cd47770880c56f17afd093eefd3e49c63eb",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "commands": [
+          {
+            "max_child_rss_kib": 88276,
+            "cumulative_child_major_faults": 0,
+            "argv": [
+              "lean",
+              "--version"
+            ],
+            "exit": 0,
+            "seconds": 0.09,
+            "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+            "stderr": ""
+          },
+          {
+            "max_child_rss_kib": 2144780,
+            "cumulative_child_major_faults": 25,
+            "argv": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "-DElab.async=false",
+              "-o",
+              "ResidualAllPrimeFactors523.olean",
+              "ResidualAllPrimeFactors523.lean"
+            ],
+            "exit": 0,
+            "seconds": 3.31,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "max_child_rss_kib": 2144780,
+            "cumulative_child_major_faults": 400,
+            "argv": [
+              "leanchecker",
+              "--verbose",
+              "ResidualAllPrimeFactors523"
+            ],
+            "exit": 0,
+            "seconds": 4.69,
+            "stdout": "replaying ResidualAllPrimeFactors523\n",
+            "stderr": ""
+          },
+          {
+            "max_child_rss_kib": 2144780,
+            "cumulative_child_major_faults": 532,
+            "argv": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "-DElab.async=false",
+              "AuditResidualAllPrimeFactors523.lean"
+            ],
+            "exit": 0,
+            "seconds": 2.47,
+            "stdout": "'ResidualOddChains6070.all_prime_factors_523' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+            "stderr": ""
+          }
+        ],
+        "pinned_lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "entry_cwd": "/tmp/6070-199/stage",
+        "source_imports": [
+          "ResidualPrimeFrontier523"
+        ],
+        "object_sha256": "2ce6413e68beee578a85ff44fdf40d70fa6e61ead6af966731901c809129ab96",
+        "checked_names": [
+          "ResidualOddChains6070.all_prime_factors_523"
+        ],
+        "status": "passed"
+      }
+    },
+    "ResidualSmallPrimePredicate523.lean": {
+      "sha256": "203b32790c5d84c049a3ba0c45b8d24ec8b2e41382914268d769629454552535",
+      "source": "module\n\npublic import Init\n\n/-! A natural number whose small prime divisors and pairwise products are\nrestricted has a nontrivial complementary factor supported on large primes. -/\n\npublic section\n\nnamespace ResidualSmallPrimePredicate523\n\nprivate theorem split_small_factor {a : Nat}\n    (pairs : ∀ u v : Nat, (u=7 ∨ u=13 ∨ u=19) → (v=7 ∨ v=13 ∨ v=19) → ¬ u*v ∣ a) :\n    ∃ e b : Nat, (e=1 ∨ e=7 ∨ e=13 ∨ e=19) ∧ a=e*b ∧\n      ∀ p : Nat, (p=7 ∨ p=13 ∨ p=19) → ¬ p ∣ b := by\n  by_cases occurs : ∃ e : Nat, (e=7 ∨ e=13 ∨ e=19) ∧ e ∣ a\n  · obtain ⟨e, he, b, split⟩ := occurs\n    refine ⟨e, b, Or.inr he, split, ?_⟩\n    intro p hp dp\n    exact pairs e p he hp (split ▸ Nat.mul_dvd_mul_left e dp)\n  · exact ⟨1, a, Or.inl rfl, by simp, fun p hp dp => occurs ⟨p, hp, dp⟩⟩\n\ntheorem factor {P : Nat → Prop} {a q : Nat} (large : 127 < a)\n    (classify : ∀ {p : Nat}, P p → p ∣ a → p=7 ∨ p=13 ∨ p=19 ∨ (523≤p ∧ p%6=1))\n    (sq₇ : ¬49 ∣ a) (sq₁₃ : ¬169 ∣ a) (sq₁₉ : ¬361 ∣ a)\n    (at₇ : 7 ∣ a → q=11) (at₁₃ : 13 ∣ a → q=683) (at₁₉ : 19 ∣ a → q=43691) :\n    ∃ e b : Nat, (e=1 ∨ e=7 ∨ e=13 ∨ e=19) ∧ a=e*b ∧ 1<b ∧\n      ∀ p : Nat, P p → p ∣ b → 523 ≤ p ∧ p % 6 = 1 := by\n  have pairs (u v : Nat) (su : u=7 ∨ u=13 ∨ u=19)\n      (sv : v=7 ∨ v=13 ∨ v=19) : ¬ u*v ∣ a := by\n    intro product\n    have du := Nat.dvd_trans (Nat.dvd_mul_right u v) product\n    have dv := Nat.dvd_trans (Nat.dvd_mul_left v u) product\n    rcases su with rfl | rfl | rfl <;> rcases sv with rfl | rfl | rfl\n    all_goals first\n      | exact sq₇ product\n      | exact sq₁₃ product\n      | exact sq₁₉ product\n      | have h₁ := at₇ (by assumption)\n        have h₂ := at₁₃ (by assumption)\n        omega\n      | have h₁ := at₇ (by assumption)\n        have h₂ := at₁₉ (by assumption)\n        omega\n      | have h₁ := at₁₃ (by assumption)\n        have h₂ := at₁₉ (by assumption)\n        omega\n  obtain ⟨e,b,he,split,free⟩ := split_small_factor pairs\n  have es : e ≤ 19 := by rcases he with rfl | rfl | rfl | rfl <;> decide\n  have gt : 1 < b := by\n    apply Nat.lt_of_not_ge\n    intro bad\n    have low := Nat.mul_le_mul_left e bad\n    rw [Nat.mul_one, ← split] at low\n    omega\n  refine ⟨e,b,he,split,gt,?_⟩\n  intro p hp pb\n  have pa : p ∣ a := split ▸ Nat.dvd_trans pb (Nat.dvd_mul_left b e)\n  rcases classify hp pa with\n    h | h | h | substantial\n  · exact (free p (Or.inl h) pb).elim\n  · exact (free p (Or.inr (Or.inl h)) pb).elim\n  · exact (free p (Or.inr (Or.inr h)) pb).elim\n  · exact substantial\n\n\nend ResidualSmallPrimePredicate523\n",
+      "verification": "strict native, independent kernel and named axioms accepted",
+      "receipt": {
+        "lean": "4.33.1",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "203b32790c5d84c049a3ba0c45b8d24ec8b2e41382914268d769629454552535",
+        "checks": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "-o",
+              "ResidualSmallPrimePredicate523.olean",
+              "ResidualSmallPrimePredicate523.lean"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:27:01.048862+00:00",
+            "elapsed": 0.717,
+            "output": ""
+          },
+          {
+            "command": [
+              "leanchecker",
+              "--verbose",
+              "ResidualSmallPrimePredicate523"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:27:01.766265+00:00",
+            "elapsed": 1.906,
+            "output": "replaying ResidualSmallPrimePredicate523\n"
+          },
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "AuditResidualSmallPrimePredicate523.lean"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:27:03.672785+00:00",
+            "elapsed": 0.466,
+            "output": "'ResidualSmallPrimePredicate523.factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+          }
+        ]
+      }
+    },
+    "ResidualSmallDistinguishedPredicate523.lean": {
+      "sha256": "cc0f735e0fd774a44710aca75fbb9197f5a446ce34778d587f522e305b6d27c9",
+      "source": "module\npublic import ResidualSmallPrimePredicate523\n\n/-! The labels of the three possible exceptional factors determine the\ndistinguished value. An ordinary value forces the exception to be one. -/\n\npublic section\nnamespace ResidualSmallDistinguishedPredicate523\n\ntheorem tag {a q : Nat} {P : Nat → Prop} (form : ∃ e b : Nat, (e=1 ∨ e=7 ∨ e=13 ∨ e=19) ∧ a=e*b ∧ 1<b ∧\n      ∀ p : Nat, P p → p ∣ b → 523 ≤ p ∧ p % 6 = 1)\n    (at₇ : 7 ∣ a → q=11) (at₁₃ : 13 ∣ a → q=683) (at₁₉ : 19 ∣ a → q=43691) :\n    ∃ e b : Nat, (e=1 ∨ (e=7 ∧ q=11) ∨ (e=13 ∧ q=683) ∨ (e=19 ∧ q=43691)) ∧\n      a=e*b ∧ 1<b ∧ ∀ p : Nat, P p → p ∣ b → 523 ≤ p ∧ p % 6 = 1 := by\n  obtain ⟨e,b,he,split,gt,fac⟩ := form\n  have de : e ∣ a := ⟨b,split⟩\n  refine ⟨e,b,?_,split,gt,fac⟩\n  rcases he with rfl | rfl | rfl | rfl\n  · exact Or.inl rfl\n  · exact Or.inr (Or.inl ⟨rfl,at₇ de⟩)\n  · exact Or.inr (Or.inr (Or.inl ⟨rfl,at₁₃ de⟩))\n  · exact Or.inr (Or.inr (Or.inr ⟨rfl,at₁₉ de⟩))\n\ntheorem ordinary {a q : Nat} {P : Nat → Prop} (tagged : ∃ e b : Nat, (e=1 ∨ (e=7 ∧ q=11) ∨ (e=13 ∧ q=683) ∨ (e=19 ∧ q=43691)) ∧\n      a=e*b ∧ 1<b ∧ ∀ p : Nat, P p → p ∣ b → 523 ≤ p ∧ p % 6 = 1)\n    (ordinary : q ≠ 11 ∧ q ≠ 683 ∧ q ≠ 43691) :\n    1 < a ∧ ∀ p : Nat, P p → p ∣ a → 523 ≤ p ∧ p % 6 = 1 := by\n  obtain ⟨e,b,tag,split,gt,fac⟩ := tagged\n  have one : e = 1 := by\n    rcases tag with h | ⟨_,h⟩ | ⟨_,h⟩ | ⟨_,h⟩\n    · exact h\n    · exact (ordinary.1 h).elim\n    · exact (ordinary.2.1 h).elim\n    · exact (ordinary.2.2 h).elim\n  have ab : a=b := by simpa only [one, Nat.one_mul] using split\n  exact ab ▸ ⟨gt,fac⟩\n\nend ResidualSmallDistinguishedPredicate523\n",
+      "verification": "strict native, independent kernel and named axioms accepted",
+      "receipt": {
+        "lean": "4.33.1",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "cc0f735e0fd774a44710aca75fbb9197f5a446ce34778d587f522e305b6d27c9",
+        "checks": [
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "-o",
+              "ResidualSmallDistinguishedPredicate523.olean",
+              "ResidualSmallDistinguishedPredicate523.lean"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:28:54.477666+00:00",
+            "elapsed": 0.616,
+            "output": ""
+          },
+          {
+            "command": [
+              "leanchecker",
+              "--verbose",
+              "ResidualSmallDistinguishedPredicate523"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:28:55.094069+00:00",
+            "elapsed": 4.019,
+            "output": "replaying ResidualSmallDistinguishedPredicate523\n"
+          },
+          {
+            "command": [
+              "lean",
+              "-j1",
+              "-DwarningAsError=true",
+              "AuditResidualSmallDistinguishedPredicate523.lean"
+            ],
+            "exit": 0,
+            "utc": "2026-12-09T05:28:59.113567+00:00",
+            "elapsed": 0.315,
+            "output": "'ResidualSmallDistinguishedPredicate523.tag' does not depend on any axioms\n'ResidualSmallDistinguishedPredicate523.ordinary' does not depend on any axioms\n"
+          }
+        ]
+      }
+    },
+    "RegisteredOddFactorForm5236070.lean": {
+      "sha256": "59a8caead76066856dfe0184fc2d300c14bf83c2dfc3c73136d7a70297a1b65f",
+      "source": "import ResidualOddGap6070\nimport ResidualAllPrimeFactors523\nimport ResidualSmallPrimePredicate523\n\n/-! Remove the sole possible small prime of a registered odd admissible exponent.\nThe complementary factor has only primes at least 523 congruent to one modulo six. -/\n\nnamespace ResidualOddGap6070\n\ntheorem registered_odd_factor_form_523 {a q k k₀ j : ℕ} (T S : Finset ℕ)\n    (hq : q.Prime) (q2 : q ≠ 2) (hk : 2 ≤ k) (ha : Odd a)\n    (tp : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q)\n    (outer : q^j*((1+q^k)*∏ p ∈ T, (1+p)) = 2^k₀*q^k*∏ p ∈ T,p)\n    (eligible : 5 ≤ a ∧ k₀ ≤ a ∧ ¬q ∣ 2^a+1 ∧ Squarefree (2^a+1) ∧\n      ∀ r ∈ T, ¬r ∣ 2^a+1)\n    (admissible : 1 ≤ S.card ∧ S.card ≤ a+1-k₀ ∧\n      (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n      (2^a+1 ∣ ∏ p ∈ S,p) ∧ (q^j ∣ ∏ p ∈ S,(1+p)) ∧\n      (2^a+1)*(∏ p ∈ S,(1+p)) = 2^(a+1-k₀)*q^j*(∏ p ∈ S,p)) :\n    ∃ e b : ℕ, (e=1 ∨ e=7 ∨ e=13 ∨ e=19) ∧ a=e*b ∧ 1<b ∧\n      ∀ p : ℕ, p.Prime → p ∣ b → 523 ≤ p ∧ p % 6 = 1 := by\n  have large := registered_odd_gt_127 T S hq q2 hk ha tp outer eligible admissible\n  have avoid := eligible.2.2.1\n  obtain ⟨_,_,points,supply,_,bal⟩ := admissible\n  have pr : ∀ p ∈ S, Nat.Prime p := fun p hp => (points p hp).1\n  exact ResidualSmallPrimePredicate523.factor (P := Nat.Prime) (q := q) large\n    (fun hp hd => ResidualOddChains6070.all_prime_factors_523 S ha hq avoid pr supply bal hp hd)\n    (ResidualOddChains6070.forty_nine_excluded S ha hq avoid pr supply bal)\n    (ResidualOddChains6070.index_169_excluded S ha hq avoid pr supply bal)\n    (ResidualOddChains6070.index_361_excluded S ha hq avoid pr supply bal)\n    (ResidualOddChains6070.seven_forces_eleven S ha hq avoid pr supply bal)\n    (ResidualOddChains6070.thirteen_forces_683 S ha hq avoid pr supply bal)\n    (ResidualOddChains6070.index_19_forces S ha hq avoid pr supply bal)\n\ntheorem registered_odd_factor_with_q_523 {a q k k₀ j : ℕ} (T S : Finset ℕ)\n    (hq : q.Prime) (q2 : q ≠ 2) (hk : 2 ≤ k) (ha : Odd a)\n    (tp : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q)\n    (outer : q^j*((1+q^k)*∏ p ∈ T, (1+p)) = 2^k₀*q^k*∏ p ∈ T,p)\n    (eligible : 5 ≤ a ∧ k₀ ≤ a ∧ ¬q ∣ 2^a+1 ∧ Squarefree (2^a+1) ∧\n      ∀ r ∈ T, ¬r ∣ 2^a+1)\n    (admissible : 1 ≤ S.card ∧ S.card ≤ a+1-k₀ ∧\n      (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n      (2^a+1 ∣ ∏ p ∈ S,p) ∧ (q^j ∣ ∏ p ∈ S,(1+p)) ∧\n      (2^a+1)*(∏ p ∈ S,(1+p)) = 2^(a+1-k₀)*q^j*(∏ p ∈ S,p)) :\n    ∃ e b : ℕ, (e=1 ∨ (e=7 ∧ q=11) ∨ (e=13 ∧ q=683) ∨ (e=19 ∧ q=43691)) ∧\n      a=e*b ∧ 1<b ∧ ∀ p : ℕ, p.Prime → p ∣ b → 523 ≤ p ∧ p % 6 = 1 := by\n  obtain ⟨e,b,he,split,gt,fac⟩ :=\n    registered_odd_factor_form_523 T S hq q2 hk ha tp outer eligible admissible\n  have avoid := eligible.2.2.1\n  obtain ⟨_,_,points,supply,_,bal⟩ := admissible\n  have pr : ∀ p ∈ S, Nat.Prime p := fun p hp => (points p hp).1\n  have de : e ∣ a := ⟨b,split⟩\n  refine ⟨e,b,?_,split,gt,fac⟩\n  rcases he with rfl | rfl | rfl | rfl\n  · exact Or.inl rfl\n  · exact Or.inr (Or.inl ⟨rfl,\n      ResidualOddChains6070.seven_forces_eleven S ha hq avoid pr supply bal de⟩)\n  · exact Or.inr (Or.inr (Or.inl ⟨rfl,\n      ResidualOddChains6070.thirteen_forces_683 S ha hq avoid pr supply bal de⟩))\n  · exact Or.inr (Or.inr (Or.inr ⟨rfl,\n      ResidualOddChains6070.index_19_forces S ha hq avoid pr supply bal de⟩))\n\ntheorem registered_ordinary_prime_factors_523 {a q k k₀ j : ℕ} (T S : Finset ℕ)\n    (hq : q.Prime) (q2 : q ≠ 2) (hk : 2 ≤ k) (ha : Odd a)\n    (tp : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q)\n    (outer : q^j*((1+q^k)*∏ p ∈ T, (1+p)) = 2^k₀*q^k*∏ p ∈ T,p)\n    (eligible : 5 ≤ a ∧ k₀ ≤ a ∧ ¬q ∣ 2^a+1 ∧ Squarefree (2^a+1) ∧\n      ∀ r ∈ T, ¬r ∣ 2^a+1)\n    (admissible : 1 ≤ S.card ∧ S.card ≤ a+1-k₀ ∧\n      (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n      (2^a+1 ∣ ∏ p ∈ S,p) ∧ (q^j ∣ ∏ p ∈ S,(1+p)) ∧\n      (2^a+1)*(∏ p ∈ S,(1+p)) = 2^(a+1-k₀)*q^j*(∏ p ∈ S,p))\n    (ordinary : q ≠ 11 ∧ q ≠ 683 ∧ q ≠ 43691) :\n    1 < a ∧ ∀ p : ℕ, p.Prime → p ∣ a → 523 ≤ p ∧ p % 6 = 1 := by\n  obtain ⟨e,b,tag,split,gt,fac⟩ :=\n    registered_odd_factor_with_q_523 T S hq q2 hk ha tp outer eligible admissible\n  have one : e = 1 := by\n    rcases tag with h | ⟨_,h⟩ | ⟨_,h⟩ | ⟨_,h⟩\n    · exact h\n    · exact (ordinary.1 h).elim\n    · exact (ordinary.2.1 h).elim\n    · exact (ordinary.2.2 h).elim\n  have ab : a=b := by simpa only [one, one_mul] using split\n  exact ab ▸ ⟨gt,fac⟩\n\nend ResidualOddGap6070\n",
+      "verification": "full module verification in progress",
+      "receipt": null
+    },
+    "RegisteredOddBoundedFactor5236070.lean": {
+      "sha256": "d34bc32dac1ace19b925a6572de49c2f9ed7c872e582f8dd9d9a5033ed6c4c51",
+      "source": "import RegisteredOddFactorForm5236070\n\n/-! Below the square of 523 the complementary factor of an admissible odd exponent\nis a single prime. The three possible small factors are 7, 13, and 19. -/\n\nnamespace ResidualOddChains6070\n\n/-- A composite nontrivial natural number has a prime factor at most its square root. -/\ntheorem prime_below_factor_square {limit b : ℕ} (nontrivial : 1 < b)\n    (lower : ∀ p : ℕ, p.Prime → p ∣ b → limit ≤ p) (bound : b < limit ^ 2) : b.Prime := by\n  by_contra composite\n  have small := Nat.minFac_sq_le_self (by omega : 0 < b) composite\n  have first := lower b.minFac (Nat.minFac_prime (by omega)) (Nat.minFac_dvd b)\n  exact (Nat.not_le_of_gt bound) ((Nat.pow_le_pow_left first 2).trans small)\n\n/-- The factorization below 523 squared has a single large prime factor. -/\ntheorem small_cofactor_forms {a e b : ℕ} (factorization : a=e*b)\n    (limited : e=1 ∨ e=7 ∨ e=13 ∨ e=19) (nontrivial : 1 < b)\n    (factors : ∀ p : ℕ, p.Prime → p ∣ b → 523 ≤ p ∧ p%6=1)\n    (bound : a < 523 ^ 2) : b.Prime ∧ 523 ≤ b ∧ b%6=1 ∧\n    (a=b ∨ a=7*b ∨ a=13*b ∨ a=19*b) := by\n  have pos : 0 < e := by omega\n  have le : b ≤ a := factorization ▸ Nat.le_mul_of_pos_left b pos\n  have primality := prime_below_factor_square nontrivial (fun p hp hd => (factors p hp hd).1) (le.trans_lt bound)\n  obtain ⟨large, residue⟩ := factors b primality (dvd_refl b)\n  refine ⟨primality,large,residue,?_⟩\n  rcases limited with rfl | rfl | rfl | rfl\n  · exact Or.inl (by simpa using factorization)\n  · exact Or.inr (Or.inl factorization)\n  · exact Or.inr (Or.inr (Or.inl factorization))\n  · exact Or.inr (Or.inr (Or.inr factorization))\n\nend ResidualOddChains6070\n\nnamespace ResidualOddGap6070\n\ntheorem registered_odd_below_square_523 {a q k k₀ j : ℕ} (T S : Finset ℕ)\n    (hq : q.Prime) (q2 : q ≠ 2) (hk : 2 ≤ k) (ha : Odd a)\n    (tp : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q)\n    (outer : q^j*((1+q^k)*∏ p ∈ T, (1+p)) = 2^k₀*q^k*∏ p ∈ T,p)\n    (eligible : 5 ≤ a ∧ k₀ ≤ a ∧ ¬q ∣ 2^a+1 ∧ Squarefree (2^a+1) ∧\n      ∀ r ∈ T, ¬r ∣ 2^a+1)\n    (admissible : 1 ≤ S.card ∧ S.card ≤ a+1-k₀ ∧\n      (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n      (2^a+1 ∣ ∏ p ∈ S,p) ∧ (q^j ∣ ∏ p ∈ S,(1+p)) ∧\n      (2^a+1)*(∏ p ∈ S,(1+p)) = 2^(a+1-k₀)*q^j*(∏ p ∈ S,p)) (bound : a < 273529) :\n    ∃ p : ℕ, p.Prime ∧ 523 ≤ p ∧ p%6=1 ∧\n      (a=p ∨ a=7*p ∨ a=13*p ∨ a=19*p) := by\n  obtain ⟨e,b,limited,factor,nontrivial,factors⟩ :=\n    registered_odd_factor_form_523 T S hq q2 hk ha tp outer eligible admissible\n  exact ⟨b, ResidualOddChains6070.small_cofactor_forms factor limited nontrivial factors bound⟩\n\ntheorem registered_odd_prime_below_square_523 {a q k k₀ j : ℕ} (T S : Finset ℕ)\n    (hq : q.Prime) (q2 : q ≠ 2) (hk : 2 ≤ k) (ha : Odd a)\n    (tp : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ q)\n    (outer : q^j*((1+q^k)*∏ p ∈ T, (1+p)) = 2^k₀*q^k*∏ p ∈ T,p)\n    (eligible : 5 ≤ a ∧ k₀ ≤ a ∧ ¬q ∣ 2^a+1 ∧ Squarefree (2^a+1) ∧\n      ∀ r ∈ T, ¬r ∣ 2^a+1)\n    (admissible : 1 ≤ S.card ∧ S.card ≤ a+1-k₀ ∧\n      (∀ p ∈ S, p.Prime ∧ p ≠ 2 ∧ p ≠ q ∧ p ∉ T) ∧\n      (2^a+1 ∣ ∏ p ∈ S,p) ∧ (q^j ∣ ∏ p ∈ S,(1+p)) ∧\n      (2^a+1)*(∏ p ∈ S,(1+p)) = 2^(a+1-k₀)*q^j*(∏ p ∈ S,p)) (ordinary : q ≠ 11 ∧ q ≠ 683 ∧ q ≠ 43691)\n    (bound : a < 273529) : a.Prime ∧ 523 ≤ a ∧ a%6=1 := by\n  obtain ⟨nontrivial,factors⟩ :=\n    registered_ordinary_prime_factors_523 T S hq q2 hk ha tp outer eligible admissible ordinary\n  have prime : a.Prime := ResidualOddChains6070.prime_below_factor_square nontrivial\n    (fun p hp hd => (factors p hp hd).1) (show a < 523^2 from bound)\n  exact ⟨prime,factors a prime (dvd_refl a)⟩\n\nend ResidualOddGap6070\n",
+      "verification": "full module verification in progress",
+      "receipt": null
+    }
+  },
+  "replay": "Use the baseline archive and its pinned Lean 4.33.1 and mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Extract each supplement source into the same source directory in the listed order. Build each with lean -DwarningAsError=true -o MODULE.olean MODULE.lean; then run leanchecker --verbose MODULE and inspect #print axioms for each public theorem.",
+  "arithmetic_counts": {
+    "lower_inclusive": 5,
+    "upper_exclusive": 273529,
+    "possible_odd_exponents_before_factor_restrictions": 136762,
+    "remaining_candidates_by_small_factor": {
+      "1": 11897,
+      "7": 2001,
+      "13": 1132,
+      "19": 788
+    },
+    "remaining_distinct_candidates": 15818,
+    "remaining_candidates_sha256_decimal_one_per_line": "97d0266cf6592efa0fb26e5b9ba9bed418d39282ef7f2f8ec5a8bb0820527f05",
+    "scope": "Necessary prime factor shapes only. Further registered equations can exclude candidates."
+  },
+  "prior_original_binding_resource_failure": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_sha256": "a105648f8dbc4841dcc4a9490ec5f731b8ca38c172199755c0fa6a7cfa32f5ac",
+    "checks": [
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "RegisteredOddFactorForm5236070.olean",
+          "RegisteredOddFactorForm5236070.lean"
+        ],
+        "exit": 137,
+        "utc": "2026-12-09T05:14:37.446809+00:00",
+        "elapsed": 354.001,
+        "output": ""
+      }
+    ]
+  }
+}
