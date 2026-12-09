@@ -1,0 +1,422 @@
+{
+  "observed_utc": "2026-12-09 14:26:47 UTC",
+  "reviewed_commit": "4b7e52498eb2d7e65a8b83e96325ebc2ca7c49f5",
+  "source_path": "finite/FiniteWordPrefix.lean",
+  "source_blob": "46a04b5150320a1fb3966e973f235aa98db03745",
+  "status": "SOURCE_REVIEW_PASSED_NATIVE_PENDING",
+  "exports": [
+    "Erdos132.FiniteWordPrefix.member_le_maximum",
+    "Erdos132.FiniteWordPrefix.first_zero",
+    "Erdos132.FiniteWordPrefix.next_bound"
+  ],
+  "reasoning": [
+    "Membership induction proves each prefix value is bounded by the recursively defined maximum, including repeated values.",
+    "A positive first label would require a position strictly below zero carrying label zero.",
+    "If a next label exceeds maximum(prefix)+1, normalization produces the earlier label maximum(prefix)+1. The contains_previous hypothesis places that label in the prefix, contradicting member_le_maximum.",
+    "The prefix may contain additional colors and repeated entries. Empty words and empty palettes stay within the quantified statement."
+  ],
+  "regression": {
+    "executor": "JavaScript V8",
+    "program_commit": "acd19b78782fc21d08d7991cfe94804a26fb2a82",
+    "path": "checks/audit-finite-word-prefix.cjs",
+    "command": "node checks/audit-finite-word-prefix.cjs",
+    "scope": "All restricted-growth words of length at most10 over palettes of size at most6. Every actual prefix and each extension by one arbitrary palette value are tested.",
+    "result": {
+      "words": 319239,
+      "firstZeroChecks": 319232,
+      "prefixChecks": 19053602,
+      "memberChecks": 99437396,
+      "tenEdgeSixColorWords": 109299,
+      "counts": [
+        {
+          "paletteSize": 0,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 0,
+          "length": 1,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 2,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 3,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 4,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 5,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 6,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 7,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 8,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 9,
+          "words": 0
+        },
+        {
+          "paletteSize": 0,
+          "length": 10,
+          "words": 0
+        },
+        {
+          "paletteSize": 1,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 2,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 3,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 4,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 5,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 6,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 7,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 8,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 9,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "length": 10,
+          "words": 1
+        },
+        {
+          "paletteSize": 2,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 2,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 2,
+          "length": 2,
+          "words": 2
+        },
+        {
+          "paletteSize": 2,
+          "length": 3,
+          "words": 4
+        },
+        {
+          "paletteSize": 2,
+          "length": 4,
+          "words": 8
+        },
+        {
+          "paletteSize": 2,
+          "length": 5,
+          "words": 16
+        },
+        {
+          "paletteSize": 2,
+          "length": 6,
+          "words": 32
+        },
+        {
+          "paletteSize": 2,
+          "length": 7,
+          "words": 64
+        },
+        {
+          "paletteSize": 2,
+          "length": 8,
+          "words": 128
+        },
+        {
+          "paletteSize": 2,
+          "length": 9,
+          "words": 256
+        },
+        {
+          "paletteSize": 2,
+          "length": 10,
+          "words": 512
+        },
+        {
+          "paletteSize": 3,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 3,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 3,
+          "length": 2,
+          "words": 2
+        },
+        {
+          "paletteSize": 3,
+          "length": 3,
+          "words": 5
+        },
+        {
+          "paletteSize": 3,
+          "length": 4,
+          "words": 14
+        },
+        {
+          "paletteSize": 3,
+          "length": 5,
+          "words": 41
+        },
+        {
+          "paletteSize": 3,
+          "length": 6,
+          "words": 122
+        },
+        {
+          "paletteSize": 3,
+          "length": 7,
+          "words": 365
+        },
+        {
+          "paletteSize": 3,
+          "length": 8,
+          "words": 1094
+        },
+        {
+          "paletteSize": 3,
+          "length": 9,
+          "words": 3281
+        },
+        {
+          "paletteSize": 3,
+          "length": 10,
+          "words": 9842
+        },
+        {
+          "paletteSize": 4,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 4,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 4,
+          "length": 2,
+          "words": 2
+        },
+        {
+          "paletteSize": 4,
+          "length": 3,
+          "words": 5
+        },
+        {
+          "paletteSize": 4,
+          "length": 4,
+          "words": 15
+        },
+        {
+          "paletteSize": 4,
+          "length": 5,
+          "words": 51
+        },
+        {
+          "paletteSize": 4,
+          "length": 6,
+          "words": 187
+        },
+        {
+          "paletteSize": 4,
+          "length": 7,
+          "words": 715
+        },
+        {
+          "paletteSize": 4,
+          "length": 8,
+          "words": 2795
+        },
+        {
+          "paletteSize": 4,
+          "length": 9,
+          "words": 11051
+        },
+        {
+          "paletteSize": 4,
+          "length": 10,
+          "words": 43947
+        },
+        {
+          "paletteSize": 5,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 5,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 5,
+          "length": 2,
+          "words": 2
+        },
+        {
+          "paletteSize": 5,
+          "length": 3,
+          "words": 5
+        },
+        {
+          "paletteSize": 5,
+          "length": 4,
+          "words": 15
+        },
+        {
+          "paletteSize": 5,
+          "length": 5,
+          "words": 52
+        },
+        {
+          "paletteSize": 5,
+          "length": 6,
+          "words": 202
+        },
+        {
+          "paletteSize": 5,
+          "length": 7,
+          "words": 855
+        },
+        {
+          "paletteSize": 5,
+          "length": 8,
+          "words": 3845
+        },
+        {
+          "paletteSize": 5,
+          "length": 9,
+          "words": 18002
+        },
+        {
+          "paletteSize": 5,
+          "length": 10,
+          "words": 86472
+        },
+        {
+          "paletteSize": 6,
+          "length": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 6,
+          "length": 1,
+          "words": 1
+        },
+        {
+          "paletteSize": 6,
+          "length": 2,
+          "words": 2
+        },
+        {
+          "paletteSize": 6,
+          "length": 3,
+          "words": 5
+        },
+        {
+          "paletteSize": 6,
+          "length": 4,
+          "words": 15
+        },
+        {
+          "paletteSize": 6,
+          "length": 5,
+          "words": 52
+        },
+        {
+          "paletteSize": 6,
+          "length": 6,
+          "words": 203
+        },
+        {
+          "paletteSize": 6,
+          "length": 7,
+          "words": 876
+        },
+        {
+          "paletteSize": 6,
+          "length": 8,
+          "words": 4111
+        },
+        {
+          "paletteSize": 6,
+          "length": 9,
+          "words": 20648
+        },
+        {
+          "paletteSize": 6,
+          "length": 10,
+          "words": 109299
+        }
+      ]
+    }
+  },
+  "source_holes": 0,
+  "new_axioms": 0,
+  "native_verification": "Pending. Existing held native batches retain their source pins."
+}
