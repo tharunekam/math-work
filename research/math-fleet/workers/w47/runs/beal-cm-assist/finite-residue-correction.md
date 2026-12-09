@@ -8,7 +8,7 @@ An extension of the chosen coefficient action gives a ring automorphism σ of B 
 
 The new source proves this correction directly from the existing Mathlib theorem. It also packages the corrected action as a ring equivalence. The application still requires the actual stable finite support extension, the coefficient-action lift and its induced quotient action. Its choice of finite support field can include the conjugates needed by both generators.
 
-The corrected group elements can have orders larger than five and four. Injectivity of prime-to-five specialization transports the special-fiber relations to their actions on torsion. The abstract residue correction alone makes no claim that the global real multiplication or the final Beal comparison has been completed.
+The corrected group elements can have orders larger than five and four. Injectivity of prime-to-five specialization transports the special-fiber relations to their actions on torsion. The global real-multiplication realization and the final Beal comparison remain open.
 
 ## Pinned APIs
 
@@ -18,3 +18,11 @@ The corrected group elements can have orders larger than five and four. Injectiv
 - `Mathlib/RingTheory/Invariant/Profinite.lean` also provides `Ideal.Quotient.stabilizerHom_surjective_of_profinite` if a compatible infinite construction becomes necessary.
 
 The Lean file contains no proof placeholders or additional axioms. Four named results have explicit axiom-audit commands.
+
+## Actual local and Galois models
+
+`FiveLocalResidueCorrection.lean` constructs the residue automorphism from the local-ring structure through `IsLocalRing.map_ringEquiv_maximalIdeal` and `Ideal.quotientEquiv`.
+
+`FiveGaloisResidueCorrection.lean` instantiates the invariant-ring hypothesis from an actual finite Galois extension and its integral closure. It uses `Algebra.isInvariant_of_isGalois'` and `galRestrict`. The correction is an element of Gal(E/F). Given an initial K-linear lift on E, the resulting corrected lift remains K-linear and agrees with its integral-model action, preserves the prescribed action on the normalized coefficient ring, and induces identity on the residue field.
+
+The current three files have eight explicit axiom-audit commands. All await native compilation. The source-only review during the GitHub quota interval preserved the actual finite Galois group in the output, allowing the subsequent common-open restriction to use a finite-order action.
