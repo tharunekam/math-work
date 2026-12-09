@@ -15,7 +15,7 @@
   "fork_audit": "ec9d48ae313c294705966c92a5c140416b7f66a2",
   "legacy_control_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
   "delivery": "A standalone proof of the exact seven-point extension from the landed seven-point geometry, official verification, and canonical delivery.",
-  "updated_at": "2026-12-09T11:23:09Z",
+  "updated_at": "2026-12-09T11:39:15.779Z",
   "expires_at": "2026-12-09T12:53:09Z",
   "proof_commit": "6c9f00c97f691b0e392004b76049fae60e675e4a",
   "proof_sha256": "98afef58be057cfdf73c1cc4003258ab411eedce9b67a61847c04c3759211d40",
@@ -23,7 +23,7 @@
   "review_commit": "1f3a4017116a3384bc934136388b8202295e2387",
   "official_checker_run": 48238651196,
   "base": "1ba0b356271ced364d1fd854d35acab288be4bbb",
-  "verification": "macOS26 official run48253113261 is compiling the exact theorem after setup, lint, pinned Lean installation and Mathlib recovery passed. Other four official attempts are queued at 2026-12-09T11:23:09Z.",
+  "verification": "macOS26 attempt48253113261 reached the unchanged official1200-second imported-library timeout. Four prerequisites compiled successfully. The candidate compilation did not start. Recovery workflow retains prerequisite objects between up to three strictly identified build-timeout attempts, followed by zero-warning candidate compilation.",
   "clean_checker_run": 48241293044,
   "clean_base": "79c0007a16e490c5502f090aba761e0578c8d9fc",
   "windows_checker_run": 48246454626,
@@ -52,8 +52,8 @@
     },
     {
       "id": 48253113261,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "head_sha": "37b10767595ce568f28652201164308d04047bb6"
     },
     {
@@ -61,12 +61,18 @@
       "status": "queued",
       "conclusion": null,
       "head_sha": "d3f042c184b1048d5d20a3288d9a91af294ba21f"
+    },
+    {
+      "id": 48293350762,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "e8b9f6ce21648fa2e025493ecae0f7c49b386355"
     }
   ],
   "independent_preflight": "ecf0dd8300dd3444adf2a228976ebaa7e3893e18",
   "native_verification_support": "cleanup:support-34798844f3811d792738d7d7f08ba075a4bf624561307bea7453b34aba9088b4",
   "active_native_support_run": null,
-  "latest_canonical_audit": "ed3e1a351f2556583f59fed07303f53f6cfd2d26",
+  "latest_canonical_audit": "8f42810175939fb764305061586d402202d0d665",
   "arm_checker_run": 48282197539,
   "arm_checker_commit": "d3f042c184b1048d5d20a3288d9a91af294ba21f",
   "native_dispatch_receipt": "c74b5e3ca11dc01e64c32c8db32f5216ca663234",
@@ -74,8 +80,19 @@
     "checked_at": "2026-12-09T11:23:09Z",
     "run_id": 48253113261,
     "job_id": 148128133044,
-    "status": "in_progress",
+    "status": "fault",
     "current_step": "Compile the exact theorem and audit its axioms",
-    "prior_steps": "All setup, official lint, compiler and Mathlib preparation steps passed."
+    "prior_steps": "All setup, official lint, compiler and Mathlib preparation steps passed.",
+    "phase": "dependency_build_timeout",
+    "recovery_run": 48293350762
+  },
+  "macos26_dependency_timeout": {
+    "run_id": 48253113261,
+    "job_id": 148128133044,
+    "receipt_commit": "e8b9f6ce21648fa2e025493ecae0f7c49b386355",
+    "recovery_commit": "e8b9f6ce21648fa2e025493ecae0f7c49b386355",
+    "recovery_run": 48293350762,
+    "candidate_started": false,
+    "artifact_id": 16276872452
   }
 }
