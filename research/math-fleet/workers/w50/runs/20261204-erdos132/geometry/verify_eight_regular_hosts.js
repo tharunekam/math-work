@@ -142,7 +142,7 @@ function eightPairedAxes(input,target) {
   return {n,orbits,cramerSize,numberOfCandidates:points.length,maxPool,nodes,maximumWithNonhost:max,witnesses};
 }
 
-function eightRegularHost(n,p,g,from,to,target) {
+function eightRegularHost(n,p,g,from,to,target,exactlyEightOnCircle=false) {
   const pow=(x,k)=>{let a=1;for(;k;k=Math.floor(k/2),x=x*x%p)if(k%2)a=a*x%p;return a};
   if(pow(g,n)!==1)throw Error("root order wrong");
   const H=Array.from({length:n},(_,i)=>pow(g,i));
@@ -166,7 +166,7 @@ function eightRegularHost(n,p,g,from,to,target) {
     for(let i=0;i<8;i++)for(let j=0;j<i;j++)old.add(dist(host[pins[i]],host[pins[j]]));
     if(old.size<7||old.size>8){stats.weak++;continue}stats.examined++;
     const oldBits=Array.from({length:p},(_,i)=>old.has(i)),baseSet=new Set(pins.map(i=>host[i])),base=[],groups=new Map();
-    for(let z=0;z<p*p;z++)if(!baseSet.has(z)){let fresh=-1,ok=true,oldhits=0;for(const i of pins){let v=radii[i][z];if(oldBits[v]){oldhits++;continue}if(old.size===8||fresh!==-1&&v!==fresh){ok=false;break}fresh=v}
+    for(let z=0;z<p*p;z++)if(!baseSet.has(z)&&(!exactlyEightOnCircle||!good.has(z)||z===0)){let fresh=-1,ok=true,oldhits=0;for(const i of pins){let v=radii[i][z];if(oldBits[v]){oldhits++;continue}if(old.size===8||fresh!==-1&&v!==fresh){ok=false;break}fresh=v}
       if(!ok)continue;
       if(z!==0&&oldhits<2*old.size-8)continue;
       if(fresh===-1)base.push(z);else{if(!groups.has(fresh))groups.set(fresh,[]);groups.get(fresh).push(z)}
@@ -187,6 +187,8 @@ function eightRegularHost(n,p,g,from,to,target) {
   }
   return stats;
 }
+module.exports={eightRegularHost};
+if(require.main===module){
 const axisInputs=[
   {
     "n": 16,
@@ -268,3 +270,5 @@ const cramerInputs=[
 ];
 for(const a of cramerInputs){const r=recoverEightOnHost(a,9);if(r.witnesses.length||r.maximumWithNonhost>12)throw Error("possible Cramer extension");console.log("three old pins",JSON.stringify(r));}
 for(const [n,p,g] of [[14,113,4],[15,31,9],[16,97,70],[17,103,9],[18,37,4]]){const r=eightRegularHost(n,p,g,0,2000,9);if(r.witnesses.length)throw Error("small-prime extension");console.log("seven or eight old chords",n,JSON.stringify(r));}
+
+}
