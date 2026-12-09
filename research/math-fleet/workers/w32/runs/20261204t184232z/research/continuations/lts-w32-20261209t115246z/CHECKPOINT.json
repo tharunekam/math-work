@@ -1,0 +1,127 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "target": "Erdos661.erdos_661",
+  "run_id": "lts-w32-20261209t115246z",
+  "generation": 93,
+  "acquisition": "97d96d8c71d7fa0ac9b00ae2a273b4d12f67a276",
+  "previous_head": "c9cc0af857b09821c4682eee523535f549711e66",
+  "source_commits": [
+    "f7373caf82e3971ce7086aa1041f60593ffde5b6",
+    "f2e52faa3fe9cb2381c27205465fb239118fd445",
+    "b7ad7cb3e656b8991247309a8d385084e5e57cc7",
+    "5b29641e0925d480e66dc4442d49e0b2dec2a882"
+  ],
+  "source_blobs": {
+    "grouped-orbits.js": "04a636b8045abc88beea4e73085e5be13c5f892d",
+    "grouped-orbits.json": "479200e1aa3b8b8842f7d45ca5fd0b936a63f633",
+    "replay.js": "39d216766f8b25d02c4960fa87f6790e1a967d54",
+    "replay.json": "c681a348d0397ffed77aa6785841870002d229f9",
+    "ORBIT-OVERLAP.md": "3103cf9c1243d1ba5a3cc137104ba4e264ab2ae1",
+    "GroupedOrbit.lean": "8db1e8ce6d30d6d3fdd6fb477bf7ba7bb1c5ac5b",
+    "moments-test.js": "4577cbe2b9a8b74c40c26d4db38e0e1a744bac52",
+    "moments-test.json": "178478ebb33c236aaa92acd38dc1a220fc08dc3e"
+  },
+  "root_accepted": false,
+  "official_checker_run": false,
+  "new_lean_compiled": false,
+  "results": {
+    "theorem": "Distinct quarter-turn orbits of equal norm share either zero or four distinct squared labels at a nonzero pin; all matching pins lie on four radial lines. Unequal norms share at most three labels. If their norm ratio differs from 2 and 1/2, at most 112 real pins share >=2 labels and at most 36 share >=3; exceptional ratios allow <=56 triple-overlap pins, with possible affine double-overlap loci. Three shared labels force exact missing-label moments and a radial filter.",
+    "scans": 306328,
+    "accepted_rebuilds": 19,
+    "cases": 24,
+    "pairs": 172032,
+    "local_checks": 28672,
+    "orbit_pair_checks": 288256,
+    "overlap_histogram": [
+      288234,
+      22,
+      0,
+      0,
+      0
+    ],
+    "synthetic": {
+      "unequal": 844,
+      "equal": 17,
+      "ratio2": 35,
+      "intersections": 82728,
+      "triplePins": 792,
+      "doublePins": 47628,
+      "maxTriple": 8,
+      "maxGenericTriple": 8,
+      "maxGenericDouble": 64,
+      "repeatDiffCases": 21,
+      "maxEqualLines": 4
+    },
+    "moment_tests": 792,
+    "integer_triple_pins": 440,
+    "duplicate_missing_cases": 64,
+    "best_pin": {
+      "baseline": {
+        "K": 4034,
+        "gcd": 1,
+        "maxN": 198435458,
+        "shared": 16384,
+        "pinnedDeficit": 0,
+        "minPin": 128,
+        "maxPin": 128,
+        "maxFiber": 8
+      },
+      "final": {
+        "K": 3954,
+        "gcd": 1,
+        "maxN": 727156469,
+        "shared": 16384,
+        "pinnedDeficit": 52,
+        "minPin": 127,
+        "maxPin": 128,
+        "maxFiber": 8
+      },
+      "cap": 793741832
+    },
+    "best_palette": {
+      "baseline": {
+        "K": 4034,
+        "gcd": 1,
+        "maxN": 198435458,
+        "shared": 16384,
+        "pinnedDeficit": 0,
+        "minPin": 128,
+        "maxPin": 128,
+        "maxFiber": 8
+      },
+      "final": {
+        "K": 3942,
+        "gcd": 1,
+        "maxN": 564840725,
+        "shared": 16384,
+        "pinnedDeficit": 28,
+        "minPin": 126,
+        "maxPin": 128,
+        "maxFiber": 12
+      },
+      "cap": 793741832
+    }
+  },
+  "checker": {
+    "verified_declarations": 496,
+    "verified_run": 47938362703,
+    "verified_artifact": 16260130964,
+    "verified_source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
+    "pending_run": 48256261168,
+    "pending_job": 148138623394,
+    "pending_status": "queued",
+    "pending_artifacts": [],
+    "aggregate_changed": false,
+    "previous_nonexpired_artifacts": [
+      15903483359,
+      15906410567,
+      16017924352,
+      16260130964
+    ],
+    "local": "Lean/lake/gh absent; no kernel compilation claimed."
+  },
+  "review": "Ordinary proof review and separate BigInt dot-product replay; independent external human review and new kernel check outstanding.",
+  "site": "Public exact target open, zero live agents on current read; no authenticated filing/claim.",
+  "choices": "Guarded direct CAS instead of offline planner; two finite block pairs, cap 4x baseline squared radius, quadrant representative selection, six alternating whole-color rebuilds, deterministic objectives, finite synthetic grid selected. No global optimum, growing mass or asymptotic saving. Four elementary Lean declarations uncompiled.",
+  "next_step": "Use the new exact orbit-pair moment and line constraints to choose many correlated higher-overlap target orbit pairs jointly, rather than isolated single-label improvements. Test complete balanced mixed palettes under a radius cap; investigate whether generic two-overlap scarcity yields a quantitative obstruction when quotas grow. Preserve corrected singleton hypotheses and epsilon/H fixed-proportion criterion. Reconcile 501-declaration checker before aggregate changes."
+}
