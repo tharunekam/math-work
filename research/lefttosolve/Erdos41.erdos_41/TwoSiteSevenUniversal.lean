@@ -45,7 +45,14 @@ theorem two_site {h t : Nat} (ht : 0<t) : UniqueAt h (Old t) := by
 
 private theorem residues (a b k l : Nat)
     (hk : 0<k) (hl : 0<l) (hu : a+k≤3) (hv : b+l≤3)
-    (he : (a+3*k)%7=(b+3*l)%7) : a=b ∧ k=l := by omega
+    (he : (a+3*k)%7=(b+3*l)%7) : a=b ∧ k=l := by
+  have ka : k=1 ∨ k=2 ∨ k=3 := by omega
+  have la : l=1 ∨ l=2 ∨ l=3 := by omega
+  have aa : a=0 ∨ a=1 ∨ a=2 := by omega
+  have ba : b=0 ∨ b=1 ∨ b=2 := by omega
+  rcases ka with h|h|h <;> rcases la with g|g|g <;>
+    rcases aa with p|p|p <;> rcases ba with q|q|q <;>
+    subst k <;> subst l <;> subst a <;> subst b <;> omega
 
 private theorem seven_separates (u v : Nat) (bound : 3*(7*u+1)<7*v+3) :
     Separates 3 (7*v+3) 7 1 0 (Old (7*u+1)) := by
