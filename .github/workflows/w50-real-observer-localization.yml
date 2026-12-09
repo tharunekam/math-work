@@ -8,6 +8,7 @@ name: Check W50 real observer localization
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/AxialObservers.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/InducedPalette.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CycleTurns.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/DoubleNormalGap.lean'
 permissions:
   contents: read
 jobs:
@@ -27,6 +28,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/*.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CycleTurns.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/DoubleNormalGap.lean
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -81,6 +83,10 @@ jobs:
           shasum -a 256 CycleTurns.lean >> ../results/source.sha256
           echo 'lake env lean -DwarningAsError=true CycleTurns.lean' >> ../results/command.txt
           lake env lean -DwarningAsError=true CycleTurns.lean 2>&1 | tee -a ../results/lean.log
+          cp "../worker/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/DoubleNormalGap.lean" .
+          shasum -a 256 DoubleNormalGap.lean >> ../results/source.sha256
+          echo 'lake env lean -DwarningAsError=true DoubleNormalGap.lean' >> ../results/command.txt
+          lake env lean -DwarningAsError=true DoubleNormalGap.lean 2>&1 | tee -a ../results/lean.log
           echo 0 > ../results/exit-status.txt
           python3 - <<'PY'
           from pathlib import Path
@@ -93,6 +99,8 @@ jobs:
               assert "Erdos132.InducedPalette." + name in s
           for name in ["turn_not_cube","mixed_turns_impossible"]:
               assert "Erdos132.CycleTurns." + name in s
+          for name in ["strict_above_gap","diameter_witness","equality_right_triangle"]:
+              assert "Erdos132.DoubleNormalGap." + name in s
           import re
           for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s):
               assert set(x.strip() for x in group.split(",")) <= {"propext", "Quot.sound", "Classical.choice"}

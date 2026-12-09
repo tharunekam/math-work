@@ -1,0 +1,11 @@
+# A squared-distance gap for a frequent second-largest distance
+
+Write D for the diameter, L for the second-largest distance, s for the smallest positive distance, n for the number of sites, and h for the number of extreme hull vertices. These symbols denote ordinary lengths.
+
+Every pair xy with |xy|²>D²−s² is a strict double-normal pair. For every third site z, twice (z−x)·(y−x) equals |xy|²+|xz|²−|yz|²>0. The reversed projection is positive as well. Every strict double normal has two extreme endpoints and remains strict on the extreme vertices. The planar strict double-normal bound gives at most h such pairs in total. Thus **every positive distance above √(D²−s²) is rare**. If s²>D²−L² the two largest distances both satisfy Erdős's inequality. The counting theorem is due to Pach and Swanepoel, [Double-normal pairs in the plane and on the sphere](https://arxiv.org/abs/1404.2624), Section 1.
+
+Suppose L occurs at least n+1 times and D occurs d times. All d diameters are strict, so there are at least n+1−h+d distinct non-strict L-edges. Orient any such edge xy so that some third site z satisfies (z−x)·(y−x)≤0. Then |yz|²≥L²+|xz|²>L², forcing |yz|=D and |xz|²≤D²−L². Several exceptional L-edges may share a witness. In particular the sites within positive distance at most √(D²−L²) of a diameter endpoint meet all these exceptional edges. Writing deg_D(z) for the diameter degree and t(z) for the number of other sites this close to z gives n+1−h+d ≤ Σ_z deg_D(z)t(z).
+
+If s²=D²−L² every top-two edge is a weak double normal. Each exceptional L-edge is in a right triangle with legs s and L and hypotenuse D. Let b be the number of sites on the boundary of the convex hull. Both endpoints of every weak double normal lie on the boundary, and these pairs remain weak on the boundary sites alone. The sharp planar weak double-normal bound in the same paper gives d+n+1≤3⌊b/2⌋. On a nineteen-site counterexample equality therefore requires d≤7 and b≥2⌈(20+d)/3⌉. If d≥8 the inequality s²<D²−L² is strict.
+
+[DoubleNormalGap.lean](DoubleNormalGap.lean) gives the projection, diameter-witness and right-triangle identities by ordered-field arithmetic. The planar counting bound above is invoked from the cited theorem. The full root has an open obligation.
