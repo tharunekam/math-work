@@ -50,7 +50,7 @@ theorem inverse_unit_coe (S : Subring F) (u : Sˣ) :
 in the common open ring. -/
 theorem branch_pole_unit {ι : Type*} [Fintype ι]
     (f : R →+* F) (X Y : F) (nonzero : Y ≠ 0)
-    (roots : ι → R) (curve : Y ^ 2 = ∏ j, X - f (roots j))
+    (roots : ι → R) (curve : Y ^ 2 = ∏ j : ι, (X - f (roots j)))
     (L : R) (d : Rˣ) (j : ι) (pole : (d : R) * roots j = L) :
     ∃ D : (openChart f X Y)ˣ,
       ((D : openChart f X Y) : F) = f L - f (d : R) * X := by
@@ -58,7 +58,7 @@ theorem branch_pole_unit {ι : Type*} [Fintype ι]
   let c := coefficientMap f X Y
   let x := abscissa f X Y
   let yu := ordinateUnit f X Y nonzero
-  have equation : (yu : S) ^ 2 = ∏ i, x - c (roots i) := by
+  have equation : (yu : S) ^ 2 = ∏ i : ι, (x - c (roots i)) := by
     apply Subtype.ext
     simpa [yu, ordinateUnit, x, abscissa, c, coefficientMap] using curve
   have factor : c (d : R) * c (roots j) = c L := by rw [← map_mul, pole]
@@ -88,8 +88,7 @@ theorem rational_action (f : R →+* F) (X Y : F) (nonzero : Y ≠ 0)
   have hx : (movedX : F) = ρ X := by
     rw [xaction]
     change f (A : R) * X * (((D⁻¹ : Sˣ) : S) : F) = _
-    rw [inverse_unit_coe]
-    rfl
+    rw [inverse_unit_coe, div_eq_mul_inv]
   have hy : ((movedY : S) : F) = ρ Y := by
     rw [yaction]
     change f (C : R) * Y * (((D⁻¹ : Sˣ) : S) : F) ^ 3 = _

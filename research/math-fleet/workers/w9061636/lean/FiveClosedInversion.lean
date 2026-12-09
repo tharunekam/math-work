@@ -33,7 +33,7 @@ theorem closed_y_ne_zero : closedY k ≠ 0 := by
   intro zero
   apply nonzero
   apply IsFractionRing.injective (CurveRing (0 : k)) (ClosedFunctionField k)
-  simpa only [map_zero] using zero
+  simpa only [closedY, map_zero] using zero
 
 theorem closed_x_ne_zero : closedX k ≠ 0 := by
   intro zero
@@ -66,6 +66,8 @@ theorem inversion_curve_constant (a : k) :
   simp [inversionCurveMap, evaluateDoubleCover, evalPoint, doubleCoverMap, constantMap]
 
 theorem inversion_curve_injective : Function.Injective (inversionCurveMap k) := by
+  letI : IsDomain (doubleCover (branchPolynomial (0 : k))) :=
+    inferInstanceAs (IsDomain (CurveRing (0 : k)))
   let : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
   have original : Transcendental k (closedX k) :=
     fraction_abscissa_transcendental (F := ClosedFunctionField k)
