@@ -12,8 +12,8 @@ theorem double_cover_map_injective {R S : Type*} [CommRing R] [CommRing S]
     Function.Injective (doubleCoverMap f P Q polynomial) := by
   intro z w equality
   apply QuadraticAlgebra.ext
-  · exact Polynomial.map_injective injective (congrArg QuadraticAlgebra.re equality)
-  · exact Polynomial.map_injective injective (congrArg QuadraticAlgebra.im equality)
+  · exact Polynomial.map_injective f injective (congrArg QuadraticAlgebra.re equality)
+  · exact Polynomial.map_injective f injective (congrArg QuadraticAlgebra.im equality)
 
 /-- The actual quadratic coefficient changes compose through the
 specified polynomial identities. -/

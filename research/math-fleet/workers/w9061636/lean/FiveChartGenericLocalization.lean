@@ -63,7 +63,7 @@ theorem double_cover_generic_localization {R K:Type*} [CommRing R] [CommRing K]
   have gp : g p = algebraMap K[X] D pK := by
     apply QuadraticAlgebra.ext
     · change (C π).map f = C (f π)
-      exact Polynomial.map_C f π
+      exact Polynomial.map_C f
     · change (0 : R[X]).map f = 0
       exact Polynomial.map_zero f
   apply IsLocalization.Away.mk
