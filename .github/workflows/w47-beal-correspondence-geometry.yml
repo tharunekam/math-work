@@ -24,10 +24,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read the complete twenty-five-module proof closure
+      - name: Read the complete thirty-module proof closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 26581d610a79f497b81ee8b5fd331332a9bb6833
+          ref: 8b521c86ade8123b8c6bfae55b35451232660c0e
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -57,6 +57,11 @@ jobs:
             /research/math-fleet/workers/w9061636/lean/FiveFunctionFieldGenerators.lean
             /research/math-fleet/workers/w9061636/lean/FiveCorrespondenceSecondFinite.lean
             /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondenceSaturation.lean
+            /research/math-fleet/workers/w9061636/lean/FiveMoveInfinityPolynomial.lean
+            /research/math-fleet/workers/w9061636/lean/FiveMoveInfinityHensel.lean
+            /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondenceLocalRoots.lean
+            /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondenceLocalOrdinates.lean
+            /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondenceLocalPoints.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -91,7 +96,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.Algebra.CharP.Basic Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Degree.Lemmas Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.SpecificDegree Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Ring.CharZero Mathlib.FieldTheory.IntermediateField.Adjoin.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Algebraic.Defs Mathlib.RingTheory.Algebraic.Integral Mathlib.RingTheory.Ideal.GoingUp Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.IntegralClosure.Algebra.Basic Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.Localization.FractionRing Mathlib.RingTheory.Polynomial.RationalRoot Mathlib.Tactic Mathlib.Tactic.ComputeDegree Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.CharP.Basic Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Degree.Lemmas Mathlib.Algebra.Polynomial.Degree.Support Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.Monic Mathlib.Algebra.Polynomial.Roots Mathlib.Algebra.Polynomial.SpecificDegree Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Ring.CharZero Mathlib.FieldTheory.IntermediateField.Adjoin.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Algebraic.Defs Mathlib.RingTheory.Algebraic.Integral Mathlib.RingTheory.Henselian Mathlib.RingTheory.Ideal.GoingUp Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.IntegralClosure.Algebra.Basic Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Localization.FractionRing Mathlib.RingTheory.Polynomial.RationalRoot Mathlib.Tactic Mathlib.Tactic.ComputeDegree Mathlib.Tactic.FieldSimp Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -102,7 +107,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check the complete correspondence closure and all 104 kernel audits
+      - name: Check the complete correspondence closure and all 126 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -111,7 +116,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "26581d610a79f497b81ee8b5fd331332a9bb6833"
+          source_commit = "8b521c86ade8123b8c6bfae55b35451232660c0e"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -126,9 +131,9 @@ jobs:
             },
             {
               "module": "FiveOddDomain",
-              "bytes": 1203,
-              "git_blob": "99c96dbbb9080d5f692dbb03441b2954ee7bf555",
-              "sha256": "3d026eed64e8387db4a5e9178f27f3910fff3647aaaa0cbf770735a86a71d5b6",
+              "bytes": 1205,
+              "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",
+              "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",
               "expected_audits": 1,
               "audit_names": [
                 "odd_chart_domain"
@@ -231,9 +236,9 @@ jobs:
             },
             {
               "module": "FivePolynomialSquareGap",
-              "bytes": 3025,
-              "git_blob": "adf46d3f93a35f4726de4e3d2321f19009c5ad54",
-              "sha256": "61fa0d633d5a9fd3079357862208ab36f5fe75ea93054c3cc957b4a205834e38",
+              "bytes": 2909,
+              "git_blob": "01abb6f25a880839766b71efd0f4602ef88667ea",
+              "sha256": "743a11f016fb7e5a3c8ede1347c11389248f549e200d917605aef25a39d00fed",
               "expected_audits": 1,
               "audit_names": [
                 "square_degree_six_coefficient_gap"
@@ -319,9 +324,9 @@ jobs:
             },
             {
               "module": "FiveCurveCoefficientAction",
-              "bytes": 4529,
-              "git_blob": "65f922b38e9071bf599ab2bfea55305d7a4d9601",
-              "sha256": "99e6ce6a1cb9c3a55e14cf872d02829ed4a40c16eec08e87f04365392ecf1518",
+              "bytes": 4694,
+              "git_blob": "cfbe542bf470d78cce11d5d2a9d0c4bda15ee391",
+              "sha256": "5206fe29f097cec7e14a4938b6f0b206966ebbd0021f5ae462d7af72f24e18cb",
               "expected_audits": 3,
               "audit_names": [
                 "coefficient_curve_coordinates",
@@ -357,8 +362,8 @@ jobs:
             {
               "module": "FiveRealCorrespondenceScaled",
               "bytes": 6998,
-              "git_blob": "67a2fb18a1e34e9cdd710657a78e002919034688",
-              "sha256": "1376bd0512207fe8ff1ae227edef5d46c39b56b227855eefcc185075d23d19ea",
+              "git_blob": "26155fd08454d9f071b69ac0c60dc9b4a5561517",
+              "sha256": "1f0a67f42a69d908f6b336f9c28617cc4c940fc0d974075cabb1dcc69c5f055b",
               "expected_audits": 9,
               "audit_names": [
                 "real_root_uniformizer_factor",
@@ -387,9 +392,9 @@ jobs:
             },
             {
               "module": "FiveCorrespondenceReversePolynomial",
-              "bytes": 5016,
-              "git_blob": "f005fc5e71b8c9153181538de2b20b35e100961e",
-              "sha256": "c757cba0f5e6c4831ae57c71997d24be24bb1a0fb18791be41aca5aa7b2abe5a",
+              "bytes": 5097,
+              "git_blob": "3dc73804b9530aee87e15b877a485dac96d4ea41",
+              "sha256": "a540c48a9e61f4471bd3d713fb74853de6241ba26ba04f10e3f3ad6e9560c4c9",
               "expected_audits": 6,
               "audit_names": [
                 "reverse_polynomial_certificate",
@@ -440,6 +445,73 @@ jobs:
                 "conjugate_boundary_abscissa",
                 "saturated_finite_boundary_abscissa",
                 "conjugate_boundary_second_ordinate"
+              ]
+            },
+            {
+              "module": "FiveMoveInfinityPolynomial",
+              "bytes": 3601,
+              "git_blob": "62b38157ad6a1a9fd4146e9f9fc0cdc5a1990474",
+              "sha256": "bc6aa7167655b198cfcc25f96c49b3d42e6331f5ee6fad793e2c83c5a3fd573d",
+              "expected_audits": 3,
+              "audit_names": [
+                "quintic_tail_factor",
+                "normalized_tail",
+                "point_tail_relation"
+              ]
+            },
+            {
+              "module": "FiveMoveInfinityHensel",
+              "bytes": 4749,
+              "git_blob": "775470dbabdca1adc65536bf07aa4f8a74d60095",
+              "sha256": "f221b4c6bb751dfaf0d6ae5f96b986fc4c624ca977a60eaddacd91672ebe6cd5",
+              "expected_audits": 3,
+              "audit_names": [
+                "tail_normalized_monic",
+                "lift_simple_roots",
+                "moved_tail_splits"
+              ]
+            },
+            {
+              "module": "FiveRealCorrespondenceLocalRoots",
+              "bytes": 8183,
+              "git_blob": "a475c9a4ff146ed28a3279df5a57cd9fe9563673",
+              "sha256": "a305e5c83fcef6849245d9246620d633014016b02c3e48a2d89b802070a9a04c",
+              "expected_audits": 6,
+              "audit_names": [
+                "scaled_polynomial_eval",
+                "scaled_polynomial_reduction",
+                "scaled_polynomial_leading_unit",
+                "normalized_scaled_reduction",
+                "normalized_scaled_monic",
+                "scaled_correspondence_splits"
+              ]
+            },
+            {
+              "module": "FiveRealCorrespondenceLocalOrdinates",
+              "bytes": 6381,
+              "git_blob": "af044079adc1f40463cd94cf9441552c9e614dde",
+              "sha256": "d0902224f103e46eb86af23cd5defbc79ad86038644a22766d0ef52665643468",
+              "expected_audits": 8,
+              "audit_names": [
+                "integral_second_ordinate_equation",
+                "integral_second_ordinate_numerator",
+                "chosen_center_coordinate",
+                "chosen_center_derivative",
+                "scaled_root_denominator_unit",
+                "integral_second_ordinate_residue",
+                "chosen_center_residue",
+                "normalized_branch_residue"
+              ]
+            },
+            {
+              "module": "FiveRealCorrespondenceLocalPoints",
+              "bytes": 6236,
+              "git_blob": "e7909537cd9904663c5ab815de4f4a0e31ac7165",
+              "sha256": "01f0db174935a3cafb8c7a49140e7d63a0b00f4c10288e175db9631c62fe8a50",
+              "expected_audits": 2,
+              "audit_names": [
+                "mapped_integral_second_ordinate",
+                "local_correspondence_branches"
               ]
             }
           ]
