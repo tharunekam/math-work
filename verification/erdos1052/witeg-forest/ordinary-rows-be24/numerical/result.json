@@ -1,0 +1,87 @@
+{
+  "session": "sess-20261209-0448-be24",
+  "scope": "Numerical agreement for three ordinary dispatcher trees at exponent 53.",
+  "math_work": {
+    "commit": "fe86e0939c69e5fdb460e2fc42db420736a0ea14",
+    "trace": {
+      "path": "verification/erdos1052/witeg-forest/direct-dispatch/trace.py",
+      "git_blob": "d989caf5aac88db25d00a48f4330f352b8f9d6f1"
+    },
+    "catalog": {
+      "path": "verification/erdos1052/witeg-six-holes/replay.json",
+      "sha256": "00320688e86106c9bf246c087ca6a625a72f3d36c7fd45788f55ef4eca33f58e"
+    },
+    "native_rows": {
+      "path": "verification/erdos1052/witeg-forest/922-rows/rows.txt",
+      "sha256": "8ead218ec9f803cc43d7b646996745276c904550c8562924b0d5da64063aecdc"
+    }
+  },
+  "original": {
+    "repository": "witeg4/open-math-agents",
+    "commit": "034fdec6eba2c93598a0d676314e1681242430b4",
+    "path": "research/erdos1052-cross-suppliers/even_abundance.py",
+    "git_blob": "f9c4fa64c56c241d6fecfe2a2e1f8d183879c9a8",
+    "parameters": {
+      "Z": 9007199254740992,
+      "limit": 10000,
+      "lookahead": 6,
+      "residue_bound": false
+    }
+  },
+  "reproduction": {
+    "working_directory": "A math-work checkout containing the three input files listed above.",
+    "retrieve_original": "curl -fL https://raw.githubusercontent.com/witeg4/open-math-agents/034fdec6eba2c93598a0d676314e1681242430b4/research/erdos1052-cross-suppliers/even_abundance.py -o /tmp/even_abundance.py",
+    "run": "python3 \"$NUMERICAL_DIR/replay.py\" /tmp/even_abundance.py",
+    "NUMERICAL_DIR": "Directory containing this replay.py and its result.json.",
+    "trace_commands_in_temporary_directory": [
+      "python3 verification/erdos1052/witeg-forest/direct-dispatch/trace.py 18493 $TEMPDIR/trace-18493.json",
+      "python3 verification/erdos1052/witeg-forest/direct-dispatch/trace.py 24317 $TEMPDIR/trace-24317.json",
+      "python3 verification/erdos1052/witeg-forest/direct-dispatch/trace.py 14629 $TEMPDIR/trace-14629.json"
+    ],
+    "replay_script_sha256": "7ae6d46b1e94064be7531219b603cae2ecc32843319f85b08a765132ccb35fc0"
+  },
+  "rows": [
+    {
+      "base": 18493,
+      "visited": 179,
+      "lower": 9,
+      "upper": 99,
+      "internal": 71,
+      "unresolved": 0,
+      "matching_child_edges": 178,
+      "all_state_decisions_match": true,
+      "all_child_edges_match": true,
+      "slab_tables": 665,
+      "capacity_tables": 170,
+      "trace_sha256": "d28e55d8d5681eb851cc3429e2dd6ca07e13278971aeaf9f65fde2d1fdaab253"
+    },
+    {
+      "base": 24317,
+      "visited": 179,
+      "lower": 11,
+      "upper": 97,
+      "internal": 71,
+      "unresolved": 0,
+      "matching_child_edges": 178,
+      "all_state_decisions_match": true,
+      "all_child_edges_match": true,
+      "slab_tables": 653,
+      "capacity_tables": 168,
+      "trace_sha256": "e39f3656a30bec971869d26585a30df015716c63c47e617cf3c061e294ce9402"
+    },
+    {
+      "base": 14629,
+      "visited": 180,
+      "lower": 13,
+      "upper": 102,
+      "internal": 65,
+      "unresolved": 0,
+      "matching_child_edges": 179,
+      "all_state_decisions_match": true,
+      "all_child_edges_match": true,
+      "slab_tables": 677,
+      "capacity_tables": 167,
+      "trace_sha256": "1e8021c57bce71447bd95ecfbe40dc060170fbb41632f048fe084e61f734d4b5"
+    }
+  ]
+}
