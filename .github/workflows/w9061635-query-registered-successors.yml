@@ -1,0 +1,26 @@
+name: Read the current Wilson registration and filing queues
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-query-registered-successors.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4fe3f0d6663972bacedd49dbaad8bcad0bdb452f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Resolve the three exact siblings and both filing-order sources
+        run: python3 -I research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W9061635-official-Wilson-eligibility
+          path: audit-results/
+          retention-days: 30
