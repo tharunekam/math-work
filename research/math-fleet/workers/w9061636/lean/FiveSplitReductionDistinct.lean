@@ -32,7 +32,9 @@ theorem split_quintic_reduced_distinct
     simp [derivative_mul, zero]
   have five : (5 : κ) = 0 := CharP.cast_eq_zero κ 5
   have power : (X ^ 5 : κ[X]).derivative = 0 := by
-    rw [derivative_X_pow, five, C_0, zero_mul]
+    rw [derivative_X_pow]
+    norm_num only [Nat.cast_ofNat]
+    rw [five, C_0, zero_mul]
   have derivative : (X ^ 5 - X : κ[X]).derivative = -1 := by
     rw [derivative_sub, power, derivative_X, zero_sub]
   rw [reduced, derivative] at derivative_zero
