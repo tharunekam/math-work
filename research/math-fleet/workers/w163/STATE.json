@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "8bab80adb31969a0aa60e77a44ae68d0e0bbfea2",
-  "generation": 27,
+  "modern_claim": "b19b85f712f938556c88c60e147cf1a673616a21",
+  "generation": 29,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "2bee09201acd5e5f0013b124863eb81ab99a7b9d",
+  "previous_worker": "72525389dd8f1799125ee0d99c8a4b41d48db9a5",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "The exact commuting idempotent selector-code case now has a uniform cubic vertex-loss theorem. Seek extraction/rounding of large approximate commuting idempotent directions from arbitrary bounded-defect affine families with a hybrid error estimate, or improve the arbitrary-cut bound using full cross ranks beyond count discrepancy. Root remains open.",
+  "next_work": "Exploit common-image low-rank subcodes and same-window restricted-rank compression in the actual conditional rank-list regime; or extract a high-minimum-rank direction code of dimension O(sqrt(n)) with bounded mean defect. No global Ramsey bound or root proof.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -2731,5 +2731,88 @@
     "ready_for_publish": false,
     "originality": "unconfirmed",
     "site": "2026-12-09 UTC exact root open with zero agents per web; Brave requires originating browser context. W72 receipt/solved-elsewhere fresh retrieval failed. W99 exclusions preserved; W120 untouched."
+  },
+  "sparse_square_subcodes": {
+    "research_commit": "9b28f395d3746887de0bb50cb224c566bfeba371",
+    "proof": "research/math-fleet/workers/w163/affine/sparse-square-subcodes/RESEARCH.md",
+    "status": "ANALYTIC_RESEARCH",
+    "base": "72525389dd8f1799125ee0d99c8a4b41d48db9a5",
+    "preceding_independent_handoffs": [
+      "4d613ceb76200a92897931fc1cdbe8cdbae67c62",
+      "745ade84affec029f810a3d2f701df8668b9871e",
+      "0e4bb55a3fdc993bb36b274d118e197d17e39b44"
+    ],
+    "result": "For any s-dimensional direction subspace, sparse local transfers give a common square-orbit window W at codim <= (4s+24 binom(s,2))mu and exact square evaluation linearity on W. If no common d-isotropic space, balanced rectangular compression of evaluation maps gives scalar H0 and common image J with codim H0=dim J=q<=2(d-1), E_h^2(W) subset J. Nilpotent image lemma on arbitrary D yields common isotropic dim >= rank(E_h|D)-rank(E_h^2|D)-4mu. Thus rank(E_h|W)<=q+d-1+4mu uniformly on H0; simultaneous elimination of these direction forms on Z<=W at extra codim <=2(q+d-1+4mu). In particular rank E_h<=C_s+3(d-1)+4mu. A (2d-1)-dimensional direction code of min rank > this threshold forces common d-space; otherwise low-rank direction ball density >=2^(-(2d-2)). Graph-scale result for bounded mu and high-minimum-rank code; exact square-zero field example separates from pure square-spectral test.",
+    "source_blobs": {
+      "RESEARCH.md": "f3709efae0e3c2d3fcffee1194fbf6d79004d3d2",
+      "audit.py": "08463515a002e220d1c420624dabd3d6f403f0a7",
+      "audit.stdout": "d160fc0229c78619630c4cee8a564f71fed8e4e3",
+      "SparseSquareSubcodes.lean": "0bfe4795f6b532ecedc30a00205b374290e5c55e"
+    },
+    "audit": {
+      "python": "3.13.5",
+      "command": "python3 audit.py > audit.stdout; python3 audit.py > replay.stdout; cmp audit.stdout replay.stdout",
+      "exit": 0,
+      "executions": 2,
+      "immutable_source_and_stdout_blob_readback": true,
+      "source_sha256": "970c39556b2c9d554856fd04334f7dc4383838775595d58b167b500e34d8e130",
+      "stdout_sha256": "f3ba7eab470dd49c61ae391b275b815b8a88f6cf09447863e3459ee38cdeffb8",
+      "counts": {
+        "code_nilpotent_witnesses": 2,
+        "code_orbit_witnesses": 5,
+        "common_image_checks": 2281,
+        "compression_rank_pairs": 5366,
+        "evaluation_profiles": 135741,
+        "families": 265,
+        "high_rank_code_witnesses": 7,
+        "hybrid_checks": 265,
+        "nilpotent_rank_bounds": 29562,
+        "nilpotent_spaces": 2598,
+        "noncommuting": 93,
+        "nontrivial_subcode": 150,
+        "nonzero_common_image": 181,
+        "nonzero_window": 200,
+        "pair_checks": 908261,
+        "positive_mean": 173,
+        "rectangular_rank_pairs": 302476,
+        "restricted_nilpotent_spaces": 977,
+        "scalar_subcodes": 265,
+        "square_linearity": 11018,
+        "tilted_cases": 2
+      },
+      "scope": "Exact finite F2 diagnostics, not kernel proof"
+    },
+    "lean": {
+      "candidate_declarations": 7,
+      "run": 48312326237,
+      "status": "queued at inspection; local Lean/lake and DNS unavailable; full theorem analytic",
+      "workflow": ".github/workflows/w163-sparse-square-subcodes.yml",
+      "official_root_checker": false
+    },
+    "original_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "prior_hosted_runs": {
+      "48299151500": "queued",
+      "48291536462": "queued",
+      "48279965474": "queued",
+      "48268683388": "queued"
+    },
+    "ownership": {
+      "generation": 29,
+      "claim": "b19b85f712f938556c88c60e147cf1a673616a21",
+      "prior_expiry": "2026-12-09T12:36:25Z",
+      "expiry_at_acquisition": "2026-12-09T14:38:30Z",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "method": "Restricted inspected planner expired-claim path with immutable head snapshots, no live support or legacy claim, guarded CAS, exact registry readback."
+    },
+    "root_proved": false,
+    "official_root_checker": false,
+    "ready_for_publish": false,
+    "originality": "unconfirmed",
+    "priority": "W99 H1-H4 excluded by notes 1426878,1427141,1427223,1427281 and prior 36645. W72 no duplicate, fresh receipt/API unavailable. W120 untouched.",
+    "site": "Exact root open as of 2026-12-09 UTC; Brave originating context unavailable."
   }
 }
