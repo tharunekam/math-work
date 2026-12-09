@@ -45,10 +45,10 @@ theorem translated_eisenstein (a : R) (hp : Prime (5 : R))
     simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
     interval_cases k
     · simpa using h₅
-    · simpa using (show (5 : R) ∣ 5 * a ^ 4 from ⟨a ^ 4, rfl⟩)
+    · simp
     · simpa using (show (5 : R) ∣ 10 * a ^ 3 from ⟨2 * a ^ 3, by ring⟩)
     · simpa using (show (5 : R) ∣ 10 * a ^ 2 from ⟨2 * a ^ 2, by ring⟩)
-    · simpa using (show (5 : R) ∣ 5 * a from ⟨a, rfl⟩)
+    · simp
   · rw [translated_expansion, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
     simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
     convert h₂₅ using 1 <;> norm_num
@@ -87,7 +87,8 @@ theorem registered_quintic_five_adic (y : ℤ)
       (by simpa using (PadicInt.prime_p (p := 5))) h₅' h₂₅'
   have hprim := (monic_X_pow_sub_C (a : ℤ_[5]) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ_[5])).mp hirr
-  convert hfield using 1 <;> norm_num [a]
+  simpa only [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C,
+    _root_.map_intCast, a, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] using hfield
 
 /-- The same registered quintic is irreducible over the rational numbers. -/
 theorem registered_quintic_rational (y : ℤ)
@@ -98,7 +99,8 @@ theorem registered_quintic_rational (y : ℤ)
   have hprim := (monic_X_pow_sub_C (-12*y) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).mp
       (kummer_quintic_irreducible (-12*y) hp h₅ h₂₅)
-  convert hfield using 1 <;> norm_num
+  simpa only [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C,
+    _root_.map_mul, _root_.map_neg, _root_.map_ofNat] using hfield
 
 #print axioms translated_eisenstein
 #print axioms kummer_quintic_irreducible

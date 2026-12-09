@@ -14,7 +14,7 @@ factorization. Both the norm and the point ideals are the actual ones in
 the quadratic coordinate ring. -/
 theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
     (P D:k[X]) (c:k) (hc:c≠0) (e:ι→k) (inj:Function.Injective e)
-    (fac:P-D^2=C c*(∏j:ι,X-C (e j))) :
+    (fac:P-D^2=C c*(Finset.univ.prod (fun j : ι => X-C (e j)))) :
     (∏j:ι,pointIdeal P (e j) (D.eval (e j)))=
       Ideal.span {ycoord P-algebraMap k[X] (doubleCover P) D} := by
   classical
@@ -23,7 +23,7 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
   let w:=ycoord P+a D
   let I:=fun j=>pointIdeal P (e j) (D.eval (e j))
   have rel (j:ι):(D.eval (e j))^2=P.eval (e j):=by
-    have zero:((∏i:ι,X-C (e i)):k[X]).eval (e j)=0:=by
+    have zero:((Finset.univ.prod (fun i : ι => X-C (e i))):k[X]).eval (e j)=0:=by
       rw [eval_prod]
       exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp)
     have h:=congrArg (Polynomial.eval (e j)) fac
@@ -52,7 +52,7 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
     have sq:(ycoord P)^2=a P:=by
       change (QuadraticAlgebra.omega:doubleCover P)^2=_
       rw [pow_two,QuadraticAlgebra.omega_mul_omega_eq_mk];rfl
-    rw [map_sub,map_pow]
+    rw [_root_.map_sub,_root_.map_pow]
     dsimp only [z,w]
     linear_combination sq
   apply le_antisymm
@@ -62,7 +62,7 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
       have m:s∈I j:=(iInf_le I j) hs
       rw [show I j=RingHom.ker (evalPoint P (e j) _ (rel j)) from point_kernel _ _ _ _] at m
       simpa [N,evalPoint] using m
-    have dvd:(∏j:ι,X-C (e j))∣N:=by
+    have dvd:(Finset.univ.prod (fun j : ι => X-C (e j)))∣N:=by
       apply Finset.prod_dvd_of_coprime
       · intro i _ j _ neq
         exact pairwise_coprime_X_sub_C inj neq
@@ -71,17 +71,17 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
     obtain ⟨V,hV⟩:=dvd
     have clear:(P-D^2)*(C c⁻¹*V)=N:=by
       rw [fac,hV]
-      calc (C c*(∏j:ι,X-C (e j)))*(C c⁻¹*V)=
-             (C c*C c⁻¹)*((∏j:ι,X-C (e j))*V):=by ring
-           _=_:=by rw [←map_mul,mul_inv_cancel₀ hc,C_1,one_mul]
+      calc (C c*(Finset.univ.prod (fun j : ι => X-C (e j))))*(C c⁻¹*V)=
+             (C c*C c⁻¹)*((Finset.univ.prod (fun j : ι => X-C (e j)))*V):=by ring
+           _=_:=by rw [←_root_.map_mul,mul_inv_cancel₀ hc,C_1,one_mul]
     have dec:s=a N+a s.im*z:=by
       dsimp only [N,z]
-      rw [map_add,map_mul]
+      rw [_root_.map_add,_root_.map_mul]
       apply QuadraticAlgebra.ext <;>
         simp [a,ycoord,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul] <;> ring
     apply Ideal.mem_span_singleton.mpr
     refine ⟨w*a (C c⁻¹*V)+a s.im,?_⟩
-    rw [dec,←clear,map_mul,←norm]
+    rw [dec,←clear,_root_.map_mul,←norm]
     ring
   · apply (Ideal.span_singleton_le_iff_mem _).mpr
     exact (Submodule.mem_iInf).mpr zn

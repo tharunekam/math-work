@@ -48,32 +48,32 @@ theorem scaled_frey_chart {R : Type*} [CommRing R]
     (rₛ r₀ lambda γ μ : R) (r D : Fin 5→R)
     (hγ : (r₀-rₛ)*γ=lambda) (hμ : μ^2=lambda^5*(r₀-rₛ))
     (hD : ∀ j, lambda*D j=r j-r₀) (z : R) :
-    (r₀+lambda*z-rₛ)*(∏ j:Fin 5,r₀+lambda*z-r j)=
-      μ^2*((1+γ*z)*(∏ j:Fin 5,z-D j)) := by
+    (r₀+lambda*z-rₛ)*(Finset.univ.prod (fun j : Fin 5 => r₀ + lambda * z - r j))=
+      μ^2*((1+γ*z)*(Finset.univ.prod (fun j : Fin 5 => z - D j))) := by
   have hr (j : Fin 5) : r₀+lambda*z-r j=lambda*(z-D j) := by linear_combination hD j
-  have product : (∏ j : Fin 5, r₀ + lambda * z - r j) =
-      lambda ^ 5 * (∏ j : Fin 5, z - D j) := by
+  have product : (Finset.univ.prod (fun j : Fin 5 => r₀ + lambda * z - r j)) =
+      lambda ^ 5 * (Finset.univ.prod (fun j : Fin 5 => z - D j)) := by
     calc
-      _ = ∏ j : Fin 5, lambda * (z - D j) :=
+      _ = Finset.univ.prod (fun j : Fin 5 => lambda * (z - D j)) :=
         Finset.prod_congr rfl (fun j _ => hr j)
       _ = _ := by
         rw [Finset.prod_mul_distrib]
         simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   rw [product, hμ]
-  linear_combination -(lambda^5*z*(∏ j:Fin 5,z-D j))*hγ
+  linear_combination -(lambda^5*z*(Finset.univ.prod (fun j : Fin 5 => z - D j)))*hγ
 
 theorem scaled_infinity_chart {R : Type*} [CommRing R] (γ z t : R) (D : Fin 5→R) (ht : t*z=1) :
-    (t+γ)*(∏ j:Fin 5, 1-D j*t)=t^6*((1+γ*z)*(∏ j:Fin 5,z-D j)) := by
+    (t+γ)*(Finset.univ.prod (fun j : Fin 5 => 1 - D j * t))=t^6*((1+γ*z)*(Finset.univ.prod (fun j : Fin 5 => z - D j))) := by
   have hf (j:Fin 5) : 1-D j*t=t*(z-D j) := by linear_combination -ht
-  have product : (∏ j : Fin 5, 1 - D j * t) = t ^ 5 * (∏ j : Fin 5, z - D j) := by
+  have product : (Finset.univ.prod (fun j : Fin 5 => 1 - D j * t)) = t ^ 5 * (Finset.univ.prod (fun j : Fin 5 => z - D j)) := by
     calc
-      _ = ∏ j : Fin 5, t * (z - D j) :=
+      _ = Finset.univ.prod (fun j : Fin 5 => t * (z - D j)) :=
         Finset.prod_congr rfl (fun j _ => hf j)
       _ = _ := by
         rw [Finset.prod_mul_distrib]
         simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   rw [product]
-  linear_combination -(t^5*γ*(∏ j:Fin 5,z-D j))*ht
+  linear_combination -(t^5*γ*(Finset.univ.prod (fun j : Fin 5 => z - D j)))*ht
 
 #print axioms cyclotomic_five_uniformizer
 #print axioms matched_five_residues
