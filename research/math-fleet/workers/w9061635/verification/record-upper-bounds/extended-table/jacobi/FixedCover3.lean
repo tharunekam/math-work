@@ -14,15 +14,14 @@ theorem witness_3 {D : ℕ} (T : Finset ℕ) (large : 2≤D) (val : D=∏ p∈T,
   let B : Finset ℕ := {3}
   let J : List ℕ := [1,2]
   have card : B.card=1 := by decide +kernel
-  rw [←card]
-  apply witness_of_multiplier_cover (Q:=23) (M:=3) T B J large val tprime
-    (by decide +kernel) dis oddT (by decide +kernel) (by decide) (by decide +kernel)
-    div (by norm_num)
-  · intro p hp
+  have one : ∀ p∈insert 2 B,jacobiSym (p:ℤ) 23=1 := by
+    intro p hp
     simp only [B,mem_insert,mem_singleton] at hp
     rcases hp with rfl | rfl <;> norm_num
-  · decide +kernel
-  · decide +kernel
+  have result := witness_of_multiplier_cover (Q:=23) (M:=3) (C:=2) T B J
+    large val tprime (by decide +kernel) dis oddT (by decide +kernel) (by decide)
+    (by decide +kernel) div (by norm_num) one (by decide +kernel) (by decide +kernel)
+  simpa only [card] using result
 
 #print axioms witness_3
 end WilsonJacobi

@@ -45,8 +45,6 @@ theorem record_cofactor {n m D C : ℕ} (hD : D∣m*(m+1)) (Dpos : 0<D)
     exact first ⟨r,rpos,earlier,S,card,pr,div⟩
   have prodpos : 0<C*D := Nat.mul_pos Cpos Dpos
   have bound : m+1≤C*D := by omega
-  have divPositive : 0<m*(m+1)/D :=
-    (Nat.div_pos (Nat.le_of_dvd (by positivity) hD) Dpos)
   have combine := Nat.mul_le_mul_right (m*(m+1)/D) bound
   rw [Nat.mul_assoc,Nat.mul_div_cancel' hD] at combine
   by_contra! greater
