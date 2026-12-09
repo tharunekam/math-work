@@ -280,6 +280,210 @@ theorem odd_pencil_proper (k : Nat) (a b c d : Tip (2 * k))
   subst second
   exact ⟨rfl, rfl⟩
 
+
+/-- A three-cycle removes the repeated hub color when the number of spokes is even. -/
+def evenRotate (k : Nat) (index : Fin (2 * k + 6)) : Fin (2 * k + 6) :=
+  ⟨if index.val = k + 3 then k + 4
+    else if index.val = k + 4 then k + 5
+    else if index.val = k + 5 then k + 3 else index.val, by
+      have bound := index.isLt
+      split_ifs <;> omega⟩
+
+private theorem evenRotate_injective (k : Nat) :
+    Function.Injective (evenRotate k) := by
+  intro first second same
+  apply Fin.ext
+  have equal_values := congrArg Fin.val same
+  dsimp only [evenRotate] at equal_values
+  split_ifs at equal_values <;> omega
+
+private theorem evenRotate_zero (k : Nat) (index : Fin (2 * k + 6)) :
+    (evenRotate k index).val = 0 ↔ index.val = 0 := by
+  dsimp only [evenRotate]
+  split_ifs <;> omega
+
+def evenLower (k : Nat) (index : Fin (2 * k + 6)) : Tip (2 * k + 5) :=
+  ⟨index.val, by have bound := index.isLt; omega⟩
+
+def evenUpper (k : Nat) (index : Fin (2 * k + 6)) : Tip (2 * k + 5) :=
+  ⟨if index.val = 0 then 4 * k + 11 else 2 * k + 5 + (evenRotate k index).val, by
+    have bound := (evenRotate k index).isLt
+    split_ifs <;> omega⟩
+
+theorem even_matching_ordered (k : Nat) (index : Fin (2 * k + 6)) :
+    evenLower k index < evenUpper k index := by
+  have bound := index.isLt
+  change index.val < if index.val = 0 then 4 * k + 11
+    else 2 * k + 5 + (evenRotate k index).val
+  dsimp only [evenRotate]
+  split_ifs <;> omega
+
+private theorem even_matching_raw (k : Nat) (index : Fin (2 * k + 6)) :
+    (color (2 * k + 5) (evenLower k index) (evenUpper k index)).val =
+      if index.val = 0 then 0
+      else (index.val + 2 * k + 5 + (evenRotate k index).val) % (4 * k + 11) := by
+  have modulus : 2 * (2 * k + 5) + 1 = 4 * k + 11 := by omega
+  have bound := index.isLt
+  have rotated_bound := (evenRotate k index).isLt
+  dsimp only [color, evenLower, evenUpper]
+  rw [modulus]
+  by_cases zero : index.val = 0
+  · simp [zero]
+  · have finite_lower : index.val ≠ 4 * k + 11 := by omega
+    have finite_upper : 2 * k + 5 + (evenRotate k index).val ≠ 4 * k + 11 := by omega
+    simp only [zero, if_false, finite_lower, finite_upper]
+    congr 1
+    omega
+
+theorem even_matching_color (k : Nat) (index : Fin (2 * k + 6)) :
+    (color (2 * k + 5) (evenLower k index) (evenUpper k index)).val =
+      if index.val = 0 then 0
+      else if index.val = k + 3 then 1
+      else if index.val = k + 4 then 3
+      else if index.val = k + 5 then 2
+      else if index.val < k + 3 then 2 * index.val + 2 * k + 5
+      else 2 * index.val - 2 * k - 6 := by
+  rw [even_matching_raw]
+  by_cases zero : index.val = 0
+  · simp only [zero, if_true]
+  · rw [if_neg zero, if_neg zero]
+    have bound := index.isLt
+    have rotated_bound := (evenRotate k index).isLt
+    have below_twice :
+        index.val + 2 * k + 5 + (evenRotate k index).val < 2 * (4 * k + 11) := by omega
+    rw [mod_of_lt_twice below_twice]
+    dsimp only [evenRotate]
+    split_ifs <;> omega
+
+/-- The three-cycle gives a rainbow matching for every even number of spokes at least six. -/
+theorem even_matching_rainbow (k : Nat) (first second : Fin (2 * k + 6))
+    (same : color (2 * k + 5) (evenLower k first) (evenUpper k first) =
+      color (2 * k + 5) (evenLower k second) (evenUpper k second)) :
+    first = second := by
+  apply Fin.ext
+  have first_bound := first.isLt
+  have second_bound := second.isLt
+  have equal_values := congrArg Fin.val same
+  rw [even_matching_color, even_matching_color] at equal_values
+  split_ifs at equal_values <;> omega
+
+private theorem even_upper_above (k : Nat) (index : Fin (2 * k + 6)) :
+    2 * k + 5 < (evenUpper k index).val := by
+  dsimp only [evenUpper]
+  split_ifs with zero
+  · omega
+  · have rotated_nonzero : (evenRotate k index).val ≠ 0 :=
+      fun impossible => zero ((evenRotate_zero k index).mp impossible)
+    omega
+
+theorem even_matching_covers (k : Nat) (tip : Tip (2 * k + 5)) :
+    ∃ index : Fin (2 * k + 6), tip = evenLower k index ∨ tip = evenUpper k index := by
+  have bound := tip.isLt
+  by_cases lower : tip.val < 2 * k + 6
+  · exact ⟨⟨tip.val, lower⟩, Or.inl (Fin.ext rfl)⟩
+  · by_cases infinity : tip.val = 4 * k + 11
+    · refine ⟨⟨0, by omega⟩, Or.inr ?_⟩
+      apply Fin.ext
+      simpa only [evenUpper, if_pos rfl] using infinity
+    · let rotated : Fin (2 * k + 6) := ⟨tip.val - (2 * k + 5), by omega⟩
+      have surjective : Function.Surjective (evenRotate k) :=
+        Finite.surjective_of_injective (evenRotate_injective k)
+      obtain ⟨index, rotation⟩ := surjective rotated
+      have nonzero : index.val ≠ 0 := by
+        intro zero
+        have rotated_zero := (evenRotate_zero k index).mpr zero
+        have equal_values := congrArg Fin.val rotation
+        dsimp only [rotated] at equal_values
+        omega
+      refine ⟨index, Or.inr ?_⟩
+      apply Fin.ext
+      dsimp only [evenUpper]
+      rw [if_neg nonzero, rotation]
+      dsimp only [rotated]
+      omega
+
+theorem even_matching_disjoint (k : Nat) (first second : Fin (2 * k + 6))
+    (meet : evenLower k first = evenLower k second ∨
+      evenLower k first = evenUpper k second ∨
+      evenUpper k first = evenLower k second ∨
+      evenUpper k first = evenUpper k second) :
+    first = second := by
+  have first_bound := first.isLt
+  have second_bound := second.isLt
+  rcases meet with same_lower | crossing | crossing | same_upper
+  · exact Fin.ext (congrArg Fin.val same_lower)
+  · have above := even_upper_above k second
+    have equal_values := congrArg Fin.val crossing
+    dsimp only [evenLower] at equal_values
+    omega
+  · have above := even_upper_above k first
+    have equal_values := congrArg Fin.val crossing
+    dsimp only [evenLower] at equal_values
+    omega
+  · have equal_values := congrArg Fin.val same_upper
+    have first_rotated_bound := (evenRotate k first).isLt
+    have second_rotated_bound := (evenRotate k second).isLt
+    dsimp only [evenUpper] at equal_values
+    by_cases first_zero : first.val = 0
+    · by_cases second_zero : second.val = 0
+      · exact Fin.ext (first_zero.trans second_zero.symm)
+      · simp only [first_zero, second_zero, if_true, if_false] at equal_values
+        omega
+    · by_cases second_zero : second.val = 0
+      · simp only [first_zero, second_zero, if_true, if_false] at equal_values
+        omega
+      · simp only [first_zero, second_zero, if_false] at equal_values
+        apply evenRotate_injective k
+        apply Fin.ext
+        omega
+
+def evenMarked (k : Nat) (a b : Tip (2 * k + 5)) : Prop :=
+  ∃ index : Fin (2 * k + 6), a = evenLower k index ∧ b = evenUpper k index
+
+theorem even_pencil_proper (k : Nat) (a b c d : Tip (2 * k + 5))
+    (ab : a < b) (cd : c < d) (different : a ≠ c ∨ b ≠ d)
+    (meet : (a = c ∨ a = d ∨ b = c ∨ b = d) ∨
+      (evenMarked k a b ∧ evenMarked k c d)) :
+    color (2 * k + 5) a b ≠ color (2 * k + 5) c d := by
+  apply pencil_color_proper (2 * k + 5) (evenMarked k) ?_ a b c d ab cd different meet
+  intro first_a first_b second_a second_b _ _ first_marked second_marked same
+  obtain ⟨first, rfl, rfl⟩ := first_marked
+  obtain ⟨second, rfl, rfl⟩ := second_marked
+  have same_index := even_matching_rainbow k first second same
+  subst second
+  exact ⟨rfl, rfl⟩
+
+def fourLower : Fin 4 → Tip 3 := ![0, 1, 2, 4]
+def fourUpper : Fin 4 → Tip 3 := ![7, 3, 6, 5]
+
+theorem four_matching_checked :
+    (∀ index : Fin 4, fourLower index < fourUpper index) ∧
+    (∀ tip : Tip 3, ∃ index : Fin 4, tip = fourLower index ∨ tip = fourUpper index) ∧
+    (∀ first second : Fin 4,
+      (fourLower first = fourLower second ∨ fourLower first = fourUpper second ∨
+        fourUpper first = fourLower second ∨ fourUpper first = fourUpper second) →
+      first = second) ∧
+    (∀ first second : Fin 4,
+      color 3 (fourLower first) (fourUpper first) =
+        color 3 (fourLower second) (fourUpper second) → first = second) := by
+  decide +kernel
+
+def fourMarked (a b : Tip 3) : Prop :=
+  ∃ index : Fin 4, a = fourLower index ∧ b = fourUpper index
+
+theorem four_pencil_proper (a b c d : Tip 3)
+    (ab : a < b) (cd : c < d) (different : a ≠ c ∨ b ≠ d)
+    (meet : (a = c ∨ a = d ∨ b = c ∨ b = d) ∨
+      (fourMarked a b ∧ fourMarked c d)) :
+    color 3 a b ≠ color 3 c d := by
+  apply pencil_color_proper 3 fourMarked ?_ a b c d ab cd different meet
+  intro first_a first_b second_a second_b _ _ first_marked second_marked same
+  obtain ⟨first, rfl, rfl⟩ := first_marked
+  obtain ⟨second, rfl, rfl⟩ := second_marked
+  have same_index := four_matching_checked.2.2.2 first second same
+  subst second
+  exact ⟨rfl, rfl⟩
+
 #print axioms color_symm
 #print axioms neighbor_injective
 #print axioms meeting_edges_equal
@@ -290,4 +494,12 @@ theorem odd_pencil_proper (k : Nat) (a b c d : Tip (2 * k))
 #print axioms odd_matching_covers
 #print axioms odd_matching_disjoint
 #print axioms odd_pencil_proper
+#print axioms even_matching_ordered
+#print axioms even_matching_color
+#print axioms even_matching_rainbow
+#print axioms even_matching_covers
+#print axioms even_matching_disjoint
+#print axioms even_pencil_proper
+#print axioms four_matching_checked
+#print axioms four_pencil_proper
 end E19RoundRobin
