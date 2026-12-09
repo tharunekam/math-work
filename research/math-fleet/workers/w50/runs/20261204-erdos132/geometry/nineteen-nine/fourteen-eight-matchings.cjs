@@ -3,6 +3,7 @@ const {setup: matchingSearch} = require('./sixteen-eight-matchings.cjs');
 const {prepare} = require('./fifteen-eight-side-grade.cjs');
 const {paletteWitnesses} = require('./palette-witnesses.cjs');
 const {convexLengthCones} = require('./convex-length-cones.cjs');
+const grams = require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 
 // A cyclic labelling of the endpoints may be changed by any dihedral symmetry
 // preserving the marked diameter graph. Keep a lexicographically least word.
@@ -44,6 +45,8 @@ function canonicalDomains(n, edges) {
 
 function setup() {
   const cones = convexLengthCones(10,8,true);
+  const principal = grams.testPrincipal(() => false);
+  const gramCache = new Map();
   const allEight = paletteWitnesses(10,8,[[10,8]]);
   function prepareFourteen(n,edges,quartets) {
     const base = prepare(n,edges,quartets);
@@ -61,6 +64,11 @@ function setup() {
           seed = result.domains;
           continue;
         }
+        const fixed = result.domains.reduce((count,mask) => count+(!(mask & (mask-1)) ? 1 : 0),0);
+        if (fixed >= 20) {
+          const obstruction=principal(n,result.domains,gramCache,grams.gram);
+          if (obstruction) return {ok:false,rule:obstruction};
+        }
         const cone = cones.run(result.domains);
         return cone.ok ? result : cone;
       }
@@ -70,9 +78,9 @@ function setup() {
   function graph(i) {
     const original = search.graph(i);
     function advance(previous,budget) {
-      if (previous && previous.grade !== 'fourteen-eight-cones-v1') throw Error('unexpected endpoint grade');
+      if (previous && !['fourteen-eight-cones-v1','fourteen-eight-cones-v2'].includes(previous.grade)) throw Error('unexpected endpoint grade');
       const next = original.advance(previous,budget);
-      next.grade = 'fourteen-eight-cones-v1';
+      next.grade = 'fourteen-eight-cones-v2';
       return next;
     }
     return {advance};
