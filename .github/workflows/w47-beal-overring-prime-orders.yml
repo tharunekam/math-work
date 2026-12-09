@@ -1,4 +1,4 @@
-name: Verify actual split-fibre factorization and geometric class norm
+name: Verify actual local Frey sources and complete regular-fibre norm
 on:
   push:
     branches: [verification/w47-beal-overring-prime-orders]
@@ -27,7 +27,7 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 36fe472e50a36d0671a5f29713ed3b8ac87fa9c9
+          ref: 7f586a6258b87914c91ebb25d4656f06587a36fe
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -63,6 +63,11 @@ jobs:
             /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverBaseChange.lean
             /research/math-fleet/workers/w9061636/lean/FivePointProductPairs.lean
             /research/math-fleet/workers/w9061636/lean/FiveGeometricSplitClassNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FivePointLocalOrder.lean
+            /research/math-fleet/workers/w9061636/lean/FivePointLocalCoordinates.lean
+            /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverEmbedding.lean
+            /research/math-fleet/workers/w9061636/lean/FivePointLocalFieldTransport.lean
+            /research/math-fleet/workers/w9061636/lean/FivePointLocalFibre.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -97,7 +102,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Data.Int.WithZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.LinearAlgebra.Dimension.Free Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.AdicValuation Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.Localization.Away.Basic Mathlib.RingTheory.Localization.Basic Mathlib.RingTheory.RamificationInertia.Inertia Mathlib.RingTheory.Valuation.Basic Mathlib.RingTheory.Valuation.ValuationSubring Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Data.Int.WithZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.LinearAlgebra.Dimension.Free Mathlib.RingTheory.Algebraic.Integral Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.AdicValuation Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Localization.AtPrime.Basic Mathlib.RingTheory.Localization.Away.Basic Mathlib.RingTheory.Localization.Basic Mathlib.RingTheory.Localization.FractionRing Mathlib.RingTheory.RamificationInertia.Inertia Mathlib.RingTheory.Valuation.Basic Mathlib.RingTheory.Valuation.ValuationSubring Mathlib.Tactic Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -108,7 +113,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check 31 modules and all 91 kernel audits
+      - name: Check 36 modules and all 101 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -117,7 +122,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "36fe472e50a36d0671a5f29713ed3b8ac87fa9c9"
+          source_commit = "7f586a6258b87914c91ebb25d4656f06587a36fe"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -173,9 +178,9 @@ jobs:
             },
             {
               "module": "FiveDedekindOverringPlaces",
-              "bytes": 6268,
-              "git_blob": "b319eaae597117cc4039bb7db2a4a7118026391d",
-              "sha256": "b26a32e709cd36de6b3344d062d18c275305d92998b9c3563ca2196ad9675ae1",
+              "bytes": 6260,
+              "git_blob": "448ffbf27db012caa024eccad3f63953bcdd8045",
+              "sha256": "25160d67af6797e14f4556ecf2633aff466d47ec3019aa1bc6e9d4f0c231d89b",
               "expected_audits": 6,
               "audit_names": [
                 "adic_valuation_algebraMap_principal_count",
@@ -276,9 +281,9 @@ jobs:
             },
             {
               "module": "FiveOverringPrimeExistence",
-              "bytes": 3923,
-              "git_blob": "7b97c4aef8f16c03f34a41275e5e74773cb598f9",
-              "sha256": "498cebca9f62b181f61278cd922a739d785acbb6bc454c9a7c484188b28f6f32",
+              "bytes": 3940,
+              "git_blob": "293f4bdd48cb4f313b4fe8cd4a457e852f5a8a79",
+              "sha256": "7bcb5ab321f175d93a9b781ee11d959ab1d2fb63bfab6a601eae3d0b43b9e07b",
               "expected_audits": 3,
               "audit_names": [
                 "normalization_regular_at_source_place",
@@ -487,6 +492,61 @@ jobs:
               "audit_names": [
                 "geometric_evaluation_prime_class_norm",
                 "geometric_split_point_class_norm"
+              ]
+            },
+            {
+              "module": "FivePointLocalOrder",
+              "bytes": 5089,
+              "git_blob": "3843af0dd27de9f95c29070974a61d76e04b11a6",
+              "sha256": "d4a5504883d4f9776f5ed8460f496e16cd951e007018a308667d75022b939c51",
+              "expected_audits": 2,
+              "audit_names": [
+                "point_localization_evaluation",
+                "point_localization_fraction_field"
+              ]
+            },
+            {
+              "module": "FivePointLocalCoordinates",
+              "bytes": 5273,
+              "git_blob": "5d67f02a7c0d89d060e9aa7f937356917b9e3a2b",
+              "sha256": "e892424270eaa820f97c2001e43de6faf20142ab6b75ceac5ae1caed62084689",
+              "expected_audits": 2,
+              "audit_names": [
+                "point_local_inverse_coordinates",
+                "fixed_chart_inverse_coordinates"
+              ]
+            },
+            {
+              "module": "FiveDoubleCoverEmbedding",
+              "bytes": 4389,
+              "git_blob": "be4c4ca8871d79f2d5c0b25955ca6483800116cf",
+              "sha256": "81a3e21bfedecad937958fa5860d1af8f238757a6e8df049562381d949387570",
+              "expected_audits": 3,
+              "audit_names": [
+                "evaluate_double_cover_injective",
+                "fraction_abscissa_transcendental",
+                "reciprocal_abscissa_transcendental"
+              ]
+            },
+            {
+              "module": "FivePointLocalFieldTransport",
+              "bytes": 5616,
+              "git_blob": "689f6644b945026db0729dc2bdec1ee34f22b0a7",
+              "sha256": "f5c93909c2ab224057259a174a45aca3adb24fd840759c9b42d03fa68cf412b5",
+              "expected_audits": 1,
+              "audit_names": [
+                "point_local_original_field_coordinates"
+              ]
+            },
+            {
+              "module": "FivePointLocalFibre",
+              "bytes": 1859,
+              "git_blob": "df78e20819b4e3b8b7f534357603b19e2cb41c54",
+              "sha256": "bc6098f4015b8882736a81b424bd1129baadf24ce43ab15bdd8ada217ce599b0",
+              "expected_audits": 2,
+              "audit_names": [
+                "point_local_evaluation_kernel",
+                "point_local_normalization_source_fibre"
               ]
             }
           ]
