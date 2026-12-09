@@ -44,44 +44,44 @@ theorem valid_accepted (actual : Fin 6 → Fin 7)
   exact (Finset.mem_filter.mp member).2
 
 private theorem first_0 : ∀ rest : Fin 16807,
-    Accepted (profile 0 rest) → Fresh (profile 0 rest) →
-      ∃ entry : Fin 208, profile 0 rest = profiles entry := by decide +kernel
+    Accepted (profile 0 rest) →
+      Fresh (profile 0 rest) ∧ ∃ entry : Fin 208, profile 0 rest = profiles entry := by decide +kernel
 
 private theorem first_1 : ∀ rest : Fin 16807,
-    Accepted (profile 1 rest) → Fresh (profile 1 rest) →
-      ∃ entry : Fin 208, profile 1 rest = profiles entry := by decide +kernel
+    Accepted (profile 1 rest) →
+      Fresh (profile 1 rest) ∧ ∃ entry : Fin 208, profile 1 rest = profiles entry := by decide +kernel
 
 private theorem first_2 : ∀ rest : Fin 16807,
-    Accepted (profile 2 rest) → Fresh (profile 2 rest) →
-      ∃ entry : Fin 208, profile 2 rest = profiles entry := by decide +kernel
+    Accepted (profile 2 rest) →
+      Fresh (profile 2 rest) ∧ ∃ entry : Fin 208, profile 2 rest = profiles entry := by decide +kernel
 
 private theorem first_3 : ∀ rest : Fin 16807,
-    Accepted (profile 3 rest) → Fresh (profile 3 rest) →
-      ∃ entry : Fin 208, profile 3 rest = profiles entry := by decide +kernel
+    Accepted (profile 3 rest) →
+      Fresh (profile 3 rest) ∧ ∃ entry : Fin 208, profile 3 rest = profiles entry := by decide +kernel
 
 private theorem first_4 : ∀ rest : Fin 16807,
-    Accepted (profile 4 rest) → Fresh (profile 4 rest) →
-      ∃ entry : Fin 208, profile 4 rest = profiles entry := by decide +kernel
+    Accepted (profile 4 rest) →
+      Fresh (profile 4 rest) ∧ ∃ entry : Fin 208, profile 4 rest = profiles entry := by decide +kernel
 
 private theorem first_5 : ∀ rest : Fin 16807,
-    Accepted (profile 5 rest) → Fresh (profile 5 rest) →
-      ∃ entry : Fin 208, profile 5 rest = profiles entry := by decide +kernel
+    Accepted (profile 5 rest) →
+      Fresh (profile 5 rest) ∧ ∃ entry : Fin 208, profile 5 rest = profiles entry := by decide +kernel
 
 private theorem first_6 : ∀ rest : Fin 16807,
-    Accepted (profile 6 rest) → Fresh (profile 6 rest) →
-      ∃ entry : Fin 208, profile 6 rest = profiles entry := by decide +kernel
+    Accepted (profile 6 rest) →
+      Fresh (profile 6 rest) ∧ ∃ entry : Fin 208, profile 6 rest = profiles entry := by decide +kernel
 
 theorem classify (first : Fin 7) (rest : Fin 16807)
-    (accepted : Accepted (profile first rest)) (fresh : Fresh (profile first rest)) :
+    (accepted : Accepted (profile first rest)) (_fresh : Fresh (profile first rest)) :
     ∃ entry : Fin 208, profile first rest = profiles entry := by
   fin_cases first
-  · exact first_0 rest accepted fresh
-  · exact first_1 rest accepted fresh
-  · exact first_2 rest accepted fresh
-  · exact first_3 rest accepted fresh
-  · exact first_4 rest accepted fresh
-  · exact first_5 rest accepted fresh
-  · exact first_6 rest accepted fresh
+  · exact (first_0 rest accepted).2
+  · exact (first_1 rest accepted).2
+  · exact (first_2 rest accepted).2
+  · exact (first_3 rest accepted).2
+  · exact (first_4 rest accepted).2
+  · exact (first_5 rest accepted).2
+  · exact (first_6 rest accepted).2
 
 /-- The six local support tables and use of the seventh color cover every observer profile. -/
 theorem covers (actual : Fin 6 → Fin 7)
@@ -92,8 +92,33 @@ theorem covers (actual : Fin 6 → Fin 7)
     (by simpa only [rebuild] using accepted) (by simpa only [rebuild] using fresh)
   exact ⟨entry, by simpa only [rebuild] using equal⟩
 
+private theorem fresh_of_profile (first : Fin 7) (rest : Fin 16807)
+    (accepted : Accepted (profile first rest)) : Fresh (profile first rest) := by
+  fin_cases first
+  · exact (first_0 rest accepted).1
+  · exact (first_1 rest accepted).1
+  · exact (first_2 rest accepted).1
+  · exact (first_3 rest accepted).1
+  · exact (first_4 rest accepted).1
+  · exact (first_5 rest accepted).1
+  · exact (first_6 rest accepted).1
+
+theorem fresh_of_supported (actual : Fin 6 → Fin 7)
+    (valid : ∀ omitted, (table omitted).Valid actual) : Fresh actual := by
+  have result := fresh_of_profile (actual 0) (encode (fun i : Fin 5 => actual i.succ))
+    (by simpa only [rebuild] using valid_accepted actual valid)
+  simpa only [rebuild] using result
+
+theorem covers_supported (actual : Fin 6 → Fin 7)
+    (valid : ∀ omitted, (table omitted).Valid actual) :
+    ∃ entry : Fin 208, actual = profiles entry :=
+  covers actual valid (fresh_of_supported actual valid)
+
 end Erdos132.CoreTwentyNineSupport
 
 #print axioms Erdos132.CoreTwentyNineSupport.valid_accepted
 #print axioms Erdos132.CoreTwentyNineSupport.classify
 #print axioms Erdos132.CoreTwentyNineSupport.covers
+
+#print axioms Erdos132.CoreTwentyNineSupport.fresh_of_supported
+#print axioms Erdos132.CoreTwentyNineSupport.covers_supported
