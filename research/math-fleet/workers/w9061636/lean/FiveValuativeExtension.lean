@@ -1,17 +1,11 @@
 import FiveRegisteredGoodCharts
+import FiveDoubleCoverBase
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 
 open Polynomial
 namespace BealCM.FiveFibre.IntegralTower
 noncomputable section
-
-/-- The two relative affine charts really are finite free double covers,
-with basis 1 and the ordinate over the polynomial base. -/
-abbrev doubleCover {R : Type*} [CommRing R] (P : R[X]) := QuadraticAlgebra R[X] P 0
-
-def doubleCoverBasis {R : Type*} [CommRing R] (P : R[X]) :
-    Module.Basis (Fin 2) R[X] (doubleCover P) := QuadraticAlgebra.basis P 0
 
 theorem square_mem_of_square_in_valuation_ring {K : Type*} [Field K] (O : ValuationSubring K) (v : K)
     (hv : v^2∈O) : v∈O := by

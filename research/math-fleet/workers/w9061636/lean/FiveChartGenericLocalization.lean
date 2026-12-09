@@ -1,4 +1,4 @@
-import FiveChartReduction
+import FiveDoubleCoverBase
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Localization.Away.Basic

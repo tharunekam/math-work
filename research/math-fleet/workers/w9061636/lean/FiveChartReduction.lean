@@ -6,39 +6,6 @@ open Polynomial
 namespace BealCM.FiveFibre.IntegralTower
 noncomputable section
 
-/-- Coefficient base change in either affine chart, preserving both free
-coordinates. -/
-def doubleCoverMap {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
-    (P : R[X]) (Q : S[X]) (hh : P.map f=Q) : doubleCover P→+*doubleCover Q where
-  toFun v := ⟨v.re.map f,v.im.map f⟩
-  map_zero' := by ext <;> simp
-  map_one' := by ext <;> simp
-  map_add' x y := by ext <;> simp
-  map_mul' x y := by ext <;> simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,hh]
-
-theorem doubleCoverMap_surjective {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
-    (sur : Function.Surjective f) (P : R[X]) (Q : S[X]) (hh : P.map f=Q) :
-    Function.Surjective (doubleCoverMap f P Q hh) := by
-  intro v
-  obtain ⟨a,ha⟩ := Polynomial.map_surjective f sur v.re
-  obtain ⟨b,hb⟩ := Polynomial.map_surjective f sur v.im
-  exact ⟨⟨a,b⟩,QuadraticAlgebra.ext ha hb⟩
-
-theorem doubleCoverMap_kernel {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
-    (P : R[X]) (Q : S[X]) (hh : P.map f=Q) (v : doubleCover P) :
-    doubleCoverMap f P Q hh v=0 ↔ (∀n,f (v.re.coeff n)=0) ∧ ∀n,f (v.im.coeff n)=0 := by
-  constructor
-  · intro he
-    have hr := congrArg QuadraticAlgebra.re he
-    have hi := congrArg QuadraticAlgebra.im he
-    constructor
-    · intro n; simpa [doubleCoverMap] using congrArg (fun p:S[X]=>p.coeff n) hr
-    · intro n; simpa [doubleCoverMap] using congrArg (fun p:S[X]=>p.coeff n) hi
-  · rintro ⟨hr,hi⟩
-    apply QuadraticAlgebra.ext
-    · ext n; simp [doubleCoverMap,hr]
-    · ext n; simp [doubleCoverMap,hi]
-
 /-- A square root of minus one identifies the reciprocal special chart
 s²=t−t⁵ with the same odd quintic model used for its affine chart. -/
 def oppositeBranchEquiv {R : Type*} [CommRing R] (P : R) (i : R) (hi : i^2= -1) :

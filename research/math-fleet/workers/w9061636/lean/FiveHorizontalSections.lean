@@ -1,4 +1,5 @@
-import FiveRegisteredGoodCharts
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Tactic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 open Polynomial
@@ -47,7 +48,9 @@ theorem signed_chart_section_principal {R k : Type*} [CommRing R] [Field k] [Cha
   have eval_comm : red (F.derivative.eval u)=(F.map red).derivative.eval (red u) := by
     rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
   rw [eval_comm]
-  obtain ⟨ha,hi⟩ := IntegralTower.reduced_derivatives (k:=k)
+  have h₅ : (5:k[X])=0 := CharP.cast_eq_zero _ 5
+  have ha : derivative ((X:k[X])^5-X)= -1 := by simp [derivative_X_pow,h₅]
+  have hi : derivative (X-(X:k[X])^5)=1 := by simp [derivative_X_pow,h₅]
   rcases hF with h|h <;> rw [h]
   · simp [ha]
   · simp [hi]

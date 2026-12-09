@@ -1,4 +1,4 @@
-import FiveChartReduction
+import FiveDoubleCoverBase
 import FiveSaturatedRelations
 import Mathlib.Algebra.Polynomial.Coeff
 

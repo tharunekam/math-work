@@ -1,5 +1,5 @@
 import FiveHorizontalConjugatePair
-import FiveRegisteredOddChart
+import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.RingTheory.ClassGroup.Basic
 
 open Polynomial
@@ -75,8 +75,9 @@ theorem odd_derivative_unit {R k:Type*} [CommRing R] [Field k] [CharP k 5]
   apply isUnit_iff_ne_zero.mpr
   have eq : red (P.derivative.eval u)=(P.map red).derivative.eval (red u) := by
     rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
-  rw [eq,h,(IntegralTower.reduced_derivatives (k:=k)).1]
-  simp
+  rw [eq,h]
+  have h₅ : (5:k[X])=0 := CharP.cast_eq_zero _ 5
+  simp [derivative_X_pow,h₅]
 
 #print axioms odd_chart_domain
 #print axioms horizontal_fractional_units
