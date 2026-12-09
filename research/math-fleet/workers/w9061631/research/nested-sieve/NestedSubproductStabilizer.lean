@@ -1,11 +1,14 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Image
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Algebra.Group.Basic
 
 /-! In a finite list of factors of a commutative monoid, count the factors
 which fail to preserve the final set of attainable subproducts. The result
 also applies after quotienting a finite abelian group by the stabilizer. -/
+
+public section
 
 namespace SierpinskiSubproducts
 
