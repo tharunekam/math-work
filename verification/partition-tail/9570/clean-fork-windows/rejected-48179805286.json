@@ -1,0 +1,33 @@
+{
+  "run": 48179805286,
+  "job": 147879404296,
+  "artifact": 16237018225,
+  "archive_sha256": "e42cbde7a63d12d6a08353419870000879a908fc45803f4fdb3e1ab16d01d5a1",
+  "source_sha256": "457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "stock_command": "OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh proofs/oeis-a239207.R1.H1.lean /d/a/math-work/math-work/result/verdict.json",
+  "stock_exit": 1,
+  "prerequisite_exit": 0,
+  "compiled_prerequisite_hashes": [
+    "98c16695a8535237da8fa2705b7c1bd4ba1c0faeb45a76f590ef87c6c8cac5e2 *.lake/build/lib/lean/OMAStatements/S_oeis_a239207.olean",
+    "aeeeed8936e37d86006f88e71d0f99a78a562907dcf0c0593face9e82c562631 *.lake/build/lib/lean/OMAReductions/R_oeis_a239207_R1.olean"
+  ],
+  "verdict": {
+    "file": "proofs/oeis-a239207.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a239207.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a239207_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a239207_R1.H1",
+    "prerequisite": "reductions/oeis-a239207.R1.lean",
+    "needsReduction": "oeis-a239207.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_789.lean:1300:21: error: Application type mismatch: The argument\n  j\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  Type ?u.212\nof sort `Type (?u.212 + 1)` in the application\n  @PrincipalSeg j\nOMASubmission_789.lean:1301:6: error: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)\nOMASubmission_789.lean:1300:4: error: unsolved goals\ncase pos\nn a : ℕ\nbig : 1 < n\nret : a ^ (n - 1) % n = 1\nproper : ∀ (q : ℕ), ByDivisors q → q ∣ n - 1 → a ^ ((n - 1) / q) % n ≠ 1\nL : ℕ := n - 1\nv : ℕ → ℕ := fun i => a ^ i % n\nidentity : v 0 = 1\nhit : v L = v 0\nretMod : a ^ L % n = 1 % n\nsub : ∀ (i j : ℕ), i ≤ j → j ≤ L → v i = v j → v (j - i) = v 0\nmult : ∀ (e : ℕ), v e = v 0 → ∀ (j : ℕ), v (e * j) = v 0\nproper' : ∀ (q : ℕ), ByDivisors q → q ∣ L → v (L / q) ≠ v 0\nminimum : ∀ (t : ℕ), 0 < t → v t = v 0 → L ≤ t\nd : ℕ\ndvd : d ∣ n\nunit : ¬d = 1\nself : ¬d = n\nle : d ≤ n\nlarge : 1 < d\nxs : List ℕ := List.map v (List.range L)\ni j : ℕ\nhi : i < L\nhj : j < L\neq : v i = v j\nlt : ¬i < j\nlt' : sorry\n⊢ i = j\n\ncase neg\nn a : ℕ\nbig : 1 < n\nret : a ^ (n - 1) % n = 1\nproper : ∀ (q : ℕ), ByDivisors q → q ∣ n - 1 → a ^ ((n - 1) / q) % n ≠ 1\nL : ℕ := n - 1\nv : ℕ → ℕ := fun i => a ^ i % n\nidentity : v 0 = 1\nhit : v L = v 0\nretMod : a ^ L % n = 1 % n\nsub : ∀ (i j : ℕ), i ≤ j → j ≤ L → v i = v j → v (j - i) = v 0\nmult : ∀ (e : ℕ), v e = v 0 → ∀ (j : ℕ), v (e * j) = v 0\nproper' : ∀ (q : ℕ), ByDivisors q → q ∣ L → v (L / q) ≠ v 0\nminimum : ∀ (t : ℕ), 0 < t → v t = v 0 → L ≤ t\nd : ℕ\ndvd : d ∣ n\nunit : ¬d = 1\nself : ¬d = n\nle : d ≤ n\nlarge : 1 < d\nxs : List ℕ := List.map v (List.range L)\ni j : ℕ\nhi : i < L\nhj : j < L\neq : v i = v j\nlt : ¬i < j\nlt' : ¬sorry\n⊢ i = j\nOMASubmission_789.lean:1266:81: error: unsolved goals\ncase neg\nn a : ℕ\nbig : 1 < n\nret : a ^ (n - 1) % n = 1\nproper : ∀ (q : ℕ), ByDivisors q → q ∣ n - 1 → a ^ ((n - 1) / q) % n ≠ 1\nL : ℕ := n - 1\nv : ℕ → ℕ := fun i => a ^ i % n\nidentity : v 0 = 1\nhit : v L = v 0\nretMod : a ^ L % n = 1 % n\nsub : ∀ (i j : ℕ), i ≤ j → j ≤ L → v i = v j → v (j - i) = v 0\nmult : ∀ (e : ℕ), v e = v 0 → ∀ (j : ℕ), v (e * j) = v 0\nproper' : ∀ (q : ℕ), ByDivisors q → q ∣ L → v (L / q) ≠ v 0\nminimum : ∀ (t : ℕ), 0 < t → v t = v 0 → L ≤ t\nd : ℕ\ndvd : d ∣ n\nunit : ¬d = 1\nself : ¬d = n\nle : d ≤ n\nlarge : 1 < d\nxs : List ℕ := List.map v (List.range L)\ninj : ∀ {i j : ℕ}, i < L → j < L → v i = v j → i = j\n⊢ d = 1 ∨ d = n\nOMASubmission_789.lean:1301:8: error: unexpected token 'have'; expected command\nOMA_AUDIT_f43e208e42b084cbec30219c4d7a2256\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "elapsed": "check times: lint=1.04 prepare=0.49 stage=1.34 build=12.95 lean=1032.22 audit=0.95 total=1048.99\n"
+}

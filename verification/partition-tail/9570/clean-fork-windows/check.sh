@@ -17,8 +17,8 @@ exec > >(tee "$result/driver.stdout.log") 2> >(tee "$result/driver.stderr.log" >
 test "$(command -v timeout)" = /usr/bin/timeout
 test "$(python3 -I -c 'import os; print(os.name)')" = posix
 cd "$canonical"
-test "$(git rev-parse HEAD)" = 0bc24881caefbeef9b933eb0a1913f56cb5e0e0e
-test "$(git rev-parse HEAD^)" = 19f804e659987da73a53ed655a53946113377b1a
+test "$(git rev-parse HEAD)" = d45973e8385dbdfba3c8fd15c41f712884544f55
+test "$(git rev-parse HEAD^)" = d99be8a3b5ab3290c57997f6f5548c7e7b83211e
 git cat-file commit HEAD > "$result/fork-commit.txt"
 git diff --no-renames --name-status HEAD^ HEAD > "$result/tree-delta.txt"
 test "$(cat "$result/tree-delta.txt")" = "$(printf 'A\t%s' "$leaf")"
@@ -32,7 +32,7 @@ import subprocess
 import sys
 
 expected = {
-    "proofs/oeis-a239207.R1.H1.lean": "195b0c90930bb8f91595d93b74da47e9a2d97e18",
+    "proofs/oeis-a239207.R1.H1.lean": "5e7667285ae96ef25d6bad70c95c8533433b0859",
     "statements/oeis-a239207.lean": "94d48d4646fe8451a587035531cf02a47df68fc1",
     "reductions/oeis-a239207.R1.lean": "c80fb6eaa0f10c01cae425e43314bccfeac3a14d",
     "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a",
@@ -48,8 +48,8 @@ for path, blob in expected.items():
     assert subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip() == blob, path
     inputs[path] = {"git_blob": blob, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
 proof = inputs["proofs/oeis-a239207.R1.H1.lean"]
-assert proof["bytes"] == 502668
-assert proof["sha256"] == "457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27"
+assert proof["bytes"] == 502670
+assert proof["sha256"] == "792d709364805aa02adcdcd6ac43d7e6c19c312621d31a4c97e3f473ee4a5f26"
 assert json.loads(Path("data/catalog.json").read_bytes())["meta"]["upstreamCommit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 Path(sys.argv[1], "checked-inputs.json").write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")
 PY
