@@ -56,7 +56,7 @@ function candidates(pattern,rec,minPrime=100003){
   const {F,z,labels}=chooseField(rec,minPrime), {plus,minus,times,div,add,sub,scale}=F;
   const {pins,A,B,C,delta,dist,basis}=place(pattern,labels,F);
   const forcedOld=pins.length-2*(9-labels.length);
-  if(forcedOld<0 && pins.length!==9)throw Error('unsupported exceptional palette');
+  if(forcedOld<2 && pins.length<=1+(9-labels.length))throw Error('one old spoke may occur without any repeated spoke');
   const known=new Set(labels), buckets=new Map();
   const key=x=>x.join(',');
   function trial(x,gen){
