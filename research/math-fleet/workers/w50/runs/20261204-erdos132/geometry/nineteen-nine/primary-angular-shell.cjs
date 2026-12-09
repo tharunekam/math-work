@@ -3,10 +3,11 @@ const {graphOrbits}=require('./diameter-blocks.cjs'),{decide}=require('./branch-
 const {diameterCone}=require('./positive-rank-cone.cjs');
 const {angleConsistency}=require('./diameter-angular-consistency.cjs');
 const {kalmanson}=require('./convex-common-length-gaps.cjs');
-function engine(n=13,E=11,allAnchors=false,cone=false,angles=false,lengths=false){const graphs=graphOrbits(n,9,E),table=nineQuartetTable(gram);function one(i,limit=24000){
+const {groupedDecide}=require('./grouped-primary-branch.cjs');
+function engine(n=13,E=11,allAnchors=false,cone=false,angles=false,lengths=false,groups=false){const graphs=graphOrbits(n,9,E),table=nineQuartetTable(gram);function one(i,limit=24000){
  const edges=graphs[i],base=gradeFor(n,edges,table),order=arbitraryPriority(n,edges),angle=allDiameterDirections(n,edges,9,allAnchors),gap=cone?diameterCone(angle.forms):null,consistent=angles?angleConsistency(n,edges):null,monge=lengths?kalmanson(n):null,sym=symmetryOrder(n,edges,order);
  function grade(arg){let seed=arg.seed;for(;;){const q=base({...arg,seed});if(!q.ok)return q;const dir=angle(q.domains);if(!dir.ok)return dir;const s=sym(q.domains);if(!s.ok)return s;const l=monge?monge(q.domains):{ok:true,changed:false};if(!l.ok)return l;if(dir.changed||s.changed||l.changed){seed=q.domains;continue;}if(consistent&&!consistent(q.domains))return {ok:false,rule:'additive-diameter-angles'};if(gap&&!gap(q.domains))return {ok:false,rule:'common-diameter-rank-gaps'};const p=inducedPalette(n,q.domains,511,9,11,8);return p.ok?q:p;}}
- return {i,diameters:edges.length,...decide(n,edges,grade,limit,order)};
+ return {i,diameters:edges.length,...(groups?groupedDecide:decide)(n,edges,grade,limit,order)};
  }return {graphs,one};}
 module.exports={engine};
 if(require.main===module){const [n=13,part=0,parts=1,limit=24000]=process.argv.slice(2).map(Number),g=engine(n),rows=[];for(let i=part;i<g.graphs.length;i+=parts)rows.push(g.one(i,limit));console.log(JSON.stringify(rows));}
