@@ -38,7 +38,7 @@ function scanWilson(degree, high, firstState=0, stateCount=128) {
   for(let s=firstState;s<maskLimit;s++){
     let a=1n,k=degree;
     for(let j=0;j<7;j++)if(s&(1<<j)){a*=bs[j];k--;}
-    if(mins[7][k]*a<=B)visit(7,k,a,B/a);
+    if(mins[7][k]!==undefined&&mins[7][k]*a<=B)visit(7,k,a,B/a);
   }
   return {degree,upper:String(U),cap:String(B),firstState,stateCount:maskLimit-firstState,lowerPrimeCount:7,selectedMaskMeaning:"bit j includes the j-th prime, with p0=2",primeBound:max,supports,multiples,maxQ,passesSixResidueTables:survivors,exactSquareTests:testedExact,perfectSquares:solutions};
 }
