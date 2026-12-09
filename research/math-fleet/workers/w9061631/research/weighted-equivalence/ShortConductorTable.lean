@@ -60,5 +60,68 @@ theorem short_conductors {k F r : Nat} (small : k<110) (offset : 0<F)
   · exact ok
   · simp [checkOffset,offset,residue,divisor,ok,someHit] at gate
 
+
+private theorem remove_addend (a b q : Nat) :
+    ((a+b)%q+q-b%q)%q=a%q := by
+  have e := Nat.add_mod_eq_sub (a:=a) (b:=b) (c:=q)
+  by_cases small : a%q+b%q<q
+  · rw [if_pos small] at e
+    have h : (a+b)%q+q-b%q=a%q+q := by omega
+    rw [h,Nat.add_mod_right,Nat.mod_mod]
+  · rw [if_neg small] at e
+    have h : (a+b)%q+q-b%q=a%q := by omega
+    rw [h,Nat.mod_mod]
+
+private theorem project_mul (x k q : Nat) (d : q ∣ k) :
+    (5*(x%k))%q=(5*x)%q := by
+  calc
+    (5*(x%k))%q = ((5%q)*((x%k)%q))%q := Nat.mul_mod _ _ _
+    _ = ((5%q)*(x%q))%q := by rw [Nat.mod_mod_of_dvd _ d]
+    _ = (5*x)%q := (Nat.mul_mod _ _ _).symm
+
+/-- An integer solution of the normalized divisor equations that passes the
+registered masks induces precisely the local residue tested by the kernel. -/
+theorem arithmetic_possible {p x k F : Nat} (px : p+F=5*x)
+    (square : k∣x*x) (base : p%278460=1)
+    (passed : masks.all (fun e => e.2.testBit (p%e.1))=true) :
+    possible k F (x%k)=true := by
+  let d := Nat.gcd 278460 k
+  have db : d∣278460 := Nat.gcd_dvd_left _ _
+  have dk : d∣k := Nat.gcd_dvd_right _ _
+  have pd : p%d=1%d := by rw [←Nat.mod_mod_of_dvd p db,base]
+  have sq : ((x%k)*(x%k))%k=0 :=
+    (Nat.mul_mod x x k).symm.trans (Nat.mod_eq_zero_of_dvd square)
+  have wheel : (5*(x%k))%d=(1+F)%d := by
+    rw [project_mul x k d dk,←px,Nat.add_mod p F d,Nat.add_mod 1 F d,pd]
+  have tests : masks.all (fun e =>
+      k%e.1 != 0 || e.2.testBit (((5*(x%k))%e.1+e.1-F%e.1)%e.1))=true := by
+    apply List.all_eq_true.mpr
+    intro e em
+    by_cases z : k%e.1=0
+    · have de : e.1∣k := Nat.dvd_of_mod_eq_zero z
+      have rew : ((5*(x%k))%e.1+e.1-F%e.1)%e.1=p%e.1 := by
+        rw [project_mul x k e.1 de,←px,remove_addend]
+      simpa only [z,ne_eq,beq_self_eq_true,Bool.not_true,Bool.false_or,rew]
+        using (List.all_eq_true.mp passed e em)
+    · simp [z]
+  change (decide (((x%k)*(x%k))%k=0) &&
+    decide ((5*(x%k))%d=(1+F)%d) && _)=true
+  simp [sq,wheel,tests]
+
+theorem classified_of_arithmetic {p x k F u : Nat} (hk : 0<k) (hu : 0<u)
+    (hf : 0<F) (small : k<110) (px : p+F=5*x) (norm : F*u=5*k+1)
+    (square : k∣x*x) (base : p%278460=1)
+    (passed : masks.all (fun e => e.2.testBit (p%e.1))=true) :
+    k=25 ∧ (F=9 ∨ F=14) := by
+  have h5 : 5∣278460 := by decide
+  have mod5 : p%5=1 := by rw [←Nat.mod_mod_of_dvd p h5,base]
+  have sum5 : (p+F)%5=0 := by rw [px]; omega
+  have residue : F%5=4 := by omega
+  have divides : F∣5*k+1 := ⟨u,norm.symm⟩
+  have cap := Nat.le_mul_of_pos_right F hu
+  exact short_conductors small hf residue (Nat.mod_eq_zero_of_dvd divides) (norm ▸ cap)
+    (Nat.mod_lt x hk) (arithmetic_possible px square base passed)
+
+#print axioms classified_of_arithmetic
 #print axioms short_conductors
 end SierpinskiShortRatios
