@@ -23,4 +23,4 @@ Every parameter where the generic bank reaches nineteen also belongs to the exce
 
 ## Replay
 
-Use the `seven-distances/fourteen` directory of catalogue commit `8c970143bd3ad3daa185e199a86cc5b365028025` as the first argument to `node puncture-grades.js`, followed by 398 or 1081. The command compares the regenerated projection, generic grades and all numbered field receipt chunks against the checked-in JSON files. These are exact JavaScript calculations. The root Lean proof remains open.
+Use the `seven-distances` directory of catalogue commit `8c970143bd3ad3daa185e199a86cc5b365028025` as the first argument to `node puncture-grades.js`, followed by 398 or 1081. The command compares the regenerated projection, generic grades and all numbered field receipt chunks against the checked-in JSON files. These are exact JavaScript calculations. The root Lean proof remains open.
