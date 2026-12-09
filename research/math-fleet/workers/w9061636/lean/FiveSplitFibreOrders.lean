@@ -27,6 +27,25 @@ theorem overring_integral_principal_count_nonnegative
     ← FractionalIdeal.coeIdeal_span_singleton]
   exact FractionalIdeal.count_coe_nonneg L q (Ideal.span {a})
 
+/-- The actual integral source coordinates have no infinity
+correction at a surviving global normalization prime. -/
+theorem overring_regular_infinity_count
+    (p : HeightOneSpectrum R) (q : HeightOneSpectrum S)
+    (contraction : q.asIdeal.under R = p.asIdeal)
+    (x y : S) (nonzero_x : x ≠ 0) (nonzero_y : y ≠ 0) :
+    FractionalIdeal.count L p
+      (infinityPullback (R := R) (algebraMap S L x) (algebraMap S L y)) = 0 := by
+  have image_x : algebraMap S L x ≠ 0 :=
+    (IsFractionRing.to_map_eq_zero_iff (R := S) (K := L)).not.mpr nonzero_x
+  have image_y : algebraMap S L y ≠ 0 :=
+    (IsFractionRing.to_map_eq_zero_iff (R := S) (K := L)).not.mpr nonzero_y
+  rw [infinityPullback_count p _ _ image_x image_y,
+    min_eq_left (overring_integral_principal_count_nonnegative
+      (L := L) p q contraction x nonzero_x),
+    min_eq_left (overring_integral_principal_count_nonnegative
+      (L := L) p q contraction y nonzero_y)]
+  norm_num
+
 /-- The exact split ideal product in the local normalization gives
 multiplicity one in the actual target normalization. -/
 theorem split_pair_principal_count
@@ -87,10 +106,6 @@ theorem split_normalized_point_count
         (algebraMap S L x) (algebraMap S L y)
         (algebraMap S L u) (algebraMap S L v)) = 1 := by
   let j := algebraMap S L
-  have image_x : j x ≠ 0 :=
-    (IsFractionRing.to_map_eq_zero_iff (R := S) (K := L)).not.mpr nonzero_x
-  have image_y : j y ≠ 0 :=
-    (IsFractionRing.to_map_eq_zero_iff (R := S) (K := L)).not.mpr nonzero_y
   have image_difference : j x - j u ≠ 0 := by
     rw [← map_sub]
     exact (IsFractionRing.to_map_eq_zero_iff (R := S) (K := L)).not.mpr difference_x
@@ -102,16 +117,8 @@ theorem split_normalized_point_count
       split_pair_principal_count p q₀ q₁ contraction distinct
         (x - u) (y - v) difference_x difference_y split
   have infinity_count :
-      FractionalIdeal.count L p (infinityPullback (R := R) (j x) (j y)) = 0 := by
-    rw [infinityPullback_count p (j x) (j y) image_x image_y]
-    have order_x := overring_integral_principal_count_nonnegative
-      (L := L) p q₀ contraction x nonzero_x
-    have order_y := overring_integral_principal_count_nonnegative
-      (L := L) p q₀ contraction y nonzero_y
-    change 0 ≤ FractionalIdeal.count L p (FractionalIdeal.spanSingleton R⁰ (j x)) at order_x
-    change 0 ≤ FractionalIdeal.count L p (FractionalIdeal.spanSingleton R⁰ (j y)) at order_y
-    rw [min_eq_left order_x, min_eq_left order_y]
-    norm_num
+      FractionalIdeal.count L p (infinityPullback (R := R) (j x) (j y)) = 0 :=
+    overring_regular_infinity_count p q₀ contraction x y nonzero_x nonzero_y
   have raw_nonzero :
       FractionalIdeal.spanSingleton R⁰ (j x - j u) +
         FractionalIdeal.spanSingleton R⁰ (j y - j v) ≠ (0 : FractionalIdeal R⁰ L) := by
@@ -193,6 +200,7 @@ theorem positive_split_pair_support
   · exact Or.inr (by simpa only [second] using contraction.symm)
 
 #print axioms overring_integral_principal_count_nonnegative
+#print axioms overring_regular_infinity_count
 #print axioms split_pair_principal_count
 #print axioms split_normalized_point_count
 #print axioms positive_integral_principal_count_iff
