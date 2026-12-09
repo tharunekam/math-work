@@ -57,6 +57,22 @@ function field(f){
  function residue(a,F,z){const p=BigInt(F.p),w=F.times(Number(L%p),z);return F.div(F.evalPoly(a.v.map(x=>F.m(Number(x%p))),w),F.m(Number(a.d%p)));}
  return {zero,one,two,four,eq,isZero,neg,add,sub,mul,div,inv,coefficients,residue};
 }
+function gramBasis(pattern,labels,K){
+ const n=(1+Math.sqrt(1+8*pattern.length))/2;
+ if(!Number.isInteger(n))throw Error('incorrect pair count');
+ const D=Array.from({length:n},()=>Array(n).fill(K.zero));let pos=0;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const label=labels[pattern[pos++]];
+   if(label===undefined)throw Error('missing distance label');
+   D[i][j]=D[j][i]=label;
+ }
+ for(let i=1;i<n;i++)for(let j=i+1;j<n;j++){
+   const sum=K.sub(K.add(D[0][i],D[0][j]),D[i][j]);
+   const determinant=K.sub(K.mul(K.four,K.mul(D[0][i],D[0][j])),K.mul(sum,sum));
+   if(!K.isZero(determinant))return [i,j];
+ }
+ return null;
+}
 function exactShape(pattern,rec,basis){
  const K=field(rec.f),{zero,add,sub,mul,div}=K,labels=rec.lengths.map(K.coefficients);
  const n=(1+Math.sqrt(1+8*pattern.length))/2;
@@ -146,4 +162,4 @@ function verifyFibers(pattern,rec,cell,strictSpokes=false,observe=null){
  }
  return {omittedCollinearTriples:omitted,exactTangencies:tangencies,checkedGenerators:generators,eligibleResidues:cell.all.length};
 }
-module.exports={field,exactShape,verifyFibers};
+module.exports={field,gramBasis,exactShape,verifyFibers};

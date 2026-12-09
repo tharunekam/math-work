@@ -2,7 +2,7 @@
 const {anchor}=require('./moving-spectrum-slices.cjs');
 const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
-const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
+const {field,gramBasis}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const symmetry=require('./anchored-observer-symmetry.cjs');
@@ -29,6 +29,7 @@ function nineWord(A,S,M,accepts=null){
 function finite(w,rec,book=null){
  const K=field(rec.f),L=rec.lengths.map(t=>K.coefficients(t));if(L.length!==7)throw Error('all seven labels required');
  if(L.some((x,i)=>K.isZero(x)||L.slice(0,i).some(y=>K.eq(x,y))))return {empty:'coincident ranks'};
+ if(!gramBasis(w,L,K))return {empty:'six collinear pins excluded in the fourteen/eight board'};
  let p=1009,cell;for(let i=0;i<40;i++){try{cell=candidates(w,rec,p,7);break;}
    catch(e){if(e.message==='bad Gram placement')return {empty:'nonplanar Gram matrix'};if(!/degenerate template|singular modular/.test(e.message))throw e;p+=100;}}
  if(!cell)return {open:'no usable planar frame'};
@@ -53,7 +54,7 @@ function sliceSix(pattern,first,last,book=null){
  const r={word:w.join(''),q,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(7).fill(0),leaves:{}};
  const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec,book),12),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
  const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;r.maximumSpectrumDimension=12;r.strategy='complete observer profiles with certified modular row selection';
- const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book){r.hereditarySix=831;r.allNineSixSubsetsChecked=true;}
+ const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book){r.hereditarySix=book.patternIds?.length??831;r.indexGeneration=book.generation??0;r.allNineSixSubsetsChecked=true;}
  const mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h,mask){
    r.nodes[h]++;if(!compatible(spokes)){mark('closed six-site spectrum');return;}if(!canonical(spokes)){mark('equivalent observer prefix');return;}let missing=0;for(let j=0;j<7;j++)if(!(mask>>j&1))missing++;

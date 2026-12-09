@@ -2,7 +2,7 @@
 const {tenFields,gradeField}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {reducePalette}=require('./seven-endpoint-six-distance.cjs');
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
-const {verifyFibers,field,exactShape}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
+const {verifyFibers,field,exactShape,gramBasis}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
 
 function forbiddenShape(points, norms, add, sub, mul, isZero) {
   const n=points.length;
@@ -30,6 +30,7 @@ function forbiddenShape(points, norms, add, sub, mul, isZero) {
 function higherClique(pattern,record) {
   const K=field(record.f),labels=record.lengths.map(x=>K.coefficients(x));
   if(labels.some((x,i)=>K.isZero(x)||labels.slice(0,i).some(y=>K.eq(x,y))))return {empty:'coincident palette'};
+  if(!gramBasis(pattern,labels,K))return {empty:'nine collinear pins excluded in the fourteen/eight board'};
   let prime=1009;
   for(let attempt=0;attempt<40;attempt++){
     let c;
