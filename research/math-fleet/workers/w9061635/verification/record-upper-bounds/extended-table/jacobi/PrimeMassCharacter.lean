@@ -51,7 +51,7 @@ theorem prime_character (B : Finset ℕ) (prime : ∀ p ∈ B,p.Prime) (odd : 2 
   let M := ∏ p ∈ B,p
   have Mpos : 0 < M := Finset.prod_pos (fun p hp => (prime p hp).pos)
   obtain ⟨Q,big,Qpr,Qmod⟩ := Nat.forall_exists_prime_gt_and_zmodEq (8*M+1)
-    (q:=8*M) (a:=(-1:ℤ)) (by positivity) (by simp)
+    (q:=8*M) (a:=(-1:ℤ)) (by positivity) (by exact ⟨-1,0,by ring⟩)
   have mod8 : (Q:ℤ) ≡ -1 [ZMOD (8:ℤ)] :=
     Qmod.of_dvd (by exact_mod_cast (dvd_mul_right 8 M))
   have Q8 : Q%8=7 := by
@@ -66,6 +66,7 @@ theorem prime_character (B : Finset ℕ) (prime : ∀ p ∈ B,p.Prime) (odd : 2 
   have outside : Q ∉ B := by
     intro member
     have b := Nat.le_of_dvd Mpos (Finset.dvd_prod_of_mem id member)
+    change Q ≤ M at b
     omega
   refine ⟨Q,Qpr,by omega,outside,negative,?_⟩
   intro p hp
