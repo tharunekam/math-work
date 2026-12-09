@@ -133,7 +133,7 @@ function candidates(pattern,rec,minPrime=100003){
   const all=[...buckets.values()].filter(b=>b.eligible);
   return {p:F.p,z,F,labels,pins,basis,dist,all,freeAxes,nonpins:all.filter(b=>!pins.some(y=>key(y)===key(b.x)))};
 }
-function grade(cell,maxSize=25){
+function grade(cell,maxSize=25,cap=9){
   const {pins,nonpins,labels,dist}=cell,sites=[...pins,...nonpins.map(b=>b.x)], ids=new Map();
   function id(v){if(!ids.has(v))ids.set(v,ids.size);return ids.get(v);}
   const ds=sites.map((s,j)=>sites.slice(0,j).map(t=>id(dist(s,t))));
@@ -146,7 +146,7 @@ function grade(cell,maxSize=25){
     if(n>=maxSize)return;
     for(let j=start;j<sites.length;j++){
       let added=0;for(const i of sel)if(m[ds[j][i]]++===0)added++;
-      if(size+added<=9){sel.push(j);scan(j+1,size+added);sel.pop();}
+      if(size+added<=cap){sel.push(j);scan(j+1,size+added);sel.pop();}
       for(const i of sel)m[ds[j][i]]--;
     }
   }
