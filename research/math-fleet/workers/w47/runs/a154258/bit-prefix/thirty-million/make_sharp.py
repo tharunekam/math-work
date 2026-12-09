@@ -70,7 +70,10 @@ if __name__=='__main__':
     import argparse
     opts=argparse.ArgumentParser()
     opts.add_argument('output',type=Path)
+    opts.add_argument('--short-extremum', action='store_true', help='Check the earlier optimal shift at n=3527890.')
     args=opts.parse_args()
+    point, budget = (3527890,121397) if args.short_extremum else (17582216,196443)
+    stem = 'Short' if args.short_extremum else 'Sharp'
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
     fib=[0,1]
@@ -80,9 +83,9 @@ if __name__=='__main__':
     for s in range(28):
         for t in range(15):
             offset=fib[s]+fib[t]**2
-            q=17582216-offset
-            d=next((d for d in range(2,isqrt(q)+1) if q%d==0),0) if s>=2 and t>=2 and offset<196443 else 0
-            if s>=2 and t>=2 and offset<196443:
+            q=point-offset
+            d=next((d for d in range(2,isqrt(q)+1) if q%d==0),0) if s>=2 and t>=2 and offset<budget else 0
+            if s>=2 and t>=2 and offset<budget:
                 assert 1<d<q
             divisors.append(d)
     prop="""def proper (s t : Nat) : Prop :=
@@ -100,5 +103,10 @@ instance (s t : Nat) : Decidable (proper s t) := by unfold proper; infer_instanc
     proof='theorem proper_divisor (s : Fin 28) (t : Fin 15) : proper s.val t.val := by\n  obtain ⟨k,lt⟩ := s\n  match k,lt with\n'+leaf+'  | m+28,h => omega\n'
     sources['SharpLower']=''.join(f'import SharpRows{a:02}\n' for a in range(0,28,2))+'namespace A154258.SegmentedPrimeCover.Sharp\nopen A154258.Bits\n'+proof+MONOTONICITY+LOWER_BOUND+'#print axioms least_shift_at_17582216\nend A154258.SegmentedPrimeCover.Sharp\n'
     sources['SharpWitness']='import Checked17504001\nimport TranslatedCore\nnamespace A154258.SegmentedPrimeCover\n'+ATTAINMENT+'#print axioms attained_prime_17385773\n#print axioms attained_17582216\nend A154258.SegmentedPrimeCover\n'
+    if args.short_extremum:
+        del sources['SharpWitness']
     for name,source in sources.items():
+        if args.short_extremum:
+            source=source.replace('Sharp',stem).replace('17582216',str(point)).replace('196443',str(budget))
+            name=name.replace('Sharp',stem)
         (out/(name+'.lean')).write_bytes(public_source(source).encode('utf-8'))
