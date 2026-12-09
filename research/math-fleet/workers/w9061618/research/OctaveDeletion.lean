@@ -181,7 +181,8 @@ private theorem sparse_label_separation {i j : ℕ} (active : 257 ≤ i) (lt : i
   have mono := deletion_mono (k := i+1) (K := j) (by omega) (by omega)
   have wi : LogCritical.width i ≤ LogCritical.width j := by
     unfold LogCritical.width
-    exact Nat.succ_le_succ (Nat.log2_le_log2 (by omega))
+    exact Nat.succ_le_succ ((Nat.le_log2 (Nat.succ_ne_zero j)).mpr
+      ((Nat.log2_self_le (Nat.succ_ne_zero i)).trans (by omega)))
   have li := OneWidth.label_gap geometry (k := i) (by omega)
   have lj := OneWidth.label_gap geometry (k := j) (by omega)
   change labelBits i = deletionBits i + (4*LogCritical.width i+6) at li

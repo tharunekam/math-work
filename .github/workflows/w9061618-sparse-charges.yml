@@ -54,7 +54,7 @@ jobs:
           import json, re
           from pathlib import Path
           lines = [json.loads(line).get("data", "") for line in Path("E39SparseCharges.stdout").read_text().splitlines() if line.strip()]
-          for theorem in ("sparse_sum", "two_height_budget"):
+          for theorem in ("sparse_sum", "two_height_budget", "moving_weight"):
               hits = [line for line in lines if ("'E39SparseCharges." + theorem + "'") in line]
               assert len(hits) == 1, (theorem, hits)
               value = hits[0]

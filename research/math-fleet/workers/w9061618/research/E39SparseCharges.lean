@@ -60,7 +60,49 @@ theorem two_height_budget (charge bits : Nat → Nat) (K : Nat)
   change 15*(chargeSum charge (K+1)*15) ≤ 64*(2^(bits K)*16) at sum
   omega
 
+/-- The terminal label weight can move while earlier deletions are summed.
+A two-bit increase in each active budget absorbs doubling of this weight. -/
+theorem moving_weight (charge bits weight : Nat → Nat) (first cap K : Nat)
+    (empty : ∀ k, k < first → charge k = 0)
+    (localBound : ∀ k, weight k * charge k ≤ cap * 2^(bits k))
+    (double : ∀ k, first ≤ k → weight (k+1) ≤ 2*weight k)
+    (rise : ∀ k, first ≤ k → bits k + 2 ≤ bits (k+1)) :
+    weight K * chargeSum charge (K+1) ≤ 2*(cap * 2^(bits K)) := by
+  have before : ∀ n, n ≤ first → chargeSum charge n = 0 := by
+    intro n
+    induction n with
+    | zero => intro _; rfl
+    | succ n ih =>
+      intro h
+      rw [chargeSum,ih (by omega),empty n (by omega)]
+  induction K with
+  | zero =>
+    have start := localBound 0
+    change weight 0*(0+charge 0) ≤ _
+    rw [Nat.zero_add]
+    omega
+  | succ k ih =>
+    have current := localBound (k+1)
+    change weight (k+1)*(chargeSum charge (k+1)+charge (k+1)) ≤ _
+    rw [Nat.mul_add]
+    by_cases active : first ≤ k
+    · have jump := Nat.mul_le_mul_left cap
+        (Nat.pow_le_pow_right (by decide : 0 < 2) (rise k active))
+      rw [Nat.pow_add] at jump
+      have previous : weight (k+1)*chargeSum charge (k+1) ≤ cap*2^(bits (k+1)) := calc
+        _ ≤ (2*weight k)*chargeSum charge (k+1) :=
+          Nat.mul_le_mul_right _ (double k active)
+        _ = 2*(weight k*chargeSum charge (k+1)) := Nat.mul_assoc _ _ _
+        _ ≤ 2*(2*(cap*2^(bits k))) := Nat.mul_le_mul_left 2 ih
+        _ = cap*(2^(bits k)*4) := by
+          simp only [show 4=2*2 from rfl,Nat.mul_comm,Nat.mul_assoc,Nat.mul_left_comm]
+        _ ≤ _ := jump
+      omega
+    · rw [before _ (by omega),Nat.mul_zero,Nat.zero_add]
+      omega
+
 end E39SparseCharges
 
 #print axioms E39SparseCharges.sparse_sum
 #print axioms E39SparseCharges.two_height_budget
+#print axioms E39SparseCharges.moving_weight
