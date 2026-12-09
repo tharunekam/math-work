@@ -61,7 +61,7 @@ theorem function_field_torsion_action
     (closed_action : closedOpen Ωc ≃+* closedOpen Ωc)
     (closed_action_square :
       reduction.comp χ.toRingHom = closed_action.toRingHom.comp reduction)
-    (roots : Fin 5 → R) (factor : P = ∏ j : Fin 5, X - C (roots j))
+    (roots : Fin 5 → R) (factor : P = ∏ j : Fin 5, Polynomial.X - C (roots j))
     (p : ℕ) (odd : Odd p) :
     let j := (algebraMap K Ωg).comp (algebraMap R K)
     let S := openChart (algebraMap Ωg G) (ψ X) (ψ Y)
@@ -127,7 +127,7 @@ theorem function_field_torsion_action
       Φ Ψ compatible χ restriction ρ geometric_coefficients
   have generic_square := curve_open_map_geometric_extension
     ψ.toRingHom f j c coefficient_square P X Y equation generic_equation generic image
-  have reduced_model : P.map q = X ^ 5 - X := geometric_residue_model P model
+  have reduced_model : P.map q = Polynomial.X ^ 5 - Polynomial.X := geometric_residue_model P model
   have closed_square := curve_open_map_closed_reduction q f P reduced_model
     X Y equation reduction closed_coefficients closed_x closed_y
   have coefficients := curve_open_semilinear_coefficients f P X Y equation σ Φ
