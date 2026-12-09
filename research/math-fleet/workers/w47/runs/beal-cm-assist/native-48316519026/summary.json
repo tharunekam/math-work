@@ -1,0 +1,40 @@
+{
+  "source_commit": "867331524b4c3b9827ca2be3777f13b72bd106e7",
+  "workflow_commit": "e2dd41a2803640ccf82bfedba0a7575efebfa8f4",
+  "run_id": 48316519026,
+  "job_id": 148347277572,
+  "accepted_modules": [
+    "FiveDoubleCoverBase",
+    "FiveOddDomain",
+    "FiveGenericOddPoints",
+    "FiveRealCorrespondencePolynomials",
+    "FiveRealCorrespondenceNorm",
+    "FivePolynomialSquareGap",
+    "FiveCorrespondenceDiscriminant",
+    "FiveFractionSquareNorm",
+    "FiveRealCorrespondenceBoundary",
+    "FiveCurveFunctionExt",
+    "FiveCurveCoefficientAction",
+    "FiveRealCorrespondenceScaled",
+    "FiveRealCorrespondenceDerivative",
+    "FiveCorrespondenceReversePolynomial",
+    "FiveFunctionFieldGenerators",
+    "FiveRealCorrespondenceSaturation",
+    "FiveMoveInfinityPolynomial",
+    "FiveMoveInfinityHensel",
+    "FiveRealCorrespondenceLocalRoots",
+    "FiveRealCorrespondenceLocalOrdinates"
+  ],
+  "accepted_audits": 87,
+  "direct_failures": [
+    {
+      "module": "FiveRealCorrespondenceGeneric",
+      "stdout": "FiveRealCorrespondenceGeneric.lean:92:51: error: unsolved goals\nK : Type u_1\ninst✝¹ : Field K\ninst✝ : CharZero K\nP : K[X]\nA r z : K\nsquare_root : r ^ 2 = 5\nroot_ne_one : r ≠ 1\nzero : correspondence ((scalar P) A) ((scalar P) r) (xcoord P) (ycoord P) ((scalar P) z) = 0\nimaginary :\n  (correspondence ((scalar P) A) ((scalar P) r) (xcoord P) (ycoord P) ((scalar P) z)).im = QuadraticAlgebra.im 0\nlinear :\n  (correspondence ((scalar P) A) ((scalar P) r) (xcoord P) (ycoord P) ((scalar P) z)).im.coeff 1 =\n    (QuadraticAlgebra.im 0).coeff 1\n⊢ coeff 1 1 = 0\n'BealCM.RealCorrespondence.generic_abscissa_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.generic_norm_factor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.embedded_norm_factor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.generic_projection_denominator_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.generic_correspondence_no_constant_root' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "FiveRealCorrespondenceLocalPoints",
+      "stdout": "FiveRealCorrespondenceLocalPoints.lean:98:31: error(lean.unknownIdentifier): Unknown identifier `denominator_units`\n'BealCM.RealCorrespondence.mapped_integral_second_ordinate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.local_correspondence_branches' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "status": "Two direct failures repaired. Exact coefficient-one formula supplied and the unit witnesses retained across choice."
+}

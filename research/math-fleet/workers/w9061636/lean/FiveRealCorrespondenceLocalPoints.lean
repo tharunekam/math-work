@@ -89,7 +89,8 @@ theorem local_correspondence_branches
       IsUnit (2 * scaledDenominator A rho s V (d i) u) :=
     scaled_root_denominator_unit red A rho s V (d i) fiveFactor u
       uniformizer parameter root abscissa (relations i)
-  choose denominator denominator_value using denominator_units
+  have units_for_choice := denominator_units
+  choose denominator denominator_value using units_for_choice
   let W : Fin 2 → R := fun i =>
     integralSecondOrdinate A rho s V (d i) fiveFactor derivativeFactor u (denominator i)
   have derivative : 3 * s ^ 5 + 15 * A * s ^ 2 + 6 * B = u ^ 8 * derivativeFactor :=
