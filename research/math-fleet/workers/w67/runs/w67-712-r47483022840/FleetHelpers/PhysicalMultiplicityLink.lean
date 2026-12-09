@@ -31,7 +31,7 @@ theorem uniform (f : V → W) (H : Finset (Finset W))
   classical
   exact fun e he => (mem_powersetCard.mp (mem_filter.mp he).1).2
 
-omit [Fintype V] [DecidableEq W] in
+omit [Fintype V] [DecidableEq V] [DecidableEq W] in
 private theorem fibre_disjoint (f : V → W) (i : W) {A T : Finset V}
     (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x ≠ i) :
     Disjoint A T :=
@@ -164,6 +164,7 @@ theorem type_link_free {Q : Type*} [Fintype Q] [DecidableEq Q]
   omega
 
 /-- A partition into a full colour fibre and its complement is unique. -/
+omit [Fintype V] [DecidableEq W] in
 private theorem partition_unique (f : V → W) (i : W)
     {A T B U : Finset V} (eq : B ∪ U = A ∪ T)
     (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x ≠ i)
