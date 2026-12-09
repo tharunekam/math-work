@@ -176,10 +176,11 @@ function emitPages(result, pageSize = 16) {
   const packWord = word => '0x' + Array.from(word, Number).reduce(
     (packed, color, i) => packed + (BigInt(color) << BigInt(3 * i)), 0n).toString(16);
   for (const output of result.results) {
-    const word = words[output.coreId];
+    const word = words[output.coreId] || String(output.coreId);
     const stem = 'Core' + word;
     const namespace = 'Erdos132.' + stem + 'CatalogueSupport';
-    const folder = output.coreId === 4 ? 'core-four-support/' : 'core-twenty-nine-support/';
+    const folders = { 4: 'core-four-support/', 29: 'core-twenty-nine-support/' };
+    const folder = folders[output.coreId] || 'core-' + output.coreId + '-support/';
     const pages = [];
     for (let start = 0; start < result.models.length; start += pageSize) {
       const page = Math.floor(start / pageSize);

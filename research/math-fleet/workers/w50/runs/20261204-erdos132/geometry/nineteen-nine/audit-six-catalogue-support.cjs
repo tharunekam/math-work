@@ -34,8 +34,10 @@ function audit(files, models, cores) {
   const results = [];
   let rejectionMutation = false, supportMutation = false;
   for (const core of cores) {
-    const word = core.id === 4 ? 'Four' : 'TwentyNine', stem = 'Core' + word;
-    const folder = core.id === 4 ? 'core-four-support/' : 'core-twenty-nine-support/';
+    const word = ({ 4: 'Four', 29: 'TwentyNine' })[core.id] || String(core.id);
+    const stem = 'Core' + word;
+    const folder = ({ 4: 'core-four-support/', 29: 'core-twenty-nine-support/' })[core.id] ||
+      'core-' + core.id + '-support/';
     const A = matrix(core.word);
     const counts = { pages: 0, models: 0, checkedCases: 0, rejectedCases: 0,
       compatibleCases: 0, injectionChecks: 0, fullPaletteRows: 0, fullPaletteAccepted: 0 };
@@ -137,7 +139,7 @@ function audit(files, models, cores) {
     results.push({ coreId: core.id, ...counts });
   }
   if (!rejectionMutation || !supportMutation) throw new Error('Mutation checks incomplete');
-  return { schema: 1, parsedLeanPages: 104, permutationRows: 720, results,
+  return { schema: 1, parsedLeanPages: results.reduce((total, result) => total + result.pages, 0), permutationRows: 720, results,
     rejectedMutations: ['two identical old-edge witnesses', 'deletion of a required mask bit'],
     nativeStatus: 'pending' };
 }
