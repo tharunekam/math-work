@@ -1,0 +1,45 @@
+name: Archive the actual research diagnostics for the stronger 8191 and repeated-41 bounds
+on:
+  push:
+    branches: ['verify/erdos1052-research-receipts-2333-b855']
+    paths:
+      - .github/workflows/erdos1052-research-receipts-2333.yml
+      - verification/erdos1052/prime41-8191/2333/research-receipts/collect.py
+permissions:
+  actions: read
+  contents: write
+jobs:
+  collect:
+    runs-on: windows-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: verify/erdos1052-research-receipts-2333-b855
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/erdos1052/prime41-8191/2333/research-receipts/
+      - name: Read native archives and print the first genuine Lean diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 verification/erdos1052/prime41-8191/2333/research-receipts/collect.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: archived-research-diagnostics
+          path: verification/erdos1052/prime41-8191/2333/research-receipts/archives/
+          if-no-files-found: warn
+      - name: Preserve raw archives on this verification branch
+        shell: bash
+        run: |
+          set -eu
+          git config user.name 'math-work swarm'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse 'verification/erdos1052/prime41-8191/2333/research-receipts/archives'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m '[problem-Erdos1052.erdos_1052][sess-20261208-2333-b855] checkpoint: archive exact stronger research diagnostics | remaining sorrys: 0'
+          git pull --rebase --no-stat origin 'verify/erdos1052-research-receipts-2333-b855'
+          git push origin 'HEAD:refs/heads/verify/erdos1052-research-receipts-2333-b855'
+          git fetch --no-tags origin 'verify/erdos1052-research-receipts-2333-b855'
+          git merge-base --is-ancestor HEAD FETCH_HEAD
