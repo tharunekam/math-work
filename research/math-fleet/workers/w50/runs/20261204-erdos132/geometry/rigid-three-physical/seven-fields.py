@@ -82,8 +82,36 @@ def finite(S,H,p):
             if len(new)<=1:visit(sel+[j],[q for q in tail[z+1:] if len(new|rays[q]|({ed[q][j]}-Hset))<=1],new)
     visit([],list(range(len(bank))),set())
     return len(bank),6+best
+def physical_marker_possible(m,name,h):
+    """Every embedding of the pin phase is included, and root isolations
+    exclude only the nonzero residuals of the real line/circle equation."""
+    ctx.prec=128;n=models[m]['torsion'];jj=models[m]['pins'];roots=ZP(list(h)).complex_roots()
+    from math import gcd
+    from flint import arb
+    kind,aa,bb=name.split('-');i,j=int(aa),int(bb)
+    for t in range(1,n):
+        if gcd(t,n)!=1:continue
+        angle=arb(2*t)/n;w=acb(angle.cos_pi(),angle.sin_pi());S=[acb(0)]+[w**(k%n) for _,k in jj]
+        old=[];labs=[]
+        # Determine the canonical three old indices combinatorially in the
+        # cyclotomic field rather than trying to identify overlapping balls.
+        ph=Q(ZP.cyclotomic(n));W=Q([0,1]);A=[zero]+[(W**(k%n))%ph for _,k in jj]
+        V=[zero]+[(W**((-k)%n))%ph for _,k in jj]
+        for v,z in combinations(range(5),2):
+            d=((A[v]-A[z])*(V[v]-V[z]))%ph
+            if d not in labs:labs.append(d);old.append((S[v]-S[z])*(S[v]-S[z]).conjugate())
+        assert len(labs)==3
+        for x,_ in roots:
+            dx=x-S[i]
+            if kind=='circle':test=dx*dx.conjugate()-old[j]
+            else:
+                dy=x-S[j];test=dx*dx.conjugate()-dy*dy.conjugate()
+            if test.contains(0):return True
+    return False
+
 def grade(m,name,h):
     if ZP(list(h)).is_cyclotomic():return {'h':h,'reason':'fifth rim vertex','upper':0}
+    if not physical_marker_possible(m,name,h):return {'h':h,'reason':'no physical chart root','upper':0}
     N=models[m]['torsion'];phase=tuple(map(int,ZP.cyclotomic(N)));l,sections=E['primitive'](tuple(h),phase);records=[]
     for part in sections:
         J,x,w=E['physical_field'](tuple(h),phase,l,part);B=setup(m,name,J,x,w)
