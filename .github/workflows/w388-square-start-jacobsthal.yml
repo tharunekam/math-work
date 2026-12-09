@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Replay all exact-square certificates
         working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/square-restricted-jacobsthal/
         run: |
@@ -21,7 +21,7 @@ jobs:
           g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror verify_upper.cpp -o "$RUNNER_TEMP/verify-upper"
           python3 verify.py --upper-input > "$RUNNER_TEMP/upper-input"
           "$RUNNER_TEMP/verify-upper" < "$RUNNER_TEMP/upper-input" | tee "$RUNNER_TEMP/square-upper.log"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: square-start-jacobsthal-upper-enumeration
           path: ${{ runner.temp }}/square-upper.log
