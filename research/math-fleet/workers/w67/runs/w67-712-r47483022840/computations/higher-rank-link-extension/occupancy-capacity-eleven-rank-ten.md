@@ -1,0 +1,7 @@
+# Capacity eleven rank ten repeated-fibre occupancy cover
+
+Partition vertices into eleven equal fibres. Missing 10-sets have occupancy in the cyclic orbit family computed by the deterministic weighted greedy search. Every 12-set has a labelled occupancy of sum 12. A separate replay checks that some pair of occupied deletion coordinates (possibly equal when the multiplicity is at least two) gives a missing occupancy. Thus the complement is K_12^10-free for all fibre sizes. Independent sequential binomial counting gives exact total missing word mass 1927539416 out of 25937424601. Hence d(12,10) >= 24009885185/25937424601. At any positive multiple Q of 11 the additive-capacity join yields d(Q+1,10) >= 1-175230856/Q^9.
+
+The rank-ten simplex certificate from occupancy-simplex-ten-eleven.md has capacity 10 and coefficient 230505850. Capacities 10 and 11 generate all Q>=90 (write Q=10a+b with 0<=b<=9; Q=10(a-b)+11b and a>=9>=b). Giving each block mass proportional to its capacity yields missing density at most 230505850/Q^9, so d(k,10) >= 1-230505850/(k-1)^9 for every k>=91. Use the stronger coefficient on the multiples where available. No global optimum, literature priority or Lean kernel verdict is claimed.
+
+The executable search and separate full labelled replay are in occupancy-capacity-eleven-rank-ten.js. Search uses orbit incidence and integer cost; the verifier checks all ordered pair deletions and separately computes every rank-pattern word mass.
