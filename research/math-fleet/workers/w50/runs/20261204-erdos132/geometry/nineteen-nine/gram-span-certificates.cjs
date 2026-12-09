@@ -471,7 +471,8 @@ function verifyTarget(certificate) {
 }
 
 module.exports = {primeKeys, gramRows, cubicProduct, findCertificate, verifyCertificate,
-  emitLean, liftedGramSpan, proveTarget, verifyTarget, multiplySparse, sparseFactor};
+  emitLean, liftedGramSpan, proveTarget, verifyTarget, multiplySparse, sparseFactor,
+  leanPolynomial, sparseRow, addWeightedPolynomial};
 
 
 
