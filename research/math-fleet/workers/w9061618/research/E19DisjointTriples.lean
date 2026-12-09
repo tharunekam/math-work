@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic
 
 namespace E19DisjointTriples
 
@@ -129,16 +131,14 @@ theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
 
 /-- Each nontriple costs at least five pair replacements, whereas each triple
 costs two. Thus nine large blocks within budget 23 include at least eight triples. -/
-theorem triples_within_budget {F : Finset (Finset α)}
-    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
-    (nine : 9≤F.card) : 8≤(F.filter fun A => A.card=3).card := by
+theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) :
+    5*F.card ≤ (∑ A∈F, A.card.choose 2-1)+3*(F.filter fun A => A.card=3).card := by
   classical
   let T:=F.filter fun A => A.card=3
   have localCost (A : Finset α) (ha : A∈F) :
       5 ≤ (A.card.choose 2-1)+(if A.card=3 then 3 else 0) := by
     by_cases equal : A.card=3
-    · rw [if_pos equal,equal]
-      decide
+    · rw [if_pos equal,equal] <;> decide
     · rw [if_neg equal]
       have lo := large A ha
       have h := Nat.choose_le_choose 2 (show 4≤A.card by omega)
@@ -153,8 +153,21 @@ theorem triples_within_budget {F : Finset (Finset α)}
       calc
         _ = ∑ _A∈T,(3:ℕ) := by simp only [T,Finset.sum_filter]
         _ = _ := by simp [Nat.mul_comm]
-  change 8≤T.card
+  exact paid
+
+theorem triples_within_budget {F : Finset (Finset α)}
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (nine : 9≤F.card) : 8≤(F.filter fun A => A.card=3).card := by
+  have paid := triple_penalty large
   omega
+
+theorem all_triples_of_eleven {F : Finset (Finset α)}
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (eleven : F.card=11) : ∀ A∈F, A.card=3 := by
+  have paid := triple_penalty large
+  have cap := Finset.card_filter_le F (fun A => A.card=3)
+  have equal : (F.filter fun A => A.card=3).card=F.card := by omega
+  exact Finset.card_filter_eq_iff.mp equal
 
 theorem disjoint_within_budget {F : Finset (Finset α)} {S : Finset α}
     (sites : S.card≤12) (inside : ∀ A∈F, A⊆S)
@@ -175,3 +188,4 @@ end E19DisjointTriples
 #print axioms E19DisjointTriples.disjoint_of_eight
 #print axioms E19DisjointTriples.triples_within_budget
 #print axioms E19DisjointTriples.disjoint_within_budget
+#print axioms E19DisjointTriples.all_triples_of_eleven
