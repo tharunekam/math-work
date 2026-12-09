@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-09T16:24:00Z",
+  "worker": "w117",
+  "branch": "research/math-fleet/w117",
+  "audit_type": "independent committed-byte ordered-RUP replay",
+  "method": {
+    "original_cnf": "inputs/formula.cnf",
+    "original_cnf_blob": "847b54a4a54febbc231c93c302fc62b76d9af2ba",
+    "database_index": "DIMACS clause IDs; V33 sparse clause IDs retained as keys",
+    "replay": "For each row in V34 through V42, negate conclusion; replay each cited clause in order, requiring exactly one unassigned literal until the final conflict. Require each hint ID to exist in the accumulated database and append the conclusion only after successful replay.",
+    "base": "V33 verified-clause-index rows used as authenticated cached premises; their underlying proof tapes were not freshly replayed in this audit."
+  },
+  "source_files": [
+    [
+      "v33-verified-clause-index.json",
+      "f6e19d92427a52e5d3e6601d8b462206f07cd747",
+      4003
+    ],
+    [
+      "v34-reason-sliced-deletion.json",
+      "5582ad9911a831b100468a07d991e1b56305df6b",
+      595
+    ],
+    [
+      "v35-self-subsuming-v34.json",
+      "c7d8c431fbeaa17e51dc30d154e585e8f5032d2d",
+      485
+    ],
+    [
+      "v36-disjoint-reason-sliced-deletion.json",
+      "7f3acb3e9fe44409a5ba34ca1f306f04b8fd8e64",
+      28
+    ],
+    [
+      "v37-disjoint-self-subsumption.json",
+      "01a0cd9086bbc695cc05fbc37d2b6d67aa4b51b9",
+      163
+    ],
+    [
+      "v38-v37-deletion.json",
+      "e3fc552cf947d3701da4042b78172b9d3dcce293",
+      62
+    ],
+    [
+      "v39-lookahead-new-guards.json",
+      "d534aacd420f6ad264b953dbafe0a5c79df012d7",
+      6
+    ],
+    [
+      "v40-v38-v39-self-subsumption.json",
+      "326bb95df4a588cc214b8b41a71cbbf6e591d78c",
+      69
+    ],
+    [
+      "v41-adaptive-split-rup.json",
+      "c059575ef36a7be160cada08d08f131a48d66413",
+      50
+    ],
+    [
+      "v42-bounded-resolution-v41.json",
+      "f90599af39783b1c088d97e10335379bd580a9df",
+      100
+    ]
+  ],
+  "result": {
+    "v33_cached_premises": 4003,
+    "fresh_rows_replayed": 1558,
+    "fresh_ordered_hints_replayed": 11566,
+    "breakdown": [
+      {
+        "version": "V34",
+        "rows": 595,
+        "hints": 6295
+      },
+      {
+        "version": "V35",
+        "rows": 485,
+        "hints": 970
+      },
+      {
+        "version": "V36",
+        "rows": 28,
+        "hints": 206
+      },
+      {
+        "version": "V37",
+        "rows": 163,
+        "hints": 326
+      },
+      {
+        "version": "V38",
+        "rows": 62,
+        "hints": 1338
+      },
+      {
+        "version": "V39",
+        "rows": 6,
+        "hints": 207
+      },
+      {
+        "version": "V40",
+        "rows": 69,
+        "hints": 138
+      },
+      {
+        "version": "V41",
+        "rows": 50,
+        "hints": 1886
+      },
+      {
+        "version": "V42",
+        "rows": 100,
+        "hints": 200
+      }
+    ],
+    "final_database_rows": 27163,
+    "failures": 0
+  },
+  "limitations": [
+    "This is a fresh external replay of the committed V34-V42 rows against the exact original CNF plus the V33 cached basis.",
+    "It does not independently re-establish the V33 premises from their original proof tapes.",
+    "No ordinary Lean kernel acceptance is established by this script audit.",
+    "No new exact terminal guard exclusions were found by the V42 complement audit; candidate union remains 1066/2191 and 1125 guards remain.",
+    "The exact H4 root theorem remains unproved."
+  ]
+}
