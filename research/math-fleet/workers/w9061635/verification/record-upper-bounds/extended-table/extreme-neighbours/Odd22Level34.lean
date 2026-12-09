@@ -117,6 +117,43 @@ theorem every_odd_extreme_has_sparse_neighbours {x : ℕ} (odd : x%2=1) (cap : x
   · exact ⟨below_162799602029764046374318750694234,below_162799602029764046374318750694236⟩
   · exact ⟨below_167385506312292611060919278882804,below_167385506312292611060919278882806⟩
 
+/-- No odd side in the complete interval can have 23 prime factors,
+since adjoining the prime 2 would exceed the 24th primorial. -/
+private theorem odd_card_at_most_22 {x : ℕ} (odd : x%2=1) (within : x≤167794296636709341357863056769895) :
+    x.primeFactors.card≤22 := by
+  by_contra! many
+  have twice := even_extension_card odd
+  obtain ⟨S,sub,card⟩ := Finset.exists_subset_card_eq (show 24≤(2*x).primeFactors.card by omega)
+  have prime (p : ℕ) (hp : p∈S) : p.Prime := (Nat.mem_primeFactors.mp (sub hp)).1
+  have low := prime_prefix_le 89 S (by rw [card]; decide +kernel) prime
+  have div := (Finset.prod_dvd_prod_of_subset S _ id sub).trans (2*x).prod_primeFactors_dvd
+  have bound := Nat.le_of_dvd (by omega : 0<2*x) div
+  have huge : 2*167794296636709341357863056769895<(∏p∈(range (89+1)).filter Nat.Prime,p) := by decide +kernel
+  omega
+
+/-- In every level-34 witness up to the known record upper bound, the odd
+side has at most 21 distinct prime factors. This eliminates an entire
+parity split beyond the ordinary single-side primorial estimate. -/
+theorem level34_odd_side_at_most_21 {m : ℕ} (pos : 1≤m) (within : m≤167794296636709341357863056769894)
+    (many : 34≤(m*(m+1)).primeFactors.card) :
+    (m%2=1 → m.primeFactors.card≤21) ∧ ((m+1)%2=1 → (m+1).primeFactors.card≤21) := by
+  have union := Finset.card_union_le m.primeFactors (m+1).primeFactors
+  rw [←Nat.primeFactors_mul (by omega : m≠0) (by omega : m+1≠0)] at union
+  constructor
+  · intro odd
+    by_contra! over
+    have maxCard := odd_card_at_most_22 odd (by omega)
+    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) over).2
+    omega
+  · intro odd
+    by_contra! over
+    have maxCard := odd_card_at_most_22 odd (by omega)
+    have fewer := (every_odd_extreme_has_sparse_neighbours odd (by omega) over).1
+    rw [Nat.add_sub_cancel] at fewer
+    omega
+
+#print axioms level34_odd_side_at_most_21
+
 #print axioms odd22_in_nine
 #print axioms every_odd_extreme_has_sparse_neighbours
 end WilsonCRT
