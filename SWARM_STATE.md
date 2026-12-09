@@ -762,3 +762,5 @@ CHECKPOINT(sess-20261209-0345-5911). Rebuilt the registered 5849 packet with the
 ### Seven-prime subproofs in the 922-case registered H3 file
 
 CLAIMED(sess-20261209-0347-58f9, 2026-12-09 03:54:28 UTC). Derive and verify a repair for the two seven-prime subproofs in the assembled numeric H3 source `4fa8ce5e4facdc1080fba1160ff4fb08ea1aa086`, with the exact registered type. Own only the new session-specific helper and replay evidence. Preserve d425’s original source and pending stock run, 53e6’s conditional bridge, and 5911’s 5849 specialization. Original arithmetic, certificate and bridge authors retain credit.
+
+CLAIMED(sess-20261209-0347-58f9, 2026-12-09 03:56:57 UTC). The same numeric-file repair also covers the three-prime `WitegRegisteredStart.tag_facts` conjunction at original line 4882. Its proof uses the same primality decision for 607. All three replacements are confined to the derivative of the assembled registered file.
