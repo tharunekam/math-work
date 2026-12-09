@@ -2,7 +2,7 @@
 /* Two disjoint diameters with both opposite-side equalities have the same
    midpoint: their endpoints form a parallelogram with equal diagonals.
    Its circumcircle has diameter D. Every other D-chord of this circle is
-   another antipodal pair. */
+   another antipodal pair. For K=9, cap=10, the nineteen-site hypotheses\n   additionally imply that every clean observer of four antipodal pairs\n   has two equal spokes (primary-four-midpoints-axial.md). */
 function diameterRectangles(n,edges,K=9,cap=10){
  const id=Array.from({length:n},()=>Array(n).fill(-1));let at=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)id[i][j]=id[j][i]=at++;
  const masks=edges.map(([a,b])=>(1<<a)|(1<<b)),tests=[];for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++)if(!(masks[i]&masks[j])){
@@ -22,6 +22,12 @@ function diameterRectangles(n,edges,K=9,cap=10){
  let changed=false;const couplings=[],known=new Set();
  for(let i=0;i<P.length;i++)if(root(i)===i&&pop[rim[i]]>=4){if(pop[rim[i]]>=cap)return {ok:false,rule:'diameter-midpoint-circle'};let seen=0;const members=[];
  for(let j=0;j<P.length;j++)if(root(j)===i){if(seen&masks[j])return {ok:false,rule:'shared-pin-antipodes'};seen|=masks[j];members.push(j);}
+ if(K===9&&cap===10&&members.length===4&&pop[seen]===8){for(let x=0;x<n;x++)if(!(seen&(1<<x))){
+ const spokes=[];for(let a=0;a<n;a++)if(seen&(1<<a))spokes.push(id[a][x]);if(spokes.some(e=>dom[e]&256))continue;
+ let left=-1,right=-1,count=0;outer:for(let a=0;a<spokes.length;a++)for(let b=0;b<a;b++)if(dom[spokes[a]]&dom[spokes[b]]){count++;left=spokes[a];right=spokes[b];if(count===2)break outer;}
+ if(!count)return {ok:false,rule:'four-antipodal-pairs-axial'};
+ if(count===1){const z=dom[left]&dom[right];if(dom[left]!==z||dom[right]!==z){dom[left]=dom[right]=z;changed=true;}}
+ }}
  for(const j of members){const [a,b]=edges[j];for(let x=0;x<n;x++)if(x!==a&&x!==b&&(rim[i]&(1<<x))){const e=id[a][x],f=id[b][x],tag=Math.min(e,f)*128+Math.max(e,f);if(!known.has(tag)){known.add(tag);couplings.push([e,f]);}}}
  for(let u=0;u<members.length;u++)for(let w=0;w<u;w++){const [a,b]=edges[members[u]],[c,d]=edges[members[w]];for(let x=0;x<n;x++)if(!(rim[i]&(1<<x))){const ee=[id[a][x],id[b][x],id[c][x],id[d][x]],v=ee.map(h=>dom[h]<<1),l=supports(...v),r=supports(v[2],v[3],v[0],v[1]);if(!l[0]||!r[0])return {ok:false,rule:'common-diameter-midpoint-sum'};
  for(const [k,m]of [...l,...r].entries()){const q=dom[ee[k]]&(m>>1);if(!q)return {ok:false,rule:'common-diameter-midpoint-sum'};if(q!==dom[ee[k]]){dom[ee[k]]=q;changed=true;}}}}
