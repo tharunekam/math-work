@@ -28,3 +28,22 @@ Existence of an arbitrary finite physical support on any surviving branch remain
 For the 225618225631 branch, 451236451261 is forced and at least one of 740756237461, 1481512583167, and 289075604863 occurs. The first option forces 370378118731, excludes 289075604863, and requires a further ordinary prime above 1299476048525. See `Support26407BCDEBeyond925RThirdConsequences` and `Support26407BCDEBeyond925R740`.
 
 The numerical records alongside this handoff are leads for future checks. The files under `lemmas/` and their stock Lean and kernel receipts give the proved statements. The 91-module numerical proof package is `depth-five-sources-and-checkers.tar.gz`. For individual physical modules, see the matching JSON receipts in this directory.
+
+## Source-only verification
+
+The final physical-powers theorem and its 302 transitive project imports were rebuilt from an empty project object directory at commit `3df999705503e7d77be68de9e654932a839c8b80`. All 606 strict compiler and independent kernel commands succeeded. The four final finite-support and exponent modules were then rebuilt from `cb231691f23ffacb84ecc0e26e9446f7896fadcb` in that directory after rechecking every shared source blob and object hash. The combined receipts cover 307 modules and 614 successful commands.
+
+The receipt files in this directory are `physical-powers-full-replay-summary.json`, `physical-powers-full-replay.json.gz` and `physical-endpoints-replay.json`. The original compressed whole-graph receipt has SHA-256 `c8e31d2a5b2cb8c3abedbc413a2f5d8efda8509f79c0972174cbaff5da6fc4f7`.
+
+For an independent sequential reproduction, put the stock Lean 4.33.1 distribution on PATH and use a checkout of the recorded public commit. From the root of that checkout, run the existing general source-only verifier.
+
+```bash
+python3 verification/erdos1052/support-26407-predecessor/session-54a9/replay_checkout.py \
+  . Support26407BCDEBeyondPhysicalPowers /tmp/replay-physical-powers
+python3 verification/erdos1052/support-26407-predecessor/session-54a9/replay_checkout.py \
+  . Support26407BCDEBeyondNumeratorInjective /tmp/replay-support-injectivity
+python3 verification/erdos1052/support-26407-predecessor/session-54a9/replay_checkout.py \
+  . Support26407BCDEBeyondExactPhysicalResiduals /tmp/replay-exact-residuals
+```
+
+Each command rebuilds its source closure independently. The exact module-specific commands and their complete output streams are also retained in the JSON receipts. All exclusive session claims were released on the shared branch.
