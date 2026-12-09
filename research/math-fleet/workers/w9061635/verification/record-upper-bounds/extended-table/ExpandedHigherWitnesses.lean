@@ -32,27 +32,27 @@ theorem upper_exact_31 :
 #print axioms upper_exact_31
 
 theorem upper_exact_33 :
-    let m : ℕ := 1795967816867134478998624752635
+    let m : ℕ := 1607359864908099906562089367950
     (m*(m+1)).primeFactors.card=33 ∧ a 33≤m ∧ base 33≤m+1 := by
-  let m : ℕ := 1795967816867134478998624752635
-  let L : Finset ℕ := {5,7,11,19,31,37,61,67,73,79,113,137,163,461,617,12653}
-  let R : Finset ℕ := {2,3,13,17,23,29,41,43,53,71,89,97,101,103,151,167,67577}
+  let m : ℕ := 1607359864908099906562089367950
+  let L : Finset ℕ := {2,3,5,7,23,29,41,43,59,73,83,101,107,127,131,181,317,353}
+  let R : Finset ℕ := {11,13,17,19,31,47,53,61,67,79,103,179,313,383,1567}
   have left : m.primeFactors=L :=
-    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+    factors_with_excess (e:=5) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   have right : (m+1).primeFactors=R :=
-    factors_with_excess (e:=2) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+    factors_with_excess (e:=403) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
 
 #print axioms upper_exact_33
 
 theorem upper_exact_34 :
-    let m : ℕ := 35516659231848431785222277597394
+    let m : ℕ := 20261534636809373880323169849030
     (m*(m+1)).primeFactors.card=34 ∧ a 34≤m ∧ base 34≤m+1 := by
-  let m : ℕ := 35516659231848431785222277597394
-  let L : Finset ℕ := {2,3,7,11,13,23,29,31,37,41,89,97,409,541,761,2053,7019}
-  let R : Finset ℕ := {5,17,19,43,47,53,59,61,71,79,83,103,107,149,151,331,1493}
+  let m : ℕ := 20261534636809373880323169849030
+  let L : Finset ℕ := {2,3,5,7,11,13,17,23,29,31,37,41,53,67,73,83,97,107,109,227,229}
+  let R : Finset ℕ := {19,47,59,71,79,89,113,179,271,509,761,2381,152381}
   have left : m.primeFactors=L :=
-    factors_with_excess (e:=9) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   have right : (m+1).primeFactors=R :=
     factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)

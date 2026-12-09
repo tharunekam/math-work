@@ -15,13 +15,13 @@ theorem count_below_31_witness {m : ℕ} (pos : 1≤m) (small : m≤257355498775
 
 #print axioms count_below_31_witness
 
-theorem count_below_33_witness {m : ℕ} (pos : 1≤m) (small : m≤1795967816867134478998624752635) :
+theorem count_below_33_witness {m : ℕ} (pos : 1≤m) (small : m≤1607359864908099906562089367950) :
     (m*(m+1)).primeFactors.card<37 :=
   WilsonCRT.no_count_before_prime_prefix (t:=157) (by decide +kernel) (by decide +kernel) pos small
 
 #print axioms count_below_33_witness
 
-theorem count_below_34_witness {m : ℕ} (pos : 1≤m) (small : m≤35516659231848431785222277597394) :
+theorem count_below_34_witness {m : ℕ} (pos : 1≤m) (small : m≤20261534636809373880323169849030) :
     (m*(m+1)).primeFactors.card<38 :=
   WilsonCRT.no_count_before_prime_prefix (t:=163) (by decide +kernel) (by decide +kernel) pos small
 
