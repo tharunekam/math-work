@@ -1,0 +1,83 @@
+name: Verify the exact six-mask relabeling for Erdős 19 on twelve supported points
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths: [.github/workflows/w9061632-e19-six-model.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0595eae48006f27e9c758c871f1eee7919047acb
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061632/research/AbstractPencilChart.lean
+            /research/math-fleet/workers/w9061632/research/SixSupport12Hub.lean
+            /research/math-fleet/workers/w9061632/research/SixSupport12Tips.lean
+            /research/math-fleet/workers/w9061632/research/SixPencilRelabel.lean
+            /research/math-fleet/workers/w9061632/research/SixSupport12Model.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Bind the original source
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 0595eae48006f27e9c758c871f1eee7919047acb
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/AbstractPencilChart.lean)" = 62fd438101489bb32abc0ff801529c6f0c34f830
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/SixSupport12Hub.lean)" = a563008347ce56802c788000d55aed75c839b89c
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/SixSupport12Tips.lean)" = a1f90019b22fe4a961fe27a3f64d3808ca8ec9f4
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/SixPencilRelabel.lean)" = 9d5bea0aa8ba6cd128bb9e25b8d8bbfe192a4eb2
+          test "$(git -C worker rev-parse HEAD:research/math-fleet/workers/w9061632/research/SixSupport12Model.lean)" = d2189983e015359c10469357ad74d747346f3387
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Kernel-check the five original modules in dependency order
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd mathlib
+          lake exe cache get Mathlib/Data/Finset/Powerset.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Data/Fintype/EquivFin.lean Mathlib/Logic/Equiv/Basic.lean Mathlib/Data/Finset/BooleanAlgebra.lean
+          for m in AbstractPencilChart SixSupport12Hub SixSupport12Tips SixPencilRelabel SixSupport12Model; do
+            cp "$GITHUB_WORKSPACE/worker/research/math-fleet/workers/w9061632/research/$m.lean" "$m.lean"
+            lake env lean -o ".lake/build/lib/lean/$m.olean" "$m.lean" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/$m.log"
+          done
+          cd "$GITHUB_WORKSPACE/evidence"
+          grep -F 'E19Twelve.six_to_masks' SixSupport12Model.log
+          grep -F 'E19Twelve.relabel_six_pencil' SixPencilRelabel.log
+          grep -F 'E19Twelve.transversal_coordinates' SixSupport12Tips.log
+          grep -F 'E19Twelve.six_line_sizes' SixSupport12Hub.log
+          grep -F 'E19Twelve.standardPencilGeometry' AbstractPencilChart.log
+          if grep -E 'sorryAx|Lean.trustCompiler|Lean.ofReduceBool' *.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-support-twelve-six-mask-model-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
