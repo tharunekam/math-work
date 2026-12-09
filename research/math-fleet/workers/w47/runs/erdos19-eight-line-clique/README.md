@@ -47,3 +47,9 @@ The search accepted 25,157 seven-line extensions and produced **142,075 distinct
 ## Exact coloring of the rank-eight examples
 
 All 13,411 lines of the 239 completions were independently checked against explicit color assignments from W9061633. Eight completions have a ten-coloring and a point of degree ten. The remaining 231 have an eleven-coloring and a point of degree eleven. In each case the star of the witness point forces the matching lower bound. The tables were converted to W9061618's packed kernel input order and the Lean sources construct actual optimal coloring functions on the finite set of line masks. The source archives and numerical readbacks are named in `239-exact-color-tables.json`.
+
+## Native proof data for the marked search
+
+The sixteen Lean witness modules cover all 907 six-line bases that leave enough room and loss for two more large lines. Each of the 142,075 emitted geometries carries a 32-bit witness identifying one of the 239 models and an explicit ordering of all eight of its lines. Reconstructing the thirteen incidence columns from that witness and comparing their sorted values checks the isomorphism exactly. No digest is used in the mathematical equality. The independent byte digest of the ordered tags is `f6327bd510380d0ca728a6777f702219751f62ebc059a3f20658758c91c1d066`. Run `node verify-marked-color-witnesses.cjs` to regenerate and compare every stored Lean row.
+
+`EightFiniteForms.lean` proves soundness of the decoding and `EightAllWitnesses.lean` requests a kernel proof that every emitted geometry has a valid witness. The separate physical-input coverage files justify selecting at most one point from each nonzero old type and enumerate the two successive extensions of any six-clique. The final end-to-end connection to the registered theorem remains under development.
