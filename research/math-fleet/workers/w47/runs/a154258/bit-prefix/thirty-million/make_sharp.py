@@ -70,10 +70,14 @@ if __name__=='__main__':
     import argparse
     opts=argparse.ArgumentParser()
     opts.add_argument('output',type=Path)
-    opts.add_argument('--short-extremum', action='store_true', help='Check the earlier optimal shift at n=3527890.')
+    targets=opts.add_mutually_exclusive_group()
+    targets.add_argument('--short-extremum', action='store_true', help='Check the earlier optimal shift at n=3527890.')
+    targets.add_argument('--middle-extremum', action='store_true', help='Check the first input requiring shift 188497.')
     args=opts.parse_args()
     point, budget = (3527890,121397) if args.short_extremum else (17582216,196443)
     stem = 'Short' if args.short_extremum else 'Sharp'
+    if args.middle_extremum:
+        point,budget,stem = 10364108,188497,'Middle'
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
     fib=[0,1]
@@ -103,10 +107,10 @@ instance (s t : Nat) : Decidable (proper s t) := by unfold proper; infer_instanc
     proof='theorem proper_divisor (s : Fin 28) (t : Fin 15) : proper s.val t.val := by\n  obtain ⟨k,lt⟩ := s\n  match k,lt with\n'+leaf+'  | m+28,h => omega\n'
     sources['SharpLower']=''.join(f'import SharpRows{a:02}\n' for a in range(0,28,2))+'namespace A154258.SegmentedPrimeCover.Sharp\nopen A154258.Bits\n'+proof+MONOTONICITY+LOWER_BOUND+'#print axioms least_shift_at_17582216\nend A154258.SegmentedPrimeCover.Sharp\n'
     sources['SharpWitness']='import Checked17504001\nimport TranslatedCore\nnamespace A154258.SegmentedPrimeCover\n'+ATTAINMENT+'#print axioms attained_prime_17385773\n#print axioms attained_17582216\nend A154258.SegmentedPrimeCover\n'
-    if args.short_extremum:
+    if stem != 'Sharp':
         del sources['SharpWitness']
     for name,source in sources.items():
-        if args.short_extremum:
+        if stem != 'Sharp':
             source=source.replace('Sharp',stem).replace('17582216',str(point)).replace('196443',str(budget))
             name=name.replace('Sharp',stem)
         (out/(name+'.lean')).write_bytes(public_source(source).encode('utf-8'))
