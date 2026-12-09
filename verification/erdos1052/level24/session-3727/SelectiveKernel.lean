@@ -1,0 +1,113 @@
+import Lean.CoreM
+import Lean.Replay
+import Lean.Util.FoldConsts
+import Lean.Util.CollectAxioms
+
+open Lean
+
+abbrev Decls := Std.HashMap Name ConstantInfo
+
+/-- Use the most private genuine artifact, including proof bodies, as in LeanChecker. -/
+unsafe def readDecls (file : System.FilePath) : IO (ModuleData × Decls) := do
+  let mut files := #[file]
+  let server := OLeanLevel.server.adjustFileName file
+  if ← server.pathExists then
+    files := files.push server
+    let priv := OLeanLevel.private.adjustFileName file
+    if ← priv.pathExists then files := files.push priv
+  let parts ← readModuleDataParts files
+  let some (data, _) := parts.back? | throw <| IO.userError "empty original module"
+  let some (first, _) := parts[0]? | throw <| IO.userError "missing exported module part"
+  let mut decls : Decls := {}
+  for n in data.constNames, ci in data.constants do
+    unless n == ci.name do throw <| IO.userError s!"misnamed constant: {n}"
+    decls := decls.insert n ci
+  return (first, decls)
+
+
+/-- Hints select files only. All ConstantInfos are read from the actual pinned artifacts. -/
+structure DataCache where
+  hints : Std.HashMap String String := {}
+  mods : Std.HashSet String := {}
+  loaded : Std.HashSet String := {}
+  pool : Decls := {}
+  selected : Decls := {}
+  seen : NameSet := {}
+  external : Nat := 0
+
+def ownerHints (s : DataCache) (n : Name) : List String := Id.run do
+  let original := n.toString
+  let mut prefixName := n
+  let mut choices : List String := []
+  while prefixName != .anonymous do
+    if let some hint := s.hints[prefixName.toString]? then choices := choices ++ [hint]
+    prefixName := prefixName.getPrefix
+  if original.startsWith "_private." then
+    let mut path := ""
+    for field in (original.splitOn ".").drop 1 do
+      path := if path.isEmpty then field else path ++ "." ++ field
+      if s.mods.contains path then choices := path :: choices
+  return choices.eraseDups
+
+unsafe def selectActual (env : Environment) (starting : List Name) (initial : DataCache) : IO DataCache := do
+  let mut s := initial
+  let mut todo := starting
+  while !todo.isEmpty do
+    let some n := todo.head? | break
+    todo := todo.drop 1
+    if s.seen.contains n then continue
+    s := {s with seen := s.seen.insert n}
+    if (env.toKernelEnv.find? n).isSome then continue
+    if !s.pool.contains n then
+      for owner in ownerHints s n do
+        if !s.loaded.contains owner then
+          let status ← IO.FS.readFile "/proc/self/status"
+          let mem := ((status.splitOn "\n").find? (·.startsWith "VmRSS:")).getD ""
+          let kb := (((mem.splitOn ":").getD 1 "").trimAscii.toString.splitOn " ").head?.bind String.toNat?
+          if kb.any (· > 650000) then throw <| IO.userError s!"resident memory budget {mem}, owners {s.loaded.size}, selected {s.selected.size}"
+          if s.loaded.size % 50 == 0 then IO.println s!"owner {s.loaded.size}, closure {s.selected.size}, {mem}"
+          if s.loaded.size ≥ 430 then throw <| IO.userError s!"owner limit 430 before {n}, selected {s.selected.size}"
+          let (_, contents) ← readDecls (← findOLean owner.toName)
+          let pool := contents.toList.foldl (fun m (x,ci) => m.insert x ci) s.pool
+          s := {s with pool, loaded := s.loaded.insert owner}
+        if s.pool.contains n then break
+    let some ci := s.pool[n]? | throw <| IO.userError s!"missing authentic constant {n}, hints {ownerHints s n}, selected {s.selected.size}, files {s.loaded.size}"
+    if ci.isUnsafe || ci.isPartial then throw <| IO.userError s!"unsafe/partial dependency {n}"
+    if ci matches .axiomInfo _ then throw <| IO.userError s!"unapproved additional axiom {n}"
+    if s.selected.size ≥ 14000 then throw <| IO.userError s!"declaration limit, near {n}"
+    s := {s with selected := s.selected.insert n ci}
+    todo := ci.getUsedConstantsAsSet.toList ++ todo
+    match ci with
+    | .inductInfo v =>
+      todo := v.all ++ v.ctors ++ (v.all.map (· ++ `rec)) ++ todo
+    | .ctorInfo v => todo := v.induct :: todo
+    | .recInfo v => todo := v.all ++ todo
+    | _ => pure ()
+  return s
+
+unsafe def main (args : List String) : IO Unit := do
+  let ownership :: modules :: files :: targets := args | throw <| IO.userError "arguments expected"
+  initSearchPath (← findSysroot)
+  let mut s : DataCache := {}
+  for line in (← IO.FS.readFile ownership).splitOn "\n" do
+    if let [moduleName, n] := line.splitOn "\t" then
+      s := {s with hints := s.hints.insert n moduleName}
+  for line in (← IO.FS.readFile modules).splitOn "\n" do
+    s := {s with mods := s.mods.insert line}
+  for file in files.splitOn "," do
+    let (_, contents) ← readDecls file
+    s := {s with pool := contents.toList.foldl (fun m (n,c) => m.insert n c) s.pool}
+  let imports : Array Import := #[{module := `Init}]
+  let (_, raw) ← importModulesCore imports |>.run
+  let env ← finalizeImport raw imports {} 0 false false (isModule := true)
+  IO.println s!"baseline Init imports {env.header.moduleNames.size}, hints {s.hints.size}, primary object declarations {s.pool.size}"
+  for target in targets do
+    s ← selectActual env [target.toName] s
+    IO.println s!"closure after {target}: selected={s.selected.size} actual owner files={s.loaded.size}"
+  let checked ← env.replay s.selected
+  for target in targets do
+    unless (checked.toKernelEnv.find? target.toName).isSome do throw <| IO.userError s!"missing replay result {target}"
+    let axioms ← (collectAxioms (m := CoreM) target.toName).toIO' {fileName := "selective", fileMap := default} {env := checked}
+    unless axioms.all (#[``propext, ``Classical.choice, ``Quot.sound].contains ·) do throw <| IO.userError s!"unexpected axioms {target} {axioms}"
+    IO.println s!"genuine kernel replay {target}: {axioms}"
+  IO.println "all selected original proof bodies and definitions replayed in pinned kernel"
