@@ -27,7 +27,7 @@ theorem total_count (xs : List Nat) (bounded : ∀v∈xs,v<5) :
     have small:=bounded v (by simp)
     have casesV : v=0 ∨ v=1 ∨ v=2 ∨ v=3 ∨ v=4 := by omega
     rcases casesV with rfl|rfl|rfl|rfl|rfl <;>
-      simp [total,counts,List.count_cons] at rest ⊢ <;> omega
+      simp [total,counts,show (0 : Fin 5).val=0 from rfl,show (1 : Fin 5).val=1 from rfl,show (2 : Fin 5).val=2 from rfl,show (3 : Fin 5).val=3 from rfl,show (4 : Fin 5).val=4 from rfl] at rest ⊢ <;> omega
 
 theorem total_chart {A} (q : Chart A) (es : List (Fin 11 × Fin 11)) :
     total (counts (q.hues es))=es.length := by
