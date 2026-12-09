@@ -374,6 +374,7 @@ def H3 : Prop :=
   ∀ F : Fam, Linear F → (F.biUnion id).card = 12 → F.card = 11 →
     (∀ b ∈ F, b.card = 3) → Critical F → Color (completion F) 13
 
+set_option maxHeartbeats 4000000 in
 theorem main : H1 → H2 → H3 → OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H3 := by
   classical
   intro classify extend last L minimum linear cover _ size _ upper maxLine bad support
@@ -396,10 +397,14 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_
       intro b hb
       obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hb
       exact Finset.mem_image.mpr ⟨a,sub ha,rfl⟩
-    apply E19SupportTwelve.pull_completion e L minimum linear
-    exact extend ((fun (e : Equiv.Perm (Fin 13)) (S : (Finset (Finset (Fin 13)))) => S.image fun b => b.map e.toEmbedding) e F) (E19SupportTwelve.move_feasible e F good)
-      ((E19SupportTwelve.move_support e F).trans supportF)
-      ((E19SupportTwelve.move_card e F).le.trans cardF) ⟨(fun (e : Equiv.Perm (Fin 13)) (S : (Finset (Finset (Fin 13)))) => S.image fun b => b.map e.toEmbedding) e C,mapped,normal,uncolored,shape⟩
+    let movedF := F.image (fun a => a.map e.toEmbedding)
+    let movedC := C.image (fun a => a.map e.toEmbedding)
+    have movedGood := E19SupportTwelve.move_feasible e F good
+    have movedTwelve := (E19SupportTwelve.move_support e F).trans supportF
+    have movedCount := (E19SupportTwelve.move_card e F).le.trans cardF
+    have completed := extend movedF movedGood movedTwelve movedCount
+      ⟨movedC,mapped,normal,uncolored,shape⟩
+    exact E19SupportTwelve.pull_completion e L minimum linear completed
   · have eleven : F.card = 11 := by omega
     have same : C = F := Finset.eq_of_subset_of_card_le sub (by omega)
     have critF : (fun S : (Finset (Finset (Fin 13))) => ¬ (fun (S : (Finset (Finset (Fin 13)))) (k : ℕ) => ∃ c : S → Fin k, ∀ a b : S, a ≠ b → (a.val ∩ b.val).Nonempty → c a ≠ c b) S 5 ∧ ∀ b ∈ S, (fun (S : (Finset (Finset (Fin 13)))) (k : ℕ) => ∃ c : S → Fin k, ∀ a b : S, a ≠ b → (a.val ∩ b.val).Nonempty → c a ≠ c b) (S.erase b) 5) F := same ▸ crit
