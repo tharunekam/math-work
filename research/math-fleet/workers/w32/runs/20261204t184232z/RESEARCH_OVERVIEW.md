@@ -1,5 +1,7 @@
 # Erdos661 / w32: research and verification map
 
+**Generation 94 (2026-12-09):** [triple radial polynomial](research/continuations/lts-w32-20261209t125530z/TRIPLE-RIGIDITY.md) and [pin-only modular cancellation](research/continuations/lts-w32-20261209t125530z/PIN-ONLY-OBSTRUCTION.md) exclude multiple-label overlaps in the strict exact single-orientation row-column model. [Positive full-erasure construction](research/continuations/lts-w32-20261209t125530z/ERASURE-CONSTRUCTION.md) realizes actual two-label overlaps and balanced complete palettes outside that strict model; 71 chosen witnesses independently replayed. The increased radius and finite prime mass prevent an asymptotic conclusion. The latest kernel-verified checkpoint remains 496 declarations, research-only run 47938362703; 501-declaration run 48256261168 is queued. See generation 94 CHECKPOINT.json for exact commits, source files and receipts. The balanced root is open.
+
 Last updated 2026-12-05T00:55:49Z.
 Worker `research/math-fleet/w32` holds `Erdos661.erdos_661` with status `IN_PROGRESS` and one remaining hole in the canonical root.
 
