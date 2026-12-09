@@ -101,7 +101,7 @@ private theorem trace_weight_sum (A r s v z₁ z₂ a b : K)
   have difference : z₁ - z₂ ≠ 0 := sub_ne_zero.mpr distinct
   have reverse : z₂ - z₁ ≠ 0 := sub_ne_zero.mpr distinct.symm
   field_simp [two, abscissa_nonzero, ordinate_nonzero, difference, reverse]
-  <;> ring
+  ring
 
 theorem constant_form_trace (A r s v z₁ z₂ : K)
     (two : (2 : K) ≠ 0) (abscissa_nonzero : s ≠ 0)
@@ -118,7 +118,6 @@ theorem constant_form_trace (A r s v z₁ z₂ : K)
         (2 * s ^ 2 * v * (z₁ - z₂)) := by rw [denominator_difference]
     _ = (1 - r) / (2 * v) := by
       field_simp [two, abscissa_nonzero, ordinate_nonzero, difference]
-      <;> ring
 
 theorem linear_form_trace (A r s v z₁ z₂ : K)
     (two : (2 : K) ≠ 0) (square_root : r ^ 2 = 5)
@@ -137,7 +136,6 @@ theorem linear_form_trace (A r s v z₁ z₂ : K)
       rw [weighted_denominator_difference A r s v z₁ z₂ two square_root vieta]
     _ = (1 + r) * s / (2 * v) := by
       field_simp [two, abscissa_nonzero, ordinate_nonzero, difference]
-      <;> ring
 
 end FieldIdentities
 
