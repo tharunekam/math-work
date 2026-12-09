@@ -4,6 +4,8 @@ import Mathlib.Tactic.Ring
 
 /-! Transfer the finite integral rotation certificate to the actual real Euler interval. -/
 
+set_option exponentiation.threshold 761
+
 namespace Erdos1052.Prime41LogEnclosures
 open CertifiedLogRotation
 

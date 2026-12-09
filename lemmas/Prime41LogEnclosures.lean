@@ -32,4 +32,8 @@ theorem cell_cap :
   log_cell_of_powers (a := 100006) (b := 100000) (s := S) (k := W) (by decide)
     (by decide) pow_cell_cap.1 pow_cell_cap.2
 
+#print axioms cell_41
+#print axioms cell_5
+#print axioms cell_cap
+
 end Erdos1052.Prime41LogEnclosures
