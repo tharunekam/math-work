@@ -1,0 +1,100 @@
+{
+  "modulusLimit": 3000,
+  "componentChecks": 6846,
+  "collapsedModuli": 519,
+  "examples": [
+    {
+      "modulus": 8,
+      "rank": 6,
+      "stepRank": 1,
+      "secondary": 6,
+      "collapsed": false
+    },
+    {
+      "modulus": 16,
+      "rank": 12,
+      "stepRank": 2,
+      "secondary": 2,
+      "collapsed": true
+    },
+    {
+      "modulus": 24,
+      "rank": 12,
+      "stepRank": 2,
+      "secondary": 2,
+      "collapsed": true
+    },
+    {
+      "modulus": 32,
+      "rank": 24,
+      "stepRank": 4,
+      "secondary": 2,
+      "collapsed": true
+    },
+    {
+      "modulus": 40,
+      "rank": 30,
+      "stepRank": 5,
+      "secondary": 38,
+      "collapsed": false
+    },
+    {
+      "modulus": 80,
+      "rank": 60,
+      "stepRank": 10,
+      "secondary": 2,
+      "collapsed": true
+    },
+    {
+      "modulus": 112,
+      "rank": 24,
+      "stepRank": 4,
+      "secondary": 98,
+      "collapsed": false
+    },
+    {
+      "modulus": 144,
+      "rank": 12,
+      "stepRank": 2,
+      "secondary": 98,
+      "collapsed": false
+    },
+    {
+      "modulus": 288,
+      "rank": 24,
+      "stepRank": 4,
+      "secondary": 2,
+      "collapsed": true
+    }
+  ],
+  "arithmetic": "All indices, modular products, ranks, and loop bounds are exact JavaScript integers for limit 3000.",
+  "recordedAt": "2026-12-09 07:46:39 UTC",
+  "sourceSha256": "4467c91a0cd192d1c88e861cb3fd4cccbdcf060999bf95ba9ced53d7d354b9c8",
+  "review": {
+    "checkedAt": "2026-12-09 07:41:21 UTC",
+    "sourceCommit": "98aa4134564dcde8ae49a9891d7394ae6f88ec56",
+    "nativeRun": 48242280092,
+    "mathematicalChecks": [
+      "The zero rank follows from a positive period and strong divisibility via gcd.",
+      "The six-step rank is r/gcd(r,6).",
+      "For M dividing F_(6T), Cassini gives the square-one shift multiplier and offset period 2T.",
+      "The two phase anchors are 2T-2 and 3T-2, including T=1.",
+      "At prime modulus, the half-index divisor separates x=2*(-1)^k and 5*x=-14*(-1)^k.",
+      "For prime q>=5, the two attainable classes are distinct since q divides neither4nor24."
+    ],
+    "pinnedApiChecks": {
+      "leanCore": "v4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "confirmedNames": [
+        "Nat.div_gcd_pos_of_pos_left",
+        "Nat.dvd_gcd_mul_iff_dvd_mul",
+        "Nat.fib_add",
+        "Nat.fib_gcd",
+        "Nat.fib_dvd"
+      ]
+    },
+    "proofChanges": 0,
+    "status": "Native acceptance pending"
+  },
+  "formalStatus": "The prerequisite composite and prime rank sources await native run48242280092. The compatibility deduction is written mathematics with an independent finite replay. No new upstream submission was created."
+}
