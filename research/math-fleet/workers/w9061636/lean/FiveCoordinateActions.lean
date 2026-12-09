@@ -111,6 +111,23 @@ theorem five_curve_tame_square {k : Type*} [Field k] [CharP k 5]
   ext <;> simp [tameReflect,curveSubst,substPoly,Polynomial.mul_comp,hcomp]
   <;> linear_combination f.im*hi'
 
+theorem tameReflect_four {k : Type*} [Field k] [CharP k 5]
+    (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) (f : CurveRing c) :
+    let Q := tameReflect c r i hr hi
+    Q (Q (Q (Q f)))=f := by
+  dsimp only
+  rw [five_curve_tame_square,five_curve_tame_square]
+  ext <;> simp
+
+theorem tameReflect_injective {k : Type*} [Field k] [CharP k 5]
+    (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) :
+    Function.Injective (tameReflect c r i hr hi) := by
+  intro a b h
+  let Q := tameReflect c r i hr hi
+  calc a = Q (Q (Q (Q a))) := (tameReflect_four c r i hr hi a).symm
+       _ = Q (Q (Q (Q b))) := congrArg (fun v => Q (Q (Q v))) h
+       _ = b := tameReflect_four c r i hr hi b
+
 #print axioms curveSubst
 #print axioms five_curve_reverse
 #print axioms five_curve_tame_square
