@@ -1,0 +1,60 @@
+{
+  "session": "sess-20261208-2219-d425",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pure_single_file": {
+    "file": "PureNumericDefault.lean",
+    "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+    "bytes": 350975,
+    "scope": "conditional soundness of the full numeric row verifier"
+  },
+  "registered": {
+    "sha256": "e983c31d9538c6a8c6d4d640e33eef5224bc7ae54e11cfdc6f7bc44cb5ee33d5",
+    "bytes": 497289,
+    "exact_type": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3",
+    "status": "static lint passed; full stock theorem checker is outstanding"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M1200",
+        "-s",
+        "65536",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PureNumericDefault.olean",
+        "PureNumericDefault.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 20.041
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PureNumericDefault"
+      ],
+      "exit": 0,
+      "stdout": "replaying PureNumericDefault\n",
+      "stderr": "",
+      "seconds": 6.926
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M950",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "AuditNumeric.lean"
+      ],
+      "exit": 0,
+      "stdout": "'WitegNumericInstructions.finish' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
