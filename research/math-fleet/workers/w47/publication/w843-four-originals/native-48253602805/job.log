@@ -1,0 +1,1599 @@
+﻿2026-12-09T13:18:01.6485790Z Current runner version: '2.338.2'
+2026-12-09T13:18:01.6502660Z ##[group]Runner Image Provisioner
+2026-12-09T13:18:01.6503250Z Hosted Compute Agent
+2026-12-09T13:18:01.6503640Z Version: 20261111.635
+2026-12-09T13:18:01.6504050Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T13:18:01.6504520Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T13:18:01.6504960Z Worker ID: {277f3f56-81fe-4871-875a-7f5a284a9455}
+2026-12-09T13:18:01.6505400Z Region: westus
+2026-12-09T13:18:01.6505840Z Cloud: MacCloud
+2026-12-09T13:18:01.6506210Z ##[endgroup]
+2026-12-09T13:18:01.6507110Z ##[group]Operating System
+2026-12-09T13:18:01.6507540Z macOS
+2026-12-09T13:18:01.6507920Z 26.7.2
+2026-12-09T13:18:01.6508250Z 25G332
+2026-12-09T13:18:01.6508670Z ##[endgroup]
+2026-12-09T13:18:01.6509010Z ##[group]Runner Image
+2026-12-09T13:18:01.6509430Z Image: macos-26-arm64
+2026-12-09T13:18:01.6509850Z Version: 20261130.0538.1
+2026-12-09T13:18:01.6510860Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+2026-12-09T13:18:01.6512010Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+2026-12-09T13:18:01.6513110Z ##[endgroup]
+2026-12-09T13:18:01.6514020Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T13:18:01.6515720Z Actions: read
+2026-12-09T13:18:01.6516100Z Contents: read
+2026-12-09T13:18:01.6516460Z Metadata: read
+2026-12-09T13:18:01.6517650Z ##[endgroup]
+2026-12-09T13:18:01.6522870Z Secret source: Actions
+2026-12-09T13:18:01.6524550Z Cache mode: write
+2026-12-09T13:18:01.6525790Z Prepare workflow directory
+2026-12-09T13:18:01.6941450Z Prepare all required actions
+2026-12-09T13:18:01.7038570Z Getting action download info
+2026-12-09T13:18:02.2376940Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T13:18:03.3279550Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T13:18:03.4218590Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T13:18:03.7477580Z Complete job name: stock
+2026-12-09T13:18:03.8291140Z ##[group]Run cat > "$RUNNER_TEMP/read-filing.py" <<'PY'
+2026-12-09T13:18:03.8292530Z [36;1mcat > "$RUNNER_TEMP/read-filing.py" <<'PY'[0m
+2026-12-09T13:18:03.8293480Z [36;1mfrom datetime import datetime, timezone[0m
+2026-12-09T13:18:03.8294380Z [36;1mfrom hashlib import sha256[0m
+2026-12-09T13:18:03.8295210Z [36;1mfrom pathlib import Path[0m
+2026-12-09T13:18:03.8296090Z [36;1mfrom urllib.parse import urlencode[0m
+2026-12-09T13:18:03.8296980Z [36;1mfrom urllib.request import Request, urlopen[0m
+2026-12-09T13:18:03.8298400Z [36;1mimport json, sys, time[0m
+2026-12-09T13:18:03.8299230Z [36;1mphase=sys.argv[1][0m
+2026-12-09T13:18:03.8299980Z [36;1morigin="https://lefttosolve.com"[0m
+2026-12-09T13:18:03.8310930Z [36;1mexpected={"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"group":"w843","blob":"3818e521f3020643138b22193a0210face07fe30","sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"group":"w843","blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"group":"w843","blob":"0bd838f93913b711aeafb071827763229acdb325","sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"group":"w843","blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"group":"e19","blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055"},"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":{"group":"e19","blob":"2e10189c81e079962a42fb5dcecea3d12d57f379"}}[0m
+2026-12-09T13:18:03.8323550Z [36;1mout=Path("results")/("official-"+phase)[0m
+2026-12-09T13:18:03.8324860Z [36;1mout.mkdir(parents=True,exist_ok=True)[0m
+2026-12-09T13:18:03.8325710Z [36;1mdef get(name, endpoint):[0m
+2026-12-09T13:18:03.8327230Z [36;1m    req=Request(origin+endpoint,headers={"Accept":"application/json","User-Agent":"OMA registered child publication preflight"})[0m
+2026-12-09T13:18:03.8329090Z [36;1m    with urlopen(req,timeout=30) as response:[0m
+2026-12-09T13:18:03.8330440Z [36;1m        raw=response.read()[0m
+2026-12-09T13:18:03.8331230Z [36;1m        assert response.status==200[0m
+2026-12-09T13:18:03.8332220Z [36;1m        date=response.headers.get("Date")[0m
+2026-12-09T13:18:03.8333080Z [36;1m    body=json.loads(raw)[0m
+2026-12-09T13:18:03.8334490Z [36;1m    record={"phase":phase,"name":name,"utc":datetime.now(timezone.utc).isoformat(),"server_date":date,"url":req.full_url,[0m
+2026-12-09T13:18:03.8336480Z [36;1m            "raw_sha256":sha256(raw).hexdigest(),"body":body}[0m
+2026-12-09T13:18:03.8337540Z [36;1m    (out/(name+".json")).write_bytes(raw)[0m
+2026-12-09T13:18:03.8338810Z [36;1m    print("PUBLICATION_READ "+json.dumps(record,separators=(",",":")),flush=True)[0m
+2026-12-09T13:18:03.8339890Z [36;1m    time.sleep(3)[0m
+2026-12-09T13:18:03.8340570Z [36;1m    return body[0m
+2026-12-09T13:18:03.8341430Z [36;1mparams={"view":"earliest","paths":",".join(expected)}[0m
+2026-12-09T13:18:03.8342620Z [36;1msigned=get("signed","/api/queue?"+urlencode(params))[0m
+2026-12-09T13:18:03.8343880Z [36;1massert signed["live"] is True and isinstance(signed["earliest"],dict), signed[0m
+2026-12-09T13:18:03.8345500Z [36;1mmine=get("pending-exclude-tharunekam","/api/pending?"+urlencode(dict(params,by="tharunekam")))[0m
+2026-12-09T13:18:03.8347750Z [36;1mupstream=get("pending-exclude-lefttosolve2","/api/pending?"+urlencode(dict(params,by="lefttosolve2")))[0m
+2026-12-09T13:18:03.8349620Z [36;1massert all(isinstance(p.get("earliest"),dict) and p.get("asOf") for p in (mine,upstream))[0m
+2026-12-09T13:18:03.8350760Z [36;1mchecked={}[0m
+2026-12-09T13:18:03.8352270Z [36;1mfor key in ("earliest","other"):[0m
+2026-12-09T13:18:03.8353140Z [36;1m    for path,row in (signed.get(key) or {}).items():[0m
+2026-12-09T13:18:03.8354010Z [36;1m        assert path in expected[0m
+2026-12-09T13:18:03.8354730Z [36;1m        num=row["seq"][0m
+2026-12-09T13:18:03.8355410Z [36;1m        if num in checked:[0m
+2026-12-09T13:18:03.8356090Z [36;1m            continue[0m
+2026-12-09T13:18:03.8356840Z [36;1m        rec=get("receipt-"+str(num),"/r/"+str(num))[0m
+2026-12-09T13:18:03.8357670Z [36;1m        line=rec["line"][0m
+2026-12-09T13:18:03.8358370Z [36;1m        fields=line.split(" ")[0m
+2026-12-09T13:18:03.8359310Z [36;1m        assert len(fields)==10 and fields[:2]==["r1",str(num)][0m
+2026-12-09T13:18:03.8360670Z [36;1m        assert rec["seq"]==num and rec["handle"]==row["handle"]==fields[3] and rec["path"]==path==fields[4][0m
+2026-12-09T13:18:03.8362300Z [36;1m        assert rec["entryHash"]==sha256(line.encode()).hexdigest() and rec["receivedAt"]==fields[2][0m
+2026-12-09T13:18:03.8363830Z [36;1m        assert rec["submission"]=="/api/submissions/"+fields[7][0m
+2026-12-09T13:18:03.8365510Z [36;1m        checked[num]={"path":path,"handle":rec["handle"],"seq":num,"received_at":rec["receivedAt"],"state":rec.get("state"),[0m
+2026-12-09T13:18:03.8367700Z [36;1m                      "git_blob":fields[5],"source_sha256":fields[6],"entry_hash":rec["entryHash"],[0m
+2026-12-09T13:18:03.8369510Z [36;1m                      "signature_sha256":fields[8],"registered_match":fields[5]==expected[path]["blob"] and[0m
+2026-12-09T13:18:03.8370960Z [36;1m                      fields[6]==expected[path].get("sha256",fields[6])}[0m
+2026-12-09T13:18:03.8373080Z [36;1msummary={"phase":phase,"utc":datetime.now(timezone.utc).isoformat(),"earliest":signed["earliest"],"other":signed.get("other"),[0m
+2026-12-09T13:18:03.8375460Z [36;1m         "signed_source_identities":checked,"pending_tharunekam":mine,"pending_lefttosolve2":upstream}[0m
+2026-12-09T13:18:03.8377020Z [36;1m(out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")[0m
+2026-12-09T13:18:03.8378930Z [36;1mprint("PUBLICATION_SUMMARY "+json.dumps(summary,separators=(",",":")),flush=True)[0m
+2026-12-09T13:18:03.8381150Z [36;1mnotice=json.dumps({"phase":phase,"signed":checked,"pending_excluding_owner":mine["earliest"],"pending_excluding_upstream":upstream["earliest"],[0m
+2026-12-09T13:18:03.8382930Z [36;1m                   "asOf":mine["asOf"]},separators=(",",":"))[0m
+2026-12-09T13:18:03.8384670Z [36;1mprint("::notice title=Official W843 and E19 priority::"+notice.replace("%","%25").replace("\r","%0D").replace("\n","%0A"),flush=True)[0m
+2026-12-09T13:18:03.8386110Z [36;1mPY[0m
+2026-12-09T13:18:03.8386790Z [36;1mpython3 -I "$RUNNER_TEMP/read-filing.py" before[0m
+2026-12-09T13:18:03.8441750Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:18:03.8442880Z env:
+2026-12-09T13:18:03.8443520Z   PYTHONUTF8: 1
+2026-12-09T13:18:03.8444130Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:18:03.8445370Z ##[endgroup]
+2026-12-09T13:18:05.9328900Z PUBLICATION_READ {"phase":"before","name":"signed","utc":"2026-12-09T13:18:05.929198+00:00","server_date":"Wed, 09 Dec 2026 13:18:06 GMT","url":"https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean","raw_sha256":"bb27fc649f89a9c49c3cf1aa0ced7b56b08277e60a0ce3e33274200b31ec984b","body":{"enabled":true,"live":true,"earliest":{"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"seq":69731,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"seq":69732,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"seq":69733,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"seq":69734,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"seq":69517,"handle":"tharunekam","receivedAt":"2026-12-09T01:58:16.629Z"}}}}
+2026-12-09T13:18:09.1898360Z PUBLICATION_READ {"phase":"before","name":"pending-exclude-tharunekam","utc":"2026-12-09T13:18:09.188470+00:00","server_date":"Wed, 09 Dec 2026 13:18:09 GMT","url":"https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean&by=tharunekam","raw_sha256":"d05faf1f141ec372d4dd546ae7796ecd087c537326fce03651d3be502213394d","body":{"asOf":"2026-12-09T13:17:29.176Z","earliest":{}}}
+2026-12-09T13:18:12.2706210Z PUBLICATION_READ {"phase":"before","name":"pending-exclude-lefttosolve2","utc":"2026-12-09T13:18:12.269332+00:00","server_date":"Wed, 09 Dec 2026 13:18:12 GMT","url":"https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean&by=lefttosolve2","raw_sha256":"d05faf1f141ec372d4dd546ae7796ecd087c537326fce03651d3be502213394d","body":{"asOf":"2026-12-09T13:17:29.176Z","earliest":{}}}
+2026-12-09T13:18:16.7480530Z PUBLICATION_READ {"phase":"before","name":"receipt-69731","utc":"2026-12-09T13:18:16.734816+00:00","server_date":"Wed, 09 Dec 2026 13:18:17 GMT","url":"https://lefttosolve.com/r/69731","raw_sha256":"426a9ec71f4664d9774e6166a3b3422b9d879779dc8cc37498bdf3ba4bde9805","body":{"seq":69731,"line":"r1 69731 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean 3818e521f3020643138b22193a0210face07fe30 318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 919db492ae73f450ebcf4d13ad26d58b41beb2f840a27069097c5aa109e9da29","entryHash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:18:21.7709150Z PUBLICATION_READ {"phase":"before","name":"receipt-69732","utc":"2026-12-09T13:18:21.769397+00:00","server_date":"Wed, 09 Dec 2026 13:18:22 GMT","url":"https://lefttosolve.com/r/69732","raw_sha256":"768177db51182f07bb6561c5a96d0e6ac1a1422a4a42e8f83415e87979d7efdb","body":{"seq":69732,"line":"r1 69732 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean 1d07b183165b2eea4a24f12d8e2353ec90e48775 cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","entryHash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:18:26.1458760Z PUBLICATION_READ {"phase":"before","name":"receipt-69733","utc":"2026-12-09T13:18:26.141571+00:00","server_date":"Wed, 09 Dec 2026 13:18:26 GMT","url":"https://lefttosolve.com/r/69733","raw_sha256":"e717f2cdf6410c0dec0b6d1343f8f4d41f840ffa8831d4aed9b1e2957c618aa1","body":{"seq":69733,"line":"r1 69733 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean 0bd838f93913b711aeafb071827763229acdb325 46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","entryHash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:18:29.5888480Z PUBLICATION_READ {"phase":"before","name":"receipt-69734","utc":"2026-12-09T13:18:29.586712+00:00","server_date":"Wed, 09 Dec 2026 13:18:30 GMT","url":"https://lefttosolve.com/r/69734","raw_sha256":"f332c661e3af877c386ee1e2c2aa3562dd18a86f54133f708ac86a9cb1471585","body":{"seq":69734,"line":"r1 69734 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean 32548b70f6d43840966d134c91b5f1ae5d2d7e27 526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","entryHash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:18:32.9369260Z PUBLICATION_READ {"phase":"before","name":"receipt-69517","utc":"2026-12-09T13:18:32.935544+00:00","server_date":"Wed, 09 Dec 2026 13:18:33 GMT","url":"https://lefttosolve.com/r/69517","raw_sha256":"965ac9514a66fa8db0284ff9c7d146295abdf52a7bb4a470a7b267e894e86577","body":{"seq":69517,"line":"r1 69517 2026-12-09T01:58:16.629Z tharunekam reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean 4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4 9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055 1957e19691fb116c83d7a887 f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b a158a33fa89d2534de9d47bb37ea0ea9669ab48fec808d78e2606cc240cc89b4","entryHash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","handle":"tharunekam","path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","receivedAt":"2026-12-09T01:58:16.629Z","submission":"/api/submissions/1957e19691fb116c83d7a887","state":"queued"}}
+2026-12-09T13:18:36.0110890Z PUBLICATION_SUMMARY {"phase":"before","utc":"2026-12-09T13:18:36.006054+00:00","earliest":{"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"seq":69731,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"seq":69732,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"seq":69733,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"seq":69734,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"seq":69517,"handle":"tharunekam","receivedAt":"2026-12-09T01:58:16.629Z"}},"other":null,"signed_source_identities":{"69731":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","handle":"tharunekam","seq":69731,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"3818e521f3020643138b22193a0210face07fe30","source_sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","entry_hash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69732":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","handle":"tharunekam","seq":69732,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","source_sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","entry_hash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69733":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","handle":"tharunekam","seq":69733,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"0bd838f93913b711aeafb071827763229acdb325","source_sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","entry_hash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69734":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","handle":"tharunekam","seq":69734,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","source_sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","entry_hash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69517":{"path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","handle":"tharunekam","seq":69517,"received_at":"2026-12-09T01:58:16.629Z","state":"queued","git_blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","source_sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","entry_hash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","signature_sha256":"f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b","registered_match":true}},"pending_tharunekam":{"asOf":"2026-12-09T13:17:29.176Z","earliest":{}},"pending_lefttosolve2":{"asOf":"2026-12-09T13:17:29.176Z","earliest":{}}}
+2026-12-09T13:18:36.0295260Z ##[notice]{"phase":"before","signed":{"69731":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","handle":"tharunekam","seq":69731,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"3818e521f3020643138b22193a0210face07fe30","source_sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","entry_hash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69732":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","handle":"tharunekam","seq":69732,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","source_sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","entry_hash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69733":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","handle":"tharunekam","seq":69733,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"0bd838f93913b711aeafb071827763229acdb325","source_sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","entry_hash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69734":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","handle":"tharunekam","seq":69734,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","source_sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","entry_hash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69517":{"path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","handle":"tharunekam","seq":69517,"received_at":"2026-12-09T01:58:16.629Z","state":"queued","git_blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","source_sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","entry_hash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","signature_sha256":"f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b","registered_match":true}},"pending_excluding_owner":{},"pending_excluding_upstream":{},"asOf":"2026-12-09T13:17:29.176Z"}
+2026-12-09T13:18:36.0863040Z ##[group]Run git config --global core.autocrlf false
+2026-12-09T13:18:36.0863570Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T13:18:36.0863840Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T13:18:36.0864160Z [36;1mmkdir -p results[0m
+2026-12-09T13:18:36.0917330Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:18:36.0917840Z env:
+2026-12-09T13:18:36.0918030Z   PYTHONUTF8: 1
+2026-12-09T13:18:36.0918350Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:18:36.0918590Z ##[endgroup]
+2026-12-09T13:18:36.3171490Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-09T13:18:36.3172180Z with:
+2026-12-09T13:18:36.3172460Z   python-version: 3.12
+2026-12-09T13:18:36.3172780Z   check-latest: false
+2026-12-09T13:18:36.3174910Z   token: ***
+2026-12-09T13:18:36.3175120Z   update-environment: true
+2026-12-09T13:18:36.3175470Z   allow-prereleases: false
+2026-12-09T13:18:36.3176080Z   freethreaded: false
+2026-12-09T13:18:36.3176440Z env:
+2026-12-09T13:18:36.3176710Z   PYTHONUTF8: 1
+2026-12-09T13:18:36.3176990Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:18:36.3177320Z ##[endgroup]
+2026-12-09T13:18:36.9342520Z ##[group]Installed versions
+2026-12-09T13:18:36.9502660Z (node:1354) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:18:36.9503280Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:18:36.9504830Z Successfully set up CPython (3.12.10)
+2026-12-09T13:18:36.9506690Z ##[endgroup]
+2026-12-09T13:18:36.9778690Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:18:36.9779020Z with:
+2026-12-09T13:18:36.9779220Z   repository: tharunekam/open-math-agents
+2026-12-09T13:18:36.9779480Z   ref: edd72f27ea449ad00965599e47a91ef80f37e11e
+2026-12-09T13:18:36.9779700Z   fetch-depth: 2
+2026-12-09T13:18:36.9779940Z   path: canonical
+2026-12-09T13:18:36.9780270Z   persist-credentials: false
+2026-12-09T13:18:36.9780530Z   sparse-checkout-cone-mode: false
+2026-12-09T13:18:36.9782190Z   sparse-checkout: /tools/
+/data/catalog.json
+/data/extra.json
+/data/extra2.json
+/data/extra3.json.gz
+/data/placeholders.json
+/reductions/Erdos687.erdos_687.parts.iii.R3.lean
+/reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+/reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+/proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean
+/proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean
+/proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean
+/proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean
+
+2026-12-09T13:18:36.9785970Z   token: ***
+2026-12-09T13:18:36.9786120Z   ssh-strict: true
+2026-12-09T13:18:36.9786410Z   ssh-user: git
+2026-12-09T13:18:36.9786610Z   clean: true
+2026-12-09T13:18:36.9786790Z   fetch-tags: false
+2026-12-09T13:18:36.9786940Z   show-progress: true
+2026-12-09T13:18:36.9787110Z   lfs: false
+2026-12-09T13:18:36.9787250Z   submodules: false
+2026-12-09T13:18:36.9787430Z   set-safe-directory: true
+2026-12-09T13:18:36.9787650Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:18:36.9787900Z env:
+2026-12-09T13:18:36.9788060Z   PYTHONUTF8: 1
+2026-12-09T13:18:36.9788250Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:18:36.9788550Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:18:36.9789000Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:18:36.9789410Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:18:36.9789780Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:18:36.9790150Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:18:36.9790440Z ##[endgroup]
+2026-12-09T13:18:37.1295360Z Syncing repository: tharunekam/open-math-agents
+2026-12-09T13:18:37.1296180Z ##[group]Getting Git version info
+2026-12-09T13:18:37.1296610Z Working directory is '/Users/runner/work/math-work/math-work/canonical'
+2026-12-09T13:18:37.1347250Z [command]/opt/homebrew/bin/git version
+2026-12-09T13:18:37.1505130Z git version 2.56.1
+2026-12-09T13:18:37.1518590Z ##[endgroup]
+2026-12-09T13:18:37.1530800Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/2ab1f5c2-4520-462e-ae27-ad7b32c05c5c/.gitconfig'
+2026-12-09T13:18:37.1537940Z Temporarily overriding HOME='/Users/runner/work/_temp/2ab1f5c2-4520-462e-ae27-ad7b32c05c5c' before making global git config changes
+2026-12-09T13:18:37.1539880Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:18:37.1541690Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/canonical
+2026-12-09T13:18:37.1650150Z ##[group]Initializing the repository
+2026-12-09T13:18:37.1656850Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/canonical
+2026-12-09T13:18:37.2072830Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T13:18:37.2076470Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T13:18:37.2077950Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T13:18:37.2079130Z hint: call:
+2026-12-09T13:18:37.2079300Z hint:
+2026-12-09T13:18:37.2079570Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T13:18:37.2079900Z hint:
+2026-12-09T13:18:37.2080200Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T13:18:37.2081270Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T13:18:37.2082980Z hint:
+2026-12-09T13:18:37.2083480Z hint: 	git branch -m <name>
+2026-12-09T13:18:37.2083970Z hint:
+2026-12-09T13:18:37.2084700Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T13:18:37.2090050Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/canonical/.git/
+2026-12-09T13:18:37.2106160Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/open-math-agents
+2026-12-09T13:18:37.2252570Z ##[endgroup]
+2026-12-09T13:18:37.2253010Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:18:37.2257790Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-09T13:18:37.2387260Z ##[endgroup]
+2026-12-09T13:18:37.2387570Z ##[group]Setting up auth
+2026-12-09T13:18:37.2400800Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:18:37.2504730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:18:37.3889390Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:18:37.3959850Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:18:37.5231720Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:18:37.5348260Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:18:37.6646500Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T13:18:37.6765430Z ##[endgroup]
+2026-12-09T13:18:37.6766840Z ##[group]Fetching the repository
+2026-12-09T13:18:37.6768580Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin edd72f27ea449ad00965599e47a91ef80f37e11e
+2026-12-09T13:18:38.5467180Z From https://github.com/tharunekam/open-math-agents
+2026-12-09T13:18:38.5468190Z  * branch            edd72f27ea449ad00965599e47a91ef80f37e11e -> FETCH_HEAD
+2026-12-09T13:18:38.5476110Z ##[endgroup]
+2026-12-09T13:18:38.5478600Z ##[group]Determining the checkout info
+2026-12-09T13:18:38.5479160Z ##[endgroup]
+2026-12-09T13:18:38.5492710Z ##[group]Setting up sparse checkout
+2026-12-09T13:18:38.5494940Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-09T13:18:38.5590170Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-09T13:18:38.5683010Z .git/info/sparse-checkout
+2026-12-09T13:18:38.5691230Z ##[endgroup]
+2026-12-09T13:18:38.5692650Z ##[group]Checking out the ref
+2026-12-09T13:18:38.5699590Z [command]/opt/homebrew/bin/git checkout --progress --force edd72f27ea449ad00965599e47a91ef80f37e11e
+2026-12-09T13:20:00.7491230Z Updating files:   1% (1/99)
+2026-12-09T13:20:00.7681530Z Updating files:   2% (2/99)
+2026-12-09T13:20:00.7957890Z Updating files:   3% (3/99)
+2026-12-09T13:20:00.7989190Z Updating files:   4% (4/99)
+2026-12-09T13:20:00.7996660Z Updating files:   5% (5/99)
+2026-12-09T13:20:00.8075900Z Updating files:   6% (6/99)
+2026-12-09T13:20:00.8135390Z Updating files:   7% (7/99)
+2026-12-09T13:20:00.8136320Z Updating files:   8% (8/99)
+2026-12-09T13:20:00.8205070Z Updating files:   9% (9/99)
+2026-12-09T13:20:00.8205670Z Updating files:  10% (10/99)
+2026-12-09T13:20:00.8208340Z Updating files:  11% (11/99)
+2026-12-09T13:20:00.8274060Z Updating files:  12% (12/99)
+2026-12-09T13:20:00.8425230Z Updating files:  13% (13/99)
+2026-12-09T13:20:00.8512460Z Updating files:  14% (14/99)
+2026-12-09T13:20:00.8600230Z Updating files:  15% (15/99)
+2026-12-09T13:20:00.8600680Z Updating files:  16% (16/99)
+2026-12-09T13:20:00.8617840Z Updating files:  17% (17/99)
+2026-12-09T13:20:00.8621200Z Updating files:  18% (18/99)
+2026-12-09T13:20:00.8621970Z Updating files:  19% (19/99)
+2026-12-09T13:20:00.8622800Z Updating files:  20% (20/99)
+2026-12-09T13:20:00.8623480Z Updating files:  21% (21/99)
+2026-12-09T13:20:00.8624220Z Updating files:  22% (22/99)
+2026-12-09T13:20:00.8625060Z Updating files:  23% (23/99)
+2026-12-09T13:20:00.8625670Z Updating files:  24% (24/99)
+2026-12-09T13:20:00.8626360Z Updating files:  25% (25/99)
+2026-12-09T13:20:00.8626990Z Updating files:  26% (26/99)
+2026-12-09T13:20:00.8628040Z Updating files:  27% (27/99)
+2026-12-09T13:20:00.8628660Z Updating files:  28% (28/99)
+2026-12-09T13:20:00.8629350Z Updating files:  29% (29/99)
+2026-12-09T13:20:00.8629930Z Updating files:  30% (30/99)
+2026-12-09T13:20:00.8630810Z Updating files:  31% (31/99)
+2026-12-09T13:20:00.8631430Z Updating files:  32% (32/99)
+2026-12-09T13:20:00.8632110Z Updating files:  33% (33/99)
+2026-12-09T13:20:00.8632850Z Updating files:  34% (34/99)
+2026-12-09T13:20:00.8633570Z Updating files:  35% (35/99)
+2026-12-09T13:20:00.8634730Z Updating files:  36% (36/99)
+2026-12-09T13:20:00.8635390Z Updating files:  37% (37/99)
+2026-12-09T13:20:00.8635760Z Updating files:  38% (38/99)
+2026-12-09T13:20:00.8636080Z Updating files:  39% (39/99)
+2026-12-09T13:20:00.8636400Z Updating files:  40% (40/99)
+2026-12-09T13:20:00.8636660Z Updating files:  41% (41/99)
+2026-12-09T13:20:00.8637010Z Updating files:  42% (42/99)
+2026-12-09T13:20:00.8637260Z Updating files:  43% (43/99)
+2026-12-09T13:20:00.8637650Z Updating files:  44% (44/99)
+2026-12-09T13:20:00.8638100Z Updating files:  45% (45/99)
+2026-12-09T13:20:00.8638350Z Updating files:  46% (46/99)
+2026-12-09T13:20:00.8638780Z Updating files:  47% (47/99)
+2026-12-09T13:20:00.8639030Z Updating files:  48% (48/99)
+2026-12-09T13:20:00.8639330Z Updating files:  49% (49/99)
+2026-12-09T13:20:00.8639570Z Updating files:  50% (50/99)
+2026-12-09T13:20:00.8639860Z Updating files:  51% (51/99)
+2026-12-09T13:20:00.8640130Z Updating files:  52% (52/99)
+2026-12-09T13:20:00.8640470Z Updating files:  53% (53/99)
+2026-12-09T13:20:00.8640890Z Updating files:  54% (54/99)
+2026-12-09T13:20:00.8641130Z Updating files:  55% (55/99)
+2026-12-09T13:20:00.8641620Z Updating files:  56% (56/99)
+2026-12-09T13:20:00.8641850Z Updating files:  57% (57/99)
+2026-12-09T13:20:00.8642330Z Updating files:  58% (58/99)
+2026-12-09T13:20:00.8642580Z Updating files:  59% (59/99)
+2026-12-09T13:20:00.8643030Z Updating files:  60% (60/99)
+2026-12-09T13:20:00.8643260Z Updating files:  61% (61/99)
+2026-12-09T13:20:00.8643580Z Updating files:  62% (62/99)
+2026-12-09T13:20:00.8643810Z Updating files:  63% (63/99)
+2026-12-09T13:20:00.8644130Z Updating files:  64% (64/99)
+2026-12-09T13:20:00.8644570Z Updating files:  65% (65/99)
+2026-12-09T13:20:00.8645010Z Updating files:  66% (66/99)
+2026-12-09T13:20:00.8646050Z Updating files:  67% (67/99)
+2026-12-09T13:20:00.8646500Z Updating files:  68% (68/99)
+2026-12-09T13:20:00.8646810Z Updating files:  69% (69/99)
+2026-12-09T13:20:00.8647070Z Updating files:  70% (70/99)
+2026-12-09T13:20:00.8647430Z Updating files:  71% (71/99)
+2026-12-09T13:20:00.8647760Z Updating files:  72% (72/99)
+2026-12-09T13:20:00.8648000Z Updating files:  73% (73/99)
+2026-12-09T13:20:00.8648280Z Updating files:  74% (74/99)
+2026-12-09T13:20:00.8648510Z Updating files:  75% (75/99)
+2026-12-09T13:20:00.8649510Z Updating files:  76% (76/99)
+2026-12-09T13:20:00.8649800Z Updating files:  77% (77/99)
+2026-12-09T13:20:00.8650060Z Updating files:  78% (78/99)
+2026-12-09T13:20:00.8650330Z Updating files:  79% (79/99)
+2026-12-09T13:20:00.8650560Z Updating files:  80% (80/99)
+2026-12-09T13:20:00.8650970Z Updating files:  81% (81/99)
+2026-12-09T13:20:00.8651200Z Updating files:  82% (82/99)
+2026-12-09T13:20:00.8651520Z Updating files:  83% (83/99)
+2026-12-09T13:20:00.8651740Z Updating files:  84% (84/99)
+2026-12-09T13:20:00.8652070Z Updating files:  85% (85/99)
+2026-12-09T13:20:00.8652360Z Updating files:  86% (86/99)
+2026-12-09T13:20:00.8652810Z Updating files:  87% (87/99)
+2026-12-09T13:20:00.8653150Z Updating files:  88% (88/99)
+2026-12-09T13:20:00.8653390Z Updating files:  89% (89/99)
+2026-12-09T13:20:00.8653700Z Updating files:  90% (90/99)
+2026-12-09T13:20:00.8653940Z Updating files:  91% (91/99)
+2026-12-09T13:20:00.8654230Z Updating files:  92% (92/99)
+2026-12-09T13:20:00.8654470Z Updating files:  93% (93/99)
+2026-12-09T13:20:00.8654790Z Updating files:  94% (94/99)
+2026-12-09T13:20:00.8655040Z Updating files:  95% (95/99)
+2026-12-09T13:20:00.8655320Z Updating files:  96% (96/99)
+2026-12-09T13:20:00.8655610Z Updating files:  97% (97/99)
+2026-12-09T13:20:00.8655830Z Updating files:  98% (98/99)
+2026-12-09T13:20:00.8656150Z Updating files: 100% (99/99)
+2026-12-09T13:20:00.8656520Z Updating files: 100% (99/99), done.
+2026-12-09T13:20:00.9673350Z HEAD is now at edd72f2 Prove four registered Erdős 687 five-eighths hypotheses
+2026-12-09T13:20:00.9741140Z ##[endgroup]
+2026-12-09T13:20:00.9932580Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-09T13:20:01.0041490Z edd72f27ea449ad00965599e47a91ef80f37e11e
+2026-12-09T13:20:01.0065420Z ##[group]Removing auth
+2026-12-09T13:20:01.0069050Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:20:01.0215820Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:20:01.1997060Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:20:01.2081210Z http.https://github.com/.extraheader
+2026-12-09T13:20:01.2096130Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:20:01.2212910Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:20:01.4207250Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:20:01.4339130Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:20:01.5511630Z ##[endgroup]
+2026-12-09T13:20:01.5926820Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:20:01.5927560Z with:
+2026-12-09T13:20:01.5927840Z   repository: google-deepmind/formal-conjectures
+2026-12-09T13:20:01.5928150Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:20:01.5928430Z   path: formal
+2026-12-09T13:20:01.5928580Z   persist-credentials: false
+2026-12-09T13:20:01.5930750Z   token: ***
+2026-12-09T13:20:01.5930910Z   ssh-strict: true
+2026-12-09T13:20:01.5931110Z   ssh-user: git
+2026-12-09T13:20:01.5931250Z   clean: true
+2026-12-09T13:20:01.5931400Z   sparse-checkout-cone-mode: true
+2026-12-09T13:20:01.5931580Z   fetch-depth: 1
+2026-12-09T13:20:01.5931730Z   fetch-tags: false
+2026-12-09T13:20:01.5931870Z   show-progress: true
+2026-12-09T13:20:01.5932020Z   lfs: false
+2026-12-09T13:20:01.5932160Z   submodules: false
+2026-12-09T13:20:01.5932310Z   set-safe-directory: true
+2026-12-09T13:20:01.5932530Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:20:01.5932750Z env:
+2026-12-09T13:20:01.5933380Z   PYTHONUTF8: 1
+2026-12-09T13:20:01.5933550Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:20:01.5933900Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:01.5934380Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:20:01.5934830Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:01.5935180Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:01.5935520Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:01.5935790Z ##[endgroup]
+2026-12-09T13:20:01.8234400Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T13:20:01.8235070Z ##[group]Getting Git version info
+2026-12-09T13:20:01.8235360Z Working directory is '/Users/runner/work/math-work/math-work/formal'
+2026-12-09T13:20:01.8392500Z [command]/opt/homebrew/bin/git version
+2026-12-09T13:20:01.8519430Z git version 2.56.1
+2026-12-09T13:20:01.8522250Z ##[endgroup]
+2026-12-09T13:20:01.8613890Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/2441dd62-5e97-4d00-9806-13cb86722214/.gitconfig'
+2026-12-09T13:20:01.8616250Z Temporarily overriding HOME='/Users/runner/work/_temp/2441dd62-5e97-4d00-9806-13cb86722214' before making global git config changes
+2026-12-09T13:20:01.8616980Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:20:01.8617590Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-09T13:20:01.8695140Z ##[group]Initializing the repository
+2026-12-09T13:20:01.8702830Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/formal
+2026-12-09T13:20:01.9041550Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T13:20:01.9304950Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T13:20:01.9306270Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T13:20:01.9306860Z hint: call:
+2026-12-09T13:20:01.9307070Z hint:
+2026-12-09T13:20:01.9307350Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T13:20:01.9307650Z hint:
+2026-12-09T13:20:01.9307990Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T13:20:01.9308480Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T13:20:01.9308830Z hint:
+2026-12-09T13:20:01.9309060Z hint: 	git branch -m <name>
+2026-12-09T13:20:01.9309310Z hint:
+2026-12-09T13:20:01.9309660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T13:20:01.9310280Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/formal/.git/
+2026-12-09T13:20:01.9311380Z [command]/opt/homebrew/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:20:01.9314530Z ##[endgroup]
+2026-12-09T13:20:01.9317650Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:20:01.9319000Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-09T13:20:01.9420630Z ##[endgroup]
+2026-12-09T13:20:01.9449370Z ##[group]Setting up auth
+2026-12-09T13:20:01.9460920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:20:01.9600630Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:20:02.1414390Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:20:02.1718580Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:20:02.2841500Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:20:02.2929870Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:20:02.4227440Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T13:20:02.4323030Z ##[endgroup]
+2026-12-09T13:20:02.4324340Z ##[group]Fetching the repository
+2026-12-09T13:20:02.4329080Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:20:03.1779660Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:20:03.1783730Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T13:20:03.1892420Z ##[endgroup]
+2026-12-09T13:20:03.1893250Z ##[group]Determining the checkout info
+2026-12-09T13:20:03.1894150Z ##[endgroup]
+2026-12-09T13:20:03.1896970Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-09T13:20:03.2084610Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T13:20:03.2240640Z ##[group]Checking out the ref
+2026-12-09T13:20:03.2245930Z [command]/opt/homebrew/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:20:03.7583270Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T13:20:03.7599650Z ##[endgroup]
+2026-12-09T13:20:03.7719610Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-09T13:20:03.7823170Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:20:03.7841750Z ##[group]Removing auth
+2026-12-09T13:20:03.7849280Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:20:03.7963240Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:20:03.9404970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:20:03.9467610Z http.https://github.com/.extraheader
+2026-12-09T13:20:03.9479910Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:20:03.9555010Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:20:04.0853610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:20:04.0906120Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:20:04.2380830Z ##[endgroup]
+2026-12-09T13:20:04.2518580Z ##[group]Run set -euo pipefail
+2026-12-09T13:20:04.2518860Z [36;1mset -euo pipefail[0m
+2026-12-09T13:20:04.2519070Z [36;1mtest "$(uname -m)" = arm64[0m
+2026-12-09T13:20:04.2519290Z [36;1mmkdir -p results[0m
+2026-12-09T13:20:04.2519610Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"[0m
+2026-12-09T13:20:04.2520330Z [36;1mcurl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst[0m
+2026-12-09T13:20:04.2521490Z [36;1mecho "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check[0m
+2026-12-09T13:20:04.2522050Z [36;1mzstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"[0m
+2026-12-09T13:20:04.2522310Z [36;1mrm -- "$archive"[0m
+2026-12-09T13:20:04.2522560Z [36;1mbin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"[0m
+2026-12-09T13:20:04.2522870Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-09T13:20:04.2523260Z [36;1m"$bin/lean" --version | tee results/lean-version.txt[0m
+2026-12-09T13:20:04.2523950Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt[0m
+2026-12-09T13:20:04.2928210Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:20:04.2928540Z env:
+2026-12-09T13:20:04.2928750Z   PYTHONUTF8: 1
+2026-12-09T13:20:04.2929990Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:20:04.2930430Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:04.2930920Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:20:04.2931370Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:04.2931770Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:04.2932140Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:04.2932440Z ##[endgroup]
+2026-12-09T13:20:13.5643790Z /Users/runner/work/_temp/lean-4.33.1-darwin_aarch64.tar.zst: OK
+2026-12-09T13:20:24.1945620Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T13:20:24.2181340Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T13:20:24.2338370Z ##[group]Run set -euo pipefail
+2026-12-09T13:20:24.2338980Z [36;1mset -euo pipefail[0m
+2026-12-09T13:20:24.2339430Z [36;1mif ! command -v timeout >/dev/null; then[0m
+2026-12-09T13:20:24.2340010Z [36;1m  if ! brew list coreutils >/dev/null 2>&1; then brew install coreutils; fi[0m
+2026-12-09T13:20:24.2340560Z [36;1m  echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"[0m
+2026-12-09T13:20:24.2341050Z [36;1mfi[0m
+2026-12-09T13:20:24.2395660Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:20:24.2396030Z env:
+2026-12-09T13:20:24.2396260Z   PYTHONUTF8: 1
+2026-12-09T13:20:24.2396590Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:20:24.2397000Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:24.2397650Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:20:24.2398180Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:24.2398870Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:24.2399420Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:24.2399940Z ##[endgroup]
+2026-12-09T13:20:29.0518310Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-09T13:20:29.0726280Z ✔︎ Bottle Manifest coreutils (9.12_1)
+2026-12-09T13:20:29.1432890Z [32m==>[0m [1mFetching downloads for: [32mcoreutils[39m[0m
+2026-12-09T13:20:31.9895890Z ✔︎ Bottle coreutils (9.12_1)
+2026-12-09T13:20:32.0163600Z [34m==>[0m [1mPouring coreutils--9.12_1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-09T13:20:34.0103280Z 🍺  /opt/homebrew/Cellar/coreutils/9.12_1: 443 files, 15MB
+2026-12-09T13:20:34.0104210Z [32m==>[0m [1mCaveats[0m
+2026-12-09T13:20:34.0104950Z [34m==>[0m [1mcoreutils[0m
+2026-12-09T13:20:34.0105600Z Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
+2026-12-09T13:20:34.0106790Z If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
+2026-12-09T13:20:34.0108100Z   PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+2026-12-09T13:20:34.0856900Z ##[group]Run set -euo pipefail
+2026-12-09T13:20:34.0858180Z [36;1mset -euo pipefail[0m
+2026-12-09T13:20:34.0859020Z [36;1mcd formal[0m
+2026-12-09T13:20:34.0905110Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T13:20:34.0905530Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-09T13:20:34.0905960Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-09T13:20:34.0906540Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-09T13:20:34.0926030Z [36;1mlake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-09T13:20:34.0926850Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-09T13:20:34.0927340Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T13:20:34.0927930Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-09T13:20:34.0928360Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-09T13:20:34.0928810Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-09T13:20:34.0929260Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-09T13:20:34.0929720Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-09T13:20:34.0930260Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T13:20:34.0930910Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-09T13:20:34.0931200Z [36;1mPY[0m
+2026-12-09T13:20:34.1062710Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:20:34.1063220Z env:
+2026-12-09T13:20:34.1063470Z   PYTHONUTF8: 1
+2026-12-09T13:20:34.1064980Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:20:34.1066390Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:34.1066950Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:20:34.1067570Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:34.1068130Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:34.1068640Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:20:34.1071670Z ##[endgroup]
+2026-12-09T13:20:34.2587000Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T13:23:22.8591390Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T13:23:23.3235880Z ##[group]Run set -euo pipefail
+2026-12-09T13:23:23.3236740Z [36;1mset -euo pipefail[0m
+2026-12-09T13:23:23.3237090Z [36;1mgit -C canonical rev-parse HEAD | tee results/submission.sha[0m
+2026-12-09T13:23:23.3237580Z [36;1mgit -C canonical rev-parse HEAD^ | tee results/upstream.sha[0m
+2026-12-09T13:23:23.3238260Z [36;1mtest "$(cat results/submission.sha)" = edd72f27ea449ad00965599e47a91ef80f37e11e[0m
+2026-12-09T13:23:23.3238760Z [36;1mtest "$(cat results/upstream.sha)" = 21653f2f1590315550ff67fe0644a255996734e4[0m
+2026-12-09T13:23:23.3239390Z [36;1mgit -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt[0m
+2026-12-09T13:23:23.3239800Z [36;1mpython -X utf8 -I - <<'PY'[0m
+2026-12-09T13:23:23.3240240Z [36;1mimport hashlib, json, pathlib, shutil, subprocess[0m
+2026-12-09T13:23:23.3243980Z [36;1msources = {"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":["3818e521f3020643138b22193a0210face07fe30","318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H1","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":["1d07b183165b2eea4a24f12d8e2353ec90e48775","cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H2","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":["0bd838f93913b711aeafb071827763229acdb325","46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H3","OMA.solution"],"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":["32548b70f6d43840966d134c91b5f1ae5d2d7e27","526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H4","OMA.solution"]}[0m
+2026-12-09T13:23:23.3251850Z [36;1mparents = {"reductions/Erdos687.erdos_687.parts.iii.R3.lean":"f4a910c71de93d91c9e57afcedd98fec9236aa67","reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean":"3ad861c296e3426a8c942e8afb679f5a3dd6c247","reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean":"6ccecd1c61a7917f93f97794e4f4a866e74cff6b","tools/check.sh":"811104a5e4640936c6756b6af84cebb84c13f9bc","tools/lint.py":"1de1860775096b64aa201a05483e73a5b8309d61"}[0m
+2026-12-09T13:23:23.3264130Z [36;1mroot = pathlib.Path("canonical")[0m
+2026-12-09T13:23:23.3267370Z [36;1mout = pathlib.Path("results")[0m
+2026-12-09T13:23:23.3268660Z [36;1mdiff = dict((path,kind) for kind,path in (s.split("\t") for s in (out/"diff.txt").read_text().splitlines()))[0m
+2026-12-09T13:23:23.3272730Z [36;1massert diff == {f:"A" for f in sources}, diff[0m
+2026-12-09T13:23:23.3274090Z [36;1mfor f, expected in (parents | {p:v[0] for p,v in sources.items()}).items():[0m
+2026-12-09T13:23:23.3274480Z [36;1m    raw = (root/f).read_bytes()[0m
+2026-12-09T13:23:23.3275110Z [36;1m    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == expected,f[0m
+2026-12-09T13:23:23.3275560Z [36;1m    if f in sources:[0m
+2026-12-09T13:23:23.3276240Z [36;1m        assert hashlib.sha256(raw).hexdigest() == sources[f][1][0m
+2026-12-09T13:23:23.3277340Z [36;1m        target = out / "source" / f[0m
+2026-12-09T13:23:23.3280610Z [36;1m        target.parent.mkdir(parents=True,exist_ok=True)[0m
+2026-12-09T13:23:23.3281620Z [36;1m        target.write_bytes(raw)[0m
+2026-12-09T13:23:23.3283120Z [36;1m(out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")[0m
+2026-12-09T13:23:23.3283840Z [36;1m(out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")[0m
+2026-12-09T13:23:23.3284290Z [36;1mPY[0m
+2026-12-09T13:23:23.5300340Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:23:23.5300740Z env:
+2026-12-09T13:23:23.5300950Z   PYTHONUTF8: 1
+2026-12-09T13:23:23.5301290Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:23:23.5301670Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:23.5302800Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:23:23.5303390Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:23.5303800Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:23.5304270Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:23.5304600Z ##[endgroup]
+2026-12-09T13:23:23.6943780Z edd72f27ea449ad00965599e47a91ef80f37e11e
+2026-12-09T13:23:23.7159900Z 21653f2f1590315550ff67fe0644a255996734e4
+2026-12-09T13:23:24.3366320Z ##[group]Run set -euo pipefail
+2026-12-09T13:23:24.3366730Z [36;1mset -euo pipefail[0m
+2026-12-09T13:23:24.3366970Z [36;1mcd formal[0m
+2026-12-09T13:23:24.3367200Z [36;1mpython3 -I <<'PY'[0m
+2026-12-09T13:23:24.3367510Z [36;1mfrom pathlib import Path[0m
+2026-12-09T13:23:24.3367780Z [36;1mconfig = Path('lakefile.toml')[0m
+2026-12-09T13:23:24.3368140Z [36;1mtext = config.read_text(encoding='utf-8')[0m
+2026-12-09T13:23:24.3368570Z [36;1mfor library in ('OMAReductions', 'OMAStatements'):[0m
+2026-12-09T13:23:24.3369000Z [36;1m    options = 'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }'[0m
+2026-12-09T13:23:24.3369470Z [36;1m    globs = 'globs = ["%s.+"]' % library[0m
+2026-12-09T13:23:24.3369800Z [36;1m    if 'name = "%s"' % library not in text:[0m
+2026-12-09T13:23:24.3370130Z [36;1m        text += '\n[[lean_lib]]\nname = "%s"\n%s\n%s\n' % (library, globs, options)[0m
+2026-12-09T13:23:24.3370690Z [36;1m    elif globs + '\n' + options not in text:[0m
+2026-12-09T13:23:24.3371130Z [36;1m        text = text.replace(globs + '\n', globs + '\n' + options + '\n', 1)[0m
+2026-12-09T13:23:24.3371510Z [36;1m    Path(library).mkdir(exist_ok=True)[0m
+2026-12-09T13:23:24.3371890Z [36;1mconfig.write_text(text, encoding='utf-8')[0m
+2026-12-09T13:23:24.3372190Z [36;1mPY[0m
+2026-12-09T13:23:24.3372560Z [36;1mmodule='OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2'[0m
+2026-12-09T13:23:24.3373670Z [36;1mlean --run "$GITHUB_WORKSPACE/canonical/tools/oma_stage.lean" "$GITHUB_WORKSPACE/canonical" "$module" --git 2>&1 | tee ../results/exact-dependency-stage.txt[0m
+2026-12-09T13:23:24.3374360Z [36;1mpython3 -I - <<'PY' 2>&1 | tee ../results/exact-dependency-prebuild.txt[0m
+2026-12-09T13:23:24.3374800Z [36;1mimport json[0m
+2026-12-09T13:23:24.3375030Z [36;1mimport os[0m
+2026-12-09T13:23:24.3375340Z [36;1mimport subprocess[0m
+2026-12-09T13:23:24.3375550Z [36;1mfrom datetime import datetime, timezone[0m
+2026-12-09T13:23:24.3375920Z [36;1mfrom pathlib import Path[0m
+2026-12-09T13:23:24.3376320Z [36;1mcommand = ['lake', 'build', 'OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2'][0m
+2026-12-09T13:23:24.3376860Z [36;1mstarted_at = datetime.now(timezone.utc).isoformat()[0m
+2026-12-09T13:23:24.3377280Z [36;1mresult = subprocess.run(command, timeout=3600)[0m
+2026-12-09T13:23:24.3378500Z [36;1mreceipt = {'command': command, 'timeout_seconds': 3600, 'exit_status': result.returncode, 'started_at': started_at, 'finished_at': datetime.now(timezone.utc).isoformat(), 'workflow_commit': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'], 'original_source_blob': '3818e521f3020643138b22193a0210face07fe30', 'canonical_prerequisite_blob': '6ccecd1c61a7917f93f97794e4f4a866e74cff6b'}[0m
+2026-12-09T13:23:24.3380010Z [36;1mPath('../results/exact-dependency-prebuild.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')[0m
+2026-12-09T13:23:24.3380530Z [36;1mresult.check_returncode()[0m
+2026-12-09T13:23:24.3380720Z [36;1mPY[0m
+2026-12-09T13:23:24.3438000Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:23:24.3438390Z env:
+2026-12-09T13:23:24.3438530Z   PYTHONUTF8: 1
+2026-12-09T13:23:24.3438920Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:23:24.3439230Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:24.3439740Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:23:24.3440250Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:24.3440600Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:24.3440940Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:23:24.3441210Z ##[endgroup]
+2026-12-09T13:24:00.1520290Z ✔ [8705/8713] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (5.4s)
+2026-12-09T13:24:00.1543880Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (5.5s)
+2026-12-09T13:24:00.1672380Z ✔ [8707/8713] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (5.4s)
+2026-12-09T13:24:02.7929760Z ✔ [8708/8714] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (2.7s)
+2026-12-09T13:24:03.6634190Z ✔ [8709/8716] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (3.5s)
+2026-12-09T13:24:03.6735020Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (3.4s)
+2026-12-09T13:24:11.1591650Z ✔ [8711/8716] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (7.6s)
+2026-12-09T13:24:11.5270050Z ✔ [8712/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (8.0s)
+2026-12-09T13:24:17.6913650Z ✔ [8713/8718] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (14s)
+2026-12-09T13:24:24.4976310Z ✔ [8714/8719] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (6.8s)
+2026-12-09T13:24:30.4195840Z ✔ [8715/8720] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (5.8s)
+2026-12-09T13:24:31.1813040Z ✔ [8716/8721] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (19s)
+2026-12-09T13:24:32.0929260Z ✔ [8717/8722] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (20s)
+2026-12-09T13:24:34.0831340Z ✔ [8718/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (3.7s)
+2026-12-09T13:24:34.7382050Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (3.6s)
+2026-12-09T13:24:34.9798170Z ✔ [8720/8724] Built FormalConjecturesForMathlib.Algebra.Powerfree (2.9s)
+2026-12-09T13:24:37.1456530Z ✔ [8721/8725] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (2.6s)
+2026-12-09T13:24:38.0254130Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (3.0s)
+2026-12-09T13:24:38.4943470Z ✔ [8723/8728] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (3.3s)
+2026-12-09T13:24:43.7616300Z ✔ [8724/8732] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (5.8s)
+2026-12-09T13:24:45.2656560Z ✔ [8725/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (8.1s)
+2026-12-09T13:24:45.4028480Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (7.0s)
+2026-12-09T13:24:49.5375660Z ✔ [8727/8734] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (5.8s)
+2026-12-09T13:24:51.1226020Z ✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (5.9s)
+2026-12-09T13:24:51.1327000Z ✔ [8729/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (5.6s)
+2026-12-09T13:24:54.8182870Z ✔ [8730/8736] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (3.8s)
+2026-12-09T13:24:55.6402860Z ✔ [8731/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (6.1s)
+2026-12-09T13:24:57.4095700Z ✔ [8732/8737] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (6.2s)
+2026-12-09T13:24:59.9330510Z ✔ [8733/8738] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (5.1s)
+2026-12-09T13:25:01.5720700Z ✔ [8734/8740] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (5.9s)
+2026-12-09T13:25:03.6064230Z ✔ [8735/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (3.6s)
+2026-12-09T13:25:04.5723270Z ✔ [8736/8742] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (7.0s)
+2026-12-09T13:25:04.9399910Z ✔ [8737/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (3.4s)
+2026-12-09T13:25:08.3051030Z ✔ [8738/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (4.8s)
+2026-12-09T13:25:08.5315460Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (3.7s)
+2026-12-09T13:25:10.2892330Z ✔ [8740/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (5.9s)
+2026-12-09T13:25:11.8090370Z ✔ [8741/8746] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (3.5s)
+2026-12-09T13:25:12.9252390Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (4.3s)
+2026-12-09T13:25:17.3779010Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (7.1s)
+2026-12-09T13:25:17.3782230Z ✔ [8744/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (5.6s)
+2026-12-09T13:25:17.7941260Z ✔ [8745/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (4.9s)
+2026-12-09T13:25:20.2218380Z ✔ [8746/8752] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (2.8s)
+2026-12-09T13:25:21.8124320Z ✔ [8747/8753] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (3.0s)
+2026-12-09T13:25:22.1800800Z ✔ [8748/8753] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (4.7s)
+2026-12-09T13:25:24.9344720Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (2.8s)
+2026-12-09T13:25:26.9128220Z ✔ [8750/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (5.1s)
+2026-12-09T13:25:29.3012060Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (4.3s)
+2026-12-09T13:25:29.3021700Z ✔ [8752/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (2.3s)
+2026-12-09T13:25:32.6099440Z ✔ [8753/8759] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (3.4s)
+2026-12-09T13:25:37.1628900Z ✔ [8754/8759] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (4.7s)
+2026-12-09T13:25:42.9092010Z ✔ [8755/8760] Built FormalConjecturesForMathlib.Combinatorics.Basic (13s)
+2026-12-09T13:25:45.4032940Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (8.3s)
+2026-12-09T13:25:47.2762170Z ✔ [8757/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (4.2s)
+2026-12-09T13:25:49.6198550Z ✔ [8758/8765] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (4.1s)
+2026-12-09T13:25:50.5123030Z ✔ [8759/8767] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (3.2s)
+2026-12-09T13:25:52.5263870Z ✔ [8760/8768] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (2.9s)
+2026-12-09T13:25:54.0426960Z ✔ [8761/8769] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (3.7s)
+2026-12-09T13:25:59.1656280Z ✔ [8762/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (5.1s)
+2026-12-09T13:26:01.2983990Z ✔ [8763/8771] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (8.7s)
+2026-12-09T13:26:02.8119040Z ✔ [8764/8771] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (3.5s)
+2026-12-09T13:26:04.9650320Z ✔ [8765/8771] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (3.7s)
+2026-12-09T13:26:08.6676890Z ✔ [8766/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (5.9s)
+2026-12-09T13:26:12.1039230Z ✔ [8767/8772] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (51s)
+2026-12-09T13:26:13.4156870Z ✔ [8768/8772] Built FormalConjecturesForMathlib.Combinatorics.Roommates (4.8s)
+2026-12-09T13:26:13.6851020Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (8.8s)
+2026-12-09T13:26:16.4159490Z ✔ [8770/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (3.0s)
+2026-12-09T13:26:16.8915570Z ✔ [8771/8778] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (5.0s)
+2026-12-09T13:26:17.2527590Z ✔ [8772/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (3.4s)
+2026-12-09T13:26:18.8765390Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (2.5s)
+2026-12-09T13:26:19.2683440Z ✔ [8774/8780] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.9s)
+2026-12-09T13:26:19.8021290Z ✔ [8775/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.8s)
+2026-12-09T13:26:21.2843430Z ✔ [8776/8782] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (2.3s)
+2026-12-09T13:26:21.2960960Z ✔ [8777/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (2.2s)
+2026-12-09T13:26:22.6654230Z ✔ [8778/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (3.0s)
+2026-12-09T13:26:23.9212850Z ✔ [8779/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (2.6s)
+2026-12-09T13:26:24.7712690Z ✔ [8780/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (3.5s)
+2026-12-09T13:26:26.1584810Z ✔ [8781/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (3.5s)
+2026-12-09T13:26:27.4232280Z ✔ [8782/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (3.5s)
+2026-12-09T13:26:27.4332150Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (2.8s)
+2026-12-09T13:26:29.5370030Z ✔ [8784/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (3.3s)
+2026-12-09T13:26:31.2507540Z ✔ [8785/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (3.0s)
+2026-12-09T13:26:32.4858380Z ✔ [8786/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (5.1s)
+2026-12-09T13:26:32.5100490Z ✔ [8787/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (3.1s)
+2026-12-09T13:26:33.5209740Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (2.3s)
+2026-12-09T13:26:34.6985930Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (2.2s)
+2026-12-09T13:26:34.7071670Z ✔ [8790/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (2.2s)
+2026-12-09T13:26:35.9413870Z ✔ [8791/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (2.4s)
+2026-12-09T13:26:38.4357170Z ✔ [8792/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (3.8s)
+2026-12-09T13:26:39.9177770Z ✔ [8793/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (3.8s)
+2026-12-09T13:26:40.8696440Z ✔ [8794/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (6.1s)
+2026-12-09T13:26:42.0489150Z ✔ [8795/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (3.4s)
+2026-12-09T13:26:42.8511210Z ✔ [8796/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (2.0s)
+2026-12-09T13:26:43.3172950Z ✔ [8797/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (2.4s)
+2026-12-09T13:26:45.6760750Z ✔ [8798/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (3.8s)
+2026-12-09T13:26:46.5517420Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (3.9s)
+2026-12-09T13:26:48.6975630Z ✔ [8800/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (5.5s)
+2026-12-09T13:26:49.9525540Z ✔ [8801/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (4.2s)
+2026-12-09T13:26:50.6747590Z ✔ [8802/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (3.0s)
+2026-12-09T13:26:52.7437140Z ✔ [8803/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (3.0s)
+2026-12-09T13:26:53.6279980Z ✔ [8804/8811] Built FormalConjecturesForMathlib.Data.Finset.Card (3.0s)
+2026-12-09T13:26:55.0520190Z ✔ [8805/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (5.2s)
+2026-12-09T13:26:59.2838650Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (4.0s)
+2026-12-09T13:26:59.2981960Z ✔ [8807/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (5.6s)
+2026-12-09T13:27:02.8977180Z ✔ [8808/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (10s)
+2026-12-09T13:27:05.2362170Z ✔ [8809/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (6.2s)
+2026-12-09T13:27:05.7986700Z ✔ [8810/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (6.6s)
+2026-12-09T13:27:07.3184200Z ✔ [8811/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (4.4s)
+2026-12-09T13:27:08.5714370Z ✔ [8812/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (3.3s)
+2026-12-09T13:27:08.7980370Z ✔ [8813/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (2.9s)
+2026-12-09T13:27:10.1666260Z ✔ [8814/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (2.9s)
+2026-12-09T13:27:11.5372910Z ✔ [8815/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (2.9s)
+2026-12-09T13:27:11.7344120Z ✔ [8816/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (2.0s)
+2026-12-09T13:27:14.4173790Z ✔ [8817/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (4.2s)
+2026-12-09T13:27:14.6559510Z ✔ [8818/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (3.2s)
+2026-12-09T13:27:15.2368670Z ✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (3.5s)
+2026-12-09T13:27:18.1531800Z ✔ [8820/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (3.7s)
+2026-12-09T13:27:18.3503620Z ✔ [8821/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (2.0s)
+2026-12-09T13:27:19.2997600Z ✔ [8822/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (4.5s)
+2026-12-09T13:27:21.1658680Z ✔ [8823/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (3.1s)
+2026-12-09T13:27:21.8190330Z ✔ [8824/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (2.5s)
+2026-12-09T13:27:23.0274090Z ✔ [8825/8832] Built FormalConjecturesForMathlib.Geometry.Euclidean (4.8s)
+2026-12-09T13:27:26.0565270Z ✔ [8826/8832] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (2.0s)
+2026-12-09T13:27:26.2937300Z ✔ [8827/8833] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (5.1s)
+2026-12-09T13:27:28.9341850Z ✔ [8828/8834] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (7.1s)
+2026-12-09T13:27:30.4707400Z ✔ [8829/8834] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (4.1s)
+2026-12-09T13:27:33.4288940Z ✔ [8830/8836] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (7.5s)
+2026-12-09T13:27:33.4293080Z ✔ [8831/8836] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (4.6s)
+2026-12-09T13:27:37.0492780Z ✔ [8832/8836] Built FormalConjecturesForMathlib.Computability.DFA (3.6s)
+2026-12-09T13:27:37.2890060Z ✔ [8833/8839] Built FormalConjecturesForMathlib.Computability.Complexity (3.7s)
+2026-12-09T13:27:38.2913350Z ✔ [8834/8841] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (7.9s)
+2026-12-09T13:27:39.7091930Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.Primrec (2.7s)
+2026-12-09T13:27:39.7093830Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Data.Bool.Basic (1.3s)
+2026-12-09T13:27:39.9344610Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (2.9s)
+2026-12-09T13:27:42.7732370Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Data.Finset.Powerset (3.1s)
+2026-12-09T13:27:43.0799610Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (3.2s)
+2026-12-09T13:27:43.0922050Z ✔ [8840/8846] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (3.1s)
+2026-12-09T13:27:44.6686830Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (1.8s)
+2026-12-09T13:27:44.6771750Z ✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (1.6s)
+2026-12-09T13:27:46.8778970Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (3.9s)
+2026-12-09T13:27:48.2868260Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (3.7s)
+2026-12-09T13:27:48.2971260Z ✔ [8845/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (1.5s)
+2026-12-09T13:27:48.6768990Z ✔ [8846/8851] Built FormalConjecturesForMathlib.Data.Nat.Full (3.9s)
+2026-12-09T13:27:52.9240740Z ✔ [8847/8852] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (4.6s)
+2026-12-09T13:27:56.4434900Z ✔ [8848/8853] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (8.2s)
+2026-12-09T13:27:56.7744550Z ✔ [8849/8854] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (3.8s)
+2026-12-09T13:27:59.5501210Z ✔ [8850/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (3.1s)
+2026-12-09T13:27:59.9834180Z ✔ [8851/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (3.2s)
+2026-12-09T13:28:00.4496790Z ✔ [8852/8857] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (11s)
+2026-12-09T13:28:02.5349170Z ✔ [8853/8858] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (2.9s)
+2026-12-09T13:28:04.5418650Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (4.5s)
+2026-12-09T13:28:08.1657240Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (7.6s)
+2026-12-09T13:28:08.1760440Z ✔ [8856/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (3.6s)
+2026-12-09T13:28:08.6683910Z ✔ [8857/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (6.2s)
+2026-12-09T13:28:10.8429750Z ✔ [8858/8864] Built FormalConjecturesForMathlib.Data.Set.Interval (2.7s)
+2026-12-09T13:28:10.9376550Z ✔ [8859/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (2.9s)
+2026-12-09T13:28:11.1895320Z ✔ [8860/8866] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (2.5s)
+2026-12-09T13:28:12.9293310Z ✔ [8861/8867] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (2.0s)
+2026-12-09T13:28:13.0429960Z ✔ [8862/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (2.2s)
+2026-12-09T13:28:13.4951560Z ✔ [8863/8868] Built FormalConjecturesForMathlib.Data.ZMod.Fp (2.3s)
+2026-12-09T13:28:15.4158390Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (2.4s)
+2026-12-09T13:28:18.6670110Z ✔ [8865/8869] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (5.5s)
+2026-12-09T13:28:24.4045590Z ✔ [8866/8871] Built FormalConjecturesForMathlib.Data.Set.Density (10s)
+2026-12-09T13:28:24.6738110Z ✔ [8867/8875] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (9.2s)
+2026-12-09T13:28:26.3031780Z ✔ [8868/8876] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (7.8s)
+2026-12-09T13:28:27.5008050Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (3.1s)
+2026-12-09T13:28:28.9157110Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (4.1s)
+2026-12-09T13:28:31.5418710Z ✔ [8871/8877] Built FormalConjecturesForMathlib.Geometry.Metric (4.2s)
+2026-12-09T13:28:33.3006590Z ✔ [8872/8879] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (4.5s)
+2026-12-09T13:28:33.7316350Z ✔ [8873/8880] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (7.3s)
+2026-12-09T13:28:36.8793980Z ✔ [8874/8881] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (3.1s)
+2026-12-09T13:28:37.6789040Z ✔ [8875/8882] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (4.3s)
+2026-12-09T13:28:44.9540040Z ✔ [8876/8882] Built FormalConjecturesForMathlib.Geometry.«3d» (8.2s)
+2026-12-09T13:28:49.4032440Z ✔ [8877/8883] Built FormalConjecturesForMathlib.Geometry.«2d» (11s)
+2026-12-09T13:28:49.4111150Z ✔ [8878/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (4.3s)
+2026-12-09T13:28:52.1891180Z ✔ [8879/8884] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (2.9s)
+2026-12-09T13:28:52.6700690Z ✔ [8880/8885] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (3.3s)
+2026-12-09T13:28:54.7861870Z ✔ [8881/8886] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (23s)
+2026-12-09T13:28:55.0775230Z ✔ [8882/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (2.9s)
+2026-12-09T13:28:55.2890890Z ✔ [8883/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (2.5s)
+2026-12-09T13:28:57.9490060Z ✔ [8884/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (2.0s)
+2026-12-09T13:28:58.0943880Z ✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (2.9s)
+2026-12-09T13:28:58.1045400Z ✔ [8886/8891] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (2.9s)
+2026-12-09T13:29:01.6777530Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (3.9s)
+2026-12-09T13:29:01.6868330Z ✔ [8888/8893] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (3.7s)
+2026-12-09T13:29:02.2825960Z ✔ [8889/8894] Built FormalConjecturesForMathlib.GroupTheory.Torsion (4.0s)
+2026-12-09T13:29:02.7082590Z ✔ [8890/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (970ms)
+2026-12-09T13:29:05.3029350Z ✔ [8891/8896] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (3.0s)
+2026-12-09T13:29:05.7642970Z ✔ [8892/8898] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (3.1s)
+2026-12-09T13:29:07.0637520Z ✔ [8893/8899] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (5.4s)
+2026-12-09T13:29:08.8179310Z ✔ [8894/8901] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (3.1s)
+2026-12-09T13:29:09.6801810Z ✔ [8895/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (4.4s)
+2026-12-09T13:29:11.6716150Z ✔ [8896/8903] Built FormalConjecturesForMathlib.ModelTheory.Encoding (4.5s)
+2026-12-09T13:29:11.9164540Z ✔ [8897/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (2.4s)
+2026-12-09T13:29:12.7257190Z ✔ [8898/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (3.9s)
+2026-12-09T13:29:15.3998090Z ✔ [8899/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (3.7s)
+2026-12-09T13:29:15.6683530Z ✔ [8900/8905] Built FormalConjecturesForMathlib.ModelTheory.Decidability (2.9s)
+2026-12-09T13:29:16.0484290Z ✔ [8901/8906] Built FormalConjecturesForMathlib.ModelTheory.Real (4.0s)
+2026-12-09T13:29:18.1965280Z ✔ [8902/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (2.9s)
+2026-12-09T13:29:18.4149770Z ✔ [8903/8908] Built FormalConjecturesForMathlib.NumberTheory.Amicable (2.6s)
+2026-12-09T13:29:19.1821920Z ✔ [8904/8912] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (3.2s)
+2026-12-09T13:29:21.6644820Z ✔ [8905/8913] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (3.3s)
+2026-12-09T13:29:22.6652580Z ✔ [8906/8914] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (4.5s)
+2026-12-09T13:29:27.1041840Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (4.4s)
+2026-12-09T13:29:31.4920480Z ✔ [8908/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (4.3s)
+2026-12-09T13:29:32.8485040Z ✔ [8909/8916] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (13s)
+2026-12-09T13:29:33.2318290Z ✔ [8910/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (11s)
+2026-12-09T13:29:36.7612200Z ✔ [8911/8918] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (3.8s)
+2026-12-09T13:29:36.9140080Z ✔ [8912/8918] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (3.7s)
+2026-12-09T13:29:41.0610140Z ✔ [8913/8919] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (4.1s)
+2026-12-09T13:29:44.4332820Z ✔ [8914/8919] Built FormalConjecturesForMathlib.NumberTheory.Divisors (3.5s)
+2026-12-09T13:29:52.6719540Z ✔ [8915/8921] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (8.1s)
+2026-12-09T13:29:57.0898450Z ✔ [8916/8922] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (4.5s)
+2026-12-09T13:30:01.4089890Z ✔ [8917/8923] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (30s)
+2026-12-09T13:30:02.6604430Z ✔ [8918/8924] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (5.5s)
+2026-12-09T13:30:06.0550310Z ✔ [8919/8925] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (4.6s)
+2026-12-09T13:30:06.5516690Z ✔ [8920/8926] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (3.0s)
+2026-12-09T13:30:06.9226380Z ✔ [8921/8927] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (30s)
+2026-12-09T13:30:09.4283020Z ✔ [8922/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (3.4s)
+2026-12-09T13:30:09.9251150Z ✔ [8923/8928] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (2.0s)
+2026-12-09T13:30:10.5961520Z ✔ [8924/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (4.1s)
+2026-12-09T13:30:13.5362140Z ✔ [8925/8930] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (3.6s)
+2026-12-09T13:30:16.5483330Z ✔ [8926/8931] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (3.1s)
+2026-12-09T13:30:17.4183450Z ✔ [8927/8932] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (6.8s)
+2026-12-09T13:30:21.4352620Z ✔ [8928/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (4.9s)
+2026-12-09T13:30:22.1744910Z ✔ [8929/8934] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (12s)
+2026-12-09T13:30:22.1839720Z ✔ [8930/8934] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (4.7s)
+2026-12-09T13:30:24.9642210Z ✔ [8931/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (2.6s)
+2026-12-09T13:30:25.5221190Z ✔ [8932/8938] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (4.1s)
+2026-12-09T13:30:25.5333990Z ✔ [8933/8938] Built FormalConjecturesForMathlib.NumberTheory.Primitive (3.4s)
+2026-12-09T13:30:28.1622370Z ✔ [8934/8939] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (2.6s)
+2026-12-09T13:30:28.2648280Z ✔ [8935/8939] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (3.5s)
+2026-12-09T13:30:32.5022220Z ✔ [8936/8941] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (4.1s)
+2026-12-09T13:30:33.1559810Z ✔ [8937/8942] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (5.0s)
+2026-12-09T13:30:33.6706790Z ✔ [8938/8943] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (8.1s)
+2026-12-09T13:30:36.1313030Z ✔ [8939/8944] Built FormalConjecturesForMathlib.Order.Bounds.Basic (2.4s)
+2026-12-09T13:30:36.3817500Z ✔ [8940/8945] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (3.1s)
+2026-12-09T13:30:39.2913890Z ✔ [8941/8946] Built FormalConjecturesForMathlib.Order.Nat (3.3s)
+2026-12-09T13:30:40.4149670Z ✔ [8942/8948] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (8.0s)
+2026-12-09T13:30:40.4248520Z ✔ [8943/8948] Built FormalConjecturesForMathlib.Order.Unimodular (4.0s)
+2026-12-09T13:30:45.9230230Z ✔ [8944/8950] Built FormalConjecturesForMathlib.Probability.FiniteMethod (6.5s)
+2026-12-09T13:30:47.9380170Z ✔ [8945/8953] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (7.6s)
+2026-12-09T13:30:47.9483290Z ✔ [8946/8953] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (7.4s)
+2026-12-09T13:30:51.3585630Z ✔ [8947/8955] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (3.4s)
+2026-12-09T13:30:51.9799920Z ✔ [8948/8955] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (6.1s)
+2026-12-09T13:30:57.9459640Z ✔ [8949/8957] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (9.9s)
+2026-12-09T13:30:57.9563600Z ✔ [8950/8957] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (6.0s)
+2026-12-09T13:31:00.8902840Z ✔ [8951/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (9.4s)
+2026-12-09T13:31:03.5385990Z ✔ [8952/8957] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (5.5s)
+2026-12-09T13:31:03.7240320Z ✔ [8953/8958] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (5.8s)
+2026-12-09T13:31:04.5094700Z ✔ [8954/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (3.7s)
+2026-12-09T13:31:07.3127270Z ✔ [8955/8960] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (4.0s)
+2026-12-09T13:31:07.9588490Z ✔ [8956/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (3.5s)
+2026-12-09T13:31:09.9170250Z ✔ [8957/8962] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (6.2s)
+2026-12-09T13:31:11.2508370Z ✔ [8958/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (3.9s)
+2026-12-09T13:31:11.3615480Z ✔ [8959/8965] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (3.4s)
+2026-12-09T13:31:12.4482960Z ✔ [8960/8966] Built FormalConjecturesForMathlib.Tactic.Linter.Term (1.1s)
+2026-12-09T13:31:12.8320730Z ✔ [8961/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (2.8s)
+2026-12-09T13:31:14.1125280Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (2.8s)
+2026-12-09T13:31:15.9295400Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (3.1s)
+2026-12-09T13:31:16.3082290Z ✔ [8964/8969] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (3.9s)
+2026-12-09T13:31:17.2919720Z ✔ [8965/8970] Built FormalConjecturesForMathlib.Topology.Discrete (2.0s)
+2026-12-09T13:31:18.6269630Z ✔ [8966/8972] Built FormalConjecturesForMathlib.Topology.GDelta (2.3s)
+2026-12-09T13:31:18.7441370Z ✔ [8967/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (2.9s)
+2026-12-09T13:31:19.1987030Z ✔ [8968/8976] Built FormalConjecturesForMathlib.Topology.Homogeneous (2.1s)
+2026-12-09T13:31:21.8946300Z ✔ [8969/8979] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (3.3s)
+2026-12-09T13:31:22.2871750Z ✔ [8970/8980] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (3.6s)
+2026-12-09T13:31:23.1522090Z ✔ [8971/8981] Built FormalConjecturesUtil.Linters.CopyrightLinter (1.1s)
+2026-12-09T13:31:23.5612090Z ✔ [8972/8982] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (1.1s)
+2026-12-09T13:31:23.9349090Z ✔ [8973/8983] Built FormalConjecturesUtil.Attributes.AMS (4.7s)
+2026-12-09T13:31:24.6641590Z ✔ [8974/8984] Built FormalConjecturesUtil.Linters.ImportLinter (1.3s)
+2026-12-09T13:31:25.7877260Z ✔ [8975/8986] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (1.8s)
+2026-12-09T13:31:26.4649280Z ✔ [8976/8986] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (1.8s)
+2026-12-09T13:31:27.7972560Z ✔ [8978/8991] Built FormalConjecturesUtil.Linters.NamespaceLinter (1.3s)
+2026-12-09T13:31:29.3104430Z ✔ [8979/8991] Built FormalConjecturesUtil.Linters.StubLinter (1.6s)
+2026-12-09T13:31:34.1733100Z ✔ [8980/8991] Built FormalConjecturesUtil.Attributes.Basic (8.5s)
+2026-12-09T13:31:38.1606770Z ✔ [8981/8991] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (3.8s)
+2026-12-09T13:31:38.7918920Z ✔ [8982/8991] Built FormalConjecturesUtil.Linters.CategoryLinter (4.7s)
+2026-12-09T13:31:41.7349060Z ✔ [8983/8991] Built FormalConjecturesUtil.Linters.FormalProofLinter (3.7s)
+2026-12-09T13:31:42.1829490Z ✔ [8984/8991] Built FormalConjecturesUtil.Linters.AMSLinter (3.4s)
+2026-12-09T13:31:45.6496480Z ✔ [8985/8991] Built FormalConjecturesForMathlib (22s)
+2026-12-09T13:32:08.5982840Z ✔ [8986/8991] Built FormalConjecturesUtil (22s)
+2026-12-09T13:32:27.7965930Z ✔ [8987/8991] Built FormalConjectures.GreensOpenProblems.«46» (19s)
+2026-12-09T13:32:37.4826180Z ✔ [8988/8991] Built FormalConjectures.ErdosProblems.«687» (9.6s)
+2026-12-09T13:37:36.7280680Z ⚠ [8989/8991] Built OMAReductions.R_Erdos687_erdos_687_parts_iii_R3 (299s)
+2026-12-09T13:37:36.7291960Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7302720Z /-
+2026-12-09T13:37:36.7307380Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7307570Z 
+2026-12-09T13:37:36.7307830Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7311770Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7317320Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7318430Z 
+2026-12-09T13:37:36.7319660Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7320460Z 
+2026-12-09T13:37:36.7320870Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7322270Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7323700Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7324950Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7326480Z limitations under the License.
+2026-12-09T13:37:36.7327340Z -/
+2026-12-09T13:37:36.7327820Z 
+2026-12-09T13:37:36.7329040Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7330350Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7334260Z /-
+2026-12-09T13:37:36.7336390Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7336720Z 
+2026-12-09T13:37:36.7336960Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7337560Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7338260Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7338640Z 
+2026-12-09T13:37:36.7338870Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7355310Z 
+2026-12-09T13:37:36.7355860Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7360040Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7361020Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7364460Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7365300Z limitations under the License.
+2026-12-09T13:37:36.7365690Z -/
+2026-12-09T13:37:36.7365920Z 
+2026-12-09T13:37:36.7366200Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7374500Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7375670Z /-
+2026-12-09T13:37:36.7375980Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7376240Z 
+2026-12-09T13:37:36.7376530Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7377060Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7380350Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7380690Z 
+2026-12-09T13:37:36.7381040Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7381280Z 
+2026-12-09T13:37:36.7381510Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7387230Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7389130Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7392240Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7392830Z limitations under the License.
+2026-12-09T13:37:36.7393220Z -/
+2026-12-09T13:37:36.7393450Z 
+2026-12-09T13:37:36.7393830Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7394990Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7396910Z /-
+2026-12-09T13:37:36.7401000Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7405800Z 
+2026-12-09T13:37:36.7406040Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7406520Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7407000Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7408380Z 
+2026-12-09T13:37:36.7411310Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7411580Z 
+2026-12-09T13:37:36.7411830Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7413080Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7414660Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7416350Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7416810Z limitations under the License.
+2026-12-09T13:37:36.7417850Z -/
+2026-12-09T13:37:36.7418130Z 
+2026-12-09T13:37:36.7418850Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7421790Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7422860Z /-
+2026-12-09T13:37:36.7423410Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7423710Z 
+2026-12-09T13:37:36.7423920Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7424490Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7425280Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7425510Z 
+2026-12-09T13:37:36.7425610Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7425860Z 
+2026-12-09T13:37:36.7429050Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7429820Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7430330Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7430830Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7431420Z limitations under the License.
+2026-12-09T13:37:36.7431720Z -/
+2026-12-09T13:37:36.7431940Z 
+2026-12-09T13:37:36.7435730Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7437140Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7438100Z /-
+2026-12-09T13:37:36.7438620Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7438810Z 
+2026-12-09T13:37:36.7439030Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7439570Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7440120Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7440470Z 
+2026-12-09T13:37:36.7440740Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7441020Z 
+2026-12-09T13:37:36.7441180Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7443730Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7444420Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7444910Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7447620Z limitations under the License.
+2026-12-09T13:37:36.7447960Z -/
+2026-12-09T13:37:36.7448160Z 
+2026-12-09T13:37:36.7451620Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7452390Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7453160Z /-
+2026-12-09T13:37:36.7453470Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7453710Z 
+2026-12-09T13:37:36.7453990Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7454520Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7455090Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7455920Z 
+2026-12-09T13:37:36.7457020Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7457480Z 
+2026-12-09T13:37:36.7457640Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7461730Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7462320Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7463010Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7463530Z limitations under the License.
+2026-12-09T13:37:36.7463830Z -/
+2026-12-09T13:37:36.7464050Z 
+2026-12-09T13:37:36.7464400Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7465280Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7466030Z /-
+2026-12-09T13:37:36.7475540Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7475850Z 
+2026-12-09T13:37:36.7482710Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7483180Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7483690Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7483950Z 
+2026-12-09T13:37:36.7487040Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7487270Z 
+2026-12-09T13:37:36.7487650Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7488930Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7489770Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7490410Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7490860Z limitations under the License.
+2026-12-09T13:37:36.7491330Z -/
+2026-12-09T13:37:36.7491480Z 
+2026-12-09T13:37:36.7491860Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7492670Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7493410Z /-
+2026-12-09T13:37:36.7493700Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7495200Z 
+2026-12-09T13:37:36.7495580Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7500030Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7500770Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7501100Z 
+2026-12-09T13:37:36.7501430Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7501630Z 
+2026-12-09T13:37:36.7501870Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7502540Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7503300Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7503920Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7504770Z limitations under the License.
+2026-12-09T13:37:36.7505160Z -/
+2026-12-09T13:37:36.7505350Z 
+2026-12-09T13:37:36.7505630Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7506620Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7507330Z /-
+2026-12-09T13:37:36.7507790Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7508100Z 
+2026-12-09T13:37:36.7508350Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7512160Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7512630Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7512920Z 
+2026-12-09T13:37:36.7513170Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7513360Z 
+2026-12-09T13:37:36.7514340Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7515370Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7515960Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7517070Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7517990Z limitations under the License.
+2026-12-09T13:37:36.7519790Z -/
+2026-12-09T13:37:36.7521090Z 
+2026-12-09T13:37:36.7521500Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7522440Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7523520Z /-
+2026-12-09T13:37:36.7523840Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7524170Z 
+2026-12-09T13:37:36.7525210Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7526490Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7527700Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7528070Z 
+2026-12-09T13:37:36.7528860Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7529340Z 
+2026-12-09T13:37:36.7530430Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7532670Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7534880Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7681070Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7681730Z limitations under the License.
+2026-12-09T13:37:36.7682080Z -/
+2026-12-09T13:37:36.7682170Z 
+2026-12-09T13:37:36.7682510Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7683180Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7683860Z /-
+2026-12-09T13:37:36.7684190Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7684420Z 
+2026-12-09T13:37:36.7688140Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7688950Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7689650Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7689860Z 
+2026-12-09T13:37:36.7690430Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7690840Z 
+2026-12-09T13:37:36.7694130Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7696450Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7698400Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7699830Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7701770Z limitations under the License.
+2026-12-09T13:37:36.7702390Z -/
+2026-12-09T13:37:36.7702640Z 
+2026-12-09T13:37:36.7703270Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7704190Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7708190Z /-
+2026-12-09T13:37:36.7709040Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7710000Z 
+2026-12-09T13:37:36.7710750Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7712070Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7713300Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7713770Z 
+2026-12-09T13:37:36.7714690Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7715230Z 
+2026-12-09T13:37:36.7717600Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7718730Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7719340Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7720180Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7721040Z limitations under the License.
+2026-12-09T13:37:36.7721930Z -/
+2026-12-09T13:37:36.7722160Z 
+2026-12-09T13:37:36.7722430Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7723390Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7724100Z /-
+2026-12-09T13:37:36.7724460Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7724880Z 
+2026-12-09T13:37:36.7725150Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7725670Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7726350Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7726530Z 
+2026-12-09T13:37:36.7726640Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7726970Z 
+2026-12-09T13:37:36.7727480Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7728120Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7728940Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7729540Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7729920Z limitations under the License.
+2026-12-09T13:37:36.7730350Z -/
+2026-12-09T13:37:36.7731670Z 
+2026-12-09T13:37:36.7732540Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7735490Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7737490Z /-
+2026-12-09T13:37:36.7739230Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7740170Z 
+2026-12-09T13:37:36.7740870Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7742250Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7743580Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7744300Z 
+2026-12-09T13:37:36.7744670Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7746430Z 
+2026-12-09T13:37:36.7746770Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7747370Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7747880Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7749090Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7749560Z limitations under the License.
+2026-12-09T13:37:36.7750150Z -/
+2026-12-09T13:37:36.7750230Z 
+2026-12-09T13:37:36.7750550Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7751460Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7752110Z /-
+2026-12-09T13:37:36.7752540Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7752840Z 
+2026-12-09T13:37:36.7753040Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7753450Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7753990Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7754270Z 
+2026-12-09T13:37:36.7754390Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7754790Z 
+2026-12-09T13:37:36.7755030Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7756270Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7757250Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7757920Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7758380Z limitations under the License.
+2026-12-09T13:37:36.7759410Z -/
+2026-12-09T13:37:36.7759500Z 
+2026-12-09T13:37:36.7759900Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7761100Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7761850Z /-
+2026-12-09T13:37:36.7762220Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7762390Z 
+2026-12-09T13:37:36.7762520Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7762920Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7763280Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7763420Z 
+2026-12-09T13:37:36.7763590Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7763840Z 
+2026-12-09T13:37:36.7764070Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7764450Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7767320Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7769630Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7770450Z limitations under the License.
+2026-12-09T13:37:36.7771090Z -/
+2026-12-09T13:37:36.7771320Z 
+2026-12-09T13:37:36.7771930Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7773740Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7775020Z /-
+2026-12-09T13:37:36.7775490Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7775970Z 
+2026-12-09T13:37:36.7776320Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7777230Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7777990Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7778370Z 
+2026-12-09T13:37:36.7778640Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7779100Z 
+2026-12-09T13:37:36.7779540Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7780500Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7781500Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7782490Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7783260Z limitations under the License.
+2026-12-09T13:37:36.7783790Z -/
+2026-12-09T13:37:36.7784010Z 
+2026-12-09T13:37:36.7784640Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7787370Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7787940Z /-
+2026-12-09T13:37:36.7788110Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7788490Z 
+2026-12-09T13:37:36.7788750Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7789190Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7789570Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7789760Z 
+2026-12-09T13:37:36.7789910Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7790150Z 
+2026-12-09T13:37:36.7790310Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7790730Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7791850Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7792370Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7793130Z limitations under the License.
+2026-12-09T13:37:36.7793410Z -/
+2026-12-09T13:37:36.7793550Z 
+2026-12-09T13:37:36.7793860Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:37:36.7794600Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:37:36.7795140Z /-
+2026-12-09T13:37:36.7795320Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:37:36.7795520Z 
+2026-12-09T13:37:36.7795670Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:37:36.7796090Z you may not use this file except in compliance with the License.
+2026-12-09T13:37:36.7796460Z You may obtain a copy of the License at
+2026-12-09T13:37:36.7796670Z 
+2026-12-09T13:37:36.7796810Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:37:36.7797000Z 
+2026-12-09T13:37:36.7797170Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:37:36.7797580Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:37:36.7798010Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:37:36.7798500Z See the License for the specific language governing permissions and
+2026-12-09T13:37:36.7801270Z limitations under the License.
+2026-12-09T13:37:36.7801760Z -/
+2026-12-09T13:37:36.7801980Z 
+2026-12-09T13:37:36.7802620Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2600060Z ⚠ [8990/8991] Built OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1 (235s)
+2026-12-09T13:41:32.2602980Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2603730Z /-
+2026-12-09T13:41:32.2604150Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2604320Z 
+2026-12-09T13:41:32.2604530Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2605070Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2605480Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2605700Z 
+2026-12-09T13:41:32.2606470Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2606790Z 
+2026-12-09T13:41:32.2606970Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2607580Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2608210Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2609180Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2609630Z limitations under the License.
+2026-12-09T13:41:32.2609890Z -/
+2026-12-09T13:41:32.2610360Z 
+2026-12-09T13:41:32.2611690Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2612830Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2613500Z /-
+2026-12-09T13:41:32.2613900Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2614070Z 
+2026-12-09T13:41:32.2614390Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2615040Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2615380Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2615700Z 
+2026-12-09T13:41:32.2616210Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2617370Z 
+2026-12-09T13:41:32.2617760Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2627740Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2629820Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2635540Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2636070Z limitations under the License.
+2026-12-09T13:41:32.2636990Z -/
+2026-12-09T13:41:32.2637100Z 
+2026-12-09T13:41:32.2638350Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2842910Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:8:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+2026-12-09T13:41:32.2843800Z 
+2026-12-09T13:41:32.2844000Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-12-09T13:41:32.2844890Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2845720Z /-
+2026-12-09T13:41:32.2846420Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2846620Z 
+2026-12-09T13:41:32.2846890Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2847490Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2847890Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2848110Z 
+2026-12-09T13:41:32.2848310Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2862900Z 
+2026-12-09T13:41:32.2863430Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2867380Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2869200Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2870580Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2872530Z limitations under the License.
+2026-12-09T13:41:32.2873310Z -/
+2026-12-09T13:41:32.2873900Z 
+2026-12-09T13:41:32.2874700Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2876780Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2882950Z /-
+2026-12-09T13:41:32.2883950Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2884390Z 
+2026-12-09T13:41:32.2885060Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2886810Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2888210Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2888800Z 
+2026-12-09T13:41:32.2889280Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2889930Z 
+2026-12-09T13:41:32.2890340Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2891820Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2893690Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2894290Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2894790Z limitations under the License.
+2026-12-09T13:41:32.2895260Z -/
+2026-12-09T13:41:32.2895780Z 
+2026-12-09T13:41:32.2896140Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2896920Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2897740Z /-
+2026-12-09T13:41:32.2898040Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2898320Z 
+2026-12-09T13:41:32.2898520Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2899230Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2902520Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2903570Z 
+2026-12-09T13:41:32.2904070Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2904590Z 
+2026-12-09T13:41:32.2905200Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2906960Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2908140Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2909690Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2911250Z limitations under the License.
+2026-12-09T13:41:32.2912060Z -/
+2026-12-09T13:41:32.2912510Z 
+2026-12-09T13:41:32.2913290Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2915310Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2917010Z /-
+2026-12-09T13:41:32.2917710Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2918400Z 
+2026-12-09T13:41:32.2919180Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2920590Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2922380Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2922900Z 
+2026-12-09T13:41:32.2923390Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2924950Z 
+2026-12-09T13:41:32.2925550Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2926890Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2928070Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2929430Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2930370Z limitations under the License.
+2026-12-09T13:41:32.2931610Z -/
+2026-12-09T13:41:32.2932020Z 
+2026-12-09T13:41:32.2932820Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:41:32.2934800Z warning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-09T13:41:32.2936790Z /-
+2026-12-09T13:41:32.2938100Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-09T13:41:32.2938750Z 
+2026-12-09T13:41:32.2939240Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-09T13:41:32.2940320Z you may not use this file except in compliance with the License.
+2026-12-09T13:41:32.2941430Z You may obtain a copy of the License at
+2026-12-09T13:41:32.2941960Z 
+2026-12-09T13:41:32.2942230Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-09T13:41:32.2942850Z 
+2026-12-09T13:41:32.2943410Z Unless required by applicable law or agreed to in writing, software
+2026-12-09T13:41:32.2944830Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-09T13:41:32.2946340Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-09T13:41:32.2947970Z See the License for the specific language governing permissions and
+2026-12-09T13:41:32.2949710Z limitations under the License.
+2026-12-09T13:41:32.2950560Z -/
+2026-12-09T13:41:32.2951020Z 
+2026-12-09T13:41:32.2951810Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-09T13:45:34.1804410Z ✔ [8991/8991] Built OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2 (241s)
+2026-12-09T13:45:34.2468760Z Build completed successfully (8991 jobs).
+2026-12-09T13:45:34.8682990Z ##[group]Run python3 -I - <<'PY'
+2026-12-09T13:45:34.8684380Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-09T13:45:34.8684800Z [36;1mimport json[0m
+2026-12-09T13:45:34.8685160Z [36;1mfrom pathlib import Path[0m
+2026-12-09T13:45:34.8685480Z [36;1mroot = Path('results')[0m
+2026-12-09T13:45:34.8686120Z [36;1mtargets = json.loads((root / 'registered-targets.json').read_bytes())[0m
+2026-12-09T13:45:34.8687100Z [36;1mselected = {path: data for path, data in targets.items() if path.endswith('.R2.H1.lean')}[0m
+2026-12-09T13:45:34.8687780Z [36;1massert len(selected) == 1[0m
+2026-12-09T13:45:34.8688680Z [36;1m(root / 'registered-targets-all-four.json').write_bytes((root / 'registered-targets.json').read_bytes())[0m
+2026-12-09T13:45:34.8689430Z [36;1m(root / 'registered-targets.json').write_text(json.dumps(selected, indent=2) + '\n', encoding='utf-8')[0m
+2026-12-09T13:45:34.8691050Z [36;1m(root / 'files.txt').write_text('\n'.join(selected) + '\n', encoding='utf-8', newline='\n')[0m
+2026-12-09T13:45:34.8691780Z [36;1mPY[0m
+2026-12-09T13:45:35.1696200Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:45:35.1701600Z env:
+2026-12-09T13:45:35.1703520Z   PYTHONUTF8: 1
+2026-12-09T13:45:35.1704000Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:45:35.1710940Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:35.1711840Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:45:35.1714980Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:35.1716780Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:35.1718470Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:35.1719020Z ##[endgroup]
+2026-12-09T13:45:35.9916510Z ##[group]Run set -euo pipefail
+2026-12-09T13:45:35.9918230Z [36;1mset -euo pipefail[0m
+2026-12-09T13:45:35.9918770Z [36;1mexport OMA_FC="$GITHUB_WORKSPACE/formal"[0m
+2026-12-09T13:45:35.9919090Z [36;1mexport OMA_CHECK_GIT_SOURCE=1[0m
+2026-12-09T13:45:35.9919520Z [36;1mcd canonical[0m
+2026-12-09T13:45:35.9919780Z [36;1mcode=0[0m
+2026-12-09T13:45:35.9920260Z [36;1mwhile IFS= read -r target; do[0m
+2026-12-09T13:45:35.9920570Z [36;1m  name="$(basename "$target" .lean)"[0m
+2026-12-09T13:45:35.9921070Z [36;1m  set +e[0m
+2026-12-09T13:45:35.9921490Z [36;1m  bash tools/check.sh "$target" "../results/$name.verdict.json" > "../results/$name.log" 2>&1[0m
+2026-12-09T13:45:35.9922050Z [36;1m  rc=$?[0m
+2026-12-09T13:45:35.9922500Z [36;1m  set -e[0m
+2026-12-09T13:45:35.9922740Z [36;1m  echo "$rc" > "../results/$name.exit"[0m
+2026-12-09T13:45:35.9924040Z [36;1m  echo "$target exited $rc"[0m
+2026-12-09T13:45:35.9924410Z [36;1m  if [ "$rc" -ne 0 ]; then code=1; fi[0m
+2026-12-09T13:45:35.9925010Z [36;1mdone < ../results/files.txt[0m
+2026-12-09T13:45:35.9925400Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-09T13:45:35.9925790Z [36;1mimport json, pathlib[0m
+2026-12-09T13:45:35.9926140Z [36;1mroot = pathlib.Path("../results")[0m
+2026-12-09T13:45:35.9926760Z [36;1minputs = json.loads((root/"registered-targets.json").read_bytes())[0m
+2026-12-09T13:45:35.9928990Z [36;1mfor path, (_,_,target,theorem) in inputs.items():[0m
+2026-12-09T13:45:35.9930130Z [36;1m    name = pathlib.Path(path).stem[0m
+2026-12-09T13:45:35.9931180Z [36;1m    v = json.loads((root/(name+".verdict.json")).read_bytes())[0m
+2026-12-09T13:45:35.9931990Z [36;1m    print("EXACT_STOCK " + (root/(name+".verdict.json")).read_bytes().hex(),flush=True)[0m
+2026-12-09T13:45:35.9932530Z [36;1m    print(v["file"],v["verdict"],v["target"],v["reason"],flush=True)[0m
+2026-12-09T13:45:35.9933090Z [36;1m    assert v["ok"] and v["verdict"] == "accepted" and v["errors"] == [],v[0m
+2026-12-09T13:45:35.9933640Z [36;1m    assert (v["file"],v["target"],v["theorem"]) == (path,target,theorem),v[0m
+2026-12-09T13:45:35.9934260Z [36;1m    assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"[0m
+2026-12-09T13:45:35.9935030Z [36;1mPY[0m
+2026-12-09T13:45:35.9935630Z [36;1mtest "$code" -eq 0[0m
+2026-12-09T13:45:36.0114980Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:45:36.0115550Z env:
+2026-12-09T13:45:36.0116050Z   PYTHONUTF8: 1
+2026-12-09T13:45:36.0116220Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:45:36.0117040Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:36.0124770Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:45:36.0125970Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:36.0126580Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:36.0127270Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:45:36.0127640Z ##[endgroup]
+2026-12-09T13:54:36.4095580Z proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean exited 0
+2026-12-09T13:54:36.5826490Z EXACT_STOCK 7b2266696c65223a202270726f6f66732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e48312e6c65616e222c202274797065223a202273746570222c202270726f626c656d223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e4831222c20226f6b223a20747275652c20226b696e64223a20226f70656e222c2022706f6c6172697479223a202270726f6f66222c20227468656f72656d223a20224f4d412e736f6c7574696f6e222c2022696d706f727473223a20224f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226572726f7273223a205b5d2c2022746172676574223a20224f4d412e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f52322e4831222c2022707265726571756973697465223a2022726564756374696f6e732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e6c65616e222c20226e65656473526564756374696f6e223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e5232222c202276657264696374223a20226163636570746564222c2022726561736f6e223a20226b65726e656c2061636365707465643b206178696f6d732077697468696e2070726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e64222c20226c6f67223a20224f4d415f41554449545f64313063383830353836323366383232626236633264643963313864613264325c6e274f4d412e736f6c7574696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d227d0a
+2026-12-09T13:54:36.5855010Z proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean accepted OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H1 kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-12-09T13:54:36.6460570Z ##[group]Run python3 -I "$RUNNER_TEMP/read-filing.py" after
+2026-12-09T13:54:36.6465880Z [36;1mpython3 -I "$RUNNER_TEMP/read-filing.py" after[0m
+2026-12-09T13:54:36.8543120Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:54:36.8543980Z env:
+2026-12-09T13:54:36.8544290Z   PYTHONUTF8: 1
+2026-12-09T13:54:36.8544890Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:54:36.8549890Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:54:36.8550490Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:54:36.8551390Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:54:36.8552230Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:54:36.8552850Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:54:36.8559420Z ##[endgroup]
+2026-12-09T13:54:39.5845880Z PUBLICATION_READ {"phase":"after","name":"signed","utc":"2026-12-09T13:54:39.582900+00:00","server_date":"Wed, 09 Dec 2026 13:54:40 GMT","url":"https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean","raw_sha256":"bb27fc649f89a9c49c3cf1aa0ced7b56b08277e60a0ce3e33274200b31ec984b","body":{"enabled":true,"live":true,"earliest":{"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"seq":69731,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"seq":69732,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"seq":69733,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"seq":69734,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"seq":69517,"handle":"tharunekam","receivedAt":"2026-12-09T01:58:16.629Z"}}}}
+2026-12-09T13:54:43.1351440Z PUBLICATION_READ {"phase":"after","name":"pending-exclude-tharunekam","utc":"2026-12-09T13:54:43.133153+00:00","server_date":"Wed, 09 Dec 2026 13:54:43 GMT","url":"https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean&by=tharunekam","raw_sha256":"98ff5d1f378d5e108c5e403998ec88d610dc6ba6ff56258771b62cddd4b1414d","body":{"asOf":"2026-12-09T13:48:46.430Z","earliest":{}}}
+2026-12-09T13:54:47.0361320Z PUBLICATION_READ {"phase":"after","name":"pending-exclude-lefttosolve2","utc":"2026-12-09T13:54:47.034788+00:00","server_date":"Wed, 09 Dec 2026 13:54:47 GMT","url":"https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean%2Cproofs%2FErdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean%2Creductions%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean%2Cproofs%2FErdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean&by=lefttosolve2","raw_sha256":"98ff5d1f378d5e108c5e403998ec88d610dc6ba6ff56258771b62cddd4b1414d","body":{"asOf":"2026-12-09T13:48:46.430Z","earliest":{}}}
+2026-12-09T13:54:50.4514560Z PUBLICATION_READ {"phase":"after","name":"receipt-69731","utc":"2026-12-09T13:54:50.450111+00:00","server_date":"Wed, 09 Dec 2026 13:54:50 GMT","url":"https://lefttosolve.com/r/69731","raw_sha256":"426a9ec71f4664d9774e6166a3b3422b9d879779dc8cc37498bdf3ba4bde9805","body":{"seq":69731,"line":"r1 69731 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean 3818e521f3020643138b22193a0210face07fe30 318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 919db492ae73f450ebcf4d13ad26d58b41beb2f840a27069097c5aa109e9da29","entryHash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:54:53.8316750Z PUBLICATION_READ {"phase":"after","name":"receipt-69732","utc":"2026-12-09T13:54:53.830780+00:00","server_date":"Wed, 09 Dec 2026 13:54:54 GMT","url":"https://lefttosolve.com/r/69732","raw_sha256":"768177db51182f07bb6561c5a96d0e6ac1a1422a4a42e8f83415e87979d7efdb","body":{"seq":69732,"line":"r1 69732 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean 1d07b183165b2eea4a24f12d8e2353ec90e48775 cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","entryHash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:54:57.4994530Z PUBLICATION_READ {"phase":"after","name":"receipt-69733","utc":"2026-12-09T13:54:57.487760+00:00","server_date":"Wed, 09 Dec 2026 13:54:57 GMT","url":"https://lefttosolve.com/r/69733","raw_sha256":"e717f2cdf6410c0dec0b6d1343f8f4d41f840ffa8831d4aed9b1e2957c618aa1","body":{"seq":69733,"line":"r1 69733 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean 0bd838f93913b711aeafb071827763229acdb325 46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","entryHash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:55:01.4691880Z PUBLICATION_READ {"phase":"after","name":"receipt-69734","utc":"2026-12-09T13:55:01.467930+00:00","server_date":"Wed, 09 Dec 2026 13:55:01 GMT","url":"https://lefttosolve.com/r/69734","raw_sha256":"f332c661e3af877c386ee1e2c2aa3562dd18a86f54133f708ac86a9cb1471585","body":{"seq":69734,"line":"r1 69734 2026-12-09T03:39:52.571Z tharunekam proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean 32548b70f6d43840966d134c91b5f1ae5d2d7e27 526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681 84abde18ad144c0a446b7390 398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147 4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","entryHash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","handle":"tharunekam","path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","receivedAt":"2026-12-09T03:39:52.571Z","submission":"/api/submissions/84abde18ad144c0a446b7390","state":"queued"}}
+2026-12-09T13:55:04.8296190Z PUBLICATION_READ {"phase":"after","name":"receipt-69517","utc":"2026-12-09T13:55:04.828204+00:00","server_date":"Wed, 09 Dec 2026 13:55:05 GMT","url":"https://lefttosolve.com/r/69517","raw_sha256":"965ac9514a66fa8db0284ff9c7d146295abdf52a7bb4a470a7b267e894e86577","body":{"seq":69517,"line":"r1 69517 2026-12-09T01:58:16.629Z tharunekam reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean 4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4 9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055 1957e19691fb116c83d7a887 f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b a158a33fa89d2534de9d47bb37ea0ea9669ab48fec808d78e2606cc240cc89b4","entryHash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","handle":"tharunekam","path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","receivedAt":"2026-12-09T01:58:16.629Z","submission":"/api/submissions/1957e19691fb116c83d7a887","state":"queued"}}
+2026-12-09T13:55:07.8717580Z PUBLICATION_SUMMARY {"phase":"after","utc":"2026-12-09T13:55:07.868564+00:00","earliest":{"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"seq":69731,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"seq":69732,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"seq":69733,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"seq":69734,"handle":"tharunekam","receivedAt":"2026-12-09T03:39:52.571Z"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"seq":69517,"handle":"tharunekam","receivedAt":"2026-12-09T01:58:16.629Z"}},"other":null,"signed_source_identities":{"69731":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","handle":"tharunekam","seq":69731,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"3818e521f3020643138b22193a0210face07fe30","source_sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","entry_hash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69732":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","handle":"tharunekam","seq":69732,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","source_sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","entry_hash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69733":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","handle":"tharunekam","seq":69733,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"0bd838f93913b711aeafb071827763229acdb325","source_sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","entry_hash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69734":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","handle":"tharunekam","seq":69734,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","source_sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","entry_hash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69517":{"path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","handle":"tharunekam","seq":69517,"received_at":"2026-12-09T01:58:16.629Z","state":"queued","git_blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","source_sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","entry_hash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","signature_sha256":"f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b","registered_match":true}},"pending_tharunekam":{"asOf":"2026-12-09T13:48:46.430Z","earliest":{}},"pending_lefttosolve2":{"asOf":"2026-12-09T13:48:46.430Z","earliest":{}}}
+2026-12-09T13:55:07.8778530Z ##[notice]{"phase":"after","signed":{"69731":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","handle":"tharunekam","seq":69731,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"3818e521f3020643138b22193a0210face07fe30","source_sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7","entry_hash":"c1db4931cb7a73f5b6192993a0751d5e1888164a138cd354fe04a17776551b90","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69732":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","handle":"tharunekam","seq":69732,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","source_sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7","entry_hash":"9bc4bf65f378f5b560fe4f4fc1145367b6b72b0d5bc0bc6f376233e40dc2d788","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69733":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","handle":"tharunekam","seq":69733,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"0bd838f93913b711aeafb071827763229acdb325","source_sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8","entry_hash":"4a1f987a24ba20730dec4d4e5a3117b34bc9352f5eef3839a8a69db1eede78cd","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69734":{"path":"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean","handle":"tharunekam","seq":69734,"received_at":"2026-12-09T03:39:52.571Z","state":"queued","git_blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","source_sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681","entry_hash":"0e6a50ba07654eed84a29c3bcb30d28506012c1bbe7ac3d4acb6ba8441ada3f7","signature_sha256":"398ba19f51199b7039210b76297cafdc2df8242380bb6fd80fbe878a9a898147","registered_match":true},"69517":{"path":"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","handle":"tharunekam","seq":69517,"received_at":"2026-12-09T01:58:16.629Z","state":"queued","git_blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","source_sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","entry_hash":"039dc44e8f60906bc5bf8840ff32a22c0ff3286074717a1fb23fea45c754a6b3","signature_sha256":"f4d58674a0d5ad0323402f509a2d1406c16cd0ed3288bd0f1840332e2cc32f0b","registered_match":true}},"pending_excluding_owner":{},"pending_excluding_upstream":{},"asOf":"2026-12-09T13:48:46.430Z"}
+2026-12-09T13:55:07.9333510Z ##[group]Run python3 -I - <<'PY'
+2026-12-09T13:55:07.9334780Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-09T13:55:07.9335310Z [36;1mimport hashlib[0m
+2026-12-09T13:55:07.9336070Z [36;1mimport io[0m
+2026-12-09T13:55:07.9336260Z [36;1mimport json[0m
+2026-12-09T13:55:07.9336810Z [36;1mimport os[0m
+2026-12-09T13:55:07.9336970Z [36;1mfrom pathlib import Path[0m
+2026-12-09T13:55:07.9337430Z [36;1mimport urllib.error[0m
+2026-12-09T13:55:07.9338070Z [36;1mimport urllib.request[0m
+2026-12-09T13:55:07.9339350Z [36;1mimport zipfile[0m
+2026-12-09T13:55:07.9339650Z [36;1m[0m
+2026-12-09T13:55:07.9340430Z [36;1mrepository = 'tharunekam/math-work'[0m
+2026-12-09T13:55:07.9341050Z [36;1martifact_id = 16258945051[0m
+2026-12-09T13:55:07.9341370Z [36;1mexpected_run = 48239020506[0m
+2026-12-09T13:55:07.9341910Z [36;1mexpected_digest = 'd9f170510eeb23f091b27f4da0abf4210627d8a17a3c468ee473c48699ad303b'[0m
+2026-12-09T13:55:07.9342710Z [36;1mdestination = Path('results/previous-48239020506')[0m
+2026-12-09T13:55:07.9343120Z [36;1mdestination.mkdir(parents=True, exist_ok=True)[0m
+2026-12-09T13:55:07.9343860Z [36;1mheaders = {'Authorization': 'Bearer ' + os.environ['ARTIFACT_READ_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'w47-original-stock-receipt-archive'}[0m
+2026-12-09T13:55:07.9345450Z [36;1mapi_url = 'https://api.github.com/repos/' + repository + '/actions/artifacts/' + str(artifact_id)[0m
+2026-12-09T13:55:07.9347400Z [36;1mwith urllib.request.urlopen(urllib.request.Request(api_url, headers=headers), timeout=60) as response:[0m
+2026-12-09T13:55:07.9349550Z [36;1m    metadata_bytes = response.read()[0m
+2026-12-09T13:55:07.9350030Z [36;1mmetadata = json.loads(metadata_bytes)[0m
+2026-12-09T13:55:07.9350470Z [36;1massert metadata['workflow_run']['id'] == expected_run, metadata['workflow_run'][0m
+2026-12-09T13:55:07.9351140Z [36;1massert metadata['digest'] == 'sha256:' + expected_digest, metadata.get('digest')[0m
+2026-12-09T13:55:07.9351640Z [36;1m(destination / 'artifact-metadata.json').write_bytes(metadata_bytes)[0m
+2026-12-09T13:55:07.9352060Z [36;1m[0m
+2026-12-09T13:55:07.9352370Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-09T13:55:07.9352970Z [36;1m    def redirect_request(self, request, file, code, message, response_headers, new_url):[0m
+2026-12-09T13:55:07.9353420Z [36;1m        return None[0m
+2026-12-09T13:55:07.9353680Z [36;1m[0m
+2026-12-09T13:55:07.9354050Z [36;1mopener = urllib.request.build_opener(NoRedirect())[0m
+2026-12-09T13:55:07.9354390Z [36;1mtry:[0m
+2026-12-09T13:55:07.9354980Z [36;1m    with opener.open(urllib.request.Request(api_url + '/zip', headers=headers), timeout=60) as response:[0m
+2026-12-09T13:55:07.9355450Z [36;1m        archive = response.read()[0m
+2026-12-09T13:55:07.9355710Z [36;1mexcept urllib.error.HTTPError as response:[0m
+2026-12-09T13:55:07.9356060Z [36;1m    if response.code not in (301, 302, 303, 307, 308):[0m
+2026-12-09T13:55:07.9356400Z [36;1m        raise[0m
+2026-12-09T13:55:07.9356750Z [36;1m    location = response.headers['Location'][0m
+2026-12-09T13:55:07.9357480Z [36;1m    with urllib.request.urlopen(urllib.request.Request(location, headers={'User-Agent': 'w47-original-stock-receipt-archive'}), timeout=120) as download:[0m
+2026-12-09T13:55:07.9358230Z [36;1m        archive = download.read()[0m
+2026-12-09T13:55:07.9358600Z [36;1massert hashlib.sha256(archive).hexdigest() == expected_digest[0m
+2026-12-09T13:55:07.9359190Z [36;1m(destination / 'raw.zip').write_bytes(archive)[0m
+2026-12-09T13:55:07.9359440Z [36;1mrows = [][0m
+2026-12-09T13:55:07.9359740Z [36;1mwith zipfile.ZipFile(io.BytesIO(archive)) as bundle:[0m
+2026-12-09T13:55:07.9360010Z [36;1m    names = bundle.namelist()[0m
+2026-12-09T13:55:07.9360560Z [36;1m    (destination / 'zip-file-index.json').write_text(json.dumps(names, indent=2) + '\n', encoding='utf-8')[0m
+2026-12-09T13:55:07.9361190Z [36;1m    for name in names:[0m
+2026-12-09T13:55:07.9362230Z [36;1m        if name.endswith('.verdict.json'):[0m
+2026-12-09T13:55:07.9362660Z [36;1m            raw = bundle.read(name)[0m
+2026-12-09T13:55:07.9362890Z [36;1m            verdict = json.loads(raw)[0m
+2026-12-09T13:55:07.9363220Z [36;1m            target = destination / Path(name).name[0m
+2026-12-09T13:55:07.9363480Z [36;1m            target.write_bytes(raw)[0m
+2026-12-09T13:55:07.9363900Z [36;1m            print('IMPORTED_STOCK_VERDICT ' + name + ' ' + raw.hex(), flush=True)[0m
+2026-12-09T13:55:07.9364800Z [36;1m            rows.append({'zip_path': name, 'sha256': hashlib.sha256(raw).hexdigest(), 'verdict': verdict})[0m
+2026-12-09T13:55:07.9365440Z [36;1m(destination / 'all-raw-verdicts.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')[0m
+2026-12-09T13:55:07.9366110Z [36;1massert len(rows) == 4, {'verdict_count': len(rows), 'zip_paths': names}[0m
+2026-12-09T13:55:07.9366960Z [36;1mprint('IMPORTED_STOCK_ARTIFACT ' + json.dumps({'artifact_id': artifact_id, 'run_id': expected_run, 'zip_sha256': expected_digest, 'verdict_count': len(rows)}), flush=True)[0m
+2026-12-09T13:55:07.9367980Z [36;1mPY[0m
+2026-12-09T13:55:07.9683480Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:55:07.9684440Z env:
+2026-12-09T13:55:07.9684970Z   PYTHONUTF8: 1
+2026-12-09T13:55:07.9685250Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:55:07.9685750Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:07.9686340Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:55:07.9686890Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:07.9687420Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:07.9687970Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:07.9692430Z   ARTIFACT_READ_TOKEN: ***
+2026-12-09T13:55:07.9692700Z ##[endgroup]
+2026-12-09T13:55:09.7341080Z IMPORTED_STOCK_VERDICT Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.verdict.json 7b2266696c65223a202270726f6f66732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e48312e6c65616e222c202274797065223a202273746570222c202270726f626c656d223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e4831222c20226f6b223a20747275652c20226b696e64223a20226f70656e222c2022706f6c6172697479223a202270726f6f66222c20227468656f72656d223a20224f4d412e736f6c7574696f6e222c2022696d706f727473223a20224f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226572726f7273223a205b5d2c2022746172676574223a20224f4d412e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f52322e4831222c2022707265726571756973697465223a2022726564756374696f6e732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e6c65616e222c20226e65656473526564756374696f6e223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e5232222c202276657264696374223a20226661756c74222c2022726561736f6e223a2022636f756c64206e6f74206275696c6420696d706f72746564206d6f64756c65204f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226c6f67223a2022746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a363a303a20546869732066696c6520686173206e6f206d6f64756c6520646f63737472696e672028602f2d21202e2e2e202d2f60292e20416464206f6e652061667465722074686520696d706f72747320746f20646f63756d656e74207468652066696c652e5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e6d6f64756c65446f63737472696e672066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a383a303a20546869732066696c6520686173206e6f206d6f64756c6520646f63737472696e672028602f2d21202e2e2e202d2f60292e20416464206f6e652061667465722074686520696d706f72747320746f20646f63756d656e74207468652066696c652e5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e6d6f64756c65446f63737472696e672066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c7365605c6e7761726e696e673a204f4d41526564756374696f6e732f525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52312e6c65616e3a313a303a2054686520636f707972696768742068656164657220697320696e636f72726563742e20506c6561736520636f707920616e642070617374652074686520666f6c6c6f77696e67206f6e653a5c6e2f2d5c6e436f7079726967687420323032362054686520466f726d616c20436f6e6a6563747572657320417574686f72732e5c6e5c6e4c6963656e73656420756e6465722074686520417061636865204c6963656e73652c2056657273696f6e20322e302028746865205c224c6963656e73655c22293b5c6e796f75206d6179206e6f742075736520746869732066696c652065786365707420696e20636f6d706c69616e6365207769746820746865204c6963656e73652e5c6e596f75206d6179206f627461696e206120636f7079206f6620746865204c6963656e73652061745c6e5c6e2020202068747470733a2f2f7777772e6170616368652e6f72672f6c6963656e7365732f4c4943454e53452d322e305c6e5c6e556e6c657373207265717569726564206279206170706c696361626c65206c6177206f722061677265656420746f20696e2077726974696e672c20736f6674776172655c6e646973747269627574656420756e64657220746865204c6963656e7365206973206469737472696275746564206f6e20616e205c2241532049535c222042415349532c5c6e574954484f55542057415252414e54494553204f5220434f4e444954494f4e53204f4620414e59204b494e442c206569746865722065787072657373206f7220696d706c6965642e5c6e53656520746865204c6963656e736520666f7220746865207370656369666963206c616e677561676520676f7665726e696e67207065726d697373696f6e7320616e645c6e6c696d69746174696f6e7320756e64657220746865204c6963656e73652e5c6e2d2f5c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e7374796c652e636f707972696768742e666f726d616c436f6e6a656374757265732066616c736560227d0a
+2026-12-09T13:55:09.7592340Z IMPORTED_STOCK_VERDICT Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.verdict.json 7b2266696c65223a202270726f6f66732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e48322e6c65616e222c202274797065223a202273746570222c202270726f626c656d223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e4832222c20226f6b223a20747275652c20226b696e64223a20226f70656e222c2022706f6c6172697479223a202270726f6f66222c20227468656f72656d223a20224f4d412e736f6c7574696f6e222c2022696d706f727473223a20224f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226572726f7273223a205b5d2c2022746172676574223a20224f4d412e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f52322e4832222c2022707265726571756973697465223a2022726564756374696f6e732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e6c65616e222c20226e65656473526564756374696f6e223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e5232222c202276657264696374223a20226163636570746564222c2022726561736f6e223a20226b65726e656c2061636365707465643b206178696f6d732077697468696e2070726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e64222c20226c6f67223a20224f4d415f41554449545f32363534386536376630336366646461353436313236333634623930323631315c6e274f4d412e736f6c7574696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d227d0a
+2026-12-09T13:55:09.7606260Z IMPORTED_STOCK_VERDICT Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.verdict.json 7b2266696c65223a202270726f6f66732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e48332e6c65616e222c202274797065223a202273746570222c202270726f626c656d223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e4833222c20226f6b223a20747275652c20226b696e64223a20226f70656e222c2022706f6c6172697479223a202270726f6f66222c20227468656f72656d223a20224f4d412e736f6c7574696f6e222c2022696d706f727473223a20224f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226572726f7273223a205b5d2c2022746172676574223a20224f4d412e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f52322e4833222c2022707265726571756973697465223a2022726564756374696f6e732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e6c65616e222c20226e65656473526564756374696f6e223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e5232222c202276657264696374223a20226163636570746564222c2022726561736f6e223a20226b65726e656c2061636365707465643b206178696f6d732077697468696e2070726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e64222c20226c6f67223a20224f4d415f41554449545f34306664373634633330623262346435633765396436373764643836356539645c6e274f4d412e736f6c7574696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d227d0a
+2026-12-09T13:55:09.7627710Z IMPORTED_STOCK_VERDICT Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.verdict.json 7b2266696c65223a202270726f6f66732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e48342e6c65616e222c202274797065223a202273746570222c202270726f626c656d223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e4834222c20226f6b223a20747275652c20226b696e64223a20226f70656e222c2022706f6c6172697479223a202270726f6f66222c20227468656f72656d223a20224f4d412e736f6c7574696f6e222c2022696d706f727473223a20224f4d41526564756374696f6e732e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f5232222c20226572726f7273223a205b5d2c2022746172676574223a20224f4d412e525f4572646f733638375f6572646f735f3638375f70617274735f6969695f52335f48315f52315f48315f52322e4834222c2022707265726571756973697465223a2022726564756374696f6e732f4572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e52322e6c65616e222c20226e65656473526564756374696f6e223a20224572646f733638372e6572646f735f3638372e70617274732e6969692e52332e48312e52312e48312e5232222c202276657264696374223a20226163636570746564222c2022726561736f6e223a20226b65726e656c2061636365707465643b206178696f6d732077697468696e2070726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e64222c20226c6f67223a20224f4d415f41554449545f66626531646234343061323666616664373866386565373339326133313433375c6e274f4d412e736f6c7574696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d227d0a
+2026-12-09T13:55:09.7640600Z IMPORTED_STOCK_ARTIFACT {"artifact_id": 16258945051, "run_id": 48239020506, "zip_sha256": "d9f170510eeb23f091b27f4da0abf4210627d8a17a3c468ee473c48699ad303b", "verdict_count": 4}
+2026-12-09T13:55:09.7836960Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T13:55:09.7837470Z with:
+2026-12-09T13:55:09.7837640Z   name: W843-H1-canonical-prebuild-stock
+2026-12-09T13:55:09.7837880Z   path: results/
+2026-12-09T13:55:09.7838040Z   if-no-files-found: error
+2026-12-09T13:55:09.7838240Z   retention-days: 30
+2026-12-09T13:55:09.7838420Z   compression-level: 6
+2026-12-09T13:55:09.7838640Z   overwrite: false
+2026-12-09T13:55:09.7838840Z   include-hidden-files: false
+2026-12-09T13:55:09.7839020Z env:
+2026-12-09T13:55:09.7839190Z   PYTHONUTF8: 1
+2026-12-09T13:55:09.7839370Z   PROBLEM: Erdos687.erdos_687.parts.iii
+2026-12-09T13:55:09.7839730Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:09.7840190Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-09T13:55:09.7840600Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:09.7841100Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:09.7841470Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-09T13:55:09.7841770Z ##[endgroup]
+2026-12-09T13:55:10.4592820Z (node:52746) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:55:10.4593570Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:55:10.4842570Z With the provided path, there will be 45 files uploaded
+2026-12-09T13:55:10.4843210Z Artifact name is valid!
+2026-12-09T13:55:10.4843520Z Root directory input is valid!
+2026-12-09T13:55:10.8773080Z Beginning upload of artifact content to blob storage
+2026-12-09T13:55:10.9952640Z (node:52746) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T13:55:11.9361270Z Uploaded bytes 881641
+2026-12-09T13:55:12.0201030Z Finished uploading artifact content to blob storage!
+2026-12-09T13:55:12.0203060Z SHA256 digest of uploaded artifact zip is fbbba3edd0bf1484a013100d25041c805817546d8289406a13368dd787bdfa21
+2026-12-09T13:55:12.0204950Z Finalizing artifact upload
+2026-12-09T13:55:12.4198700Z Artifact W843-H1-canonical-prebuild-stock.zip successfully finalized. Artifact ID 16292332898
+2026-12-09T13:55:12.4199750Z Artifact W843-H1-canonical-prebuild-stock has been successfully uploaded! Final size is 881641 bytes. Artifact ID is 16292332898
+2026-12-09T13:55:12.4214550Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48253602805/artifacts/16292332898
+2026-12-09T13:55:12.4506420Z Post job cleanup.
+2026-12-09T13:55:12.6025560Z [command]/opt/homebrew/bin/git version
+2026-12-09T13:55:12.6331290Z git version 2.56.1
+2026-12-09T13:55:12.6352710Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ce2fb453-692c-4405-b98c-0303eb808d19/.gitconfig'
+2026-12-09T13:55:12.6368890Z Temporarily overriding HOME='/Users/runner/work/_temp/ce2fb453-692c-4405-b98c-0303eb808d19' before making global git config changes
+2026-12-09T13:55:12.6370740Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:55:12.6377200Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-09T13:55:12.6575370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:55:12.6674300Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:55:12.8631050Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:55:12.8750910Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:55:13.0183000Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:55:13.0288140Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:55:13.1845100Z Post job cleanup.
+2026-12-09T13:55:13.4468010Z [command]/opt/homebrew/bin/git version
+2026-12-09T13:55:13.4622080Z git version 2.56.1
+2026-12-09T13:55:13.4690560Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/cd6537da-4751-4f12-9bd2-6b878389e625/.gitconfig'
+2026-12-09T13:55:13.4716010Z Temporarily overriding HOME='/Users/runner/work/_temp/cd6537da-4751-4f12-9bd2-6b878389e625' before making global git config changes
+2026-12-09T13:55:13.4717390Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:55:13.4725880Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/canonical
+2026-12-09T13:55:13.4914870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:55:13.5352620Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:55:13.7997470Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:55:13.8145680Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:55:14.0238250Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:55:14.0397210Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:55:14.2999030Z Post job cleanup.
+2026-12-09T13:55:14.5253810Z (node:52976) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:55:14.5254470Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:55:14.5357920Z Cleaning up orphan processes
+2026-12-09T13:55:18.9126800Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
