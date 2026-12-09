@@ -29,26 +29,26 @@ theorem curve_function_image_mem
       h (algebraMap K[X] (doubleCover P) Q) ∈ T := by
     refine Polynomial.induction_on' Q ?_ ?_
     · intro U V hU hV
-      simpa only [map_add] using T.add_mem hU hV
+      simpa only [_root_.map_add] using T.add_mem hU hV
     · intro n c
       have monomial :
           algebraMap K[X] (doubleCover P) (Polynomial.monomial n c) =
             scalar P c * xcoord P ^ n := by
-        rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow]
+        rw [← C_mul_X_pow_eq_monomial, _root_.map_mul, _root_.map_pow]
         rfl
-      rw [monomial, map_mul, map_pow]
-      exact T.mul_mem (coefficients c) (T.pow_mem abscissa n)
+      rw [monomial, _root_.map_mul, _root_.map_pow]
+      exact T.mul_mem (coefficients c) (_root_.pow_mem abscissa n)
   have coordinate (a : doubleCover P) : h a ∈ T := by
     have decomposition : a =
         algebraMap K[X] (doubleCover P) a.re +
           algebraMap K[X] (doubleCover P) a.im * ycoord P := by
       apply QuadraticAlgebra.ext <;>
         simp [ycoord, QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]
-    rw [decomposition, map_add, map_mul]
+    rw [decomposition, _root_.map_add, _root_.map_mul]
     exact T.add_mem (polynomial a.re) (T.mul_mem (polynomial a.im) ordinate)
   intro x
   obtain ⟨u, v, _, representation⟩ := IsFractionRing.div_surjective (doubleCover P) x
-  rw [← representation, map_div₀]
+  rw [← representation, _root_.map_div₀]
   exact T.div_mem (coordinate u) (coordinate v)
 
 /-- The coefficient field and the adjoined root generate every element
@@ -62,10 +62,10 @@ theorem adjoinRoot_field_eq_top
   have polynomial (p : R[X]) : AdjoinRoot.mk q p ∈ T := by
     refine Polynomial.induction_on' p ?_ ?_
     · intro U V hU hV
-      simpa only [map_add] using T.add_mem hU hV
+      simpa only [_root_.map_add] using T.add_mem hU hV
     · intro n c
-      rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow]
-      exact T.mul_mem (coefficients c) (T.pow_mem root n)
+      rw [← C_mul_X_pow_eq_monomial, _root_.map_mul, _root_.map_pow]
+      exact T.mul_mem (coefficients c) (_root_.pow_mem root n)
   apply top_unique
   intro x _
   exact AdjoinRoot.induction_on q x polynomial

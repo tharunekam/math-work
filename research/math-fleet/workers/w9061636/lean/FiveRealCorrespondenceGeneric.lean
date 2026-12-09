@@ -13,9 +13,7 @@ variable {K : Type*} [Field K]
 theorem generic_abscissa_nonzero (P : K[X]) : xcoord P ≠ 0 := by
   intro zero
   have coefficient := congrArg QuadraticAlgebra.re zero
-  have impossible : (X : K[X]) = 0 := by
-    simpa [xcoord] using coefficient
-  exact Polynomial.X_ne_zero impossible
+  simp [xcoord] at coefficient
 
 /-- The ordinate coefficient of the norm factor is nonzero in the
 actual rank-two quadratic coordinate algebra. -/
@@ -33,7 +31,8 @@ theorem generic_norm_factor_nonzero [CharZero K] (P : K[X]) (A r : K)
   have constant := congrArg (fun Q : K[X] => Q.coeff 0) imaginary
   have impossible : (3 : K) * (r - 1) = 0 := by
     simpa [denominatorNormFactor, scalar, xcoord, ycoord, pow_succ,
-      QuadraticAlgebra.re_one, QuadraticAlgebra.im_one] using constant
+      QuadraticAlgebra.re_one, QuadraticAlgebra.im_one,
+      QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat] using constant
   exact coefficient_nonzero impossible
 
 end CoordinateAlgebra
@@ -48,7 +47,7 @@ theorem embedded_norm_factor_nonzero (P : K[X]) (j : doubleCover P →+* F)
   intro zero
   apply generic_norm_factor_nonzero P A r square_root
   apply injective
-  simpa [denominatorNormFactor] using zero
+  simpa [denominatorNormFactor, _root_.map_ofNat] using zero
 
 /-- Every root of the actual quadratic correspondence has nonzero
 second-projection denominator in an embedded generic function field. -/
@@ -62,17 +61,18 @@ theorem generic_projection_denominator_nonzero (P : K[X]) (j : doubleCover P →
   let coefficients := j.comp (scalar P)
   have two : (2 : F) ≠ 0 := by
     intro zero
-    have image : coefficients (2 : K) = coefficients 0 := by simpa using zero
+    have image : coefficients (2 : K) = coefficients 0 := by
+      simpa only [_root_.map_ofNat, _root_.map_zero] using zero
     have impossible : (2 : K) = 0 := coefficients.injective image
     norm_num at impossible
   have root_image : (j (scalar P r)) ^ 2 = 5 := by
-    simpa only [map_pow, map_ofNat, RingHom.comp_apply] using
+    simpa only [coefficients, RingHom.comp_apply, _root_.map_pow, _root_.map_ofNat] using
       congrArg coefficients square_root
   have abscissa_nonzero : j (xcoord P) ≠ 0 := by
     intro zero
     apply generic_abscissa_nonzero P
     apply injective
-    simpa only [map_zero] using zero
+    simpa only [_root_.map_zero] using zero
   exact denominator_nonzero_of_norm
     (j (scalar P A)) (j (scalar P r)) (j (xcoord P)) (j (ycoord P)) z
     two root_image relation abscissa_nonzero
@@ -91,7 +91,8 @@ theorem generic_correspondence_no_constant_root (P : K[X])
   have linear := congrArg (fun Q : K[X] => Q.coeff 1) imaginary
   have impossible : r - 1 = 0 := by
     simpa [correspondence, scalar, xcoord, ycoord, pow_succ,
-      QuadraticAlgebra.re_one, QuadraticAlgebra.im_one] using linear
+      QuadraticAlgebra.re_one, QuadraticAlgebra.im_one,
+      QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat] using linear
   exact root_ne_one (sub_eq_zero.mp impossible)
 
 end EmbeddedFunctionField
