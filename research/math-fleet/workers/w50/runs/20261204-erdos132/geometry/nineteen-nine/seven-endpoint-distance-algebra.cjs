@@ -41,7 +41,7 @@ function rowCone(rows,maxProducts=30000){
  }
  return {ok:true,free:free.length};
 }
-function algebraMatrices(W,order,extra=[],rawRows=null){
+function algebraMatrices(W,order,extra=[],rawRows=null,returnBasis=false){
  const dim=order.length;
  const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
  function normalize(r){let g=0n;for(const x of r){if(x)g=gcd(x,g);if(g===1n)break;}if(g>1n)r=r.map(x=>x/g);let h=r.find(v=>v);return h<0n?r.map(x=>-x):r;}
@@ -55,7 +55,7 @@ function algebraMatrices(W,order,extra=[],rawRows=null){
  let D=1n;for(const v of H)if(v){const a=v.find(x=>x);D=D/gcd(D,a)*a;}
  const coeff=mm.map(table=>Ufree.map(i=>{let k=table[i],r=H[k];if(!r)return Vfree.map(j=>j===k?D:0n);
    return Vfree.map(j=>-r[j]*(D/r[k]));}));
- return {coeff,source:Ufree.length,target:Vfree.length,den:D,Ufree,total:U.length};
+ return {coeff,source:Ufree.length,target:Vfree.length,den:D,Ufree,total:U.length,...(returnBasis?{basis:B}:{})};
 }
 function extraColon(cell){
  const {coeff,source:n,target:d,Ufree,total}=cell,gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
