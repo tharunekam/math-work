@@ -25,7 +25,7 @@ theorem controlled_block (H L : ℕ) :
     have hK := height_le_four_pow K
     have hsize : P+H+2+j ≤ 4^K * 2 := by dsimp [K] at hK hP ⊢; omega
     have e : 2^(2*K+1) = 4^K*2 := by
-      rw [pow_succ, pow_mul]
+      rw [pow_succ, pow_mul, show (2:ℕ)^2=4 by decide]
     have bound : P+H+2+j ≤ 2^(2*K+1) := e.symm ▸ hsize
     have positive : 0 < 2^(2*K+1) := Nat.pow_pos (by decide)
     have strict : P+H+2+j < 2^(2*K+1+1) := by rw [Nat.pow_succ]; omega

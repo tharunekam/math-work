@@ -66,7 +66,7 @@ theorem logarithmic_blocks (K : ℕ) :
   · have hP : P ≤ 4^(K+K+2) := primorial_le_four_pow _
     have hK := le_four_pow (K+K+2)
     have hpow : 2^(4*K+5) = 4^(K+K+2)*2 := by
-      rw [show 4*K+5 = 2*(K+K+2)+1 by omega, pow_succ, pow_mul]
+      rw [show 4*K+5 = 2*(K+K+2)+1 by omega, pow_succ, pow_mul, show (2:ℕ)^2=4 by decide]
     rw [hpow]
     omega
   · intro p i t hp hsum
