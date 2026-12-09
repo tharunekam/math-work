@@ -21,3 +21,7 @@ The [registered problem](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H
 | Upstream publication | OPEN after complete verification of the exact bytes to be filed. | [Full V6 source under stock checking](https://github.com/tharunekam/math-work/actions/runs/48202985315). The prior V4 official check reached the elaboration timeout. Authenticate a complete accepted verdict, recheck the exact source on a pristine submission branch, and inspect latest registry and open file paths. [PR 220765](https://github.com/lefttosolve2/open-math-agents/pull/220765) covers the sibling H1. |
 
 Keep both candidates and their authorship. The earlier checker run was still queued at this audit. The reduced candidate has distinct bytes and needs its own exact verdict if chosen. The $500 prize attaches to the original conjecture.
+
+### Timed-out V6 stock check and numerical certificate repair
+
+CLAIMED(sess-20261209-0335-b23a, 2026-12-09T03:38:03Z). Record the exact V6 stock rejection from run 48202985315 and repair the cost of the 990 numerical checks in a separate candidate under `verification/e107-reduced-9538/session-b23a/`. The independent conditional run and W9061580/W9061629 authorship retain their existing owners. Zero source placeholders in V6. Registered acceptance remains open.
