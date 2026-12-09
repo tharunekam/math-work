@@ -1,110 +1,97 @@
-name: Verify the complete public filing chain for the four W843 children and the two E19 registered paths
+name: Archive the full public signed receipt chain and map all 146 original registered paths
 on:
   push:
     branches: [verification/w47-w843-signed-source-identity]
-    paths: ['.github/workflows/w47-w843-signed-source-identity.yml']
-permissions: {}
+    paths: ['.github/workflows/w47-w843-signed-source-identity.yml', '.github/scripts/w47-public-receipt-audit.py', '.github/scripts/w47-persist-public-receipts.sh']
+permissions:
+  contents: write
+  actions: write
 jobs:
-  historical:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+  archive:
+    runs-on: macos-26
+    timeout-minutes: 80
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Replay every canonical receipt from genesis through a frozen public head, then retrieve each matching disposition
+      - name: Supersede only the older narrow reader on this same verification branch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 -I - <<'PY'
-          from datetime import datetime, timezone
-          from hashlib import sha256
-          from pathlib import Path
-          from urllib.error import HTTPError, URLError
-          from urllib.request import Request, urlopen
-          import json, re, time
-          
-          origin = "https://lefttosolve.com"
-          groups = {"w843":["proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean","proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean"],"w854":["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean"],"e19":["reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean","proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean"],"w843_parent":["reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean"]}
-          targets = {p: group for group, paths in groups.items() for p in paths}
-          out = Path("results")
-          out.mkdir(exist_ok=True)
-          page_records = []
-          matches = []
-          current = 0
-          previous_hash = "0" * 64
-          snapshot = None
-          last_request = 0.0
-          hex64 = re.compile(r"[0-9a-f]{64}")
-          
-          def read(endpoint):
-              global last_request
-              for i in range(4):
-                  time.sleep(max(0, 3.0 - (time.monotonic() - last_request)))
-                  req = Request(origin + endpoint, headers={"Accept": "application/json", "User-Agent": "OMA public receipt log audit"})
-                  last_request = time.monotonic()
-                  try:
-                      with urlopen(req, timeout=35) as response:
-                          data = response.read()
-                          assert response.status == 200
-                          return data, response.headers.get("Date")
-                  except (HTTPError, URLError, TimeoutError) as error:
-                      if i == 3:
-                          raise
-                      if isinstance(error, HTTPError) and error.code not in (429, 500, 502, 503, 504):
-                          raise
-                      wait = int(error.headers.get("Retry-After", "0")) if isinstance(error, HTTPError) and str(error.headers.get("Retry-After", "")).isdigit() else 0
-                      time.sleep(max(wait, 5 * (i + 1)))
-          
-          while snapshot is None or current < snapshot["seq"]:
-              endpoint = f"/api/receipts?after={current}&limit=1000"
-              raw, http_date = read(endpoint)
-              body = json.loads(raw)
-              if snapshot is None:
-                  snapshot = body["head"]
-                  assert snapshot["seq"] >= 69480 and hex64.fullmatch(snapshot["hash"]), snapshot
-              start = current + 1
-              prior = previous_hash
-              rows = body["receipts"]
-              assert rows, ("unexpected empty page", current, snapshot)
-              for row in rows:
-                  if current == snapshot["seq"]:
-                      break
-                  seq = row["seq"]
-                  line = row["line"]
-                  fields = line.split(" ")
-                  digest = sha256(line.encode("utf-8")).hexdigest()
-                  assert seq == current + 1 and fields[:2] == ["r1", str(seq)] and len(fields) == 10
-                  assert fields[9] == previous_hash and row["entryHash"] == digest, (seq, digest)
-                  assert all(hex64.fullmatch(fields[i]) for i in (6, 8, 9))
-                  current, previous_hash = seq, digest
-                  if fields[4] in targets:
-                      matches.append({"group": targets[fields[4]], "path": fields[4], "seq": seq, "line": line, "entryHash": digest})
-              page_records.append({"endpoint": endpoint, "first": start, "last": current, "before_hash": prior,
-                                   "last_hash": previous_hash, "raw_sha256": sha256(raw).hexdigest(), "server_date": http_date,
-                                   "observed_head": body["head"]})
-              if len(page_records) % 10 == 0:
-                  print(f"Validated the first {current} consecutive signed receipts", flush=True)
-          assert current == snapshot["seq"] and previous_hash == snapshot["hash"]
-          controls = {58356: groups["w843_parent"][0], 69478: groups["w854"][1], 69479: groups["w854"][2], 69480: groups["w854"][0]}
-          prove_controls = {m["seq"]: m["path"] for m in matches if m["seq"] in controls}
-          assert prove_controls == controls, prove_controls
-          for m in matches:
-              raw, date = read(f"/r/{m['seq']}")
-              rec = json.loads(raw)
-              assert all(rec[k] == m[k] for k in ("seq","line","entryHash","path"))
-              m["record"] = rec
-              m["raw_receipt_sha256"] = sha256(raw).hexdigest()
-              m["receipt_server_date"] = date
-              (out/f"receipt-{m['seq']}.json").write_bytes(raw)
-              print("HISTORICAL_RECEIPT " + json.dumps(m, separators=(",", ":")), flush=True)
-          summary = {"checked_at": datetime.now(timezone.utc).isoformat(), "frozen_head": snapshot,
-                     "first": 1, "last": current, "verified_pages": len(page_records), "targets": groups,
-                     "matches": {p: [m["seq"] for m in matches if m["path"] == p] for p in targets},
-                     "controls": prove_controls}
-          (out/"pages.json").write_text(json.dumps(page_records, indent=2) + "\n")
-          (out/"summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-          (out/"matches.json").write_text(json.dumps(matches, indent=2) + "\n")
-          print("HISTORICAL_SUMMARY " + json.dumps(summary, separators=(",", ":")), flush=True)
+          import json,os,urllib.request,urllib.error
+          url="https://api.github.com/repos/tharunekam/math-work/actions/runs/48238808725"
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          def request(address,method="GET"):
+              with urllib.request.urlopen(urllib.request.Request(address,headers=headers,method=method),timeout=25) as res:
+                  return res.status,res.read()
+          status,raw=request(url)
+          rec=json.loads(raw)
+          assert (rec["id"],rec["head_sha"],rec["head_branch"])==(48238808725,"46e2e75fb214749bfc2047aa0ec5319dcfe85f86","verification/w47-w843-signed-source-identity")
+          if rec["status"] != "completed":
+              try:
+                  code,_=request(url+"/cancel","POST")
+                  print("Superseded the narrow public receipt reader:",code)
+              except urllib.error.HTTPError as e:
+                  if e.code!=409: raise
+                  print("The narrow reader completed before cancellation")
+          else:
+              print("The narrow reader had already completed")
           PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: code
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/w47-public-receipt-audit.py
+            /.github/scripts/w47-persist-public-receipts.sh
+      - name: Read the four original W843 filing positions first, along with E19
+        continue-on-error: true
+        run: python3 -I code/.github/scripts/w47-public-receipt-audit.py focus
+      - name: Publish the first exact priority observation
+        continue-on-error: true
+        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: record first-party filing priority before the complete history replay'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8fea828753a51440c1e10add99488990db73eb1a
+          path: registry
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/ready.json
+      - name: Verify the complete signed receipt chain and construct original-identity indices
+        run: python3 -I code/.github/scripts/w47-public-receipt-audit.py chain
+      - name: Publish the complete canon, every owner receipt, and all 146 historical path maps
+        continue-on-error: true
+        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Archive the complete hash-verified signed ledger and map every registered source identity'
+      - name: Recover the official disposition of each focused historical source
+        continue-on-error: true
+        run: python3 -I code/.github/scripts/w47-public-receipt-audit.py focus-states
+      - name: Publish W843 and E19 original signed dispositions immediately
+        continue-on-error: true
+        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Erdos687/Erdos19: preserve official historical receipt dispositions and original source hashes'
+      - name: Read all-author current signed priority and both earliest PR maps for 146 paths
+        continue-on-error: true
+        run: python3 -I code/.github/scripts/w47-public-receipt-audit.py live
+      - name: Publish the 146-path live filing indices
+        continue-on-error: true
+        run: bash code/.github/scripts/w47-persist-public-receipts.sh 'Bind the 146 historical identity maps to all-author signed and both live PR views'
+      - name: Read the official state of matching author receipts for the registered sources
+        continue-on-error: true
+        run: python3 -I code/.github/scripts/w47-public-receipt-audit.py states
+      - name: Persist final source, state, and cumulative hash receipts
+        if: always()
+        run: |
+          bash code/.github/scripts/w47-persist-public-receipts.sh 'Preserve original signed dispositions for the 146-path publisher audit'
+          test -s ledger-work/evidence/summary.json
+          test -s ledger-work/evidence/current-146.json
+          test -s ledger-work/evidence/exact-author-states.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: complete-public-chain-exact-targets
-          path: results/
+          name: complete-raw-public-ledger-pages-and-146-path-identity-indices
+          path: ledger-work/
           retention-days: 30
