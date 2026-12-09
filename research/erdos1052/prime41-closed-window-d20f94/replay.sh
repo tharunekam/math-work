@@ -10,7 +10,7 @@ trap 'rm -rf "$build"' EXIT
 cp "$src"/*.lean "$build/"
 cd "$build"
 export LEAN_PATH="$build"
-for name in CertifiedLogRotation Prime41LogEnclosuresPowers Prime41LogEnclosuresEndpoints Prime41LogEnclosuresIntegerRotation Prime41LogEnclosuresLeast; do
+for name in CertifiedLogRotation Prime41LogEnclosuresPowers Prime41LogEnclosuresEndpoints Prime41LogEnclosuresIntegerRotation Prime41LogEnclosuresLeast Prime41LogEnclosuresRationalShift; do
   lean -j1 -DElab.async=false -DwarningAsError=true --root=. -o "$name.olean" "$name.lean"
   leanchecker "$name"
 done
