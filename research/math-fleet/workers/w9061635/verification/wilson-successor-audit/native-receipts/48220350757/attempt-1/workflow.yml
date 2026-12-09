@@ -1,0 +1,26 @@
+name: Check every worker claim and submission fork head for Wilson's remaining targets
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-audit-all-wilson-refs.yml']
+permissions:
+  contents: read
+jobs:
+  deconflict:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4d17fc9f705468dcf4da9fd96d7977f25657bc40
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/scan_git.py
+      - name: Compare all actual claim blobs and proof or reduction paths
+        run: python3 -I research/math-fleet/workers/w9061635/verification/wilson-successor-audit/scan_git.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W9061635-all-Wilson-worker-and-fork-refs
+          path: audit-results/
+          retention-days: 30
