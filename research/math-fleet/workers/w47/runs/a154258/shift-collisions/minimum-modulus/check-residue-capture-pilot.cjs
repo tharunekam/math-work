@@ -134,7 +134,7 @@ const directory = process.argv[2] || __dirname;
 const filenames = {
   sample: "TenFactorSampleValues.lean",
   anchor: "TenFactorAnchor000.lean",
-  profiles: "TenFactorData.lean",
+  profiles: "TenFactorDataDefinitions.lean",
   small_prime: "TenFactorSmallPrimePilot.lean"
 };
 const inputs = Object.fromEntries(Object.entries(filenames).map(

@@ -135,6 +135,6 @@ for (const name of fs.readdirSync(directory)) {
 }
 const valuesText = fs.readFileSync(path.join(directory, "residue-capture-witnesses.json"), "utf8");
 const profilesText = fs.readFileSync(path.join(directory, "ten-factor-profiles.json"), "utf8");
-const profileSource = fs.readFileSync(path.join(directory, "TenFactorData.lean"), "utf8");
+const profileSource = fs.readFileSync(path.join(directory, "TenFactorDataDefinitions.lean"), "utf8");
 const sha256 = text => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 console.log(JSON.stringify(verifySmallPrimeSources(valuesText, profilesText, sources, sha256, profileSource), null, 2));

@@ -135,6 +135,6 @@ const sha256 = source => crypto.createHash("sha256").update(source).digest("hex"
 const replay = verifyCanonicalSourceCapture(
   fs.readFileSync(path.join(directory, "ten-factor-profiles.json"), "utf8"),
   fs.readFileSync(path.join(directory, "TenFactorSampleValues.lean"), "utf8"),
-  fs.readFileSync(path.join(directory, "TenFactorData.lean"), "utf8"),
+  fs.readFileSync(path.join(directory, "TenFactorDataDefinitions.lean"), "utf8"),
   sources, sha256);
 console.log(JSON.stringify(replay, null, 2));
