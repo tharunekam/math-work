@@ -1,0 +1,112 @@
+{
+  "session_id": "sess-20261209-0448-be24",
+  "source_commit": "fe86e0939c69e5fdb460e2fc42db420736a0ea14",
+  "row": {
+    "group": 0,
+    "lower": 11,
+    "upper": 97,
+    "visited": 179,
+    "w": 24317
+  },
+  "statement": "(WitegForest.searchMode 24317 53 .ordinary).unresolved = 0",
+  "declaration": "WitegCertified.row24317",
+  "source_archive": "row-24317-sources.tar.gz",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "archive_sha256": "fbf80471e39c96dc356bfe2eca4a6563af941a9269d7501158b56a96a2644e90",
+  "inputs_sha256": "2a9e62ab2dbc52225792f5d637e769e6cd11a15551e328d333ee884b6f6f1cd5",
+  "trace_sha256": "e39f3656a30bec971869d26585a30df015716c63c47e617cf3c061e294ce9402",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "attribution": "witeg4's abundance search and the fleet's direct-dispatch verifier",
+  "wrapper": {
+    "file": "WitegBoundRow24317.lean",
+    "sha256": "280ded7d9573ffc769e41a6677a01574b343ad433f067d4b8b21d9b4bacb25d4"
+  },
+  "archived_modules_compiled_and_kernel_replayed": 33,
+  "slab_declarations_audited": 1368,
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegRejectedRow24317.olean",
+        "WitegRejectedRow24317.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 12.659,
+      "stdout": "'WitegRow24317.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "WitegRejectedRow24317"
+      ],
+      "exit_code": 0,
+      "seconds": 4.228,
+      "stdout": "replaying WitegRejectedRow24317\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegBoundRow24317.olean",
+        "WitegBoundRow24317.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.47,
+      "stdout": "'WitegCertified.row24317' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "WitegBoundRow24317"
+      ],
+      "exit_code": 0,
+      "seconds": 0.813,
+      "stdout": "replaying WitegBoundRow24317\n"
+    }
+  ],
+  "complete_original_logs": {
+    "archive": "row-24317-checks.tar.gz",
+    "sha256": "352bc2ffbf9c20d56a68fc6df234f0df400f4ad8e7e33727727c966bb81f5715",
+    "members_sha256": {
+      "24317/commands.jsonl": "7235ae845f6ee5faf2df13010f744bf5f5d296c24719f93936688815917ee311",
+      "24317/slab-axioms.json": "e84489d49cbc40f7b2268009004d903e018de41e1a24d06c57fa11ed2e35eb73",
+      "24317/slab-commands.jsonl": "e5f3be91f91c2ada92d57cbd3b79278d0ce4f8250b1b50d37f49a628d22fc4bd",
+      "24317/verified.json": "0368a2df5400668e137fbf3858dd7b39a1297122561bf254914c9a5b9d6de654",
+      "common-commands.jsonl": "6b91596164bd845cedcde96ec9621147956d4f642d61adb4ea4f4873052e722d",
+      "selection.json": "c1c782379b9bd5abec9701d00494a3b155511ec0e19042bbd971be37c1057953"
+    }
+  },
+  "reproduce_from_math_work_checkout": {
+    "commit": "fe86e0939c69e5fdb460e2fc42db420736a0ea14",
+    "kernel_replay": "python3 verification/erdos1052/witeg-forest/rejected-d425/replay_row.py \"$PACKAGE/row-24317-sources.tar.gz\" \"$NEW_BUILD_DIR\"",
+    "regenerate": "python3 verification/erdos1052/witeg-forest/direct-dispatch/run_rows.py check --bases 24317 --shards 1 --no-seeds --out \"$NEW_RECEIPTS\"",
+    "environment": {
+      "GITHUB_SHA": "fe86e0939c69e5fdb460e2fc42db420736a0ea14",
+      "SWARM_SESSION_ID": "sess-20261209-0448-be24",
+      "required_lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    },
+    "variables": {
+      "PACKAGE": "Directory containing this receipt",
+      "NEW_BUILD_DIR": "Empty directory for recompiled modules",
+      "NEW_RECEIPTS": "New directory for regenerated receipts"
+    }
+  }
+}
