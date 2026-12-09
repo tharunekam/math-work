@@ -23,12 +23,14 @@ theorem thirteen_incidence_isomorphism (orig : Nat → Nat → Bool)
   have outside (i : Fin 7) (p : Nat)
       (hit : (if i.val<6 then old i.val p else extra p) = true) : p ∈ List.range 13 := by
     apply List.mem_range.mpr
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     split at hit <;> simp [old,extra,cut,h] at hit
   have bounded (i : Fin 7) (p : Nat) (hit : model[i.val]!.testBit p = true) :
       p ∈ List.range 13 := by
     apply List.mem_range.mpr
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     have idx : i.val < model.length := by simpa only [size] using i.isLt
     have member : model[i.val]! ∈ model := by
       rw [getElem!_pos model i.val idx]
@@ -41,13 +43,15 @@ theorem thirteen_incidence_isomorphism (orig : Nat → Nat → Bool)
     incidence_isomorphism (List.range 13) old extra model size List.nodup_range
       outside bounded (by rw [agree]; exact key)
   have Fsmall (p : Fin 13) : F p.val < 13 := by
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     have absent : F p.val ∉ List.range 13 := fun h' => h (List.mem_range.mp h')
     have same := congrArg G (fixed (F p.val) absent absent)
     have eq : F p.val = p.val := by simpa only [left] using same
     exact h (eq.symm ▸ p.isLt)
   have Gsmall (p : Fin 13) : G p.val < 13 := by
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     have absent : G p.val ∉ List.range 13 := fun h' => h (List.mem_range.mp h')
     have eq : p.val = G p.val := (right p.val).symm.trans (fixed (G p.val) absent absent)
     exact h (eq ▸ p.isLt)

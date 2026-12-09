@@ -67,13 +67,15 @@ theorem registered_geometry_visited (points : List Nat) (inc : Nat → Nat → B
   have unique : core.Nodup := types.nodup_iff.mpr (distinctRows_nodup _)
   have high : ∀ p∈core,p∈highSites := fun p hp=>
     ((type_mem points old p).mp (types.mem_iff.mp hp)).2
-  apply geometry_plan_coverage core counts actual found (fits_from_geometry core low points inc base earlier)
-    occupied previous (options_distinct core counts unique high) marked.1 _ marked.2 physical out
+  refine geometry_plan_coverage core counts actual found (fits_from_geometry core low points inc base earlier)
+    occupied previous (options_distinct core counts unique high) marked.1 ?_ marked.2 physical out ?_ ?_ ?_
   · intro p hp
     apply base_in_options core counts p
     exact physical.mem_iff.mpr (List.mem_append_left _ hp)
-  · rwa [lastSize]
-  · rwa [lastSize]
+  · rw [lastSize]
+    exact last.1
+  · rw [lastSize]
+    exact last.2
   · change spentCost core (multiplicities low)+cost
        ((splitColumns actual).marked.length+(splitColumns actual).newPoints)≤23
     rw [exactCost,lastSize]

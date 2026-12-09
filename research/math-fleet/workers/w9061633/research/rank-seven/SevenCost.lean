@@ -37,11 +37,10 @@ theorem measured_last_size (points : List Nat) (old : Nat → Nat) (on : Nat →
     | false => simpa [addSeventh,splitColumns,choice,small,List.countP_cons] using rest
     | true =>
       by_cases zero : old p=0
-      · simp [addSeventh,splitColumns,choice,zero,List.countP_cons]
+      · simp [addSeventh,splitColumns,choice,zero]
         omega
       · have lower : ¬64+old p<64 := by omega
-        have ne : 64+old p≠64 := by omega
-        simp [addSeventh,splitColumns,choice,lower,ne,List.countP_cons]
+        simp [addSeventh,splitColumns,choice,lower,zero]
         omega
 
 theorem last_cost_min (n : Nat) (lo : 3≤n) (hi : n≤5) : 2≤cost n := by
