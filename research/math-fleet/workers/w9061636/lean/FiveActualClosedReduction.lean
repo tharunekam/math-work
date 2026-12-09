@@ -17,6 +17,34 @@ theorem closed_polynomials_injective (k : Type*) [Field k] :
   simpa only [Polynomial.eval_map_algebraMap] using
     (transcendental_iff_injective.mp transcendental)
 
+/-- The actual generic common open reduces to the specific closed
+common open carrying the constructed inversion and inertia actions. -/
+theorem actual_closed_coefficient_map {R k F : Type*}
+    [CommRing R] [IsDomain R] [Field k] [Field F]
+    (red : R →+* k)
+    (P : R[X]) (degree : P.natDegree = 5) (reduced : P.map red = X ^ 5 - X)
+    (f : R →+* F) (X Y : F)
+    (equation : Y ^ 2 = (P.map f).eval X) (nonzero : Y ≠ 0)
+    (faithful : Function.Injective (fun U : R[X] => (U.map f).eval X)) :
+    ∃ q : openChart f X Y →+* closedOpen k,
+      (Function.Surjective red → Function.Surjective q) ∧
+      (∀ r, q (coefficientMap f X Y r) =
+        coefficientMap (closedConstants k) (closedX k) (closedY k) (red r)) ∧
+      q (abscissa f X Y) =
+        abscissa (closedConstants k) (closedX k) (closedY k) ∧
+      q ⟨Y, ordinate_mem f X Y⟩ = ⟨closedY k,
+        ordinate_mem (closedConstants k) (closedX k) (closedY k)⟩ := by
+  haveI : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
+  have closed_polynomial : P.map red = branchPolynomial (0 : k) := by
+    simpa [branchPolynomial] using reduced
+  have closed_curve : closedY k ^ 2 =
+      ((branchPolynomial (0 : k)).map (closedConstants k)).eval (closedX k) := by
+    simpa [branchPolynomial] using closed_equation k
+  exact common_open_coefficient_map red P (branchPolynomial (0 : k))
+    closed_polynomial f (closedConstants k) X Y (closedX k) (closedY k)
+    equation nonzero faithful closed_curve (closed_y_ne_zero k)
+    (closed_polynomials_injective k)
+
 /-- The actual generic common open reduces onto the specific closed
 common open carrying the constructed inversion and inertia actions. -/
 theorem actual_closed_reduction {R k F : Type*}
@@ -34,18 +62,12 @@ theorem actual_closed_reduction {R k F : Type*}
         abscissa (closedConstants k) (closedX k) (closedY k) ∧
       q ⟨Y, ordinate_mem f X Y⟩ = ⟨closedY k,
         ordinate_mem (closedConstants k) (closedX k) (closedY k)⟩ := by
-  haveI : IsDomain (doubleCover P) := FormalPicard.odd_chart_domain P degree
-  have closed_polynomial : P.map red = branchPolynomial (0 : k) := by
-    simpa [branchPolynomial] using reduced
-  have closed_curve : closedY k ^ 2 =
-      ((branchPolynomial (0 : k)).map (closedConstants k)).eval (closedX k) := by
-    simpa [branchPolynomial] using closed_equation k
-  exact common_open_reduction red surjective P (branchPolynomial (0 : k))
-    closed_polynomial f (closedConstants k) X Y (closedX k) (closedY k)
-    equation nonzero faithful closed_curve (closed_y_ne_zero k)
-    (closed_polynomials_injective k)
+  obtain ⟨q, onto, coefficients, x_coordinate, y_coordinate⟩ :=
+    actual_closed_coefficient_map red P degree reduced f X Y equation nonzero faithful
+  exact ⟨q, onto surjective, coefficients, x_coordinate, y_coordinate⟩
 
 #print axioms closed_polynomials_injective
+#print axioms actual_closed_coefficient_map
 #print axioms actual_closed_reduction
 end
 end BealCM.FiveFibre.CommonOpen

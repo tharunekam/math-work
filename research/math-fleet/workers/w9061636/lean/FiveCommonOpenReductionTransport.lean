@@ -6,12 +6,12 @@ namespace BealCM.FiveFibre.CommonOpen
 noncomputable section
 open IntegralTower GeometricOdd
 
-/-- Coefficient reduction induces a genuine surjective map of the two
-generated common-open rings. It is constructed through their actual
-ordinate localizations and agrees with reduction on every generator. -/
-theorem common_open_reduction {R k F L : Type*}
+/-- Every coefficient homomorphism induces a genuine map of the two
+generated common-open rings. The map agrees on every coordinate and
+is surjective whenever the coefficient map is surjective. -/
+theorem common_open_coefficient_map {R k F L : Type*}
     [CommRing R] [Field k] [Field F] [Field L]
-    (red : R →+* k) (surjective : Function.Surjective red)
+    (red : R →+* k)
     (P : R[X]) (Q : k[X]) (reduced : P.map red = Q)
     [IsDomain (doubleCover P)] [IsDomain (doubleCover Q)]
     (f : R →+* F) (c : k →+* L) (X Y : F) (x y : L)
@@ -20,7 +20,7 @@ theorem common_open_reduction {R k F L : Type*}
     (closed_equation : y ^ 2 = (Q.map c).eval x) (closed_nonzero : y ≠ 0)
     (closed_faithful : Function.Injective (fun U : k[X] => (U.map c).eval x)) :
     ∃ q : openChart f X Y →+* openChart c x y,
-      Function.Surjective q ∧
+      (Function.Surjective red → Function.Surjective q) ∧
       (∀ r, q (coefficientMap f X Y r) = coefficientMap c x y (red r)) ∧
       q (abscissa f X Y) = abscissa c x y ∧
       q ⟨Y, ordinate_mem f X Y⟩ = ⟨y, ordinate_mem c x y⟩ := by
@@ -65,7 +65,7 @@ theorem common_open_reduction {R k F L : Type*}
     change e₀ (q₀ (e.symm (e (a z)))) = _
     rw [e.symm_apply_apply]
     exact congrArg e₀ (localization_reduction_base red P Q reduced z)
-  have onto : Function.Surjective q :=
+  have onto (surjective : Function.Surjective red) : Function.Surjective q :=
     e₀.surjective.comp
       ((localization_reduction_surjective red surjective P Q reduced).comp e.symm.surjective)
   refine ⟨q, onto, ?_, ?_, ?_⟩
@@ -77,6 +77,31 @@ theorem common_open_reduction {R k F L : Type*}
   · rw [← generic_y, on_base]
     simpa [doubleCoverMap, ycoord] using closed_y
 
+/-- Coefficient reduction induces a genuine surjective map of the two
+generated common-open rings. It is constructed through their actual
+ordinate localizations and agrees with reduction on every generator. -/
+theorem common_open_reduction {R k F L : Type*}
+    [CommRing R] [Field k] [Field F] [Field L]
+    (red : R →+* k) (surjective : Function.Surjective red)
+    (P : R[X]) (Q : k[X]) (reduced : P.map red = Q)
+    [IsDomain (doubleCover P)] [IsDomain (doubleCover Q)]
+    (f : R →+* F) (c : k →+* L) (X Y : F) (x y : L)
+    (generic_equation : Y ^ 2 = (P.map f).eval X) (generic_nonzero : Y ≠ 0)
+    (generic_faithful : Function.Injective (fun U : R[X] => (U.map f).eval X))
+    (closed_equation : y ^ 2 = (Q.map c).eval x) (closed_nonzero : y ≠ 0)
+    (closed_faithful : Function.Injective (fun U : k[X] => (U.map c).eval x)) :
+    ∃ q : openChart f X Y →+* openChart c x y,
+      Function.Surjective q ∧
+      (∀ r, q (coefficientMap f X Y r) = coefficientMap c x y (red r)) ∧
+      q (abscissa f X Y) = abscissa c x y ∧
+      q ⟨Y, ordinate_mem f X Y⟩ = ⟨y, ordinate_mem c x y⟩ := by
+  obtain ⟨q, onto, coefficients, x_coordinate, y_coordinate⟩ :=
+    common_open_coefficient_map red P Q reduced f c X Y x y
+      generic_equation generic_nonzero generic_faithful
+      closed_equation closed_nonzero closed_faithful
+  exact ⟨q, onto surjective, coefficients, x_coordinate, y_coordinate⟩
+
+#print axioms common_open_coefficient_map
 #print axioms common_open_reduction
 end
 end BealCM.FiveFibre.CommonOpen
