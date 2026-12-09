@@ -1,0 +1,100 @@
+name: Verify the exact Erdős 132 finite conclusion on every kite-free planar configuration
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector/*.lean
+      - .github/workflows/w50-two-apex-bisector.yml
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w50-two-apex-bisector
+  cancel-in-progress: false
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 6d4851864ad047b94a3aa2338c2c680dcc32e280
+          path: prior
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Restore and verify the complete W50 realized-six geometry archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15942204233/zip > original-geometry.zip
+          echo "72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87  original-geometry.zip" | sha256sum -c
+          unzip -q original-geometry.zip
+          sha256sum -c realized-geometry.tar.zst.sha256
+          mkdir geometry
+          tar --zstd -xf realized-geometry.tar.zst -C geometry
+          cd geometry
+          sha256sum -c SHA256SUMS > original-SHA256-verification.log
+          for name in ProfileGeometry SixBounds TenCatalogueConclusion RetainedRootGeometry; do
+            test -f "$name.lean" && test -f "$name.olean"
+          done
+      - name: Verify the ordered-base bijection, frequency contradiction, and canonical rare-distance conclusion
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$GITHUB_WORKSPACE/geometry:$(lake env printenv LEAN_PATH)"
+          pin="$GITHUB_WORKSPACE/prior/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          evidence="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          mkdir ../checked
+          for path in "$pin/incidence/IncidenceBudget.lean" "$pin/incidence/CircleIncidence.lean" "$pin/rings/SeparatedCircles.lean" "$pin/rings/TwoRingGeometry.lean" "$pin/incidence/PinnedIncidences.lean" "$evidence/geometry/two-apex-bisector/KiteBudget.lean" "$evidence/geometry/two-apex-bisector/KiteIncidence.lean" "$evidence/geometry/two-apex-bisector/KiteTransfer.lean"; do
+            file="$(basename "$path")"
+            name="${file%.lean}"
+            cp "$path" "$file"
+            sha256sum "$file"
+            echo "+ lean -j1 -o $name.olean $file"
+            lean -j1 -o "$name.olean" "$file" 2>&1 | tee "$name.log"
+            python "$evidence/checks/audit_lean_log.py" "$file" "$name.log"
+            cp "$file" "$name.log" "$name".olean* ../checked/
+          done
+          cd ../checked
+          sha256sum *.lean *.log *.olean* > SHA256SUMS
+          echo 'Kite-free planar sets of arbitrary order at least five satisfy the official rare-distance conclusion; exit status 0'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-two-apex-finite-geometry
+          path: checked/
+          if-no-files-found: error
+          retention-days: 21
