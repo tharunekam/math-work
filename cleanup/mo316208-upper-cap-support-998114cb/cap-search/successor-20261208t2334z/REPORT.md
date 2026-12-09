@@ -1,0 +1,110 @@
+# Exact neutral-row selector channels with unrestricted fallback
+
+Pinned predecessor 0f400efef3475a62abdeee8e6f4c303c64aa77f9 contains three actual UNKNOWN modular-projection models. Reconciled each receipt, model, description, pruning and source hash. This model uses a complete meet-in-the-middle join of exact integer weights by pole wherever the bounded product and output sizes permit it. Each exact neutral row receives a selector, with exactly one selector per pole, and physical arc literals equal the sums of selectors containing those arcs. Oversized joins are discarded entirely and use the previous unrestricted exact integer/carry model, not a truncated row catalogue. Degree and physical circuit constraints are retained. Independent small controls compare the entire exact join against explicit orientation products and verify fallback. This is a new propagation model, not an exclusion certificate.
+
+{
+  "chosen": [
+    {
+      "C": 106,
+      "shift": 20,
+      "sink": 30,
+      "core_id": 5
+    },
+    {
+      "C": 114,
+      "shift": 20,
+      "sink": 30,
+      "core_id": 5
+    }
+  ],
+  "results": [
+    {
+      "C": 106,
+      "shift": 20,
+      "sink": 30,
+      "core_id": 5,
+      "mask": 0,
+      "solver": "CP-SAT exact neutral row selector channels with unrestricted exact integer/carry fallback and universal closure cuts",
+      "base": 16,
+      "source_sha256": "a332cd478fb9696d02910e7efada9d9e913c8fd84fb304def112c80cc251bcdf",
+      "exact_upper_verified": false,
+      "cap_full_replay": false,
+      "full_problem_solved": false,
+      "formal_exclusion": false,
+      "initial_arcs": 7486,
+      "retained_arcs": 3081,
+      "eliminated_spans": 1710,
+      "modular_eliminated_arcs": 1748,
+      "pruning_sha256": "7fae7eec22eb1414f5e1193fdb77b04bf6de2bcc8bc995df4ad3011bdf93d0f0",
+      "channel_poles": 147,
+      "channel_rows": 18892,
+      "channel_sha256": "14ddcc57031ee6df580c313ca9426f07485d607fca20eb879aaedc6bae796025",
+      "fallback_poles": 34,
+      "fixed_slots": 0,
+      "residual_arcs": 3081,
+      "residual_slots": 174,
+      "poles": 181,
+      "carry_variables": 0,
+      "direct_poles": 181,
+      "congruence_rows": 1356,
+      "closure_family_size": 8,
+      "contracted_components": 92,
+      "model_sha256": "a661168201227a5649ed7c9ed03738e656eaeb552350838d012d57e5f7b9a929",
+      "model_variables": 23361,
+      "model_constraints": 4843,
+      "component_label_roundtrip": true,
+      "model_description_sha256": "38058046a1adc823050aba9d70d8e2b14a09d47aa23c07e7c1c440f7a6174515",
+      "status": "UNKNOWN",
+      "solver_seconds": 180.023804861,
+      "branches": 51725,
+      "conflicts": 2178,
+      "solver_response": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 3891\nbooleans: 21048\nconflicts: 2178\nbranches: 51725\npropagations: 44190797\ninteger_propagations: 3981694\nrestarts: 2\nlp_iterations: 679999\nwalltime: 180.024\nusertime: 180.024\ndeterministic_time: 734.445\ngap_integral: 0\n",
+      "seconds": 181.31616592400002
+    },
+    {
+      "C": 114,
+      "shift": 20,
+      "sink": 30,
+      "core_id": 5,
+      "mask": 0,
+      "solver": "CP-SAT exact neutral row selector channels with unrestricted exact integer/carry fallback and universal closure cuts",
+      "base": 16,
+      "source_sha256": "a332cd478fb9696d02910e7efada9d9e913c8fd84fb304def112c80cc251bcdf",
+      "exact_upper_verified": false,
+      "cap_full_replay": false,
+      "full_problem_solved": false,
+      "formal_exclusion": false,
+      "initial_arcs": 8934,
+      "retained_arcs": 3781,
+      "eliminated_spans": 1937,
+      "modular_eliminated_arcs": 2110,
+      "pruning_sha256": "8737f28915c3694a7249f253ed4e9927c834d547ff9125f5a8c33abef808bfc7",
+      "channel_poles": 155,
+      "channel_rows": 25217,
+      "channel_sha256": "3d21de3a81da76d2d886f476146485c70caa387f679ed35e74b07e2b5254c367",
+      "fallback_poles": 42,
+      "fixed_slots": 0,
+      "residual_arcs": 3781,
+      "residual_slots": 190,
+      "poles": 197,
+      "carry_variables": 0,
+      "direct_poles": 197,
+      "congruence_rows": 1613,
+      "closure_family_size": 8,
+      "contracted_components": 100,
+      "model_sha256": "abbdcfe7c993a9448a1e6585e4059f6be515c89782407bfafd6fcbe3e27ac80a",
+      "model_variables": 30643,
+      "model_constraints": 5709,
+      "component_label_roundtrip": true,
+      "model_description_sha256": "f6375db26d3cda8132c2a651e95967a58c14babc507f2d695baa8ed50458817c",
+      "status": "UNKNOWN",
+      "solver_seconds": 180.06867254800002,
+      "branches": 443558,
+      "conflicts": 146042,
+      "solver_response": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 4878\nbooleans: 28127\nconflicts: 146042\nbranches: 443558\npropagations: 276039221\ninteger_propagations: 97602071\nrestarts: 356\nlp_iterations: 0\nwalltime: 180.069\nusertime: 180.069\ndeterministic_time: 604.321\ngap_integral: 0\n",
+      "seconds": 181.71934378400002
+    }
+  ]
+}
+
+Next: Review actual exact-row channel and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE.
