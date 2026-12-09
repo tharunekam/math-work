@@ -59,8 +59,10 @@ function field(f){
 }
 function exactShape(pattern,rec,basis){
  const K=field(rec.f),{zero,add,sub,mul,div}=K,labels=rec.lengths.map(K.coefficients);
- const D=Array.from({length:10},()=>Array(10).fill(zero));let pos=0;
- for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)D[i][j]=D[j][i]=labels[pattern[pos++]];
+ const n=(1+Math.sqrt(1+8*pattern.length))/2;
+ if(!Number.isInteger(n))throw Error('incorrect pair count');
+ const D=Array.from({length:n},()=>Array(n).fill(zero));let pos=0;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)D[i][j]=D[j][i]=labels[pattern[pos++]];
  const G=D.map((row,i)=>row.map((d,j)=>div(sub(add(D[0][i],D[0][j]),d),K.two)));
  const [u,v]=basis,A=G[u][u],B=G[v][v],C=G[u][v],delta=sub(mul(A,B),mul(C,C));
  const pins=G.map(row=>[div(sub(mul(B,row[u]),mul(C,row[v])),delta),div(sub(mul(A,row[v]),mul(C,row[u])),delta)]);
@@ -68,7 +70,7 @@ function exactShape(pattern,rec,basis){
  const linear=x=>[add(mul(A,x[0]),mul(C,x[1])),add(mul(C,x[0]),mul(B,x[1]))];
  const dot=(x,y)=>{const l=linear(x);return add(mul(l[0],y[0]),mul(l[1],y[1]));};
  const dist=(x,y)=>{const e=diff(x,y);return dot(e,e);};
- for(let i=0;i<10;i++)for(let j=0;j<i;j++)if(!K.eq(dist(pins[i],pins[j]),D[i][j]))throw Error('exact placement disagrees');
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(!K.eq(dist(pins[i],pins[j]),D[i][j]))throw Error('exact placement disagrees');
  return {K,pins,labels,delta,D,linear,diff,dot,dist};
 }
 function verifyFibers(pattern,rec,cell){
@@ -87,7 +89,8 @@ function verifyFibers(pattern,rec,cell){
    return [add(P[0],div(sub(mul(S,d),mul(T,b)),den)),add(P[1],div(sub(mul(a,T),mul(c,S)),den))];
  }
  let omitted=0,tangencies=0,generators=0;
- for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)for(let k=j+1;k<10;k++){
+ const n=pins.length;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
    const v=diff(pins[j],pins[i]),w=diff(pins[k],pins[i]),det=sub(mul(v[0],w[1]),mul(v[1],w[0]));
    if(!red(det)){omitted++;if(!isZero(det))throw Error('noncollinear triangle collapsed');}
  }
