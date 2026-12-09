@@ -6243,5 +6243,97 @@
       "48272643029": "queued"
     },
     "decision": "HOLD_CANONICAL_PARENT_MISMATCH unchanged; no upstream filing, attribution or landing claimed."
+  },
+  "mersenne_factor_reconstruction_20261209": {
+    "status": "ORDINARY_EXACT_DIVISOR_PARAMETRIZATION_AND_INFINITE_FAMILY_CONDITIONAL_LINEAR_GAP_LEAN_CORE_STAGED",
+    "scope": "Nonsharp reciprocal inverse-subfield chart in degree 6h with inverse rotations on 2h and 3h; large-h condition h>=3c+8. Equal split converts to M=2^(h+1)-1=v*A*B, A+B=6*w*2^j, squarefree v, u=v*w^2. Exact reconstruction of equal-split sector, not general H4.",
+    "proof_commit": "57b524ef77e2a3f5dbdc544f4da3c57780ac3c28",
+    "source_commit": "61b26eaa5c1dcb9a8c534c42f709356ffd905a78",
+    "lean_commit": "5669c96b65aa415df347a69f61043fb47de304a2",
+    "files": [
+      {
+        "path": "runs/reciprocal-band-reconstruction/MERSENNE-FACTOR.md",
+        "blob": "db7863878870ecf4da171b622be741b0f40e1696",
+        "chars": 5014
+      },
+      {
+        "path": "runs/reciprocal-band-reconstruction/replay_mersenne_factor.py",
+        "blob": "ebbbac9e556c57939bb312a38e58dccff3f18a16",
+        "chars": 2583
+      },
+      {
+        "path": "runs/reciprocal-band-reconstruction/MersenneFactorCore.lean",
+        "blob": "be09f3e3c1c05153b39132ea941ab5b47d5feafe",
+        "chars": 987
+      }
+    ],
+    "finite_replay": {
+      "h": [
+        6,
+        60
+      ],
+      "band_cap": 16,
+      "direct_discriminants": 38901,
+      "divisor_pairs": 284414,
+      "matched_pairs": 5,
+      "nonempty_h": {
+        "17": 2,
+        "19": 2,
+        "23": 1
+      },
+      "scope": "Equal-split only; independent direct discriminant vs factor enumeration, original modular congruence and unit replay."
+    },
+    "theorem": "If every prime factor of M is 1 mod3, no nonsharp c<=floor((h-8)/3); combined complementary weight >=3h+floor((h-8)/3)+3 for h>=14, conditional on both inverse restrictions and earlier sharp exclusion. Applies to h=3^r-1, and odd Mersenne prime exponents. For general even h, v=2 mod3, v=1 mod8, least prime r|h+1 implies u>=8r+1. Excludes any c<=C if h>=3C+8 and 2^C<=3(8r+1).",
+    "examples": {
+      "h80_n480": 267,
+      "h728_n4368": 2427,
+      "h520_n3120": 1733
+    },
+    "lucas_lehmer": {
+      "tested": [
+        31,
+        61,
+        89,
+        107,
+        127,
+        521,
+        607,
+        1279,
+        2203,
+        2281,
+        3217,
+        4253,
+        4423,
+        9689
+      ],
+      "zero_residues": 14,
+      "scope": "Ordinary Python tests; no kernel primality proof."
+    },
+    "lean": "No local Lean. Three arithmetic lemmas staged; not compiled. Existing priority jobs 48255170102,48263530788,48272643029 queued; no new runner dispatch available via connector and no competing workflows created.",
+    "root_proved": false,
+    "upstream_landed": false
+  },
+  "publication_observation_mersenne_factor_20261209": {
+    "canonical_R1_blob": "24a1973c80bfc3b5abe949d11951e4748d931007",
+    "expected_R1_blob": "fca9c3e9901d6656f5808efe1e2b0d30591d28d9",
+    "manifest": "Fresh read; HOLD_CANONICAL_PARENT_MISMATCH; four first-level and deeper held sources preserved.",
+    "W95_owner_blob": "f123d080599b56cb6c0737c7c3b3b22fbb693e49",
+    "W95_owner_status": "MERGED",
+    "W95_canonical_replacement_blob": "3aca2c41407c418682101be0be1ff638353659c2",
+    "W95_historical_landing": "737f550cababfc8a9992fcf91298726a21e97760",
+    "competing_prs": [
+      220494,
+      221879
+    ],
+    "signed_receipts": "Both requested primary public receipt pages inaccessible; sibling pages not freshly checked",
+    "live_desk_ownership_verified": false,
+    "credential_transmitted": false,
+    "sibling_edits": false,
+    "jobs": {
+      "48255170102": "queued",
+      "48263530788": "queued",
+      "48272643029": "queued"
+    },
+    "decision": "No new upstream landing or filing, preserve prior credit and holds. No duplicate submission."
   }
 }
