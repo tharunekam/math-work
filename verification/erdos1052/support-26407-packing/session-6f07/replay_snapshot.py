@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert not re.search(r"\b(?:sorry|admit|native_decide|unsafe|axiom)\b",s),n
         failures=[k for k in deps[n] if report["modules"][k].get("status")!="passed"]
         if failures:d.update(status="blocked",imports=failures);continue
-        for key,cmd in [("compiler",["lean","-j1","-M","650","-DElab.async=false","-DwarningAsError=true","-o",n+".olean",f.name]),("kernel",["leanchecker","-v",n])]:
+        for key,cmd in [("compiler",["lean","-j1","-DElab.async=false","-DwarningAsError=true","-o",n+".olean",f.name]),("kernel",["leanchecker","-v",n])]:
             r=subprocess.run(cmd,cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             (out/(n+"."+key+".log")).write_text(r.stdout)
             d[key]={"command":cmd,"exit":r.returncode}
