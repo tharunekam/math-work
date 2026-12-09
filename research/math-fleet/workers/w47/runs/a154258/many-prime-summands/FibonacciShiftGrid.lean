@@ -14,12 +14,17 @@ theorem triple_parity (a : ℕ) :
   | zero => decide
   | succ a ih =>
     rcases ih with ⟨_, h₁, h₂⟩
-    have h₃ := Nat.fib_add_two (n := 3*a+1)
-    have h₄ := Nat.fib_add_two (n := 3*a+2)
-    have h₅ := Nat.fib_add_two (n := 3*a+3)
-    change Nat.fib (3*(a+1)) % 2 = 0 ∧ Nat.fib (3*(a+1)+1) % 2 = 1 ∧ Nat.fib (3*(a+1)+2) % 2 = 1
+    have third : Nat.fib (3*a+3) % 2 = 0 := by
+      change Nat.fib ((3*a+1)+2) % 2 = 0
+      rw [Nat.fib_add_two, Nat.add_mod, h₁, h₂]
+    have fourth : Nat.fib (3*a+4) % 2 = 1 := by
+      change Nat.fib ((3*a+2)+2) % 2 = 1
+      rw [Nat.fib_add_two, Nat.add_mod, h₂, third]
+    have fifth : Nat.fib (3*a+5) % 2 = 1 := by
+      change Nat.fib ((3*a+3)+2) % 2 = 1
+      rw [Nat.fib_add_two, Nat.add_mod, third, fourth]
     rw [show 3*(a+1) = 3*a+3 by omega]
-    omega
+    exact ⟨third, fourth, fifth⟩
 
 theorem ordinary_odd (k i : ℕ) : Odd (Nat.fib (ordinaryIndex k i)) := by
   have h := (triple_parity (10*k+i)).2.2
