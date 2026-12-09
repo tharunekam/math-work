@@ -6,6 +6,7 @@ const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const symmetry=require('./anchored-observer-symmetry.cjs');
+const sixIndex=require('./six-core-exchange-index.cjs');
 function matrix(word){
  const A=Array.from({length:6},()=>Array(6).fill(-1));let k=0;
  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)A[i][j]=A[j][i]=word[k++];return A;
@@ -34,7 +35,7 @@ function finite(w,rec){
    }
  }return {p:cell.p,z:cell.z,sites:xs.length,attempts,words:[...words]};
 }
-function sliceSix(pattern,first,last){
+function sliceSix(pattern,first,last,book=null){
  const w=Array.from(pattern,Number),q=1+Math.max(...w);
  if(w.length!==15||q<4||q>6)throw Error('six pins with four through six distances required');
  const state=anchor(w,7),A=state.A,order=[0];
@@ -45,9 +46,10 @@ function sliceSix(pattern,first,last){
  const r={word:w.join(''),q,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(7).fill(0),leaves:{}};
  const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec)),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
  const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;
+ const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book)r.hereditarySix=831;
  const mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h,mask){
-   r.nodes[h]++;if(!canonical(spokes)){mark('equivalent observer prefix');return;}let missing=0;for(let j=0;j<7;j++)if(!(mask>>j&1))missing++;
+   r.nodes[h]++;if(!compatible(spokes)){mark('closed six-site spectrum');return;}if(!canonical(spokes)){mark('equivalent observer prefix');return;}let missing=0;for(let j=0;j<7;j++)if(!(mask>>j&1))missing++;
    if(missing>6-h){mark('missing seven-site palette');return;}
    if(h>=3){const v=evalSlice(observerRows(state,order.slice(0,h),spokes));
      if(v.empty){mark('empty');return;}if(v.finite!==undefined){mark('finite');return;}
@@ -63,7 +65,8 @@ function join(pattern,parts){
  }return {profiles:P.length,attempts,words:[...words]};
 }
 
-function joinAlgebraic(pattern,parts){
+function joinAlgebraic(pattern,parts,book=null){
+ const accepts=book?sixIndex.resolver(book):null;
  const w=Array.from(pattern,Number),A=matrix(w),state=anchor(w,7),profiles=[...new Set(parts.flatMap(p=>p.generic))].map(x=>Array.from(x,Number));
  const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec));
  const live=profiles.map(()=>profiles.map(()=>0));
@@ -74,6 +77,10 @@ function joinAlgebraic(pattern,parts){
      let mask=0;for(let a=0;a<8;a++)if(a!==omit)for(let b=a+1;b<8;b++)if(b!==omit)mask|=1<<D[a][b];
      if(mask!==127){ok=false;break;}
    }if(!ok)continue;
+   if(accepts){for(let omit=0;omit<8&&ok;omit++)for(let other=omit+1;other<8&&ok;other++){
+     const vertices=Array.from({length:8},(_,i)=>i).filter(i=>i!==omit&&i!==other),pins=vertices.slice(0,5),x=vertices[5],raw=sixIndex.edges.map(([i,j])=>D[pins[i]][pins[j]]),v=pins.map(i=>D[i][x]);
+     const mask=raw.concat(v).reduce((m,c)=>m|1<<c,0);if(mask!==127&&!accepts(raw,v))ok=false;
+   }if(!ok)continue;}
    result.pairs++;const word=D.flatMap((r,k)=>r.slice(k+1)),rows=mixedRows(word,8,true,7).map(r=>project(r,state.cell.basis,state.cell.Ufree)).filter(r=>r.some(v=>v));
    const t=evaluate(rows);if(!t.empty&&t.finite===undefined){live[i][j]|=1<<c;live[j][i]|=1<<c;result.genericPairs.push([i,j,c]);}
  }
