@@ -11,7 +11,7 @@ import json,os,re,shutil,subprocess,sys,time,zipfile
 
 project,work,receipt,canonical=map(lambda p:Path(p).resolve(),sys.argv[1:5])
 stage=sys.argv[5];shard=int(sys.argv[6]) if len(sys.argv)>6 else 0
-assert stage in {"basis","root","final","uncapped_chart","uncapped_full"} and 0<=shard<3
+assert stage in {"basis","root","final","uncapped_chart","uncapped_full","compact_chart","compact_full"} and 0<=shard<3
 packet=Path(__file__).resolve().parent
 run=packet.parents[1];name_repo="tharunekam/math-work"
 for d in (work,receipt,receipt/"objects",receipt/"logs"):d.mkdir(exist_ok=True,parents=True)
@@ -44,13 +44,16 @@ assert upstream=="dbd51d6176978b2a6a89be618e5deb0843295f57"
 assert sh((fixed/"S_erdos_132.olean").read_bytes())=="4fa760fc73cd06526adfc2413e99a54fb118d65573103aa8f4b50ffa314e48dc"
 
 import importlib.util
-unrestricted=stage.startswith("uncapped_")
+unrestricted=stage.startswith(("uncapped_","compact_"))
 render_script="render-uncapped-physical-endpoint.py" if unrestricted else "render-capped-eleven.py"
+if stage.startswith("compact_"):render_script="render-compact-twelve-endpoint.py"
 spec=importlib.util.spec_from_file_location("eleven_render",packet/render_script)
 renderer=importlib.util.module_from_spec(spec);spec.loader.exec_module(renderer)
 deps,source,generated=renderer.render(packet,work,receipt,unrestricted=True) if unrestricted else renderer.render(packet,work,receipt)
 allmods=set(deps)
-if stage=="uncapped_chart":targets=["UncappedSparseSixCanonical","UncappedElevenResolveAnchors","UncappedCompleteSixR108"]
+if stage=="compact_chart":targets=["TwelveCompactCounts","CompactCloudEdges","TwelveCompactWalk","CompactPhysicalR08Complete","CompactRarityR08Closed"]
+elif stage=="compact_full":targets=["TwelveCompactCanonical"]
+elif stage=="uncapped_chart":targets=["UncappedSparseSixCanonical","UncappedElevenResolveAnchors","UncappedCompleteSixR108"]
 elif stage=="uncapped_full":targets=["UncappedElevenCanonical"]
 elif stage=="final":targets=["CappedElevenRigidity"]
 elif stage=="basis":
@@ -107,7 +110,7 @@ def refresh():
             aid=entry["id"]
             if entry.get("expired") or aid in done_artifacts:continue
             done_artifacts.add(aid)
-            if rid==same_run and not entry["name"].startswith(("w50-capped-eleven-","w50-uncapped-eleven-")):continue
+            if rid==same_run and not entry["name"].startswith(("w50-capped-eleven-","w50-uncapped-eleven-","w50-compact-twelve-")):continue
             # A native receipt, its original sources, a specific object, and the
             # actual command output must all be present in the same download.
             tmp=work/(f"artifact-{aid}.zip")

@@ -35,7 +35,7 @@ private theorem few_of_short {A : Finset Plane} (size : A.card=12)
 theorem at_most_five (A : Finset Plane) (size : A.card=12) (small : (spectrum A).card≤5) :
     2≤(rareDistances A).card := by
   obtain ⟨B,sub,nr,few⟩:=Erdos132.EvenDiameterTwelve.sparse_seven A size small
-  obtain ⟨pal⟩:=Erdos132.SevenPinGeometry.split_exists_le_five sub small few
+  obtain ⟨pal⟩:=Erdos132.SixPinMeasurements.split_exists_le_five sub small few
   obtain ⟨i,hi,⟨d⟩⟩:=Erdos132.SevenNormalization.seven_points cat4 cat5 cat6 cat7
     normal4_0 normalized5 normalized6 normal7 B nr pal.squared pal.squared_inj pal.squared_ne pal.distances
   obtain ⟨g,cert⟩:=Erdos132.SixPinExcluded.Every.member complete_catalog (List.mem_range.mpr hi)
