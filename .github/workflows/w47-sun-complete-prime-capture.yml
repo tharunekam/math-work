@@ -5,6 +5,7 @@ name: Check complete Sun odd-prime capture and ten-prime obstruction
     paths: ['.github/workflows/w47-sun-complete-prime-capture.yml']
 permissions:
   contents: read
+  actions: write
 jobs:
   kernel:
     runs-on: macos-26
@@ -385,6 +386,48 @@ jobs:
               checked.append({"path":row["path"],"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
           (root/"results"/"sources.json").write_text(json.dumps({"source_pin":"be94c19440f0ff30cb4443f6a55d4b4c0e4f1638","checked":checked},indent=2)+"\n")
           print("Authenticated",len(checked),"exact input blobs",flush=True)
+          PY
+      - name: Retire only the two exact superseded queued versions after source authentication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, urllib.request
+          root = "https://api.github.com/repos/tharunekam/math-work"
+          headers = {"Authorization": "Bearer "+os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"}
+          def read_run(number):
+              request = urllib.request.Request(root+"/actions/runs/"+str(number), headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+          predecessors = [{"id":48278754423,"head":"149e907e10df3ddb88a39da14ccc336314eda451","branch":"verification/w47-sun-complete-prime-capture","path":".github/workflows/w47-sun-complete-prime-capture.yml"},{"id":48278799417,"head":"3e440c4fb0726239c79a507bd0c224d8028dfc5c","branch":"verification/w47-sun-complete-prime-capture","path":".github/workflows/w47-sun-complete-prime-capture.yml"}]
+          observations = []
+          try:
+              current = read_run(os.environ["GITHUB_RUN_ID"])
+              healthy = current.get("status")=="in_progress" and current.get("head_sha")==os.environ["GITHUB_SHA"]
+              healthy = healthy and current.get("head_branch")=="verification/w47-sun-complete-prime-capture"
+              healthy = healthy and current.get("path")==".github/workflows/w47-sun-complete-prime-capture.yml"
+              for item in predecessors:
+                  row = {"expected":item,"replacement_healthy":healthy}
+                  try:
+                      run = read_run(item["id"])
+                      exact = run.get("head_sha")==item["head"] and run.get("head_branch")==item["branch"] and run.get("path")==item["path"]
+                      row.update(status=run.get("status"),conclusion=run.get("conclusion"),exact_identity=exact)
+                      if healthy and exact and run.get("status")=="queued":
+                          fresh = read_run(item["id"])
+                          still_exact = fresh.get("head_sha")==item["head"] and fresh.get("head_branch")==item["branch"] and fresh.get("path")==item["path"]
+                          row["fresh_status"] = fresh.get("status")
+                          if still_exact and fresh.get("status")=="queued":
+                              request = urllib.request.Request(root+"/actions/runs/"+str(item["id"])+"/cancel",data=b"",headers=headers,method="POST")
+                              with urllib.request.urlopen(request,timeout=30) as response:
+                                  row["cancel_http_status"] = response.status
+                  except Exception as error:
+                      row["observation_error"] = str(error)
+                  observations.append(row)
+          except Exception as error:
+              observations.append({"replacement_observation_error":str(error)})
+          pathlib.Path("results/predecessor-dispositions.json").write_text(json.dumps(observations,indent=2)+"\n")
+          print(json.dumps(observations,indent=2),flush=True)
           PY
       - name: Replay actual small-prime partitions and every canonical gcd witness
         run: |
