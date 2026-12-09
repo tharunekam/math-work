@@ -1,0 +1,73 @@
+name: Check the exact 53791 local-law witnesses
+on:
+  push:
+    branches: [research/erdos1052-53791-sharp-law-d20f94]
+    paths:
+      - .github/workflows/erdos1052-53791-witness-d20f94.yml
+      - research/erdos1052/prime41-53791-catalogue-d20f94/*.lean
+      - research/erdos1052/prime41-53791-catalogue-d20f94/*.py
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 160
+    steps:
+      - name: Read the replay driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout: research/erdos1052/prime41-53791-catalogue-d20f94
+      - name: Read the original frozen catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9322cd0f539cef7675fccc5ddea5eb2146c7438e
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/prime41-tail/finite-classification-4763/native-inputs.zip
+            /verification/erdos1052/prime41-tail/finite-classification-4763/request.json
+      - name: Install the authenticated Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          pkg=lean-4.33.1-linux_aarch64
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+      - name: Check all fifteen original files, replay their objects and audit the final theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C original rev-parse HEAD)" = 9322cd0f539cef7675fccc5ddea5eb2146c7438e
+          src=original/verification/erdos1052/prime41-tail/finite-classification-4763
+          python3 -I driver/research/erdos1052/prime41-53791-catalogue-d20f94/replay.py \
+            "$src/native-inputs.zip" "$src/request.json" "$GITHUB_WORKSPACE/result"
+      - name: Verify the 295 rows and replay the upper bound and conditional converse
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=driver/research/erdos1052/prime41-53791-catalogue-d20f94
+          python3 -I "$base/verify_witness_rows.py"
+          python3 -I "$base/replay_local_law.py" "$GITHUB_WORKSPACE/result"
+      - name: Retain every verified band and the final audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue-53791-local-law-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/*.json
+            result/*.log
+            result/*.lean
+            result/*.olean
+          if-no-files-found: warn
+          retention-days: 30
