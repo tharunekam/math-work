@@ -51,9 +51,9 @@ theorem correspondence_discriminant_norm_value (A B r s : R)
 end Identities
 
 section Polynomials
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [Field K]
 
-def discriminantNormPolynomial (A B r : K) : K[X] :=
+noncomputable def discriminantNormPolynomial (A B r : K) : K[X] :=
   C (2432 - 1152 * r) * X ^ 12 +
     C ((-7680 + 2560 * r) * A) * X ^ 9 +
     C ((-9984 + 2304 * r) * B) * X ^ 7 -
@@ -73,6 +73,8 @@ theorem correspondence_discriminant_norm_polynomial (A B r : K)
     map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat] using
       correspondence_discriminant_norm_value (C A) (C B) (C r) X polynomial_root
 
+variable [CharZero K]
+
 theorem discriminant_norm_extreme_coefficients (A B r : K)
     (square_root : r ^ 2 = 5) (parameter_nonzero : A ≠ 0) :
     (discriminantNormPolynomial A B r).coeff 12 ≠ 0 ∧
@@ -90,12 +92,16 @@ theorem discriminant_norm_extreme_coefficients (A B r : K)
   constructor
   · have coefficient : (discriminantNormPolynomial A B r).coeff 12 =
         128 * (19 - 9 * r) := by
-      norm_num [discriminantNormPolynomial] <;> ring
+      simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+      norm_num
+      ring
     rw [coefficient]
     exact mul_ne_zero (by norm_num) first
   · have coefficient : (discriminantNormPolynomial A B r).coeff 3 =
         (-5120) * (5 + 2 * r) * A ^ 3 := by
-      norm_num [discriminantNormPolynomial] <;> ring
+      simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+      norm_num
+      ring
     rw [coefficient]
     exact mul_ne_zero (mul_ne_zero (by norm_num) second) (pow_ne_zero 3 parameter_nonzero)
 
@@ -119,16 +125,20 @@ theorem correspondence_discriminant_norm_not_square (A B r : K)
     omega
   have zero0 : (q ^ 2).coeff 0 = 0 := by
     rw [square]
-    norm_num [discriminantNormPolynomial]
+    simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+    norm_num
   have zero11 : (q ^ 2).coeff 11 = 0 := by
     rw [square]
-    norm_num [discriminantNormPolynomial]
+    simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+    norm_num
   have zero10 : (q ^ 2).coeff 10 = 0 := by
     rw [square]
-    norm_num [discriminantNormPolynomial]
+    simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+    norm_num
   have zero8 : (q ^ 2).coeff 8 = 0 := by
     rw [square]
-    norm_num [discriminantNormPolynomial]
+    simp only [discriminantNormPolynomial, coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+    norm_num
   have zero3 := square_degree_six_coefficient_gap q degree zero0 zero11 zero10 zero8
   rw [square] at zero3
   exact third zero3
