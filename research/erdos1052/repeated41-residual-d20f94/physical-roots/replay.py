@@ -18,6 +18,7 @@ MODULES = [
     "Repeated41TailCatalogueRootWitnessD20",
     "Repeated41TailTwoCatalogueRootsD20",
     "Repeated41TailDistinctRootSetsD20",
+    "Repeated41TailPrimeIndexOrderD20",
 ]
 
 
