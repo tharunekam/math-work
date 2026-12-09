@@ -76,7 +76,17 @@ assert.ok(0n<x && x<y && y<z);
 assert.equal(5n*x*y*z,p*(x*y+x*z+y*z));
 assert.ok(p<5n*x && 5n*x<=3n*p && x%v===0n && x%a===0n);
 assert.equal(v+p*a,(5n*x-p)*h);
-const certificate={period:M,first_prime:p,coefficient:150,primitive_root:alpha,
+const k=(p-1n)/1260n;
+assert.equal((252n*k+1n)%8171n,0n);
+assert.equal(8171n%4n,3n);
+assert.equal((84n*k+1n)%10733n,0n);
+assert.notEqual(10733n%14n,1n);
+assert.equal((p+5n)%6159n,0n);
+assert.equal(6159n%5n,4n);
+assert.equal((2n*p+1n)%79899n,0n);
+assert.equal((79899n+1n)%10n,0n);
+const rejected_tail_tests={four:8171,fourteen:10733,adaptive:6159,nested_s:2,nested_d:79899};
+const certificate={rejected_tail_tests,period:M,first_prime:p,coefficient:150,primitive_root:alpha,
   factorization_of_predecessor:factors,fermat_base_for_previous_composites:2,
   previous_composites:149,masked_prime:true,stock_families_excluded:859,
   minimum_width_witness:first,trial_divisors_checked:trials,
