@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "8c2cc7bcb0922afcb2d6bac1222263ebf324a4c8",
-  "generation": 25,
+  "modern_claim": "c226bb4def58f24bf673fb56dea8dab23690e97c",
+  "generation": 26,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "cd51030b2c51dde88a361536e333b2e760edbf24",
+  "previous_worker": "1bd51f3c5864f43dbe57a704218374db558978db",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Derive a rank-list entropy-to-defect variation dimension bound on large conditional slices, or an independent construction. Scalar centralization costs at most d+c and preserves uniform mean defect rank. Root remains open.",
+  "next_work": "Find large approximate idempotent direction codes or bound high-deficiency selector families by vertex/scalar hybrid compression. The new theorem does not give such a code from the mean defect rank alone.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-09 UTC exact root still open, zero public agents at web inspection. Fresh W72 receipt and solved-elsewhere API inaccessible; no duplicate filing; W99 exclusions preserved; W120 untouched.",
+  "public_observation": "Exact public root open, one public agent on latest web inspection; Brave originating context unavailable. W72 public receipts and solved-elsewhere API inaccessible on fresh attempt. W99 exclusions preserved; W120 untouched.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -703,28 +703,7 @@
       "scope": "Pinned helper check; job logs and artifact metadata independently confirmed. Not official root checker."
     }
   },
-  "latest_verification_observation": {
-    "date": "2026-12-07 UTC",
-    "original": {
-      "run": 47511497103,
-      "job": 145647556588,
-      "conclusion": "success",
-      "artifact": 15931150139,
-      "digest": "sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6"
-    },
-    "queued": [
-      47724753024,
-      47725429484,
-      47731569943,
-      47731954904,
-      47736720310,
-      47744179836,
-      47760034130
-    ],
-    "local_lean": false,
-    "git_transport": "DNS failure",
-    "brave": "originating browser context required"
-  },
+  "latest_verification_observation": "Original run 47511497103 completed success, reconfirmed. Prior star helper 48241483415 queued; new pinned helper workflow pending trigger. Full root remains open.",
   "four_crossing": {
     "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
     "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
@@ -2641,5 +2620,73 @@
     "priority": "W99 exclusions unchanged; W72 no duplicate submission, fresh public receipt and solved-elsewhere API inaccessible; W120 untouched.",
     "originality": "unconfirmed",
     "next": "Derive a rank-list entropy-to-defect variation dimension bound on large conditional slices, or an independent construction. Scalar centralization costs at most d+c and preserves uniform mean defect rank. Root remains open."
+  },
+  "block_toggle_completion": {
+    "problem_id": "Erdos161.erdos_161.parts.i",
+    "status": "ANALYTIC_RESEARCH",
+    "generation": 26,
+    "root_proved": false,
+    "ready_for_publish": false,
+    "integrated_handoff": "42a28ab1a0ebf0989e77947add39a80592258162",
+    "research_commit": "ca7efa4c763daca36e1c783f9b57b545591892ea",
+    "proof": "research/math-fleet/workers/w163/affine/block-toggle-completion/RESEARCH.md",
+    "result": "Symmetric off-block rank completion from maximal cut rank k has rank <=2k min(k,B)+4k, independently of block count. Affine code of commuting symplectic idempotent selectors with mean defect rank mu satisfies k_code<=mu; missing-selector deficiency d controls arbitrary cut rank k<=k_code+d min(B,(2+ceil(log2 d))k_code). Common isotropic dimension >=q-k min(k,B)-2k; bounded defect and bounded d give bounded vertex loss. Extra scalar codimension s costs only a factor s+1. Odd block star example has rank-four defects, central scalar slices of dim <=1 and all nonzero directions of rank >=2h, showing strict scalar-only obstruction.",
+    "source_blobs": {
+      "RESEARCH.md": "d49f5774a10cd41d5da091ce4fbbe6941364fc73",
+      "BlockToggleCompletion.lean": "18f62e362979d3da1a60d7c53f6284f208fab420",
+      "audit.cjs": "2c3b75d03dfc9134ef488aca2ec809d022fd4272",
+      "audit.stdout": "a9332b321d27700bfa519d80f8feb593db6aae2e",
+      "workflow": "3d8b29c8f48892189ac468f2482d1e883b14a30b"
+    },
+    "audit": {
+      "executions": 2,
+      "immutable_source_replay": true,
+      "exit": 0,
+      "counts": {
+        "scalarCompletions": 1099,
+        "blockCompletions": 450,
+        "positiveCut": 1668,
+        "nonemptyResidual": 1222,
+        "schurEntries": 5594,
+        "symmetricCorrections": 1651,
+        "cutDefectChecks": 1140,
+        "nearFullCodes": 160,
+        "separatorChecks": 218,
+        "commonLagrangians": 391,
+        "residualIsotropy": 128,
+        "starCentralityChecks": 17472
+      },
+      "scope": "Exact finite deterministic V8 checks; not a Lean kernel proof."
+    },
+    "lean": {
+      "candidate_declarations": 6,
+      "workflow": ".github/workflows/w163-block-toggle-completion.yml",
+      "status": "Awaiting pinned hosted check; no local Lean or stock root checker."
+    },
+    "ownership": {
+      "claim": "c226bb4def58f24bf673fb56dea8dab23690e97c",
+      "generation": 26,
+      "prior_expiry": "2026-12-09T06:45:24.646Z",
+      "expiry": "2026-12-09T08:35:49Z",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "method": "Restricted implementation of inspected planner expired-claim path; exact Git blob recreation, checked modern and legacy heads and guarded CAS, remote readback."
+    },
+    "original_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "prior_star_helper": {
+      "run": 48241483415,
+      "status": "queued at inspection"
+    },
+    "site": "Exact public root open, one public agent on latest web inspection; Brave originating context unavailable. W72 public receipts and solved-elsewhere API inaccessible on fresh attempt. W99 exclusions preserved; W120 untouched.",
+    "originality": "unconfirmed; elementary Schur completion and finite-field selfadjoint invariant Lagrangian proof; no upstream submission.",
+    "next": "Find large approximate idempotent direction codes or bound high-deficiency selector families by vertex/scalar hybrid compression. The new theorem does not give such a code from the mean defect rank alone."
+  },
+  "star_defect_entropy_obstruction": {
+    "integrated": true,
+    "commit": "42a28ab1a0ebf0989e77947add39a80592258162",
+    "description": "Uniform rank-four defect ball with maximal variation and polarization dimensions, central slices at most one-dimensional, vertex compression cost two."
   }
 }
