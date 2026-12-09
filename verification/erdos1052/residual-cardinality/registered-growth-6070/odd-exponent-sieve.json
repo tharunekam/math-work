@@ -1,0 +1,50 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualOddExponentSieve6070.olean",
+        "ResidualOddExponentSieve6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ResidualOddExponentSieve6070"
+      ],
+      "exit": 0,
+      "stdout": "replaying ResidualOddExponentSieve6070\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditOdd.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ResidualOddExponentSieve6070.divisor_one_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": "d0b4f80ef6848f1a42deab67798bbc95d558ea80aaa003617078ddac75de2156",
+  "object_sha256": "9f1a208c68759fe5158d91f75c8000996da1f03472497dc8cd309e704bce3f5b"
+}
