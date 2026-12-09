@@ -5326,7 +5326,19 @@ def masks (choice : Nat) : Finset Nat := (profileMasks[choice]?).getD ∅
 def labels (choice : Nat) : Int := (profileLabels[choice]?).getD 0
 
 theorem masks_bounded : ∀ choice < 5148, masks choice ⊆ Finset.range 255 := by
-  decide +kernel
+  have checked :
+      profileMasks.all (fun mask => decide (∀ index ∈ mask, index < 255)) = true := by
+    decide +kernel
+  intro choice _ index member
+  cases entry : profileMasks[choice]? with
+  | none =>
+      simp only [masks, entry, Option.getD_none, Finset.not_mem_empty] at member
+  | some mask =>
+      have bound : ∀ index ∈ mask, index < 255 :=
+        of_decide_eq_true ((Array.all_eq_true'.mp checked) mask
+          (Array.mem_of_getElem? entry))
+      exact Finset.mem_range.mpr (bound index (by
+        simpa only [masks, entry, Option.getD_some] using member))
 
 #print axioms masks_bounded
 

@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Single-traversal profile bound
+
+TenFactorData now checks the stored masks once through Array.all and derives the existing masks_bounded theorem from membership. Both original arrays and the masks and labels definitions are byte-preserved. All 5,148 profiles contain a total of 23,656 positions below 255. The previous monolithic bounded-index decision exhausted its memory limit before its first axiom report. The replacement retains kernel checking and awaits the complete dependency replay.
+
+The repaired twelve-module residue and common-divisor run is 48304110565, with all forty-four reports required.
+
+
 ## Native Sun repairs and exact E19 import prebuild
 
 The Windows ten-factor run 48299858886 accepted six modules and forty approved-axiom reports. TenFactorData exceeded its 6800MiB interpreter limit. Two generic capture modules reached all requested reports and failed an unused instance warning. Their instance binders are now explicit. Complete raw logs and source-bound module stdout are archived under minimum-modulus/native-48299858886.
