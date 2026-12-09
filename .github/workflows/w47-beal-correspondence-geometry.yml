@@ -499,7 +499,7 @@ jobs:
                       for entry in group.split(",") if entry.strip()}
               approved = {"propext", "Classical.choice", "Quot.sound"}
               identities = re.findall(
-                  r"'([^']+)'\\s+(?:depends on axioms:|does not depend on any axioms|required no axioms)",
+                  r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms|required no axioms)",
                   log)
               identity_matches = {name: [actual for actual in identities
                                         if actual == name or actual.endswith("." + name)]
