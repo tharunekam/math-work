@@ -13,3 +13,7 @@ Consequently every vertex cover of the diameter graph has size at least eight: d
 Together with the W50 four-collinear and five-concyclic exclusions, this removes every order $n\ge21$ from the at-most-eight-distance Erdős 132 residual case. This step relies on the published ordinary classification and a finite integer certificate; it is not yet a complete stock Lean theorem.
 
 At order 20 the same argument forces diameter cover exactly seven and leaves a 13-site seven-distance subset. More precisely the diameter graph is a pure 13-cycle, or has 14 or 15 endpoints and is not a pure cycle. A pure 15-cycle was excluded above, and all smaller possibilities admit a cover of six. This restriction is geometric and does not require a bound on a site's number of equal-distance neighbors.
+
+## Sharper published bound
+
+The argument above supplies an independent sparse-geometry cutoff. Amit and Claude also prove the unrestricted maximum for eight distances is 19. Their [eight-distance manuscript, Proposition 16 and full replay record](https://github.com/alonamit1729/planar-distance-sets/tree/78a847bf10c6e12b12b89091d19947b1f828e500/eight-distances) exclude order 20 outright and show that a 13-cycle of diameters at eight distances is a regular 13-gon. Consequently the only orders left in the eight-distance rarity branch after the small-order results are 17, 18 and 19. The exact source tree is `78a847bf10c6e12b12b89091d19947b1f828e500`.
