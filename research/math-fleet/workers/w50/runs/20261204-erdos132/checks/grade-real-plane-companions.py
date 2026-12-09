@@ -12,7 +12,7 @@ import sys
 packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
-    "geometry/nineteen-nine/InducedPartners.lean": ["four_cross_sum", "three_common", "rigid_cross", "two_partner_gap", "acute_spokes", "square_location", "pocket_short", "incompatible_tips"],
+    "geometry/nineteen-nine/InducedPartners.lean": ["four_cross_sum", "three_common", "rigid_cross", "two_partner_gap", "acute_spokes", "square_location", "pocket_short", "incompatible_tips", "triangle_leaf_height", "triangle_leaf_pair"],
     "geometry/nineteen-nine/HalfLens.lean": ["cartesian", "same_side_short", "opposite_sides", "cut_counts"],
     "certificates/ten-core-nine/TwoCircleRecovery.lean": ["three_equal_or_two_outside", "circle_coordinates", "signed_radical", "norm_pos"],
     "certificates/eight-core-nine/AxialObservers.lean": ["four_spoke_moment", "fourth_spoke_equation", "at_most_two_fourth_spokes", "at_most_two", "line_sum"],

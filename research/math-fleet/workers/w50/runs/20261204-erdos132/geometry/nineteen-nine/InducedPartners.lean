@@ -122,6 +122,48 @@ theorem incompatible_tips {u : ℝ} (lo : 0 ≤ u) (hi : u ≤ 1)
 #print axioms pocket_short
 #print axioms incompatible_tips
 
+/-- A unit-diameter leaf attached to the origin, with the other two vertices
+of an equilateral diameter triangle at (1,0) and (1/2,√3/2), is strictly
+above the horizontal line through the triangle's circumcenter. -/
+theorem triangle_leaf_height {p q : ℝ} (unit : p^2+q^2=1)
+    (near : (p-1/2)^2+(q-Real.sqrt 3/2)^2 ≤ 1/2) : Real.sqrt 3/6 < q := by
+  have rt : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+  have pos : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
+  have pbound : p ≤ 1 := by nlinarith [sq_nonneg q, sq_nonneg (p-1)]
+  have dot : 3/2 ≤ p+Real.sqrt 3*q := by nlinarith
+  by_contra! low
+  have prod := mul_le_mul_of_nonneg_left low pos.le
+  have bound : Real.sqrt 3*q ≤ 1/2 := by nlinarith
+  have ep : p=1 := by linarith
+  have eq : q=0 := by
+    apply sq_eq_zero_iff.mp
+    rw [ep] at unit
+    linarith
+  rw [ep,eq] at dot
+  norm_num at dot
+
+/-- A pair separated by at least 120 degrees and lying at least this far
+from the circumcenter has squared separation strictly bigger than one half. -/
+theorem triangle_leaf_pair {r s t : ℝ} (hr : 1-1/Real.sqrt 3 ≤ r)
+    (hs : 1-1/Real.sqrt 3 ≤ s) (angle : r^2+s^2+r*s ≤ t) : 1/2 < t := by
+  have rt : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+  have rtpos : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
+  have inv : 1/Real.sqrt 3 = Real.sqrt 3/3 := by
+    apply (div_eq_iff rtpos.ne').2
+    nlinarith
+  rw [inv] at hr hs
+  have lo : 0 ≤ 1-Real.sqrt 3/3 := by nlinarith [sq_nonneg (Real.sqrt 3-3)]
+  have hr' : 0 ≤ r := le_trans lo hr
+  have hs' : 0 ≤ s := le_trans lo hs
+  have a := mul_le_mul hr hr lo hr'
+  have b := mul_le_mul hs hs lo hs'
+  have c := mul_le_mul hr hs lo hr'
+  have strict : Real.sqrt 3 < 7/4 := by nlinarith [sq_nonneg (Real.sqrt 3-7/4)]
+  nlinarith
+
+#print axioms triangle_leaf_height
+#print axioms triangle_leaf_pair
+
 #print axioms four_cross_sum
 #print axioms three_common
 #print axioms rigid_cross
