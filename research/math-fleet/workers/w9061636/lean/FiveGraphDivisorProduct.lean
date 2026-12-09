@@ -81,10 +81,14 @@ theorem graph_principal_product {k ι:Type*} [Field k] [Fintype ι]
         simp [a,ycoord,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul] <;> ring
     apply Ideal.mem_span_singleton.mpr
     refine ⟨w*a (C c⁻¹*V)+a s.im,?_⟩
-    rw [dec,←clear,_root_.map_mul,←norm]
-    ring
+    calc
+      s = a N + a s.im * z := dec
+      _ = a ((P - D ^ 2) * (C c⁻¹ * V)) + a s.im * z := by rw [clear]
+      _ = z * w * a (C c⁻¹ * V) + a s.im * z := by
+        rw [_root_.map_mul, ← norm]
+      _ = z * (w * a (C c⁻¹ * V) + a s.im) := by ring
   · apply (Ideal.span_singleton_le_iff_mem _).mpr
-    exact (Submodule.mem_iInf).mpr zn
+    exact (Submodule.mem_iInf I).mpr zn
 
 #print axioms graph_principal_product
 end

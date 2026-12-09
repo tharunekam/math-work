@@ -18,7 +18,7 @@ theorem closed_idempotents_trivial {R:Type*} [CommRing R] [IsDomain R] (I:Ideal 
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     simp [P,ha,sq]
   have unit:IsUnit (q (P.derivative.eval a)):=by
-    have eq:q (P.derivative.eval a)=2*e-1:=by norm_num [P,q,ha]
+    have eq:q (P.derivative.eval a)=2*e-1:=by norm_num [P,q,ha,_root_.map_ofNat]
     rw [eq]
     exact isUnit_iff_dvd_one.mpr ⟨2*e-1,by linear_combination -(4:R⧸I)*sq⟩
   obtain ⟨b,hb,hba⟩:=HenselianRing.is_henselian (I:=I) P (by unfold P;monicity!) a zero unit

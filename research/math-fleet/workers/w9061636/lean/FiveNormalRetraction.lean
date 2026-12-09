@@ -57,7 +57,7 @@ theorem normal_of_linear_retraction {R S : Type*}
   have in_base : b * projection s = a := by
     calc
       b * projection s = projection (algebraMap R S b * s) := by
-        simpa only [Algebra.smul_def, smul_eq_mul] using
+        simpa only [Algebra.smul_def, Algebra.algebraMap_self_apply] using
           (projection.map_smul b s).symm
       _ = projection (algebraMap R S a) := congrArg projection in_extension
       _ = a := retract a

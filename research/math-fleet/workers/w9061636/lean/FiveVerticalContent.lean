@@ -45,7 +45,6 @@ theorem common_vertical_content {R:Type*} [CommRing R] [IsDomain R]
       exact Ideal.mem_span_singleton.mpr (mul_dvd_mul_left d (div V bad.2 n))
   obtain ⟨z,hz⟩ := Ideal.mem_span_singleton.mp (smaller (Submodule.IsPrincipal.generator_mem I))
   have ez : 1=π*z := mul_left_cancel₀ hd (by
-    change d*1=d*(π*z)
     rw [mul_one,←mul_assoc]
     exact hz)
   exact hπ (isUnit_iff_dvd_one.mpr ⟨z,ez⟩)

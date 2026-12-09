@@ -24,7 +24,7 @@ theorem norm_nonzero {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (hp:P.natDegre
 theorem pole_scalar_mul {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (c:R) (hc:c≠0)
     (z:doubleCover P) : pole (scalar P c*z)=pole z := by
   have hn : QuadraticAlgebra.norm (scalar P c)=(C c)^2 := by
-    simp [scalar,QuadraticAlgebra.norm_def]
+    simp [scalar,QuadraticAlgebra.norm_def,pow_two]
   unfold pole
   rw [map_mul,hn]
   by_cases e:QuadraticAlgebra.norm z=0

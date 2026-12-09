@@ -62,9 +62,9 @@ variable (R S : Type*) [CommRing R] [CommRing S]
     [Module.IsTorsionFree R S]
     (M : Submonoid R) [IsLocalization M S]
 
+include M in
 /-- Every class on an affine localization comes from a class on the
 unpunctured affine curve. The representative is its contracted ideal. -/
-include M in
 theorem extension_surjective :
     Function.Surjective (ClassGroup.extendedHom R S) := by
   intro x
