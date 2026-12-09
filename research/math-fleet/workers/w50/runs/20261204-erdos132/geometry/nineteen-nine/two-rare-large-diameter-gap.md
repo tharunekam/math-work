@@ -26,10 +26,12 @@ For a star let oa be one diameter, putting o at zero. The midpoint disk enclosin
 
 Suppose oa is the unique diameter. If U has no unit pair, its absence gives the bichromatic bound as before. Otherwise the only possible unit pair in U consists of the two common unit neighbors p,q of o and a. Choose o=(0,0), a=(√3,0), p=(√3/2,1/2), q=(√3/2,−1/2). The old four sites give five unit edges. Each further site supplies at most one unit edge, to o or a. If any further site supplies none, there are at most n unit edges. We may therefore assume that all k=n−4≥1 further sites lie on the two open unit arcs joining p,q inside the lens.
 
-Reflecting across the perpendicular bisector of oa fixes p,q and the midpoint C. Up to this reflection each further site is z=(cos θ,sin θ), with |θ|<π/6. Put t=max |θ| among the further sites. The distance F from an extreme site to its opposite anchor has F²=4−2√3 cos t, with 0<F<1.
+## A coordinate proof of the four-pair count
 
-* Every further site has |z−C|²=7/4−√3 cos θ≤7/4−√3 cos t. Two such sites therefore have squared distance at most 7−4√3 cos t<F², since 2√3 cos t>3.
-* From p or q to a further site the largest squared chord is at most 2−√3 cos t+sin t. Subtracting this bound from F² gives 2−2 cos(π/6−t)>0.
-* All old distances are one or D, and every further site has one unit anchor spoke. Thus F occurs only between sites having |θ|=t and their opposite anchor. There are at most four such pairs.
+Let C be the common midpoint of oa and pq. For each further site z let f(z) be its distance to the opposite anchor. The own-anchor distance is one and f(z)<1. The two antipodal squared-distance sums give
 
-This proves the all-cardinality two-rare conclusion for the **closed range D≥√3 L**. When the diameter is unique and L is frequent at equality, F is the third-largest distance and has multiplicity at most four.
+    f(z)² = 2|z−C|²+1/2 = |z−p|²+|z−q|².
+
+Both distances from z to p,q are strictly smaller than f(z). Let R be the maximum squared distance from a further site to C. Then R<1/4, and the largest opposite-anchor distance F satisfies F²=2R+1/2. Two further sites have squared distance at most 4R<F². All old pairs have distances one or D. Thus F is the third-largest distance and occurs only on opposite-anchor spokes. With either anchor assignment its sites lie in the intersection of two distinct circles, so the two assignments supply at most four pairs.
+
+LargeDiameterGap.lean gives the statement for the normalized lens in terms of the actual finite off-diagonal pair count divided by two. It also contains the golden path inequality, the common-midpoint condition, and the three-disk coordinate bounds used in the all-order proof. The ordinary proof received a separate geometric audit, including its equality case and the necessity of n≥5 there.
