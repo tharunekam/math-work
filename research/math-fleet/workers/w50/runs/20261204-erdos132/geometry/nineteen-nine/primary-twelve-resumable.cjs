@@ -1,7 +1,7 @@
 'use strict';
 const {coverAtMost}=require('./diameter-blocks.cjs');
-const engines={gap:()=>require('./primary-gap-shell.cjs'),mixed:()=>require('./primary-mixed-rank-shell.cjs')};
-function initialize(mode='gap'){if(!engines[mode])throw Error('unknown resumable mode');const n=12,g=engines[mode]().engine(n,11,true,false,true,true,false,true),eligible=g.graphs.map((e,i)=>coverAtMost(e,3)?-1:i).filter(i=>i>=0);if(eligible.length!==671)throw Error('incomplete universe');
+const engines={five:()=>require('./primary-five-cover-shell.cjs'),gap:()=>require('./primary-gap-shell.cjs'),mixed:()=>require('./primary-mixed-rank-shell.cjs')};
+function initialize(mode='gap'){if(!engines[mode])throw Error('unknown resumable mode');const n=12,g=engines[mode]().engine(n,11,true,false,true,true,false,true),eligible=g.graphs.map((e,i)=>coverAtMost(e,mode==='five'?4:3)?-1:i).filter(i=>i>=0);if(eligible.length!==(mode==='five'?340:671))throw Error('incomplete universe');
  function solver(i){if(!eligible.includes(i))throw Error('ineligible orbit');const {edges,grade,order}=g.prepare(i);
   function initial(){return {i,mode,diameters:edges.length,nodes:0,expanded:0,spawned:0,frontier:1,pending:[null],leaves:{},words:[]};}
   function advance(state,limit){if(state.i!==i||state.mode!==mode||state.diameters!==edges.length||!(limit>0))throw Error('mismatched checkpoint or limit');
