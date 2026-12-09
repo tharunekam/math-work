@@ -1,5 +1,5 @@
 'use strict';
-const {anchor,observerRows,project}=require('./moving-spectrum-slices.cjs');
+const {anchor,project}=require('./moving-spectrum-slices.cjs');
 const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
@@ -7,6 +7,7 @@ const {candidates}=require('../../certificates/ten-core-nine/fields/modular-obse
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const symmetry=require('./anchored-observer-symmetry.cjs');
 const sixIndex=require('./six-core-exchange-index.cjs');
+const {independentObserverRows}=require('./modular-observer-rank.cjs');
 function matrix(word){
  const A=Array.from({length:6},()=>Array(6).fill(-1));let k=0;
  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)A[i][j]=A[j][i]=word[k++];return A;
@@ -45,13 +46,13 @@ function sliceSix(pattern,first,last,book=null){
    if(a.size>score){score=a.size;next=j;}}order.push(next);}
  const r={word:w.join(''),q,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(7).fill(0),leaves:{}};
  const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec),12),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
- const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;r.maximumSpectrumDimension=12;
+ const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;r.maximumSpectrumDimension=12;r.strategy='complete observer profiles with certified modular row selection';
  const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book)r.hereditarySix=831;
  const mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h,mask){
    r.nodes[h]++;if(!compatible(spokes)){mark('closed six-site spectrum');return;}if(!canonical(spokes)){mark('equivalent observer prefix');return;}let missing=0;for(let j=0;j<7;j++)if(!(mask>>j&1))missing++;
    if(missing>6-h){mark('missing seven-site palette');return;}
-   if(h>=3){const v=evalSlice(observerRows(state,order.slice(0,h),spokes));
+   if(h===6){const reduced=independentObserverRows(state,order,spokes);if(reduced.empty){mark('full cubic rank modulo a good prime');return;}const v=evalSlice(reduced.rows);
      if(v.empty){mark('empty');return;}if(v.finite!==undefined){mark('finite');return;}
      if(h===6){const s=Array(6);order.forEach((j,t)=>s[j]=spokes[t]);r.generic.push(s.join(''));mark('generic');return;}}
    for(let j=h?0:first;j<(h?7:last);j++){spokes.push(j);visit(h+1,mask|1<<j);spokes.pop();}
