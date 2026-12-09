@@ -14,14 +14,8 @@ theorem integral_of_regular_projection
     {z : L} (integral : IsIntegral T z) :
     IsIntegral A z := by
   let : Algebra T (integralClosure A L) := target.toAlgebra
-  have : IsScalarTower T (integralClosure A L) L := by
-    refine ⟨?_⟩
-    intro t d x
-    change ((target t : L) * (d : L)) * x =
-      algebraMap T L t * ((d : L) * x)
-    have coefficients := RingHom.congr_fun compatible t
-    change (target t : L) = algebraMap T L t at coefficients
-    rw [coefficients, mul_assoc]
+  have : IsScalarTower T (integralClosure A L) L :=
+    IsScalarTower.of_algebraMap_eq fun t => (RingHom.congr_fun compatible t).symm
   have local_integral : IsIntegral (integralClosure A L) z :=
     integral.tower_top
   exact isIntegral_trans (R := A) (A := integralClosure A L) z local_integral
@@ -44,14 +38,15 @@ theorem normalization_overring_map_injective
     Function.Injective (normalizationOverringMap target compatible) := by
   intro x y equal
   apply Subtype.ext
-  exact congrArg Subtype.val equal
+  exact congrArg (fun z : integralClosure A L => (z : L)) equal
 
 theorem normalization_overring_map_algebraMap
     (target : T →+* integralClosure A L)
     (compatible : (integralClosure A L).val.toRingHom.comp target = algebraMap T L) :
     (normalizationOverringMap target compatible).comp
       (algebraMap T (integralClosure T L)) = target := by
-  ext t
+  apply RingHom.ext
+  intro t
   apply Subtype.ext
   exact (RingHom.congr_fun compatible t).symm
 

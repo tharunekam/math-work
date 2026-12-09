@@ -31,7 +31,7 @@ theorem quadratic_linear_unit
           algebraMap R S d * θ)) := by
     rw [quadratic_linear_product θ b c a d relation]
     exact norm_unit.map (algebraMap R S)
-  exact (isUnit_mul_iff.mp unit_product).1
+  exact isUnit_of_mul_isUnit_left unit_product
 
 /-- Nonzero values on both simple residue branches make a linear
 denominator a unit in the actual monogenic normalization. -/

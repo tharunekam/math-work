@@ -57,7 +57,8 @@ theorem unit_discriminant_normalization_root
   apply Subtype.ext
   change ((minpoly.equivAdjoin integral)
     (AdjoinRoot.root (minpoly R B.gen)) : L) = B.gen
-  simp [minpoly.equivAdjoin, Minpoly.toAdjoin]
+  rw [minpoly.equivAdjoin, AlgEquiv.ofBijective_apply,
+    AdjoinRoot.Minpoly.toAdjoin, AdjoinRoot.liftAlgHom_root]
 
 variable {k : Type*} [CommRing k]
 
