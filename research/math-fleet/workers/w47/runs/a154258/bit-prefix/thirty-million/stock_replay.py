@@ -60,7 +60,7 @@ def run():
         ap.add_argument('--'+name,type=Path,required=True)
     ap.add_argument('--archived-ten-million', action='store_true',
                     help='Replay the archived prefix through 10004000 and check the original witness statement.')
-    ap.add_argument('--through', type=int, choices=[30_000_000, 40_000_000], default=30_000_000)
+    ap.add_argument('--through', type=int, choices=[30_000_000, 40_000_000, 100_000_000], default=30_000_000)
     args=ap.parse_args()
     formal,proof,baseline,results=map(Path.resolve,[args.formal,args.proof,args.baseline,args.results])
     for name,path in [('formal',formal),('baseline',baseline)]:
@@ -161,6 +161,32 @@ def run():
     for name in ['ExactRepresentation','SharpOriginalLower','SharpOriginalBudget','UniformBudget']:
         checker(name,project/'mathlib'/(name+'.lean'),output)
     receipts=stage/'public-receipts'
+    if args.through == 100_000_000:
+        from make_segments import HUNDRED_MILLION_EXCEPTIONS
+        hundred = project.parent / 'hundred-million'
+        checker('ExactOffset', hundred/'ExactOffset.lean', output)
+        first = 196_444
+        for n in HUNDRED_MILLION_EXCEPTIONS:
+            name = f'Point{n}'
+            checker(name, hundred/(name+'.lean'), output)
+            python('join_intervals', first, n-1, '--private-imports', '--receipts', receipts,
+                   '--build', output, '--lean', lean, '--base-modules', base)
+            first = n+1
+        python('join_intervals', first, args.through, '--private-imports', '--receipts', receipts,
+               '--build', output, '--lean', lean, '--base-modules', base)
+        final = checker('HundredMillionBudget', hundred/'HundredMillionBudget.lean', output)
+        for name in ['ordinary_cap_100000000','old_budget_fails_iff_100000000','uniform_100000000','represent_100000000']:
+            assert f"'A154258.SegmentedPrimeCover.{name}' depends on axioms" in final['stdout'], name
+        manifest = json.loads((generated/'segments.json').read_text(encoding='utf-8'))
+        assert sum(record['end']-record['start']+1 for record in manifest) == args.through-196_443-5
+        record = dict(first=5, last=args.through, count=args.through-4, original_shift_bound=976753,
+                      old_bound=196443, exceptional_inputs=list(HUNDRED_MILLION_EXCEPTIONS),
+                      ordinary_segments=len(manifest), proof_pin=subprocess.check_output(
+                          ['git','rev-parse','HEAD'],cwd=proof,text=True).strip(),
+                      baseline_pin=PINS['baseline'],formal_pin=PINS['formal'],lean=version,terminal=final)
+        (receipts/'OriginalThrough100000000Sharp.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(record),flush=True)
+        return
     python('join_intervals',196444,args.through,'--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--base-modules',base)
     python('close_interval',args.through,'--uniform','--private-imports','--receipts',receipts,'--build',output,'--lean',lean,'--lean-path',search)
     official=receipts/f'OriginalThrough{args.through}Sharp.json'

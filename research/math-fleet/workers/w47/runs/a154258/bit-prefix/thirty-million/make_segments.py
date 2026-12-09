@@ -10,6 +10,7 @@ from pathlib import Path
 
 CAP = 196_443
 CEILING = 30_000_000
+HUNDRED_MILLION_EXCEPTIONS = (51_286_929, 64_809_317, 74_299_169, 86_324_222, 94_478_604)
 HERE = Path(__file__).resolve().parent
 
 def prime_bytes(end):
@@ -118,13 +119,21 @@ def segments(ceiling=CEILING):
         blocks.append((CEILING + 1, ceiling))
     for a,b in blocks:
         for start in range(a,b+1,100_000):
-            yield (start,min(start+99_999,b))
+            end = min(start+99_999,b)
+            cursor = start
+            for exceptional in HUNDRED_MILLION_EXCEPTIONS:
+                if cursor <= exceptional <= end:
+                    if cursor < exceptional:
+                        yield (cursor, exceptional-1)
+                    cursor = exceptional+1
+            if cursor <= end:
+                yield (cursor, end)
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--output',type=Path,default=HERE/'generated')
-    parser.add_argument('--through', type=int, choices=[CEILING, 40_000_000], default=CEILING)
+    parser.add_argument('--through', type=int, choices=[CEILING, 40_000_000, 100_000_000], default=CEILING)
     args=parser.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
     rows=shift_rows()
