@@ -2,6 +2,10 @@ import CappedSidonDifferences
 import Mathlib.Data.Nat.Nth
 import W69Density
 
+/-!
+# Sparse Sidon Difference Case
+-/
+
 namespace SparseDifferenceCase
 
 open ConcreteSidonBlocks RankPrefixStabilization

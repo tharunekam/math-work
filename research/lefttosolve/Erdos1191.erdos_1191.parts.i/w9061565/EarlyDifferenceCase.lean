@@ -1,5 +1,9 @@
 import EarlyDifferenceDensity
 
+/-!
+# Early Sidon Difference Case
+-/
+
 namespace EarlyDifferenceCase
 
 open Set Filter RankPrefixStabilization EarlyDifferenceDensity

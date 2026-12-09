@@ -1,7 +1,7 @@
 name: Verify the two-cut Sidon certificate and rank prefixes
 on:
   push:
-    branches: [research/math-fleet/w9061565]
+    branches: [research/math-fleet/w9061565, research/support-w9061565-audit-repair-20261207]
     paths:
       - .github/workflows/w9061565-two-cut.yml
       - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/finite/H11Obstruction.lean
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w9061565-two-cut
+  group: w9061565-two-cut-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
@@ -128,7 +128,9 @@ jobs:
             if [[ $rc != 0 ]]; then exit "$rc"; fi
           done
           set +x
-          printf '%s\n' 'import H11TwoCutCount' 'import RankPrefixStabilization' 'set_option pp.width 10000' > Audit.lean
+          cp -a TwoCutObjects "$out/objects"
+          (cd "$out" && sha256sum objects/*.olean > objects.sha256)
+          printf '%s\n' 'import H11TwoCutCount' 'import RankPrefixStabilization' > Audit.lean
           for decl in $DECLARATIONS; do
             printf '#print axioms %s\n' "$decl" >> Audit.lean
           done
