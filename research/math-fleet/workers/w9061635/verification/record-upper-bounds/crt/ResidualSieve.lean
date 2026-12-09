@@ -79,7 +79,7 @@ theorem no_count_of_small_support_sieve {k M lo mid hi f u j : ℕ}
       let A := (range (u+1)).filter Nat.Prime
       (((A\F).powersetCard j).filter (fun R =>
         let d := (∏ p∈R,p)*(∏ p∈F,p)
-        (4*d+1).sqrt^2 = 4*d+1)) = ∅)
+        d≤M*(M+1) ∧ (4*d+1).sqrt^2 = 4*d+1)) = ∅)
     {m : ℕ} (pos : 1≤m) (small : m≤M) : (m*(m+1)).primeFactors.card<k := by
   classical
   by_contra! over
@@ -104,8 +104,11 @@ theorem no_count_of_small_support_sieve {k M lo mid hi f u j : ℕ}
     rw [show 4*(m*(m+1))+1=(2*m+1)^2 by ring,Nat.sqrt_eq']
   have selected : S\F ∈ ((A\F).powersetCard j).filter (fun R =>
       let d := (∏ p∈R,p)*(∏ p∈F,p)
-      (4*d+1).sqrt^2=4*d+1) :=
-    Finset.mem_filter.mpr ⟨supp,by simpa only [product] using square⟩
+      d≤M*(M+1) ∧ (4*d+1).sqrt^2=4*d+1) := by
+    apply Finset.mem_filter.mpr
+    refine ⟨supp,?_,?_⟩
+    · simpa only [product] using Nat.mul_le_mul small (Nat.succ_le_succ small)
+    · simpa only [product] using square
   change ((A\F).powersetCard j).filter _ = ∅ at checked
   rw [checked] at selected
   exact Finset.notMem_empty (S\F) selected
