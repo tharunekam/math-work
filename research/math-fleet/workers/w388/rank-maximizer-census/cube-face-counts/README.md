@@ -1,6 +1,6 @@
 # All affine cubes among the extremal rank-44 gap starts
 
-In one period of the squarefree radical, the 48 width-616 starts have exactly **1,128 edges, 384 affine squares and 18 affine three-cubes**. These counts of unordered vertex sets hold for every choice of the four distinct free primes at least 307. A formula for every dimension and every alphabet size gives the three numbers simultaneously.
+In one period of the squarefree radical, the 48 width-616 starts have exactly **1,128 edges, 384 affine squares and 18 affine three-cubes**. The earlier direct rank-44 checker already enumerated these unordered vertex sets for the four primes 307, 311, 313 and 317. The general formula below proves the counts for every choice of four distinct free primes at least 307 and extends them to every alphabet size and cube dimension.
 
 ## Permutations in two layers
 
