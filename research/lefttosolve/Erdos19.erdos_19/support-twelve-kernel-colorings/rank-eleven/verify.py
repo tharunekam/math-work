@@ -1,6 +1,6 @@
 from hashlib import sha256
 from pathlib import Path
-from zipfile import ZipFile,ZIP_DEFLATED
+from zipfile import ZipFile
 import json,re
 d=Path(__file__).resolve().parent
 p=d/'original.zip'
@@ -32,14 +32,17 @@ with ZipFile(p) as z:
     assert digest(normalized('codes.txt'))=='e1d79d76f6883bba826e164a5bd8fcbfb535aee605cce168a50995cd2df14e55'
     assert digest(normalized('models.txt'))=='3a3cfc5ff298698c0d280c71e6bb932e6d4a0e42d8c502201ca25382e8da3832'
     assert 'models=2494 colored=2494 greedy_failures=0 incidence_blocks=139664' in z.read('greedy.stdout').decode()
-    with ZipFile(d/'sources-and-complete-checker-receipts.zip','w',ZIP_DEFLATED,compresslevel=9) as archive:
-        for name in z.namelist():
-            if not name.endswith('.olean'):archive.writestr(name,z.read(name))
+    packed=d/'sources-and-complete-checker-receipts.zip'
+    with ZipFile(packed) as archive:
+        members=[name for name in z.namelist() if not name.endswith('.olean')]
+        assert archive.namelist()==members
+        for name in members:
+            assert archive.read(name)==z.read(name),name
     document=dict(run=48176294640,job=147867079457,artifact=16231448163,source_commit=commit,
         original_sha256=digest(p.read_bytes()),original_bytes=p.stat().st_size,original_members=len(z.infolist()),
         models=n,line_assignments=139664,strict_kernel_chunks=len(entries),audited_theorems=len(declarations),
         proof_palette=13,lean=version,exit_status=0,
         archived_sources_and_receipts_sha256=digest((d/'sources-and-complete-checker-receipts.zip').read_bytes()),
         complete_original_manifest=[dict(name=i.filename,bytes=i.file_size,sha256=digest(z.read(i.filename))) for i in z.infolist()])
-    (d/'integrity.json').write_text(json.dumps(document,indent=2)+'\n')
+    assert document==json.loads((d/'integrity.json').read_bytes())
     print('VERIFIED',n,len(entries),len(declarations),len(z.infolist()),(d/'sources-and-complete-checker-receipts.zip').stat().st_size)
