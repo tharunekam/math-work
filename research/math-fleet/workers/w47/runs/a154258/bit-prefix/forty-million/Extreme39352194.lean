@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.Group.Even
+import Mathlib.Tactic.ByContra
 
 namespace A154258.FortyMillion
 
@@ -85,7 +86,7 @@ theorem unique_minimizer {p s t : Nat} (hs : 1 < s) (ht : 1 < t)
     (sum : p + Nat.fib s + Nat.fib t ^ 2 = 39352194)
     (cost : Nat.fib s + Nat.fib t ^ 2 = 142273) :
     p = 39209921 ∧ s = 12 ∧ t = 14 := by
-  obtain ⟨bs,bt⟩ := coordinates (Nat.le_of_eq cost)
+  obtain ⟨bs,bt⟩ := coordinates (show shift s t ≤ 142273 from le_of_eq cost)
   have pair := (rows ⟨s,bs⟩ ⟨t,bt⟩ hs ht).2 cost
   exact ⟨by omega, pair⟩
 
