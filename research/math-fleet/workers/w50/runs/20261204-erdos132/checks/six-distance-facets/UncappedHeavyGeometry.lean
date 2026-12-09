@@ -13,6 +13,23 @@ def Linked (base : Nat) (c : Cylinder) : Prop :=
   ∃r : Rule, r.mask=c.mask ∧ r.pad=c.word ∧ 0<r.palette ∧ checkedRule 7 base r=true ∧
     Denied r.order r.palette r.word
 
+def Book.Links (base : Nat) : Book→Prop
+  | .empty => True
+  | .node _ v left right => Linked base v ∧ Book.Links base left ∧ Book.Links base right
+
+theorem Book.Links.member {base : Nat} (b : Book) (all : b.Links base) {i : Nat} {v : Cylinder}
+    (found : b.lookup i=some v) : Linked base v := by
+  induction b with
+  | empty => cases found
+  | node key val left right il ir =>
+    unfold Book.lookup at found
+    split at found
+    · cases found
+      exact all.1
+    · split at found
+      · exact il all.2.1 found
+      · exact ir all.2.2 found
+
 theorem linked_of_old_column {b : Bank} (order : b.n=7) (valid : b.checked=true)
     (excluded : ∀col∈b.columns,columnDenied col)
     {c : Cylinder} (hit : ∃col∈b.columns,∃r∈col.rules,r.mask=c.mask ∧ r.pad=c.word) :
