@@ -7,6 +7,7 @@ on:
       - verification/erdos1052/prime41-8191/hosted-research/**
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -76,6 +77,13 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w9061608/checker/prepare.py
             /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Read original clean verdict and prior research diagnostics
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 -I harness/verification/erdos1052/prime41-8191/hosted-research/prior_diagnostics.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore the pinned Windows Lean release and Mathlib cache
         run: |
           python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"

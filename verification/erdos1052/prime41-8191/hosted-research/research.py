@@ -18,6 +18,7 @@ OUT = WORK / "result" / "research"
 LIB = FORMAL / ".lake/build/lib/lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CASES = ("h1", "h2")
+EXTERNAL_ROOTS = {"Init", "Std", "Lean", "Mathlib", "FormalConjectures", "OMAReductions"}
 PINS = json.loads((HERE / "pins.json").read_bytes())
 FLAGS = ["-j1", "-DElab.async=false", "-DwarningAsError=true"]
 
@@ -52,7 +53,7 @@ def inventory():
             manifest = json.loads(raw)
             manifest_names = [r["name"] for r in manifest["modules"]]
             if tag == "h1":
-                demand(len(manifest_names) == 14, "expected fourteen H1 modules")
+                demand(len(manifest_names) == 27, "expected twenty-seven H1 modules")
             else:
                 forest = manifest["forest_modules"]
                 demand(len(forest) == 22, "expected twenty-two verified forest modules")
@@ -64,8 +65,11 @@ def inventory():
                 demand(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) and name not in seen, name)
                 content = z.read(name + ".lean")
                 demand(sha(content) == record["sha256"], name + " digest")
-                imports = re.findall(r"^(?:(?:public|private|meta) )*import ([A-Za-z0-9_.]+)", content.decode(), re.M)
-                local = [d for d in imports if d.startswith(("Force8191", "Repeated41", "Pointwise"))]
+                imports = re.findall(
+                    r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?([A-Za-z][A-Za-z0-9_.]*)\b",
+                    content.decode("utf-8"), re.M,
+                )
+                local = [module for module in imports if module.split(".", 1)[0] not in EXTERNAL_ROOTS]
                 demand(record["imports"] == local and set(local) <= seen, name + " dependency order")
                 demand(name not in records or records[name] == record, name + " shared definition")
                 records[name] = record
@@ -86,6 +90,11 @@ def run(folder, label, command, timeout=1800):
     record = {"argv": inv, "cwd": str(FORMAL), "exit":result.returncode, "seconds":round(time.monotonic()-t,2),
               "stdout": label+".stdout", "stderr":label+".stderr"}
     write(folder / (label + ".json"), record)
+    if result.returncode:
+        for channel in ("stdout", "stderr"):
+            stream=(folder / (label+"."+channel)).read_text(encoding="utf-8",errors="replace")
+            if stream.strip():
+                print(f"{folder.name}/{label}.{channel}:\n{stream[:18000]}",flush=True)
     demand(result.returncode == 0, f"{label} exit {result.returncode}; see {folder}")
     return record
 
@@ -172,6 +181,11 @@ def case(tag):
             verdict["current_module"] = record["name"]
             build_module(record,case_dir,tag)
             checked.append(record["name"])
+            if record["name"] == "Repeated41TenPrimeLower":
+                output = (case_dir/"modules"/record["name"]/"compile.stdout").read_text(encoding="utf-8", errors="replace")
+                for line in output.splitlines():
+                    if "ten_prime_lower" in line and "axiom" in line:
+                        print("VERIFIED_NATURAL_THEOREM", line, flush=True)
         probe = FORMAL / ("ResearchAudit" + tag.upper() + ".lean")
         probe.write_text("import " + checked[-1] + "\n#print axioms " + target + "\n", encoding="utf-8")
         run(case_dir,"axiom-audit",["lake","env","lean","--json",*FLAGS,probe.name])
