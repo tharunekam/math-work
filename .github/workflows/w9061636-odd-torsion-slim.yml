@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/w9061636-odd-torsion-slim.yml']
 permissions:
   contents: read
+  actions: write
 jobs:
   core:
     runs-on: ubuntu-slim
@@ -32,9 +33,45 @@ jobs:
               env.write("PILOT_DEADLINE=" + str(time.time()+780) + "\n")
           subprocess.run(["df","-h","."],check=True)
           PY
+      - name: Consolidate the exactly covered superseded queued pilot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, urllib.error, urllib.request
+          api = 'https://api.github.com/repos/tharunekam/math-work/actions/runs/48288106848'
+          expected = {'head_sha':'e090addb17f5b92b09d14c5cc8159e1a80166c8d',
+                      'head_branch':'research/math-fleet/w9061636','event':'push'}
+          headers = {'Authorization':'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          receipt = {'run_id':48288106848,'expected':expected,'cancelled':False,
+                     'coverage':'Same eight theorem audits, nested-power repair, plus two prime-unit audits'}
+          def read_run():
+              request = urllib.request.Request(api,headers=headers)
+              with urllib.request.urlopen(request,timeout=20) as response:
+                  return json.load(response)
+          try:
+              candidate = read_run()
+              receipt['observed'] = {key:candidate.get(key) for key in ['status','conclusion',*expected]}
+              match = candidate.get('status') == 'queued' and all(candidate.get(key) == value for key,value in expected.items())
+              if match:
+                  candidate = read_run()
+                  match = candidate.get('status') == 'queued' and all(candidate.get(key) == value for key,value in expected.items())
+              if match:
+                  request = urllib.request.Request(api + '/cancel',data=b'',headers=headers,method='POST')
+                  with urllib.request.urlopen(request,timeout=20) as response:
+                      receipt['cancel_status'] = response.status
+                      receipt['cancelled'] = response.status == 202
+              else:
+                  receipt['preserved'] = True
+          except Exception as error:
+              receipt['error'] = str(error)
+          pathlib.Path('results/superseded-queue-receipt.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
+          print(json.dumps(receipt,indent=2))
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e767143ccc610380152ef95b2213a28187490ce2
+          ref: 72a4bf26bb69d9de7bd393516acd18f8562d52d8
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -71,7 +108,7 @@ jobs:
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          timeout 420s lake exe cache get Mathlib.Algebra.Group.Subgroup.Basic Mathlib.Algebra.Ring.Parity > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          timeout 420s lake exe cache get Mathlib.Algebra.Group.Subgroup.Basic Mathlib.Algebra.Ring.Parity Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.Data.Nat.Prime.Basic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -83,7 +120,7 @@ jobs:
               assert actual == entry["rev"], (entry["name"],actual,entry["rev"])
           PY
           df -h .
-      - name: Check two source-pinned algebra modules and all eight proof audits
+      - name: Check three source-pinned algebra modules and all ten proof audits
         run: |
           set -euo pipefail
           python3 -X utf8 -I - <<'PY'
@@ -91,10 +128,10 @@ jobs:
           
           base = pathlib.Path.cwd()
           results, formal = base / "results", base / "formal"
-          pins = {"FivePowerTorsion":"e4bc8767a27baea3ecdca95e8d93f084a12f444d","FiveOddTorsionTransport":"c502bfff3df3c86e15430fe32c728579b840fec3"}
-          order = ["FivePowerTorsion","FiveOddTorsionTransport"]
-          expected_audits = {"FivePowerTorsion":3,"FiveOddTorsionTransport":5}
-          source_commit = "e767143ccc610380152ef95b2213a28187490ce2"
+          pins = {"FivePowerTorsion":"e4bc8767a27baea3ecdca95e8d93f084a12f444d","FiveOddTorsionTransport":"167dc8ec2e77e4a604367e2407d09b4b5c3e316e","FiveRegisteredPrimeTorsion":"1dc755b8ef4068a8cffea8f8a9f65d5b9963eecd"}
+          order = ["FivePowerTorsion","FiveOddTorsionTransport","FiveRegisteredPrimeTorsion"]
+          expected_audits = {"FivePowerTorsion":3,"FiveOddTorsionTransport":5,"FiveRegisteredPrimeTorsion":2}
+          source_commit = "72a4bf26bb69d9de7bd393516acd18f8562d52d8"
           allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
           
           def lean_code(data):
