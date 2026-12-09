@@ -492,5 +492,47 @@
       "sorryAx"
     ],
     "object_sha256": null
+  },
+  "LocalTotientSupport": {
+    "status": "blocked",
+    "dependencies": [
+      "LocalCyclicBuckets"
+    ]
+  },
+  "PrimeExcess": {
+    "status": "blocked",
+    "dependencies": [
+      "LocalTotientSupport"
+    ]
+  },
+  "RefinedHigherWitnesses": {
+    "status": "failed",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M6500",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/RefinedHigherWitnesses.olean",
+      "RefinedHigherWitnesses.lean"
+    ],
+    "exit": 1,
+    "math_work_source": "780fe534fd6cccd236834a6724091962528e313a",
+    "upstream": "7779b2a26c130619b022534a2c01b42bcd878432",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "054253c166121c434ac0c6a98f62193a9ba5fd2ace8b5a3111267819a08c0fa7",
+    "stdout_sha256": "259550d29b8efcaaf8aa6eb14ab43a4cc6e4d527b5bce7a711119a1c2e155f42",
+    "seconds": 21.359,
+    "expected_axiom_reports": 8,
+    "actual_axiom_reports": 8,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "object_sha256": null
   }
 }
