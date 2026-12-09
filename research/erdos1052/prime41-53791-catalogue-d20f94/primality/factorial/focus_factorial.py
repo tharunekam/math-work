@@ -10,7 +10,7 @@ parser.add_argument("output",type=Path)
 parser.add_argument("--first",type=int,default=4,choices=range(30))
 args=parser.parse_args()
 src=args.generated;out=args.output;out.mkdir(exist_ok=True,parents=True)
-number=re.search(r"def modulus : Nat := (\d+)",(src/"CatalogueFactorialNumbers.lean").read_text()).group(1)
+number=re.search(r"def modulus : Nat := (\d+)",(src/"CatalogueFactorialNumbers.lean").read_text(encoding='utf-8')).group(1)
 s="""prelude
 import Init.Data.Nat.Basic
 import Init.Data.List.Basic
@@ -37,9 +37,9 @@ def Rule (P : Nat → Nat → Prop) : Prop :=
 
 end Erdos1052.Catalogue53791.Factorial.Fast
 """.replace("NNN",number)
-(out/"CatalogueFactorialFast.lean").write_text(s)
+(out/"CatalogueFactorialFast.lean").write_bytes(s.encode('utf-8'))
 for i in range(args.first,30):
-    s=(src/f"CatalogueFactorialInterval{i:02d}.lean").read_text()
+    s=(src/f"CatalogueFactorialInterval{i:02d}.lean").read_text(encoding='utf-8')
     if "private theorem advance_" not in s:
         raise ValueError("the focused construction requires grouped input (e.g. --chunk-log 10)")
     s=s.replace("import CatalogueFactorialBlocks\nimport CatalogueFactorialNumbers","prelude\nimport CatalogueFactorialFast")
@@ -49,7 +49,7 @@ for i in range(args.first,30):
     s=re.sub(r"residue_step \(a := (\d+)\) \(b := (\d+)\) \(ks := \[(\d+)\]\) \(s := (part_\d+_\d+)\)",r"rule \1 \2 _ \4 _ [\3]",s)
     s=s.replace("(by decide +kernel)","(of_decide_eq_true rfl)")
     s=re.sub(r"\(advance_(\d+_\d+) ",r"(advance_\1 rule ",s)
-    (out/f"CatalogueFactorialFastData{i:02d}.lean").write_text(s)
+    (out/f"CatalogueFactorialFastData{i:02d}.lean").write_bytes(s.encode('utf-8'))
 proof="(by decide +kernel)"
 for i in range(30):
     proof=f"(step_{i:02d} {proof})" if i<args.first else f"(Fast.step_{i:02d} fast_rule {proof})"
@@ -57,4 +57,4 @@ s="".join(f"import CatalogueFactorialInterval{i:02d}\n" for i in range(args.firs
 s+="".join(f"import CatalogueFactorialFastData{i:02d}\n" for i in range(args.first,30))
 s+="import CatalogueFactorialFastTransfer\n\nnamespace Erdos1052.Catalogue53791.Factorial\n\n"
 s+="theorem factorial_residue : fac 974060 % modulus = residue :=\n  "+proof+"\n\n#print axioms factorial_residue\n\nend Erdos1052.Catalogue53791.Factorial\n"
-(out/"CatalogueFactorialValue.lean").write_text(s)
+(out/"CatalogueFactorialValue.lean").write_bytes(s.encode('utf-8'))

@@ -25,7 +25,7 @@ tail="\nend "+ns+"\n"
 out=args.output;out.mkdir(parents=True,exist_ok=True)
 def emit(module,imports,body):
     src="".join(f"import {name}\n" for name in imports)+"\n"+head+body+tail
-    (out/(module+".lean")).write_text(src)
+    (out/(module+".lean")).write_bytes(src.encode('utf-8'))
 emit("CatalogueFactorialNumbers",["Init"],f"def modulus : Nat := {modulus}\n\ndef residue : Nat := {total}\n")
 modules=[]; pos=0; previous=1
 for i,row in enumerate(blocks):
