@@ -195,6 +195,12 @@ class Chart:
         for (a,b),(c,d) in itertools.combinations(unique,2):walls.update(self.roots(self.red(a*d-b*c)))
         return dict(points=len(G),distinctGenericHues=len(unique),cap=best+6),walls
 if __name__=='__main__':
-    m=int(sys.argv[1]);chart=sys.argv[2];Z=Chart(m,chart).run();loc=P/f'seven-{m}-{chart}.json'
+    m=int(sys.argv[1]);chart=sys.argv[2];f=P/f'high-stars-{m}.json'
+    packet=next((z for z in json.loads(f.read_text()) if z['chart']==chart),None) if f.exists() else None
+    if packet and packet['isolatedByHighStars']:
+        import runpy
+        Z=runpy.run_path(str(P/'high-support.py'))['run'](m,chart)
+    else:Z=Chart(m,chart).run()
+    loc=P/f'seven-{m}-{chart}.json'
     loc.write_text(json.dumps(Z,separators=(',',':'))+'\n')
-    print(m,chart,len(Z['genericWords']),Z['finiteRowCount'],len(Z['polynomials']),flush=True)
+    print(m,chart,Z.get('source','all-template'),len(Z['polynomials']),flush=True)
