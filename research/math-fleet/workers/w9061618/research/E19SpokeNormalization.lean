@@ -75,9 +75,63 @@ theorem label_absent (L : Family) (available : ∀ i, spoke i ∈ L) (color : L 
     ⟨(color A).castSucc,Finset.mem_inter.mpr ⟨member,by simp [B,spoke]⟩⟩
   exact proper A B ne common (normalized (color A)).symm
 
+def Ordinary {L : Family} (A : L) : Prop := ∀ i : Fin 12, A.val ≠ spoke i
+
+abbrev Core (L : Family) := {A : L // Ordinary A}
+
+def Proper (L : Family) (color : L → Fin 12) : Prop :=
+  ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → color A ≠ color B
+
+/-- A coloring of the ordinary blocks extends exactly when its internal conflicts
+are respected and every block avoids its assigned spoke. This removes twelve
+vertices and all their color symmetries from the physical coloring problem. -/
+theorem core_iff (L : Family) (available : ∀ i, spoke i ∈ L) :
+    (∃ c : L → Fin 12, Proper L c) ↔
+    ∃ paint : Core L → Fin 12,
+      (∀ A : Core L, ¬ (A.val.val ∩ spoke (paint A)).Nonempty) ∧
+      ∀ A B : Core L, A ≠ B → (A.val.val ∩ B.val.val).Nonempty → paint A ≠ paint B := by
+  classical
+  constructor
+  · rintro ⟨c,proper⟩
+    obtain ⟨e,normal,_⟩ := unique_relabel L available c proper
+    refine ⟨fun A => e (c A.val),?_,?_⟩
+    · intro A clash
+      let i := e (c A.val)
+      let B : L := ⟨spoke i,available i⟩
+      have ne : A.val ≠ B := fun h => A.property i (congrArg Subtype.val h)
+      have differentColors := proper A.val B ne clash
+      exact differentColors (e.injective (normal i).symm)
+    · intro A B diff meet same
+      exact proper A.val B.val (fun h => diff (Subtype.ext h)) meet (e.injective same)
+  · rintro ⟨paint,avoids,distinct⟩
+    have pick (A : L) (no : ¬ Ordinary A) : ∃ i, A.val = spoke i := by
+      by_contra absent
+      exact no (fun i eq => absent ⟨i,eq⟩)
+    let c (A : L) := if h : Ordinary A then paint ⟨A,h⟩ else Classical.choose (pick A h)
+    have painted (A : L) (h : Ordinary A) : c A = paint ⟨A,h⟩ := by simp [c,h]
+    have named (A : L) (h : ¬ Ordinary A) : A.val = spoke (c A) := by
+      simp only [c,dif_neg h]
+      exact Classical.choose_spec (pick A h)
+    have mixed (A B : L) (ca : Ordinary A) (cb : ¬ Ordinary B)
+        (meet : (A.val ∩ B.val).Nonempty) (same : c A = c B) : False := by
+      apply avoids ⟨A,ca⟩
+      rw [← painted A ca,same,← named B cb]
+      exact meet
+    refine ⟨c,?_⟩
+    intro A B diff meet same
+    by_cases ca : Ordinary A
+    · by_cases cb : Ordinary B
+      · exact distinct ⟨A,ca⟩ ⟨B,cb⟩ (fun h => diff (congrArg Subtype.val h)) meet
+          ((painted A ca).symm.trans (same.trans (painted B cb)))
+      · exact mixed A B ca cb meet same
+    · by_cases cb : Ordinary B
+      · exact mixed B A cb ca (by rwa [Finset.inter_comm]) same.symm
+      · exact diff (Subtype.ext ((named A ca).trans ((congrArg spoke same).trans (named B cb).symm)))
+
 end E19SpokeNormalization
 #print axioms E19SpokeNormalization.different
 #print axioms E19SpokeNormalization.present
 #print axioms E19SpokeNormalization.spoke_injective
 #print axioms E19SpokeNormalization.unique_relabel
 #print axioms E19SpokeNormalization.label_absent
+#print axioms E19SpokeNormalization.core_iff
