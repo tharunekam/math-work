@@ -1,6 +1,6 @@
 'use strict';
 const {descriptor}=require('./bank-descriptor.js'),{grade}=require('../rigid-three-physical/quadratic-pin-incidence.js');
-function generic(model,M,start,captureOrder){
+function generic(model,M,start,captureOrder,exportGuards=false){
  const sample={t:start.t},z=descriptor(model,M,sample),K=z.K,{F,add,sub,mul,div,zero}=K,O=F(1),Z=F(0),MapQ=new Map();
  const key=f=>f.map(t=>t.toJSON()).join(' ; ');
  for(let f of z.coordinates){
@@ -33,8 +33,9 @@ function generic(model,M,start,captureOrder){
   if(!good)continue;
   const r=grade(model,[],{prime:p,phase:w},K,true,false,{oldCount:4,explicitPins:z.pins,pinBudget:4,fastSquareRoot:true,captureOrder});
   return {model,p,w,phase:sample.t,coordinateClasses:A.length,certifiedRootOverlaps:cnt,
-   bank:r,branchGuardCount:K.tests.size,denominatorCount:K.poles.size};
+   bank:r,branchGuardCount:K.tests.size,denominatorCount:K.poles.size,...(exportGuards?{angularGuards:[...new Map([...K.tests.values(),...K.poles.values()].map(a=>{const q=K.P.mon(a);return [K.P.key(q),q];})).values()]}:{})};
  }
  throw Error('no faithful latitude in deterministic sample');
 }
 module.exports={generic};
+
