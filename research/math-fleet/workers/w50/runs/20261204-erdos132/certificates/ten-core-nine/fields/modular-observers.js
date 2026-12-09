@@ -56,7 +56,7 @@ function candidates(pattern,rec,minPrime=100003){
   const {F,z,labels}=chooseField(rec,minPrime), {plus,minus,times,div,add,sub,scale}=F;
   const {pins,A,B,C,delta,dist,basis}=place(pattern,labels,F);
   const forcedOld=pins.length-2*(9-labels.length);
-  if(forcedOld<1)throw Error('an old spoke is not forced');
+  if(forcedOld<0 && pins.length!==9)throw Error('unsupported exceptional palette');
   const known=new Set(labels), buckets=new Map();
   const key=x=>x.join(',');
   function trial(x,gen){
@@ -84,7 +84,7 @@ function candidates(pattern,rec,minPrime=100003){
           trial(x,{kind:'pair',i,j,f,g,root:T});
         }
       }
-      if(forcedOld===1){
+      if(forcedOld<=1){
         for(let k=0;k<pins.length;k++){
           const O=pins[k],proj=plus(times(minus(O[0],P[0]),a),times(minus(O[1],P[1]),b));
           const h=minus(S,plus(proj,proj));
@@ -110,8 +110,28 @@ function candidates(pattern,rec,minPrime=100003){
       }
     }
   }
+  const freeAxes=[];
+  if(forcedOld<1){
+    const lines=[];
+    for(let i=0;i<pins.length;i++)for(let j=i+1;j<pins.length;j++){
+      const P=pins[i],Q=pins[j],u=minus(Q[0],P[0]),v=minus(Q[1],P[1]);
+      const a=plus(times(A,u),times(C,v)),b=plus(times(C,u),times(B,v)),t=div(minus(dist(Q,[0,0]),dist(P,[0,0])),2);
+      const lead=a||b;
+      lines.push({i,j,a:div(a,lead),b:div(b,lead),t:div(t,lead)});
+    }
+    const byLine=new Map();
+    for(const L of lines){
+      const key=[L.a,L.b,L.t].join(',');if(!byLine.has(key))byLine.set(key,[]);byLine.get(key).push([L.i,L.j]);
+    }
+    for(const [line,edges] of byLine)if(edges.length>=pins.length-(9-labels.length))freeAxes.push({line,edges});
+    for(let h=0;h<lines.length;h++)for(let k=0;k<h;k++){
+      const L=lines[h],M=lines[k],det=minus(times(L.a,M.b),times(L.b,M.a));if(!det)continue;
+      const x=[div(minus(times(L.t,M.b),times(M.t,L.b)),det),div(minus(times(L.a,M.t),times(M.a,L.t)),det)];
+      trial(x,{kind:'cross',i:L.i,j:L.j,k:M.i,l:M.j});
+    }
+  }
   const all=[...buckets.values()].filter(b=>b.eligible);
-  return {p:F.p,z,F,labels,pins,basis,dist,all,nonpins:all.filter(b=>!pins.some(y=>key(y)===key(b.x)))};
+  return {p:F.p,z,F,labels,pins,basis,dist,all,freeAxes,nonpins:all.filter(b=>!pins.some(y=>key(y)===key(b.x)))};
 }
 function grade(cell,maxSize=25){
   const {pins,nonpins,labels,dist}=cell,sites=[...pins,...nonpins.map(b=>b.x)], ids=new Map();
