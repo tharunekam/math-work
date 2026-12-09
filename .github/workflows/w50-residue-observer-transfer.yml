@@ -1,0 +1,58 @@
+name: W50 quadratic observer transfer on stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-residue-observer-transfer.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/fields/ResidueObserver.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/fields/
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile and audit the four transfer declarations
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          mkdir -p ../receipt
+          git -C ../evidence rev-parse HEAD | tee ../receipt/evidence-sha
+          git rev-parse HEAD | tee ../receipt/formal-sha
+          lean --version | tee ../receipt/lean-version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/fields/ResidueObserver.lean" .
+          sha256sum ResidueObserver.lean | tee ../receipt/source-sha256
+          echo 'lake env lean -o ResidueObserver.olean ResidueObserver.lean' | tee ../receipt/command
+          lake env lean -o ResidueObserver.olean ResidueObserver.lean 2>&1 | tee ../receipt/lean-stdout
+          test -s ResidueObserver.olean
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses|warning:|error:' ../receipt/lean-stdout; then exit 1; fi
+          echo 0 > ../receipt/exit-status
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-residue-observer-transfer-${{ github.run_id }}
+          path: receipt
