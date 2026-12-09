@@ -98,6 +98,52 @@ theorem opposite_caps (p q : Point) (py : 37/100<p.2) (qy : q.2 < -(37/100)) :
   unfold sq
   linarith [sq_nonneg (p.1-q.1)]
 
+
+/-- In midpoint coordinates, scale the unit circle center about one endpoint
+by the diameter r. The residual between it and the diameter-circle center
+has squared norm at most (r-1)^2 times the short chord squared divided by three. -/
+theorem close_diameter_mate {r s h k : ℝ} (hr : 1<r) (hs : 0≤s) (hs1 : s≤1)
+    (hh0 : 0≤h) (hk0 : 0≤k) (unit : h^2+s^2/4=1) (diam : k^2+s^2/4=r^2) :
+    3*(((r-1)*s/2)^2+(k-r*h)^2)≤(r-1)^2*s^2 := by
+  let e := (r-1)*s/2
+  have e0 : 0≤e := by dsimp [e]; positivity
+  have r0 : 0<r := by linarith
+  have rt : 0≤Real.sqrt 3 := Real.sqrt_nonneg _
+  have rt2 : (Real.sqrt 3)^2=3 := Real.sq_sqrt (by norm_num)
+  have ss := weakSq hs hs1
+  have half : Real.sqrt 3/2≤h := by
+    by_contra! bad
+    have opp := strictSq hh0 bad
+    nlinarith only [opp,rt2,ss,unit]
+  have difference : (k-r*h)*(k+r*h)=e*((r+1)*s/2) := by
+    dsimp [e]
+    linear_combination diam-r^2*unit
+  have height : 0≤k-r*h := by
+    by_contra! bad
+    have kh : 0<k+r*h := by linarith [mul_nonneg r0.le hh0]
+    have lhs := mul_neg_of_neg_of_pos bad kh
+    have rhs : 0≤e*((r+1)*s/2) := by positivity
+    linarith
+  have lower : Real.sqrt 3*r≤k+r*h := by
+    have m := mul_le_mul_of_nonneg_left half r0.le
+    linarith
+  have upper : (r+1)*s/2≤r := by
+    have m := mul_le_mul_of_nonneg_left hs1 (show 0≤r+1 by linarith)
+    linarith
+  have small : (k-r*h)*Real.sqrt 3≤e := by
+    by_contra! bad
+    have st := mul_lt_mul_of_pos_right bad r0
+    have a := mul_le_mul_of_nonneg_left lower height
+    have b := mul_le_mul_of_nonneg_left upper e0
+    nlinarith only [st,a,b,difference]
+  have sqr := weakSq (mul_nonneg height rt) small
+  have scale := congrArg (fun z : ℝ => z*(k-r*h)^2) rt2
+  dsimp [e] at sqr
+  dsimp only at scale
+  nlinarith only [sqr,scale]
+
+#print axioms close_diameter_mate
+
 end Erdos132.GoldenLens
 
 #print axioms Erdos132.GoldenLens.lens_of_disks
