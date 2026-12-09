@@ -1,0 +1,69 @@
+name: Resume authenticated Wilson H3 upstream filename audit
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-h3-filing-recovery.yml']
+permissions:
+  contents: write
+jobs:
+  cached-file-audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARNESS_PIN: af759d2d18a94eb60869e6b9902aaa5daf582622
+      AUDIT_BUDGET_SECONDS: '600'
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p recovery-results audit-results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: af759d2d18a94eb60869e6b9902aaa5daf582622
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-audits/48316628790/
+            /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/
+      - name: Resume the complete current-head filename audit from authenticated raw pages
+        run: |
+          set -euo pipefail
+          python -X utf8 -I -m py_compile source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py
+          python -X utf8 -I source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py 2>&1 | tee recovery-results/native.log
+      - name: Read the exact current signed and pending Wilson paths
+        if: always()
+        continue-on-error: true
+        run: |
+          python -X utf8 -I source/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Persist terminal receipts and public filing observations
+        if: always()
+        run: |
+          set -euo pipefail
+          cp -R audit-results/. recovery-results/
+          python -X utf8 -I -c 'import runpy; context=runpy.run_path("source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-recovery/recover_filing.py",run_name="archive_only"); context["checkpoint"]("terminal-public-reads")'
+      - name: Archive complete original recovery output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-H3-cached-filing-recovery
+          path: recovery-results/
+          if-no-files-found: error
+          retention-days: 30
