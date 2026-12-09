@@ -33,7 +33,7 @@ theorem unit_localized_square_principal {R S:Type*} [CommRing R] [IsDedekindDoma
         have one:f 1∈P.map f:=by rw [mapP];exact Submodule.mem_top
         obtain ⟨r,⟨n,rfl⟩,hn⟩:=(IsLocalization.algebraMap_mem_map_algebraMap_iff
           (Submonoid.powers y) S P 1).mp one
-        exact prime.mem_of_pow_mem (by simpa using hn)
+        exact prime.mem_of_pow_mem n (by simpa using hn)
       rw [mul_pow]
       exact (Ideal.isPrincipalSubmonoid R).mul_mem (removed P prime hp.ne_zero mem) (ih mapA)
   exact all I unit
