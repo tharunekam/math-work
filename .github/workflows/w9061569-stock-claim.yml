@@ -1,0 +1,126 @@
+name: W9061569 one-time guarded stock lease acquisition
+
+on:
+  push:
+    branches:
+      - verification/w9061569-rational-norm-20261209
+    paths:
+      - .github/workflows/w9061569-stock-claim.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: w9061569-stock-claim
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+
+      - name: Run the reviewed stock planner against both exact live snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/claim"
+          D="$RUNNER_TEMP/claim"
+          git fetch --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+          H=$(git rev-parse refs/remotes/origin/agent-operations)
+          L=$(git rev-parse refs/remotes/origin/math-fleet-control)
+          P=research/agent-operations/CONTROL.json
+          Q=research/math-fleet/CONTROL.json
+          B=$(git rev-parse "$H:$P")
+          C=$(git rev-parse "$L:$Q")
+          # Refuse to execute an unreviewed change to the stock planner.
+          test "$(git rev-parse "$H:tools/agent_claims.py")" = 03eace2012e8420453fafd4702a0f93d5927b545
+          git show "$H:tools/agent_claims.py" > "$D/planner.py"
+          git show "$H:$P" > "$D/state.json"
+          git show "$L:$Q" > "$D/legacy.json"
+          test "$(git hash-object "$D/state.json")" = "$B"
+          test "$(git hash-object "$D/legacy.json")" = "$C"
+          python - "$D" <<'PY'
+          import datetime, json, pathlib, sys
+          d = pathlib.Path(sys.argv[1])
+          state = json.loads((d / "state.json").read_bytes())
+          key = "lefttosolve:Erdos552.erdos_552.parts.ii"
+          record = state["tasks"][key]
+          # Do not take an intervening generation or change any other target.
+          if record["generation"] != 17:
+              (d / "skip").write_text("Intervening generation; no mutation.")
+          action = {"op":"claim","track":"lefttosolve","task":key.split(":",1)[1],
+                    "run_id":"w9061569-erdos552-lattice-20261207t0101z",
+                    "now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          (d / "action.json").write_text(json.dumps(action)+"\n")
+          print(json.dumps({"revision":state["revision"],"record":record,"action":action},indent=2))
+          PY
+          if test -f "$D/skip"; then cat "$D/skip"; exit 0; fi
+          python "$D/planner.py" --state "$D/state.json" --action "$D/action.json" --head "$H" --blob "$B" --legacy-state "$D/legacy.json" --legacy-head "$L" --legacy-blob "$C" > "$D/plan.json"
+          python - "$D" <<'PY'
+          import json, pathlib, sys
+          d = pathlib.Path(sys.argv[1])
+          plan = json.loads((d / "plan.json").read_bytes())
+          summary = {k:v for k,v in plan.items() if k!="content"}
+          (d/"plan-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          if not plan["changed"]:
+              (d/"skip").write_text("Planner declined claim; no mutation.")
+          else:
+              assert plan["status"]=="claim"
+              assert plan["task"]=="lefttosolve:Erdos552.erdos_552.parts.ii"
+              assert plan["generation"]==18
+              assert plan["run_id"]=="w9061569-erdos552-lattice-20261207t0101z"
+              (d/"new-state.json").write_bytes(plan["content"].encode())
+          PY
+          if test -f "$D/skip"; then cat "$D/skip"; exit 0; fi
+          # Recheck both registries before commit, then use only a normal
+          # fast-forward push from the exact observed parent. Never force.
+          test "$(git ls-remote origin refs/heads/agent-operations | cut -f1)" = "$H"
+          test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
+          git checkout --detach "$H"
+          cp "$D/new-state.json" "$P"
+          EXPECTED=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["new_blob"])' "$D/plan.json")
+          test "$(git hash-object "$P")" = "$EXPECTED"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$P"
+          test "$(git diff --cached --name-only)" = "$P"
+          git commit -m "W9061569: acquire expired exact Erdős 552(ii) lease with stock planner"
+          NEW=$(git rev-parse HEAD)
+          test "$(git rev-parse HEAD^)" = "$H"
+          test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
+          git push origin HEAD:refs/heads/agent-operations
+          # Inspect actual remote bytes and ownership; never infer success from an attempted push.
+          git fetch --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations
+          ACTUAL=$(git rev-parse refs/remotes/origin/agent-operations)
+          git show "$ACTUAL:$P" > "$D/readback.json"
+          python - "$D" "$NEW" "$ACTUAL" "$EXPECTED" <<'PY'
+          import json,pathlib,sys
+          d=pathlib.Path(sys.argv[1])
+          plan=json.loads((d/"plan.json").read_bytes())
+          actual=json.loads((d/"readback.json").read_bytes())
+          record=actual["tasks"][plan["task"]]
+          assert record["generation"]==18 and record["run_id"]==plan["run_id"]
+          assert record["expires_at"]==plan["expires_at"]
+          out={"claim_commit":sys.argv[2],"readback_head":sys.argv[3],"claimed_blob":sys.argv[4],"record":record}
+          (d/"claim-receipt.json").write_text(json.dumps(out,indent=2)+"\n")
+          print(json.dumps(out,indent=2))
+          PY
+
+      - name: Preserve bounded claim evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061569-stock-claim-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/claim/action.json
+            ${{ runner.temp }}/claim/plan-summary.json
+            ${{ runner.temp }}/claim/claim-receipt.json
+            ${{ runner.temp }}/claim/skip
+          if-no-files-found: warn
+          retention-days: 30
