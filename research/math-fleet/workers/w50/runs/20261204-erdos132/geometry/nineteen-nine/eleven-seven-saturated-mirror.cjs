@@ -33,10 +33,11 @@ function ranks(w,a,b){
  for(let i=n-1;i;i--){L[i][1]=Math.min(L[i][1],L[i+1][1]);if(!ok(L[i]))return null;}
  return {p,L};
 }
-function admitsFour(p,L){
+function admitsFour(p,L,allow=()=>true){
  const x=p[2][0];if(x[0]<S/16)return true;
  const v=L.slice(1,-1),up=floordiv(S*S,4*x[0]),inv=[floordiv(S*S,4*x[1]),up+(up*4*x[0]===S*S?0:1)],C=scale(plus(square(x),one),2),bounds=[-2*S,2*S],found=[];
  for(let i=0;i<v.length;i++)for(let j=0;j<v.length;j++)for(let k=0;k<=j;k++){
+  if(!allow(i,j,k))continue;
   const a=v[i],b=v[j],c=v[k],yb=minus(c,b),Y=cap([Math.floor(yb[0]/4),Math.ceil(yb[1]/4)],bounds),X=cap(times(plus(minus(minus(scale(a,2),b),c),C),inv),bounds);
   if(!ok(X)||!ok(Y)||!over(plus(square(X),square(Y)),a))continue;
   const q=[X,Y];
@@ -67,7 +68,7 @@ function check(word,depth=12){
  }
  walk([0,S],[0,S],0);return {word,depth,counts,leaves};
 }
-module.exports={canonical,check};
+module.exports={canonical,check,ranks,admitsFour};
 if(require.main===module){const data=require('./eleven-seven-diameter-cycle.json'),words=[...new Set(data.words.flatMap(v=>v.words.map(canonical)))].filter(w=>w.includes('7'));
  console.log(JSON.stringify(words.map(w=>check(w,Number(process.argv[2]||12)))));
 }
