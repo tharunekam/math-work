@@ -56,6 +56,22 @@ def binaryTame (i : R) (hi : i^2= -1) : BinaryRing a→+*BinaryRing a :=
 @[simp] theorem binaryTame_eta (i : R) (hi : i^2= -1) :
     binaryTame a i hi (eta a)=constant a i*(zetaB a)^2*eta a := radicalMap_generator _ _ _ _ _
 
+@[simp] theorem binaryWild_zeta : binaryWild a (zetaB a)=zetaB a := by
+  change binaryWild a (kummerMap a (zetaK a))=_
+  rw [binaryWild_kummer,wild_zeta]
+@[simp] theorem binaryTame_zeta (i : R) (hi : i^2= -1) : binaryTame a i hi (zetaB a)=(zetaB a)^4 := by
+  change binaryTame a i hi (kummerMap a (zetaK a))=_
+  rw [binaryTame_kummer,tame_zeta,map_pow]
+@[simp] theorem binaryWild_beta : binaryWild a (betaB a)=zetaB a*betaB a := by
+  change binaryWild a (kummerMap a (beta a))=_
+  rw [binaryWild_kummer,wild_beta,map_mul]
+@[simp] theorem binaryTame_beta (i : R) (hi : i^2= -1) : binaryTame a i hi (betaB a)=betaB a := by
+  change binaryTame a i hi (kummerMap a (beta a))=_
+  rw [binaryTame_kummer,tame_beta]
+@[simp] theorem binaryWild_constant (x : R) : binaryWild a (constant a x)=constant a x := by simp [constant]
+@[simp] theorem binaryTame_constant (i x : R) (hi : i^2= -1) :
+    binaryTame a i hi (constant a x)=constant a x := by simp [constant]
+
 /-- Every geometric characteristic-five residue homomorphism of this explicit
 integral ring kills η and ζ−1. No assertion about ramification or residue
 degrees is needed to identify its inertia actions. -/
@@ -87,16 +103,8 @@ theorem residue_inertia {k : Type*} [Field k] [CharP k 5] (red : BinaryRing a→
     red.comp (binaryWild a)=red ∧ red.comp (binaryTame a i hi)=red := by
   obtain ⟨hz,he⟩ := geometric_residue a red
   constructor
-  · apply binary_ext
-    · intro x; simp [constant]
-    · simp [zetaB]
-    · simp [betaB,←zetaB,hz]
-    · simp
-  · apply binary_ext
-    · intro x; simp [constant]
-    · simp [zetaB,←map_pow,←zetaB,hz]
-    · simp [betaB]
-    · simp [he]
+  · apply binary_ext <;> simp [hz,he]
+  · apply binary_ext <;> simp [hz,he]
 
 #print axioms geometric_residue
 #print axioms residue_inertia
