@@ -1,0 +1,78 @@
+{
+  "checked_sources": {
+    "ParallelPropagation.lean": "ff15324a14592b88b213fe88b897a53c3544a43f9cdfcbce207f78fbb146f24a",
+    "ParallelCertificate.lean": "09c1f1a354b8b09db196913ac7d59c0c545f1950b518e649fa267ed6d77d993c"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.142,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ParallelPropagation.olean",
+        "ParallelPropagation.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 29.495,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ParallelPropagation"
+      ],
+      "exit_code": 0,
+      "seconds": 2.634,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ParallelCertificate.olean",
+        "ParallelCertificate.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 0.688,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ParallelCertificate"
+      ],
+      "exit_code": 0,
+      "seconds": 1.039,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.493,
+      "stdout": "'E107.ParallelPropagation.sound_step' depends on axioms: [propext, Quot.sound]\n'E107.ParallelPropagation.sound_replay' depends on axioms: [propext, Quot.sound]\n'E107.ParallelPropagation.opposite_literal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'E107.ParallelPropagation.refute_lane' depends on axioms: [propext, Classical.choice, Quot.sound]\n'E107.ParallelCertificate.sound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
