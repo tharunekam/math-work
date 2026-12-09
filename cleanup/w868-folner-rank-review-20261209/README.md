@@ -10,7 +10,7 @@
 
 Clarification on fiber identifications: property (F) is a condition on the chosen gauge, not on arbitrary labelings individually. On a connected base choose a root and paths along a spanning tree to all vertices. Identify each fiber with the root fiber by these path transports. Then each edge transport is the permutation from a loop based at the root; conversely each such loop permutation is a product of edge transports. Thus existence of a gauge satisfying (F) is equivalent to the finite Følner property of the monodromy action on the root fiber. In an arbitrary gauge, loop products at the root still give its monodromy permutations, hence (F) implies the monodromy version. Tree normalization proves the converse existential assertion. This also supplies the proper left/right convention for regular amenable covers. Restricting edges uses the existing gauge, without renormalizing.
 
-## New theorem A: sharp finite-dimensional charge budget
+## New theorem A: improved finite-dimensional charge budget
 
 For ANY triangle-flat cover satisfying the pinned hypothesis (F), if the lifted cycle space Z has dimension h, there exists a set P of at most h base faces meeting the support of every nonzero lifted cycle (for h=0 use the empty set). In particular the finite-dimensional bound is h, rather than the original bound max(h,aleph_0). The argument is valid over every field.
 
