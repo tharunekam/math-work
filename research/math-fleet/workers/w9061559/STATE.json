@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Unrestricted prime and low-cofactor arbitrary-phase residuals: seed compression gives strong probability tail but not absence of deficient phases. Seek deterministic overlap/entropy constraints or a strictly smaller worst-case exponent. Monitor #220990, H1 prerequisite, modulus-75 repair.",
+  "next_mathematical_goal": "Unrestricted prime/low-cofactor worst-case phases: two-hit site compression gives linear-width typical matching with polynomial confidence, but arbitrary phases can agree with a small witness. Seek deterministic restrictions on pair/multi-hit witness geometry or a smaller universal exponent. Monitor parent #220990, H1 prerequisite and repaired modulus-75 acceptance.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -3992,5 +3992,109 @@
     },
     "priority": "Not freshly established; no H1 filing.",
     "root": "IN_PROGRESS"
+  },
+  "two_hit_site_compression": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_V8_BIGINT_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/TwoHitSiteCompression.md",
+    "proof_commit": "729f8d32bf0ce6ed39b47c42993d8951831f57c2",
+    "proof_blob": "34ce1e125d858dc1d8b156d9441f7a450b37579b",
+    "checker": "erdos711/prime-widths/phase-entropy/check_two_hit_sites.js",
+    "checker_commit": "3f6880345941a4166364ccec020ea8f1ba0dae39",
+    "checker_blob": "2c1f389557de9f0c2caadaa8c1c290034b88ec8a",
+    "receipt": "erdos711/prime-widths/phase-entropy/two-hit-sites-receipt.json",
+    "receipt_commit": "4308ee4f91bdb9ce4c9a37aed65ab963285c8622",
+    "receipt_blob": "c658cec2d3870d44615995dfa3e44b9823ec0144",
+    "theorem": "Common W<=P^2 window, primes p in (P,2P], independent uniform phases, <=R adaptive k-site rows per prime. Deficiency with g groups forces g>=g0=max(1,floor(k^2/R-k+1)+1) and a two-hit site certificate |T|<=floor(g*f), f=Ra/k+2(1-a/k)^k+a(1-a/k)^(k-1). Pair capacity sum_p C_p(T)<=binom(|T|,2) yields Pr(H_g)<=binom(W,t_g)*binom(t_g,2)^g/(P^g*g!), t_g=min(W,floor(g*f)). If f<=1/2 and B=(e/2)f^2(eW/(Pf))^f<=1/4, Pr(any deficiency)<=2*4^(-g0)*(g0/P)^(g0/2). For fixed R and any A>0 bounded-cofactor directions d=ap (a<=R,p>R prime) admit matching at width O_{R,A}(n) outside <=n^(-A) fraction of global offsets. R=1 and k=P^eta, eta<1/2: exp(-Omega_eta(k^2 log P)) failure. No worst-case or unrestricted modular theorem.",
+    "audit": {
+      "synthetic_families": 80,
+      "exact_expectations": 648,
+      "sample_masks": 2503680,
+      "nontrivial_certificates": 61,
+      "constructed_certificates": 648,
+      "integer_group_families": 245,
+      "integer_deficient_families": 5,
+      "pair_intersection_checks": 14435,
+      "group_floor_checks": 5,
+      "site_sets": 5824,
+      "residue_pair_capacity_checks": 5824,
+      "exact_probability_checks": 19920,
+      "strict_probability_bounds": 2935,
+      "phase_vectors": 43,
+      "union_bound_checks": 41,
+      "failures": 0
+    },
+    "replay": "Two exact V8 executions of checker function with identical receipts. Refetched immutable checker and receipt and compared exact UTF-8 text. Finite audit not Lean.",
+    "root_proved": false
+  },
+  "latest_two_hit_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "comments": 0,
+      "mergeable": false,
+      "limitation": "normalized mergeability flag does not establish actual source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "merged 2026-12-09T02:21:05Z at 89d4e8bdd6db18008345f1f169235ff881c4ca0d",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48045662691": "completed failure; prior 29/40 partial acceptance, repaired verdict not established",
+      "48029225853": "completed success, previous signed-spacing native source-only result",
+      "47804704735": "completed success",
+      "47803094931": "completed success historical priority read",
+      "47812037002": "completed failure; superseded by archived repair acceptance"
+    },
+    "registries": {
+      "operations_blob": "83fb1cdbecdb8ff6b2e8d8bbedbb5a2a35a5b282",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "result": "No exact live 711 lease; W116 reconciliation preserved"
+    },
+    "endpoint_readback": {
+      "primary_proof": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_proof": "bf401d4dcbb84e2a88a16052619f4431bb2052c4",
+      "independent_blocks": "b302669f4be1d73dc018a264c76fd910ce123298"
+    },
+    "endpoint_replays": {
+      "primary": {
+        "source": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "receipt": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+        "byte_equal": true,
+        "indices": 51375
+      },
+      "designated": {
+        "source": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "receipt": "727678b6be6a8052fd5673c1128d04e5f7276df9",
+        "byte_equal": true,
+        "paths": 12784,
+        "fibres": 25901
+      },
+      "folded": {
+        "source": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "receipt": "c921ba57e72a17e9e39ac9c4c23f6f49ad631c5b",
+        "byte_equal": true,
+        "paths": 57225,
+        "fibres": 141815
+      },
+      "decreasing": {
+        "source": "23d4f41835cbfe2d95f37288c682978f6d99793c",
+        "receipt": "7b20886d8a7f4136e0457eb80bdbc566845836a0",
+        "byte_equal": true,
+        "paths": 24717,
+        "fibres": 22532
+      }
+    },
+    "priority": "No fresh signed priority; H1 gated, no new upstream filing",
+    "limitations": "No local Lean or direct Git DNS; new theorem is average-phase not worst-case; no external priority claim."
   }
 }
