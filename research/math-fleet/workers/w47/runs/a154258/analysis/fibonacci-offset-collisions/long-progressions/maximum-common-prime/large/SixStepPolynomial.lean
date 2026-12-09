@@ -1,5 +1,6 @@
 import SixInfiniteFamilies
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Field.ZMod
 
 namespace A154258.MaximumCommonPrime
 private theorem square_start (k : ℕ) :
@@ -75,5 +76,33 @@ theorem six_family_step_dvd_offset_polynomial (j : ℕ) :
     (25*((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ℤ)^2-196)
   simpa only [Nat.cast_add,Nat.cast_pow] using h
 
+
+/-- For every prime factor of the step there are at most four possible residues
+for the first offset. The four linear congruences also apply to q = 2 or 5. -/
+theorem prime_factor_offset_classes (q j : ℕ) [Fact q.Prime] (hq : q ∣ step 1 j) :
+    (start 1 j : ZMod q) = 2 ∨ (start 1 j : ZMod q) = -2 ∨
+    5*(start 1 j : ZMod q) = 14 ∨ 5*(start 1 j : ZMod q) = -14 := by
+  let x : ZMod q := start 1 j
+  have hqz : (q:ℤ) ∣ (step 1 j:ℤ) := by
+    obtain ⟨n,hn⟩ := hq
+    exact ⟨n,by rw [hn,Nat.cast_mul]⟩
+  have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mpr
+    (dvd_trans hqz (six_family_step_dvd_offset_polynomial j))
+  push_cast at hz
+  change (x^2-4)*(25*x^2-196)=0 at hz
+  have hf : ((x-2)*(x+2))*((5*x-14)*(5*x+14))=0 := by
+    calc
+      _ = (x^2-4)*(25*x^2-196) := by ring
+      _ = 0 := hz
+  change x=2 ∨ x=-2 ∨ 5*x=14 ∨ 5*x=-14
+  rcases mul_eq_zero.mp hf with h | h
+  · rcases mul_eq_zero.mp h with minus | plus
+    · exact Or.inl (sub_eq_zero.mp minus)
+    · right; left; linear_combination plus
+  · rcases mul_eq_zero.mp h with minus | plus
+    · exact Or.inr (Or.inr (Or.inl (sub_eq_zero.mp minus)))
+    · right; right; right; linear_combination plus
+
 #print axioms six_family_step_dvd_offset_polynomial
+#print axioms prime_factor_offset_classes
 end A154258.MaximumCommonPrime

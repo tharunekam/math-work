@@ -33,6 +33,12 @@ if "--modular-odd" in sys.argv[1:]:
     sources["ModularOddSix"] = local/"maximum-common-prime/large/ModularOddSix.lean"
     sources["Positive"] = proof/"research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean"
     targets = ["UnboundedOddSix","ModularOddSix"]
+if "--step-polynomial" in sys.argv[1:]:
+    sources["UnboundedOddSix"] = local/"maximum-common-prime/large/UnboundedOddSix.lean"
+    sources["ModularOddSix"] = local/"maximum-common-prime/large/ModularOddSix.lean"
+    sources["Positive"] = proof/"research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean"
+    sources["SixStepPolynomial"] = local/"maximum-common-prime/large/SixStepPolynomial.lean"
+    targets = ["UnboundedOddSix","ModularOddSix","SixStepPolynomial"]
 deps = {}
 def visit(name):
     if name in deps:
