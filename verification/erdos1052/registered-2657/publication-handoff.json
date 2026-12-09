@@ -17,13 +17,22 @@
     },
     {
       "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H1.R1.H1.lean",
-      "depends_on": "The preceding reduction must be canonical on upstream main",
+      "depends_on": "The parent reduction is already canonical, or passes in the earlier reduction phase of the same explicitly titled [batch] PR.",
       "required_verdict": "file-2/verdict.json",
       "source_sha256": "4908f4dc05c7269e6558729d6f1f7455fe012ae87383f9b1c79f200c8b206b60",
       "title": "[batch] Prove both binary-index obstructions in the Erdős 1052 2657 branch",
-      "body": "Radix-16 arithmetic proves that 28,238,597 divides 4^(2657²)+1 and 365,782,930,109 divides 4^(2657·3761)+1. Both divisors are 2 modulo 3 and coprime to the exceptional-prime product. The canonical modulus-three balance obstruction excludes each index. Cite the accepted stock tools/check.sh receipt for this exact blob and the canonical parent commit."
+      "body": "Radix-16 arithmetic proves that 28,238,597 divides 4^(2657²)+1 and 365,782,930,109 divides 4^(2657·3761)+1. Both divisors are 2 modulo 3 and coprime to the exceptional-prime product. The canonical modulus-three balance obstruction excludes each index. Cite the accepted stock tools/check.sh receipt for this exact blob and identify the canonical parent or the same-batch reduction."
     }
   ],
-  "before_publish": "Read the current ledger, official signed earliest, public pending and upstream canonical paths before filing. If the stock CI accepted the reduction, claim publishing through the ledger. Publish the reduction as a single file. Once its canonical blob matches, verify the child against that canonical base and publish separately. After any PR creation timeout or HTTP 502, inspect upstream for an existing matching PR. Only retry creation after confirming its absence.",
-  "open_mathematics": "Only the proper cofactor upper bound H2 is mathematically open in this reduction. There is no bound established uniformly for all k."
+  "before_publish": "Read the current ledger, signed intake, public pending, upstream main and existing PRs. For two clean stock receipts for the exact files, claim publishing and submit one [batch] PR containing both. If only the reduction is accepted, it can be filed alone. If the reduction is already upstream, verify its canonical blob and submit the checked child alone. After a creation timeout or HTTP 502, look for the existing matching PR before retrying.",
+  "open_mathematics": "Only the proper cofactor upper bound H2 is mathematically open in this reduction. There is no bound established uniformly for all k.",
+  "batch": {
+    "checked_by": "sess-20261209-0023-be95",
+    "script_git_blob": "db52548d120689ae6126a57ed6e2d892be1d75cd",
+    "workflow_git_blob": "061e26f32335da1009f821ffd3be4088b2c27f66",
+    "title": "[batch] Reduce the Erdős 1052 residual 2657 case and prove its two composite-index obstructions",
+    "body": "For the four possible repeated odd primes 23, 41, 53 and 97, the numerical witnesses rule out 2657² and 2657·3761 as divisors of half the 2-adic valuation. The reduction leaves the uniform upper bound for a proper cofactor, and the included H1 proof handles both excluded divisors. The reduction and proof must each have an upstream tools/check.sh acceptance for the submitted bytes; put those two receipts here when available. Earlier accepted reductions provide the balance formula and modulus-three obstruction. The batch checker evaluates the reduction first and then its dependent proof.",
+    "credit": "The upstream batch script holds dependent credit according to its 48-hour review rule.",
+    "native_evidence_commit": "609fee446eb8e19faa7fbca05a42a6e9f85c9b1d"
+  }
 }
