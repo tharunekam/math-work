@@ -1,0 +1,13 @@
+--- a/proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H2.R1.H1.lean
++++ b/proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H2.R1.H1.lean
+@@ -1822,8 +1822,8 @@
+     Finset.prod_induction (fun x : ℕ => x) (fun x : ℕ => Odd x) (fun _ _ ha hb => ha.mul hb) odd_one odd_mem
+   have rhsOdd : Odd (11 ^ k * ∏ p ∈ T, p) := eleven.pow.mul product
+   have budget : ¬ 16 ∣ ∏ p ∈ T, (1 + p) := by
+-    intro over
+-    have even32 : 32 ∣ (1 + 11 ^ k) * ∏ p ∈ T, (1 + p) := Nat.mul_dvd_mul core over
++    intro hover
++    have even32 : 32 ∣ (1 + 11 ^ k) * ∏ p ∈ T, (1 + p) := Nat.mul_dvd_mul core hover
+     have h : 32 ∣ 11 * ((1 + 11 ^ k) * ∏ p ∈ T, (1 + p)) := dvd_mul_of_dvd_right even32 11
+     rw [balance, Nat.mul_assoc] at h
+     obtain ⟨a, ha⟩ := h

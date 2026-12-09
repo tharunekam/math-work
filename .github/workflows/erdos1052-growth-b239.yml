@@ -1,0 +1,99 @@
+name: Check repaired Erdős 1052 support growth and odd exponents
+on:
+  workflow_dispatch:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-growth-b239.yml'
+      - 'verification/erdos1052/session-b239/growth/check-clean-fork.sh'
+permissions:
+  contents: read
+jobs:
+  registered:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      CANONICAL_BASE: bba70fd894188eeea2902ceb753231c0edb41091
+      EARLIER_REDUCTION: 55539d868dd06f6cada925c86b7a8a691dfc322c
+      BASE: 8eac7723f957d77c5acc906a1f417a0d6d8644ca
+      FIRST: 010eb9c64f0b5ba3a38c94e3d347f7dc8dc43b77
+      FORK_HEAD: fa270b5e0325dada094143bf26996d6381dd5814
+    steps:
+      - name: Preserve exact file bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b239/growth/check-clean-fork.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.FORK_HEAD }}
+          fetch-depth: 5
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.lean
+            /proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H1.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H2.R1.lean
+            /proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H2.R1.H1.lean
+            /tools/
+            /data/
+            /statements/Erdos1052.erdos_1052.lean
+            /reductions/Erdos1052.erdos_1052.R2.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Restore the pinned Lean and Mathlib dependencies
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install MSYS Python and the official checker utilities
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check all four exact files on their ordered source commits
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/verification/erdos1052/session-b239/growth/check-clean-fork.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos1052-growth-b239-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
