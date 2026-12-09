@@ -1,0 +1,780 @@
+﻿2026-12-09T01:52:58.6840030Z Current runner version: '2.338.2'
+2026-12-09T01:52:58.6861951Z ##[group]Runner Image Provisioner
+2026-12-09T01:52:58.6862599Z Hosted Compute Agent
+2026-12-09T01:52:58.6863064Z Version: 20261111.635
+2026-12-09T01:52:58.6863799Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T01:52:58.6864399Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T01:52:58.6864912Z Worker ID: {ba4f0e43-77bd-4957-a42d-6fd859af1bd4}
+2026-12-09T01:52:58.6865429Z Region: westus2
+2026-12-09T01:52:58.6865886Z Cloud: Azure
+2026-12-09T01:52:58.6866277Z ##[endgroup]
+2026-12-09T01:52:58.6867300Z ##[group]Operating System
+2026-12-09T01:52:58.6867772Z Microsoft Windows Server 2025
+2026-12-09T01:52:58.6868237Z 10.0.26100
+2026-12-09T01:52:58.6868667Z Datacenter
+2026-12-09T01:52:58.6869052Z ##[endgroup]
+2026-12-09T01:52:58.6869494Z ##[group]Runner Image
+2026-12-09T01:52:58.6869999Z Image: windows-2025-vs2026
+2026-12-09T01:52:58.6870476Z Version: 20261129.326.1
+2026-12-09T01:52:58.6871711Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T01:52:58.6873025Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-09T01:52:58.6873860Z ##[endgroup]
+2026-12-09T01:52:58.6874746Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T01:52:58.6876217Z Contents: read
+2026-12-09T01:52:58.6876645Z Metadata: read
+2026-12-09T01:52:58.6877083Z ##[endgroup]
+2026-12-09T01:52:58.6878946Z Secret source: Actions
+2026-12-09T01:52:58.6879769Z Cache mode: write
+2026-12-09T01:52:58.6880400Z Prepare workflow directory
+2026-12-09T01:52:58.7208149Z Prepare all required actions
+2026-12-09T01:52:58.7269373Z Getting action download info
+2026-12-09T01:52:59.0742542Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T01:52:59.2089294Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T01:52:59.3243650Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T01:52:59.5967471Z Complete job name: stock
+2026-12-09T01:52:59.7236682Z ##[group]Run git config --global core.autocrlf false
+2026-12-09T01:52:59.7237382Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T01:52:59.7237882Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T01:52:59.7238316Z [36;1mmkdir -p results[0m
+2026-12-09T01:52:59.7297306Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:52:59.7298119Z env:
+2026-12-09T01:52:59.7298404Z   PYTHONUTF8: 1
+2026-12-09T01:52:59.7298741Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:52:59.7299142Z ##[endgroup]
+2026-12-09T01:53:00.9306890Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-09T01:53:00.9308258Z with:
+2026-12-09T01:53:00.9308971Z   python-version: 3.12
+2026-12-09T01:53:00.9309752Z   check-latest: false
+2026-12-09T01:53:00.9317125Z   token: ***
+2026-12-09T01:53:00.9317858Z   update-environment: true
+2026-12-09T01:53:00.9318676Z   allow-prereleases: false
+2026-12-09T01:53:00.9319464Z   freethreaded: false
+2026-12-09T01:53:00.9320209Z env:
+2026-12-09T01:53:00.9320823Z   PYTHONUTF8: 1
+2026-12-09T01:53:00.9321545Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:00.9322408Z ##[endgroup]
+2026-12-09T01:53:01.0865735Z ##[group]Installed versions
+2026-12-09T01:53:01.1024665Z (node:5932) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:53:01.1027042Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:53:01.1028377Z Successfully set up CPython (3.12.10)
+2026-12-09T01:53:01.1029821Z ##[endgroup]
+2026-12-09T01:53:01.1399475Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T01:53:01.1401927Z with:
+2026-12-09T01:53:01.1402556Z   repository: tharunekam/math-work
+2026-12-09T01:53:01.1403402Z   ref: 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+2026-12-09T01:53:01.1404249Z   path: driver
+2026-12-09T01:53:01.1404901Z   persist-credentials: false
+2026-12-09T01:53:01.1405661Z   sparse-checkout-cone-mode: false
+2026-12-09T01:53:01.1406871Z   sparse-checkout: /research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+
+2026-12-09T01:53:01.1413374Z   token: ***
+2026-12-09T01:53:01.1413996Z   ssh-strict: true
+2026-12-09T01:53:01.1414616Z   ssh-user: git
+2026-12-09T01:53:01.1415328Z   clean: true
+2026-12-09T01:53:01.1416013Z   fetch-depth: 1
+2026-12-09T01:53:01.1416676Z   fetch-tags: false
+2026-12-09T01:53:01.1417305Z   show-progress: true
+2026-12-09T01:53:01.1417944Z   lfs: false
+2026-12-09T01:53:01.1418532Z   submodules: false
+2026-12-09T01:53:01.1419219Z   set-safe-directory: true
+2026-12-09T01:53:01.1419946Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:53:01.1420857Z env:
+2026-12-09T01:53:01.1421423Z   PYTHONUTF8: 1
+2026-12-09T01:53:01.1422083Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:01.1423093Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:01.1424406Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:53:01.1425687Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:01.1426842Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:01.1427997Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:01.1428951Z ##[endgroup]
+2026-12-09T01:53:01.2423893Z Syncing repository: tharunekam/math-work
+2026-12-09T01:53:01.2425419Z ##[group]Getting Git version info
+2026-12-09T01:53:01.2426351Z Working directory is 'D:\a\math-work\math-work\driver'
+2026-12-09T01:53:01.3027072Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:53:01.3433937Z git version 2.56.1.windows.1
+2026-12-09T01:53:01.3473612Z ##[endgroup]
+2026-12-09T01:53:01.3484965Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\239d76a5-3201-48e5-aeb0-272e42ddb470\.gitconfig'
+2026-12-09T01:53:01.3501798Z Temporarily overriding HOME='D:\a\_temp\239d76a5-3201-48e5-aeb0-272e42ddb470' before making global git config changes
+2026-12-09T01:53:01.3503618Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:53:01.3509957Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\driver
+2026-12-09T01:53:01.3811712Z ##[group]Initializing the repository
+2026-12-09T01:53:01.3820303Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\driver
+2026-12-09T01:53:01.4582046Z Initialized empty Git repository in D:/a/math-work/math-work/driver/.git/
+2026-12-09T01:53:01.4622389Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T01:53:01.5176355Z ##[endgroup]
+2026-12-09T01:53:01.5177510Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:53:01.5178646Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:53:01.5506000Z ##[endgroup]
+2026-12-09T01:53:01.5506554Z ##[group]Setting up auth
+2026-12-09T01:53:01.5518093Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:01.5833015Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:02.7969537Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:02.8271421Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:03.3352986Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:03.3649561Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:03.8400687Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:53:03.8709601Z ##[endgroup]
+2026-12-09T01:53:03.8710174Z ##[group]Fetching the repository
+2026-12-09T01:53:03.8719996Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+2026-12-09T01:53:05.7179249Z From https://github.com/tharunekam/math-work
+2026-12-09T01:53:05.7180165Z  * branch            0341b2cf8d56bbbe6eab1da804e31bf1d4c57686 -> FETCH_HEAD
+2026-12-09T01:53:05.7218313Z ##[endgroup]
+2026-12-09T01:53:05.7218777Z ##[group]Determining the checkout info
+2026-12-09T01:53:05.7221816Z ##[endgroup]
+2026-12-09T01:53:05.7222658Z ##[group]Setting up sparse checkout
+2026-12-09T01:53:05.7232925Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T01:53:05.7547576Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T01:53:05.8066044Z .git/info/sparse-checkout
+2026-12-09T01:53:05.8100706Z ##[endgroup]
+2026-12-09T01:53:05.8101093Z ##[group]Checking out the ref
+2026-12-09T01:53:05.8107725Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+2026-12-09T01:53:06.1987918Z Note: switching to '0341b2cf8d56bbbe6eab1da804e31bf1d4c57686'.
+2026-12-09T01:53:06.1988339Z 
+2026-12-09T01:53:06.1988650Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:53:06.1989593Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:53:06.1990330Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:53:06.1990702Z 
+2026-12-09T01:53:06.1990948Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:53:06.1991517Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:53:06.1991845Z 
+2026-12-09T01:53:06.1992022Z   git switch -c <new-branch-name>
+2026-12-09T01:53:06.1992264Z 
+2026-12-09T01:53:06.1992382Z Or undo this operation with:
+2026-12-09T01:53:06.1992586Z 
+2026-12-09T01:53:06.1992718Z   git switch -
+2026-12-09T01:53:06.1992862Z 
+2026-12-09T01:53:06.1993133Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:53:06.1993582Z 
+2026-12-09T01:53:06.1994097Z HEAD is now at 0341b2c A059958: pin the three registered source blobs and prepare a reproducible native parent-module export
+2026-12-09T01:53:06.2062880Z ##[endgroup]
+2026-12-09T01:53:06.2779363Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:53:06.3077205Z 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+2026-12-09T01:53:06.3117344Z ##[group]Removing auth
+2026-12-09T01:53:06.3125049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:06.3438150Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:06.8354405Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:06.8643240Z http.https://github.com/.extraheader
+2026-12-09T01:53:06.8683447Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:53:06.8983555Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:07.3727718Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:07.4037422Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:08.0240038Z ##[endgroup]
+2026-12-09T01:53:08.0568395Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T01:53:08.0568897Z with:
+2026-12-09T01:53:08.0569143Z   repository: tharunekam/math-work
+2026-12-09T01:53:08.0569484Z   ref: eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c
+2026-12-09T01:53:08.0569827Z   path: statements
+2026-12-09T01:53:08.0570094Z   persist-credentials: false
+2026-12-09T01:53:08.0570417Z   sparse-checkout-cone-mode: false
+2026-12-09T01:53:08.0571837Z   sparse-checkout: /research/math-fleet/workers/w47/runs/a059958-verification/CanonicalTransport.lean
+/research/math-fleet/workers/w47/runs/a059958-verification/RecordConsequences.lean
+/research/math-fleet/workers/w47/runs/a059958-verification/check_record_consequences.py
+
+2026-12-09T01:53:08.0576974Z   token: ***
+2026-12-09T01:53:08.0577224Z   ssh-strict: true
+2026-12-09T01:53:08.0577457Z   ssh-user: git
+2026-12-09T01:53:08.0577667Z   clean: true
+2026-12-09T01:53:08.0577879Z   fetch-depth: 1
+2026-12-09T01:53:08.0578161Z   fetch-tags: false
+2026-12-09T01:53:08.0578389Z   show-progress: true
+2026-12-09T01:53:08.0578627Z   lfs: false
+2026-12-09T01:53:08.0578837Z   submodules: false
+2026-12-09T01:53:08.0579075Z   set-safe-directory: true
+2026-12-09T01:53:08.0579352Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:53:08.0579650Z env:
+2026-12-09T01:53:08.0579857Z   PYTHONUTF8: 1
+2026-12-09T01:53:08.0580103Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:08.0580545Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:08.0581108Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:53:08.0581667Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:08.0582171Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:08.0582666Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:08.0583066Z ##[endgroup]
+2026-12-09T01:53:08.1516943Z Syncing repository: tharunekam/math-work
+2026-12-09T01:53:08.1522614Z ##[group]Getting Git version info
+2026-12-09T01:53:08.1523019Z Working directory is 'D:\a\math-work\math-work\statements'
+2026-12-09T01:53:08.2001620Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:53:08.2311027Z git version 2.56.1.windows.1
+2026-12-09T01:53:08.2329167Z ##[endgroup]
+2026-12-09T01:53:08.2339164Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\6d8908c9-1a29-431c-9367-b86f897460dc\.gitconfig'
+2026-12-09T01:53:08.2355287Z Temporarily overriding HOME='D:\a\_temp\6d8908c9-1a29-431c-9367-b86f897460dc' before making global git config changes
+2026-12-09T01:53:08.2355839Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:53:08.2363755Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\statements
+2026-12-09T01:53:08.2668728Z ##[group]Initializing the repository
+2026-12-09T01:53:08.2677481Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\statements
+2026-12-09T01:53:08.3002704Z Initialized empty Git repository in D:/a/math-work/math-work/statements/.git/
+2026-12-09T01:53:08.3042869Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T01:53:08.3360434Z ##[endgroup]
+2026-12-09T01:53:08.3360753Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:53:08.3361363Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:53:08.3659783Z ##[endgroup]
+2026-12-09T01:53:08.3671896Z ##[group]Setting up auth
+2026-12-09T01:53:08.3672328Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:08.3987523Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:08.8910737Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:08.9215761Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:09.8882858Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:09.9204816Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:10.5059232Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:53:10.5372288Z ##[endgroup]
+2026-12-09T01:53:10.5372628Z ##[group]Fetching the repository
+2026-12-09T01:53:10.5382257Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c
+2026-12-09T01:53:11.0019319Z From https://github.com/tharunekam/math-work
+2026-12-09T01:53:11.0019712Z  * branch            eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c -> FETCH_HEAD
+2026-12-09T01:53:11.0052719Z ##[endgroup]
+2026-12-09T01:53:11.0053061Z ##[group]Determining the checkout info
+2026-12-09T01:53:11.0055158Z ##[endgroup]
+2026-12-09T01:53:11.0055530Z ##[group]Setting up sparse checkout
+2026-12-09T01:53:11.0063038Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T01:53:11.0375213Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T01:53:11.0638366Z .git/info/sparse-checkout
+2026-12-09T01:53:11.0673222Z ##[endgroup]
+2026-12-09T01:53:11.0673700Z ##[group]Checking out the ref
+2026-12-09T01:53:11.0680409Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c
+2026-12-09T01:53:11.3769984Z Note: switching to 'eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c'.
+2026-12-09T01:53:11.3770914Z 
+2026-12-09T01:53:11.3771405Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:53:11.3772248Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:53:11.3772867Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:53:11.3773202Z 
+2026-12-09T01:53:11.3773433Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:53:11.3773963Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:53:11.3774281Z 
+2026-12-09T01:53:11.3774403Z   git switch -c <new-branch-name>
+2026-12-09T01:53:11.3774608Z 
+2026-12-09T01:53:11.3774712Z Or undo this operation with:
+2026-12-09T01:53:11.3774905Z 
+2026-12-09T01:53:11.3774994Z   git switch -
+2026-12-09T01:53:11.3775137Z 
+2026-12-09T01:53:11.3775377Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:53:11.3775730Z 
+2026-12-09T01:53:11.3776154Z HEAD is now at eb99577 A059958 H2: audit each exact factorization and transfer theorem against the registered parent
+2026-12-09T01:53:11.3832458Z ##[endgroup]
+2026-12-09T01:53:11.4193444Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:53:11.4507661Z eb99577385e5d6f0241cf6aff6282c1fbd5f5f6c
+2026-12-09T01:53:11.4547136Z ##[group]Removing auth
+2026-12-09T01:53:11.4554398Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:11.4857958Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:11.9679090Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:11.9946206Z http.https://github.com/.extraheader
+2026-12-09T01:53:11.9986199Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:53:12.0291046Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:12.5034065Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:12.5349162Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:13.0116969Z ##[endgroup]
+2026-12-09T01:53:13.0395001Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T01:53:13.0395416Z with:
+2026-12-09T01:53:13.0395597Z   repository: lefttosolve2/open-math-agents
+2026-12-09T01:53:13.0395834Z   ref: d6a95d9db605f422997542f66ec56621c49622c6
+2026-12-09T01:53:13.0396042Z   path: canonical
+2026-12-09T01:53:13.0396211Z   persist-credentials: false
+2026-12-09T01:53:13.0396410Z   sparse-checkout-cone-mode: false
+2026-12-09T01:53:13.0397090Z   sparse-checkout: /tools/
+/data/catalog.json
+/data/extra.json
+/data/extra2.json
+/data/extra3.json.gz
+/data/placeholders.json
+/statements/oeis-a059958.lean
+/reductions/oeis-a059958.R1.lean
+/reductions/oeis-a059958.R1.H2.R1.lean
+
+2026-12-09T01:53:13.0399639Z   token: ***
+2026-12-09T01:53:13.0399803Z   ssh-strict: true
+2026-12-09T01:53:13.0399954Z   ssh-user: git
+2026-12-09T01:53:13.0400102Z   clean: true
+2026-12-09T01:53:13.0400241Z   fetch-depth: 1
+2026-12-09T01:53:13.0400390Z   fetch-tags: false
+2026-12-09T01:53:13.0400572Z   show-progress: true
+2026-12-09T01:53:13.0400725Z   lfs: false
+2026-12-09T01:53:13.0400858Z   submodules: false
+2026-12-09T01:53:13.0401011Z   set-safe-directory: true
+2026-12-09T01:53:13.0401193Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:53:13.0401374Z env:
+2026-12-09T01:53:13.0401505Z   PYTHONUTF8: 1
+2026-12-09T01:53:13.0401673Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:13.0401942Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:13.0402298Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:53:13.0402663Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:13.0402975Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:13.0403274Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:13.0403509Z ##[endgroup]
+2026-12-09T01:53:13.1308830Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-09T01:53:13.1314885Z ##[group]Getting Git version info
+2026-12-09T01:53:13.1315494Z Working directory is 'D:\a\math-work\math-work\canonical'
+2026-12-09T01:53:13.1801867Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:53:13.2086030Z git version 2.56.1.windows.1
+2026-12-09T01:53:13.2126397Z ##[endgroup]
+2026-12-09T01:53:13.2136479Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\cc7106ed-f5f5-4459-a8da-7c23f8ca77a0\.gitconfig'
+2026-12-09T01:53:13.2152817Z Temporarily overriding HOME='D:\a\_temp\cc7106ed-f5f5-4459-a8da-7c23f8ca77a0' before making global git config changes
+2026-12-09T01:53:13.2153591Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:53:13.2161556Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-09T01:53:13.2480510Z ##[group]Initializing the repository
+2026-12-09T01:53:13.2489492Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\canonical
+2026-12-09T01:53:13.2946312Z Initialized empty Git repository in D:/a/math-work/math-work/canonical/.git/
+2026-12-09T01:53:13.2990946Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-09T01:53:13.3307645Z ##[endgroup]
+2026-12-09T01:53:13.3308022Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:53:13.3318607Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:53:13.3635455Z ##[endgroup]
+2026-12-09T01:53:13.3635799Z ##[group]Setting up auth
+2026-12-09T01:53:13.3647780Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:13.3982722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:13.9285263Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:13.9596338Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:14.4327780Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:14.4661660Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:14.9748059Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:53:15.0163781Z ##[endgroup]
+2026-12-09T01:53:15.0164448Z ##[group]Fetching the repository
+2026-12-09T01:53:15.0178777Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin d6a95d9db605f422997542f66ec56621c49622c6
+2026-12-09T01:53:16.2001412Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-09T01:53:16.2002104Z  * branch            d6a95d9db605f422997542f66ec56621c49622c6 -> FETCH_HEAD
+2026-12-09T01:53:16.2048396Z ##[endgroup]
+2026-12-09T01:53:16.2048741Z ##[group]Determining the checkout info
+2026-12-09T01:53:16.2050429Z ##[endgroup]
+2026-12-09T01:53:16.2050816Z ##[group]Setting up sparse checkout
+2026-12-09T01:53:16.2059009Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T01:53:16.2407223Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T01:53:16.2723577Z .git/info/sparse-checkout
+2026-12-09T01:53:16.2788886Z ##[endgroup]
+2026-12-09T01:53:16.2789803Z ##[group]Checking out the ref
+2026-12-09T01:53:16.2792537Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force d6a95d9db605f422997542f66ec56621c49622c6
+2026-12-09T01:53:20.2261010Z Updating files:   1% (1/95)
+2026-12-09T01:53:20.2643896Z Updating files:   2% (2/95)
+2026-12-09T01:53:20.2829610Z Updating files:   3% (3/95)
+2026-12-09T01:53:20.2832058Z Updating files:   4% (4/95)
+2026-12-09T01:53:20.2842587Z Updating files:   5% (5/95)
+2026-12-09T01:53:20.2844631Z Updating files:   6% (6/95)
+2026-12-09T01:53:20.2849807Z Updating files:   7% (7/95)
+2026-12-09T01:53:20.2854276Z Updating files:   8% (8/95)
+2026-12-09T01:53:20.2856971Z Updating files:   9% (9/95)
+2026-12-09T01:53:20.2859253Z Updating files:  10% (10/95)
+2026-12-09T01:53:20.2862337Z Updating files:  11% (11/95)
+2026-12-09T01:53:20.2868204Z Updating files:  12% (12/95)
+2026-12-09T01:53:20.2872794Z Updating files:  13% (13/95)
+2026-12-09T01:53:20.2875565Z Updating files:  14% (14/95)
+2026-12-09T01:53:20.2878531Z Updating files:  15% (15/95)
+2026-12-09T01:53:20.2882824Z Updating files:  16% (16/95)
+2026-12-09T01:53:20.2887476Z Updating files:  17% (17/95)
+2026-12-09T01:53:20.2889772Z Updating files:  18% (18/95)
+2026-12-09T01:53:20.2892735Z Updating files:  20% (19/95)
+2026-12-09T01:53:20.2895848Z Updating files:  21% (20/95)
+2026-12-09T01:53:20.2899679Z Updating files:  22% (21/95)
+2026-12-09T01:53:20.2902402Z Updating files:  23% (22/95)
+2026-12-09T01:53:20.2904957Z Updating files:  24% (23/95)
+2026-12-09T01:53:20.2907965Z Updating files:  25% (24/95)
+2026-12-09T01:53:20.2910588Z Updating files:  26% (25/95)
+2026-12-09T01:53:20.2913249Z Updating files:  27% (26/95)
+2026-12-09T01:53:20.2915876Z Updating files:  28% (27/95)
+2026-12-09T01:53:20.2918094Z Updating files:  29% (28/95)
+2026-12-09T01:53:20.2920250Z Updating files:  30% (29/95)
+2026-12-09T01:53:20.2924730Z Updating files:  31% (30/95)
+2026-12-09T01:53:20.2927031Z Updating files:  32% (31/95)
+2026-12-09T01:53:20.2929420Z Updating files:  33% (32/95)
+2026-12-09T01:53:20.2931543Z Updating files:  34% (33/95)
+2026-12-09T01:53:20.2934435Z Updating files:  35% (34/95)
+2026-12-09T01:53:20.2936369Z Updating files:  36% (35/95)
+2026-12-09T01:53:20.2940139Z Updating files:  37% (36/95)
+2026-12-09T01:53:20.2943034Z Updating files:  38% (37/95)
+2026-12-09T01:53:20.2944742Z Updating files:  40% (38/95)
+2026-12-09T01:53:20.2946957Z Updating files:  41% (39/95)
+2026-12-09T01:53:20.2950548Z Updating files:  42% (40/95)
+2026-12-09T01:53:20.2953975Z Updating files:  43% (41/95)
+2026-12-09T01:53:20.2956022Z Updating files:  44% (42/95)
+2026-12-09T01:53:20.2958937Z Updating files:  45% (43/95)
+2026-12-09T01:53:20.2960784Z Updating files:  46% (44/95)
+2026-12-09T01:53:20.2963101Z Updating files:  47% (45/95)
+2026-12-09T01:53:20.2965369Z Updating files:  48% (46/95)
+2026-12-09T01:53:20.2967459Z Updating files:  49% (47/95)
+2026-12-09T01:53:20.2969793Z Updating files:  50% (48/95)
+2026-12-09T01:53:20.2976220Z Updating files:  51% (49/95)
+2026-12-09T01:53:20.2979399Z Updating files:  52% (50/95)
+2026-12-09T01:53:20.2982052Z Updating files:  53% (51/95)
+2026-12-09T01:53:20.2984789Z Updating files:  54% (52/95)
+2026-12-09T01:53:20.2987092Z Updating files:  55% (53/95)
+2026-12-09T01:53:20.2989349Z Updating files:  56% (54/95)
+2026-12-09T01:53:20.2991824Z Updating files:  57% (55/95)
+2026-12-09T01:53:20.2994203Z Updating files:  58% (56/95)
+2026-12-09T01:53:20.2996110Z Updating files:  60% (57/95)
+2026-12-09T01:53:20.2998680Z Updating files:  61% (58/95)
+2026-12-09T01:53:20.3001779Z Updating files:  62% (59/95)
+2026-12-09T01:53:20.3008111Z Updating files:  63% (60/95)
+2026-12-09T01:53:20.3011883Z Updating files:  64% (61/95)
+2026-12-09T01:53:20.3014047Z Updating files:  65% (62/95)
+2026-12-09T01:53:20.3016741Z Updating files:  66% (63/95)
+2026-12-09T01:53:20.3018966Z Updating files:  67% (64/95)
+2026-12-09T01:53:20.3021421Z Updating files:  68% (65/95)
+2026-12-09T01:53:20.3023922Z Updating files:  69% (66/95)
+2026-12-09T01:53:20.3026733Z Updating files:  70% (67/95)
+2026-12-09T01:53:20.3028760Z Updating files:  71% (68/95)
+2026-12-09T01:53:20.3031094Z Updating files:  72% (69/95)
+2026-12-09T01:53:20.3033460Z Updating files:  73% (70/95)
+2026-12-09T01:53:20.3035935Z Updating files:  74% (71/95)
+2026-12-09T01:53:20.3038104Z Updating files:  75% (72/95)
+2026-12-09T01:53:20.3040259Z Updating files:  76% (73/95)
+2026-12-09T01:53:20.3042882Z Updating files:  77% (74/95)
+2026-12-09T01:53:20.3045848Z Updating files:  78% (75/95)
+2026-12-09T01:53:20.3048192Z Updating files:  80% (76/95)
+2026-12-09T01:53:20.3050985Z Updating files:  81% (77/95)
+2026-12-09T01:53:20.3059316Z Updating files:  82% (78/95)
+2026-12-09T01:53:20.3063034Z Updating files:  83% (79/95)
+2026-12-09T01:53:20.3065390Z Updating files:  84% (80/95)
+2026-12-09T01:53:20.3067797Z Updating files:  85% (81/95)
+2026-12-09T01:53:20.3077103Z Updating files:  86% (82/95)
+2026-12-09T01:53:20.3082382Z Updating files:  87% (83/95)
+2026-12-09T01:53:20.3085103Z Updating files:  88% (84/95)
+2026-12-09T01:53:20.3088390Z Updating files:  89% (85/95)
+2026-12-09T01:53:20.3094588Z Updating files:  90% (86/95)
+2026-12-09T01:53:20.3099530Z Updating files:  91% (87/95)
+2026-12-09T01:53:20.3103567Z Updating files:  92% (88/95)
+2026-12-09T01:53:20.3105969Z Updating files:  93% (89/95)
+2026-12-09T01:53:20.3108597Z Updating files:  94% (90/95)
+2026-12-09T01:53:20.3110931Z Updating files:  95% (91/95)
+2026-12-09T01:53:20.3113473Z Updating files:  96% (92/95)
+2026-12-09T01:53:20.3116765Z Updating files:  97% (93/95)
+2026-12-09T01:53:20.3119067Z Updating files:  98% (94/95)
+2026-12-09T01:53:20.3119332Z Updating files: 100% (95/95)
+2026-12-09T01:53:20.3119609Z Updating files: 100% (95/95), done.
+2026-12-09T01:53:20.3999421Z Note: switching to 'd6a95d9db605f422997542f66ec56621c49622c6'.
+2026-12-09T01:53:20.4000055Z 
+2026-12-09T01:53:20.4000229Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:53:20.4000613Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:53:20.4001226Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:53:20.4001443Z 
+2026-12-09T01:53:20.4001578Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:53:20.4001926Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:53:20.4002124Z 
+2026-12-09T01:53:20.4002254Z   git switch -c <new-branch-name>
+2026-12-09T01:53:20.4002465Z 
+2026-12-09T01:53:20.4002544Z Or undo this operation with:
+2026-12-09T01:53:20.4002665Z 
+2026-12-09T01:53:20.4002735Z   git switch -
+2026-12-09T01:53:20.4002827Z 
+2026-12-09T01:53:20.4003013Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:53:20.4003246Z 
+2026-12-09T01:53:20.4003370Z HEAD is now at d6a95d9 [site] 1 files (claim c20261208232340215832532)
+2026-12-09T01:53:20.4083819Z ##[endgroup]
+2026-12-09T01:53:20.4408065Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:53:20.4680860Z d6a95d9db605f422997542f66ec56621c49622c6
+2026-12-09T01:53:20.4719160Z ##[group]Removing auth
+2026-12-09T01:53:20.4726696Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:20.5062597Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:20.9793946Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:21.0070102Z http.https://github.com/.extraheader
+2026-12-09T01:53:21.0111498Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:53:21.0434681Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:21.5187252Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:21.5500805Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:22.0419891Z ##[endgroup]
+2026-12-09T01:53:22.0702169Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T01:53:22.0702544Z with:
+2026-12-09T01:53:22.0702735Z   repository: google-deepmind/formal-conjectures
+2026-12-09T01:53:22.0703583Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T01:53:22.0703788Z   path: formal
+2026-12-09T01:53:22.0703942Z   persist-credentials: false
+2026-12-09T01:53:22.0705967Z   token: ***
+2026-12-09T01:53:22.0706118Z   ssh-strict: true
+2026-12-09T01:53:22.0706263Z   ssh-user: git
+2026-12-09T01:53:22.0706403Z   clean: true
+2026-12-09T01:53:22.0706559Z   sparse-checkout-cone-mode: true
+2026-12-09T01:53:22.0706749Z   fetch-depth: 1
+2026-12-09T01:53:22.0706898Z   fetch-tags: false
+2026-12-09T01:53:22.0707055Z   show-progress: true
+2026-12-09T01:53:22.0707209Z   lfs: false
+2026-12-09T01:53:22.0707350Z   submodules: false
+2026-12-09T01:53:22.0707513Z   set-safe-directory: true
+2026-12-09T01:53:22.0707700Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:53:22.0707903Z env:
+2026-12-09T01:53:22.0708049Z   PYTHONUTF8: 1
+2026-12-09T01:53:22.0708217Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:22.0708487Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:22.0708841Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:53:22.0709465Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:22.0709822Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:22.0710118Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:22.0710355Z ##[endgroup]
+2026-12-09T01:53:22.1666334Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T01:53:22.1672828Z ##[group]Getting Git version info
+2026-12-09T01:53:22.1673219Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-09T01:53:22.2155372Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:53:22.2446101Z git version 2.56.1.windows.1
+2026-12-09T01:53:22.2487465Z ##[endgroup]
+2026-12-09T01:53:22.2497978Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\657e23a7-bc8e-4c47-95e7-390c390c3a2d\.gitconfig'
+2026-12-09T01:53:22.2515169Z Temporarily overriding HOME='D:\a\_temp\657e23a7-bc8e-4c47-95e7-390c390c3a2d' before making global git config changes
+2026-12-09T01:53:22.2516114Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:53:22.2524189Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T01:53:22.2839860Z ##[group]Initializing the repository
+2026-12-09T01:53:22.2850929Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-09T01:53:22.3210908Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-09T01:53:22.3256663Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T01:53:22.3588072Z ##[endgroup]
+2026-12-09T01:53:22.3588394Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:53:22.3596537Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:53:22.3900494Z ##[endgroup]
+2026-12-09T01:53:22.3900791Z ##[group]Setting up auth
+2026-12-09T01:53:22.3912028Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:22.4218966Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:22.8893941Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:22.9228352Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:23.3905199Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:23.4218722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:24.1137473Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:53:24.1455533Z ##[endgroup]
+2026-12-09T01:53:24.1455974Z ##[group]Fetching the repository
+2026-12-09T01:53:24.1466166Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T01:53:24.5879298Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T01:53:24.5879925Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T01:53:24.5916386Z ##[endgroup]
+2026-12-09T01:53:24.5916941Z ##[group]Determining the checkout info
+2026-12-09T01:53:24.5918860Z ##[endgroup]
+2026-12-09T01:53:24.5927293Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-09T01:53:24.6353551Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-09T01:53:24.6665191Z ##[group]Checking out the ref
+2026-12-09T01:53:24.6673532Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T01:53:25.1102195Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T01:53:25.1102481Z 
+2026-12-09T01:53:25.1102651Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:53:25.1103007Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:53:25.1103387Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:53:25.1103590Z 
+2026-12-09T01:53:25.1103731Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:53:25.1104071Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:53:25.1104259Z 
+2026-12-09T01:53:25.1104338Z   git switch -c <new-branch-name>
+2026-12-09T01:53:25.1104467Z 
+2026-12-09T01:53:25.1104537Z Or undo this operation with:
+2026-12-09T01:53:25.1104654Z 
+2026-12-09T01:53:25.1104721Z   git switch -
+2026-12-09T01:53:25.1104806Z 
+2026-12-09T01:53:25.1104970Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:53:25.1105191Z 
+2026-12-09T01:53:25.1105448Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T01:53:25.1157916Z ##[endgroup]
+2026-12-09T01:53:25.1480997Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:53:25.1755114Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T01:53:25.1792639Z ##[group]Removing auth
+2026-12-09T01:53:25.1800247Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:53:25.2107286Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:53:25.7135441Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:53:25.7405265Z http.https://github.com/.extraheader
+2026-12-09T01:53:25.7444625Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:53:25.7760774Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:53:26.2679330Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:53:26.2999551Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:53:26.7906212Z ##[endgroup]
+2026-12-09T01:53:26.8163417Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-09T01:53:26.8163794Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-09T01:53:26.8164338Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-09T01:53:26.8164908Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-09T01:53:26.8165290Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-09T01:53:26.8165823Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-09T01:53:26.8166297Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-09T01:53:26.8166614Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-09T01:53:26.8167076Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-09T01:53:26.8167480Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-09T01:53:26.8167756Z [36;1m$compilerDirectory = Split-Path $compiler[0m
+2026-12-09T01:53:26.8168093Z [36;1m$compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-09T01:53:26.8168440Z [36;1m$version = (& $compiler --version | Out-String)[0m
+2026-12-09T01:53:26.8168718Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-09T01:53:26.8169163Z [36;1mif (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }[0m
+2026-12-09T01:53:26.8169613Z [36;1m$version | Set-Content results/lean-version.txt -Encoding utf8[0m
+2026-12-09T01:53:26.8169951Z [36;1m$digest | Set-Content results/lean-archive.sha256 -Encoding utf8[0m
+2026-12-09T01:53:26.8170224Z [36;1mRemove-Item lean.zip[0m
+2026-12-09T01:53:26.8800767Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T01:53:26.8801068Z env:
+2026-12-09T01:53:26.8801219Z   PYTHONUTF8: 1
+2026-12-09T01:53:26.8801390Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:53:26.8801658Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:26.8801999Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:53:26.8802342Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:26.8802645Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:26.8802943Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:53:26.8803181Z ##[endgroup]
+2026-12-09T01:53:27.2844240Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-09T01:53:27.2844850Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-09T01:53:27.2845106Z 
+2026-12-09T01:53:27.4528194Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T01:53:27.4528716Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T01:53:27.4529100Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T01:53:27.5614070Z 
+2026-12-09T01:53:28.5608532Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T01:53:29.5600695Z  10 803.4M  10 85.49M   0      0 65.76M      0   00:12   00:01   00:11 85.55M
+2026-12-09T01:53:30.5592477Z  21 803.4M  21 176.4M   0      0 76.71M      0   00:10   00:02   00:08 88.26M
+2026-12-09T01:53:31.5587528Z  27 803.4M  27 223.7M   0      0 67.84M      0   00:11   00:03   00:08 74.65M
+2026-12-09T01:53:32.5578729Z  38 803.4M  38 306.5M   0      0 71.32M      0   00:11   00:04   00:07 76.69M
+2026-12-09T01:53:33.5742050Z  50 803.4M  50 409.3M   0      0 77.28M      0   00:10   00:05   00:05 81.93M
+2026-12-09T01:53:34.5744084Z  56 803.4M  56 451.9M   0      0 71.58M      0   00:11   00:06   00:05 73.09M
+2026-12-09T01:53:35.5925186Z  56 803.4M  56 455.3M   0      0 62.26M      0   00:12   00:07   00:05 55.63M
+2026-12-09T01:53:36.5920477Z  57 803.4M  57 459.1M   0      0 55.11M      0   00:14   00:08   00:06 46.76M
+2026-12-09T01:53:37.5911294Z  65 803.4M  65 527.8M   0      0 56.57M      0   00:14   00:09   00:05 43.96M
+2026-12-09T01:53:38.5916259Z  83 803.4M  83 668.2M   0      0 64.68M      0   00:12   00:10   00:02 51.41M
+2026-12-09T01:53:39.1851155Z  93 803.4M  93 750.8M   0      0 66.26M      0   00:12   00:11   00:01 59.56M
+2026-12-09T01:53:39.1851668Z 100 803.4M 100 803.4M   0      0 67.37M      0   00:11   00:11         59.56M
+2026-12-09T01:53:39.1852102Z 100 803.4M 100 803.4M   0      0 67.37M      0   00:11   00:11         59.56M
+2026-12-09T01:53:39.1853220Z 100 803.4M 100 803.4M   0      0 67.37M      0   00:11   00:11         59.56M
+2026-12-09T01:54:03.8755812Z ##[group]Run set -euo pipefail
+2026-12-09T01:54:03.8756111Z [36;1mset -euo pipefail[0m
+2026-12-09T01:54:03.8756305Z [36;1mcd formal[0m
+2026-12-09T01:54:03.8756534Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T01:54:03.8756865Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-09T01:54:03.8757219Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-09T01:54:03.8757624Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-09T01:54:03.8758037Z [36;1mlake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-09T01:54:03.8758472Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-09T01:54:03.8758877Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T01:54:03.8759248Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-09T01:54:03.8759461Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-09T01:54:03.8759794Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-09T01:54:03.8760121Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-09T01:54:03.8760388Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-09T01:54:03.8760818Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T01:54:03.8761237Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-09T01:54:03.8761494Z [36;1mPY[0m
+2026-12-09T01:54:03.8773972Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:54:03.8774269Z env:
+2026-12-09T01:54:03.8774429Z   PYTHONUTF8: 1
+2026-12-09T01:54:03.8774606Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:54:03.8774903Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:54:03.8775258Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:54:03.8775605Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:54:03.8775915Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:54:03.8776209Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:54:03.8776451Z ##[endgroup]
+2026-12-09T01:54:04.0114744Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T01:56:01.4214165Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T01:56:02.5042603Z ##[group]Run set -euo pipefail
+2026-12-09T01:56:02.5042992Z [36;1mset -euo pipefail[0m
+2026-12-09T01:56:02.5043431Z [36;1mpython -X utf8 driver/research/math-fleet/workers/w47/runs/a059958-verification/prepare.py[0m
+2026-12-09T01:56:02.5056526Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:56:02.5056886Z env:
+2026-12-09T01:56:02.5057086Z   PYTHONUTF8: 1
+2026-12-09T01:56:02.5057323Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:56:02.5057659Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:56:02.5058064Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:56:02.5058471Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:56:02.5058965Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:56:02.5059401Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:56:02.5059765Z ##[endgroup]
+2026-12-09T01:57:05.3597352Z ⚠ [8706/8708] Built OMAStatements.S_oeis_a059958 (16s)
+2026-12-09T01:57:05.3598000Z warning: OMAStatements/S_oeis_a059958.lean:20:8: declaration uses `sorry`
+2026-12-09T01:57:05.3598693Z ✔ [8707/8708] Built OMAReductions.R_oeis_a059958_R1 (15s)
+2026-12-09T01:57:05.3599567Z ✔ [8708/8708] Built OMAReductions.R_oeis_a059958_R1_H2_R1 (23s)
+2026-12-09T01:57:05.3600007Z Build completed successfully (8708 jobs).
+2026-12-09T01:57:05.3600234Z 
+2026-12-09T01:57:23.5354931Z OMA.R_oeis_a059958_R1_H2_R1.H2 : Prop
+2026-12-09T01:57:23.5355297Z def OMA.R_oeis_a059958_R1_H2_R1.H2 : Prop :=
+2026-12-09T01:57:23.5360369Z RecordSearch.reject✝ RecordSearch.cap✝ RecordSearch.allowed✝ 24 1 = true
+2026-12-09T01:57:23.5360849Z 'OMA.R_oeis_a059958_R1_H2_R1.H2' depends on axioms: [propext]
+2026-12-09T01:57:23.5361097Z 
+2026-12-09T01:57:23.5679857Z ##[group]Run set -euo pipefail
+2026-12-09T01:57:23.5680215Z [36;1mset -euo pipefail[0m
+2026-12-09T01:57:23.5680699Z [36;1mpython -X utf8 -I statements/research/math-fleet/workers/w47/runs/a059958-verification/check_record_consequences.py[0m
+2026-12-09T01:57:23.5693178Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:57:23.5693535Z env:
+2026-12-09T01:57:23.5693759Z   PYTHONUTF8: 1
+2026-12-09T01:57:23.5693996Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:57:23.5694328Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:57:23.5694745Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:57:23.5695172Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:57:23.5695533Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:57:23.5695952Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:57:23.5696252Z ##[endgroup]
+2026-12-09T01:57:42.1660267Z CanonicalTransport 0 'A059958Core.transferRegistered' depends on axioms: [propext, Quot.sound]
+2026-12-09T01:57:42.1660689Z 
+2026-12-09T01:58:00.8283128Z RecordConsequences 0 'A059958Record.left_prime_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8284250Z 'A059958Record.right_prime_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8285234Z 'A059958Record.witness_factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8286146Z 'A059958Record.maximum_through_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8287046Z 'A059958Record.all_higher_thresholds_exceed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8287904Z 'A059958Record.wilson_at_twenty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T01:58:00.8288846Z 
+2026-12-09T01:58:00.8560949Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T01:58:00.8561323Z with:
+2026-12-09T01:58:00.8561602Z   name: A059958-registered-consequences-5952cf0e9075d63d8ea95d1c531a2f307c427b5a
+2026-12-09T01:58:00.8561923Z   path: results/
+2026-12-09T01:58:00.8562083Z   if-no-files-found: error
+2026-12-09T01:58:00.8562259Z   retention-days: 30
+2026-12-09T01:58:00.8562607Z   compression-level: 6
+2026-12-09T01:58:00.8562774Z   overwrite: false
+2026-12-09T01:58:00.8562937Z   include-hidden-files: false
+2026-12-09T01:58:00.8563149Z env:
+2026-12-09T01:58:00.8563286Z   PYTHONUTF8: 1
+2026-12-09T01:58:00.8563469Z   LEAF: proofs/oeis-a059958.R1.H2.R1.H2.lean
+2026-12-09T01:58:00.8563745Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:58:00.8564098Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T01:58:00.8564481Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:58:00.8564804Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:58:00.8565122Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T01:58:00.8565367Z ##[endgroup]
+2026-12-09T01:58:01.4551528Z (node:9984) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:58:01.4552186Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:58:01.4900527Z With the provided path, there will be 33 files uploaded
+2026-12-09T01:58:01.4905189Z Artifact name is valid!
+2026-12-09T01:58:01.4906334Z Root directory input is valid!
+2026-12-09T01:58:01.9163736Z Beginning upload of artifact content to blob storage
+2026-12-09T01:58:02.0414267Z (node:9984) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:58:02.8862013Z Uploaded bytes 777185
+2026-12-09T01:58:02.9673513Z Finished uploading artifact content to blob storage!
+2026-12-09T01:58:02.9674351Z SHA256 digest of uploaded artifact zip is b8d8e2db8d83d2677fb8b8a156735e6fe0e92c9d9ba068da730ac3434797a8b9
+2026-12-09T01:58:02.9676295Z Finalizing artifact upload
+2026-12-09T01:58:03.3513601Z Artifact A059958-registered-consequences-5952cf0e9075d63d8ea95d1c531a2f307c427b5a.zip successfully finalized. Artifact ID 16239971516
+2026-12-09T01:58:03.3514895Z Artifact A059958-registered-consequences-5952cf0e9075d63d8ea95d1c531a2f307c427b5a has been successfully uploaded! Final size is 777185 bytes. Artifact ID is 16239971516
+2026-12-09T01:58:03.3526827Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48203554739/artifacts/16239971516
+2026-12-09T01:58:03.3871326Z Post job cleanup.
+2026-12-09T01:58:03.5297843Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:58:03.5612905Z git version 2.56.1.windows.1
+2026-12-09T01:58:03.5664746Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\10bf5155-506e-4696-925e-7aaad070ecd0\.gitconfig'
+2026-12-09T01:58:03.5684164Z Temporarily overriding HOME='D:\a\_temp\10bf5155-506e-4696-925e-7aaad070ecd0' before making global git config changes
+2026-12-09T01:58:03.5685118Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:58:03.5693614Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T01:58:03.6027391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:58:03.6345760Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:58:04.1791184Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:58:04.2126968Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:58:04.6860292Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:58:04.7192311Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:58:05.2214587Z Post job cleanup.
+2026-12-09T01:58:05.3607931Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:58:05.3903280Z git version 2.56.1.windows.1
+2026-12-09T01:58:05.3955082Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\82969385-5fca-42c9-9540-f705d2f8aee4\.gitconfig'
+2026-12-09T01:58:05.3971608Z Temporarily overriding HOME='D:\a\_temp\82969385-5fca-42c9-9540-f705d2f8aee4' before making global git config changes
+2026-12-09T01:58:05.3972874Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:58:05.3980536Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-09T01:58:05.4344302Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:58:05.4680735Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:58:05.9790822Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:58:06.0158442Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:58:06.5195796Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:58:06.5534549Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:58:07.0875880Z Post job cleanup.
+2026-12-09T01:58:07.2314626Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:58:07.2605480Z git version 2.56.1.windows.1
+2026-12-09T01:58:07.2654305Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\af35cce5-25c8-46cf-979e-01fdfc07b2d0\.gitconfig'
+2026-12-09T01:58:07.2671285Z Temporarily overriding HOME='D:\a\_temp\af35cce5-25c8-46cf-979e-01fdfc07b2d0' before making global git config changes
+2026-12-09T01:58:07.2672047Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:58:07.2680878Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\statements
+2026-12-09T01:58:07.3016573Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:58:07.3347445Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:58:07.9086296Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:58:07.9420133Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:58:08.4593789Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:58:08.4928628Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:58:09.0248465Z Post job cleanup.
+2026-12-09T01:58:09.1667051Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:58:09.1967294Z git version 2.56.1.windows.1
+2026-12-09T01:58:09.2019398Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\650f063a-9e4b-45ff-8811-f858f57328df\.gitconfig'
+2026-12-09T01:58:09.2037453Z Temporarily overriding HOME='D:\a\_temp\650f063a-9e4b-45ff-8811-f858f57328df' before making global git config changes
+2026-12-09T01:58:09.2038442Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:58:09.2046734Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\driver
+2026-12-09T01:58:09.2389678Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:58:09.2747727Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:58:09.7789446Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:58:09.8156282Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:58:10.3926762Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:58:10.4252511Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:58:10.9408121Z Post job cleanup.
+2026-12-09T01:58:11.0713545Z (node:7948) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:58:11.0714137Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:58:11.0881966Z Cleaning up orphan processes
+2026-12-09T01:58:11.1391566Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
