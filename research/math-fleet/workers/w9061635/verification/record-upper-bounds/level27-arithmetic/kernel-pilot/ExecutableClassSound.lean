@@ -75,21 +75,16 @@ private theorem probe_eq (t : Box) (x lo hi shift : ℕ) (f : ℕ → Bool) :
     by_cases below : x+b<lo <;> by_cases above : hi<x+a <;>
       simp [probe,asTree,Tree.intervalAll,below,above,il,ir]
 
-/-- This statement refers to precisely the Boolean compiled by the pure
-native pilot. A closed class certificate rules out every original pronic
-root in its specified interval, with no assumption about its factorization. -/
-theorem reject_class (L R ps : List ℕ) (S : Finset ℕ) (c : ℕ → ℕ)
+/-- A checked CRT box returns the supplied Boolean at every represented root. -/
+theorem checkWith_true (f : ℕ → Bool) (L R : List ℕ) (S : Finset ℕ) (c : ℕ → ℕ)
     (cover : S ⊆ L.toFinset ∪ R.toFinset) (prime : ∀ p ∈ S,p.Prime)
     (diag : ∀ p ∈ S,p ∣ c p+1) (off : ∀ p ∈ S,∀ q ∈ S,q≠p → p ∣ c q)
-    {D k lo hi m : ℕ} (value : D=∏p∈S,p) (pos : 0<m) (small : m<D)
+    {D lo hi m : ℕ} (value : D=∏p∈S,p) (small : m<D)
     (root : ∀ p∈S,p∣m*(m+1)) (lower : lo≤m) (upper : m≤hi)
-    (allPrime : ∀ p∈ps,p.Prime) (sorted : ps.Pairwise (·<·)) (domain : Covered ps (m*(m+1)))
-    (checked : check k lo hi D (L.map c) (R.map c) ps=true) :
-    (m*(m+1)).primeFactors.card<k := by
+    (checked : checkWith f lo hi D (L.map c) (R.map c)=true) : f m=true := by
   obtain ⟨x,hx,y,hy,repr⟩ := WilsonCRT.pronic_root_half_pair L R S cover prime c diag off value small root
   let ys := (sums D (R.map c)).mergeSort (fun a b => decide (a≤b))
   let t := build 16 ys
-  let f := fun v => rejectRemaining ps k (v*(v+1))
   have rawX : x∈sums D (L.map c) := by rwa [sums_eq]
   have rawY : y∈ys := List.mem_mergeSort.mpr (by rwa [sums_eq])
   change (sums D (L.map c)).all (fun x =>
@@ -102,7 +97,21 @@ theorem reject_class (L R ps : List ℕ) (S : Finset ℕ) (c : ℕ → ℕ)
   have positive : 0<D := by omega
   have pass := implies_cyclic_check (asTree t) (built_good _ _) (built_mem _ _ rawY)
     (halfSums_lt positive c L hx) (halfSums_lt positive c R hy) repr lower upper first second
-  exact rejectRemaining_sound ps (by positivity) allPrime sorted domain pass
+  exact pass
 
+/-- A closed class certificate rejects every represented pronic root. -/
+theorem reject_class (L R ps : List ℕ) (S : Finset ℕ) (c : ℕ → ℕ)
+    (cover : S ⊆ L.toFinset ∪ R.toFinset) (prime : ∀ p ∈ S,p.Prime)
+    (diag : ∀ p ∈ S,p ∣ c p+1) (off : ∀ p ∈ S,∀ q ∈ S,q≠p → p ∣ c q)
+    {D k lo hi m : ℕ} (value : D=∏p∈S,p) (pos : 0<m) (small : m<D)
+    (root : ∀ p∈S,p∣m*(m+1)) (lower : lo≤m) (upper : m≤hi)
+    (allPrime : ∀ p∈ps,p.Prime) (sorted : ps.Pairwise (·<·)) (domain : Covered ps (m*(m+1)))
+    (checked : check k lo hi D (L.map c) (R.map c) ps=true) :
+    (m*(m+1)).primeFactors.card<k := by
+  have passed := checkWith_true (fun v => rejectRemaining ps k (v*(v+1))) L R S c
+    cover prime diag off value small root lower upper checked
+  exact rejectRemaining_sound ps (by positivity) allPrime sorted domain passed
+
+#print axioms checkWith_true
 #print axioms reject_class
 end WilsonPrefixKernel
