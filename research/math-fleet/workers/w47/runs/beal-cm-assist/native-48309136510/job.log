@@ -1,0 +1,833 @@
+﻿2026-12-09T13:15:49.8656866Z Current runner version: '2.338.2'
+2026-12-09T13:15:49.8679813Z ##[group]Runner Image Provisioner
+2026-12-09T13:15:49.8680452Z Hosted Compute Agent
+2026-12-09T13:15:49.8680897Z Version: 20261111.635
+2026-12-09T13:15:49.8681371Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T13:15:49.8682275Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T13:15:49.8682802Z Worker ID: {0ac4ebc8-9798-4ec0-9036-b0e36a522d06}
+2026-12-09T13:15:49.8683332Z Region: westus2
+2026-12-09T13:15:49.8683710Z Cloud: Azure
+2026-12-09T13:15:49.8684120Z ##[endgroup]
+2026-12-09T13:15:49.8685237Z ##[group]Operating System
+2026-12-09T13:15:49.8685722Z Microsoft Windows Server 2025
+2026-12-09T13:15:49.8686171Z 10.0.26100
+2026-12-09T13:15:49.8686542Z Datacenter
+2026-12-09T13:15:49.8686945Z ##[endgroup]
+2026-12-09T13:15:49.8687340Z ##[group]Runner Image
+2026-12-09T13:15:49.8687767Z Image: windows-2025-vs2026
+2026-12-09T13:15:49.8688218Z Version: 20261129.326.1
+2026-12-09T13:15:49.8689645Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T13:15:49.8690866Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-09T13:15:49.8691586Z ##[endgroup]
+2026-12-09T13:15:49.8692466Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T13:15:49.8693984Z Contents: read
+2026-12-09T13:15:49.8694504Z Metadata: read
+2026-12-09T13:15:49.8694981Z ##[endgroup]
+2026-12-09T13:15:49.8696749Z Secret source: Actions
+2026-12-09T13:15:49.8697502Z Cache mode: write
+2026-12-09T13:15:49.8698086Z Prepare workflow directory
+2026-12-09T13:15:49.9045047Z Prepare all required actions
+2026-12-09T13:15:49.9106034Z Getting action download info
+2026-12-09T13:15:50.3896086Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T13:15:50.5756653Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T13:15:50.6580597Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T13:15:51.0245785Z Complete job name: stock
+2026-12-09T13:15:51.2746260Z ##[group]Run git config --global core.autocrlf false
+2026-12-09T13:15:51.2747118Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T13:15:51.2747689Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T13:15:51.2748396Z [36;1mmkdir -p results[0m
+2026-12-09T13:15:51.3308436Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:15:51.3309417Z env:
+2026-12-09T13:15:51.3309749Z   PYTHONUTF8: 1
+2026-12-09T13:15:51.3310172Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:15:51.3310675Z ##[endgroup]
+2026-12-09T13:15:53.7440024Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-09T13:15:53.7440510Z with:
+2026-12-09T13:15:53.7440712Z   python-version: 3.12
+2026-12-09T13:15:53.7440919Z   check-latest: false
+2026-12-09T13:15:53.7443172Z   token: ***
+2026-12-09T13:15:53.7443367Z   update-environment: true
+2026-12-09T13:15:53.7443589Z   allow-prereleases: false
+2026-12-09T13:15:53.7443805Z   freethreaded: false
+2026-12-09T13:15:53.7443992Z env:
+2026-12-09T13:15:53.7444161Z   PYTHONUTF8: 1
+2026-12-09T13:15:53.7444390Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:15:53.7444656Z ##[endgroup]
+2026-12-09T13:15:53.9384675Z ##[group]Installed versions
+2026-12-09T13:15:53.9539963Z (node:2432) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:15:53.9540637Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:15:53.9541195Z Successfully set up CPython (3.12.10)
+2026-12-09T13:15:53.9541825Z ##[endgroup]
+2026-12-09T13:15:53.9905045Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:15:53.9906687Z with:
+2026-12-09T13:15:53.9906912Z   ref: 8eb33d7bd79fb37e43fbecb211f49ee8e46718d6
+2026-12-09T13:15:53.9907341Z   path: proof
+2026-12-09T13:15:53.9907542Z   persist-credentials: false
+2026-12-09T13:15:53.9907777Z   sparse-checkout-cone-mode: false
+2026-12-09T13:15:53.9908916Z   sparse-checkout: /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverBase.lean
+/research/math-fleet/workers/w9061636/lean/FiveOddDomain.lean
+/research/math-fleet/workers/w9061636/lean/FiveGenericOddPoints.lean
+/research/math-fleet/workers/w9061636/lean/FiveClassNorm.lean
+/research/math-fleet/workers/w9061636/lean/FiveGeometricPrimeNorm.lean
+
+2026-12-09T13:15:53.9910057Z   repository: tharunekam/math-work
+2026-12-09T13:15:53.9912217Z   token: ***
+2026-12-09T13:15:53.9912411Z   ssh-strict: true
+2026-12-09T13:15:53.9912605Z   ssh-user: git
+2026-12-09T13:15:53.9912787Z   clean: true
+2026-12-09T13:15:53.9913013Z   fetch-depth: 1
+2026-12-09T13:15:53.9913206Z   fetch-tags: false
+2026-12-09T13:15:53.9913403Z   show-progress: true
+2026-12-09T13:15:53.9913594Z   lfs: false
+2026-12-09T13:15:53.9913771Z   submodules: false
+2026-12-09T13:15:53.9913963Z   set-safe-directory: true
+2026-12-09T13:15:53.9914184Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:15:53.9914408Z env:
+2026-12-09T13:15:53.9914576Z   PYTHONUTF8: 1
+2026-12-09T13:15:53.9914815Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:15:53.9915178Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:15:53.9915572Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:15:53.9915958Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:15:53.9916306Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:15:53.9916643Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:15:53.9916922Z ##[endgroup]
+2026-12-09T13:15:54.0842984Z Syncing repository: tharunekam/math-work
+2026-12-09T13:15:54.0843625Z ##[group]Getting Git version info
+2026-12-09T13:15:54.0843935Z Working directory is 'D:\a\math-work\math-work\proof'
+2026-12-09T13:15:54.1389707Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:15:54.1760370Z git version 2.56.1.windows.1
+2026-12-09T13:15:54.1799020Z ##[endgroup]
+2026-12-09T13:15:54.1810621Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\bf9cb110-fe31-4651-87af-fd2d03a444dd\.gitconfig'
+2026-12-09T13:15:54.1827302Z Temporarily overriding HOME='D:\a\_temp\bf9cb110-fe31-4651-87af-fd2d03a444dd' before making global git config changes
+2026-12-09T13:15:54.1827989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:15:54.1836202Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T13:15:54.2154342Z ##[group]Initializing the repository
+2026-12-09T13:15:54.2162743Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\proof
+2026-12-09T13:15:54.2938871Z Initialized empty Git repository in D:/a/math-work/math-work/proof/.git/
+2026-12-09T13:15:54.2987440Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T13:15:54.4058534Z ##[endgroup]
+2026-12-09T13:15:54.4059023Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:15:54.4067337Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T13:15:54.4421806Z ##[endgroup]
+2026-12-09T13:15:54.4422281Z ##[group]Setting up auth
+2026-12-09T13:15:54.4434205Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:15:54.4773871Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:15:55.7607610Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:15:55.7921758Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:15:56.2620308Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:15:56.2947457Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:15:56.7691747Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T13:15:56.8020525Z ##[endgroup]
+2026-12-09T13:15:56.8021232Z ##[group]Fetching the repository
+2026-12-09T13:15:56.8031298Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 8eb33d7bd79fb37e43fbecb211f49ee8e46718d6
+2026-12-09T13:15:57.8022948Z From https://github.com/tharunekam/math-work
+2026-12-09T13:15:57.8023352Z  * branch            8eb33d7bd79fb37e43fbecb211f49ee8e46718d6 -> FETCH_HEAD
+2026-12-09T13:15:57.8061242Z ##[endgroup]
+2026-12-09T13:15:57.8061917Z ##[group]Determining the checkout info
+2026-12-09T13:15:57.8063197Z ##[endgroup]
+2026-12-09T13:15:57.8063708Z ##[group]Setting up sparse checkout
+2026-12-09T13:15:57.8076573Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T13:15:57.8407379Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T13:15:57.8736173Z .git/info/sparse-checkout
+2026-12-09T13:15:57.8780814Z ##[endgroup]
+2026-12-09T13:15:57.8781149Z ##[group]Checking out the ref
+2026-12-09T13:15:57.8788682Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 8eb33d7bd79fb37e43fbecb211f49ee8e46718d6
+2026-12-09T13:15:58.2899535Z Note: switching to '8eb33d7bd79fb37e43fbecb211f49ee8e46718d6'.
+2026-12-09T13:15:58.2902193Z 
+2026-12-09T13:15:58.2902502Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T13:15:58.2903094Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T13:15:58.2903679Z state without impacting any branches by switching back to a branch.
+2026-12-09T13:15:58.2904018Z 
+2026-12-09T13:15:58.2904218Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T13:15:58.2904701Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T13:15:58.2905041Z 
+2026-12-09T13:15:58.2905215Z   git switch -c <new-branch-name>
+2026-12-09T13:15:58.2905400Z 
+2026-12-09T13:15:58.2905527Z Or undo this operation with:
+2026-12-09T13:15:58.2905707Z 
+2026-12-09T13:15:58.2905844Z   git switch -
+2026-12-09T13:15:58.2906070Z 
+2026-12-09T13:15:58.2906306Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T13:15:58.2906691Z 
+2026-12-09T13:15:58.2907043Z HEAD is now at 8eb33d7 Beal CM: scope residue-degree hypotheses and pin five-module norm check; zero sorry
+2026-12-09T13:15:58.2968415Z ##[endgroup]
+2026-12-09T13:15:58.3364251Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T13:15:58.3676424Z 8eb33d7bd79fb37e43fbecb211f49ee8e46718d6
+2026-12-09T13:15:58.3716966Z ##[group]Removing auth
+2026-12-09T13:15:58.3724770Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:15:58.4032996Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:15:58.9108333Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:15:58.9393020Z http.https://github.com/.extraheader
+2026-12-09T13:15:58.9434823Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:15:58.9764205Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:15:59.4784376Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:15:59.5126319Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:15:59.9849404Z ##[endgroup]
+2026-12-09T13:16:00.0154891Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:16:00.0155225Z with:
+2026-12-09T13:16:00.0155432Z   repository: google-deepmind/formal-conjectures
+2026-12-09T13:16:00.0155678Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:16:00.0155876Z   path: formal
+2026-12-09T13:16:00.0156029Z   persist-credentials: false
+2026-12-09T13:16:00.0158103Z   token: ***
+2026-12-09T13:16:00.0158253Z   ssh-strict: true
+2026-12-09T13:16:00.0158402Z   ssh-user: git
+2026-12-09T13:16:00.0158536Z   clean: true
+2026-12-09T13:16:00.0158688Z   sparse-checkout-cone-mode: true
+2026-12-09T13:16:00.0158872Z   fetch-depth: 1
+2026-12-09T13:16:00.0159015Z   fetch-tags: false
+2026-12-09T13:16:00.0159166Z   show-progress: true
+2026-12-09T13:16:00.0159322Z   lfs: false
+2026-12-09T13:16:00.0159458Z   submodules: false
+2026-12-09T13:16:00.0159615Z   set-safe-directory: true
+2026-12-09T13:16:00.0159794Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:16:00.0159996Z env:
+2026-12-09T13:16:00.0160135Z   PYTHONUTF8: 1
+2026-12-09T13:16:00.0160325Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:16:00.0160795Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:00.0161137Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:16:00.0161477Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:00.0161781Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:00.0162072Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:00.0162306Z ##[endgroup]
+2026-12-09T13:16:00.1088244Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T13:16:00.1095546Z ##[group]Getting Git version info
+2026-12-09T13:16:00.1095918Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-09T13:16:00.1582258Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:16:00.1890197Z git version 2.56.1.windows.1
+2026-12-09T13:16:00.1933804Z ##[endgroup]
+2026-12-09T13:16:00.1944375Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\7a2e2fa8-ad7c-4799-9a8b-344f4f3cbd37\.gitconfig'
+2026-12-09T13:16:00.1962300Z Temporarily overriding HOME='D:\a\_temp\7a2e2fa8-ad7c-4799-9a8b-344f4f3cbd37' before making global git config changes
+2026-12-09T13:16:00.1962894Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:16:00.1970862Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T13:16:00.2301477Z ##[group]Initializing the repository
+2026-12-09T13:16:00.2310129Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-09T13:16:00.2666982Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-09T13:16:00.2710319Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:16:00.3041542Z ##[endgroup]
+2026-12-09T13:16:00.3041854Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:16:00.3050139Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T13:16:00.3393930Z ##[endgroup]
+2026-12-09T13:16:00.3394271Z ##[group]Setting up auth
+2026-12-09T13:16:00.3411391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:16:00.3862441Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:16:00.8833397Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:16:00.9160680Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:16:01.3899244Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:16:01.4222910Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:16:01.9284107Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T13:16:01.9602944Z ##[endgroup]
+2026-12-09T13:16:01.9603276Z ##[group]Fetching the repository
+2026-12-09T13:16:01.9613291Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:16:02.4192006Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:16:02.4192461Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T13:16:02.4229158Z ##[endgroup]
+2026-12-09T13:16:02.4229650Z ##[group]Determining the checkout info
+2026-12-09T13:16:02.4231430Z ##[endgroup]
+2026-12-09T13:16:02.4239296Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-09T13:16:02.4695912Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-09T13:16:02.5009862Z ##[group]Checking out the ref
+2026-12-09T13:16:02.5021019Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:16:03.0615682Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T13:16:03.0615986Z 
+2026-12-09T13:16:03.0616194Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T13:16:03.0616699Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T13:16:03.0617200Z state without impacting any branches by switching back to a branch.
+2026-12-09T13:16:03.0617479Z 
+2026-12-09T13:16:03.0617657Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T13:16:03.0618096Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T13:16:03.0618346Z 
+2026-12-09T13:16:03.0618460Z   git switch -c <new-branch-name>
+2026-12-09T13:16:03.0618630Z 
+2026-12-09T13:16:03.0618719Z Or undo this operation with:
+2026-12-09T13:16:03.0618882Z 
+2026-12-09T13:16:03.0618967Z   git switch -
+2026-12-09T13:16:03.0619099Z 
+2026-12-09T13:16:03.0619330Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T13:16:03.0619669Z 
+2026-12-09T13:16:03.0620064Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T13:16:03.0674170Z ##[endgroup]
+2026-12-09T13:16:03.1015042Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T13:16:03.1396049Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:16:03.1444469Z ##[group]Removing auth
+2026-12-09T13:16:03.1455143Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:16:03.1798830Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:16:03.7118188Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:16:03.7470360Z http.https://github.com/.extraheader
+2026-12-09T13:16:03.7521110Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:16:03.7959845Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:16:04.3846608Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:16:04.4187993Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:16:04.9207500Z ##[endgroup]
+2026-12-09T13:16:04.9488202Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-09T13:16:04.9488558Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-09T13:16:04.9489093Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-09T13:16:04.9489658Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-09T13:16:04.9490041Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-09T13:16:04.9490573Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-09T13:16:04.9491054Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-09T13:16:04.9491361Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-09T13:16:04.9492022Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-09T13:16:04.9492430Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-09T13:16:04.9492709Z [36;1m$compilerDirectory = Split-Path $compiler[0m
+2026-12-09T13:16:04.9493204Z [36;1m$compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-09T13:16:04.9493572Z [36;1m$version = (& $compiler --version | Out-String)[0m
+2026-12-09T13:16:04.9493865Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-09T13:16:04.9494312Z [36;1mif (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }[0m
+2026-12-09T13:16:04.9494756Z [36;1m$version | Set-Content results/lean-version.txt -Encoding utf8[0m
+2026-12-09T13:16:04.9495101Z [36;1m$digest | Set-Content results/lean-archive.sha256 -Encoding utf8[0m
+2026-12-09T13:16:04.9495370Z [36;1mRemove-Item lean.zip[0m
+2026-12-09T13:16:05.0023107Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T13:16:05.0023402Z env:
+2026-12-09T13:16:05.0023553Z   PYTHONUTF8: 1
+2026-12-09T13:16:05.0023750Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:16:05.0024058Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:05.0024417Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:16:05.0024758Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:05.0025068Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:05.0025363Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:05.0025599Z ##[endgroup]
+2026-12-09T13:16:05.6133409Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-09T13:16:05.6133973Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-09T13:16:05.6134262Z 
+2026-12-09T13:16:05.8010818Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:16:05.8011690Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:16:05.8012137Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:16:06.9118823Z 
+2026-12-09T13:16:07.9566598Z   0      0   0      0   0      0      0      0           00:01              0
+2026-12-09T13:16:08.9558324Z   9 803.4M   9 80.06M   0      0 33.73M      0   00:23   00:02   00:21 76.64M
+2026-12-09T13:16:09.9864060Z  23 803.4M  23 191.7M   0      0 56.84M      0   00:14   00:03   00:11 93.80M
+2026-12-09T13:16:10.9854181Z  37 803.4M  37 300.0M   0      0 68.14M      0   00:11   00:04   00:07 97.59M
+2026-12-09T13:16:12.0118763Z  51 803.4M  51 413.2M   0      0 76.50M      0   00:10   00:05   00:05 101.4M
+2026-12-09T13:16:13.0504851Z  64 803.4M  64 520.0M   0      0 80.89M      0   00:09   00:06   00:03 101.9M
+2026-12-09T13:16:14.0726115Z  78 803.4M  78 630.0M   0      0 84.37M      0   00:09   00:07   00:02 107.9M
+2026-12-09T13:16:14.6327231Z  92 803.4M  92 740.0M   0      0 87.17M      0   00:09   00:08   00:01 107.1M
+2026-12-09T13:16:14.6327817Z 100 803.4M 100 803.4M   0      0 88.78M      0   00:09   00:09         107.1M
+2026-12-09T13:16:14.6328935Z 100 803.4M 100 803.4M   0      0 88.78M      0   00:09   00:09         107.1M
+2026-12-09T13:16:14.6329640Z 100 803.4M 100 803.4M   0      0 88.77M      0   00:09   00:09         107.1M
+2026-12-09T13:16:40.4018785Z ##[group]Run set -euo pipefail
+2026-12-09T13:16:40.4019097Z [36;1mset -euo pipefail[0m
+2026-12-09T13:16:40.4019292Z [36;1mcd formal[0m
+2026-12-09T13:16:40.4019522Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T13:16:40.4019847Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-09T13:16:40.4020203Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-09T13:16:40.4020606Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-09T13:16:40.4022391Z [36;1mlake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.LinearAlgebra.Dimension.Free Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.RamificationInertia.Inertia Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-09T13:16:40.4023943Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-09T13:16:40.4024357Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T13:16:40.4024673Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-09T13:16:40.4024886Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-09T13:16:40.4025213Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-09T13:16:40.4025542Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-09T13:16:40.4025804Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-09T13:16:40.4026222Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T13:16:40.4026636Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-09T13:16:40.4026904Z [36;1mPY[0m
+2026-12-09T13:16:40.4039879Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:16:40.4040190Z env:
+2026-12-09T13:16:40.4040334Z   PYTHONUTF8: 1
+2026-12-09T13:16:40.4040704Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:16:40.4041007Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:40.4041367Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:16:40.4041711Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:40.4042021Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:40.4042625Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:16:40.4042923Z ##[endgroup]
+2026-12-09T13:16:40.8419322Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T13:18:08.5782912Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T13:18:09.7507791Z ##[group]Run set -euo pipefail
+2026-12-09T13:18:09.7508869Z [36;1mset -euo pipefail[0m
+2026-12-09T13:18:09.7509131Z [36;1mpython -X utf8 -I - <<'PY'[0m
+2026-12-09T13:18:09.7509468Z [36;1mimport hashlib, json, os, pathlib, re, shutil, subprocess, time[0m
+2026-12-09T13:18:09.7509817Z [36;1m[0m
+2026-12-09T13:18:09.7510022Z [36;1mbase = pathlib.Path.cwd()[0m
+2026-12-09T13:18:09.7510272Z [36;1mresults = base / "results"[0m
+2026-12-09T13:18:09.7510516Z [36;1mformal = base / "formal"[0m
+2026-12-09T13:18:09.7510840Z [36;1msource_commit = "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6"[0m
+2026-12-09T13:18:09.7511154Z [36;1mmodules = [[0m
+2026-12-09T13:18:09.7511365Z [36;1m  {[0m
+2026-12-09T13:18:09.7511586Z [36;1m    "module": "FiveDoubleCoverBase",[0m
+2026-12-09T13:18:09.7511856Z [36;1m    "bytes": 2266,[0m
+2026-12-09T13:18:09.7512129Z [36;1m    "git_blob": "5390b9d6c317eb3e8031030a70d7132dbf0892cb",[0m
+2026-12-09T13:18:09.7512643Z [36;1m    "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",[0m
+2026-12-09T13:18:09.7513020Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:18:09.7513264Z [36;1m    "audit_names": [[0m
+2026-12-09T13:18:09.7513513Z [36;1m      "doubleCoverMap_surjective",[0m
+2026-12-09T13:18:09.7513775Z [36;1m      "doubleCoverMap_kernel"[0m
+2026-12-09T13:18:09.7514012Z [36;1m    ][0m
+2026-12-09T13:18:09.7514213Z [36;1m  },[0m
+2026-12-09T13:18:09.7514402Z [36;1m  {[0m
+2026-12-09T13:18:09.7514621Z [36;1m    "module": "FiveOddDomain",[0m
+2026-12-09T13:18:09.7514872Z [36;1m    "bytes": 1205,[0m
+2026-12-09T13:18:09.7515232Z [36;1m    "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",[0m
+2026-12-09T13:18:09.7515717Z [36;1m    "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",[0m
+2026-12-09T13:18:09.7516087Z [36;1m    "expected_audits": 1,[0m
+2026-12-09T13:18:09.7516330Z [36;1m    "audit_names": [[0m
+2026-12-09T13:18:09.7516564Z [36;1m      "odd_chart_domain"[0m
+2026-12-09T13:18:09.7516797Z [36;1m    ][0m
+2026-12-09T13:18:09.7516995Z [36;1m  },[0m
+2026-12-09T13:18:09.7517215Z [36;1m  {[0m
+2026-12-09T13:18:09.7517430Z [36;1m    "module": "FiveGenericOddPoints",[0m
+2026-12-09T13:18:09.7517699Z [36;1m    "bytes": 4699,[0m
+2026-12-09T13:18:09.7517969Z [36;1m    "git_blob": "ddb9cbafed26dcb74cbf9c91f1f126bed269a703",[0m
+2026-12-09T13:18:09.7518383Z [36;1m    "sha256": "671c032ab7e683b2c87d066e77967b37dcf2900b9385d569d67f3e89228b1243",[0m
+2026-12-09T13:18:09.7518764Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:18:09.7519002Z [36;1m    "audit_names": [[0m
+2026-12-09T13:18:09.7519232Z [36;1m      "point_kernel",[0m
+2026-12-09T13:18:09.7519470Z [36;1m      "maximal_is_point"[0m
+2026-12-09T13:18:09.7519718Z [36;1m    ][0m
+2026-12-09T13:18:09.7519903Z [36;1m  },[0m
+2026-12-09T13:18:09.7520102Z [36;1m  {[0m
+2026-12-09T13:18:09.7520560Z [36;1m    "module": "FiveClassNorm",[0m
+2026-12-09T13:18:09.7520814Z [36;1m    "bytes": 5080,[0m
+2026-12-09T13:18:09.7521090Z [36;1m    "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",[0m
+2026-12-09T13:18:09.7521496Z [36;1m    "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",[0m
+2026-12-09T13:18:09.7522090Z [36;1m    "expected_audits": 7,[0m
+2026-12-09T13:18:09.7522336Z [36;1m    "audit_names": [[0m
+2026-12-09T13:18:09.7522568Z [36;1m      "nonzeroIdealNorm",[0m
+2026-12-09T13:18:09.7522839Z [36;1m      "class_norm_respects",[0m
+2026-12-09T13:18:09.7523081Z [36;1m      "classNorm",[0m
+2026-12-09T13:18:09.7523308Z [36;1m      "classNorm_integral",[0m
+2026-12-09T13:18:09.7523558Z [36;1m      "class_norm_extension",[0m
+2026-12-09T13:18:09.7523817Z [36;1m      "class_norm_integral_algEquiv",[0m
+2026-12-09T13:18:09.7524080Z [36;1m      "class_norm_tower"[0m
+2026-12-09T13:18:09.7524303Z [36;1m    ][0m
+2026-12-09T13:18:09.7524485Z [36;1m  },[0m
+2026-12-09T13:18:09.7524670Z [36;1m  {[0m
+2026-12-09T13:18:09.7526667Z [36;1m    "module": "FiveGeometricPrimeNorm",[0m
+2026-12-09T13:18:09.7527036Z [36;1m    "bytes": 3985,[0m
+2026-12-09T13:18:09.7527334Z [36;1m    "git_blob": "ca91b20d5dd95d2495ada016cb7a8666fea97081",[0m
+2026-12-09T13:18:09.7527753Z [36;1m    "sha256": "23f5bcac149ec85694fb78b6835b577037b4c93268d23ecb203852d1736187fa",[0m
+2026-12-09T13:18:09.7528124Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:18:09.7528368Z [36;1m    "audit_names": [[0m
+2026-12-09T13:18:09.7528691Z [36;1m      "geometric_prime_inertia_degree",[0m
+2026-12-09T13:18:09.7529015Z [36;1m      "geometric_prime_norm",[0m
+2026-12-09T13:18:09.7529278Z [36;1m      "geometric_evaluation_norm"[0m
+2026-12-09T13:18:09.7529527Z [36;1m    ][0m
+2026-12-09T13:18:09.7529719Z [36;1m  }[0m
+2026-12-09T13:18:09.7529913Z [36;1m][0m
+2026-12-09T13:18:09.7530133Z [36;1mactual_commit = subprocess.check_output([0m
+2026-12-09T13:18:09.7530503Z [36;1m    ["git", "-C", str(base / "proof"), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T13:18:09.7530921Z [36;1massert actual_commit == source_commit, (actual_commit, source_commit)[0m
+2026-12-09T13:18:09.7531438Z [36;1mlean = pathlib.Path(shutil.which("lean")).resolve()[0m
+2026-12-09T13:18:09.7531813Z [36;1mlake = lean.parent / "lake.exe"[0m
+2026-12-09T13:18:09.7532121Z [36;1massert lean.name.lower() == "lean.exe" and lake.is_file()[0m
+2026-12-09T13:18:09.7532526Z [36;1mversion = subprocess.check_output([str(lean), "--version"], text=True)[0m
+2026-12-09T13:18:09.7532933Z [36;1massert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version[0m
+2026-12-09T13:18:09.7533268Z [36;1massert "windows" in version.lower()[0m
+2026-12-09T13:18:09.7533647Z [36;1mcompiler = {"lean": str(lean), "lake": str(lake), "version": version,[0m
+2026-12-09T13:18:09.7534045Z [36;1m            "lean_sha256": hashlib.sha256(lean.read_bytes()).hexdigest(),[0m
+2026-12-09T13:18:09.7534453Z [36;1m            "lake_sha256": hashlib.sha256(lake.read_bytes()).hexdigest()}[0m
+2026-12-09T13:18:09.7534820Z [36;1m(results / "native-compiler.json").write_text([0m
+2026-12-09T13:18:09.7535143Z [36;1m    json.dumps(compiler, indent=2), encoding="utf-8")[0m
+2026-12-09T13:18:09.7535427Z [36;1m[0m
+2026-12-09T13:18:09.7535624Z [36;1mfailures = [][0m
+2026-12-09T13:18:09.7535849Z [36;1mfor row in modules:[0m
+2026-12-09T13:18:09.7536083Z [36;1m    module = row["module"][0m
+2026-12-09T13:18:09.7536345Z [36;1m    expected_blob = row["git_blob"][0m
+2026-12-09T13:18:09.7536613Z [36;1m    expected_sha = row["sha256"][0m
+2026-12-09T13:18:09.7536926Z [36;1m    expected_audits = row["expected_audits"][0m
+2026-12-09T13:18:09.7537291Z [36;1m    source_path = base / "proof" / os.environ["SOURCE_DIR"] / (module + ".lean")[0m
+2026-12-09T13:18:09.7537649Z [36;1m    data = source_path.read_bytes()[0m
+2026-12-09T13:18:09.7538023Z [36;1m    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()[0m
+2026-12-09T13:18:09.7538384Z [36;1m    assert blob == expected_blob[0m
+2026-12-09T13:18:09.7538795Z [36;1m    assert hashlib.sha256(data).hexdigest() == expected_sha[0m
+2026-12-09T13:18:09.7539196Z [36;1m    assert not re.search(rb"\b(?:sorry|admit|axiom|unsafe)\b", data)[0m
+2026-12-09T13:18:09.7540211Z [36;1m    assert data.count(b"#print axioms ") == expected_audits[0m
+2026-12-09T13:18:09.7540801Z [36;1m    assert not re.search(rb"(?m)^\s*(?:module|public import|public section)\b", data)[0m
+2026-12-09T13:18:09.7541234Z [36;1m    (formal / (module + ".lean")).write_bytes(data)[0m
+2026-12-09T13:18:09.7541549Z [36;1m    (results / (module + ".lean")).write_bytes(data)[0m
+2026-12-09T13:18:09.7541823Z [36;1m[0m
+2026-12-09T13:18:09.7542107Z [36;1m    output = pathlib.Path(".lake/build/lib/lean") / (module + ".olean")[0m
+2026-12-09T13:18:09.7542495Z [36;1m    (formal / output).parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-09T13:18:09.7542881Z [36;1m    command = [str(lake), "env", str(lean), "-j2", "-M7500",[0m
+2026-12-09T13:18:09.7543621Z [36;1m               "-DwarningAsError=true", "-o", str(output), module + ".lean"][0m
+2026-12-09T13:18:09.7543975Z [36;1m    started = time.monotonic()[0m
+2026-12-09T13:18:09.7544329Z [36;1m    process = subprocess.Popen(command, cwd=formal, stdout=subprocess.PIPE,[0m
+2026-12-09T13:18:09.7544716Z [36;1m                               stderr=subprocess.STDOUT)[0m
+2026-12-09T13:18:09.7544994Z [36;1m    harness_exit = None[0m
+2026-12-09T13:18:09.7545220Z [36;1m    try:[0m
+2026-12-09T13:18:09.7545459Z [36;1m        stdout, _ = process.communicate(timeout=240)[0m
+2026-12-09T13:18:09.7545794Z [36;1m    except subprocess.TimeoutExpired:[0m
+2026-12-09T13:18:09.7546131Z [36;1m        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],[0m
+2026-12-09T13:18:09.7546546Z [36;1m                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)[0m
+2026-12-09T13:18:09.7546895Z [36;1m        stdout, _ = process.communicate(timeout=30)[0m
+2026-12-09T13:18:09.7547202Z [36;1m        harness_exit = 124[0m
+2026-12-09T13:18:09.7547473Z [36;1m    log = stdout.decode("utf-8", errors="replace")[0m
+2026-12-09T13:18:09.7547788Z [36;1m    (results / (module + ".log")).write_bytes(stdout)[0m
+2026-12-09T13:18:09.7548078Z [36;1m    reports = re.findall([0m
+2026-12-09T13:18:09.7548429Z [36;1m        r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",[0m
+2026-12-09T13:18:09.7548786Z [36;1m        log, re.DOTALL)[0m
+2026-12-09T13:18:09.7549054Z [36;1m    used = {entry.strip() for group in reports[0m
+2026-12-09T13:18:09.7549376Z [36;1m            for entry in group.split(",") if entry.strip()}[0m
+2026-12-09T13:18:09.7549758Z [36;1m    approved = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-12-09T13:18:09.7550073Z [36;1m    identities = re.findall([0m
+2026-12-09T13:18:09.7550435Z [36;1m        r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms|required no axioms)",[0m
+2026-12-09T13:18:09.7550805Z [36;1m        log)[0m
+2026-12-09T13:18:09.7551082Z [36;1m    identity_matches = {name: [actual for actual in identities[0m
+2026-12-09T13:18:09.7551557Z [36;1m                              if actual == name or actual.endswith("." + name)][0m
+2026-12-09T13:18:09.7551945Z [36;1m                        for name in row["audit_names"]}[0m
+2026-12-09T13:18:09.7552303Z [36;1m    exact_identities = (len(identities) == expected_audits and[0m
+2026-12-09T13:18:09.7552693Z [36;1m                        all(len(matches) == 1 for matches in identity_matches.values()))[0m
+2026-12-09T13:18:09.7553109Z [36;1m    accepted = (process.returncode == 0 and harness_exit is None and[0m
+2026-12-09T13:18:09.7553541Z [36;1m                len(reports) == expected_audits and used <= approved and exact_identities)[0m
+2026-12-09T13:18:09.7553958Z [36;1m    receipt = {"module": module, "source_commit": source_commit,[0m
+2026-12-09T13:18:09.7554339Z [36;1m               "git_blob": blob, "sha256": expected_sha, "command": command,[0m
+2026-12-09T13:18:09.7554665Z [36;1m               "lean_version": version,[0m
+2026-12-09T13:18:09.7555046Z [36;1m               "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",[0m
+2026-12-09T13:18:09.7555598Z [36;1m               "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",[0m
+2026-12-09T13:18:09.7556016Z [36;1m               "native_exit": process.returncode, "harness_exit": harness_exit,[0m
+2026-12-09T13:18:09.7556420Z [36;1m               "seconds": round(time.monotonic() - started, 3),[0m
+2026-12-09T13:18:09.7556850Z [36;1m               "stdout": log, "expected_audits": expected_audits, "observed_audits": len(reports),[0m
+2026-12-09T13:18:09.7557321Z [36;1m               "used_axioms": sorted(used), "audit_identity_matches": identity_matches,[0m
+2026-12-09T13:18:09.7557708Z [36;1m               "accepted": accepted}[0m
+2026-12-09T13:18:09.7557968Z [36;1m    if accepted:[0m
+2026-12-09T13:18:09.7558272Z [36;1m        compiled = results / "compiled"[0m
+2026-12-09T13:18:09.7558547Z [36;1m        compiled.mkdir(exist_ok=True)[0m
+2026-12-09T13:18:09.7558803Z [36;1m        files = [][0m
+2026-12-09T13:18:09.7559102Z [36;1m        for file in sorted((formal / output.parent).glob(module + ".*")):[0m
+2026-12-09T13:18:09.7559432Z [36;1m            if file.is_file():[0m
+2026-12-09T13:18:09.7559709Z [36;1m                copied = compiled / file.name[0m
+2026-12-09T13:18:09.7560003Z [36;1m                copied.write_bytes(file.read_bytes())[0m
+2026-12-09T13:18:09.7560564Z [36;1m                files.append({"name": copied.name, "bytes": copied.stat().st_size,[0m
+2026-12-09T13:18:09.7560998Z [36;1m                              "sha256": hashlib.sha256(copied.read_bytes()).hexdigest()})[0m
+2026-12-09T13:18:09.7561408Z [36;1m        assert any(entry["name"] == module + ".olean" for entry in files)[0m
+2026-12-09T13:18:09.7561752Z [36;1m        receipt["compiled_files"] = files[0m
+2026-12-09T13:18:09.7562068Z [36;1m    (results / (module + ".receipt.json")).write_text([0m
+2026-12-09T13:18:09.7562403Z [36;1m        json.dumps(receipt, indent=2), encoding="utf-8")[0m
+2026-12-09T13:18:09.7562739Z [36;1m    print(json.dumps(receipt, indent=2), flush=True)[0m
+2026-12-09T13:18:09.7563062Z [36;1m    if not accepted:[0m
+2026-12-09T13:18:09.7563297Z [36;1m        failures.append(module)[0m
+2026-12-09T13:18:09.7563533Z [36;1m[0m
+2026-12-09T13:18:09.7563803Z [36;1msummary = {"source_commit": source_commit, "modules": len(modules),[0m
+2026-12-09T13:18:09.7564212Z [36;1m           "expected_audits": sum(row["expected_audits"] for row in modules),[0m
+2026-12-09T13:18:09.7564598Z [36;1m           "failed_modules": failures, "accepted": not failures}[0m
+2026-12-09T13:18:09.7565016Z [36;1m(results / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")[0m
+2026-12-09T13:18:09.7565421Z [36;1mprint(json.dumps(summary, indent=2), flush=True)[0m
+2026-12-09T13:18:09.7565728Z [36;1mif failures:[0m
+2026-12-09T13:18:09.7565948Z [36;1m    raise SystemExit(1)[0m
+2026-12-09T13:18:09.7566173Z [36;1mPY[0m
+2026-12-09T13:18:09.7579652Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:18:09.7580018Z env:
+2026-12-09T13:18:09.7580219Z   PYTHONUTF8: 1
+2026-12-09T13:18:09.7580470Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:18:09.7581070Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:09.7581473Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:18:09.7581869Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:09.7582238Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:09.7582621Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:09.7582917Z ##[endgroup]
+2026-12-09T13:18:23.8896697Z {
+2026-12-09T13:18:23.8897234Z   "module": "FiveDoubleCoverBase",
+2026-12-09T13:18:23.8897763Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:18:23.8898267Z   "git_blob": "5390b9d6c317eb3e8031030a70d7132dbf0892cb",
+2026-12-09T13:18:23.8899186Z   "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",
+2026-12-09T13:18:23.8899712Z   "command": [
+2026-12-09T13:18:23.8900161Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:18:23.8900696Z     "env",
+2026-12-09T13:18:23.8901110Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:18:23.8901619Z     "-j2",
+2026-12-09T13:18:23.8901885Z     "-M7500",
+2026-12-09T13:18:23.8902180Z     "-DwarningAsError=true",
+2026-12-09T13:18:23.8902805Z     "-o",
+2026-12-09T13:18:23.8903145Z     ".lake\\build\\lib\\lean\\FiveDoubleCoverBase.olean",
+2026-12-09T13:18:23.8903590Z     "FiveDoubleCoverBase.lean"
+2026-12-09T13:18:23.8903913Z   ],
+2026-12-09T13:18:23.8904732Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:18:23.8905544Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:18:23.8906179Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:18:23.8906605Z   "native_exit": 0,
+2026-12-09T13:18:23.8906886Z   "harness_exit": null,
+2026-12-09T13:18:23.8907167Z   "seconds": 12.156,
+2026-12-09T13:18:23.8908340Z   "stdout": "'BealCM.FiveFibre.IntegralTower.doubleCoverMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.IntegralTower.doubleCoverMap_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:18:23.8909600Z   "expected_audits": 2,
+2026-12-09T13:18:23.8909920Z   "observed_audits": 2,
+2026-12-09T13:18:23.8910212Z   "used_axioms": [
+2026-12-09T13:18:23.8910503Z     "Classical.choice",
+2026-12-09T13:18:23.8910820Z     "Quot.sound",
+2026-12-09T13:18:23.8911125Z     "propext"
+2026-12-09T13:18:23.8911386Z   ],
+2026-12-09T13:18:23.8911653Z   "audit_identity_matches": {
+2026-12-09T13:18:23.8911984Z     "doubleCoverMap_surjective": [
+2026-12-09T13:18:23.8912408Z       "BealCM.FiveFibre.IntegralTower.doubleCoverMap_surjective"
+2026-12-09T13:18:23.8912859Z     ],
+2026-12-09T13:18:23.8913145Z     "doubleCoverMap_kernel": [
+2026-12-09T13:18:23.8913534Z       "BealCM.FiveFibre.IntegralTower.doubleCoverMap_kernel"
+2026-12-09T13:18:23.8913934Z     ]
+2026-12-09T13:18:23.8914156Z   },
+2026-12-09T13:18:23.8914429Z   "accepted": true,
+2026-12-09T13:18:23.8914688Z   "compiled_files": [
+2026-12-09T13:18:23.8915043Z     {
+2026-12-09T13:18:23.8915375Z       "name": "FiveDoubleCoverBase.olean",
+2026-12-09T13:18:23.8915828Z       "bytes": 129504,
+2026-12-09T13:18:23.8916345Z       "sha256": "fed9f0792cefe4b42a61511586cdd58e2f144cbd7aec9d83fa3f046267f05e36"
+2026-12-09T13:18:23.8916924Z     }
+2026-12-09T13:18:23.8917222Z   ]
+2026-12-09T13:18:23.9019647Z }
+2026-12-09T13:18:35.9853993Z {
+2026-12-09T13:18:35.9854380Z   "module": "FiveOddDomain",
+2026-12-09T13:18:35.9854727Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:18:35.9855060Z   "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",
+2026-12-09T13:18:35.9855461Z   "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",
+2026-12-09T13:18:35.9855793Z   "command": [
+2026-12-09T13:18:35.9856089Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:18:35.9856426Z     "env",
+2026-12-09T13:18:35.9856690Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:18:35.9856996Z     "-j2",
+2026-12-09T13:18:35.9857173Z     "-M7500",
+2026-12-09T13:18:35.9857359Z     "-DwarningAsError=true",
+2026-12-09T13:18:35.9857589Z     "-o",
+2026-12-09T13:18:35.9857863Z     ".lake\\build\\lib\\lean\\FiveOddDomain.olean",
+2026-12-09T13:18:35.9858126Z     "FiveOddDomain.lean"
+2026-12-09T13:18:35.9858335Z   ],
+2026-12-09T13:18:35.9858731Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:18:35.9859239Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:18:35.9860006Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:18:35.9860339Z   "native_exit": 0,
+2026-12-09T13:18:35.9860542Z   "harness_exit": null,
+2026-12-09T13:18:35.9860748Z   "seconds": 12.094,
+2026-12-09T13:18:35.9861169Z   "stdout": "'BealCM.FiveFibre.FormalPicard.odd_chart_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:18:35.9861809Z   "expected_audits": 1,
+2026-12-09T13:18:35.9862018Z   "observed_audits": 1,
+2026-12-09T13:18:35.9862225Z   "used_axioms": [
+2026-12-09T13:18:35.9862432Z     "Classical.choice",
+2026-12-09T13:18:35.9862628Z     "Quot.sound",
+2026-12-09T13:18:35.9862799Z     "propext"
+2026-12-09T13:18:35.9863733Z   ],
+2026-12-09T13:18:35.9863942Z   "audit_identity_matches": {
+2026-12-09T13:18:35.9864167Z     "odd_chart_domain": [
+2026-12-09T13:18:35.9864397Z       "BealCM.FiveFibre.FormalPicard.odd_chart_domain"
+2026-12-09T13:18:35.9864703Z     ]
+2026-12-09T13:18:35.9864896Z   },
+2026-12-09T13:18:35.9865077Z   "accepted": true,
+2026-12-09T13:18:35.9865273Z   "compiled_files": [
+2026-12-09T13:18:35.9865462Z     {
+2026-12-09T13:18:35.9865647Z       "name": "FiveOddDomain.olean",
+2026-12-09T13:18:35.9865878Z       "bytes": 126408,
+2026-12-09T13:18:35.9866173Z       "sha256": "a4a1f48bb093951c5f35fb29973b959d80ea8b67d8273aee31ec2c6b086e8209"
+2026-12-09T13:18:35.9866480Z     }
+2026-12-09T13:18:35.9866647Z   ]
+2026-12-09T13:18:35.9866816Z }
+2026-12-09T13:18:49.2231984Z {
+2026-12-09T13:18:49.2232274Z   "module": "FiveGenericOddPoints",
+2026-12-09T13:18:49.2232642Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:18:49.2233042Z   "git_blob": "ddb9cbafed26dcb74cbf9c91f1f126bed269a703",
+2026-12-09T13:18:49.2233433Z   "sha256": "671c032ab7e683b2c87d066e77967b37dcf2900b9385d569d67f3e89228b1243",
+2026-12-09T13:18:49.2233802Z   "command": [
+2026-12-09T13:18:49.2234103Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:18:49.2234447Z     "env",
+2026-12-09T13:18:49.2234722Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:18:49.2235036Z     "-j2",
+2026-12-09T13:18:49.2235221Z     "-M7500",
+2026-12-09T13:18:49.2235450Z     "-DwarningAsError=true",
+2026-12-09T13:18:49.2235638Z     "-o",
+2026-12-09T13:18:49.2235825Z     ".lake\\build\\lib\\lean\\FiveGenericOddPoints.olean",
+2026-12-09T13:18:49.2236109Z     "FiveGenericOddPoints.lean"
+2026-12-09T13:18:49.2236531Z   ],
+2026-12-09T13:18:49.2236927Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:18:49.2237430Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:18:49.2237772Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:18:49.2238069Z   "native_exit": 0,
+2026-12-09T13:18:49.2238269Z   "harness_exit": null,
+2026-12-09T13:18:49.2238472Z   "seconds": 13.234,
+2026-12-09T13:18:49.2239158Z   "stdout": "'BealCM.FiveFibre.GeometricOdd.point_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.maximal_is_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:18:49.2239905Z   "expected_audits": 2,
+2026-12-09T13:18:49.2240109Z   "observed_audits": 2,
+2026-12-09T13:18:49.2240308Z   "used_axioms": [
+2026-12-09T13:18:49.2240505Z     "Classical.choice",
+2026-12-09T13:18:49.2240701Z     "Quot.sound",
+2026-12-09T13:18:49.2240885Z     "propext"
+2026-12-09T13:18:49.2241061Z   ],
+2026-12-09T13:18:49.2241242Z   "audit_identity_matches": {
+2026-12-09T13:18:49.2241460Z     "point_kernel": [
+2026-12-09T13:18:49.2241708Z       "BealCM.FiveFibre.GeometricOdd.point_kernel"
+2026-12-09T13:18:49.2241954Z     ],
+2026-12-09T13:18:49.2242097Z     "maximal_is_point": [
+2026-12-09T13:18:49.2242357Z       "BealCM.FiveFibre.GeometricOdd.maximal_is_point"
+2026-12-09T13:18:49.2242907Z     ]
+2026-12-09T13:18:49.2243090Z   },
+2026-12-09T13:18:49.2243279Z   "accepted": true,
+2026-12-09T13:18:49.2243477Z   "compiled_files": [
+2026-12-09T13:18:49.2243662Z     {
+2026-12-09T13:18:49.2243845Z       "name": "FiveGenericOddPoints.olean",
+2026-12-09T13:18:49.2244091Z       "bytes": 446496,
+2026-12-09T13:18:49.2244389Z       "sha256": "751c3f25b2e05b3ff60fa0b8c5ebdc48470a887404edf50cf8762aa8547fb849"
+2026-12-09T13:18:49.2244721Z     }
+2026-12-09T13:18:49.2244890Z   ]
+2026-12-09T13:18:49.2245085Z }
+2026-12-09T13:19:00.2820541Z {
+2026-12-09T13:19:00.2820809Z   "module": "FiveClassNorm",
+2026-12-09T13:19:00.2821153Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:19:00.2821770Z   "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",
+2026-12-09T13:19:00.2822453Z   "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",
+2026-12-09T13:19:00.2822808Z   "command": [
+2026-12-09T13:19:00.2823106Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:19:00.2823462Z     "env",
+2026-12-09T13:19:00.2823690Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:19:00.2823955Z     "-j2",
+2026-12-09T13:19:00.2824084Z     "-M7500",
+2026-12-09T13:19:00.2824267Z     "-DwarningAsError=true",
+2026-12-09T13:19:00.2824487Z     "-o",
+2026-12-09T13:19:00.2824704Z     ".lake\\build\\lib\\lean\\FiveClassNorm.olean",
+2026-12-09T13:19:00.2825002Z     "FiveClassNorm.lean"
+2026-12-09T13:19:00.2825215Z   ],
+2026-12-09T13:19:00.2825602Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:19:00.2826111Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:19:00.2826489Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:19:00.2826793Z   "native_exit": 0,
+2026-12-09T13:19:00.2827007Z   "harness_exit": null,
+2026-12-09T13:19:00.2827213Z   "seconds": 11.047,
+2026-12-09T13:19:00.2829054Z   "stdout": "'BealCM.FiveFibre.nonzeroIdealNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_respects' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.classNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.classNorm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_integral_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_tower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:19:00.2830908Z   "expected_audits": 7,
+2026-12-09T13:19:00.2831113Z   "observed_audits": 7,
+2026-12-09T13:19:00.2831303Z   "used_axioms": [
+2026-12-09T13:19:00.2831502Z     "Classical.choice",
+2026-12-09T13:19:00.2831716Z     "Quot.sound",
+2026-12-09T13:19:00.2831896Z     "propext"
+2026-12-09T13:19:00.2832066Z   ],
+2026-12-09T13:19:00.2832209Z   "audit_identity_matches": {
+2026-12-09T13:19:00.2832393Z     "nonzeroIdealNorm": [
+2026-12-09T13:19:00.2832581Z       "BealCM.FiveFibre.nonzeroIdealNorm"
+2026-12-09T13:19:00.2832778Z     ],
+2026-12-09T13:19:00.2832919Z     "class_norm_respects": [
+2026-12-09T13:19:00.2833117Z       "BealCM.FiveFibre.class_norm_respects"
+2026-12-09T13:19:00.2833313Z     ],
+2026-12-09T13:19:00.2833444Z     "classNorm": [
+2026-12-09T13:19:00.2833607Z       "BealCM.FiveFibre.classNorm"
+2026-12-09T13:19:00.2833794Z     ],
+2026-12-09T13:19:00.2833926Z     "classNorm_integral": [
+2026-12-09T13:19:00.2834241Z       "BealCM.FiveFibre.classNorm_integral"
+2026-12-09T13:19:00.2834445Z     ],
+2026-12-09T13:19:00.2834587Z     "class_norm_extension": [
+2026-12-09T13:19:00.2834778Z       "BealCM.FiveFibre.class_norm_extension"
+2026-12-09T13:19:00.2834971Z     ],
+2026-12-09T13:19:00.2835286Z     "class_norm_integral_algEquiv": [
+2026-12-09T13:19:00.2835512Z       "BealCM.FiveFibre.class_norm_integral_algEquiv"
+2026-12-09T13:19:00.2835725Z     ],
+2026-12-09T13:19:00.2835857Z     "class_norm_tower": [
+2026-12-09T13:19:00.2836041Z       "BealCM.FiveFibre.class_norm_tower"
+2026-12-09T13:19:00.2836230Z     ]
+2026-12-09T13:19:00.2836353Z   },
+2026-12-09T13:19:00.2836486Z   "accepted": true,
+2026-12-09T13:19:00.2836640Z   "compiled_files": [
+2026-12-09T13:19:00.2836780Z     {
+2026-12-09T13:19:00.2836920Z       "name": "FiveClassNorm.olean",
+2026-12-09T13:19:00.2837103Z       "bytes": 318328,
+2026-12-09T13:19:00.2837351Z       "sha256": "3127c966b96f2af20098e132ab274b8750ec725703c0a0b7295be8ca8c56cf80"
+2026-12-09T13:19:00.2837629Z     }
+2026-12-09T13:19:00.2837833Z   ]
+2026-12-09T13:19:00.2837964Z }
+2026-12-09T13:19:12.6082563Z {
+2026-12-09T13:19:12.6082901Z   "module": "FiveGeometricPrimeNorm",
+2026-12-09T13:19:12.6083311Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:19:12.6083781Z   "git_blob": "ca91b20d5dd95d2495ada016cb7a8666fea97081",
+2026-12-09T13:19:12.6084274Z   "sha256": "23f5bcac149ec85694fb78b6835b577037b4c93268d23ecb203852d1736187fa",
+2026-12-09T13:19:12.6084735Z   "command": [
+2026-12-09T13:19:12.6085047Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:19:12.6085422Z     "env",
+2026-12-09T13:19:12.6085762Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:19:12.6086121Z     "-j2",
+2026-12-09T13:19:12.6086312Z     "-M7500",
+2026-12-09T13:19:12.6086533Z     "-DwarningAsError=true",
+2026-12-09T13:19:12.6086782Z     "-o",
+2026-12-09T13:19:12.6087070Z     ".lake\\build\\lib\\lean\\FiveGeometricPrimeNorm.olean",
+2026-12-09T13:19:12.6087439Z     "FiveGeometricPrimeNorm.lean"
+2026-12-09T13:19:12.6087623Z   ],
+2026-12-09T13:19:12.6087963Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:19:12.6088429Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:19:12.6088767Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:19:12.6089006Z   "native_exit": 1,
+2026-12-09T13:19:12.6089167Z   "harness_exit": null,
+2026-12-09T13:19:12.6089327Z   "seconds": 12.328,
+2026-12-09T13:19:12.6100367Z   "stdout": "FiveGeometricPrimeNorm.lean:27:28: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:28:65: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:29:23: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:30:44: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:31:50: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:37:44: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:22:26: error: unsolved goals\ncase refine_1\nR : Type u_2\nS : Type u_3\ninst\u271d\u2074 : CommRing R\ninst\u271d\u00b3 : CommRing S\ninst\u271d\u00b2 : Algebra R S\ninst\u271d\u00b9 : Module.Finite R S\nM : Ideal S\ninst\u271d : M.IsMaximal\np : Ideal R := \u22ef\nthis\u271d\u00b3 : p.IsMaximal\nthis\u271d\u00b2 : Field (R \u29f8 p) := \u22ef\nthis\u271d\u00b9 : Field (S \u29f8 M) := \u22ef\nthis\u271d : sorry\nthis : sorry\n\u22a2 Field sorry\n\ncase refine_2\nR : Type u_2\nS : Type u_3\ninst\u271d\u2074 : CommRing R\ninst\u271d\u00b3 : CommRing S\ninst\u271d\u00b2 : Algebra R S\ninst\u271d\u00b9 : Module.Finite R S\nM : Ideal S\ninst\u271d : M.IsMaximal\np : Ideal R := \u22ef\nthis\u271d\u00b3 : p.IsMaximal\nthis\u271d\u00b2 : Field (R \u29f8 p) := \u22ef\nthis\u271d\u00b9 : Field (S \u29f8 M) := \u22ef\nthis\u271d : sorry\nthis : sorry\n\u22a2 Algebra sorry (S \u29f8 M)\nFiveGeometricPrimeNorm.lean:21:0: error: automatically included section variable(s) unused in theorem `BealCM.FiveFibre.ProjectiveCorrespondence.geometric_prime_inertia_degree`:\n  [Module.Finite R S]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Module.Finite R S] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFiveGeometricPrimeNorm.lean:57:35: error(lean.unknownIdentifier): Unknown identifier `k`\nFiveGeometricPrimeNorm.lean:55:37: error: unsolved goals\nR : Type u_2\nS : Type u_3\ninst\u271d\u2078 : CommRing R\ninst\u271d\u2077 : CommRing S\ninst\u271d\u2076 : Algebra R S\ninst\u271d\u2075 : Module.Finite R S\ninst\u271d\u2074 : IsDedekindDomain R\ninst\u271d\u00b3 : IsDedekindDomain S\ninst\u271d\u00b2 : Module.IsTorsionFree R S\ninst\u271d\u00b9 : PerfectField (FractionRing R)\nM : Ideal S\ninst\u271d : M.IsMaximal\n\u22a2 Ideal.under R M ^ M.inertiaDeg R = Ideal.under R M\nFiveGeometricPrimeNorm.lean:83:45: error: Application type mismatch: The argument\n  S\nhas type\n  Type u_2\nof sort `Type (u_2 + 1)` but is expected to have type\n  Ideal (doubleCover P)\nof sort `Type u_1` in the application\n  @geometric_prime_norm k (doubleCover P) ?m.131 ?m.132 ?m.133 ?m.134 ?m.135 ?m.136 ?m.137 ?m.138 S\nFiveGeometricPrimeNorm.lean:78:81: error: unsolved goals\nk : Type u_1\nS : Type u_2\ninst\u271d\u00b9\u2070 : Field k\ninst\u271d\u2079 : IsAlgClosed k\ninst\u271d\u2078 : CommRing S\ninst\u271d\u2077 : IsDedekindDomain S\nP : k[X]\ninst\u271d\u2076 : IsDedekindDomain (doubleCover P)\ninst\u271d\u2075 : Algebra k S\ninst\u271d\u2074 : Algebra (doubleCover P) S\ninst\u271d\u00b3 : IsScalarTower k (doubleCover P) S\ninst\u271d\u00b2 : Module.Finite (doubleCover P) S\ninst\u271d\u00b9 : Module.IsTorsionFree (doubleCover P) S\ninst\u271d : PerfectField (FractionRing (doubleCover P))\nevaluation : S \u2192+* k\nsurjective : Function.Surjective \u21d1evaluation\nu v : k\npoint : v ^ 2 = eval u P\ncompatible : evaluation.comp (algebraMap (doubleCover P) S) = evalPoint P u v point\nthis\u271d : Algebra.FiniteType k (doubleCover P)\nthis : (RingHom.ker evaluation).IsMaximal\n\u22a2 (Ideal.relNorm (doubleCover P)) (RingHom.ker evaluation) = pointIdeal P u v\n'BealCM.FiveFibre.ProjectiveCorrespondence.geometric_prime_inertia_degree' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.geometric_prime_norm' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.geometric_evaluation_norm' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:19:12.6114719Z   "expected_audits": 3,
+2026-12-09T13:19:12.6114914Z   "observed_audits": 3,
+2026-12-09T13:19:12.6115075Z   "used_axioms": [
+2026-12-09T13:19:12.6115229Z     "Classical.choice",
+2026-12-09T13:19:12.6115401Z     "Quot.sound",
+2026-12-09T13:19:12.6115549Z     "propext",
+2026-12-09T13:19:12.6115693Z     "sorryAx"
+2026-12-09T13:19:12.6115827Z   ],
+2026-12-09T13:19:12.6115971Z   "audit_identity_matches": {
+2026-12-09T13:19:12.6116171Z     "geometric_prime_inertia_degree": [
+2026-12-09T13:19:12.6116487Z       "BealCM.FiveFibre.ProjectiveCorrespondence.geometric_prime_inertia_degree"
+2026-12-09T13:19:12.6116789Z     ],
+2026-12-09T13:19:12.6116932Z     "geometric_prime_norm": [
+2026-12-09T13:19:12.6117192Z       "BealCM.FiveFibre.ProjectiveCorrespondence.geometric_prime_norm"
+2026-12-09T13:19:12.6117460Z     ],
+2026-12-09T13:19:12.6117608Z     "geometric_evaluation_norm": [
+2026-12-09T13:19:12.6117890Z       "BealCM.FiveFibre.ProjectiveCorrespondence.geometric_evaluation_norm"
+2026-12-09T13:19:12.6118173Z     ]
+2026-12-09T13:19:12.6118300Z   },
+2026-12-09T13:19:12.6118431Z   "accepted": false
+2026-12-09T13:19:12.6118579Z }
+2026-12-09T13:19:12.6118700Z {
+2026-12-09T13:19:12.6118882Z   "source_commit": "8eb33d7bd79fb37e43fbecb211f49ee8e46718d6",
+2026-12-09T13:19:12.6119403Z   "modules": 5,
+2026-12-09T13:19:12.6119559Z   "expected_audits": 15,
+2026-12-09T13:19:12.6119722Z   "failed_modules": [
+2026-12-09T13:19:12.6119893Z     "FiveGeometricPrimeNorm"
+2026-12-09T13:19:12.6120297Z   ],
+2026-12-09T13:19:12.6120473Z   "accepted": false
+2026-12-09T13:19:12.6120616Z }
+2026-12-09T13:19:12.6230768Z ##[error]Process completed with exit code 1.
+2026-12-09T13:19:12.6401289Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T13:19:12.6401658Z with:
+2026-12-09T13:19:12.6401935Z   name: w47-beal-geometric-prime-norm-f317f0b2ddc2fc9405a1103685b1ad3a1ae0d031
+2026-12-09T13:19:12.6402251Z   path: results/
+2026-12-09T13:19:12.6402409Z   if-no-files-found: error
+2026-12-09T13:19:12.6402577Z   retention-days: 30
+2026-12-09T13:19:12.6402738Z   compression-level: 6
+2026-12-09T13:19:12.6402897Z   overwrite: false
+2026-12-09T13:19:12.6403064Z   include-hidden-files: false
+2026-12-09T13:19:12.6403234Z env:
+2026-12-09T13:19:12.6403362Z   PYTHONUTF8: 1
+2026-12-09T13:19:12.6403547Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:19:12.6403836Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:19:12.6404196Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:19:12.6404570Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:19:12.6404876Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:19:12.6405164Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:19:12.6405396Z ##[endgroup]
+2026-12-09T13:19:12.7980383Z (node:5016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:19:12.7981230Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:19:12.8081757Z With the provided path, there will be 25 files uploaded
+2026-12-09T13:19:12.8085898Z Artifact name is valid!
+2026-12-09T13:19:12.8087033Z Root directory input is valid!
+2026-12-09T13:19:13.1992513Z Beginning upload of artifact content to blob storage
+2026-12-09T13:19:13.2711200Z (node:5016) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T13:19:13.9152337Z Uploaded bytes 362362
+2026-12-09T13:19:13.9857813Z Finished uploading artifact content to blob storage!
+2026-12-09T13:19:13.9858492Z SHA256 digest of uploaded artifact zip is 96b27b4facdafa1749bf8782364ba4a4bbcff071ff21f481d60e12e4983d51db
+2026-12-09T13:19:13.9860812Z Finalizing artifact upload
+2026-12-09T13:19:14.3586075Z Artifact w47-beal-geometric-prime-norm-f317f0b2ddc2fc9405a1103685b1ad3a1ae0d031.zip successfully finalized. Artifact ID 16286948792
+2026-12-09T13:19:14.3587303Z Artifact w47-beal-geometric-prime-norm-f317f0b2ddc2fc9405a1103685b1ad3a1ae0d031 has been successfully uploaded! Final size is 362362 bytes. Artifact ID is 16286948792
+2026-12-09T13:19:14.3597104Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48309136510/artifacts/16286948792
+2026-12-09T13:19:14.3913841Z Post job cleanup.
+2026-12-09T13:19:14.5276962Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:19:14.5580149Z git version 2.56.1.windows.1
+2026-12-09T13:19:14.5632739Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c4208a62-2185-484d-8e78-ba4049dc591c\.gitconfig'
+2026-12-09T13:19:14.5650623Z Temporarily overriding HOME='D:\a\_temp\c4208a62-2185-484d-8e78-ba4049dc591c' before making global git config changes
+2026-12-09T13:19:14.5651419Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:19:14.5659960Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T13:19:14.6007796Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:19:14.6351183Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:19:15.1101675Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:19:15.1449308Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:19:15.6486129Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:19:15.6804749Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:19:16.1798834Z Post job cleanup.
+2026-12-09T13:19:16.3147232Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:19:16.3435063Z git version 2.56.1.windows.1
+2026-12-09T13:19:16.3491330Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c99e6d6c-1eea-4f1d-9e76-c76b7ed1292b\.gitconfig'
+2026-12-09T13:19:16.3510444Z Temporarily overriding HOME='D:\a\_temp\c99e6d6c-1eea-4f1d-9e76-c76b7ed1292b' before making global git config changes
+2026-12-09T13:19:16.3511454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:19:16.3522059Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T13:19:16.3887597Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:19:16.4209051Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:19:16.9013193Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:19:16.9397095Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:19:17.4108808Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:19:17.4461654Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:19:18.0337096Z Cleaning up orphan processes
+2026-12-09T13:19:18.0658689Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

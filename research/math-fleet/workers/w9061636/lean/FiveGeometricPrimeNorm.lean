@@ -16,6 +16,8 @@ variable (k R S : Type*) [Field k] [IsAlgClosed k]
     [Algebra k R] [Algebra k S] [Algebra R S] [IsScalarTower k R S]
     [Algebra.FiniteType k R] [Module.Finite R S]
 
+include k
+
 /-- A geometric prime in a finite extension of affine curve rings has
 residue degree one over its actual contracted prime. -/
 theorem geometric_prime_inertia_degree (M : Ideal S) [M.IsMaximal] :
