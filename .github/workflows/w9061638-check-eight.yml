@@ -1,0 +1,104 @@
+name: Check the eight-site proof for canonical submission
+on:
+  push:
+    branches: [research/math-fleet/w9061638]
+    paths:
+      - .github/workflows/w9061638-check-eight.yml
+      - research/math-fleet/workers/w9061638/submission/proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+permissions:
+  contents: read
+concurrency:
+  group: w9061638-eight-site-source
+  cancel-in-progress: false
+jobs:
+  official-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      PROOF: proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+      PACKET: research/math-fleet/workers/w9061638
+    steps:
+      - name: Read worker proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061638
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the exact upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1ba0b356271ced364d1fd854d35acab288be4bbb
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R2.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean
+      - name: Verify the archived eight-point submission on a clean upstream branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C checker switch -c w9061638-verify-eight
+          test -z "$(git -C checker status --porcelain)"
+          mkdir -p results/proofs
+          expected=0c66510e353b23f9da7f7f736245d5256947b526a5be766646ba84d4acb1ba53
+          mkdir -p checker/proofs
+          cp "evidence/$PACKET/submission/$PROOF" "checker/$PROOF"
+          printf '%s  %s\n' "$expected" "checker/$PROOF" | sha256sum --check
+          cp "checker/$PROOF" "results/$PROOF"
+          {
+            echo "worker: $(git -C evidence rev-parse HEAD)"
+            echo "upstream: $(git -C checker rev-parse HEAD)"
+            git -C checker status --short --untracked-files=all
+            git -C checker hash-object "$PROOF"
+            sha256sum "checker/$PROOF"
+          } | tee results/source.txt
+          cd checker
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/toolchain.txt
+          lake exe cache get
+      - name: Run the official type and axiom checker
+        working-directory: checker
+        shell: bash
+        run: |
+          set -uo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          echo "OMA_FC=$OMA_FC bash tools/check.sh $PROOF $GITHUB_WORKSPACE/results/verdict.json" | tee ../results/command.txt
+          bash tools/check.sh "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
+          status=("${PIPESTATUS[@]}")
+          echo "Checker exit ${status[0]}" | tee ../results/status.txt
+          cat ../results/verdict.json || exit 1
+          (( status[0] == 0 && status[1] == 0 ))
+      - name: Save the single proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos-132-eight-point-proof-and-receipt
+          path: results/
+          if-no-files-found: error
