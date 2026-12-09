@@ -4,7 +4,9 @@ Existing research PR [#619](https://github.com/tharunekam/math-work/pull/619). T
 
 ### Existing PR checker repair
 
-CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 05:10:32 UTC) — Repair the final Nat.cast in the registered first-moment source and its generated copy, and replay the checker on research PR #619. The signed filing 66091 belongs to seionwon.
+PROVED(sess-20261209-0503-6ed6) — The final natural-cast regression, including the original failing expression and the exact repaired theorem, is fixed and checked. No exclusive claim remains.
+
+OPEN — Await the original parent and registered candidate checker, or diagnose any subsequent rejection on existing research PR #619. Hosted run 48234287644 is queued. The registered leaf already has a signed filing by seionwon.
 
 Remaining sorrys: counted by the checker on the complete candidate. Upstream publication is gated on the original registered checker and signed queue status.
 
