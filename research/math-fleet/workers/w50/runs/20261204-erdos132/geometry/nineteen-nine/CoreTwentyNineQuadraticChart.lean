@@ -7,7 +7,7 @@ open Erdos132.CoreTwentyNineQuadratic
 
 def word : Nat := 0x6449b61663281000
 
-def palette (t : ℝ) : Fin 7 → ℝ :=
+noncomputable def palette (t : ℝ) : Fin 7 → ℝ :=
   ![t, 3*t, (1-t)/3, (-1+8*t)/3, -1+9*t, 11*t/3, 1]
 
 /-- Every physical realization of this seven-site observer word has the
