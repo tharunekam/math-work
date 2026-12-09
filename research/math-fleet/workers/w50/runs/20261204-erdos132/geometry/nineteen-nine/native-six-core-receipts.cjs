@@ -62,4 +62,26 @@ function decodeLog(log){
  }
  return {records,incomplete};
 }
-module.exports={sha256,decodeLog};
+
+function verifyCase(decoded,expected){
+ if(decoded.incomplete.length)throw Error('incomplete native case log');
+ if(decoded.records.length!==8||decoded.records.some(r=>r.id!==expected.id))throw Error('native case record count mismatch');
+ const complete=decoded.records.find(r=>r.kind==='complete');
+ const parts=Array.from({length:7},(_,i)=>decoded.records.find(r=>r.kind==='part-'+i));
+ if(!complete||parts.some(p=>!p))throw Error('missing native root-spoke range');
+ const result=complete.value,records=parts.map(p=>p.value.record);
+ const {combineParts}=require('./six-core-nine-checkpointed.cjs');
+ if(JSON.stringify(combineParts(records))!==JSON.stringify(result.record))throw Error('native combined record mismatch');
+ if(result.word!==expected.word||result.id!==expected.id||result.first!==0||result.last!==7||result.sourceCommit!==expected.sourceCommit||result.indexCommit!==expected.indexCommit||result.hereditarySix!==expected.hereditarySix)throw Error('native input provenance mismatch');
+ if(records.some(r=>r.sourceCommit!==expected.sourceCommit))throw Error('native part source mismatch');
+ if(result.joint.profiles!==result.record.generic.length)throw Error('native generic-profile count mismatch');
+ const grades=result.record.finite.concat(result.joint.finite).flatMap(s=>s.grades);
+ const words=[...new Set(grades.flatMap(g=>g.words||[]).concat(result.joint.words))],open=grades.filter(g=>g.open||(!g.empty&&!Array.isArray(g.words)));
+ if(JSON.stringify(words)!==JSON.stringify(result.words)||JSON.stringify(open)!==JSON.stringify(result.open))throw Error('native grade union mismatch');
+ const native=result.native;
+ if(!native||native.exitStatus!==0||native.sourceCommit!==expected.sourceCommit||native.indexCommit!==expected.indexCommit||native.catalogueCommit!==expected.catalogueCommit||native.gitHead!==expected.workflowCommit||native.runnerSha256!==expected.runnerSha256||native.command.at(-1)!==String(expected.id)||!/^v\d+\.\d+\.\d+/.test(native.runtime))throw Error('native runtime receipt mismatch');
+ if(expected.jobConclusion!=='success')throw Error('native workflow job did not pass');
+ return result;
+}
+
+module.exports={sha256,decodeLog,verifyCase};
