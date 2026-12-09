@@ -1,0 +1,71 @@
+{
+  "author": "ChatGPT (Lean proof construction, formal case replay)",
+  "source_problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+  "scope": "Standalone case exclusions under the exact RowLaws and the 14 concrete table signs",
+  "cases": [
+    [
+      5,
+      1098,
+      107
+    ]
+  ],
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "9167e8dc9b9ee245c0bcdd13e7832101d0072a642a017702ead6e1d5a1b96bde",
+  "pre_strict_source_sha256": "9a96c5dc7fea6e2849970d6773fba3c56ef5bba26a80aff73aaeb9d3d0f1a599",
+  "input_sha256": {
+    "original.lean": "aa31b6ff6c9c504b39757ba267abad09db128101d98ee9335c8dc39e52215222",
+    "index-e107/input.json": "5eb62712513b36638c07a169858628d8b61bc2beb3e8ce9ca54a639ec3dc4765",
+    "index-e107/first-packet.json": "510cda5841d92b4c2ada5fd2c262a519e87b8ae1af365ba41886a5c0af60f723",
+    "index-e107/first-leaves.json": "ba3c30cbb6bb236a2dc7a8687debf4b72af53fb9ec90a9041eb0706f3d4d885e",
+    "runtime-bridge/RawRows.inc.lean": "361ccc5c3e1fcd8f460e68a749c28d71c10b36cddc7febdeed33f167d265b7dd",
+    "runtime-bridge/full_project.py": "d04c9bcfe41ca1cc995fc1407c57e16e801ad6ccf70ea9db58541ab35a5a5cd7",
+    "runtime-bridge/concrete/ClauseSupport.inc.lean": "21da82f1eae7175db30913ca4f6e725fa0831c723a27a09f83573d689f52de0b",
+    "runtime-bridge/concrete/generate_first.py": "55f8e7282ca3f6052557447026e3a9be97195480a206da8901db0e2b9fac8a96",
+    "runtime-bridge/concrete/verify.py": "3eb3648f1501d273245096bd3cc6f9f18bf40b5f7271abf9c58e9146b08f5491"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/ffc2165c9b2d/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ConcreteFirst.olean",
+        "ConcreteFirst.lean"
+      ],
+      "started_utc": "2026-12-09T03:47:54.839907+00:00",
+      "finished_utc": "2026-12-09T03:48:19.376654+00:00",
+      "elapsed_seconds": 24.537,
+      "exit": 0,
+      "stdout": "first-lean.stdout",
+      "stdout_sha256": "a766761d30b1dcda65b300139a4a566c5c96446ad946dc51ec8fe89b24360241",
+      "stderr": "first-lean.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/ffc2165c9b2d/runtime/lean-4.33.1-linux/bin/leanchecker",
+        "ConcreteFirst"
+      ],
+      "started_utc": "2026-12-09T03:48:19.378002+00:00",
+      "finished_utc": "2026-12-09T03:48:29.480613+00:00",
+      "elapsed_seconds": 10.103,
+      "exit": 0,
+      "stdout": "first-kernel.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "first-kernel.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "env": {
+    "LEAN_PATH": ".",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "cwd": "runtime-bridge/concrete/strict",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified": true
+}
