@@ -42,7 +42,22 @@ private theorem recover {P : Nat → Prop} (uniq : ListTripleBridge.Unique P)
   have bb := perm.mem_iff.mp (show b ∈ [a,b,c] from .tail _ (.head _))
   have cc := perm.mem_iff.mp (show c ∈ [a,b,c] from .tail _ (.tail _ (.head _)))
   simp only [List.mem_cons, List.not_mem_nil, or_false] at aa bb cc
-  grind
+  have ea : a=x := by
+    rcases aa with e|e|e
+    · exact e
+    · exact False.elim (xy (ax.symm.trans (congrArg tag e)))
+    · exact False.elim (xz (ax.symm.trans (congrArg tag e)))
+  have eb : b=y := by
+    rcases bb with e|e|e
+    · exact False.elim (xy ((congrArg tag e).symm.trans byy))
+    · exact e
+    · exact False.elim (yz (byy.symm.trans (congrArg tag e)))
+  have ec : c=z := by
+    rcases cc with e|e|e
+    · exact False.elim (xz ((congrArg tag e).symm.trans cz))
+    · exact False.elim (yz ((congrArg tag e).symm.trans cz))
+    · exact e
+  exact ⟨ea,eb,ec⟩
 
 /-- In a fixed signed label fiber, a shared endpoint forces equality of all four sites. -/
 theorem shared_iff_equal {P : Nat → Prop} (uniq : ListTripleBridge.Unique P)
@@ -134,7 +149,7 @@ private theorem cube_terms {K : Type} [CommRing K] (xs : List (K × K)) :
   | cons a xs ih =>
     obtain ⟨x,y⟩ := a
     simp only [total]
-    grind only [ih]
+    grind only
 
 /-- Cleared conic equations for a list of matched parameters, in every commutative ring. -/
 theorem equations {K : Type} [CommRing K] (xs : List (K × K))
