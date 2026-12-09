@@ -9,7 +9,9 @@ theorem projective_weighted_additions (e l b h lam : ℝ)
     (hpack : e^2 ≤ b*((2*lam+1)*e+(h-1)*lam*l)) :
     l ≤ b*((h+1)*lam+1) := by
   have hcoef : 0 ≤ (h-1)*lam := mul_nonneg (by linarith) hlam
-  have hsum : 0 ≤ (h+1)*lam+1 := by positivity
+  have hsum : 0 ≤ (h+1)*lam+1 := by
+    have hmul : 0 ≤ (h+1)*lam := mul_nonneg (by linarith) hlam
+    linarith
   rcases eq_or_lt_of_le he with hzero | hpos
   · have hnon : 0 ≤ b*((h+1)*lam+1) := mul_nonneg hb hsum
     linarith
@@ -36,7 +38,9 @@ theorem projective_linear_edit_endgame (m b k h lam t : ℝ)
     (hk : 0 ≤ k) (hh : 1 ≤ h) (hlam : 0 ≤ lam)
     (hpack : m ≤ b*((h+1)*lam+2)) (hspec : b*k ≤ 32*t) :
     m*k ≤ 32*((h+1)*lam+2)*t := by
-  have hB : 0 ≤ (h+1)*lam+2 := by positivity
+  have hB : 0 ≤ (h+1)*lam+2 := by
+    have hmul : 0 ≤ (h+1)*lam := mul_nonneg (by linarith) hlam
+    linarith
   calc
     m*k ≤ (b*((h+1)*lam+2))*k := mul_le_mul_of_nonneg_right hpack hk
     _ = (b*k)*((h+1)*lam+2) := by ring
