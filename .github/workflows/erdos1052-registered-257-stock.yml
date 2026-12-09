@@ -14,7 +14,7 @@ permissions:
 jobs:
   stock:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       PACKET: research/verification/erdos1052/registered-257-h2
@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             verification/erdos1052/registered-257-h2
             verification/erdos1052/session-a091-terminals
+            verification/erdos1052/native-4.33.1-bootstrap/registered-cache
           persist-credentials: false
 
       - name: Read the requested upstream and formal-conjectures revisions
@@ -102,6 +103,24 @@ jobs:
       - name: Build the exact shared Formal Conjectures prerequisite
         working-directory: formal
         run: lake build '+FormalConjectures.ErdosProblems.«1052»:olean'
+
+      - name: Build the eight canonical reduction modules before the stock check
+        shell: bash
+        env:
+          REGISTERED_PARENT: OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R2_H1_R1_H1_R2_H1_R1
+        run: |
+          set -euo pipefail
+          cache=research/verification/erdos1052/native-4.33.1-bootstrap/registered-cache
+          python3 "$cache/restore.py" "$GITHUB_WORKSPACE/formal" "$GITHUB_WORKSPACE/checker" > results/registered-cache.log 2>&1 || {
+            tail -50 results/registered-cache.log
+            exit 1
+          }
+          cd "$GITHUB_WORKSPACE/formal"
+          lean --run "$GITHUB_WORKSPACE/checker/tools/oma_stage.lean" "$GITHUB_WORKSPACE/checker" "$REGISTERED_PARENT" --git
+          lake build "+$REGISTERED_PARENT:olean" > "$GITHUB_WORKSPACE/results/parent-build.log" 2>&1 || {
+            tail -50 "$GITHUB_WORKSPACE/results/parent-build.log"
+            exit 1
+          }
 
       - name: Check the registered 257 theorem and audit its axioms
         run: python3 research/verification/erdos1052/session-a091-terminals/check_batch.py
