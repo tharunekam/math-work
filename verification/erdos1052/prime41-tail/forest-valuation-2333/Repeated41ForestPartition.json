@@ -1,0 +1,49 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module": "Repeated41ForestPartition",
+  "sha256": "f7b1bc7b264713147d71ab69ba8b512480071ba525448edd80d9eedea6a5b006",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M580",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41ForestPartition.olean",
+        "Repeated41ForestPartition.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 9.12
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41ForestPartition"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 417.45
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M540",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Repeated41ForestSplit.side_ordinary' depends on axioms: [propext, Quot.sound]\n'Repeated41ForestSplit.partition_cover' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 136.21
+    }
+  ],
+  "audit": "module\nprelude\nimport Repeated41ForestPartition\n#print axioms Repeated41ForestSplit.side_ordinary\n#print axioms Repeated41ForestSplit.partition_cover\n"
+}

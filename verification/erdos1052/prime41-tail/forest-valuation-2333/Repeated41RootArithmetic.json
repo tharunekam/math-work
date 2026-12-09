@@ -1,0 +1,28 @@
+{
+  "module": "Repeated41RootArithmetic",
+  "sha256": "7df5a0449b9801f9414d01877d2109d708a3e1d37fc9669b910ab4e2d51a3e3e",
+  "toolchain": "leanprover/lean4:v4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "compile": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M650",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "Repeated41RootArithmetic.olean",
+      "Repeated41RootArithmetic.lean"
+    ],
+    "exit": 0,
+    "stdout": "'Repeated41RootArithmetic.twentyFive_of_fortyOne' depends on axioms: [propext, Quot.sound]\n"
+  },
+  "leanchecker": {
+    "argv": [
+      "leanchecker",
+      "--fresh",
+      "Repeated41RootArithmetic"
+    ],
+    "exit": 1,
+    "stdout": "uncaught exception: process 'lean' exited with code 255\nstderr:\ncould not execute external process 'lean'\n\n"
+  }
+}

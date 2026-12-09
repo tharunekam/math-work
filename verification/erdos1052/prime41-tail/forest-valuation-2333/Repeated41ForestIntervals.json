@@ -1,0 +1,49 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module": "Repeated41ForestIntervals",
+  "sha256": "0f78404648e46a61ae21bce20d1d24b184df12de9579b6930fc9b49549b26898",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M580",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41ForestIntervals.olean",
+        "Repeated41ForestIntervals.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 149.75
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41ForestIntervals"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 582.42
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M540",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Repeated41ForestSplit.weight_known' depends on axioms: [propext, Quot.sound]\n'Repeated41ForestSplit.from_forests' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 8.45
+    }
+  ],
+  "audit": "module\nprelude\nimport Repeated41ForestIntervals\n#print axioms Repeated41ForestSplit.weight_known\n#print axioms Repeated41ForestSplit.from_forests\n"
+}

@@ -1,0 +1,69 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "Repeated41CoverCutoff": {
+      "source_sha256": "3db9ec8763d2812569e22daae178e2019b10cce61322467d700e35621058aaf2",
+      "olean_sha256": "e9c93f119e68f0cca2fb397e7f54adac630458014408313f2700d0a59a65404e",
+      "checks": [
+        {
+          "argv": [
+            "lean",
+            "-j1",
+            "-M550",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "Repeated41CoverCutoff.olean",
+            "Repeated41CoverCutoff.lean"
+          ],
+          "exit": 0,
+          "output": "'Repeated41ForestSplit.has_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41ForestSplit.cover_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "seconds": 6.58,
+          "peak_rss_kib": 495848
+        },
+        {
+          "argv": [
+            "leanchecker",
+            "Repeated41CoverCutoff"
+          ],
+          "exit": 0,
+          "output": "",
+          "seconds": 5.28,
+          "peak_rss_kib": 460356
+        }
+      ]
+    },
+    "Repeated41UniqueSupplier": {
+      "source_sha256": "2d64989f1b84ea1ba936488598ebc58a0eb5a9fca127fe7a8824bb89599b6552",
+      "olean_sha256": "a43193f62285126e268ca46afe5665b866f940bf11e5f6183d27d3936efee9f3",
+      "checks": [
+        {
+          "argv": [
+            "lean",
+            "-j1",
+            "-M500",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "-o",
+            "Repeated41UniqueSupplier.olean",
+            "Repeated41UniqueSupplier.lean"
+          ],
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "argv": [
+            "leanchecker",
+            "Repeated41UniqueSupplier"
+          ],
+          "exit": 0,
+          "output": ""
+        }
+      ]
+    }
+  },
+  "imports": {
+    "Repeated41ForestCutoff": "f11c47f51e7910705f06ae5d08e98ca3ec9a500ea9ebd712d3fd34f15e16bcf7",
+    "forest-recheck/Repeated41ForestGlobal": "ddac53d9eae699ee9a007baf0da90c7f23444299b1bf3e0c2c25a44829c643eb"
+  }
+}
