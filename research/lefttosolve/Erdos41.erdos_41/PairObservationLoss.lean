@@ -45,7 +45,7 @@ private theorem fan_length (F : List Nat) (site x : Nat) :
   next mem => simp only [List.length_map,List.length_erase_of_mem mem,Nat.le_refl]
   next => exact Nat.zero_le _
 
-def possibilities (F : List Nat) (missing : List (Nat × Nat)) : List Record :=
+noncomputable def possibilities (F : List Nat) (missing : List (Nat × Nat)) : List Record :=
   missing.flatMap (fun s => fan F s.1 s.2 ++ fan F s.2 s.1)
 
 theorem possible_length (F : List Nat) (missing : List (Nat × Nat)) :
@@ -98,7 +98,7 @@ theorem budget {P : Nat → Prop} (B : Unique P) (F : List Nat) (old : ∀ a∈F
     (lost : ∀ r∈rows, Lost F P missing r) :
     rows.length≤missing.length*(2*(F.length-1)) := by
   have contained : rows ⊆ possibilities F missing := fun r hr => cover B F old missing pair r (lost r hr)
-  exact (distinct.length_le_of_subset contained).trans (possible_length F missing)
+  exact Nat.le_trans (distinct.length_le_of_subset contained) (possible_length F missing)
 
 end Erdos41.PairObservationLoss
 #print axioms Erdos41.PairObservationLoss.read_pair
