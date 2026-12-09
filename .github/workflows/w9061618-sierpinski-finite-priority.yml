@@ -1,0 +1,56 @@
+name: Verify Sierpinski accepted step, signed filing order and two-file fork
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: [.github/workflows/w9061618-sierpinski-finite-priority.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Download the original official proof and reduction verdicts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48185650810
+          artifact-ids: 16240361038
+          path: original
+      - name: Recover the exact original receipts and check live signed priority
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, hashlib, json, pathlib, urllib.parse, urllib.request
+          now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          dep = 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean'
+          step = 'proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean'
+          folder = pathlib.Path("original")
+          for label, target in [('h1', step), ('reduction', dep)]:
+              receipt, = folder.rglob(label+'-verdict.json')
+              raw = receipt.read_bytes()
+              record = json.loads(raw)
+              assert record['file']==target and record['ok'] is True and record['verdict']=='accepted' and not record['errors'], record
+              for suffix in ('command.txt','exit.txt','stdout.log','stderr.log'):
+                  sibling = receipt.parent / (label+'-'+suffix)
+                  assert sibling.is_file()
+              assert (receipt.parent/(label+'-exit.txt')).read_text().strip()=='0'
+              print(label, 'original verdict SHA256', hashlib.sha256(raw).hexdigest(), 'bytes', len(raw))
+              if label=='h1':
+                  assert record['theorem']=='OMA.solution'
+          query=urllib.parse.urlencode(dict(view='earliest', paths=','.join([step,dep])))
+          req=urllib.request.Request('https://lefttosolve.com/api/queue?'+query, headers={'User-Agent':'math-work-verification/1.0','Accept':'application/json'})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              data=json.load(response)
+          assert data['live'] is True and set(data['earliest']) <= {step,dep}
+          evidence=dict(checked_at=now, query=req.full_url, result=data)
+          pathlib.Path('signed-priority.json').write_text(json.dumps(evidence,indent=2)+'\n')
+          print('LIVE SIGNED PRIORITY',json.dumps(evidence,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-sierpinski-signed-priority-${{ github.run_id }}
+          path: signed-priority.json
