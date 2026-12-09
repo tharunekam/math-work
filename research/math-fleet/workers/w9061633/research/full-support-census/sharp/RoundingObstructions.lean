@@ -17,7 +17,7 @@ theorem select_weight {α : Type} (xs : List α) (active : α → Bool) (n : Nat
   rw [←mass_mul_right]
   apply mass_congr
   intro a _
-  cases h : active a <;> simp [h]
+  cases active a <;> simp
 
 def indicator10 (bs : List Nat) (c : Nat → Fin 10) (p : Nat) (col : Fin 10) :=
   mass bs (fun b => if c b=col then bit b p else 0)
@@ -56,7 +56,7 @@ theorem one_load_bound (pts bs : List Nat) (w : Nat → Nat) (c : Nat → Fin 10
   apply mass_mono
   intro p hp
   rw [mass_mul_right]
-  simpa using (Nat.mul_le_mul_right (w p) (proper p hp))
+  simpa [indicator10] using (Nat.mul_le_mul_right (w p) (proper p hp))
 
 theorem rounding_obstruction (pts bs : List Nat) (w : Nat → Nat) (d : Nat) (positive : 0<d)
     (gap : 10*(mass pts w/d) < mass bs (fun b => load pts w b/d)) :
