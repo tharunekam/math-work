@@ -56,7 +56,7 @@ function search(plan) {
     return inverse;
   });
   let visited = 0, tested = 0, best = null;
-  for (const r of residues) {
+  for (const r of residues.slice(plan.firstClass,plan.afterClass)) {
     if (r > plan.limit) continue;
     const length = Number((plan.limit - r) / modulus + 1n);
     const scores = new Uint8Array(length);
