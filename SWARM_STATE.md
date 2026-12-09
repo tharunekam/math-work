@@ -4,7 +4,9 @@ Existing research PR [#588](https://github.com/tharunekam/math-work/pull/588). T
 
 ### Existing PR checker repair
 
-CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 05:10:31 UTC) — Repair and verify the generated finite independent-set decidability proof for both apex-deleted real-weight bounds on existing research PR #588, preserving the vertices, inequalities and theorem statement.
+PROVED(sess-20261209-0503-6ed6) — Fixed the original finite-set decidability failure. All 68 used positive sets and 34 negative edge tests compiled, passed independent kernel replay, and reported only propext. The generated graph tests cover 144 use sites. The 13 source files regenerate byte-for-byte at the PR head. The exclusive repair claim is released.
+
+OPEN — Verify the two complete real-weight transfer statements on original hosted run [48237447287](https://github.com/tharunekam/math-work/actions/runs/48237447287). Local native import and resource failures are recorded in the head-bound receipt. The independent exact-arithmetic verifier accepts both bounds.
 
 Remaining sorrys: counted by the checker on the complete candidate. Upstream publication is gated on the original registered checker and signed queue status.
 
