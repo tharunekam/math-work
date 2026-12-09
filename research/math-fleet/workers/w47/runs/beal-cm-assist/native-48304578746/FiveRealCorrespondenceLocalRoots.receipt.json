@@ -1,0 +1,53 @@
+{
+  "module": "FiveRealCorrespondenceLocalRoots",
+  "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
+  "git_blob": "a475c9a4ff146ed28a3279df5a57cd9fe9563673",
+  "sha256": "a305e5c83fcef6849245d9246620d633014016b02c3e48a2d89b802070a9a04c",
+  "command": [
+    "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+    "env",
+    "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+    "-j2",
+    "-M7500",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake\\build\\lib\\lean\\FiveRealCorrespondenceLocalRoots.olean",
+    "FiveRealCorrespondenceLocalRoots.lean"
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "native_exit": 1,
+  "harness_exit": null,
+  "seconds": 19.297,
+  "stdout": "FiveRealCorrespondenceLocalRoots.lean:53:2: error: `simp` made no progress\nFiveRealCorrespondenceLocalRoots.lean:181:15: error: unsolved goals\nR : Type u_1\nk : Type u_2\ninst✝⁵ : CommRing R\ninst✝⁴ : IsDomain R\ninst✝³ : Field k\ninst✝² : CharP k 5\ni : Fin 2\nred : R →+* k\nsurjective : Function.Surjective ⇑red\ninst✝¹ : IsLocalHom red\nI : Ideal R\nkernel : RingHom.ker red = I\ninst✝ : IsAdicComplete I R\nA rho s V fiveFactor u : R\nuniformizer : red u = 0\nparameter : red A = 0\nroot : red rho = 2\nabscissa : red s ≠ 0\nleading : Rˣ\nleading_value : ↑leading = 4 * s ^ 2\nP : R[X] := scaledCorrespondencePolynomial A rho s V fiveFactor u\nQ : R[X] := C ↑leading⁻¹ * P\nE : Fin 2 → k := fun i => if i = 0 then 2 * red s else -(2 * red s)\nmonic : (C ↑leading⁻¹ * scaledCorrespondencePolynomial A rho s V fiveFactor u).Monic\ndegree : (C ↑leading⁻¹ * scaledCorrespondencePolynomial A rho s V fiveFactor u).natDegree = 2\nreduction : map red Q = (X - C (2 * red s)) * (X + C (2 * red s))\nroots : ∀ (i : Fin 2), eval (E i) (map red Q) = 0\nderivative : ∀ (x : k), eval x (Polynomial.derivative (map red Q)) = 2 * x\ntwo : 2 ≠ 0\nroot_nonzero : ∀ (i : Fin 2), E i ≠ 0\nsimple : ∀ (i : Fin 2), eval (E i) (Polynomial.derivative (map red Q)) ≠ 0\nseparated : 2 * red s ≠ -(2 * red s)\nlabels_injective : Function.Injective E\nd : Fin 2 → R\nroots_lifted : ∀ (j : Fin 2), eval (d j) Q = 0\nresidues : ∀ (j : Fin 2), red (d j) = E j\ninjective : Function.Injective d\nfactorization : Q = ∏ j, (X - C (d j))\n⊢ C ↑leading * ∏ j, (X - C (d j)) = C ↑leading * ∏ i, X - C (d i)\n'BealCM.RealCorrespondence.scaled_polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.scaled_polynomial_reduction' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.scaled_polynomial_leading_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.normalized_scaled_reduction' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.normalized_scaled_monic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.scaled_correspondence_splits' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+  "expected_audits": 6,
+  "observed_audits": 6,
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+  ],
+  "audit_identity_matches": {
+    "scaled_polynomial_eval": [
+      "BealCM.RealCorrespondence.scaled_polynomial_eval"
+    ],
+    "scaled_polynomial_reduction": [
+      "BealCM.RealCorrespondence.scaled_polynomial_reduction"
+    ],
+    "scaled_polynomial_leading_unit": [
+      "BealCM.RealCorrespondence.scaled_polynomial_leading_unit"
+    ],
+    "normalized_scaled_reduction": [
+      "BealCM.RealCorrespondence.normalized_scaled_reduction"
+    ],
+    "normalized_scaled_monic": [
+      "BealCM.RealCorrespondence.normalized_scaled_monic"
+    ],
+    "scaled_correspondence_splits": [
+      "BealCM.RealCorrespondence.scaled_correspondence_splits"
+    ]
+  },
+  "accepted": false
+}

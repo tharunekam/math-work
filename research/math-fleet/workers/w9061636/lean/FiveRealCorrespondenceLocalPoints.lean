@@ -67,7 +67,7 @@ theorem local_correspondence_branches
         if i = 0 then red x + 2 else red x - 2) ∧
       (∀ i, red (W i * inverse ^ 3) = -(red v)) ∧
       scaledCorrespondencePolynomial A rho s V fiveFactor u =
-        C (4 * s ^ 2) * ∏ i : Fin 2, X - C (d i) := by
+        C (4 * s ^ 2) * Finset.univ.prod (fun i : Fin 2 => X - C (d i)) := by
   classical
   let s := center + u ^ 2 * beta * x
   let V := beta ^ 3 * v

@@ -1,0 +1,86 @@
+{
+  "run": 48304578746,
+  "job": 148305479456,
+  "source_commit": "004edf8a80a2372f87fb848c8cf6dfecc9cca98e",
+  "workflow_commit": "f602a963e6aa57a7bb8dee33df9861422004175f",
+  "conclusion": "failure",
+  "accepted_modules": [
+    {
+      "module": "FiveDoubleCoverBase",
+      "audits": 2
+    },
+    {
+      "module": "FiveOddDomain",
+      "audits": 1
+    },
+    {
+      "module": "FiveRealCorrespondencePolynomials",
+      "audits": 5
+    },
+    {
+      "module": "FiveRealCorrespondenceNorm",
+      "audits": 7
+    },
+    {
+      "module": "FivePolynomialSquareGap",
+      "audits": 1
+    },
+    {
+      "module": "FiveCorrespondenceDiscriminant",
+      "audits": 5
+    },
+    {
+      "module": "FiveFractionSquareNorm",
+      "audits": 2
+    },
+    {
+      "module": "FiveRealCorrespondenceBoundary",
+      "audits": 6
+    },
+    {
+      "module": "FiveCurveCoefficientAction",
+      "audits": 3
+    },
+    {
+      "module": "FiveRealCorrespondenceScaled",
+      "audits": 9
+    },
+    {
+      "module": "FiveRealCorrespondenceDerivative",
+      "audits": 4
+    },
+    {
+      "module": "FiveCorrespondenceReversePolynomial",
+      "audits": 6
+    },
+    {
+      "module": "FiveRealCorrespondenceSaturation",
+      "audits": 11
+    },
+    {
+      "module": "FiveMoveInfinityPolynomial",
+      "audits": 3
+    },
+    {
+      "module": "FiveMoveInfinityHensel",
+      "audits": 3
+    }
+  ],
+  "accepted_audits": 68,
+  "first_order_failures": [
+    {
+      "module": "FiveGenericOddPoints",
+      "stdout": "FiveGenericOddPoints.lean:74:72: error: Application type mismatch: The argument\n  k\nhas type\n  Type u_1\nof sort `Type (u_1 + 1)` but is expected to have type\n  Algebra.FiniteType ?m.63 ?m.64\nof sort `Prop` in the application\n  Algebra.FiniteType.trans k\nFiveGenericOddPoints.lean:95:6: error: Type mismatch: After simplification, term\n  sub_eq_zero.mpr (Eq.symm hv)\n has type\n  @Eq (doubleCover P ⧸ M) (q (ycoord P) - f v) 0\nbut is expected to have type\n  @Eq (doubleCover P ⧸ M) ((Ideal.Quotient.mk M) (ycoord P) - (Ideal.Quotient.mk M) ((scalar P) v)) 0\nFiveGenericOddPoints.lean:96:6: error: Type mismatch: After simplification, term\n  sub_eq_zero.mpr (Eq.symm hu)\n has type\n  @Eq (doubleCover P ⧸ M) (q (xcoord P) - f u) 0\nbut is expected to have type\n  @Eq (doubleCover P ⧸ M) ((Ideal.Quotient.mk M) (xcoord P) - (Ideal.Quotient.mk M) ((scalar P) u)) 0\n'BealCM.FiveFibre.GeometricOdd.point_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.maximal_is_point' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "FiveRealCorrespondenceLocalRoots",
+      "stdout": "FiveRealCorrespondenceLocalRoots.lean:53:2: error: `simp` made no progress\nFiveRealCorrespondenceLocalRoots.lean:181:15: error: unsolved goals\nR : Type u_1\nk : Type u_2\ninst✝⁵ : CommRing R\ninst✝⁴ : IsDomain R\ninst✝³ : Field k\ninst✝² : CharP k 5\ni : Fin 2\nred : R →+* k\nsurjective : Function.Surjective ⇑red\ninst✝¹ : IsLocalHom red\nI : Ideal R\nkernel : RingHom.ker red = I\ninst✝ : IsAdicComplete I R\nA rho s V fiveFactor u : R\nuniformizer : red u = 0\nparameter : red A = 0\nroot : red rho = 2\nabscissa : red s ≠ 0\nleading : Rˣ\nleading_value : ↑leading = 4 * s ^ 2\nP : R[X] := scaledCorrespondencePolynomial A rho s V fiveFactor u\nQ : R[X] := C ↑leading⁻¹ * P\nE : Fin 2 → k := fun i => if i = 0 then 2 * red s else -(2 * red s)\nmonic : (C ↑leading⁻¹ * scaledCorrespondencePolynomial A rho s V fiveFactor u).Monic\ndegree : (C ↑leading⁻¹ * scaledCorrespondencePolynomial A rho s V fiveFactor u).natDegree = 2\nreduction : map red Q = (X - C (2 * red s)) * (X + C (2 * red s))\nroots : ∀ (i : Fin 2), eval (E i) (map red Q) = 0\nderivative : ∀ (x : k), eval x (Polynomial.derivative (map red Q)) = 2 * x\ntwo : 2 ≠ 0\nroot_nonzero : ∀ (i : Fin 2), E i ≠ 0\nsimple : ∀ (i : Fin 2), eval (E i) (Polynomial.derivative (map red Q)) ≠ 0\nseparated : 2 * red s ≠ -(2 * red s)\nlabels_injective : Function.Injective E\nd : Fin 2 → R\nroots_lifted : ∀ (j : Fin 2), eval (d j) Q = 0\nresidues : ∀ (j : Fin 2), red (d j) = E j\ninjective : Function.Injective d\nfactorization : Q = ∏ j, (X - C (d j))\n⊢ C ↑leading * ∏ j, (X - C (d j)) = C ↑leading * ∏ i, X - C (d i)\n'BealCM.RealCorrespondence.scaled_polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.scaled_polynomial_reduction' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.scaled_polynomial_leading_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.normalized_scaled_reduction' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.normalized_scaled_monic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.scaled_correspondence_splits' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "repairs": [
+    "Use Algebra.FiniteType.trans with the existing finite-type instances.",
+    "Unfold quotient and coefficient maps in the two point-ideal kernel inclusions.",
+    "Remove the no-progress simplification in the scaled residue identity.",
+    "Write the two branch products using an explicit Finset.univ.prod function."
+  ]
+}

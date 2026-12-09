@@ -50,7 +50,6 @@ theorem scaled_polynomial_reduction (red : R →+* k)
     Polynomial.map_pow, map_X, map_C, map_add, map_sub, map_mul, map_pow,
     map_ofNat, uniformizer, parameter, root]
   norm_num
-  simp only [map_mul, map_pow, map_ofNat]
   linear_combination 4 * (C (red s)) ^ 4 * five
 
 theorem scaled_polynomial_leading_unit (red : R →+* k) [IsLocalHom red]
@@ -125,7 +124,7 @@ theorem scaled_correspondence_splits
       Function.Injective d ∧
       (∀ i, scaledCorrespondence A rho s V (d i) fiveFactor u = 0) ∧
       scaledCorrespondencePolynomial A rho s V fiveFactor u =
-        C (leading : R) * ∏ i : Fin 2, X - C (d i) := by
+        C (leading : R) * Finset.univ.prod (fun i : Fin 2 => X - C (d i)) := by
   classical
   obtain ⟨leading, leading_value⟩ := scaled_polynomial_leading_unit red s abscissa
   let P := scaledCorrespondencePolynomial A rho s V fiveFactor u
