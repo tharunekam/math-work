@@ -1,0 +1,1970 @@
+﻿2026-12-09T13:17:56.8596780Z Current runner version: '2.338.2'
+2026-12-09T13:17:56.8763453Z ##[group]Runner Image Provisioner
+2026-12-09T13:17:56.8764790Z Hosted Compute Agent
+2026-12-09T13:17:56.8765324Z Version: 20261111.635
+2026-12-09T13:17:56.8765933Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T13:17:56.8766606Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T13:17:56.8767256Z Worker ID: {fcf00d3e-11ee-4dac-90fc-a8b99822023a}
+2026-12-09T13:17:56.8767942Z Region: eastus3
+2026-12-09T13:17:56.8768460Z Cloud: Azure
+2026-12-09T13:17:56.8768952Z ##[endgroup]
+2026-12-09T13:17:56.8770461Z ##[group]Operating System
+2026-12-09T13:17:56.8771044Z Microsoft Windows Server 2025
+2026-12-09T13:17:56.8771605Z 10.0.26100
+2026-12-09T13:17:56.8772066Z Datacenter
+2026-12-09T13:17:56.8772537Z ##[endgroup]
+2026-12-09T13:17:56.8773021Z ##[group]Runner Image
+2026-12-09T13:17:56.8773535Z Image: windows-2025-vs2026
+2026-12-09T13:17:56.8774174Z Version: 20261129.326.1
+2026-12-09T13:17:56.8775648Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T13:17:56.8777271Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-09T13:17:56.8778240Z ##[endgroup]
+2026-12-09T13:17:56.8779489Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T13:17:56.8781741Z Contents: read
+2026-12-09T13:17:56.8782312Z Metadata: read
+2026-12-09T13:17:56.8782805Z ##[endgroup]
+2026-12-09T13:17:56.8785574Z Secret source: Actions
+2026-12-09T13:17:56.8786448Z Cache mode: write
+2026-12-09T13:17:56.8787301Z Prepare workflow directory
+2026-12-09T13:17:56.9629539Z Prepare all required actions
+2026-12-09T13:17:56.9730972Z Getting action download info
+2026-12-09T13:17:57.2818606Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T13:17:57.5262092Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T13:17:57.6576643Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T13:17:58.2659873Z Complete job name: stock
+2026-12-09T13:17:58.7195205Z ##[group]Run git config --global core.autocrlf false
+2026-12-09T13:17:58.7196321Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T13:17:58.7197035Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T13:17:58.7197680Z [36;1mmkdir -p results[0m
+2026-12-09T13:17:58.7294131Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:17:58.7295825Z env:
+2026-12-09T13:17:58.7296267Z   PYTHONUTF8: 1
+2026-12-09T13:17:58.7296816Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:17:58.7297475Z ##[endgroup]
+2026-12-09T13:17:59.8084169Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-09T13:17:59.8085906Z with:
+2026-12-09T13:17:59.8086703Z   python-version: 3.12
+2026-12-09T13:17:59.8087580Z   check-latest: false
+2026-12-09T13:17:59.8095991Z   token: ***
+2026-12-09T13:17:59.8096794Z   update-environment: true
+2026-12-09T13:17:59.8097828Z   allow-prereleases: false
+2026-12-09T13:17:59.8099233Z   freethreaded: false
+2026-12-09T13:17:59.8100067Z env:
+2026-12-09T13:17:59.8100763Z   PYTHONUTF8: 1
+2026-12-09T13:17:59.8101703Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:17:59.8102832Z ##[endgroup]
+2026-12-09T13:18:00.0366459Z ##[group]Installed versions
+2026-12-09T13:18:00.0545230Z (node:6264) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:18:00.0547878Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:18:00.0550683Z Successfully set up CPython (3.12.10)
+2026-12-09T13:18:00.0553100Z ##[endgroup]
+2026-12-09T13:18:00.3525906Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:18:00.3570332Z with:
+2026-12-09T13:18:00.3571039Z   ref: 9f9104be2d5203957394e238a4c8c9b69098cc2a
+2026-12-09T13:18:00.3571937Z   path: proof
+2026-12-09T13:18:00.3572605Z   persist-credentials: false
+2026-12-09T13:18:00.3573422Z   sparse-checkout-cone-mode: false
+2026-12-09T13:18:00.3594457Z   sparse-checkout: /research/math-fleet/workers/w9061636/lean/FiveFractionalDivisorOrder.lean
+/research/math-fleet/workers/w9061636/lean/FiveValuedIdealProducts.lean
+/research/math-fleet/workers/w9061636/lean/FiveOddBoundaryValuations.lean
+/research/math-fleet/workers/w9061636/lean/FiveFractionalBoundaryCorrection.lean
+/research/math-fleet/workers/w9061636/lean/FiveDoubleCoverBase.lean
+/research/math-fleet/workers/w9061636/lean/FiveOddDomain.lean
+/research/math-fleet/workers/w9061636/lean/FiveGenericOddPoints.lean
+/research/math-fleet/workers/w9061636/lean/FiveProjectiveBoundaryOrders.lean
+/research/math-fleet/workers/w9061636/lean/FiveRegularPointPullback.lean
+/research/math-fleet/workers/w9061636/lean/FiveHorizontalSections.lean
+/research/math-fleet/workers/w9061636/lean/FiveHorizontalConjugatePair.lean
+/research/math-fleet/workers/w9061636/lean/FiveIntegralPointIdeals.lean
+/research/math-fleet/workers/w9061636/lean/FiveGenericOddDedekind.lean
+/research/math-fleet/workers/w9061636/lean/FiveSmoothPointPair.lean
+/research/math-fleet/workers/w9061636/lean/FiveSmoothDivisorDegree.lean
+/research/math-fleet/workers/w9061636/lean/FivePointProductNormDegree.lean
+/research/math-fleet/workers/w9061636/lean/FiveOddPrincipalPoles.lean
+/research/math-fleet/workers/w9061636/lean/FiveCompletePointPullback.lean
+/research/math-fleet/workers/w9061636/lean/FiveDivisorCharacters.lean
+/research/math-fleet/workers/w9061636/lean/FiveCorrectedIdealPullback.lean
+/research/math-fleet/workers/w9061636/lean/FiveClassNorm.lean
+/research/math-fleet/workers/w9061636/lean/FiveProjectiveClassPullback.lean
+/research/math-fleet/workers/w9061636/lean/FiveAffineFractionalIdeals.lean
+/research/math-fleet/workers/w9061636/lean/FiveAffinePointIdeals.lean
+/research/math-fleet/workers/w9061636/lean/FiveCorrectedPullbackAction.lean
+
+2026-12-09T13:18:00.3614682Z   repository: tharunekam/math-work
+2026-12-09T13:18:00.3621039Z   token: ***
+2026-12-09T13:18:00.3621667Z   ssh-strict: true
+2026-12-09T13:18:00.3622327Z   ssh-user: git
+2026-12-09T13:18:00.3622939Z   clean: true
+2026-12-09T13:18:00.3623554Z   fetch-depth: 1
+2026-12-09T13:18:00.3624185Z   fetch-tags: false
+2026-12-09T13:18:00.3624837Z   show-progress: true
+2026-12-09T13:18:00.3625503Z   lfs: false
+2026-12-09T13:18:00.3626121Z   submodules: false
+2026-12-09T13:18:00.3626795Z   set-safe-directory: true
+2026-12-09T13:18:00.3627560Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:18:00.3628342Z env:
+2026-12-09T13:18:00.3628931Z   PYTHONUTF8: 1
+2026-12-09T13:18:00.3629708Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:18:00.3630887Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:00.3632792Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:18:00.3634205Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:00.3635490Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:00.3636757Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:00.3637799Z ##[endgroup]
+2026-12-09T13:18:00.5194107Z Syncing repository: tharunekam/math-work
+2026-12-09T13:18:00.5196042Z ##[group]Getting Git version info
+2026-12-09T13:18:00.5197461Z Working directory is 'D:\a\math-work\math-work\proof'
+2026-12-09T13:18:00.5967371Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:18:00.6393171Z git version 2.56.1.windows.1
+2026-12-09T13:18:00.6444672Z ##[endgroup]
+2026-12-09T13:18:00.6476751Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\7b62d479-807c-4aaa-bfe3-726c012f8aac\.gitconfig'
+2026-12-09T13:18:00.6526302Z Temporarily overriding HOME='D:\a\_temp\7b62d479-807c-4aaa-bfe3-726c012f8aac' before making global git config changes
+2026-12-09T13:18:00.6549403Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:18:00.6551959Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T13:18:00.6899202Z ##[group]Initializing the repository
+2026-12-09T13:18:00.6910945Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\proof
+2026-12-09T13:18:00.7721495Z Initialized empty Git repository in D:/a/math-work/math-work/proof/.git/
+2026-12-09T13:18:00.7780410Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T13:18:00.8550895Z ##[endgroup]
+2026-12-09T13:18:00.8553370Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:18:00.8559771Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T13:18:00.8955939Z ##[endgroup]
+2026-12-09T13:18:00.8957597Z ##[group]Setting up auth
+2026-12-09T13:18:00.8970967Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:18:00.9421366Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:18:02.0720213Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:18:02.1146835Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:18:02.7490548Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:18:02.7924632Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:18:03.4044247Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T13:18:03.4454752Z ##[endgroup]
+2026-12-09T13:18:03.4455370Z ##[group]Fetching the repository
+2026-12-09T13:18:03.4468686Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 9f9104be2d5203957394e238a4c8c9b69098cc2a
+2026-12-09T13:18:04.6215829Z From https://github.com/tharunekam/math-work
+2026-12-09T13:18:04.6216547Z  * branch            9f9104be2d5203957394e238a4c8c9b69098cc2a -> FETCH_HEAD
+2026-12-09T13:18:04.6267130Z ##[endgroup]
+2026-12-09T13:18:04.6267733Z ##[group]Determining the checkout info
+2026-12-09T13:18:04.6269337Z ##[endgroup]
+2026-12-09T13:18:04.6270418Z ##[group]Setting up sparse checkout
+2026-12-09T13:18:04.6287522Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T13:18:04.6750256Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T13:18:04.7186876Z .git/info/sparse-checkout
+2026-12-09T13:18:04.7249032Z ##[endgroup]
+2026-12-09T13:18:04.7250367Z ##[group]Checking out the ref
+2026-12-09T13:18:04.7261340Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9f9104be2d5203957394e238a4c8c9b69098cc2a
+2026-12-09T13:18:05.2076684Z Note: switching to '9f9104be2d5203957394e238a4c8c9b69098cc2a'.
+2026-12-09T13:18:05.2077241Z 
+2026-12-09T13:18:05.2077783Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T13:18:05.2078689Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T13:18:05.2079564Z state without impacting any branches by switching back to a branch.
+2026-12-09T13:18:05.2081391Z 
+2026-12-09T13:18:05.2081752Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T13:18:05.2082875Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T13:18:05.2083336Z 
+2026-12-09T13:18:05.2084468Z   git switch -c <new-branch-name>
+2026-12-09T13:18:05.2084861Z 
+2026-12-09T13:18:05.2085060Z Or undo this operation with:
+2026-12-09T13:18:05.2085343Z 
+2026-12-09T13:18:05.2085507Z   git switch -
+2026-12-09T13:18:05.2085748Z 
+2026-12-09T13:18:05.2086317Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T13:18:05.2086938Z 
+2026-12-09T13:18:05.2110813Z HEAD is now at 9f9104b Beal CM: archive 34 clean audits and repair next geometric roots; 0 sorry
+2026-12-09T13:18:05.2252904Z ##[endgroup]
+2026-12-09T13:18:05.2844917Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T13:18:05.3257483Z 9f9104be2d5203957394e238a4c8c9b69098cc2a
+2026-12-09T13:18:05.3320792Z ##[group]Removing auth
+2026-12-09T13:18:05.3331624Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:18:05.3762668Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:18:05.9767445Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:18:06.0125566Z http.https://github.com/.extraheader
+2026-12-09T13:18:06.0180972Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:18:06.0593036Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:18:06.6840087Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:18:06.7249835Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:18:07.3344230Z ##[endgroup]
+2026-12-09T13:18:07.3720477Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T13:18:07.3720931Z with:
+2026-12-09T13:18:07.3721161Z   repository: google-deepmind/formal-conjectures
+2026-12-09T13:18:07.3721484Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:18:07.3721753Z   path: formal
+2026-12-09T13:18:07.3721959Z   persist-credentials: false
+2026-12-09T13:18:07.3724331Z   token: ***
+2026-12-09T13:18:07.3724526Z   ssh-strict: true
+2026-12-09T13:18:07.3724747Z   ssh-user: git
+2026-12-09T13:18:07.3724931Z   clean: true
+2026-12-09T13:18:07.3725137Z   sparse-checkout-cone-mode: true
+2026-12-09T13:18:07.3725375Z   fetch-depth: 1
+2026-12-09T13:18:07.3725582Z   fetch-tags: false
+2026-12-09T13:18:07.3725775Z   show-progress: true
+2026-12-09T13:18:07.3725954Z   lfs: false
+2026-12-09T13:18:07.3726126Z   submodules: false
+2026-12-09T13:18:07.3726328Z   set-safe-directory: true
+2026-12-09T13:18:07.3726550Z   allow-unsafe-pr-checkout: false
+2026-12-09T13:18:07.3726841Z env:
+2026-12-09T13:18:07.3727011Z   PYTHONUTF8: 1
+2026-12-09T13:18:07.3727242Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:18:07.3727612Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:07.3728054Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:18:07.3728488Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:07.3729281Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:07.3729672Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:07.3729975Z ##[endgroup]
+2026-12-09T13:18:07.4915297Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T13:18:07.4924329Z ##[group]Getting Git version info
+2026-12-09T13:18:07.4924758Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-09T13:18:07.5635005Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:18:07.6005698Z git version 2.56.1.windows.1
+2026-12-09T13:18:07.6059956Z ##[endgroup]
+2026-12-09T13:18:07.6073690Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\496a3803-5a53-41d0-bd34-3af0ef045334\.gitconfig'
+2026-12-09T13:18:07.6095374Z Temporarily overriding HOME='D:\a\_temp\496a3803-5a53-41d0-bd34-3af0ef045334' before making global git config changes
+2026-12-09T13:18:07.6096032Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:18:07.6106196Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T13:18:07.6509433Z ##[group]Initializing the repository
+2026-12-09T13:18:07.6520067Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-09T13:18:07.6933208Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-09T13:18:07.6987903Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:18:07.7399556Z ##[endgroup]
+2026-12-09T13:18:07.7400224Z ##[group]Disabling automatic garbage collection
+2026-12-09T13:18:07.7408891Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T13:18:07.7819023Z ##[endgroup]
+2026-12-09T13:18:07.7819473Z ##[group]Setting up auth
+2026-12-09T13:18:07.7841879Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:18:07.8289199Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:18:08.4153137Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:18:08.4563347Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:18:09.0576149Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:18:09.0999711Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:18:09.7265302Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T13:18:09.7758845Z ##[endgroup]
+2026-12-09T13:18:09.7759472Z ##[group]Fetching the repository
+2026-12-09T13:18:09.7772123Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:18:10.2560168Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T13:18:10.2560768Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T13:18:10.2608465Z ##[endgroup]
+2026-12-09T13:18:10.2608865Z ##[group]Determining the checkout info
+2026-12-09T13:18:10.2609758Z ##[endgroup]
+2026-12-09T13:18:10.2620261Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-09T13:18:10.3142119Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-09T13:18:10.3551265Z ##[group]Checking out the ref
+2026-12-09T13:18:10.3561549Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:18:10.8842900Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T13:18:10.8844683Z 
+2026-12-09T13:18:10.8844899Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T13:18:10.8845407Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T13:18:10.8845882Z state without impacting any branches by switching back to a branch.
+2026-12-09T13:18:10.8846137Z 
+2026-12-09T13:18:10.8846326Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T13:18:10.8846742Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T13:18:10.8846982Z 
+2026-12-09T13:18:10.8847081Z   git switch -c <new-branch-name>
+2026-12-09T13:18:10.8847261Z 
+2026-12-09T13:18:10.8847355Z Or undo this operation with:
+2026-12-09T13:18:10.8847516Z 
+2026-12-09T13:18:10.8847596Z   git switch -
+2026-12-09T13:18:10.8847712Z 
+2026-12-09T13:18:10.8847919Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T13:18:10.8848203Z 
+2026-12-09T13:18:10.8848528Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T13:18:10.8928260Z ##[endgroup]
+2026-12-09T13:18:10.9371180Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T13:18:10.9731236Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T13:18:10.9784038Z ##[group]Removing auth
+2026-12-09T13:18:10.9794101Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:18:11.0200848Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:18:11.6420757Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:18:11.6756854Z http.https://github.com/.extraheader
+2026-12-09T13:18:11.6808046Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T13:18:11.7204378Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:18:12.2890820Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:18:12.3293524Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:18:12.9078805Z ##[endgroup]
+2026-12-09T13:18:12.9587237Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-09T13:18:12.9587691Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-09T13:18:12.9588373Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-09T13:18:12.9589086Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-09T13:18:12.9589563Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-09T13:18:12.9590227Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-09T13:18:12.9590817Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-09T13:18:12.9591205Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-09T13:18:12.9591804Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-09T13:18:12.9592332Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-09T13:18:12.9592702Z [36;1m$compilerDirectory = Split-Path $compiler[0m
+2026-12-09T13:18:12.9593135Z [36;1m$compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-09T13:18:12.9593797Z [36;1m$version = (& $compiler --version | Out-String)[0m
+2026-12-09T13:18:12.9594174Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-09T13:18:12.9594758Z [36;1mif (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }[0m
+2026-12-09T13:18:12.9595394Z [36;1m$version | Set-Content results/lean-version.txt -Encoding utf8[0m
+2026-12-09T13:18:12.9595993Z [36;1m$digest | Set-Content results/lean-archive.sha256 -Encoding utf8[0m
+2026-12-09T13:18:12.9596352Z [36;1mRemove-Item lean.zip[0m
+2026-12-09T13:18:13.0149449Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T13:18:13.0149801Z env:
+2026-12-09T13:18:13.0150019Z   PYTHONUTF8: 1
+2026-12-09T13:18:13.0150258Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:18:13.0150627Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:13.0151083Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:18:13.0151513Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:13.0151893Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:13.0152271Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:13.0152575Z ##[endgroup]
+2026-12-09T13:18:13.4794172Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-09T13:18:13.4794909Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-09T13:18:13.4795134Z 
+2026-12-09T13:18:13.6053144Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:18:13.6053852Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:18:13.6054930Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:18:13.9663022Z 
+2026-12-09T13:18:14.9656248Z   0      0   0      0   0      0      0      0                              0
+2026-12-09T13:18:15.9645388Z  35 803.4M  35 281.3M   0      0 183.2M      0   00:04   00:01   00:03 281.6M
+2026-12-09T13:18:16.7618543Z  70 803.4M  70 569.7M   0      0 224.7M      0   00:03   00:02   00:01 285.1M
+2026-12-09T13:18:16.7619369Z 100 803.4M 100 803.4M   0      0 241.1M      0   00:03   00:03         285.1M
+2026-12-09T13:18:16.7621607Z 100 803.4M 100 803.4M   0      0 241.1M      0   00:03   00:03         285.1M
+2026-12-09T13:18:16.7623085Z 100 803.4M 100 803.4M   0      0 241.1M      0   00:03   00:03         285.1M
+2026-12-09T13:18:42.5545967Z ##[group]Run set -euo pipefail
+2026-12-09T13:18:42.5546427Z [36;1mset -euo pipefail[0m
+2026-12-09T13:18:42.5546672Z [36;1mcd formal[0m
+2026-12-09T13:18:42.5546963Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T13:18:42.5547360Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-09T13:18:42.5547846Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-09T13:18:42.5548365Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-09T13:18:42.5551162Z [36;1mlake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.ClassGroup.Basic Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.Dvr Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.Valuation.Basic Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-09T13:18:42.5554508Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-09T13:18:42.5555279Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T13:18:42.5555696Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-09T13:18:42.5556007Z [36;1mimport json, pathlib, subprocess[0m
+2026-12-09T13:18:42.5556452Z [36;1mpins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))[0m
+2026-12-09T13:18:42.5556882Z [36;1mfor entry in pins["packages"]:[0m
+2026-12-09T13:18:42.5557249Z [36;1m    directory = pathlib.Path(".lake/packages") / entry["name"][0m
+2026-12-09T13:18:42.5557791Z [36;1m    head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T13:18:42.5558328Z [36;1m    assert head == entry["rev"], (entry["name"], head, entry["rev"])[0m
+2026-12-09T13:18:42.5558669Z [36;1mPY[0m
+2026-12-09T13:18:42.5577616Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:18:42.5578231Z env:
+2026-12-09T13:18:42.5578538Z   PYTHONUTF8: 1
+2026-12-09T13:18:42.5578916Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:18:42.5579534Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:42.5580255Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:18:42.5580960Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:42.5581628Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:42.5582317Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:18:42.5582862Z ##[endgroup]
+2026-12-09T13:18:42.7319582Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T13:20:25.1351789Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T13:20:26.1925389Z ##[group]Run set -euo pipefail
+2026-12-09T13:20:26.1926906Z [36;1mset -euo pipefail[0m
+2026-12-09T13:20:26.1927226Z [36;1mpython -X utf8 -I - <<'PY'[0m
+2026-12-09T13:20:26.1927665Z [36;1mimport hashlib, json, os, pathlib, re, shutil, subprocess, time[0m
+2026-12-09T13:20:26.1928077Z [36;1m[0m
+2026-12-09T13:20:26.1928333Z [36;1mbase = pathlib.Path.cwd()[0m
+2026-12-09T13:20:26.1928648Z [36;1mresults = base / "results"[0m
+2026-12-09T13:20:26.1928963Z [36;1mformal = base / "formal"[0m
+2026-12-09T13:20:26.1929345Z [36;1msource_commit = "9f9104be2d5203957394e238a4c8c9b69098cc2a"[0m
+2026-12-09T13:20:26.1929739Z [36;1mmodules = [[0m
+2026-12-09T13:20:26.1929994Z [36;1m  {[0m
+2026-12-09T13:20:26.1930278Z [36;1m    "module": "FiveFractionalDivisorOrder",[0m
+2026-12-09T13:20:26.1930665Z [36;1m    "bytes": 7020,[0m
+2026-12-09T13:20:26.1931025Z [36;1m    "git_blob": "8db46311b8365a8043f10bb0a566cc9913083ad0",[0m
+2026-12-09T13:20:26.1931656Z [36;1m    "sha256": "a4a7400b58a32468937b9c8bbdff4eef7da2f0506aeb1fdc5ca2e31e891534f8",[0m
+2026-12-09T13:20:26.1932155Z [36;1m    "expected_audits": 5,[0m
+2026-12-09T13:20:26.1932465Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1932823Z [36;1m      "count_integral_sup",[0m
+2026-12-09T13:20:26.1933515Z [36;1m      "count_add",[0m
+2026-12-09T13:20:26.1933827Z [36;1m      "fractionalPlace",[0m
+2026-12-09T13:20:26.1934155Z [36;1m      "fractionalPlace_nonzero",[0m
+2026-12-09T13:20:26.1934489Z [36;1m      "fractionalPlace_unit"[0m
+2026-12-09T13:20:26.1934788Z [36;1m    ][0m
+2026-12-09T13:20:26.1935039Z [36;1m  },[0m
+2026-12-09T13:20:26.1935307Z [36;1m  {[0m
+2026-12-09T13:20:26.1935590Z [36;1m    "module": "FiveValuedIdealProducts",[0m
+2026-12-09T13:20:26.1935933Z [36;1m    "bytes": 5245,[0m
+2026-12-09T13:20:26.1936285Z [36;1m    "git_blob": "6a7f939ad1ea27972d64ab41ef28f059fa931958",[0m
+2026-12-09T13:20:26.1936812Z [36;1m    "sha256": "eae5b439f44a7954dd65bf3ebf844706bc14bb12d25e0740f97c1f36e80f452e",[0m
+2026-12-09T13:20:26.1937282Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1937850Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1938171Z [36;1m      "valuation_ideal_product_bound",[0m
+2026-12-09T13:20:26.1938581Z [36;1m      "principal_pair_product_value"[0m
+2026-12-09T13:20:26.1939057Z [36;1m    ][0m
+2026-12-09T13:20:26.1939353Z [36;1m  },[0m
+2026-12-09T13:20:26.1939606Z [36;1m  {[0m
+2026-12-09T13:20:26.1939899Z [36;1m    "module": "FiveOddBoundaryValuations",[0m
+2026-12-09T13:20:26.1940240Z [36;1m    "bytes": 6164,[0m
+2026-12-09T13:20:26.1940585Z [36;1m    "git_blob": "8cda5932571961df89627141d6e1b44a5872076c",[0m
+2026-12-09T13:20:26.1941100Z [36;1m    "sha256": "1a4ce9a4d41021b36706b881a93b11756c78aa2ec0cea0421ddcc9229d99452f",[0m
+2026-12-09T13:20:26.1941590Z [36;1m    "expected_audits": 5,[0m
+2026-12-09T13:20:26.1941885Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1942194Z [36;1m      "negative_polynomial_value",[0m
+2026-12-09T13:20:26.1942551Z [36;1m      "nonnegative_polynomial_value",[0m
+2026-12-09T13:20:26.1942892Z [36;1m      "odd_curve_pole_orders",[0m
+2026-12-09T13:20:26.1943234Z [36;1m      "odd_curve_integral_coordinates",[0m
+2026-12-09T13:20:26.1943572Z [36;1m      "odd_boundary_point_orders"[0m
+2026-12-09T13:20:26.1943889Z [36;1m    ][0m
+2026-12-09T13:20:26.1944144Z [36;1m  },[0m
+2026-12-09T13:20:26.1944384Z [36;1m  {[0m
+2026-12-09T13:20:26.1944716Z [36;1m    "module": "FiveFractionalBoundaryCorrection",[0m
+2026-12-09T13:20:26.1945071Z [36;1m    "bytes": 7434,[0m
+2026-12-09T13:20:26.1945422Z [36;1m    "git_blob": "3d82b9dfcfc5b03483cf7fc45f5dcf6408f2fe30",[0m
+2026-12-09T13:20:26.1945936Z [36;1m    "sha256": "0d86ee22a05e88a5e9f2d0b7b8068ba8a81ec35924f64b09e2248abada68eec5",[0m
+2026-12-09T13:20:26.1946406Z [36;1m    "expected_audits": 5,[0m
+2026-12-09T13:20:26.1946713Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1948821Z [36;1m      "infinityPullback_nonzero",[0m
+2026-12-09T13:20:26.1949238Z [36;1m      "normalizedPointPullback_nonzero",[0m
+2026-12-09T13:20:26.1949651Z [36;1m      "infinityPullback_count",[0m
+2026-12-09T13:20:26.1949988Z [36;1m      "normalized_point_pole_count",[0m
+2026-12-09T13:20:26.1950336Z [36;1m      "infinityPullback_regular_count"[0m
+2026-12-09T13:20:26.1950670Z [36;1m    ][0m
+2026-12-09T13:20:26.1950930Z [36;1m  },[0m
+2026-12-09T13:20:26.1951176Z [36;1m  {[0m
+2026-12-09T13:20:26.1951440Z [36;1m    "module": "FiveDoubleCoverBase",[0m
+2026-12-09T13:20:26.1951775Z [36;1m    "bytes": 2266,[0m
+2026-12-09T13:20:26.1952120Z [36;1m    "git_blob": "5390b9d6c317eb3e8031030a70d7132dbf0892cb",[0m
+2026-12-09T13:20:26.1952633Z [36;1m    "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",[0m
+2026-12-09T13:20:26.1953218Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1953943Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1954262Z [36;1m      "doubleCoverMap_surjective",[0m
+2026-12-09T13:20:26.1954624Z [36;1m      "doubleCoverMap_kernel"[0m
+2026-12-09T13:20:26.1954934Z [36;1m    ][0m
+2026-12-09T13:20:26.1955194Z [36;1m  },[0m
+2026-12-09T13:20:26.1955425Z [36;1m  {[0m
+2026-12-09T13:20:26.1955668Z [36;1m    "module": "FiveOddDomain",[0m
+2026-12-09T13:20:26.1955967Z [36;1m    "bytes": 1205,[0m
+2026-12-09T13:20:26.1956342Z [36;1m    "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",[0m
+2026-12-09T13:20:26.1956867Z [36;1m    "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",[0m
+2026-12-09T13:20:26.1957333Z [36;1m    "expected_audits": 1,[0m
+2026-12-09T13:20:26.1957644Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1957934Z [36;1m      "odd_chart_domain"[0m
+2026-12-09T13:20:26.1958221Z [36;1m    ][0m
+2026-12-09T13:20:26.1958467Z [36;1m  },[0m
+2026-12-09T13:20:26.1958702Z [36;1m  {[0m
+2026-12-09T13:20:26.1958966Z [36;1m    "module": "FiveGenericOddPoints",[0m
+2026-12-09T13:20:26.1959298Z [36;1m    "bytes": 4699,[0m
+2026-12-09T13:20:26.1959675Z [36;1m    "git_blob": "ddb9cbafed26dcb74cbf9c91f1f126bed269a703",[0m
+2026-12-09T13:20:26.1960935Z [36;1m    "sha256": "671c032ab7e683b2c87d066e77967b37dcf2900b9385d569d67f3e89228b1243",[0m
+2026-12-09T13:20:26.1961400Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1961708Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1961993Z [36;1m      "point_kernel",[0m
+2026-12-09T13:20:26.1962290Z [36;1m      "maximal_is_point"[0m
+2026-12-09T13:20:26.1962583Z [36;1m    ][0m
+2026-12-09T13:20:26.1962824Z [36;1m  },[0m
+2026-12-09T13:20:26.1963063Z [36;1m  {[0m
+2026-12-09T13:20:26.1963391Z [36;1m    "module": "FiveProjectiveBoundaryOrders",[0m
+2026-12-09T13:20:26.1963775Z [36;1m    "bytes": 4887,[0m
+2026-12-09T13:20:26.1964130Z [36;1m    "git_blob": "02c4f3e358b960913ffab6734067d7bfa17914e1",[0m
+2026-12-09T13:20:26.1964638Z [36;1m    "sha256": "5a8b4827c7e960d74468a3af7ea9f6398b72a9ace16a39d6320a6094a3a7e9c7",[0m
+2026-12-09T13:20:26.1965111Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.1965418Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1965789Z [36;1m      "embedded_coordinate_differences_nonzero",[0m
+2026-12-09T13:20:26.1966166Z [36;1m      "complete_boundary_orders",[0m
+2026-12-09T13:20:26.1966518Z [36;1m      "infinityPullback_nonnegative_counts"[0m
+2026-12-09T13:20:26.1966859Z [36;1m    ][0m
+2026-12-09T13:20:26.1967105Z [36;1m  },[0m
+2026-12-09T13:20:26.1967350Z [36;1m  {[0m
+2026-12-09T13:20:26.1967639Z [36;1m    "module": "FiveRegularPointPullback",[0m
+2026-12-09T13:20:26.1967980Z [36;1m    "bytes": 5827,[0m
+2026-12-09T13:20:26.1968321Z [36;1m    "git_blob": "cf79b41f900105d12666901374689ec22b0dcc95",[0m
+2026-12-09T13:20:26.1968861Z [36;1m    "sha256": "4edb14a3755c17385dded5ba3428e14233318bcae533803777f9c5c498ac3fb2",[0m
+2026-12-09T13:20:26.1969314Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.1969617Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1970386Z [36;1m      "curve_regular_function_values",[0m
+2026-12-09T13:20:26.1970766Z [36;1m      "normalized_point_regular_count",[0m
+2026-12-09T13:20:26.1971687Z [36;1m      "regular_principal_point_product_count"[0m
+2026-12-09T13:20:26.1972028Z [36;1m    ][0m
+2026-12-09T13:20:26.1972285Z [36;1m  },[0m
+2026-12-09T13:20:26.1972530Z [36;1m  {[0m
+2026-12-09T13:20:26.1972855Z [36;1m    "module": "FiveHorizontalSections",[0m
+2026-12-09T13:20:26.1973205Z [36;1m    "bytes": 3269,[0m
+2026-12-09T13:20:26.1973548Z [36;1m    "git_blob": "3cb139c3df05e7f5dc1399cc4fc2ae590848fefe",[0m
+2026-12-09T13:20:26.1974059Z [36;1m    "sha256": "780e19aed127e6420548bbe3316ce1f3c78600b1af11b2b96b67efb63604d686",[0m
+2026-12-09T13:20:26.1974516Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1974818Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1975133Z [36;1m      "horizontal_section_principal",[0m
+2026-12-09T13:20:26.1975487Z [36;1m      "signed_chart_section_principal"[0m
+2026-12-09T13:20:26.1975813Z [36;1m    ][0m
+2026-12-09T13:20:26.1976091Z [36;1m  },[0m
+2026-12-09T13:20:26.1976329Z [36;1m  {[0m
+2026-12-09T13:20:26.1976612Z [36;1m    "module": "FiveHorizontalConjugatePair",[0m
+2026-12-09T13:20:26.1976956Z [36;1m    "bytes": 4155,[0m
+2026-12-09T13:20:26.1977293Z [36;1m    "git_blob": "c23b8ab96f23941890f672db7c38f6d8c49c5d8c",[0m
+2026-12-09T13:20:26.1977792Z [36;1m    "sha256": "5678f9c93140d7b75ac71b9b13c670301e46d116169e5ce541ef01a994984dbe",[0m
+2026-12-09T13:20:26.1978236Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.1978524Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1978814Z [36;1m      "odd_derivative_unit",[0m
+2026-12-09T13:20:26.1979159Z [36;1m      "integral_conjugate_pair",[0m
+2026-12-09T13:20:26.1979488Z [36;1m      "horizontal_pair_on_model"[0m
+2026-12-09T13:20:26.1979789Z [36;1m    ][0m
+2026-12-09T13:20:26.1980021Z [36;1m  },[0m
+2026-12-09T13:20:26.1980258Z [36;1m  {[0m
+2026-12-09T13:20:26.1980539Z [36;1m    "module": "FiveIntegralPointIdeals",[0m
+2026-12-09T13:20:26.1980880Z [36;1m    "bytes": 3580,[0m
+2026-12-09T13:20:26.1981404Z [36;1m    "git_blob": "3768001d5c917631f56b84a468ebae33a597085c",[0m
+2026-12-09T13:20:26.1981911Z [36;1m    "sha256": "3bb5d93107651c1288f91b4c77fbd30403e95d50ffb4119a85ae93a3bf5a7cb1",[0m
+2026-12-09T13:20:26.1982402Z [36;1m    "expected_audits": 4,[0m
+2026-12-09T13:20:26.1982703Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1983008Z [36;1m      "point_ideal_basechange",[0m
+2026-12-09T13:20:26.1983337Z [36;1m      "point_ideal_conjugate",[0m
+2026-12-09T13:20:26.1983669Z [36;1m      "point_ideal_conjugate_pair",[0m
+2026-12-09T13:20:26.1984018Z [36;1m      "point_product_conjugate_pair"[0m
+2026-12-09T13:20:26.1984330Z [36;1m    ][0m
+2026-12-09T13:20:26.1984603Z [36;1m  },[0m
+2026-12-09T13:20:26.1984847Z [36;1m  {[0m
+2026-12-09T13:20:26.1985124Z [36;1m    "module": "FiveGenericOddDedekind",[0m
+2026-12-09T13:20:26.1985515Z [36;1m    "bytes": 5541,[0m
+2026-12-09T13:20:26.1985867Z [36;1m    "git_blob": "c7ed95073613478fb8997955c830195c52a07df7",[0m
+2026-12-09T13:20:26.1986367Z [36;1m    "sha256": "a4362e2bc957ed2f10b3a692f1945bb345993292940a494b506465d039583359",[0m
+2026-12-09T13:20:26.1986819Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.1987136Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1987422Z [36;1m      "local_point_principal",[0m
+2026-12-09T13:20:26.1987740Z [36;1m      "smooth_odd_dedekind",[0m
+2026-12-09T13:20:26.1988054Z [36;1m      "split_odd_dedekind"[0m
+2026-12-09T13:20:26.1988345Z [36;1m    ][0m
+2026-12-09T13:20:26.1988604Z [36;1m  },[0m
+2026-12-09T13:20:26.1988833Z [36;1m  {[0m
+2026-12-09T13:20:26.1989095Z [36;1m    "module": "FiveSmoothPointPair",[0m
+2026-12-09T13:20:26.1989418Z [36;1m    "bytes": 3595,[0m
+2026-12-09T13:20:26.1989759Z [36;1m    "git_blob": "67af7bcf339aab0924bb11ad6aae919674aa92da",[0m
+2026-12-09T13:20:26.1990372Z [36;1m    "sha256": "67d3621b3ca06692e19d69f84bd00ef6c9f3802d78905aa0bd2f6593987ca1c2",[0m
+2026-12-09T13:20:26.1990836Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1991189Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1991801Z [36;1m      "conjugate_pair_of_unit_difference",[0m
+2026-12-09T13:20:26.1992184Z [36;1m      "smooth_point_conjugate_pair"[0m
+2026-12-09T13:20:26.1992488Z [36;1m    ][0m
+2026-12-09T13:20:26.1992720Z [36;1m  },[0m
+2026-12-09T13:20:26.1992950Z [36;1m  {[0m
+2026-12-09T13:20:26.1993216Z [36;1m    "module": "FiveSmoothDivisorDegree",[0m
+2026-12-09T13:20:26.1993543Z [36;1m    "bytes": 4903,[0m
+2026-12-09T13:20:26.1993907Z [36;1m    "git_blob": "7c9c0c715acda1f7797f52e4906f7a1311655a03",[0m
+2026-12-09T13:20:26.1994413Z [36;1m    "sha256": "c233e9a2aa6ff766cd30392dbc5de903570294bbbdf6309544dcedf0b9d6c048",[0m
+2026-12-09T13:20:26.1994868Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.1995190Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1995497Z [36;1m      "ideal_conjugate_norm_degree",[0m
+2026-12-09T13:20:26.1995840Z [36;1m      "smooth_finite_zeros_eq_norm_degree"[0m
+2026-12-09T13:20:26.1996171Z [36;1m    ][0m
+2026-12-09T13:20:26.1996423Z [36;1m  },[0m
+2026-12-09T13:20:26.1996663Z [36;1m  {[0m
+2026-12-09T13:20:26.1996955Z [36;1m    "module": "FivePointProductNormDegree",[0m
+2026-12-09T13:20:26.1997315Z [36;1m    "bytes": 4224,[0m
+2026-12-09T13:20:26.1997664Z [36;1m    "git_blob": "ad9414324b7d514abd076d1a8d3620565e5326d2",[0m
+2026-12-09T13:20:26.1998221Z [36;1m    "sha256": "4e41d6c1c618de82dcf43868f3503bb8e6f90dadfa00cbad0cc44c6dc53a04cb",[0m
+2026-12-09T13:20:26.1998677Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.1998972Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.1999278Z [36;1m      "polynomial_principal_degree",[0m
+2026-12-09T13:20:26.1999630Z [36;1m      "point_product_norm_polynomial",[0m
+2026-12-09T13:20:26.1999989Z [36;1m      "principal_point_product_norm_degree"[0m
+2026-12-09T13:20:26.2000317Z [36;1m    ][0m
+2026-12-09T13:20:26.2000573Z [36;1m  },[0m
+2026-12-09T13:20:26.2000826Z [36;1m  {[0m
+2026-12-09T13:20:26.2001280Z [36;1m    "module": "FiveOddPrincipalPoles",[0m
+2026-12-09T13:20:26.2001659Z [36;1m    "bytes": 5355,[0m
+2026-12-09T13:20:26.2002006Z [36;1m    "git_blob": "3a702e914afa28c0e186108c287d5bdb4cfcf893",[0m
+2026-12-09T13:20:26.2002518Z [36;1m    "sha256": "0f2572997d84041494a2f660f51f581455004b3507b35b30839e0ccc4c39f1ed",[0m
+2026-12-09T13:20:26.2002974Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.2003277Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2003584Z [36;1m      "odd_star_preserves_pole",[0m
+2026-12-09T13:20:26.2003921Z [36;1m      "odd_regular_function_pole",[0m
+2026-12-09T13:20:26.2004262Z [36;1m      "odd_principal_boundary_degree"[0m
+2026-12-09T13:20:26.2004624Z [36;1m    ][0m
+2026-12-09T13:20:26.2004860Z [36;1m  },[0m
+2026-12-09T13:20:26.2005089Z [36;1m  {[0m
+2026-12-09T13:20:26.2005377Z [36;1m    "module": "FiveCompletePointPullback",[0m
+2026-12-09T13:20:26.2005718Z [36;1m    "bytes": 3866,[0m
+2026-12-09T13:20:26.2006066Z [36;1m    "git_blob": "085309e37ffa8cc3595085c1438301abda139324",[0m
+2026-12-09T13:20:26.2006574Z [36;1m    "sha256": "efd71a3dc86b0c319dca5237eb4b3cce6de1788233aa3e56814d27e20c44a7b9",[0m
+2026-12-09T13:20:26.2007032Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.2007329Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2007664Z [36;1m      "fractional_ideal_eq_of_counts",[0m
+2026-12-09T13:20:26.2008018Z [36;1m      "complete_principal_point_pullback"[0m
+2026-12-09T13:20:26.2008349Z [36;1m    ][0m
+2026-12-09T13:20:26.2008583Z [36;1m  },[0m
+2026-12-09T13:20:26.2008812Z [36;1m  {[0m
+2026-12-09T13:20:26.2009163Z [36;1m    "module": "FiveDivisorCharacters",[0m
+2026-12-09T13:20:26.2009515Z [36;1m    "bytes": 4268,[0m
+2026-12-09T13:20:26.2009870Z [36;1m    "git_blob": "8ef38d6a3d5ca9807cde5fa68a9f959e3ab1b839",[0m
+2026-12-09T13:20:26.2010508Z [36;1m    "sha256": "1a81da317ea37c95591f6f33ceac6f69f12d03679e407461e7487b35aa965f1c",[0m
+2026-12-09T13:20:26.2010990Z [36;1m    "expected_audits": 3,[0m
+2026-12-09T13:20:26.2011296Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2011958Z [36;1m      "divisorCharacter",[0m
+2026-12-09T13:20:26.2012288Z [36;1m      "divisor_character_prime",[0m
+2026-12-09T13:20:26.2012632Z [36;1m      "finite_prime_factorization"[0m
+2026-12-09T13:20:26.2012990Z [36;1m    ][0m
+2026-12-09T13:20:26.2013222Z [36;1m  },[0m
+2026-12-09T13:20:26.2013454Z [36;1m  {[0m
+2026-12-09T13:20:26.2013736Z [36;1m    "module": "FiveCorrectedIdealPullback",[0m
+2026-12-09T13:20:26.2014092Z [36;1m    "bytes": 4704,[0m
+2026-12-09T13:20:26.2014444Z [36;1m    "git_blob": "bcdd1c6369b5870c44007bd4f9d4cee3d589d4f6",[0m
+2026-12-09T13:20:26.2014969Z [36;1m    "sha256": "a15d1e5ef009415134efc84bdb18816e5927c1a9f7d79f912b2b2f59bbb0917b",[0m
+2026-12-09T13:20:26.2015425Z [36;1m    "expected_audits": 4,[0m
+2026-12-09T13:20:26.2015731Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2016074Z [36;1m      "prime_coordinates_exist",[0m
+2026-12-09T13:20:26.2016414Z [36;1m      "prime_coordinates_spec",[0m
+2026-12-09T13:20:26.2016761Z [36;1m      "corrected_ideal_pullback_prime",[0m
+2026-12-09T13:20:26.2017129Z [36;1m      "corrected_ideal_pullback_principal"[0m
+2026-12-09T13:20:26.2017461Z [36;1m    ][0m
+2026-12-09T13:20:26.2017703Z [36;1m  },[0m
+2026-12-09T13:20:26.2017937Z [36;1m  {[0m
+2026-12-09T13:20:26.2018193Z [36;1m    "module": "FiveClassNorm",[0m
+2026-12-09T13:20:26.2018504Z [36;1m    "bytes": 5080,[0m
+2026-12-09T13:20:26.2018832Z [36;1m    "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",[0m
+2026-12-09T13:20:26.2019376Z [36;1m    "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",[0m
+2026-12-09T13:20:26.2019831Z [36;1m    "expected_audits": 7,[0m
+2026-12-09T13:20:26.2020129Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2020420Z [36;1m      "nonzeroIdealNorm",[0m
+2026-12-09T13:20:26.2020735Z [36;1m      "class_norm_respects",[0m
+2026-12-09T13:20:26.2021234Z [36;1m      "classNorm",[0m
+2026-12-09T13:20:26.2021524Z [36;1m      "classNorm_integral",[0m
+2026-12-09T13:20:26.2021835Z [36;1m      "class_norm_extension",[0m
+2026-12-09T13:20:26.2022158Z [36;1m      "class_norm_integral_algEquiv",[0m
+2026-12-09T13:20:26.2022510Z [36;1m      "class_norm_tower"[0m
+2026-12-09T13:20:26.2022790Z [36;1m    ][0m
+2026-12-09T13:20:26.2023022Z [36;1m  },[0m
+2026-12-09T13:20:26.2023262Z [36;1m  {[0m
+2026-12-09T13:20:26.2023542Z [36;1m    "module": "FiveProjectiveClassPullback",[0m
+2026-12-09T13:20:26.2023885Z [36;1m    "bytes": 6440,[0m
+2026-12-09T13:20:26.2024225Z [36;1m    "git_blob": "bdb04582bad736a1a0688a3e20bc24512641e015",[0m
+2026-12-09T13:20:26.2024740Z [36;1m    "sha256": "ef65a0a79ce238951f7321c72913f02ab73eb2cea520863eac47f5b9ed089f28",[0m
+2026-12-09T13:20:26.2025210Z [36;1m    "expected_audits": 5,[0m
+2026-12-09T13:20:26.2025542Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2025853Z [36;1m      "corrected_ideal_class_principal",[0m
+2026-12-09T13:20:26.2026211Z [36;1m      "corrected_ideal_class_respects",[0m
+2026-12-09T13:20:26.2026549Z [36;1m      "projectiveClassPullback",[0m
+2026-12-09T13:20:26.2026909Z [36;1m      "projective_class_pullback_integral",[0m
+2026-12-09T13:20:26.2027278Z [36;1m      "projectiveClassCorrespondence"[0m
+2026-12-09T13:20:26.2027647Z [36;1m    ][0m
+2026-12-09T13:20:26.2027886Z [36;1m  },[0m
+2026-12-09T13:20:26.2028125Z [36;1m  {[0m
+2026-12-09T13:20:26.2028445Z [36;1m    "module": "FiveAffineFractionalIdeals",[0m
+2026-12-09T13:20:26.2028790Z [36;1m    "bytes": 6451,[0m
+2026-12-09T13:20:26.2029136Z [36;1m    "git_blob": "a49da9bab8cd19c80f7755c7f0647a0aa872e1dd",[0m
+2026-12-09T13:20:26.2029667Z [36;1m    "sha256": "0ad89f3abdcb1cb8c5431550ffeb2e1c7a14c3d92b1655f84a0c05b0bb723a7a",[0m
+2026-12-09T13:20:26.2030158Z [36;1m    "expected_audits": 7,[0m
+2026-12-09T13:20:26.2031115Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2031426Z [36;1m      "span_unit_mul",[0m
+2026-12-09T13:20:26.2032216Z [36;1m      "one_add_span_affine",[0m
+2026-12-09T13:20:26.2032554Z [36;1m      "infinity_pullback_affine",[0m
+2026-12-09T13:20:26.2032947Z [36;1m      "normalized_point_pullback_affine",[0m
+2026-12-09T13:20:26.2033301Z [36;1m      "fractional_span_semilinear",[0m
+2026-12-09T13:20:26.2033643Z [36;1m      "infinity_pullback_semilinear",[0m
+2026-12-09T13:20:26.2034010Z [36;1m      "normalized_point_pullback_semilinear"[0m
+2026-12-09T13:20:26.2034327Z [36;1m    ][0m
+2026-12-09T13:20:26.2034559Z [36;1m  },[0m
+2026-12-09T13:20:26.2034793Z [36;1m  {[0m
+2026-12-09T13:20:26.2035063Z [36;1m    "module": "FiveAffinePointIdeals",[0m
+2026-12-09T13:20:26.2035389Z [36;1m    "bytes": 5491,[0m
+2026-12-09T13:20:26.2035763Z [36;1m    "git_blob": "23a4713352e3db8368f2d7362fbeb086d5bb56a9",[0m
+2026-12-09T13:20:26.2036278Z [36;1m    "sha256": "62b1d43d10180677e9d5a390a8c1fd02c0ce9971fee860d590c9fde4adf090b4",[0m
+2026-12-09T13:20:26.2036737Z [36;1m    "expected_audits": 5,[0m
+2026-12-09T13:20:26.2037043Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2037347Z [36;1m      "point_coordinates_unique",[0m
+2026-12-09T13:20:26.2037681Z [36;1m      "point_ideal_affine_image",[0m
+2026-12-09T13:20:26.2037998Z [36;1m      "height_one_image",[0m
+2026-12-09T13:20:26.2038308Z [36;1m      "affine_prime_coordinates",[0m
+2026-12-09T13:20:26.2038636Z [36;1m      "integral_ideal_action_prime"[0m
+2026-12-09T13:20:26.2038980Z [36;1m    ][0m
+2026-12-09T13:20:26.2039223Z [36;1m  },[0m
+2026-12-09T13:20:26.2039456Z [36;1m  {[0m
+2026-12-09T13:20:26.2039760Z [36;1m    "module": "FiveCorrectedPullbackAction",[0m
+2026-12-09T13:20:26.2040114Z [36;1m    "bytes": 4173,[0m
+2026-12-09T13:20:26.2040463Z [36;1m    "git_blob": "b6c4302267d27856e7cb121f129e552d36d77c09",[0m
+2026-12-09T13:20:26.2040977Z [36;1m    "sha256": "944a91f93d4555da821bbd4f0c9c581e3bcff48bd5e20bf68caa46b9018912f6",[0m
+2026-12-09T13:20:26.2041441Z [36;1m    "expected_audits": 2,[0m
+2026-12-09T13:20:26.2041918Z [36;1m    "audit_names": [[0m
+2026-12-09T13:20:26.2042269Z [36;1m      "corrected_prime_pullback_semilinear",[0m
+2026-12-09T13:20:26.2042642Z [36;1m      "corrected_ideal_pullback_semilinear"[0m
+2026-12-09T13:20:26.2042970Z [36;1m    ][0m
+2026-12-09T13:20:26.2043206Z [36;1m  }[0m
+2026-12-09T13:20:26.2043444Z [36;1m][0m
+2026-12-09T13:20:26.2043720Z [36;1mactual_commit = subprocess.check_output([0m
+2026-12-09T13:20:26.2044178Z [36;1m    ["git", "-C", str(base / "proof"), "rev-parse", "HEAD"], text=True).strip()[0m
+2026-12-09T13:20:26.2044721Z [36;1massert actual_commit == source_commit, (actual_commit, source_commit)[0m
+2026-12-09T13:20:26.2045217Z [36;1mlean = pathlib.Path(shutil.which("lean")).resolve()[0m
+2026-12-09T13:20:26.2045644Z [36;1mlake = lean.parent / "lake.exe"[0m
+2026-12-09T13:20:26.2046040Z [36;1massert lean.name.lower() == "lean.exe" and lake.is_file()[0m
+2026-12-09T13:20:26.2046548Z [36;1mversion = subprocess.check_output([str(lean), "--version"], text=True)[0m
+2026-12-09T13:20:26.2047071Z [36;1massert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version[0m
+2026-12-09T13:20:26.2047493Z [36;1massert "windows" in version.lower()[0m
+2026-12-09T13:20:26.2047929Z [36;1mcompiler = {"lean": str(lean), "lake": str(lake), "version": version,[0m
+2026-12-09T13:20:26.2048448Z [36;1m            "lean_sha256": hashlib.sha256(lean.read_bytes()).hexdigest(),[0m
+2026-12-09T13:20:26.2048973Z [36;1m            "lake_sha256": hashlib.sha256(lake.read_bytes()).hexdigest()}[0m
+2026-12-09T13:20:26.2049414Z [36;1m(results / "native-compiler.json").write_text([0m
+2026-12-09T13:20:26.2049822Z [36;1m    json.dumps(compiler, indent=2), encoding="utf-8")[0m
+2026-12-09T13:20:26.2050183Z [36;1m[0m
+2026-12-09T13:20:26.2050425Z [36;1mfailures = [][0m
+2026-12-09T13:20:26.2050703Z [36;1mfor row in modules:[0m
+2026-12-09T13:20:26.2051089Z [36;1m    module = row["module"][0m
+2026-12-09T13:20:26.2051416Z [36;1m    expected_blob = row["git_blob"][0m
+2026-12-09T13:20:26.2051757Z [36;1m    expected_sha = row["sha256"][0m
+2026-12-09T13:20:26.2052488Z [36;1m    expected_audits = row["expected_audits"][0m
+2026-12-09T13:20:26.2052966Z [36;1m    source_path = base / "proof" / os.environ["SOURCE_DIR"] / (module + ".lean")[0m
+2026-12-09T13:20:26.2053425Z [36;1m    data = source_path.read_bytes()[0m
+2026-12-09T13:20:26.2053885Z [36;1m    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()[0m
+2026-12-09T13:20:26.2054353Z [36;1m    assert blob == expected_blob[0m
+2026-12-09T13:20:26.2054746Z [36;1m    assert hashlib.sha256(data).hexdigest() == expected_sha[0m
+2026-12-09T13:20:26.2055217Z [36;1m    assert not re.search(rb"\b(?:sorry|admit|axiom|unsafe)\b", data)[0m
+2026-12-09T13:20:26.2055714Z [36;1m    assert data.count(b"#print axioms ") == expected_audits[0m
+2026-12-09T13:20:26.2056231Z [36;1m    assert not re.search(rb"(?m)^\s*(?:module|public import|public section)\b", data)[0m
+2026-12-09T13:20:26.2056723Z [36;1m    (formal / (module + ".lean")).write_bytes(data)[0m
+2026-12-09T13:20:26.2057160Z [36;1m    (results / (module + ".lean")).write_bytes(data)[0m
+2026-12-09T13:20:26.2057511Z [36;1m[0m
+2026-12-09T13:20:26.2057857Z [36;1m    output = pathlib.Path(".lake/build/lib/lean") / (module + ".olean")[0m
+2026-12-09T13:20:26.2058360Z [36;1m    (formal / output).parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-09T13:20:26.2058829Z [36;1m    command = [str(lake), "env", str(lean), "-j2", "-M7500",[0m
+2026-12-09T13:20:26.2059343Z [36;1m               "-DwarningAsError=true", "-o", str(output), module + ".lean"][0m
+2026-12-09T13:20:26.2059771Z [36;1m    started = time.monotonic()[0m
+2026-12-09T13:20:26.2060209Z [36;1m    process = subprocess.Popen(command, cwd=formal, stdout=subprocess.PIPE,[0m
+2026-12-09T13:20:26.2060705Z [36;1m                               stderr=subprocess.STDOUT)[0m
+2026-12-09T13:20:26.2061059Z [36;1m    harness_exit = None[0m
+2026-12-09T13:20:26.2061494Z [36;1m    try:[0m
+2026-12-09T13:20:26.2061813Z [36;1m        stdout, _ = process.communicate(timeout=240)[0m
+2026-12-09T13:20:26.2062220Z [36;1m    except subprocess.TimeoutExpired:[0m
+2026-12-09T13:20:26.2062699Z [36;1m        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],[0m
+2026-12-09T13:20:26.2063203Z [36;1m                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)[0m
+2026-12-09T13:20:26.2063656Z [36;1m        stdout, _ = process.communicate(timeout=30)[0m
+2026-12-09T13:20:26.2064026Z [36;1m        harness_exit = 124[0m
+2026-12-09T13:20:26.2064382Z [36;1m    log = stdout.decode("utf-8", errors="replace")[0m
+2026-12-09T13:20:26.2064784Z [36;1m    (results / (module + ".log")).write_bytes(stdout)[0m
+2026-12-09T13:20:26.2065153Z [36;1m    reports = re.findall([0m
+2026-12-09T13:20:26.2065597Z [36;1m        r"(?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms|required no axioms)",[0m
+2026-12-09T13:20:26.2066093Z [36;1m        log, re.DOTALL)[0m
+2026-12-09T13:20:26.2066483Z [36;1m    used = {entry.strip() for group in reports[0m
+2026-12-09T13:20:26.2066902Z [36;1m            for entry in group.split(",") if entry.strip()}[0m
+2026-12-09T13:20:26.2067354Z [36;1m    approved = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-12-09T13:20:26.2067914Z [36;1m    named_reports = re.findall(r"'([^']+)' (?:depends on axioms:|does not depend on any axioms)", log)[0m
+2026-12-09T13:20:26.2068722Z [36;1m    identity_matches = {name: [found for found in named_reports if found == name or found.endswith("." + name)] for name in row["audit_names"]}[0m
+2026-12-09T13:20:26.2069624Z [36;1m    identity_ok = all(len(matches) == 1 for matches in identity_matches.values()) and len(named_reports) == expected_audits[0m
+2026-12-09T13:20:26.2070597Z [36;1m    accepted = process.returncode == 0 and harness_exit is None and len(reports) == expected_audits and used <= approved and identity_ok[0m
+2026-12-09T13:20:26.2071300Z [36;1m    receipt = {"module": module, "source_commit": source_commit,[0m
+2026-12-09T13:20:26.2071787Z [36;1m               "git_blob": blob, "sha256": expected_sha, "command": command,[0m
+2026-12-09T13:20:26.2072677Z [36;1m               "lean_version": version,[0m
+2026-12-09T13:20:26.2073149Z [36;1m               "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",[0m
+2026-12-09T13:20:26.2073746Z [36;1m               "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",[0m
+2026-12-09T13:20:26.2074289Z [36;1m               "native_exit": process.returncode if harness_exit is None else None,[0m
+2026-12-09T13:20:26.2074861Z [36;1m               "post_kill_exit": process.returncode if harness_exit is not None else None,[0m
+2026-12-09T13:20:26.2075336Z [36;1m               "harness_exit": harness_exit,[0m
+2026-12-09T13:20:26.2075722Z [36;1m               "seconds": round(time.monotonic() - started, 3),[0m
+2026-12-09T13:20:26.2076270Z [36;1m               "stdout": log, "expected_audits": expected_audits, "observed_audits": len(reports),[0m
+2026-12-09T13:20:26.2076869Z [36;1m               "used_axioms": sorted(used), "audit_identity_matches": identity_matches,[0m
+2026-12-09T13:20:26.2077355Z [36;1m               "accepted": accepted}[0m
+2026-12-09T13:20:26.2077691Z [36;1m    if accepted:[0m
+2026-12-09T13:20:26.2078007Z [36;1m        compiled = results / "compiled"[0m
+2026-12-09T13:20:26.2078365Z [36;1m        compiled.mkdir(exist_ok=True)[0m
+2026-12-09T13:20:26.2078694Z [36;1m        files = [][0m
+2026-12-09T13:20:26.2079073Z [36;1m        for file in sorted((formal / output.parent).glob(module + ".*")):[0m
+2026-12-09T13:20:26.2079500Z [36;1m            if file.is_file():[0m
+2026-12-09T13:20:26.2079854Z [36;1m                copied = compiled / file.name[0m
+2026-12-09T13:20:26.2080264Z [36;1m                copied.write_bytes(file.read_bytes())[0m
+2026-12-09T13:20:26.2080732Z [36;1m                files.append({"name": copied.name, "bytes": copied.stat().st_size,[0m
+2026-12-09T13:20:26.2081441Z [36;1m                              "sha256": hashlib.sha256(copied.read_bytes()).hexdigest()})[0m
+2026-12-09T13:20:26.2081964Z [36;1m        assert any(entry["name"] == module + ".olean" for entry in files)[0m
+2026-12-09T13:20:26.2082406Z [36;1m        receipt["compiled_files"] = files[0m
+2026-12-09T13:20:26.2082873Z [36;1m    (results / (module + ".receipt.json")).write_text([0m
+2026-12-09T13:20:26.2083338Z [36;1m        json.dumps(receipt, indent=2), encoding="utf-8")[0m
+2026-12-09T13:20:26.2083814Z [36;1m    print(json.dumps(receipt, indent=2), flush=True)[0m
+2026-12-09T13:20:26.2084194Z [36;1m    if not accepted:[0m
+2026-12-09T13:20:26.2084498Z [36;1m        failures.append(module)[0m
+2026-12-09T13:20:26.2084812Z [36;1m[0m
+2026-12-09T13:20:26.2085158Z [36;1msummary = {"source_commit": source_commit, "modules": len(modules),[0m
+2026-12-09T13:20:26.2085673Z [36;1m           "expected_audits": sum(row["expected_audits"] for row in modules),[0m
+2026-12-09T13:20:26.2086173Z [36;1m           "failed_modules": failures, "accepted": not failures}[0m
+2026-12-09T13:20:26.2086716Z [36;1m(results / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")[0m
+2026-12-09T13:20:26.2087281Z [36;1mprint(json.dumps(summary, indent=2), flush=True)[0m
+2026-12-09T13:20:26.2087641Z [36;1mif failures:[0m
+2026-12-09T13:20:26.2087918Z [36;1m    raise SystemExit(1)[0m
+2026-12-09T13:20:26.2088206Z [36;1mPY[0m
+2026-12-09T13:20:26.2107509Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T13:20:26.2107977Z env:
+2026-12-09T13:20:26.2108245Z   PYTHONUTF8: 1
+2026-12-09T13:20:26.2108566Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:20:26.2109018Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:20:26.2109656Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:20:26.2110148Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:20:26.2110611Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:20:26.2111261Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:20:26.2111737Z ##[endgroup]
+2026-12-09T13:20:43.1063539Z {
+2026-12-09T13:20:43.1064150Z   "module": "FiveFractionalDivisorOrder",
+2026-12-09T13:20:43.1064890Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:20:43.1065853Z   "git_blob": "8db46311b8365a8043f10bb0a566cc9913083ad0",
+2026-12-09T13:20:43.1066750Z   "sha256": "a4a7400b58a32468937b9c8bbdff4eef7da2f0506aeb1fdc5ca2e31e891534f8",
+2026-12-09T13:20:43.1067549Z   "command": [
+2026-12-09T13:20:43.1068206Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:20:43.1068980Z     "env",
+2026-12-09T13:20:43.1069665Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:20:43.1070432Z     "-j2",
+2026-12-09T13:20:43.1070801Z     "-M7500",
+2026-12-09T13:20:43.1071220Z     "-DwarningAsError=true",
+2026-12-09T13:20:43.1071683Z     "-o",
+2026-12-09T13:20:43.1072211Z     ".lake\\build\\lib\\lean\\FiveFractionalDivisorOrder.olean",
+2026-12-09T13:20:43.1072947Z     "FiveFractionalDivisorOrder.lean"
+2026-12-09T13:20:43.1073483Z   ],
+2026-12-09T13:20:43.1074389Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:20:43.1075634Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:20:43.1076555Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:20:43.1077288Z   "native_exit": 0,
+2026-12-09T13:20:43.1077728Z   "post_kill_exit": null,
+2026-12-09T13:20:43.1078214Z   "harness_exit": null,
+2026-12-09T13:20:43.1078683Z   "seconds": 16.343,
+2026-12-09T13:20:43.1083456Z   "stdout": "'BealCM.FiveFibre.ProjectiveCorrespondence.count_integral_sup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.count_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:20:43.1089054Z   "expected_audits": 5,
+2026-12-09T13:20:43.1089550Z   "observed_audits": 5,
+2026-12-09T13:20:43.1090007Z   "used_axioms": [
+2026-12-09T13:20:43.1091170Z     "Classical.choice",
+2026-12-09T13:20:43.1091658Z     "Quot.sound",
+2026-12-09T13:20:43.1092017Z     "propext"
+2026-12-09T13:20:43.1092416Z   ],
+2026-12-09T13:20:43.1092772Z   "audit_identity_matches": {
+2026-12-09T13:20:43.1093222Z     "count_integral_sup": [
+2026-12-09T13:20:43.1093848Z       "BealCM.FiveFibre.ProjectiveCorrespondence.count_integral_sup"
+2026-12-09T13:20:43.1095448Z     ],
+2026-12-09T13:20:43.1095854Z     "count_add": [
+2026-12-09T13:20:43.1096369Z       "BealCM.FiveFibre.ProjectiveCorrespondence.count_add"
+2026-12-09T13:20:43.1096964Z     ],
+2026-12-09T13:20:43.1097324Z     "fractionalPlace": [
+2026-12-09T13:20:43.1097944Z       "BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace"
+2026-12-09T13:20:43.1099406Z     ],
+2026-12-09T13:20:43.1099846Z     "fractionalPlace_nonzero": [
+2026-12-09T13:20:43.1100586Z       "BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace_nonzero"
+2026-12-09T13:20:43.1101302Z     ],
+2026-12-09T13:20:43.1101681Z     "fractionalPlace_unit": [
+2026-12-09T13:20:43.1102342Z       "BealCM.FiveFibre.ProjectiveCorrespondence.fractionalPlace_unit"
+2026-12-09T13:20:43.1104221Z     ]
+2026-12-09T13:20:43.1104622Z   },
+2026-12-09T13:20:43.1104966Z   "accepted": true,
+2026-12-09T13:20:43.1105386Z   "compiled_files": [
+2026-12-09T13:20:43.1105783Z     {
+2026-12-09T13:20:43.1106210Z       "name": "FiveFractionalDivisorOrder.olean",
+2026-12-09T13:20:43.1106802Z       "bytes": 385920,
+2026-12-09T13:20:43.1107419Z       "sha256": "e0aff0c77573dba3ad2f62bd0b5769869c670df903adb57f6f698b0beb0c48dc"
+2026-12-09T13:20:43.1108042Z     }
+2026-12-09T13:20:43.1108358Z   ]
+2026-12-09T13:20:43.1108685Z }
+2026-12-09T13:20:59.0917197Z {
+2026-12-09T13:20:59.0917820Z   "module": "FiveValuedIdealProducts",
+2026-12-09T13:20:59.0918589Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:20:59.0919358Z   "git_blob": "6a7f939ad1ea27972d64ab41ef28f059fa931958",
+2026-12-09T13:20:59.0920196Z   "sha256": "eae5b439f44a7954dd65bf3ebf844706bc14bb12d25e0740f97c1f36e80f452e",
+2026-12-09T13:20:59.0920851Z   "command": [
+2026-12-09T13:20:59.0921495Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:20:59.0922117Z     "env",
+2026-12-09T13:20:59.0923038Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:20:59.0923677Z     "-j2",
+2026-12-09T13:20:59.0924026Z     "-M7500",
+2026-12-09T13:20:59.0924410Z     "-DwarningAsError=true",
+2026-12-09T13:20:59.0924876Z     "-o",
+2026-12-09T13:20:59.0925339Z     ".lake\\build\\lib\\lean\\FiveValuedIdealProducts.olean",
+2026-12-09T13:20:59.0925950Z     "FiveValuedIdealProducts.lean"
+2026-12-09T13:20:59.0926408Z   ],
+2026-12-09T13:20:59.0927202Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:20:59.0928279Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:20:59.0929024Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:20:59.0929571Z   "native_exit": 0,
+2026-12-09T13:20:59.0929977Z   "post_kill_exit": null,
+2026-12-09T13:20:59.0930446Z   "harness_exit": null,
+2026-12-09T13:20:59.0932037Z   "seconds": 15.985,
+2026-12-09T13:20:59.0933724Z   "stdout": "'BealCM.FiveFibre.ProjectiveCorrespondence.valuation_ideal_product_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.principal_pair_product_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:20:59.0935531Z   "expected_audits": 2,
+2026-12-09T13:20:59.0935974Z   "observed_audits": 2,
+2026-12-09T13:20:59.0936367Z   "used_axioms": [
+2026-12-09T13:20:59.0936780Z     "Classical.choice",
+2026-12-09T13:20:59.0937143Z     "Quot.sound",
+2026-12-09T13:20:59.0937511Z     "propext"
+2026-12-09T13:20:59.0937891Z   ],
+2026-12-09T13:20:59.0938240Z   "audit_identity_matches": {
+2026-12-09T13:20:59.0938668Z     "valuation_ideal_product_bound": [
+2026-12-09T13:20:59.0939343Z       "BealCM.FiveFibre.ProjectiveCorrespondence.valuation_ideal_product_bound"
+2026-12-09T13:20:59.0939987Z     ],
+2026-12-09T13:20:59.0940337Z     "principal_pair_product_value": [
+2026-12-09T13:20:59.0941006Z       "BealCM.FiveFibre.ProjectiveCorrespondence.principal_pair_product_value"
+2026-12-09T13:20:59.0941663Z     ]
+2026-12-09T13:20:59.0941972Z   },
+2026-12-09T13:20:59.0942283Z   "accepted": true,
+2026-12-09T13:20:59.0942953Z   "compiled_files": [
+2026-12-09T13:20:59.0943350Z     {
+2026-12-09T13:20:59.0943721Z       "name": "FiveValuedIdealProducts.olean",
+2026-12-09T13:20:59.0944193Z       "bytes": 233912,
+2026-12-09T13:20:59.0944802Z       "sha256": "23c1d5d3ea8bb9e8eb57b31b891ce9594d43170816a4fcfb1bada21ba6ce8b50"
+2026-12-09T13:20:59.0945492Z     }
+2026-12-09T13:20:59.0945800Z   ]
+2026-12-09T13:20:59.0946134Z }
+2026-12-09T13:21:14.6907398Z {
+2026-12-09T13:21:14.6907956Z   "module": "FiveOddBoundaryValuations",
+2026-12-09T13:21:14.6908592Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:21:14.6909686Z   "git_blob": "8cda5932571961df89627141d6e1b44a5872076c",
+2026-12-09T13:21:14.6910466Z   "sha256": "1a4ce9a4d41021b36706b881a93b11756c78aa2ec0cea0421ddcc9229d99452f",
+2026-12-09T13:21:14.6911221Z   "command": [
+2026-12-09T13:21:14.6911707Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:21:14.6947327Z     "env",
+2026-12-09T13:21:14.6948964Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:21:14.6949690Z     "-j2",
+2026-12-09T13:21:14.6950084Z     "-M7500",
+2026-12-09T13:21:14.6950488Z     "-DwarningAsError=true",
+2026-12-09T13:21:14.6950943Z     "-o",
+2026-12-09T13:21:14.6951440Z     ".lake\\build\\lib\\lean\\FiveOddBoundaryValuations.olean",
+2026-12-09T13:21:14.6952168Z     "FiveOddBoundaryValuations.lean"
+2026-12-09T13:21:14.6952669Z   ],
+2026-12-09T13:21:14.6953567Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:21:14.6955462Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:21:14.6956289Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:21:14.6957203Z   "native_exit": 0,
+2026-12-09T13:21:14.6957602Z   "post_kill_exit": null,
+2026-12-09T13:21:14.6957977Z   "harness_exit": null,
+2026-12-09T13:21:14.6958375Z   "seconds": 15.609,
+2026-12-09T13:21:14.6962465Z   "stdout": "'BealCM.FiveFibre.ProjectiveCorrespondence.negative_polynomial_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.nonnegative_polynomial_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.odd_curve_pole_orders' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.odd_curve_integral_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.odd_boundary_point_orders' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:21:14.6965453Z   "expected_audits": 5,
+2026-12-09T13:21:14.6965756Z   "observed_audits": 5,
+2026-12-09T13:21:14.6966044Z   "used_axioms": [
+2026-12-09T13:21:14.6966298Z     "Classical.choice",
+2026-12-09T13:21:14.6966604Z     "Quot.sound",
+2026-12-09T13:21:14.6966859Z     "propext"
+2026-12-09T13:21:14.6967133Z   ],
+2026-12-09T13:21:14.6967379Z   "audit_identity_matches": {
+2026-12-09T13:21:14.6967672Z     "negative_polynomial_value": [
+2026-12-09T13:21:14.6968100Z       "BealCM.FiveFibre.ProjectiveCorrespondence.negative_polynomial_value"
+2026-12-09T13:21:14.6968732Z     ],
+2026-12-09T13:21:14.6969127Z     "nonnegative_polynomial_value": [
+2026-12-09T13:21:14.6969898Z       "BealCM.FiveFibre.ProjectiveCorrespondence.nonnegative_polynomial_value"
+2026-12-09T13:21:14.6970638Z     ],
+2026-12-09T13:21:14.6971017Z     "odd_curve_pole_orders": [
+2026-12-09T13:21:14.6971644Z       "BealCM.FiveFibre.ProjectiveCorrespondence.odd_curve_pole_orders"
+2026-12-09T13:21:14.6972370Z     ],
+2026-12-09T13:21:14.6972775Z     "odd_curve_integral_coordinates": [
+2026-12-09T13:21:14.6973443Z       "BealCM.FiveFibre.ProjectiveCorrespondence.odd_curve_integral_coordinates"
+2026-12-09T13:21:14.6974112Z     ],
+2026-12-09T13:21:14.6974490Z     "odd_boundary_point_orders": [
+2026-12-09T13:21:14.6975191Z       "BealCM.FiveFibre.ProjectiveCorrespondence.odd_boundary_point_orders"
+2026-12-09T13:21:14.6975840Z     ]
+2026-12-09T13:21:14.6976123Z   },
+2026-12-09T13:21:14.6976447Z   "accepted": true,
+2026-12-09T13:21:14.6976807Z   "compiled_files": [
+2026-12-09T13:21:14.6977549Z     {
+2026-12-09T13:21:14.6977936Z       "name": "FiveOddBoundaryValuations.olean",
+2026-12-09T13:21:14.6978446Z       "bytes": 346968,
+2026-12-09T13:21:14.6979071Z       "sha256": "a174fa5a1442f2ed75a40ffda1ce6b92b81f347f662e38900e17629068f52083"
+2026-12-09T13:21:14.6979754Z     }
+2026-12-09T13:21:14.6980087Z   ]
+2026-12-09T13:21:14.6980424Z }
+2026-12-09T13:21:30.2736408Z {
+2026-12-09T13:21:30.2736861Z   "module": "FiveFractionalBoundaryCorrection",
+2026-12-09T13:21:30.2737343Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:21:30.2737796Z   "git_blob": "3d82b9dfcfc5b03483cf7fc45f5dcf6408f2fe30",
+2026-12-09T13:21:30.2738264Z   "sha256": "0d86ee22a05e88a5e9f2d0b7b8068ba8a81ec35924f64b09e2248abada68eec5",
+2026-12-09T13:21:30.2738698Z   "command": [
+2026-12-09T13:21:30.2739082Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:21:30.2739522Z     "env",
+2026-12-09T13:21:30.2739875Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:21:30.2740329Z     "-j2",
+2026-12-09T13:21:30.2740571Z     "-M7500",
+2026-12-09T13:21:30.2740844Z     "-DwarningAsError=true",
+2026-12-09T13:21:30.2741128Z     "-o",
+2026-12-09T13:21:30.2741492Z     ".lake\\build\\lib\\lean\\FiveFractionalBoundaryCorrection.olean",
+2026-12-09T13:21:30.2741940Z     "FiveFractionalBoundaryCorrection.lean"
+2026-12-09T13:21:30.2742255Z   ],
+2026-12-09T13:21:30.2742732Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:21:30.2743343Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:21:30.2743842Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:21:30.2744219Z   "native_exit": 0,
+2026-12-09T13:21:30.2744480Z   "post_kill_exit": null,
+2026-12-09T13:21:30.2744762Z   "harness_exit": null,
+2026-12-09T13:21:30.2745021Z   "seconds": 15.578,
+2026-12-09T13:21:30.2748031Z   "stdout": "'BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalizedPointPullback_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pole_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_regular_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:21:30.2750958Z   "expected_audits": 5,
+2026-12-09T13:21:30.2751581Z   "observed_audits": 5,
+2026-12-09T13:21:30.2751850Z   "used_axioms": [
+2026-12-09T13:21:30.2752113Z     "Classical.choice",
+2026-12-09T13:21:30.2752377Z     "Quot.sound",
+2026-12-09T13:21:30.2752625Z     "propext"
+2026-12-09T13:21:30.2752874Z   ],
+2026-12-09T13:21:30.2753125Z   "audit_identity_matches": {
+2026-12-09T13:21:30.2753435Z     "infinityPullback_nonzero": [
+2026-12-09T13:21:30.2753835Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_nonzero"
+2026-12-09T13:21:30.2754218Z     ],
+2026-12-09T13:21:30.2754484Z     "normalizedPointPullback_nonzero": [
+2026-12-09T13:21:30.2754992Z       "BealCM.FiveFibre.ProjectiveCorrespondence.normalizedPointPullback_nonzero"
+2026-12-09T13:21:30.2755474Z     ],
+2026-12-09T13:21:30.2755724Z     "infinityPullback_count": [
+2026-12-09T13:21:30.2756175Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_count"
+2026-12-09T13:21:30.2756593Z     ],
+2026-12-09T13:21:30.2756831Z     "normalized_point_pole_count": [
+2026-12-09T13:21:30.2757282Z       "BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pole_count"
+2026-12-09T13:21:30.2757718Z     ],
+2026-12-09T13:21:30.2758013Z     "infinityPullback_regular_count": [
+2026-12-09T13:21:30.2758477Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_regular_count"
+2026-12-09T13:21:30.2758922Z     ]
+2026-12-09T13:21:30.2759144Z   },
+2026-12-09T13:21:30.2759364Z   "accepted": true,
+2026-12-09T13:21:30.2759631Z   "compiled_files": [
+2026-12-09T13:21:30.2759902Z     {
+2026-12-09T13:21:30.2760331Z       "name": "FiveFractionalBoundaryCorrection.olean",
+2026-12-09T13:21:30.2760834Z       "bytes": 299744,
+2026-12-09T13:21:30.2761397Z       "sha256": "da91d0232fb56fe27651af44099da2797e1d99b6e1bc155cccb3c66a5072ecf8"
+2026-12-09T13:21:30.2762048Z     }
+2026-12-09T13:21:30.2762364Z   ]
+2026-12-09T13:21:30.2762665Z }
+2026-12-09T13:21:45.3516732Z {
+2026-12-09T13:21:45.3517161Z   "module": "FiveDoubleCoverBase",
+2026-12-09T13:21:45.3517709Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:21:45.3518348Z   "git_blob": "5390b9d6c317eb3e8031030a70d7132dbf0892cb",
+2026-12-09T13:21:45.3519047Z   "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",
+2026-12-09T13:21:45.3519702Z   "command": [
+2026-12-09T13:21:45.3520561Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:21:45.3521170Z     "env",
+2026-12-09T13:21:45.3522464Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:21:45.3523588Z     "-j2",
+2026-12-09T13:21:45.3524067Z     "-M7500",
+2026-12-09T13:21:45.3524534Z     "-DwarningAsError=true",
+2026-12-09T13:21:45.3525068Z     "-o",
+2026-12-09T13:21:45.3525622Z     ".lake\\build\\lib\\lean\\FiveDoubleCoverBase.olean",
+2026-12-09T13:21:45.3526347Z     "FiveDoubleCoverBase.lean"
+2026-12-09T13:21:45.3526843Z   ],
+2026-12-09T13:21:45.3527821Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:21:45.3529043Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:21:45.3529961Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:21:45.3530556Z   "native_exit": 0,
+2026-12-09T13:21:45.3530916Z   "post_kill_exit": null,
+2026-12-09T13:21:45.3531322Z   "harness_exit": null,
+2026-12-09T13:21:45.3531687Z   "seconds": 15.078,
+2026-12-09T13:21:45.3533537Z   "stdout": "'BealCM.FiveFibre.IntegralTower.doubleCoverMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.IntegralTower.doubleCoverMap_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:21:45.3535939Z   "expected_audits": 2,
+2026-12-09T13:21:45.3536343Z   "observed_audits": 2,
+2026-12-09T13:21:45.3536716Z   "used_axioms": [
+2026-12-09T13:21:45.3537078Z     "Classical.choice",
+2026-12-09T13:21:45.3537502Z     "Quot.sound",
+2026-12-09T13:21:45.3537854Z     "propext"
+2026-12-09T13:21:45.3538177Z   ],
+2026-12-09T13:21:45.3538489Z   "audit_identity_matches": {
+2026-12-09T13:21:45.3538918Z     "doubleCoverMap_surjective": [
+2026-12-09T13:21:45.3539543Z       "BealCM.FiveFibre.IntegralTower.doubleCoverMap_surjective"
+2026-12-09T13:21:45.3540166Z     ],
+2026-12-09T13:21:45.3540490Z     "doubleCoverMap_kernel": [
+2026-12-09T13:21:45.3541043Z       "BealCM.FiveFibre.IntegralTower.doubleCoverMap_kernel"
+2026-12-09T13:21:45.3541580Z     ]
+2026-12-09T13:21:45.3541966Z   },
+2026-12-09T13:21:45.3542349Z   "accepted": true,
+2026-12-09T13:21:45.3542804Z   "compiled_files": [
+2026-12-09T13:21:45.3543220Z     {
+2026-12-09T13:21:45.3543648Z       "name": "FiveDoubleCoverBase.olean",
+2026-12-09T13:21:45.3544228Z       "bytes": 129504,
+2026-12-09T13:21:45.3544913Z       "sha256": "fed9f0792cefe4b42a61511586cdd58e2f144cbd7aec9d83fa3f046267f05e36"
+2026-12-09T13:21:45.3545717Z     }
+2026-12-09T13:21:45.3546074Z   ]
+2026-12-09T13:21:45.3546399Z }
+2026-12-09T13:22:00.6515670Z {
+2026-12-09T13:22:00.6516164Z   "module": "FiveOddDomain",
+2026-12-09T13:22:00.6516791Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:22:00.6517414Z   "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",
+2026-12-09T13:22:00.6517883Z   "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",
+2026-12-09T13:22:00.6518295Z   "command": [
+2026-12-09T13:22:00.6518696Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:22:00.6519100Z     "env",
+2026-12-09T13:22:00.6519768Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:22:00.6520217Z     "-j2",
+2026-12-09T13:22:00.6520447Z     "-M7500",
+2026-12-09T13:22:00.6520708Z     "-DwarningAsError=true",
+2026-12-09T13:22:00.6520994Z     "-o",
+2026-12-09T13:22:00.6521272Z     ".lake\\build\\lib\\lean\\FiveOddDomain.olean",
+2026-12-09T13:22:00.6521617Z     "FiveOddDomain.lean"
+2026-12-09T13:22:00.6521882Z   ],
+2026-12-09T13:22:00.6522425Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:22:00.6523079Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:22:00.6523518Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:22:00.6523886Z   "native_exit": 0,
+2026-12-09T13:22:00.6524152Z   "post_kill_exit": null,
+2026-12-09T13:22:00.6524432Z   "harness_exit": null,
+2026-12-09T13:22:00.6524695Z   "seconds": 15.297,
+2026-12-09T13:22:00.6525233Z   "stdout": "'BealCM.FiveFibre.FormalPicard.odd_chart_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:22:00.6525821Z   "expected_audits": 1,
+2026-12-09T13:22:00.6526121Z   "observed_audits": 1,
+2026-12-09T13:22:00.6526394Z   "used_axioms": [
+2026-12-09T13:22:00.6526645Z     "Classical.choice",
+2026-12-09T13:22:00.6526893Z     "Quot.sound",
+2026-12-09T13:22:00.6527495Z     "propext"
+2026-12-09T13:22:00.6527730Z   ],
+2026-12-09T13:22:00.6527989Z   "audit_identity_matches": {
+2026-12-09T13:22:00.6528283Z     "odd_chart_domain": [
+2026-12-09T13:22:00.6528621Z       "BealCM.FiveFibre.FormalPicard.odd_chart_domain"
+2026-12-09T13:22:00.6528971Z     ]
+2026-12-09T13:22:00.6529209Z   },
+2026-12-09T13:22:00.6529459Z   "accepted": true,
+2026-12-09T13:22:00.6529713Z   "compiled_files": [
+2026-12-09T13:22:00.6529960Z     {
+2026-12-09T13:22:00.6530192Z       "name": "FiveOddDomain.olean",
+2026-12-09T13:22:00.6530495Z       "bytes": 126408,
+2026-12-09T13:22:00.6530897Z       "sha256": "a4a1f48bb093951c5f35fb29973b959d80ea8b67d8273aee31ec2c6b086e8209"
+2026-12-09T13:22:00.6531546Z     }
+2026-12-09T13:22:00.6531758Z   ]
+2026-12-09T13:22:00.6531972Z }
+2026-12-09T13:22:17.6723351Z {
+2026-12-09T13:22:17.6723944Z   "module": "FiveGenericOddPoints",
+2026-12-09T13:22:17.6724546Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:22:17.6725196Z   "git_blob": "ddb9cbafed26dcb74cbf9c91f1f126bed269a703",
+2026-12-09T13:22:17.6725684Z   "sha256": "671c032ab7e683b2c87d066e77967b37dcf2900b9385d569d67f3e89228b1243",
+2026-12-09T13:22:17.6726102Z   "command": [
+2026-12-09T13:22:17.6726474Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:22:17.6726906Z     "env",
+2026-12-09T13:22:17.6727254Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:22:17.6727656Z     "-j2",
+2026-12-09T13:22:17.6727897Z     "-M7500",
+2026-12-09T13:22:17.6728189Z     "-DwarningAsError=true",
+2026-12-09T13:22:17.6728510Z     "-o",
+2026-12-09T13:22:17.6728806Z     ".lake\\build\\lib\\lean\\FiveGenericOddPoints.olean",
+2026-12-09T13:22:17.6729163Z     "FiveGenericOddPoints.lean"
+2026-12-09T13:22:17.6729448Z   ],
+2026-12-09T13:22:17.6729948Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:22:17.6730608Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:22:17.6731346Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:22:17.6731727Z   "native_exit": 0,
+2026-12-09T13:22:17.6732017Z   "post_kill_exit": null,
+2026-12-09T13:22:17.6732323Z   "harness_exit": null,
+2026-12-09T13:22:17.6732575Z   "seconds": 17.016,
+2026-12-09T13:22:17.6733787Z   "stdout": "'BealCM.FiveFibre.GeometricOdd.point_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.maximal_is_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:22:17.6734928Z   "expected_audits": 2,
+2026-12-09T13:22:17.6735239Z   "observed_audits": 2,
+2026-12-09T13:22:17.6735486Z   "used_axioms": [
+2026-12-09T13:22:17.6735731Z     "Classical.choice",
+2026-12-09T13:22:17.6735988Z     "Quot.sound",
+2026-12-09T13:22:17.6736273Z     "propext"
+2026-12-09T13:22:17.6736510Z   ],
+2026-12-09T13:22:17.6736752Z   "audit_identity_matches": {
+2026-12-09T13:22:17.6737069Z     "point_kernel": [
+2026-12-09T13:22:17.6737387Z       "BealCM.FiveFibre.GeometricOdd.point_kernel"
+2026-12-09T13:22:17.6737736Z     ],
+2026-12-09T13:22:17.6737989Z     "maximal_is_point": [
+2026-12-09T13:22:17.6738333Z       "BealCM.FiveFibre.GeometricOdd.maximal_is_point"
+2026-12-09T13:22:17.6738680Z     ]
+2026-12-09T13:22:17.6738905Z   },
+2026-12-09T13:22:17.6739139Z   "accepted": true,
+2026-12-09T13:22:17.6739432Z   "compiled_files": [
+2026-12-09T13:22:17.6739664Z     {
+2026-12-09T13:22:17.6739896Z       "name": "FiveGenericOddPoints.olean",
+2026-12-09T13:22:17.6740209Z       "bytes": 446496,
+2026-12-09T13:22:17.6740599Z       "sha256": "751c3f25b2e05b3ff60fa0b8c5ebdc48470a887404edf50cf8762aa8547fb849"
+2026-12-09T13:22:17.6741015Z     }
+2026-12-09T13:22:17.6741231Z   ]
+2026-12-09T13:22:17.6741430Z }
+2026-12-09T13:22:32.7820828Z {
+2026-12-09T13:22:32.7821505Z   "module": "FiveProjectiveBoundaryOrders",
+2026-12-09T13:22:32.7822320Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:22:32.7823146Z   "git_blob": "02c4f3e358b960913ffab6734067d7bfa17914e1",
+2026-12-09T13:22:32.7823956Z   "sha256": "5a8b4827c7e960d74468a3af7ea9f6398b72a9ace16a39d6320a6094a3a7e9c7",
+2026-12-09T13:22:32.7824747Z   "command": [
+2026-12-09T13:22:32.7825846Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:22:32.7826580Z     "env",
+2026-12-09T13:22:32.7827147Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:22:32.7827839Z     "-j2",
+2026-12-09T13:22:32.7828237Z     "-M7500",
+2026-12-09T13:22:32.7828998Z     "-DwarningAsError=true",
+2026-12-09T13:22:32.7829410Z     "-o",
+2026-12-09T13:22:32.7829920Z     ".lake\\build\\lib\\lean\\FiveProjectiveBoundaryOrders.olean",
+2026-12-09T13:22:32.7830566Z     "FiveProjectiveBoundaryOrders.lean"
+2026-12-09T13:22:32.7831015Z   ],
+2026-12-09T13:22:32.7832152Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:22:32.7833181Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:22:32.7833872Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:22:32.7834489Z   "native_exit": 1,
+2026-12-09T13:22:32.7834856Z   "post_kill_exit": null,
+2026-12-09T13:22:32.7835246Z   "harness_exit": null,
+2026-12-09T13:22:32.7835579Z   "seconds": 15.11,
+2026-12-09T13:22:32.7839762Z   "stdout": "FiveProjectiveBoundaryOrders.lean:65:4: error: Type mismatch: After simplification, term\n  congrArg (\u21d1j) square\n has type\n  @Eq L (j (ycoord P) ^ 2) (j ((algebraMap k[X] (doubleCover P)) P))\nbut is expected to have type\n  @Eq L (y ^ 2) (g P)\n'BealCM.FiveFibre.ProjectiveCorrespondence.embedded_coordinate_differences_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.complete_boundary_orders' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_nonnegative_counts' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:22:32.7843769Z   "expected_audits": 3,
+2026-12-09T13:22:32.7844168Z   "observed_audits": 3,
+2026-12-09T13:22:32.7844551Z   "used_axioms": [
+2026-12-09T13:22:32.7844930Z     "Classical.choice",
+2026-12-09T13:22:32.7845325Z     "Quot.sound",
+2026-12-09T13:22:32.7845694Z     "propext",
+2026-12-09T13:22:32.7846010Z     "sorryAx"
+2026-12-09T13:22:32.7846621Z   ],
+2026-12-09T13:22:32.7847038Z   "audit_identity_matches": {
+2026-12-09T13:22:32.7847538Z     "embedded_coordinate_differences_nonzero": [
+2026-12-09T13:22:32.7848376Z       "BealCM.FiveFibre.ProjectiveCorrespondence.embedded_coordinate_differences_nonzero"
+2026-12-09T13:22:32.7849195Z     ],
+2026-12-09T13:22:32.7849557Z     "complete_boundary_orders": [
+2026-12-09T13:22:32.7850258Z       "BealCM.FiveFibre.ProjectiveCorrespondence.complete_boundary_orders"
+2026-12-09T13:22:32.7850896Z     ],
+2026-12-09T13:22:32.7851282Z     "infinityPullback_nonnegative_counts": [
+2026-12-09T13:22:32.7852433Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinityPullback_nonnegative_counts"
+2026-12-09T13:22:32.7853154Z     ]
+2026-12-09T13:22:32.7853510Z   },
+2026-12-09T13:22:32.7853885Z   "accepted": false
+2026-12-09T13:22:32.7854281Z }
+2026-12-09T13:22:37.1949721Z {
+2026-12-09T13:22:37.1950129Z   "module": "FiveRegularPointPullback",
+2026-12-09T13:22:37.1950685Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:22:37.1951229Z   "git_blob": "cf79b41f900105d12666901374689ec22b0dcc95",
+2026-12-09T13:22:37.1951802Z   "sha256": "4edb14a3755c17385dded5ba3428e14233318bcae533803777f9c5c498ac3fb2",
+2026-12-09T13:22:37.1952195Z   "command": [
+2026-12-09T13:22:37.1952535Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:22:37.1952939Z     "env",
+2026-12-09T13:22:37.1953248Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:22:37.1953618Z     "-j2",
+2026-12-09T13:22:37.1953823Z     "-M7500",
+2026-12-09T13:22:37.1954046Z     "-DwarningAsError=true",
+2026-12-09T13:22:37.1954280Z     "-o",
+2026-12-09T13:22:37.1954549Z     ".lake\\build\\lib\\lean\\FiveRegularPointPullback.olean",
+2026-12-09T13:22:37.1954906Z     "FiveRegularPointPullback.lean"
+2026-12-09T13:22:37.1955170Z   ],
+2026-12-09T13:22:37.1955638Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:22:37.1956269Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:22:37.1957059Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:22:37.1957398Z   "native_exit": 1,
+2026-12-09T13:22:37.1957637Z   "post_kill_exit": null,
+2026-12-09T13:22:37.1957895Z   "harness_exit": null,
+2026-12-09T13:22:37.1958120Z   "seconds": 4.406,
+2026-12-09T13:22:37.1961759Z   "stdout": "FiveRegularPointPullback.lean:1:0: error: unknown module prefix 'FiveProjectiveBoundaryOrders'\n\nNo directory 'FiveProjectiveBoundaryOrders' or file 'FiveProjectiveBoundaryOrders.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:22:37.1966026Z   "expected_audits": 3,
+2026-12-09T13:22:37.1966276Z   "observed_audits": 0,
+2026-12-09T13:22:37.1966507Z   "used_axioms": [],
+2026-12-09T13:22:37.1966744Z   "audit_identity_matches": {
+2026-12-09T13:22:37.1967023Z     "curve_regular_function_values": [],
+2026-12-09T13:22:37.1967548Z     "normalized_point_regular_count": [],
+2026-12-09T13:22:37.1967991Z     "regular_principal_point_product_count": []
+2026-12-09T13:22:37.1968300Z   },
+2026-12-09T13:22:37.1968494Z   "accepted": false
+2026-12-09T13:22:37.1968703Z }
+2026-12-09T13:22:52.7854947Z {
+2026-12-09T13:22:52.7855362Z   "module": "FiveHorizontalSections",
+2026-12-09T13:22:52.7855754Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:22:52.7856136Z   "git_blob": "3cb139c3df05e7f5dc1399cc4fc2ae590848fefe",
+2026-12-09T13:22:52.7856576Z   "sha256": "780e19aed127e6420548bbe3316ce1f3c78600b1af11b2b96b67efb63604d686",
+2026-12-09T13:22:52.7856955Z   "command": [
+2026-12-09T13:22:52.7857280Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:22:52.7857650Z     "env",
+2026-12-09T13:22:52.7857963Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:22:52.7858310Z     "-j2",
+2026-12-09T13:22:52.7858522Z     "-M7500",
+2026-12-09T13:22:52.7858735Z     "-DwarningAsError=true",
+2026-12-09T13:22:52.7859000Z     "-o",
+2026-12-09T13:22:52.7859259Z     ".lake\\build\\lib\\lean\\FiveHorizontalSections.olean",
+2026-12-09T13:22:52.7859592Z     "FiveHorizontalSections.lean"
+2026-12-09T13:22:52.7859833Z   ],
+2026-12-09T13:22:52.7860277Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:22:52.7861173Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:22:52.7861628Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:22:52.7861951Z   "native_exit": 0,
+2026-12-09T13:22:52.7862186Z   "post_kill_exit": null,
+2026-12-09T13:22:52.7862426Z   "harness_exit": null,
+2026-12-09T13:22:52.7862648Z   "seconds": 15.594,
+2026-12-09T13:22:52.7863608Z   "stdout": "'BealCM.FiveFibre.FormalPicard.horizontal_section_principal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.FormalPicard.signed_chart_section_principal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:22:52.7865013Z   "expected_audits": 2,
+2026-12-09T13:22:52.7865243Z   "observed_audits": 2,
+2026-12-09T13:22:52.7865463Z   "used_axioms": [
+2026-12-09T13:22:52.7865675Z     "Classical.choice",
+2026-12-09T13:22:52.7865885Z     "Quot.sound",
+2026-12-09T13:22:52.7866079Z     "propext"
+2026-12-09T13:22:52.7866271Z   ],
+2026-12-09T13:22:52.7866470Z   "audit_identity_matches": {
+2026-12-09T13:22:52.7866720Z     "horizontal_section_principal": [
+2026-12-09T13:22:52.7867069Z       "BealCM.FiveFibre.FormalPicard.horizontal_section_principal"
+2026-12-09T13:22:52.7867419Z     ],
+2026-12-09T13:22:52.7867629Z     "signed_chart_section_principal": [
+2026-12-09T13:22:52.7867982Z       "BealCM.FiveFibre.FormalPicard.signed_chart_section_principal"
+2026-12-09T13:22:52.7868318Z     ]
+2026-12-09T13:22:52.7868493Z   },
+2026-12-09T13:22:52.7868678Z   "accepted": true,
+2026-12-09T13:22:52.7868889Z   "compiled_files": [
+2026-12-09T13:22:52.7869093Z     {
+2026-12-09T13:22:52.7869313Z       "name": "FiveHorizontalSections.olean",
+2026-12-09T13:22:52.7869606Z       "bytes": 310200,
+2026-12-09T13:22:52.7869956Z       "sha256": "2b59be6315d95d9e1a55d14ebbef09f33fccffc0487ccf37642ab23ccd28f531"
+2026-12-09T13:22:52.7870350Z     }
+2026-12-09T13:22:52.7870523Z   ]
+2026-12-09T13:22:52.7870695Z }
+2026-12-09T13:23:08.6180776Z {
+2026-12-09T13:23:08.6181319Z   "module": "FiveHorizontalConjugatePair",
+2026-12-09T13:23:08.6181897Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:08.6182603Z   "git_blob": "c23b8ab96f23941890f672db7c38f6d8c49c5d8c",
+2026-12-09T13:23:08.6183379Z   "sha256": "5678f9c93140d7b75ac71b9b13c670301e46d116169e5ce541ef01a994984dbe",
+2026-12-09T13:23:08.6183975Z   "command": [
+2026-12-09T13:23:08.6184907Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:08.6187076Z     "env",
+2026-12-09T13:23:08.6187787Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:08.6188392Z     "-j2",
+2026-12-09T13:23:08.6188691Z     "-M7500",
+2026-12-09T13:23:08.6188999Z     "-DwarningAsError=true",
+2026-12-09T13:23:08.6189350Z     "-o",
+2026-12-09T13:23:08.6189765Z     ".lake\\build\\lib\\lean\\FiveHorizontalConjugatePair.olean",
+2026-12-09T13:23:08.6190337Z     "FiveHorizontalConjugatePair.lean"
+2026-12-09T13:23:08.6190738Z   ],
+2026-12-09T13:23:08.6191430Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:08.6192368Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:08.6193010Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:08.6193481Z   "native_exit": 0,
+2026-12-09T13:23:08.6193808Z   "post_kill_exit": null,
+2026-12-09T13:23:08.6194181Z   "harness_exit": null,
+2026-12-09T13:23:08.6194541Z   "seconds": 15.828,
+2026-12-09T13:23:08.6196439Z   "stdout": "'BealCM.FiveFibre.FormalPicard.odd_derivative_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.FormalPicard.integral_conjugate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.FormalPicard.horizontal_pair_on_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:23:08.6198528Z   "expected_audits": 3,
+2026-12-09T13:23:08.6198866Z   "observed_audits": 3,
+2026-12-09T13:23:08.6199190Z   "used_axioms": [
+2026-12-09T13:23:08.6199529Z     "Classical.choice",
+2026-12-09T13:23:08.6199848Z     "Quot.sound",
+2026-12-09T13:23:08.6200130Z     "propext"
+2026-12-09T13:23:08.6200428Z   ],
+2026-12-09T13:23:08.6200690Z   "audit_identity_matches": {
+2026-12-09T13:23:08.6201049Z     "odd_derivative_unit": [
+2026-12-09T13:23:08.6201466Z       "BealCM.FiveFibre.FormalPicard.odd_derivative_unit"
+2026-12-09T13:23:08.6201982Z     ],
+2026-12-09T13:23:08.6202297Z     "integral_conjugate_pair": [
+2026-12-09T13:23:08.6203124Z       "BealCM.FiveFibre.FormalPicard.integral_conjugate_pair"
+2026-12-09T13:23:08.6203595Z     ],
+2026-12-09T13:23:08.6203879Z     "horizontal_pair_on_model": [
+2026-12-09T13:23:08.6204721Z       "BealCM.FiveFibre.FormalPicard.horizontal_pair_on_model"
+2026-12-09T13:23:08.6205207Z     ]
+2026-12-09T13:23:08.6205443Z   },
+2026-12-09T13:23:08.6205692Z   "accepted": true,
+2026-12-09T13:23:08.6206004Z   "compiled_files": [
+2026-12-09T13:23:08.6206278Z     {
+2026-12-09T13:23:08.6206605Z       "name": "FiveHorizontalConjugatePair.olean",
+2026-12-09T13:23:08.6207045Z       "bytes": 347168,
+2026-12-09T13:23:08.6207568Z       "sha256": "d3d56b1a2f01950b8342fa034f1df8f4d864af49fdd6fe043df0ffce09d42907"
+2026-12-09T13:23:08.6208186Z     }
+2026-12-09T13:23:08.6208469Z   ]
+2026-12-09T13:23:08.6208741Z }
+2026-12-09T13:23:24.2654145Z {
+2026-12-09T13:23:24.2654637Z   "module": "FiveIntegralPointIdeals",
+2026-12-09T13:23:24.2655148Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:24.2655532Z   "git_blob": "3768001d5c917631f56b84a468ebae33a597085c",
+2026-12-09T13:23:24.2655947Z   "sha256": "3bb5d93107651c1288f91b4c77fbd30403e95d50ffb4119a85ae93a3bf5a7cb1",
+2026-12-09T13:23:24.2656317Z   "command": [
+2026-12-09T13:23:24.2656639Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:24.2657013Z     "env",
+2026-12-09T13:23:24.2657327Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:24.2657707Z     "-j2",
+2026-12-09T13:23:24.2657884Z     "-M7500",
+2026-12-09T13:23:24.2658111Z     "-DwarningAsError=true",
+2026-12-09T13:23:24.2658331Z     "-o",
+2026-12-09T13:23:24.2658595Z     ".lake\\build\\lib\\lean\\FiveIntegralPointIdeals.olean",
+2026-12-09T13:23:24.2658946Z     "FiveIntegralPointIdeals.lean"
+2026-12-09T13:23:24.2659189Z   ],
+2026-12-09T13:23:24.2659963Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:24.2660584Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:24.2661019Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:24.2661344Z   "native_exit": 1,
+2026-12-09T13:23:24.2661572Z   "post_kill_exit": null,
+2026-12-09T13:23:24.2661794Z   "harness_exit": null,
+2026-12-09T13:23:24.2662005Z   "seconds": 15.656,
+2026-12-09T13:23:24.2668291Z   "stdout": "FiveIntegralPointIdeals.lean:28:34: error: unsolved goals\ncase re\nR : Type u_1\ninst\u271d : CommRing R\nP : R[X]\nu v : R\n\u22a2 ((starRingEnd (doubleCover P)) QuadraticAlgebra.omega).re -\n      ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) (C v))).re =\n    -C v\n\ncase im\nR : Type u_1\ninst\u271d : CommRing R\nP : R[X]\nu v : R\n\u22a2 ((starRingEnd (doubleCover P)) QuadraticAlgebra.omega).im -\n      ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) (C v))).im =\n    -1\nFiveIntegralPointIdeals.lean:31:31: error: unsolved goals\ncase re\nR : Type u_1\ninst\u271d : CommRing R\nP : R[X]\nu v : R\nordinate : (starRingEnd (doubleCover P)) (ycoord P - (scalar P) v) = -(ycoord P + (scalar P) v)\n\u22a2 ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) X)).re -\n      ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) (C u))).re =\n    X - C u\n\ncase im\nR : Type u_1\ninst\u271d : CommRing R\nP : R[X]\nu v : R\nordinate : (starRingEnd (doubleCover P)) (ycoord P - (scalar P) v) = -(ycoord P + (scalar P) v)\n\u22a2 ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) X)).im -\n      ((starRingEnd (doubleCover P)) ((algebraMap R[X] (doubleCover P)) (C u))).im =\n    0\nFiveIntegralPointIdeals.lean:54:69: error: Application type mismatch: The argument\n  j\nhas type\n  ?m.1\nbut is expected to have type\n  \u03b9\nin the application\n  u j\n'BealCM.FiveFibre.GeometricOdd.point_ideal_basechange' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.point_ideal_conjugate' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.point_ideal_conjugate_pair' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\nFiveIntegralPointIdeals.lean:67:14: error(lean.unknownIdentifier): Unknown constant `point_product_conjugate_pair`\n",
+2026-12-09T13:23:24.2674490Z   "expected_audits": 4,
+2026-12-09T13:23:24.2674719Z   "observed_audits": 3,
+2026-12-09T13:23:24.2674936Z   "used_axioms": [
+2026-12-09T13:23:24.2675135Z     "Classical.choice",
+2026-12-09T13:23:24.2675372Z     "Quot.sound",
+2026-12-09T13:23:24.2675568Z     "propext",
+2026-12-09T13:23:24.2675752Z     "sorryAx"
+2026-12-09T13:23:24.2675937Z   ],
+2026-12-09T13:23:24.2676143Z   "audit_identity_matches": {
+2026-12-09T13:23:24.2676392Z     "point_ideal_basechange": [
+2026-12-09T13:23:24.2676709Z       "BealCM.FiveFibre.GeometricOdd.point_ideal_basechange"
+2026-12-09T13:23:24.2677027Z     ],
+2026-12-09T13:23:24.2677216Z     "point_ideal_conjugate": [
+2026-12-09T13:23:24.2677521Z       "BealCM.FiveFibre.GeometricOdd.point_ideal_conjugate"
+2026-12-09T13:23:24.2677829Z     ],
+2026-12-09T13:23:24.2678029Z     "point_ideal_conjugate_pair": [
+2026-12-09T13:23:24.2678366Z       "BealCM.FiveFibre.GeometricOdd.point_ideal_conjugate_pair"
+2026-12-09T13:23:24.2678685Z     ],
+2026-12-09T13:23:24.2678883Z     "point_product_conjugate_pair": []
+2026-12-09T13:23:24.2679139Z   },
+2026-12-09T13:23:24.2679329Z   "accepted": false
+2026-12-09T13:23:24.2679520Z }
+2026-12-09T13:23:41.3214889Z {
+2026-12-09T13:23:41.3215854Z   "module": "FiveGenericOddDedekind",
+2026-12-09T13:23:41.3216937Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:41.3218043Z   "git_blob": "c7ed95073613478fb8997955c830195c52a07df7",
+2026-12-09T13:23:41.3218877Z   "sha256": "a4362e2bc957ed2f10b3a692f1945bb345993292940a494b506465d039583359",
+2026-12-09T13:23:41.3219948Z   "command": [
+2026-12-09T13:23:41.3220562Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:41.3221278Z     "env",
+2026-12-09T13:23:41.3221838Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:41.3222534Z     "-j2",
+2026-12-09T13:23:41.3222873Z     "-M7500",
+2026-12-09T13:23:41.3223243Z     "-DwarningAsError=true",
+2026-12-09T13:23:41.3223660Z     "-o",
+2026-12-09T13:23:41.3224123Z     ".lake\\build\\lib\\lean\\FiveGenericOddDedekind.olean",
+2026-12-09T13:23:41.3224768Z     "FiveGenericOddDedekind.lean"
+2026-12-09T13:23:41.3225219Z   ],
+2026-12-09T13:23:41.3226076Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:41.3227218Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:41.3228061Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:41.3228678Z   "native_exit": 1,
+2026-12-09T13:23:41.3229093Z   "post_kill_exit": null,
+2026-12-09T13:23:41.3229525Z   "harness_exit": null,
+2026-12-09T13:23:41.3229954Z   "seconds": 17.047,
+2026-12-09T13:23:41.3236312Z   "stdout": "FiveGenericOddDedekind.lean:100:2: error: Tactic `apply` failed: could not unify the conclusion of `smooth_odd_dedekind P deg`\n  IsDedekindDomain (doubleCover P)\nwith the goal\n  IsDedekindDomain (doubleCover (\u220f j, X - C (E j)))\n\nNote: The full type of `smooth_odd_dedekind P deg` is\n  (\u2200 (u v : k), v ^ 2 = eval u P \u2192 eval u (derivative P) \u2260 0 \u2228 2 * v \u2260 0) \u2192 IsDedekindDomain (doubleCover P)\n\nj : Fin 5\nk : Type u_1\ninst\u271d\u00b9 : Field k\ninst\u271d : IsAlgClosed k\ntwo : 2 \u2260 0\nE : Fin 5 \u2192 k\ninj : Function.Injective E\nP : k[X] := \u220f j, (X - C (E j))\ndeg : P.natDegree = 5\n\u22a2 IsDedekindDomain (doubleCover (\u220f j, X - C (E j)))\n'BealCM.FiveFibre.GeometricOdd.local_point_principal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.smooth_odd_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.GeometricOdd.split_odd_dedekind' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+2026-12-09T13:23:41.3243842Z   "expected_audits": 3,
+2026-12-09T13:23:41.3244279Z   "observed_audits": 3,
+2026-12-09T13:23:41.3244705Z   "used_axioms": [
+2026-12-09T13:23:41.3245088Z     "Classical.choice",
+2026-12-09T13:23:41.3245486Z     "Quot.sound",
+2026-12-09T13:23:41.3245866Z     "propext",
+2026-12-09T13:23:41.3246228Z     "sorryAx"
+2026-12-09T13:23:41.3246547Z   ],
+2026-12-09T13:23:41.3246887Z   "audit_identity_matches": {
+2026-12-09T13:23:41.3247380Z     "local_point_principal": [
+2026-12-09T13:23:41.3247955Z       "BealCM.FiveFibre.GeometricOdd.local_point_principal"
+2026-12-09T13:23:41.3248520Z     ],
+2026-12-09T13:23:41.3248850Z     "smooth_odd_dedekind": [
+2026-12-09T13:23:41.3249369Z       "BealCM.FiveFibre.GeometricOdd.smooth_odd_dedekind"
+2026-12-09T13:23:41.3249910Z     ],
+2026-12-09T13:23:41.3250266Z     "split_odd_dedekind": [
+2026-12-09T13:23:41.3250807Z       "BealCM.FiveFibre.GeometricOdd.split_odd_dedekind"
+2026-12-09T13:23:41.3251398Z     ]
+2026-12-09T13:23:41.3251734Z   },
+2026-12-09T13:23:41.3252074Z   "accepted": false
+2026-12-09T13:23:41.3252465Z }
+2026-12-09T13:23:43.6369922Z {
+2026-12-09T13:23:43.6370347Z   "module": "FiveSmoothPointPair",
+2026-12-09T13:23:43.6370875Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:43.6371469Z   "git_blob": "67af7bcf339aab0924bb11ad6aae919674aa92da",
+2026-12-09T13:23:43.6372178Z   "sha256": "67d3621b3ca06692e19d69f84bd00ef6c9f3802d78905aa0bd2f6593987ca1c2",
+2026-12-09T13:23:43.6372743Z   "command": [
+2026-12-09T13:23:43.6373259Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:43.6373867Z     "env",
+2026-12-09T13:23:43.6374673Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:43.6375070Z     "-j2",
+2026-12-09T13:23:43.6375290Z     "-M7500",
+2026-12-09T13:23:43.6375524Z     "-DwarningAsError=true",
+2026-12-09T13:23:43.6375767Z     "-o",
+2026-12-09T13:23:43.6376021Z     ".lake\\build\\lib\\lean\\FiveSmoothPointPair.olean",
+2026-12-09T13:23:43.6376366Z     "FiveSmoothPointPair.lean"
+2026-12-09T13:23:43.6376597Z   ],
+2026-12-09T13:23:43.6377058Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:43.6377673Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:43.6378119Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:43.6378436Z   "native_exit": 1,
+2026-12-09T13:23:43.6378650Z   "post_kill_exit": null,
+2026-12-09T13:23:43.6378876Z   "harness_exit": null,
+2026-12-09T13:23:43.6379082Z   "seconds": 2.313,
+2026-12-09T13:23:43.6383044Z   "stdout": "FiveSmoothPointPair.lean:1:0: error: unknown module prefix 'FiveIntegralPointIdeals'\n\nNo directory 'FiveIntegralPointIdeals' or file 'FiveIntegralPointIdeals.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:23:43.6387045Z   "expected_audits": 2,
+2026-12-09T13:23:43.6387281Z   "observed_audits": 0,
+2026-12-09T13:23:43.6387506Z   "used_axioms": [],
+2026-12-09T13:23:43.6387734Z   "audit_identity_matches": {
+2026-12-09T13:23:43.6388118Z     "conjugate_pair_of_unit_difference": [],
+2026-12-09T13:23:43.6388498Z     "smooth_point_conjugate_pair": []
+2026-12-09T13:23:43.6388744Z   },
+2026-12-09T13:23:43.6388920Z   "accepted": false
+2026-12-09T13:23:43.6389122Z }
+2026-12-09T13:23:45.9701920Z {
+2026-12-09T13:23:45.9702357Z   "module": "FiveSmoothDivisorDegree",
+2026-12-09T13:23:45.9702951Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:45.9703630Z   "git_blob": "7c9c0c715acda1f7797f52e4906f7a1311655a03",
+2026-12-09T13:23:45.9704478Z   "sha256": "c233e9a2aa6ff766cd30392dbc5de903570294bbbdf6309544dcedf0b9d6c048",
+2026-12-09T13:23:45.9705218Z   "command": [
+2026-12-09T13:23:45.9705748Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:45.9706321Z     "env",
+2026-12-09T13:23:45.9706789Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:45.9707335Z     "-j2",
+2026-12-09T13:23:45.9707586Z     "-M7500",
+2026-12-09T13:23:45.9707895Z     "-DwarningAsError=true",
+2026-12-09T13:23:45.9708242Z     "-o",
+2026-12-09T13:23:45.9708632Z     ".lake\\build\\lib\\lean\\FiveSmoothDivisorDegree.olean",
+2026-12-09T13:23:45.9709188Z     "FiveSmoothDivisorDegree.lean"
+2026-12-09T13:23:45.9709545Z   ],
+2026-12-09T13:23:45.9710252Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:45.9711235Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:45.9712310Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:45.9712892Z   "native_exit": 1,
+2026-12-09T13:23:45.9713498Z   "post_kill_exit": null,
+2026-12-09T13:23:45.9713848Z   "harness_exit": null,
+2026-12-09T13:23:45.9714183Z   "seconds": 2.343,
+2026-12-09T13:23:45.9719988Z   "stdout": "FiveSmoothDivisorDegree.lean:1:0: error: unknown module prefix 'FiveSmoothPointPair'\n\nNo directory 'FiveSmoothPointPair' or file 'FiveSmoothPointPair.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:23:45.9726787Z   "expected_audits": 2,
+2026-12-09T13:23:45.9727184Z   "observed_audits": 0,
+2026-12-09T13:23:45.9727514Z   "used_axioms": [],
+2026-12-09T13:23:45.9727858Z   "audit_identity_matches": {
+2026-12-09T13:23:45.9728256Z     "ideal_conjugate_norm_degree": [],
+2026-12-09T13:23:45.9728718Z     "smooth_finite_zeros_eq_norm_degree": []
+2026-12-09T13:23:45.9729150Z   },
+2026-12-09T13:23:45.9729446Z   "accepted": false
+2026-12-09T13:23:45.9729762Z }
+2026-12-09T13:23:48.2831120Z {
+2026-12-09T13:23:48.2831789Z   "module": "FivePointProductNormDegree",
+2026-12-09T13:23:48.2832989Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:48.2833812Z   "git_blob": "ad9414324b7d514abd076d1a8d3620565e5326d2",
+2026-12-09T13:23:48.2834748Z   "sha256": "4e41d6c1c618de82dcf43868f3503bb8e6f90dadfa00cbad0cc44c6dc53a04cb",
+2026-12-09T13:23:48.2835483Z   "command": [
+2026-12-09T13:23:48.2836100Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:48.2837160Z     "env",
+2026-12-09T13:23:48.2837712Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:48.2838433Z     "-j2",
+2026-12-09T13:23:48.2838758Z     "-M7500",
+2026-12-09T13:23:48.2839131Z     "-DwarningAsError=true",
+2026-12-09T13:23:48.2839546Z     "-o",
+2026-12-09T13:23:48.2840047Z     ".lake\\build\\lib\\lean\\FivePointProductNormDegree.olean",
+2026-12-09T13:23:48.2840749Z     "FivePointProductNormDegree.lean"
+2026-12-09T13:23:48.2841240Z   ],
+2026-12-09T13:23:48.2842096Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:48.2843326Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:48.2844115Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:48.2844691Z   "native_exit": 1,
+2026-12-09T13:23:48.2845070Z   "post_kill_exit": null,
+2026-12-09T13:23:48.2845478Z   "harness_exit": null,
+2026-12-09T13:23:48.2845900Z   "seconds": 2.313,
+2026-12-09T13:23:48.2853537Z   "stdout": "FivePointProductNormDegree.lean:1:0: error: unknown module prefix 'FiveSmoothDivisorDegree'\n\nNo directory 'FiveSmoothDivisorDegree' or file 'FiveSmoothDivisorDegree.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:23:48.2861571Z   "expected_audits": 3,
+2026-12-09T13:23:48.2862025Z   "observed_audits": 0,
+2026-12-09T13:23:48.2862426Z   "used_axioms": [],
+2026-12-09T13:23:48.2862902Z   "audit_identity_matches": {
+2026-12-09T13:23:48.2863362Z     "polynomial_principal_degree": [],
+2026-12-09T13:23:48.2863872Z     "point_product_norm_polynomial": [],
+2026-12-09T13:23:48.2864382Z     "principal_point_product_norm_degree": []
+2026-12-09T13:23:48.2864813Z   },
+2026-12-09T13:23:48.2865116Z   "accepted": false
+2026-12-09T13:23:48.2865455Z }
+2026-12-09T13:23:52.5744837Z {
+2026-12-09T13:23:52.5745297Z   "module": "FiveOddPrincipalPoles",
+2026-12-09T13:23:52.5745764Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:52.5746146Z   "git_blob": "3a702e914afa28c0e186108c287d5bdb4cfcf893",
+2026-12-09T13:23:52.5746560Z   "sha256": "0f2572997d84041494a2f660f51f581455004b3507b35b30839e0ccc4c39f1ed",
+2026-12-09T13:23:52.5746946Z   "command": [
+2026-12-09T13:23:52.5747273Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:52.5747645Z     "env",
+2026-12-09T13:23:52.5747983Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:52.5748343Z     "-j2",
+2026-12-09T13:23:52.5748887Z     "-M7500",
+2026-12-09T13:23:52.5749102Z     "-DwarningAsError=true",
+2026-12-09T13:23:52.5749339Z     "-o",
+2026-12-09T13:23:52.5749599Z     ".lake\\build\\lib\\lean\\FiveOddPrincipalPoles.olean",
+2026-12-09T13:23:52.5749950Z     "FiveOddPrincipalPoles.lean"
+2026-12-09T13:23:52.5750214Z   ],
+2026-12-09T13:23:52.5750662Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:52.5751352Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:52.5751913Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:52.5752238Z   "native_exit": 1,
+2026-12-09T13:23:52.5752456Z   "post_kill_exit": null,
+2026-12-09T13:23:52.5752861Z   "harness_exit": null,
+2026-12-09T13:23:52.5753088Z   "seconds": 4.281,
+2026-12-09T13:23:52.5756861Z   "stdout": "FiveOddPrincipalPoles.lean:1:0: error: unknown module prefix 'FiveSmoothDivisorDegree'\n\nNo directory 'FiveSmoothDivisorDegree' or file 'FiveSmoothDivisorDegree.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:23:52.5760654Z   "expected_audits": 3,
+2026-12-09T13:23:52.5760872Z   "observed_audits": 0,
+2026-12-09T13:23:52.5761106Z   "used_axioms": [],
+2026-12-09T13:23:52.5761330Z   "audit_identity_matches": {
+2026-12-09T13:23:52.5761578Z     "odd_star_preserves_pole": [],
+2026-12-09T13:23:52.5761837Z     "odd_regular_function_pole": [],
+2026-12-09T13:23:52.5762110Z     "odd_principal_boundary_degree": []
+2026-12-09T13:23:52.5762363Z   },
+2026-12-09T13:23:52.5762546Z   "accepted": false
+2026-12-09T13:23:52.5762746Z }
+2026-12-09T13:23:54.9202205Z {
+2026-12-09T13:23:54.9202652Z   "module": "FiveCompletePointPullback",
+2026-12-09T13:23:54.9203209Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:23:54.9203702Z   "git_blob": "085309e37ffa8cc3595085c1438301abda139324",
+2026-12-09T13:23:54.9204175Z   "sha256": "efd71a3dc86b0c319dca5237eb4b3cce6de1788233aa3e56814d27e20c44a7b9",
+2026-12-09T13:23:54.9204805Z   "command": [
+2026-12-09T13:23:54.9205147Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:23:54.9205517Z     "env",
+2026-12-09T13:23:54.9205818Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:23:54.9206169Z     "-j2",
+2026-12-09T13:23:54.9206361Z     "-M7500",
+2026-12-09T13:23:54.9206580Z     "-DwarningAsError=true",
+2026-12-09T13:23:54.9206805Z     "-o",
+2026-12-09T13:23:54.9207094Z     ".lake\\build\\lib\\lean\\FiveCompletePointPullback.olean",
+2026-12-09T13:23:54.9207459Z     "FiveCompletePointPullback.lean"
+2026-12-09T13:23:54.9207733Z   ],
+2026-12-09T13:23:54.9208181Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:23:54.9208793Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:23:54.9209232Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:23:54.9209909Z   "native_exit": 1,
+2026-12-09T13:23:54.9210136Z   "post_kill_exit": null,
+2026-12-09T13:23:54.9210373Z   "harness_exit": null,
+2026-12-09T13:23:54.9210590Z   "seconds": 2.344,
+2026-12-09T13:23:54.9214197Z   "stdout": "FiveCompletePointPullback.lean:1:0: error: unknown module prefix 'FiveRegularPointPullback'\n\nNo directory 'FiveRegularPointPullback' or file 'FiveRegularPointPullback.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:23:54.9217968Z   "expected_audits": 2,
+2026-12-09T13:23:54.9218205Z   "observed_audits": 0,
+2026-12-09T13:23:54.9218507Z   "used_axioms": [],
+2026-12-09T13:23:54.9218855Z   "audit_identity_matches": {
+2026-12-09T13:23:54.9219122Z     "fractional_ideal_eq_of_counts": [],
+2026-12-09T13:23:54.9219407Z     "complete_principal_point_pullback": []
+2026-12-09T13:23:54.9219667Z   },
+2026-12-09T13:23:54.9219845Z   "accepted": false
+2026-12-09T13:23:54.9220216Z }
+2026-12-09T13:24:10.4669186Z {
+2026-12-09T13:24:10.4669612Z   "module": "FiveDivisorCharacters",
+2026-12-09T13:24:10.4670126Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:10.4670520Z   "git_blob": "8ef38d6a3d5ca9807cde5fa68a9f959e3ab1b839",
+2026-12-09T13:24:10.4670974Z   "sha256": "1a81da317ea37c95591f6f33ceac6f69f12d03679e407461e7487b35aa965f1c",
+2026-12-09T13:24:10.4671361Z   "command": [
+2026-12-09T13:24:10.4671688Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:10.4672058Z     "env",
+2026-12-09T13:24:10.4672367Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:10.4672735Z     "-j2",
+2026-12-09T13:24:10.4672917Z     "-M7500",
+2026-12-09T13:24:10.4673151Z     "-DwarningAsError=true",
+2026-12-09T13:24:10.4673406Z     "-o",
+2026-12-09T13:24:10.4673663Z     ".lake\\build\\lib\\lean\\FiveDivisorCharacters.olean",
+2026-12-09T13:24:10.4674000Z     "FiveDivisorCharacters.lean"
+2026-12-09T13:24:10.4674238Z   ],
+2026-12-09T13:24:10.4674905Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:10.4675519Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:10.4675947Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:10.4676273Z   "native_exit": 0,
+2026-12-09T13:24:10.4676505Z   "post_kill_exit": null,
+2026-12-09T13:24:10.4676731Z   "harness_exit": null,
+2026-12-09T13:24:10.4676972Z   "seconds": 15.532,
+2026-12-09T13:24:10.4678404Z   "stdout": "'BealCM.FiveFibre.ProjectiveCorrespondence.divisorCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.divisor_character_prime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.finite_prime_factorization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:24:10.4679887Z   "expected_audits": 3,
+2026-12-09T13:24:10.4680451Z   "observed_audits": 3,
+2026-12-09T13:24:10.4680669Z   "used_axioms": [
+2026-12-09T13:24:10.4680885Z     "Classical.choice",
+2026-12-09T13:24:10.4681098Z     "Quot.sound",
+2026-12-09T13:24:10.4681297Z     "propext"
+2026-12-09T13:24:10.4681512Z   ],
+2026-12-09T13:24:10.4681706Z   "audit_identity_matches": {
+2026-12-09T13:24:10.4681952Z     "divisorCharacter": [
+2026-12-09T13:24:10.4682301Z       "BealCM.FiveFibre.ProjectiveCorrespondence.divisorCharacter"
+2026-12-09T13:24:10.4682648Z     ],
+2026-12-09T13:24:10.4682850Z     "divisor_character_prime": [
+2026-12-09T13:24:10.4683219Z       "BealCM.FiveFibre.ProjectiveCorrespondence.divisor_character_prime"
+2026-12-09T13:24:10.4683581Z     ],
+2026-12-09T13:24:10.4683782Z     "finite_prime_factorization": [
+2026-12-09T13:24:10.4684160Z       "BealCM.FiveFibre.ProjectiveCorrespondence.finite_prime_factorization"
+2026-12-09T13:24:10.4684574Z     ]
+2026-12-09T13:24:10.4684749Z   },
+2026-12-09T13:24:10.4684940Z   "accepted": true,
+2026-12-09T13:24:10.4685152Z   "compiled_files": [
+2026-12-09T13:24:10.4685360Z     {
+2026-12-09T13:24:10.4685569Z       "name": "FiveDivisorCharacters.olean",
+2026-12-09T13:24:10.4686016Z       "bytes": 186056,
+2026-12-09T13:24:10.4686554Z       "sha256": "565422ba689506d9ed8c459a7a59f90c2a16346f3c23032b7239f78d1d2ee3af"
+2026-12-09T13:24:10.4686978Z     }
+2026-12-09T13:24:10.4687262Z   ]
+2026-12-09T13:24:10.4687560Z }
+2026-12-09T13:24:12.7760928Z {
+2026-12-09T13:24:12.7761543Z   "module": "FiveCorrectedIdealPullback",
+2026-12-09T13:24:12.7762133Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:12.7762742Z   "git_blob": "bcdd1c6369b5870c44007bd4f9d4cee3d589d4f6",
+2026-12-09T13:24:12.7763265Z   "sha256": "a15d1e5ef009415134efc84bdb18816e5927c1a9f7d79f912b2b2f59bbb0917b",
+2026-12-09T13:24:12.7763796Z   "command": [
+2026-12-09T13:24:12.7764653Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:12.7765122Z     "env",
+2026-12-09T13:24:12.7765487Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:12.7765901Z     "-j2",
+2026-12-09T13:24:12.7766124Z     "-M7500",
+2026-12-09T13:24:12.7766380Z     "-DwarningAsError=true",
+2026-12-09T13:24:12.7766655Z     "-o",
+2026-12-09T13:24:12.7766970Z     ".lake\\build\\lib\\lean\\FiveCorrectedIdealPullback.olean",
+2026-12-09T13:24:12.7767413Z     "FiveCorrectedIdealPullback.lean"
+2026-12-09T13:24:12.7767716Z   ],
+2026-12-09T13:24:12.7768242Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:12.7768894Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:12.7769372Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:12.7769742Z   "native_exit": 1,
+2026-12-09T13:24:12.7770016Z   "post_kill_exit": null,
+2026-12-09T13:24:12.7770302Z   "harness_exit": null,
+2026-12-09T13:24:12.7770571Z   "seconds": 2.297,
+2026-12-09T13:24:12.7774309Z   "stdout": "FiveCorrectedIdealPullback.lean:1:0: error: unknown module prefix 'FiveCompletePointPullback'\n\nNo directory 'FiveCompletePointPullback' or file 'FiveCompletePointPullback.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:24:12.7779667Z   "expected_audits": 4,
+2026-12-09T13:24:12.7779970Z   "observed_audits": 0,
+2026-12-09T13:24:12.7780372Z   "used_axioms": [],
+2026-12-09T13:24:12.7780648Z   "audit_identity_matches": {
+2026-12-09T13:24:12.7780948Z     "prime_coordinates_exist": [],
+2026-12-09T13:24:12.7781259Z     "prime_coordinates_spec": [],
+2026-12-09T13:24:12.7781571Z     "corrected_ideal_pullback_prime": [],
+2026-12-09T13:24:12.7781936Z     "corrected_ideal_pullback_principal": []
+2026-12-09T13:24:12.7782251Z   },
+2026-12-09T13:24:12.7782487Z   "accepted": false
+2026-12-09T13:24:12.7782729Z }
+2026-12-09T13:24:26.6763518Z {
+2026-12-09T13:24:26.6764047Z   "module": "FiveClassNorm",
+2026-12-09T13:24:26.6764674Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:26.6765406Z   "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",
+2026-12-09T13:24:26.6765905Z   "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",
+2026-12-09T13:24:26.6766349Z   "command": [
+2026-12-09T13:24:26.6766770Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:26.6767201Z     "env",
+2026-12-09T13:24:26.6767552Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:26.6767959Z     "-j2",
+2026-12-09T13:24:26.6768189Z     "-M7500",
+2026-12-09T13:24:26.6768444Z     "-DwarningAsError=true",
+2026-12-09T13:24:26.6768718Z     "-o",
+2026-12-09T13:24:26.6768990Z     ".lake\\build\\lib\\lean\\FiveClassNorm.olean",
+2026-12-09T13:24:26.6769348Z     "FiveClassNorm.lean"
+2026-12-09T13:24:26.6769979Z   ],
+2026-12-09T13:24:26.6770499Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:26.6771169Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:26.6771648Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:26.6772021Z   "native_exit": 0,
+2026-12-09T13:24:26.6772281Z   "post_kill_exit": null,
+2026-12-09T13:24:26.6772558Z   "harness_exit": null,
+2026-12-09T13:24:26.6772828Z   "seconds": 13.906,
+2026-12-09T13:24:26.6775192Z   "stdout": "'BealCM.FiveFibre.nonzeroIdealNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_respects' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.classNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.classNorm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_integral_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.class_norm_tower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+2026-12-09T13:24:26.6777780Z   "expected_audits": 7,
+2026-12-09T13:24:26.6778055Z   "observed_audits": 7,
+2026-12-09T13:24:26.6778329Z   "used_axioms": [
+2026-12-09T13:24:26.6778632Z     "Classical.choice",
+2026-12-09T13:24:26.6779096Z     "Quot.sound",
+2026-12-09T13:24:26.6779346Z     "propext"
+2026-12-09T13:24:26.6779589Z   ],
+2026-12-09T13:24:26.6779836Z   "audit_identity_matches": {
+2026-12-09T13:24:26.6780135Z     "nonzeroIdealNorm": [
+2026-12-09T13:24:26.6780448Z       "BealCM.FiveFibre.nonzeroIdealNorm"
+2026-12-09T13:24:26.6780886Z     ],
+2026-12-09T13:24:26.6781183Z     "class_norm_respects": [
+2026-12-09T13:24:26.6781495Z       "BealCM.FiveFibre.class_norm_respects"
+2026-12-09T13:24:26.6781817Z     ],
+2026-12-09T13:24:26.6782082Z     "classNorm": [
+2026-12-09T13:24:26.6782362Z       "BealCM.FiveFibre.classNorm"
+2026-12-09T13:24:26.6782916Z     ],
+2026-12-09T13:24:26.6783179Z     "classNorm_integral": [
+2026-12-09T13:24:26.6783513Z       "BealCM.FiveFibre.classNorm_integral"
+2026-12-09T13:24:26.6783831Z     ],
+2026-12-09T13:24:26.6784100Z     "class_norm_extension": [
+2026-12-09T13:24:26.6784407Z       "BealCM.FiveFibre.class_norm_extension"
+2026-12-09T13:24:26.6784726Z     ],
+2026-12-09T13:24:26.6784981Z     "class_norm_integral_algEquiv": [
+2026-12-09T13:24:26.6785335Z       "BealCM.FiveFibre.class_norm_integral_algEquiv"
+2026-12-09T13:24:26.6785700Z     ],
+2026-12-09T13:24:26.6785935Z     "class_norm_tower": [
+2026-12-09T13:24:26.6786230Z       "BealCM.FiveFibre.class_norm_tower"
+2026-12-09T13:24:26.6786530Z     ]
+2026-12-09T13:24:26.6786747Z   },
+2026-12-09T13:24:26.6786974Z   "accepted": true,
+2026-12-09T13:24:26.6787228Z   "compiled_files": [
+2026-12-09T13:24:26.6787468Z     {
+2026-12-09T13:24:26.6787712Z       "name": "FiveClassNorm.olean",
+2026-12-09T13:24:26.6788020Z       "bytes": 318328,
+2026-12-09T13:24:26.6788407Z       "sha256": "3127c966b96f2af20098e132ab274b8750ec725703c0a0b7295be8ca8c56cf80"
+2026-12-09T13:24:26.6788856Z     }
+2026-12-09T13:24:26.6789077Z   ]
+2026-12-09T13:24:26.6789313Z }
+2026-12-09T13:24:28.9772954Z {
+2026-12-09T13:24:28.9773626Z   "module": "FiveProjectiveClassPullback",
+2026-12-09T13:24:28.9774603Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:28.9775531Z   "git_blob": "bdb04582bad736a1a0688a3e20bc24512641e015",
+2026-12-09T13:24:28.9776383Z   "sha256": "ef65a0a79ce238951f7321c72913f02ab73eb2cea520863eac47f5b9ed089f28",
+2026-12-09T13:24:28.9777025Z   "command": [
+2026-12-09T13:24:28.9777584Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:28.9778222Z     "env",
+2026-12-09T13:24:28.9779093Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:28.9779814Z     "-j2",
+2026-12-09T13:24:28.9780537Z     "-M7500",
+2026-12-09T13:24:28.9780971Z     "-DwarningAsError=true",
+2026-12-09T13:24:28.9781387Z     "-o",
+2026-12-09T13:24:28.9781885Z     ".lake\\build\\lib\\lean\\FiveProjectiveClassPullback.olean",
+2026-12-09T13:24:28.9782553Z     "FiveProjectiveClassPullback.lean"
+2026-12-09T13:24:28.9783046Z   ],
+2026-12-09T13:24:28.9783831Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:28.9784843Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:28.9785556Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:28.9786170Z   "native_exit": 1,
+2026-12-09T13:24:28.9786594Z   "post_kill_exit": null,
+2026-12-09T13:24:28.9786995Z   "harness_exit": null,
+2026-12-09T13:24:28.9787384Z   "seconds": 2.297,
+2026-12-09T13:24:28.9793329Z   "stdout": "FiveProjectiveClassPullback.lean:1:0: error: unknown module prefix 'FiveCorrectedIdealPullback'\n\nNo directory 'FiveCorrectedIdealPullback' or file 'FiveCorrectedIdealPullback.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:24:28.9800503Z   "expected_audits": 5,
+2026-12-09T13:24:28.9800991Z   "observed_audits": 0,
+2026-12-09T13:24:28.9801366Z   "used_axioms": [],
+2026-12-09T13:24:28.9801760Z   "audit_identity_matches": {
+2026-12-09T13:24:28.9802191Z     "corrected_ideal_class_principal": [],
+2026-12-09T13:24:28.9802637Z     "corrected_ideal_class_respects": [],
+2026-12-09T13:24:28.9803156Z     "projectiveClassPullback": [],
+2026-12-09T13:24:28.9803663Z     "projective_class_pullback_integral": [],
+2026-12-09T13:24:28.9804242Z     "projectiveClassCorrespondence": []
+2026-12-09T13:24:28.9804741Z   },
+2026-12-09T13:24:28.9805085Z   "accepted": false
+2026-12-09T13:24:28.9805479Z }
+2026-12-09T13:24:44.9041257Z {
+2026-12-09T13:24:44.9041806Z   "module": "FiveAffineFractionalIdeals",
+2026-12-09T13:24:44.9042760Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:44.9043842Z   "git_blob": "a49da9bab8cd19c80f7755c7f0647a0aa872e1dd",
+2026-12-09T13:24:44.9044661Z   "sha256": "0ad89f3abdcb1cb8c5431550ffeb2e1c7a14c3d92b1655f84a0c05b0bb723a7a",
+2026-12-09T13:24:44.9045370Z   "command": [
+2026-12-09T13:24:44.9045932Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:44.9046577Z     "env",
+2026-12-09T13:24:44.9199809Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:44.9200769Z     "-j2",
+2026-12-09T13:24:44.9201094Z     "-M7500",
+2026-12-09T13:24:44.9201442Z     "-DwarningAsError=true",
+2026-12-09T13:24:44.9201857Z     "-o",
+2026-12-09T13:24:44.9202366Z     ".lake\\build\\lib\\lean\\FiveAffineFractionalIdeals.olean",
+2026-12-09T13:24:44.9202960Z     "FiveAffineFractionalIdeals.lean"
+2026-12-09T13:24:44.9203419Z   ],
+2026-12-09T13:24:44.9204606Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:44.9205632Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:44.9206349Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:44.9206866Z   "native_exit": 1,
+2026-12-09T13:24:44.9207248Z   "post_kill_exit": null,
+2026-12-09T13:24:44.9207698Z   "harness_exit": null,
+2026-12-09T13:24:44.9208074Z   "seconds": 15.922,
+2026-12-09T13:24:44.9218273Z   "stdout": "FiveAffineFractionalIdeals.lean:16:2: error: 'change' tactic failed, pattern\n  (algebraMap R L) \u2191b\u207b\u00b9 * ((algebraMap R L) \u2191b * x) = x\nis not definitionally equal to target\n  b\u207b\u00b9 \u2022 ((algebraMap R L) \u2191b * x) = x\nFiveAffineFractionalIdeals.lean:27:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `J` is a value of type\n  FractionalIdeal R\u2070 L\nFiveAffineFractionalIdeals.lean:30:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `J` is a value of type\n  FractionalIdeal R\u2070 L\nFiveAffineFractionalIdeals.lean:36:4: error: Type mismatch: After simplification, term\n  Submodule.smul_mem (\u2191J) b abscissa\n has type\n  (algebraMap R L) b * x \u2208 \u2191J\nbut is expected to have type\n  (algebraMap R L) b * x \u2208 J\n'BealCM.FiveFibre.ProjectiveCorrespondence.span_unit_mul' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.one_add_span_affine' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.infinity_pullback_affine' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pullback_affine' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.fractional_span_semilinear' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.infinity_pullback_semilinear' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pullback_semilinear' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+2026-12-09T13:24:44.9229986Z   "expected_audits": 7,
+2026-12-09T13:24:44.9230399Z   "observed_audits": 7,
+2026-12-09T13:24:44.9231055Z   "used_axioms": [
+2026-12-09T13:24:44.9231420Z     "Classical.choice",
+2026-12-09T13:24:44.9231827Z     "Quot.sound",
+2026-12-09T13:24:44.9232187Z     "propext",
+2026-12-09T13:24:44.9232505Z     "sorryAx"
+2026-12-09T13:24:44.9232818Z   ],
+2026-12-09T13:24:44.9233141Z   "audit_identity_matches": {
+2026-12-09T13:24:44.9233568Z     "span_unit_mul": [
+2026-12-09T13:24:44.9234113Z       "BealCM.FiveFibre.ProjectiveCorrespondence.span_unit_mul"
+2026-12-09T13:24:44.9234726Z     ],
+2026-12-09T13:24:44.9235108Z     "one_add_span_affine": [
+2026-12-09T13:24:44.9235684Z       "BealCM.FiveFibre.ProjectiveCorrespondence.one_add_span_affine"
+2026-12-09T13:24:44.9236332Z     ],
+2026-12-09T13:24:44.9236683Z     "infinity_pullback_affine": [
+2026-12-09T13:24:44.9237305Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinity_pullback_affine"
+2026-12-09T13:24:44.9237982Z     ],
+2026-12-09T13:24:44.9238359Z     "normalized_point_pullback_affine": [
+2026-12-09T13:24:44.9239069Z       "BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pullback_affine"
+2026-12-09T13:24:44.9239757Z     ],
+2026-12-09T13:24:44.9240087Z     "fractional_span_semilinear": [
+2026-12-09T13:24:44.9240757Z       "BealCM.FiveFibre.ProjectiveCorrespondence.fractional_span_semilinear"
+2026-12-09T13:24:44.9241390Z     ],
+2026-12-09T13:24:44.9241736Z     "infinity_pullback_semilinear": [
+2026-12-09T13:24:44.9242515Z       "BealCM.FiveFibre.ProjectiveCorrespondence.infinity_pullback_semilinear"
+2026-12-09T13:24:44.9243179Z     ],
+2026-12-09T13:24:44.9243848Z     "normalized_point_pullback_semilinear": [
+2026-12-09T13:24:44.9244578Z       "BealCM.FiveFibre.ProjectiveCorrespondence.normalized_point_pullback_semilinear"
+2026-12-09T13:24:44.9245298Z     ]
+2026-12-09T13:24:44.9245580Z   },
+2026-12-09T13:24:44.9245874Z   "accepted": false
+2026-12-09T13:24:44.9246224Z }
+2026-12-09T13:24:47.1999626Z {
+2026-12-09T13:24:47.2000086Z   "module": "FiveAffinePointIdeals",
+2026-12-09T13:24:47.2000688Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:47.2001332Z   "git_blob": "23a4713352e3db8368f2d7362fbeb086d5bb56a9",
+2026-12-09T13:24:47.2002008Z   "sha256": "62b1d43d10180677e9d5a390a8c1fd02c0ce9971fee860d590c9fde4adf090b4",
+2026-12-09T13:24:47.2002667Z   "command": [
+2026-12-09T13:24:47.2003195Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:47.2003799Z     "env",
+2026-12-09T13:24:47.2004136Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:47.2004564Z     "-j2",
+2026-12-09T13:24:47.2004777Z     "-M7500",
+2026-12-09T13:24:47.2005263Z     "-DwarningAsError=true",
+2026-12-09T13:24:47.2005557Z     "-o",
+2026-12-09T13:24:47.2005856Z     ".lake\\build\\lib\\lean\\FiveAffinePointIdeals.olean",
+2026-12-09T13:24:47.2006228Z     "FiveAffinePointIdeals.lean"
+2026-12-09T13:24:47.2006506Z   ],
+2026-12-09T13:24:47.2006980Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:47.2007617Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:47.2008078Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:47.2008448Z   "native_exit": 1,
+2026-12-09T13:24:47.2008704Z   "post_kill_exit": null,
+2026-12-09T13:24:47.2008984Z   "harness_exit": null,
+2026-12-09T13:24:47.2009268Z   "seconds": 2.281,
+2026-12-09T13:24:47.2012862Z   "stdout": "FiveAffinePointIdeals.lean:1:0: error: unknown module prefix 'FiveCorrectedIdealPullback'\n\nNo directory 'FiveCorrectedIdealPullback' or file 'FiveCorrectedIdealPullback.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:24:47.2017086Z   "expected_audits": 5,
+2026-12-09T13:24:47.2017347Z   "observed_audits": 0,
+2026-12-09T13:24:47.2017641Z   "used_axioms": [],
+2026-12-09T13:24:47.2018022Z   "audit_identity_matches": {
+2026-12-09T13:24:47.2018309Z     "point_coordinates_unique": [],
+2026-12-09T13:24:47.2018599Z     "point_ideal_affine_image": [],
+2026-12-09T13:24:47.2018876Z     "height_one_image": [],
+2026-12-09T13:24:47.2019142Z     "affine_prime_coordinates": [],
+2026-12-09T13:24:47.2019427Z     "integral_ideal_action_prime": []
+2026-12-09T13:24:47.2019754Z   },
+2026-12-09T13:24:47.2019967Z   "accepted": false
+2026-12-09T13:24:47.2020205Z }
+2026-12-09T13:24:49.5244284Z {
+2026-12-09T13:24:49.5244691Z   "module": "FiveCorrectedPullbackAction",
+2026-12-09T13:24:49.5245165Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:49.5245950Z   "git_blob": "b6c4302267d27856e7cb121f129e552d36d77c09",
+2026-12-09T13:24:49.5246436Z   "sha256": "944a91f93d4555da821bbd4f0c9c581e3bcff48bd5e20bf68caa46b9018912f6",
+2026-12-09T13:24:49.5246849Z   "command": [
+2026-12-09T13:24:49.5247303Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+2026-12-09T13:24:49.5247869Z     "env",
+2026-12-09T13:24:49.5248187Z     "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-09T13:24:49.5248558Z     "-j2",
+2026-12-09T13:24:49.5248763Z     "-M7500",
+2026-12-09T13:24:49.5249025Z     "-DwarningAsError=true",
+2026-12-09T13:24:49.5249291Z     "-o",
+2026-12-09T13:24:49.5249601Z     ".lake\\build\\lib\\lean\\FiveCorrectedPullbackAction.olean",
+2026-12-09T13:24:49.5249988Z     "FiveCorrectedPullbackAction.lean"
+2026-12-09T13:24:49.5250269Z   ],
+2026-12-09T13:24:49.5250751Z   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+2026-12-09T13:24:49.5251388Z   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-09T13:24:49.5251852Z   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-09T13:24:49.5252199Z   "native_exit": 1,
+2026-12-09T13:24:49.5252441Z   "post_kill_exit": null,
+2026-12-09T13:24:49.5252732Z   "harness_exit": null,
+2026-12-09T13:24:49.5252972Z   "seconds": 2.328,
+2026-12-09T13:24:49.5256534Z   "stdout": "FiveCorrectedPullbackAction.lean:1:0: error: unknown module prefix 'FiveAffinePointIdeals'\n\nNo directory 'FiveAffinePointIdeals' or file 'FiveAffinePointIdeals.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\nD:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\nd:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\lib\\lean\n",
+2026-12-09T13:24:49.5260498Z   "expected_audits": 2,
+2026-12-09T13:24:49.5260745Z   "observed_audits": 0,
+2026-12-09T13:24:49.5260994Z   "used_axioms": [],
+2026-12-09T13:24:49.5261248Z   "audit_identity_matches": {
+2026-12-09T13:24:49.5261569Z     "corrected_prime_pullback_semilinear": [],
+2026-12-09T13:24:49.5261892Z     "corrected_ideal_pullback_semilinear": []
+2026-12-09T13:24:49.5262170Z   },
+2026-12-09T13:24:49.5262685Z   "accepted": false
+2026-12-09T13:24:49.5262946Z }
+2026-12-09T13:24:49.5263175Z {
+2026-12-09T13:24:49.5263446Z   "source_commit": "9f9104be2d5203957394e238a4c8c9b69098cc2a",
+2026-12-09T13:24:49.5263790Z   "modules": 25,
+2026-12-09T13:24:49.5264030Z   "expected_audits": 85,
+2026-12-09T13:24:49.5264294Z   "failed_modules": [
+2026-12-09T13:24:49.5264562Z     "FiveProjectiveBoundaryOrders",
+2026-12-09T13:24:49.5264863Z     "FiveRegularPointPullback",
+2026-12-09T13:24:49.5265157Z     "FiveIntegralPointIdeals",
+2026-12-09T13:24:49.5265434Z     "FiveGenericOddDedekind",
+2026-12-09T13:24:49.5265717Z     "FiveSmoothPointPair",
+2026-12-09T13:24:49.5266000Z     "FiveSmoothDivisorDegree",
+2026-12-09T13:24:49.5266288Z     "FivePointProductNormDegree",
+2026-12-09T13:24:49.5266599Z     "FiveOddPrincipalPoles",
+2026-12-09T13:24:49.5266911Z     "FiveCompletePointPullback",
+2026-12-09T13:24:49.5267205Z     "FiveCorrectedIdealPullback",
+2026-12-09T13:24:49.5267642Z     "FiveProjectiveClassPullback",
+2026-12-09T13:24:49.5267928Z     "FiveAffineFractionalIdeals",
+2026-12-09T13:24:49.5268203Z     "FiveAffinePointIdeals",
+2026-12-09T13:24:49.5268485Z     "FiveCorrectedPullbackAction"
+2026-12-09T13:24:49.5268757Z   ],
+2026-12-09T13:24:49.5268968Z   "accepted": false
+2026-12-09T13:24:49.5269200Z }
+2026-12-09T13:24:49.5413707Z ##[error]Process completed with exit code 1.
+2026-12-09T13:24:49.5658886Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T13:24:49.5659364Z with:
+2026-12-09T13:24:49.5659684Z   name: beal-projective-pullback-1a8b36469f4bb13677a35e02c88d7230a3102e9b
+2026-12-09T13:24:49.5660072Z   path: results/
+2026-12-09T13:24:49.5660295Z   if-no-files-found: error
+2026-12-09T13:24:49.5660517Z   retention-days: 30
+2026-12-09T13:24:49.5660730Z   compression-level: 6
+2026-12-09T13:24:49.5660936Z   overwrite: false
+2026-12-09T13:24:49.5661140Z   include-hidden-files: false
+2026-12-09T13:24:49.5661351Z env:
+2026-12-09T13:24:49.5661516Z   PYTHONUTF8: 1
+2026-12-09T13:24:49.5661745Z   SOURCE_DIR: research/math-fleet/workers/w9061636/lean/
+2026-12-09T13:24:49.5662142Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:24:49.5662585Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-09T13:24:49.5663107Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:24:49.5663503Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:24:49.5663895Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-09T13:24:49.5664204Z ##[endgroup]
+2026-12-09T13:24:49.7665729Z (node:5264) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T13:24:49.7666826Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T13:24:49.7955721Z With the provided path, there will be 92 files uploaded
+2026-12-09T13:24:49.7962501Z Artifact name is valid!
+2026-12-09T13:24:49.7963971Z Root directory input is valid!
+2026-12-09T13:24:50.0494737Z Beginning upload of artifact content to blob storage
+2026-12-09T13:24:50.2595394Z (node:5264) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T13:24:50.4736756Z Uploaded bytes 1142413
+2026-12-09T13:24:50.4977113Z Finished uploading artifact content to blob storage!
+2026-12-09T13:24:50.4978693Z SHA256 digest of uploaded artifact zip is bd3eba1d4f987eebc1ca2a65aacd6dce01b8a915decfccaf89b0709be15ac19f
+2026-12-09T13:24:50.4980299Z Finalizing artifact upload
+2026-12-09T13:24:50.8632546Z Artifact beal-projective-pullback-1a8b36469f4bb13677a35e02c88d7230a3102e9b.zip successfully finalized. Artifact ID 16289401193
+2026-12-09T13:24:50.8633827Z Artifact beal-projective-pullback-1a8b36469f4bb13677a35e02c88d7230a3102e9b has been successfully uploaded! Final size is 1142413 bytes. Artifact ID is 16289401193
+2026-12-09T13:24:50.8647311Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48309892270/artifacts/16289401193
+2026-12-09T13:24:50.9055970Z Post job cleanup.
+2026-12-09T13:24:51.0887460Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:24:51.1264719Z git version 2.56.1.windows.1
+2026-12-09T13:24:51.1336061Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\31629429-cff0-4d2b-a595-b63e616bdd7a\.gitconfig'
+2026-12-09T13:24:51.1361755Z Temporarily overriding HOME='D:\a\_temp\31629429-cff0-4d2b-a595-b63e616bdd7a' before making global git config changes
+2026-12-09T13:24:51.1362896Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:24:51.1374810Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T13:24:51.1809844Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:24:51.2228935Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:24:51.7798204Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:24:51.8208982Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:24:52.3640818Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:24:52.4026721Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:24:53.0065376Z Post job cleanup.
+2026-12-09T13:24:53.1967590Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T13:24:53.2333462Z git version 2.56.1.windows.1
+2026-12-09T13:24:53.2398740Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\4d017c10-2ce3-4a77-b343-21e59e76cad1\.gitconfig'
+2026-12-09T13:24:53.2420051Z Temporarily overriding HOME='D:\a\_temp\4d017c10-2ce3-4a77-b343-21e59e76cad1' before making global git config changes
+2026-12-09T13:24:53.2421095Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:24:53.2431902Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T13:24:53.2844789Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:24:53.3262225Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T13:24:53.9620495Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:24:54.0018370Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T13:24:54.6461222Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:24:54.6871249Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T13:24:55.3290805Z Cleaning up orphan processes
+2026-12-09T13:24:55.3699265Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -62,6 +62,7 @@ theorem complete_boundary_orders
       change (QuadraticAlgebra.omega : doubleCover P) ^ 2 = _
       rw [pow_two, QuadraticAlgebra.omega_mul_omega_eq_mk]
       rfl
+    change j (ycoord P) ^ 2 = j (algebraMap k[X] (doubleCover P) P)
     simpa only [map_pow] using congrArg j square
   have nonzeroX : x ≠ 0 := by
     simpa only [map_zero, sub_zero] using
