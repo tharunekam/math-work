@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-12-09T03:43:37.470212+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_commit": "5fefbeb63f7ea739a4251fd308abdab91d36c05b",
+  "source_directory": "verification/e107-reduced-9538/packed-unit-cases",
+  "sources": {
+    "CoreTraceAndFleet.lean": "35f3e322237dcb76d4ce07199d38645674a971f3fa68b2d98474f75741231e54",
+    "PackedUnitCases.lean": "8d504d07b8c5a9100f43728c71bc1760c2bf1f1a322ef910a419af182cc4fe62"
+  },
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CoreTraceAndFleet.olean",
+        "CoreTraceAndFleet.lean"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 8.393,
+      "output": "'Fleet107.refute' depends on axioms: [propext, Quot.sound]\n'OMA.E107TraceSolver.case_unsat' depends on axioms: [propext, Quot.sound]\n'OMA.E107TraceSolver.valid_more' depends on axioms: [propext, Quot.sound]\n'E107VerifiedSelection.all_selected_append' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "CoreTraceAndFleet"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.892,
+      "output": "replaying CoreTraceAndFleet\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PackedUnitCases.olean",
+        "PackedUnitCases.lean"
+      ],
+      "exit_code": -9,
+      "duration_seconds": 38.171,
+      "output": ""
+    }
+  ]
+}
