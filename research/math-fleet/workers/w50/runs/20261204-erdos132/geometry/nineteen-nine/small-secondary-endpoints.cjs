@@ -161,5 +161,5 @@ function run(n){
  });
  return {turns,branches};
 }
-module.exports={run};
+module.exports={run,nineQuartetTable,nineQuartets,orderedBisectors,seeded};
 if(require.main===module)console.log(JSON.stringify(run(Number(process.argv[2]))));
