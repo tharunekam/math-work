@@ -17,3 +17,11 @@ For a clean kernel replay, put Lean 4.33.1 and its matching `leanchecker` on PAT
 ```sh
 python3 replay_pratt.py /path/to/math-work /tmp/catalogue-pratt --grouped
 ```
+
+## Independent factorial certificate
+
+The largest candidate is 948,794,059,483. Its integer square root is 974,060. The 24 candidates up to this bound pass 7,073 elementary trial divisions. Let $N$ be the product of the other 281 candidates. Multiplying consecutive integers modulo $N$ in blocks of 256 and again in blocks of 1,024 gives the same residue of $974060!$ and its greatest common divisor with $N$ is 1. In a proper factorization of any of those 281 candidates, the smaller factor would be between 2 and 974,060 and would divide both numbers. This Python integer calculation supplies a separate primality check for every catalogue entry. The exact product, residue and list of 24 small entries are in the [factorial receipt](factorial/receipt.json).
+
+```sh
+python3 factorial/check.py ../realization.json factorial/receipt.json --check
+```
