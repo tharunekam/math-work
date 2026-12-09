@@ -60,11 +60,25 @@ The d vectors v,Tv,...,T^(d-1)v are dependent precisely if p(T)v=0 for some nonz
 
 A useful explicit consequence: if mu=O(1), some direction whose squared operator has every nonzero polynomial of degree <d at rank >=(8 mu+1)d suffices for a common isotropic d-space. At d on the order of sqrt(n), this covers high spectral-complexity tilted directions at a graph-scale clique dimension. Conversely any low-mu counterexample to such a clique must have an approximate polynomial annihilator for EVERY direction square. The statement alone does not establish the existence of a high-complexity direction or force the annihilators to be coherent across directions.
 
-There is also an invariant-kernel fact for the low-rank polynomial alternative. Since T=E^2,
+## 4a. Exactification of a low-rank polynomial annihilator on a symplectic quotient
+
+Since T=E^2,
 
     [A_x,T]=R_x E+E R_x,
 
-so its mean rank is <=4 mu. For any polynomial p of degree l, commutator expansion alone gives a mean rank bound <=4 mu * l(l+1)/2 for [A_x,p(T)] (sum over all powers, each contributes at most its degree times rank[A_x,T]). A sharper bound 4 mu*l^2 is also immediate; neither requires rank(E^2+E). For K=ker p(T), the quotient leakage K -> V/K induced by A_x has rank <=rank[A_x,p(T)], because p(T) identifies V/K with its image and p(T) A_x v=[p(T),A_x]v on K. Thus the low-rank alternative gives a large E-invariant kernel whose cross leakage is controlled by polynomial degree and original mean defect. K can be degenerate, and this does not by itself give a simultaneous symplectic restriction. The next target is a joint approximate algebraicity or polynomial-primary decomposition theorem with low loss, not another scalar-idempotence assumption.
+so its mean rank is <=4 mu. There is a LINEAR degree bound for every polynomial p of degree l:
+
+    rank[A_x,p(T)] <= l rank[A_x,T].                            (2)
+
+Proof by Horner induction: write p(t)=q(t)t+c. The scalar c commutes, and the commutator is [A_x,q(T)]T+q(T)[A_x,T]. Each of the two product ranks is bounded by the corresponding commutator rank. This is stronger than summing individual monomial bounds, which would cost quadratic degree. Mean rank in (2) is <=4 mu*l.
+
+For K=ker p(T), put r=rank p(T) and D=K intersect K^perp, of dimension delta<=r. The quotient leakage ell_x=rank(K -> V/K induced by A_x) is <=rank[A_x,p(T)] because p(T) identifies V/K with its image and p(T) A_x v=[p(T),A_x]v on K. E preserves K, K^perp and D by self-adjointness. Choose a complement Z to D in K; the restricted symplectic form on Z is nondegenerate, with codim Z=r+delta<=2r. Let pi be its orthogonal projection. E'=pi E|Z is exactly the induced E on K/D under the isomorphism Z -> K/D, so p((E')^2)=0. Thus one approximate polynomial identity is made exact at loss <=2r, without needing E to preserve the chosen complement Z.
+
+Moreover for the compressed affine family A'_x=pi A_x|Z, the new mean defect satisfies the refined bound
+
+    mu' <= mu + min(r+delta, delta+4 mu*l).                      (3)
+
+Indeed (A'_x)^2+A'_x = pi F_x|Z + pi A_x (I-pi) A_x|Z. The latter product has rank at most rank((I-pi) A_x|Z), which is <= min(r+delta,delta+ell_x): its image in Z^perp maps to V/K with rank <=ell_x, and the kernel of that quotient map on Z^perp is D. Averaging and (2) prove (3). In particular if K is nondegenerate, exactification incurs at most a factor (1+4l) in mean defect irrespective of r. If D is large, the extra term delta remains; one cannot silently claim bounded defect after repeated polynomial compressions. The next target is joint approximate algebraicity or polynomial-primary decomposition with low total loss, not another scalar-idempotence assumption.
 
 ## 5. Exact tilted example, showing that this is a distinct regime
 
@@ -77,7 +91,7 @@ Then P^2=P, [P,E]=E^2+E and (P+E)^2=P+E. E^2+E is invertible. Regard these as bi
 
 ## 6. Exact executable evidence and Lean status
 
-Audit source and stdout are at 9b5be6f3458df5986799c89d87f9c588cac13486; blob hashes 1294027a20191531f0cf7b6cea25af8d13651506 and dc64645669069842288cf954a675bda03c1ff1e2. Original deterministic V8 execution and independently fetched immutable-source replay matched: 216 affine families, 604 directions, 3,572 derivative checks, 3,968 radical rank-drop checks, 604 common compressions, 1,987 windows, 16,665 sampled or searched vectors, 350,570 orbit-pair checks, 10,525 polynomial rank checks, 423 strict spectral cases including 395 with positive mean defect, and six exact maximal-defect tilted examples. These are finite diagnostics, not a substitute for the analytic proof or a Lean kernel proof.
+Audit source and stdout are at 9b5be6f3458df5986799c89d87f9c588cac13486; blob hashes 1294027a20191531f0cf7b6cea25af8d13651506 and dc64645669069842288cf954a675bda03c1ff1e2. Original deterministic V8 execution and independently fetched immutable-source replay matched: 216 affine families, 604 directions, 3,572 derivative checks, 3,968 radical rank-drop checks, 604 common compressions, 1,987 windows, 16,665 sampled or searched vectors, 350,570 orbit-pair checks, 10,525 polynomial rank checks, 423 strict spectral cases including 395 with positive mean defect, and six exact maximal-defect tilted examples. The expanded audit additionally checks the linear Horner commutator bound, invariant-kernel leakage, exact quotient annihilation and refined compressed defect. Expanded deterministic stdout: {"families":216,"directions":604,"derivative":3572,"rankDrop":3968,"compression":604,"orbitWindows":1987,"orbitVectors":16665,"orbitPairChecks":350570,"polynomials":10525,"strictSpectral":423,"positiveMeanSpectral":395,"tiltedExamples":6,"polynomialCommutators":58946,"kernelLeakage":58946,"quotientChecks":2642,"compressedDefects":16208}. These are finite diagnostics, not a substitute for the analytic proof or a Lean kernel proof.
 
 The Lean candidate covers derivative and commutator identities, shift-to-center identities and the orbit-pair theorem with explicit bilinear assumptions. It does not formalize the entire finite-dimensional codimension and rank-polynomial argument. No local Lean/lake is available. Hosted checker pinned to prior W163 helper environment, not the stock root checker. Original hosted run 47511497103 reconfirmed successful; preceding 48279965474 still queued at inspection. Public root open on 2026-12-09 UTC; no accepted proof shown despite another contributor's earlier filing. Brave requires originating browser context. Related literature on rank-metric stability: Elek--Grabowski, DOI 10.4171/GGD/623 (not directly invoked, different matrix regime). External originality is unconfirmed. Preserve W99 solved-elsewhere exclusions 1426878,1427141,1427223,1427281 and historical signed receipt 36645. W72 earlier landings retained; fresh signed receipt/API retrieval failed, no duplicate. W120 untouched.
 

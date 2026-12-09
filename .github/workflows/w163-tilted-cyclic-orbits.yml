@@ -73,7 +73,7 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==7,seen
+          assert len(seen)==8,seen
           assert (p/"audit.stdout").read_bytes()==(s/"audit.stdout").read_bytes()
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

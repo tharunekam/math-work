@@ -11,6 +11,13 @@ theorem square_commutator {R : Type*} [Ring R] (a e : R) :
       (a*e-e*a-(e*e-e))*e + e*(a*e-e*a+(e*e-e)) := by
   noncomm_ring
 
+theorem horner_commutator {R : Type*} [Ring R] (a t q c : R)
+    (hc : a*c=c*a) :
+    a*(q*t+c)-(q*t+c)*a = (a*q-q*a)*t+q*(a*t-t*a) := by
+  calc
+    _ = (a*q-q*a)*t+q*(a*t-t*a)+(a*c-c*a) := by noncomm_ring
+    _ = _ := by rw [hc, sub_self, add_zero]
+
 theorem shift_to_zero {K : Type*} (f : ℕ → ℕ → K)
     (h : ∀ a b, f (a+1) b = f a (b+1)) (a b : ℕ) :
     f a b = f 0 (a+b) := by
@@ -103,6 +110,7 @@ theorem even_orbit_pair {V : Type*} [Add V]
 
 #print axioms derivative_identity
 #print axioms square_commutator
+#print axioms horner_commutator
 #print axioms shift_to_zero
 #print axioms all_pairs_zero
 #print axioms center_even

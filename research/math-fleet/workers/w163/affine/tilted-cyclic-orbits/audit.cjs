@@ -27,7 +27,7 @@ function iso(B,U){
  W=W.filter((_,k)=>k!==i&&k!==j).map(w=>w^(dot(w,mv(B,b))?a:0)^(dot(w,mv(B,a))?b:0));
  }return S;
 }
-const C={families:0,directions:0,derivative:0,rankDrop:0,compression:0,orbitWindows:0,orbitVectors:0,orbitPairChecks:0,polynomials:0,strictSpectral:0,positiveMeanSpectral:0,tiltedExamples:0};
+const C={families:0,directions:0,derivative:0,rankDrop:0,compression:0,orbitWindows:0,orbitVectors:0,orbitPairChecks:0,polynomials:0,strictSpectral:0,positiveMeanSpectral:0,tiltedExamples:0,polynomialCommutators:0,kernelLeakage:0,quotientChecks:0,compressedDefects:0};
 function commonIso(F,n){
  let U=I(n);
  while(true){
@@ -64,7 +64,40 @@ function family(P,dirs,n,dmax,allDirs=true){
  }
  let c=n-W.length;ok(c<=4*mu*(2*d-1),"window budget");C.orbitWindows++;
  let powers=[I(n)];for(let i=1;i<d;i++)powers.push(mul(T,powers[i-1]));
- let min=n;for(let p=1;p<(1<<d);p++){let Q=zero(n);for(let j=0;j<d;j++)if(p&(1<<j))Q=add(Q,powers[j]);min=Math.min(min,rank(Q));C.polynomials++}
+ let min=n;for(let p=1;p<(1<<d);p++){
+ let Q=zero(n);for(let j=0;j<d;j++)if(p&(1<<j))Q=add(Q,powers[j]);
+ const rQ=rank(Q),l=31-Math.clz32(p);min=Math.min(min,rQ);C.polynomials++;
+ const K=kernel(Q);
+ for(let a of A){
+  const commT=add(mul(a,T),mul(T,a)),commQ=add(mul(a,Q),mul(Q,a));
+  ok(rank(commQ)<=l*rank(commT),"Horner commutator");
+  const leakage=rank(K.map(v=>mv(Q,mv(a,v))));
+  ok(leakage<=rank(commQ),"kernel leakage");
+  C.polynomialCommutators++;C.kernelLeakage++;
+ }
+ if(d===dmax&&K.length>0&&rQ<n){
+  let Z=[],W=K.slice();
+  while(W.length){
+   let i=-1,j=-1;
+   for(let a=0;a<W.length&&i<0;a++)for(let b=a+1;b<W.length;b++)if(dot(W[a],mv(M,W[b]))){i=a;j=b;break}
+   if(i<0)break;
+   let a=W[i],b=W[j];Z.push(a,b);
+   W=W.filter((_,k)=>k!==i&&k!==j).map(w=>w^(dot(w,mv(M,b))?a:0)^(dot(w,mv(M,a))?b:0));
+  }
+  const rad=W.length,k=Z.length,Ms=I(k).map((_,i)=>1<<(i^1)),Eprime=mul(Ms,restr(mul(M,E),Z)),Tprime=mul(Eprime,Eprime);
+  ok(rad<=rQ&&n-k===rQ+rad,"quotient codim");
+  let Qprime=zero(k),power=I(k);
+  for(let j=0;j<d;j++){if(p&(1<<j))Qprime=add(Qprime,power);power=mul(Tprime,power)}
+  ok(rank(Qprime)===0,"quotient annihilator");
+  for(let a of A){
+    const leakage=rank(K.map(v=>mv(Q,mv(a,v))));
+    const aprime=mul(Ms,restr(mul(M,a),Z));
+    ok(rank(defect(aprime))<=rank(defect(a))+Math.min(n-k,rad+leakage),"refined compression defect");
+    C.compressedDefects++;
+  }
+  C.quotientChecks++;
+ }
+}
  let strict=min>=c+d,found=false;
  if(strict){C.strictSpectral++;if(mu>0)C.positiveMeanSpectral++}
  let samples=Math.min(1<<W.length,64);
