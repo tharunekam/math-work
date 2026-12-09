@@ -1,0 +1,10 @@
+'use strict';
+const {inputs,sevenCalibrated}=require('./verify_seven_low_hosts.js');
+const {jointSeven}=require('./verify_seven_joint_coordinates.js');
+const shapes=require('./seven-angular-charts.json').charts.continuous;
+const lowHosts=require('./seven-low-hosts.json');
+const expected=require('./thirteen-seven-circle-receipt.json');
+const low=[0,1,2].map(i=>sevenCalibrated(inputs[i],lowHosts[i].answers.map(r=>r.ix),true));
+const six=jointSeven(shapes[38],{orderCap:12,minPinnedLabels:7,checkThirteenSubboards:true});
+if(JSON.stringify({low,squares:six.classes})!==JSON.stringify(expected))throw Error('thirteen-site census failed');
+console.log('PASS',low.map(r=>r.answers.reduce((v,a)=>v+a.calibrationCliques,0)),six.classes);
