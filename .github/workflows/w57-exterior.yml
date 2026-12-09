@@ -63,6 +63,17 @@ jobs:
             SRC/Reduction
           persist-credentials: false
 
+      - name: Check out the pinned published R2 reduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          sparse-checkout: |
+            reductions/Erdos99.erdos_99.R2.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Restore pinned Lean and Mathlib and compile the source statement module
         working-directory: formal
         shell: bash

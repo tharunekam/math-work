@@ -3,14 +3,19 @@ set -euo pipefail
 out="$GITHUB_WORKSPACE/results"
 source_dir="$GITHUB_WORKSPACE/evidence/$SOURCE"
 prior="$GITHUB_WORKSPACE/prior"
+upstream="$GITHUB_WORKSPACE/upstream"
 work="$RUNNER_TEMP/w57-exterior"
 mkdir -p "$out" "$work"
 exec > >(tee "$out/exterior-check.log") 2>&1
 set -x
 test "$(git -C "$prior" rev-parse HEAD)" = "$PRIOR"
+test "$(git -C "$upstream" rev-parse HEAD)" = "$UPSTREAM"
+r2="$upstream/reductions/Erdos99.erdos_99.R2.lean"
+test "$(git -C "$upstream" rev-parse HEAD:reductions/Erdos99.erdos_99.R2.lean)" = bd10bfd35a73fa84067a2b5a98cc4164dc0570df
+printf '%s  %s\n' '7d08a62b386703402ddcb543812589ef0195a9272b1764fa71f4b07e07e852bd' "$r2" | sha256sum --strict --check
 test "$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)" = "$GITHUB_SHA"
 python3 "$source_dir/row/w57_localize_rows.py" --prior "$prior" --output "$source_dir/row/W57LocalizedRows.lean" --check
-python3 "$source_dir/outer/compile_order.py" "$source_dir" "$prior" > "$out/compile-order.tsv"
+python3 "$source_dir/outer/compile_order.py" "$source_dir" "$prior" "$upstream" > "$out/compile-order.tsv"
 lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > "$out/lake-lean-path.txt"
 export LEAN_PATH="$work:$(cat "$out/lake-lean-path.txt")"
 cd "$work"
