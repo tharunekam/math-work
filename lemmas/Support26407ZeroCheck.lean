@@ -115,5 +115,18 @@ theorem sound {arm : Arm} {r : Row} (valid : check arm r = true)
   rw [shape,Nat.pow_succ]
   ac_rfl
 
+/-- Coverage on any exponent plane with caller-provided excluded vertices. -/
+theorem plane_bound {f q w x i b : Nat} {xs ds : List Nat}
+    (above : f<q) (allow : q∉xs) (prime : PrimeDivisors q)
+    (fuel : Nat) (shape : q+1=2^i*41^b*x)
+    (checked : plane f xs ds w x fuel = true) : 2*L≤(q-1)*w :=
+  plane_sound above allow prime fuel shape checked
+
+theorem reject_prime {f q : Nat} {xs ds : List Nat} (above : f<q)
+    (allow : q∉xs) (prime : PrimeDivisors q) : reject f xs ds (q+1) = false :=
+  reject_false above allow prime
+
+#print axioms plane_bound
+#print axioms reject_prime
 #print axioms sound
 end Support26407ZeroCheck
