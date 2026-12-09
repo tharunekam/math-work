@@ -1,0 +1,135 @@
+name: Check the constrained Kempe interchange and every original rank-six to nine coloring
+on:
+  push:
+    branches: [research/erdos19-stock-matching-reduction]
+    paths:
+      - .github/workflows/erdos19-kempe-interchange.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/kempe-interchange/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/kempe-interchange
+jobs:
+  numeric:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [6,7,8,9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/kempe-interchange
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 72dcb59b57adc64d1d728485c065d18789731e6c
+          path: original
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original
+      - name: Reconstruct every assignment and check every physically intersecting pair
+        env:
+          RANK: ${{ matrix.rank }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          node "$PACKAGE/check-interchanges.mjs" original/research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original "$RANK" "receipt/rank-$RANK.json"
+          cmp "$PACKAGE/receipts/rank-$RANK.json" "receipt/rank-$RANK.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kempe-original-rank-${{ matrix.rank }}
+          path: receipt/
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/kempe-interchange
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the pinned Lean 4.33.1 compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - name: Check both interchange declarations and audit compiler output
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          cp "$RUNNER_TEMP/version.txt" receipt/
+          cp "$PACKAGE/E19KempeInterchange.lean" receipt/
+          cd receipt
+          printf '%s\n' "$GITHUB_SHA" > commit.txt
+          printf '%s\n' 'lean -j1 -DElab.async=false -DwarningAsError=true --json -o E19KempeInterchange.olean E19KempeInterchange.lean' > command.txt
+          set +e
+          "$KERNEL" -j1 -DElab.async=false -DwarningAsError=true --json -o E19KempeInterchange.olean E19KempeInterchange.lean > stdout.jsonl 2> stderr.txt
+          result=$?
+          set -e
+          printf '%s\n' "$result" > exit.txt
+          cat stdout.jsonl stderr.txt
+          test "$result" = 0 && test ! -s stderr.txt
+          python3 -I - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(s) for s in Path('stdout.jsonl').read_text().splitlines()]
+          assert len(rows) == 2
+          for r, name in zip(rows, ['preserves','extend']):
+              assert r['severity'] == 'information'
+              msg = r['data']
+              head = "'E19KempeInterchange." + name + "'"
+              m = re.fullmatch(re.escape(head) + r" depends on axioms: \[([^\]]+)\]", msg)
+              assert msg == head + ' does not depend on any axioms' or (m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'})
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-constrained-interchange
+          path: receipt/
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/kempe-interchange
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: a381e80ae73a533c0a20c77e78f0b1f94abe30b8
+          path: palette
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the genuine pinned native compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - name: Compile the mask-component generator and the assigned second-priority examples
+        env:
+          INDEX: ${{ matrix.index }}
+        run: python3 -I "$PACKAGE/check-kernel.py" "$INDEX"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: kempe-native-examples-${{ matrix.index }}
+          path: receipts/
