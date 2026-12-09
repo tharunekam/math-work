@@ -1,7 +1,8 @@
 'use strict';
 const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs'),{impossible}=require('./positive-rank-cone.cjs');
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const q=a%b;a=b;b=q;}return a;};
-function gramSpan(word,n){const vals=[...new Set(word)].sort((a,b)=>a-b),w=word.map(x=>vals.indexOf(x)),R=mixedRows(w,n,true);if(!R.length)return true;
+function gramSpan(word,n){const vals=[...new Set(word)].sort((a,b)=>a-b),w=word.map(x=>vals.indexOf(x));return positiveCubicRows(mixedRows(w,n,true));}
+function positiveCubicRows(R){if(!R.length)return true;
  const same=r=>{let pos=false,neg=false;for(const x of r){pos||=x>0;neg||=x<0;if(pos&&neg)return false;}return pos!==neg;};
  if(R.some(same))return false;const N=R[0].length,piv=[];let h=0;
  for(let j=0;j<N&&h<R.length;j++){let p=-1;for(let i=h;i<R.length;i++)if(R[i][j]&&(p<0||Math.abs(R[i][j])<Math.abs(R[p][j])))p=i;if(p<0)continue;
@@ -16,4 +17,4 @@ function markedGram(n,maxK=6){const id=Array.from({length:n},()=>[]);let z=0;for
  function visit(S,pool){if(S.length>=5){const r=[];for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)r.push(32-Math.clz32(dom[id[S[i]][S[j]]]));
  const vals=[...new Set(r)].sort((a,b)=>a-b),key=r.map(v=>vals.indexOf(v)).join('');let ok=cache.get(key);if(ok===undefined){ok=gramSpan(r,S.length);if(cache.size<100000)cache.set(key,ok);}if(!ok)return false;if(S.length===maxK)return true;}
  for(let p=pool;p;p&=p-1){const i=31-Math.clz32(p&-p);if(!visit([...S,i],p&fixed[i]))return false;}return true;}return visit([],(1<<n)-1);};}
-module.exports={gramSpan,markedGram};
+module.exports={gramSpan,markedGram,positiveCubicRows};
