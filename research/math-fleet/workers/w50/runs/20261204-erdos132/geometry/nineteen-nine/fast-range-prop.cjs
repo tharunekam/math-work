@@ -1,0 +1,11 @@
+'use strict';
+const layouts=new Map(),orders=new Map();
+function layout(n){if(layouts.has(n))return layouts.get(n);const id=Array.from({length:n},()=>[]),pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){id[i][j]=id[j][i]=pairs.length;pairs.push([i,j]);}const patterns=[];for(const [i,j]of pairs)for(let c=0;c<n;c++)for(let d=0;d<c;d++){if(c===i||c===j||d===i||d===j||((i<c&&c<j)!==(i<d&&d<j)))continue;patterns.push(id[i][c],id[j][c],id[i][d],id[j][d],(1<<i)|(1<<j)|(1<<c)|(1<<d));}const pop=new Uint8Array(1<<n);for(let i=1;i<pop.length;i++)pop[i]=1+pop[i&(i-1)];const obj={id,count:pairs.length,pop,patterns:Int32Array.from(patterns)};layouts.set(n,obj);return obj;}
+function rangeProp({m:n,w:edges,seed},cap=11,K=9){const q=layout(n),tag=n+':'+edges.join('|'),top=1<<(K-1);let form=orders.get(tag);
+ if(!form){const diam=new Set(edges.map(([a,b])=>q.id[a][b])),arcs=[];for(let i=0;i<n;i++){let passed=false,prior=-1;for(let k=1;k<n;k++){const e=q.id[i][(i+k)%n];if(diam.has(e)){passed=true;prior=-1;continue;}if(prior>=0){arcs.push(passed?e:prior,passed?prior:e);}prior=e;}}form={arcs:Int16Array.from(arcs),diam:[...diam]};orders.set(tag,form);}
+ const d=seed?Array.from(seed):Array(q.count).fill(top-1);if(!seed)for(const e of form.diam)d[e]=top;const ord=form.arcs;
+ for(;;){let changed=false;for(let j=0;j<ord.length;j+=2){const x=ord[j],y=ord[j+1],a=d[x],b=d[y],u=a&((1<<(31-Math.clz32(b)))-1),v=b&~(2*(a&-a)-1);if(!u||!v)return {ok:false,rule:'radial'};if(u!==a||v!==b)changed=true;d[x]=u;d[y]=v;}if(!changed)break;}
+ const circles=[],P=q.patterns;for(let j=0;j<P.length;j+=5){const a=d[P[j]],b=d[P[j+1]];if(a!==d[P[j+3]]||b!==d[P[j+2]]||(a&(a-1))||(b&(b-1)))continue;let mask=P[j+4];for(let t=0;t<circles.length;){if(q.pop[circles[t]&mask]>=3){mask|=circles.splice(t,1)[0];t=0;}else t++;}circles.push(mask);}
+ let c=0;for(const mask of circles)if(q.pop[mask]>c)c=q.pop[mask];if(c>=cap)return {ok:false,rule:'circular'};return {ok:true,circle:c,domains:d,circles};
+}
+module.exports={rangeProp};
