@@ -39,7 +39,7 @@ def Tree.check (t : Tree) (B : Chord → Bool) : Bool :=
   match t with
   | .vertex v=>(List.finRange 66).all (fun i=>!B i || !incident v i)
   | .half s=>decide (weight s=7) && (List.finRange 66).all (fun i=>!B i || !inside s i)
-  | .branch e no yes=>no.check (fun j=>B j && (j!=e)) && yes.check (fun j=>B j && meet e j)
+  | .branch e no yes=>no.check (fun j=>B j && (decide (j ≠ e))) && yes.check (fun j=>B j && meet e j)
 
 theorem Tree.sound {G : Chord → Prop} (valid : Admissible G) (t : Tree)
     (B : Chord → Bool) (sub : ∀i,G i → B i=true) (ok : t.check B=true) : False := by
@@ -59,7 +59,7 @@ theorem Tree.sound {G : Chord → Prop} (valid : Admissible G) (t : Tree)
     · apply yesSound (fun j=>B j && meet e j) ?_ right
       intro j hj
       simp [sub j hj,valid.cross e j used hj]
-    · apply noSound (fun j=>B j && (j!=e)) ?_ left
+    · apply noSound (fun j=>B j && (decide (j ≠ e))) ?_ left
       intro j hj
       have ne : j≠e := fun eq=>used (eq ▸ hj)
       simp [sub j hj,ne]
@@ -92,7 +92,7 @@ private def cut (i : Fin 6) : Tree := (#[cut0,cut1,cut2,cut3,cut4,cut5] : Array 
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-private theorem all_checked : ∀i : Fin 6,(cut i).check (fun j=>j!=opposite i)=true := by decide
+private theorem all_checked : ∀i : Fin 6,(cut i).check (fun j=>decide (j ≠ opposite i))=true := by decide
 
 /-- The six opposite chords all belong to an intersecting chord family if
 every site has an edge and every seven-site subset has an internal edge. -/
@@ -100,7 +100,7 @@ theorem all_opposite {G : Chord → Prop} (valid : Admissible G) (i : Fin 6) : G
   classical
   apply Classical.byContradiction
   intro missing
-  apply Tree.sound valid (cut i) (fun j=>j!=opposite i) ?_ (all_checked i)
+  apply Tree.sound valid (cut i) (fun j=>decide (j ≠ opposite i)) ?_ (all_checked i)
   intro j hj
   have ne : j≠opposite i := fun eq=>missing (eq ▸ hj)
   simp [ne]
