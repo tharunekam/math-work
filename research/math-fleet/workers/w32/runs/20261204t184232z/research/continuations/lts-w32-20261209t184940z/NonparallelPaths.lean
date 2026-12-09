@@ -38,7 +38,7 @@ theorem nonparallel_recurrence_step (q c a b x y z : ℤ) (k : ℕ)
 /-- Every coordinate in the interior of a rotation chain gains a power per layer. -/
 theorem nonparallel_chain_interior (q c r s : ℤ) (u : ℕ → ℤ) (N : ℕ)
     (hbez : r*c+s*q=1)
-    (hrec : ∀ i : ℕ, i+2 ≤ N → c*u(i+1)=q*(u i+u(i+2)))
+    (hrec : ∀ i : ℕ, i+2 ≤ N → c*u (i+1)=q*(u i+u (i+2)))
     (k i : ℕ) (hlo : k≤i) (hhi : i+k≤N) :
     q^k ∣ u i := by
   induction k generalizing i with
