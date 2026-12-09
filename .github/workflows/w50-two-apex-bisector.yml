@@ -20,11 +20,30 @@ jobs:
         with:
           path: evidence
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector
-            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
-            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
-            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-eleven-minimum-rank-excluded.json
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector/KiteBudget.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector/KiteIncidence.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector/KiteTransfer.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-native-c11-receipt.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-physical-catalogue-transport.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/field_axiom_reports.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-eleven-minimum-rank-excluded.json
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/prime-power-grade/inputs/OMAStatements.S_erdos_132.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternMultiplicity.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteEncoding.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/PhysicalCatalogueTransport.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ObserverGramCertificates.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
@@ -242,6 +261,27 @@ jobs:
         with:
           name: w50-kite-seven-official-${{ github.run_id }}
           path: results/
+          if-no-files-found: warn
+          retention-days: 21
+      - name: Check the fixed thirteen-module catalogue and observer closure
+        id: catalogue
+        if: ${{ success() && steps.official_prepare.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w50/runs/20261204-erdos132"
+          test "$(git -C evidence hash-object "$packet/checks/grade-physical-catalogue-transport.py")" = 008395790786bf41e3eb898fc7da245cce59d41b
+          test "$(git -C evidence hash-object "$packet/checks/field_axiom_reports.py")" = 557b2975bf9ae18a7f11b41ba9ad0fbe4079417a
+          timeout 3600 python3 -u "evidence/$packet/checks/grade-physical-catalogue-transport.py" \
+            "evidence/$packet" formal catalogue-build catalogue-receipts --include-observers
+      - name: Preserve the independent catalogue sources objects and axiom reports
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-catalogue-observers-${{ github.run_id }}
+          path: catalogue-receipts/
           if-no-files-found: warn
           retention-days: 21
       - name: Archive the retained macOS formal project and canonical inputs
