@@ -1,0 +1,154 @@
+name: Assemble the two accepted Wilson index 25 native proof archives
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-reassemble-index25.yml']
+permissions:
+  contents: write
+  actions: read
+env:
+  PYTHONUTF8: '1'
+  WILSON_SUPPORT_SIZE: '26'
+  MATH_SOURCE_PIN: 8298c1e69eb09396d07fc97ae41ad9a3ca984717
+  CANONICAL_PIN: 0127f77745e67fd85b8ee34783159dec660e2b57
+  NUMERIC_SOURCE_PIN: 5c2e4624552692cd2790635d867bd8f1f6904f84
+  VERIFIER: worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/verify_lanes.py
+jobs:
+  assemble:
+    runs-on: macos-15
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 8298c1e69eb09396d07fc97ae41ad9a3ca984717
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson26NumericCore.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/ExplicitRecordUpper.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level26Canonical.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/HigherWitnessCriterion.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/crt/PrimeWindows.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PrimePrefixCompletion.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/PronicSubsetSum.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/native-48213849308/
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/native-receipts/
+      - name: Set the receipt commit identity
+        run: |
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0127f77745e67fd85b8ee34783159dec660e2b57
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Verify and retain both original artifact ZIP digests before extracting the proof inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lanes
+          for spec in '0 16254871026 efba1392a7597839825f03732e299e3767c3440d904b29844b44c172342f3d0a' '1 16252408278 6219f732a1accb3a97c2b2caa1b38b5d57daf2cda3326f3e1406ed33187092ed'; do
+            read -r lane artifact digest <<< "$spec"
+            archive="evidence/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/native-48213849308/lane-$lane.zip"
+            gh api "/repos/tharunekam/math-work/actions/artifacts/$artifact/zip" > "$archive"
+            echo "$digest  $archive" | shasum -a 256 --check
+            mkdir "lanes/wilson26-lane-$lane"
+            unzip -qo "$archive" -d "lanes/wilson26-lane-$lane"
+          done
+          cd evidence
+          git add -- 'research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/native-48213849308/'
+          if ! git diff --cached --quiet; then
+            git commit -m 'A059958(25): archive both unchanged successful native proof ZIPs and all .olean kernel receipts'
+            for attempt in 1 2 3 4; do
+              if git pull --rebase --no-tags origin research/math-fleet/w9061635 && git push origin HEAD:refs/heads/research/math-fleet/w9061635; then exit 0; fi
+            done
+            exit 1
+          fi
+      - name: Verify every object digest and join all 21 prime-support subtrees
+        run: |
+          ulimit -n 32768 || true
+          MATH_SOURCE_PIN="$NUMERIC_SOURCE_PIN" python3 -X utf8 -I "$VERIFIER" --combine lanes
+      - name: Restore the original canonical dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the original three registered ancestor modules
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/prepare_pinned_ancestors.py
+      - name: Check the original sequence equality, sharp maximum and strict next threshold
+        run: |
+          ulimit -n 32768 || true
+          python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/check_root.py
+      - name: Commit the actual canonical equality receipts and the assembled numerical root
+        if: always()
+        run: |
+          set -euo pipefail
+          dest="evidence/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/native-48213849308/assembly-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          for file in level26-native/complete.json level26-native/Wilson26Complete.lean level26-native/Wilson26Complete.log results/closure.json results/index25/*.log results/index25/*.json; do
+            if test -f "$file"; then cp "$file" "$dest/"; fi
+          done
+          cd evidence
+          git add -- 'research/math-fleet/workers/w9061635/verification/record-upper-bounds/level26/native-48213849308/'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'A059958(25): archive the assembled root and actual canonical sequence verdicts'
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --no-tags origin research/math-fleet/w9061635 && git push origin HEAD:refs/heads/research/math-fleet/w9061635; then exit 0; fi
+          done
+          exit 1
+      - name: Check the new CRT coverage and finite exact-level results using the same Mathlib cache
+        if: always() && hashFiles('results/closure.json') != ''
+        env:
+          MATH_LANE: prefix
+        run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/extended-table/check_current_native.py
+      - name: Preserve canonical source, receipts and unconditional proof output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wilson-index25-reassembled-record-${{ github.sha }}
+          path: |
+            results/
+            level26-native/
+          if-no-files-found: warn
+          retention-days: 30
