@@ -28,7 +28,7 @@ function linear(model,chart,mode){
   crows.push([sub(Z,k),sub(Z,l),sub(Z,m),i===3?O:Z,i===4?O:Z,sub(Z,k)]);
  }
  const forms=crows.map(R=>{const A=R.slice(0,5).map(r=>H.concat([nullv]).map(h=>scale(r,h)));return A;});
- const spans=[],generic=[],quad=new Map(),counts={checked:0,impossible:0,linearOrQuadratic:0,generic:0};
+ const spans=[],generic=[],rational=[],quad=new Map(),counts={checked:0,impossible:0,linearOrQuadratic:0,generic:0};
  const monic=g=>{const c=g.slice().reverse().find(x=>!zero(x));return c?g.map(x=>div(x,c)):null;};
  const pc=a=>{a=a.slice();while(a.length&&zero(a.at(-1)))a.pop();return a;};
  const plus=(a,b)=>pc(Array.from({length:Math.max(a.length,b.length)},(_,i)=>add(a[i]||Z,b[i]||Z)));
@@ -48,7 +48,7 @@ function linear(model,chart,mode){
   let g=[];for(const c of conditions){if(c.length){g=pgcd(g,c);if(g.length===1){counts.impossible++;return;}}}
   const polys=new Map();for(const a of alternatives){
    const f=pgcd(g,a);
-   if(!f.length){counts.generic++;generic.push(L.join(''));return;}
+   if(!f.length){counts.generic++;generic.push(L.join(''));return true;}
    if(f.length>1)polys.set(key(f),f);
   }
   if(!polys.size){counts.impossible++;return;}counts.linearOrQuadratic++;
@@ -72,7 +72,13 @@ function linear(model,chart,mode){
    if(gg.length===1){counts.impossible++;return;}
    const spoke=times(minus(U,XJ),minus(V,YJ)),alts=H0.map(r=>minus(spoke,times(J0,r)));
    if(e>=0)alts.push(minus(spoke,times(J0,f)));else alts.push([]); // an unallocated eighth hue may be this edge
-   record(L,[gg],alts);return;
+   if(e>=0&&(!f.length||H0.some(h=>!minus(h,f).length))){counts.impossible++;return;}
+   if(!spoke.length){counts.impossible++;return;}
+   if(record(L,[gg],alts)){
+    const supplied=e>=0?times(J0,f):(H0.some(h=>!minus(spoke,times(J0,h)).length)?null:spoke);
+    rational.push({word:L.join(''),u:U,v:V,supplied});
+   }
+   return;
   }
   const [u0,v0]=starXY(named,J0),ind=L.map(a=>a===7?[O]:[]),[u1,v1]=starXY(ind,[]);
   const q0=minus(times(u0,v0),times(J0,named[0])),q1=minus(plus(times(u1,v0),times(v1,u0)),times(J0,ind[0])),q2=times(u1,v1);
@@ -87,6 +93,23 @@ function linear(model,chart,mode){
   for(let v=0;v<8;v++){L.push(v);if(new Set(L.filter(t=>t>=3)).size+5-L.length>=4)walk();L.pop();}
  }
  walk();
- return {model:mode,chart,seedWord:tags,counts,generic,distinctLinearCarriers:quad.size,quadratics:[...quad.values()]};
+ const hues=[],hids=new Map(),index=f=>{const k=key(f);if(!hids.has(k)){hids.set(k,hues.length);hues.push(f);}return hids.get(k);};
+ H0.forEach(f=>index(times(J0,f)));const reserve=rational.map(t=>t.supplied?index(t.supplied):-1);
+ const ed=rational.map((t,i)=>rational.slice(0,i).map(v=>index(times(minus(t.u,v.u),minus(t.v,v.v)))));
+ let best=0;
+ function visit(sel,tail,f){best=Math.max(best,sel.length);for(let k=0;k<tail.length;k++){
+  if(sel.length+tail.length-k<=best)return;
+  const j=tail[k],vals=new Set([f,reserve[j],...sel.map(i=>ed[j][i])].filter(z=>z>=7));
+  if(vals.size<=1)visit([...sel,j],tail.slice(k+1),vals.size?[...vals][0]:-1);
+ }}
+ visit([],rational.map((_,i)=>i),-1);
+ const undetermined=generic.length-rational.length,highRequired=16-[14,11,14,12,14,13,13,13,13,13][mode];
+ const cut=best+undetermined<highRequired,walls=new Map();
+ if(cut&&generic.length>=highRequired)for(let j=0;j<hues.length;j++)for(let i=0;i<j;i++){
+  const d=mon(minus(hues[i],hues[j]));if(d.length>1)walls.set(key(d),d);
+ }
+ return {model:mode,chart,seedWord:tags,counts,generic,genericRational:rational.map(x=>x.word),
+  highRequired,genericCompatible:best,undetermined,isolatedByHighStars:cut,
+  distinctLinearCarriers:quad.size,quadratics:[...quad.values()],genericWalls:[...walls.values()]};
 }
 module.exports={linear};
