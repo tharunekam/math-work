@@ -1,0 +1,229 @@
+{
+  "status": "PREPARED_AWAITING_CURRENT_NATIVE_DIAGNOSTICS",
+  "original_native_run": 48254702567,
+  "original_workflow_commit": "e8d3d4e2611a882e35d90f5a780a16786f064e6d",
+  "capture_native_run": 48280095163,
+  "capture_source_pin": "e0b16722d00e2892bd00d7f70830390c4c4652ca",
+  "additional_dependencies": [
+    {
+      "name": "FiftyBase",
+      "imports": [],
+      "audits": 1,
+      "expected": 1,
+      "blob": "98eba7a47d9c7c332b6e7b14a768a2a0b9fa6825",
+      "path": "research/math-fleet/workers/w47/runs/a154258/fifty-shifts/FiftyBase.lean",
+      "current_blob": "98eba7a47d9c7c332b6e7b14a768a2a0b9fa6825",
+      "sha256": "58a4c0254e2c3f15c1c65de130d19446c4117d524cd27ef95e30bbd39502e151"
+    },
+    {
+      "name": "SquarePeriod",
+      "imports": [
+        "FiftyBase"
+      ],
+      "audits": 1,
+      "expected": 1,
+      "blob": "f906a1eb1ff2c864cc5fe6f2c7d6fcfadca79306",
+      "path": "research/math-fleet/workers/w47/runs/a154258/square-progression/SquarePeriod.lean",
+      "current_blob": "f906a1eb1ff2c864cc5fe6f2c7d6fcfadca79306",
+      "sha256": "79443bc09b2e7a8ab3ae79c0ba930a78b8c07d6a128812b0b914fb6f1da8d8e0"
+    },
+    {
+      "name": "DuplicateProfiles",
+      "imports": [
+        "SquarePeriod"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "3b6a30908911c4b4850e665603c0fce49e5de6a6",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateProfiles.lean",
+      "current_blob": "3b6a30908911c4b4850e665603c0fce49e5de6a6",
+      "sha256": "8fc14978ef5df2e813f5f93f7cb98ec267dc9adc2c19d273275ddc814ba9c940"
+    },
+    {
+      "name": "DuplicateScan",
+      "imports": [
+        "DuplicateProfiles"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "e7d651c0a518d62558f305b48036603935192808",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateScan.lean",
+      "current_blob": "e7d651c0a518d62558f305b48036603935192808",
+      "sha256": "e695e1dae64edb527ddb008eb03f36c053e592f0f5996d29350980598814fbdc"
+    },
+    {
+      "name": "DuplicateScanAll",
+      "imports": [
+        "DuplicateScan"
+      ],
+      "audits": 1,
+      "expected": 1,
+      "blob": "5e2d8e044bbdccb657011d9c8be71a6ffd670fcf",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateScanAll.lean",
+      "current_blob": "5e2d8e044bbdccb657011d9c8be71a6ffd670fcf",
+      "sha256": "ffc5d63b0742adc61f14dcf27bfa920fb283a3213d8e85e99b5218d1e3da4165"
+    },
+    {
+      "name": "DuplicateEven",
+      "imports": [
+        "DuplicateScanAll"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "bfd068bc7a3c7a7bd663626023ca2ab7f1620164",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateEven.lean",
+      "current_blob": "bfd068bc7a3c7a7bd663626023ca2ab7f1620164",
+      "sha256": "fbf41a5744986561ab3684a3771280b12c34a4cf24e31542f1a634171ec3dd0f"
+    },
+    {
+      "name": "DuplicateOdd",
+      "imports": [
+        "DuplicateScanAll"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "5a86780f351f39a519e0bd5e691526812b023b22",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateOdd.lean",
+      "current_blob": "5a86780f351f39a519e0bd5e691526812b023b22",
+      "sha256": "b3bc7fddf55fc45eec20887ada94ba2692a9ac9a44cc9d9cda95709924973866"
+    },
+    {
+      "name": "ShiftRecurrence",
+      "imports": [],
+      "audits": 4,
+      "expected": 4,
+      "blob": "c629df206655d0d9d3b1c63558bf11e02fc9b99d",
+      "path": "research/math-fleet/workers/w47/runs/a154258/odd-index-gaps/ShiftRecurrence.lean",
+      "current_blob": "c629df206655d0d9d3b1c63558bf11e02fc9b99d",
+      "sha256": "e3d6e66d9bf2abb1b44a1f197c8ea7292e66ae7b2f1e1b088b17837f752c5e0d"
+    },
+    {
+      "name": "CollisionFacts",
+      "imports": [
+        "ShiftRecurrence"
+      ],
+      "audits": 1,
+      "expected": 1,
+      "blob": "456e0c9274924ee9d711fe8045949873e19abe8e",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionFacts.lean",
+      "current_blob": "456e0c9274924ee9d711fe8045949873e19abe8e",
+      "sha256": "573cf410afcb37b9cb01c959040303f50e9b0d653df5ea62d9a3fab58409e698"
+    },
+    {
+      "name": "CollisionClassification",
+      "imports": [
+        "CollisionFacts"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "b86e5ee13b320d1305bba95158fee6f4497ee830",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionClassification.lean",
+      "current_blob": "b86e5ee13b320d1305bba95158fee6f4497ee830",
+      "sha256": "036300afa2e8fded74a806271c28253811906445ccc6c46698a89983e8694faa"
+    },
+    {
+      "name": "CollisionBoundary",
+      "imports": [
+        "CollisionClassification"
+      ],
+      "audits": 3,
+      "expected": 3,
+      "blob": "ddee143f8256b2d1f6cb1bc708c292e969efdb29",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionBoundary.lean",
+      "current_blob": "ddee143f8256b2d1f6cb1bc708c292e969efdb29",
+      "sha256": "c56ae06a42256809e034eb48a63a0de1bb0a5525701e77688dd4503531a420c7"
+    },
+    {
+      "name": "CollisionMultiplicity",
+      "imports": [
+        "CollisionBoundary"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "ceea397729171d932f2ce2f19b3a3126c51dbb85",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionMultiplicity.lean",
+      "current_blob": "ceea397729171d932f2ce2f19b3a3126c51dbb85",
+      "sha256": "ec2a33560b4291bad2102db3d73864904565d5c79549fc0e57b33291141c340e"
+    },
+    {
+      "name": "CollisionParity",
+      "imports": [
+        "CollisionBoundary"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "f7b8b44ee40028f2505cdea147b4934c5ea2bdde",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionParity.lean",
+      "current_blob": "f7b8b44ee40028f2505cdea147b4934c5ea2bdde",
+      "sha256": "583acd1eadf6f0aeee6117ca88fcc79abb0b4ecd6b56c04a1d2e47d159a8c08a"
+    },
+    {
+      "name": "CollisionProgressions",
+      "imports": [
+        "CollisionBoundary",
+        "DuplicateEven",
+        "DuplicateOdd"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "5a4d196a0a7986a542787d46bd7ae2fad49e9c83",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionProgressions.lean",
+      "current_blob": "5a4d196a0a7986a542787d46bd7ae2fad49e9c83",
+      "sha256": "c34ccada5040c448e513eb1ffe608d4cd22350b1d53315e9c1221e50223c95ff"
+    },
+    {
+      "name": "NatFibCollision",
+      "imports": [
+        "CollisionMultiplicity",
+        "CollisionParity"
+      ],
+      "audits": 6,
+      "expected": 6,
+      "blob": "a4749591f92c74d1580eaaaccd01c61cbbcbfab5",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/NatFibCollision.lean",
+      "current_blob": "a4749591f92c74d1580eaaaccd01c61cbbcbfab5",
+      "sha256": "ba5df14bc7e3c6631defff0ffb24abee4f048ac4ce48a2bc29b1c1a294ebcee8"
+    },
+    {
+      "name": "NatFibProgressions",
+      "imports": [
+        "NatFibCollision",
+        "CollisionProgressions"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "2161a838a48c2b428db76e899996f6bb4caa9a27",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/NatFibProgressions.lean",
+      "current_blob": "2161a838a48c2b428db76e899996f6bb4caa9a27",
+      "sha256": "7fa0f0cc67a89d3c7e9a64b83fe358e28495fdd14bef14ca213d14b8b4325b81"
+    },
+    {
+      "name": "MixedParityUnique",
+      "imports": [
+        "NatFibProgressions",
+        "DuplicateScanAll"
+      ],
+      "audits": 2,
+      "expected": 2,
+      "blob": "39f5cceb91e58f80f3a4be55b0ffb33916a4371c",
+      "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/MixedParityUnique.lean",
+      "current_blob": "39f5cceb91e58f80f3a4be55b0ffb33916a4371c",
+      "sha256": "aa098d246f8336ee58db485482cd27ae155b605801e282d66b5376df3cbed964"
+    }
+  ],
+  "additional_dependency_audits": 37,
+  "optimality_source": "TenFactorOptimality.lean",
+  "optimality_source_sha256": "76d452f6c71e6629e536a895e40ecca48ad3a12e57f9a6215dee5dd06d131cfa",
+  "optimality_audits": 3,
+  "combined_modules": 352,
+  "combined_audits": 7766,
+  "preserved_original_native_runs": [
+    48254702567,
+    48273337466
+  ],
+  "lemma": "A154258.TenFactorOptimality.exactly_ten_factors",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}

@@ -43,8 +43,8 @@ theorem example_uniform_uniqueness :
       obtain ⟨k, equation⟩ := right
       omega
   exact MinimumPeriod.MixedParity.unique_prime_indices is_prime odd_prime exact_residue
-    (by have lower := first.1; omega) (by have lower := first.2.1; omega)
-    (by have lower := second.1; omega) (by have lower := second.2.1; omega)
+    (Nat.succ_le_of_lt first.1) (Nat.succ_le_of_lt first.2.1)
+    (Nat.succ_le_of_lt second.1) (Nat.succ_le_of_lt second.2.1)
     first_parity second_parity one two
 
 /-- Ten is the least number of distinct factors of an odd modulus supporting uniform uniqueness. -/
