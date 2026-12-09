@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      UPSTREAM: 1ccffecbb9497bd4286f24c38a4eb17748c001f2
+      UPSTREAM: 9be8403ed7be8748fd31f4c257b231cfaebbece0
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       PACKET: research/math-fleet/workers/w57/cleanup/pr181010
@@ -68,7 +68,7 @@ jobs:
           test "$(git -C upstream rev-parse 'HEAD:reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.lean')" = e7eb1b7a9f595bd9815e3efab6c56bd30a7746ff
           test "$(git -C upstream rev-parse 'HEAD:reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.lean')" = 254aa5fe1ef39598329b4bc866e48e19f0800762
           test "$(git -C upstream rev-parse 'HEAD:reductions/AlspachConjecture.alspach_conjecture.R1.lean')" = 5f627f2f0e4e30c22a5d4b5b749df18a83596e42
-          test "$(git -C upstream rev-parse 'HEAD:tools/check.sh')" = 28efaae3e94c593fba7b4de8fcc5d69424450338
+          test "$(git -C upstream rev-parse 'HEAD:tools/check.sh')" = 84414348e06261a37e47ac0973cc387e8e8ec182
           test "$(git -C upstream rev-parse 'HEAD:tools/batch_pr.sh')" = 68ebeb3dddba2c727e86f57cd2c439641569a9f0
           test "$(git -C evidence rev-parse "HEAD:$PACKET/experiments/staged/$FILE")" = ecb48fff89d41664a187efd31088436309232e86
           sha256sum upstream/reductions/*.lean upstream/tools/{check.sh,lint.py,prooflen.py,oma_stage.lean,oma_audit.lean,batch_pr.sh,large_proofs.txt} upstream/data/{catalog.json,extra.json,extra2.json,extra3.json.gz,placeholders.json} > results/checker-inputs.sha256
