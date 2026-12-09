@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-09",
+  "scope": "Independent ZIP integrity and structural replay of authenticated GitHub Actions artifacts 16235950248 and 16298406193. No new remote PR tree queries, no complete deconfliction.",
+  "baseline": {
+    "run": 48076223222,
+    "artifact": 16235950248,
+    "bytes": 553989,
+    "archive_sha256": "5a0276ddcf94db27417af9d0c049b4b3c82884e7d8e507bd23a722f8c0087524",
+    "versions": 3821,
+    "rows_sha256": "249085534dc9f4c1fabe589bdb003d1060027c174094aada22881d1c379482cb"
+  },
+  "replay": {
+    "run": 48209845365,
+    "artifact": 16298406193,
+    "bytes": 367512,
+    "archive_sha256": "3c536db89f0d565def34e7f9fe0078790f826b77d3335421ad094fd1061b9f91",
+    "versions": 4901,
+    "rows_sha256": "67dc33689f71f1f3ac15cf73847e575e7e42bbaba9a193a3f14b3385c87d48a0",
+    "checkpoint_sha256": "49e8208a2cf80d79a286f985168e5d0f6f2ba4726f2c942cb976895f3e70e505",
+    "observed_sha256": "61983761336abeb73338da0137c767cfb303d1bbd5ed594ee8d5a865e00dbd35",
+    "pages": 49,
+    "page_observations": 4900,
+    "current_pass_distinct_resolved_prs": 1100,
+    "new_version_keys": 1080,
+    "baseline_version_keys_preserved": 3821,
+    "explicit_null_path_entries": 24505,
+    "scan_complete": false,
+    "partial_error": "HTTP 403"
+  },
+  "checks": [
+    "Both ZIP CRC tests pass; archive SHA256 matches producer pins.",
+    "Uncompressed rows hashes and counts match both reports.",
+    "Unique (number,base,head) keys; base and head each 40 lowercase hex characters.",
+    "Every row contains exactly the five named targets, each explicitly null.",
+    "All 3821 baseline keys and their entry vectors preserved; 1080 additional keys.",
+    "49 contiguous cursor journal pages from null initial cursor; page observation count 4900; checkpoint bytes hash matches report.",
+    "All 1100 current-pass open PR metadata rows have unique PR number, resolved flag and key in accumulated versions; bytes hash matches report."
+  ],
+  "targets": {
+    "hodge": "proofs/wp-hodge-conjecture.lean",
+    "hodgeOrdinary": "proofs/wp-hodge-conjecture.R2.H2.lean",
+    "hodgeSurface": "proofs/wp-hodge-conjecture.R2.H2.R1.H1.lean",
+    "hodgeHigher": "proofs/wp-hodge-conjecture.R2.H2.R1.H2.lean",
+    "yangMills": "proofs/wpc-yang-mills-existence-and-mass-gap.lean"
+  },
+  "successor": {
+    "run": 48331593934,
+    "job": 148401287767,
+    "status": "queued"
+  },
+  "canonical_w390": {
+    "path": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+    "blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+    "matches_live_main_file": true,
+    "signed_receipt": 51395,
+    "site_replay": "inaccessible; no fresh signature verification"
+  },
+  "limitations": [
+    "Not an atomic PR roster snapshot; no fresh complete open walk or recent-merged sweep.",
+    "Not the independent six-path run 47724145528, nor its baseline.",
+    "No fork or site clearance; existing Yang-Mills operations record; no new reservation or submission."
+  ]
+}
