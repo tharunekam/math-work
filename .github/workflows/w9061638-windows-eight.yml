@@ -1,0 +1,102 @@
+name: Check the exact eight-site submission with native Windows Lean
+on:
+  push:
+    branches: [research/math-fleet/w9061638]
+    paths:
+      - .github/workflows/w9061638-windows-eight.yml
+      - research/math-fleet/workers/w9061638/verification/windows_prepare.py
+      - research/math-fleet/workers/w9061638/verification/windows_check.sh
+      - research/math-fleet/workers/w9061638/submission/proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+permissions:
+  contents: read
+concurrency:
+  group: w9061638-eight-site-windows
+  cancel-in-progress: true
+jobs:
+  official-check:
+    runs-on: windows-2025
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PROOF: proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+      PACKET: research/math-fleet/workers/w9061638
+    steps:
+      - name: Preserve exact source bytes and enable long paths
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source and grader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061638
+      - name: Read the canonical checker and exact prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1ba0b356271ced364d1fd854d35acab288be4bbb
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R2.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the proven stock Windows release loader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore the stock Lean release and pinned Mathlib cache
+        shell: pwsh
+        timeout-minutes: 85
+        run: |
+          python -X utf8 -I "evidence/$env:PACKET/verification/windows_prepare.py" *> results/prepare.log
+          $status = $LASTEXITCODE
+          Get-Content results/prepare.log -Tail 40
+          exit $status
+      - name: Install the POSIX utilities used by the upstream checker
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version' *> results/msys.log
+          $status = $LASTEXITCODE
+          Get-Content results/msys.log -Tail 30
+          exit $status
+      - name: Run the untouched canonical checker and retain full source diagnostics
+        shell: pwsh
+        timeout-minutes: 120
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc "evidence/$env:PACKET/verification/windows_check.sh"
+          exit $LASTEXITCODE
+      - name: Preserve the exact proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos-132-eight-site-windows-proof-and-receipt
+          path: results/
+          if-no-files-found: error
