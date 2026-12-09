@@ -1,0 +1,200 @@
+name: Verify the owned eight-site canonical proof on the submission fork
+on:
+  push:
+    branches: [verification/w9061638-eight-stock]
+    paths:
+      - .github/workflows/w9061638-native-eight.yml
+permissions:
+  contents: read
+concurrency:
+  group: w9061638-fork-eight-stock
+  cancel-in-progress: true
+jobs:
+  official-check:
+    runs-on: macos-26
+    timeout-minutes: 240
+    env:
+      PROOF: proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean
+      PACKET: research/math-fleet/workers/w9061638
+    steps:
+      - name: Read the exact owned worker proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 78d272ce8b6f18343cc2665749df4a494e0e96eb
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061638
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the historical native proof inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 7b0a1f4f2ec0ffd04cf65e0cbe8461c311b33ecd
+          path: historical
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the accepted 75-module manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: ef6e99ee8747bb91cdac3458fed3a30a6ac8a04a
+          path: receipt
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/eight-point-kernel.json
+      - name: Recreate the submission from the native inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "evidence/$PACKET/verification/pack_eight.py" \
+            --source "historical/research/math-fleet/workers/w50/runs/20261204-erdos132" \
+            --receipt "receipt/research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/eight-point-kernel.json" \
+            --output "$RUNNER_TEMP/eight.lean"
+          cmp "$RUNNER_TEMP/eight.lean" "evidence/$PACKET/submission/$PROOF"
+          brew list --versions bash >/dev/null || brew install bash
+          brew list --versions coreutils >/dev/null || brew install coreutils
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+      - name: Read the exact upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1ba0b356271ced364d1fd854d35acab288be4bbb
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R2.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean
+      - name: Verify the archived eight-point submission on a clean upstream branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C checker switch -c w9061638-verify-eight
+          test -z "$(git -C checker status --porcelain)"
+          mkdir -p results/proofs
+          expected=2aeaf8b3d707b37d3cd68b1b1c5ca243be96fb317eac007aed4caf021f041478
+          mkdir -p checker/proofs
+          cp "evidence/$PACKET/submission/$PROOF" "checker/$PROOF"
+          printf '%s  %s\n' "$expected" "checker/$PROOF" | sha256sum --check
+          cp "checker/$PROOF" "results/$PROOF"
+          {
+            echo "worker: $(git -C evidence rev-parse HEAD)"
+            echo "upstream: $(git -C checker rev-parse HEAD)"
+            git -C checker status --short --untracked-files=all
+            git -C checker hash-object "$PROOF"
+            sha256sum "checker/$PROOF"
+          } | tee results/source.txt
+          cd checker
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Preserve the exact official x86 compiler for independent local verification
+        id: portable_compiler
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/portable-compiler"
+          cd "$RUNNER_TEMP/portable-compiler"
+          curl -fL --retry 3 --retry-delay 5 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-4.33.1-linux.tar.zst' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          Path("provenance.json").write_text(json.dumps({
+              "repository": "leanprover/lean4",
+              "release": "v4.33.1",
+              "release_id": 374370376,
+              "asset_id": 523687465,
+              "asset": "lean-4.33.1-linux.tar.zst",
+              "bytes": 570405234,
+              "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+              "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+              "source_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+              "architecture": "x86_64"
+          }, indent=2) + "\n")
+          assert Path("lean-4.33.1-linux.tar.zst").stat().st_size == 570405234
+          PY
+      - name: Upload the stock x86 compiler archive
+        if: steps.portable_compiler.outcome == 'success'
+        id: compiler_upload
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061638-fork-stock-lean-linux-x86_64-${{ github.run_id }}
+          path: ${{ runner.temp }}/portable-compiler/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Release the uploaded compiler staging archive
+        if: steps.compiler_upload.outcome == 'success'
+        shell: bash
+        run: rm "$RUNNER_TEMP/portable-compiler/lean-4.33.1-linux.tar.zst"
+      - name: Install pinned Lean and Mathlib
+        id: cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/toolchain.txt
+          lake exe cache get
+      - name: Check the exact theorem with retained import recovery and full diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/checks/grade-seven-eight-arm.py" verify --candidate eight
+      - name: Save the single proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061638-fork-eight-native-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+
+      - name: Archive the checked formal project and exact candidate
+        if: always() && steps.cache.outcome == 'success'
+        id: project_archive
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/official-project"
+          archive="$RUNNER_TEMP/official-project/eight-official-project-macos26.tar.zst"
+          tar -cf - formal checker | zstd -T0 -3 -o "$archive"
+          cp results/source.txt results/toolchain.txt "$RUNNER_TEMP/official-project/"
+          if [ -f results/environment.json ]; then
+            cp results/environment.json "$RUNNER_TEMP/official-project/environment.json"
+          fi
+          sha256sum "$archive" > "$RUNNER_TEMP/official-project/SHA256SUMS"
+      - name: Preserve the complete official project and cache
+        if: always() && steps.project_archive.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061638-fork-eight-project-macos26-${{ github.run_id }}
+          path: ${{ runner.temp }}/official-project/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
