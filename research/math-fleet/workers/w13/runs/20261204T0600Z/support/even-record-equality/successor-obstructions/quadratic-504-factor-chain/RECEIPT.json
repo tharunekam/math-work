@@ -1,0 +1,45 @@
+{
+  "status": "CHECKPOINTED_FOR_CONTINUATION",
+  "parent_commit": "47beb021bd1078feb01aa74c659746b831435b0a",
+  "root_solved": false,
+  "official_checked": false,
+  "source_sha256": {
+    "certificate.json": "8a379ba960743f9680df33567889d6f3e4f85e5a2d064ee42fb413c075e50d97",
+    "replay.py": "91e66b1b33e70512d08e3c94bdb9fbdab0e3c2be50b6579060a557f42040ec14",
+    "independent.js": "69feb6386dfbbe596e7780e1b0cbbc4cc1deb238315c29b5bb35925d2a858efa",
+    "python.stdout.json": "82693225eedddb185eafa72de13aa8fa32576be27f95ab7a731901f83e859385",
+    "javascript.stdout.json": "82693225eedddb185eafa72de13aa8fa32576be27f95ab7a731901f83e859385",
+    "Quadratic504.lean": "1b5470ab9ca6b0acbb38462407feaa57951ae0a8bd63a461e1d2bf8bf0c30059",
+    "lean.stdout.log": "69216a5f0a5fd6b0f1070e7532c4303fdb82735b9b3120a785a693fa05a87bba",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+  },
+  "input": {
+    "commit": "47beb021bd1078feb01aa74c659746b831435b0a",
+    "path": "research/math-fleet/workers/w13/runs/20261204T0600Z/support/even-record-equality/successor-obstructions/quadratic-finite-window/residues.json",
+    "sha256": "7d25e50db59c3d0480d63c1a6347642e885866e0cc4a76fa5a744489d7406bbe"
+  },
+  "python": {
+    "command": "python replay.py base.json certificate.json",
+    "version": "Python 3.13.5",
+    "exit_code": 0
+  },
+  "javascript": {
+    "command": "node independent.js base.json certificate.json",
+    "version": "v22.16.0",
+    "exit_code": 0
+  },
+  "comparison": "cmp python.stdout.json javascript.stdout.json exit 0",
+  "lean": {
+    "command": "lake env lean Quadratic504.lean",
+    "exit_code": 127,
+    "version": null,
+    "checked": false,
+    "reason": "lake absent; did not reach Lean compiler"
+  },
+  "valuation_checks": 170014,
+  "core_rows": 594,
+  "core_profiles": 7,
+  "owner_preserved": true,
+  "owner_run_id": "w49-auto-20261205t0027z-g4",
+  "claim_release": false
+}
