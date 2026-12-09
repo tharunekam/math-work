@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Unrestricted prime/low-cofactor worst-case phases: two-hit site compression gives linear-width typical matching with polynomial confidence, but arbitrary phases can agree with a small witness. Seek deterministic restrictions on pair/multi-hit witness geometry or a smaller universal exponent. Monitor parent #220990, H1 prerequisite and repaired modulus-75 acceptance.",
+  "next_mathematical_goal": "Dense unrestricted prime and low-cofactor directions: direction-entropy compression now gives all-phase expansion for most sparse direction families, but full-density estimate is insufficient. Seek deterministic upper bounds for the number of pool directions decoded from actual two-hit certificates (beyond pair capacity), or genuinely smaller universal exponent. Monitor #220990 and H1 prerequisite; repaired mod75 verdict remains pending.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -4096,5 +4096,81 @@
     },
     "priority": "No fresh signed priority; H1 gated, no new upstream filing",
     "limitations": "No local Lean or direct Git DNS; new theorem is average-phase not worst-case; no external priority claim."
+  },
+  "direction_entropy": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_WITH_EXACT_NATIVE_PYTHON_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/DirectionEntropy.md",
+    "proof_commit": "bfcd961b8a68c214634de4a15c2b1d717386f64c",
+    "proof_blob": "c1eadc5800de931b976d150a403b27b0ce836712",
+    "checker": "erdos711/prime-widths/phase-entropy/check_direction_entropy.py",
+    "checker_commit": "a3fb44459a1e1d28e8a77a2b4e60fd8e8f070d3d",
+    "checker_blob": "a37ab941b6b36fce7559f7e0c316cbc240434f53",
+    "checker_sha256": "e15d717c4cdae0b9d8a46899a2b04eb3405a13df363ed2694d11c26178965274",
+    "receipt": "erdos711/prime-widths/phase-entropy/direction-entropy-receipt.json",
+    "receipt_commit": "2088ba00b867252a4060d4f50cfdb8963f2869d7",
+    "receipt_blob": "b55042f36f891e8ffb7503b4f25e4211537659f9",
+    "receipt_sha256": "3b341759389d530af46918a7086faa4a973c59e4ed3014100f2f90632a0cf429",
+    "theorem": "For pool N directions in (P,2P], uniform G-subset, 2(k-1)<P, b>=1, J=max bounded-multiplier pair-label capacity (J=1 for primes), Q=4P(k-1)+1, f=a/(bk)+2(1-a/k)^k+a(1-a/k)^(k-1)<=1, g0=max(bk+1,floor(b^2*k*(k-1)/J)+1), t_g=floor(fg). Probability of any violation |E|>b|U| over ALL placements and subsets E is <=sum_{g=g0}^G binom(Q,t_g)*binom(J*binom(t_g,2),g)*(G)_g/(N)_g. Fold the two-hit certificate modulo Q to preserve exact unsigned differences, regardless of starts. For G=P^theta, theta<1/2, constant k suffices w.h.p. with arbitrarily high inverse-polynomial confidence; theta=1/2, k=ceil(log^2 P) suffices w.h.p.; theta>1/2, k=P^eta for eta>theta-1/2 suffices. Strictly improves generic family-size cube root for prime pools theta<3/4. Robust b=P^beta, k=P^eta requires beta+eta>theta-1/2. Randomness only in directions, not phases. Full pool not solved.",
+    "audit": {
+      "capacity": 1500,
+      "certificate_checks": 626,
+      "containment_bounds": 78,
+      "deficient": 313,
+      "direction_families": 350,
+      "expectation_checks": 626,
+      "failures": 0,
+      "folded_collisions": 1500,
+      "folding": 12942,
+      "prime_cases": 29,
+      "prime_deficient": 51,
+      "robust_deficient": 4,
+      "sample_masks": 576512,
+      "support_sets": 26768
+    },
+    "replay": "Two native Python executions byte-identical; immutable remote checker and receipt blob hashes equal local git hash-object. No Lean/stock verdict.",
+    "root_proved": false
+  },
+  "latest_direction_entropy_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "comments": 0,
+      "mergeable": false,
+      "limitation": "normalized mergeability flag not proof of actual source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "merged, 2026-12-09T02:21:05Z, previous record reconfirmed",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48045662691": "completed failure; earlier 29/40 partial, no repaired verdict",
+      "48029225853": "completed success, previously archived native source-only",
+      "47804704735": "completed success, historical",
+      "47803094931": "completed success, historical priority read",
+      "47812037002": "completed failure, historical superseded repair"
+    },
+    "registries": {
+      "operations_blob": "20d123c54df54462c1f1264d06aca1c8b425f9d6",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "result": "No exact live 711 lease; W116 reconciliation untouched."
+    },
+    "endpoint_readback": {
+      "primary": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blocks": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "fresh_checker_execution": false,
+      "prior_four_byte_equal_replays": "Retained in latest_two_hit_publication"
+    },
+    "priority": "No fresh signed priority; H1 gate closed; no upstream filing.",
+    "root": "IN_PROGRESS"
   }
 }
