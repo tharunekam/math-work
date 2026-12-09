@@ -47,7 +47,7 @@ theorems = {"OneWidthDeletion": ["collision_exponent","deletion_jump","label_gap
             "CoordinatesBounds": ["word_injective_of_mass","word_injective"],
             "OctaveLabelGeometry": ["geometry","square_separation","active_label_below_product","word_injective"],
             "OctavePrimeHeight": ["label_supply","height_large","valid","separates_labels"],
-            "OctaveDeletion": ["list_size","erased_budget","erased_geometric","erased_gap96","erased_two_height","erasedFrom_mem","prime_window_erased_mem","prime_window_row_budget","erased_mem"]}
+            "OctaveDeletion": ["list_size","erased_budget","erased_geometric","erased_gap96","erased_two_height","erasedFrom_mem","prime_window_erased_mem","prime_window_row_budget","prime_window_height_comparison","prime_window_erased_weighted","erased_mem"]}
 summary = {}
 for module in "E39WeightedDeletion E39SparseCharges E39GapDeletion MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight PrimeDigits DyadicPrimeSupply CollisionWitness CollisionList AlterationCount E39PrimeWitnesses CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry OctavePrimeHeight OctaveDeletion".split():
     name = module + ".lean"

@@ -400,6 +400,120 @@ theorem prime_window_row_budget {k s : ℕ} (sk : s ≤ k) :
       _ = _ := by simp only [Nat.two_mul,Nat.pow_add,cap]; ring
   · simp [tableFrom,active]
 
+private theorem next_volume_vs_label {j : ℕ} (active : 256 ≤ j) :
+    volume (j+1) ≤ 4*labelBits j := by
+  have floor : Critical.rate*(volume j : ℝ) - (LogCritical.width j : ℝ) < (labelBits j : ℝ)+1 :=
+    Nat.lt_floor_add_one _
+  have tall : (256 : ℝ) ≤ j := by exact_mod_cast active
+  have quadratic : (j : ℝ)*(j : ℝ) ≤ 2*(volume j : ℝ) := by exact_mod_cast geometry.lower j
+  have step : (volume (j+1) : ℝ) ≤ (volume j : ℝ)+(j : ℝ)+2 := by
+    exact_mod_cast (volume_step j).2
+  have width : (LogCritical.width j : ℝ) ≤ (j : ℝ)+1 := by exact_mod_cast LogCritical.width_small j
+  have coeff := mul_nonneg (show (0 : ℝ) ≤ Critical.rate-2/5 by linarith [Critical.rate_bounds.1])
+    (Nat.cast_nonneg (volume j) : (0 : ℝ) ≤ _)
+  have square := mul_nonneg (sub_nonneg.mpr tall) (Nat.cast_nonneg j : (0 : ℝ) ≤ _)
+  have h : (volume (j+1) : ℝ) ≤ 4*(labelBits j : ℝ) := by
+    nlinarith only [floor,tall,quadratic,step,width,coeff,square]
+  exact_mod_cast h
+
+private theorem prime_row_active {k s : ℕ} (active : (tableFrom primeWindow k s).length ≠ 0) :
+    257 ≤ k ∧ 257 ≤ s ∧ lowBlock s ≤ cap k*cap s := by
+  classical
+  by_contra h
+  simp [tableFrom,h] at active
+
+/-- A nonempty upper coefficient forces the smaller volume to be large enough
+to pay for the logarithm of a prime at the *larger* height. -/
+theorem prime_window_height_comparison {k s : ℕ} (sk : s ≤ k)
+    (active : (tableFrom primeWindow k s).length ≠ 0) :
+    labelBits k ≤ 4*labelBits (s-1) := by
+  classical
+  have enabled := prime_row_active active
+  have high : highBlock k s ≤ cap k := by
+    by_contra! lt
+    have zero := Nat.div_eq_of_lt lt
+    rw [tableFrom,if_pos enabled,divisorOwners_length] at active
+    simp [witnessesFrom,collisionList_length,zero] at active
+  have eq : mass s = lowBlock s := (prime_product s).symm
+  have ceil : lowBlock s < 2^(volume s+1) := by rw [←eq]; exact Nat.lt_log2_self
+  have powers : 2^(volume k) < 2^(volume s+1+labelBits k) := calc
+    _ ≤ lowBlock s*highBlock k s := (mass_floor k).trans (modulus_volume sk)
+    _ ≤ lowBlock s*cap k := Nat.mul_le_mul_left _ high
+    _ < 2^(volume s+1)*cap k := Nat.mul_lt_mul_of_pos_right ceil (Nat.two_pow_pos _)
+    _ = _ := (Nat.pow_add _ _ _).symm
+  have exponent := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp powers
+  have small := OneWidth.twice_labels_le geometry (k:=k) (by omega)
+  change 2*labelBits k ≤ volume k at small
+  have lower := next_volume_vs_label (j:=s-1) (by omega)
+  rw [show s-1+1=s by omega] at lower
+  omega
+
+private theorem prime_lower_height_budget (k : ℕ) :
+    15*(labelBits k*((List.range (k+1)).flatMap (tableFrom primeWindow k)).length) ≤
+        512*2^(deletionBits k) := by
+  let charge (s : ℕ) := (tableFrom primeWindow k s).length
+  let bits (s : ℕ) := 2*(labelBits k+labelBits s)
+  have separated (i j : ℕ) (lt : i < j) (ai : charge i ≠ 0) (_aj : charge j ≠ 0) :
+      bits i + 4 ≤ bits j := by
+    have lower := sparse_label_separation (prime_row_active ai).2.1 lt
+    dsimp [bits]
+    omega
+  have result := E39SparseCharges.sparse_sum charge bits (2^(volume k)*labelBits k) 32 4
+    separated (k+1) (volume k+deletionBits k+4) (by
+      intro s hs active
+      have sk : s ≤ k := by omega
+      have enabled := prime_row_active active
+      have overlap : volume s ≤ labelBits k+labelBits s := by
+        have bound : 2^(volume s) ≤ 2^(labelBits k+labelBits s) := by
+          rw [Nat.pow_add]
+          exact (mass_floor s).trans ((show mass s=lowBlock s from (prime_product s).symm).le.trans enabled.2.2)
+        exact (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp bound
+      have base := OneWidth.collision_exponent geometry (k:=k) (s:=s) (by omega) (by omega) overlap
+      refine ⟨Nat.add_le_add_right base 4,?_⟩
+      have comparison := prime_window_height_comparison sk active
+      have rowBound := prime_window_row_budget (k:=k) (s:=s) sk
+      calc
+        charge s*(2^(volume k)*labelBits k) = (charge s*2^(volume k))*labelBits k := (Nat.mul_assoc _ _ _).symm
+        _ ≤ (charge s*2^(volume k))*(4*labelBits (s-1)) := Nat.mul_le_mul_left _ comparison
+        _ = 4*((charge s*2^(volume k))*labelBits (s-1)) := by ring
+        _ ≤ 4*(8*2^(bits s)) := Nat.mul_le_mul_left 4 rowBound
+        _ = 32*2^(bits s) := by ring)
+  rw [E39WeightedDeletion.actual_size]
+  let total := E39WeightedDeletion.chargeSum charge (k+1)
+  have scaled : (15*(labelBits k*total))*2^(volume k) ≤
+      (512*2^(deletionBits k))*2^(volume k) := calc
+    _ = 15*(total*(2^(volume k)*labelBits k)) := by ring
+    _ ≤ 32*2^(volume k+deletionBits k+4) := result
+    _ = _ := by simp only [Nat.pow_add]; ring
+  exact Nat.le_of_mul_le_mul_right scaled (Nat.two_pow_pos _)
+
+/-- Complete cumulative deletion bound with the terminal prime-density
+denominator. The factor 70 is independent of both heights. -/
+theorem prime_window_erased_weighted (K : ℕ) :
+    labelBits K*(erasedFrom primeWindow K).length ≤ 70*2^(deletionBits K) := by
+  let row (k : ℕ) := (List.range (k+1)).flatMap (tableFrom primeWindow k)
+  let charge (k : ℕ) := (row k).length
+  have inactive (k : ℕ) (small : k < 257) : charge k = 0 := by
+    have nilRow (s : ℕ) : tableFrom primeWindow k s = [] := by
+      classical
+      simp [tableFrom,show ¬257 ≤ k by omega]
+    simp [charge,row,nilRow]
+  have perHeight (k : ℕ) : labelBits k * charge k ≤ 35*2^(deletionBits k) := by
+    have bound := prime_lower_height_budget k
+    change 15*(labelBits k*charge k) ≤ 512*2^(deletionBits k) at bound
+    omega
+  have growth (k : ℕ) (large : 257 ≤ k) : labelBits (k+1) ≤ 2*labelBits k := by
+    have half := OneWidth.twice_labels_le geometry (k:=k+1) (by omega)
+    change 2*labelBits (k+1) ≤ volume (k+1) at half
+    have bound := next_volume_vs_label (j:=k) (by omega)
+    omega
+  have finalBound := E39SparseCharges.moving_weight charge deletionBits labelBits 257 35 K
+    inactive perHeight growth (fun k active => by have jump := actual_deletion_jump k active; omega)
+  have count := E39WeightedDeletion.actual_size row (K+1)
+  change (erasedFrom primeWindow K).length = E39WeightedDeletion.chargeSum charge (K+1) at count
+  rw [count]
+  omega
+
 end DenseSidon.MixedRadix.OctaveVolume
 
 #print axioms DenseSidon.MixedRadix.OctaveVolume.list_size
@@ -413,3 +527,5 @@ end DenseSidon.MixedRadix.OctaveVolume
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erasedFrom_mem
 #print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_erased_mem
 #print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_row_budget
+#print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_height_comparison
+#print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_erased_weighted
