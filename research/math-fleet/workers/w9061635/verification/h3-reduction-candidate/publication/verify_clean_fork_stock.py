@@ -53,10 +53,8 @@ def main():
     if git_blob != SOURCE_BLOB:
         raise ValueError("candidate source differs from its immutable blob")
     destination = CANONICAL / TARGET
-    if destination.exists() and destination.read_bytes() != content:
-        raise ValueError("prospective target differs from the authenticated candidate")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, destination)
+    if not destination.is_file() or destination.read_bytes() != content:
+        raise ValueError("clean fork does not contain the authenticated candidate bytes")
     shutil.copyfile(source, RESULTS / "candidate.lean")
     checker_files = {}
     for name in ("check.sh", "lint.py", "oma_stage.lean", "oma_audit.lean"):
@@ -113,7 +111,7 @@ def main():
         "accepted": accepted,
         "stdout_sha256": sha256(RESULTS / "stock-stdout.log"),
         "stderr_sha256": sha256(RESULTS / "stock-stderr.log"),
-        "filing_status": "PROSPECTIVE_UNCLAIMED",
+        "filing_status": "CLAIMED_CLEAN_FORK_RECHECK",
     }
     (RESULTS / "receipt.json").write_text(
         json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

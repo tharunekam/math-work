@@ -147,10 +147,8 @@ def main():
     if blob(source) != SOURCE_BLOB:
         raise ValueError("candidate byte identity mismatch")
     destination = CANONICAL / TARGET_PATH
-    if destination.exists():
-        raise ValueError("candidate target already present at the pinned upstream base")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(source)
+    if not destination.is_file() or destination.read_bytes() != source:
+        raise ValueError("clean fork does not contain the authenticated candidate bytes")
     (RESULTS / "candidate-original.lean").write_bytes(source)
     lint_command = [
         sys.executable, "-X", "utf8", "-I", str(CANONICAL / "tools/lint.py"),
@@ -233,7 +231,7 @@ def main():
         "compiler": identities, "candidate": row,
         "axiom_reports": len(audit_result["reports"]), "expected_axiom_reports": len(AUDITS),
         "exact_statement_guard": "H1 -> H2 -> _root_.OMA.R_oeis_a059958_R1_H2_R1.H3",
-        "filing_status": "PROSPECTIVE_UNCLAIMED",
+        "filing_status": "CLAIMED_CLEAN_FORK_RECHECK",
     }
     write_json("receipt.json", receipt)
     print(json.dumps(receipt, ensure_ascii=False), flush=True)
