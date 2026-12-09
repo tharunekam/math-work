@@ -38,7 +38,7 @@ theorem wild_fixed_free_quotient {U V : Type*} [AddCommGroup U] [AddCommGroup V]
   change P (x+T x+T (T x))=P 0 at hzero
   simp only [map_add,he,hx,hv,map_zero] at hzero
   apply zero_of_two_annihilators v 3 N hN _ hn
-  simpa [three_nsmul] using hzero
+  simpa [three_nsmul,add_assoc] using hzero
 
 /-- The square-negation relation persists on every equivariant quotient.
 In odd characteristic this eliminates all fixed vectors of odd order. -/
