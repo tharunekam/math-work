@@ -138,6 +138,45 @@ theorem no_third_contact_with_short_side {r s h k x y : ℝ}
     · exact distinct_left left_pin
     · exact distinct_right right_pin
 
+/-- Three unit contacts with pairwise squared distances below three lie
+in the open half-plane whose normal is their sum. -/
+theorem three_contact_half_plane {a b c d e f : ℝ}
+    (first_unit : a^2+b^2 = 1)
+    (second_unit : c^2+d^2 = 1)
+    (third_unit : e^2+f^2 = 1)
+    (first_second : (a-c)^2+(b-d)^2 < 3)
+    (first_third : (a-e)^2+(b-f)^2 < 3)
+    (second_third : (c-e)^2+(d-f)^2 < 3) :
+    0 < a*(a+c+e)+b*(b+d+f) ∧
+      0 < c*(a+c+e)+d*(b+d+f) ∧
+      0 < e*(a+c+e)+f*(b+d+f) := by
+  constructor
+  · nlinarith only [first_unit, second_unit, third_unit, first_second, first_third]
+  constructor
+  · nlinarith only [first_unit, second_unit, third_unit, first_second, second_third]
+  · nlinarith only [first_unit, second_unit, third_unit, first_third, second_third]
+
+/-- A unit contact in the positive cone between two unit contacts has distance
+at most one from every point within unit distance of those two contacts. -/
+theorem cone_contact_short {a b c d x y α β : ℝ}
+    (first_weight : 0 ≤ α) (second_weight : 0 ≤ β)
+    (total_weight : 1 ≤ α+β)
+    (first_unit : a^2+b^2 = 1)
+    (second_unit : c^2+d^2 = 1)
+    (middle_unit : (α*a+β*c)^2+(α*b+β*d)^2 = 1)
+    (first_short : (x-a)^2+(y-b)^2 ≤ 1)
+    (second_short : (x-c)^2+(y-d)^2 ≤ 1) :
+    (x-(α*a+β*c))^2+(y-(α*b+β*d))^2 ≤ 1 := by
+  have first_projection : x^2+y^2 ≤ 2*(a*x+b*y) := by
+    nlinarith only [first_unit, first_short]
+  have second_projection : x^2+y^2 ≤ 2*(c*x+d*y) := by
+    nlinarith only [second_unit, second_short]
+  have first_weighted := mul_le_mul_of_nonneg_left first_projection first_weight
+  have second_weighted := mul_le_mul_of_nonneg_left second_projection second_weight
+  have norm_nonnegative : 0 ≤ x^2+y^2 := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  have extra_weight := mul_nonneg (sub_nonneg.mpr total_weight) norm_nonnegative
+  nlinarith only [middle_unit, first_weighted, second_weighted, extra_weight]
+
 end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.ordered_centers
@@ -148,3 +187,6 @@ end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.third_contact_with_short_side
 #print axioms Erdos132.FivePointGap.no_third_contact_with_short_side
+
+#print axioms Erdos132.FivePointGap.three_contact_half_plane
+#print axioms Erdos132.FivePointGap.cone_contact_short
