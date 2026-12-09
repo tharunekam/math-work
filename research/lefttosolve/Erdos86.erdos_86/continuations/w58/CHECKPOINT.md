@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — correlated deletion replay pin and exclusive handoff
+
+[Receipt](receipts/20261209T1836Z-correlated-deletion-handoff.json): exact stage f0d5264cd3c0585420737e730aa05116f2f917ad, workflow run not yet observed, status not observed. Generation fifteen lease expires 2026-12-09T19:06:11Z; no renewal this turn. Consume HANDOFF only after live claim verification and expected-head update. No root proof.
+
 ## 2026-12-09 recovery — correlated deletion phases
 
 [Written proof](priced_correlated_deletion.md) eliminates all vulnerable opposite-pair and triple deletion vacancies and gives smaller fixed finite flow capacities and a signed matching refinement. Exact connector replay: {"schema":1,"graphs":{"2":15,"3":2902,"4":8,"5":8},"row_masks":148928,"phase_repairs":644080,"expectations":148928,"matching_bounds":148928,"strict_mean_improvements":747,"strict_matching_improvements":1995,"strict_optimum_improvements":1}. Q4/Q5 sampled; no kernel certificate or unrestricted root proof. Pinned scalar repair and preceding replay still queued.
