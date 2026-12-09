@@ -59,4 +59,18 @@ theorem upper_exact_34 :
 
 #print axioms upper_exact_34
 
+theorem improved_upper_exact_30 :
+    let m : ℕ := 58230191320850426443427939
+    (m*(m+1)).primeFactors.card=30 ∧ a 30≤m ∧ base 30≤m+1 := by
+  let m : ℕ := 58230191320850426443427939
+  let L : Finset ℕ := {7,11,17,31,47,59,67,71,101,109,151,199,499,659}
+  let R : Finset ℕ := {2,3,5,13,19,23,29,37,41,43,53,97,163,311,373,929}
+  have left : m.primeFactors=L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors=R :=
+    factors_with_excess (e:=2) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms improved_upper_exact_30
+
 end WilsonExpandedWitnesses
