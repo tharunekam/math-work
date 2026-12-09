@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {chart,primeList,finite}=require('./seven-prime.js');
 function grade(M,packet,opt={}){
- const C=chart(M,packet.chart),K=C.K,{F,O,gcd,mon,sc,quotient,key,parse,mul,zero}=K;
+ const palette=packet.palette||7,C=chart(M,packet.chart,palette),K=C.K,{F,O,gcd,mon,sc,quotient,key,parse,mul,zero}=K;
  if(C.allBad||packet.identicallyFifthRim)return {model:packet.model,chart:packet.chart,wholeMarkedSetDegenerate:true,rows:[],unresolved:0};
  const source=[...packet.quadratics.map(r=>r.coefficients),...packet.genericWalls,...(packet.constantWalls||[])];
  const cache=new Map(),all=primeList(M.torsion);
@@ -56,7 +56,7 @@ function grade(M,packet,opt={}){
    let cases=[];try{
     for(const r of roots){
      const S=C.S.map(t=>t.map(v=>R.reduce(v,r))),H=C.H.map(g=>R.reduce(g,r));
-     if(!R.reduce(C.J,r)||new Set(H).size!==7||H.includes(0)||det.some((v,i)=>v&&!R.reduce(C.D[i],r))){cases=[];break;}
+     if(!R.reduce(C.J,r)||new Set(H).size!==palette||H.includes(0)||det.some((v,i)=>v&&!R.reduce(C.D[i],r))){cases=[];break;}
      const g=finite(S,H,z.p);cases.push({root:r,...g});
     }
    }catch(e){if(e.message==='prime denominator')continue;throw e;}
