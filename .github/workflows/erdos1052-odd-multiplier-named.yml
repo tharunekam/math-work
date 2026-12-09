@@ -1,9 +1,10 @@
-name: Check the named warning-clean Erdős 1052 odd-multiplier files
+name: Replay exact warning-clean Erdős 1052 pair with raw Git bytes
 on:
   push:
-    branches: ['swarm/problem-Erdos1052.erdos_1052']
+    branches: ['verification/e1052-named-byte-replay-20261209t2140z']
     paths:
-      - 'verification/erdos1052/odd-multiplier-windows/named-clean-sources/request.json'
+      - 'verification/erdos1052/odd-multiplier-windows/named-clean-sources/**'
+      - '.github/workflows/erdos1052-odd-multiplier-named.yml'
 permissions:
   contents: read
 jobs:

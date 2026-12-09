@@ -55,7 +55,9 @@ verify() {
   test "$(git diff --name-status "$parent" HEAD)" = "$(printf 'A\t%s' "$file")"
   test "$(git rev-parse "HEAD:$file")" = "$blob"
   test "$(git hash-object "$file")" = "$blob"
-  printf '%s  %s\n' "$sha" "$file" | sha256sum -c -
+  # Materialize the immutable source as raw bytes, then check both raw digests.
+  python3 -I "$request_dir/pin-source.py" "$file" "$blob" "$sha" | tee "$folder/source-byte-audit.json"
+  printf '%s *%s\n' "$sha" "$file" | sha256sum -c -
   test -z "$(git status --porcelain)"
   printf '%s\n' "$file" > "$folder/source-path.txt"
   git rev-parse HEAD > "$folder/commit.txt"
