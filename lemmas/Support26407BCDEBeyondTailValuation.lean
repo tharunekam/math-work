@@ -18,6 +18,32 @@ private theorem tail_divisor (X : List Nat)
 
 /-- Every ordinary prime outside a known core contributes at least one
 additional factor of two to the numerator in the Euler balance. -/
+theorem ordinary_numerator {V K : List Nat} {u v seed m : Nat}
+    (h : Support V u v seed) (nd : K.Nodup) (inc : K ⊆ V)
+    (val : 2^m ∣ numerator K) :
+    2^(m+(V.length-K.length)) ∣ numerator V := by
+  let X := remainder V K
+  have perm : V.Perm (K++X) := split V K nd inc
+  have len := perm.length_eq
+  rw [List.length_append] at len
+  have sub : V.length - K.length = X.length := by omega
+  rw [sub]
+  have extra : 2^X.length ∣ numerator X := tail_divisor X (fun q hq => by
+    have qv := perm.mem_iff.mpr (List.mem_append.mpr (Or.inr hq))
+    have odd : ¬ 2 ∣ q := by
+      intro ev
+      rcases (h.ordinary q qv).1.2 _ ev with one | eq
+      · omega
+      · exact (h.ordinary q qv).2.1 eq.symm
+    omega)
+  have eq : numerator V = numerator K * numerator X := by
+    unfold numerator
+    rw [(perm.map (·+1)).prod_nat, List.map_append, List.prod_append]
+  rw [eq, Nat.pow_add]
+  exact Nat.mul_dvd_mul val extra
+
+/-- Every ordinary prime outside a known core contributes at least one
+additional factor of two to the numerator in the Euler balance. -/
 theorem tail_valuation {V K : List Nat} {u v seed m n : Nat}
     (h : Support V u v seed) (nd : K.Nodup) (inc : K ⊆ V)
     (val : 2*(2^m*41^n) ∣ numerator K) :
