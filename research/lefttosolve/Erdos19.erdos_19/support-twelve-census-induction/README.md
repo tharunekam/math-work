@@ -21,4 +21,8 @@ Use the Linux Lean 4.33.1 release from compiler commit `819816b2e0a3bf405af45ae5
 python sources/replay-census-closure.py /path/to/lean-4.33.1-linux/bin/lean sources evidence --depth 4 --source-commit 65e2d1c718a1a2668b49cd9da49aab4afbaeb559
 ```
 
-The first native run accepted all 85 generated modules, including the final induction theorem. The open Erdős 19 problem also requires a coloring argument and coverage beyond these four geometric layers.
+The archive includes the exact 103 Lean files, the compiler version, commands, stdout, stderr, exit codes and a SHA-256 manifest. The 18 structural modules rebuilt in a fresh directory produced byte-for-byte the same Lean objects used for the 85 generated checks. The archive records both hashes for every structural object. The 103 modules produced 130 axiom reports. The open Erdős 19 problem also requires a coloring argument and coverage beyond these four geometric layers.
+
+## Finite depth bound
+
+The companion `sources/E19CensusBound.lean` derives the exact loss $2r+3q+7f$, where $r$ counts all large lines, $q$ counts four-point lines and $f$ counts five-point lines. It follows that every legal family has at most eleven large lines. The theorem `E19CensusBound.complete` reduces unrestricted coverage to eleven certified geometric transitions. The first four are discharged here. The companion file has its own four-declaration receipt.
