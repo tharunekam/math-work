@@ -2,8 +2,31 @@
 const {tenFields,gradeField}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {reducePalette}=require('./seven-endpoint-six-distance.cjs');
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
-const {verifyFibers,field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
+const {verifyFibers,field,exactShape}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
 
+function forbiddenShape(points, norms, add, sub, mul, isZero) {
+  const n=points.length;
+  const det=(x,y,u,v)=>sub(mul(x,v),mul(y,u));
+  for(let a=0;a<n;a++){
+    const x=points.map(v=>sub(v[0],points[a][0]));
+    const y=points.map(v=>sub(v[1],points[a][1]));
+    const z=norms.map(v=>sub(v,norms[a]));
+    for(let b=a+1;b<n;b++){
+      const line=[];for(let j=0;j<n;j++)if(isZero(det(x[b],y[b],x[j],y[j])))line.push(j);
+      if(line.length>=6)return {obstruction:'six collinear in fourteen',sites:line};
+      for(let c=b+1;c<n;c++){
+        const xy=det(x[b],y[b],x[c],y[c]);if(isZero(xy))continue;
+        const yz=det(y[b],z[b],y[c],z[c]),xz=det(x[b],z[b],x[c],z[c]),circle=[];
+        for(let j=0;j<n;j++){
+          const value=add(sub(mul(xy,z[j]),mul(xz,y[j])),mul(yz,x[j]));
+          if(isZero(value))circle.push(j);
+        }
+        if(circle.length>=7)return {obstruction:'seven concyclic in fourteen',sites:circle};
+      }
+    }
+  }
+  return null;
+}
 function higherClique(pattern,record) {
   const K=field(record.f),labels=record.lengths.map(x=>K.coefficients(x));
   if(labels.some((x,i)=>K.isZero(x)||labels.slice(0,i).some(y=>K.eq(x,y))))return {empty:'coincident palette'};
@@ -15,6 +38,13 @@ function higherClique(pattern,record) {
       if(error.message==='bad Gram placement')return {empty:'nonplanar Gram palette'};
       if(!/degenerate template|singular modular/.test(error.message))throw error;
       prime+=100;continue;
+    }
+    const residue=forbiddenShape(c.pins,c.pins.map(x=>c.dist(x,c.pins[0])),c.F.plus,c.F.minus,c.F.times,x=>x===0);
+    if(residue){
+      let shape;
+      try {shape=exactShape(pattern,record,c.basis);} catch(error) {if(error.message==='exact placement disagrees')return {empty:error.message};throw error;}
+      const exact=forbiddenShape(shape.pins,shape.D[0],shape.K.add,shape.K.sub,shape.K.mul,shape.K.isZero);
+      if(exact)return {empty:exact.obstruction,sites:exact.sites};
     }
     let proof;
     try{proof=verifyFibers(pattern,record,c,true);}
@@ -58,5 +88,5 @@ function gradeNine(word){
     return atFourteen.witness?{f,atFourteen,atNineteen:gradeField(pattern,rec,1)}:{f,atFourteen};});
   return {word,rounds:h.rounds,rank:h.rank,polynomial:h.spec.f,grades};
 }
-module.exports={higherClique,gradeNine};
+module.exports={higherClique,gradeNine,forbiddenShape};
 if(require.main===module)console.log(JSON.stringify(gradeNine(process.argv[2])));
