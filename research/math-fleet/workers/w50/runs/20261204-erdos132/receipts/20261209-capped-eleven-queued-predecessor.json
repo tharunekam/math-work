@@ -1,5 +1,5 @@
 {
-  "recordedAtUtc": "2026-12-09T10:51:41.135Z",
+  "recordedAtUtc": "2026-12-09T11:00:20.413Z",
   "scope": "Owned capped-eleven and twelve-site native workflow concurrency recovery",
   "workflow": ".github/workflows/w50-capped-eleven-native-closure.yml",
   "concurrencyGroup": "w50-complete-capped-eleven",
@@ -57,7 +57,8 @@
     "from": "cancel-in-progress: false",
     "to": "cancel-in-progress: true",
     "downstreamCondition": "!cancelled()",
-    "activePredecessorJobsAtInspection": 0
+    "activePredecessorJobsAtInspection": 0,
+    "commit": "70c2ce0cec788e854e784606da61e52139521502"
   },
   "otherCurrentPolicies": {
     "uncappedEleven": {
@@ -69,5 +70,98 @@
       "cancelInProgress": true
     }
   },
-  "result": "Pending dispatch of the repaired concurrency policy"
+  "result": "The old failed predecessor and its queued root jobs are cancelled. The corrected current source has a new pending run with render and basis jobs registered.",
+  "confirmedResult": {
+    "predecessor": {
+      "id": 48101838895,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head": "ba58792d81da6a8272dd588e7e9c46957e62bf2d",
+      "updated": "2026-12-09T10:51:47Z",
+      "jobs": [
+        {
+          "id": 147602946117,
+          "name": "render",
+          "status": "completed",
+          "conclusion": "success",
+          "started": "2026-12-08T23:08:08Z",
+          "completed": "2026-12-08T23:08:36Z"
+        },
+        {
+          "id": 147602946477,
+          "name": "basis",
+          "status": "completed",
+          "conclusion": "failure",
+          "started": "2026-12-09T02:47:42Z",
+          "completed": "2026-12-09T05:09:52Z"
+        },
+        {
+          "id": 148064157774,
+          "name": "roots (0)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started": "2026-12-09T05:09:53Z",
+          "completed": "2026-12-09T10:51:46Z"
+        },
+        {
+          "id": 148064157778,
+          "name": "roots (1)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started": "2026-12-09T05:09:53Z",
+          "completed": "2026-12-09T10:51:46Z"
+        },
+        {
+          "id": 148064157803,
+          "name": "roots (2)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started": "2026-12-09T05:09:53Z",
+          "completed": "2026-12-09T10:51:46Z"
+        },
+        {
+          "id": 148238845432,
+          "name": "final",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started": "2026-12-09T10:51:47Z",
+          "completed": "2026-12-09T10:51:46Z"
+        }
+      ]
+    },
+    "supersededPending": {
+      "id": 48256830287,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head": "c711312ecd538c69e3638c9eb289f66d309773ba",
+      "updated": "2026-12-09T10:51:47Z",
+      "jobs": []
+    },
+    "current": {
+      "id": 48285470519,
+      "status": "pending",
+      "conclusion": null,
+      "head": "70c2ce0cec788e854e784606da61e52139521502",
+      "updated": "2026-12-09T10:51:48Z",
+      "jobs": [
+        {
+          "id": 148238848393,
+          "name": "render",
+          "status": "queued",
+          "conclusion": null,
+          "started": "2026-12-09T10:51:47Z",
+          "completed": null
+        },
+        {
+          "id": 148238848729,
+          "name": "basis",
+          "status": "queued",
+          "conclusion": null,
+          "started": "2026-12-09T10:51:47Z",
+          "completed": null
+        }
+      ]
+    },
+    "retainedPartialArtifact": 16250169773
+  }
 }
