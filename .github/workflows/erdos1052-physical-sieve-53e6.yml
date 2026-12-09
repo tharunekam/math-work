@@ -1,0 +1,117 @@
+name: Check the level-18 cofactor bound against the registered reduction
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/SeedSuccessorSieveRules53e6.lean'
+      - 'lemmas/SeedSieveData53e6.lean'
+      - 'lemmas/SeedSieveCert53e6.lean'
+      - 'lemmas/SeedSuccessorSieve53e6.lean'
+      - 'lemmas/SeedSieveGcd53E6.lean'
+      - 'lemmas/SeedSieveResidueCover53e6.lean'
+      - 'lemmas/SeedSuccessorSieveRange53e6.lean'
+      - 'lemmas/Level18ProductLaws.lean'
+      - 'lemmas/Level18Physical.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedResidues.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedExponent.lean'
+      - 'verification/erdos1052/level18-seed/stage2/SeedOrder.lean'
+      - 'verification/erdos1052/level18-seed/stage2/ResidualCofactor.lean'
+      - 'research/math-fleet/workers/w154/valuation53/Repeated53Levels.lean'
+      - 'research/math-fleet/workers/w154/valuation53/UnitaryOrdinaryPaths.lean'
+      - 'verification/erdos1052/level18-seed/physical-sieve-53e6/verify.py'
+      - '.github/workflows/erdos1052-physical-sieve-53e6.yml'
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      MODULE: OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/SeedSuccessorSieveRules53e6.lean
+            /lemmas/SeedSieveData53e6.lean
+            /lemmas/SeedSieveCert53e6.lean
+            /lemmas/SeedSuccessorSieve53e6.lean
+            /lemmas/SeedSieveGcd53E6.lean
+            /lemmas/SeedSieveResidueCover53e6.lean
+            /lemmas/SeedSuccessorSieveRange53e6.lean
+            /lemmas/Level18ProductLaws.lean
+            /lemmas/Level18Physical.lean
+            /verification/erdos1052/level18-seed/stage2/SeedResidues.lean
+            /verification/erdos1052/level18-seed/stage2/SeedExponent.lean
+            /verification/erdos1052/level18-seed/stage2/SeedOrder.lean
+            /verification/erdos1052/level18-seed/stage2/ResidualCofactor.lean
+            /research/math-fleet/workers/w154/valuation53/Repeated53Levels.lean
+            /research/math-fleet/workers/w154/valuation53/UnitaryOrdinaryPaths.lean
+            /verification/erdos1052/level18-seed/physical-sieve-53e6/verify.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d554da95a30acea5ab7c52a4c101982eb0537797
+          path: canonical
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+          persist-credentials: false
+      - name: Restore the pinned environment
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Stage and compile the original registered dependencies
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          for lib in OMAStatements OMAReductions; do
+            mkdir -p "$lib"
+            cat >> lakefile.toml <<TOML
+
+          [[lean_lib]]
+          name = "$lib"
+          globs = ["$lib.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          done
+          lean --run ../canonical/tools/oma_stage.lean "$GITHUB_WORKSPACE/canonical" "$MODULE" --git
+          lake build "$MODULE"
+      - name: Compile, replay and audit the physical cofactor theorems
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 "$GITHUB_WORKSPACE/evidence/verification/erdos1052/level18-seed/physical-sieve-53e6/verify.py"
+      - name: Preserve commands, source hashes, compiler and kernel logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: level18-cofactor-physical-verdict
+          path: physical-receipts/
+          if-no-files-found: warn
