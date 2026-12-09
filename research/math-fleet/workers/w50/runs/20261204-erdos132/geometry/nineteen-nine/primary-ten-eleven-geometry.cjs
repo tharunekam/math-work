@@ -1,0 +1,60 @@
+'use strict';
+const {graphOrbits}=require('./diameter-blocks.cjs');
+const {gradeFor}=require('./primary-accelerated-base.cjs');
+const {nineQuartetTable}=require('./small-secondary-endpoints.cjs');
+const {gram}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
+const {exactPaletteSupport}=require('./exact-subset-palette-matching.cjs');
+const {directionSystem}=require('./diameter-direction-chords.cjs');
+const {convexLengthCones}=require('./convex-length-cones.cjs');
+const {arbitraryPriority}=require('./primary-diameter-shell.cjs');
+
+function board(n,i){
+ if(n!==10&&n!==11)throw Error('ten or eleven endpoints required');
+ const D=n===11?Array.from({length:11},(_,j)=>[j,(j+5)%11].sort((a,b)=>a-b)):graphOrbits(10,9,11)[i];
+ if(n===10&&![194,198].includes(i))throw Error('not a surviving diagram');
+ const idx=Array.from({length:n},()=>Array(n).fill(-1)),old=Array(n).fill(0),pairs=[],H=[];
+ for(const [a,b] of D){old[a]|=1<<b;old[b]|=1<<a;}
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){idx[a][b]=idx[b][a]=pairs.length;pairs.push([a,b]);}
+ const sides=Array.from({length:n},(_,a)=>{
+  const far=Array.from({length:n-1},(_,j)=>(a+j+1)%n).filter(b=>(old[a]>>b)&1);
+  return (1<<((far[0]+n-1)%n))|(1<<((far[far.length-1]+1)%n));
+ });
+ for(const [a,b]of pairs)if(!((old[a]>>b)&1)&&(sides[a]>>b&1)&&(sides[b]>>a&1))H.push(idx[a][b]);
+ const base=gradeFor(n,D,nineQuartetTable(gram)),support=exactPaletteSupport(n);
+ const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10),order=arbitraryPriority(n,D);
+ function seed(mask){
+  if(mask<0||mask>=2**H.length)throw Error('bad penultimate mask');
+  const d=pairs.map(()=>127);D.forEach(([a,b])=>d[idx[a][b]]=256);
+  H.forEach((e,j)=>{if(mask>>j&1)d[e]=128;});return d;
+ }
+ function grade(input){
+  let seed=input;
+  for(;;){
+   const r=base({m:n,w:D,seed});if(!r.ok)return r;
+   const p=support(r.domains);if(!p.ok)return p;
+   if(p.changed){seed=r.domains;continue;}
+   const a=angles.test(r.domains);if(!a.ok)return a;
+   const c=cones.run(r.domains);if(!c.ok)return c;
+   return r;
+  }
+ }
+ function advance(state,budget){
+  const limit=state.nodes+budget;
+  while(state.frontier.length&&state.nodes<limit){
+   state.nodes++;
+   const r=grade(state.frontier.pop());
+   if(!r.ok){state.leaves[r.rule]=(state.leaves[r.rule]||0)+1;continue;}
+   let pick=-1,width=100;
+   for(const e of order){const mask=r.domains[e];let cnt=0;for(let m=mask;m;m&=m-1)cnt++;if(cnt>1&&cnt<width){pick=e;width=cnt;}}
+   if(pick<0){state.words.push(r.domains.map(v=>32-Math.clz32(v)).join(''));continue;}
+   state.expanded++;
+   for(let m=r.domains[pick];m;m&=m-1){const d=r.domains.slice();d[pick]=m&-m;state.frontier.push(d);state.spawned++;}
+  }
+  if(state.nodes+state.frontier.length!==state.initial+state.spawned)throw Error('branch count mismatch');
+  if(state.nodes!==state.expanded+state.words.length+Object.values(state.leaves).reduce((a,b)=>a+b,0))throw Error('node count mismatch');
+  return state;
+ }
+ function start(masks){return {n,i,initial:masks.length,nodes:0,expanded:0,spawned:0,frontier:masks.map(seed),leaves:{},words:[]};}
+ return {D,H,start,seed,grade,advance};
+}
+module.exports={board};
