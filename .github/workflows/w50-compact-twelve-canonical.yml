@@ -17,6 +17,11 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
+      - name: Preserve exact source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Check out the pinned W50 geometry sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,9 +31,6 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/lines
-      - name: Enable the long project paths used by Mathlib
-        shell: pwsh
-        run: git config --global core.longpaths true
       - name: Check out the exact catalogue environment
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -86,6 +88,11 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
+      - name: Preserve exact source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Check out the pinned W50 geometry sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -95,9 +102,6 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/lines
-      - name: Enable the long project paths used by Mathlib
-        shell: pwsh
-        run: git config --global core.longpaths true
       - name: Check out the exact catalogue environment
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
