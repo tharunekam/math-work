@@ -71,6 +71,46 @@ jobs:
           $bin = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin'
           $bin | Out-File -FilePath $env:GITHUB_PATH -Append
           & (Join-Path $bin 'lean.exe') --version
+      - name: Preserve the official Linux compiler for independent native verification
+        id: portable_linux
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $portable = Join-Path $env:RUNNER_TEMP 'portable-linux-compiler'
+          New-Item -ItemType Directory -Force $portable | Out-Null
+          $archive = Join-Path $portable 'lean-4.33.1-linux.tar.zst'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expected = '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne $expected) { throw 'Linux compiler archive digest mismatch' }
+          if ((Get-Item $archive).Length -ne 570405234) { throw 'Linux compiler archive size mismatch' }
+          "$expected  lean-4.33.1-linux.tar.zst" | Set-Content -Encoding utf8NoBOM (Join-Path $portable 'SHA256SUMS')
+          @{
+            repository = 'leanprover/lean4'
+            release = 'v4.33.1'
+            release_id = 374370376
+            asset_id = 523687465
+            lean_commit = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+            sha256 = $expected
+            bytes = 570405234
+            architecture = 'linux-x86_64'
+            workflow_commit = $env:GITHUB_SHA
+          } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM (Join-Path $portable 'provenance.json')
+      - name: Upload the checksum-verified Linux compiler
+        id: portable_linux_upload
+        if: steps.portable_linux.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-uncapped-stock-lean-linux-x86_64-${{ github.run_id }}
+          path: ${{ runner.temp }}/portable-linux-compiler
+          compression-level: 0
+          retention-days: 30
+      - name: Release the uploaded Linux archive staging space
+        if: steps.portable_linux_upload.outcome == 'success'
+        shell: pwsh
+        run: Remove-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'portable-linux-compiler/lean-4.33.1-linux.tar.zst')
       - name: Load the pinned Mathlib build
         shell: pwsh
         working-directory: formal
