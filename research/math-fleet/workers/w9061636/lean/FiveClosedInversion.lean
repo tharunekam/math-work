@@ -66,7 +66,7 @@ theorem inversion_curve_constant (a : k) :
   simp [inversionCurveMap, evaluateDoubleCover, evalPoint, doubleCoverMap, constantMap]
 
 theorem inversion_curve_injective : Function.Injective (inversionCurveMap k) := by
-  letI : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
+  let : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
   have original : Transcendental k (closedX k) :=
     fraction_abscissa_transcendental (F := ClosedFunctionField k)
       (branchPolynomial (0 : k))

@@ -38,14 +38,14 @@ def curveSubst {k : Type*} [Field k] (c : k) (g e : k[X])
 private theorem five_shift_branch {k : Type*} [Field k] [CharP k 5]
     (c t : k) (ht : t^5=t) :
     (branchPolynomial c).comp (X+C t)=(1:k[X])^2*branchPolynomial c := by
-  letI : CharP k[X] 5 := charP_of_injective_ringHom Polynomial.C_injective 5
+  have : CharP k[X] 5 := charP_of_injective_ringHom Polynomial.C_injective 5
   simp [branchPolynomial,add_pow_char,←map_pow,ht]
   <;> ring
 
 private theorem five_reflect_branch {k : Type*} [Field k] [CharP k 5]
     (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) :
     (branchPolynomial c).comp (C r-X)=(C i)^2*branchPolynomial c := by
-  letI : CharP k[X] 5 := charP_of_injective_ringHom Polynomial.C_injective 5
+  have : CharP k[X] 5 := charP_of_injective_ringHom Polynomial.C_injective 5
   have hr' := congrArg (Polynomial.C : k→+*k[X]) hr
   simp only [map_sub,map_mul,map_pow,map_neg,map_ofNat] at hr'
   rw [←map_pow,hi,map_neg,map_one]

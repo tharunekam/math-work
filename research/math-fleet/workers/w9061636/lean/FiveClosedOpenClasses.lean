@@ -57,7 +57,7 @@ instance closedCurveAlgebra : Algebra (CurveRing (0 : k)) (closedOpen k) :=
 instance closedOpenLocalization :
     IsLocalization.Away (fibreY (0 : k)) (closedOpen k) := by
   let A := Localization.Away (fibreY (0 : k))
-  letI : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
+  let : Algebra k (ClosedFunctionField k) := (closedConstants k).toAlgebra
   have transcendental : Transcendental k (closedX k) :=
     fraction_abscissa_transcendental (F := ClosedFunctionField k)
       (branchPolynomial (0 : k))
@@ -82,7 +82,7 @@ instance closedOpenLocalization :
 variable [CharP k 5] [IsAlgClosed k]
 
 instance closedOpenDedekind : IsDedekindDomain (closedOpen k) := by
-  letI := geometric_curve_dedekind (0 : k)
+  have := geometric_curve_dedekind (0 : k)
   have nonzero : fibreY (0 : k) ≠ 0 := by
     simpa using fibreY_ne_constant (0 : k) (0 : k)
   apply IsLocalization.isDedekindDomain (CurveRing (0 : k))
@@ -93,8 +93,8 @@ instance closedOpenDedekind : IsDedekindDomain (closedOpen k) := by
 /-- Every class of the actual common open extends a class of the closed affine model. -/
 theorem closed_class_extension_surjective :
     Function.Surjective (classMap (closedCurveMap k) (closed_curve_map_injective k)) := by
-  letI := geometric_curve_dedekind (0 : k)
-  letI : Module.IsTorsionFree (CurveRing (0 : k)) (closedOpen k) :=
+  have := geometric_curve_dedekind (0 : k)
+  have : Module.IsTorsionFree (CurveRing (0 : k)) (closedOpen k) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (closed_curve_map_injective k)
   exact LocalizedTorsion.extension_surjective (CurveRing (0 : k)) (closedOpen k)
     (Submonoid.powers (fibreY (0 : k)))

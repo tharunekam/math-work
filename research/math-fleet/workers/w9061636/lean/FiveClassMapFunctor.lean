@@ -21,8 +21,8 @@ theorem classMap_integral {R S : Type*} [CommRing R] [CommRing S]
       ClassGroup.mk0 ⟨I.val.map f, mem_nonZeroDivisors_iff_ne_zero.mpr
         ((Ideal.map_eq_bot_iff_of_injective injective).not.mpr
           (mem_nonZeroDivisors_iff_ne_zero.mp I.property))⟩ := by
-  letI : Algebra R S := f.toAlgebra
-  letI : Module.IsTorsionFree R S :=
+  let : Algebra R S := f.toAlgebra
+  have : Module.IsTorsionFree R S :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr injective
   exact ClassGroup.extendedHom_mk0 R S I
 
