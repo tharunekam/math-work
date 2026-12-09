@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-09T00:46:00Z",
+    "updated_at": "2026-12-09T00:52:35Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -275,11 +275,11 @@
       "conditional_source": "bd64c0e8f4fd96ce4cd3eee292d073bd4c146509",
       "claim": "Verified formal reduction of the general finite 28-edge four-colourability lower bound to the explicit PositiveNine attachment predicate.",
       "nine_core_count": 14664,
-      "native_full_catalogue_verified": true,
+      "native_full_catalogue_verified": false,
       "positive_coverage_packet": "eb771b4ba523595ca44e7d6746f02a1a479952ce",
       "fresh_independent_replay": "302f65e7ca9a77b1c1062fdd40e39499167b7954",
       "computational_lower_verified": true,
-      "remaining": "Numerical all_cores theorem verified; final graph composition including coverage completeness and PositiveNine discharge remains.",
+      "remaining": "Numerical theorem joined and graph bridge passed; final coverage completeness and ordinary-import finite minima theorem still unverified. Do not duplicate active native queue.",
       "positive_integer_packet": "4a75bdc6ce73b147fb20598548d2a64596effb4d",
       "positive_integer_archive_sha256": "ded6bafc4aab40e0c04449c315a7d04e614efbdf147382795dcec22cdc5e5c36",
       "positive_certificate_statistics": {
@@ -341,7 +341,7 @@
         "compiler": "Lean 4.37.0-rc2",
         "passed": true,
         "theorem": "W868.NineMasks.positive_nine_of_catalogue",
-        "remaining_hypotheses": "The complete coverage table and all numerical representative certificates still require kernel replay.",
+        "remaining_hypotheses": "Numerical all_cores now verified; coverage completeness still required.",
         "native_replay": {
           "status": "PASSED",
           "run": 48023457541,
@@ -358,7 +358,7 @@
           "axiom_audits": 55,
           "log_sha256": "4b9c241eaa2520ac206609522a216d8ce10e09d05be14fded874411d1af32171",
           "log_bytes": 179715,
-          "archive_independently_extracted": false,
+          "archive_independently_extracted": true,
           "scope": "Conditional graph reduction; neither catalogue completeness, mixed numeric join, final finite composition nor infinite root follows from this job alone.",
           "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147330075231.log",
           "audit": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147330075231-audit.json"
@@ -589,6 +589,58 @@
         "scope": "Numerical catalogue theorem alone; final finite graph composition still required.",
         "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974.log",
         "audit": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147676124974-audit.json"
+      },
+      "numeric_all_cores_verified": true,
+      "coverage_complete_verified": false,
+      "cross_artifact_audit": {
+        "status": "MATCHED",
+        "graph_artifact": 16227053726,
+        "graph_sha256": "bb30438c320bbaee3fb56ae6150abffa687710a4f9f6abf1da68bca983e9298b",
+        "graph_run": 48023457541,
+        "graph_job": 147330075231,
+        "graph_head": "b618b5d73aa4780e926809291b9c60930f4dab9a",
+        "numeric_artifact": 16235580736,
+        "numeric_sha256": "84aaa4071117048c7023a4f961dd35cb703e2f0a26d4cda62539b02367a8a0a9",
+        "numeric_run": 48122369359,
+        "numeric_job": 147676124974,
+        "numeric_head": "d54626e780a0da43ac3f093b49b5f2edb11a2550",
+        "archive_crc_pass": true,
+        "graph_archive_entries": 158,
+        "graph_modules": 25,
+        "graph_source_sha256_matches": 25,
+        "graph_stdout_sha256_matches": 25,
+        "graph_compiled_artifact_sha256_matches": 52,
+        "graph_allowed_axiom_audits": 55,
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "graph_platform": "Linux aarch64",
+        "numeric_platform": "macOS x86_64",
+        "shared_modules": [
+          "W868Draft.CoverSearchSound",
+          "W868Draft.SevenFamilyCert",
+          "W868Draft.CountedCoverSearch",
+          "W868Draft.SevenCatalogueStep",
+          "W868Draft.NineCatalogue",
+          "W868Draft.WeightedCoverCore",
+          "W868Draft.CountedCoverLeaves",
+          "W868Draft.NineMaskSemantics"
+        ],
+        "shared_source_sha256_matches": 8,
+        "shared_object_sha256_matches": 32,
+        "shared_object_suffixes": [
+          ".olean",
+          ".olean.private",
+          ".olean.server",
+          ".ir"
+        ],
+        "scope": "Actual independently downloaded ZIPs; all shared module objects are byte-identical by SHA256. Numeric producer source and object hashes taken from authenticated-inputs.json in verified join artifact. No new Lean invocation or mixed full graph/numeric import claimed.",
+        "remaining": "Complete coverage through orders 0–9, final ordinary-import composition under pinned Mathlib, and clean axiom audits. 87,680 order-eight and 1,646,336 order-nine extension transitions in the coverage domain; only verified receipts count.",
+        "path": "research/lefttosolve/Erdos595.erdos_595/w868/native/graph-numeric-cross-artifact-audit-20261209.json"
+      },
+      "final_minima_draft": {
+        "path": "research/lefttosolve/Erdos595.erdos_595/w868/native/FiniteMinimaJoinDraft.lean",
+        "status": "UNCHECKED_DRAFT",
+        "coverage_complete": false
       }
     },
     "local_home_conflicts": {
@@ -4150,6 +4202,52 @@
       "path": "research/lefttosolve/Erdos595.erdos_595/w868/RobustBipartiteLinkSupports.md",
       "status": "WRITTEN_ZFC_NOT_LEAN_VERIFIED",
       "result": "Centre-conflict graph localization plus elementary Erdős–Hajnal countable-colouring lemma gives exact robust finite or K_{t,aleph1} support peeling, vertex-dependent finite blocker budgets, finite monochromatic core via compactness for finite targets only; projective-plane incidence example strictly improves unblocked clique-minor tests.",
+      "root_verified": false
+    },
+    "simultaneous_edge_centred_bipartite_core": {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/EdgeCentredSimultaneousBipartiteCore.md",
+      "status": "WRITTEN_NOT_FORMALIZED",
+      "scope": "Exact transfinite peeling equivalence: every surviving edge has infinitely many robust pages for each finite-blocker K_{t,aleph1} test simultaneously; removed edges coverable via edge-class partition and minimum-stage spoke survival.",
+      "root_verified": false,
+      "independent_review": false
+    },
+    "latest_reconciliation_0052": {
+      "observed_at": "2026-12-09T00:52:35Z",
+      "canonical_main": "0921f9aeed60632200fe68df3e979899141fa2d4",
+      "root_file": "HTTP 404",
+      "root_site": "open, exact positive statement, $250",
+      "coin_PR": {
+        "number": 193210,
+        "head": "bd332363295700b0587aa050c96aaf824f571b6c",
+        "state": "open",
+        "merged": false,
+        "review_count": 0
+      },
+      "erdos13_PR": {
+        "number": 218838,
+        "head": "6697433655b00e19ac62dab515badeaa2d43c37c",
+        "state": "open",
+        "merged": false,
+        "review_count": 0
+      },
+      "earlier_landing": {
+        "number": 181887,
+        "merge": "e8ea24c658ff01e6e167abee280293b4267113a3",
+        "compare_status": "ahead",
+        "behind_by": 0,
+        "merge_base": "e8ea24c658ff01e6e167abee280293b4267113a3",
+        "proof_blob_at_current_main": "6877ff48201d8aa76385eb67ef2a861c67f6e022",
+        "prior_expected_blob": "6877ff48201d8aa76385eb67ef2a861c67f6e022",
+        "match": true
+      },
+      "source_pins": {
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "source_blob": "f3ba298fc9ad2a2d8d0d1f767e5449d574627ca8",
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "public_credit": "Fresh profile unavailable; prior observation 626 points / 141 proofs not reasserted as fresh.",
+      "signed_priority": "unavailable",
       "root_verified": false
     }
   },
