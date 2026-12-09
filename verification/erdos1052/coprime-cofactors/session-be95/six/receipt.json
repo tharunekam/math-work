@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "BinarySixConsecutiveAudit.lean": "ea3eb661bf96389eacb5d8f839d5fc55377417080425f89f2c7a677c63ca3fe4",
+    "BinarySixConsecutive.lean": "70275c17e0dcdb8c2d824745a8bed96c9e142f8030bf8cd23bf53194330ae607"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.093,
+      "peak_rss_kib": 87856
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BinarySixConsecutive.olean",
+        "BinarySixConsecutive.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.783,
+      "peak_rss_kib": 501804
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "BinarySixConsecutive"
+      ],
+      "exit": 0,
+      "stdout": "replaying BinarySixConsecutive\n",
+      "stderr": "",
+      "seconds": 4.761,
+      "peak_rss_kib": 501804
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "BinarySixConsecutiveAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'BinarySixConsecutive.six_covered' depends on axioms: [propext]\n'BinarySixConsecutive.seven_has_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.449,
+      "peak_rss_kib": 501804
+    }
+  ]
+}
