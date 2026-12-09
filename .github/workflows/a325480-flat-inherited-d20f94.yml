@@ -1,0 +1,79 @@
+name: Reproduce flat A325480 inherited proof plans
+on:
+  push:
+    branches: [verification/oeis-a325480-bounded-inherited-d20f94]
+    paths:
+      - .github/workflows/a325480-flat-inherited-d20f94.yml
+      - research/oeis-a325480/inherited-tables-d20f94/flat/**
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 330
+    steps:
+      - name: Read the flat proof generator and replay driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/oeis-a325480/inherited-tables-d20f94
+          path: driver
+      - name: Read the original arithmetic and proof archive
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6b74b5e3c7c09f3e1ca641043cdd518eb33cb97a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+            /research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+          path: original
+      - name: Rebuild and compare both complete modular source trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C original rev-parse HEAD)" = 6b74b5e3c7c09f3e1ca641043cdd518eb33cb97a
+          archive=original/research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+          words=original/research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+          python3 -I driver/research/oeis-a325480/inherited-tables-d20f94/flat/verify.py generate "$archive" "$words" "$GITHUB_WORKSPACE/result"
+      - name: Retain both complete source presentations and inventories
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-flat-sources-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/coarse/
+            result/fine/
+            result/original/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Install the authenticated Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          pkg=lean-4.33.1-linux_aarch64
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay the coarse modular proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I driver/research/oeis-a325480/inherited-tables-d20f94/flat/verify.py replay coarse "$GITHUB_WORKSPACE/result"
+      - name: Retain module objects, receipts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-flat-coarse-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/objects-coarse/receipt.json
+            result/objects-coarse/*.log
+            result/objects-coarse/*.olean
+          if-no-files-found: warn
+          retention-days: 30
