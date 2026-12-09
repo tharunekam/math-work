@@ -1,0 +1,78 @@
+name: Check midpoint regular-fiber rigidity
+on:
+  push:
+    branches: [swarm/problem-arxiv-2609.07551]
+    paths:
+      - .github/workflows/midpoint-regular-fiber.yml
+      - research/midpoint-rigidity/quartic-regularity/RegularFiberRigidity.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/midpoint-rigidity/quartic-regularity
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile and replay both analytic results using the pinned kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/check.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/exit"' EXIT
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C evidence rev-parse HEAD
+          git -C formal rev-parse HEAD
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          result="$GITHUB_WORKSPACE/results"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib.Analysis.Calculus.MeanValue
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp ../evidence/research/midpoint-rigidity/quartic-regularity/RegularFiberRigidity.lean .
+          cat > AuditRegularFiberRigidity.lean <<'LEAN'
+          import RegularFiberRigidity
+
+          /-! Named axiom audit of the two regular-fiber constancy criteria. -/
+
+          #print axioms MidpointRegularFiber.constant_of_regular_value
+          #print axioms MidpointRegularFiber.constant_of_injective_symbol
+          LEAN
+          sha256sum RegularFiberRigidity.lean AuditRegularFiberRigidity.lean | tee "$result/sources.sha256"
+          cp {RegularFiberRigidity,AuditRegularFiberRigidity}.lean "$result"
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          set -x
+          lean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean
+          lean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean | tee "$result/axiom.log"
+          python3 - "$result/axiom.log" <<'PY'
+          import pathlib, re, sys
+          report = pathlib.Path(sys.argv[1]).read_text()
+          for theorem in ("constant_of_regular_value", "constant_of_injective_symbol"):
+              tag = "'MidpointRegularFiber." + theorem + "' depends on axioms: "
+              hit = re.search(re.escape(tag) + r"\[([^\]]*)\]", report)
+              assert hit and set(hit[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, report
+          PY
+          leanchecker -v RegularFiberRigidity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: midpoint-regular-fiber-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
