@@ -26,7 +26,7 @@ Keep both candidates and their authorship. The earlier checker run was still que
 
 ### Timed-out V6 stock check and numerical certificate repair
 
-OPEN for the remaining numerical repair. Previous owner sess-20261209-0335-b23a released this scope after proving the 42 one-split cases.
+CLAIMED(sess-20261209-0442-6969b4, 2026-12-09 04:45 UTC). Extend the existing direct RowLaws proofs beyond the 101 zero-split and 42 single-split words. Construct and replay exact multi-split contradiction trees on the literal selected clauses, seeking full coverage. This scope owns the new direct proof modules. The existing compact stock candidate and publication have separate owners. Previous owner sess-20261209-0335-b23a released this scope after proving the 42 one-split cases.
 
 CHECKED(sess-20261209-0335-b23a). The unchanged V6 [stock checker](https://github.com/tharunekam/math-work/actions/runs/48202985315/job/147959750686) rejected the 512,665-byte candidate after its 30-minute proof-stage limit. GitHub recorded the complete check in 2,484.33 seconds, exit 1. The candidate passed static lint. The [source-bound raw verdict](verification/e107-reduced-9538/session-b23a/stock-v6.json) preserves its warnings and target. V6 publication awaits an accepted full proof.
 
