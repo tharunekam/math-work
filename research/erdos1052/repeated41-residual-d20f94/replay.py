@@ -24,7 +24,12 @@ PROJECT = ['Repeated41Tail1979D20', 'Repeated41TailFactor1979D20',
            'Repeated41TailInterval3000D20', 'Repeated41TailTwoGapsD20',
            'Repeated41TailResidualSquaresD20', 'Repeated41TailHalfPrimeD20',
            'Repeated41TailWingArithmeticD20', 'Repeated41TailWingPrimeSupportD20',
-           'Repeated41TailMixedCofactorsD20', 'Repeated41TailMixedSupportD20']
+           'Repeated41TailMixedCofactorsD20', 'Repeated41TailMixedSupportD20',
+           'Repeated41TailRootOrderD20', 'Repeated41TailOrdinaryOrderD20',
+           'Repeated41TailRootScanD20', 'Repeated41TailOrdinaryScanD20',
+           'Repeated41TailPrimeThresholdD20', 'Repeated41TailMixedScanD20',
+           'Repeated41TailMixedRootOrderD20', 'Repeated41TailTwoPrimitivePrimesD20',
+           'Repeated41TailMixedOrdinaryScanD20', 'Repeated41TailTrillionPrimesD20']
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
@@ -35,7 +40,7 @@ def digest(data):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('swarm_checkout', type=Path, help='math-work checkout with the pinned swarm commit')
-    parser.add_argument('sources', type=Path, help='directory with the twelve research sources')
+    parser.add_argument('sources', type=Path, help='directory containing the research modules')
     parser.add_argument('build', type=Path, help='fresh output directory')
     parser.add_argument('mathlib_checkout', type=Path, help='checkout supplying the Mathlib build on LEAN_PATH')
     args = parser.parse_args()
@@ -102,12 +107,13 @@ def main():
             raise SystemExit(result.returncode)
         if module in PROJECT and kind == 'compiler':
             for decl in re.findall(r'^#print axioms (\S+)\s*$', source.decode(), re.M):
-                match = re.search(r"'" + re.escape(decl) + r"' depends on axioms: \[([^\]]+)\]", output)
-                free = f"'{decl}' does not depend on any axioms" in output.splitlines()
-                assert match or free, (module, decl, output)
-                names = [] if free else match.group(1).split(', ')
-                assert set(names) <= ALLOWED, decl
-                receipt['axioms'][decl] = names
+                messages = re.findall(r"^'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]+)\])$", output, re.M)
+                relevant = [(name, ax) for name, _, ax in messages if name == decl or name.endswith('.' + decl)]
+                assert len(relevant) == 1, (module, decl, output)
+                name, ax = relevant[0]
+                names = ax.split(', ') if ax else []
+                assert set(names) <= ALLOWED, name
+                receipt['axioms'][name] = names
         print(module, kind, row['exit'], row['seconds'], flush=True)
 
     def compile_module(module):
@@ -125,7 +131,7 @@ def main():
 
     for module in PROJECT:
         compile_module(module)
-    assert len(receipt['axioms']) == 37, list(receipt['axioms'])
+    assert len(receipt['axioms']) == 61, list(receipt['axioms'])
     (build / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 
 
