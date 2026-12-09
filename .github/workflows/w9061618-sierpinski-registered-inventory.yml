@@ -1,0 +1,60 @@
+name: Read canonical Sierpinski targets and original signed parent processing state
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: [.github/workflows/w9061618-sierpinski-registered-inventory.yml]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Sierpinski*.lean
+            /proofs/Sierpinski*.lean
+            /statements/Sierpinski*.lean
+      - name: Record official definitions and live signing state
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime, json, pathlib, re, subprocess, urllib.parse, urllib.request
+          parent = "reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean"
+          leaf = "proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean"
+          signed = "https://lefttosolve.com/api/submissions/785292ff24664d53f154200f"
+          def get(url):
+              request = urllib.request.Request(url, headers={"User-Agent":"math-work-canonical-review","Accept":"application/json"})
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  return json.load(response)
+          tree = subprocess.check_output(["git","ls-tree","-r","--name-only","HEAD"],text=True).splitlines()
+          files = [f for f in tree if "sierpinski" in f.lower() and f.startswith(("reductions/","proofs/","statements/"))]
+          defs = {}
+          for name in files:
+              if not name.startswith("reductions/"): continue
+              code = subprocess.check_output(["git","show","HEAD:"+name],text=True)
+              defs[name] = {m[1]:m[2].strip() for m in re.finditer(r"(?ms)^def (H\d+)\s*:\s*Prop\s*:=\s*(.*?)(?=^\s*\n\s*(?:/|--|def |theorem |private |lemma |namespace |end )|\Z)",code)}
+          query = urllib.parse.urlencode({"view":"earliest","paths":leaf+","+parent})
+          envelope = get(signed)
+          relevant = [r for r in envelope.get("receipts",[]) if r.get("seq")==69084 or r.get("path")==parent]
+          assert len(relevant)==1 and relevant[0]["path"]==parent, relevant
+          result=dict(checked_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),canonical=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),family_files=files,definitions=defs,parent_envelope_url=signed,parent_receipt=relevant[0],envelope_context={k:v for k,v in envelope.items() if k in ("status","id","handle","mode","receivedAt","landing","batch","commit")},signed_inventory=get("https://lefttosolve.com/api/queue?"+query),public_inventory=get("https://lefttosolve.com/api/pending?"+query))
+          pathlib.Path("result").mkdir()
+          pathlib.Path("result/registered-and-signed.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("FIRST PARTY PARENT",json.dumps(relevant[0]))
+          print("SIGNED ORDER",json.dumps(result["signed_inventory"]))
+          print("PUBLIC ORDER",json.dumps(result["public_inventory"]))
+          print("REGISTERED FILES",json.dumps(files))
+          for file, targets in defs.items():
+              print("DEFINITIONS",file,json.dumps(targets))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-registered-signed-${{ github.run_id }}
+          path: result/
