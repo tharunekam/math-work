@@ -1,7 +1,13 @@
-import Init.Data.List.BasicAux
-import Init.Data.List.Lemmas
-import Init.Data.List.Count
-import Init.Data.Bool
+module
+prelude
+public import Init.Data.List.BasicAux
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Nat.Range
+public import Init.Data.List.Count
+public import Init.Data.Bool
+public import Init.Tactics
+@[expose] public section
+noncomputable section
 
 namespace Erdos132.UncappedSevenFinish
 structure Tail where
@@ -19,7 +25,7 @@ inductive Tree where
   | node (g : Group) (left right : Tree) : Tree
 
 def key (a b h : Nat) := (a*131072+b)*5+h
-def Group.key (g : Group) := key g.first g.second g.edgeHue
+def Group.key (g : Group) := Erdos132.UncappedSevenFinish.key g.first g.second g.edgeHue
 def lookup (k : Nat) : Tree → Option Group
   | .empty => none
   | .node g l r => if k=g.key then some g else if k<g.key then lookup k l else lookup k r
@@ -100,3 +106,5 @@ theorem four_deletions {base : List Nat} {t : Tree} (green : graded base t t=tru
     simpa only [allHues,ha,hb,hh] using ok
 end Erdos132.UncappedSevenFinish
 #print axioms Erdos132.UncappedSevenFinish.four_deletions
+
+end
