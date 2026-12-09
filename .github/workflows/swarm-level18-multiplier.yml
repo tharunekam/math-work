@@ -84,7 +84,7 @@ jobs:
               lean -j1 -o "ResearchObjects/$mod.olean" "$mod.lean"
             done
             leanchecker Level18Multiplier
-            printf "%s\n" "import Level18Multiplier" "#print axioms Level18Multiplier.exclusions" > Level18Audit.lean
+            printf "%s\n" "import Level18Multiplier" "/-! Audit the level-18 multiplier exclusion theorem. -/" "#print axioms Level18Multiplier.exclusions" > Level18Audit.lean
             lean -DwarningAsError=true Level18Audit.lean | tee Level18Axioms.txt
           '
           python3 - <<'PY'
