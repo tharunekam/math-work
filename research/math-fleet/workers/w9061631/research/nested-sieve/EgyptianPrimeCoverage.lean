@@ -12,16 +12,16 @@ def TwoTerms (m p : ℕ) : Prop :=
 
 /-- Away from primes dividing the numerator, only the residue minus one
 permits two positive unit fractions when the numerator exceeds two. -/
-theorem two_terms_iff {m p : ℕ} (large : 2<m) (hp : p.Prime) (cop : m.Coprime p) :
+theorem two_terms_iff {m p : ℕ} (large : 2 < m) (hp : p.Prime) (cop : m.Coprime p) :
     TwoTerms m p ↔ m∣p+1 := by
   constructor
   · rintro ⟨x,y,hx,hy,eqn⟩
     have ppos := hp.pos
-    have lx : p<m*x := by
+    have lx : p < m*x := by
       by_contra! small
       have bound := Nat.mul_le_mul_right y small
       nlinarith only [bound,eqn,Nat.mul_pos ppos hx]
-    have ly : p<m*y := by
+    have ly : p < m*y := by
       by_contra! small
       have bound := Nat.mul_le_mul_right x small
       nlinarith only [bound,eqn,Nat.mul_pos ppos hy]

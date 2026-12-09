@@ -115,7 +115,7 @@ private theorem two_five_or_prime {n : ℕ} (hn : 0<n) :
     by_cases special : p=2 ∨ p=5
     · obtain ⟨m,em⟩ := dp
       have lt : m<n := by rcases special with h2|h5 <;> subst p <;> omega
-      have pos : 0<m := Nat.pos_of_dvd_of_pos ⟨p,by rw [em]; ring⟩ hn
+      have pos : 0 < m := Nat.pos_of_dvd_of_pos ⟨p,by rw [em]; ring⟩ hn
       obtain (⟨a,b,eqn⟩|⟨q,hq,dq,q2,q5⟩) := ih m lt pos
       · rcases special with h2|h5
         · exact Or.inl ⟨a+1,b,by rw [em,h2,eqn,pow_succ]; ring⟩

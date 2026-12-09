@@ -54,7 +54,7 @@ theorem ordered_egyptian {n r s t k : ℕ} (hr : 0<r) (hs : 0<s)
   have hk : 0<k := hs.trans sk
   have hx : 0<s*t*k := Nat.mul_pos (Nat.mul_pos hs ht) hk
   obtain ⟨_,hu,_,_,_⟩ := explicit_weight hr hs ht hk identity
-  have kx : k≤s*t*k := by
+  have kx : k ≤ s*t*k := by
     simpa only [Nat.one_mul] using Nat.mul_le_mul_right k (Nat.mul_pos hs ht)
   have kn : k<n := by omega
   have hn : 0<n := hk.trans kn

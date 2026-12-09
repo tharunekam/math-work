@@ -59,7 +59,7 @@ private theorem common_shift (ps : List (Polynomial ℚ)) :
       exact old q mem (d*k)
 
 theorem rational_polynomial_progression (ps : List (Polynomial ℚ)) {m P : ℝ}
-    (hm : 1≤m) (more : (ps.length:ℝ)<m) (hP : 0≤P) :
+    (hm : 1 ≤ m) (more : (ps.length:ℝ) < m) (hP : 0≤P) :
     ∃ D K : ℕ, 0<D ∧ ∀ k : ℕ, K<k → D∣k → ¬rationalHits ps m P k := by
   by_cases whole : ∀q∈ps, ∃z : ℤ, q.eval 0=z
   · have ints : ∀q∈realPolys ps, ∃z : ℤ, q.eval 0=z := by
@@ -88,7 +88,7 @@ theorem rational_polynomial_progression (ps : List (Polynomial ℚ)) {m P : ℝ}
     linarith
 
 theorem bank_progression (bank : List (List (Polynomial ℚ))) {m P : ℝ}
-    (hm : 1≤m) (hP : 0≤P) (lengths : ∀ ps∈bank, (ps.length:ℝ)<m) :
+    (hm : 1 ≤ m) (hP : 0≤P) (lengths : ∀ ps∈bank, (ps.length:ℝ) < m) :
     ∃ D K : ℕ, 0<D ∧ ∀k : ℕ, K<k → D∣k → ∀ps∈bank, ¬rationalHits ps m P k := by
   induction bank with
   | nil => exact ⟨1,0,by decide,by simp⟩
@@ -103,10 +103,10 @@ theorem bank_progression (bank : List (List (Polynomial ℚ))) {m P : ℝ}
     · exact other k (lt_of_le_of_lt (le_max_right _ _) gt) ((dvd_mul_left e d).trans df) qs mem
 
 theorem rational_polynomial_bank_prime_escape (bank : List (List (Polynomial ℚ))) {m P : ℕ}
-    (hm : 0<m) (hP : 0<P) (lengths : ∀ps∈bank, ps.length<m) (bound : ℕ) :
+    (hm : 0 < m) (hP : 0<P) (lengths : ∀ps∈bank, ps.length < m) (bound : ℕ) :
     ∃ p k : ℕ, p.Prime ∧ bound<p ∧ p=1+P*k ∧ ∀ps∈bank, ¬rationalHits ps m P k := by
   obtain ⟨D,K,hD,all⟩ := bank_progression bank (m:=(m:ℝ)) (P:=(P:ℝ))
-    (by exact_mod_cast (show 1≤m from hm)) (by positivity) (fun ps hps => by exact_mod_cast lengths ps hps)
+    (by exact_mod_cast (show 1 ≤ m from hm)) (by positivity) (fun ps hps => by exact_mod_cast lengths ps hps)
   obtain ⟨p,hp,gt,pc⟩ := Nat.exists_prime_gt_modEq_one (max bound (1+P*K)) (ne_of_gt (Nat.mul_pos hP hD))
   obtain ⟨t,et⟩ := pc.symm.dvd'
   have pp:=hp.two_le

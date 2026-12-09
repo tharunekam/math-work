@@ -71,10 +71,10 @@ private theorem reduced {m T v : ℕ} (conductor : m+1=5*T) (pos : 0<v) (small :
   split
   next eqn =>
     rw [eqn,←conductor,Nat.add_mod]
-    have large : 1<m := by omega
+    have large : 1 < m := by omega
     simp only [Nat.mod_self,Nat.zero_add,Nat.mod_eq_of_lt large]
   next ne =>
-    have less : 5*v<m := by omega
+    have less : 5*v < m := by omega
     exact Nat.mod_eq_of_lt less
 
 theorem allFixedResidues_card {m T : ℕ} (conductor : m+1 = 5*T) :

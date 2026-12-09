@@ -74,21 +74,21 @@ private theorem sum_le_count (gs : List (ℝ → ℝ)) (t : ℝ) (unit : ∀g∈
 /-- Positivity at a single point propagates to zero for a continuous
 unit-fraction identity on the interval. The minimum cannot enter (0,1/m). -/
 theorem positive_at_zero {gs : List (ℝ → ℝ)} {m P T : ℝ}
-    (hc : ∀g∈gs, Continuous g) (hm : 1≤m) (hP : 0≤P) (hT : 0≤T)
+    (hc : ∀g∈gs, Continuous g) (hm : 1 ≤ m) (hP : 0≤P) (hT : 0≤T)
     (top : ∀g∈gs, 0<g T)
     (identity : ∀ t∈Set.Icc 0 T, (∀g∈gs, 0<g t) →
       reciprocalSum gs t=m/(1+P*t)) :
     ∀g∈gs, 0<g 0 := by
-  have mp : 0<m := by linarith
+  have mp : 0 < m := by linarith
   have barrier (t : ℝ) (ht : t∈Set.Icc 0 T) (pos : ∀g∈gs, 0<g t) :
       1/m≤floorValue gs t := by
     apply (le_floor gs t _).mpr
     refine ⟨(div_le_iff₀ mp).mpr (by simpa using hm),?_⟩
     intro g hg
     have nn : 1≤1+P*t := by nlinarith [mul_nonneg hP ht.1]
-    have cap : reciprocalSum gs t≤m := (identity t ht pos).le.trans (div_le_self mp.le nn)
+    have cap : reciprocalSum gs t ≤ m := (identity t ht pos).le.trans (div_le_self mp.le nn)
     have inv := (term_le_sum gs t pos g hg).trans cap
-    have product : 1≤m*(g t) := (div_le_iff₀ (pos g hg)).mp (by simpa only [one_div] using inv)
+    have product : 1 ≤ m*(g t) := (div_le_iff₀ (pos g hg)).mp (by simpa only [one_div] using inv)
     exact (div_le_iff₀ mp).mpr (by nlinarith only [product])
   apply (positive_floor gs 0).mp
   by_contra! bad
@@ -105,7 +105,7 @@ theorem positive_at_zero {gs : List (ℝ → ℝ)} {m P T : ℝ}
   exact (not_le_of_gt clow) impossible
 
 theorem no_continuous_identity {gs : List (ℝ → ℝ)} {m P T : ℝ}
-    (hc : ∀g∈gs, Continuous g) (hm : 1≤m) (surplus : (gs.length:ℝ)<m)
+    (hc : ∀g∈gs, Continuous g) (hm : 1 ≤ m) (surplus : (gs.length:ℝ) < m)
     (hP : 0≤P) (hT : 0≤T) (top : ∀g∈gs, 0<g T)
     (ints : ∀g∈gs, ∃z : ℤ, g 0=z)
     (identity : ∀ t∈Set.Icc 0 T, (∀g∈gs, 0<g t) →
@@ -193,8 +193,8 @@ theorem hits_iff_defect {ps : List (Polynomial ℝ)} {m P t : ℝ} (pt : 0≤P*t
       _ = (1+P*t)*(reciprocalSum (functions ps) t*(denominatorProduct ps).eval t) := by ring
       _ = _ := by rw [sum_cleared ps t pos]; exact root.symm
 
-theorem polynomial_hits_bounded (ps : List (Polynomial ℝ)) {m P : ℝ} (hm : 1≤m)
-    (surplus : (ps.length:ℝ)<m) (hP : 0≤P) (ints : ∀p∈ps, ∃z : ℤ, p.eval 0=z) :
+theorem polynomial_hits_bounded (ps : List (Polynomial ℝ)) {m P : ℝ} (hm : 1 ≤ m)
+    (surplus : (ps.length:ℝ) < m) (hP : 0≤P) (ints : ∀p∈ps, ∃z : ℤ, p.eval 0=z) :
     ∃ R : ℝ, ∀ t : ℝ, R<t → ¬hits ps m P t := by
   by_cases any : ∃T : ℝ, 0≤T ∧ hits ps m P T
   · obtain ⟨T,hT,top⟩ := any

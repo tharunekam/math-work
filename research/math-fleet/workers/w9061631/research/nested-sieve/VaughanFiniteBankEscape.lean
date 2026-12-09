@@ -92,7 +92,7 @@ theorem excludes_progression (R : Rule) {k : ℕ} (multiple : ruleModulus R∣k)
     exact Nat.modEq_zero_iff_dvd.mp (weighted.symm.trans (Nat.modEq_zero_iff_dvd.mpr (off.trans h)))
 
 private theorem common_modulus (rs : List Rule) :
-    ∃ m : ℕ, 0<m ∧ ∀ R∈rs, ruleModulus R∣m := by
+    ∃ m : ℕ, 0 < m ∧ ∀ R∈rs, ruleModulus R∣m := by
   induction rs with
   | nil => exact ⟨1,by decide,by simp⟩
   | cons R rs ih =>

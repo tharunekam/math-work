@@ -7,7 +7,7 @@ namespace SierpinskiNestedEscape
 
 private theorem small_obstructions : ∀ i : Fin 128, i.val.Prime → i.val%4=3 →
     (decide (i.val ∣ 278460) ||
-      original.any (fun row => decide (row.1=i.val ∧ 4≤i.val ∧ row.2.testBit (i.val-4)=false)))=true := by
+      original.any (fun row => decide (row.1=i.val ∧ 4 ≤ i.val ∧ row.2.testBit (i.val-4)=false)))=true := by
   decide +kernel
 
 private theorem source_excludes_small {p q : ℕ} (base : p%278460=1)

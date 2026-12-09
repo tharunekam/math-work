@@ -79,7 +79,7 @@ theorem moving_offset_eventually_fails (H : Polynomial ℕ) {s : ℕ} (hs : 0<s)
   obtain ⟨e,M,pos,cong⟩ := reciprocal_constant H hs
   refine ⟨M+1,?_⟩
   intro k large hp divides
-  have hkm : k≤s*k := by simpa only [Nat.one_mul] using Nat.mul_le_mul_right k hs
+  have hkm : k ≤ s*k := by simpa only [Nat.one_mul] using Nat.mul_le_mul_right k hs
   have scaled : s*k-1∣s^e*H.eval k := dvd_mul_of_dvd_right divides _
   have cm : s*k-1∣M := Nat.modEq_zero_iff_dvd.mp
     ((cong k (by omega)).symm.trans (Nat.modEq_zero_iff_dvd.mpr scaled))
@@ -139,7 +139,7 @@ theorem zero_constant_eventually_fails (R : Trial) (zero : R.x.eval 0=0) (P : �
     nlinarith only [q,hi,u,large,positive]
 
 private theorem rule_eventually_fails (R : Trial) (P : ℕ) :
-    ∃ m K : ℕ, 0<m ∧ ∀ k : ℕ, K<k → m∣k → ¬admissible R (1+P*k) k := by
+    ∃ m K : ℕ, 0 < m ∧ ∀ k : ℕ, K<k → m∣k → ¬admissible R (1+P*k) k := by
   by_cases zero : R.x.eval 0=0
   · obtain ⟨K,all⟩ := zero_constant_eventually_fails R zero P
     exact ⟨1,K,by decide,fun k h _ => all k h⟩
@@ -149,7 +149,7 @@ private theorem rule_eventually_fails (R : Trial) (P : ℕ) :
     exact excludes_progression T.toRule div P ⟨a,b,h⟩
 
 private theorem bank_eventually_fails (rs : List Trial) (P : ℕ) :
-    ∃ m K : ℕ, 0<m ∧ ∀ k : ℕ, K<k → m∣k →
+    ∃ m K : ℕ, 0 < m ∧ ∀ k : ℕ, K<k → m∣k →
       ∀ R∈rs, ¬admissible R (1+P*k) k := by
   induction rs with
   | nil => exact ⟨1,0,by decide,by simp⟩
@@ -175,7 +175,7 @@ theorem all_polynomial_trials_prime_escape (rs : List Trial) {P : ℕ} (hP : 0<P
     omega
   have bound' := lt_of_le_of_lt (le_max_left _ _) gt
   have bigger := lt_of_le_of_lt (le_max_right _ _) gt
-  have idx : K<m*t := by
+  have idx : K < m*t := by
     by_contra! le
     have bad:=Nat.mul_le_mul_left P le
     omega

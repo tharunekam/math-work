@@ -44,7 +44,7 @@ private theorem leading_ones (r : ℕ) (cs : List ℕ) :
     simp [List.replicate_succ,coefficientSum,ih]
     <;> ring
 
-theorem coefficients_for_exact_length {m h : ℕ} (hp : 0<m) (room : m≤h) :
+theorem coefficients_for_exact_length {m h : ℕ} (hp : 0 < m) (room : m≤h) :
     ∃ cs : List ℕ, cs.length=h ∧ (∀c∈cs, 0<c) ∧ coefficientSum cs=m := by
   let r := m-1
   let k := h-m
@@ -79,7 +79,7 @@ private theorem scaled_sum (P k : ℕ) (cs : List ℕ) :
     rw [mul_inv_rev,add_div]
     ring
 
-theorem exact_length_bank_all_inputs {m h : ℕ} (hm : 0<m) (room : m≤h) (P : ℕ) :
+theorem exact_length_bank_all_inputs {m h : ℕ} (hm : 0 < m) (room : m≤h) (P : ℕ) :
     ∃ Fs : List RationalFormula, Fs.length=h ∧ ∀ k : ℕ, ratioHits Fs m P k := by
   obtain ⟨cs,len,pos,sum⟩ := coefficients_for_exact_length hm room
   refine ⟨cs.map (scaledFormula P),by simpa using len,?_⟩
@@ -93,7 +93,7 @@ theorem exact_length_bank_all_inputs {m h : ℕ} (hm : 0<m) (room : m≤h) (P : 
   push_cast
   ring
 
-theorem finite_exact_bank_iff {m h P : ℕ} (hm : 0<m) (hP : 0<P) :
+theorem finite_exact_bank_iff {m h P : ℕ} (hm : 0 < m) (hP : 0<P) :
     (∃ bank : List (List RationalFormula), (∀Fs∈bank, Fs.length=h) ∧
       ∀ k : ℕ, (1+P*k).Prime → ∃Fs∈bank, ratioHits Fs m P k) ↔ m≤h := by
   constructor
