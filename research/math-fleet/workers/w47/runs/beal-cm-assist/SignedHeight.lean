@@ -46,7 +46,9 @@ theorem exponential_height {p : ℕ} {X Y Z : ℤ} (eqn : X^5+Y^3=Z^p)
   calc
     (11:ℤ)^p ≤ |Z|^p := pow_le_pow_left₀ (by decide) (eleven_le_base eqn divX classes z3 z5 zodd) _
     _ = |X^5 + Y^3| := by rw [eqn, abs_pow]
-    _ ≤ |X|^5 + |Y|^3 := by simpa only [abs_pow] using abs_add_le (X^5) (Y^3)
+    _ ≤ |X^5| + |Y^3| := abs_add_le (X^5) (Y^3)
+    _ = |X|^5 + |Y|^3 := by
+      congr 1 <;> first | exact abs_pow _ _ | exact (abs_pow _ _).symm | norm_num [abs_pow]
 
 /-- Every triple satisfying the signed branch has an input of at least this size. -/
 theorem minimum_height {p : ℕ} {X Y Z : ℤ} (hp : 113 ≤ p) (eqn : X^5+Y^3=Z^p)
