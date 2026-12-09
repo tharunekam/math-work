@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-09 08:28:41 UTC",
+  "run_id": 48229515471,
+  "job_id": 148049494931,
+  "started_at": "2026-12-09T08:05:43Z",
+  "completed_at": "2026-12-09T08:09:15Z",
+  "conclusion": "failure",
+  "source_commit": "b583989e945d3f28a6bcbd37fea671aefe1e9469",
+  "workflow_commit": "948775a789b5961591a9f031c8e637de708a583e",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "command": "python -I -X utf8 proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/check-families.py --modular-odd",
+  "summary": {
+    "source": "b583989e945d3f28a6bcbd37fea671aefe1e9469",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "modules": 7,
+    "passed": 6,
+    "exact_endpoints": {
+      "UnboundedOddSix": true,
+      "ModularOddSix": false
+    },
+    "failed_or_blocked": [
+      "ModularOddSix"
+    ]
+  },
+  "accepted_modules_from_native_stdout": [
+    "NearDifference",
+    "Positive",
+    "PatternReduction",
+    "SeparatedProgressions",
+    "SixInfiniteFamilies",
+    "UnboundedOddSix"
+  ],
+  "accepted_axiom_audits": 16,
+  "failed_module": "ModularOddSix",
+  "diagnostic": {
+    "line": 69,
+    "column": 40,
+    "kind": "Application type mismatch",
+    "actual": "(p + 2) % 2 = 1",
+    "expected": "p + 2 ≡ ?m.1083 [MOD 2]",
+    "application": "Nat.ModEq.trans (Nat.ModEq.of_dvd twoT congruent) last"
+  },
+  "repair": "Expose the congruence modulo2 as an equality of remainders, then compose it with the existing parity equality using Eq.trans.",
+  "artifact": {
+    "id": 16261417874,
+    "name": "sun-six-odd-modular-checks",
+    "bytes": 4685,
+    "sha256": "6d710f338a108c534845bff5d0e88e9738fa1943cd59e5bf3374b98c02cdf35a"
+  },
+  "next_status": "CORRECTED_SOURCE_AWAITING_NATIVE_RECHECK"
+}

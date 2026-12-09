@@ -66,7 +66,9 @@ theorem six_in_prime_plus_two_class (M : ℕ) (positive : 0 < M)
     refine ⟨congruent.of_dvd mT, ?_, six_genuine 1 j p prime odd i⟩
     apply Nat.odd_iff.mpr
     have last : (p+2)%2 = 1 := by have h := Nat.odd_iff.mp odd; omega
-    exact (congruent.of_dvd twoT).trans last
+    have parity : (p + start 1 j + i.val * step 1 j) % 2 = (p+2) % 2 :=
+      congruent.of_dvd twoT
+    exact parity.trans last
 
 /-- In each residue class of the form a+2 with a coprime to the modulus,
 such six-term progressions exist for arbitrarily large common primes. -/
