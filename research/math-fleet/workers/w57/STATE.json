@@ -9,8 +9,8 @@
   "registry_claim": "5744ea145b5cc055eb33ab89a9055503077fc7bf",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "8ab1c5042739a670b7513d580aae2ed9c40902a6",
-    "path": "research/math-fleet/workers/w57/erdos99/receipts/exterior-48052541704-failure.json"
+    "commit": "68f2c5c11a222b77f60febc9138088393082c24f",
+    "path": "research/math-fleet/workers/w57/erdos99/outer/W57MissingComponentBudget.lean"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -726,9 +726,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 2,
-    "source_checkpoint": "8ab1c5042739a670b7513d580aae2ed9c40902a6",
-    "current_work": "New written original lattice-phase occupancy bound 26m+13n<=23N+9h<=23N+9(tau-1), hence m<=5n/13+O(sqrt(n)); open-unit-disk capacity five and finite cyclic mask test. Exterior replay 48052541704 failed on missing OMAReductions dependency; fixed pinned checkout, dependency graph, hash guards; new run 48293823532 pending. Root open.",
-    "updated_at": "2026-12-09T11:42:24Z",
+    "source_checkpoint": "68f2c5c11a222b77f60febc9138088393082c24f",
+    "current_work": "Any finite missing component C in any exact triangular phase has strictly positive surplus |C|-|A_C|, sum over finite C <= tau-1 by actual simultaneous original optimizer exchange. Blocker locality uses nearest assigned face vertex distance <=1/sqrt(3), so every blocked lattice site is in same missing component. Finite-perturbation saturation and equilateral area equality remove the need for simple boundary polygons. Triangle-free original phase cycle rank e-m+c <= tau-1, hence 3m+n+2c <=2N+2(tau-1) and m<=n/3+O(sqrt(n)). Written only, not independently reviewed or Lean-verified.",
+    "updated_at": "2026-12-09T12:55:27Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -785,7 +785,8 @@
       "Use SATURATED-DELAUNAY-CAGES.md and ROBUST-ROUNDED-CAGES.md to derive enough original boundary certificates or bound boundary and scale error below genuine area excess; no unconditional exact proof. Poll 48052541704 and 48216757884; retain complete receipts, recheck signed path-specific queue and all current guards before filing Alspach.",
       "Use LATTICE-HOLE-INSERTION-BUDGET.md and APPROXIMATE-HEX-HOLE-COUNTEREXAMPLE.md. Exact triangular lattice phase occupancy above 7/13+o(1) now forces an original exact triangle, but approximate rings alone cannot guarantee safe insertion. Formalize geometric and face incidence hypotheses for W57LatticeHoleBudget.lean and seek a true global comparison or exact lattice occupancy bound. Poll 48052541704 and 48216757884; require current-checker accepted receipt, current guarded prerequisites, fork sync and direct signed-queue clearance before Alspach filing.",
       "Use MIXED-SITE-FACE-INJECTION.md: prove enough exact phase occupancy or sharpen via mixed-site placement constraints and actual global exchange; 7/17 ceiling is conditional. Formalize geometric injection, mask budget, safe-hole insertion and arithmetic interface. Poll pending exterior and staged Alspach current-checker runs; require exact accepted receipt, live queue clearance and current guarded prerequisites/fork before publication.",
-      "Use OPEN-DISK-FACE-CAPACITY.md: exploit off-lattice disk capacity to derive a strict global exchange or exact phase coherence. Formalize open-disk packing bound and cyclic arithmetic. Poll 48293823532, repair any further dependency/compiler errors without weakening statements. Poll 48216757884 and require current accepted native receipt, queue clearance, full guards and fresh fork before Alspach publication."
+      "Use OPEN-DISK-FACE-CAPACITY.md: exploit off-lattice disk capacity to derive a strict global exchange or exact phase coherence. Formalize open-disk packing bound and cyclic arithmetic. Poll 48293823532, repair any further dependency/compiler errors without weakening statements. Poll 48216757884 and require current accepted native receipt, queue clearance, full guards and fresh fork before Alspach publication.",
+      "Use FINITE-MISSING-COMPONENT-EXCHANGE.md: prove many finite missing components or high original exact phase occupancy, exploit sparse cycle rank of exact phase graphs, formalize blocker-locality and finite-perturbation rigidity; no unrestricted exact proof. Poll 48293823532 and 48216757884; require exact current accepted receipt, signed-queue clearance, all current guards and fork before Alspach publication."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
@@ -802,8 +803,8 @@
     "upstream_queue": "Signed receipt 51849 has priority for the same Alspach path; recheck live status and all 16 dependency blobs immediately before a clean batch submission.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
     "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
-    "registry_expiry": "2026-12-09T13:07:08Z",
-    "registry_expiry_note": "Confirmed generation-2 heartbeat 8ce4daefe457b233f6c5fd7914da179e28c5707a; final checkpoint heartbeat follows.",
+    "registry_expiry": "2026-12-09T14:17:17Z",
+    "registry_expiry_note": "Confirmed heartbeat c0c4243ee9d71cee31031f4bd240c224cdd01ada; final pointer heartbeat follows.",
     "native_poll_dec7_0947": {
       "observed_at": "2026-12-07T09:47:48Z",
       "entries": [
@@ -4211,6 +4212,124 @@
         "generation": 2,
         "expires_at": "2026-12-09T13:07:08Z",
         "method": "Reviewed planner heartbeat semantics via guarded Git CAS, offline Python planner not executed."
+      }
+    },
+    "latest_reconciliation_20261209_1255": {
+      "observed_at": "2026-12-09T12:55:27Z",
+      "root_proved": false,
+      "mathematics": [
+        {
+          "commit": "31394786c6550a0b1583cacc4436e47dc2898b66",
+          "path": "research/math-fleet/workers/w57/erdos99/FINITE-MISSING-COMPONENT-EXCHANGE.md",
+          "blob": "3c31e86f265fd6d5f6de5127e02507811f3dc6fa",
+          "scope": "Any finite missing component C in any exact triangular phase has strictly positive surplus |C|-|A_C|, sum over finite C <= tau-1 by actual simultaneous original optimizer exchange. Blocker locality uses nearest assigned face vertex distance <=1/sqrt(3), so every blocked lattice site is in same missing component. Finite-perturbation saturation and equilateral area equality remove the need for simple boundary polygons. Triangle-free original phase cycle rank e-m+c <= tau-1, hence 3m+n+2c <=2N+2(tau-1) and m<=n/3+O(sqrt(n)). Written only, not independently reviewed or Lean-verified."
+        },
+        {
+          "commit": "68f2c5c11a222b77f60febc9138088393082c24f",
+          "path": "research/math-fleet/workers/w57/erdos99/outer/W57MissingComponentBudget.lean",
+          "blob": "1d6c7e4c55c0f0e3ff8886a6d391ab906583eefd",
+          "scope": "Four candidate subtraction-free natural-number arithmetic interfaces. No sorry/admit/axiom commands, uncompiled; geometric inputs remain obligations."
+        }
+      ],
+      "verification": "Both new files exact remote readback. Written proof only, no Lean or independent mathematical review. Quantitative archive SHA256 1d9db5fb523ad7b34cbd3b336ad44a2e9a60dbf13aca283e16d46b00539039b9 and CRC independently verified; Lean and gh unavailable locally. Baseline and staged exact accepted receipts reread, distinct from failed direct proof.",
+      "native": {
+        "success": [
+          47724129547,
+          47706020546,
+          47997711481,
+          48052541787,
+          48052541836,
+          48052541800
+        ],
+        "failure": [
+          47730768823,
+          47729014711,
+          47713670564,
+          47738123906,
+          47846015758,
+          47846015871,
+          47846015811,
+          48052541704
+        ],
+        "pending": [
+          48293823532
+        ],
+        "queued": [
+          48216757884
+        ],
+        "scope": "All 16 pinned run statuses checked. No new actionable compiler failure. Original connected native scope contact-minimal; original-input development 4.36 distinct. Corrected quantitative native runs successful; no new kernel acceptance."
+      },
+      "alspach": {
+        "prior_pr": 181010,
+        "state": "closed unmerged",
+        "signed_predecessor": 51849,
+        "linked_pr": 211663,
+        "merged_at": "2026-12-06T20:16:13Z",
+        "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+        "exact_path": true,
+        "upstream_main": "02034b35b5b8be1d24defc2f79c829e51d471314",
+        "fork_main": "b023c45baeef1b36695a9e9a07a0f68a9519",
+        "canonical_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+        "checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+        "normalized": [
+          410243,
+          453705
+        ],
+        "current_checker_run": 48216757884,
+        "disposition": "HOLD: queued current-checker, direct signed receipt and exact earliest pending queue DNS exit 6 and web unavailable. Fork divergent, full guards not freshly requalified. No publication or publisher-ready marker."
+      },
+      "audit": {
+        "site": "Public root open, 0 agents. Official desk next exact named GET, signed receipt, and exact earliest pending query DNS exit 6. Canonical root 404. Own STATE/CLAIM, both registries read; foreground inactive and generation 2 confirmed.",
+        "worker_prefix_refs": 343,
+        "exact_worker_branches": 290,
+        "individual_claims": "Not exhaustive; central and legacy registry exact target reconciled.",
+        "open_erdos": [
+          164000,
+          195456,
+          186887,
+          185336
+        ],
+        "merged_erdos": [
+          170476,
+          211366,
+          204916,
+          204915,
+          205066,
+          205013,
+          204989,
+          205000
+        ],
+        "open_alspach": [
+          157379,
+          156968,
+          170191,
+          113091,
+          111263,
+          175952,
+          174270,
+          227687,
+          226008,
+          198132
+        ],
+        "merged_alspach": [
+          211663,
+          221148,
+          221142,
+          227779,
+          214613,
+          173333,
+          173335,
+          173329,
+          169775
+        ],
+        "scope": "All 31 exact-title open/recent merged changed-file lists inspected, nonempty after retry of 175952; only exact target match merged predecessor. Fork queries Erdos99, 181010, exact Alspach empty. Broader PRs, individual worker claims, and full publication guards not exhaustively audited. Initial guide path, syntax, call limit and changed-file error corrected. No other worker or upstream/fork writes."
+      },
+      "registry": {
+        "heartbeat_commit": "c0c4243ee9d71cee31031f4bd240c224cdd01ada",
+        "revision_at_renewal": 5627,
+        "generation": 2,
+        "expires_at": "2026-12-09T14:17:17Z",
+        "method": "Reviewed planner heartbeat semantics via guarded Git CAS; offline Python planner not executed. Final checkpoint heartbeat follows."
       }
     }
   }
