@@ -51,7 +51,8 @@ theorem translated_eisenstein (a : R) (hp : Prime (5 : R))
     · simp
   · rw [translated_expansion, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
     simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
-    convert h₂₅ using 1 <;> norm_num
+    convert h₂₅ using 1
+    norm_num
 
 /-- Irreducibility of the original, unshifted Kummer quintic over the base ring. -/
 theorem kummer_quintic_irreducible (a : R) (hp : Prime (5 : R))
@@ -87,8 +88,13 @@ theorem registered_quintic_five_adic (y : ℤ)
       (by simpa using (PadicInt.prime_p (p := 5))) h₅' h₂₅'
   have hprim := (monic_X_pow_sub_C (a : ℤ_[5]) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ_[5])).mp hirr
-  simpa only [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C,
-    _root_.map_intCast, a, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] using hfield
+  have coefficient_image :
+      algebraMap ℤ_[5] ℚ_[5] (a : ℤ_[5]) = -12 * (y : ℚ_[5]) := by
+    rw [_root_.map_intCast]
+    simp only [a, Int.cast_mul, Int.cast_neg, Int.cast_ofNat]
+  rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
+    coefficient_image] at hfield
+  exact hfield
 
 /-- The same registered quintic is irreducible over the rational numbers. -/
 theorem registered_quintic_rational (y : ℤ)
@@ -99,8 +105,12 @@ theorem registered_quintic_rational (y : ℤ)
   have hprim := (monic_X_pow_sub_C (-12*y) (by decide : 5 ≠ 0)).isPrimitive
   have hfield := (hprim.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).mp
       (kummer_quintic_irreducible (-12*y) hp h₅ h₂₅)
-  simpa only [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C,
-    _root_.map_mul, _root_.map_neg, _root_.map_ofNat] using hfield
+  have coefficient_image :
+      algebraMap ℤ ℚ (-12 * y) = -12 * (y : ℚ) := by
+    simp only [_root_.map_mul, _root_.map_neg, _root_.map_ofNat, _root_.map_intCast]
+  rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
+    coefficient_image] at hfield
+  exact hfield
 
 #print axioms translated_eisenstein
 #print axioms kummer_quintic_irreducible

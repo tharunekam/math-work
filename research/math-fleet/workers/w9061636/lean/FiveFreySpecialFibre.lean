@@ -27,8 +27,7 @@ theorem simultaneous_frey_roots {R k : Type*} [CommRing R] [IsDomain R] [Field k
     intro hb₀
     have hzero : red a=0 := by rw [←hb,map_pow,hb₀]; norm_num
     exact (ha.map red).ne_zero hzero
-  have hm' (j : Fin 5) : ((j.val:k))=ZMod.castHom (by decide : 5∣5) k (show ZMod 5 from j) := by
-    fin_cases j <;> norm_num
+  have hm' (j : Fin 5) : ((j.val:k))=ZMod.castHom (by decide : 5∣5) k (show ZMod 5 from j) := rfl
   refine ⟨r,D,?_,hF,fun j => ⟨e j,he j⟩,hD,hm⟩
   intro i j hij
   have dh : D i=D j := mul_left_cancel₀ (sub_ne_zero.mpr hz₁) (by rw [hD,hD,hij])
@@ -36,22 +35,22 @@ theorem simultaneous_frey_roots {R k : Type*} [CommRing R] [IsDomain R] [Field k
   rw [hm,hm] at eq
   have same := mul_left_cancel₀ hb₀ eq
   rw [hm',hm'] at same
-  exact (ZMod.castHom (by decide : 5∣5) k).injective same
+  exact (ZMod.castHom_injective k) same
 
 /-- After z=b x, the affine branch polynomial in the geometric fibre becomes
 b^5(x^5-x).  The multiplier at the separated sixth branch has residue one. -/
 theorem residue_branch_polynomial {R k : Type*} [CommRing R] [Field k] [CharP k 5]
     (red : R→+*k) (b γ : R) (D : Fin 5→R) (hγ : red γ=0)
     (hD : ∀ j, red (D j)=red b*(j.val:k)) (x : k) :
-    (1+red γ*(red b*x))*(∏ j : Fin 5, red b*x-red (D j))=(red b)^5*(x^5-x) := by
+    (1+red γ*(red b*x))*(∏ j : Fin 5, (red b*x-red (D j)))=(red b)^5*(x^5-x) := by
   let m : ZMod 5→+*k := ZMod.castHom (by decide : 5∣5) k
-  have hm (j : Fin 5) : (j.val:k)=m (show ZMod 5 from j) := by fin_cases j <;> norm_num [m]
+  have hm (j : Fin 5) : (j.val:k)=m (show ZMod 5 from j) := rfl
   have eq (j : Fin 5) : red b*x-red (D j)=red b*(x-m (show ZMod 5 from j)) := by
     rw [hD,hm]; ring
   simp only [hγ,zero_mul,add_zero,one_mul]
   simp_rw [eq]
   rw [Finset.prod_mul_distrib]
-  change (∏ _j : Fin 5, red b)*(∏ j : ZMod 5,x-m j)=_
+  change (∏ _j : Fin 5, red b)*(∏ j : ZMod 5, (x-m j))=_
   rw [orbit_factor]
   simp
 
@@ -61,7 +60,7 @@ theorem geometric_frey_affine {R k : Type*} [CommRing R] [Field k] [CharP k 5] [
     (red : R→+*k) (b γ : R) (D : Fin 5→R) (hb : red b≠0)
     (hγ : red γ=0) (hD : ∀ j, red (D j)=red b*(j.val:k)) :
     ∃ s : k, s≠0 ∧ ∀ x v : k,
-      ((s*v)^2=(1+red γ*(red b*x))*(∏ j : Fin 5,red b*x-red (D j))) ↔ v^2=x^5-x := by
+      ((s*v)^2=(1+red γ*(red b*x))*(∏ j : Fin 5, (red b*x-red (D j)))) ↔ v^2=x^5-x := by
   obtain ⟨s,hs⟩ := IsAlgClosed.exists_pow_nat_eq ((red b)^5) (by decide : 0<2)
   have bs : (red b)^5≠0 := pow_ne_zero _ hb
   refine ⟨s,fun hz => bs (by rw [←hs,hz]; norm_num),?_⟩
