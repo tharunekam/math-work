@@ -41,7 +41,10 @@ theorem normalizedPointPullback_nonzero (x y u v : L) (abscissa : x - u ≠ 0) :
       FractionalIdeal.spanSingleton R⁰ (x - u) +
         FractionalIdeal.spanSingleton R⁰ (y - v) ≠ (0 : FractionalIdeal R⁰ L) := by
     intro zero
-    apply (FractionalIdeal.spanSingleton_ne_zero_iff.mpr abscissa)
+    have nonzeroSpan :
+        (FractionalIdeal.spanSingleton R⁰ (x - u) : FractionalIdeal R⁰ L) ≠ 0 :=
+      FractionalIdeal.spanSingleton_ne_zero_iff.mpr abscissa
+    apply nonzeroSpan
     have contained :
         FractionalIdeal.spanSingleton R⁰ (x - u) ≤
           FractionalIdeal.spanSingleton R⁰ (x - u) +
@@ -60,8 +63,10 @@ theorem infinityPullback_count (q : HeightOneSpectrum R) (x y : L)
     FractionalIdeal.count_mul L q
       (pow_ne_zero 2 (one_add_nonzero _)) (inv_ne_zero (one_add_nonzero _)),
     FractionalIdeal.count_pow, FractionalIdeal.count_inv,
-    count_add q _ _ one_ne_zero (FractionalIdeal.spanSingleton_ne_zero_iff.mpr nonzeroX),
-    count_add q _ _ one_ne_zero (FractionalIdeal.spanSingleton_ne_zero_iff.mpr nonzeroY),
+    count_add q (1 : FractionalIdeal R⁰ L) (FractionalIdeal.spanSingleton R⁰ x)
+      one_ne_zero (FractionalIdeal.spanSingleton_ne_zero_iff.mpr nonzeroX),
+    count_add q (1 : FractionalIdeal R⁰ L) (FractionalIdeal.spanSingleton R⁰ y)
+      one_ne_zero (FractionalIdeal.spanSingleton_ne_zero_iff.mpr nonzeroY),
     FractionalIdeal.count_one]
   ring
 
@@ -75,10 +80,23 @@ theorem normalized_point_pole_count
     (pointY : fractionalPlace q (y - v) = ((-5 * e : ℤ) : WithTop ℤ)) :
     FractionalIdeal.count L q (infinityPullback (R := R) x y) = e ∧
       FractionalIdeal.count L q (normalizedPointPullback (R := R) x y u v) = -e := by
-  have nonzeroX : x ≠ 0 := by intro zero; simp [zero] at abscissa
-  have nonzeroY : y ≠ 0 := by intro zero; simp [zero] at ordinate
-  have nonzeroPointX : x - u ≠ 0 := by intro zero; simp [zero] at pointX
-  have nonzeroPointY : y - v ≠ 0 := by intro zero; simp [zero] at pointY
+  have atZero : fractionalPlace q (0 : L) = ⊤ := by simp
+  have nonzeroX : x ≠ 0 := by
+    intro zero
+    rw [zero, atZero] at abscissa
+    exact WithTop.coe_ne_top abscissa.symm
+  have nonzeroY : y ≠ 0 := by
+    intro zero
+    rw [zero, atZero] at ordinate
+    exact WithTop.coe_ne_top ordinate.symm
+  have nonzeroPointX : x - u ≠ 0 := by
+    intro zero
+    rw [zero, atZero] at pointX
+    exact WithTop.coe_ne_top pointX.symm
+  have nonzeroPointY : y - v ≠ 0 := by
+    intro zero
+    rw [zero, atZero] at pointY
+    exact WithTop.coe_ne_top pointY.symm
   have countX : FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ x) = -2 * e :=
     WithTop.coe_injective ((fractionalPlace_nonzero q x nonzeroX).symm.trans abscissa)
   have countY : FractionalIdeal.count L q (FractionalIdeal.spanSingleton R⁰ y) = -5 * e :=

@@ -31,9 +31,11 @@ theorem integral_conjugate_pair {R:Type*} [CommRing R] (t z w b c:R)
       rw [show t*b=z*w-(t*t)*c by linear_combination -eq]
       exact (I*J).sub_mem (Ideal.mul_mem_mul zi wj) ((I*J).mul_mem_right _ (Ideal.mul_mem_mul ti tj))
     obtain ⟨v,hv⟩:=hb
-    calc t=t*1 := (mul_one _).symm
-         _=(t*b)*(↑v⁻¹:R) := by rw [←hv,mul_assoc]; simp
-         _∈I*J := (I*J).mul_mem_right _ h
+    have identity : t = (t*b)*(↑v⁻¹:R) := by
+      rw [←hv,mul_assoc]
+      simp
+    rw [identity]
+    exact (I*J).mul_mem_right _ h
 
 /-- A section and its conjugate have an explicit inverse fractional ideal
 on the integral affine double cover, provided the derivative at that
@@ -58,10 +60,10 @@ theorem horizontal_pair_on_model {R:Type*} [CommRing R] (P:R[X]) (u v:R)
     rfl
   have hv2 : (f (C v))^2=f (C (P.eval u)) := by rw [←hv,map_pow,map_pow]
   have ed : f P-f (C (P.eval u))=t*f D := by
-    simpa only [map_sub,map_mul] using congrArg f hP
+    simpa only [t,map_sub,map_mul] using congrArg f hP
   have eq : f D-f (C (P.derivative.eval u))=t*f Q := by
     rw [←hD]
-    simpa only [map_sub,map_mul] using congrArg f hQ
+    simpa only [t,map_sub,map_mul] using congrArg f hQ
   apply integral_conjugate_pair t _ _ _ (f Q) (hp.map (f.comp C))
   linear_combination hsquare-hv2+ed+t*eq
 
@@ -75,8 +77,15 @@ theorem odd_derivative_unit {R k:Type*} [CommRing R] [Field k] [CharP k 5]
   have eq : red (P.derivative.eval u)=(P.map red).derivative.eval (red u) := by
     rw [Polynomial.derivative_map,Polynomial.eval_map,Polynomial.eval₂_at_apply]
   rw [eq,h]
-  have five : (5:k[X])=0 := CharP.cast_eq_zero _ 5
-  simp [derivative_X_pow,five]
+  have five : (5 : k) = 0 := CharP.cast_eq_zero _ 5
+  have power : derivative ((X : k[X]) ^ 5) = 0 := by
+    rw [derivative_X_pow]
+    norm_num only [Nat.cast_ofNat]
+    rw [five, C_0, zero_mul]
+  have derivative : derivative ((X : k[X]) ^ 5 - X) = -1 := by
+    rw [derivative_sub, power, derivative_X, zero_sub]
+  rw [derivative]
+  simp
 
 #print axioms odd_derivative_unit
 #print axioms integral_conjugate_pair
