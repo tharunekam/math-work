@@ -17,6 +17,8 @@ KNOWN = {
     "E19ArbitraryHole": PHYSICAL,
     "E19RegisteredPalette": PHYSICAL,
     "E19RegisteredFresh": PHYSICAL,
+    "E19NineParent": PHYSICAL,
+    "E19DisjointTriples": PHYSICAL,
     "E19PhysicalMatchingExtension": PHYSICAL,
     "E19FreshMatching": PHYSICAL,
     "E19ExactPaletteTable": PHYSICAL,

@@ -44,7 +44,8 @@ local = {"E19PaletteTransport": "palette-transport", "E19PhysicalPalette": "phys
          "E19ExactPaletteTable": "physical-census-reduction", "E19HolePaletteLower": "physical-census-reduction",
          "E19SpokeNormalization": "physical-census-reduction",
          "E19FreshMatching": "physical-census-reduction", "E19PhysicalMatchingExtension": "physical-census-reduction",
-         "E19RegisteredFresh": "physical-census-reduction", "E19PalettePigeonhole": "support-twelve-census-induction/sources"}
+         "E19RegisteredFresh": "physical-census-reduction", "E19NineParent": "physical-census-reduction",
+         "E19DisjointTriples": "physical-census-reduction", "E19PalettePigeonhole": "support-twelve-census-induction/sources"}
 def source(name):
     return (proofs/local[name] if name in local else original)/(name+".lean")
 
@@ -72,7 +73,8 @@ visit("E19PhysicalTwelve")
 visit("E19SpokeNormalization")
 visit("E19PhysicalMatchingExtension")
 visit("E19RegisteredFresh")
-assert len(modules) == 42
+visit("E19NineParent")
+assert len(modules) == 44
 hole = source("E19HolePaletteLower").read_bytes()
 assert hashlib.sha1(b"blob " + str(len(hole)).encode() + b"\0" + hole).hexdigest() == "31658008a7cb5e9442ebb68bb86fc2248506305a"
 standalone = root / "standalone-result" / "E19StandaloneInterface.lean"
