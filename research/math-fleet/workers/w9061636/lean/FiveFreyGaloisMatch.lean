@@ -44,12 +44,12 @@ theorem galois_frey_match {R k : Type*} [CommRing R] [IsDomain R] [Field k] [Cha
     (hf : σ u=u) (ha : σ a=a) (hpow : b^5=a) (hr : (5:R)∣r-b) (hs : (5:R)∣s-σ b)
     (hFr : r^6+50*u*r^3-a*r+125*u^2=0) (hFs : s^6+50*u*s^3-a*s+125*u^2=0) : σ r=s := by
   have hp : (σ b)^5=a := by rw [←map_pow,hpow,ha]
-  apply unique_frey_match red u (σ b) (σ r) s h₅ hb _ hs
+  refine unique_frey_match red u (σ b) (σ r) s h₅ hb ?_ hs ?_ ?_
+  · have hd := map_dvd (σ : R→+*R) hr
+    simpa only [map_sub,map_ofNat] using hd
   · have he := congrArg σ hFr
     simpa only [map_add,map_sub,map_pow,map_mul,map_ofNat,map_zero,hf,ha,hp] using he
   · simpa only [hp] using hFs
-  · have hd := map_dvd (σ : R→+*R) hr
-    simpa only [map_sub,map_ofNat] using hd
 
 #print axioms unique_frey_match
 #print axioms galois_frey_match
