@@ -13,14 +13,14 @@ function quadratic(h){
  const div=(a,b)=>{const t=mul(b,conj(b));return mul(mul(a,conj(b)),F(t[2],0,t[0]));};
  return {F,add,sub,mul,div,zero,specialize:(a,w,p,mod,inv)=>mod(mod(a[0]+w*a[1])*inv(a[2]))};
 }
-function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false){
+function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
  const p=raw.prime,w=raw.phase,h=extra?extra.h:(model===0?4:6),A=extra||quadratic(h);
  const {F,add,sub,mul,div,zero}=A;
  const Z=F(0),O=F(1),pow=[O];for(let i=1;i<h;i++)pow.push(mul(pow[i-1],F(0,1)));
  const P=[[Z,Z],...slots.map(t=>[pow[t],pow[(h-t)%h]])],H=[],N=P.map(([a,b])=>mul(a,b));
  const keys=x=>JSON.stringify(x);
  for(const [i,j] of pairs(5)){const x=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!H.some(t=>zero(sub(t,x))))H.push(x);}
- assert.equal(H.length,3);
+ assert.equal(H.length,opt.oldCount??3);
  const line=(i,j,t)=>{const a=sub(P[j][1],P[i][1]);return [div(sub(P[j][0],P[i][0]),a),div(add(sub(N[j],N[i]),t),a)];};
  const ax=new Map(),circles=[],fixed=P.slice();
  for(const [i,j] of pairs(5)){
@@ -32,6 +32,16 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false){
  for(const [i,j] of pairs(axes.length)){
   const [b,c]=axes[i].l,[d,e]=axes[j].l;if(zero(sub(b,d)))continue;
   const y=div(sub(c,e),sub(b,d));fixed.push([sub(c,mul(b,y)),y]);
+ }
+ if(opt.coordinatePolynomials){
+  const pol=new Map(),neg=a=>sub(Z,a),rec=a=>pol.set(keys(a),a);
+  for(const q of fixed)for(const z of q)rec([neg(z),O]);
+  for(const [i,r,b,c] of circles){
+   const [u,v]=P[i],A=add(sub(c,mul(b,v)),u),f=sub(mul(u,sub(mul(b,v),c)),mul(b,r));
+   rec([neg(f),neg(A),O]);
+   rec([div(add(mul(sub(c,u),v),r),b),neg(div(add(sub(c,u),mul(b,v)),b)),O]);
+  }
+  return [...pol.values()];
  }
  const mod=t=>((t%p)+p)%p;
  const fpow=(t,n)=>{let s=1;for(t=mod(t);n;n=Math.floor(n/2)){if(n%2)s=mod(s*t);t=mod(t*t);}return s;};
@@ -85,13 +95,13 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false){
    else{const x=div(sub(Z,ff),aa);if(zero(add(mul(x,sub(A,x)),f))){const k=skey(lift(ev(x)));assert(seats0.includes(k));G.seats.add(k);}}
   }
  }
- assert.equal(pool.size,raw.fixedRecordCount);
+ if(raw.fixedRecordCount!==undefined)assert.equal(pool.size,raw.fixedRecordCount);
  const pins=P.map(t=>t.map(ev)),old=new Set(H.map(ev)),Hkey=new Set(pins.map(skey));
  const dist=(a,b)=>kmul(ksub(a[0],b[0]),ksub(a[1],b[1]));
  const bank=[];for(const [k,q] of pool){if(Hkey.has(k))continue;let rays=new Set(pins.map(t=>dist(t,q)).filter(d=>!old.has(d)));
   if(rays.size<=3)bank.push({q,k,rays,gg:geom.flatMap((G,i)=>G.seats.has(k)?[i]:[])});
  }
- assert.equal(bank.length,raw.eligibleFiniteSites);
+ if(raw.eligibleFiniteSites!==undefined)assert.equal(bank.length,raw.eligibleFiniteSites);
  const edge=bank.map(({q},j)=>bank.slice(0,j).map(x=>dist(q,x.q))),cap=geom.map(g=>g.cap);
  function search(lim){
   let max=0,finite=0,visited=0;
@@ -100,15 +110,15 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false){
    for(let i=0;i<tail.length;i++){const j=tail[i],x=bank[j];
     if(5+sel.length+tail.length-i<=finite&&at+tail.length-i<=max)break;
     if(x.gg.some(z=>!caps[z]))continue;
-    const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(pinOnly?1:5))continue;
+    const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(pinOnly?1:8-H.length))continue;
     const cc=caps.slice();x.gg.forEach(g=>cc[g]--);
-    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(pinOnly||old.has(edge[k][j])?[]:[edge[k][j]])]).size<=(pinOnly?1:5));
+    const next=tail.slice(i+1).filter(k=>new Set([...col,...bank[k].rays,...(pinOnly||old.has(edge[k][j])?[]:[edge[k][j]])]).size<=(pinOnly?1:8-H.length));
     rec(sel.concat(j),next,col,cc);
    }
   }
   rec([],bank.flatMap((x,i)=>x.rays.size<=lim?[i]:[]),new Set(),cap);return {finite,maximum:max,visited};
  }
- return {model,p,phase:w,nonsquare:nr,groups:geom.length,weak,finiteBank:bank.length,grades:{two:search(2),three:search(3)},...(trackConstants?{paletteConstants:[...paletteConstants.values()]}:{})};
+ return {model,p,phase:w,nonsquare:nr,groups:geom.length,weak,finiteBank:bank.length,...(opt.oldCount?{fixedRecordCount:pool.size}:{}),grades:{two:search(2),three:search(3)},...(trackConstants?{paletteConstants:[...paletteConstants.values()]}:{})};
 }
 module.exports={grade};
 if(require.main===module){const fs=require('node:fs'),models=JSON.parse(fs.readFileSync('../center-four-rim/low-angular-models.json')),raw=JSON.parse(fs.readFileSync('fixed-bank-initial.json'));
