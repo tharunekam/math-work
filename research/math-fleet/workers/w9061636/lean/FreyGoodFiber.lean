@@ -6,7 +6,7 @@ namespace BealCM
 open Polynomial
 
 /-- The sextic defining the Pacetti–Villagra Torcomian genus-two pencil. -/
-def freySextic {K : Type*} [Field K] (t : K) : K[X] :=
+noncomputable def freySextic {K : Type*} [Field K] (t : K) : K[X] :=
   C 5 * X ^ 6 - C 12 * X ^ 5 + C (10 * t) * X ^ 3 + C (t ^ 2)
 
 /-- Elimination of the two exceptional parameters works over every field of
@@ -47,22 +47,28 @@ theorem frey_sextic_separable {K : Type*} [Field K] [CharZero K] {t : K}
   by_cases h : aeval u (freySextic t) = 0
   · right
     let s : L := algebraMap K L t
-    have hs : s ≠ 0 := by exact map_ne_zero ht
+    have hs : s ≠ 0 := by
+      exact (map_ne_zero (algebraMap K L)).mpr ht
     have hs1 : s ≠ 1 := by
       intro e
       apply ht1
       apply (algebraMap K L).injective
       simpa [s] using e
     have hf : 5 * u ^ 6 - 12 * u ^ 5 + 10 * s * u ^ 3 + s ^ 2 = 0 := by
-      simpa [freySextic, s, mul_assoc] using h
+      simpa [freySextic,s,mul_assoc,map_ofNat] using h
     have hn := no_double_root (K := L) (by norm_num) hs hs1 hf
     intro hz
     apply hn
-    simp only [freySextic, derivative_add, derivative_sub, derivative_C_mul_X_pow,
-      derivative_C, map_add, map_sub, map_mul, map_pow, aeval_C, aeval_X,
-      map_zero, map_ofNat] at hz
+    have deriv : (freySextic t).derivative=C 30*X^5-C 60*X^4+C (30*t)*X^2 := by
+      unfold freySextic
+      rw [derivative_add,derivative_add,derivative_sub,derivative_C_mul_X_pow,
+        derivative_C_mul_X_pow,derivative_C_mul_X_pow,derivative_C,add_zero]
+      norm_num only [Nat.reduceSub,Nat.cast_ofNat,map_mul,map_ofNat]
+      ring
+    change (aeval u) (freySextic t).derivative=0 at hz
+    rw [deriv] at hz
+    norm_num only [map_add,map_sub,map_mul,map_pow,aeval_X,aeval_C,map_ofNat] at hz
     dsimp [s]
-    norm_num at hz
     linear_combination hz
   · exact Or.inl h
 
