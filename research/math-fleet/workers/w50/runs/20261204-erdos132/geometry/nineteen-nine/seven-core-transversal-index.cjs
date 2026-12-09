@@ -37,5 +37,26 @@ function resolver(data){
  }function accepts(raw,ext){const nw=normalized(raw).W,k=codes(nw,7);let shape=cache.get(k);if(!shape){shape=canonical(nw);cache.set(k,shape);}const options=book.get(shape.key);if(!options)return false;const {p,map,back}=frame(raw,shape.indices[0]);let q=back.length;const v=p.map(i=>{const c=ext[i];if(map[c]<0)map[c]=q++;return map[c];});return options.includes(codes(v,7));}
  return {extensions,accepts};
 }
-module.exports={E6,edgeMap,matrix,canonical,index,resolver};
+
+function compile(A,order,data){
+ const book=resolver(data),constraints=[];
+ if(A.length!==7)throw Error('seven marked sites required');
+ for(let omit=0;omit<7;omit++){
+  const scope=order.map((v,k)=>[v,k]).filter(([v])=>v!==omit),pins=scope.map(([v])=>v),positions=scope.map(([,k])=>k);
+  const raw=E6.map(([i,j])=>A[pins[i]][pins[j]]),oldMask=raw.reduce((mask,c)=>mask|1<<c,0);
+  const possible=Array.from({length:7},(_,i)=>new Uint8Array(7**i)),full=possible[6];
+  if(oldMask===127)full.fill(1);else{
+   for(let code=0;code<117649;code++){let n=code,mask=oldMask;for(let i=0;i<6;i++){mask|=1<<(n%7);n=Math.floor(n/7);}if(mask===127)full[code]=1;}
+   for(const v of book.extensions(raw,7))full[codes(v,7)]=1;
+  }
+  for(let depth=6;depth>0;depth--)for(let code=0;code<possible[depth].length;code++)if(possible[depth][code])possible[depth-1][Math.floor(code/7)]=1;
+  constraints.push({positions,possible});
+ }
+ return spokes=>{
+  for(const {positions,possible} of constraints){let depth=0,code=0;for(const k of positions){if(k>=spokes.length)break;depth++;code=7*code+spokes[k];}if(!possible[depth][code])return false;}
+  return true;
+ };
+}
+
+module.exports={E6,edgeMap,matrix,canonical,index,resolver,compile};
 if(require.main===module){const fs=require('node:fs'),P=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).patterns;console.log(JSON.stringify(index(P)));}

@@ -1,10 +1,11 @@
 'use strict';
-const {anchor,observerRows}=require('./moving-spectrum-slices.cjs');
+const {anchor}=require('./moving-spectrum-slices.cjs');
+const {independentObserverRows}=require('./modular-observer-rank.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {fullOld}=require('./seven-core-exchange-eight-fields.cjs');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const symmetry=require('./anchored-observer-symmetry.cjs');
-const {E6,resolver}=require('./seven-core-transversal-index.cjs');
+const {E6,resolver,compile}=require('./seven-core-transversal-index.cjs');
 
 // A seven-set with at most six colors must be in the moving catalogue once
 // the separate rigid nine-point bound has been applied. Undefined data keeps
@@ -30,26 +31,23 @@ function movingNine(pattern,first=0,last=7,small=null) {
   }
   const r={word:w.join(''),first,last,order,base:[state.cell.source,state.cell.target],paletteVariables:7,
     finite:[],generic:[],nodes:Array(8).fill(0),leaves:{}};
-  const book=small?resolver(small):null;
-  if(book)r.sevenCoreRestriction='X64 after the 1724 finite nine-word checks';
-  const evalSlice=classifier(state.cell,w,small,r,rec=>fullOld(w,rec,small,9));
+  const compatible=small?compile(A,order,small):()=>true;
+  if(small)r.sevenCoreRestriction='X64 after the 1724 finite nine-word checks';
+  const evalSlice=classifier(state.cell,w,small,r,rec=>fullOld(w,rec,small,9),12);
   const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);
-  r.automorphisms=group.length;
+  r.automorphisms=group.length;r.maximumSpectrumDimension=12;r.strategy='four-spoke calibration with hereditary prefixes and certified modular row selection';
   const spokes=[],count=Array(7).fill(0);
   function leaf(k){r.leaves[k]=(r.leaves[k]||0)+1;}
   function visit(h){
     r.nodes[h]++;
     if(!canonical(spokes)){leaf('equivalent observer prefix');return;}
-    if(book&&h>=6){
-      for(let omit=0;omit<(h===6?1:7);omit++){
-        const selected=Array.from({length:h},(_,k)=>k).filter(k=>h===6||k!==omit);
-        if(!allowedSeven(A,selected.map(k=>order[k]),selected.map(k=>spokes[k]),book)){leaf('covered-by-rigid-nine');return;}
-      }
-    }
+    if(!compatible(spokes)){leaf('covered-by-rigid-nine');return;}
     let missing=0;for(let j=0;j<7;j++)if(!original.has(j)&&!count[j])missing++;
     if(missing>7-h){leaf('eight-site-palette');return;}
-    if(h>=3){
-      const z=evalSlice(observerRows(state,order.slice(0,h),spokes));
+    if(h>=4){
+      const reduced=independentObserverRows(state,order.slice(0,h),spokes);
+      if(reduced.empty){leaf('full cubic rank modulo a good prime');return;}
+      const z=evalSlice(reduced.rows);
       if(z.empty){leaf('zero');return;}if(z.finite!==undefined){leaf('finite');return;}
       if(h===7){const p=Array(7);order.forEach((v,i)=>p[v]=spokes[i]);r.generic.push(p.join(''));leaf('generic');return;}
     }
