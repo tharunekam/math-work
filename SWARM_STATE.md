@@ -1,0 +1,9 @@
+# Erdos601.erdos_601 swarm state
+
+Existing research PR [#406](https://github.com/tharunekam/math-work/pull/406). The original worker and author retain the credit for their proof. Original source head `afa7e89b3793f911f7019be5c2990e51de04e84f`.
+
+### Existing PR checker repair
+
+CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 05:10:32 UTC) — Repair the pinned Mathlib API errors and module documentation in the existing ordinal-forest proofs on research PR #406, preserving all theorem statements, and replay its verifier.
+
+Remaining sorrys: counted by the checker on the complete candidate. Upstream publication is gated on the original registered checker and signed queue status.
