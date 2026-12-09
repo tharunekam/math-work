@@ -1,0 +1,73 @@
+name: W50 exact eight-site publication-path audit
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eight-exact-fork-path.yml
+permissions:
+  contents: read
+jobs:
+  paths:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Read the live site queue and all submission-fork branch trees
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, subprocess, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+          wanted = 'proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean'
+          parent = 'reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean'
+          observed = {'at':datetime.now(timezone.utc).isoformat(), 'proof':wanted}
+          for family in ['queue','pending']:
+              args = {'view':'earliest','paths':wanted}
+              if family == 'pending':
+                  args['by']='tharunekam'
+              url='https://lefttosolve.com/api/'+family+'?'+urllib.parse.urlencode(args)
+              req=urllib.request.Request(url,headers={'User-Agent':'W50-public-proof-preflight','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=40) as response:
+                  assert urllib.parse.urlparse(response.geturl()).hostname in {'www.lefttosolve.com','lefttosolve.com'}
+                  reply=json.load(response)
+              assert isinstance(reply.get('earliest'),dict), reply
+              observed[family]=reply
+              print('EXACT_SITE',family,json.dumps(reply),flush=True)
+          def gql(query):
+              proc=subprocess.run(['gh','api','graphql','-f','query='+query],capture_output=True)
+              if proc.returncode:
+                  raise RuntimeError(proc.stderr.decode(errors='replace')[:1200])
+              answer=json.loads(proc.stdout)
+              assert not answer.get('errors'),answer.get('errors')
+              return answer['data']['repository']
+          refs={}
+          after=''
+          while True:
+              query='{repository(owner:"tharunekam",name:"open-math-agents"){refs(refPrefix:"refs/heads/",first:100'+after+'){nodes{name target{oid}} pageInfo{hasNextPage endCursor}}}}'
+              page=gql(query)['refs']
+              refs.update((node['name'],node['target']['oid']) for node in page['nodes'])
+              if not page['pageInfo']['hasNextPage']:break
+              after=',after:'+json.dumps(page['pageInfo']['endCursor'])
+          assert refs
+          unique=list(dict.fromkeys(refs.values()))
+          matches={}
+          for i in range(0,len(unique),35):
+              group=unique[i:i+35]
+              fields=' '.join('p'+str(k)+':object(expression:'+json.dumps(head+':'+wanted)+'){oid}' for k,head in enumerate(group))
+              res=gql('{repository(owner:"tharunekam",name:"open-math-agents"){'+fields+'}}')
+              for k,head in enumerate(group):
+                  if res['p'+str(k)]:
+                      matches[head]=res['p'+str(k)]['oid']
+          observed['fork_refs']=refs
+          observed['fork_proof_blobs']={name:matches[head] for name,head in refs.items() if head in matches}
+          fields='ref(qualifiedName:"main"){target{oid}} file:object(expression:'+json.dumps('main:'+wanted)+'){oid} parent:object(expression:'+json.dumps('main:'+parent)+'){oid}'
+          observed['upstream']=gql('{repository(owner:"lefttosolve2",name:"open-math-agents"){'+fields+'}}')
+          assert observed['upstream']['parent']
+          print('FORK_BRANCHES',len(refs),'EXACT_FORK',json.dumps(observed['fork_proof_blobs']),flush=True)
+          print('UPSTREAM',json.dumps(observed['upstream']),flush=True)
+          Path('eight-site-publication-path.json').write_text(json.dumps(observed,indent=2)+'\n',encoding='utf8',newline='\n')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-eight-site-publication-path
+          path: eight-site-publication-path.json
