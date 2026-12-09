@@ -19,7 +19,7 @@ theorem gap_one {P : Nat → Prop} (B : Unique P) : GapMultiplicity P 1 := by
   | nil => exact Nat.zero_le _
   | cons a tail =>
     cases tail with
-    | nil => decide
+    | nil => exact Nat.le_refl 1
     | cons b more =>
       have ha := supported a (List.Mem.head _)
       have hb := supported b (List.Mem.tail _ (.head _))
@@ -33,7 +33,7 @@ theorem gap_one {P : Nat → Prop} (B : Unique P) : GapMultiplicity P 1 := by
 abbrev Exterior := Nat × Nat
 
 /-- M is the radix power occupied by the interior, T the radix power of the suffix.
-The pair stores the numerical prefix and suffix. -/
+The pair stores the numerical highPart and suffix. -/
 def outside (M T : Nat) (r : Exterior) : Nat := r.2+(r.1*M)*T
 
 def insertWord (M T z : Nat) (r : Exterior) : Nat := outside M T r+z*T
@@ -54,14 +54,14 @@ theorem exterior_injective (M T : Nat) (hm : 0<M) (ht : 0<T) {r s : Exterior}
   change (r.2+(r.1*M)*T)%T=(s.2+(s.1*M)*T)%T at suffix
   rw [Nat.add_mul_mod_self_right,Nat.add_mul_mod_self_right,
     Nat.mod_eq_of_lt hr,Nat.mod_eq_of_lt hs] at suffix
-  have prefix := congrArg (fun n : Nat => n/T) same
-  change (r.2+(r.1*M)*T)/T=(s.2+(s.1*M)*T)/T at prefix
+  have highPart := congrArg (fun n : Nat => n/T) same
+  change (r.2+(r.1*M)*T)/T=(s.2+(s.1*M)*T)/T at highPart
   rw [Nat.add_mul_div_right _ _ ht,Nat.add_mul_div_right _ _ ht,
-    Nat.div_eq_of_lt hr,Nat.div_eq_of_lt hs,Nat.zero_add,Nat.zero_add] at prefix
-  exact Prod.ext (Nat.eq_of_mul_eq_mul_right hm prefix) suffix
+    Nat.div_eq_of_lt hr,Nat.div_eq_of_lt hs,Nat.zero_add,Nat.zero_add] at highPart
+  exact Prod.ext (Nat.eq_of_mul_eq_mul_right hm highPart) suffix
 
 /-- All exteriors which accept both distinct interior words share a single fixed-gap
-budget, even if their prefix lengths vary. -/
+budget, even if their highPart lengths vary. -/
 theorem exterior_budget {P : Nat → Prop} {g : Nat} (bound : GapMultiplicity P g)
     (M T lo hi : Nat) (hm : 0<M) (ht : 0<T) (ord : lo<hi)
     (rows : List Exterior) (distinct : rows.Nodup)
