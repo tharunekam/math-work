@@ -27,7 +27,7 @@ theorem embedded_polynomial_injective {R K F : Type*}
 /-- The actual registered Frey function field has a monic reciprocal
 model with the same chosen roots as the two inertia generators. All
 coordinate denominators are nonzero and the new abscissa is transcendental. -/
-theorem registered_reciprocal_model (y k : ℤ)
+theorem registered_reciprocal_model_with_near (y k : ℤ)
     (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 = 21)
     (i : ℤ_[5]) (hi : i ^ 2 = -1)
     {E : Type*} [Field E]
@@ -47,6 +47,7 @@ theorem registered_reciprocal_model (y k : ℤ)
     let W := g (ycoord P)
     ∃ (s : ℤ_[5]) (r D : Fin 5 → R) (bi : R) (A : Rˣ) (V : Fin 4 → Rˣ),
       b * bi = 1 ∧
+      (∀ j, (5 : R) ∣ r j - b * zetaB a ^ j.val) ∧
       (∀ j, lambda * D j = r j - r 0) ∧ D 0 = 0 ∧
       (A : R) = (r 0 - constant a s) * bi ∧
       (∀ j, (V j : R) = D j.succ * bi) ∧
@@ -152,11 +153,52 @@ theorem registered_reciprocal_model (y k : ℤ)
     rw [X_formula]
     exact reciprocal_abscissa_transcendental U (f (r 0))
       (f ((oddScale A V : R) * (lambda * b))) U_transcendental scale_nonzero
-  exact ⟨s, r, D, bi, A, V, inverse, differences, zeroD, valueA, valueV,
+  exact ⟨s, r, D, bi, A, V, inverse, near, differences, zeroD, valueA, valueV,
     wild_root, tame_root, closed, residueL, residueD, pole, equation, x_nonzero, v_nonzero,
     Y_nonzero, X_transcendental⟩
 
+/-- The established reciprocal-model interface follows from the same
+chosen-root construction while retaining its original statement. -/
+theorem registered_reciprocal_model (y k : ℤ)
+    (hc : y ^ 4 % 25 = 11 ∨ y ^ 4 % 25 = 21)
+    (i : ℤ_[5]) (hi : i ^ 2 = -1)
+    {E : Type*} [Field E]
+    (f : BinaryRing (-12 * (y : ℤ_[5])) →+* E) (injective : Function.Injective f) :
+    let a := -12 * (y : ℤ_[5])
+    let R := BinaryRing a
+    let lambda := zetaB a - 1
+    let b := betaB a
+    let P := sextic (k : E) (-12 * (y : E))
+    letI : IsDomain (doubleCover P) := registered_original_curve_domain y k hc f injective
+    let F := FractionRing (doubleCover P)
+    let g := algebraMap (doubleCover P) F
+    let c := curveConstants (F := F) P
+    letI : Algebra E F := c.toAlgebra
+    let h := c.comp f
+    let U := g (xcoord P)
+    let W := g (ycoord P)
+    ∃ (s : ℤ_[5]) (r D : Fin 5 → R) (bi : R) (A : Rˣ) (V : Fin 4 → Rˣ),
+      b * bi = 1 ∧
+      (∀ j, lambda * D j = r j - r 0) ∧ D 0 = 0 ∧
+      (A : R) = (r 0 - constant a s) * bi ∧
+      (∀ j, (V j : R) = D j.succ * bi) ∧
+      wildAutomorphism a (r 0) = r 1 ∧ tameAutomorphism a i hi (r 0) = r 0 ∧
+      (oddBranch lambda A V).map (residue a) = X ^ 5 - X ∧
+      residue a (oddScale A V : R) = -1 ∧ residue a (V 0 : R) = 1 ∧
+      (D 1 * bi) * oddRoots lambda A V 1 = (oddScale A V : R) ∧
+      let x := (U - h (r 0)) / h (lambda * b)
+      let v := W / h (eta a ^ 5 * b ^ 3)
+      let L := h (oddScale A V : R)
+      let X := L / x
+      let Y := L ^ 2 * v / x ^ 3
+      Y ^ 2 = ((oddBranch lambda A V).map h).eval X ∧
+      x ≠ 0 ∧ v ≠ 0 ∧ Y ≠ 0 ∧ Transcendental E X := by
+  obtain ⟨s, r, D, bi, A, V, inverse, _, rest⟩ :=
+    registered_reciprocal_model_with_near y k hc i hi f injective
+  exact ⟨s, r, D, bi, A, V, inverse, rest⟩
+
 #print axioms embedded_polynomial_injective
+#print axioms registered_reciprocal_model_with_near
 #print axioms registered_reciprocal_model
 end
 end BealCM.FiveFibre.IntegralTower

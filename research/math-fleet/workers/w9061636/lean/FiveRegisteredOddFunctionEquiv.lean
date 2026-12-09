@@ -31,6 +31,7 @@ theorem registered_odd_function_equiv
       ∃ dedekind : IsDedekindDomain (doubleCover Q),
         letI := dedekind
         Q.natDegree = 5 ∧
+        (5 : R) ∣ r₀ - b ∧
         (oddBranch lambda A V).map (residue a) = X ^ 5 - X ∧
         (∀ u v : E, v ^ 2 = Q.eval u → Q.derivative.eval u ≠ 0 ∨ 2 * v ≠ 0) ∧
         let x := (g (xcoord P) - h r₀) / h (lambda * b)
@@ -54,9 +55,9 @@ theorem registered_odd_function_equiv
   let c := curveConstants (F := F) P
   let : Algebra E F := c.toAlgebra
   let h := c.comp f
-  obtain ⟨s, r, D, bi, A, V, inverse, _, _, _, _, _, _, closed, _, _, _,
+  obtain ⟨s, r, D, bi, A, V, inverse, near, _, _, _, _, _, _, closed, _, _, _,
       equation, _, _, _, transcendental⟩ :=
-    registered_reciprocal_model y k hc i hi f injective
+    registered_reciprocal_model_with_near y k hc i hi f injective
   let Q := (oddBranch lambda A V).map f
   have degree : Q.natDegree = 5 :=
     ((oddBranch_monic lambda A V).natDegree_map f).trans (oddBranch_degree lambda A V)
@@ -94,7 +95,8 @@ theorem registered_odd_function_equiv
         rw [Polynomial.aeval_def, ← Polynomial.eval_map]
         simpa only [Q, Polynomial.map_map] using equation)
       transcendental
-  exact ⟨r 0, A, V, dedekind, degree, closed, smooth, e, constants, abscissa, ordinate⟩
+  exact ⟨r 0, A, V, dedekind, degree, by simpa using near 0,
+    closed, smooth, e, constants, abscissa, ordinate⟩
 
 #print axioms registered_odd_function_equiv
 
