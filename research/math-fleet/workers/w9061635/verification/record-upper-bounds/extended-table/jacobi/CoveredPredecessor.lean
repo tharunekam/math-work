@@ -85,7 +85,7 @@ theorem covered_predecessor {D j Q : ℕ} (T B : Finset ℕ) (large : 2 ≤ D) (
   refine ⟨S,?_,fun q h => (all q h).1,?_⟩
   · change (insert 2 (insert p (T∪B))).card = _
     rw [Finset.card_insert_of_notMem two,Finset.card_insert_of_notMem ptot,Finset.card_union_of_disjoint dis]
-  · exact Finset.prod_primes_dvd S (fun q h => Nat.prime_iff.mp (all q h).1) (fun q h => (all q h).2)
+  · exact Finset.prod_primes_dvd (s := S) ((j*D-1)*(j*D)) (fun q h => Nat.prime_iff.mp (all q h).1) (fun q h => (all q h).2)
 
 #print axioms prime_outside_of_symbol
 #print axioms covered_predecessor

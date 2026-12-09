@@ -58,7 +58,7 @@ theorem two_spare_witness {k : ℕ} (hk : 3 ≤ k) (T : Finset ℕ) (size : T.ca
   have oddD : D%2=1 := by
     by_contra ne
     have div : 2 ∣ D := Nat.dvd_of_mod_eq_zero (by omega)
-    obtain ⟨p,hp,dh⟩ := Nat.prime_two.dvd_finsetProd_iff.mp div
+    obtain ⟨p,hp,dh⟩ := (Nat.prime_two.prime.dvd_finsetProd_iff id).mp div
     have eq : 2=p := (Nat.prime_dvd_prime_iff_eq Nat.prime_two (prime p hp)).mp dh
     exact not2 (eq.symm ▸ hp)
   obtain ⟨r,p,pos,bound,pr,ne,out,div,Ddiv⟩ := spare_odd_neighbor (by omega : 7 ≤ D) oddD
