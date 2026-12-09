@@ -12,7 +12,7 @@ open scoped BigOperators
 /-- For the cell triple i,j,i+j, record the subtracted site z and the
 unordered positive pair, admitting repeated positives. -/
 noncomputable def records (A : Set Nat) (T i j : Nat) : Finset ((z : Nat) × (Nat × Nat)) :=
-  (cell A T (i+j)).sigma fun z =>
+  (cell A T (i+j)).sigma fun _ =>
     (((cell A T i).erase z) ×ˢ ((cell A T j).erase z)).filter (fun p => p.1≤p.2)
 
 noncomputable def occupied (A : Set Nat) (T : Nat) : Finset Nat := by
@@ -98,9 +98,11 @@ theorem joint (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A) (T : Nat)
   have vsize : V.card=3*T-2 := by
     have shiftInj : Set.InjOn (fun k : Nat => (k:Int)+1-(T:Int))
         (Finset.range (3*T-2) : Set Nat) := by
-      intro k _ l _ eq
+      intro k hk l hl eq
+      have hk' : k < 3*T-2 := Finset.mem_range.mp hk
+      have hl' : l < 3*T-2 := Finset.mem_range.mp hl
       omega
-    exact (Finset.card_image_of_injOn shiftInj).trans Finset.card_range
+    exact (Finset.card_image_of_injOn shiftInj).trans (Finset.card_range (3*T-2))
   have total := Finset.card_le_card included
   rwa [Finset.card_union_of_disjoint off,hsize,qsize,vsize] at total
 
