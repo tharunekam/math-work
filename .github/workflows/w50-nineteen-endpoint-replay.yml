@@ -1,0 +1,47 @@
+name: Replay W50 primary thirteen and eleven-site endpoint classifications
+'on':
+  push:
+    branches: ['research/math-fleet/w50']
+    paths:
+      - '.github/workflows/w50-nineteen-endpoint-replay.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/eleven-seven-short-shells.cjs'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        endpoints: [8, 9, 13]
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Classify the assigned diameter boards
+        env:
+          ENDPOINTS: ${{ matrix.endpoints }}
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD > receipts/commit.txt
+          node --version > receipts/node.txt
+          packet=research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine
+          if [ "$ENDPOINTS" = 13 ]; then
+            node "$packet/primary-diameter-shell.cjs" 13 "$PART" 4 20000 > receipts/graphs.json
+          else
+            node "$packet/eleven-seven-short-shells.cjs" "$ENDPOINTS" "$PART" 4 100000 > receipts/graphs.json
+          fi
+          node -e 'const rows=require("./receipts/graphs.json"); for(const row of rows)console.log(JSON.stringify(row)); console.log(JSON.stringify({graphs:rows.length,nodes:rows.reduce((n,r)=>n+r.nodes,0),rankWords:rows.reduce((n,r)=>n+(r.words?.length||0),0),unresolved:rows.reduce((n,r)=>n+r.frontier-(r.words?.length||0),0)}))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-nineteen-endpoints-${{ matrix.endpoints }}-${{ matrix.part }}-${{ github.run_id }}
+          path: receipts/
+          retention-days: 30
