@@ -13,7 +13,8 @@ theorem fourth_power_classes (y : ℤ) :
       ((a.val : ℤ) ^ 4 % 25 = 11 ∨ (a.val : ℤ) ^ 4 % 25 = 21) ↔
       (a.val : ℤ) ∈ ([6, 8, 9, 12, 13, 16, 17, 19] : List ℤ) := by decide
   have result := finite r
-  rw [hr, ← Int.pow_emod] at result
+  have hp : (y % 25) ^ 4 % 25 = y ^ 4 % 25 := (Int.mod_modEq y 25).pow 4
+  rw [hr, hp] at result
   exact result
 
 /-- The conclusion splits into the two exact outputs of the CM local conductor step. -/
