@@ -14,9 +14,9 @@ private theorem finite_character_support (values : HeightOneSpectrum R → G)
     (I : FractionalIdeal R⁰ (FractionRing R)) :
     Function.HasFiniteMulSupport
       (fun q : HeightOneSpectrum R => values q ^ FractionalIdeal.count (FractionRing R) q I) := by
-  have finite :
-      {q : HeightOneSpectrum R | FractionalIdeal.count (FractionRing R) q I ≠ 0}.Finite := by
-    simpa only [Filter.eventually_cofinite, Set.setOf_not] using
+  have finite : Function.HasFiniteSupport
+      (fun q : HeightOneSpectrum R => FractionalIdeal.count (FractionRing R) q I) := by
+    simpa [Function.HasFiniteSupport, Function.support, Filter.eventually_cofinite] using
       FractionalIdeal.finite_factors (K := FractionRing R) I
   apply finite.subset
   intro q member
@@ -82,7 +82,7 @@ theorem finite_prime_factorization (I : (Ideal R)⁰) :
       exact ⟨fun zero => nonzeroI (le_bot_iff.mp (zero ▸ contains)), prime⟩)
   refine ⟨n, q, ?_⟩
   apply Subtype.ext
-  simpa only [Submonoid.coe_prod, nonzeroPrimeIdeal,
+  simpa [nonzeroPrimeIdeal,
     Ideal.prod_normalizedFactors_eq_self nonzeroI] using factors
 
 #print axioms divisorCharacter
