@@ -9,7 +9,7 @@ import sys
 import time
 
 parser = argparse.ArgumentParser()
-parser.add_argument("phase", choices=["arithmetic", "applications", "audit"])
+parser.add_argument("phase", choices=["arithmetic", "support", "applications", "audit"])
 args = parser.parse_args()
 here = Path.cwd()
 request = json.loads(Path("request.json").read_text())
@@ -36,6 +36,7 @@ def run(label, command):
 def audit(selected):
     names = [module + "." + name for module in selected for name in request["theorems"][module]]
     audit_text = "".join("import " + module + "\n" for module in selected)
+    audit_text += "\n/-! Audit the requested Erdős 1052 prime-half declarations. -/\n\n"
     audit_text += "".join("#print axioms " + name + "\n" for name in names)
     audit_path = "Audit" + args.phase.title() + ".lean"
     Path(audit_path).write_text(audit_text)
@@ -55,6 +56,7 @@ def audit(selected):
 runtime = run("lean-version", ["lean", "--version"])
 assert "4.33.1" in runtime and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in runtime
 pure = set()
+registered = set()
 for module in bindings["order"]:
     source = Path(module + ".lean").read_bytes()
     sha = hashlib.sha256(source).hexdigest()
@@ -62,18 +64,25 @@ for module in bindings["order"]:
     assert blob == bindings["blobs"][module]
     assert request["sha256"].get(module, sha) == sha
     report["sources"][module] = {"git_blob": blob, "sha256": sha}
+    if re.search(rb"(?m)^\s*(?:public )?import OMAReductions", source) or set(bindings["graph"][module]) & registered:
+        registered.add(module)
     if set(bindings["graph"][module]) <= pure and not re.search(rb"(?m)^\s*(?:public )?import (?:Mathlib|OMAReductions)", source):
         pure.add(module)
 save()
 if args.phase == "arithmetic":
     selected = [m for m in bindings["order"] if m in pure]
+elif args.phase == "support":
+    selected = [m for m in bindings["order"] if m not in pure and m not in registered]
 elif args.phase == "applications":
     selected = [m for m in bindings["order"] if m not in pure]
 else:
     selected = []
 for module in selected:
     run("compile-" + module, ["lean", "-j1", "-DwarningAsError=true", "-o", module + ".olean", module + ".lean"])
-if args.phase != "applications":
+if args.phase == "support":
+    for module in selected:
+        run("kernel-" + module, ["leanchecker", "-v", module])
+elif args.phase != "applications":
     named = [m for m in request["theorems"] if args.phase == "audit" or m in pure]
     for module in named:
         run("kernel-" + module, ["leanchecker", "-v", module])
