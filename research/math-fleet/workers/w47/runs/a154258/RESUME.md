@@ -1312,3 +1312,12 @@ Publication worker owns the complete signed-ledger success and source-specific e
 ## 2026-12-09 arbitrary-prime residue capture
 
 The complete 255-anchor witness set is durable at 4a7fdf5a24f5eb17a12b138ce61b3e8c430141e0. Its 23 data shards contain 32,385 exact difference factorizations, 69,470 gcd values and all 5,032 captured large classes. Independent exact-arithmetic replay checked 17,599,374 closure pairs. FiniteGcdCapture.lean at b03316fbc7c1d94efd73c5aca8e438108d689a98 supplies six generic bridge theorems with zero placeholders. Native verification and the concrete finite-table instantiation remain pending. Root is now also implementing finite residue-coefficient support for the actual Beal complete local model in coordination with W9061636.
+
+
+## Actual complete and Galois closed principality — 2026-12-09 10:01:45 UTC
+
+Six new source modules at 884f37e42010e603924dd4eb99daebe4cbcf850a contain nineteen named axiom audits and zero proof placeholders. The five preceding finite residue-support modules contribute thirteen additional audits. Exact source hashes and a proof explanation are durable at 265519bed5c38c88b9d747b288cb066282a366cf in runs/beal-cm-assist/closed-principality-support-sources.json and closed-principality-support.md.
+
+The construction captures the two polynomial coordinate supports of an actual localized principal generator, reflects ideal equality through a normalized curve projection, realizes the finitely many coefficients in the actual integral closure of a finite field extension, and proves principality of the actual closed point product over its residue field. The actual normal-closure constructor then produces a finite Galois extension of the original ground field, its complete discrete valuation integral order, an injective local map from the preceding order and principality over the resulting actual residue field.
+
+All eleven modules remain native-pending. The owner is assembling simultaneous finite generic-point support and torsion specialization. The original Beal root and global RM and CM comparison remain open. The source package has been sent to the owner for adoption.
