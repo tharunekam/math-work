@@ -1,0 +1,104 @@
+name: Audit seven-point extension claims and existing submissions
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-seven-extension-preflight.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-seven-extension-git-inventory
+  cancel-in-progress: true
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Look for an existing exact-path receipt
+        id: intake
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.parse
+          path = 'proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean'
+          base = 'https://lefttosolve.com/api/'
+          evidence={}
+          for family,extra in [('queue',{}),('pending',{'by':'tharunekam'})]:
+              query=urllib.parse.urlencode({'view':'earliest','paths':path,**extra})
+              try:
+                  with urllib.request.urlopen(base+family+'?'+query,timeout=30) as response:
+                      assert urllib.parse.urlparse(response.geturl()).hostname in {'lefttosolve.com','www.lefttosolve.com'}
+                      report=json.load(response)
+                  assert isinstance(report.get('earliest'),dict), 'missing official earliest map'
+                  if family=='queue':
+                      active=report.get('enabled') is True and report.get('live') is True
+                      status='inactive' if not active else ('present' if path in report['earliest'] else 'active_absence')
+                  else:
+                      assert report.get('asOf'), 'missing merger snapshot time'
+                      status='present' if path in report['earliest'] else 'snapshot_absence'
+                  evidence[family]={'status':status,'reply':report}
+              except (OSError,ValueError,AssertionError) as error:
+                  evidence[family]={'status':'unavailable','error':str(error)}
+              print(family.upper(), json.dumps(evidence[family]),flush=True)
+          with open('seven-extension-official-queues.json','w') as out:
+              json.dump(evidence,out,indent=2)
+      - name: Read the proof path on every fork branch, and claims on every fleet worker ref
+        shell: python
+        run: |
+          import json, os, re, subprocess, tempfile
+          from pathlib import Path
+          target = 'erdos-132.R1.H1.R2.H3.R1.H1.R1.H3'
+          proof = 'proofs/'+target+'.lean'
+          run = lambda args, **opts: subprocess.check_output(args, **opts)
+          def git(path, *args, **opts):
+              return run(['git','-C',str(path),*args], **opts)
+          def snapshot(repo, prefix):
+              path = Path(tempfile.mkdtemp(prefix='git-readonly-'))
+              git(path,'init','--bare','--quiet')
+              git(path,'config','remote.origin.url','https://github.com/'+repo+'.git')
+              git(path,'config','remote.origin.promisor','true')
+              git(path,'config','remote.origin.partialclonefilter','blob:none')
+              git(path,'fetch','--quiet','--no-tags','--filter=blob:none','--depth=1','origin','+refs/heads/'+prefix+'*:refs/heads/'+prefix+'*')
+              refs=git(path,'for-each-ref','--format=%(refname) %(objectname)','refs/heads/').decode().splitlines()
+              assert refs, repo
+              return path,dict(r.split(' ',1) for r in refs)
+          fork,refs=snapshot('tharunekam/open-math-agents','')
+          matches=[]
+          for branch,head in refs.items():
+              if git(fork,'ls-tree',head,'--',proof).strip():
+                  matches.append([branch,head])
+          print('FORK',len(refs),'EXACT',json.dumps(matches),flush=True)
+          fleet,workers=snapshot('tharunekam/math-work','research/math-fleet/')
+          marker=re.compile(r'(?:claim|checkpoint|state|ready.for.publish|handoff|delivery|publish.intent|control|target)',re.I)
+          ids={}
+          for branch,head in workers.items():
+              worker=re.match(r'refs/heads/research/math-fleet/w(\d+)',branch)
+              if worker:
+                  roots=['research/math-fleet/workers/w'+worker.group(1)+'/']
+              else:
+                  roots=['research/math-fleet/']
+              roots.append('research/lefttosolve/'+target+'/')
+              rows=git(fleet,'ls-tree','-r',head,'--',*roots).decode().splitlines()
+              rows+=git(fleet,'ls-tree',head).decode().splitlines()
+              for row in rows:
+                  meta,rel=row.split('\t',1)
+                  if ' blob ' not in meta or not rel.lower().endswith(('.json','.md','.yaml','.yml','.txt','.jsonl')) or not (marker.search(rel.rsplit('/',1)[-1]) or re.search(r'/(?:claims?|reservations|handoffs?)/',rel,re.I) or rel.startswith('research/lefttosolve/'+target+'/')):
+                      continue
+                  ids.setdefault(meta.split()[2],[]).append([branch,rel])
+          object_ids=list(ids)
+          for first in range(0,len(object_ids),256):
+              batch=object_ids[first:first+256]
+              subprocess.run(['git','-C',str(fleet),'fetch','--quiet','--no-tags','--no-write-fetch-head','--filter=blob:none','origin','--stdin'],input=('\n'.join(batch)+'\n').encode(),check=True)
+          claims=[]
+          for sha,records in ids.items():
+              value=git(fleet,'cat-file','blob',sha)
+              if target.encode() in value:
+                  hits=[line[:500] for line in value.decode(errors='replace').splitlines() if target in line]
+                  claims.append({'blob':sha,'records':records,'lines':hits[:10]})
+          print('FLEET',len(workers),'MARKERS',len(ids),'REFERENCES',json.dumps(claims),flush=True)
+          Path('seven-extension-branches.json').write_text(json.dumps(dict(fork_refs=refs,fork_matches=matches,worker_refs=workers,worker_markers=len(ids),worker_matches=claims),indent=2)+'\n')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-seven-extension-branch-clearance
+          path: |
+            seven-extension-branches.json
+            seven-extension-official-queues.json
