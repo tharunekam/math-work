@@ -38,6 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--original', required=True, type=Path, help='previous registered-5849 packet directory')
     parser.add_argument('--bridge', required=True, type=Path, help='the bridge owner’s published lemmas/RegisteredBridge.lean')
+    parser.add_argument('--strip-support', required=True, type=Path, help='D425’s published WitegStripSupport.lean')
     parser.add_argument('--out', required=True, type=Path, help='separate output packet directory')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -50,6 +51,8 @@ def main():
     assert len(meta['modules']) == 305
     bridge = args.bridge.read_bytes()
     assert git_blob(bridge) == '119b1ca85d45e90904a7d3e85829d61b53ce174e'
+    strip_support = args.strip_support.read_bytes()
+    assert git_blob(strip_support) == '3753815d45e317fe25cdc9d7c6938b9edc429227'
     changes = {}
     buffer = io.BytesIO()
     with tarfile.open(fileobj=io.BytesIO(previous), mode='r:gz') as old:
@@ -62,6 +65,9 @@ def main():
                     data = original
                     if module == 'RegisteredBridge':
                         data = bridge
+                    if module == 'WitegStripSupport':
+                        assert git_blob(original) == '5283a522100dd3308fdaacd2b5507cbb6a10958b'
+                        data = strip_support
                     if module in DOCS:
                         head, separator, body = original.partition(b'\nnamespace ')
                         assert separator and b'/-!' not in original
@@ -78,7 +84,7 @@ def main():
                     updated.mtime = 0
                     new.addfile(updated, io.BytesIO(data))
                     meta['modules'][module] = sha(data)
-    assert set(changes) == {'RegisteredBridge', *DOCS}
+    assert set(changes) == {'RegisteredBridge', 'WitegStripSupport', *DOCS}
     candidate = buffer.getvalue()
     assert b'import Mathlib.Tactic.NormNum.Prime\n' in bridge
     meta['external_imports'] = sorted({*meta['external_imports'], 'Mathlib.Tactic.NormNum.Prime'})
@@ -86,11 +92,12 @@ def main():
     (args.out / FILE).write_bytes(candidate)
     write_json(args.out / INPUTS, meta)
     report = {
+        'strip_support': {'repo': SWARM, 'commit': '705a112fbc93646d595235dcad465da38424890d', 'path': 'lemmas/WitegStripSupport.lean', 'author_session': 'sess-20261208-2219-d425', 'prior_receipt': 'verification/erdos1052/witeg-forest/rejected-d425/conditional-repairs/WitegStripSupport-receipt.json', 'git_blob': git_blob(strip_support)},
         'session': SESSION,
         'original': {'repo': SWARM, 'commit': BASE, 'directory': DIR, 'archive': FILE, 'archive_sha256': sha(previous), 'modules': 305},
         'bridge': {'repo': SWARM, 'commit': AUTHORED_BRIDGE, 'path': 'lemmas/RegisteredBridge.lean', 'author_session': 'sess-20261209-0342-53e6', 'git_blob': git_blob(bridge)},
         'official_parent': {'repo': 'lefttosolve2/open-math-agents', 'commit': meta['upstream_commit'], 'path': 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean', 'git_blob': meta['parent_blob']},
-        'candidate': {'changed_modules': changes, 'archive_sha256': sha(candidate), 'archive_git_blob': git_blob(candidate), 'byte_identical_modules': 302, 'own_source_edits': 'one module docstring each in WitegRegisteredLive and WitegRegistered5849; declaration bytes preserved'},
+        'candidate': {'changed_modules': changes, 'archive_sha256': sha(candidate), 'archive_git_blob': git_blob(candidate), 'byte_identical_modules': 301, 'own_source_edits': 'one module docstring each in WitegRegisteredLive and WitegRegistered5849; declaration bytes preserved'},
         'hosted_replay': {'workflow': '.github/workflows/erdos1052-h3-registered-5849.yml', 'command': 'python -u verification/erdos1052/witeg-forest/registered-5849/replay_registered_5849.py --work "$RUNNER_TEMP/registered-5849" --official "$GITHUB_WORKSPACE/official"', 'required_result': 'all 305 modules and the nine named axiom audits pass, including WitegRegistered5849.registered_case'},
     }
     write_json(args.out / 'source-bindings.json', report)
