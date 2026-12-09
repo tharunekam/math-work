@@ -1,0 +1,58 @@
+name: Replay the 26407 nine-mask theorem from the published source
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: [.github/workflows/erdos1052-26407-session-54a9.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Check out the recorded replay driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e906738c6b2043dd496c01e211f5a1087fc4c84e
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/erdos1052/support-26407-predecessor/session-54a9/replay_checkout.py
+      - name: Check out the Lean sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12c1debdf70f1e52fbc3e8d72b5d64021144464d
+          path: source
+          persist-credentials: false
+          sparse-checkout: lemmas
+      - name: Install the authenticated Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          pkg=lean-4.33.1-linux_aarch64
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay the complete dependency graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 12c1debdf70f1e52fbc3e8d72b5d64021144464d
+          script=driver/verification/erdos1052/support-26407-predecessor/session-54a9/replay_checkout.py
+          echo "8dbcc4e131b2da30339598e5b14ebec35847561c640444010ff9ede5a4f1bbdb  $script" | sha256sum --check
+          python3 -I "$script" source Support26407PredecessorConclusion result
+          python3 -I -c "import json; d=json.load(open('result/summary.json')); assert d['status']=='passed' and len(d['verified'])==133"
+      - name: Retain compiler output and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-26407-session-54a9-replay
+          path: result/*.json
+          if-no-files-found: warn
+          retention-days: 30
