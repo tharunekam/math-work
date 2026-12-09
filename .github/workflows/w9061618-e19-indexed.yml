@@ -1,0 +1,53 @@
+name: Prove complete indexed transition from five to six large lines
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-indexed.yml
+      - research/math-fleet/workers/w9061618/research/E19IndexedCensus.lean
+      - research/math-fleet/workers/w9061618/research/check-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/make-indexed-layer.py
+      - research/math-fleet/workers/w9061618/research/census-indexed/rank-6-witnesses.json.gz
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Rebuild structural induction and all five earlier layers with the original Linux kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          src="$GITHUB_WORKSPACE/research/math-fleet/workers/w9061618/research"
+          python "$src/replay-census-closure.py" "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" "$src" "$GITHUB_WORKSPACE/previous" --depth 5 --source-commit "$GITHUB_SHA"
+      - name: Check 12568 original witnesses and the theorem for every six-line family
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PWD/research/math-fleet/workers/w9061618/research"
+          kernel="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          gzip -dc "$src/census-indexed/rank-6-witnesses.json.gz" > "$RUNNER_TEMP/rank-6.json"
+          echo "c8761a0f96f1f8ba4fe8492ff23044e247399fb2b27d5c909170ca8204419367  $RUNNER_TEMP/rank-6.json" | sha256sum -c -
+          python "$src/make-indexed-layer.py" "$RUNNER_TEMP/rank-6.json" indexed 6 --chunk 32
+          cp "$src/E19IndexedCensus.lean" previous
+          (cd previous && LEAN_PATH=. "$kernel" -j1 -DElab.async=false -DwarningAsError=true --json -o E19IndexedCensus.olean E19IndexedCensus.lean > E19IndexedCensus.stdout 2> E19IndexedCensus.stderr)
+          python "$src/check-indexed-layer.py" "$kernel" indexed previous 6 --join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-six-line-geometry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            previous/
+            indexed/
+            !**/*.olean

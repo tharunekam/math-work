@@ -84,9 +84,22 @@ theorem branch_entries {l r next : Bank} (left : Transition l next) (right : Tra
   · exact left p hl
   · exact right p hr
 
+/-- An exact old catalogue and one indexed transition cover the next row of
+any original legal family. The bound and linearity come from the input itself. -/
+theorem extend_family {old next : Bank} {m : Nat} {rows : List Nat}
+    (coverage : ∃ p ∈ old.rows, E19Unordered.Equivalent 12 rows p)
+    (transition : Transition old next) (legal : E19CensusInduction.Legal (m :: rows))
+    (nd : rows.Nodup) : ∃ p ∈ next.rows, E19Unordered.Equivalent 12 (m :: rows) p := by
+  obtain ⟨p,hp,iso⟩ := coverage
+  obtain ⟨edges,regularity,pass⟩ := transition p hp
+  cases legal with
+  | extend previous bound linear lower upper budget =>
+    exact E19CensusAdvance.advance iso nd previous.bounds regularity pass bound linear lower upper budget
+
 end E19IndexedCensus
 #print axioms E19IndexedCensus.Bank.address_mem
 #print axioms E19IndexedCensus.valid_of_address
 #print axioms E19IndexedCensus.checked_of_addresses
 #print axioms E19IndexedCensus.leaf_entry
 #print axioms E19IndexedCensus.branch_entries
+#print axioms E19IndexedCensus.extend_family

@@ -116,6 +116,25 @@ def generate(out,depth,data,chunk):
     write(out,result,[left[-1],*pages],prefix,[
         f'theorem transition : Transition {previous}.bank bank :=','  '+term,'#print axioms transition'])
     all_audits[result]=prefix+'.transition'
+    if depth >= 2:
+        link = prefix + 'Coverage'
+        prev_flat = f'E19CensusDepth{depth-1}'
+        previous_proof = f'E19CensusFirst{depth-1}'
+        write(out, link, [result,previous_proof], prefix, [
+            f'theorem previous_order : {previous}.bank.rows = {prev_flat}.models := rfl',
+            'theorem covers {m : Nat} {rows : List Nat}',
+            '    (legal : E19CensusInduction.Legal (m :: rows))',
+            f'    (nd : (m :: rows).Nodup) (size : rows.length = {depth-1}) :',
+            '    ∃ p ∈ bank.rows, E19Unordered.Equivalent 12 (m :: rows) p := by',
+            '  have prev : E19CensusInduction.Legal rows := by',
+            '    cases legal with | extend previous _ _ _ _ _ => exact previous',
+            '  have oldND := (List.nodup_cons.mp nd).2',
+            f'  obtain ⟨p,hp,iso⟩ := {previous_proof}.covers prev oldND (Nat.le_of_eq size)',
+            '  rw [size] at hp',
+            f'  change p ∈ {prev_flat}.models at hp',
+            '  rw [← previous_order] at hp',
+            '  exact extend_family ⟨p,hp,iso⟩ transition legal oldND',
+            '#print axioms previous_order', '#print axioms covers'])
     order=[*left,*right,*pages,result]
     return {'rank':depth,'parents':len(old),'models':len(next_models),
         'edges':sum(len(es) for _,es in parents),'modules':order,'audits':all_audits}
