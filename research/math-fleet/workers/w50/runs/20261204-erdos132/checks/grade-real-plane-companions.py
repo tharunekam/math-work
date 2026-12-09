@@ -12,6 +12,9 @@ import sys
 packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
+    "finite/PlanarGram.lean": ["sqDist_pos", "sqDist_coords", "gram_eq_zero"],
+    "finite/MixedGram.lean": ["entry_coords", "minor_zero", "excludes_nonzero_identity"],
+    "geometry/nineteen-nine/Leaf198SixPoint.lean": ["impossible"],
     "geometry/nineteen-nine/MinimumRankSeparation.lean": ["normalized_three_diameters", "center_gap", "equal_chords", "ptolemy_gap", "ptolemy_separation", "general_ptolemy_gap", "general_ptolemy_separation"],
     "geometry/nineteen-nine/CommonMateGap.lean": ["height_bound", "ordinary_gap", "squared_gap"],
     "geometry/nineteen-nine/CircleCapOrder.lean": ["cap_farthest_endpoint", "long_pair_short_third_impossible"],
@@ -48,13 +51,26 @@ version = subprocess.check_output(["lean", "--version"], encoding="utf-8").strip
 assert "4.33.1" in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 receipt = {"worker_commit": git_head(packet), "formal_commit": git_head(formal), "pins": pins,
            "lean_version": version, "run_id": os.environ["GITHUB_RUN_ID"], "modules": {}}
+check_env = os.environ.copy()
+search_paths = [formal, formal / ".lake" / "build" / "lib" / "lean"]
+search_paths.extend(sorted((formal / ".lake" / "packages").glob("*/.lake/build/lib/lean")))
+check_env["LEAN_PATH"] = os.pathsep.join(str(path) for path in search_paths)
+receipt["lean_path"] = check_env["LEAN_PATH"]
 for rel, proofs in modules.items():
     source = packet / rel
     local = formal / source.name
     shutil.copyfile(source, local)
-    obj = destination / (source.stem + ".olean")
-    cmd = ["lake", "env", "lean", "-DwarningAsError=true", "-o", str(obj), source.name]
-    check = subprocess.run(cmd, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    obj = formal / (source.stem + ".olean")
+    products = [formal / (source.stem + suffix)
+                for suffix in (".olean", ".olean.private", ".olean.server", ".ir")]
+    for product in products:
+        product.unlink(missing_ok=True)
+    cmd = ["lean", "-j1", "-s65536", "-DwarningAsError=true", "-o", str(obj), source.name]
+    check = subprocess.run(cmd, cwd=formal, env=check_env,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    for product in products:
+        if product.is_file():
+            shutil.copyfile(product, destination / product.name)
     output = check.stdout.decode("utf-8", errors="replace")
     (destination / (source.stem + ".log")).write_bytes(check.stdout)
     print(" ".join(cmd), flush=True)
