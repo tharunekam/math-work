@@ -1,5 +1,6 @@
 import E19RegisteredPalette
 import E19PhysicalMatchingExtension
+import E19PalettePigeonhole
 
 namespace E19RegisteredFresh
 open E19Certificate E19MappedFamily
@@ -26,6 +27,19 @@ theorem decoded_perm {rows more : List Nat} (perm : rows.Perm more) : decoded ro
   ext x
   exact (List.mem_toFinset.trans ((perm.map decode).mem_iff.trans List.mem_toFinset.symm))
 
+/-- No geometry of rank above eleven needs a certificate, and all ranks
+below six admit a direct five-color assignment. -/
+theorem six_through_eleven
+    (cert : ∀ rows, E19CensusOrder.Geometry rows → 6 ≤ rows.length → rows.length ≤ 11 →
+      Restorable rows) (rows : List Nat) (geo : E19CensusOrder.Geometry rows) : Restorable rows := by
+  by_cases short : rows.length ≤ 5
+  · exact Or.inl (E19PalettePigeonhole.short_classified rows short)
+  · obtain ⟨ordered,p,legal⟩ := E19CensusOrder.arrange geo
+    have cap : rows.length ≤ 11 := by
+      rw [p.length_eq]
+      exact E19CensusBound.length_le_eleven legal
+    exact cert rows geo (by omega) cap
+
 /-- The exact registered finite-space conclusion accepts ordinary palette
 classifications or a twelve-color certificate underneath a matching. -/
 theorem exact_H3 (finish : ∀ rows, E19CensusOrder.Geometry rows → Restorable rows) :
@@ -44,4 +58,5 @@ end E19RegisteredFresh
 #print axioms E19RegisteredFresh.five
 #print axioms E19RegisteredFresh.parent
 #print axioms E19RegisteredFresh.decoded_perm
+#print axioms E19RegisteredFresh.six_through_eleven
 #print axioms E19RegisteredFresh.exact_H3
