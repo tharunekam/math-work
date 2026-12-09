@@ -1,0 +1,95 @@
+name: Verify all 239 exact rank-eight color indices and the unrestricted graph theorem
+on:
+  push:
+    branches: [verification/w47-erdos19-239-exact-colors]
+    paths: ['.github/workflows/w47-erdos19-239-exact-colors.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d2e2f497791b202696812d9121fa3d0958eb2206
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 893607bb2c99118afedb41962e8c9598134e7632
+          path: original-kernel
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19Packed.lean
+            /research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Replay all 268435456 graph assignments from the actual Lean source
+        run: |
+          node 'proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/verify-lean-graph-certificates.cjs' > results/all-graphs-replay.json
+          cat results/all-graphs-replay.json
+      - name: Check the registered toolchain and prepare the immutable modules
+        run: |
+          set -euo pipefail
+          test "$(git -C proof rev-parse HEAD)" = 'd2e2f497791b202696812d9121fa3d0958eb2206'
+          test "$(git -C original-kernel rev-parse HEAD)" = '893607bb2c99118afedb41962e8c9598134e7632'
+          mkdir work
+          cp original-kernel/research/math-fleet/workers/w9061618/research/{E19Packed,E19FastPacked}.lean work/
+          cp proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/{EightGraph,AllEightGraphs,EightColorTables,EightExactColors}.lean work/
+          (cd work && shasum -a 256 *.lean) > results/all-sources.sha256
+      - name: Check the full graph theorem and all 239 kernel coloring and point-star certificates
+        run: |
+          set -euo pipefail
+          cd work
+          export LEAN_PATH="$PWD"
+          for module in EightGraph AllEightGraphs E19Packed E19FastPacked EightColorTables; do
+            lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"
+          done
+      - name: Restore only the color semantics' Mathlib imports
+        working-directory: formal
+        run: lake exe cache get Mathlib.Data.Fintype.Card Mathlib.Data.Finset.Card Mathlib.Tactic.Choose
+      - name: Verify actual optimal coloring functions and all transitive axioms
+        run: |
+          set -euo pipefail
+          mkdir -p formal/.lake/build/lib/lean
+          cp work/{E19Packed,E19FastPacked,EightColorTables}.olean formal/.lake/build/lib/lean/
+          cp work/EightExactColors.lean formal/
+          (cd formal && lake env lean -DwarningAsError=true EightExactColors.lean) 2>&1 | tee results/EightExactColors.log
+          python3 -I - <<'PY'
+          import pathlib,re
+          expected={'AllEightGraphs':'all_eight_graphs','EightColorTables':'all11','EightExactColors':'rank_eight_exact_indices'}
+          for module,n in expected.items():
+              s=pathlib.Path('results',module+'.log').read_text()
+              assert re.search(r"'[^']*\."+n+r"' (does not depend on any axioms|depends on axioms:)",s),s
+              for group in re.findall(r"depends on axioms:\s*\[([^\]]+)\]",s):
+                  assert {a.strip() for a in group.split(",")} <= {"propext","Classical.choice","Quot.sound"},group
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: E19-rank-eight-all-graph-and-exact-colors
+          path: results/
+          retention-days: 30
