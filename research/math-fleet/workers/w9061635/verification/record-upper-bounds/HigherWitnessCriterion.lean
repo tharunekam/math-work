@@ -72,8 +72,8 @@ theorem tail_after_two (h24 : a 24 = base 24 - 1) (h25 : a 25 = base 25 - 1) :
     exact h n (by omega)
   · intro h n hn
     by_cases hlow : n < 26
-    · have cases : n = 24 ∨ n = 25 := by omega
-      rcases cases with rfl | rfl
+    · have alternatives : n = 24 ∨ n = 25 := by omega
+      rcases alternatives with rfl | rfl
       · exact atLevel_of_wilson 24 h24
       · exact atLevel_of_wilson 25 h25
     · exact h n (by omega)

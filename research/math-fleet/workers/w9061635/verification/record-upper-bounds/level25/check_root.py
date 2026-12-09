@@ -36,9 +36,13 @@ if degree==26:
               "Level26Canonical":["Wilson26Core.no_level26_of_reject","Wilson26Core.wilson_at_25_of_search"],
               "WilsonAtTwentyFive":["Wilson26Core.wilson_at_twenty_five","Wilson26Core.maximum_through_level_25_witness",
                     "Wilson26Core.all_higher_thresholds_after_25"]}
+expected["HigherWitnessCriterion"]=["WilsonHigher.atLevel_of_wilson","WilsonHigher.atLevel_iff_wilson","WilsonHigher.registered_shape","WilsonHigher.tail_after_two"]
+degree_name={25:"TwentyFour",26:"TwentyFive"}[degree]
+theorem_name={25:"twenty_four",26:"twenty_five"}[degree]
+expected["HigherWitnessAt"+degree_name]=["WilsonHigher.registered_witness_at_"+theorem_name]
 records=[]
 for m,targets in expected.items():
-    original=(src/f"level{degree}" if m.startswith("WilsonAt") else src)/(m+".lean")
+    original=(src/f"level{degree}" if m.startswith(("WilsonAt","HigherWitnessAt")) else src)/(m+".lean")
     shutil.copyfile(original,out/(m+".lean"))
     cmd=["lean","-j2","-M6500","-DwarningAsError=true","-o",m+".olean",m+".lean"]
     t=time.monotonic()
