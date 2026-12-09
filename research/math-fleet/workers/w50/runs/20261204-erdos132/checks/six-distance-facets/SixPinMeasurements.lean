@@ -59,6 +59,7 @@ def allEdges : List (Fin 11 × Fin 11) :=
    (6,7),(6,8),(7,8),(6,9),(7,9),(8,9),(6,10),(7,10),(8,10),(9,10)]
 
 theorem distinct_edges : allEdges.Nodup := by decide
+set_option maxRecDepth 200000 in
 theorem increasing_edges : ∀e∈allEdges,e.1<e.2 := by decide
 theorem covers_edges : ∀ i j : Fin 11,i<j → (i,j)∈allEdges := by decide
 
@@ -72,6 +73,7 @@ theorem Chart.count_le {A : Finset Plane} (q : Chart A)
   let hit := edges.filter (fun e=>q.label e.1 e.2==c)
   have eq : ((edges.map fun e=>q.label e.1 e.2).count c)=hit.length := by
     rw [List.count_eq_countP,List.countP_map,List.countP_eq_length_filter]
+    rfl
   have freq:=Erdos132.OrderedEdgeWitnesses.card_le_multiplicity A q.site q.site.injective q.inside
     hit.toFinset (q.value c) (by
       intro e he
