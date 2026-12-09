@@ -25,6 +25,9 @@ sources = {"NearDifference":proof/"research/math-fleet/workers/w47/runs/a154258/
  "PatternReduction":proof/"research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean",
  "SeparatedProgressions":local/"SeparatedProgressions.lean","SixInfiniteFamilies":local/"maximum-common-prime/SixInfiniteFamilies.lean"}
 targets=["SixInfiniteFamilies"]
+if "--unbounded-odd" in sys.argv[1:]:
+    sources["UnboundedOddSix"] = local/"maximum-common-prime/large/UnboundedOddSix.lean"
+    targets = ["UnboundedOddSix"]
 deps = {}
 def visit(name):
     if name in deps:
