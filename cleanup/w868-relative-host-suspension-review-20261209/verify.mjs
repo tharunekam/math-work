@@ -34,20 +34,19 @@ function verify(){
    for(let mask of [mask1,mask2]){
     let chosen=slots.filter((_,j)=>mask&(1<<j)),m=chosen.length,L=gap*m;
     const mark=new Map();chosen.forEach(([a,b],j)=>{mark.set(gap*j,a);mark.set(gap*j+1,b)});
+    const rowStart=id;
     const v=Array.from({length:L+2},(_,j)=>mark.has(j)?mark.get(j):id++);
     const isSlot=(a,b)=>Math.min(a,b)%gap===0&&Math.max(a,b)===Math.min(a,b)+1&&Math.max(a,b)<L;
     const mid=new Map(),rowEdges=new Set(),rowFaces=[];
     function add(a,b,kind){assert(a!==b,"loop");let e=edge(a,b);if(!old.has(e)){rowEdges.add(e);types.set(e,kind)}all.add(e)}
-    let baseId=id;
     for(let j=0;j<L;j++)for(let apex of [L,L+1]){
       let f=[j,(j+1)%L,apex],boundary=[];
       for(let k=0;k<3;k++){let a=f[k],b=f[(k+1)%3];boundary.push(v[a]);if(!isSlot(a,b)){let e=edge(a,b);if(!mid.has(e))mid.set(e,id++);let x=mid.get(e);boundary.push(x);add(v[a],x,0);add(x,v[b],0)}}
       let center=id++;let e0=-1;for(let k=0;k<boundary.length;k++){let a=boundary[k],b=boundary[(k+1)%boundary.length];if(old.has(edge(a,b)))e0=k}
       for(let k=0;k<boundary.length;k++){let a=boundary[k],b=boundary[(k+1)%boundary.length];let kind=1;if(e0>=0&&k===e0)kind=0;add(center,a,kind);let t=tri(center,a,b);assert(!expected.has(t),"duplicate triangle");expected.add(t);rowFaces.push(t)}
     }
-    assert(id-baseId=== (3*gap-1)*m+2*gap*m?true:true,"dummy"); // exact total counts below
     const privateVertices=(gap*m+2-2*m)+mid.size+2*L;
-    assert(privateVertices===(6*gap-3)*m+2,"vertices");assert(rowEdges.size===(18*gap-4)*m,"edges");assert(rowFaces.length===(12*gap-2)*m,"faces");
+    assert(id-rowStart===privateVertices&&privateVertices===(6*gap-3)*m+2,"vertices");assert(rowEdges.size===(18*gap-4)*m,"edges");assert(rowFaces.length===(12*gap-2)*m,"faces");
     out.countChecks+=3;rows.push({mask,edges:rowEdges,faces:rowFaces})
    }
    const {ts,adj}=triangles(id,all);assert(ts.length===expected.size&&ts.every(t=>expected.has(tri(...t))),"triangle mismatch");out.triangles+=ts.length;
