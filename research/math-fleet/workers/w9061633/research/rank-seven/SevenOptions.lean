@@ -6,11 +6,13 @@ private theorem selectable_sublist (indices counts : List Nat) :
     (indices.filterMap (fun i => if 0<counts[i]! then some (2^i) else none)).Sublist
       (indices.map fun i => 2^i) := by
   induction indices with
-  | nil => rfl
+  | nil => exact List.Sublist.refl []
   | cons a xs ih =>
     by_cases h : 0<counts[a]!
-    · simpa [h] using ih.cons_cons (2^a)
-    · simpa [h] using ih.cons (2^a)
+    · simp only [List.filterMap_cons,if_pos h,List.map_cons]
+      exact ih.cons_cons (2^a)
+    · simp only [List.filterMap_cons,if_neg h,List.map_cons]
+      exact ih.cons (2^a)
 
 theorem options_distinct (core counts : List Nat) (nd : core.Nodup)
     (high : ∀ m∈core,m∈highSites) : (options core counts).Nodup := by

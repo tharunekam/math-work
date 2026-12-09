@@ -59,7 +59,7 @@ theorem seven_raw_bit (rows : List Nat) (n : rows.length=7) (p : Nat) (i : Fin 7
   rw [←eq] at eqbit
   have small : i.val<rows.length := by omega
   have small' : i.val<(rows.map (fun m=>m.testBit p)).length := by simpa using small
-  simpa only [getElem!_pos _ i.val small',getElem!_pos _ i.val small,List.getElem_map] using eqbit
+  simpa only [getElem!_pos (rows.map (fun m=>m.testBit p)) i.val small',getElem!_pos rows i.val small,List.getElem_map] using eqbit
 
 private theorem lastBit : ∀ m : Fin 64, ∀ on : Bool, ∀ i : Fin 7,
     (if on then 64+m.val else m.val).testBit i.val =
