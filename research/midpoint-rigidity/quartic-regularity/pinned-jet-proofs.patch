@@ -1,0 +1,732 @@
+diff --git a/research/midpoint-rigidity/quartic-regularity/AuditPlanarInvariant.lean b/research/midpoint-rigidity/quartic-regularity/AuditPlanarInvariant.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..d94d3cd61e231a76c15224d98a92104ae3b7ccbb
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/AuditPlanarInvariant.lean
+@@ -0,0 +1,6 @@
++import PlanarInvariant
++
++/-! Axiom audit for the two first-order coefficients. -/
++
++#print axioms PlanarInvariant.at_Q
++#print axioms PlanarInvariant.at_R
+diff --git a/research/midpoint-rigidity/quartic-regularity/AuditTernaryKernel.lean b/research/midpoint-rigidity/quartic-regularity/AuditTernaryKernel.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..750cd3f5d204b6d25c3ed2632d87865f4646f42d
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/AuditTernaryKernel.lean
+@@ -0,0 +1,5 @@
++import TernaryKernelBasis
++
++/-! Kernel and axiom audit for the ternary quotient matrix. -/
++
++#print axioms TernaryScalarObstructions.harmonic_quotient_left_inverse
+diff --git a/research/midpoint-rigidity/quartic-regularity/AuditTernaryScalar.lean b/research/midpoint-rigidity/quartic-regularity/AuditTernaryScalar.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..580387b08739835f70f2f719e8a0790b9e160b01
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/AuditTernaryScalar.lean
+@@ -0,0 +1,9 @@
++import TernaryScalarObstructions
++
++/-! Arithmetic audit at the ternary harmonic cubic. -/
++
++#print axioms TernaryScalarObstructions.kernel_vectors
++#print axioms TernaryScalarObstructions.preimage_equations
++#print axioms TernaryScalarObstructions.row_extractors
++#print axioms TernaryScalarObstructions.null_obstruction
++#print axioms TernaryScalarObstructions.mixed_obstruction
+diff --git a/research/midpoint-rigidity/quartic-regularity/PLANAR-INVARIANT.md b/research/midpoint-rigidity/quartic-regularity/PLANAR-INVARIANT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..33b9ef7ed38f34cdedb26005336db9f7ba0aa94c
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/PLANAR-INVARIANT.md
+@@ -0,0 +1,35 @@
++# A scalar tangency obstruction on the singular planar cubics
++
++Let $C$ be a continuously differentiable symmetric cubic field on a connected open subset of the Euclidean plane. Assume its quartic obstruction vanishes in every test direction. Use the coordinates and the order of the eight derivative components from the [planar classification](PLANAR.md). JD Jones proved the midpoint-to-quartic implication.
++
++Write $T(C)$ for the trace vector obtained by contracting two cubic slots against the Euclidean metric. In a fixed oriented orthonormal frame let $S$ denote counterclockwise rotation through a right angle. For $(a,b,c,d)=(C_{111},C_{112},C_{122},C_{222})$, set $u=a+c$ and $v=b+d$. The quartic polynomial
++
++$$
++G(C)=C(ST(C),ST(C),ST(C))=-av^3+3bv^2u-3cvu^2+du^3
++$$
++
++vanishes on every cubic whose symbol has deficient rank. The trace-free minor excludes a nonzero trace-free cubic of deficient rank. Rotate the nonzero trace to the first coordinate and rescale it to unit length. The normalized cubic is $(1-x,y,x,-y)$, where the first minor combination gives $y=0$. On this slice $T=(1,0)$ and $G=d=-y$. Also $G(0)=0$.
++
++The normalization preserves this zero set. For an orthogonal map $O$, use $(O\cdot C)(h,k,l)=C(O^{-1}h,O^{-1}k,O^{-1}l)$. Metric contraction gives $T(\lambda O\cdot C)=\lambda OT(C)$, and $SO=(\det O)OS$. Consequently
++
++$$
++G(\lambda O\cdot C)=\lambda^4(\det O)G(C).
++$$
++
++For a field, change the spatial derivative slot and the cubic slots in the same fixed orthonormal coordinates. The rotation and scale used to normalize the value at a chosen point stay fixed while taking derivatives there.
++
++If some field value has full symbol rank, the quartic equation gives zero derivative on the inverse image of the open full-rank set. The [regular-value fiber argument](README.md) gives constancy. Otherwise all field values have deficient rank, so $G(C)=0$ throughout the domain. At any chosen point with nonzero cubic, the second minor combination gives $x(x-1)=0$ in the normalized frame. The possibilities are $Q=(1,0,0,0)$ and $R=(0,0,1,0)$.
++
++At either value $u=1$, $v=0$, and $b=d=0$. For a cubic variation $h=(h_a,h_b,h_c,h_d)$,
++
++$$
++dG_C(h)=h_d-3c(h_b+h_d).
++$$
++
++At $Q$ the second spatial part of the symbol null generator is $(0,0,0,1)$, giving $1$. At $R$ it is $(0,-1,0,8)$, giving $8-3(-1+8)=-13$. Along the corresponding affine lines the polynomials in the increment $t$ are $t-t^3$ and $-13t-147t^3$.
++
++The null generator spans the kernel at each value. For a direct check of rank seven, zero-based rows $(0,1,2,3,5,6,7)$ and columns $(0,1,2,3,4,5,6)$ at $Q$ give determinant $1680$. Rows $(1,2,3,4,5,8,9)$ and columns $(0,1,3,4,5,6,7)$ at $R$ give determinant $10880$. The nonzero null generators give rank at most seven.
++
++The actual spatial jet is a scalar multiple of the null generator. Differentiating $G(C)=0$ in the second normalized spatial direction gives either $\lambda=0$ or $-13\lambda=0$ for this multiple. Thus the entire derivative vanishes at each point with $C\ne0$. If the field takes a nonzero value, its derivative vanishes throughout the inverse image of the open set of nonzero cubics. The regular-value fiber argument gives constancy on the connected domain. A field taking only the zero value is constant as well.
++
++The [Lean calculation](PlanarInvariant.lean) certifies the two integer directional coefficients by first-order polynomial multiplication. The minor classification, rank arguments, differentiation of a real field, and the connectedness argument appear above and in the linked planar proof.
+diff --git a/research/midpoint-rigidity/quartic-regularity/PlanarInvariant-receipt.json b/research/midpoint-rigidity/quartic-regularity/PlanarInvariant-receipt.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..14d46b3df9013d7140d1ab5d0df5223bea32396d
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/PlanarInvariant-receipt.json
+@@ -0,0 +1,53 @@
++{
++  "session": "sess-20261209-0339-418854",
++  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
++  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
++  "source_sha256": {
++    "PlanarInvariant.lean": "4508f76aefa06fd6079f576e3487522a840de7ccbb7f7814b3c8ac39c62ba0fc",
++    "AuditPlanarInvariant.lean": "0021a0e67c62603b00ebb7abbe86694e3c4302ef05008371854ac5cda1881cca"
++  },
++  "commands": [
++    {
++      "argv": [
++        "lean",
++        "--version"
++      ],
++      "exit": 0,
++      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "-o",
++        "PlanarInvariant.olean",
++        "PlanarInvariant.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": ""
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "AuditPlanarInvariant.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": "'PlanarInvariant.at_Q' does not depend on any axioms\n'PlanarInvariant.at_R' does not depend on any axioms\n"
++    },
++    {
++      "argv": [
++        "leanchecker",
++        "-v",
++        "PlanarInvariant"
++      ],
++      "exit": 0,
++      "stdout_stderr": "replaying PlanarInvariant\n"
++    }
++  ],
++  "result": "accepted"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/PlanarInvariant.lean b/research/midpoint-rigidity/quartic-regularity/PlanarInvariant.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..eb6ec4978a632f3be47f8a4ac9451c7c9b958f4e
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/PlanarInvariant.lean
+@@ -0,0 +1,32 @@
++import Init
++
++/-! Integer first-order coefficients of the planar trace invariant on the
++two normalized exceptional cubics. Each pair contains the constant and
++linear coefficients of a polynomial in the spatial increment. -/
++namespace PlanarInvariant
++
++private structure Jet where
++  val : Int
++  lin : Int
++
++private instance : Add Jet := ⟨fun p q => ⟨p.val + q.val, p.lin + q.lin⟩⟩
++private instance : Neg Jet := ⟨fun p => ⟨-p.val, -p.lin⟩⟩
++private instance : Mul Jet :=
++  ⟨fun p q => ⟨p.val * q.val, p.lin * q.val + p.val * q.lin⟩⟩
++
++private def invariant (a b c d : Jet) : Jet :=
++  let u := a + c
++  let v := b + d
++  let three : Jet := ⟨3, 0⟩
++  (Neg.neg (a * v * v * v)) + three * b * v * v * u +
++    Neg.neg (three * c * v * u * u) + d * u * u * u
++
++/-- Spatial direction two of the displayed null vector at Q has coefficient 1. -/
++theorem at_Q :
++    (invariant ⟨1,0⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨0,1⟩).lin = 1 := by decide +kernel
++
++/-- Spatial direction two of the displayed null vector at R has coefficient −13. -/
++theorem at_R :
++    (invariant ⟨0,0⟩ ⟨0,-1⟩ ⟨1,0⟩ ⟨0,8⟩).lin = -13 := by decide +kernel
++
++end PlanarInvariant
+diff --git a/research/midpoint-rigidity/quartic-regularity/TERNARY-LEAN.md b/research/midpoint-rigidity/quartic-regularity/TERNARY-LEAN.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..ed05ca53d794bb9a93cc716d9fdc062f61a902fc
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/TERNARY-LEAN.md
+@@ -0,0 +1,9 @@
++# Kernel certificates for the first and second derivatives at the harmonic cubic
++
++JD Jones derived the quartic midpoint equation used here. At the ternary cubic `−x³ + 3xy²`, solving the quartic equation once leaves two possible first derivatives, denoted by j and n. For a twice continuously differentiable field, differentiating that equation and equating mixed partials forces both coefficients to vanish. The [monomial argument](RANK-OBSTRUCTION.md) proves the passage from integer identities to the real differential equation. These two Lean modules verify the exact finite-dimensional algebra used in that passage.
++
++[TernaryScalarObstructions.lean](TernaryScalarObstructions.lean) constructs the symbol directly from its three tensor contractions. It checks the two null directions, all six stated preimages and three row functionals on every one of the thirty derivative coordinates. For a first derivative λj + μn, the pure-z row in the z direction gives 3μ² = 0. With μ = 0, the x and y equations force the same mixed derivative to be −12λ² and 21λ². Equality gives −33λ² = 0. [Compiler, axiom audit and kernel replay](TernaryScalarObstructions-receipt.json)
++
++[TernaryKernelBasis.lean](TernaryKernelBasis.lean) verifies the rank calculation needed to write that derivative as λj + μn. It compares all thirty columns with the actual monomial calculation and checks integer left inverses on the twenty-eight complementary coordinates. Each stored multiplier is strictly positive. Together with the two null vectors the identities show that the kernel has dimension two. [Compiler, axiom audit and kernel replay](TernaryKernelBasis-receipt.json)
++
++Both modules compile with Lean 4.33.1 and warnings treated as errors. The named declarations use only `propext` and pass independent `leanchecker` replay. The [separate coordinate-evaluation test](verify_ternary_jet.py) finds that the 135-by-60 symmetric-Hessian image has rank 59. Adding the λ², λμ and μ² columns raises the rank to 62. All these checks concern the specified ternary cubic and its orthogonal changes of frame and nonzero rescalings. The ordinary-size unrestricted midpoint proof remains open.
+diff --git a/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis-receipt.json b/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis-receipt.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..d967be1b76d774a7a9826a41612eb839ca26f031
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis-receipt.json
+@@ -0,0 +1,53 @@
++{
++  "session": "sess-20261209-0339-418854",
++  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
++  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
++  "source_sha256": {
++    "TernaryKernelBasis.lean": "6e2c67bad1dddfc0a1e3776f08a6ea312dc26f673401944b4f29eaeaffc8293a",
++    "AuditTernaryKernel.lean": "69693e21883cb97430abd04fb4477c6a9fa978cdfe4a0abdb31fa3bfab7a11c1"
++  },
++  "commands": [
++    {
++      "argv": [
++        "lean",
++        "--version"
++      ],
++      "exit": 0,
++      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "-o",
++        "TernaryKernelBasis.olean",
++        "TernaryKernelBasis.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": ""
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "AuditTernaryKernel.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": "'TernaryScalarObstructions.harmonic_quotient_left_inverse' depends on axioms: [propext]\n"
++    },
++    {
++      "argv": [
++        "leanchecker",
++        "-v",
++        "TernaryKernelBasis"
++      ],
++      "exit": 0,
++      "stdout_stderr": "replaying TernaryKernelBasis\n"
++    }
++  ],
++  "result": "accepted"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis.lean b/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6ca6a88f3e6d38f2c2adccef26b7a63c73d897c
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/TernaryKernelBasis.lean
+@@ -0,0 +1,266 @@
++import TernaryScalarObstructions
++
++/-! A sparse rational left inverse for the ternary harmonic symbol modulo its
++two null directions. The 28 independent functionals each combine at most four
++monomial coefficients. Each identity is checked on all 30 source columns. -/
++
++namespace TernaryScalarObstructions
++
++private abbrev Witness := Nat × Int × List (Nat × Int)
++
++/-- A witness (k,s,L) asserts (L P_C)(v)=s(v_k+j_k v_21).
++Rows have the same monomial codes as the symbol in the imported file.
++The table is grouped by connected components of its nonzero entries. -/
++private def witnesses : List Witness := [
++  -- 0, 3, 11, 16
++  (0, 3, [(20,-1)]),
++  (3, 18, [(20,2), (12,-8), (41,7)]),
++  (11, 36, [(20,4), (12,-10), (41,11)]),
++  (16, 36, [(20,-2), (12,20), (4,18), (41,-13)]),
++  -- 1, 6, 10, 13
++  (1, 1, [(45,1)]),
++  (6, 36, [(16,1), (8,3), (45,-2), (29,6)]),
++  (10, 12, [(16,1), (45,16)]),
++  (13, 72, [(16,5), (8,15), (45,-10), (29,-6)]),
++  -- 2, 7, 14, 20, 23
++  (2, 1, [(70,-1)]),
++  (7, 7, [(70,1), (62,1), (54,4)]),
++  (14, 28, [(70,5), (62,5), (54,13)]),
++  (20, 2, [(15,1), (70,-10)]),
++  (23, 14, [(28,-7), (70,10), (62,10), (54,40)]),
++  -- 4, 12, 17, 26
++  (4, 2, [(40,-1)]),
++  (12, 14, [(40,-7), (66,1)]),
++  (17, 10, [(11,1), (40,6), (58,5)]),
++  (26, 14, [(11,1), (3,4), (40,6), (32,-1)]),
++  -- 5, 18, 22, 27
++  (5, 7, [(10,-1)]),
++  (18, 14, [(10,1), (2,1), (31,1)]),
++  (22, 28, [(10,-6), (65,7)]),
++  (27, 28, [(10,-2), (2,6), (31,-1), (65,7)]),
++  -- 8, 15, 24
++  (8, 16, [(6,1), (35,2), (53,2)]),
++  (15, 42, [(6,5), (35,5), (27,1)]),
++  (24, 56, [(6,-1), (35,6), (27,4)]),
++  -- 9, 25
++  (9, 5, [(5,-2), (52,1)]),
++  (25, 2, [(5,-1)]),
++  -- 19, 28
++  (19, 10, [(1,4), (56,1)]),
++  (28, 2, [(1,1)])]
++
++/-- Read a coordinate of a sparse symmetric jet in canonical basis order. -/
++private def coordinate (v : Jet) (e : Nat × Nat × Nat × Nat × Int) : Int :=
++  let (a,b,c,r,_) := e
++  v.foldl (fun z (d,h,i,l,w) => if (a,b,c,r) == (d,h,i,l) then z+w else z) 0
++
++/-- Sparse nonzero monomial coefficients of P_C on each unit jet. -/
++private def imageColumns : Array (List (Nat × Int)) := #[
++  [(20,-3), (12,1), (41,2)],
++  [(16,-16), (8,6), (45,1), (37,5)],
++  [(15,-10), (7,6), (36,4), (70,-1), (62,1)],
++  [(12,-11), (4,5), (41,-10), (33,8)],
++  [(11,-18), (3,10), (40,-2), (32,10), (66,-14), (58,6)],
++  [(10,-7), (2,5), (31,2), (65,-6), (57,6)],
++  [(8,2), (37,-11), (29,5)],
++  [(7,4), (36,-14), (28,10), (62,-13), (54,5)],
++  [(6,2), (35,-3), (27,5), (61,-18), (53,10)],
++  [(60,-5), (52,5)],
++  [(16,12), (8,-4), (37,2)],
++  [(12,14), (4,-4), (41,16)],
++  [(11,20), (3,-4), (32,4), (66,14), (58,-4)],
++  [(8,4), (37,20), (29,-2)],
++  [(7,12), (36,28), (62,16), (54,-4)],
++  [(6,8), (27,2), (61,24), (53,-4)],
++  [(4,2), (33,4)],
++  [(3,4), (32,16), (58,2)],
++  [(2,2), (31,12), (57,12)],
++  [(56,10)],
++  [(15,2), (7,-4), (36,2)],
++  [(11,-6), (3,-4), (40,6)],
++  [(2,-4), (31,4), (65,4), (57,-4)],
++  [(7,-6), (28,-2)],
++  [(6,-8), (35,8), (61,-4), (53,-4)],
++  [(5,-2), (26,2), (60,4), (52,-4)],
++  [(3,2), (32,-6)],
++  [(2,4), (31,-4), (57,-8)],
++  [(1,2), (30,2), (56,-8)],
++  []]
++
++private def valueAt (p : List (Nat × Int)) (r : Nat) : Int :=
++  p.foldl (fun z (i,c) => if i == r then z+c else z) 0
++
++/-- Sum the sparse table as a dense vector. The 75 entries include all 45
++ternary monomial rows and the unused slots in the base-five encoding. -/
++private def dense (p : List (Nat × Int)) : Array Int :=
++  p.foldl (fun a (i,c) => a.set! i (a[i]! + c)) (Array.replicate 75 0)
++
++private def checkImages (start : Nat) : Bool :=
++  (List.range 3).all fun d =>
++    let i := start + d
++    symbol harmonic [basis[i]!] == dense imageColumns[i]!
++
++private def checkWitness (q : Nat) : Bool := Id.run do
++  let (k,s,w) := witnesses[q]!
++  if s ≤ 0 || !(w.all fun (r,_) => r < 75) then return false
++  let coeff := coordinate j basis[k]!
++  return (List.range 30).all fun i =>
++    let active : Int := if i == k then 1 else 0
++    let free : Int := if i == 21 then coeff else 0
++    let z := w.foldl (fun z (r,c) => z + c*valueAt imageColumns[i]! r) 0
++    z == s*(active+free)
++
++private def covered : Bool := Id.run do
++  let b := basis.toArray
++  if b.size != 30 || imageColumns.size != 30 then return false
++  if coordinate j b[21]! != -1 || coordinate j b[29]! != 0 ||
++     coordinate n b[21]! != 0 || coordinate n b[29]! != 1 then return false
++  let ks := witnesses.map (·.1)
++  let needed := (List.range 30).filter fun k => k != 21 && k != 29
++  return ks.length == 28 && needed.all (ks.contains ·)
++
++set_option maxRecDepth 8192
++set_option maxHeartbeats 2000000
++
++private theorem allCovered : covered = true := by decide +kernel
++
++private theorem im0 : checkImages 0 = true := by decide +kernel
++private theorem im3 : checkImages 3 = true := by decide +kernel
++private theorem im6 : checkImages 6 = true := by decide +kernel
++private theorem im9 : checkImages 9 = true := by decide +kernel
++private theorem im12 : checkImages 12 = true := by decide +kernel
++private theorem im15 : checkImages 15 = true := by decide +kernel
++private theorem im18 : checkImages 18 = true := by decide +kernel
++private theorem im21 : checkImages 21 = true := by decide +kernel
++private theorem im24 : checkImages 24 = true := by decide +kernel
++private theorem im27 : checkImages 27 = true := by decide +kernel
++
++/-- Ten disjoint batches, three actual basis columns in each. -/
++private def allImages : Prop :=
++    checkImages 0 = true ∧
++    checkImages 3 = true ∧
++    checkImages 6 = true ∧
++    checkImages 9 = true ∧
++    checkImages 12 = true ∧
++    checkImages 15 = true ∧
++    checkImages 18 = true ∧
++    checkImages 21 = true ∧
++    checkImages 24 = true ∧
++    checkImages 27 = true
++private theorem allImagesVerified : allImages :=
++  ⟨im0, im3, im6, im9, im12, im15, im18, im21, im24, im27⟩
++
++private theorem w0 : checkWitness 0 = true := by decide +kernel
++private theorem w1 : checkWitness 1 = true := by decide +kernel
++private theorem w2 : checkWitness 2 = true := by decide +kernel
++private theorem w3 : checkWitness 3 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 1. -/
++private def block0 : Prop :=
++    checkWitness 0 = true ∧
++    checkWitness 1 = true ∧
++    checkWitness 2 = true ∧
++    checkWitness 3 = true
++private theorem block0Verified : block0 :=
++  ⟨w0, w1, w2, w3⟩
++
++private theorem w4 : checkWitness 4 = true := by decide +kernel
++private theorem w5 : checkWitness 5 = true := by decide +kernel
++private theorem w6 : checkWitness 6 = true := by decide +kernel
++private theorem w7 : checkWitness 7 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 2. -/
++private def block1 : Prop :=
++    checkWitness 4 = true ∧
++    checkWitness 5 = true ∧
++    checkWitness 6 = true ∧
++    checkWitness 7 = true
++private theorem block1Verified : block1 :=
++  ⟨w4, w5, w6, w7⟩
++
++private theorem w8 : checkWitness 8 = true := by decide +kernel
++private theorem w9 : checkWitness 9 = true := by decide +kernel
++private theorem w10 : checkWitness 10 = true := by decide +kernel
++private theorem w11 : checkWitness 11 = true := by decide +kernel
++private theorem w12 : checkWitness 12 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 3. -/
++private def block2 : Prop :=
++    checkWitness 8 = true ∧
++    checkWitness 9 = true ∧
++    checkWitness 10 = true ∧
++    checkWitness 11 = true ∧
++    checkWitness 12 = true
++private theorem block2Verified : block2 :=
++  ⟨w8, w9, w10, w11, w12⟩
++
++private theorem w13 : checkWitness 13 = true := by decide +kernel
++private theorem w14 : checkWitness 14 = true := by decide +kernel
++private theorem w15 : checkWitness 15 = true := by decide +kernel
++private theorem w16 : checkWitness 16 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 4. -/
++private def block3 : Prop :=
++    checkWitness 13 = true ∧
++    checkWitness 14 = true ∧
++    checkWitness 15 = true ∧
++    checkWitness 16 = true
++private theorem block3Verified : block3 :=
++  ⟨w13, w14, w15, w16⟩
++
++private theorem w17 : checkWitness 17 = true := by decide +kernel
++private theorem w18 : checkWitness 18 = true := by decide +kernel
++private theorem w19 : checkWitness 19 = true := by decide +kernel
++private theorem w20 : checkWitness 20 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 5. -/
++private def block4 : Prop :=
++    checkWitness 17 = true ∧
++    checkWitness 18 = true ∧
++    checkWitness 19 = true ∧
++    checkWitness 20 = true
++private theorem block4Verified : block4 :=
++  ⟨w17, w18, w19, w20⟩
++
++private theorem w21 : checkWitness 21 = true := by decide +kernel
++private theorem w22 : checkWitness 22 = true := by decide +kernel
++private theorem w23 : checkWitness 23 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 6. -/
++private def block5 : Prop :=
++    checkWitness 21 = true ∧
++    checkWitness 22 = true ∧
++    checkWitness 23 = true
++private theorem block5Verified : block5 :=
++  ⟨w21, w22, w23⟩
++
++private theorem w24 : checkWitness 24 = true := by decide +kernel
++private theorem w25 : checkWitness 25 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 7. -/
++private def block6 : Prop :=
++    checkWitness 24 = true ∧
++    checkWitness 25 = true
++private theorem block6Verified : block6 :=
++  ⟨w24, w25⟩
++
++private theorem w26 : checkWitness 26 = true := by decide +kernel
++private theorem w27 : checkWitness 27 = true := by decide +kernel
++
++/-- Every quotient coordinate in component 8. -/
++private def block7 : Prop :=
++    checkWitness 26 = true ∧
++    checkWitness 27 = true
++private theorem block7Verified : block7 :=
++  ⟨w26, w27⟩
++
++/-- Each source column image equals its displayed sparse vector. For every
++k other than 21 and 29 the accompanying scaled left-inverse row enforces
++v_k=−j_k v_21 on the kernel. Consequently v=−v_21 j+v_29 n. -/
++theorem harmonic_quotient_left_inverse :
++    covered = true ∧ allImages ∧ block0 ∧ block1 ∧ block2 ∧ block3 ∧
++    block4 ∧ block5 ∧ block6 ∧ block7 :=
++  ⟨allCovered, allImagesVerified, block0Verified, block1Verified, block2Verified,
++   block3Verified, block4Verified, block5Verified, block6Verified, block7Verified⟩
++
++end TernaryScalarObstructions
+diff --git a/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions-receipt.json b/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions-receipt.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b1b201f49f2d5262b80def99d439e4abcd695a7b
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions-receipt.json
+@@ -0,0 +1,53 @@
++{
++  "session": "sess-20261209-0339-418854",
++  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
++  "base_mathematical_certificate": "26c53290590ca46fa536bb716d937811c37c84db",
++  "source_sha256": {
++    "TernaryScalarObstructions.lean": "e15e3875c505e177269f3b16a9818d09e44279b8a8247c8589f87e9c9a51d89c",
++    "AuditTernaryScalar.lean": "9ef42d9c10e86dfa3b04e00b6e6961ec34744e6a141e135d2f35a0dd96a9e2ed"
++  },
++  "commands": [
++    {
++      "argv": [
++        "lean",
++        "--version"
++      ],
++      "exit": 0,
++      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "-o",
++        "TernaryScalarObstructions.olean",
++        "TernaryScalarObstructions.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": ""
++    },
++    {
++      "argv": [
++        "lean",
++        "-j1",
++        "-DElab.async=false",
++        "-DwarningAsError=true",
++        "AuditTernaryScalar.lean"
++      ],
++      "exit": 0,
++      "stdout_stderr": "'TernaryScalarObstructions.kernel_vectors' depends on axioms: [propext]\n'TernaryScalarObstructions.preimage_equations' depends on axioms: [propext]\n'TernaryScalarObstructions.row_extractors' depends on axioms: [propext]\n'TernaryScalarObstructions.null_obstruction' depends on axioms: [propext]\n'TernaryScalarObstructions.mixed_obstruction' depends on axioms: [propext]\n"
++    },
++    {
++      "argv": [
++        "leanchecker",
++        "-v",
++        "TernaryScalarObstructions"
++      ],
++      "exit": 0,
++      "stdout_stderr": "replaying TernaryScalarObstructions\n"
++    }
++  ],
++  "result": "accepted"
++}
+diff --git a/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions.lean b/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c4209e403252b5d4cc4924f52e24cba7b915e32
+--- /dev/null
++++ b/research/midpoint-rigidity/quartic-regularity/TernaryScalarObstructions.lean
+@@ -0,0 +1,145 @@
++import Init
++
++/-! Integer coefficient certificates at the cubic −x³+3xy². The input cubic
++and each spatial slice of a jet are sparse tables on unordered tensor triples.
++Every integer identity below transfers to real components by multilinearity.
++The classification of the first derivative as λj+μn is a separate rank result. -/
++
++namespace TernaryScalarObstructions
++
++abbrev Cubic := List (Nat × Nat × Nat × Int)
++abbrev Jet := List (Nat × Nat × Nat × Nat × Int)
++
++def harmonic : Cubic := [(0,0,0,-1), (0,1,1,1)]
++def j : Jet := [(0,0,1,2,-3), (1,0,0,2,-3), (1,1,1,2,3),
++                (2,0,0,1,-1), (2,1,1,1,1)]
++def n : Jet := [(2,2,2,2,1)]
++
++private def orders (a b c : Nat) : List (Nat × Nat × Nat) :=
++  [(a,b,c), (a,c,b), (b,a,c), (b,c,a), (c,a,b), (c,b,a)].eraseDups
++
++def slice (v : Jet) (d : Nat) : Cubic :=
++  v.filterMap fun (a,b,c,r,w) => if a == d then some (b,c,r,w) else none
++
++/-- Within each homogeneous quartic, 5 times the exponent of x plus the
++exponent of y distinguishes the fifteen monomials. The z exponent is implicit. -/
++private def digit (a : Nat) : Nat := if a == 0 then 5 else if a == 1 then 1 else 0
++
++private def row (r a b c d : Nat) : Nat :=
++  25*r + digit a + digit b + digit c + digit d
++
++private def addCoeff (p : Array Int) (r a b c d : Nat) (w : Int) : Array Int :=
++  let k := row r a b c d
++  p.set! k (p[k]! + w)
++
++/-- Coefficients of 2C(h,V_h(h,h)) + 5V_{C(h,h)}(h,h) − 4V_h(h,C(h,h)). -/
++def symbol (u : Cubic) (v : Jet) : Array Int := Id.run do
++  let mut p := Array.replicate 75 (0 : Int)
++  for (a,b₀,c₀,r₀,k) in v do
++    for (b,c,r) in orders b₀ c₀ r₀ do
++      for (s₀,i₀,l₀,w) in u do
++        for (s,i,l) in orders s₀ i₀ l₀ do
++          if s == r then p := addCoeff p i a b c l (2*k*w)
++          if s == a then p := addCoeff p r i l b c (5*k*w)
++          if s == c then p := addCoeff p r a b i l (-4*k*w)
++  return p
++
++/-- Preimages under P_C of P_{j_i}(v) for v=j or n in each direction i. -/
++def preimages : List (Nat × Jet × Jet) :=
++  [(0, j, [(0,0,1,1,18), (0,0,2,2,-18), (1,0,0,1,12), (1,1,1,1,-30),
++           (1,1,2,2,18), (2,0,0,2,-12), (2,1,1,2,12)]),
++   (0, n, [(1,2,2,2,-3), (2,1,2,2,-3)]),
++   (1, j, [(0,0,0,1,-21), (0,1,1,1,3), (0,1,2,2,18), (1,0,0,0,-27),
++           (1,0,1,1,9), (1,0,2,2,18), (2,0,1,2,12)]),
++   (1, n, [(0,2,2,2,3), (2,0,2,2,3)]),
++   (2, j, [(0,0,0,2,-3), (0,1,1,2,3), (1,0,1,2,3), (2,0,0,0,-1), (2,0,1,1,1)]),
++   (2, n, [])]
++
++set_option maxRecDepth 8192
++set_option maxHeartbeats 2000000
++
++private def labels := [0,1,2]
++def basis : Jet :=
++  labels.flatMap fun a => labels.flatMap fun b => labels.flatMap fun c =>
++    labels.filterMap fun r => if b ≤ c ∧ c ≤ r then some (a,b,c,r,1) else none
++
++private def zzzz (p : Array Int) : Int := p[row 2 2 2 2 2]!
++private def first (p : Array Int) : Int := p[row 1 0 0 0 0]!
++private def second36 (p : Array Int) : Int :=
++  4*p[row 0 0 0 0 0]! - 10*p[row 0 0 0 1 1]! + 11*p[row 1 0 0 0 1]!
++
++private def nullVector (v : Jet) : Bool := (symbol harmonic v).all (· == 0)
++private theorem nullJ : nullVector j = true := by decide +kernel
++private theorem nullN : nullVector n = true := by decide +kernel
++
++theorem kernel_vectors : nullVector j = true ∧ nullVector n = true := ⟨nullJ, nullN⟩
++
++private def preimageOK (k : Nat) : Bool :=
++  let (i,v,u) := preimages[k]!
++  symbol (slice j i) v == symbol harmonic u
++
++private theorem pre0 : preimageOK 0 = true := by decide +kernel
++private theorem pre1 : preimageOK 1 = true := by decide +kernel
++private theorem pre2 : preimageOK 2 = true := by decide +kernel
++private theorem pre3 : preimageOK 3 = true := by decide +kernel
++private theorem pre4 : preimageOK 4 = true := by decide +kernel
++private theorem pre5 : preimageOK 5 = true := by decide +kernel
++
++/-- The six entire quartic preimage equations in the listed order. -/
++theorem preimage_equations :
++    preimageOK 0 = true ∧
++    preimageOK 1 = true ∧
++    preimageOK 2 = true ∧
++    preimageOK 3 = true ∧
++    preimageOK 4 = true ∧
++    preimageOK 5 = true :=
++  ⟨pre0, pre1, pre2, pre3, pre4, pre5⟩
++
++private def checkRows (start : Nat) : Bool :=
++  ((basis.drop start).take 3).all fun e =>
++    let (a,b,c,r,_) := e
++    let p := symbol harmonic [e]
++    zzzz p == 0 &&
++    first p == (if (a,b,c,r) == (0,0,0,1) then 1 else 0) &&
++    second36 p == (if (a,b,c,r) == (1,0,0,1) then 36 else 0)
++
++private theorem rows0 : checkRows 0 = true := by decide +kernel
++private theorem rows3 : checkRows 3 = true := by decide +kernel
++private theorem rows6 : checkRows 6 = true := by decide +kernel
++private theorem rows9 : checkRows 9 = true := by decide +kernel
++private theorem rows12 : checkRows 12 = true := by decide +kernel
++private theorem rows15 : checkRows 15 = true := by decide +kernel
++private theorem rows18 : checkRows 18 = true := by decide +kernel
++private theorem rows21 : checkRows 21 = true := by decide +kernel
++private theorem rows24 : checkRows 24 = true := by decide +kernel
++private theorem rows27 : checkRows 27 = true := by decide +kernel
++
++/-- Three extractors on disjoint triples of basis columns: zero, H_(0,001), and 36 H_(1,001). -/
++theorem row_extractors :
++    checkRows 0 = true ∧
++    checkRows 3 = true ∧
++    checkRows 6 = true ∧
++    checkRows 9 = true ∧
++    checkRows 12 = true ∧
++    checkRows 15 = true ∧
++    checkRows 18 = true ∧
++    checkRows 21 = true ∧
++    checkRows 24 = true ∧
++    checkRows 27 = true :=
++  ⟨rows0, rows3, rows6, rows9, rows12, rows15, rows18, rows21, rows24, rows27⟩
++
++/-- For V=λj+μn the zzzz row of P_{V₂}(V) is 3μ². -/
++theorem null_obstruction :
++    ([j,n].flatMap fun v => [j,n].map fun w => zzzz (symbol (slice v 2) w)) =
++      [0,0,0,3] := by decide +kernel
++
++private theorem mixed0 : second36 (symbol (slice j 0) j) = (36*12 : Int) := by decide +kernel
++private theorem mixed1 : first (symbol (slice j 1) j) = (-21 : Int) := by decide +kernel
++
++/-- Once μ vanishes, P_C H_i = −λ² P_{j_i}(j). These two row values force
++H_(0,1,001)=−12λ² and H_(1,0,001)=21λ². Their difference is −33λ². -/
++theorem mixed_obstruction :
++    second36 (symbol (slice j 0) j) = (36*12 : Int) ∧
++    first (symbol (slice j 1) j) = (-21 : Int) := ⟨mixed0,mixed1⟩
++
++end TernaryScalarObstructions
