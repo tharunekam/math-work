@@ -262,7 +262,7 @@ theorem sound (entry : Nat → Nat × Nat) (accepts : Nat → Nat → Bool)
     by_cases same : e.1=t
     · exact ⟨e.2, same ▸ split.1⟩
     · have survives : (bits ^^^ (1 <<< e.1)).testBit t=true := by
-        simp [Nat.testBit_xor,Nat.shiftLeft_eq,Nat.testBit_two_pow,same,Ne.symm same,occupied]
+        simp [Nat.testBit_xor,Nat.shiftLeft_eq,same,occupied]
       exact ih (index+1) _ survives split.2
 
 end SierpinskiSparseEntries
