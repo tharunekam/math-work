@@ -30,7 +30,17 @@ fi
 cd "$canonical"
 git diff --exit-code HEAD
 git rev-parse HEAD > "$result/checked-commit.txt"
-sha256sum "$file" > "$result/proof.sha256"
+python3 -I - "$contract" "$file" <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import json, subprocess, sys
+contract = json.loads(Path(sys.argv[1]).read_bytes())
+path = sys.argv[2]
+raw = Path(path).read_bytes()
+assert sha256(raw).hexdigest() == contract["candidate"]
+assert subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + path]) == raw
+PY
+sha256sum -b "$file" > "$result/proof.sha256"
 printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$result/verdict.json" > "$result/command.txt"
 rc=0
 OMA_FC="$formal" bash tools/check.sh "$file" "$result/verdict.json" > "$result/stdout.log" 2> "$result/stderr.log" || rc=$?

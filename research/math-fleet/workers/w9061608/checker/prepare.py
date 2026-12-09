@@ -43,7 +43,7 @@ def prepare_tree():
     assert not git(canonical, "status", "--porcelain")
     save("clean-tree.json", {"base": base, "commit": git(canonical, "rev-parse", "HEAD"),
                              "tree": git(canonical, "rev-parse", "HEAD^{tree}"), **inputs})
-    raw = subprocess.check_output([sys.executable, "-I", "tools/lint.py", target, "data/catalog.json"], cwd=canonical)
+    raw = subprocess.check_output([sys.executable, "-I", "-X", "utf8", "tools/lint.py", target, "data/catalog.json"], cwd=canonical)
     (result / "lint.json").write_bytes(raw)
     assert json.loads(raw)["imports"] == inputs["target_module"]
 
