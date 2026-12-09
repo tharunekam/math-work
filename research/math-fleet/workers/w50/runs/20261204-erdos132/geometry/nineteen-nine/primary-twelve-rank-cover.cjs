@@ -1,11 +1,11 @@
 'use strict';
 const {coverAtMost}=require('./diameter-blocks.cjs');
-const providers={five:()=>require('./primary-five-cover-shell.cjs'),matching:()=>require('./primary-five-cover-shell.cjs'),fast:()=>require('./primary-fast-shell.cjs'),hall:()=>require('./primary-hall-shell.cjs'),long:()=>require('./primary-long-color-shell.cjs'),turn:()=>require('./primary-triangle-turn-shell.cjs'),gap:()=>require('./primary-gap-shell.cjs'),mixed:()=>require('./primary-mixed-rank-shell.cjs')};
+const providers={five:()=>require('./primary-five-cover-shell.cjs'),matching:()=>require('./primary-five-cover-shell.cjs'),midpoint:()=>require('./primary-five-cover-shell.cjs'),fast:()=>require('./primary-fast-shell.cjs'),hall:()=>require('./primary-hall-shell.cjs'),long:()=>require('./primary-long-color-shell.cjs'),turn:()=>require('./primary-triangle-turn-shell.cjs'),gap:()=>require('./primary-gap-shell.cjs'),mixed:()=>require('./primary-mixed-rank-shell.cjs')};
 /* This is the primary diameter of the full 19-site set. The local twelve-pin
    graph must have minimum vertex cover at least four by the 16/8 theorem. */
 function initialize(mode='fast'){const provider=providers[mode];if(!provider)throw Error('unknown geometric propagation mode');
- const solver=provider().engine(12,11,true,false,true,true,false,true,mode==='matching'),ids=solver.graphs.map((e,i)=>coverAtMost(e,(mode==='five'||mode==='matching')?4:3)?-1:i).filter(i=>i>=0);
- if(solver.graphs.length!==786||ids.length!==((mode==='five'||mode==='matching')?340:671))throw Error('twelve-endpoint orbit census mismatch');
+ const solver=provider().engine(12,11,true,false,true,true,false,true,mode==='matching',mode==='midpoint'),ids=solver.graphs.map((e,i)=>coverAtMost(e,(['five','matching','midpoint'].includes(mode))?4:3)?-1:i).filter(i=>i>=0);
+ if(solver.graphs.length!==786||ids.length!==((['five','matching','midpoint'].includes(mode))?340:671))throw Error('twelve-endpoint orbit census mismatch');
  return {ids,one:(i,budget)=>solver.one(i,budget)};}
 module.exports={initialize};
 if(require.main===module){const fs=require('node:fs'),[shard='0',shards='1',budget='180000',output,mode='fast',skip='0',take='99999']=process.argv.slice(2);
