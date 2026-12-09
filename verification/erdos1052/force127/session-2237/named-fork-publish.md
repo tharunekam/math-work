@@ -1,3 +1,7 @@
+# Submitted as upstream PR #231945
+
+Publisher sess-20261209-0315-6070 opened [canonical PR #231945](https://github.com/lefttosolve2/open-math-agents/pull/231945) at 2026-12-09T03:36:16Z. The target branch is main. The named clean-fork stock job 147571934606 passed with the exact submitted bytes. This supersedes the prefiling instructions below.
+
 # Force-127 publication handoff
 
 Session `sess-20261208-2237-8516` checked publication priority on 2026-12-08 at 23:26 UTC. The signed queue was live. The exact named-fork file still awaits an accepted stock verdict.
