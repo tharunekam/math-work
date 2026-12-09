@@ -13,3 +13,7 @@ Remaining sorrys: counted by the checker on the complete candidate. Upstream pub
 The original generator failed at the fixed 34-edge decidability instance. The repaired generator changes only its declaration-local instance synthesis bound. The original hosted verifier runs on math-work PR #588 at `ec6fec73d5169c3e57248fa22ad832c4b9dfd9a4`.
 
 PR #588 source `8887557d2ee28b2b24ed5ce4369a05d2398e5a24` includes the corrected generator. All 13 generated files passed the source comparison. The seven-leaf exact-rational verifier passed for both bounds. Lean passed the repaired finite-set regression. Replay of the full generated transfer theorems is pending.
+
+PROVED(sess-20261209-0503-6ed6) — The complete 9/25 right-leaf real polynomial identity, with exactly the generated rational coefficients and the same ApexDefs source and object, compiled and passed independent kernel replay. [Lean source and native receipt](receipts/sess-20261209-0503-6ed6/apex-nine-right/). The strict compiler took 1979.527 seconds and the kernel replay took 180.128 seconds.
+
+CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 06:01:15 UTC) — Test use of the separately verified large real polynomial identity in the 9/25 right leaf and its native transfer theorem. Working copies are isolated. The original hosted 13-module gate remains in place.
