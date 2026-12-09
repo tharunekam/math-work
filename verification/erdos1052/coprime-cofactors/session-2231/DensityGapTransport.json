@@ -1,0 +1,40 @@
+{
+  "source_sha256": "3070c33263e6315e854eba701e0e4313b96537de0dd36178d8a678e47500a5b9",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "DensityGapTransport.olean",
+        "DensityGapTransport.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "DensityGapTransport"
+      ],
+      "exit": 0,
+      "stdout": "replaying DensityGapTransport\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "DensityGapTransportAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'BinaryCofactor53.transport' depends on axioms: [propext]\n",
+      "stderr": ""
+    }
+  ]
+}
