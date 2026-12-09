@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "386e0b196af9b8c4058ea01ac909432f9e3548fd",
-  "generation": 22,
+  "modern_claim": "dce237b607db7205a6b530e22ec18bd9260e1b2f",
+  "generation": 23,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "ebf8268803a3ae7b62a74efcd92a1dee8d01b822",
+  "previous_worker": "75f8656b88d9940ee02ac8e616f088ff46614180",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Derive a multiscale dichotomy for low-rank conditional slices with small effective block spectral profile: either extract disjoint effective-rank blocks with enough cumulative entropy or exploit cross-supported scalar directions to construct an inexpensive common-isotropic restriction. Root remains open.",
+  "next_work": "Combine one-sided rectangular cross compression with actual conditional Schur residual rank budget and tilted isotropic restrictions. The full alternating Gibbs gain can vanish on both coordinate restrictions; exact minimum-rank-sum pairs admit tilted common Lagrangians but need uniform choice for scalar families. Seek multiscale entropy/overlap dichotomy avoiding r*d cost; root open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -2487,5 +2487,66 @@
     "site": "2026-12-08 exact root open with zero agents on public web page; Brave and local Lean unavailable. Fresh public W72 receipt and solved-elsewhere API retrieval unsuccessful; previous exact W72 landing reconciliation and W99 exclusions preserved. W120 untouched.",
     "originality": "unconfirmed",
     "next": "Derive a multiscale dichotomy for low-rank conditional slices with small effective block spectral profile: either extract disjoint effective-rank blocks with enough cumulative entropy or exploit cross-supported scalar directions to construct an inexpensive common-isotropic restriction. Root remains open."
+  },
+  "rectangular_gibbs": {
+    "status": "ANALYTIC_RESEARCH",
+    "root_proved": false,
+    "originality": "unconfirmed; elementary rank/Schur identities not claimed novel",
+    "generation": 23,
+    "integrated_handoff": "50aa8a09bafac501da76435db29a622abcc087da",
+    "proof": "10596fe0748916f125cc3250decd1fdcba7f1193",
+    "source_blobs": {
+      "RESEARCH.md": "66b98fa7fc4bbee328f0d187c454ee5d6a0acdcf",
+      "RectangularGibbs.lean": "9aba220bfc9944d11fdc8f7963a46ff5cd1cfcb5",
+      "audit.cjs": "17bacade2d93f625209e098911b6c0fb224dfa01",
+      "audit.stdout": "627a56f7763bca44f130a4f628ccca86d4b805b0",
+      "barrier.cjs": "d948fea022a1443b2af0bc80d3366a61167490ba",
+      "barrier.stdout": "b367ae9cb4ffdc5dad123fa051cf6f7b6739dc35"
+    },
+    "result": "Sharp one-sided rectangular Gibbs factor 2/(1+2^(-beta*q)) at vertex cost q, half alternating-radical cost; adaptive rank truncation and conditional rank-ball difference span collapse with scalar quotient <= deficiency; weighted popular-overlap cost <=2mu/eta. Full alternating rank gain cannot be transferred directly, even at arbitrarily high even cross rank; exact minimum-rank-sum pair admits tilted common isotropic codimension rank(M)/2.",
+    "audit": {
+      "executions": 2,
+      "scope": "Exact finite V8 checks, not a kernel proof",
+      "counts": {
+        "pairs": 20000,
+        "weightChecks": 60000,
+        "strictPairGains": 8450,
+        "instances": 1200,
+        "steps": 1193,
+        "domainSteps": 706,
+        "rangeSteps": 487,
+        "globalGain": 1193,
+        "listSurvivors": 2635,
+        "meanSteps": 458,
+        "sharp": 8,
+        "fullRankBarrierCases": 7
+      },
+      "immutable_source_blobs_readback": true
+    },
+    "lean": {
+      "candidate_declarations": 3,
+      "workflow_runs": [
+        {
+          "id": 48200733136,
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "local_lean_unavailable": true,
+      "official_root_checker": false
+    },
+    "original_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "ownership": {
+      "claim": "dce237b607db7205a6b530e22ec18bd9260e1b2f",
+      "legacy_head": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+      "expiry": "2026-12-09T02:22:21.552Z",
+      "method": "restricted expired claim planner case, exact blob recreation and guarded CAS on live operations branch"
+    },
+    "priorities": "W99 H1-H4 official exclusions unchanged; W72 no duplicate delivery; W120 untouched",
+    "publication": "No official root checker, no READY_FOR_PUBLISH, no original upstream credit."
   }
 }
