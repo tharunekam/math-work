@@ -19,11 +19,20 @@ function inspect(seed){
  include([zero,zero]);for(let i=0;i<8;i++)for(let j=0;j<i;j++){
   const X=div(sub(palette[i],palette[j]),four);include([X,zero]);include([neg(X),zero]);include([zero,X]);include([zero,neg(X)]);
  }
- let maximum=0,diameter=mul(T,four);
+ const diameter=mul(T,four),fullPalette=[...palette,diameter],fullSites=[];
+ for(const a of fullPalette)for(const b of fullPalette)for(const c of fullPalette){
+  const pt=[div(sub(c,a),four),div(sub(b,a),four)];
+  if(fullSites.some(q=>eq(q[0],pt[0])&&eq(q[1],pt[1])))continue;
+  if(core.every(q=>fullPalette.some(v=>eq(v,dist(pt,q)))))fullSites.push(pt);
+ }
+ let maximumFull=0;
+ function fullExtend(picked,start){maximumFull=Math.max(maximumFull,picked.length);for(let j=start;j<fullSites.length;j++)if(picked.every(i=>fullPalette.some(v=>eq(v,dist(fullSites[i],fullSites[j])))))fullExtend([...picked,j],j+1);}
+ fullExtend([],0);
+ let maximum=0;
  function extend(picked,start){maximum=Math.max(maximum,picked.length);for(let j=start;j<sites.length;j++)if(picked.every(i=>[...palette,diameter].some(v=>eq(v,dist(sites[i],sites[j])))))extend([...picked,j],j+1);}
  extend([],0);
  const enc=a=>({v:a.v.map(String),d:String(a.d)});
- return {seed,rounds,rank:structure.rank,spectrum:spec,variables:vals.map(enc),cleanSites:sites.map(p=>p.map(enc)),count:sites.length,maximumMutuallyCompatible:maximum};
+ return {seed,rounds,rank:structure.rank,spectrum:spec,variables:vals.map(enc),cleanSites:sites.map(p=>p.map(enc)),count:sites.length,maximumMutuallyCompatible:maximum,fullExtensionCandidates:fullSites.map(p=>p.map(enc)),maximumAdditionalSites:maximumFull};
 }
 function run(){return F.seedCensus().map((seed,j)=>({j,...inspect(seed)}));}
 module.exports={inspect,run};
