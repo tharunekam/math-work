@@ -47,7 +47,8 @@ theorem mixed_turns_impossible {d c : ℂ} (hd : d≠0) (hc : c≠0)
     dsimp [S,y]
     linear_combination he
   have lin : u*y+v=0 := by
-    dsimp [u,v,b] at *
+    dsimp only [u,v]
+    dsimp only [b] at g
     linear_combination R^2*e - (1+d)*d^3*g
   have normeq : R^2*v^2-b*u*v+R^2*u^2=0 := by
     linear_combination u^2*g + (R^2*(v-u*y)-b*u)*lin
@@ -78,7 +79,7 @@ theorem mixed_turns_impossible {d c : ℂ} (hd : d≠0) (hc : c≠0)
     rw [h']
     calc
       (d^4*d^2)^3 = (d^9)^2 := by ring
-      _ = 1 := by rw [ninth]; norm_num
+      _ = 1 := by rw [ninth] <;> norm_num
   · have h' := sub_eq_zero.mp h
     apply different
     rw [h']
