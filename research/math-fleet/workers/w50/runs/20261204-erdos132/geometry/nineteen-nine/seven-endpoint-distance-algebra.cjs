@@ -41,7 +41,7 @@ function rowCone(rows){
  }
  return {ok:true,free:free.length};
 }
-function algebraMatrices(W,order){
+function algebraMatrices(W,order,extra=[]){
  const dim=order.length;
  const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
  function normalize(r){let g=0n;for(const x of r){if(x)g=gcd(x,g);if(g===1n)break;}if(g>1n)r=r.map(x=>x/g);let h=r.find(v=>v);return h<0n?r.map(x=>-x):r;}
@@ -49,13 +49,27 @@ function algebraMatrices(W,order){
  function gauss(rows,N){const basis=Array(N).fill(null);for(const r0 of rows){let r=r0;for(let i=0;i<N;i++)if(r[i]&&basis[i])r=eliminate(r,basis[i],i);let k=r.findIndex(x=>x!==0n);if(k<0)continue;r=normalize(r);for(let j=0;j<N;j++)if(basis[j]&&basis[j][k])basis[j]=eliminate(basis[j],r,k);basis[k]=r;}return basis;}
  function mons(D){const a=[];function rec(w,last){if(w.length===D){a.push(w);return;}for(let i=last;i<dim;i++)rec([...w,i],i);}rec([],0);return a;}
  const U=mons(3),V=mons(4),pos=new Map(V.map((x,j)=>[x.join(','),j])),mm=Array.from({length:dim},(_,i)=>U.map(v=>pos.get([...v,i].sort((a,b)=>a-b).join(','))));
- const B=gauss(fullGramRows(W,order).rows.map(a=>a.map(BigInt)),U.length),C=[];
+ const B=gauss([...fullGramRows(W,order).rows.map(a=>a.map(BigInt)),...extra],U.length),C=[];
  for(const b of B)if(b)for(let k=0;k<dim;k++){const r=Array(V.length).fill(0n);for(let j=0;j<U.length;j++)r[mm[k][j]]=b[j];C.push(r);}
  const H=gauss(C,V.length),Ufree=U.map((_,i)=>i).filter(i=>!B[i]),Vfree=V.map((_,i)=>i).filter(i=>!H[i]);
  let D=1n;for(const v of H)if(v){const a=v.find(x=>x);D=D/gcd(D,a)*a;}
  const coeff=mm.map(table=>Ufree.map(i=>{let k=table[i],r=H[k];if(!r)return Vfree.map(j=>j===k?D:0n);
    return Vfree.map(j=>-r[j]*(D/r[k]));}));
- return {coeff,source:Ufree.length,target:Vfree.length,den:D};
+ return {coeff,source:Ufree.length,target:Vfree.length,den:D,Ufree,total:U.length};
+}
+function extraColon(cell){
+ const {coeff,source:n,target:d,Ufree,total}=cell,gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
+ const norm=r=>{let g=r.reduce(gcd,0n);return g>1n?r.map(v=>v/g):r;};const all=[];
+ for(let a=0;a<coeff.length;a++)for(let b=a;b<coeff.length;b++){
+  const S=coeff.slice(a,b+1).reduce((s,T)=>s.map((r,i)=>r.map((v,j)=>v+T[i][j])));
+  const basis=[];for(let i=0;i<n;i++){
+   let r=[...S[i],...Array.from({length:n},(_,j)=>i===j?1n:0n)];
+   for(let k=0;k<d;k++)if(r[k]&&basis[k]){const x=r[k],y=basis[k][k],g=gcd(x,y);r=norm(r.map((z,j)=>z*(y/g)-basis[k][j]*(x/g)));}
+   const k=r.slice(0,d).findIndex(x=>x);if(k>=0){basis[k]=norm(r);continue;}
+   const v=Array(total).fill(0n);Ufree.forEach((j,h)=>v[j]=r[d+h]);all.push(v);
+  }
+ }
+ return all;
 }
 function projectiveAlgebra(cell){
  const {coeff,source:n,target}=cell;if(n!==target)throw Error('positive-dimensional cubic fiber');
@@ -131,4 +145,4 @@ function spectralRecord(t){
   return {ci,weights:t.weights, f:f.map(String),polys:polys.map(r=>r.map(([a,b])=>b===1n?String(a):a+'/'+b))};
  }throw Error('no primitive discriminant');
 }
-module.exports={fullGramRows,rowCone,algebraMatrices,projectiveAlgebra,normalizeByLargest,spectralRecord};
+module.exports={fullGramRows,rowCone,algebraMatrices,extraColon,projectiveAlgebra,normalizeByLargest,spectralRecord};
