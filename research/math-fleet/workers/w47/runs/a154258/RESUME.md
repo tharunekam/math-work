@@ -1,5 +1,14 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## 2026-12-09T13:06:02Z fractional class action and original native dispatches
+
+FiveFractionalClassAction.lean supplies the semilinear integral-ideal image, arbitrary fraction-field class compatibility, equality with Mathlib's class action and the nonzero ideal representative formula. Five audits await the owner's next native pass.
+
+Sun352 run48306655142 is queued with363 authenticated inputs and7766 requested audits. Its two replay baselines now match the current bounds-proof source hashes. The complete twelve-module six-term package remains accepted in48304110565 with44 reports and archive930158d7.
+
+E19 Windows48306829750 is running the original pinned two-file checker route and restoring Mathlib after successful official-source, filing-read and compiler-identity steps. The original macOS prebuild run48302645243 is preserved. A one-line explicit UTF-8 Python shim is staged for the next actual retry after the independent H3 Windows job measured an isolated-Python encoding failure.
+
+
 ## Complete six-term residue and common-divisor kernel acceptance
 
 Native Windows run 48304110565 accepted all twelve modules and all forty-four requested theorem reports with the exact Lean 4.33.1 and Mathlib pins. CompositeRankClasses, SixPrimeRank, UnboundedOddSix, ModularOddSix and OffsetGcd all completed successfully. The immutable source is eb2cb57d2fac0d8593746ce55493a650b1553fb9. Full original stdout, thirteen native JSON receipts and the artifact digest are archived under maximum-common-prime/native-48304110565.
