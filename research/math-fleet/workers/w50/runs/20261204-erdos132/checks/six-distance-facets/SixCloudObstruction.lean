@@ -44,8 +44,10 @@ theorem Certified.no_ordered_six {A w} (z : Certified w) (c : Cloud A w) (size :
         have le:=ascending.monotone (le_of_not_gt reversed)
         exact (not_lt_of_ge le) jk
       have live:=c.triple size (inside j) (inside k) (inside i) jk (ascending ki)
-      have allow : z.cut (key j) (key k) (key i)=false :=
-        Bool.eq_false_iff.mpr (fun blocked=>z.sound _ _ _ _ _ _ blocked (arc ord) (arc ji) (arc ki) live)
+      have allow : z.cut (key j) (key k) (key i)=false := by
+        cases blocked : z.cut (key j) (key k) (key i) with
+        | false => rfl
+        | true => exact False.elim (z.sound _ _ _ _ _ _ blocked (arc ord) (arc ji) (arc ki) live)
       simp [allow]
     · simp [jk]
   have h0:=descend z.complete (entry 0) (admissible 0)
