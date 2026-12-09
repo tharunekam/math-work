@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import resource
+import shutil
 import subprocess
 import sys
 import time
@@ -14,7 +15,11 @@ core = (root / 'lowmem') if minimal else root
 out = root / ('replay-minimal' if minimal else 'replay')
 out.mkdir(exist_ok=True)
 runlock = (root / 'replay' / 'running.lock').open('w')
-fcntl.flock(runlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+if '--after-current' in sys.argv:
+    print('Waiting for the current serial proof checker to release its lock', flush=True)
+    fcntl.flock(runlock, fcntl.LOCK_EX)
+else:
+    fcntl.flock(runlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 source = (root/'FullPartition.lean').read_text()
 declarations = [s for s in source.splitlines() if s.startswith('theorem c') and ' : ModularSearch.holds ' in s]
 tasks = json.loads((root/'partition-1400.json').read_text())
@@ -44,6 +49,16 @@ if minimal:
             process = subprocess.run([str(binary), '-j1','-DElab.async=false','-M','1400','-o', obj.name, src.name], cwd=core, env=env,stdout=w,stderr=subprocess.STDOUT)
         if process.returncode:
             print((core/(module+'.log')).read_text(), flush=True);sys.exit(process.returncode)
+# Build large transitive imports in RAM when disk pressure makes the shared volume slow.
+# Mirror only successful objects to the durable workspace. Each object is authenticated on resume.
+hot = Path('/dev/shm/w9061635-replay-cache') if '--hot' in sys.argv else out
+hot.mkdir(exist_ok=True)
+if hot != out:
+    if not minimal:
+        raise ValueError('--hot requires --minimal')
+    for module in ('ExactCore', 'Residues', 'Modular', 'Tree'):
+        shutil.copyfile(core/(module+'.olean'),hot/(module+'.olean'))
+    env['LEAN_PATH'] = ':'.join([str(hot), str(core), hotinit])
 manifest = out/'verified.ndjson'
 passed = {}
 if manifest.exists():
@@ -63,18 +78,32 @@ for group,(lo,hi,total) in enumerate(chunks):
     src.write_text(body)
     dst=out/(name+'.olean')
     digest=sha(body.encode())
-    if name in passed and passed[name]['sourceSHA256']==digest and dst.exists() and sha(dst.read_bytes())==passed[name]['objectSHA256']:
+    if name in passed and dst.exists() and dst.stat().st_size >= 128 and dst.read_bytes().startswith(b'olean'+bytes([2])) and passed[name]['sourceSHA256']==digest and dst.exists() and sha(dst.read_bytes())==passed[name]['objectSHA256']:
+        if hot != out:
+            shutil.copyfile(dst, hot/dst.name)
         continue
+    if hot != out:
+        (hot/src.name).write_text(body)
     cmd = [str(binary),'-j1','-DElab.async=false','-M','1700','-o',dst.name,src.name]
     log=out/(name+'.log')
     for attempt in range(1,4):
         start=time.monotonic()
         with log.open('w') as w:
-            process=subprocess.run(cmd,cwd=out,env=env,stdout=w,stderr=subprocess.STDOUT)
+            process=subprocess.run(cmd,cwd=hot,env=env,stdout=w,stderr=subprocess.STDOUT)
         record={'name':name,'firstNode':lo,'lastNode':hi-1,'candidateMultiples':total,
                 'sourceSHA256':digest,'command':cmd,'exitCode':process.returncode,
                 'elapsedSeconds':round(time.monotonic()-start,3),'maxRSSKiB':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'stdout':log.read_text()}
         if process.returncode==0:
+            fresh = (hot/dst.name).read_bytes()
+            if len(fresh)<128 or not fresh.startswith(b'olean'+bytes([2])):
+                raise IOError('kernel did not emit a genuine Lean object for '+name)
+            if hot != out:
+                stage = dst.with_suffix('.olean.tmp')
+                shutil.copyfile(hot/dst.name, stage)
+                if sha(stage.read_bytes()) != sha((hot/dst.name).read_bytes()):
+                    raise IOError('kernel object copy mismatch: '+name)
+                stage.replace(dst)
+                record['workDirectory'] = str(hot)
             record['objectSHA256']=sha(dst.read_bytes())
             with manifest.open('a') as w:
                 w.write(json.dumps(record,ensure_ascii=False)+'\n')
