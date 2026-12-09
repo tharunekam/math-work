@@ -1,0 +1,146 @@
+name: Check five released Erdős 64 H3 files after receipts 69298 and 69299
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths: [.github/workflows/w9061632-publisher-five-69298.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15-intel
+    timeout-minutes: 270
+    env:
+      BASE: 0a91715149b8453b34529c5675b90e36b86c69fc
+      CANDIDATE: 812166ba14e37a969796e2414f3d6b593d7f4623
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64.R3.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Bind immutable fork commit, exact target bytes, prerequisites, stock checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = '401c104207ace3e686d77ec2e4c3e5004e02e55c'
+          git -C canonical diff --name-status "$BASE" HEAD | tee result/files.txt
+          test "$(wc -l <result/files.txt | tr -d ' ')" = 5
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.lean')" = '6b20fa921757b9c84889f34fe9ddb3baf76d60d5'
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.lean')" = 'f78ad272ae0763ced2134b35f2f0d383509c53c8'
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.lean')" = 'fb662d5a3444e12f0b9a7d362e86de45338757b5'
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.lean')" = '5f9621983e160daf235a7863f05049eb40da3202'
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean')" = '7c55faf79af5b591424c4fc75a9463b59bb2ccfa'
+          test "$(git -C canonical rev-parse 'HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean')" = '0207256906daeedd91f7d0a4b0a53570640e9053'
+          test "$(git -C canonical rev-parse 'HEAD:tools/check.sh')" = '811104a5e4640936c6756b6af84cebb84c13f9bc'
+          test "$(git -C canonical rev-parse 'HEAD:tools/leanfast.py')" = '8abb96b186191351c5dc9fc3bb20a794226cf80a'
+          test "$(git -C canonical rev-parse 'HEAD:tools/lint.py')" = '1de1860775096b64aa201a05483e73a5b8309d61'
+          test "$(git -C canonical rev-parse 'HEAD:tools/oma_audit.lean')" = '9015b86e89b0de2725b18088f46a3bdc330b3a7b'
+          test "$(git -C canonical rev-parse 'HEAD:tools/oma_stage.lean')" = 'e0e6064c6c70e6e184a9186571a4a4131bfc128b'
+          test "$(git -C canonical rev-parse 'HEAD:tools/prooflen.py')" = '989a33b2cd9cbda33b76a0ce6d33d7b39129a264'
+          test "$(git -C canonical hash-object 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean')" = '46521c3775fce2bf3718c8b9f6999c4ca58d0c6b'
+          echo '710143f325deeabd54cd9dd16f95c6b06326ede9a7d884a5f74f6065bca5d5c3  canonical/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean' | shasum -a 256 -c -
+          test "$(git -C canonical hash-object 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean')" = '4624eee81db4cb9bac0dbd12c64013a5b359d176'
+          echo '624af31a76fac1d0061f650aba74642f0f5e19ac83d556a68b2a481fcb3a17ea  canonical/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean' | shasum -a 256 -c -
+          test "$(git -C canonical hash-object 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean')" = '64490acd75c0fcf37f8bd6735acab9eadf3fefdd'
+          echo '5ad75843e562c36fba27186047fa283516e0dc9bc24288adfa2e2b0b8a9f8d19  canonical/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean' | shasum -a 256 -c -
+          test "$(git -C canonical hash-object 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean')" = '2980b1c82d8ea5ae1e40a83120c97aac51c03e5e'
+          echo '66b239d4112d6bff2b0a81f70b926c9853d723ed62eb94c18c7159c1092bea12  canonical/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean' | shasum -a 256 -c -
+          test "$(git -C canonical hash-object 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean')" = '4beb79c8d9ddfd265d27e645354cfe98d4b045aa'
+          echo 'f6c20f67bc7b3736906d6bee7b42f61955ce5bab139558a9d85ea517e1144bf1  canonical/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean' | shasum -a 256 -c -
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee result/lean-version.txt
+          grep -F "$LEAN_REV" result/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+          command -v gtimeout >/dev/null || brew install coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the exact prerequisites and run the unmodified checker on five sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal"
+          cd formal
+          python3 -I - <<'PY'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          text=p.read_text()
+          with p.open("a") as out:
+              for name in ("OMAStatements","OMAReductions"):
+                  Path(name).mkdir(exist_ok=True)
+                  if f'name = "{name}"' not in text:
+                      out.write(f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\n')
+                      out.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          for module in 'OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1' 'OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1' 'OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1' 'OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1_H2_R1'; do
+            lean --run "$root/canonical/tools/oma_stage.lean" "$root/canonical" "$module" --git
+            lake build "$module" 2>&1 | tee "$root/result/parent-$module.log"
+          done
+          cd "$root/canonical"
+          bad=0
+          for path in 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean' 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean' 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean' 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean' 'reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean'; do
+            name="$(basename "$path" .lean)"
+            rc=0
+            bash tools/check.sh "$path" "$root/result/$name.json" >"$root/result/$name.stdout" 2>"$root/result/$name.stderr" || rc=$?
+            echo "$rc" >"$root/result/$name.exit"
+            cat "$root/result/$name.stdout" "$root/result/$name.stderr"
+            if test "$rc" -ne 0 || ! python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["file"]==sys.argv[2] and r["ok"] and r["verdict"]=="accepted" and not r["errors"],r' "$root/result/$name.json" "$path"; then bad=1; fi
+          done
+          exit "$bad"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered-publisher-five-69298
+          path: result/
+          retention-days: 30
