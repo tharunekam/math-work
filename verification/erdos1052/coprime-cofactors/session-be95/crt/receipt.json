@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "CofactorCRTAudit.lean": "8d2d5917df690669d0f5be6ad6a1ba1dd5f505da5bbb41cc6e6ecf4cf0941f6e",
+    "CofactorCRT.lean": "674cc798937a0c7252c7feb9a09b67006da2af934d4fc20306a1d63e9e31155b"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.28,
+      "peak_rss_kib": 88016
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorCRT.olean",
+        "CofactorCRT.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.542,
+      "peak_rss_kib": 166384
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "CofactorCRT"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorCRT\n",
+      "stderr": "",
+      "seconds": 35.404,
+      "peak_rss_kib": 166384
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CofactorCRTAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'CofactorCRT.solve' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 3.346,
+      "peak_rss_kib": 476744
+    }
+  ]
+}
