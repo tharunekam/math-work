@@ -17,3 +17,9 @@ GITHUB_SHA="$(git rev-parse HEAD)" python3 verification/check-constant-octave.py
 ```
 
 The checker records the source hash, compiler output, exit status, axiom audit and resulting object hash per module. The finite replay outputs are included separately from those formal results.
+
+## Odd prime labels and the one-bit construction
+
+Every coordinate prime is odd, and each eligible label is an odd prime. Extend each of the two coprime modulus lists with 2. This halves both absolute quotient bounds. Simultaneously reversing their signs preserves all prime divisors of the nonzero witness, which allows the upper quotient to be positive. The integer witness bound becomes one eighth of the former estimate. In a replay of 112,740 ordered collisions, 56,370 used each sign. The 945 test rows contained 2,910,316 oriented candidates versus 24,835,352 original signed candidates.
+
+The doubled low modulus gives $V_s+1\le L_k+L_s$. Taking $L_k=\lfloor cV_k-1\rfloor$ and $D_k=\lfloor cV_k-8\rfloor$ now suffices, since the exact rate identity gives $(3+c)(2+c)=7+3c>8$. Every discarded prime is counted, and the weight of all discarded labels through height $K$ is bounded by $8\cdot2^{D_K}$. The seven-bit reserve pays the sixteenfold prime-supply margin exactly. The distinct one-bit construction gives the same rational exponents and improves the stated all-cutoff factor of two. Independent integer-square-root replay covers 393,384 height pairs. The combined native run is [48217719923](https://github.com/tharunekam/math-work/actions/runs/48217719923).

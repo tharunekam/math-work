@@ -45,7 +45,10 @@ def visit(module):
 
 visit("E39ConstantRationalPower")
 visit("E39ActiveScales")
-expected = {"E39ActiveScales": 4, "E39SparseCharges": 3, "E39PrimeWitnesses": 4, "E39ConstantPenalty": 6,
+visit("E39OddPrimeWitness")
+visit("E39ParityRationalPower")
+expected = {"E39ParityPenalty": 6, "E39ParityGeometry": 3, "E39ParityPrimeHeight": 4, "E39ParityDeletion": 5,
+            "E39ParitySidonSet": 4, "E39ParityDensity": 2, "E39ParityRationalPower": 4, "E39OddPrimeWitness": 4, "E39ActiveScales": 4, "E39SparseCharges": 3, "E39PrimeWitnesses": 4, "E39ConstantPenalty": 6,
             "E39ConstantGeometry": 3, "E39ConstantPrimeHeight": 4, "E39ConstantDeletion": 5,
             "E39ConstantSidonSet": 4, "E39ConstantDensity": 2, "E39ConstantRationalPower": 4}
 assert set(expected).issubset(order)
