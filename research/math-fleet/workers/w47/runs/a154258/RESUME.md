@@ -1,5 +1,10 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Windows workflow checksum readback
+
+The published workflow at 5cb566ec4ef8e9966508fb162fac94a7202aea3b was read back byte for byte and its final SHA256 is e167fc8facfa7736dd1d6cf4c8c67e6e464bacedcfdc0c0da862adb72a5e7c57. This replaces the checksum captured before the native-executable and import-order checks were added. The native run is 48288277259, and all 363 proof inputs retain their recorded identities.
+
+
 ## Native Windows verification of sharp ten-factor optimality
 
 Run [48288277259](https://github.com/tharunekam/math-work/actions/runs/48288277259) checks the exact 352-module, 7,766-audit proof closure from f0a238cb3878111698bc7eb92df49a419e7a6c6f. It authenticates all 363 input blobs, verifies the actual native Windows executables and every catalog package commit, then checks 19 diagnostic modules with 373 audits before continuing through the full dependency order. The Windows compiler archive and installer were accepted in run 48229763691. A new import-mode check detects the module-header mismatch observed in the separate hundred-million aggregate. Every accepted compiled module and its companions are archived with exact source and executable identities. The existing macOS, Linux and original publication runs are preserved. Native acceptance of this complete closure is pending.
