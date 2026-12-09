@@ -64,7 +64,29 @@ theorem checked_of_addresses {parent : List Nat} {bank : Bank} {edges : List Ind
     obtain ⟨i,member,rfl⟩ := List.mem_map.mp he
     exact valid_of_address (pass.2 i member)
 
+/-- A table for a whole subtree can be assembled from its two child tables. -/
+def Transition (previous next : Bank) : Prop :=
+  ∀ p ∈ previous.rows, ∃ edges, E19CensusAdvance.regular p = true ∧
+    checked p next.rows edges = true
+
+theorem leaf_entry (model : List Nat) (next : Bank) (edges : List IndexedEdge)
+    (regularity : E19CensusAdvance.regular model = true)
+    (accepted : indexedChecked model next edges = true) : Transition (.leaf model) next := by
+  intro p member
+  have h : p = model := List.mem_singleton.mp member
+  subst p
+  exact ⟨_,regularity,checked_of_addresses accepted⟩
+
+theorem branch_entries {l r next : Bank} (left : Transition l next) (right : Transition r next) :
+    Transition (.branch l r) next := by
+  intro p member
+  rcases List.mem_append.mp member with hl | hr
+  · exact left p hl
+  · exact right p hr
+
 end E19IndexedCensus
 #print axioms E19IndexedCensus.Bank.address_mem
 #print axioms E19IndexedCensus.valid_of_address
 #print axioms E19IndexedCensus.checked_of_addresses
+#print axioms E19IndexedCensus.leaf_entry
+#print axioms E19IndexedCensus.branch_entries
