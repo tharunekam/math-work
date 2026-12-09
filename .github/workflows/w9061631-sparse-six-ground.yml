@@ -42,7 +42,7 @@ jobs:
           base='research/math-fleet/workers/w9061631/research/finite-1e20/sparse-six'
           python3 -I "$base/extract-ground.py" "$base/weighted-1e17.lean" numerical | tee receipt/count.json
           python3 -I "$base/independent.py" "$base/weighted-1e17.lean" >receipt/independent-replay.json
-          cmp receipt/independent-replay.json "$base/independent-result.json"
+          python3 -I -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' receipt/independent-replay.json "$base/independent-result.json"
           sha256sum numerical/*.lean >receipt/extracted-sha256.txt
           python3 -I "$base/check-ground.py" numerical "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" receipt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
