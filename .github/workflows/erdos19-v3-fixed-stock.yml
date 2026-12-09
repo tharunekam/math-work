@@ -1,0 +1,152 @@
+name: Official stock verification of the signed Erdos 19 H3 using 11607 fixed palettes
+on:
+  push:
+    branches: [research/erdos19-stock-matching-reduction]
+    paths:
+      - .github/workflows/erdos19-v3-fixed-stock.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/v3-physical-closure/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/v3-physical-closure
+  TARGET: Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3
+  PARENT: Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1
+  OFFICIAL: 5a8e93d2a477dbc9d962363a962e6fdd58a4206e
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MAT: 0df444a360eaa60ab8c11dca51a86af692955474
+jobs:
+  lint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/v3-physical-closure
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5a8e93d2a477dbc9d962363a962e6fdd58a4206e
+          persist-credentials: false
+          path: official
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+      - name: Place the single direct proof beside the exact merged registered reduction
+        run: |
+          set -euo pipefail
+          mkdir -p result official/proofs
+          test "$(git -C official rev-parse HEAD)" = "$OFFICIAL"
+          test "$(git -C official rev-parse "HEAD:reductions/$PARENT.lean")" = f3cac281fb9fcb974130eab69812ca32563ee094
+          test ! -e "official/proofs/$TARGET.lean"
+          cp "work/$PACKAGE/proofs/$TARGET.lean" "official/proofs/$TARGET.lean"
+          test "$(wc -c < "official/proofs/$TARGET.lean")" -eq 497544
+          echo "320cf5e7b81049316cd1cbc71d61f908cdef86475461bc377ca2e3c550d8481c  official/proofs/$TARGET.lean" | sha256sum -c -
+          printf '%s\n' "$GITHUB_SHA" > result/working-revision
+          cp "official/proofs/$TARGET.lean" result/submission.lean
+      - name: Check source rules and the exact upstream target
+        run: |
+          set -euo pipefail
+          cd official
+          python3 -I tools/lint.py "proofs/$TARGET.lean" data/catalog.json | tee ../result/lint.json
+          python3 -I -c 'import json; r=json.load(open("../result/lint.json")); assert r["ok"] and r["type"]=="step" and r["target"]=="OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H3" and r["theorem"]=="OMA.solution"'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stock-lint-fixed-physical-h3
+          path: result/
+  kernel:
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/v3-physical-closure
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5a8e93d2a477dbc9d962363a962e6fdd58a4206e
+          persist-credentials: false
+          path: official
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+      - name: Place the single direct proof beside the exact merged registered reduction
+        run: |
+          set -euo pipefail
+          mkdir -p result official/proofs
+          test "$(git -C official rev-parse HEAD)" = "$OFFICIAL"
+          test "$(git -C official rev-parse "HEAD:reductions/$PARENT.lean")" = f3cac281fb9fcb974130eab69812ca32563ee094
+          test ! -e "official/proofs/$TARGET.lean"
+          cp "work/$PACKAGE/proofs/$TARGET.lean" "official/proofs/$TARGET.lean"
+          test "$(wc -c < "official/proofs/$TARGET.lean")" -eq 497544
+          echo "320cf5e7b81049316cd1cbc71d61f908cdef86475461bc377ca2e3c550d8481c  official/proofs/$TARGET.lean" | sha256sum -c -
+          printf '%s\n' "$GITHUB_SHA" > result/working-revision
+          cp "official/proofs/$TARGET.lean" result/submission.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c20fe096b360021dbdddf127baa2c8c3c9099d99
+          path: loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Prepare the official Formal Conjectures checkout and all pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          script=loader/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$script" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' result/version.txt
+          (cd formal && lake exe cache get) > result/mathlib-cache.log 2>&1
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MAT"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run the unmodified official checker on the one submitted file
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd official
+          printf '%s\n' "bash tools/check.sh proofs/$TARGET.lean ../result/verdict.json" > ../result/command
+          set +e
+          bash tools/check.sh "proofs/$TARGET.lean" ../result/verdict.json > ../result/stdout 2> ../result/stderr
+          status=$?
+          set -e
+          printf '%s\n' "$status" > ../result/exit
+          cat ../result/verdict.json ../result/stderr
+          test "$status" = 0
+          python3 -I -c 'import json; r=json.load(open("../result/verdict.json")); assert r["ok"] and r["verdict"]=="accepted"'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stock-fixed-physical-h3
+          path: result/
