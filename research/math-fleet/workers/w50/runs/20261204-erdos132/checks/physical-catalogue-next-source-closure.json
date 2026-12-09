@@ -1,0 +1,717 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-09T12:39:00Z",
+  "status": "SOURCE_CLOSURE_PREPARED_NATIVE_PENDING",
+  "input_commit": "f92587b1a1982ee1cf83854ded150ca274b16eae",
+  "existing_pipeline": {
+    "workflow": ".github/workflows/w50-physical-catalogue-transport.yml",
+    "driver": "checks/grade-physical-catalogue-transport.py",
+    "commit": "c7e844d70f52d287729b3ff5538b5d18f56859bc",
+    "run": 48295501668,
+    "modules": 13,
+    "reports": 58
+  },
+  "proposed_stages": [
+    {
+      "name": "canonical-transport",
+      "modules": [
+        "OMAStatements.S_erdos_132",
+        "PlanarGram",
+        "MixedGram",
+        "PatternSoundness",
+        "PatternRestriction",
+        "PatternMultiplicity",
+        "PaletteEncoding",
+        "PhysicalCatalogueTransport"
+      ],
+      "cumulative_modules": 8,
+      "cumulative_reports": 24
+    },
+    {
+      "name": "initial-observer-certificates",
+      "modules": [
+        "ReflectedSparseCore",
+        "ReflectedSparseSoundness",
+        "ReflectedGramCore",
+        "ReflectedGramSoundness",
+        "ObserverGramCertificates"
+      ],
+      "cumulative_modules": 13,
+      "cumulative_reports": 58
+    },
+    {
+      "name": "core-four-generic-physical-pairs",
+      "modules": [
+        "CoreFourGenericPairs",
+        "CoreFourGenericPairCover",
+        "ObservedGramExclusion",
+        "IndexedPalette",
+        "CoreFourGenericPairPhysical"
+      ],
+      "cumulative_modules": 18,
+      "cumulative_reports": 120
+    },
+    {
+      "name": "core-twenty-nine-quadratic-and-quartic-bounds",
+      "modules": [
+        "NineSpectrumCore",
+        "SpectrumDimensions",
+        "SpectrumGeometry",
+        "ScaledTrilateration",
+        "ObserverProfile",
+        "TrilaterationPolynomial",
+        "SaturatedPhysicalPalette",
+        "CoreTwentyNineQuadratic",
+        "CoreTwentyNineQuadraticChart",
+        "CoreTwentyNineQuadraticFiber",
+        "CoreTwentyNineQuadraticFiberPhysical",
+        "CoreTwentyNineQuadraticBound",
+        "CoreTwentyNineQuartic",
+        "CoreTwentyNineQuarticChart",
+        "CoreTwentyNineQuarticFiber",
+        "CoreTwentyNineQuarticFiberPhysical",
+        "CoreTwentyNineQuarticBound"
+      ],
+      "cumulative_modules": 35,
+      "cumulative_reports": 190
+    }
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "path": "certificates/rotation-divisibility/prime-power-grade/inputs/OMAStatements.S_erdos_132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "bytes": 2508,
+      "dependencies": [],
+      "reports": 0,
+      "exports": []
+    },
+    {
+      "name": "PlanarGram",
+      "path": "finite/PlanarGram.lean",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "bytes": 1391,
+      "dependencies": [],
+      "reports": 3,
+      "exports": [
+        "Erdos132.PlanarGram.sqDist_pos",
+        "Erdos132.PlanarGram.sqDist_coords",
+        "Erdos132.PlanarGram.gram_eq_zero"
+      ]
+    },
+    {
+      "name": "MixedGram",
+      "path": "finite/MixedGram.lean",
+      "blob": "114d5edce97496d3e89776ae52796f31b77c3ae4",
+      "bytes": 1973,
+      "dependencies": [],
+      "reports": 3,
+      "exports": [
+        "Erdos132.MixedGram.entry_coords",
+        "Erdos132.MixedGram.minor_zero",
+        "Erdos132.MixedGram.excludes_nonzero_identity"
+      ]
+    },
+    {
+      "name": "PatternSoundness",
+      "path": "finite/PatternSoundness.lean",
+      "blob": "6517f828cc30445a337da841d90d8853a0870be7",
+      "bytes": 3678,
+      "dependencies": [
+        "MixedGram"
+      ],
+      "reports": 5,
+      "exports": [
+        "Erdos132.PatternSoundness.realizes_table",
+        "Erdos132.PatternSoundness.colour_ne_zero",
+        "Erdos132.PatternSoundness.tableMinor_zero",
+        "Erdos132.PatternSoundness.minorSum_zero",
+        "Erdos132.PatternSoundness.excludes_pattern"
+      ]
+    },
+    {
+      "name": "PatternRestriction",
+      "path": "finite/PatternRestriction.lean",
+      "blob": "d6694676f429410b374bea40809198f63d64875c",
+      "bytes": 3815,
+      "dependencies": [
+        "PatternSoundness"
+      ],
+      "reports": 4,
+      "exports": [
+        "Erdos132.PatternRestriction.restrict_realization",
+        "Erdos132.PatternRestriction.forbidden_subpattern",
+        "Erdos132.PatternRestriction.Embedding.comp",
+        "Erdos132.PatternRestriction.multiplicity_eq_of_relabelling"
+      ]
+    },
+    {
+      "name": "PatternMultiplicity",
+      "path": "finite/PatternMultiplicity.lean",
+      "blob": "453a0d713dc865c4254fba75b2e6de2dd26a595a",
+      "bytes": 4989,
+      "dependencies": [
+        "PatternRestriction",
+        "OMAStatements.S_erdos_132"
+      ],
+      "reports": 3,
+      "exports": [
+        "Erdos132.PatternMultiplicity.same_colour_iff",
+        "Erdos132.PatternMultiplicity.pair_count",
+        "Erdos132.PatternMultiplicity.row_count"
+      ]
+    },
+    {
+      "name": "PaletteEncoding",
+      "path": "finite/PaletteEncoding.lean",
+      "blob": "0a4a6b2b6f8f383fc46bcb00fe4298dd4f05fa84",
+      "bytes": 1880,
+      "dependencies": [
+        "PatternMultiplicity"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.PaletteEncoding.exists_encoding"
+      ]
+    },
+    {
+      "name": "PhysicalCatalogueTransport",
+      "path": "geometry/nineteen-nine/PhysicalCatalogueTransport.lean",
+      "blob": "81526c8214b537e96cecd8debc215be035c8f294",
+      "bytes": 3751,
+      "dependencies": [
+        "PaletteEncoding",
+        "PatternRestriction"
+      ],
+      "reports": 5,
+      "exports": [
+        "Erdos132.PhysicalCatalogueTransport.realizable",
+        "Erdos132.PhysicalCatalogueTransport.monotone",
+        "Erdos132.PhysicalCatalogueTransport.restrict",
+        "Erdos132.PhysicalCatalogueTransport.encode_subset",
+        "Erdos132.PhysicalCatalogueTransport.excludes_subset"
+      ]
+    },
+    {
+      "name": "ReflectedSparseCore",
+      "path": "finite/ReflectedSparseCore.lean",
+      "blob": "78f6eafded4913a09515bd309c43e5085f991756",
+      "bytes": 1294,
+      "dependencies": [],
+      "reports": 0,
+      "exports": []
+    },
+    {
+      "name": "ReflectedSparseSoundness",
+      "path": "finite/ReflectedSparseSoundness.lean",
+      "blob": "4cdb00be67a0b25f04055c0cefe530fd1ec74ae7",
+      "bytes": 4060,
+      "dependencies": [
+        "ReflectedSparseCore"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.ReflectedSparse.equal_of_checked"
+      ]
+    },
+    {
+      "name": "ReflectedGramCore",
+      "path": "finite/ReflectedGramCore.lean",
+      "blob": "eaedfcd5045d582dc34d86c345b96c0f9df775c2",
+      "bytes": 2318,
+      "dependencies": [
+        "ReflectedSparseCore"
+      ],
+      "reports": 0,
+      "exports": []
+    },
+    {
+      "name": "ReflectedGramSoundness",
+      "path": "finite/ReflectedGramSoundness.lean",
+      "blob": "ea5e23be330d50428208d4dc300e7437aa1c4ab3",
+      "bytes": 5566,
+      "dependencies": [
+        "ReflectedSparseSoundness",
+        "ReflectedGramCore",
+        "PatternSoundness"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.ReflectedPattern.excludes_realization"
+      ]
+    },
+    {
+      "name": "ObserverGramCertificates",
+      "path": "geometry/nineteen-nine/ObserverGramCertificates.lean",
+      "blob": "c81aea1a4199f2e24f84bc69f0201acc8a830605",
+      "bytes": 400226,
+      "dependencies": [
+        "ReflectedGramSoundness",
+        "PatternRestriction"
+      ],
+      "reports": 32,
+      "exports": [
+        "Core4Spokes000006.all_checked",
+        "Core4Spokes000006.no_realization",
+        "Core4Spokes666666.all_checked",
+        "Core4Spokes666666.no_realization",
+        "Core4Spokes012346.all_checked",
+        "Core4Spokes012346.no_realization",
+        "Core4Spokes016234.all_checked",
+        "Core4Spokes016234.no_realization",
+        "Core29Spokes000006.all_checked",
+        "Core29Spokes000006.no_realization",
+        "Core29Spokes666666.all_checked",
+        "Core29Spokes666666.no_realization",
+        "Core29Spokes012346.all_checked",
+        "Core29Spokes012346.no_realization",
+        "Core29Spokes016234.all_checked",
+        "Core29Spokes016234.no_realization",
+        "Core10119Spokes000006.all_checked",
+        "Core10119Spokes000006.no_realization",
+        "Core10119Spokes666666.all_checked",
+        "Core10119Spokes666666.no_realization",
+        "Core10119Spokes012346.all_checked",
+        "Core10119Spokes012346.no_realization",
+        "Core10119Spokes016234.all_checked",
+        "Core10119Spokes016234.no_realization",
+        "Core10136Spokes000006.all_checked",
+        "Core10136Spokes000006.no_realization",
+        "Core10136Spokes666666.all_checked",
+        "Core10136Spokes666666.no_realization",
+        "Core10136Spokes012346.all_checked",
+        "Core10136Spokes012346.no_realization",
+        "Core10136Spokes016234.all_checked",
+        "Core10136Spokes016234.no_realization"
+      ]
+    },
+    {
+      "name": "CoreFourGenericPairs",
+      "path": "geometry/nineteen-nine/CoreFourGenericPairs.lean",
+      "blob": "2a266be8111d46be4f1848f912d2adafe01649db",
+      "bytes": 670365,
+      "dependencies": [
+        "ReflectedGramSoundness",
+        "PatternRestriction"
+      ],
+      "reports": 52,
+      "exports": [
+        "Pair1And0Rank0.all_checked",
+        "Pair1And0Rank0.no_realization",
+        "Pair1And0Rank1.all_checked",
+        "Pair1And0Rank1.no_realization",
+        "Pair1And0Rank2.all_checked",
+        "Pair1And0Rank2.no_realization",
+        "Pair1And0Rank3.all_checked",
+        "Pair1And0Rank3.no_realization",
+        "Pair1And0Rank4.all_checked",
+        "Pair1And0Rank4.no_realization",
+        "Pair1And0Rank5.all_checked",
+        "Pair1And0Rank5.no_realization",
+        "Pair1And0Rank6.all_checked",
+        "Pair1And0Rank6.no_realization",
+        "Pair2And0Rank4.all_checked",
+        "Pair2And0Rank4.no_realization",
+        "Pair2And1Rank3.all_checked",
+        "Pair2And1Rank3.no_realization",
+        "Pair3And0Rank4.all_checked",
+        "Pair3And0Rank4.no_realization",
+        "Pair3And1Rank3.all_checked",
+        "Pair3And1Rank3.no_realization",
+        "Pair4And1Rank0.all_checked",
+        "Pair4And1Rank0.no_realization",
+        "Pair4And1Rank1.all_checked",
+        "Pair4And1Rank1.no_realization",
+        "Pair4And1Rank2.all_checked",
+        "Pair4And1Rank2.no_realization",
+        "Pair4And1Rank3.all_checked",
+        "Pair4And1Rank3.no_realization",
+        "Pair4And1Rank4.all_checked",
+        "Pair4And1Rank4.no_realization",
+        "Pair4And1Rank5.all_checked",
+        "Pair4And1Rank5.no_realization",
+        "Pair4And1Rank6.all_checked",
+        "Pair4And1Rank6.no_realization",
+        "Pair5And0Rank0.all_checked",
+        "Pair5And0Rank0.no_realization",
+        "Pair5And0Rank1.all_checked",
+        "Pair5And0Rank1.no_realization",
+        "Pair5And0Rank2.all_checked",
+        "Pair5And0Rank2.no_realization",
+        "Pair5And0Rank3.all_checked",
+        "Pair5And0Rank3.no_realization",
+        "Pair5And0Rank4.all_checked",
+        "Pair5And0Rank4.no_realization",
+        "Pair5And0Rank5.all_checked",
+        "Pair5And0Rank5.no_realization",
+        "Pair5And0Rank6.all_checked",
+        "Pair5And0Rank6.no_realization",
+        "Pair5And4Rank5.all_checked",
+        "Pair5And4Rank5.no_realization"
+      ]
+    },
+    {
+      "name": "CoreFourGenericPairCover",
+      "path": "geometry/nineteen-nine/CoreFourGenericPairCover.lean",
+      "blob": "dbdfa032fd2f14c8efee84683b07a6705d21f43b",
+      "bytes": 13727,
+      "dependencies": [
+        "CoreFourGenericPairs"
+      ],
+      "reports": 5,
+      "exports": [
+        "Erdos132.CoreFourGenericPairCover.word_agrees",
+        "Erdos132.CoreFourGenericPairCover.every_ordered_pair",
+        "Erdos132.CoreFourGenericPairCover.bad_words",
+        "Erdos132.CoreFourGenericPairCover.excludes_pair",
+        "Erdos132.CoreFourGenericPairCover.excludes_measured_pair"
+      ]
+    },
+    {
+      "name": "ObservedGramExclusion",
+      "path": "geometry/nineteen-nine/ObservedGramExclusion.lean",
+      "blob": "1b215688d5f563d552dba859aecfdc1087c897cf",
+      "bytes": 2669,
+      "dependencies": [
+        "ReflectedGramSoundness",
+        "PatternRestriction"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.ObservedGramExclusion.nonzero_replacement",
+        "Erdos132.ObservedGramExclusion.excludes"
+      ]
+    },
+    {
+      "name": "IndexedPalette",
+      "path": "geometry/nineteen-nine/IndexedPalette.lean",
+      "blob": "332c9be53f1f459a84cb8c3284f3253b538a9133",
+      "bytes": 3181,
+      "dependencies": [
+        "PatternRestriction"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.IndexedPalette.every_color",
+        "Erdos132.IndexedPalette.after_deletion"
+      ]
+    },
+    {
+      "name": "CoreFourGenericPairPhysical",
+      "path": "geometry/nineteen-nine/CoreFourGenericPairPhysical.lean",
+      "blob": "857dea407294e0e6634b0ef7c669d8950b9bd07a",
+      "bytes": 1225,
+      "dependencies": [
+        "CoreFourGenericPairCover",
+        "IndexedPalette"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.CoreFourGenericPairPhysical.excludes"
+      ]
+    },
+    {
+      "name": "NineSpectrumCore",
+      "path": "certificates/nine-projective/NineSpectrumCore.lean",
+      "blob": "107d98c963993189951a32d71590b8c7c266b0fc",
+      "bytes": 1322,
+      "dependencies": [
+        "ReflectedGramCore"
+      ],
+      "reports": 0,
+      "exports": []
+    },
+    {
+      "name": "SpectrumDimensions",
+      "path": "certificates/nine-projective/SpectrumDimensions.lean",
+      "blob": "eaa8d2bf1fcfed91e84cc118be552e857438207f",
+      "bytes": 691,
+      "dependencies": [
+        "NineSpectrumCore"
+      ],
+      "reports": 0,
+      "exports": []
+    },
+    {
+      "name": "SpectrumGeometry",
+      "path": "certificates/nine-projective/SpectrumGeometry.lean",
+      "blob": "2626f40be57be959a9c5c15b5492037005afd4a9",
+      "bytes": 7225,
+      "dependencies": [
+        "SpectrumDimensions",
+        "ReflectedGramSoundness"
+      ],
+      "reports": 5,
+      "exports": [
+        "Erdos132.ReflectedSpectrum.Equation.forced",
+        "Erdos132.ReflectedSpectrum.chain_forces",
+        "Erdos132.ReflectedSpectrum.System.consequencesFrom",
+        "Erdos132.ReflectedSpectrum.System.realizationAt",
+        "Erdos132.ReflectedSpectrum.System.realizationFrom"
+      ]
+    },
+    {
+      "name": "ScaledTrilateration",
+      "path": "certificates/ten-residual-spectra/outsiders/lean/ScaledTrilateration.lean",
+      "blob": "4850def11d94c02c6c8e107c765d18c772763659",
+      "bytes": 2046,
+      "dependencies": [
+        "PlanarGram"
+      ],
+      "reports": 3,
+      "exports": [
+        "three_measured",
+        "scaled_spoke",
+        "map_spoke"
+      ]
+    },
+    {
+      "name": "ObserverProfile",
+      "path": "geometry/nineteen-nine/ObserverProfile.lean",
+      "blob": "34b0b6c24fed75e4ea9371396cc6a2d4b96ae24d",
+      "bytes": 2302,
+      "dependencies": [
+        "ScaledTrilateration"
+      ],
+      "reports": 3,
+      "exports": [
+        "Erdos132.ObserverProfile.unique",
+        "Erdos132.ObserverProfile.card_le",
+        "Erdos132.ObserverProfile.nine_core_bound"
+      ]
+    },
+    {
+      "name": "TrilaterationPolynomial",
+      "path": "geometry/nineteen-nine/TrilaterationPolynomial.lean",
+      "blob": "ab1fe2e86082b27bccbb63b5795df48ad5221778",
+      "bytes": 3200,
+      "dependencies": [
+        "ReflectedSparseSoundness",
+        "ScaledTrilateration"
+      ],
+      "reports": 4,
+      "exports": [
+        "Erdos132.TrilaterationPolynomial.eval_area",
+        "Erdos132.TrilaterationPolynomial.eval_norm",
+        "Erdos132.TrilaterationPolynomial.eval_spoke",
+        "Erdos132.TrilaterationPolynomial.NonzeroCertificate.nonzero"
+      ]
+    },
+    {
+      "name": "SaturatedPhysicalPalette",
+      "path": "geometry/nineteen-nine/SaturatedPhysicalPalette.lean",
+      "blob": "e393c18ff9807087450749ba6a0ed38367da70ba",
+      "bytes": 1864,
+      "dependencies": [
+        "PatternRestriction"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.SaturatedPhysicalPalette.sqDist_mem"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuadratic",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuadratic.lean",
+      "blob": "128fd18ea1ce9bafcc78f9ac8c6f8d6e20771c81",
+      "bytes": 194148,
+      "dependencies": [
+        "SpectrumGeometry"
+      ],
+      "reports": 18,
+      "exports": [
+        "Length1.checked",
+        "Length1.target_value",
+        "Length1.forced",
+        "Length2.checked",
+        "Length2.target_value",
+        "Length2.forced",
+        "Length3.checked",
+        "Length3.target_value",
+        "Length3.forced",
+        "Length4.checked",
+        "Length4.target_value",
+        "Length4.forced",
+        "Length5.checked",
+        "Length5.target_value",
+        "Length5.forced",
+        "Quadratic.checked",
+        "Quadratic.target_value",
+        "Quadratic.forced"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuadraticChart",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuadraticChart.lean",
+      "blob": "bcc067ec419eeca45c83ea0e47c2ecdc7de0cd3e",
+      "bytes": 1716,
+      "dependencies": [
+        "CoreTwentyNineQuadratic"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuadraticChart.normalized"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuadraticFiber",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuadraticFiber.lean",
+      "blob": "677c6cdef5f5dedf03fef470ca5b07a726a0ccd9",
+      "bytes": 148775,
+      "dependencies": [
+        "TrilaterationPolynomial"
+      ],
+      "reports": 4,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuadraticFiber.palette_value",
+        "Erdos132.CoreTwentyNineQuadraticFiber.modulus_value",
+        "Erdos132.CoreTwentyNineQuadraticFiber.area_nonzero",
+        "Erdos132.CoreTwentyNineQuadraticFiber.classifies"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuadraticFiberPhysical",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuadraticFiberPhysical.lean",
+      "blob": "1aa1f3fbf2fe3e067d539caae4fde46cbc6d335a",
+      "bytes": 6643,
+      "dependencies": [
+        "CoreTwentyNineQuadraticFiber",
+        "ObserverProfile"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuadraticFiberPhysical.observer_bound",
+        "Erdos132.CoreTwentyNineQuadraticFiberPhysical.extension_bound"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuadraticBound",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuadraticBound.lean",
+      "blob": "95709c4f576507d7c98cdcf4c7abd303168daa8c",
+      "bytes": 3805,
+      "dependencies": [
+        "CoreTwentyNineQuadraticChart",
+        "CoreTwentyNineQuadraticFiberPhysical",
+        "SaturatedPhysicalPalette",
+        "PhysicalCatalogueTransport"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuadraticBound.card_le",
+        "Erdos132.CoreTwentyNineQuadraticBound.excludes_nine"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuartic",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuartic.lean",
+      "blob": "66fae95d23940ff35553b8c4030b9d4d1a875e93",
+      "bytes": 413824,
+      "dependencies": [
+        "SpectrumGeometry"
+      ],
+      "reports": 18,
+      "exports": [
+        "Length1.checked",
+        "Length1.target_value",
+        "Length1.forced",
+        "Length2.checked",
+        "Length2.target_value",
+        "Length2.forced",
+        "Length3.checked",
+        "Length3.target_value",
+        "Length3.forced",
+        "Length4.checked",
+        "Length4.target_value",
+        "Length4.forced",
+        "Length5.checked",
+        "Length5.target_value",
+        "Length5.forced",
+        "Quartic.checked",
+        "Quartic.target_value",
+        "Quartic.forced"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuarticChart",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuarticChart.lean",
+      "blob": "b5182cd57ca02653a2565fbb152f0ea83cd08802",
+      "bytes": 3472,
+      "dependencies": [
+        "CoreTwentyNineQuartic"
+      ],
+      "reports": 1,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuarticChart.normalized"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuarticFiber",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuarticFiber.lean",
+      "blob": "0f3575b6856e901a5ed969efc957f45432ea763c",
+      "bytes": 215223,
+      "dependencies": [
+        "TrilaterationPolynomial"
+      ],
+      "reports": 4,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuarticFiber.palette_value",
+        "Erdos132.CoreTwentyNineQuarticFiber.modulus_value",
+        "Erdos132.CoreTwentyNineQuarticFiber.area_nonzero",
+        "Erdos132.CoreTwentyNineQuarticFiber.classifies"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuarticFiberPhysical",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuarticFiberPhysical.lean",
+      "blob": "d7ec80a6ae9d919c47cec3a993a76a8b24cee96e",
+      "bytes": 6783,
+      "dependencies": [
+        "CoreTwentyNineQuarticFiber",
+        "ObserverProfile"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuarticFiberPhysical.observer_bound",
+        "Erdos132.CoreTwentyNineQuarticFiberPhysical.extension_bound"
+      ]
+    },
+    {
+      "name": "CoreTwentyNineQuarticBound",
+      "path": "geometry/nineteen-nine/CoreTwentyNineQuarticBound.lean",
+      "blob": "8655d492930d5b33d5520409316c9218a48da718",
+      "bytes": 3771,
+      "dependencies": [
+        "CoreTwentyNineQuarticChart",
+        "CoreTwentyNineQuarticFiberPhysical",
+        "SaturatedPhysicalPalette",
+        "PhysicalCatalogueTransport"
+      ],
+      "reports": 2,
+      "exports": [
+        "Erdos132.CoreTwentyNineQuarticBound.card_le",
+        "Erdos132.CoreTwentyNineQuarticBound.excludes_nine"
+      ]
+    }
+  ],
+  "validation": {
+    "all_sources_read_at_one_commit": true,
+    "all_initial_thirteen_blobs_match": true,
+    "all_local_imports_resolved": true,
+    "topological_order_checked": true,
+    "research_module_forbidden_tokens": 0
+  },
+  "source_review_receipts": [
+    "8909f8e80e24d74a47a2441b5453f0710f256e7a",
+    "22a781ffad9157033a3007ccb178af911ab333e8",
+    "f92587b1a1982ee1cf83854ded150ca274b16eae"
+  ],
+  "compiler_requirements": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+  },
+  "integration": "The existing 13-module workflow remains the active initial compiler stage. This immutable manifest supplies the complete next source and import closure for a subsequent compiler stage.",
+  "native_acceptance": "PENDING"
+}
