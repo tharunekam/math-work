@@ -1,0 +1,2 @@
+import CofactorCovering
+#print axioms CofactorCovering.arbitrary_blocks

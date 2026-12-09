@@ -1,0 +1,2 @@
+import GeneralSeedCovering
+#print axioms CofactorCovering.prime_seed_blocks

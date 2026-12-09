@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "CofactorCovering.lean": "124a20b94c0677513c063a1bca019cdd307676f99ed9f97bc76015840d94f1f9",
+    "CofactorCoveringAudit.lean": "c36d58cb41172aacbef6e066effcca00ab4112495a6fb4bae87aa0d2ed0860dd"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.082,
+      "peak_rss_kib": 86904
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorCovering.olean",
+        "CofactorCovering.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 27.105,
+      "peak_rss_kib": 163816
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "CofactorCovering"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorCovering\n",
+      "stderr": "",
+      "seconds": 75.807,
+      "peak_rss_kib": 163816
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CofactorCoveringAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'CofactorCovering.arbitrary_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 2.021,
+      "peak_rss_kib": 474748
+    }
+  ]
+}

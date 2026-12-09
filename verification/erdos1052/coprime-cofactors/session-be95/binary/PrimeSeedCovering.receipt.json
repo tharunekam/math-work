@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "PrimeSeedCovering.lean": "5f3b405e468624e2decd8de10bff28a3eb4259ec2be7e3498bbc987f0be7d7fc",
+    "PrimeSeedCoveringAudit.lean": "2c13ad26c68ea6f924fd2cddf421654238bb8f82b6cf43b9890d22e832457a37"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.242,
+      "peak_rss_kib": 476012
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeSeedCovering.olean",
+        "PrimeSeedCovering.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.788,
+      "peak_rss_kib": 476012
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "PrimeSeedCovering"
+      ],
+      "exit": 0,
+      "stdout": "replaying PrimeSeedCovering\n",
+      "stderr": "",
+      "seconds": 117.694,
+      "peak_rss_kib": 476012
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "PrimeSeedCoveringAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Uniform53.arbitrary_prime_seed_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.728,
+      "peak_rss_kib": 482048
+    }
+  ]
+}
