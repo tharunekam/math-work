@@ -5,17 +5,18 @@ name: Verify the exact Wilson H3 CRT reduction with the stock checker
     paths: ['.github/workflows/w9061635-h3-stock.yml']
 permissions:
   contents: write
+  actions: write
 jobs:
   stock:
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     env:
       PYTHONUTF8: '1'
-      HARNESS_PIN: 1da7bfb2249a83a17ced927a9070c9b6cd1e48c9
+      HARNESS_PIN: b1b135204f05347a8e4a6730816fdbabcd4c662e
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1da7bfb2249a83a17ced927a9070c9b6cd1e48c9
+          ref: b1b135204f05347a8e4a6730816fdbabcd4c662e
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -27,6 +28,43 @@ jobs:
           set -euo pipefail
           mkdir -p results
           python3 -m py_compile worker/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/verify_stock.py
+      - name: Retire the source-superseded stock run only while it is queued
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -X utf8 -I - <<'PY'
+          import json
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+          endpoint = "https://api.github.com/repos/tharunekam/math-work/actions/runs/48297958938"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          receipt = {"run": 48297958938, "expected_head": "07c60cb52f7d4c8a4f6ec895a5c8843568b4874f", "cancelled": False}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), timeout=40) as response:
+                  observed = json.load(response)
+              receipt["observed"] = observed
+              matches = (
+                  observed.get("head_sha") == receipt["expected_head"]
+                  and observed.get("head_branch") == "research/math-fleet/w9061635"
+                  and observed.get("path") == ".github/workflows/w9061635-h3-stock.yml"
+                  and observed.get("status") == "queued"
+              )
+              if matches:
+                  request = urllib.request.Request(endpoint + "/cancel", headers=headers, data=b"", method="POST")
+                  with urllib.request.urlopen(request, timeout=40) as response:
+                      receipt["cancel_http_status"] = response.status
+                      receipt["cancelled"] = response.status == 202
+          except urllib.error.HTTPError as error:
+              receipt["http_error"] = error.code
+              receipt["raw_error"] = error.read().decode("utf-8", errors="replace")
+          except Exception as error:
+              receipt["error"] = repr(error)
+          pathlib.Path("results/superseded-stock-run.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(receipt), flush=True)
+          PY
       - name: Preserve current public filing responses for the prospective target
         continue-on-error: true
         run: python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
