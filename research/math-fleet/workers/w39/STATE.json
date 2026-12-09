@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261209t1207z",
+  "run_id": "w39-recovery-20261209t1412z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T12:25:57.778Z",
+  "updated_at": "2026-12-09T14:18:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 31,
-  "operations_claim_commit": "2b03ff5ec032afb03087f578fe9236b2faad206e",
+  "operations_generation": 32,
+  "operations_claim_commit": "4dd39d287301fa1ba2d593031d65c8a9ee6bee04",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Investigate finite three-hit covers for the restricted unit multipliers as limitations of the two-coordinate route; seek actual full-target proof or counterexample. Do not repeat previous odd-11 deficit search or failed ECPP envelope.",
+  "next_action": "Investigate an explicit finite 3-hit cover for the restricted multipliers; pursue original full-target proof or certified counterexample, not repeat old searches.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 31 conditional CRT unit-fiber theorem: simultaneous extensions of certified cores to arbitrarily many nonzero tail primes under explicit period bounds, including 18-odd/21-even nonpeelable prime wheels; full target unresolved.",
+  "research_checkpoint": "Generation 32 componentwise conditional CRT fiber theorem, explicit nonpeelable 26-odd/29-even nonzero-prime wheels, full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Symbolic deduction plus two exact arithmetic implementations sharing original Lucas inventory; no Lean or independent analytical review.",
+  "theory_checkpoint": "Symbolic component theorem and two exact arithmetic implementations; no Lean or independent analytical review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1536,5 +1536,70 @@
       "result.json": "a2ff7f0b20b3266504dc4304b824c0996802eb694038b847863917eacdd6b742",
       "cross.json": "8b495bb5a3b8774d354123226d725505766621e748a245dc809db5e45077f2cd"
     }
+  },
+  "recovery_generation32": {
+    "claim_commit": "4dd39d287301fa1ba2d593031d65c8a9ee6bee04",
+    "prior_generation": 31,
+    "prior_worker_head": "fff50469e631f36f2e0ac065add2a1d0754d78df",
+    "operations_base": "0cde2f81f596bf07f8bc40f594ca29ccece8c9ab",
+    "operations_blob": "5fffa9a6ab767ebd1d49ab9ebba9bbfccc3f1aa3",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+    "original_planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "planner_archive_id": 16226322324,
+    "proposal_blob": "1b03bcb2eee159c0bd1b624e1833a7e0f7c8e28c",
+    "claim_expires_at": "2026-12-09T15:43:09Z",
+    "method": "Reconstructed exact fresh registry bytes from original hash-verified archive and exact connector reads; verified both Git object IDs; original Python planner executed; first stale proposal discarded; replanned against fresh revision; exact proposal blob and guarded ref update verified."
+  },
+  "generation32_component_fibers": {
+    "generation": 32,
+    "run_id": "w39-recovery-20261209t1412z",
+    "claim_commit": "4dd39d287301fa1ba2d593031d65c8a9ee6bee04",
+    "parent": "fff50469e631f36f2e0ac065add2a1d0754d78df",
+    "scope": "componentwise fixed-progression local admissibility, not pointwise positivity",
+    "root_proved": false,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "odd_nonzero_primes": 26,
+    "even_nonzero_primes": 29,
+    "group_budgets": [
+      "11/24 or 11/12",
+      "4/5"
+    ],
+    "total_budgets": [
+      "151/120",
+      "103/60"
+    ],
+    "compatible_unit_fibers": 656,
+    "unit_samples": 8848,
+    "crt_pairs": 460800,
+    "commands": [
+      "python verify.py > result.json",
+      "python cross.py > cross.json"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "git_blobs": {
+      "README.md": "4de9cea1ef03808822bb1a4f79a923feeb1f0aaa",
+      "verify.py": "6585652cfcdc8dfb2bf82637733c7708d5e40d4a",
+      "cross.py": "2d058956ba3b9cf8090e008737baf41e658fff03"
+    },
+    "sha256": {
+      "verify.py": "08a6ae4b5ae6168eb703e915e2742c6824436a96056a32ad73303eff8195732f",
+      "cross.py": "a6ead52eaa55abc542aa9a329fde3c384d642cabfd01fbe0ae3db86d69ec3495",
+      "result.json": "6ae81fecad66719294d34164666bafd29246b22e7ca44e1a39241fa808f9c8ed",
+      "cross.json": "49908ae197ef0877ab47a91ef8e3f8c06cefad8138c9f39d170e0abaa30c3728"
+    },
+    "ecpp_existing_receipt_verified": {
+      "run": 47459347080,
+      "all_ten_jobs_success": true,
+      "final_artifact": 15907222993,
+      "artifact_digest": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+      "scope": "one concrete target; existing verification not repeated"
+    },
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/generation32-component-fibers",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/generation32-component-fibers/RECEIPT.json"
   }
 }
