@@ -1,0 +1,101 @@
+{
+  "source_sha256": "b66990e457d46f04f666d9b6af60c395c37df1751c34e8e44322a56a3b48239e",
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "NineteenLongChains.olean",
+        "NineteenLongChains.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/leanchecker",
+        "NineteenLongChains"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'NineteenLongChains.surviving_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NineteenLongChains.common_vertex' depends on axioms: [propext]\n'NineteenLongChains.log_exponent' depends on axioms: [propext, Quot.sound]\n'NineteenLongChains.product_residue' depends on axioms: [propext]\n'NineteenLongChains.minimum_count' depends on axioms: [propext, Quot.sound]\n'NineteenLongChains.eighteen_factors' depends on axioms: [propext, Quot.sound]\n'NineteenLongChains.triple_cost' does not depend on any axioms\n'NineteenLongChains.level24_five' depends on axioms: [propext]\n'NineteenLongChains.normalized_cost' does not depend on any axioms\n'NineteenLongChains.level24_normalized' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ],
+  "previous_missing_path": {
+    "argv": [
+      "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/leanchecker",
+      "NineteenLongChains"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "uncaught exception: process 'lean' exited with code 255\nstderr:\ncould not execute external process 'lean'\n\n"
+  },
+  "olean_sha256": "3f6ed51d495ad5e3030fb68dcec4c55737392a7f18fda9f21c9e540709dd6f8a",
+  "names": [
+    "surviving_seed",
+    "common_vertex",
+    "log_exponent",
+    "product_residue",
+    "minimum_count",
+    "eighteen_factors",
+    "triple_cost",
+    "level24_five",
+    "normalized_cost",
+    "level24_normalized"
+  ],
+  "axioms": {
+    "surviving_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "common_vertex": [
+      "propext"
+    ],
+    "log_exponent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "product_residue": [
+      "propext"
+    ],
+    "minimum_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "eighteen_factors": [
+      "propext",
+      "Quot.sound"
+    ],
+    "triple_cost": [],
+    "level24_five": [
+      "propext"
+    ],
+    "normalized_cost": [],
+    "level24_normalized": []
+  }
+}
