@@ -1,0 +1,1020 @@
+﻿2026-12-09T22:44:20.1762692Z Current runner version: '2.338.2'
+2026-12-09T22:44:20.1787473Z ##[group]Runner Image Provisioner
+2026-12-09T22:44:20.1788144Z Hosted Compute Agent
+2026-12-09T22:44:20.1788579Z Version: 20261111.635
+2026-12-09T22:44:20.1789144Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T22:44:20.1789673Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T22:44:20.1790156Z Worker ID: {32ede0dc-e01e-4739-9688-0a843061d173}
+2026-12-09T22:44:20.1790728Z Region: centralus
+2026-12-09T22:44:20.1791144Z Cloud: Azure
+2026-12-09T22:44:20.1791957Z ##[endgroup]
+2026-12-09T22:44:20.1793249Z ##[group]Operating System
+2026-12-09T22:44:20.1793687Z Ubuntu
+2026-12-09T22:44:20.1794148Z 24.04.5
+2026-12-09T22:44:20.1794550Z LTS
+2026-12-09T22:44:20.1794999Z ##[endgroup]
+2026-12-09T22:44:20.1795425Z ##[group]Runner Image
+2026-12-09T22:44:20.1795878Z Image: ubuntu-24.04
+2026-12-09T22:44:20.1796343Z Version: 20261129.29.1
+2026-12-09T22:44:20.1797324Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T22:44:20.1798395Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T22:44:20.1799066Z ##[endgroup]
+2026-12-09T22:44:20.1799940Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T22:44:20.1801658Z Contents: read
+2026-12-09T22:44:20.1802189Z Metadata: read
+2026-12-09T22:44:20.1802743Z ##[endgroup]
+2026-12-09T22:44:20.1804464Z Secret source: Actions
+2026-12-09T22:44:20.1805147Z Cache mode: write
+2026-12-09T22:44:20.1805857Z Prepare workflow directory
+2026-12-09T22:44:20.2144750Z Prepare all required actions
+2026-12-09T22:44:20.2221987Z Getting action download info
+2026-12-09T22:44:20.5808183Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T22:44:20.6977557Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T22:44:20.9386582Z Complete job name: verify
+2026-12-09T22:44:21.0068749Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T22:44:21.0069428Z with:
+2026-12-09T22:44:21.0069725Z   path: evidence
+2026-12-09T22:44:21.0070044Z   persist-credentials: false
+2026-12-09T22:44:21.0070675Z   sparse-checkout: research/math-fleet/workers/w868
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-09T22:44:21.0071356Z   repository: tharunekam/math-work
+2026-12-09T22:44:21.0074548Z   token: ***
+2026-12-09T22:44:21.0074845Z   ssh-strict: true
+2026-12-09T22:44:21.0075152Z   ssh-user: git
+2026-12-09T22:44:21.0075443Z   clean: true
+2026-12-09T22:44:21.0075760Z   sparse-checkout-cone-mode: true
+2026-12-09T22:44:21.0076128Z   fetch-depth: 1
+2026-12-09T22:44:21.0076441Z   fetch-tags: false
+2026-12-09T22:44:21.0076747Z   show-progress: true
+2026-12-09T22:44:21.0077063Z   lfs: false
+2026-12-09T22:44:21.0077353Z   submodules: false
+2026-12-09T22:44:21.0077669Z   set-safe-directory: true
+2026-12-09T22:44:21.0078077Z   allow-unsafe-pr-checkout: false
+2026-12-09T22:44:21.0078559Z env:
+2026-12-09T22:44:21.0078903Z   UPSTREAM_BASE: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:21.0079425Z   FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:21.0079891Z   MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:44:21.0080313Z ##[endgroup]
+2026-12-09T22:44:21.2597567Z Syncing repository: tharunekam/math-work
+2026-12-09T22:44:21.2598938Z ##[group]Getting Git version info
+2026-12-09T22:44:21.2599450Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-09T22:44:21.2600176Z [command]/usr/bin/git version
+2026-12-09T22:44:21.2686247Z git version 2.56.1
+2026-12-09T22:44:21.2701128Z ##[endgroup]
+2026-12-09T22:44:21.2712827Z Temporarily overriding HOME='/home/runner/work/_temp/2ed66cb9-db43-4ecc-b114-617716db7031' before making global git config changes
+2026-12-09T22:44:21.2713884Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:44:21.2716982Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-09T22:44:21.2765606Z ##[group]Initializing the repository
+2026-12-09T22:44:21.2768871Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-09T22:44:21.2871736Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T22:44:21.2872877Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T22:44:21.2873520Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T22:44:21.2874024Z hint: call:
+2026-12-09T22:44:21.2874307Z hint:
+2026-12-09T22:44:21.2874806Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T22:44:21.2875327Z hint:
+2026-12-09T22:44:21.2875727Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T22:44:21.2876365Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T22:44:21.2876930Z hint:
+2026-12-09T22:44:21.2879533Z hint: 	git branch -m <name>
+2026-12-09T22:44:21.2880090Z hint:
+2026-12-09T22:44:21.2880773Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T22:44:21.2881910Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-09T22:44:21.2891491Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-09T22:44:21.2950114Z ##[endgroup]
+2026-12-09T22:44:21.2950990Z ##[group]Disabling automatic garbage collection
+2026-12-09T22:44:21.2954276Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T22:44:21.2986924Z ##[endgroup]
+2026-12-09T22:44:21.2993173Z ##[group]Setting up auth
+2026-12-09T22:44:21.2993784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:21.3028661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:21.3383278Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:21.3418490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:21.3643783Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:21.3687367Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:21.3927122Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T22:44:21.3968591Z ##[endgroup]
+2026-12-09T22:44:21.3969279Z ##[group]Fetching the repository
+2026-12-09T22:44:21.3978880Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +f2510931808de9e6f2a729a7f74ad28e0a814a6b:refs/remotes/origin/research/math-fleet/w868
+2026-12-09T22:44:21.8040740Z From https://github.com/tharunekam/math-work
+2026-12-09T22:44:21.8043184Z  * [new ref]         f2510931808de9e6f2a729a7f74ad28e0a814a6b -> origin/research/math-fleet/w868
+2026-12-09T22:44:21.8047804Z ##[endgroup]
+2026-12-09T22:44:21.8048882Z ##[group]Determining the checkout info
+2026-12-09T22:44:21.8050065Z ##[endgroup]
+2026-12-09T22:44:21.8051038Z ##[group]Setting up sparse checkout
+2026-12-09T22:44:21.8054849Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w868 cleanup/issue84-divisor-density-proof-review/checker
+2026-12-09T22:44:21.8116541Z ##[endgroup]
+2026-12-09T22:44:21.8117944Z ##[group]Checking out the ref
+2026-12-09T22:44:21.8120360Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w868 refs/remotes/origin/research/math-fleet/w868
+2026-12-09T22:44:22.3577369Z Switched to a new branch 'research/math-fleet/w868'
+2026-12-09T22:44:22.3580614Z branch 'research/math-fleet/w868' set up to track 'origin/research/math-fleet/w868'.
+2026-12-09T22:44:22.3590694Z ##[endgroup]
+2026-12-09T22:44:22.3642247Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T22:44:22.3667736Z f2510931808de9e6f2a729a7f74ad28e0a814a6b
+2026-12-09T22:44:22.3677053Z ##[group]Removing auth
+2026-12-09T22:44:22.3679723Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:22.3708686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:22.3935002Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:22.3965073Z http.https://github.com/.extraheader
+2026-12-09T22:44:22.3974509Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T22:44:22.4010449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:22.4230307Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:22.4260165Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:22.4481978Z ##[endgroup]
+2026-12-09T22:44:22.4904783Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T22:44:22.4905884Z with:
+2026-12-09T22:44:22.4906523Z   repository: lefttosolve2/open-math-agents
+2026-12-09T22:44:22.4907447Z   ref: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:22.4908308Z   path: canonical
+2026-12-09T22:44:22.4908953Z   persist-credentials: false
+2026-12-09T22:44:22.4909770Z   sparse-checkout-cone-mode: false
+2026-12-09T22:44:22.4911748Z   sparse-checkout: /tools/
+/data/
+/reductions/Erdos595.erdos_595*.lean
+/proofs/Erdos595.erdos_595*.lean
+/proofs/Erdos596.erdos_596.variants.K4_K3_finite_ramsey.lean
+
+2026-12-09T22:44:22.4919791Z   token: ***
+2026-12-09T22:44:22.4920387Z   ssh-strict: true
+2026-12-09T22:44:22.4920996Z   ssh-user: git
+2026-12-09T22:44:22.4921584Z   clean: true
+2026-12-09T22:44:22.4922169Z   fetch-depth: 1
+2026-12-09T22:44:22.4922866Z   fetch-tags: false
+2026-12-09T22:44:22.4923500Z   show-progress: true
+2026-12-09T22:44:22.4924136Z   lfs: false
+2026-12-09T22:44:22.4924754Z   submodules: false
+2026-12-09T22:44:22.4925386Z   set-safe-directory: true
+2026-12-09T22:44:22.4926118Z   allow-unsafe-pr-checkout: false
+2026-12-09T22:44:22.4926860Z env:
+2026-12-09T22:44:22.4927577Z   UPSTREAM_BASE: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:22.4928622Z   FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:22.4929627Z   MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:44:22.4930522Z ##[endgroup]
+2026-12-09T22:44:22.5621291Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-09T22:44:22.5624335Z ##[group]Getting Git version info
+2026-12-09T22:44:22.5625389Z Working directory is '/home/runner/work/math-work/math-work/canonical'
+2026-12-09T22:44:22.5647100Z [command]/usr/bin/git version
+2026-12-09T22:44:22.5683767Z git version 2.56.1
+2026-12-09T22:44:22.5697440Z ##[endgroup]
+2026-12-09T22:44:22.5708003Z Temporarily overriding HOME='/home/runner/work/_temp/872e8281-6fce-4643-8f5e-39451cacf8f2' before making global git config changes
+2026-12-09T22:44:22.5710053Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:44:22.5712619Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-09T22:44:22.5747008Z ##[group]Initializing the repository
+2026-12-09T22:44:22.5750867Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/canonical
+2026-12-09T22:44:22.5813562Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T22:44:22.5815723Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T22:44:22.5817211Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T22:44:22.5818361Z hint: call:
+2026-12-09T22:44:22.5819052Z hint:
+2026-12-09T22:44:22.5819909Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T22:44:22.5820827Z hint:
+2026-12-09T22:44:22.5821803Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T22:44:22.5823619Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T22:44:22.5824752Z hint:
+2026-12-09T22:44:22.5825355Z hint: 	git branch -m <name>
+2026-12-09T22:44:22.5826036Z hint:
+2026-12-09T22:44:22.5826994Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T22:44:22.5828632Z Initialized empty Git repository in /home/runner/work/math-work/math-work/canonical/.git/
+2026-12-09T22:44:22.5831948Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-09T22:44:22.5890444Z ##[endgroup]
+2026-12-09T22:44:22.5891543Z ##[group]Disabling automatic garbage collection
+2026-12-09T22:44:22.5893619Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T22:44:22.5925333Z ##[endgroup]
+2026-12-09T22:44:22.5926363Z ##[group]Setting up auth
+2026-12-09T22:44:22.5930312Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:22.5961911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:22.6187713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:22.6221542Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:22.6442002Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:22.6476723Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:22.6700542Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T22:44:22.6740614Z ##[endgroup]
+2026-12-09T22:44:22.6741738Z ##[group]Fetching the repository
+2026-12-09T22:44:22.6748480Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:24.9612637Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-09T22:44:24.9613133Z  * branch            be5b6d61e14682a40aa8e21c5b95d52ea36823a4 -> FETCH_HEAD
+2026-12-09T22:44:24.9620387Z ##[endgroup]
+2026-12-09T22:44:24.9620786Z ##[group]Determining the checkout info
+2026-12-09T22:44:24.9621429Z ##[endgroup]
+2026-12-09T22:44:24.9621934Z ##[group]Setting up sparse checkout
+2026-12-09T22:44:24.9626760Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-09T22:44:24.9661785Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-09T22:44:24.9685421Z .git/info/sparse-checkout
+2026-12-09T22:44:24.9692097Z ##[endgroup]
+2026-12-09T22:44:24.9692684Z ##[group]Checking out the ref
+2026-12-09T22:44:24.9695539Z [command]/usr/bin/git checkout --progress --force be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:28.8870197Z Updating files:   0% (1/117)
+2026-12-09T22:44:28.8877744Z Updating files:   1% (2/117)
+2026-12-09T22:44:28.9309210Z Updating files:   2% (3/117)
+2026-12-09T22:44:28.9488021Z Updating files:   3% (4/117)
+2026-12-09T22:44:28.9507806Z Updating files:   4% (5/117)
+2026-12-09T22:44:28.9513868Z Updating files:   5% (6/117)
+2026-12-09T22:44:28.9531580Z Updating files:   6% (8/117)
+2026-12-09T22:44:28.9544553Z Updating files:   7% (9/117)
+2026-12-09T22:44:28.9544946Z Updating files:   8% (10/117)
+2026-12-09T22:44:28.9554998Z Updating files:   9% (11/117)
+2026-12-09T22:44:28.9557007Z Updating files:  10% (12/117)
+2026-12-09T22:44:28.9560050Z Updating files:  11% (13/117)
+2026-12-09T22:44:28.9562258Z Updating files:  12% (15/117)
+2026-12-09T22:44:28.9595750Z Updating files:  13% (16/117)
+2026-12-09T22:44:28.9597340Z Updating files:  14% (17/117)
+2026-12-09T22:44:28.9605436Z Updating files:  15% (18/117)
+2026-12-09T22:44:28.9707919Z Updating files:  16% (19/117)
+2026-12-09T22:44:28.9713862Z Updating files:  17% (20/117)
+2026-12-09T22:44:28.9715687Z Updating files:  18% (22/117)
+2026-12-09T22:44:28.9716327Z Updating files:  19% (23/117)
+2026-12-09T22:44:28.9723816Z Updating files:  20% (24/117)
+2026-12-09T22:44:28.9724157Z Updating files:  21% (25/117)
+2026-12-09T22:44:28.9724426Z Updating files:  22% (26/117)
+2026-12-09T22:44:28.9724752Z Updating files:  23% (27/117)
+2026-12-09T22:44:28.9725240Z Updating files:  24% (29/117)
+2026-12-09T22:44:28.9726306Z Updating files:  25% (30/117)
+2026-12-09T22:44:28.9728371Z Updating files:  26% (31/117)
+2026-12-09T22:44:28.9729284Z Updating files:  27% (32/117)
+2026-12-09T22:44:28.9733402Z Updating files:  28% (33/117)
+2026-12-09T22:44:28.9739643Z Updating files:  29% (34/117)
+2026-12-09T22:44:28.9740086Z Updating files:  30% (36/117)
+2026-12-09T22:44:28.9740790Z Updating files:  31% (37/117)
+2026-12-09T22:44:28.9744546Z Updating files:  32% (38/117)
+2026-12-09T22:44:28.9745505Z Updating files:  33% (39/117)
+2026-12-09T22:44:28.9746018Z Updating files:  34% (40/117)
+2026-12-09T22:44:28.9748726Z Updating files:  35% (41/117)
+2026-12-09T22:44:28.9751306Z Updating files:  36% (43/117)
+2026-12-09T22:44:28.9751735Z Updating files:  37% (44/117)
+2026-12-09T22:44:28.9752892Z Updating files:  38% (45/117)
+2026-12-09T22:44:28.9754110Z Updating files:  39% (46/117)
+2026-12-09T22:44:28.9756437Z Updating files:  40% (47/117)
+2026-12-09T22:44:28.9758169Z Updating files:  41% (48/117)
+2026-12-09T22:44:28.9759342Z Updating files:  42% (50/117)
+2026-12-09T22:44:28.9760302Z Updating files:  43% (51/117)
+2026-12-09T22:44:28.9760705Z Updating files:  44% (52/117)
+2026-12-09T22:44:28.9761941Z Updating files:  45% (53/117)
+2026-12-09T22:44:28.9762208Z Updating files:  46% (54/117)
+2026-12-09T22:44:28.9766264Z Updating files:  47% (55/117)
+2026-12-09T22:44:28.9766530Z Updating files:  48% (57/117)
+2026-12-09T22:44:28.9766899Z Updating files:  49% (58/117)
+2026-12-09T22:44:28.9767180Z Updating files:  50% (59/117)
+2026-12-09T22:44:28.9773483Z Updating files:  51% (60/117)
+2026-12-09T22:44:28.9773965Z Updating files:  52% (61/117)
+2026-12-09T22:44:28.9774239Z Updating files:  53% (63/117)
+2026-12-09T22:44:28.9774499Z Updating files:  54% (64/117)
+2026-12-09T22:44:28.9774750Z Updating files:  55% (65/117)
+2026-12-09T22:44:28.9775019Z Updating files:  56% (66/117)
+2026-12-09T22:44:28.9775276Z Updating files:  57% (67/117)
+2026-12-09T22:44:28.9775544Z Updating files:  58% (68/117)
+2026-12-09T22:44:28.9775805Z Updating files:  59% (70/117)
+2026-12-09T22:44:28.9776181Z Updating files:  60% (71/117)
+2026-12-09T22:44:28.9777225Z Updating files:  61% (72/117)
+2026-12-09T22:44:28.9782139Z Updating files:  62% (73/117)
+2026-12-09T22:44:28.9793493Z Updating files:  63% (74/117)
+2026-12-09T22:44:28.9794007Z Updating files:  64% (75/117)
+2026-12-09T22:44:28.9794285Z Updating files:  65% (77/117)
+2026-12-09T22:44:28.9794537Z Updating files:  66% (78/117)
+2026-12-09T22:44:28.9794807Z Updating files:  67% (79/117)
+2026-12-09T22:44:28.9795062Z Updating files:  68% (80/117)
+2026-12-09T22:44:28.9795319Z Updating files:  69% (81/117)
+2026-12-09T22:44:28.9795568Z Updating files:  70% (82/117)
+2026-12-09T22:44:28.9795823Z Updating files:  71% (84/117)
+2026-12-09T22:44:28.9796085Z Updating files:  72% (85/117)
+2026-12-09T22:44:28.9803690Z Updating files:  73% (86/117)
+2026-12-09T22:44:28.9804363Z Updating files:  74% (87/117)
+2026-12-09T22:44:28.9804845Z Updating files:  75% (88/117)
+2026-12-09T22:44:28.9805621Z Updating files:  76% (89/117)
+2026-12-09T22:44:28.9805895Z Updating files:  77% (91/117)
+2026-12-09T22:44:28.9806153Z Updating files:  78% (92/117)
+2026-12-09T22:44:28.9806411Z Updating files:  79% (93/117)
+2026-12-09T22:44:28.9806674Z Updating files:  80% (94/117)
+2026-12-09T22:44:28.9806939Z Updating files:  81% (95/117)
+2026-12-09T22:44:28.9807201Z Updating files:  82% (96/117)
+2026-12-09T22:44:28.9807459Z Updating files:  83% (98/117)
+2026-12-09T22:44:28.9807719Z Updating files:  84% (99/117)
+2026-12-09T22:44:28.9807993Z Updating files:  85% (100/117)
+2026-12-09T22:44:28.9808266Z Updating files:  86% (101/117)
+2026-12-09T22:44:28.9808824Z Updating files:  87% (102/117)
+2026-12-09T22:44:28.9811190Z Updating files:  88% (103/117)
+2026-12-09T22:44:28.9811652Z Updating files:  89% (105/117)
+2026-12-09T22:44:28.9817004Z Updating files:  90% (106/117)
+2026-12-09T22:44:28.9817688Z Updating files:  91% (107/117)
+2026-12-09T22:44:28.9819021Z Updating files:  92% (108/117)
+2026-12-09T22:44:28.9821859Z Updating files:  93% (109/117)
+2026-12-09T22:44:28.9824836Z Updating files:  94% (110/117)
+2026-12-09T22:44:28.9825984Z Updating files:  95% (112/117)
+2026-12-09T22:44:28.9826352Z Updating files:  96% (113/117)
+2026-12-09T22:44:28.9826767Z Updating files:  97% (114/117)
+2026-12-09T22:44:28.9828623Z Updating files:  98% (115/117)
+2026-12-09T22:44:28.9829345Z Updating files:  99% (116/117)
+2026-12-09T22:44:28.9829587Z Updating files: 100% (117/117)
+2026-12-09T22:44:28.9829763Z Updating files: 100% (117/117), done.
+2026-12-09T22:44:29.0368874Z Note: switching to 'be5b6d61e14682a40aa8e21c5b95d52ea36823a4'.
+2026-12-09T22:44:29.0369249Z 
+2026-12-09T22:44:29.0369467Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T22:44:29.0369960Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T22:44:29.0370451Z state without impacting any branches by switching back to a branch.
+2026-12-09T22:44:29.0370732Z 
+2026-12-09T22:44:29.0370949Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T22:44:29.0371653Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T22:44:29.0371934Z 
+2026-12-09T22:44:29.0372699Z   git switch -c <new-branch-name>
+2026-12-09T22:44:29.0372887Z 
+2026-12-09T22:44:29.0372998Z Or undo this operation with:
+2026-12-09T22:44:29.0373163Z 
+2026-12-09T22:44:29.0373262Z   git switch -
+2026-12-09T22:44:29.0373390Z 
+2026-12-09T22:44:29.0373621Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T22:44:29.0373931Z 
+2026-12-09T22:44:29.0374112Z HEAD is now at be5b6d6 [site] 10 files (claim c202612070229241305213663)
+2026-12-09T22:44:29.0408812Z ##[endgroup]
+2026-12-09T22:44:29.0453368Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T22:44:29.0481045Z be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:29.0493619Z ##[group]Removing auth
+2026-12-09T22:44:29.0494853Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:29.0527136Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:29.0863883Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:29.0892144Z http.https://github.com/.extraheader
+2026-12-09T22:44:29.0902878Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T22:44:29.0941187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:29.1284023Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:29.1319922Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:29.1648755Z ##[endgroup]
+2026-12-09T22:44:29.1821674Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T22:44:29.1821938Z with:
+2026-12-09T22:44:29.1822117Z   repository: google-deepmind/formal-conjectures
+2026-12-09T22:44:29.1822338Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:29.1822969Z   path: formal
+2026-12-09T22:44:29.1823118Z   persist-credentials: false
+2026-12-09T22:44:29.1824852Z   token: ***
+2026-12-09T22:44:29.1824990Z   ssh-strict: true
+2026-12-09T22:44:29.1825132Z   ssh-user: git
+2026-12-09T22:44:29.1825271Z   clean: true
+2026-12-09T22:44:29.1825421Z   sparse-checkout-cone-mode: true
+2026-12-09T22:44:29.1825598Z   fetch-depth: 1
+2026-12-09T22:44:29.1825738Z   fetch-tags: false
+2026-12-09T22:44:29.1825883Z   show-progress: true
+2026-12-09T22:44:29.1826030Z   lfs: false
+2026-12-09T22:44:29.1826164Z   submodules: false
+2026-12-09T22:44:29.1826317Z   set-safe-directory: true
+2026-12-09T22:44:29.1826539Z   allow-unsafe-pr-checkout: false
+2026-12-09T22:44:29.1826718Z env:
+2026-12-09T22:44:29.1826911Z   UPSTREAM_BASE: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:29.1827152Z   FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:29.1827386Z   MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:44:29.1827590Z ##[endgroup]
+2026-12-09T22:44:29.2493558Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T22:44:29.2497505Z ##[group]Getting Git version info
+2026-12-09T22:44:29.2497989Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-09T22:44:29.2520262Z [command]/usr/bin/git version
+2026-12-09T22:44:29.2556306Z git version 2.56.1
+2026-12-09T22:44:29.2570791Z ##[endgroup]
+2026-12-09T22:44:29.2580658Z Temporarily overriding HOME='/home/runner/work/_temp/e479316f-529c-47af-8388-4f4d4c584c70' before making global git config changes
+2026-12-09T22:44:29.2581139Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:44:29.2584851Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-09T22:44:29.2619892Z ##[group]Initializing the repository
+2026-12-09T22:44:29.2623320Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-09T22:44:29.2665506Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T22:44:29.2666349Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T22:44:29.2666929Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T22:44:29.2667263Z hint: call:
+2026-12-09T22:44:29.2667412Z hint:
+2026-12-09T22:44:29.2667621Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T22:44:29.2667840Z hint:
+2026-12-09T22:44:29.2668042Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T22:44:29.2668373Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T22:44:29.2668678Z hint:
+2026-12-09T22:44:29.2668835Z hint: 	git branch -m <name>
+2026-12-09T22:44:29.2669009Z hint:
+2026-12-09T22:44:29.2669233Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T22:44:29.2669615Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-09T22:44:29.2678735Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T22:44:29.2746542Z ##[endgroup]
+2026-12-09T22:44:29.2746833Z ##[group]Disabling automatic garbage collection
+2026-12-09T22:44:29.2750031Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T22:44:29.2783877Z ##[endgroup]
+2026-12-09T22:44:29.2784139Z ##[group]Setting up auth
+2026-12-09T22:44:29.2789635Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:29.2822306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:29.3047856Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:29.3079834Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:29.3298906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:29.3332750Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:29.3552785Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T22:44:29.3644382Z ##[endgroup]
+2026-12-09T22:44:29.3644727Z ##[group]Fetching the repository
+2026-12-09T22:44:29.3651580Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:29.8987785Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T22:44:29.8988168Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T22:44:29.8993607Z ##[endgroup]
+2026-12-09T22:44:29.8994008Z ##[group]Determining the checkout info
+2026-12-09T22:44:29.8995408Z ##[endgroup]
+2026-12-09T22:44:29.9000781Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T22:44:29.9043353Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T22:44:29.9076016Z ##[group]Checking out the ref
+2026-12-09T22:44:29.9080189Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:30.0344894Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T22:44:30.0345236Z 
+2026-12-09T22:44:30.0345453Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T22:44:30.0345904Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T22:44:30.0346236Z state without impacting any branches by switching back to a branch.
+2026-12-09T22:44:30.0346430Z 
+2026-12-09T22:44:30.0346574Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T22:44:30.0346914Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T22:44:30.0347112Z 
+2026-12-09T22:44:30.0347199Z   git switch -c <new-branch-name>
+2026-12-09T22:44:30.0347334Z 
+2026-12-09T22:44:30.0347413Z Or undo this operation with:
+2026-12-09T22:44:30.0347530Z 
+2026-12-09T22:44:30.0347602Z   git switch -
+2026-12-09T22:44:30.0347693Z 
+2026-12-09T22:44:30.0347853Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T22:44:30.0348092Z 
+2026-12-09T22:44:30.0348339Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T22:44:30.0353669Z ##[endgroup]
+2026-12-09T22:44:30.0400288Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T22:44:30.0427709Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:30.0437199Z ##[group]Removing auth
+2026-12-09T22:44:30.0440677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:44:30.0472484Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:44:30.0703386Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:44:30.0729083Z http.https://github.com/.extraheader
+2026-12-09T22:44:30.0735993Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T22:44:30.0783707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:44:30.1008903Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:44:30.1044943Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:44:30.1287819Z ##[endgroup]
+2026-12-09T22:44:30.1467180Z ##[group]Run set -euo pipefail
+2026-12-09T22:44:30.1467467Z [36;1mset -euo pipefail[0m
+2026-12-09T22:44:30.1467661Z [36;1mmkdir -p recovery-bootstrap[0m
+2026-12-09T22:44:30.1467851Z [36;1m([0m
+2026-12-09T22:44:30.1468147Z [36;1m  installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-09T22:44:30.1468621Z [36;1m  echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-09T22:44:30.1469034Z [36;1m  bash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-09T22:44:30.1469334Z [36;1m  export PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-09T22:44:30.1469627Z [36;1m  python3 evidence/research/math-fleet/workers/w868/ci/verify_fiveword.py[0m
+2026-12-09T22:44:30.1469926Z [36;1m) 2>&1 | tee recovery-bootstrap/run.log[0m
+2026-12-09T22:44:30.1515703Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T22:44:30.1515954Z env:
+2026-12-09T22:44:30.1516201Z   UPSTREAM_BASE: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:30.1516446Z   FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:30.1516687Z   MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:44:30.1516899Z   RAYON_NUM_THREADS: 1
+2026-12-09T22:44:30.1517051Z ##[endgroup]
+2026-12-09T22:44:30.1637793Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-09T22:44:30.1761312Z info: downloading installer
+2026-12-09T22:44:30.6969833Z + git rev-parse HEAD
+2026-12-09T22:44:30.6982033Z f2510931808de9e6f2a729a7f74ad28e0a814a6b
+2026-12-09T22:44:30.6987626Z + git rev-parse HEAD
+2026-12-09T22:44:30.7000053Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:44:30.7005983Z + git rev-parse HEAD
+2026-12-09T22:44:30.7018071Z be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:44:30.7311716Z + lean --version
+2026-12-09T22:44:31.1435367Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-09T22:44:36.0994425Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-09T22:44:43.2016942Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T22:44:43.2534382Z + lean --githash
+2026-12-09T22:44:43.2885644Z 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-09T22:44:43.3140059Z + lake exe cache get
+2026-12-09T22:44:43.3530602Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-09T22:45:09.1276513Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-09T22:45:10.9702137Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-09T22:45:11.4008959Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-09T22:45:11.4145158Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-09T22:45:11.7627710Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-09T22:45:11.7754920Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-09T22:45:12.3454241Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-09T22:45:12.3646236Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-09T22:45:13.6620248Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-09T22:45:14.1986943Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-09T22:45:15.0979881Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-09T22:45:15.1189235Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-09T22:45:15.5493942Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-09T22:45:15.5643470Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-09T22:45:17.8121860Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-09T22:45:17.8465390Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-09T22:45:18.2517176Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-09T22:45:18.9676849Z ✔ [5/27] Built Cache.Cli (306ms)
+2026-12-09T22:45:19.0669636Z ✔ [6/27] Built Cache.Lean (388ms)
+2026-12-09T22:45:19.0674328Z ✔ [7/27] Built Cache.Cli:c.o (133ms)
+2026-12-09T22:45:19.1675216Z ✔ [8/27] Built Cache.Lean:c.o (145ms)
+2026-12-09T22:45:19.2670547Z ✔ [9/27] Built Cache.Infra (422ms)
+2026-12-09T22:45:19.4673747Z ✔ [10/27] Built Cache.Infra:c.o (163ms)
+2026-12-09T22:45:19.6676719Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (789ms)
+2026-12-09T22:45:20.5691853Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (921ms)
+2026-12-09T22:45:20.7694866Z ✔ [13/27] Built Cache.IO (1.1s)
+2026-12-09T22:45:21.4707151Z ✔ [14/27] Built Cache.Hashing (664ms)
+2026-12-09T22:45:21.8711459Z ✔ [15/27] Built Cache.IO:c.o (1.1s)
+2026-12-09T22:45:21.8711849Z ✔ [16/27] Built Cache.Hashing:c.o (422ms)
+2026-12-09T22:45:23.0714281Z ✔ [17/27] Built Cache.Requests (1.6s)
+2026-12-09T22:45:23.5716529Z ✔ [18/27] Built Cache.Marker (519ms)
+2026-12-09T22:45:23.6718012Z ✔ [19/27] Built Cache.Marker:c.o (119ms)
+2026-12-09T22:45:24.1724760Z ✔ [20/27] Built Cache.Query (611ms)
+2026-12-09T22:45:24.4738269Z ✔ [21/27] Built Cache.Query:c.o (290ms)
+2026-12-09T22:45:24.8748611Z ✔ [22/27] Built Cache.Warning (678ms)
+2026-12-09T22:45:25.0750919Z ✔ [23/27] Built Cache.Warning:c.o (251ms)
+2026-12-09T22:45:25.1752329Z ✔ [24/27] Built Cache.Requests:c.o (2.1s)
+2026-12-09T22:45:25.7758958Z ✔ [25/27] Built Cache.Main (915ms)
+2026-12-09T22:45:26.4768278Z ✔ [26/27] Built Cache.Main:c.o (656ms)
+2026-12-09T22:45:27.0774140Z ✔ [27/27] Built cache:exe (695ms)
+2026-12-09T22:45:29.2849873Z Current branch: HEAD
+2026-12-09T22:45:29.2850281Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-09T22:45:29.2850848Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-09T22:45:30.0730013Z 
+2026-12-09T22:45:30.1747740Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 35 KB/s], Decompressed: 0
+2026-12-09T22:45:30.2746140Z Downloaded: 166 file(s) [attempted 166/8690 = 1%, 2877 KB/s], Decompressed: 18
+2026-12-09T22:45:30.3769144Z Downloaded: 499 file(s) [attempted 499/8690 = 5%, 14031 KB/s], Decompressed: 18
+2026-12-09T22:45:30.4775970Z Downloaded: 901 file(s) [attempted 901/8690 = 10%, 9511 KB/s], Decompressed: 18
+2026-12-09T22:45:30.5775897Z Downloaded: 1316 file(s) [attempted 1316/8690 = 15%, 4985 KB/s], Decompressed: 18
+2026-12-09T22:45:30.6785161Z Downloaded: 1763 file(s) [attempted 1763/8690 = 20%, 2133 KB/s], Decompressed: 18
+2026-12-09T22:45:30.7826543Z Downloaded: 2142 file(s) [attempted 2142/8690 = 24%, 2333 KB/s], Decompressed: 18
+2026-12-09T22:45:30.8848089Z Downloaded: 2494 file(s) [attempted 2494/8690 = 28%, 2763 KB/s], Decompressed: 18
+2026-12-09T22:45:30.9829733Z Downloaded: 2903 file(s) [attempted 2903/8690 = 33%, 1635 KB/s], Decompressed: 18
+2026-12-09T22:45:31.0889881Z Downloaded: 3321 file(s) [attempted 3321/8690 = 38%, 5721 KB/s], Decompressed: 18
+2026-12-09T22:45:31.1907941Z Downloaded: 3703 file(s) [attempted 3703/8690 = 42%, 10457 KB/s], Decompressed: 18
+2026-12-09T22:45:31.2906202Z Downloaded: 4098 file(s) [attempted 4098/8690 = 47%, 1318 KB/s], Decompressed: 18
+2026-12-09T22:45:31.3956973Z Downloaded: 4466 file(s) [attempted 4466/8690 = 51%, 4713 KB/s], Decompressed: 166
+2026-12-09T22:45:31.4958058Z Downloaded: 4876 file(s) [attempted 4876/8690 = 56%, 6370 KB/s], Decompressed: 166
+2026-12-09T22:45:31.5955807Z Downloaded: 5333 file(s) [attempted 5333/8690 = 61%, 1670 KB/s], Decompressed: 166
+2026-12-09T22:45:31.6957506Z Downloaded: 5735 file(s) [attempted 5735/8690 = 65%, 28779 KB/s], Decompressed: 166
+2026-12-09T22:45:31.7982750Z Downloaded: 6113 file(s) [attempted 6113/8690 = 70%, 3257 KB/s], Decompressed: 166
+2026-12-09T22:45:31.8995457Z Downloaded: 6509 file(s) [attempted 6509/8690 = 74%, 4374 KB/s], Decompressed: 166
+2026-12-09T22:45:31.9975494Z Downloaded: 6907 file(s) [attempted 6907/8690 = 79%, 673 KB/s], Decompressed: 166
+2026-12-09T22:45:32.1054249Z Downloaded: 7324 file(s) [attempted 7324/8690 = 84%, 986 KB/s], Decompressed: 166
+2026-12-09T22:45:32.2029005Z Downloaded: 7731 file(s) [attempted 7731/8690 = 88%, 8364 KB/s], Decompressed: 166
+2026-12-09T22:45:32.3036451Z Downloaded: 8143 file(s) [attempted 8143/8690 = 93%, 4710 KB/s], Decompressed: 166
+2026-12-09T22:45:32.3751235Z Downloaded: 8567 file(s) [attempted 8567/8690 = 98%, 21817 KB/s], Decompressed: 166
+2026-12-09T22:45:32.3751673Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 21817 KB/s], Decompressed: 166
+2026-12-09T22:46:22.3600383Z Decompressed 8690 file(s)
+2026-12-09T22:46:22.3600644Z Already decompressed 8690 file(s)
+2026-12-09T22:46:22.4504950Z + git rev-parse HEAD
+2026-12-09T22:46:22.4521214Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:46:22.4690364Z + git rev-parse HEAD
+2026-12-09T22:46:22.4706828Z b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2026-12-09T22:46:22.4789940Z + git rev-parse HEAD
+2026-12-09T22:46:22.4805355Z 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2026-12-09T22:46:22.4812593Z + git rev-parse HEAD
+2026-12-09T22:46:22.4825950Z 16f02aa7642864af59f1ff0e384a015994db9118
+2026-12-09T22:46:22.4833430Z + git rev-parse HEAD
+2026-12-09T22:46:22.4846298Z 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2026-12-09T22:46:22.4853643Z + git rev-parse HEAD
+2026-12-09T22:46:22.4866010Z 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2026-12-09T22:46:22.4873037Z + git rev-parse HEAD
+2026-12-09T22:46:22.4885498Z 92c15be17b7caf78c2ad767ec40f89052d908d81
+2026-12-09T22:46:22.4892999Z + git rev-parse HEAD
+2026-12-09T22:46:22.4905848Z 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2026-12-09T22:46:22.4913609Z + git rev-parse HEAD
+2026-12-09T22:46:22.4926041Z 6130a47896ce867c6a4a55373441e59e565bad0f
+2026-12-09T22:46:22.4933125Z + lake build FormalConjectures/ErdosProblems/595.lean
+2026-12-09T22:46:26.2984197Z ✔ [8705/8713] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (1.0s)
+2026-12-09T22:46:26.3003668Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (1.0s)
+2026-12-09T22:46:26.3023736Z ✔ [8707/8713] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (996ms)
+2026-12-09T22:46:27.0994160Z ✔ [8708/8715] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (1.1s)
+2026-12-09T22:46:27.2014185Z ✔ [8709/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (883ms)
+2026-12-09T22:46:27.5084212Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (1.2s)
+2026-12-09T22:46:28.9104326Z ✔ [8711/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (1.8s)
+2026-12-09T22:46:28.9153801Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (1.4s)
+2026-12-09T22:46:30.8214154Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (1.9s)
+2026-12-09T22:46:31.1186469Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (4.7s)
+2026-12-09T22:46:31.5213898Z ✔ [8715/8722] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (4.3s)
+2026-12-09T22:46:31.5214707Z ✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (2.6s)
+2026-12-09T22:46:32.0191228Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (1.3s)
+2026-12-09T22:46:32.4194185Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (1.4s)
+2026-12-09T22:46:32.9200149Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Powerfree (1.4s)
+2026-12-09T22:46:33.0201426Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (1.6s)
+2026-12-09T22:46:33.8252249Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (1.4s)
+2026-12-09T22:46:34.1254046Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (2.1s)
+2026-12-09T22:46:34.5254453Z ✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (1.7s)
+2026-12-09T22:46:35.1264081Z ✔ [8724/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (2.1s)
+2026-12-09T22:46:35.7271209Z ✔ [8725/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (1.9s)
+2026-12-09T22:46:36.3264279Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (2.1s)
+2026-12-09T22:46:36.9267038Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (2.4s)
+2026-12-09T22:46:37.3294234Z ✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (2.2s)
+2026-12-09T22:46:37.9304551Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (2.2s)
+2026-12-09T22:46:38.3307382Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (2.0s)
+2026-12-09T22:46:38.5312691Z ✔ [8731/8737] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (1.6s)
+2026-12-09T22:46:39.7347453Z ✔ [8732/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (1.9s)
+2026-12-09T22:46:40.0357123Z ✔ [8733/8740] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (2.7s)
+2026-12-09T22:46:40.1394260Z ✔ [8734/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (1.5s)
+2026-12-09T22:46:41.0392833Z ✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (2.7s)
+2026-12-09T22:46:41.3404156Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (1.6s)
+2026-12-09T22:46:42.0424051Z ✔ [8737/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.9s)
+2026-12-09T22:46:42.7434037Z ✔ [8738/8744] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (1.4s)
+2026-12-09T22:46:43.0434296Z ✔ [8739/8745] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (2.0s)
+2026-12-09T22:46:43.7463176Z ✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (2.6s)
+2026-12-09T22:46:44.3506656Z ✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (2.3s)
+2026-12-09T22:46:44.5534379Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (1.7s)
+2026-12-09T22:46:45.9781088Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (2.9s)
+2026-12-09T22:46:46.7834510Z ✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (2.5s)
+2026-12-09T22:46:46.9804062Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (2.5s)
+2026-12-09T22:46:47.0783307Z ✔ [8746/8753] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (3.4s)
+2026-12-09T22:46:47.4794294Z ✔ [8747/8754] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (1.5s)
+2026-12-09T22:46:48.2854258Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (1.2s)
+2026-12-09T22:46:48.3843956Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (1.6s)
+2026-12-09T22:46:49.2847802Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (1.8s)
+2026-12-09T22:46:49.3854003Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.0s)
+2026-12-09T22:46:50.6873982Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.3s)
+2026-12-09T22:46:51.1874029Z ✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (2.9s)
+2026-12-09T22:46:52.0894656Z ✔ [8754/8760] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (1.5s)
+2026-12-09T22:46:52.4934282Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (5.4s)
+2026-12-09T22:46:54.0964143Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (2.0s)
+2026-12-09T22:46:54.1964743Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (1.8s)
+2026-12-09T22:46:54.4974080Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (3.3s)
+2026-12-09T22:46:55.1974248Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (958ms)
+2026-12-09T22:46:55.4987725Z ✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (1.3s)
+2026-12-09T22:46:55.8012533Z ✔ [8761/8770] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (1.4s)
+2026-12-09T22:46:56.0013931Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.Basic (6.6s)
+2026-12-09T22:46:56.9183827Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (1.1s)
+2026-12-09T22:46:57.0181069Z ✔ [8764/8774] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.6s)
+2026-12-09T22:46:57.2204041Z ✔ [8765/8775] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (1.0s)
+2026-12-09T22:46:57.6204112Z ✔ [8766/8775] Built FormalConjecturesForMathlib.Combinatorics.Roommates (1.6s)
+2026-12-09T22:46:58.2197413Z ✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (1.3s)
+2026-12-09T22:46:58.5227179Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (1.3s)
+2026-12-09T22:46:58.7237706Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.7s)
+2026-12-09T22:46:59.3294006Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (1.7s)
+2026-12-09T22:46:59.8314088Z ✔ [8771/8780] Built FormalConjecturesForMathlib.Data.Set.Triplewise (1.6s)
+2026-12-09T22:46:59.8333634Z ✔ [8772/8780] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.1s)
+2026-12-09T22:47:00.6327935Z ✔ [8773/8781] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (2.1s)
+2026-12-09T22:47:00.9364383Z ✔ [8774/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.1s)
+2026-12-09T22:47:00.9393726Z ✔ [8775/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.1s)
+2026-12-09T22:47:01.1344156Z ✔ [8776/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (1.9s)
+2026-12-09T22:47:01.7364171Z ✔ [8777/8783] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (1.1s)
+2026-12-09T22:47:02.1353934Z ✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (1.2s)
+2026-12-09T22:47:02.5374279Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.6s)
+2026-12-09T22:47:02.7363992Z ✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (1.6s)
+2026-12-09T22:47:03.2364101Z ✔ [8781/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (1.5s)
+2026-12-09T22:47:03.3364316Z ✔ [8782/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (1.2s)
+2026-12-09T22:47:03.6374391Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (1.1s)
+2026-12-09T22:47:04.2435125Z ✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (1.5s)
+2026-12-09T22:47:04.9423916Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (1.6s)
+2026-12-09T22:47:05.1444118Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (1.6s)
+2026-12-09T22:47:05.5423960Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (1.3s)
+2026-12-09T22:47:05.8454385Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (2.6s)
+2026-12-09T22:47:06.0534102Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (1.1s)
+2026-12-09T22:47:06.2526121Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (1.1s)
+2026-12-09T22:47:06.6574058Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.1s)
+2026-12-09T22:47:07.2614560Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.4s)
+2026-12-09T22:47:07.3674661Z ✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (1.1s)
+2026-12-09T22:47:07.8674312Z ✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (1.2s)
+2026-12-09T22:47:08.4679964Z ✔ [8795/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (2.5s)
+2026-12-09T22:47:08.5686568Z ✔ [8796/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (1.2s)
+2026-12-09T22:47:08.8714207Z ✔ [8797/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (1.6s)
+2026-12-09T22:47:09.5713994Z ✔ [8798/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (1.7s)
+2026-12-09T22:47:09.9744696Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (1.1s)
+2026-12-09T22:47:10.2719724Z ✔ [8800/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (1.7s)
+2026-12-09T22:47:10.2722188Z ✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (1.7s)
+2026-12-09T22:47:10.9746583Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (1.4s)
+2026-12-09T22:47:11.2729615Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Data.Finset.Card (1.0s)
+2026-12-09T22:47:11.4831943Z ✔ [8804/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (1.5s)
+2026-12-09T22:47:12.2824523Z ✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (2.0s)
+2026-12-09T22:47:12.8811593Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (1.6s)
+2026-12-09T22:47:13.0815621Z ✔ [8807/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (1.6s)
+2026-12-09T22:47:13.7934227Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (2.8s)
+2026-12-09T22:47:14.1904188Z ✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (1.9s)
+2026-12-09T22:47:14.3904143Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (1.4s)
+2026-12-09T22:47:15.3954462Z ✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (1.6s)
+2026-12-09T22:47:15.4944221Z ✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (2.4s)
+2026-12-09T22:47:15.5934314Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (1.4s)
+2026-12-09T22:47:15.6931000Z ✔ [8814/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (1.4s)
+2026-12-09T22:47:16.6973991Z ✔ [8815/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (1.3s)
+2026-12-09T22:47:16.6974845Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (1.3s)
+2026-12-09T22:47:16.9068961Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (1.2s)
+2026-12-09T22:47:17.0044285Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (1.5s)
+2026-12-09T22:47:17.9074250Z ✔ [8819/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (1.3s)
+2026-12-09T22:47:17.9093745Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (1.2s)
+2026-12-09T22:47:18.2077440Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (1.1s)
+2026-12-09T22:47:18.6117598Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (1.7s)
+2026-12-09T22:47:19.1124316Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (1.2s)
+2026-12-09T22:47:19.3144343Z ✔ [8824/8831] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (1.2s)
+2026-12-09T22:47:19.8154672Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (1.9s)
+2026-12-09T22:47:20.5154368Z ✔ [8826/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (1.2s)
+2026-12-09T22:47:20.6148251Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (1.0s)
+2026-12-09T22:47:21.0164151Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (1.2s)
+2026-12-09T22:47:22.1265092Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (2.0s)
+2026-12-09T22:47:22.2234222Z ✔ [8830/8836] Built FormalConjecturesForMathlib.Computability.DFA (1.2s)
+2026-12-09T22:47:22.6214216Z ✔ [8831/8839] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (1.0s)
+2026-12-09T22:47:22.8216524Z ✔ [8832/8839] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (2.2s)
+2026-12-09T22:47:23.2264215Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Computability.Primrec (1.2s)
+2026-12-09T22:47:23.9259804Z ✔ [8834/8843] Built FormalConjecturesForMathlib.Computability.Complexity (1.3s)
+2026-12-09T22:47:23.9283533Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Data.Bool.Basic (707ms)
+2026-12-09T22:47:24.0334211Z ✔ [8836/8844] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (1.2s)
+2026-12-09T22:47:24.8314842Z ✔ [8837/8845] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (2.6s)
+2026-12-09T22:47:25.0384653Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Data.Finset.Powerset (1.2s)
+2026-12-09T22:47:25.1374334Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (1.1s)
+2026-12-09T22:47:25.3373857Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Data.Finset.Prod (1.4s)
+2026-12-09T22:47:25.7394178Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (674ms)
+2026-12-09T22:47:25.8369377Z ✔ [8842/8849] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (778ms)
+2026-12-09T22:47:26.5428366Z ✔ [8843/8851] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (1.8s)
+2026-12-09T22:47:26.5439367Z ✔ [8844/8851] Built FormalConjecturesForMathlib.Data.Nat.Init (720ms)
+2026-12-09T22:47:26.7620010Z ✔ [8845/8852] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (1.5s)
+2026-12-09T22:47:27.2633888Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (1.5s)
+2026-12-09T22:47:28.0664236Z ✔ [8847/8853] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (1.5s)
+2026-12-09T22:47:28.3694071Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (1.1s)
+2026-12-09T22:47:29.1737434Z ✔ [8849/8856] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (2.5s)
+2026-12-09T22:47:29.1738592Z ✔ [8850/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (1.1s)
+2026-12-09T22:47:29.4763891Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (1.1s)
+2026-12-09T22:47:29.5744208Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (2.8s)
+2026-12-09T22:47:30.1749745Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (1.0s)
+2026-12-09T22:47:31.1758780Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (2.0s)
+2026-12-09T22:47:31.2761895Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (1.2s)
+2026-12-09T22:47:31.4789217Z ✔ [8856/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (1.9s)
+2026-12-09T22:47:31.9895521Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (2.5s)
+2026-12-09T22:47:32.3904320Z ✔ [8858/8866] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (1.2s)
+2026-12-09T22:47:32.3933869Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (1.1s)
+2026-12-09T22:47:32.6923955Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (1.3s)
+2026-12-09T22:47:33.1974159Z ✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.2s)
+2026-12-09T22:47:33.3957153Z ✔ [8862/8869] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (1.0s)
+2026-12-09T22:47:33.5967337Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.2s)
+2026-12-09T22:47:33.7973165Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.0s)
+2026-12-09T22:47:35.3093960Z ✔ [8865/8871] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (1.5s)
+2026-12-09T22:47:35.6104107Z ✔ [8866/8875] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (2.4s)
+2026-12-09T22:47:36.8080422Z ✔ [8867/8876] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (3.3s)
+2026-12-09T22:47:37.1088780Z ✔ [8868/8877] Built FormalConjecturesForMathlib.Data.Set.Density (3.7s)
+2026-12-09T22:47:37.1089841Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (1.8s)
+2026-12-09T22:47:37.6104329Z ✔ [8870/8879] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (2.0s)
+2026-12-09T22:47:38.6104442Z ✔ [8871/8880] Built FormalConjecturesForMathlib.Geometry.Metric (1.5s)
+2026-12-09T22:47:39.4134104Z ✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (1.8s)
+2026-12-09T22:47:39.6143975Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (2.7s)
+2026-12-09T22:47:40.6214393Z ✔ [8874/8883] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (1.0s)
+2026-12-09T22:47:40.6215694Z ✔ [8875/8883] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (1.3s)
+2026-12-09T22:47:42.2315107Z ✔ [8876/8883] Built FormalConjecturesForMathlib.Geometry.«3d» (2.6s)
+2026-12-09T22:47:42.3294192Z ✔ [8877/8884] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (1.7s)
+2026-12-09T22:47:42.6324250Z ✔ [8878/8884] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (2.0s)
+2026-12-09T22:47:43.6318510Z ✔ [8879/8885] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (1.4s)
+2026-12-09T22:47:44.1344335Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (1.5s)
+2026-12-09T22:47:44.8336485Z ✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (1.2s)
+2026-12-09T22:47:45.5414163Z ✔ [8882/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (1.4s)
+2026-12-09T22:47:46.7424142Z ✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (1.9s)
+2026-12-09T22:47:47.0423520Z ✔ [8884/8890] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (1.5s)
+2026-12-09T22:47:47.2433850Z ✔ [8885/8891] Built FormalConjecturesForMathlib.Geometry.«2d» (4.9s)
+2026-12-09T22:47:47.9434258Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (1.2s)
+2026-12-09T22:47:48.2454081Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (1.2s)
+2026-12-09T22:47:48.6496755Z ✔ [8888/8894] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (403ms)
+2026-12-09T22:47:48.7513899Z ✔ [8889/8896] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (11s)
+2026-12-09T22:47:48.7543265Z ✔ [8890/8896] Built FormalConjecturesForMathlib.GroupTheory.Torsion (1.5s)
+2026-12-09T22:47:49.9564099Z ✔ [8891/8899] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (1.3s)
+2026-12-09T22:47:50.3584068Z ✔ [8892/8900] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (1.6s)
+2026-12-09T22:47:50.5593977Z ✔ [8893/8901] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (2.6s)
+2026-12-09T22:47:50.6596898Z ✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (1.8s)
+2026-12-09T22:47:51.4628429Z ✔ [8895/8903] Built FormalConjecturesForMathlib.ModelTheory.Encoding (1.5s)
+2026-12-09T22:47:51.5634196Z ✔ [8896/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (946ms)
+2026-12-09T22:47:51.8683964Z ✔ [8897/8904] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (1.5s)
+2026-12-09T22:47:51.9673983Z ✔ [8898/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (1.5s)
+2026-12-09T22:47:53.3704513Z ✔ [8899/8906] Built FormalConjecturesForMathlib.ModelTheory.Decidability (1.5s)
+2026-12-09T22:47:53.3733364Z ✔ [8900/8906] Built FormalConjecturesForMathlib.ModelTheory.Real (1.8s)
+2026-12-09T22:47:53.3734083Z ✔ [8901/8906] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (1.9s)
+2026-12-09T22:47:53.4778669Z ✔ [8902/8908] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (1.5s)
+2026-12-09T22:47:54.5864082Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.Amicable (1.2s)
+2026-12-09T22:47:54.9834578Z ✔ [8904/8913] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.5s)
+2026-12-09T22:47:55.1834380Z ✔ [8905/8914] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (1.8s)
+2026-12-09T22:47:55.5864247Z ✔ [8906/8914] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.2s)
+2026-12-09T22:47:56.4914133Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (1.3s)
+2026-12-09T22:47:56.8984276Z ✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (1.3s)
+2026-12-09T22:47:58.7146140Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (1.8s)
+2026-12-09T22:48:01.0130410Z ✔ [8910/8918] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (5.0s)
+2026-12-09T22:48:01.1164322Z ✔ [8911/8919] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (2.4s)
+2026-12-09T22:48:01.5154155Z ✔ [8912/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (5.1s)
+2026-12-09T22:48:02.2154426Z ✔ [8913/8921] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (1.3s)
+2026-12-09T22:48:02.3164239Z ✔ [8914/8923] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (7.7s)
+2026-12-09T22:48:02.3203374Z ✔ [8915/8923] Built FormalConjecturesForMathlib.NumberTheory.Divisors (1.3s)
+2026-12-09T22:48:03.5234494Z ✔ [8916/8923] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (1.0s)
+2026-12-09T22:48:03.6243924Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (1.4s)
+2026-12-09T22:48:04.1243996Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (1.8s)
+2026-12-09T22:48:05.1294171Z ✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (1.5s)
+2026-12-09T22:48:05.4254677Z ✔ [8920/8927] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (1.8s)
+2026-12-09T22:48:05.5255930Z ✔ [8921/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (1.5s)
+2026-12-09T22:48:06.7345905Z ✔ [8922/8929] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (1.3s)
+2026-12-09T22:48:06.8354581Z ✔ [8923/8930] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (1.7s)
+2026-12-09T22:48:06.9342809Z ✔ [8924/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (1.3s)
+2026-12-09T22:48:07.6494027Z ✔ [8925/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (836ms)
+2026-12-09T22:48:08.0574408Z ✔ [8926/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (1.2s)
+2026-12-09T22:48:08.8594224Z ✔ [8927/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (2.1s)
+2026-12-09T22:48:09.0565618Z ✔ [8928/8935] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (1.4s)
+2026-12-09T22:48:09.4574188Z ✔ [8929/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (1.4s)
+2026-12-09T22:48:10.1584013Z ✔ [8930/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (1.1s)
+2026-12-09T22:48:10.2574262Z ✔ [8931/8938] Built FormalConjecturesForMathlib.NumberTheory.Primitive (1.4s)
+2026-12-09T22:48:10.8596949Z ✔ [8932/8939] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (1.4s)
+2026-12-09T22:48:11.3719217Z ✔ [8933/8940] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (1.1s)
+2026-12-09T22:48:12.5724166Z ✔ [8934/8941] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (1.7s)
+2026-12-09T22:48:12.7744547Z ✔ [8935/8942] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (2.6s)
+2026-12-09T22:48:12.9815362Z ✔ [8936/8943] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (1.6s)
+2026-12-09T22:48:13.8943998Z ✔ [8937/8945] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (1.1s)
+2026-12-09T22:48:13.8974055Z ✔ [8938/8945] Built FormalConjecturesForMathlib.Order.Bounds.Basic (890ms)
+2026-12-09T22:48:14.8044343Z ✔ [8939/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (2.3s)
+2026-12-09T22:48:14.8073212Z ✔ [8940/8946] Built FormalConjecturesForMathlib.Order.Nat (932ms)
+2026-12-09T22:48:14.9034146Z ✔ [8941/8948] Built FormalConjecturesForMathlib.Order.Unimodular (1.0s)
+2026-12-09T22:48:15.6064260Z ✔ [8942/8950] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (13s)
+2026-12-09T22:48:16.0124320Z ✔ [8943/8950] Built FormalConjecturesForMathlib.Probability.FiniteMethod (1.2s)
+2026-12-09T22:48:16.5144270Z ✔ [8944/8953] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (1.7s)
+2026-12-09T22:48:16.6143979Z ✔ [8945/8954] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (1.7s)
+2026-12-09T22:48:17.5130123Z ✔ [8946/8955] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (1.0s)
+2026-12-09T22:48:17.8184210Z ✔ [8947/8956] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (1.8s)
+2026-12-09T22:48:19.9314494Z ✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (2.4s)
+2026-12-09T22:48:19.9373811Z ✔ [8949/8957] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (2.1s)
+2026-12-09T22:48:20.5307247Z ✔ [8950/8957] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (3.9s)
+2026-12-09T22:48:21.2317056Z ✔ [8951/8958] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (5.7s)
+2026-12-09T22:48:21.2323207Z ✔ [8952/8958] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (1.3s)
+2026-12-09T22:48:21.8351052Z ✔ [8953/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (1.3s)
+2026-12-09T22:48:21.9373989Z ✔ [8954/8960] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (2.0s)
+2026-12-09T22:48:22.5374241Z ✔ [8955/8961] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (1.3s)
+2026-12-09T22:48:23.1424123Z ✔ [8956/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (1.3s)
+2026-12-09T22:48:23.1453381Z ✔ [8957/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (1.2s)
+2026-12-09T22:48:23.3404037Z ✔ [8958/8965] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (2.1s)
+2026-12-09T22:48:23.7413987Z ✔ [8959/8966] Built FormalConjecturesForMathlib.Tactic.Linter.Term (628ms)
+2026-12-09T22:48:23.8414129Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (1.3s)
+2026-12-09T22:48:24.2414259Z ✔ [8961/8968] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (1.1s)
+2026-12-09T22:48:24.4504283Z ✔ [8962/8969] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (1.1s)
+2026-12-09T22:48:25.2524226Z ✔ [8963/8970] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (1.5s)
+2026-12-09T22:48:25.2563865Z ✔ [8964/8970] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (1.4s)
+2026-12-09T22:48:25.4524138Z ✔ [8965/8972] Built FormalConjecturesForMathlib.Topology.Discrete (1.1s)
+2026-12-09T22:48:25.8544081Z ✔ [8966/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (1.4s)
+2026-12-09T22:48:26.2574162Z ✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.Homogeneous (1.0s)
+2026-12-09T22:48:26.4562755Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.GDelta (1.2s)
+2026-12-09T22:48:26.5564575Z ✔ [8969/8980] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (1.1s)
+2026-12-09T22:48:27.0578892Z ✔ [8970/8982] Built FormalConjecturesUtil.Linters.CopyrightLinter (624ms)
+2026-12-09T22:48:27.1573576Z ✔ [8971/8983] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (1.2s)
+2026-12-09T22:48:27.2605601Z ✔ [8972/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (733ms)
+2026-12-09T22:48:27.6580950Z ✔ [8973/8984] Built FormalConjecturesUtil.Attributes.AMS (1.4s)
+2026-12-09T22:48:28.1624030Z ✔ [8975/8987] Built FormalConjecturesUtil.Linters.ImportLinter (1.1s)
+2026-12-09T22:48:28.1625149Z ✔ [8976/8987] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (1.0s)
+2026-12-09T22:48:28.5643954Z ✔ [8977/8987] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (906ms)
+2026-12-09T22:48:28.7622148Z ✔ [8978/8987] Built FormalConjecturesUtil.Linters.NamespaceLinter (608ms)
+2026-12-09T22:48:29.1634040Z ✔ [8979/8987] Built FormalConjecturesUtil.Linters.StubLinter (649ms)
+2026-12-09T22:48:30.5663985Z ✔ [8980/8987] Built FormalConjecturesForMathlib (3.3s)
+2026-12-09T22:48:30.5665067Z ✔ [8981/8987] Built FormalConjecturesUtil.Attributes.Basic (2.4s)
+2026-12-09T22:48:31.6694219Z ✔ [8982/8987] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (1.1s)
+2026-12-09T22:48:31.9690671Z ✔ [8983/8987] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.4s)
+2026-12-09T22:48:32.0691760Z ✔ [8984/8987] Built FormalConjecturesUtil.Linters.CategoryLinter (1.5s)
+2026-12-09T22:48:32.1692102Z ✔ [8985/8987] Built FormalConjecturesUtil.Linters.AMSLinter (1.6s)
+2026-12-09T22:48:34.8721974Z ✔ [8986/8987] Built FormalConjecturesUtil (2.7s)
+2026-12-09T22:48:38.1756725Z ✔ [8987/8987] Built FormalConjectures.ErdosProblems.«595» (3.1s)
+2026-12-09T22:48:38.2326669Z Build completed successfully (8987 jobs).
+2026-12-09T22:48:38.2816718Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean W868Draft/CompactMinimalCorner.lean
+2026-12-09T22:48:39.6229611Z 'W868.CompactCorner.exists_local_inverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:39.7154296Z 
+2026-12-09T22:48:39.7165958Z W868_MODULE_RECEIPT {"module":"W868Draft.CompactMinimalCorner","receipt_sha256":"0be0b19afe981ec2d1a34c62fff85e077edc1cfbc51ea2c70999b70bef49906c","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.CompactMinimalCorner\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/CompactMinimalCorner.lean\",\n    \"sha256\": \"5279392aa72339c03954b4693430caaa5b828222d2a9e711bd84e5a7e8f5e262\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/CompactMinimalCorner.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.CompactCorner.exists_local_inverses\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.CompactCorner.exists_local_inverses\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean\",\n    \"W868Draft/CompactMinimalCorner.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean\",\n    \"W868Draft/CompactMinimalCorner.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-CompactMinimalCorner.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:38.281424+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:39.713894+00:00\",\n  \"elapsed_seconds\": 1.432492,\n  \"stdout_sha256\": \"04ec96dedeb9b83fa4fc39e5faad001e8a0ca698e3e1b63b255541208572aa4d\",\n  \"child_user_seconds\": 0.838324,\n  \"child_system_seconds\": 0.613682,\n  \"child_peak_rss\": 1085632,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean\",\n      \"sha256\": \"2d5f3cc573c498af7df31d33714da3032d4c90dd0bf5af407191578ed7d7cbad\",\n      \"bytes\": 10072\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean.private\",\n      \"sha256\": \"77cb19736e7a2a68a2a84755abf70ad12711d9b493e35d040c4225b0089bf061\",\n      \"bytes\": 109032\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CompactMinimalCorner.olean.server\",\n      \"sha256\": \"121eda089785d079bcf812f8e607dd673cde59d7fa4ea2cebf0e18f6e0eaffb9\",\n      \"bytes\": 968\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/CompactMinimalCorner.ir\",\n      \"sha256\": \"b4f68df18b43e72a6e43938092dbff479446f0bcb7ba4a1f0243eec70808a9fd\",\n      \"bytes\": 1520\n    }\n  ],\n  \"stdout_text\": \"'W868.CompactCorner.exists_local_inverses' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 102\n}\n"}
+2026-12-09T22:48:39.7179575Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordUltrafilter.olean W868Draft/FiveWordUltrafilter.lean
+2026-12-09T22:48:41.3981361Z 'W868.FiveWordRamsey.finite_gap_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:41.5144910Z 
+2026-12-09T22:48:41.5158092Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordUltrafilter","receipt_sha256":"f5c2421d33a2d883562c61793d1a6c2a069b43942c119d11d7b7390bf1b13bcb","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordUltrafilter\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordUltrafilter.lean\",\n    \"sha256\": \"7d1c0c4bf22cf99a499c78bed2f8ed898652e0a32f111846b9eebd4a14a3af29\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordUltrafilter.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.finite_gap_of_products\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.finite_gap_of_products\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordUltrafilter.olean\",\n    \"W868Draft/FiveWordUltrafilter.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordUltrafilter.olean\",\n    \"W868Draft/FiveWordUltrafilter.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordUltrafilter.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:39.717023+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:41.513147+00:00\",\n  \"elapsed_seconds\": 1.796126,\n  \"stdout_sha256\": \"1689a26e6da7b22a19fb237f294f40720480b6c04871548e553bc094835634dc\",\n  \"child_user_seconds\": 1.111981,\n  \"child_system_seconds\": 0.7067089999999999,\n  \"child_peak_rss\": 1818244,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordUltrafilter.olean\",\n      \"sha256\": \"94514b4e8edd0dd199bee930c6f6751f5fce85d8068e97f11ccbededaa23597d\",\n      \"bytes\": 145192\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.finite_gap_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 104\n}\n"}
+2026-12-09T22:48:41.5168059Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordFiniteGap.olean W868Draft/FiveWordFiniteGap.lean
+2026-12-09T22:48:43.0394704Z 'W868.FiveWordRamsey.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:43.1585764Z 
+2026-12-09T22:48:43.1595804Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordFiniteGap","receipt_sha256":"21a1fec64a3f6ff37a622cc12b5b224023f8e9d5ac39fa0b53d1ffacb88adae1","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordFiniteGap\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordFiniteGap.lean\",\n    \"sha256\": \"ffe36a186fb6cd0f13186f98d5be25aeaeab2c4c16be304a2e97e17e1ebc95f9\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordFiniteGap.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.CompactMinimalCorner\",\n    \"W868Draft.FiveWordUltrafilter\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.finite_gap\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.finite_gap\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFiniteGap.olean\",\n    \"W868Draft/FiveWordFiniteGap.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFiniteGap.olean\",\n    \"W868Draft/FiveWordFiniteGap.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordFiniteGap.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:41.515692+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:43.157410+00:00\",\n  \"elapsed_seconds\": 1.641721,\n  \"stdout_sha256\": \"929aea0d0721fec6bb8a7c7294d5e592805b3d6fd18b8f919407fc2aec13ac92\",\n  \"child_user_seconds\": 0.920677,\n  \"child_system_seconds\": 0.74127,\n  \"child_peak_rss\": 1807392,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFiniteGap.olean\",\n      \"sha256\": \"89fe302d3e75e91205e5d8fc8514ddc8643f323690bfaa1d2ca05f8436db6f47\",\n      \"bytes\": 64552\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 92\n}\n"}
+2026-12-09T22:48:43.1613159Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordGraphRamsey.olean W868Draft/FiveWordGraphRamsey.lean
+2026-12-09T22:48:45.0842000Z 'W868.FiveWordRamsey.template_positive' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:48:45.0842877Z 'W868.FiveWordRamsey.finite_word_graph_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:45.2046483Z 
+2026-12-09T22:48:45.2057628Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordGraphRamsey","receipt_sha256":"e57daf670405bd20edaaa2c61663569f2f1320ea96750920ea6d9f6d29c9d329","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordGraphRamsey\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordGraphRamsey.lean\",\n    \"sha256\": \"fcd02adf1ad9924c1fa8468bc38f067b574b34356e98006155337ecc390cdfc9\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordGraphRamsey.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordFiniteGap\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.template_positive\",\n    \"W868.FiveWordRamsey.finite_word_graph_ramsey\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.template_positive\": [\n      \"propext\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordRamsey.finite_word_graph_ramsey\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordGraphRamsey.olean\",\n    \"W868Draft/FiveWordGraphRamsey.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordGraphRamsey.olean\",\n    \"W868Draft/FiveWordGraphRamsey.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordGraphRamsey.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:43.159931+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:45.203049+00:00\",\n  \"elapsed_seconds\": 2.043124,\n  \"stdout_sha256\": \"d0b24097c0a7e0e64fccd8f8acc58fdc3e629b6efe0597605a55aa4e0b7b3a17\",\n  \"child_user_seconds\": 1.33442,\n  \"child_system_seconds\": 0.732522,\n  \"child_peak_rss\": 1821024,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordGraphRamsey.olean\",\n      \"sha256\": \"725ee3f314c0d30b04e69cac9f88d1051b807b0f56427ca784b40c0e1bf75e72\",\n      \"bytes\": 457456\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.template_positive' depends on axioms: [propext, Quot.sound]\\n'W868.FiveWordRamsey.finite_word_graph_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 187\n}\n"}
+2026-12-09T22:48:45.2067552Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordCayleyRamsey.olean W868Draft/FiveWordCayleyRamsey.lean
+2026-12-09T22:48:46.7758742Z 'W868.FiveWordRamsey.finite_cayley_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:46.8962028Z 
+2026-12-09T22:48:46.8970422Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordCayleyRamsey","receipt_sha256":"2f75dd8b8ad1d13cf0886c8e4f83f09b06ea08264e0fe184dd7b86b316617aaf","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordCayleyRamsey\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordCayleyRamsey.lean\",\n    \"sha256\": \"ff3d2e9610eec1ac027009d5592152ae4ee75391b11b4fc21646b7c3566924fa\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordCayleyRamsey.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordGraphRamsey\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.finite_cayley_ramsey\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.finite_cayley_ramsey\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCayleyRamsey.olean\",\n    \"W868Draft/FiveWordCayleyRamsey.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCayleyRamsey.olean\",\n    \"W868Draft/FiveWordCayleyRamsey.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordCayleyRamsey.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:45.206215+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:46.893551+00:00\",\n  \"elapsed_seconds\": 1.687348,\n  \"stdout_sha256\": \"11ddb7d7e16f09bcddc9e06a10332f661917e6d62686f575180b61b11158f35f\",\n  \"child_user_seconds\": 0.987381,\n  \"child_system_seconds\": 0.72122,\n  \"child_peak_rss\": 1811100,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCayleyRamsey.olean\",\n      \"sha256\": \"eeed0011f4ca7143d0b71a24fc3fb706d8d88a92fe99aeed6c502a329fb40f9b\",\n      \"bytes\": 86976\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.finite_cayley_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 102\n}\n"}
+2026-12-09T22:48:46.8979052Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/OddSupportCover.olean W868Draft/OddSupportCover.lean
+2026-12-09T22:48:51.7510973Z 'W868.OddSupport.cover_of_incompatible_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:51.7512044Z 'W868.OddSupport.cover_of_odd_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:52.0416495Z 
+2026-12-09T22:48:52.0436202Z W868_MODULE_RECEIPT {"module":"W868Draft.OddSupportCover","receipt_sha256":"3d881602abf8ffc0cc426754cdd198bc778a807b877213ded9b1fd05560e8f43","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.OddSupportCover\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/OddSupportCover.lean\",\n    \"sha256\": \"3b32be5f59d293195993c419a6399db546cdfc6a92e7961acf519f9bc6f77d66\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/OddSupportCover.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.OddSupport.cover_of_incompatible_overlap\",\n    \"W868.OddSupport.cover_of_odd_difference\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.OddSupport.cover_of_incompatible_overlap\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.OddSupport.cover_of_odd_difference\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/OddSupportCover.olean\",\n    \"W868Draft/OddSupportCover.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/OddSupportCover.olean\",\n    \"W868Draft/OddSupportCover.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-OddSupportCover.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:46.897293+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:52.040322+00:00\",\n  \"elapsed_seconds\": 5.143028,\n  \"stdout_sha256\": \"5525e76b94ed2b6227d78026c114d79c49805d21ea9b1b5318fd9d543c1f3b7d\",\n  \"child_user_seconds\": 3.109945,\n  \"child_system_seconds\": 1.991096,\n  \"child_peak_rss\": 7573492,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/OddSupportCover.olean\",\n      \"sha256\": \"8ef4df51363e82c0a5c96373b33998fc2078a229a19850e7327edc181fe4ee53\",\n      \"bytes\": 255840\n    }\n  ],\n  \"stdout_text\": \"'W868.OddSupport.cover_of_incompatible_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.OddSupport.cover_of_odd_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 208\n}\n"}
+2026-12-09T22:48:52.0448955Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordCayleyGraph.olean W868Draft/FiveWordCayleyGraph.lean
+2026-12-09T22:48:56.7664950Z 'W868.FiveWordRamsey.positive_support_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:56.7665490Z 'W868.FiveWordRamsey.graph_countably_coverable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:56.7665933Z 'W868.FiveWordRamsey.graph_finite_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:48:57.0659564Z 
+2026-12-09T22:48:57.0674862Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordCayleyGraph","receipt_sha256":"6f5d75725e71c328e5d8ec4997a1a87576f676a3e8e5ec97dd682eff1f5a333b","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordCayleyGraph\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordCayleyGraph.lean\",\n    \"sha256\": \"c0521e2f524166549aa19573a3ab73246bcf62bec4aad2048bc052883b0b54a1\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordCayleyGraph.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordCayleyRamsey\",\n    \"W868Draft.OddSupportCover\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.positive_support_card\",\n    \"W868.FiveWordRamsey.graph_countably_coverable\",\n    \"W868.FiveWordRamsey.graph_finite_ramsey\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.positive_support_card\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordRamsey.graph_countably_coverable\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordRamsey.graph_finite_ramsey\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCayleyGraph.olean\",\n    \"W868Draft/FiveWordCayleyGraph.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCayleyGraph.olean\",\n    \"W868Draft/FiveWordCayleyGraph.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordCayleyGraph.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:52.042627+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:57.064574+00:00\",\n  \"elapsed_seconds\": 5.021961,\n  \"stdout_sha256\": \"992a02b3331ba064ee72e31ef9768969e024d484968d29b1ff0c797b5ea4c952\",\n  \"child_user_seconds\": 3.090448,\n  \"child_system_seconds\": 1.932932,\n  \"child_peak_rss\": 7569468,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCayleyGraph.olean\",\n      \"sha256\": \"df15e127a95e42fe9c7e4a8bfa18eaa2331bfa4f041b1a67cb20a6060bb32da1\",\n      \"bytes\": 138832\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.positive_support_card' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.FiveWordRamsey.graph_countably_coverable' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.FiveWordRamsey.graph_finite_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 311\n}\n"}
+2026-12-09T22:48:57.0684621Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordSemantics.olean W868Draft/FiveWordSemantics.lean
+2026-12-09T22:48:58.3826024Z 'W868.FiveWord.no_of_blocked' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:48:58.4462311Z 
+2026-12-09T22:48:58.4471191Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordSemantics","receipt_sha256":"9e9db69f55a6200ab65e65848ef90d089a1cd9b86f4369ebd2f5e86401bc5e48","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordSemantics\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordSemantics.lean\",\n    \"sha256\": \"d66162bd9256bee80dfc25bfc18fc3085ec173599ec1c9736e7c926d7f554697\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordSemantics.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.FiveWord.no_of_blocked\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWord.no_of_blocked\": [\n      \"propext\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSemantics.olean\",\n    \"W868Draft/FiveWordSemantics.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSemantics.olean\",\n    \"W868Draft/FiveWordSemantics.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordSemantics.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:57.067448+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:58.438212+00:00\",\n  \"elapsed_seconds\": 1.370783,\n  \"stdout_sha256\": \"3ebab6d6642d6bc30b60f982e0a0f5fcc36c63f74456a7b6e8d5f0d77403068a\",\n  \"child_user_seconds\": 0.9748279999999999,\n  \"child_system_seconds\": 0.42451,\n  \"child_peak_rss\": 843676,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSemantics.olean\",\n      \"sha256\": \"57edec9a95208a5c9fb1a95abaf792af65f097d759bf25918a589d00c3053bcc\",\n      \"bytes\": 313184\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSemantics.olean.private\",\n      \"sha256\": \"c465cd847d9bb29549c9504301503b7b4450f6f5b29541082fbf3eb975fdfadc\",\n      \"bytes\": 1241288\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSemantics.olean.server\",\n      \"sha256\": \"cb16d34fec50652cb3b995c1b52ca76798cdb9dae25e83878491731c10ec7e35\",\n      \"bytes\": 10720\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSemantics.ir\",\n      \"sha256\": \"3b750d8fee593649425115693a6cba41fc49258f3b3260aec198a4ad0f457dcd\",\n      \"bytes\": 75784\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWord.no_of_blocked' depends on axioms: [propext, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 71\n}\n"}
+2026-12-09T22:48:58.4480745Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean W868Draft/FiveWordCoordinateCore.lean
+2026-12-09T22:48:59.3668960Z 'W868.FiveWordCoordinates.signed_of_positive' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:48:59.3669388Z 'W868.FiveWordCoordinates.six_rows' depends on axioms: [propext]
+2026-12-09T22:48:59.3669707Z 'W868.FiveWordCoordinates.no_four' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:48:59.4250041Z 
+2026-12-09T22:48:59.4264352Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordCoordinateCore","receipt_sha256":"b12ffd14914eaee7f81657b9e7df297882f5117f81ffea15e09783f7315f7241","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordCoordinateCore\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordCoordinateCore.lean\",\n    \"sha256\": \"0c654256430a71cd60a5c19451a7e5f673be6ab65965f736e17a4a944c305475\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordCoordinateCore.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordSemantics\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordCoordinates.signed_of_positive\",\n    \"W868.FiveWordCoordinates.six_rows\",\n    \"W868.FiveWordCoordinates.no_four\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordCoordinates.signed_of_positive\": [\n      \"propext\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordCoordinates.six_rows\": [\n      \"propext\"\n    ],\n    \"W868.FiveWordCoordinates.no_four\": [\n      \"propext\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean\",\n    \"W868Draft/FiveWordCoordinateCore.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean\",\n    \"W868Draft/FiveWordCoordinateCore.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordCoordinateCore.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:58.447699+00:00\",\n  \"finished_at\": \"2026-12-09T22:48:59.423574+00:00\",\n  \"elapsed_seconds\": 0.97588,\n  \"stdout_sha256\": \"cdc17c0aaab4fc34afb658c3a382b72edd5b73b8fb49638d60fd14a6cc39e7c4\",\n  \"child_user_seconds\": 0.589402,\n  \"child_system_seconds\": 0.410661,\n  \"child_peak_rss\": 843680,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean\",\n      \"sha256\": \"d30f34ecb9db08f4a1de505db54f75ce47aef2d382bd793a31c200261956cc12\",\n      \"bytes\": 73208\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean.private\",\n      \"sha256\": \"cfa8cd600bfebbc9440ebb8720333b02dc4c9ff7e96468158961f71467f3f539\",\n      \"bytes\": 201928\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.olean.server\",\n      \"sha256\": \"43b62d29a168c8b2c2a0cce4cded169af0ab5207312c320af4bdf07dde2af794\",\n      \"bytes\": 5304\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCoordinateCore.ir\",\n      \"sha256\": \"33595e27f02eb7c0f7ae6d1eef54a95936d1ecaacdb10fe8d982b0eed6dbdd5c\",\n      \"bytes\": 14896\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordCoordinates.signed_of_positive' depends on axioms: [propext, Quot.sound]\\n'W868.FiveWordCoordinates.six_rows' depends on axioms: [propext]\\n'W868.FiveWordCoordinates.no_four' depends on axioms: [propext, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 228\n}\n"}
+2026-12-09T22:48:59.4274143Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordCoordinateBridge.olean W868Draft/FiveWordCoordinateBridge.lean
+2026-12-09T22:49:00.9162198Z 'W868.FiveWordRamsey.signed_rows_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:00.9162971Z 'W868.FiveWordRamsey.no_four_positiveVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:01.0302832Z 
+2026-12-09T22:49:01.0311941Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordCoordinateBridge","receipt_sha256":"11494d13aca8c4a5000e61490f285f643a0155ecebbff013245c9a2d2469f055","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordCoordinateBridge\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordCoordinateBridge.lean\",\n    \"sha256\": \"6339caa73d21cea3f8676f24b4f999aee1a492cf7a1bd2d4fc775d8912b1fe55\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordCoordinateBridge.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordCayleyRamsey\",\n    \"W868Draft.FiveWordCoordinateCore\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.signed_rows_of_positive\",\n    \"W868.FiveWordRamsey.no_four_positiveVectors\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.signed_rows_of_positive\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordRamsey.no_four_positiveVectors\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCoordinateBridge.olean\",\n    \"W868Draft/FiveWordCoordinateBridge.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCoordinateBridge.olean\",\n    \"W868Draft/FiveWordCoordinateBridge.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordCoordinateBridge.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:48:59.425929+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:01.029064+00:00\",\n  \"elapsed_seconds\": 1.603148,\n  \"stdout_sha256\": \"f345cacd82d79f21b3777eed64d7fc9a4a3791168e942cb8bdaf9c4dec6dbd8f\",\n  \"child_user_seconds\": 0.9036529999999999,\n  \"child_system_seconds\": 0.718042,\n  \"child_peak_rss\": 1808716,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCoordinateBridge.olean\",\n      \"sha256\": \"c95ab6e17fb8119397887e16280b1756479e47b7b727ddb9af78fc7949484408\",\n      \"bytes\": 56528\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.signed_rows_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.FiveWordRamsey.no_four_positiveVectors' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 210\n}\n"}
+2026-12-09T22:49:01.0325768Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordFrontier.olean W868Draft/FiveWordFrontier.lean
+2026-12-09T22:49:02.0976538Z 'W868.FiveWord.unreachable_of_frontier' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:49:02.1579793Z 
+2026-12-09T22:49:02.1590033Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordFrontier","receipt_sha256":"b82756a719d086220d31b67cf9223084636b20e0478fe8ecea67a05f9f76b5a8","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordFrontier\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordFrontier.lean\",\n    \"sha256\": \"fcfdd48cfeb02d438ea5f83ebec588bd045401c5d9c7e87c2246e082df7d76b1\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordFrontier.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordSemantics\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWord.unreachable_of_frontier\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWord.unreachable_of_frontier\": [\n      \"propext\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFrontier.olean\",\n    \"W868Draft/FiveWordFrontier.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFrontier.olean\",\n    \"W868Draft/FiveWordFrontier.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordFrontier.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:01.031407+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:02.156046+00:00\",\n  \"elapsed_seconds\": 1.124643,\n  \"stdout_sha256\": \"ac9ac13e1ed4f6873fe35fe15e2e2b6632546be1ad7eefc3e248cd1af6de830f\",\n  \"child_user_seconds\": 0.7379249999999999,\n  \"child_system_seconds\": 0.40789,\n  \"child_peak_rss\": 843692,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFrontier.olean\",\n      \"sha256\": \"235a52374b5cddb2f112334d8f2dadd4d4d0cf1c8a8c48a7a715c258bdb1b5cf\",\n      \"bytes\": 20312\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFrontier.olean.private\",\n      \"sha256\": \"82861275f6a5a08e719e6f3cc26bc04cbb59b32510eb489094392c37d1b8355f\",\n      \"bytes\": 1081088\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFrontier.olean.server\",\n      \"sha256\": \"c6d3ee96c0ef6676b0b8e01c558e83c099b21221e05edb7bc62c41ae66bb60d8\",\n      \"bytes\": 3024\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFrontier.ir\",\n      \"sha256\": \"2024423dc324f4d64846e6b1dbb7a5f34c956ed59bddd673393e23e8d2bd7df9\",\n      \"bytes\": 10880\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWord.unreachable_of_frontier' depends on axioms: [propext, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 81\n}\n"}
+2026-12-09T22:49:02.1600422Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean W868Draft/FiveWordSymmetries.lean
+2026-12-09T22:49:03.1642321Z 'W868.FiveWord.excluded_of_move' depends on axioms: [propext]
+2026-12-09T22:49:03.2218648Z 
+2026-12-09T22:49:03.2227786Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordSymmetries","receipt_sha256":"3c37bbb8c33e57d3961caebf865ba19c44e2643621c32edfcfc7657ceb70a626","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordSymmetries\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordSymmetries.lean\",\n    \"sha256\": \"511c8e2d41804b9f8fcdae71a1e0f72b3c4a559a0dd36747520b80b40518612e\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordSymmetries.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordSemantics\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWord.excluded_of_move\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWord.excluded_of_move\": [\n      \"propext\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean\",\n    \"W868Draft/FiveWordSymmetries.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean\",\n    \"W868Draft/FiveWordSymmetries.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordSymmetries.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:02.158973+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:03.220394+00:00\",\n  \"elapsed_seconds\": 1.061438,\n  \"stdout_sha256\": \"b1fdadacb470eed93f384fb5dcb664216f1640d1ca71db563ebab4ee9cf53100\",\n  \"child_user_seconds\": 0.667218,\n  \"child_system_seconds\": 0.416323,\n  \"child_peak_rss\": 843696,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean\",\n      \"sha256\": \"571dea1d94316cc7128d82a50ca3c352974b941f35f28245de974c989a0f4690\",\n      \"bytes\": 84200\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean.private\",\n      \"sha256\": \"5ea205cbe4d5e919e0a11b5994d4d263db1a7ffb9dc7ab4c60690c8753ee29be\",\n      \"bytes\": 155512\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSymmetries.olean.server\",\n      \"sha256\": \"55313281baedf83b7e805e881c2fc295792e31cb8da5dc26a6243e9feccd063b\",\n      \"bytes\": 4352\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSymmetries.ir\",\n      \"sha256\": \"238def0b83fe7946121049becf70abcf0c4a4abeadc5d90cd2ab871469ac000f\",\n      \"bytes\": 32824\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWord.excluded_of_move' depends on axioms: [propext]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 62\n}\n"}
+2026-12-09T22:49:03.2282285Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordCertificate.olean W868Draft/FiveWordCertificate.lean
+2026-12-09T22:49:06.5417136Z 'W868.FiveWord.no_tetrahedron' depends on axioms: [propext, Quot.sound]
+2026-12-09T22:49:06.5993642Z 
+2026-12-09T22:49:06.6004739Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordCertificate","receipt_sha256":"24058e495c8a9268fe48492c16fc0475000ae327df163e538835f42438aabef6","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordCertificate\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordCertificate.lean\",\n    \"sha256\": \"cf125bf0d3d2381d1c1f9636f0500c63f6cef00f0eaf051356691c472642c8e1\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordCertificate.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordFrontier\",\n    \"W868Draft.FiveWordSymmetries\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWord.no_tetrahedron\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWord.no_tetrahedron\": [\n      \"propext\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCertificate.olean\",\n    \"W868Draft/FiveWordCertificate.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordCertificate.olean\",\n    \"W868Draft/FiveWordCertificate.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordCertificate.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:03.228093+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:06.597715+00:00\",\n  \"elapsed_seconds\": 3.369632,\n  \"stdout_sha256\": \"f97fe14555eb50f38dd6c7c7a0344534b2d79b52306a1d7671c07a26be04002e\",\n  \"child_user_seconds\": 2.987711,\n  \"child_system_seconds\": 0.42663999999999996,\n  \"child_peak_rss\": 843664,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCertificate.olean\",\n      \"sha256\": \"05435c489195c97891c1593177a55cf4e81610f036c991a1e0e001d4e21c0956\",\n      \"bytes\": 143392\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCertificate.olean.private\",\n      \"sha256\": \"2dd2b79488e0f55542fd2c41787a174eb18f383678e808b4b3b44d0f3ba024eb\",\n      \"bytes\": 341976\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCertificate.olean.server\",\n      \"sha256\": \"6531440ec6c6e8fe99d7cba5c8d60066a06beb24ccb04ba41a83eb2712c759d2\",\n      \"bytes\": 58688\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordCertificate.ir\",\n      \"sha256\": \"4c4514d1251e81c1cf236669211b7a3ba30d6486a2689d9240526b5889f24327\",\n      \"bytes\": 65168\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWord.no_tetrahedron' depends on axioms: [propext, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 72\n}\n"}
+2026-12-09T22:49:06.6013905Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordSharpGap.olean W868Draft/FiveWordSharpGap.lean
+2026-12-09T22:49:10.8310737Z 'W868.FiveWordRamsey.sharp_palette_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:11.1194930Z 
+2026-12-09T22:49:11.1207318Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordSharpGap","receipt_sha256":"a2099f5310f34bbefe06fde60f5643afd4e62cebb5c2ebfa032aebbba7c3041d","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordSharpGap\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordSharpGap.lean\",\n    \"sha256\": \"2210177a892c43698fa018d3f8f510c2e6983817f52347d85f4e8aea47d4971b\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordSharpGap.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordCayleyGraph\",\n    \"W868Draft.FiveWordCoordinateBridge\",\n    \"W868Draft.FiveWordCertificate\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.sharp_palette_gap\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.sharp_palette_gap\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSharpGap.olean\",\n    \"W868Draft/FiveWordSharpGap.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordSharpGap.olean\",\n    \"W868Draft/FiveWordSharpGap.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordSharpGap.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:06.600180+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:11.118294+00:00\",\n  \"elapsed_seconds\": 4.518123,\n  \"stdout_sha256\": \"d8ca59aa0b42dd564330f9b2e98d526eb35fe3e7d8223ea6e1da1a60b2b9e28d\",\n  \"child_user_seconds\": 2.6553899999999997,\n  \"child_system_seconds\": 1.880566,\n  \"child_peak_rss\": 7566088,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordSharpGap.olean\",\n      \"sha256\": \"cba3f7e2f48bfcace4c2e65b5b527a305896bf4d19fd9883ef7882bd84140ff7\",\n      \"bytes\": 24968\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.sharp_palette_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 99\n}\n"}
+2026-12-09T22:49:11.1216025Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordFiniteBox.olean W868Draft/FiveWordFiniteBox.lean
+2026-12-09T22:49:15.5911465Z 'W868.FiveWordRamsey.finite_box_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:15.8801657Z 
+2026-12-09T22:49:15.8809584Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordFiniteBox","receipt_sha256":"fd6c3b62b906c7224a7a4a37ce35f7865695d61c6ca16de2f6854924e3856c86","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordFiniteBox\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordFiniteBox.lean\",\n    \"sha256\": \"e4654cb82a40f2a6898a5dbc768a2bae86ced5a6e98f30441f1f0ede81abdd36\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordFiniteBox.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordCayleyGraph\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.finite_box_ramsey\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.finite_box_ramsey\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFiniteBox.olean\",\n    \"W868Draft/FiveWordFiniteBox.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordFiniteBox.olean\",\n    \"W868Draft/FiveWordFiniteBox.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordFiniteBox.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:11.120778+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:15.878828+00:00\",\n  \"elapsed_seconds\": 4.758064,\n  \"stdout_sha256\": \"8edcc004eb69b3ddc2d855ffef1c294a9c25b4f154c4b77da77cac0e821a0147\",\n  \"child_user_seconds\": 2.8360339999999997,\n  \"child_system_seconds\": 1.943987,\n  \"child_peak_rss\": 7574004,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordFiniteBox.olean\",\n      \"sha256\": \"77991f33b91d950a18f0edf640e757a06a039806cc8bed7c923f621db2dd4e8b\",\n      \"bytes\": 159176\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.finite_box_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 99\n}\n"}
+2026-12-09T22:49:15.8818882Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/ReducedFiniteRetract.olean W868Draft/ReducedFiniteRetract.lean
+2026-12-09T22:49:17.3958334Z 'W868.ReducedGraphs.finite_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:17.5088256Z 
+2026-12-09T22:49:17.5096007Z W868_MODULE_RECEIPT {"module":"W868Draft.ReducedFiniteRetract","receipt_sha256":"809ce8cf85657664f0c62ad70dd012fd0401b0b27889b7d348add3af7b1d1637","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.ReducedFiniteRetract\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/ReducedFiniteRetract.lean\",\n    \"sha256\": \"f9c8d069137b40c5b63d74d221e8afe68f5ac6db6b08d36140e0e4bf86b01a5c\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/ReducedFiniteRetract.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.ReducedGraphs.finite_retract\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.ReducedGraphs.finite_retract\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedFiniteRetract.olean\",\n    \"W868Draft/ReducedFiniteRetract.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedFiniteRetract.olean\",\n    \"W868Draft/ReducedFiniteRetract.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-ReducedFiniteRetract.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:15.881767+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:17.507637+00:00\",\n  \"elapsed_seconds\": 1.625883,\n  \"stdout_sha256\": \"ffa3c20009c02a03fe026e62e509f851492f6a3d8ce495e38cf72e5113630455\",\n  \"child_user_seconds\": 0.9401849999999999,\n  \"child_system_seconds\": 0.707237,\n  \"child_peak_rss\": 1789396,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ReducedFiniteRetract.olean\",\n      \"sha256\": \"b6ab42cc86862b2d1ae5f738677a1159af6adca8c0b1c60987e2784714bf3e8f\",\n      \"bytes\": 106392\n    }\n  ],\n  \"stdout_text\": \"'W868.ReducedGraphs.finite_retract' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 95\n}\n"}
+2026-12-09T22:49:17.5104156Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordProductRetraction.olean W868Draft/FiveWordProductRetraction.lean
+2026-12-09T22:49:21.9095189Z 'W868.FiveWordRamsey.least_fibre_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:21.9095738Z 'W868.FiveWordRamsey.unbounded_product_finite_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:22.1978886Z 
+2026-12-09T22:49:22.1991134Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordProductRetraction","receipt_sha256":"4e91f6db1178430bc18b4cdbf53d27056302bc118cd1dc456da7269147064e50","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordProductRetraction\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordProductRetraction.lean\",\n    \"sha256\": \"862f5d849a34fa31e96fc708bc8b83401955a5b454182143e57ef149fac88e10\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordProductRetraction.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordFiniteBox\",\n    \"W868Draft.ReducedFiniteRetract\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.least_fibre_retraction\",\n    \"W868.FiveWordRamsey.unbounded_product_finite_ramsey\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.least_fibre_retraction\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.FiveWordRamsey.unbounded_product_finite_ramsey\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductRetraction.olean\",\n    \"W868Draft/FiveWordProductRetraction.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductRetraction.olean\",\n    \"W868Draft/FiveWordProductRetraction.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordProductRetraction.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:17.510092+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:22.196598+00:00\",\n  \"elapsed_seconds\": 4.68652,\n  \"stdout_sha256\": \"10b9540395bb2cb3304935ca97184d07cce1dd35baa4f06f3f77c455511fc090\",\n  \"child_user_seconds\": 2.818643,\n  \"child_system_seconds\": 1.889756,\n  \"child_peak_rss\": 7574884,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordProductRetraction.olean\",\n      \"sha256\": \"c85f43692c130dffaa4d1f6f72a5d0af835793b5bd89d6e55d0e9aab74c636f3\",\n      \"bytes\": 153888\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.least_fibre_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.FiveWordRamsey.unbounded_product_finite_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 217\n}\n"}
+2026-12-09T22:49:22.2000383Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean W868Draft/FiniteUltrafilterSupport.lean
+2026-12-09T22:49:23.5496583Z 'W868.UltrafilterSupport.coordRep_ofFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:23.5497311Z 'W868.UltrafilterSupport.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:23.6453922Z 
+2026-12-09T22:49:23.6465069Z W868_MODULE_RECEIPT {"module":"W868Draft.FiniteUltrafilterSupport","receipt_sha256":"c44877c5721880ccddf8b3a0c1a93c1dbab34006cc7448a112b0a02321201654","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiniteUltrafilterSupport\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiniteUltrafilterSupport.lean\",\n    \"sha256\": \"1f518a5f589f0f3a52a975d1fbc461b773c4e21c436afc0bdd365b474ddcd848\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiniteUltrafilterSupport.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [],\n  \"expected_declarations\": [\n    \"W868.UltrafilterSupport.coordRep_ofFun\",\n    \"W868.UltrafilterSupport.finite_support\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.UltrafilterSupport.coordRep_ofFun\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ],\n    \"W868.UltrafilterSupport.finite_support\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean\",\n    \"W868Draft/FiniteUltrafilterSupport.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean\",\n    \"W868Draft/FiniteUltrafilterSupport.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiniteUltrafilterSupport.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:22.199069+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:23.643196+00:00\",\n  \"elapsed_seconds\": 1.444131,\n  \"stdout_sha256\": \"197769de17fd5325fe7ac3608e09fd5204cb0d34f4340015a51d3036f865e5e7\",\n  \"child_user_seconds\": 0.836208,\n  \"child_system_seconds\": 0.630111,\n  \"child_peak_rss\": 1105516,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean\",\n      \"sha256\": \"6639ed4a969bee72a2eeff0e30e929885c4653797bfd7ef15d9e8a97bcb04e7b\",\n      \"bytes\": 14848\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean.private\",\n      \"sha256\": \"6370a419afc038d6671fdd0d25dfffde708a35ad5d3d1ca8277d74e98295adcd\",\n      \"bytes\": 76136\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.olean.server\",\n      \"sha256\": \"b47238ce81a1afb6ebc3bc12d9c00fe3fad9b7373d09c49aa8c264c8b34bbd54\",\n      \"bytes\": 1816\n    },\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteUltrafilterSupport.ir\",\n      \"sha256\": \"e71ceafdc9cd28fc3f29f31b0297721e5cb7e46831f4946d023f5a95bb1d660b\",\n      \"bytes\": 1832\n    }\n  ],\n  \"stdout_text\": \"'W868.UltrafilterSupport.coordRep_ofFun' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'W868.UltrafilterSupport.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 200\n}\n"}
+2026-12-09T22:49:23.6487328Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiniteChangeOddCover.olean W868Draft/FiniteChangeOddCover.lean
+2026-12-09T22:49:28.0403237Z 'W868.OddSupport.cover_of_finite_odd_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:28.3370114Z 
+2026-12-09T22:49:28.3383916Z W868_MODULE_RECEIPT {"module":"W868Draft.FiniteChangeOddCover","receipt_sha256":"e3ba0f69eec939817eb1c70c683e098a776400991f9204543a7adfb5a0bfc09f","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiniteChangeOddCover\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiniteChangeOddCover.lean\",\n    \"sha256\": \"422893b98e898920684e14825482d28065c0389c9d6a4c2581c4073dac2d701e\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiniteChangeOddCover.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.OddSupportCover\"\n  ],\n  \"expected_declarations\": [\n    \"W868.OddSupport.cover_of_finite_odd_disagreement\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.OddSupport.cover_of_finite_odd_disagreement\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiniteChangeOddCover.olean\",\n    \"W868Draft/FiniteChangeOddCover.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiniteChangeOddCover.olean\",\n    \"W868Draft/FiniteChangeOddCover.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiniteChangeOddCover.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:23.645514+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:28.335828+00:00\",\n  \"elapsed_seconds\": 4.690321,\n  \"stdout_sha256\": \"da94a707104a4533fd32126738e0707b97179345c1195dbb371c44e300b3556d\",\n  \"child_user_seconds\": 2.807804,\n  \"child_system_seconds\": 1.902272,\n  \"child_peak_rss\": 7570300,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiniteChangeOddCover.olean\",\n      \"sha256\": \"ff89e810cdd08a67f8f2a249fe9df447928dfaa274f431614c0c3600e3e69965\",\n      \"bytes\": 65192\n    }\n  ],\n  \"stdout_text\": \"'W868.OddSupport.cover_of_finite_odd_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 110\n}\n"}
+2026-12-09T22:49:28.3395541Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/ReducedOddSupport.olean W868Draft/ReducedOddSupport.lean
+2026-12-09T22:49:32.8466088Z 'W868.ReducedGraphs.reduced_odd_support_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:33.1446165Z 
+2026-12-09T22:49:33.1454466Z W868_MODULE_RECEIPT {"module":"W868Draft.ReducedOddSupport","receipt_sha256":"5d67b06a263da2409586170ffdfba96d80b8548e86eddf179dd8208dd2d53d65","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.ReducedOddSupport\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/ReducedOddSupport.lean\",\n    \"sha256\": \"5871482d8a959a719c5e1196635a4d0c763799724174af7819559f02fc9d454a\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/ReducedOddSupport.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.ReducedFiniteRetract\",\n    \"W868Draft.FiniteUltrafilterSupport\",\n    \"W868Draft.FiniteChangeOddCover\"\n  ],\n  \"expected_declarations\": [\n    \"W868.ReducedGraphs.reduced_odd_support_cover\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.ReducedGraphs.reduced_odd_support_cover\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedOddSupport.olean\",\n    \"W868Draft/ReducedOddSupport.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedOddSupport.olean\",\n    \"W868Draft/ReducedOddSupport.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-ReducedOddSupport.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:28.338589+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:33.143201+00:00\",\n  \"elapsed_seconds\": 4.804624,\n  \"stdout_sha256\": \"9353c647893358fd5467fae5884d8e762f5a38924bc40eab446c4d86db1c4b8d\",\n  \"child_user_seconds\": 2.878317,\n  \"child_system_seconds\": 1.945223,\n  \"child_peak_rss\": 7569276,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ReducedOddSupport.olean\",\n      \"sha256\": \"049361ab8bc9d8ee1fa665ba3e227d5f7f3b21a7030b01eaa6c7a579633f307f\",\n      \"bytes\": 95624\n    }\n  ],\n  \"stdout_text\": \"'W868.ReducedGraphs.reduced_odd_support_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 106\n}\n"}
+2026-12-09T22:49:33.1462958Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordProductCover.olean W868Draft/FiveWordProductCover.lean
+2026-12-09T22:49:37.5397665Z 'W868.FiveWordRamsey.product_countably_coverable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:37.8301246Z 
+2026-12-09T22:49:37.8314839Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordProductCover","receipt_sha256":"40af9f2d6f5ecf1ff9188a8db56d5215f10619da1e049dd20a349285fd0d5931","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordProductCover\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordProductCover.lean\",\n    \"sha256\": \"f9bd8097ff7fd0d8182a05a87b804d07c197d00d98585b33656e1f05a7fff863\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordProductCover.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordProductRetraction\",\n    \"W868Draft.ReducedOddSupport\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.product_countably_coverable\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.product_countably_coverable\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductCover.olean\",\n    \"W868Draft/FiveWordProductCover.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductCover.olean\",\n    \"W868Draft/FiveWordProductCover.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordProductCover.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:33.145513+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:37.828846+00:00\",\n  \"elapsed_seconds\": 4.683338,\n  \"stdout_sha256\": \"065c320c0b7468505ccd75fb597fb192525818e8d6c5cc02d2e05364d3bfe4ed\",\n  \"child_user_seconds\": 2.748698,\n  \"child_system_seconds\": 1.955858,\n  \"child_peak_rss\": 7568232,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordProductCover.olean\",\n      \"sha256\": \"e200c4f2c9fe1f810c08442aa8249ea8a2b0f968e9dae871e11856191e6b8a10\",\n      \"bytes\": 43552\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.product_countably_coverable' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 109\n}\n"}
+2026-12-09T22:49:37.8325340Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/ReducedCliqueFree.olean W868Draft/ReducedCliqueFree.lean
+2026-12-09T22:49:39.3421862Z 'W868.ReducedGraphs.reduced_cliqueFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:39.4587500Z 
+2026-12-09T22:49:39.4604544Z W868_MODULE_RECEIPT {"module":"W868Draft.ReducedCliqueFree","receipt_sha256":"e1c36146bd4eb204348ffefd78a684387a5bf2b60bbcafd2c5088e4bfa0717f8","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.ReducedCliqueFree\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/ReducedCliqueFree.lean\",\n    \"sha256\": \"87cf84b682555c9010a3b45b05f05e61e64a824e29d454d28202bcd2ca542535\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/ReducedCliqueFree.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.ReducedFiniteRetract\"\n  ],\n  \"expected_declarations\": [\n    \"W868.ReducedGraphs.reduced_cliqueFree\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.ReducedGraphs.reduced_cliqueFree\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedCliqueFree.olean\",\n    \"W868Draft/ReducedCliqueFree.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/ReducedCliqueFree.olean\",\n    \"W868Draft/ReducedCliqueFree.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-ReducedCliqueFree.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:37.831383+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:39.457581+00:00\",\n  \"elapsed_seconds\": 1.626199,\n  \"stdout_sha256\": \"3da8314bdf01eb54becdaba792c3fc20dad7173c7de5be8d279a72b27bae3011\",\n  \"child_user_seconds\": 0.934543,\n  \"child_system_seconds\": 0.712083,\n  \"child_peak_rss\": 1874152,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/ReducedCliqueFree.olean\",\n      \"sha256\": \"2f6fae57957b1bcb663c4d8d221abbe97b7d355d64deedf35a7ed237e50e7fba\",\n      \"bytes\": 36392\n    }\n  ],\n  \"stdout_text\": \"'W868.ReducedGraphs.reduced_cliqueFree' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 99\n}\n"}
+2026-12-09T22:49:39.4612242Z + lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 -Dexponentiation.threshold=1024 -o .lake/build/lib/lean/W868Draft/FiveWordProductGap.olean W868Draft/FiveWordProductGap.lean
+2026-12-09T22:49:43.8384443Z 'W868.FiveWordRamsey.unbounded_reduced_product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T22:49:43.8778265Z 
+2026-12-09T22:49:43.8786688Z W868_MODULE_RECEIPT {"module":"W868Draft.FiveWordProductGap","receipt_sha256":"1a38ca85aef99bac3ad50e74b5139418f8b427ae42497ba7237a1a181071c82e","receipt_json":"{\n  \"schema_version\": 1,\n  \"module\": \"W868Draft.FiveWordProductGap\",\n  \"source\": {\n    \"repository_path\": \"research/math-fleet/workers/w868/experiments/FiveWordProductGap.lean\",\n    \"sha256\": \"1444d3bffbc93991a12e9d485832768327e2599eac75faba9dd5347f98967467\",\n    \"source_commit\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\"\n  },\n  \"staged_source\": \"W868Draft/FiveWordProductGap.lean\",\n  \"git_head\": \"f2510931808de9e6f2a729a7f74ad28e0a814a6b\",\n  \"compiler\": {\n    \"version\": \"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\",\n    \"toolchain\": \"leanprover/lean4:v4.33.1\"\n  },\n  \"platform\": {\n    \"machine\": \"x86_64\",\n    \"system\": \"Linux\"\n  },\n  \"dependencies\": [\n    \"W868Draft.FiveWordProductCover\",\n    \"W868Draft.FiveWordSharpGap\",\n    \"W868Draft.ReducedCliqueFree\"\n  ],\n  \"expected_declarations\": [\n    \"W868.FiveWordRamsey.unbounded_reduced_product_gap\"\n  ],\n  \"allowed_axioms\": [\n    \"Classical.choice\",\n    \"Quot.sound\",\n    \"propext\"\n  ],\n  \"axioms\": {\n    \"W868.FiveWordRamsey.unbounded_reduced_product_gap\": [\n      \"propext\",\n      \"Classical.choice\",\n      \"Quot.sound\"\n    ]\n  },\n  \"passed\": true,\n  \"source_identical\": true,\n  \"status\": \"PASSED\",\n  \"failures\": [],\n  \"exit_code\": 0,\n  \"command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductGap.olean\",\n    \"W868Draft/FiveWordProductGap.lean\"\n  ],\n  \"planned_command\": [\n    \"lake\",\n    \"env\",\n    \"lean\",\n    \"-j1\",\n    \"-DautoImplicit=false\",\n    \"-DwarningAsError=true\",\n    \"-DmaxRecDepth=8192\",\n    \"-DmaxHeartbeats=4000000\",\n    \"-Dexponentiation.threshold=1024\",\n    \"-o\",\n    \".lake/build/lib/lean/W868Draft/FiveWordProductGap.olean\",\n    \"W868Draft/FiveWordProductGap.lean\"\n  ],\n  \"cwd\": \"/home/runner/work/math-work/math-work/formal\",\n  \"stdout_path\": \"/home/runner/work/math-work/math-work/receipts/W868Draft-FiveWordProductGap.stdout\",\n  \"mathlib_revision\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n  \"mathlib_lock_sha256\": \"1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03\",\n  \"mathlib_preflight_sha256\": \"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0\",\n  \"started_at\": \"2026-12-09T22:49:39.459591+00:00\",\n  \"finished_at\": \"2026-12-09T22:49:43.876346+00:00\",\n  \"elapsed_seconds\": 4.416774,\n  \"stdout_sha256\": \"9b66bdab53ae62f93199de4848016dc2caebfb6f57f90c834c92553d01f67e31\",\n  \"child_user_seconds\": 2.720336,\n  \"child_system_seconds\": 1.7129889999999999,\n  \"child_peak_rss\": 7565808,\n  \"child_peak_rss_unit\": \"KiB\",\n  \"resource_usage_scope\": \"Per-command child usage returned by os.wait4\",\n  \"compiled_artifacts\": [\n    {\n      \"path\": \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/W868Draft/FiveWordProductGap.olean\",\n      \"sha256\": \"ed2298045d61fee37fa9c9bc24c2dab6a4573fef596fe8d3003a58ac3d4a2bc7\",\n      \"bytes\": 36144\n    }\n  ],\n  \"stdout_text\": \"'W868.FiveWordRamsey.unbounded_reduced_product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"stdout_text_complete\": true,\n  \"stdout_bytes\": 111\n}\n"}
+2026-12-09T22:49:43.8795403Z 
+2026-12-09T22:49:43.8800069Z W868_SUMMARY {"git_head":"f2510931808de9e6f2a729a7f74ad28e0a814a6b","compiler":{"version":"info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","commit":"819816b2e0a3bf405af45ae5c7af2491d8f5bee6","toolchain":"leanprover/lean4:v4.33.1"},"platform":{"machine":"x86_64","system":"Linux"},"formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","canonical_base":"be5b6d61e14682a40aa8e21c5b95d52ea36823a4","mathlib_used":true,"mathlib_preflight_sha256":"6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0","manifest_sha256":"ebc8d447d612a85635e793cd9070d06c95a8fa58643274bd06e4a9e8df50b759","driver_sha256":"387ce620e9f59ab3f9e96a1b2e6d1007f8107cf458bea0a57fba0b449de3d441","passed":true,"expected_modules":23,"passed_modules":23,"expected_axiom_reports":32,"modules":{"W868Draft.CompactMinimalCorner":"PASSED","W868Draft.FiveWordUltrafilter":"PASSED","W868Draft.FiveWordFiniteGap":"PASSED","W868Draft.FiveWordGraphRamsey":"PASSED","W868Draft.FiveWordCayleyRamsey":"PASSED","W868Draft.OddSupportCover":"PASSED","W868Draft.FiveWordCayleyGraph":"PASSED","W868Draft.FiveWordSemantics":"PASSED","W868Draft.FiveWordCoordinateCore":"PASSED","W868Draft.FiveWordCoordinateBridge":"PASSED","W868Draft.FiveWordFrontier":"PASSED","W868Draft.FiveWordSymmetries":"PASSED","W868Draft.FiveWordCertificate":"PASSED","W868Draft.FiveWordSharpGap":"PASSED","W868Draft.FiveWordFiniteBox":"PASSED","W868Draft.ReducedFiniteRetract":"PASSED","W868Draft.FiveWordProductRetraction":"PASSED","W868Draft.FiniteUltrafilterSupport":"PASSED","W868Draft.FiniteChangeOddCover":"PASSED","W868Draft.ReducedOddSupport":"PASSED","W868Draft.FiveWordProductCover":"PASSED","W868Draft.ReducedCliqueFree":"PASSED","W868Draft.FiveWordProductGap":"PASSED"}}
+2026-12-09T22:49:43.9037413Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T22:49:43.9037822Z with:
+2026-12-09T22:49:43.9038104Z   name: w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1
+2026-12-09T22:49:43.9038494Z   path: receipts/
+recovery-bootstrap/
+
+2026-12-09T22:49:43.9038784Z   if-no-files-found: error
+2026-12-09T22:49:43.9039034Z   compression-level: 6
+2026-12-09T22:49:43.9039262Z   overwrite: false
+2026-12-09T22:49:43.9039485Z   include-hidden-files: false
+2026-12-09T22:49:43.9039729Z env:
+2026-12-09T22:49:43.9039983Z   UPSTREAM_BASE: be5b6d61e14682a40aa8e21c5b95d52ea36823a4
+2026-12-09T22:49:43.9040338Z   FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T22:49:43.9040686Z   MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-09T22:49:43.9040990Z ##[endgroup]
+2026-12-09T22:49:44.0433097Z (node:7058) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T22:49:44.0433920Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T22:49:44.0536451Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T22:49:44.0543327Z The least common ancestor is /home/runner/work/math-work/math-work. This will be the root directory of the artifact
+2026-12-09T22:49:44.0543925Z With the provided path, there will be 68 files uploaded
+2026-12-09T22:49:44.0544410Z Artifact name is valid!
+2026-12-09T22:49:44.0544657Z Root directory input is valid!
+2026-12-09T22:49:44.3394986Z Beginning upload of artifact content to blob storage
+2026-12-09T22:49:44.3975249Z (node:7058) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T22:49:44.6188904Z Uploaded bytes 79716
+2026-12-09T22:49:44.6602047Z Finished uploading artifact content to blob storage!
+2026-12-09T22:49:44.6602934Z SHA256 digest of uploaded artifact zip is f756c7da254b72f2ce7262cdeed00dc955c265473af65a6c623e52bbf6445c45
+2026-12-09T22:49:44.6604165Z Finalizing artifact upload
+2026-12-09T22:49:45.0022583Z Artifact w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1.zip successfully finalized. Artifact ID 16342619021
+2026-12-09T22:49:45.0023669Z Artifact w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1 has been successfully uploaded! Final size is 79716 bytes. Artifact ID is 16342619021
+2026-12-09T22:49:45.0028367Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48411862706/artifacts/16342619021
+2026-12-09T22:49:45.0247165Z Post job cleanup.
+2026-12-09T22:49:45.0915158Z [command]/usr/bin/git version
+2026-12-09T22:49:45.0950667Z git version 2.56.1
+2026-12-09T22:49:45.0976647Z Temporarily overriding HOME='/home/runner/work/_temp/b6940cff-8982-4ead-9f2e-94a4abe84beb' before making global git config changes
+2026-12-09T22:49:45.0977461Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:49:45.0980438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-09T22:49:45.1018138Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:49:45.1053289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:49:45.1286363Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:49:45.1324381Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:49:45.1553116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:49:45.1619263Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:49:45.1970774Z Post job cleanup.
+2026-12-09T22:49:45.2650523Z [command]/usr/bin/git version
+2026-12-09T22:49:45.2686875Z git version 2.56.1
+2026-12-09T22:49:45.2712519Z Temporarily overriding HOME='/home/runner/work/_temp/271238b7-ac12-44da-af5a-cb2603e18763' before making global git config changes
+2026-12-09T22:49:45.2713289Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:49:45.2716862Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-09T22:49:45.2756750Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:49:45.2791505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:49:45.3121986Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:49:45.3156867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:49:45.3485260Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:49:45.3520756Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:49:45.3989542Z Post job cleanup.
+2026-12-09T22:49:45.4652829Z [command]/usr/bin/git version
+2026-12-09T22:49:45.4688287Z git version 2.56.1
+2026-12-09T22:49:45.4714925Z Temporarily overriding HOME='/home/runner/work/_temp/2d2ad2dd-9bc6-4407-962a-271e7d8f4c49' before making global git config changes
+2026-12-09T22:49:45.4716008Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T22:49:45.4719251Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-09T22:49:45.4755917Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T22:49:45.4787957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T22:49:45.5016042Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T22:49:45.5048172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T22:49:45.5274250Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T22:49:45.5307162Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T22:49:45.5702992Z Cleaning up orphan processes
+2026-12-09T22:49:45.5994449Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

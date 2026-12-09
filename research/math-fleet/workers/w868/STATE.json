@@ -13,7 +13,7 @@
   "source_check": {
     "live_agents": 0,
     "signed_queue_earliest": null,
-    "canonical_proof_file": "absent at e84555acd2eb8902b5d93558c979fb408928303e",
+    "canonical_proof_file": "absent at 8971907972ad0cdde60f6045f0e6e6964c344fee",
     "open_related_pull_requests": [
       192800,
       197982
@@ -22,7 +22,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-09T21:38:42Z",
+    "updated_at": "2026-12-09T22:50:00Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -267,7 +267,81 @@
       "finite_box_commit": "d79a9b1155aa0767e9acdc47b03d9aadd546c12f",
       "complete_theorem": "W868.FiveWordRamsey.sharp_palette_gap",
       "complete_axiom_audits": 21,
-      "complete_pinned_replay": false
+      "complete_pinned_replay": true,
+      "pinned_replay": {
+        "run": 48411862706,
+        "job": 148689351638,
+        "status": "completed",
+        "conclusion": "success",
+        "summary": {
+          "git_head": "f2510931808de9e6f2a729a7f74ad28e0a814a6b",
+          "compiler": {
+            "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+            "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+            "toolchain": "leanprover/lean4:v4.33.1"
+          },
+          "platform": {
+            "machine": "x86_64",
+            "system": "Linux"
+          },
+          "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "canonical_base": "be5b6d61e14682a40aa8e21c5b95d52ea36823a4",
+          "mathlib_used": true,
+          "mathlib_preflight_sha256": "6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0",
+          "manifest_sha256": "ebc8d447d612a85635e793cd9070d06c95a8fa58643274bd06e4a9e8df50b759",
+          "driver_sha256": "387ce620e9f59ab3f9e96a1b2e6d1007f8107cf458bea0a57fba0b449de3d441",
+          "passed": true,
+          "expected_modules": 23,
+          "passed_modules": 23,
+          "expected_axiom_reports": 32,
+          "modules": {
+            "W868Draft.CompactMinimalCorner": "PASSED",
+            "W868Draft.FiveWordUltrafilter": "PASSED",
+            "W868Draft.FiveWordFiniteGap": "PASSED",
+            "W868Draft.FiveWordGraphRamsey": "PASSED",
+            "W868Draft.FiveWordCayleyRamsey": "PASSED",
+            "W868Draft.OddSupportCover": "PASSED",
+            "W868Draft.FiveWordCayleyGraph": "PASSED",
+            "W868Draft.FiveWordSemantics": "PASSED",
+            "W868Draft.FiveWordCoordinateCore": "PASSED",
+            "W868Draft.FiveWordCoordinateBridge": "PASSED",
+            "W868Draft.FiveWordFrontier": "PASSED",
+            "W868Draft.FiveWordSymmetries": "PASSED",
+            "W868Draft.FiveWordCertificate": "PASSED",
+            "W868Draft.FiveWordSharpGap": "PASSED",
+            "W868Draft.FiveWordFiniteBox": "PASSED",
+            "W868Draft.ReducedFiniteRetract": "PASSED",
+            "W868Draft.FiveWordProductRetraction": "PASSED",
+            "W868Draft.FiniteUltrafilterSupport": "PASSED",
+            "W868Draft.FiniteChangeOddCover": "PASSED",
+            "W868Draft.ReducedOddSupport": "PASSED",
+            "W868Draft.FiveWordProductCover": "PASSED",
+            "W868Draft.ReducedCliqueFree": "PASSED",
+            "W868Draft.FiveWordProductGap": "PASSED"
+          }
+        },
+        "artifacts": [
+          {
+            "id": 16342619021,
+            "name": "w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1",
+            "digest": "sha256:f756c7da254b72f2ce7262cdeed00dc955c265473af65a6c623e52bbf6445c45",
+            "size_in_bytes": 79716,
+            "expired": false
+          }
+        ],
+        "passed_axiom_reports": 32,
+        "receipt_count": 23,
+        "hash_audit": {
+          "raw_log_sha256": "049be3ddf401460055efeeb31250feb5ff23ab5c6413c24e11a841dbdd1ddd38",
+          "receipt_matches": 23,
+          "stdout_matches": 23,
+          "stdout_unavailable": 0,
+          "mismatches": 0
+        },
+        "scope": "All five-word and reduced-product supporting modules; not Erdős 595 root. Artifact archive not independently extracted.",
+        "raw_log_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-148689351638.log",
+        "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-48411862706-extracted.json"
+      }
     },
     "finite_nine_cover": {
       "conditional_source": "bd64c0e8f4fd96ce4cd3eee292d073bd4c146509",
@@ -6686,7 +6760,12 @@
       "regression_path": "research/lefttosolve/Erdos595.erdos_595/w868/protected_set_cover_check.js",
       "status": "WRITTEN_ZFC_NOT_FORMALIZED",
       "root_verified": false,
-      "independent_review": false,
+      "independent_review": {
+        "commit": "05a007d6c511659039aa898a7af40016d5ef5bb5",
+        "path": "cleanup/w868-protected-set-cover-review-20261209/README.md",
+        "blob": "ccc6a0d9f456f89ccab9bf44cdc937f347da0a61",
+        "result": "All five steps pass; independent 8232 rank checks over GF(2), GF(3), GF(5), exact counts, sharp harmonic greedy, unbounded fractional LP gap, bounded-degree vertex-cover embedding."
+      },
       "result": "Every set system with nonempty finite membership rows is exactly realized as protected-edge top-homology deletion in a three-partite graph (identity lift), simultaneously over every field and at arbitrary cardinalities. Residual cycles have basis indexed by uncovered rows. Graph always has a two-layer triangle-free cover, so this is a limitation of rank-cover complexity as an approach to the original.",
       "regression": {
         "instances": 343,
@@ -6848,6 +6927,248 @@
         }
       },
       "limitations": "New graph realization not Lean-verified or independently reviewed. Repaired replay not yet passed. Signed priority, canonical catalogue binding, full historical reconciliation, native ZIP extraction and independent hash recomputation, final finite graph composition outstanding. No new original claim or PR."
+    },
+    "relative_host_suspension_implantation": {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/RelativeHostSuspensionImplantation.md",
+      "commit": "fd484616c9ce7a505c1c4b89abfe6327cd985b41",
+      "blob": "87c04783eeedc762c3dc02179d20b4a6bb1e2125",
+      "regression_path": "research/lefttosolve/Erdos595.erdos_595/w868/relative_host_suspension_check.js",
+      "status": "WRITTEN_ZFC_NOT_FORMALIZED",
+      "root_verified": false,
+      "independent_review": false,
+      "result": "Arbitrary actual host edges, even with shared endpoints and existing triangles, realize exact relative deletion set systems over every field and arbitrary cardinalities. Induced host, no new K4, new edges covered by two bipartite layers; residual old kernel plus direct sum of surviving private sphere cycles. Exact counts 21m+2 private vertices, 68m private edges, 46m new faces.",
+      "regression": {
+        "instances": 294,
+        "triangleChecks": 46907,
+        "deletions": 2352,
+        "rankChecks": 7056,
+        "fields": [
+          2,
+          3,
+          5
+        ],
+        "failures": 0
+      }
+    },
+    "native_fiveword_final_recovery": {
+      "run": 48411862706,
+      "job": 148689351638,
+      "status": "completed",
+      "conclusion": "success",
+      "summary": {
+        "git_head": "f2510931808de9e6f2a729a7f74ad28e0a814a6b",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Linux"
+        },
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "canonical_base": "be5b6d61e14682a40aa8e21c5b95d52ea36823a4",
+        "mathlib_used": true,
+        "mathlib_preflight_sha256": "6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0",
+        "manifest_sha256": "ebc8d447d612a85635e793cd9070d06c95a8fa58643274bd06e4a9e8df50b759",
+        "driver_sha256": "387ce620e9f59ab3f9e96a1b2e6d1007f8107cf458bea0a57fba0b449de3d441",
+        "passed": true,
+        "expected_modules": 23,
+        "passed_modules": 23,
+        "expected_axiom_reports": 32,
+        "modules": {
+          "W868Draft.CompactMinimalCorner": "PASSED",
+          "W868Draft.FiveWordUltrafilter": "PASSED",
+          "W868Draft.FiveWordFiniteGap": "PASSED",
+          "W868Draft.FiveWordGraphRamsey": "PASSED",
+          "W868Draft.FiveWordCayleyRamsey": "PASSED",
+          "W868Draft.OddSupportCover": "PASSED",
+          "W868Draft.FiveWordCayleyGraph": "PASSED",
+          "W868Draft.FiveWordSemantics": "PASSED",
+          "W868Draft.FiveWordCoordinateCore": "PASSED",
+          "W868Draft.FiveWordCoordinateBridge": "PASSED",
+          "W868Draft.FiveWordFrontier": "PASSED",
+          "W868Draft.FiveWordSymmetries": "PASSED",
+          "W868Draft.FiveWordCertificate": "PASSED",
+          "W868Draft.FiveWordSharpGap": "PASSED",
+          "W868Draft.FiveWordFiniteBox": "PASSED",
+          "W868Draft.ReducedFiniteRetract": "PASSED",
+          "W868Draft.FiveWordProductRetraction": "PASSED",
+          "W868Draft.FiniteUltrafilterSupport": "PASSED",
+          "W868Draft.FiniteChangeOddCover": "PASSED",
+          "W868Draft.ReducedOddSupport": "PASSED",
+          "W868Draft.FiveWordProductCover": "PASSED",
+          "W868Draft.ReducedCliqueFree": "PASSED",
+          "W868Draft.FiveWordProductGap": "PASSED"
+        }
+      },
+      "artifacts": [
+        {
+          "id": 16342619021,
+          "name": "w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1",
+          "digest": "sha256:f756c7da254b72f2ce7262cdeed00dc955c265473af65a6c623e52bbf6445c45",
+          "size_in_bytes": 79716,
+          "expired": false
+        }
+      ],
+      "passed_axiom_reports": 32,
+      "receipt_count": 23,
+      "hash_audit": {
+        "raw_log_sha256": "049be3ddf401460055efeeb31250feb5ff23ab5c6413c24e11a841dbdd1ddd38",
+        "receipt_matches": 23,
+        "stdout_matches": 23,
+        "stdout_unavailable": 0,
+        "mismatches": 0
+      },
+      "scope": "All five-word and reduced-product supporting modules; not Erdős 595 root. Artifact archive not independently extracted.",
+      "raw_log_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-148689351638.log",
+      "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-48411862706-extracted.json"
+    },
+    "latest_reconciliation_2250_dec9": {
+      "observed_at": "2026-12-09T22:50:00Z",
+      "canonical_main": "8971907972ad0cdde60f6045f0e6e6964c344fee",
+      "root_path": "proofs/Erdos595.erdos_595.lean",
+      "root_fetch": "HTTP 404 at immutable main",
+      "root_site": "open $250 exact positive existence; 0 site agents",
+      "root_verified": false,
+      "pins": {
+        "source": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "source_blob": "f3ba298fc9ad2a2d8d0d1f767e5449d574627ca8",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "checker": "HTTP 429; not reconfirmed"
+      },
+      "prs": [
+        {
+          "number": 193210,
+          "state": "open",
+          "head": "bd332363295700b0587aa050c96aaf824f571b6c",
+          "comments": 2,
+          "requested_fix": false
+        },
+        {
+          "number": 218838,
+          "state": "open",
+          "head": "6697433655b00e19ac62dab515badeaa2d43c37c",
+          "requested_fix": false
+        },
+        {
+          "number": 192800,
+          "state": "open",
+          "head": "ef6a314f451d110b08cb416efbdb694c3b6366ae"
+        },
+        {
+          "number": 197982,
+          "state": "open",
+          "head": "b25858470a12c69e56db93998155654f152e576d"
+        }
+      ],
+      "older_landing": {
+        "number": 181461,
+        "merge": "3d8e9df4de6578927273c91421ae4f3708ba98b1",
+        "ancestry": "ahead, behind_by=0",
+        "submitted_and_main_blob": "dd185cc9691c97be4c09e206542f18eb81a0cb8d",
+        "merge_blob": "HTTP 429; not confirmed"
+      },
+      "public_credit": {
+        "url": "https://lefttosolve.com/a/tharunekam",
+        "live": "unavailable; search result dated December 1 stale",
+        "prior_highest_verified_points": 734,
+        "prior_highest_verified_proofs": 151,
+        "note": "No additional or lost credit asserted."
+      },
+      "signed_priority": "endpoint inaccessible",
+      "lease": {
+        "commit": "537bfd460bd16e9420d7b6d10f3a275f66bbe9d9",
+        "expires_at": "2026-12-10T00:14:57Z",
+        "other_tasks_readback_identical": true
+      },
+      "native_runs": [
+        {
+          "run": 48411862706,
+          "job": 148689351638,
+          "status": "completed",
+          "conclusion": "success",
+          "summary": {
+            "git_head": "f2510931808de9e6f2a729a7f74ad28e0a814a6b",
+            "compiler": {
+              "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+              "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+              "toolchain": "leanprover/lean4:v4.33.1"
+            },
+            "platform": {
+              "machine": "x86_64",
+              "system": "Linux"
+            },
+            "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "canonical_base": "be5b6d61e14682a40aa8e21c5b95d52ea36823a4",
+            "mathlib_used": true,
+            "mathlib_preflight_sha256": "6f1a468a120f9af3b7fad26b00b07bd2d98d169e7b135dcdda11c615036362e0",
+            "manifest_sha256": "ebc8d447d612a85635e793cd9070d06c95a8fa58643274bd06e4a9e8df50b759",
+            "driver_sha256": "387ce620e9f59ab3f9e96a1b2e6d1007f8107cf458bea0a57fba0b449de3d441",
+            "passed": true,
+            "expected_modules": 23,
+            "passed_modules": 23,
+            "expected_axiom_reports": 32,
+            "modules": {
+              "W868Draft.CompactMinimalCorner": "PASSED",
+              "W868Draft.FiveWordUltrafilter": "PASSED",
+              "W868Draft.FiveWordFiniteGap": "PASSED",
+              "W868Draft.FiveWordGraphRamsey": "PASSED",
+              "W868Draft.FiveWordCayleyRamsey": "PASSED",
+              "W868Draft.OddSupportCover": "PASSED",
+              "W868Draft.FiveWordCayleyGraph": "PASSED",
+              "W868Draft.FiveWordSemantics": "PASSED",
+              "W868Draft.FiveWordCoordinateCore": "PASSED",
+              "W868Draft.FiveWordCoordinateBridge": "PASSED",
+              "W868Draft.FiveWordFrontier": "PASSED",
+              "W868Draft.FiveWordSymmetries": "PASSED",
+              "W868Draft.FiveWordCertificate": "PASSED",
+              "W868Draft.FiveWordSharpGap": "PASSED",
+              "W868Draft.FiveWordFiniteBox": "PASSED",
+              "W868Draft.ReducedFiniteRetract": "PASSED",
+              "W868Draft.FiveWordProductRetraction": "PASSED",
+              "W868Draft.FiniteUltrafilterSupport": "PASSED",
+              "W868Draft.FiniteChangeOddCover": "PASSED",
+              "W868Draft.ReducedOddSupport": "PASSED",
+              "W868Draft.FiveWordProductCover": "PASSED",
+              "W868Draft.ReducedCliqueFree": "PASSED",
+              "W868Draft.FiveWordProductGap": "PASSED"
+            }
+          },
+          "artifacts": [
+            {
+              "id": 16342619021,
+              "name": "w868-erdos595-f2510931808de9e6f2a729a7f74ad28e0a814a6b-1",
+              "digest": "sha256:f756c7da254b72f2ce7262cdeed00dc955c265473af65a6c623e52bbf6445c45",
+              "size_in_bytes": 79716,
+              "expired": false
+            }
+          ],
+          "passed_axiom_reports": 32,
+          "receipt_count": 23,
+          "hash_audit": {
+            "raw_log_sha256": "049be3ddf401460055efeeb31250feb5ff23ab5c6413c24e11a841dbdd1ddd38",
+            "receipt_matches": 23,
+            "stdout_matches": 23,
+            "stdout_unavailable": 0,
+            "mismatches": 0
+          },
+          "scope": "All five-word and reduced-product supporting modules; not Erdős 595 root. Artifact archive not independently extracted.",
+          "raw_log_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-148689351638.log",
+          "receipt_path": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-48411862706-extracted.json"
+        },
+        {
+          "run": 48122369359,
+          "job": 147676124974,
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "numerical catalogue join only"
+        }
+      ],
+      "limitations": "No new root proof or formal verification of relative implantation; independent review pending. Checker, canonical catalogue binding, merge blob and full historical reconciliation unavailable or incomplete. Signed priority and current credit unavailable. No local Lean executor. ZIP not independently extracted. Final finite graph composition not completed.",
+      "receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/reconciliation-20261209T2250Z.json"
     }
   },
   "upstream_submission": null
