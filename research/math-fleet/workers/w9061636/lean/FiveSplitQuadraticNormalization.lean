@@ -18,7 +18,7 @@ theorem quadratic_power_basis_discriminant
     (B : PowerBasis K L) (dimension : B.dim = 2) (b c : K)
     (minimal : minpoly K B.gen = X ^ 2 + C b * X + C c) :
     Algebra.discr K B.basis = b ^ 2 - 4 * c := by
-  letI : Module.Finite K L := B.finite
+  have : Module.Finite K L := B.finite
   have degree : (minpoly K B.gen).natDegree = 2 :=
     B.natDegree_minpoly.trans dimension
   have next : (minpoly K B.gen).nextCoeff = b := by

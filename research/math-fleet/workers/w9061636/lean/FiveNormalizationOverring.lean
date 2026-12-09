@@ -13,8 +13,8 @@ theorem integral_of_regular_projection
     (compatible : (integralClosure A L).val.toRingHom.comp target = algebraMap T L)
     {z : L} (integral : IsIntegral T z) :
     IsIntegral A z := by
-  letI : Algebra T (integralClosure A L) := target.toAlgebra
-  haveI : IsScalarTower T (integralClosure A L) L := by
+  let : Algebra T (integralClosure A L) := target.toAlgebra
+  have : IsScalarTower T (integralClosure A L) L := by
     refine ⟨?_⟩
     intro t d x
     change ((target t : L) * (d : L)) * x =

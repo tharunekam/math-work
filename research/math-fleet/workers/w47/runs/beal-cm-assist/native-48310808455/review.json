@@ -1,0 +1,18 @@
+{
+  "run_id": 48310808455,
+  "job_id": 148327137635,
+  "source_commit": "df738d0c53d29ce7d16c573d5b0a74efff3750ab",
+  "whole_module_accepted": false,
+  "core_integral_closure_identity_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "direct_causes": [
+    "The minpoly equivalence requires the actual torsion-free R-module instance on L.",
+    "Strict style linter prefers a local class hypothesis in a propositional proof.",
+    "The generic discriminant inclusion proof obtains the domain property from its fraction-ring assumptions, so the explicitly declared IsDomain R instance is unused there."
+  ],
+  "repair": "Derive Module.IsTorsionFree R L through the existing faithful fraction-field scalar tower, scope the domain instance only where used, and retain the exact integral-closure/evaluation conclusions.",
+  "additional_source": "The current combined replay also includes actual split fibre ideal factorization, denominator units and the injective map from the target normalization."
+}
