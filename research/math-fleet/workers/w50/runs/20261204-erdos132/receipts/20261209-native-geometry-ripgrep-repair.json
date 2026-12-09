@@ -1,0 +1,89 @@
+{
+  "recordedAtUtc": "2026-12-09T11:03:54.827Z",
+  "runs": [
+    {
+      "id": 48127947960,
+      "name": "W50 rotating-triangle two-fresh sector",
+      "path": ".github/workflows/w50-triangle-two-fresh.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "source": "d277b546f07a23faa62e9a342d649b06128fcea9",
+      "jobs": [
+        {
+          "id": 147695986712,
+          "name": "exact",
+          "status": "completed",
+          "conclusion": "success",
+          "completed": "2026-12-09T10:48:16Z"
+        },
+        {
+          "id": 147695987354,
+          "name": "geometry",
+          "status": "completed",
+          "conclusion": "failure",
+          "completed": "2026-12-09T10:52:45Z"
+        }
+      ]
+    },
+    {
+      "id": 48132053629,
+      "name": "W50 seven-chord three-antipodal-pair host",
+      "path": ".github/workflows/w50-three-antipodal-pairs.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "source": "ac7cb9be66b771f7ed13f851a07f073c377723a8",
+      "jobs": [
+        {
+          "id": 147710533255,
+          "name": "geometry",
+          "status": "completed",
+          "conclusion": "failure",
+          "completed": "2026-12-09T10:55:10Z"
+        },
+        {
+          "id": 147710533953,
+          "name": "exact",
+          "status": "completed",
+          "conclusion": "success",
+          "completed": "2026-12-09T10:56:45Z"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "job": 147695987354,
+      "exitStatus": 127,
+      "diagnostic": "rg: command not found",
+      "failedCommand": "rg -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt",
+      "output": "2026-12-09T10:52:31.6656717Z ##[endgroup]\n2026-12-09T10:52:31.6799869Z ../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK\n2026-12-09T10:52:31.6892517Z info: downloading installer\n2026-12-09T10:52:32.2879632Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\n2026-12-09T10:52:36.6373582Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\n2026-12-09T10:52:41.5485754Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n2026-12-09T10:52:41.5503008Z /home/runner/work/_temp/260c3fed-9ff0-40ae-9149-c8e3267e4777.sh: line 15: rg: command not found\n2026-12-09T10:52:41.5520093Z ##[error]Process completed with exit code 127.",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "sourceCompilationReached": false
+    },
+    {
+      "job": 147710533255,
+      "exitStatus": 127,
+      "diagnostic": "rg: command not found",
+      "failedCommand": "rg -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt",
+      "output": "2026-12-09T10:54:56.5946596Z ##[endgroup]\n2026-12-09T10:54:56.6097685Z ../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK\n2026-12-09T10:54:56.6190347Z info: downloading installer\n2026-12-09T10:54:57.5606779Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\n2026-12-09T10:55:00.9424184Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\n2026-12-09T10:55:05.8534002Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n2026-12-09T10:55:05.8552155Z /home/runner/work/_temp/8e627d88-ce53-4974-8e1c-3230493fd5c9.sh: line 15: rg: command not found\n2026-12-09T10:55:05.8566641Z ##[error]Process completed with exit code 127.",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "sourceCompilationReached": false
+    }
+  ],
+  "repair": {
+    "change": "Use the installed grep command for the exact compiler commit check.",
+    "workflows": [
+      {
+        "path": ".github/workflows/w50-triangle-two-fresh.yml",
+        "commit": "1733301f4541e1c659b55e093852243b3ec05539",
+        "blob": "480b1659f005b0a46529ce1002ded76aa650d075"
+      },
+      {
+        "path": ".github/workflows/w50-three-antipodal-pairs.yml",
+        "commit": "01bdc51eca0dfe3600a395388f765952e6b046a6",
+        "blob": "64b4a018023f87b42f7a98782ef90201b2d0395e"
+      }
+    ]
+  },
+  "nativeArithmetic": "Both exact arithmetic jobs passed. Native Lean source compilation remains pending in the corrected successors."
+}
