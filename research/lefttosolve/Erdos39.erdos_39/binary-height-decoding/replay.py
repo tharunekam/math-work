@@ -37,7 +37,12 @@ with ZipFile(artifact) as archive:
         assert sha256(source).hexdigest() == receipt["source_sha256"]
 weighted = (here/"sources/E39WeightedDeletion.lean").read_bytes()
 assert sha1(b"blob "+str(len(weighted)).encode()+b"\0"+weighted).hexdigest()=="1c4cba2d895fb210d992a046cf58b7825a012c4f"
-modules = set(official["modules"]) | {"E39WeightedDeletion"}
+extra = {"E39WeightedDeletion": json.loads((here/"weighted-deletion-receipt.json").read_text())}
+for name in ["E39GapDeletion", "E39RowGap"]:
+    source = (here/"sources"/(name+".lean")).read_bytes()
+    extra[name] = json.loads((here/(name+"-receipt.json")).read_text())
+    assert sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest() == extra[name]["source_blob"]
+modules = set(official["modules"]) | set(extra)
 graph = {}
 for name in sorted(modules):
     src = here/"sources"/(name+".lean")
@@ -59,9 +64,9 @@ for name in TopologicalSorter(graph).static_order():
         match = re.search(r"depends on axioms: \[([^\]]*)\]",msg["data"])
         assert "does not depend on any axioms" in msg["data"] or (match and set(match[1].split(", ")) <= allowed), msg
     reports[name] = [msg["data"] for msg in messages]
-    original = official["modules"].get(name) or json.loads((here/"weighted-deletion-receipt.json").read_text())
+    original = official["modules"].get(name) or extra[name]
     expected = [json.loads(line)["data"] for line in original["stdout"].splitlines()]
     assert reports[name] == expected, name
-assert sum(map(len,reports.values())) == 21
+assert sum(map(len,reports.values())) == 24
 (out/"axioms.json").write_text(json.dumps(reports,indent=2)+"\n")
-print("12 modules and 21 axiom reports verified")
+print("14 modules and 24 axiom reports verified")

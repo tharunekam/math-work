@@ -23,3 +23,9 @@ python replay.py /path/to/lean-4.33.1-linux/bin/lean evidence
 The script verifies the original archive and each of its members, compiles the twelve modules from source in dependency order, and compares all 21 axiom reports with the original receipts. The output directory contains every command, compiler stream and exit code.
 
 [Original eleven-module kernel run](https://github.com/tharunekam/math-work/actions/runs/48163042582) · [Weighted deletion source and Linux receipts](https://github.com/tharunekam/math-work/commit/1e880938fddb7db965510f0eeff1574980998f33) · [Erdős 39 research record](https://github.com/tharunekam/math-work/pull/589)
+
+## The 96-bit deletion bound
+
+At heights whose deletion exponent grows by at least $g$ bits, `E39GapDeletion.geometric_gap` proves $(2^g-1)S_K+C \le C2^{b(K)+g}$ for the actual finite sum of charges. Here $C$ is the per-height coefficient and charges vanish below the first active height. For the ninety-six-bit schedule the multiplicative loss relative to the terminal allowance is at most $2^{96}/(2^{96}-1)$.
+
+`E39RowGap.total_at_gap96` applies the inequality to the actual length of the concatenated lists of deletion records. `total_with_linear_factor` permits a separate bound $c(k+1)2^{b(k)}$ at each height and uses the terminal coefficient $c(K+1)$ just once in the result. The two new source files and their three declaration checks extend the replay to fourteen modules and twenty-four axiom reports.
