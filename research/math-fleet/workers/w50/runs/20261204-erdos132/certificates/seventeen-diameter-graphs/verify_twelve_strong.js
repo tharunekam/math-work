@@ -3,11 +3,11 @@ const radial=({m,w,seed},degree=true)=>{const pairs=[],id=Array.from({length:m},
 
 const ordinal=(bits,cap,base)=>{const table=new Uint8Array(262144);for(let i=0;i<bits.length;i++){const nib=parseInt(bits[i],16);for(let k=0;k<4;k++)table[4*i+k]=(nib>>k)&1}const counts=Array.from({length:256},(_,j)=>{let n=0;for(;j;j&=j-1)n++;return n});const memo=new Map(),quads={};return function grade(arg){const m=arg.m;if(!quads[m]){let id=Array.from({length:m},()=>Array(m)),off=0;for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)id[i][j]=off++;quads[m]=[];for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)for(let c=b+1;c<m;c++)for(let d=c+1;d<m;d++)quads[m].push([id[a][b],id[a][c],id[a][d],id[b][c],id[b][d],id[c][d]])}let seed=arg.seed;for(;;){const src=base({...arg,seed});if(!src.ok)return src;const dom=src.domains;let changed=false;for(const q of quads[m]){const masks=q.map(i=>dom[i]);let size=1,key=0;for(const v of masks){size*=counts[v];key=256*key+v}if(size>cap)continue;let supp=memo.get(key);if(supp===undefined){supp=[0,0,0,0,0,0];const pick=[0,0,0,0,0,0];const rec=(k,pattern)=>{if(k===6){if(table[pattern])for(let i=0;i<6;i++)supp[i]|=pick[i];return}for(let v=masks[k];v;v&=v-1){const t=v&-v;pick[k]=t;rec(k+1,pattern|((31-Math.clz32(t))<<(3*k)))}};rec(0,0);if(memo.size<400000)memo.set(key,supp)}if(!supp[0])return {ok:false,rule:'ordinal-quad'};for(let j=0;j<6;j++)if(supp[j]!==masks[j]){changed=true;dom[q[j]]=supp[j]}}if(!changed)return src;seed=dom}}};
 
-const perimeter=(C)=>{const triples=[],small=new Map();for(let a=0;a<8;a++)for(let b=a;b<8;b++)for(let c=b;c<8;c++){triples.push([a,b,c]);if(c<6)small.set(a*64+b*8+c,small.size)}
+const perimeter=(C,D=1)=>{const triples=[],small=new Map();for(let a=0;a<8;a++)for(let b=a;b<8;b++)for(let c=b;c<8;c++){triples.push([a,b,c]);if(c<6)small.set(a*64+b*8+c,small.size)}
  const source=Array.from({length:8},(_,i)=>{const v=[];
- if(i===0){for(let j=0;j<6;j++){v.push([j,1,1,2],[j,1,0,1])}}
+ if(i===0){for(let j=0;j<6;j++){v.push([j,1,1,D+1],[j,1,0,D])}}
  else if(i===7){for(let j=0;j<6;j++){v.push([j,1,1,C+1],[j,0,1,C])}}
- else v.push([i-1,1,1,C-1],[i-1,1,0,C],[i-1,0,1,C],[i-1,0,0,C]);return v});
+ else v.push([i-1,1,1,C*D-1],[i-1,1,0,C*D],[i-1,0,1,C*D],[i-1,0,0,C*D]);return v});
  const basis=triples.map(([a,b,c])=>{const M=new Map();for(const x of source[a])for(const y of source[b])for(const z of source[c]){const h=[x[0],y[0],z[0]].sort((j,k)=>j-k),idx=16*small.get(64*h[0]+8*h[1]+h[2])+4*(x[1]+y[1]+z[1])+x[2]+y[2]+z[2];M.set(idx,(M.get(idx)||0)+x[3]*y[3]*z[3])}return [...M]});
  return row=>{const v=new Float64Array(896);for(let i=0;i<120;i++)if(row[i])for(const [j,c] of basis[i])v[j]+=row[i]*c;let hi=false,lo=false;for(const a of v){if(a>0)hi=true;if(a<0)lo=true;if(hi&&lo)return false}return hi!==lo};
 };
@@ -101,7 +101,7 @@ function circlePtolemyCheck(m,dom,cc,cache){
  }
  return null;
 }
-function makeDistanceInequalityTest() {
+function makeDistanceInequalityTest(ratio=[99,70]) {
   const palettes = new Map(), orbitEdges = new Map(), other = new Map();
   const gcd = (a,b) => b ? gcd(b,a%b) : Math.abs(a);
   const primitive = a => {const g=a.reduce(gcd,0);return g ? a.map(x=>x/g) : a;};
@@ -156,7 +156,7 @@ function makeDistanceInequalityTest() {
       other.set(m,{tris,cycles});}
     const {tris,cycles}=other.get(m);
     for(const [x,y,z] of tris)for(const [a,b,c] of [[x,y,z],[x,z,y],[y,z,x]])facets.add(row(hi[a],hi[b],lo[c],0));
-    facets.add([29,29,29,29,29,29,29,-70]); // 70 D < 99 L7
+    facets.add(Array.from({length:8},(_,j)=>(j<7?ratio[0]:0)-ratio[1]));
     for(const {sides,edges} of cycles){
       let M=0;for(const e of edges)M=Math.max(M,hi[e]);
       facets.add(Array.from({length:8},(_,j)=>22*(M>j)-7*sides.reduce((a,e)=>a+(lo[e]>j),0)));
@@ -241,7 +241,7 @@ function strengthenedTwelve(roots,bits,limit,frameCap=0){
   }
   return records;
 }
-module.exports={radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,circlePtolemyCheck};
+module.exports={makeDistanceInequalityTest,radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,circlePtolemyCheck};
 if(require.main===module){
 const fs=require("node:fs");
 const [offset=0,shards=1,limit=3000]=process.argv.slice(2,5).map(Number);

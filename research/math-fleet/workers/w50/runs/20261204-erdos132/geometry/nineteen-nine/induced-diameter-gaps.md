@@ -1,0 +1,9 @@
+# Large distances from an induced matching of diameter segments
+
+Suppose s≥2 diameter segments of common length D have disjoint endpoints and that the only diameters among those 2s endpoints are the s selected pairs. Write L for the second-largest distinct distance of the full board. Then L≥D cos(π/(2s)).
+
+Represent each segment by its midpoint and a length-D direction vector. Distinct disjoint diameter segments intersect internally and cannot be parallel. The s unoriented directions lie on a circle of angular circumference π, so some two have circular separation θ≤π/s. Choose signs so that their dot product is D² cos θ. Two of their cross squared distances have average |m₁−m₂|² + |v₁+v₂|²/4 = |m₁−m₂|² + D²(1+cos θ)/2. Both cross distances are at most L. This proves the bound without a rarity assumption.
+
+Consequently the strict linear inequalities 70D<99L, 19D<22L, 12D<13L, and 19D<20L hold for s=2,3,4,5 respectively. They follow from cos(π/4)=1/√2, cos(π/6)=√3/2, cos²(π/8)=(2+√2)/4, and cos²(π/10)=(5+√5)/8. With s=2 strictness in D²≤2L² is also forced if one of the two chosen segments has a second disjoint induced partner: equality forces every such partner through its midpoint and perpendicular to it, giving the same segment. For s=3,4,5 the respective strict inequalities 2B<A+H, 5B<A+H and 9B<A+H follow, where B=D²−L², A is the smallest squared distance, and H=L²−A.
+
+The generalized positive chart accepts C with CA<H+B and an integer d with dB<A+H. Set a=CA, b=H+B−CA, c=dB, e=A+H−dB and Z=Cd(a+b)(c+e)−ac. Then ZA=H((d+1)ac+dae) and ZB=H((C+1)ac+Cbc). It preserves the old d=1 certificate exactly. For ten endpoint graphs with cover at least five the maximum induced matching size is two on two graphs, three on fifteen graphs, four on four graphs, and five on the remaining graph. These bounds can be imposed on the shared palette of every constituent quartet.
