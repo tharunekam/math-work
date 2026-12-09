@@ -1,0 +1,7 @@
+This proves the registered forced-8191 leaf `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H1`. Under the leaf's hypotheses on a unitary perfect number, the repeated odd prime is 41 and 8191 must divide the number.
+
+The proof uses the registered supplier balance and nine-prime core. Assuming 8191 is absent restricts the leaves of the ordinary-prime forest and gives `Σ 1/(p−1) ≤ 175/1,000,000` outside the core. The resulting bound on the residual Euler product contradicts unitary perfection. The source credits the supplier reduction by adammcarter and the parent reduction by jeffreywong7.
+
+The diff adds one Lean proof. The upstream checker accepted `OMA.solution` with Lean 4.33.1 and the pinned Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. The exact clean rerun used fork commit `8067e130b577cab7f56ec9353ae7bbc1c494ca1a`. The proof SHA-256 is `67a25b8b8cdb1a58e261ab8830a944cd1188f9ee57fc542d3c50edd240e1cb9e`.
+
+[First stock receipt](https://github.com/tharunekam/math-work/blob/ce6234c97b6eeff2710343923c99d32a847def0f/verification/erdos1052/prime41-8191/2333/stock-v2-accepted.json) · [Clean fork check](https://github.com/tharunekam/math-work/actions/runs/48200305969) · [Clean stock verdict](https://github.com/tharunekam/math-work/actions/runs/48200305969/artifacts/16240977967)
