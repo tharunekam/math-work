@@ -1,4 +1,4 @@
-name: Verify complete split-fibre support and exact prime multiplicities
+name: Verify actual split-fibre factorization and geometric class norm
 on:
   push:
     branches: [verification/w47-beal-overring-prime-orders]
@@ -27,7 +27,7 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a2a0eff781c015deee78dcdd03761d038678e263
+          ref: 36fe472e50a36d0671a5f29713ed3b8ac87fa9c9
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -49,6 +49,20 @@ jobs:
             /research/math-fleet/workers/w9061636/lean/FivePositivePointSupport.lean
             /research/math-fleet/workers/w9061636/lean/FiveSplitFibreOrders.lean
             /research/math-fleet/workers/w9061636/lean/FiveSplitPointFactorization.lean
+            /research/math-fleet/workers/w9061636/lean/FiveNormalizationOverring.lean
+            /research/math-fleet/workers/w9061636/lean/FiveClassNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FiveGeometricPrimeNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FiveActualFibreNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FiveNormalizationEvaluationPrimes.lean
+            /research/math-fleet/workers/w9061636/lean/FiveActualSplitPointFactorization.lean
+            /research/math-fleet/workers/w9061636/lean/FiveSplitFibreClassNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverHomExt.lean
+            /research/math-fleet/workers/w9061636/lean/FiveHorizontalSections.lean
+            /research/math-fleet/workers/w9061636/lean/FiveHorizontalConjugatePair.lean
+            /research/math-fleet/workers/w9061636/lean/FiveIntegralPointIdeals.lean
+            /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverBaseChange.lean
+            /research/math-fleet/workers/w9061636/lean/FivePointProductPairs.lean
+            /research/math-fleet/workers/w9061636/lean/FiveGeometricSplitClassNorm.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -83,7 +97,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Data.Int.WithZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.DedekindDomain.AdicValuation Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.Localization.Basic Mathlib.RingTheory.Valuation.Basic Mathlib.RingTheory.Valuation.ValuationSubring Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Data.Int.WithZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.LinearAlgebra.Dimension.Free Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.AdicValuation Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.Localization.Away.Basic Mathlib.RingTheory.Localization.Basic Mathlib.RingTheory.RamificationInertia.Inertia Mathlib.RingTheory.Valuation.Basic Mathlib.RingTheory.Valuation.ValuationSubring Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -94,7 +108,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check 17 modules and all 51 kernel audits
+      - name: Check 31 modules and all 91 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -103,7 +117,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "a2a0eff781c015deee78dcdd03761d038678e263"
+          source_commit = "36fe472e50a36d0671a5f29713ed3b8ac87fa9c9"
           modules = [
             {
               "module": "FiveDoubleCoverBase",
@@ -307,6 +321,172 @@ jobs:
               "expected_audits": 1,
               "audit_names": [
                 "complete_split_point_factorization"
+              ]
+            },
+            {
+              "module": "FiveNormalizationOverring",
+              "bytes": 3488,
+              "git_blob": "927c5c6dcae0d2ade21bbecb2fcb624f9837497c",
+              "sha256": "6f5cbfa32fa6d790bd2b00409aa6a79ccecb7a8e421dfda83da6ccabbbf52e0f",
+              "expected_audits": 5,
+              "audit_names": [
+                "integral_of_regular_projection",
+                "normalizationOverringMap",
+                "normalization_overring_map_injective",
+                "normalization_overring_map_algebraMap",
+                "normalization_overring_evaluation_surjective"
+              ]
+            },
+            {
+              "module": "FiveClassNorm",
+              "bytes": 5080,
+              "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",
+              "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",
+              "expected_audits": 7,
+              "audit_names": [
+                "nonzeroIdealNorm",
+                "class_norm_respects",
+                "classNorm",
+                "classNorm_integral",
+                "class_norm_extension",
+                "class_norm_integral_algEquiv",
+                "class_norm_tower"
+              ]
+            },
+            {
+              "module": "FiveGeometricPrimeNorm",
+              "bytes": 3996,
+              "git_blob": "607b44b1cd4cef06bdf8e5fac6941f4fe0d882fb",
+              "sha256": "e3764172296706d675b50d094192b5973b1d8213d27fdc558f336a3d76ac90ab",
+              "expected_audits": 3,
+              "audit_names": [
+                "geometric_prime_inertia_degree",
+                "geometric_prime_norm",
+                "geometric_evaluation_norm"
+              ]
+            },
+            {
+              "module": "FiveActualFibreNorm",
+              "bytes": 3390,
+              "git_blob": "58dd763500d3c91c38cd67e7efbcd1b1e88e5646",
+              "sha256": "2a21d924bb9f8706ce25021f023566dda9a4355839a9e36fdd419b8444ca7262",
+              "expected_audits": 2,
+              "audit_names": [
+                "normalization_overring_point_norm",
+                "normalization_overring_two_point_norm"
+              ]
+            },
+            {
+              "module": "FiveNormalizationEvaluationPrimes",
+              "bytes": 5176,
+              "git_blob": "11f5c679e8755a9d43b3f801c38de57ff1e9567b",
+              "sha256": "e0ddbb5169a0919c9a6b0874d29d484041695d9ea9406a3116b17e6ca05b18a8",
+              "expected_audits": 2,
+              "audit_names": [
+                "normalization_overring_scalar_tower",
+                "normalization_overring_evaluation_primes"
+              ]
+            },
+            {
+              "module": "FiveActualSplitPointFactorization",
+              "bytes": 4276,
+              "git_blob": "6cd99adad4fc5c29c1c8b8a3d4145479b2af2fba",
+              "sha256": "ec125ce968daa002cf3c0a7a6ad6df5c50b4ca7b24779d7dcabf9177f0c5f17f",
+              "expected_audits": 1,
+              "audit_names": [
+                "actual_normalization_split_point_factorization"
+              ]
+            },
+            {
+              "module": "FiveSplitFibreClassNorm",
+              "bytes": 2306,
+              "git_blob": "aadfe49a4066230a361dadd9f8cf0d548fb77629",
+              "sha256": "d12b7465566507b8c34235df89ab1e09ac67723f12b0fbc52e81c9c405a86bb0",
+              "expected_audits": 2,
+              "audit_names": [
+                "split_fractional_class_norm",
+                "specialized_split_fractional_class_norm"
+              ]
+            },
+            {
+              "module": "FiveDoubleCoverHomExt",
+              "bytes": 2284,
+              "git_blob": "e6aae200eac99df844c298bfeba482c1528bf31b",
+              "sha256": "b5f41630236dd2ead179a48b4d85cae86c1ee839374688f7e043c2054c164ef0",
+              "expected_audits": 2,
+              "audit_names": [
+                "double_cover_hom_ext",
+                "localized_hom_ext"
+              ]
+            },
+            {
+              "module": "FiveHorizontalSections",
+              "bytes": 3269,
+              "git_blob": "3cb139c3df05e7f5dc1399cc4fc2ae590848fefe",
+              "sha256": "780e19aed127e6420548bbe3316ce1f3c78600b1af11b2b96b67efb63604d686",
+              "expected_audits": 2,
+              "audit_names": [
+                "horizontal_section_principal",
+                "signed_chart_section_principal"
+              ]
+            },
+            {
+              "module": "FiveHorizontalConjugatePair",
+              "bytes": 4155,
+              "git_blob": "c23b8ab96f23941890f672db7c38f6d8c49c5d8c",
+              "sha256": "5678f9c93140d7b75ac71b9b13c670301e46d116169e5ce541ef01a994984dbe",
+              "expected_audits": 3,
+              "audit_names": [
+                "odd_derivative_unit",
+                "integral_conjugate_pair",
+                "horizontal_pair_on_model"
+              ]
+            },
+            {
+              "module": "FiveIntegralPointIdeals",
+              "bytes": 3973,
+              "git_blob": "b38807e1ad889f1bcbe8e7990e89a67c933f95a2",
+              "sha256": "5dfe6a6caa071c28742509f856f091c9b596457379f050028b031a3f1d143cde",
+              "expected_audits": 4,
+              "audit_names": [
+                "point_ideal_basechange",
+                "point_ideal_conjugate",
+                "point_ideal_conjugate_pair",
+                "point_product_conjugate_pair"
+              ]
+            },
+            {
+              "module": "FiveDoubleCoverBaseChange",
+              "bytes": 1338,
+              "git_blob": "2a130ea9104e08bd6d3f8a55bca9740d076b873e",
+              "sha256": "f641c552d0ebc140cca558feb3f707ba61cf6773b26cc7ac5e6e1cbc0af161cc",
+              "expected_audits": 2,
+              "audit_names": [
+                "double_cover_map_injective",
+                "double_cover_map_comp"
+              ]
+            },
+            {
+              "module": "FivePointProductPairs",
+              "bytes": 3257,
+              "git_blob": "31fef8404a1a32ff09fb265c697f80bae21aec51",
+              "sha256": "52c3ece6251e9b205a2732e9dace9c456b2ccda4b2d2128e6b162b9e43e3c60b",
+              "expected_audits": 3,
+              "audit_names": [
+                "point_ideal_nonzero",
+                "point_product_opposite_pair",
+                "point_product_opposite_pair_basechange"
+              ]
+            },
+            {
+              "module": "FiveGeometricSplitClassNorm",
+              "bytes": 3747,
+              "git_blob": "9b9d42b223a617c21ad9bf82e7e1821ae5c2f9fd",
+              "sha256": "48207b1396cdc41812429b389ae9cd2936bceb2a349313bd97cb2e77b39659ea",
+              "expected_audits": 2,
+              "audit_names": [
+                "geometric_evaluation_prime_class_norm",
+                "geometric_split_point_class_norm"
               ]
             }
           ]
