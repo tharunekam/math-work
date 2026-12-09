@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,re,sys
 source,out=map(Path,sys.argv[1:]); data=source.read_bytes()
-assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()=="d21440361819ccbfca7f11763352eb2315b3fedc"
+assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()=="955d9a3558ebb6e67d1de96599e2b656c9bc3b8a"
 text=data.decode().splitlines()
 scopes={"SierpinskiSparseEntries","SierpinskiFused","SierpinskiFiniteRange17","SierpinskiBitmapRange17"}
 decl=re.compile(r"^(?:private )?(def|structure|theorem|lemma) ([\w']+)")
