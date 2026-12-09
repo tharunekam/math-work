@@ -6,8 +6,10 @@ open E19TwoPassGreedy
 def affine (a b : Nat) : List Nat := (List.range 12).map fun i => (a*i+b)%12
 
 def priorities : List (List Nat) :=
-  (([1,5,7,11] : List Nat).flatMap fun a => (List.range 12).map (affine a)) ++
-  [[1,5,4,7,3,6,8,9,2,0,10,11]]
+  let start : List (Nat × Nat) := [(1,0),(7,0),(5,0),(11,0),(1,1),(5,2)]
+  let rest := ([1,5,7,11] : List Nat).flatMap fun a => (List.range 12).map fun b => (a,b)
+  ((start ++ rest.filter (fun p => !(start.contains p))).map (fun p => affine p.1 p.2)) ++
+    [[1,5,4,7,3,6,8,9,2,0,10,11]]
 
 def search (slots : List Slot) : List (List Nat) → Option Nat
   | [] => none
