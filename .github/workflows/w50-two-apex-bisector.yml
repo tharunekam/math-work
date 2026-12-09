@@ -14,7 +14,7 @@ concurrency:
 jobs:
   geometry:
     runs-on: macos-15
-    timeout-minutes: 110
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,6 +23,8 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-apex-bisector
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-eleven-minimum-rank-excluded.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
@@ -107,4 +109,160 @@ jobs:
           name: w50-two-apex-finite-geometry
           path: checked/
           if-no-files-found: warn
+          retention-days: 21
+
+      - name: Retain the exact official Linux compiler for independent verification
+        id: portable_compiler
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kite-portable-compiler"
+          cd "$RUNNER_TEMP/kite-portable-compiler"
+          curl -fL --retry 3 --retry-delay 5 --max-time 1200 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-4.33.1-linux.tar.zst' > SHA256SUMS
+          shasum -a 256 -c SHA256SUMS
+      - name: Save the authenticated Linux compiler archive
+        if: ${{ !cancelled() && steps.portable_compiler.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-stock-lean-linux-x86_64-${{ github.run_id }}
+          path: ${{ runner.temp }}/kite-portable-compiler/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 21
+      - name: Release the uploaded compiler staging archive
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/kite-portable-compiler"
+      - name: Replay all109 exact C11 states and preserve complete native logs
+        id: c11_native
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w50/runs/20261204-erdos132"
+          test "$(git -C evidence hash-object "$packet/checks/grade-native-c11-receipt.py")" = 5f058a84dafd0177ef11f99229d75f9b57c1add2
+          python3 -I "evidence/$packet/checks/grade-native-c11-receipt.py" \
+            "evidence/$packet" native-c11
+      - name: Preserve the independent C11 receipt and full result archive
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-c11-native-${{ github.run_id }}
+          path: native-c11/
+          if-no-files-found: warn
+          retention-days: 21
+      - name: Read the immutable eight-site candidate and unchanged official driver
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 87e90d7f986ee3545478c85199a37f047d7af508
+          path: eight-evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061638
+      - name: Read the independently owned exact seven-site candidate
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 6c9f00c97f691b0e392004b76049fae60e675e4a
+          path: seven-evidence
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3
+      - name: Read a clean canonical checker for both owned child statements
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1ba0b356271ced364d1fd854d35acab288be4bbb
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Check both exact sources and prepare the retained official environment
+        id: official_prepare
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w9061638"
+          proof="submission/proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean"
+          test "$(git -C eight-evidence rev-parse HEAD)" = 87e90d7f986ee3545478c85199a37f047d7af508
+          test "$(git -C eight-evidence hash-object "$packet/$proof")" = 078c9bf9a070071e168b93f8f15540ca5f5ba15c
+          test "$(git -C eight-evidence hash-object "$packet/checks/grade-seven-eight-arm.py")" = 3d4b6d6dafa9db1156f4354bbb6ad54e2fe04aaf
+          mkdir -p "evidence/$packet/submission/proofs"
+          cp "eight-evidence/$packet/$proof" "evidence/$packet/$proof"
+          if ! command -v timeout >/dev/null 2>&1; then
+            brew list coreutils >/dev/null 2>&1 || brew install coreutils
+            echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+            export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
+          fi
+          timeout --version
+          python3 -I "eight-evidence/$packet/checks/grade-seven-eight-arm.py" prepare
+          python3 -I "eight-evidence/$packet/checks/grade-seven-eight-arm.py" environment
+      - name: Verify the exact eight-site theorem with the unchanged stock checker
+        id: official_eight
+        if: ${{ success() && steps.official_prepare.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w9061638"
+          python3 -I "eight-evidence/$packet/checks/grade-seven-eight-arm.py" verify --candidate eight
+      - name: Preserve eight-site official attempts and exact standalone diagnostics
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-eight-official-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 21
+      - name: Verify the exact seven-site theorem using the retained common imports
+        id: official_seven
+        if: ${{ success() && steps.official_prepare.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w9061638"
+          python3 -I "eight-evidence/$packet/checks/grade-seven-eight-arm.py" verify --candidate seven
+      - name: Preserve seven-site official attempts and both independent results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-seven-official-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 21
+      - name: Archive the retained macOS formal project and canonical inputs
+        id: official_project
+        if: ${{ !cancelled() && steps.official_prepare.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kite-official-project"
+          archive="$RUNNER_TEMP/kite-official-project/formal-checker-macos15.tar.zst"
+          tar -cf - formal checker | zstd -T0 -3 -o "$archive"
+          shasum -a 256 "$archive" > "$archive.sha256"
+          cp results/environment.json results/sources.json "$RUNNER_TEMP/kite-official-project/"
+      - name: Preserve the complete cached official project
+        if: ${{ !cancelled() && steps.official_project.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kite-official-project-macos15-${{ github.run_id }}
+          path: ${{ runner.temp }}/kite-official-project/
+          compression-level: 0
+          if-no-files-found: error
           retention-days: 21
