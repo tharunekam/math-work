@@ -272,12 +272,13 @@ function addWeightedPolynomial(total, polynomial, coefficient) {
   return result;
 }
 
-function emitLean(records) {
+function emitLean(records, namespace = 'Erdos132.ObserverGramCertificates') {
+  if (!/^[A-Za-z0-9_.]+$/.test(namespace)) throw Error('invalid Lean namespace');
   const lines = [
     'import ReflectedGramSoundness',
     'import PatternRestriction',
     '',
-    'namespace Erdos132.ObserverGramCertificates',
+    'namespace ' + namespace,
     '',
     'open Erdos132.ReflectedSparse Erdos132.ReflectedPattern',
     'open Erdos132.PatternRestriction',
@@ -345,10 +346,10 @@ function emitLean(records) {
       '#print axioms ' + name + '.all_checked',
       '#print axioms ' + name + '.no_realization',
       '');
-    exports.push('Erdos132.ObserverGramCertificates.' + name + '.all_checked',
-      'Erdos132.ObserverGramCertificates.' + name + '.no_realization');
+    exports.push(namespace + '.' + name + '.all_checked',
+      namespace + '.' + name + '.no_realization');
   }
-  lines.push('end Erdos132.ObserverGramCertificates', '');
+  lines.push('end ' + namespace, '');
   return {source: lines.join('\n'), exports};
 }
 
