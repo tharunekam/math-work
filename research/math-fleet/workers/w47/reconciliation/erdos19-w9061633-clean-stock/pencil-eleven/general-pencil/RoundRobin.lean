@@ -3,6 +3,9 @@ import Mathlib
 /-! A cyclic edge coloring used by completed pencils of three-point lines. -/
 namespace E19RoundRobin
 
+set_option maxRecDepth 65000
+set_option maxHeartbeats 0
+
 private theorem mod_of_lt_twice {q x : Nat}
     (bound : x < 2 * q) :
     x % q = if x < q then x else x - q := by
@@ -484,6 +487,80 @@ theorem four_pencil_proper (a b c d : Tip 3)
   subst second
   exact ⟨rfl, rfl⟩
 
+
+/-- An ordered perfect matching whose distinguished edges have different colors. -/
+abbrev RainbowMatching (n : Nat) (lower upper : Fin (n + 1) → Tip n) : Prop :=
+  (∀ index, lower index < upper index) ∧
+  (∀ tip, ∃ index, tip = lower index ∨ tip = upper index) ∧
+  (∀ first second,
+    (lower first = lower second ∨ lower first = upper second ∨
+      upper first = lower second ∨ upper first = upper second) → first = second) ∧
+  (∀ first second,
+    color n (lower first) (upper first) = color n (lower second) (upper second) →
+      first = second)
+
+/-- A rainbow perfect matching exists for every spoke count except two. -/
+theorem rainbow_matching_exists (n : Nat) (excluded : n ≠ 1) :
+    ∃ lower upper : Fin (n + 1) → Tip n, RainbowMatching n lower upper := by
+  by_cases even : n % 2 = 0
+  · obtain ⟨k, rfl⟩ : ∃ k : Nat, n = 2 * k := ⟨n / 2, by omega⟩
+    exact ⟨oddLower k, oddUpper k, odd_matching_ordered k,
+      odd_matching_covers k, odd_matching_disjoint k, odd_matching_rainbow k⟩
+  · by_cases four : n = 3
+    · subst n
+      exact ⟨fourLower, fourUpper, four_matching_checked⟩
+    · obtain ⟨k, rfl⟩ : ∃ k : Nat, n = 2 * k + 5 :=
+        ⟨(n - 5) / 2, by omega⟩
+      exact ⟨evenLower k, evenUpper k, even_matching_ordered k,
+        even_matching_covers k, even_matching_disjoint k, even_matching_rainbow k⟩
+
+/-- The matching construction supplies a proper coloring of every ordered line intersection. -/
+theorem completed_pencil_coloring (n : Nat) (excluded : n ≠ 1) :
+    ∃ lower upper : Fin (n + 1) → Tip n,
+      RainbowMatching n lower upper ∧
+      ∀ a b c d : Tip n, a < b → c < d → (a ≠ c ∨ b ≠ d) →
+        ((a = c ∨ a = d ∨ b = c ∨ b = d) ∨
+          ((∃ index, a = lower index ∧ b = upper index) ∧
+            (∃ index, c = lower index ∧ d = upper index))) →
+        color n a b ≠ color n c d := by
+  obtain ⟨lower, upper, matching⟩ := rainbow_matching_exists n excluded
+  refine ⟨lower, upper, matching, ?_⟩
+  intro a b c d ab cd different meet
+  apply pencil_color_proper n
+    (fun first second => ∃ index, first = lower index ∧ second = upper index)
+    ?_ a b c d ab cd different meet
+  intro first_a first_b second_a second_b _ _ first_marked second_marked same
+  obtain ⟨first, rfl, rfl⟩ := first_marked
+  obtain ⟨second, rfl, rfl⟩ := second_marked
+  have same_index := matching.2.2.2 first second same
+  subst second
+  exact ⟨rfl, rfl⟩
+
+/-- A tip star forces at least 2n+1 colors in every proper coloring. -/
+theorem color_count_lower_bound (n count : Nat)
+    (assignment : Tip n → Tip n → Fin count)
+    (proper_at_tip : ∀ first second tip : Tip n,
+      first < tip → second < tip → first ≠ second →
+      assignment first tip ≠ assignment second tip) :
+    2 * n + 1 ≤ count := by
+  let top : Tip n := ⟨2 * n + 1, by omega⟩
+  let lower : Fin (2 * n + 1) → Tip n :=
+    fun index => ⟨index.val, by have bound := index.isLt; omega⟩
+  let colors : Fin (2 * n + 1) → Fin count :=
+    fun index => assignment (lower index) top
+  have injective : Function.Injective colors := by
+    intro first second same
+    by_contra different
+    have first_below : lower first < top := first.isLt
+    have second_below : lower second < top := second.isLt
+    have distinct_tips : lower first ≠ lower second := by
+      intro equal
+      apply different
+      exact Fin.ext (congrArg Fin.val equal)
+    exact proper_at_tip (lower first) (lower second) top
+      first_below second_below distinct_tips same
+  simpa only [Fintype.card_fin] using Fintype.card_le_of_injective colors injective
+
 #print axioms color_symm
 #print axioms neighbor_injective
 #print axioms meeting_edges_equal
@@ -502,4 +579,7 @@ theorem four_pencil_proper (a b c d : Tip 3)
 #print axioms even_pencil_proper
 #print axioms four_matching_checked
 #print axioms four_pencil_proper
+#print axioms rainbow_matching_exists
+#print axioms completed_pencil_coloring
+#print axioms color_count_lower_bound
 end E19RoundRobin
