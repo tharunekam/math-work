@@ -103,6 +103,69 @@ theorem stripped_residue_profile (indices : Finset ι) (value stripped : ι → 
   rw [classes]
   exact class_eq_gcd_profile indices stripped q
 
+/-- Repeated division with a finite fuel bound; zero and bases at most one stop immediately. -/
+def stripPowersWithFuel (q : Nat) : Nat → Nat → Nat
+  | 0, n => n
+  | fuel + 1, n =>
+      if n = 0 then 0
+      else if 1 < q ∧ q ∣ n then stripPowersWithFuel q fuel (n / q)
+      else n
+
+theorem prime_dvd_stripPowersWithFuel_iff {p q : Nat} (prime : p.Prime)
+    (avoids : ¬ p ∣ q) (fuel n : Nat) :
+    p ∣ stripPowersWithFuel q fuel n ↔ p ∣ n := by
+  induction fuel generalizing n with
+  | zero => rfl
+  | succ fuel ih =>
+      by_cases zero : n = 0
+      · simp [stripPowersWithFuel, zero]
+      · by_cases step : 1 < q ∧ q ∣ n
+        · rw [stripPowersWithFuel, if_neg zero, if_pos step, ih]
+          have factorization : n = q * (n / q) := by
+            simpa only [Nat.mul_comm] using (Nat.div_mul_cancel step.2).symm
+          exact (prime_dvd_stripped_iff prime factorization avoids).symm
+        · rw [stripPowersWithFuel, if_neg zero, if_neg step]
+
+/-- Apply the actual finite sequence of small-factor removals to a difference. -/
+def stripFactors : List Nat → Nat → Nat
+  | [], n => n
+  | q :: rest, n => stripFactors rest (stripPowersWithFuel q n n)
+
+theorem prime_dvd_stripFactors_iff {p : Nat} (prime : p.Prime)
+    (factors : List Nat) (n : Nat) (avoids : ∀ q ∈ factors, ¬ p ∣ q) :
+    p ∣ stripFactors factors n ↔ p ∣ n := by
+  induction factors generalizing n with
+  | nil => rfl
+  | cons q rest ih =>
+      have avoids_head : ¬ p ∣ q := avoids q (by simp)
+      have avoids_tail : ∀ r ∈ rest, ¬ p ∣ r :=
+        fun r member => avoids r (List.mem_cons_of_mem q member)
+      change p ∣ stripFactors rest (stripPowersWithFuel q n n) ↔ p ∣ n
+      exact (ih _ avoids_tail).trans
+        (prime_dvd_stripPowersWithFuel_iff prime avoids_head n n)
+
+/-- Every prime exceeding the removed positive factors retains its exact class. -/
+theorem prime_dvd_strip_small_factors_iff {p : Nat} (prime : p.Prime)
+    (factors : List Nat) (n : Nat)
+    (small : ∀ q ∈ factors, 0 < q ∧ q < p) :
+    p ∣ stripFactors factors n ↔ p ∣ n := by
+  apply prime_dvd_stripFactors_iff prime
+  intro q member divides
+  have bounds := small q member
+  exact (not_le_of_gt bounds.2) (Nat.le_of_dvd bounds.1 divides)
+
+/-- The finite gcd construction captures residue classes for primes of arbitrary size. -/
+theorem residue_profile_after_small_factors (indices : Finset ι) (value : ι → Nat)
+    (anchor : Nat) {p : Nat} (prime : p.Prime) (factors : List Nat)
+    (small : ∀ q ∈ factors, 0 < q ∧ q < p) :
+    let differences := fun i => stripFactors factors
+      (((anchor : Int) - (value i : Int)).natAbs)
+    let hits := indices.filter (fun i => value i % p = anchor % p)
+    hits = indices.filter (fun i => hits.gcd differences ∣ differences i) := by
+  apply stripped_residue_profile
+  intro i _
+  exact (prime_dvd_strip_small_factors_iff prime factors _ small).symm
+
 #print axioms selected_gcd_mem
 #print axioms class_eq_gcd_profile
 #print axioms indexed_gcd_mem
@@ -110,5 +173,10 @@ theorem stripped_residue_profile (indices : Finset ι) (value stripped : ι → 
 #print axioms residue_iff_dvd_difference
 #print axioms prime_dvd_stripped_iff
 #print axioms stripped_residue_profile
+
+#print axioms prime_dvd_stripPowersWithFuel_iff
+#print axioms prime_dvd_stripFactors_iff
+#print axioms prime_dvd_strip_small_factors_iff
+#print axioms residue_profile_after_small_factors
 
 end A154258.FiniteDivisibilityProfiles
