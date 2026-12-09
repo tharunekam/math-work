@@ -9,9 +9,9 @@
   "target": "For each positive real c, infinitely many n have R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
-  "previous_generation": 15,
-  "previous_checkpoint": "14c7a76faa50853f6b7f218d11295f8e2e7b4ba3",
-  "coordination": "G16 designated successor added the global degree/leave concentration theorem. Lease observed at revision 3847 expiring 2026-12-07T02:47:27Z. No central mutation; next successor must acquire a fresh generation after expiry using the stock planner and both live registries.",
+  "previous_generation": 17,
+  "previous_checkpoint": "495034ba8d857ec35a26df609e69891b1bee0721",
+  "coordination": "G18 stock-planner acquisition run 48403424251 succeeded and read back claim commit 055855e819e17f29263d4909d01b20eb68da4a99. Registry revision 5786 confirms same run ID, generation 18, expiry 2026-12-09T23:29:09.395477Z. G16 worker history retained; independent verification branches remain separate.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -93,6 +93,33 @@
         "method": "Independent JS execution of exact integer graph enumeration and centered norm bound; Python source archived but not executed locally."
       },
       "lean": "Mathematical proof only; prior six checker jobs still queued; no new kernel acceptance."
+    },
+    "g18_signed_class_capacity": {
+      "proof": "research/math-fleet/workers/w9061569/signed_class_capacity.md",
+      "audit_source": "research/math-fleet/workers/w9061569/signed_class_capacity_audit.py",
+      "lean_source": "research/math-fleet/workers/w9061569/regular/SignedClassCapacity.lean",
+      "workflow": ".github/workflows/check-signed-class-capacity.yml",
+      "audit": {
+        "atlas_graphs": 17,
+        "polarity_graphs": 5,
+        "disjoint_union_positive_controls": 3,
+        "capacity_checks": 1627,
+        "signed_checks": 44256,
+        "cross_term_required": 9,
+        "histograms": 108,
+        "all_passed": true,
+        "repeat_byte_identical": true,
+        "source_sha256": "8f8e0d50ac0bb7070691f0f18f7e469da961adf55faae2ab6603250dcd8688ee",
+        "result_sha256": "45df4acb73e141f462a9483cb8790cd1c5adbbcffb2a7dbda88289b69af600f9"
+      },
+      "scope": "Finite signed incidence correction by upper bounding degree-class total leave degree. Excludes t>=450000 histogram with masses 7/30,8/15,7/30 on t-3,t,t+3 at N=(t+1)^2, even though all nonnegative degree-only tests pass. H2 offsets c>=3. Not universal forbidden orders.",
+      "lean": "four scalar declarations, checker pending"
+    },
+    "independent_latest_before_g18": {
+      "branch": "verification/w9061569-local-lattice-20261209",
+      "commit": "d3d96fe6616179dda339690eecbf4518358ce426",
+      "local_lattice_run": 48414124778,
+      "rational_norm_repair": 48414418201
     }
   },
   "results": [
@@ -108,7 +135,8 @@
     "All endpoint-degree and order triples for an isolated two-vertex component of the leave are classified. For odd positive degrees a,b, precisely a+b≤N≤ab+1 are attained. For even positive degrees, both must equal D≥4 and precisely 2D+2≤N≤D²+2 are attained. Degree 0 occurs only at (0,0,2). The constructions impose no positive minimum degree on the remaining vertices.",
     "Every leave component of maximum degree <=2 consisting of odd original degrees is K2, P4 (endpoint degrees D+2, interiors D), or C4 (all degrees D). The P4 case is excluded by degree spread <=1. Between such C4 components the original cross block is zero or a permutation transporting the internal matching to the other alternating matching. Odd K2 components and C4 components cannot have original cross edges; all their endpoint degrees agree. The 2p opposite pairs of p such C4 components need exterior witnesses, and 2p <= sum floor(g_w/2) outside those cycles and odd private pairs. The finite audit passed on 8,598 labelled C4-free graphs through order six and positive controls, including a ten-vertex host with two C4 leave components. All 65,536 abstract 4x4 cross blocks were independently tested; five survived, one zero and four permutations. No exact root solution.",
     "A nonempty family of odd C4 leave components with precisely one exterior G-neighbor per vertex is possible only at orders 10 and 11, necessarily p=2 and common cycle degree D=3. Both sharp actual graph controls are archived. The key even-order factor identities combined with h(h−1)≤2(k−1) force D=3,h=0,H=4; the odd-order case forces (H−D)(D−2)=2 and D=3,H=5. In particular at N>11 the permutation quotient is (D−3)-degenerate. This is an actual structural obstruction, not a proof of the root.",
-    "Global degree/leave joint distribution at N=d²+(alpha-1)d+O(1): for limiting degree excess masses pi_j with mean beta, the normalized leave degree concentrates at alpha-j-beta, with only O_epsilon(d) exceptional vertices. beta<=alpha/2. For alpha=2k+1, at least 1/(k+1) fraction asymptotically have leave degree >eta*d (any eta in (0,1)); eliminates domination by bounded-degree leave components even in irregular hosts."
+    "Global degree/leave joint distribution at N=d²+(alpha-1)d+O(1): for limiting degree excess masses pi_j with mean beta, the normalized leave degree concentrates at alpha-j-beta, with only O_epsilon(d) exceptional vertices. beta<=alpha/2. For alpha=2k+1, at least 1/(k+1) fraction asymptotically have leave degree >eta*d (any eta in (0,1)); eliminates domination by bounded-degree leave components even in irregular hosts.",
+    "G18: signed degree-class capacity: bounds R_H by h(N-1-D(mu-1))-hV/N+sqrt(h(1-h/N)KV). An exact corrected signed cut excludes a three-degree histogram at every t>=450000, while the prior nonnegative waterfill tests strictly pass. The general regular and irregular root remains open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -152,10 +180,8 @@
     }
   },
   "next_action": [
-    "Read global_leave_concentration.py. Use the limiting degree-class profile and nonresonant high-leave mass to constrain components of linear leave degree, not another bounded-component classification. Investigate whether the degree-class concentration imposes an integral obstruction on macroscopic leave classes. Exact root remains open.",
-    "Check all six W9061569 kernel jobs across five workflows (LeaveParity, LiftedDiagonal, PairMoments, PrivatePairs, SmallOddLeave, OneExteriorCycle); do not replay existing queued jobs. The last W121 checks also queued. Require exact output, pins, exit status, and permitted axioms.",
-    "At N>11 the permutation quotient of odd C4 leave components cannot contain a (D−2)-regular induced core; it is (D−3)-degenerate. Investigate families of such components with two or more exterior neighbors, remaining components with leave degrees at least three, or a genuinely global regular-leave obstruction. Do not replay the now-complete one-exterior-neighbor classification. No full Ramsey solution.",
-    "Honor the central owner and existing W103 and two 1052 signed receipts. The local runtime cannot fetch the stock planner inputs directly from GitHub; no new generation or shared-registry mutation was made during this run. The worker branch's latest STATE is the durable continuation."
+    "Inspect checker for SignedClassCapacity and the two pending local-lattice/rational-norm checkers; preserve actual receipts.",
+    "Continue arbitrary degree-class signed or matrix-valued capacity and universal regular forbidden-order work. Do not resubmit existing canonical proofs or claim another live target."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
