@@ -159,3 +159,32 @@ jobs:
           path: |
             part/E19AllGreedy*
             part/final.json
+  single-file:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated stock compiler and verify its archive identity
+        run: bash "checker/$CHECKS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: two-pass-kernel-dependencies
+      - name: Measure the complete monolithic geometry computation against the stock 1800-second Lean budget
+        run: |
+          tar --zstd -xf deps.tar.zst
+          timeout 1800 python3 -I "$PACKAGE/kernel.py" standalone
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-pass-full-monolithic
+          path: part/

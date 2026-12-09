@@ -128,13 +128,24 @@ def final():
         "pages":end,"compiler":subprocess.check_output([str(KERNEL),"--version"],text=True).strip(),
         "verified":result},indent=2)+"\n")
 
+def standalone():
+    STAGE.mkdir()
+    source = HERE / "E19OriginalHardPalette.lean"
+    rendered = runpy.run_path(str(HERE/"render.py"))["render"](HERE/"packets").encode("utf-8")
+    assert source.read_bytes() == rendered
+    shutil.copyfile(source, STAGE/source.name)
+    result = compile_at(STAGE, "E19OriginalHardPalette")
+    (STAGE/"single-file.json").write_text(json.dumps({"commit": os.environ["GITHUB_SHA"],
+        "pages":560,"geometries":8931,"source_bytes":len(rendered),"module":result},indent=2)+"\n")
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("phase",choices=["prepare","shard","final"])
+    parser.add_argument("phase",choices=["prepare","shard","final","standalone"])
     parser.add_argument("--index",type=int)
     args=parser.parse_args()
     if args.phase=="prepare": prepare()
     elif args.phase=="shard":
         assert args.index in range(SHARDS)
         shard(args.index)
+    elif args.phase=="standalone": standalone()
     else: final()
