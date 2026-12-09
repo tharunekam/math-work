@@ -1,0 +1,7 @@
+# Disjoint contiguous extension with nine distinct odd-prime summands
+
+Every integer from 50014227079169 through 50014243856384 inclusive has at least nine distinct odd prime summands in representations with the registered Fibonacci and Catalan indices. The interval begins immediately after the previous completed generation-19 interval. The exact count is 2^24 = 16,777,216 targets. No low cases in either independent arithmetic implementation. The cumulative contiguous finite extension beyond the published limit of 50,000,000,000,000 is now 14,243,856,384 integers.
+
+The original generation-19 algorithms are preserved with only the disjoint range and multiplicity threshold changed. The Python version uses a segmented odd prime sieve, vectorized exact counts and per-target fallbacks. The C++ version independently enumerates Fibonacci numbers by fast doubling and Catalans by integer binomial products, uses an independent segmented bit sieve and bit-sliced threshold counting, and audits the entire two fallback streams against the bounded deterministic seven-base Miller-Rabin criterion cited in the receipt. Distinct shifts give distinct odd prime summands. Both use exact integer arithmetic. The initial 2^26 attempt exceeded the resource envelope during Python fallback; only the completed 2^24 interval is claimed.
+
+This is new finite evidence only, not an assertion about every n or an independently authored/Lean-verified universal theorem.

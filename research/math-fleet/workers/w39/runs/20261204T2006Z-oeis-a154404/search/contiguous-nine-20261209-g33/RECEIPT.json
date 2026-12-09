@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-09",
+  "generation": 33,
+  "run_id": "w39-recovery-20261209t1512z",
+  "scope": "Finite exhaustive lower bound only; no full proof or Lean theorem",
+  "lower": 50014227079169,
+  "upper": 50014243856384,
+  "count": 16777216,
+  "previous_upper": 50014227079168,
+  "minimum_distinct_prime_summands": 9,
+  "zero_below_nine": 0,
+  "shard_size": 2097152,
+  "shards_per_algorithm": 8,
+  "distinct_shifts": 1706,
+  "primary_fallbacks": 28447,
+  "independent_fallbacks": 22837,
+  "deterministic_bounded_mr_occurrences": 461556,
+  "distinct_audited_residuals": 238326,
+  "primary_shards": [
+    3593,
+    3544,
+    3645,
+    3479,
+    3490,
+    3523,
+    3562,
+    3611
+  ],
+  "independent_shards": [
+    2888,
+    2866,
+    2929,
+    2764,
+    2797,
+    2836,
+    2876,
+    2881
+  ],
+  "primality_audit": {
+    "bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17
+    ],
+    "exclusive_upper_bound": 341550071728321,
+    "citation": "G. Jaeschke, On Strong Pseudoprimes to Several Bases, Mathematics of Computation 61 (1993), 915–926, p. 916",
+    "exact_sieves": "Independent segmented Eratosthenes implementations, all fallback prime residuals cross-audited by bounded deterministic MR."
+  },
+  "commands": [
+    "g++ -std=c++20 -O3 -Wall -Wextra -pthread independent.cpp -o independent",
+    "/usr/bin/time -p -o primary.time python primary.py >primary.log",
+    "/usr/bin/time -p -o independent.time ./independent >independent.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": {
+    "primary": 11.42,
+    "independent_including_cross_audit": 2.02
+  },
+  "sha256": {
+    "primary.py": "42402a5c1d880b68a45eb10009e2274e8eee990b355a4814ae18db00096d9cd5",
+    "independent.cpp": "34e315d39c52952ac2f73e9df81467577e2effc9535380bd317dfc00dd90304b",
+    "primary.log": "243f1bee8a41f73d634600d6977af8dede666c8e4896d5759398e1165d2fbe34",
+    "independent.log": "32a0ca12b4a7e04f1f40e782f9400b51fae474d3199806676996a8f9726cc484",
+    "primary.time": "262f1030a258e7b235608278b8fbc5f137a4840831143dd18fc3443c6769bb3f",
+    "independent.time": "0e1a358e2c66c2e35c9797fcaa55a5909384d22d72120697bf8487d98ef2d192",
+    "primary-fallback.tsv": "8f033196413dba8735f3ec1e10fd83dd1c2e741353349e75e9b465a7b1150cab",
+    "independent-fallback.tsv": "9378191714b733a533f2af51555863ffdc9a47db188bd55a03711e57aea58879"
+  },
+  "prior_art": "Adapted the generation 19 contiguous-eight source. Distinct shifts are F_s+C_t with exact registered s>=2,t>=1; distinct shifts give distinct prime summands.",
+  "fallback_streams": "Reproducible from committed source; digests recorded, not uploaded.",
+  "failed_attempt": "Initial 2^26 envelope timed out during primary fallback; no claim for its unfinished portion. Completed a fresh 2^24 prefix in both programs.",
+  "root_proved": false
+}
