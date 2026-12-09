@@ -1,5 +1,6 @@
 module
 prelude
+public import Init.Data.Bool
 public import Init.Data.List.Lemmas
 public import Init.Data.List.Nat.Range
 public import Init.Data.Nat.Bitwise.Basic
@@ -49,10 +50,10 @@ theorem covers_four {v h : Nat} (hv : v<5) (hh : h<5) (hne : v≠h) :
 theorem assigned {h : Nat} {x : Nat→Nat} {f : Nat→Fin 5} (fits : Fits h x f)
     (i v : Nat) (iv : (f i).val=v) : Fits h (assign x i v) f := by
   intro j hj
-  by_cases eq : i=j
+  rcases Decidable.em (i=j) with eq|eq
   · subst j
     have small : v≠5 := by have := (f i).isLt; omega
-    simpa only [assign,if_pos rfl,if_neg small] using iv
+    simpa [assign,small] using iv
   · simpa only [assign,if_neg eq] using fits j hj
 
 theorem read_fixed {h : Nat} {x : Nat→Nat} {f : Nat→Fin 5} (fits : Fits h x f)
@@ -70,7 +71,7 @@ theorem sound (book : Nat→Option Cylinder) (allowed : List Nat) (h : Nat) (sma
   induction t generalizing x with
   | rule id =>
     cases found : book id with
-    | none => simp only [check,found,Bool.false_eq_true] at green
+    | none => simp [check,found] at green
     | some r =>
       left
       refine ⟨id,r,found,fun i hi selected=>?_⟩
