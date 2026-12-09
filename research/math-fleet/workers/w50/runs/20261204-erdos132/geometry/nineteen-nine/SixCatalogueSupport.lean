@@ -71,13 +71,13 @@ instance (frame : Frame) (model : Model) (sites : Equiv.Perm (Fin 6))
   infer_instance
 
 theorem rejects_matches (frame : Frame) (model : Model) (sites : Equiv.Perm (Fin 6))
-    (colours : Fin 6 ↪ Fin 7) (matches : Matches frame model sites colours)
+    (colours : Fin 6 ↪ Fin 7) (frame_matches : Matches frame model sites colours)
     (first second : Fin 10) (rejects : Rejects frame model sites first second) : False := by
   rcases rejects with same | different
-  · exact same.2 ((matches first).symm.trans
-      ((congrArg colours same.1).trans (matches second)))
+  · exact same.2 ((frame_matches first).symm.trans
+      ((congrArg colours same.1).trans (frame_matches second)))
   · exact different.1 (colours.injective
-      ((matches first).trans (different.2.trans (matches second).symm)))
+      ((frame_matches first).trans (different.2.trans (frame_matches second).symm)))
 
 structure Completion where
   bindings : Fin 6 → Fin 12
@@ -112,7 +112,7 @@ instance (model : Model) (sites : Equiv.Perm (Fin 6)) (completion : Completion) 
 
 theorem template_eq (frame : Frame) (model : Model) (sites : Equiv.Perm (Fin 6))
     (completion : Completion) (valid : BindingValid model sites completion)
-    (colours : Fin 6 ↪ Fin 7) (matches : Matches frame model sites colours) :
+    (colours : Fin 6 ↪ Fin 7) (frame_matches : Matches frame model sites colours) :
     template frame (fun i => colours (completion.freeColours i)) completion = colours := by
   funext colour
   by_cases bound : (completion.bindings colour).val < 10
@@ -120,7 +120,7 @@ theorem template_eq (frame : Frame) (model : Model) (sites : Equiv.Perm (Fin 6))
     have source : oldColour model sites edge = colour := by
       simpa only [bindingSource, dif_pos bound] using valid colour
     simpa only [template, dif_pos bound] using
-      (matches edge).symm.trans (congrArg colours source)
+      (frame_matches edge).symm.trans (congrArg colours source)
   · let free : Fin 2 := ⟨(completion.bindings colour).val - 10, by
       have limit := (completion.bindings colour).isLt
       omega⟩
@@ -144,7 +144,7 @@ theorem completion_admits (frame : Frame) (mask : Nat) (model : Model)
     (sites : Equiv.Perm (Fin 6)) (completion : Completion)
     (valid : BindingValid model sites completion)
     (covers : Covers frame mask model sites completion)
-    (colours : Fin 6 ↪ Fin 7) (matches : Matches frame model sites colours) :
+    (colours : Fin 6 ↪ Fin 7) (frame_matches : Matches frame model sites colours) :
     mask.testBit (encode (fun i => colours (spokeColour model sites i))).val = true := by
   let freeValues : Fin 2 → Fin 7 :=
     ![colours (completion.freeColours 0), colours (completion.freeColours 1)]
@@ -153,7 +153,7 @@ theorem completion_admits (frame : Frame) (mask : Nat) (model : Model)
     fin_cases i <;> rfl
   have colour_eq : template frame freeValues completion = colours := by
     rw [freeValues_eq]
-    exact template_eq frame model sites completion valid colours matches
+    exact template_eq frame model sites completion valid colours frame_matches
   have injective : Function.Injective (template frame freeValues completion) := by
     rw [colour_eq]
     exact colours.injective
@@ -196,13 +196,13 @@ instance (frame : Frame) (mask : Nat) (model : Model) (sites : Equiv.Perm (Fin 6
 theorem check_admits (frame : Frame) (mask : Nat) (model : Model)
     (sites : Equiv.Perm (Fin 6)) (certificate : Nat)
     (checked : Check frame mask model sites certificate)
-    (colours : Fin 6 ↪ Fin 7) (matches : Matches frame model sites colours) :
+    (colours : Fin 6 ↪ Fin 7) (frame_matches : Matches frame model sites colours) :
     mask.testBit (encode (fun i => colours (spokeColour model sites i))).val = true := by
   unfold Check at checked
   split_ifs at checked with rejected
-  · exact (rejects_matches frame model sites colours matches _ _ checked).elim
+  · exact (rejects_matches frame model sites colours frame_matches _ _ checked).elim
   · exact completion_admits frame mask model sites (completionOf model sites)
-      checked.1 checked.2 colours matches
+      checked.1 checked.2 colours frame_matches
 
 def permutation (a : Fin 6) (b : Fin 5) (c : Fin 4) (d : Fin 3) (e : Fin 2) :
     Equiv.Perm (Fin 6) :=
@@ -237,13 +237,13 @@ theorem admits_embedding (frame : Frame) (mask : Nat) (model : Model)
     mask.testBit (encode (fun i => label target i.castSucc 5)).val = true := by
   obtain ⟨sites, reindexed⟩ := PaletteRefinement.reindex embedding
   obtain ⟨a, b, c, d, e, equal⟩ := permutation_covers sites
-  have matches : Matches frame model sites embedding.colour := by
+  have frame_matches : Matches frame model sites embedding.colour := by
     intro edge
     exact (reindexed _ _ (edge_distinct edge)).symm.trans (old_edges edge)
   have verified : Check frame mask model sites (certificates a b c d e) := by
     rw [equal]
     exact checked a b c d e
-  have result := check_admits frame mask model sites _ verified embedding.colour matches
+  have result := check_admits frame mask model sites _ verified embedding.colour frame_matches
   have spokes : (fun i : Fin 5 => label target i.castSucc 5) =
       (fun i => embedding.colour (spokeColour model sites i)) := by
     funext i
