@@ -25,7 +25,7 @@ def main():
     root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
     evidence, formal, receipts = (root / name for name in ("evidence", "formal", "receipts"))
     receipts.mkdir(exist_ok=False)
-    manifest_file = Path(__file__).with_name("canonical-modules-manifest.json")
+    manifest_file = Path(os.environ.get("W868_CANONICAL_MANIFEST", str(Path(__file__).with_name("canonical-modules-manifest.json"))))
     manifest_bytes = manifest_file.read_bytes()
     manifest = json.loads(manifest_bytes)
     (receipts / "input-manifest.json").write_bytes(manifest_bytes)

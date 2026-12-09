@@ -1,0 +1,7 @@
+# Scoped five-word recovery
+
+The failed broad replay (48043574701, job 147576711488) contains two foundational diagnostics: private `hasRepresentative` is unavailable to an exposed public definition, and the Fubini definal-equality changes exceed the default recursion bound. The former is repaired by making the helper theorem public (statement unchanged); the latter is tested with the existing strict canonical driver's explicit depth 8192 and heartbeat bound 4000000. No success is claimed until the exact compiler exits and audit receipts are read.
+
+A single existing W868 workflow is used, with a marked commit selecting the five-word ordinary-import closure instead of the broad legacy suite. The same scope may be selected explicitly on a manual replay, but ordinary pushes keep the existing full behavior. The runner derives and preserves an input manifest from the immutable checkout, verifies source bytes against Git objects, resolves local imports topologically, and uses the existing canonical pinned compiler and per-module audit driver. No separate workflow is launched. The broad driver also stops treating Init, Std and Lean compiler modules as Lake build targets. Other broad failures are not resolved by this patch.
+
+Targets: FiveWordSharpGap, FiveWordProductGap, FiniteUltrafilterSupport. These are supporting finite-palette and reduced-product results, not the infinite Erdős 595 original.

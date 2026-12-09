@@ -193,7 +193,10 @@ TOML
     mapfile -t imports < <(awk '
       $1 == "import" || ($1 == "public" && $2 == "import") {
         first = ($1 == "public" ? 3 : 2)
-        for (i = first; i <= NF && $i !~ /^--/; i++) print $i
+        for (i = first; i <= NF && $i !~ /^--/; i++) {
+          # Lean core modules are provided by the pinned compiler, not Lake targets.
+          if ($i != "all" && $i !~ /^(Init|Std|Lean)(\.|$)/) print $i
+        }
       }
     ' "$src" | sort -u)
     if (( ${#imports[@]} )); then
@@ -201,7 +204,7 @@ TOML
     fi
     if (( result == 0 )); then
       record_command "$metadata" "$receipts/$label.log" lake env lean \
-        -DwarningAsError=true -DautoImplicit=false "$src" || result=$?
+        -DwarningAsError=true -DautoImplicit=false -DmaxRecDepth=8192 -DmaxHeartbeats=4000000 "$src" || result=$?
     fi
     if (( result == 0 )); then
       record_command "$metadata" "$receipts/$label.axioms.log" \

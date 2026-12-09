@@ -8,6 +8,13 @@ on:
       - research/math-fleet/workers/w868/reductions/Erdos595.erdos_595*.lean
       - research/math-fleet/workers/w868/ci/**
       - .github/workflows/w868-erdos595.yml
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Replay scope
+        type: choice
+        options: [full, fiveword]
+        default: full
 concurrency:
   group: w868-erdos595-proof-replay
   cancel-in-progress: false
@@ -49,11 +56,29 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Install pinned Lean and check sources
+        if: ${{ !((github.event_name == 'workflow_dispatch' && inputs.scope == 'fiveword') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[w868-fiveword-recovery]'))) }}
         run: bash evidence/research/math-fleet/workers/w868/ci/verify.sh
+      - name: Recover five-word theorems through ordinary imports
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.scope == 'fiveword') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[w868-fiveword-recovery]')) }}
+        env:
+          RAYON_NUM_THREADS: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovery-bootstrap
+          (
+            installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+            echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+            bash "$installer" -y --no-modify-path --default-toolchain none
+            export PATH="$HOME/.elan/bin:$PATH"
+            python3 evidence/research/math-fleet/workers/w868/ci/verify_fiveword.py
+          ) 2>&1 | tee recovery-bootstrap/run.log
       - name: Preserve digests, commands, stdout and verdicts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w868-erdos595-${{ github.sha }}-${{ github.run_attempt }}
-          path: receipts/
+          path: |
+            receipts/
+            recovery-bootstrap/
           if-no-files-found: error

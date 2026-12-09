@@ -11,7 +11,7 @@ namespace W868.UltrafilterSupport
 
 variable {I : Type*}
 
-private theorem hasRepresentative (U : Ultrafilter I) (q : Germ (U : Filter I) ℕ) :
+theorem hasRepresentative (U : Ultrafilter I) (q : Germ (U : Filter I) ℕ) :
     ∃ f : I → ℕ, Germ.ofFun f = q :=
   Germ.inductionOn q (fun f => ⟨f,rfl⟩)
 
