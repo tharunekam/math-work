@@ -1,0 +1,44 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "530399b8defc14ba2743f259508024f87026c9b30dae8d2fbe09002999d1d0e2",
+  "object_sha256": "d997d7e155b13612037dac7983759614ac6089afb37ae51a98e18e4e4e5b0dfb",
+  "audit_source": "module\nprelude\nimport Force8191NoExponentBounds\n#print axioms Force8191NoExponentBounds.forced\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M580",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191NoExponentBounds.olean",
+        "Force8191NoExponentBounds.lean"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Force8191NoExponentBounds"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M540",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "NoBoundsAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Force8191NoExponentBounds.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "scope": "Supplier-level proof, including the repeated-component supplier laws. No numerical lower bounds on a or e."
+}
