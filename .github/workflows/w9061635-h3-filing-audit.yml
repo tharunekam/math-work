@@ -1,0 +1,81 @@
+name: Audit all current Wilson H3 worker claims and upstream PR file paths
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-h3-filing-audit.yml']
+permissions:
+  contents: write
+jobs:
+  filing-audit:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact bytes and long repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p audit-results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5f947d8a4e73e89f3b854568de859a6a7e3790b8
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/scan_filing.py
+            /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Record the current signed and pending H3 paths
+        continue-on-error: true
+        run: python -X utf8 -I source/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Inspect every worker claim, fork branch and current upstream PR tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -X utf8 -I source/research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/scan_filing.py 2>&1 | tee audit-results/scan.log
+      - name: Refresh signed and pending observations after the complete Git audit
+        if: always()
+        continue-on-error: true
+        run: |
+          if test -f audit-results/official.json; then cp audit-results/official.json audit-results/official-before-git.json; fi
+          python -X utf8 -I source/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Archive complete public metadata and original Git audit output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061635-H3-complete-filing-audit
+          path: audit-results/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: always()
+        with:
+          ref: research/math-fleet/w9061635
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-audits/
+      - name: Commit the exact deconfliction evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          output="research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/publication/filing-audits/$GITHUB_RUN_ID"
+          mkdir -p "evidence/$output"
+          cp -R audit-results/. "evidence/$output/"
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd evidence
+          git add -- "$output"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'A059958 H3 preserve full live claim and upstream PR file audit'
+          for attempt in $(seq 1 32); do
+            if git pull --rebase --no-tags origin research/math-fleet/w9061635 && git push origin HEAD:refs/heads/research/math-fleet/w9061635; then exit 0; fi
+            sleep 2
+          done
+          exit 1
