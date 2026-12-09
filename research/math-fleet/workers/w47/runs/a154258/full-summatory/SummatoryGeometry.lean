@@ -65,7 +65,7 @@ theorem period_from_pair (P m : ℕ) (h0 : Nat.fib P % m=0)
     constructor
     · exact ih.2
     · change Nat.fib ((P+n)+2)%m=Nat.fib (n+2)%m
-      rw [Nat.fib_add_two,Nat.fib_add_two]
+      simp only [Nat.fib_add_two (n := P+n), Nat.fib_add_two (n := n)]
       calc
         _ = (Nat.fib (P+n)%m + Nat.fib (P+n+1)%m)%m := Nat.add_mod _ _ _
         _ = (Nat.fib n%m + Nat.fib (n+1)%m)%m := by rw [ih.1,ih.2]
@@ -79,7 +79,7 @@ def phaseModulus : ℕ := 12953596898057907025184591362078563991214393406732990
 
 theorem exact_phase_period (n : ℕ) :
     Nat.fib (5040+n) % phaseModulus = Nat.fib n % phaseModulus :=
-  (period_from_pair 5040 phaseModulus (by decide +kernel) (by decide +kernel) n).1
+  (period_from_pair 5040 phaseModulus (by rw [Nat.fib_eq_fastFib]; decide +kernel) (by rw [Nat.fib_eq_fastFib]; decide +kernel) n).1
 
 theorem phase_of_remainder (n : ℕ) :
     Nat.fib n % phaseModulus = Nat.fib (n%5040) % phaseModulus := by
