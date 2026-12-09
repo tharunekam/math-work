@@ -9,9 +9,11 @@ import time
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-out = root / 'replay'
+minimal = '--minimal' in sys.argv
+core = (root / 'lowmem') if minimal else root
+out = root / ('replay-minimal' if minimal else 'replay')
 out.mkdir(exist_ok=True)
-runlock = (out / 'running.lock').open('w')
+runlock = (root / 'replay' / 'running.lock').open('w')
 fcntl.flock(runlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 source = (root/'FullPartition.lean').read_text()
 declarations = [s for s in source.splitlines() if s.startswith('theorem c') and ' : ModularSearch.holds ' in s]
@@ -29,8 +31,19 @@ for i, (_,_,_,n,children) in enumerate(tasks):
 binary = root.parents[1]/'e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean'
 hotelf = '/dev/shm/w50-4331-elf'
 hotinit = '/dev/shm/w50-4331-init'
-env = dict(os.environ, LEAN_PATH=':'.join([str(out), str(root), hotinit]))
+env = dict(os.environ, LEAN_PATH=':'.join([str(out), str(core), hotinit]))
 if Path(hotelf).is_dir():env['LD_LIBRARY_PATH'] = hotelf+':'+env.get('LD_LIBRARY_PATH','')
+if minimal:
+    for module in ('ExactCore', 'Residues', 'Modular', 'Tree'):
+        obj = core/(module+'.olean')
+        src = core/(module+'.lean')
+        if obj.exists() and obj.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        print('building minimal import', module, flush=True)
+        with (core/(module+'.log')).open('w') as w:
+            process = subprocess.run([str(binary), '-j1','-DElab.async=false','-M','1400','-o', obj.name, src.name], cwd=core, env=env,stdout=w,stderr=subprocess.STDOUT)
+        if process.returncode:
+            print((core/(module+'.log')).read_text(), flush=True);sys.exit(process.returncode)
 manifest = out/'verified.ndjson'
 passed = {}
 if manifest.exists():
@@ -45,6 +58,7 @@ for group,(lo,hi,total) in enumerate(chunks):
         body += f'theorem complete : RecordSearch.reject RecordSearch.cap RecordSearch.allowed 24 1 = true := ModularSearch.sound _ _ _ _ c{hi-1}\n'
     body += 'end SearchPartitions\n'
     if hi==len(tasks):body += '#print axioms SearchPartitions.complete\n'
+    if minimal: body = 'prelude\n' + body
     src=out/(name+'.lean')
     src.write_text(body)
     dst=out/(name+'.olean')
