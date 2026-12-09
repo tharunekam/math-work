@@ -1,4 +1,4 @@
-name: Audit the pinned Beal CM local arithmetic and conductor modules
+name: Check the Beal five-adic normalization and continued inertia
 on:
   push:
     branches: [research/math-fleet/w9061636]
@@ -24,10 +24,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read 34 immutable local arithmetic and formal geometry modules
+      - name: Read 24 immutable integral normalization and inertia modules
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3b6ddd97fb5ee3ac6d38bbcf0d385ecf2418e665
+          ref: 6fd2fcdc470b37b9f4a407daf3c986609a13c2d1
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -67,7 +67,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.GroupTheory.Coset.Card Mathlib.NumberTheory.Padics.RingHoms Mathlib.Tactic Mathlib.NumberTheory.Padics.PadicVal.Basic Mathlib.NumberTheory.PrimesCongruentOne Mathlib.FieldTheory.Finite.Basic Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.Factorization.Basic Mathlib.Data.Nat.Totient Mathlib.LinearAlgebra.Isomorphisms Mathlib.RingTheory.AdicCompletion.Functoriality Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Adjoin.PowerBasis Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.RingTheory.Henselian Mathlib.RingTheory.AdicCompletion.Basic Mathlib.Algebra.Polynomial.Div Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure Mathlib.FieldTheory.Separable Mathlib.RepresentationTheory.Invariants Mathlib.RingTheory.Polynomial.Resultant.Basic Mathlib.Algebra.Polynomial.Taylor Mathlib.RingTheory.Ideal.Maximal Mathlib.RingTheory.Polynomial.Eisenstein.Basic Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.Data.Nat.GCD.BigOperators Mathlib.Data.Nat.PrimeFin Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.Algebra.Polynomial.Eval.Irreducible Mathlib.Algebra.Polynomial.SpecificDegree Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.Ring.GeomSum Mathlib.GroupTheory.OrderOfElement Mathlib.Data.Int.ModEq Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.KummerExtension Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.Group.Units.Hom Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.RingTheory.PicardGroup Mathlib.Algebra.Polynomial.Laurent > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.CharP.Basic Mathlib.Algebra.CharP.Lemmas Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.Roots Mathlib.Algebra.Polynomial.Taylor Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.IntermediateField.Adjoin.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.FieldTheory.KummerExtension Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots Mathlib.NumberTheory.Padics.RingHoms Mathlib.RingTheory.AdicCompletion.Basic Mathlib.RingTheory.AdicCompletion.Functoriality Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Coprime.Lemmas Mathlib.RingTheory.DiscreteValuationRing.TFAE Mathlib.RingTheory.Henselian Mathlib.RingTheory.Ideal.GoingUp Mathlib.RingTheory.Ideal.Maximal Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IntegrallyClosed Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic Mathlib.RingTheory.Jacobson.Ideal Mathlib.RingTheory.Localization.FractionRing Mathlib.RingTheory.Polynomial.Basic Mathlib.RingTheory.Polynomial.Eisenstein.Basic Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -85,7 +85,7 @@ jobs:
           import hashlib, json, os, pathlib, re, subprocess, time
           base = pathlib.Path.cwd()
           results, formal = base / "results", base / "formal"
-          pins = {"ThreeClusterTest":"3aab28f67ff117f5b9406cdf7f5fd696445350f5","FreyRootDifferences":"39829c9619c6eab689d5b41169a20e2bfffe9fea","SignedResidues":"29a3af4428330495e6255bd92614d97eef8bb286","ResidualInertia":"c5c7e683e6536e83ec62e4bee4cc038b3f3b0b09","ProjectionRank":"0e6f6f608956ca4e6cb0804bb7fc798faeb8105a","InertiaConductorDimension":"b8fa548c041db8e3fec1bcb45e74d0ba81e04de3","ArtinConductorSum":"aa257a33486692962cacef1e1c96cdf8d127b8b8","BadFiveKummer":"94cba377eb6656ec44cfccbff7b8141ba44b0e89","KummerEisenstein":"7d511d4432682204cd47360eabc94c4ac99a0828","WildKummerTower":"f043e6f63e6d51871dbdbae3f6116b9acd23ad57","KummerSplittingGroup":"af18e458ffcf3c1a3f6b83826f5561ee951b0be0","FixedPrimeRoot":"f84340f4d62e1fe3350d9d187b967c74d8b91f2d","FixedPrimeSplit":"4afe97c11466bea49b11a29debb457452a7a6717","FixedPrimeModels":"62f0cd36f4f28822ebf74f64985ef656c83aac22","IntegralDiscriminant":"d9fb6dc8535bee6a5e0b002da5fa6c0875b250ff","IntegralValuations":"65e273accbe271116d8ffdf718957b341d99a7c3","BadPrimeValuations":"5c3605e889dbeeb5bedd7f5b51c55ac1333af5e9","EulerLifting":"eaabf12f0b3dcbbb62a9ca06af385348a24eec7b","ResidualFixedLattice":"11f0fd0f3738a70b7994f8bebfd6355aa4e9188c","FixedResidueEquiv":"1151a43ab8eb1346f83d43cd8d1e6215ab5e08a3","FreyClusterLifts":"bf7acbf5ff677088937841d17d4aac62d6c9c202","FreyBranchQuintic":"80bbcaf6da46caef86ffb9a20f86b131e1aa8757","FreyBranchAlgebra":"d534e518fe66c297d58ed8aa9e14e36570dcefef","FreyBranchField":"5b504a79d05535da027c577dc6b264e94006d11d","FreyGoodFiber":"a2a7fa4f7ef8967a91f6a2e51f1263d8a4bea0ec","PrimitiveLocalModels":"f5ab0a19306b5536e6fd6d360d7616828ee42dcd","RMCoefficientFields":"0cc156c841338fac4d443f0ddebb05a363bd471e","WildPlaneInvariants":"3fe211d8cc4492e6fe1c7f09d32a4732b66f6d54","FivePrincipalRoots":"42be7e59c72f30270a197f43e745c5dd2a758cb2","FivePrincipalTransitions":"d75b25819ec7a1dbba1575dbc50ed32bc211495a","FiveAffineChartUnits":"67a8f215b8efbb6ab104d75dbd837772a5b06751","FiveLineTrivialization":"34b56851cf72a7957f91e892cf408e2133dfbb01","FiveBoundedSections":"2bcc1e56afe1a1ae8f09b118e0570941b12597f8","FiveSectionAlgebraization":"cd1674fac21616b631ff31280a2fe549c05ac95d"}
+          pins = {"FiveIntegralUniformizer":"eabe8e00fca24182e4955cd9f8a2932da2cff5ed","FreyClusterLifts":"bf7acbf5ff677088937841d17d4aac62d6c9c202","FiveFreyIntegralCharts":"b5cea71899e7aa653332f1a7ef8cb8f2efb17aba","FiveTranslationFibre":"d4972255d9fe63cfe6cbd4aed6e5b5032f1b86f7","FiveFreySpecialFibre":"a730766fcca7caf26f18691bfd37c1702f26380d","FiveFreyGaloisMatch":"52b53a08fbd9d12f8fb1c99853b0ccbd4d04a97f","FiveFreyInertiaTransport":"67ef7535d575c0b40371290e42e70bd6c27d7d8a","FiveBinaryFreyChart":"7da970dde9c5810911332de17ad17e6d7576b573","BadFiveKummer":"94cba377eb6656ec44cfccbff7b8141ba44b0e89","KummerEisenstein":"7d511d4432682204cd47360eabc94c4ac99a0828","FreyBranchQuintic":"80bbcaf6da46caef86ffb9a20f86b131e1aa8757","FiveIntegralTowerBase":"0875e61899ef2057f4d5250b9a2858cc3073f3b8","FiveIntegralInertia":"ac39463e00034016d4f54fbf642c61bd53bf9528","FiveBinaryGalois":"814eefb35af04c5ecb1403488938a7b04e027bf8","FreyBranchAlgebra":"d534e518fe66c297d58ed8aa9e14e36570dcefef","FiveIntegralBaseChange":"8abfbecd8ee1db0fc8b6241d2940a930a3f2c0fa","WildKummerTower":"f043e6f63e6d51871dbdbae3f6116b9acd23ad57","FiveBinaryField":"b4f1cfa24f521c44477cc3bfae5b17821dd6c214","FiveRegisteredIntegralRoots":"428b1cdaec3a84b8ec349a0cc4cc0d87cf4a6116","FiveRegisteredUniformizer":"ce857522106fbd2789f309ed749a4d104fa728a5","FiveNormalizedOrder":"16f19699fca2fbb5ac60af3a728abed05135114e","FiveNormalizationResidue":"20ff9b046466c763053e2f1622acfcb3599ef3d8","FiveRegisteredNormalizedOrder":"a9bc3322275cb0f65a80feda77d7c9cc08ec6f9d","FiveNormalizedInertiaAction":"42b22af59ed0ad11ee1dc43bef5b911c677d3c75"}
           receipts = []
           for mod, blob in pins.items():
               source = base / "proof" / os.environ["SOURCE_DIR"] / (mod + ".lean")
@@ -103,7 +103,7 @@ jobs:
               (results / (mod+".log")).write_bytes(run.stdout)
               print(mod, run.returncode, log, flush=True)
               receipt = {"module":mod,"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),
-                         "source_commit":"3fe07b6aa172effef2adcda2f41a05fd5b6a096f","command":cmd,"exit":run.returncode,
+                         "source_commit":subprocess.check_output(["git","-C",str(base/"proof"),"rev-parse","HEAD"],text=True).strip(),"command":cmd,"exit":run.returncode,
                          "seconds":round(time.monotonic()-started,3),"stdout":log}
               receipts.append(receipt)
               (results/"receipts.json").write_text(json.dumps(receipts,indent=2),encoding="utf-8")
@@ -121,7 +121,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Beal-CM-stock-audit-${{ github.sha }}
+          name: Beal-CM-DVR-normalization-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
