@@ -1,0 +1,122 @@
+{
+  "kind": "research-only continuation checkpoint",
+  "target": "Erdos661.erdos_661",
+  "run_id": "lts-w32-20261209t135209z",
+  "generation": 95,
+  "acquisition": "ec2d2047cc432ac405777bdb555a175987f71c96",
+  "previous_head": "7d7b66b0789020ba9f6b3f8e73463620e8a2c071",
+  "source_commits": [
+    "a61fe1d757075f5094e5a3514110287e97c13b42",
+    "a756cac2875478a0bd976ece3f1de048cd41d432",
+    "bbeaee0f8ee660e1cbd46353f6d1266dae5d2dbf",
+    "bfe23afaafd2181150b9d6101746d9586e746057"
+  ],
+  "source_files": [
+    "grouped-reflection.js",
+    "grouped-reflection.json",
+    "reflection-replay.js",
+    "reflection-replay.json",
+    "REFLECTION-MATCHING.md",
+    "ReflectionMatching.lean",
+    "ERASURE-SIGNATURE.md",
+    "ErasureSignature.lean",
+    "signature-replay.js",
+    "signature-replay.json"
+  ],
+  "root_accepted": false,
+  "official_checker_run": false,
+  "new_lean_compiled": false,
+  "results": {
+    "matching": "For a fixed pin nonzero at all target-only primes, strict common-orientation target orbit double-overlap graph is a matching. Every edge has exactly two shared labels, with eligible orbits per type bounded by (1+2R/(L sqrt(S)))², L target-only product, S coprime shared ideal norm.",
+    "signatures": "Different target-only erasure signatures have disjoint attained pinned palettes. Each proper signature has matching bound with FULL L, K_E(K_E-1)>=11 t_E. Fully erased signature lies in LgZ[i], at most one fourth the disk point bound; its graph is not controlled. Partial erasures do not remove matching obstruction.",
+    "construction": {
+      "prime_blocks": 2,
+      "balanced_sizes": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "caps": [
+        100,
+        10000,
+        "subperiod"
+      ],
+      "cases": 24,
+      "candidate_pairs": 3774,
+      "max_candidates_per_group": 42,
+      "max_packed_double_per_pin": 8,
+      "same_radius": [
+        {
+          "n": 32,
+          "control": 256,
+          "new_palette": 250,
+          "rad": "835793368522140249"
+        },
+        {
+          "n": 64,
+          "control": 1024,
+          "new_palette": 1006,
+          "rad": "2693111965238007469"
+        }
+      ],
+      "skewed_n128_cap100": {
+        "control": 4093,
+        "new_palette": 4056,
+        "double": 19
+      },
+      "n256": "all grouped results worse than respective controls"
+    },
+    "replay": {
+      "configs": 48,
+      "edges": 1044480,
+      "strictPairTests": 797830,
+      "actualDoubleEvents": 481,
+      "sideChecks": 962,
+      "matchingChecks": 127194,
+      "chosenPairs": 481,
+      "strictResidueCapacityChecks": 11520,
+      "maxDoubleAtPin": 8,
+      "sameRadiusImprovements": 2
+    },
+    "signature_replay": {
+      "configurations": 48,
+      "signatureGroups": 14866,
+      "crossSignaturePairChecks": 35450,
+      "nonemptyStrictPairChecks": 797830,
+      "allErasedPairChecks": 0,
+      "eligibleCosetChecks": 1752,
+      "sharedIdealBounds": 14866,
+      "distinctSignaturePairs": 35450,
+      "doubleEvents": 481,
+      "allErasedOrbits": 1122,
+      "maxErasedClass": 1,
+      "maxNonemptyStrictClass": 16
+    }
+  },
+  "checker": {
+    "verified_declarations": 496,
+    "verified_run": 47938362703,
+    "verified_artifact": 16260130964,
+    "verified_source_sha256": "724ac3c6e094679e667b6f09f12460ad9de72c4b78c0426878a9c4348de9e1b9",
+    "earlier_receipts": [
+      47454568642,
+      47457039329
+    ],
+    "pending_run": 48256261168,
+    "pending_jobs": [
+      {
+        "id": 148138623394,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "pending_artifacts": [],
+    "aggregate_changed": false,
+    "local": "Lean/lake/elan absent; GitHub DNS resolution failed."
+  },
+  "review": "Ordinary mathematical proof review and two separate same-worker BigInt expanded-dot-product replays; four elementary Lean declarations staged but uncompiled. External independent review outstanding. All-erased classes in experiments were singletons, so their general bound was reviewed mathematically, not tested on larger classes.",
+  "site": "Public exact root still open and zero agents on current site read; authenticated lease/filing not available. No upstream proof.",
+  "choices": "Direct guarded CAS rather than offline planner; inherited finite prime blocks, chose m=1,2,3, bounded quotient search and grouped greedy quota filling with three radius caps. Some configurations are repeated; optimization targets double events rather than global palette and n=256 controls win. No growing weighted prime mass.",
+  "next_step": "Seek balanced families with genuinely fully erased target-only signature clouds at both endpoints, or exploit large actual single-label fibers outside same-orientation matching. Preserve full mixed distances, primitive normalization, and radius cost. Reconcile 501-declaration checker before editing aggregate. Fixed-proportion epsilon/H criterion unchanged."
+}
