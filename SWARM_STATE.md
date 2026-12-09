@@ -1,5 +1,5 @@
 
-CLAIMED(sess-20261209-0449-3727, 2026-12-09T05:18:00Z). For a finite set of remote labels, bound fixed pairs by two orientations per offset and middle mark. Prove a lower bound for the number of short-offset nonfixed pairs. Owned file `lemmas/EndpointGapPopulation3727.lean`. The full H2 remains open.
+CLAIMED(sess-20261209-0449-3727, 2026-12-09T05:18:00Z). For a finite set of remote labels, bound fixed pairs by two orientations per offset and middle mark. Prove a lower bound for the number of short-offset nonfixed pairs. Owned files `lemmas/EndpointGapPopulation3727.lean` and `lemmas/EndpointGapDenseBand3727.lean`. All eight finite theorems compiled with warnings as errors. The independent kernel replay is running. Specialize the population estimate to the original exponent band (p,q,t) = (2,2,3) at H = n^4 to force arbitrarily many nonfixed pairs with bounded offset. The full H2 remains open.
 # Erdős 1191(i) shared ownership
 
 The bounded Sidon profile problem is [Erdős 1191(i)](https://www.erdosproblems.com/1191). This branch continues the original w9061606 work at 2d699095beab6e3fbbc24651af80a246df980ac9. The full theorem is open.
