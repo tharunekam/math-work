@@ -40,7 +40,7 @@ function compile(A,order,data){
    for(const option of book.get(c.key)||[]){
      const v=Array.from(option,Number),count=1+Math.max(...v),assignment=names.slice();
      function fill(remaining){
-       if(assignment.length===count){const x=Array(5);for(let j=0;j<5;j++)x[frame.pins[j]]=assignment[v[j]];let code=0;for(const a of x)code=7*code+a;full[code]=1;return;}
+       if(assignment.length>=count){const x=Array(5);for(let j=0;j<5;j++)x[frame.pins[j]]=assignment[v[j]];let code=0;for(const a of x)code=7*code+a;full[code]=1;return;}
        for(const a of remaining){assignment.push(a);fill(remaining.filter(z=>z!==a));assignment.pop();}
      }fill(unused);
    }
