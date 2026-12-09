@@ -21,7 +21,13 @@ def sha(path):
 def write(path,data):
     path.write_text(json.dumps(data,indent=2)+"\n")
 numeric=json.loads((calc/"complete.json").read_bytes())
-assert numeric["weight"]=={25:206145096,26:7574153}[degree] and numeric["source"]==os.environ["MATH_SOURCE_PIN"]
+numeric_source = os.environ.get("NUMERIC_SOURCE_PIN", os.environ["MATH_SOURCE_PIN"])
+semantic_source = os.environ["MATH_SOURCE_PIN"]
+assert numeric["weight"]=={25:206145096,26:7574153}[degree] and numeric["source"]==numeric_source
+assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=base/"worker",text=True).strip()==semantic_source
+canonical_source = subprocess.check_output(["git","rev-parse","HEAD"],cwd=base/"canonical",text=True).strip()
+expected_canonical = os.environ.get("CANONICAL_PIN", "d6a95d9db605f422997542f66ec56621c49622c6")
+assert canonical_source == expected_canonical
 lake=subprocess.check_output(["lake","env","python3","-c",'import os; print(os.environ["LEAN_PATH"])'],cwd=form,text=True).strip()
 deps=[str(out)]+(calc/"paths.txt").read_text().split(os.pathsep)+[str((form/x).resolve()) for x in lake.split(os.pathsep) if x]
 env=dict(os.environ,LEAN_PATH=os.pathsep.join(deps),LEAN_NUM_THREADS="2")
@@ -50,7 +56,7 @@ for m,targets in expected.items():
     text=cp.stdout.decode("utf-8",errors="replace")
     (out/(m+".log")).write_bytes(cp.stdout)
     r={"module":m,"source_sha256":sha(original),"command":cmd,"exit":cp.returncode,"seconds":round(time.monotonic()-t,3),
-       "lean":version,"stdout":text,"source_commit":os.environ["MATH_SOURCE_PIN"]}
+       "lean":version,"stdout":text,"source_commit":semantic_source, "numeric_source_commit":numeric_source}
     records.append(r)
     write(out/"receipts.json",records)
     print(m,cp.returncode,text,flush=True)
@@ -68,7 +74,7 @@ for m,targets in expected.items():
     r.update(axioms=axioms,object_sha256=sha(out/(m+".olean")))
     write(out/"receipts.json",records)
 write(out/f"index{degree-1}-complete.json",{"formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","canonical":"d6a95d9db605f422997542f66ec56621c49622c6",
+      "mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","canonical":canonical_source,
       "source_commit":os.environ["MATH_SOURCE_PIN"],"prime_supports":{25:172034542,26:6812305}[degree],"candidate_multiples":numeric["weight"],
       "witness":{25:"11633946302454493380",26:"63802619805897502530"}[degree],"source_of_definitions":"OMA.S_oeis_a059958","registered_equality_index":degree-1,
       "proof_root":{25:"Wilson25Core.wilson_at_twenty_four",26:"Wilson26Core.wilson_at_twenty_five"}[degree],"receipts":records})
