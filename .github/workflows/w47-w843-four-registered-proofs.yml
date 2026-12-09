@@ -1,4 +1,4 @@
-name: Stock-check the four registered Erdős 687 children on their landed parent
+name: Verify W843 on macOS 26 with official source priority at both ends of the stock run
 on:
   push:
     branches: [verification/w47-w843-four-registered-proofs]
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   stock:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 180
     defaults:
       run:
@@ -16,6 +16,67 @@ jobs:
       PYTHONUTF8: '1'
       PROBLEM: Erdos687.erdos_687.parts.iii
     steps:
+      - name: Read and bind current signed source and pending PR priority
+        continue-on-error: true
+        run: |
+          cat > "$RUNNER_TEMP/read-filing.py" <<'PY'
+          from datetime import datetime, timezone
+          from hashlib import sha256
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          import json, sys, time
+          phase=sys.argv[1]
+          origin="https://lefttosolve.com"
+          expected={"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"group":"w843","blob":"3818e521f3020643138b22193a0210face07fe30","sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"group":"w843","blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"group":"w843","blob":"0bd838f93913b711aeafb071827763229acdb325","sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"group":"w843","blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"group":"e19","blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055"},"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":{"group":"e19","blob":"2e10189c81e079962a42fb5dcecea3d12d57f379"}}
+          out=Path("results")/("official-"+phase)
+          out.mkdir(parents=True,exist_ok=True)
+          def get(name, endpoint):
+              req=Request(origin+endpoint,headers={"Accept":"application/json","User-Agent":"OMA registered child publication preflight"})
+              with urlopen(req,timeout=30) as response:
+                  raw=response.read()
+                  assert response.status==200
+                  date=response.headers.get("Date")
+              body=json.loads(raw)
+              record={"phase":phase,"name":name,"utc":datetime.now(timezone.utc).isoformat(),"server_date":date,"url":req.full_url,
+                      "raw_sha256":sha256(raw).hexdigest(),"body":body}
+              (out/(name+".json")).write_bytes(raw)
+              print("PUBLICATION_READ "+json.dumps(record,separators=(",",":")),flush=True)
+              time.sleep(3)
+              return body
+          params={"view":"earliest","paths":",".join(expected)}
+          signed=get("signed","/api/queue?"+urlencode(params))
+          assert signed["live"] is True and isinstance(signed["earliest"],dict), signed
+          mine=get("pending-exclude-tharunekam","/api/pending?"+urlencode(dict(params,by="tharunekam")))
+          upstream=get("pending-exclude-lefttosolve2","/api/pending?"+urlencode(dict(params,by="lefttosolve2")))
+          assert all(isinstance(p.get("earliest"),dict) and p.get("asOf") for p in (mine,upstream))
+          checked={}
+          for key in ("earliest","other"):
+              for path,row in (signed.get(key) or {}).items():
+                  assert path in expected
+                  num=row["seq"]
+                  if num in checked:
+                      continue
+                  rec=get("receipt-"+str(num),"/r/"+str(num))
+                  line=rec["line"]
+                  fields=line.split(" ")
+                  assert len(fields)==10 and fields[:2]==["r1",str(num)]
+                  assert rec["seq"]==num and rec["handle"]==row["handle"]==fields[3] and rec["path"]==path==fields[4]
+                  assert rec["entryHash"]==sha256(line.encode()).hexdigest() and rec["receivedAt"]==fields[2]
+                  assert rec["submission"]=="/api/submissions/"+fields[7]
+                  checked[num]={"path":path,"handle":rec["handle"],"seq":num,"received_at":rec["receivedAt"],"state":rec.get("state"),
+                                "git_blob":fields[5],"source_sha256":fields[6],"entry_hash":rec["entryHash"],
+                                "signature_sha256":fields[8],"registered_match":fields[5]==expected[path]["blob"] and
+                                fields[6]==expected[path].get("sha256",fields[6])}
+          summary={"phase":phase,"utc":datetime.now(timezone.utc).isoformat(),"earliest":signed["earliest"],"other":signed.get("other"),
+                   "signed_source_identities":checked,"pending_tharunekam":mine,"pending_lefttosolve2":upstream}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("PUBLICATION_SUMMARY "+json.dumps(summary,separators=(",",":")),flush=True)
+          notice=json.dumps({"phase":phase,"signed":checked,"pending_excluding_owner":mine["earliest"],"pending_excluding_upstream":upstream["earliest"],
+                             "asOf":mine["asOf"]},separators=(",",":"))
+          print("::notice title=Official W843 and E19 priority::"+notice.replace("%","%25").replace("\r","%0D").replace("\n","%0A"),flush=True)
+          PY
+          python3 -I "$RUNNER_TEMP/read-filing.py" before
       - name: Preserve original source bytes
         run: |
           git config --global core.autocrlf false
@@ -151,6 +212,9 @@ jobs:
               assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
           PY
           test "$code" -eq 0
+      - name: Recheck current signed source and pending PR priority after Lean
+        if: always()
+        run: python3 -I "$RUNNER_TEMP/read-filing.py" after
       - name: Preserve the four original stock verdicts immediately
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
