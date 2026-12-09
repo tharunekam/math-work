@@ -340,5 +340,79 @@
       "sorryAx"
     ],
     "object_sha256": null
+  },
+  "AdjacentCutoffTable": {
+    "status": "blocked",
+    "dependencies": [
+      "SparseSideWindows"
+    ]
+  },
+  "MaxSideLevel25": {
+    "status": "blocked",
+    "dependencies": [
+      "AdjacentCutoffTable"
+    ]
+  },
+  "OddSideLevel26": {
+    "status": "blocked",
+    "dependencies": [
+      "AdjacentCutoffTable"
+    ]
+  },
+  "OddSideLevel29": {
+    "status": "blocked",
+    "dependencies": [
+      "AdjacentCutoffTable"
+    ]
+  },
+  "OddSideLevel33": {
+    "status": "blocked",
+    "dependencies": [
+      "AdjacentCutoffTable"
+    ]
+  },
+  "Odd22Level34": {
+    "status": "blocked",
+    "dependencies": [
+      "SparseSideWindows"
+    ]
+  },
+  "FiniteWindows": {
+    "status": "blocked",
+    "dependencies": [
+      "ExactHigherWitnesses",
+      "ResidualSieve"
+    ]
+  },
+  "SortedWindow": {
+    "status": "failed",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M6500",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/SortedWindow.olean",
+      "SortedWindow.lean"
+    ],
+    "exit": 1,
+    "math_work_source": "285853762ad9344843be27e4e6dd18bae3df79f0",
+    "upstream": "5dd3ddc5d07e16f5da412025f7bc98e0783e2500",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "dd976204789dd78f6423aa98303c0af6a6c7d89bd5f46d3ef216d88542082adc",
+    "stdout_sha256": "5a56611cd8af378013fb2b4da1aebef20c761c680efdba0bb1700482d314badf",
+    "seconds": 25.125,
+    "expected_axiom_reports": 1,
+    "actual_axiom_reports": 1,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "object_sha256": null
   }
 }
