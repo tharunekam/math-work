@@ -1,5 +1,4 @@
-module
-public import UniformBudget
+import UniformBudget
 import Range196444To51286928
 import Range51286930To64809316
 import Range64809318To74299168
@@ -12,7 +11,6 @@ import Point74299169
 import Point86324222
 import Point94478604
 
-public section
 namespace A154258.SegmentedPrimeCover
 
 private theorem fromPoint {n b : Nat} : A154258.ExactOffset.Budget n b ↔ OriginalBounded b n := by
