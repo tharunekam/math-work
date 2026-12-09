@@ -34,7 +34,8 @@ function resolver(data){
     for(const x of available)rec([...values,x],available.filter(v=>v!==x));}
    rec(back,left);
   }return out;
- }return {extensions};
+ }function accepts(raw,ext){const nw=normalized(raw).W,k=codes(nw,7);let shape=cache.get(k);if(!shape){shape=canonical(nw);cache.set(k,shape);}const options=book.get(shape.key);if(!options)return false;const {p,map,back}=frame(raw,shape.indices[0]);let q=back.length;const v=p.map(i=>{const c=ext[i];if(map[c]<0)map[c]=q++;return map[c];});return options.includes(codes(v,7));}
+ return {extensions,accepts};
 }
 module.exports={E6,edgeMap,matrix,canonical,index,resolver};
 if(require.main===module){const fs=require('node:fs'),P=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).patterns;console.log(JSON.stringify(index(P)));}

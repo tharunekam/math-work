@@ -41,7 +41,7 @@ function rowCone(rows,maxProducts=30000){
  }
  return {ok:true,free:free.length};
 }
-function algebraMatrices(W,order,extra=[]){
+function algebraMatrices(W,order,extra=[],rawRows=null){
  const dim=order.length;
  const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
  function normalize(r){let g=0n;for(const x of r){if(x)g=gcd(x,g);if(g===1n)break;}if(g>1n)r=r.map(x=>x/g);let h=r.find(v=>v);return h<0n?r.map(x=>-x):r;}
@@ -49,7 +49,7 @@ function algebraMatrices(W,order,extra=[]){
  function gauss(rows,N){const basis=Array(N).fill(null);for(const r0 of rows){let r=r0;for(let i=0;i<N;i++)if(r[i]&&basis[i])r=eliminate(r,basis[i],i);let k=r.findIndex(x=>x!==0n);if(k<0)continue;r=normalize(r);for(let j=0;j<N;j++)if(basis[j]&&basis[j][k])basis[j]=eliminate(basis[j],r,k);basis[k]=r;}return basis;}
  function mons(D){const a=[];function rec(w,last){if(w.length===D){a.push(w);return;}for(let i=last;i<dim;i++)rec([...w,i],i);}rec([],0);return a;}
  const U=mons(3),V=mons(4),pos=new Map(V.map((x,j)=>[x.join(','),j])),mm=Array.from({length:dim},(_,i)=>U.map(v=>pos.get([...v,i].sort((a,b)=>a-b).join(','))));
- const B=gauss([...fullGramRows(W,order).rows.map(a=>a.map(BigInt)),...extra],U.length),C=[];
+ const B=gauss([...(rawRows??fullGramRows(W,order).rows).map(a=>a.map(BigInt)),...extra],U.length),C=[];
  for(const b of B)if(b)for(let k=0;k<dim;k++){const r=Array(V.length).fill(0n);for(let j=0;j<U.length;j++)r[mm[k][j]]=b[j];C.push(r);}
  const H=gauss(C,V.length),Ufree=U.map((_,i)=>i).filter(i=>!B[i]),Vfree=V.map((_,i)=>i).filter(i=>!H[i]);
  let D=1n;for(const v of H)if(v){const a=v.find(x=>x);D=D/gcd(D,a)*a;}
@@ -84,7 +84,7 @@ function projectiveAlgebra(cell){
  const apply=(M,v)=>M.map(r=>r.reduce((s,x,i)=>s+x*v[i],0n)),transpose=A=>A[0].map((_,i)=>A.map(r=>r[i]));
  function combine(list,w){return list[0].map((r,i)=>r.map((_,j)=>list.reduce((a,M,k)=>a+w[k]*M[i][j],0n)));}
  let inverse=null,den=0n,weights;
- for(let trial=1;trial<=12;trial++){
+ for(const trial of [1,2,3,4,5,6,7,8,9,10,11,12,0]){
   weights=coeff.map((_,i)=>BigInt(trial)**BigInt(i));const L=combine(coeff,weights);
   const E=basis(L.map((v,i)=>[...v,...eye[i]]),n);
   if(E.some(r=>!r))continue;den=E.reduce((d,r,i)=>d/gcd(d,r[i])*r[i],1n);
