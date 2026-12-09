@@ -24,7 +24,7 @@ noncomputable def wedges (A : Finset Plane) (x : Plane) (d : ℝ) : ℕ :=
 
 theorem wedge_degree (A : Finset Plane) (x : Plane) (d : ℝ) :
     wedges A x d = deg A x d * (deg A x d - 1) := by
-  simp only [wedges, deg, Finset.offDiag_card]
+  simp only [wedges, deg, Finset.offDiag_card, Nat.mul_sub, Nat.mul_one]
 
 theorem bases_row {A : Finset Plane} {x : Plane} (hx : x ∈ A) :
     (bases A x).card = ∑ d ∈ spectrum A, wedges A x d := by
@@ -81,7 +81,7 @@ theorem no_kite_budget {A : Finset Plane} (no : ¬HasKite A) :
     _ = ∑ x ∈ A, (bases A x).card := sum_congr rfl fun _ h => (bases_row h).symm
     _ = (A.biUnion (bases A)).card := (card_biUnion separate).symm
     _ ≤ A.offDiag.card := card_le_card small
-    _ = _ := offDiag_card
+    _ = _ := by rw [offDiag_card, Nat.mul_sub, Nat.mul_one]
 
 theorem wedge_weak (r : ℕ) : 2*r ≤ r*(r-1)+2 := by
   cases r with
