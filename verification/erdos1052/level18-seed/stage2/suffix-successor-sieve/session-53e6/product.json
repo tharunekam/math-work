@@ -1,0 +1,54 @@
+{
+  "source_sha256": "df1996e9eed72219e7fba0e6daaa6046087a3631bf645c71269e60716095cbc3",
+  "dependency_sha256": "acc79ea86d7e156ab01b3ef80281cc53ff779920646a33b97b7c4be18653a789",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 1.561
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level18ProductLaws.olean",
+        "Level18ProductLaws.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 331.97
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "Level18ProductLaws"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1205.709
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Level18ProductAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Level18ProductLaws.laws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level18ProductLaws.cofactorFacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.252
+    }
+  ],
+  "olean_sha256": "9b628ac2858923a67441b1bbe2b05e3ab81ea600bbe0f372141c21c3169b90bb"
+}

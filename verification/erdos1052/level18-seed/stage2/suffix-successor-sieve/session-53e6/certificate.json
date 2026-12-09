@@ -1,0 +1,54 @@
+{
+  "session": "sess-20261209-0342-53e6",
+  "source": "SeedSieveCert53e6.lean",
+  "source_sha256": "cc9d5f0eaa02662bbb80e2bab211b2b030ae1e635bcfe2b0b392481e8d3dae9e",
+  "object_sha256": "1c201c5a3223932db4b83ed2684aa90e9aded420c9d44bdadf3cecce567aa13b",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-12-09T04:30:38.142572+00:00",
+  "audit_source": "import SeedSieveCert53e6\n\n/-! Check the dependencies of the named results. -/\n\n#print axioms SeedSuccessorSieve53e6.certificate_verified\n",
+  "commands": [
+    {
+      "utc": "2026-12-09T04:26:16.699040+00:00",
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "32768",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedSieveCert53e6.olean",
+        "SeedSieveCert53e6.lean"
+      ],
+      "source_sha256": "cc9d5f0eaa02662bbb80e2bab211b2b030ae1e635bcfe2b0b392481e8d3dae9e",
+      "object_sha256": "1c201c5a3223932db4b83ed2684aa90e9aded420c9d44bdadf3cecce567aa13b",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_seconds": 156.425,
+      "max_rss_kib": 1067100
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedSieveCert53e6"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 33.593
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SeedSieveCert53e6NamedAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedSuccessorSieve53e6.certificate_verified' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 21.766
+    }
+  ]
+}
