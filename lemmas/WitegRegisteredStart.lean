@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum.Prime
 import RegisteredBridge
 import WitegOrdinaryCapacity
 import WitegPrimeFilter
@@ -21,7 +22,7 @@ noncomputable def pending (n w z : ℕ) : List ℕ := (remaining n w z).sort
 
 private theorem tag_facts {q : ℕ} (h : q ∈ tags) : q.Prime ∧ 31 ≤ q ∧ q ≤ 607 := by
   simp only [tags,List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with rfl|rfl|rfl <;> decide
+  rcases h with rfl|rfl|rfl <;> exact ⟨by norm_num1, by decide, by decide⟩
 
 private theorem sorted_product (S : Finset ℕ) (f : ℕ → ℕ) :
     (S.sort.map f).prod = ∏ p ∈ S, f p := by

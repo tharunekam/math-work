@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum.Prime
 import RegisteredBridge
 import WitegBalanceRoot
 import Mathlib.Data.Finset.Sort
@@ -54,7 +55,7 @@ theorem from_registered {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
       simpa [OrdinaryProduct.known] using hq
     have limit : q ≤ 607 := by omega
     have prime : q.Prime := by
-      rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+      rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num1
     have dvd := forcedDiv q (by simpa using vals)
     exact Finset.mem_filter.mpr ⟨Finset.mem_erase.mpr
       ⟨by omega,Nat.mem_primeFactors.mpr ⟨prime,dvd,unit.2.ne'⟩⟩,by simp [K]; omega⟩
