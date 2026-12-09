@@ -26,6 +26,14 @@ def Accepted (actual : Fin 6 → Fin 7) : Prop :=
 
 def Fresh (actual : Fin 6 → Fin 7) : Prop := ∃ i : Fin 6, actual i = 6
 
+private instance (actual : Fin 6 → Fin 7) : Decidable (Accepted actual) := by
+  unfold Accepted
+  infer_instance
+
+private instance (actual : Fin 6 → Fin 7) : Decidable (Fresh actual) := by
+  unfold Fresh
+  infer_instance
+
 theorem valid_accepted (actual : Fin 6 → Fin 7)
     (valid : ∀ omitted, (table omitted).Valid actual) : Accepted actual := by
   intro omitted
