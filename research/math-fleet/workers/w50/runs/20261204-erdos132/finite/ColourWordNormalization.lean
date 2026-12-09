@@ -72,8 +72,9 @@ theorem exists_normalizing_permutation {m k : ℕ} (word : Fin m → Fin k) :
     exact smaller
   let b : Fin first.card := ⟨r.val, lt_trans rank_lt a.isLt⟩
   have b_lt_a : b < a := rank_lt
-  refine ⟨(positions b).val,
-    lt_of_lt_of_le (positions.strictMono b_lt_a) position_le, ?_⟩
+  have position_lt : (positions b).val < (positions a).val :=
+    positions.strictMono b_lt_a
+  refine ⟨(positions b).val, lt_of_lt_of_le position_lt position_le, ?_⟩
   change σ (colors b) = r
   rw [agrees b]
   exact Fin.ext rfl
