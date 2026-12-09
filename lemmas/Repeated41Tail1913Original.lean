@@ -1,4 +1,5 @@
 import Repeated41Tail1913
+import Repeated41Tail1913ClosedLucas
 import Repeated41Tail1523
 
 namespace Repeated41Tail1913

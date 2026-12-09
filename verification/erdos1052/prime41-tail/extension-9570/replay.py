@@ -13,7 +13,10 @@ modules = [
     "Repeated41TailOddMultiplier", "Repeated41TailRows", "Repeated41TailPratt",
     "Repeated41TailPrattData", "Repeated41Tail1523", "Repeated41TailAurifeuille",
     "Repeated41TailDivisorClasses", "Repeated41Tail1913Cover", "Repeated41Tail1913Lucas",
-    "Repeated41Tail1913Primes", "Repeated41Tail1913Structure", "Repeated41Tail1913Data",
+    "Repeated41Tail1913Certificates",
+    *("Repeated41Tail1913Group" + str(i) for i in range(1, 8)),
+    "Repeated41Tail1913Primes", "Repeated41Tail1913ClosedLucas",
+    "Repeated41Tail1913Structure", "Repeated41Tail1913Classes", "Repeated41Tail1913Data",
     "Repeated41Tail1913", "Repeated41Tail1913Original", "Repeated41Tail1913StructuralBounds"
 ]
 source, out = (Path(p).resolve() for p in sys.argv[1:3])

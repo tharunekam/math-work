@@ -16,7 +16,8 @@ theorem excluded {u : Nat} {ordinary : Nat → Prop} (L : Laws u ordinary) :
     ∀ d ∈ exponents, ¬ d ∣ u := by
   intro d hd
   have found := List.all_eq_true.mp represented d hd
-  rcases Bool.or_eq_true.mp found with path | collision
+  simp only [Bool.or_eq_true] at found
+  rcases found with path | collision
   · obtain ⟨r, hr, he⟩ := List.any_eq_true.mp path
     have same : r.1 = d := of_decide_eq_true he
     rw [← same]

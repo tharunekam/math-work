@@ -210,7 +210,7 @@ theorem scalarLucas (n a : Nat) (big : 1 < n) (ret : a^(n-1)%n = 1)
     by_cases lt : i<j
     · have := minimum (j-i) (by omega) (sub i j (by omega) (by omega) eq)
       omega
-    · by_cases lt' : j<i
+    · by_cases lt' : j < i
       · have := minimum (i-j) (by omega) (sub j i (by omega) (by omega) eq.symm)
         omega
       · omega
