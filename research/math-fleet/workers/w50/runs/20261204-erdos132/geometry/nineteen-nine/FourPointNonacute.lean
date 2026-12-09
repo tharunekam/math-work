@@ -94,6 +94,60 @@ theorem nonacute_triangle (p : Fin 4 → Plane) :
   have zero := gram_eq_zero (p 0) (p 1) (p 2) (p 3)
   linarith only [positive, zero]
 
+
+/-- One vertex of four sites has total squared spoke length at most twice
+the common squared-diameter bound. -/
+theorem four_point_spoke_sum (p : Fin 4 → Plane) (bound : ℝ)
+    (bounded : ∀ i j, sqDist (p i) (p j) ≤ bound) :
+    ∃ i, (∑ j, sqDist (p i) (p j)) ≤ 2*bound := by
+  classical
+  obtain ⟨i, j, k, first, second, third, nonacute⟩ := nonacute_triangle p
+  let remainder : Finset (Fin 4) := Finset.univ \ {i, j, k}
+  have remainder_card : remainder.card = 1 := by
+    dsimp [remainder]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _)]
+    simp [first, second, third]
+  have remainder_bound : (∑ q ∈ remainder, sqDist (p i) (p q)) ≤ bound := by
+    calc
+      (∑ q ∈ remainder, sqDist (p i) (p q)) ≤ ∑ q ∈ remainder, bound :=
+        Finset.sum_le_sum (fun q _ => bounded i q)
+      _ = bound := by simp [remainder_card]
+  have split :
+      (∑ q ∈ remainder, sqDist (p i) (p q)) +
+        sqDist (p i) (p j) + sqDist (p i) (p k) =
+        ∑ q, sqDist (p i) (p q) := by
+    simpa [remainder, first, second, third, sqDist, add_assoc] using
+      Finset.sum_sdiff (f := fun q => sqDist (p i) (p q))
+        (Finset.subset_univ ({i, j, k} : Finset (Fin 4)))
+  refine ⟨i, ?_⟩
+  have opposite_bound := bounded j k
+  linarith only [remainder_bound, nonacute, opposite_bound, split]
+
+/-- If the triple at indices1,2,3 maximizes its internal squared-distance sum
+against all three replacements by index0, its outside spoke sum is bounded. -/
+theorem maximal_triple_spoke_sum (p : Fin 4 → Plane) (bound : ℝ)
+    (bounded : ∀ i j, sqDist (p i) (p j) ≤ bound)
+    (replace_first :
+      sqDist (p 0) (p 2) + sqDist (p 0) (p 3) ≤
+        sqDist (p 1) (p 2) + sqDist (p 1) (p 3))
+    (replace_second :
+      sqDist (p 0) (p 1) + sqDist (p 0) (p 3) ≤
+        sqDist (p 1) (p 2) + sqDist (p 2) (p 3))
+    (replace_third :
+      sqDist (p 0) (p 1) + sqDist (p 0) (p 2) ≤
+        sqDist (p 1) (p 3) + sqDist (p 2) (p 3)) :
+    sqDist (p 0) (p 1) + sqDist (p 0) (p 2) + sqDist (p 0) (p 3) ≤
+      2*bound := by
+  obtain ⟨i, small⟩ := four_point_spoke_sum p bound bounded
+  simp only [sqDist, dist_comm] at replace_first replace_second replace_third ⊢
+  fin_cases i <;>
+    simp only [Fin.sum_univ_four, sqDist, dist_self, zero_pow, add_zero, zero_add,
+      dist_comm] at small <;>
+    linarith only [small, replace_first, replace_second, replace_third]
+
 end Erdos132.FourPointNonacute
 
 #print axioms Erdos132.FourPointNonacute.nonacute_triangle
+
+#print axioms Erdos132.FourPointNonacute.four_point_spoke_sum
+#print axioms Erdos132.FourPointNonacute.maximal_triple_spoke_sum
