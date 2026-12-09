@@ -81,6 +81,10 @@ private theorem above_half (d : ℚ) (hd : 1/2<d)
     (j : Fin 13) (hj : j≠0) : diffOrd d 0 < diffOrd d j := by
   fin_cases j <;> norm_num [diffOrd,diffExponent,diffWeight] at * <;> linarith
 
+private theorem below_zero (d : ℚ) (hd : d<0)
+    (j : Fin 13) (hj : j≠12) : diffOrd d 12 < diffOrd d j := by
+  fin_cases j <;> norm_num [diffOrd,diffExponent,diffWeight] at * <;> linarith
+
 private theorem no_unique_min {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
     (v : AddValuation K (WithTop ℚ)) (a : ι → K) (hs : ∑ i, a i=0)
     (i : ι) (hi : v (a i)≠⊤) (hm : ∀ j, j≠i → v (a i)<v (a j)) : False := by
@@ -92,16 +96,15 @@ private theorem no_unique_min {K ι : Type*} [Field K] [Fintype ι] [DecidableEq
   rw [hz,v.map_zero] at hh
   exact hi hh.symm
 
-/-- For the signed Frey sextic and a valuation normalized by v(3)=1,
-every *positive* distance valuation between distinct roots is exactly one half.
-This proves the relative depth of the two cubic clusters from the explicit
-root-difference polynomial, independent of a semistability classification. -/
-theorem frey_three_positive_root_distance {K : Type*} [Field K]
+/-- The complete Newton polygon forces each distinct root difference to have
+valuation zero or one half. This includes the exclusion of nonintegral
+negative-valued root differences by the monic degree-thirty term. -/
+theorem frey_three_distance_dichotomy {K : Type*} [Field K]
     (v : AddValuation K (WithTop ℚ)) (h₃ : v (3:K)=1) (x y : ℤ)
     (hx : ¬3∣x) (hxy : ¬3∣x^5+y^3) (r s : K)
     (hr : freyAtThree (x:K) (y:K) r=0) (hs : freyAtThree (x:K) (y:K) s=0)
-    (hne : s≠r) (d : ℚ) (hd : 0<d) (hval : v(s-r)=(d:WithTop ℚ)) :
-    d=1/2 := by
+    (hne : s≠r) (d : ℚ) (hval : v(s-r)=(d:WithTop ℚ)) :
+    d=0 ∨ d=1/2 := by
   let z := s-r
   let T := diffTerm x y z
   have hsum : ∑ i, T i=0 := (sum_diffTerm x y z).trans (frey_difference_of_roots _ _ _ _ hr hs hne)
@@ -125,10 +128,28 @@ theorem frey_three_positive_root_distance {K : Type*} [Field K]
     rw [hi]
     exact lt_of_lt_of_le (WithTop.coe_lt_coe.mpr (hstep j hj)) (bound j)
   obtain ⟨h₀,h₅⟩ := endpoint_units x y hx hxy
-  rcases lt_trichotomy d (1/2) with h|h|h
-  · exact (impossible 5 h₅ (below_half d hd h)).elim
+  rcases lt_trichotomy d 0 with hneg|hzero|hpos
+  · exact (impossible 12 (by norm_num [diffUnitPart]) (below_zero d hneg)).elim
+  · exact Or.inl hzero
+  · right
+    rcases lt_trichotomy d (1/2) with h|h|h
+    · exact (impossible 5 h₅ (below_half d hpos h)).elim
+    · exact h
+    · exact (impossible 0 h₀ (above_half d h)).elim
+
+/-- For the signed Frey sextic and a valuation normalized by v(3)=1,
+every *positive* distance valuation between distinct roots is exactly one half.
+This proves the relative depth of the two cubic clusters from the explicit
+root-difference polynomial, independent of a semistability classification. -/
+theorem frey_three_positive_root_distance {K : Type*} [Field K]
+    (v : AddValuation K (WithTop ℚ)) (h₃ : v (3:K)=1) (x y : ℤ)
+    (hx : ¬3∣x) (hxy : ¬3∣x^5+y^3) (r s : K)
+    (hr : freyAtThree (x:K) (y:K) r=0) (hs : freyAtThree (x:K) (y:K) s=0)
+    (hne : s≠r) (d : ℚ) (hd : 0<d) (hval : v(s-r)=(d:WithTop ℚ)) :
+    d=1/2 := by
+  rcases frey_three_distance_dichotomy v h₃ x y hx hxy r s hr hs hne d hval with h|h
+  · linarith
   · exact h
-  · exact (impossible 0 h₀ (above_half d h)).elim
 
 /-- The nondivisibility hypothesis on the constant coefficient follows directly
 from the registered signed equation and its assumption on Z. -/
@@ -143,6 +164,21 @@ theorem signed_three_positive_root_distance {K : Type*} [Field K]
   rw [he]
   exact fun h => hz (hp.dvd_of_dvd_pow h)
 
+/-- Form of the distance statement without choosing a finite rational lift.
+Distinct roots guarantee finiteness of their valuation distance. -/
+theorem frey_three_distance_values {K : Type*} [Field K]
+    (v : AddValuation K (WithTop ℚ)) (h₃ : v (3:K)=1) (x y : ℤ)
+    (hx : ¬3∣x) (hxy : ¬3∣x^5+y^3) (r s : K)
+    (hr : freyAtThree (x:K) (y:K) r=0) (hs : freyAtThree (x:K) (y:K) s=0)
+    (hne : s≠r) : v(s-r)=0 ∨ v(s-r)=((1/2:ℚ):WithTop ℚ) := by
+  have hf : v(s-r)≠⊤ := (v.ne_top_iff).mpr (sub_ne_zero.mpr hne)
+  let d := (v(s-r)).untop hf
+  have hd : (d:WithTop ℚ)=v(s-r) := WithTop.coe_untop _ _
+  rcases frey_three_distance_dichotomy v h₃ x y hx hxy r s hr hs hne d hd.symm with h|h
+  · left; rw [← hd,h,WithTop.coe_zero]
+  · right; rw [← hd,h]
+
+#print axioms frey_three_distance_values
 #print axioms signed_three_positive_root_distance
 #print axioms three_unit_int_value
 #print axioms frey_three_positive_root_distance
