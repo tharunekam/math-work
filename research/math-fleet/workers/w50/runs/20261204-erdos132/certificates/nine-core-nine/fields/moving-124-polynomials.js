@@ -34,8 +34,16 @@ const pins=[];for(const [a,b] of [[0,0],[1,0],[0,1]])for(const [u,v] of [[0,0],[
 const vsub=(a,b)=>[sub(a[0],b[0]),sub(a[1],b[1])];
 const q=v=>add(add(mul(v[0],v[0]),mul(v[0],v[1])),mul(v[1],v[1]));
 const dot=(v,w)=>add(mul(add(scale(v[0],2),v[1]),w[0]),mul(add(v[0],scale(v[1],2)),w[1]));
-function generator(g){
+function generator(g,sites=pins){
+ const pins=sites;
  const [i,j,k,f,hue]=g.args;const P=pins[i],V=vsub(pins[j],P),S=q(V);
+ if(g.kind==='cross'){
+    const M=pins[k],N=pins[f],W=vsub(N,M),a=add(scale(V[0],2),V[1]),b=add(V[0],scale(V[1],2)),c=add(scale(W[0],2),W[1]),d=add(W[0],scale(W[1],2));
+    const D=sub(mul(a,d),mul(b,c));if(!D.length)return null;
+    const h=sub(q(pins[j]),q(P)),w=sub(q(N),q(M)),x=sub(mul(h,d),mul(b,w)),y=sub(mul(a,w),mul(h,c)),D2=mul(D,D);
+    const rows=[...pins.map(T=>[q([sub(x,mul(T[0],D)),sub(y,mul(T[1],D))]),Z]),...old.map(c=>[mul(c,D2),Z])];
+    return {rows,H:Z,den:D,coord:[x,y],direction:[Z,Z]};
+ }
  if(g.kind==='center'){
     const W=vsub(pins[k],P),a=add(scale(V[0],2),V[1]),b=add(V[0],scale(V[1],2)),c=add(scale(W[0],2),W[1]),d=add(W[0],scale(W[1],2));
     const D=sub(mul(a,d),mul(b,c));if(!D.length)return null;
@@ -72,8 +80,8 @@ function partitions(n,events,accept){
  for(const [i,j,...d] of events)if(accept(d)){const a=find(i),b=find(j);if(a!==b)parents[a]=b;}
  return Array.from({length:n},(_,i)=>find(i));
 }
-function specialization(g,cache){
- const shape=generator(g);if(!shape)return {generic:[],factors:[]};
+function specialization(g,cache,sites=pins){
+ const shape=generator(g,sites);if(!shape)return {generic:[],factors:[]};
  const {rows,H}=shape,sqr=sqrtPoly(H),n=rows.length;
  const branches=sqr===null?[null]:sqr.length?[sqr,neg(sqr)]:[Z];
  const generic=[],factors=new Map();
