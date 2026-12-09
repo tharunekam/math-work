@@ -25,10 +25,10 @@ function index(patterns){
  return {keys:book.size,deletions,entries:[...book].map(([k,v])=>[k,[...v].sort((a,b)=>a-b)]).sort((a,b)=>a[0]-b[0])};
 }
 function resolver(data){
- const book=new Map(data.entries),cache=new Map();function extensions(raw){
+ const book=new Map(data.entries),cache=new Map();function extensions(raw,globalCount=6){
   const nw=normalized(raw).W,k=codes(nw,7);let shape=cache.get(k);if(!shape){shape=canonical(nw);cache.set(k,shape);}
   const words=book.get(shape.key);if(!words)return [];
-  const {p,back}=frame(raw,shape.indices[0]),left=[0,1,2,3,4,5].filter(x=>!back.includes(x)),out=[];
+  const {p,back}=frame(raw,shape.indices[0]),left=Array.from({length:globalCount},(_,j)=>j).filter(x=>!back.includes(x)),out=[];
   for(const w of words){const v=digits(w,6,7),q=1+Math.max(...v);
    function rec(values,available){if(values.length>=q){const X=Array(6);for(let j=0;j<6;j++)X[p[j]]=values[v[j]];out.push(X);return;}
     for(const x of available)rec([...values,x],available.filter(v=>v!==x));}
