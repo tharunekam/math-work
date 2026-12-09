@@ -59,10 +59,10 @@ function specialize(w,table,prep,p,u,group){
     if(z.ms===null){rows.push({ids,poly:[[0,0,'0']]});continue;}
     let degree=Math.max(...f.poly.map(t=>t[1])),v=Array(degree+1).fill(0);
     for(const [a,b,c] of f.poly)v[b]=K.red(v[b]+modpow(u,a)*red(c));
-    for(let i=0;i<prep.bad.length;i++){const [k,s]=prep.bad[i],root=K.red(s*modpow(u,k));
-      for(let h=0;h<z.ms[i];h++){const q=Array(degree).fill(0);for(let j=degree;j>0;j--)q[j-1]=K.red(v[j]+root*(q[j]||0));
-        if(K.red(v[0]+root*(q[0]||0)))throw Error('inexact monic division');
-        v=q;degree--;
+    for(let i=0;i<prep.bad.length;i++){const [k,s,b=1]=prep.bad[i],root=K.red(s*modpow(u,k));
+      for(let h=0;h<z.ms[i];h++){const q=Array(degree-b+1).fill(0);for(let j=degree;j>=b;j--)q[j-b]=K.red(v[j]+root*(q[j]||0));
+        for(let j=0;j<b;j++)if(K.red((v[j]||0)+root*(q[j]||0)))throw Error('inexact monic division');
+        v=q;degree-=b;
       }
     }
     rows.push({ids,poly:v.map((c,j)=>[0,j,String(c)])});
