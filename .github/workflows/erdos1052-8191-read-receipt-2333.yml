@@ -1,0 +1,49 @@
+name: Read the registered 8191 stock receipts and verify signed filing priority
+on:
+  push:
+    branches: ['verify/erdos1052-forced8191-receipts-2333-b855']
+    paths:
+      - .github/workflows/erdos1052-8191-read-receipt-2333.yml
+      - verification/erdos1052/prime41-8191/2333/handoff-runner/**
+permissions:
+  actions: read
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/prime41-8191/2333/handoff-runner/
+            /verification/erdos1052/prime41-8191/2333/read_verdict.py
+            /verification/erdos1052/prime41-8191/2333/refined-lint.json
+            /verification/erdos1052/prime41-8191/2333/independent-clean-audit.json
+      - name: Check official artifact digests and signed receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 source/verification/erdos1052/prime41-8191/2333/handoff-runner/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered-8191-receipts-and-priority
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: ledger
+          ref: swarm/problem-Erdos1052.erdos_1052
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /verification/erdos1052/prime41-8191/2333/clean-fork/
+      - name: Synchronize and record the evidence under the verified publishing claim
+        run: |
+          git -C ledger config user.name 'math-work swarm'
+          git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 source/verification/erdos1052/prime41-8191/2333/handoff-runner/publish.py
