@@ -4,10 +4,8 @@ import FlexiblePrefixCompletion
 namespace WilsonCRT
 open Finset
 
-/-- A finite family of prime-prefix CRT checks excludes the original count.
-Only the exact prefix of the number under consideration is used to obtain
-the completion lower bound. The individual checks may reject all roots. -/
-theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
+/-- The finite interval may shrink while retaining a larger prime-prefix catalog. -/
+theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two : 2≤lo)
     (xs : List ℕ) (xsset : xs.toFinset=(primesThrough lo).erase 2)
     (xssorted : xs.Pairwise (·≤·))
     (hi : ℕ → ℕ) (hihi : ∀s≤(primesThrough lo).card,lo≤hi s)
@@ -15,7 +13,7 @@ theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
       (primesThrough (hi s)\primesThrough lo).card=k-s)
     (classes :
       ∀s : ℕ,1≤s → s≤(primesThrough lo).card →
-      ∀ys ∈ smallSubsets (U*(U+1)) xs (s-1)
+      ∀ys ∈ smallSubsets (B*(B+1)) xs (s-1)
         (2*(∏p∈primesThrough (hi s)\primesThrough lo,p)),
       ∀m : ℕ,1≤m → m≤U →
         2*ys.prod*(∏p∈primesThrough (hi s)\primesThrough lo,p)≤m*(m+1) →
@@ -60,12 +58,12 @@ theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
   have sub : ys.Sublist xs :=
     List.sublist_of_subperm_of_pairwise (((S.erase 2).sort_nodup _).subperm subset)
       ((S.erase 2).pairwise_sort _) xssorted
-  have mass : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod≤U*(U+1) := by
+  have mass : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod≤B*(B+1) := by
     have equal : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod =
         (2*ys.prod)*(∏p∈primesThrough (hi s)\F,p) := by ring
     rw [equal,prod]
-    exact floor.trans (Nat.mul_le_mul small (Nat.succ_le_succ small))
-  have included := smallSubsets_complete (U*(U+1)) sub xssorted
+    exact floor.trans (Nat.mul_le_mul (small.trans window) (Nat.succ_le_succ (small.trans window)))
+  have included := smallSubsets_complete (B*(B+1)) sub xssorted
     (2*(∏p∈primesThrough (hi s)\F,p)) mass
   rw [len] at included
   have root (p : ℕ) (hp : p∈2::ys) : p∣m*(m+1) := by
@@ -76,5 +74,25 @@ theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
   have result := classes s spos ssmall ys included m pos small (by rwa [prod]) root
   omega
 
+/-- A finite family of prime-prefix checks excludes the original count. -/
+theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
+    (xs : List ℕ) (xsset : xs.toFinset=(primesThrough lo).erase 2)
+    (xssorted : xs.Pairwise (·≤·))
+    (hi : ℕ → ℕ) (hihi : ∀s≤(primesThrough lo).card,lo≤hi s)
+    (cardHi : ∀s≤(primesThrough lo).card,
+      (primesThrough (hi s)\primesThrough lo).card=k-s)
+    (classes :
+      ∀s : ℕ,1≤s → s≤(primesThrough lo).card →
+      ∀ys ∈ smallSubsets (U*(U+1)) xs (s-1)
+        (2*(∏p∈primesThrough (hi s)\primesThrough lo,p)),
+      ∀m : ℕ,1≤m → m≤U →
+        2*ys.prod*(∏p∈primesThrough (hi s)\primesThrough lo,p)≤m*(m+1) →
+        (∀p∈2::ys,p∣m*(m+1)) →
+        (m*(m+1)).primeFactors.card<k)
+    {m : ℕ} (pos : 1≤m) (small : m≤U) : (m*(m+1)).primeFactors.card<k := by
+  exact no_count_of_prefix_classes_window (U := U) (B := U) le_rfl two xs xsset
+    xssorted hi hihi cardHi classes pos small
+
+#print axioms no_count_of_prefix_classes_window
 #print axioms no_count_of_prefix_classes_general
 end WilsonCRT
