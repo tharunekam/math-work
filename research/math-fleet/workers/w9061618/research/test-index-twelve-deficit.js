@@ -30,5 +30,33 @@ for(let n=0;n<5000;n++){
     }
   }
 }
-console.log(JSON.stringify({volume_pairs:pairs,overlap_pairs:active,hard_rows:hard,odd_block_compatible_hard_rows:physicalHard,
+let bonusCases=0,liftedCases=0,rationalCases=0;
+for(let k=16;k<=700;k++)for(const w of [0,1,Math.ceil(Math.log2(k+1)),k,k+1])
+  for(const rx of [0,1,5,10,11]){
+    const X=k*(k+1)/2+rx, g=Math.floor((10*k+67+29*w+residue(X))/12);
+    for(const P of [g-1,g,g+1,4*k]){
+      const inequality=5*(X+2*k+4+w)<=12*Math.max(0,L(X)+P-2-2*w);
+      if(inequality!==(g<=P))throw Error('minimum endpoint bonus');
+      bonusCases++;
+    }
+    for(const Y of [Math.floor(0.67*X),Math.floor(0.7*X),Math.floor(5*X/7),X]){
+      if(Y<12)continue;
+      const P=g,T=Math.floor((10*Math.sqrt(2*Y)+80)/12);
+      const Q=L(X)+P+L(Y)+T-Y-1;if(Q<0)continue;
+      const loss=Math.max(0,2*(L(X)+P+L(Y)+T)-X-D(X)-P);
+      const value=Math.max(0,X+204*P+288*T-120*Q-17*residue(X)-24*residue(Y)-24);
+      if(84*loss!==value)throw Error('lifted row');
+      liftedCases++;
+    }
+  }
+for(let t=3;t<=301;t++)for(let z=1;z<=150;z++){
+  const a=BigInt(t-2),b=BigInt(2*t),X=BigInt(120*z+t),Y=BigInt(47*z+3*t);
+  const P=BigInt(z%41),T=BigInt(z%23),Lx=a*X/b-1n,M=a*Y/b-1n,rx=a*X%b,ry=a*Y%b;
+  const Q=Lx+P+M+T-Y-1n,S=Lx+P+2n*(M+T)-X+7n;
+  const left=b*(b-a)*S+b*b*X+2n*a*b*Q+(a+b)*rx+2n*b*ry+10n*a*b;
+  const right=(a*a+2n*a*b)*X+b*(a+b)*P+2n*b*b*T+4n*b*b;
+  if(left!==right||a*a+2n*a*b-b*b!==BigInt(t*t-12*t+4))throw Error('rational theorem');
+  rationalCases++;
+}
+console.log(JSON.stringify({minimum_bonus_cases:bonusCases,lifted_rows:liftedCases,registered_rational_identities:rationalCases,volume_pairs:pairs,overlap_pairs:active,hard_rows:hard,odd_block_compatible_hard_rows:physicalHard,
   compatible_first_shells:first,max_physical_saving:largest,exact_unbounded_witnesses:5000,integer_unit_quotients:checkedQuotients}));
