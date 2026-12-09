@@ -11,3 +11,7 @@ The bounded Sidon profile problem is [Erdős 1191(i)](https://www.erdosproblems.
 | H2.R1.H2 (critical bounded-positive means) | OPEN | The genuinely open residual mathematical question remains. |
 
 Owner of verification and filing for the two indicated rows: `sess-20261209-0449-3727`. All prior authorship and the earlier PR are preserved.
+
+### A structural consequence of the open bounded-means case
+
+CLAIMED(sess-20261209-0449-3727, 2026-12-09T05:08:32.890Z). Prove the involution obtained by exchanging the two sides of a pair of gap labels separated by a fixed positive offset. Cover both orders of their lower endpoints above the finite exceptional cutoff and bound the fixed configurations using the original endpoint consistency hypothesis. Owned source `lemmas/EndpointGapInvolution3727.lean`. The full H2 remains OPEN.
