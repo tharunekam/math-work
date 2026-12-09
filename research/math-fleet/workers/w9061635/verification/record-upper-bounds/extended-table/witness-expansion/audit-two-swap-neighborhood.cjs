@@ -22,9 +22,23 @@ function auditNeighborhood(plan, rows) {
   requireCondition(new Set(requested).size===requested.length,"duplicate requested family");
   const removedChoices=plan.original_support.length-1;
   const addedChoices=base.length-plan.original_support.length;
-  const expectedCount=removedChoices*(removedChoices-1)*addedChoices*(addedChoices-1)/4;
-  requireCondition(requested.length===expectedCount,"incomplete two-swap family count");
-  requireCondition(original.has(2) && plan.original_support.length===plan.base_selected_count,
+  const changes=plan.allowed_changes ?? [{removed:2,added:2}];
+  const choose=(n,k)=>{
+    let value=1;
+    for (let j=1;j<=k;j++) value=value*(n-j+1)/j;
+    return value;
+  };
+  requireCondition(changes.every(change=>Number.isSafeInteger(change.removed) &&
+    Number.isSafeInteger(change.added) && change.removed>=0 && change.removed<=removedChoices &&
+    change.added>=0 && change.added<=addedChoices &&
+    plan.original_support.length-change.removed+change.added===plan.base_selected_count),
+    "invalid neighborhood cardinality");
+  requireCondition(new Set(changes.map(change=>change.removed+","+change.added)).size===changes.length,
+    "duplicate neighborhood pattern");
+  const expectedCount=changes.reduce((total,change)=>total+
+    choose(removedChoices,change.removed)*choose(addedChoices,change.added),0);
+  requireCondition(requested.length===expectedCount,"incomplete neighborhood family count");
+  requireCondition(original.has(2) && original.size===plan.original_support.length,
     "invalid original prime support");
   requireCondition(plan.original_support.every(prime=>base.includes(prime)),
     "original support is outside the prescribed prime prefix");
@@ -35,9 +49,10 @@ function auditNeighborhood(plan, rows) {
     const family=families.at(index);
     requireCondition(family.includes(2) && family.length===plan.base_selected_count,
       "family does not preserve the prescribed size and prime two");
-    requireCondition(family.filter(prime=>!original.has(prime)).length===2 &&
-      plan.original_support.filter(prime=>!family.includes(prime)).length===2,
-      "requested family is outside the exact two-swap neighborhood");
+    const added=family.filter(prime=>!original.has(prime)).length;
+    const removed=plan.original_support.filter(prime=>!family.includes(prime)).length;
+    requireCondition(changes.some(change=>change.added===added && change.removed===removed),
+      "requested family is outside the exact prescribed neighborhood");
     products.set(index,family.reduce((product,prime)=>product*BigInt(prime),1n));
   }
   const minimum=[...products.values()].reduce((left,right)=>left<right?left:right);
