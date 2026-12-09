@@ -17,8 +17,8 @@ theorem entry_sound (e : Entry) {k U tail m : ℕ} {permitted trial : List ℕ}
     (m*(m+1)).primeFactors.card<k := by
   classical
   unfold Entry.check at checked
-  simp only [Bool.and_eq_true_iff,decide_eq_true_eq] at checked
-  obtain ⟨⟨⟨⟨⟨⟨distinct,inside⟩,large⟩,before⟩,diagonal⟩,offDiagonal⟩,actual⟩ := checked
+  simp only [Bool.and_eq_true_iff,decide_eq_true_eq,and_assoc] at checked
+  obtain ⟨distinct,inside,large,before,diagonal,offDiagonal,actual⟩ := checked
   let S := e.primes.toFinset
   let cut := e.primes.length/2
   let L := e.primes.take cut

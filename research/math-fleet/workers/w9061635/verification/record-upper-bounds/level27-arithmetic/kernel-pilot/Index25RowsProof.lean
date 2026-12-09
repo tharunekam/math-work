@@ -113,7 +113,7 @@ def verified26 : group26.all testRow=true := by decide +kernel
 #print axioms verified26
 
 theorem all_verified : allRows.all testRow=true := by
-  simpa only [allRows,List.all_append,Bool.and_eq_true_iff] using And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (verified0) verified1) verified2) verified3) verified4) verified5) verified6) verified7) verified8) verified9) verified10) verified11) verified12) verified13) verified14) verified15) verified16) verified17) verified18) verified19) verified20) verified21) verified22) verified23) verified24) verified25) verified26
+  simpa only [allRows,List.all_append,Bool.and_eq_true_iff,and_assoc] using And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (And.intro (verified0) verified1) verified2) verified3) verified4) verified5) verified6) verified7) verified8) verified9) verified10) verified11) verified12) verified13) verified14) verified15) verified16) verified17) verified18) verified19) verified20) verified21) verified22) verified23) verified24) verified25) verified26
 
 #print axioms all_verified
 end WilsonIndex25Certificate
