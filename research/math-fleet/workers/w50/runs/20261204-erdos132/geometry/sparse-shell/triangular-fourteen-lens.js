@@ -2,7 +2,7 @@
    A triangular lattice with unit steps has squared norm x^2+xy+y^2. */
 'use strict';
 const norm=(x,y)=>x*x+x*y+y*y;
-function grade(){
+function grade(maxProgressions=1){
  const A=[0,0],B=[3,1],P=[A,B];
  for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++){
   const u=norm(x,y),v=norm(x-3,y-1);if(u>0&&u<=13&&v>0&&v<=13)P.push([x,y]);}
@@ -15,10 +15,10 @@ function grade(){
    if(S.some(i=>!allowed.has(D[v][i])))continue;
    let q=ap,ok=true;for(let j=1;j<S.length&&ok;j++)for(let i=0;i<j&&ok;i++){
     const a=S[i],b=S[j];if(!col(a,b,v))continue;
-    if(isAP(a,b,v)||isAP(a,v,b)||isAP(b,a,v))q++;if(q>1){ok=false;break;}
+    if(isAP(a,b,v)||isAP(a,v,b)||isAP(b,a,v))q++;if(q>maxProgressions){ok=false;break;}
     for(let h=0;h<i;h++)if(col(S[h],a,b)){ok=false;break;}
    }if(ok)dfs([...S,v],v+1,q);
   }
  }dfs([0,1],2,0);return {lens:N,max,explored,survive,hist};
 }
-module.exports={grade};if(require.main===module)console.log(JSON.stringify(grade()));
+module.exports={grade};if(require.main===module)console.log(JSON.stringify(grade(process.argv.includes('--without-progressions')?Infinity:1)));
