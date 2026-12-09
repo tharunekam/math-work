@@ -38,7 +38,7 @@ assert sr['exit']==0 and sr['modules']==137
 sources={p.stem:p for p in remote.glob('SevenProgression*.lean')}
 sources.update({p.stem:p for p in (large/'analytic-fixes').glob('SevenProgression*.lean')})
 sources.update({p.stem:p for p in large.glob('SevenGrid*.lean')})
-sources.update({n:large/(n+'.lean') for n in ['MaximumPositiveProgression','MaximumOriginalProgression']})
+sources.update({n:large/(n+'.lean') for n in ['MaximumPositiveProgression','MaximumOriginalProgression','OddInputSix','MaximumOddInputProgression']})
 sources['SixInfiniteFamilies']=base/'SixInfiniteFamilies.lean'
 generated=out/'generated-grid';generated.mkdir(exist_ok=True)
 for phase in range(2):subprocess.run([sys.executable,str(large/'generate_grid.py'),str(generated),str(phase)],check=True)
@@ -53,8 +53,8 @@ def visit(n):
         if k not in sources and not k.startswith(('Mathlib.','Init','Std','Lean')):
             assert (build/(k+'.olean')).is_file(),(n,k)
     for k in deps[n]:visit(k)
-visit('MaximumOriginalProgression')
-assert {'SevenGridP0Complete','SevenGridP1Complete','SevenGridPositiveTransfer','SevenProgressionTwoPhase','SixInfiniteFamilies','MaximumPositiveProgression'}<=set(deps)
+visit('MaximumOddInputProgression')
+assert {'SevenGridP0Complete','SevenGridP1Complete','SevenGridPositiveTransfer','SevenProgressionTwoPhase','SixInfiniteFamilies','MaximumPositiveProgression','MaximumOriginalProgression','OddInputSix'}<=set(deps)
 for n in deps:shutil.copyfile(sources[n],build/(n+'.lean'))
 pkg=formal/'.lake/packages'
 env=dict(os.environ,LEAN_NUM_THREADS='1',LEAN_PATH=os.pathsep.join(map(str,[build,formal/'.lake/build/lib/lean',*[p/'.lake/build/lib/lean' for p in sorted(pkg.iterdir()) if p.is_dir()]])))
@@ -74,6 +74,6 @@ for n in TopologicalSorter({n:sorted(v) for n,v in sorted(deps.items())}).static
         hits=[v for k,v in printed.items() if k==name or k.rsplit('.',1)[-1]==name]
         assert len(hits)==1 and set(hits[0])<=axioms,(n,name,hits)
     done.append(n)
-summary={'source':head(proof),'formal_conjectures':head(formal),'mathlib':head(pkg/'mathlib'),'analytic':head(analytic),'lean':version,'small_modules':137,'global_modules':len(done),'total_modules':137+len(done),'global_target':'MaximumOriginalProgression','exit':0}
+summary={'source':head(proof),'formal_conjectures':head(formal),'mathlib':head(pkg/'mathlib'),'analytic':head(analytic),'lean':version,'small_modules':137,'global_modules':len(done),'total_modules':137+len(done),'global_target':'MaximumOddInputProgression','exit':0}
 (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary))
