@@ -24,7 +24,7 @@ theorem globalChoice (x y z c : ℝ) (h : 2 * c * z ≤ x + y) :
     c * z ≤ x ∨ c * z ≤ y := by
   by_contra hh
   push_neg at hh
-  linarith [hh.1, hh.2]
+  nlinarith [hh.1, hh.2]
 
 #print axioms gainFactor
 #print axioms meanChoice
