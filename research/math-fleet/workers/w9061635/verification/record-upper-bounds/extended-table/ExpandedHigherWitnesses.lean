@@ -17,6 +17,20 @@ theorem upper_exact_30 :
 
 #print axioms upper_exact_30
 
+theorem upper_exact_31 :
+    let m : ℕ := 2573554987751479983938279670
+    (m*(m+1)).primeFactors.card=31 ∧ a 31≤m ∧ base 31≤m+1 := by
+  let m : ℕ := 2573554987751479983938279670
+  let L : Finset ℕ := {2,3,5,7,11,17,37,43,53,67,71,73,79,107,137,593,3259}
+  let R : Finset ℕ := {13,19,29,31,41,59,61,89,101,157,233,281,761,1117}
+  have left : m.primeFactors=L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors=R :=
+    factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms upper_exact_31
+
 theorem upper_exact_33 :
     let m : ℕ := 1795967816867134478998624752635
     (m*(m+1)).primeFactors.card=33 ∧ a 33≤m ∧ base 33≤m+1 := by
