@@ -1,0 +1,2307 @@
+﻿2026-12-08T14:55:48.0382650Z Current runner version: '2.338.2'
+2026-12-08T14:55:48.0407731Z ##[group]Runner Image Provisioner
+2026-12-08T14:55:48.0408644Z Hosted Compute Agent
+2026-12-08T14:55:48.0409900Z Version: 20261111.635
+2026-12-08T14:55:48.0410626Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:55:48.0411338Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:55:48.0412006Z Worker ID: {b11d8a3b-23f2-41e7-9cff-a541095ce84b}
+2026-12-08T14:55:48.0412730Z Region: westus2
+2026-12-08T14:55:48.0413247Z Cloud: Azure
+2026-12-08T14:55:48.0413792Z ##[endgroup]
+2026-12-08T14:55:48.0415389Z ##[group]Operating System
+2026-12-08T14:55:48.0416008Z Ubuntu
+2026-12-08T14:55:48.0416529Z 22.04.5
+2026-12-08T14:55:48.0417026Z LTS
+2026-12-08T14:55:48.0417544Z ##[endgroup]
+2026-12-08T14:55:48.0418071Z ##[group]Runner Image
+2026-12-08T14:55:48.0418946Z Image: ubuntu-22.04
+2026-12-08T14:55:48.0419682Z Version: 20261129.378.1
+2026-12-08T14:55:48.0420851Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-08T14:55:48.0422368Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+2026-12-08T14:55:48.0423331Z ##[endgroup]
+2026-12-08T14:55:48.0424400Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T14:55:48.0426738Z Contents: read
+2026-12-08T14:55:48.0427317Z Metadata: read
+2026-12-08T14:55:48.0427869Z ##[endgroup]
+2026-12-08T14:55:48.0430234Z Secret source: Actions
+2026-12-08T14:55:48.0431185Z Cache mode: write
+2026-12-08T14:55:48.0431868Z Prepare workflow directory
+2026-12-08T14:55:48.0804244Z Prepare all required actions
+2026-12-08T14:55:48.0890034Z Getting action download info
+2026-12-08T14:55:48.4857661Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T14:55:48.5973856Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T14:55:48.8852108Z Complete job name: check
+2026-12-08T14:55:48.9639114Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T14:55:48.9640216Z with:
+2026-12-08T14:55:48.9640724Z   path: worker
+2026-12-08T14:55:48.9641331Z   persist-credentials: false
+2026-12-08T14:55:48.9641991Z   sparse-checkout-cone-mode: false
+2026-12-08T14:55:48.9643028Z   sparse-checkout: /research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean
+
+2026-12-08T14:55:48.9644075Z   repository: tharunekam/math-work
+2026-12-08T14:55:48.9647780Z   token: ***
+2026-12-08T14:55:48.9648320Z   ssh-strict: true
+2026-12-08T14:55:48.9649168Z   ssh-user: git
+2026-12-08T14:55:48.9649725Z   clean: true
+2026-12-08T14:55:48.9650232Z   fetch-depth: 1
+2026-12-08T14:55:48.9650721Z   fetch-tags: false
+2026-12-08T14:55:48.9651304Z   show-progress: true
+2026-12-08T14:55:48.9651834Z   lfs: false
+2026-12-08T14:55:48.9652326Z   submodules: false
+2026-12-08T14:55:48.9652876Z   set-safe-directory: true
+2026-12-08T14:55:48.9653592Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:55:48.9654409Z env:
+2026-12-08T14:55:48.9654955Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:48.9655717Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:55:48.9656481Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:55:48.9657355Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:55:48.9658201Z ##[endgroup]
+2026-12-08T14:55:49.2011960Z Syncing repository: tharunekam/math-work
+2026-12-08T14:55:49.2013818Z ##[group]Getting Git version info
+2026-12-08T14:55:49.2014695Z Working directory is '/home/runner/work/math-work/math-work/worker'
+2026-12-08T14:55:49.2015826Z [command]/usr/bin/git version
+2026-12-08T14:55:49.2089630Z git version 2.56.1
+2026-12-08T14:55:49.2108052Z ##[endgroup]
+2026-12-08T14:55:49.2121138Z Temporarily overriding HOME='/home/runner/work/_temp/66737dc2-c208-4658-97fd-5981fb8f0d30' before making global git config changes
+2026-12-08T14:55:49.2122782Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:55:49.2126478Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/worker
+2026-12-08T14:55:49.2165931Z ##[group]Initializing the repository
+2026-12-08T14:55:49.2170009Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/worker
+2026-12-08T14:55:49.2260588Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:55:49.2262085Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:55:49.2263631Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:55:49.2264946Z hint: call:
+2026-12-08T14:55:49.2265617Z hint:
+2026-12-08T14:55:49.2266397Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:55:49.2267370Z hint:
+2026-12-08T14:55:49.2268029Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:55:49.2269344Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:55:49.2270203Z hint:
+2026-12-08T14:55:49.2270792Z hint: 	git branch -m <name>
+2026-12-08T14:55:49.2271667Z hint:
+2026-12-08T14:55:49.2272410Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:55:49.2273548Z Initialized empty Git repository in /home/runner/work/math-work/math-work/worker/.git/
+2026-12-08T14:55:49.2276030Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-08T14:55:49.2315760Z ##[endgroup]
+2026-12-08T14:55:49.2317268Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:55:49.2318369Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:55:49.2348137Z ##[endgroup]
+2026-12-08T14:55:49.2349288Z ##[group]Setting up auth
+2026-12-08T14:55:49.2354583Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:49.2382666Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:49.2694669Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:49.2724365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:49.2921280Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:49.2952586Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:49.3147916Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:55:49.3188835Z ##[endgroup]
+2026-12-08T14:55:49.3190216Z ##[group]Fetching the repository
+2026-12-08T14:55:49.3197887Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +5f47be56791c101c7026d9d69ff194c188109552:refs/remotes/origin/research/math-fleet/w9061627
+2026-12-08T14:55:49.6935335Z From https://github.com/tharunekam/math-work
+2026-12-08T14:55:49.6936980Z  * [new ref]         5f47be56791c101c7026d9d69ff194c188109552 -> origin/research/math-fleet/w9061627
+2026-12-08T14:55:49.6942462Z ##[endgroup]
+2026-12-08T14:55:49.6943637Z ##[group]Determining the checkout info
+2026-12-08T14:55:49.6945399Z ##[endgroup]
+2026-12-08T14:55:49.6946591Z ##[group]Setting up sparse checkout
+2026-12-08T14:55:49.6952963Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-08T14:55:49.6987688Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-08T14:55:49.7013320Z .git/info/sparse-checkout
+2026-12-08T14:55:49.7020909Z ##[endgroup]
+2026-12-08T14:55:49.7022404Z ##[group]Checking out the ref
+2026-12-08T14:55:49.7026556Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w9061627 refs/remotes/origin/research/math-fleet/w9061627
+2026-12-08T14:55:49.9139118Z Switched to a new branch 'research/math-fleet/w9061627'
+2026-12-08T14:55:49.9151379Z branch 'research/math-fleet/w9061627' set up to track 'origin/research/math-fleet/w9061627'.
+2026-12-08T14:55:49.9154635Z ##[endgroup]
+2026-12-08T14:55:49.9186240Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:55:49.9212931Z 5f47be56791c101c7026d9d69ff194c188109552
+2026-12-08T14:55:49.9221163Z ##[group]Removing auth
+2026-12-08T14:55:49.9226444Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:49.9259233Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:49.9485308Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:49.9503239Z http.https://github.com/.extraheader
+2026-12-08T14:55:49.9510381Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T14:55:49.9542940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:49.9742766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:49.9771157Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:49.9972769Z ##[endgroup]
+2026-12-08T14:55:50.0386895Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T14:55:50.0388822Z with:
+2026-12-08T14:55:50.0389877Z   repository: lefttosolve2/open-math-agents
+2026-12-08T14:55:50.0391317Z   ref: f174bf3fe32504980d836f7fc08fc0063673a3af
+2026-12-08T14:55:50.0392700Z   path: parent
+2026-12-08T14:55:50.0393716Z   persist-credentials: false
+2026-12-08T14:55:50.0394947Z   sparse-checkout-cone-mode: false
+2026-12-08T14:55:50.0397393Z   sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+2026-12-08T14:55:50.0408392Z   token: ***
+2026-12-08T14:55:50.0409492Z   ssh-strict: true
+2026-12-08T14:55:50.0410499Z   ssh-user: git
+2026-12-08T14:55:50.0411447Z   clean: true
+2026-12-08T14:55:50.0412389Z   fetch-depth: 1
+2026-12-08T14:55:50.0413341Z   fetch-tags: false
+2026-12-08T14:55:50.0414417Z   show-progress: true
+2026-12-08T14:55:50.0415435Z   lfs: false
+2026-12-08T14:55:50.0416446Z   submodules: false
+2026-12-08T14:55:50.0417543Z   set-safe-directory: true
+2026-12-08T14:55:50.0418979Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:55:50.0420152Z env:
+2026-12-08T14:55:50.0421190Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:50.0422725Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:55:50.0424248Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:55:50.0426155Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:55:50.0427936Z ##[endgroup]
+2026-12-08T14:55:50.1277573Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-08T14:55:50.1281960Z ##[group]Getting Git version info
+2026-12-08T14:55:50.1283615Z Working directory is '/home/runner/work/math-work/math-work/parent'
+2026-12-08T14:55:50.1310991Z [command]/usr/bin/git version
+2026-12-08T14:55:50.1345255Z git version 2.56.1
+2026-12-08T14:55:50.1362438Z ##[endgroup]
+2026-12-08T14:55:50.1374408Z Temporarily overriding HOME='/home/runner/work/_temp/8e339026-e3cb-496c-9c42-82da6d26b01e' before making global git config changes
+2026-12-08T14:55:50.1377804Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:55:50.1381345Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/parent
+2026-12-08T14:55:50.1411181Z ##[group]Initializing the repository
+2026-12-08T14:55:50.1414926Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/parent
+2026-12-08T14:55:50.1455439Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:55:50.1458341Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:55:50.1461439Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:55:50.1463421Z hint: call:
+2026-12-08T14:55:50.1464627Z hint:
+2026-12-08T14:55:50.1466139Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:55:50.1467925Z hint:
+2026-12-08T14:55:50.1470020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:55:50.1472512Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:55:50.1474249Z hint:
+2026-12-08T14:55:50.1475329Z hint: 	git branch -m <name>
+2026-12-08T14:55:50.1476799Z hint:
+2026-12-08T14:55:50.1479007Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:55:50.1482414Z Initialized empty Git repository in /home/runner/work/math-work/math-work/parent/.git/
+2026-12-08T14:55:50.1486507Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-08T14:55:50.1502980Z ##[endgroup]
+2026-12-08T14:55:50.1505358Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:55:50.1507572Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:55:50.1539015Z ##[endgroup]
+2026-12-08T14:55:50.1541476Z ##[group]Setting up auth
+2026-12-08T14:55:50.1546308Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:50.1574824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:50.1764095Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:50.1791211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:50.1977491Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:50.2005301Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:50.2192779Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:55:50.2239516Z ##[endgroup]
+2026-12-08T14:55:50.2242224Z ##[group]Fetching the repository
+2026-12-08T14:55:50.2249575Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f174bf3fe32504980d836f7fc08fc0063673a3af
+2026-12-08T14:55:51.7893300Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-08T14:55:51.7894308Z  * branch            f174bf3fe32504980d836f7fc08fc0063673a3af -> FETCH_HEAD
+2026-12-08T14:55:51.7900571Z ##[endgroup]
+2026-12-08T14:55:51.7901615Z ##[group]Determining the checkout info
+2026-12-08T14:55:51.7902712Z ##[endgroup]
+2026-12-08T14:55:51.7903458Z ##[group]Setting up sparse checkout
+2026-12-08T14:55:51.7905768Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-08T14:55:51.7942772Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-08T14:55:51.7972506Z .git/info/sparse-checkout
+2026-12-08T14:55:51.7990651Z ##[endgroup]
+2026-12-08T14:55:51.7992326Z ##[group]Checking out the ref
+2026-12-08T14:55:51.7993649Z [command]/usr/bin/git checkout --progress --force f174bf3fe32504980d836f7fc08fc0063673a3af
+2026-12-08T14:55:52.3825646Z Note: switching to 'f174bf3fe32504980d836f7fc08fc0063673a3af'.
+2026-12-08T14:55:52.3826217Z 
+2026-12-08T14:55:52.3827069Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:55:52.3827842Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:55:52.3828897Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:55:52.3829364Z 
+2026-12-08T14:55:52.3829639Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:55:52.3830452Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:55:52.3830835Z 
+2026-12-08T14:55:52.3831054Z   git switch -c <new-branch-name>
+2026-12-08T14:55:52.3831311Z 
+2026-12-08T14:55:52.3831550Z Or undo this operation with:
+2026-12-08T14:55:52.3831861Z 
+2026-12-08T14:55:52.3832143Z   git switch -
+2026-12-08T14:55:52.3832397Z 
+2026-12-08T14:55:52.3832738Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:55:52.3833226Z 
+2026-12-08T14:55:52.3833521Z HEAD is now at f174bf3 mo-439218 (#226229)
+2026-12-08T14:55:52.3835811Z ##[endgroup]
+2026-12-08T14:55:52.3872553Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:55:52.3894974Z f174bf3fe32504980d836f7fc08fc0063673a3af
+2026-12-08T14:55:52.3903829Z ##[group]Removing auth
+2026-12-08T14:55:52.3908111Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:52.3935192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:52.4256215Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:52.4277059Z http.https://github.com/.extraheader
+2026-12-08T14:55:52.4284456Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T14:55:52.4315345Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:52.4640379Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:52.4669900Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:52.4993565Z ##[endgroup]
+2026-12-08T14:55:52.5206049Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T14:55:52.5206569Z with:
+2026-12-08T14:55:52.5206933Z   repository: google-deepmind/formal-conjectures
+2026-12-08T14:55:52.5207361Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:52.5207768Z   path: formal
+2026-12-08T14:55:52.5208093Z   persist-credentials: false
+2026-12-08T14:55:52.5210903Z   token: ***
+2026-12-08T14:55:52.5211230Z   ssh-strict: true
+2026-12-08T14:55:52.5211561Z   ssh-user: git
+2026-12-08T14:55:52.5211887Z   clean: true
+2026-12-08T14:55:52.5212209Z   sparse-checkout-cone-mode: true
+2026-12-08T14:55:52.5212631Z   fetch-depth: 1
+2026-12-08T14:55:52.5212942Z   fetch-tags: false
+2026-12-08T14:55:52.5213323Z   show-progress: true
+2026-12-08T14:55:52.5213649Z   lfs: false
+2026-12-08T14:55:52.5213946Z   submodules: false
+2026-12-08T14:55:52.5214297Z   set-safe-directory: true
+2026-12-08T14:55:52.5214653Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:55:52.5215011Z env:
+2026-12-08T14:55:52.5215488Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:52.5215909Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:55:52.5216380Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:55:52.5216894Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:55:52.5217377Z ##[endgroup]
+2026-12-08T14:55:52.6018186Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-08T14:55:52.6023077Z ##[group]Getting Git version info
+2026-12-08T14:55:52.6023620Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-08T14:55:52.6052859Z [command]/usr/bin/git version
+2026-12-08T14:55:52.6087257Z git version 2.56.1
+2026-12-08T14:55:52.6104636Z ##[endgroup]
+2026-12-08T14:55:52.6119892Z Temporarily overriding HOME='/home/runner/work/_temp/16cca508-d5bd-4b9d-a4c7-9b4ef0eae163' before making global git config changes
+2026-12-08T14:55:52.6121684Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:55:52.6123859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-08T14:55:52.6155210Z ##[group]Initializing the repository
+2026-12-08T14:55:52.6159143Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-08T14:55:52.6198853Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:55:52.6199926Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:55:52.6200992Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:55:52.6201903Z hint: call:
+2026-12-08T14:55:52.6202533Z hint:
+2026-12-08T14:55:52.6203156Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:55:52.6203952Z hint:
+2026-12-08T14:55:52.6204628Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:55:52.6205625Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:55:52.6206566Z hint:
+2026-12-08T14:55:52.6207111Z hint: 	git branch -m <name>
+2026-12-08T14:55:52.6207719Z hint:
+2026-12-08T14:55:52.6208502Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:55:52.6209832Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-08T14:55:52.6211881Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-08T14:55:52.6244330Z ##[endgroup]
+2026-12-08T14:55:52.6245217Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:55:52.6248788Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:55:52.6278906Z ##[endgroup]
+2026-12-08T14:55:52.6279543Z ##[group]Setting up auth
+2026-12-08T14:55:52.6284796Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:52.6311456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:52.6506671Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:52.6534320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:52.6723766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:52.6753643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:52.6948232Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:55:52.6990210Z ##[endgroup]
+2026-12-08T14:55:52.6990925Z ##[group]Fetching the repository
+2026-12-08T14:55:52.6997582Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:53.1959296Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-08T14:55:53.1960267Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-08T14:55:53.1971563Z ##[endgroup]
+2026-12-08T14:55:53.1972346Z ##[group]Determining the checkout info
+2026-12-08T14:55:53.1973359Z ##[endgroup]
+2026-12-08T14:55:53.1973845Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T14:55:53.2016133Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T14:55:53.2047543Z ##[group]Checking out the ref
+2026-12-08T14:55:53.2051912Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:53.3138586Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-08T14:55:53.3139545Z 
+2026-12-08T14:55:53.3140604Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:55:53.3141498Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:55:53.3142296Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:55:53.3142896Z 
+2026-12-08T14:55:53.3143219Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:55:53.3143975Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:55:53.3144475Z 
+2026-12-08T14:55:53.3144717Z   git switch -c <new-branch-name>
+2026-12-08T14:55:53.3145049Z 
+2026-12-08T14:55:53.3145276Z Or undo this operation with:
+2026-12-08T14:55:53.3145569Z 
+2026-12-08T14:55:53.3145754Z   git switch -
+2026-12-08T14:55:53.3146027Z 
+2026-12-08T14:55:53.3146427Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:55:53.3146936Z 
+2026-12-08T14:55:53.3147468Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-08T14:55:53.3149938Z ##[endgroup]
+2026-12-08T14:55:53.3185393Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:55:53.3209010Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:53.3216875Z ##[group]Removing auth
+2026-12-08T14:55:53.3223224Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:55:53.3248104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:55:53.3454425Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:55:53.3476450Z http.https://github.com/.extraheader
+2026-12-08T14:55:53.3484284Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T14:55:53.3575425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:55:53.3781587Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:55:53.3809418Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:55:53.4007744Z ##[endgroup]
+2026-12-08T14:55:53.4132907Z ##[group]Run set -euo pipefail
+2026-12-08T14:55:53.4133554Z [36;1mset -euo pipefail[0m
+2026-12-08T14:55:53.4133907Z [36;1mmkdir evidence[0m
+2026-12-08T14:55:53.4134419Z [36;1mtest "$(git -C parent rev-parse HEAD)" = f174bf3fe32504980d836f7fc08fc0063673a3af[0m
+2026-12-08T14:55:53.4134993Z [36;1mtest "$(git -C formal rev-parse HEAD)" = "$FORMAL"[0m
+2026-12-08T14:55:53.4135790Z [36;1mtest "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3[0m
+2026-12-08T14:55:53.4137487Z [36;1mtest "$(git -C worker hash-object 'research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean')" = d0ae30a0805e9eb606f5441658e5de68b0b4dd54[0m
+2026-12-08T14:55:53.4138982Z [36;1mecho '972c149e2d385ba5bf3ead79f34c0002b24b30e75f7df2b085234e11b803f5e1  worker/research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean' | shasum -a 256 -c -[0m
+2026-12-08T14:55:53.4140067Z [36;1mtest "$(wc -c < 'worker/research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean' | tr -d ' ')" = 161831[0m
+2026-12-08T14:55:53.4140903Z [36;1mgit -C worker rev-parse HEAD >evidence/worker-commit.txt[0m
+2026-12-08T14:55:53.4141425Z [36;1mgit -C parent rev-parse HEAD >evidence/upstream-commit.txt[0m
+2026-12-08T14:55:53.4304037Z shell: /usr/bin/bash -e {0}
+2026-12-08T14:55:53.4304436Z env:
+2026-12-08T14:55:53.4304802Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:53.4305288Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:55:53.4305705Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:55:53.4306210Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:55:53.4306676Z ##[endgroup]
+2026-12-08T14:55:53.4882304Z worker/research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean: OK
+2026-12-08T14:55:53.4974972Z ##[group]Run set -euo pipefail
+2026-12-08T14:55:53.4975453Z [36;1mset -euo pipefail[0m
+2026-12-08T14:55:53.4975793Z [36;1mmkdir -p evidence[0m
+2026-12-08T14:55:53.4976198Z [36;1mtest "$(uname -sm)" = "Linux x86_64"[0m
+2026-12-08T14:55:53.4976610Z [36;1mdf -h "$RUNNER_TEMP"[0m
+2026-12-08T14:55:53.4977020Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-08T14:55:53.4977781Z [36;1mcurl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-08T14:55:53.4978609Z [36;1mecho "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt[0m
+2026-12-08T14:55:53.4979499Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-08T14:55:53.4980099Z [36;1mrm "$archive"[0m
+2026-12-08T14:55:53.4980489Z [36;1mnative="$RUNNER_TEMP/lean-4.33.1-linux/bin"[0m
+2026-12-08T14:55:53.4981085Z [36;1m"$native/lean" --version | tee evidence/native-toolchain.txt[0m
+2026-12-08T14:55:53.4981592Z [36;1mgrep -F "$LEAN_REV" evidence/native-toolchain.txt[0m
+2026-12-08T14:55:53.4982034Z [36;1mecho "$native" >> "$GITHUB_PATH"[0m
+2026-12-08T14:55:53.5021560Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:55:53.5022035Z env:
+2026-12-08T14:55:53.5022394Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:55:53.5022848Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:55:53.5023297Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:55:53.5023849Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:55:53.5024307Z ##[endgroup]
+2026-12-08T14:55:53.5145181Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-08T14:55:53.5145746Z /dev/root       146G   60G   87G  41% /
+2026-12-08T14:55:53.5208373Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-08T14:55:53.5209334Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-08T14:55:53.5209995Z 
+2026-12-08T14:55:53.5810012Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-08T14:55:53.5810625Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-08T14:55:53.9744111Z 
+2026-12-08T14:55:54.9622529Z   1  543M    1 10.0M    0     0  22.0M      0  0:00:24 --:--:--  0:00:24 22.0M
+2026-12-08T14:55:55.9662150Z  48  543M   48  261M    0     0   181M      0  0:00:03  0:00:01  0:00:02  254M
+2026-12-08T14:55:56.0028393Z  97  543M   97  530M    0     0   216M      0  0:00:02  0:00:02 --:--:--  261M
+2026-12-08T14:55:56.0029400Z 100  543M  100  543M    0     0   219M      0  0:00:02  0:00:02 --:--:--  263M
+2026-12-08T14:55:58.0209061Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-08T14:56:07.2230519Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T14:56:07.2260119Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T14:56:07.2600301Z ##[group]Run set -euo pipefail
+2026-12-08T14:56:07.2600729Z [36;1mset -euo pipefail[0m
+2026-12-08T14:56:07.2601077Z [36;1mlake exe cache get[0m
+2026-12-08T14:56:07.2601690Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"[0m
+2026-12-08T14:56:07.2643121Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:56:07.2643566Z env:
+2026-12-08T14:56:07.2644007Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:56:07.2644421Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:56:07.2644824Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:56:07.2645404Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:56:07.2645854Z ##[endgroup]
+2026-12-08T14:56:07.3193173Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-08T14:56:42.9816508Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-08T14:56:45.2241269Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-08T14:56:45.6573236Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-08T14:56:45.6708292Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-08T14:56:45.9683359Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-08T14:56:45.9809353Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-08T14:56:46.3241205Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-08T14:56:46.3426776Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-08T14:56:46.8950116Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-08T14:56:47.5111770Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-08T14:56:48.1450358Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-08T14:56:48.1637891Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-08T14:56:48.5598195Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-08T14:56:48.5733993Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-08T14:56:52.3048855Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-08T14:56:52.3397474Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-08T14:56:52.6413306Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-08T14:56:53.2640533Z ✔ [2/9] Built Cache.Cli (273ms)
+2026-12-08T14:56:53.3629999Z ✔ [6/27] Built Cache.Lean (377ms)
+2026-12-08T14:56:53.5634219Z ✔ [7/27] Built Cache.Cli:c.o (182ms)
+2026-12-08T14:56:53.5635241Z ✔ [8/27] Built Cache.Lean:c.o (185ms)
+2026-12-08T14:56:53.7636125Z ✔ [9/27] Built Cache.Infra (452ms)
+2026-12-08T14:56:53.9640115Z ✔ [10/27] Built Cache.Infra:c.o (194ms)
+2026-12-08T14:56:54.1643097Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (838ms)
+2026-12-08T14:56:55.3670843Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.2s)
+2026-12-08T14:56:55.4672042Z ✔ [13/27] Built Cache.IO (1.3s)
+2026-12-08T14:56:56.1704638Z ✔ [14/27] Built Cache.Hashing (700ms)
+2026-12-08T14:56:56.6733475Z ✔ [15/27] Built Cache.Hashing:c.o (524ms)
+2026-12-08T14:56:56.9736631Z ✔ [16/27] Built Cache.IO:c.o (1.5s)
+2026-12-08T14:56:58.0747950Z ✔ [17/27] Built Cache.Requests (1.0s)
+2026-12-08T14:56:58.5753880Z ✔ [18/27] Built Cache.Marker (489ms)
+2026-12-08T14:56:58.6752226Z ✔ [19/27] Built Cache.Marker:c.o (104ms)
+2026-12-08T14:56:59.2760898Z ✔ [20/27] Built Cache.Query (654ms)
+2026-12-08T14:56:59.5764714Z ✔ [21/27] Built Cache.Query:c.o (279ms)
+2026-12-08T14:56:59.9801775Z ✔ [22/27] Built Cache.Warning (700ms)
+2026-12-08T14:57:00.2804462Z ✔ [23/27] Built Cache.Warning:c.o (329ms)
+2026-12-08T14:57:00.9813502Z ✔ [24/27] Built Cache.Requests:c.o (2.8s)
+2026-12-08T14:57:01.0816073Z ✔ [25/27] Built Cache.Main (1.1s)
+2026-12-08T14:57:01.9826723Z ✔ [26/27] Built Cache.Main:c.o (883ms)
+2026-12-08T14:57:02.6834114Z ✔ [27/27] Built cache:exe (721ms)
+2026-12-08T14:57:04.6988366Z Current branch: HEAD
+2026-12-08T14:57:04.6989185Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-08T14:57:04.6990125Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-08T14:57:07.0411681Z 
+2026-12-08T14:57:07.1418110Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 8 KB/s], Decompressed: 0
+2026-12-08T14:57:07.2418279Z Downloaded: 86 file(s) [attempted 86/8690 = 0%, 1847 KB/s], Decompressed: 14
+2026-12-08T14:57:07.3460304Z Downloaded: 182 file(s) [attempted 182/8690 = 2%, 475 KB/s], Decompressed: 38
+2026-12-08T14:57:07.4486005Z Downloaded: 288 file(s) [attempted 288/8690 = 3%, 152 KB/s], Decompressed: 93
+2026-12-08T14:57:07.5520278Z Downloaded: 400 file(s) [attempted 400/8690 = 4%, 178 KB/s], Decompressed: 93
+2026-12-08T14:57:07.6503026Z Downloaded: 520 file(s) [attempted 520/8690 = 5%, 2511 KB/s], Decompressed: 93
+2026-12-08T14:57:07.7542628Z Downloaded: 627 file(s) [attempted 627/8690 = 7%, 245 KB/s], Decompressed: 93
+2026-12-08T14:57:07.8552355Z Downloaded: 749 file(s) [attempted 749/8690 = 8%, 1642 KB/s], Decompressed: 93
+2026-12-08T14:57:07.9575713Z Downloaded: 861 file(s) [attempted 861/8690 = 9%, 638 KB/s], Decompressed: 93
+2026-12-08T14:57:08.0640568Z Downloaded: 977 file(s) [attempted 977/8690 = 11%, 995 KB/s], Decompressed: 257
+2026-12-08T14:57:08.1649392Z Downloaded: 1097 file(s) [attempted 1097/8690 = 12%, 125 KB/s], Decompressed: 257
+2026-12-08T14:57:08.2730282Z Downloaded: 1220 file(s) [attempted 1220/8690 = 14%, 993 KB/s], Decompressed: 257
+2026-12-08T14:57:08.3719482Z Downloaded: 1332 file(s) [attempted 1332/8690 = 15%, 2424 KB/s], Decompressed: 257
+2026-12-08T14:57:08.4725914Z Downloaded: 1455 file(s) [attempted 1455/8690 = 16%, 1763 KB/s], Decompressed: 257
+2026-12-08T14:57:08.5748446Z Downloaded: 1564 file(s) [attempted 1564/8690 = 17%, 1253 KB/s], Decompressed: 257
+2026-12-08T14:57:08.6770749Z Downloaded: 1687 file(s) [attempted 1687/8690 = 19%, 1027 KB/s], Decompressed: 257
+2026-12-08T14:57:08.7764380Z Downloaded: 1793 file(s) [attempted 1793/8690 = 20%, 757 KB/s], Decompressed: 257
+2026-12-08T14:57:08.8790795Z Downloaded: 1912 file(s) [attempted 1912/8690 = 22%, 1182 KB/s], Decompressed: 257
+2026-12-08T14:57:08.9813320Z Downloaded: 2025 file(s) [attempted 2025/8690 = 23%, 136 KB/s], Decompressed: 257
+2026-12-08T14:57:09.0817208Z Downloaded: 2141 file(s) [attempted 2141/8690 = 24%, 3649 KB/s], Decompressed: 257
+2026-12-08T14:57:09.1870396Z Downloaded: 2254 file(s) [attempted 2254/8690 = 25%, 2622 KB/s], Decompressed: 257
+2026-12-08T14:57:09.2859912Z Downloaded: 2377 file(s) [attempted 2377/8690 = 27%, 664 KB/s], Decompressed: 257
+2026-12-08T14:57:09.3900594Z Downloaded: 2489 file(s) [attempted 2489/8690 = 28%, 908 KB/s], Decompressed: 257
+2026-12-08T14:57:09.4887304Z Downloaded: 2602 file(s) [attempted 2602/8690 = 29%, 1879 KB/s], Decompressed: 257
+2026-12-08T14:57:09.5894185Z Downloaded: 2721 file(s) [attempted 2721/8690 = 31%, 817 KB/s], Decompressed: 257
+2026-12-08T14:57:09.6939615Z Downloaded: 2834 file(s) [attempted 2834/8690 = 32%, 516 KB/s], Decompressed: 257
+2026-12-08T14:57:09.7927790Z Downloaded: 2950 file(s) [attempted 2950/8690 = 33%, 2144 KB/s], Decompressed: 257
+2026-12-08T14:57:09.8966319Z Downloaded: 3069 file(s) [attempted 3069/8690 = 35%, 1608 KB/s], Decompressed: 257
+2026-12-08T14:57:09.9980288Z Downloaded: 3182 file(s) [attempted 3182/8690 = 36%, 285 KB/s], Decompressed: 257
+2026-12-08T14:57:10.0970328Z Downloaded: 3302 file(s) [attempted 3302/8690 = 37%, 83 KB/s], Decompressed: 919
+2026-12-08T14:57:10.1976291Z Downloaded: 3418 file(s) [attempted 3418/8690 = 39%, 504 KB/s], Decompressed: 919
+2026-12-08T14:57:10.2980281Z Downloaded: 3533 file(s) [attempted 3533/8690 = 40%, 258 KB/s], Decompressed: 919
+2026-12-08T14:57:10.4010411Z Downloaded: 3646 file(s) [attempted 3646/8690 = 41%, 374 KB/s], Decompressed: 919
+2026-12-08T14:57:10.5071607Z Downloaded: 3765 file(s) [attempted 3765/8690 = 43%, 1782 KB/s], Decompressed: 919
+2026-12-08T14:57:10.6077644Z Downloaded: 3881 file(s) [attempted 3881/8690 = 44%, 867 KB/s], Decompressed: 919
+2026-12-08T14:57:10.7083912Z Downloaded: 3997 file(s) [attempted 3997/8690 = 45%, 1708 KB/s], Decompressed: 919
+2026-12-08T14:57:10.8077096Z Downloaded: 4123 file(s) [attempted 4123/8690 = 47%, 211 KB/s], Decompressed: 919
+2026-12-08T14:57:10.9114073Z Downloaded: 4233 file(s) [attempted 4233/8690 = 48%, 316 KB/s], Decompressed: 919
+2026-12-08T14:57:11.0522881Z Downloaded: 4345 file(s) [attempted 4345/8690 = 50%, 1533 KB/s], Decompressed: 919
+2026-12-08T14:57:11.1569018Z Downloaded: 4451 file(s) [attempted 4451/8690 = 51%, 181 KB/s], Decompressed: 919
+2026-12-08T14:57:11.2692121Z Downloaded: 4543 file(s) [attempted 4543/8690 = 52%, 3141 KB/s], Decompressed: 919
+2026-12-08T14:57:11.3692090Z Downloaded: 4656 file(s) [attempted 4656/8690 = 53%, 10189 KB/s], Decompressed: 919
+2026-12-08T14:57:11.4713682Z Downloaded: 4786 file(s) [attempted 4786/8690 = 55%, 2261 KB/s], Decompressed: 919
+2026-12-08T14:57:11.5721866Z Downloaded: 4902 file(s) [attempted 4902/8690 = 56%, 1006 KB/s], Decompressed: 919
+2026-12-08T14:57:11.6716022Z Downloaded: 5011 file(s) [attempted 5011/8690 = 57%, 3364 KB/s], Decompressed: 919
+2026-12-08T14:57:11.7744225Z Downloaded: 5123 file(s) [attempted 5123/8690 = 58%, 1963 KB/s], Decompressed: 919
+2026-12-08T14:57:11.8742232Z Downloaded: 5246 file(s) [attempted 5246/8690 = 60%, 1146 KB/s], Decompressed: 919
+2026-12-08T14:57:11.9769059Z Downloaded: 5366 file(s) [attempted 5366/8690 = 61%, 78 KB/s], Decompressed: 919
+2026-12-08T14:57:12.0780348Z Downloaded: 5386 file(s) [attempted 5386/8690 = 61%, 767 KB/s], Decompressed: 919
+2026-12-08T14:57:12.1914888Z Downloaded: 5502 file(s) [attempted 5502/8690 = 63%, 438 KB/s], Decompressed: 919
+2026-12-08T14:57:12.2933927Z Downloaded: 5635 file(s) [attempted 5635/8690 = 64%, 177 KB/s], Decompressed: 919
+2026-12-08T14:57:12.4117080Z Downloaded: 5748 file(s) [attempted 5748/8690 = 66%, 1052 KB/s], Decompressed: 919
+2026-12-08T14:57:12.5138643Z Downloaded: 5857 file(s) [attempted 5857/8690 = 67%, 1841 KB/s], Decompressed: 919
+2026-12-08T14:57:12.6269445Z Downloaded: 5983 file(s) [attempted 5983/8690 = 68%, 352 KB/s], Decompressed: 919
+2026-12-08T14:57:12.7261822Z Downloaded: 6110 file(s) [attempted 6110/8690 = 70%, 3085 KB/s], Decompressed: 919
+2026-12-08T14:57:12.8321230Z Downloaded: 6239 file(s) [attempted 6239/8690 = 71%, 745 KB/s], Decompressed: 919
+2026-12-08T14:57:12.9336659Z Downloaded: 6359 file(s) [attempted 6359/8690 = 73%, 186 KB/s], Decompressed: 919
+2026-12-08T14:57:13.0351910Z Downloaded: 6476 file(s) [attempted 6476/8690 = 74%, 904 KB/s], Decompressed: 919
+2026-12-08T14:57:13.1384206Z Downloaded: 6577 file(s) [attempted 6577/8690 = 75%, 292 KB/s], Decompressed: 919
+2026-12-08T14:57:13.2842723Z Downloaded: 6697 file(s) [attempted 6697/8690 = 77%, 348 KB/s], Decompressed: 919
+2026-12-08T14:57:13.3842518Z Downloaded: 6823 file(s) [attempted 6823/8690 = 78%, 7411 KB/s], Decompressed: 919
+2026-12-08T14:57:13.4870568Z Downloaded: 6950 file(s) [attempted 6950/8690 = 79%, 245 KB/s], Decompressed: 919
+2026-12-08T14:57:13.5843824Z Downloaded: 7065 file(s) [attempted 7065/8690 = 81%, 427 KB/s], Decompressed: 919
+2026-12-08T14:57:13.6852506Z Downloaded: 7174 file(s) [attempted 7174/8690 = 82%, 503 KB/s], Decompressed: 919
+2026-12-08T14:57:13.7900350Z Downloaded: 7287 file(s) [attempted 7287/8690 = 83%, 5536 KB/s], Decompressed: 919
+2026-12-08T14:57:13.8910252Z Downloaded: 7393 file(s) [attempted 7393/8690 = 85%, 295 KB/s], Decompressed: 919
+2026-12-08T14:57:13.9920285Z Downloaded: 7502 file(s) [attempted 7502/8690 = 86%, 862 KB/s], Decompressed: 919
+2026-12-08T14:57:14.0924651Z Downloaded: 7621 file(s) [attempted 7621/8690 = 87%, 370 KB/s], Decompressed: 919
+2026-12-08T14:57:14.1924381Z Downloaded: 7737 file(s) [attempted 7737/8690 = 89%, 3450 KB/s], Decompressed: 919
+2026-12-08T14:57:14.2931074Z Downloaded: 7853 file(s) [attempted 7853/8690 = 90%, 820 KB/s], Decompressed: 919
+2026-12-08T14:57:14.3940338Z Downloaded: 7969 file(s) [attempted 7969/8690 = 91%, 3179 KB/s], Decompressed: 919
+2026-12-08T14:57:14.5450542Z Downloaded: 8085 file(s) [attempted 8085/8690 = 93%, 283 KB/s], Decompressed: 919
+2026-12-08T14:57:14.6440021Z Downloaded: 8195 file(s) [attempted 8195/8690 = 94%, 2665 KB/s], Decompressed: 919
+2026-12-08T14:57:14.7461999Z Downloaded: 8297 file(s) [attempted 8297/8690 = 95%, 64 KB/s], Decompressed: 919
+2026-12-08T14:57:14.8497476Z Downloaded: 8420 file(s) [attempted 8420/8690 = 96%, 1030 KB/s], Decompressed: 919
+2026-12-08T14:57:14.9691993Z Downloaded: 8539 file(s) [attempted 8539/8690 = 98%, 1628 KB/s], Decompressed: 919
+2026-12-08T14:57:15.0300481Z Downloaded: 8655 file(s) [attempted 8655/8690 = 99%, 1386 KB/s], Decompressed: 919
+2026-12-08T14:57:15.0326200Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 1386 KB/s], Decompressed: 919
+2026-12-08T14:57:45.8435471Z Decompressed 8690 file(s)
+2026-12-08T14:57:45.8436191Z Already decompressed 8690 file(s)
+2026-12-08T14:57:45.9768353Z ##[group]Run set -euo pipefail
+2026-12-08T14:57:45.9769183Z [36;1mset -euo pipefail[0m
+2026-12-08T14:57:45.9769585Z [36;1mmkdir -p formal/OMAReductions[0m
+2026-12-08T14:57:45.9770574Z [36;1mcp 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean'[0m
+2026-12-08T14:57:45.9771501Z [36;1mcd formal[0m
+2026-12-08T14:57:45.9771818Z [36;1mcat >>lakefile.toml <<'TOML'[0m
+2026-12-08T14:57:45.9772179Z [36;1m[0m
+2026-12-08T14:57:45.9772467Z [36;1m[[lean_lib]][0m
+2026-12-08T14:57:45.9772764Z [36;1mname = "OMAReductions"[0m
+2026-12-08T14:57:45.9773148Z [36;1mglobs = ["OMAReductions.+"][0m
+2026-12-08T14:57:45.9773623Z [36;1mleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }[0m
+2026-12-08T14:57:45.9774094Z [36;1mTOML[0m
+2026-12-08T14:57:45.9774844Z [36;1mlake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt[0m
+2026-12-08T14:57:45.9811460Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:57:45.9811977Z env:
+2026-12-08T14:57:45.9812328Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T14:57:45.9812763Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T14:57:45.9813220Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T14:57:45.9813710Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T14:57:45.9814227Z ##[endgroup]
+2026-12-08T14:57:50.8232465Z ✔ [8704/8711] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (936ms)
+2026-12-08T14:57:50.9242786Z ✔ [8705/8713] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (1.1s)
+2026-12-08T14:57:50.9270509Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (1.1s)
+2026-12-08T14:57:51.8242899Z ✔ [8708/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (924ms)
+2026-12-08T14:57:52.0247868Z ✔ [8709/8716] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (1.2s)
+2026-12-08T14:57:52.1270638Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (1.2s)
+2026-12-08T14:57:53.6283510Z ✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (1.6s)
+2026-12-08T14:57:53.8291045Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (1.0s)
+2026-12-08T14:57:56.0340764Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (2.2s)
+2026-12-08T14:57:56.5416823Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (5.3s)
+2026-12-08T14:57:56.9455857Z ✔ [8715/8721] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (4.9s)
+2026-12-08T14:57:57.3480944Z ✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (3.8s)
+2026-12-08T14:57:57.5456767Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (1.5s)
+2026-12-08T14:57:57.9460823Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (1.5s)
+2026-12-08T14:57:58.7472310Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (1.7s)
+2026-12-08T14:57:58.8501879Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Powerfree (1.5s)
+2026-12-08T14:57:59.4622088Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (1.5s)
+2026-12-08T14:57:59.8620737Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (2.3s)
+2026-12-08T14:58:00.6610581Z ✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (1.9s)
+2026-12-08T14:58:01.4670995Z ✔ [8724/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (2.5s)
+2026-12-08T14:58:01.5650833Z ✔ [8725/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (2.1s)
+2026-12-08T14:58:02.2665613Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (2.4s)
+2026-12-08T14:58:03.3700701Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (2.7s)
+2026-12-08T14:58:03.8741754Z ✔ [8728/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (2.3s)
+2026-12-08T14:58:03.8770186Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (2.4s)
+2026-12-08T14:58:04.4770628Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (2.3s)
+2026-12-08T14:58:05.1750833Z ✔ [8731/8739] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (1.8s)
+2026-12-08T14:58:05.9780934Z ✔ [8732/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (2.1s)
+2026-12-08T14:58:06.8802050Z ✔ [8733/8742] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (3.1s)
+2026-12-08T14:58:06.8830274Z ✔ [8734/8742] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (1.7s)
+2026-12-08T14:58:07.5809019Z ✔ [8735/8743] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (3.1s)
+2026-12-08T14:58:07.8812337Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (1.9s)
+2026-12-08T14:58:08.7849680Z ✔ [8737/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.9s)
+2026-12-08T14:58:09.3903204Z ✔ [8738/8745] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (1.6s)
+2026-12-08T14:58:09.7917070Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (2.9s)
+2026-12-08T14:58:10.5950942Z ✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (1.8s)
+2026-12-08T14:58:10.6953900Z ✔ [8741/8747] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (3.1s)
+2026-12-08T14:58:11.9982199Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (2.6s)
+2026-12-08T14:58:12.9040768Z ✔ [8743/8749] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (3.2s)
+2026-12-08T14:58:13.1034352Z ✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (2.4s)
+2026-12-08T14:58:14.4121122Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (3.8s)
+2026-12-08T14:58:14.5120590Z ✔ [8746/8753] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (1.5s)
+2026-12-08T14:58:15.0181243Z ✔ [8747/8754] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (3.0s)
+2026-12-08T14:58:15.0210210Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (1.9s)
+2026-12-08T14:58:15.8170780Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (1.3s)
+2026-12-08T14:58:16.9200791Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.1s)
+2026-12-08T14:58:17.0200798Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (1.0s)
+2026-12-08T14:58:18.1227052Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (3.2s)
+2026-12-08T14:58:18.4240620Z ✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.5s)
+2026-12-08T14:58:19.8275088Z ✔ [8754/8761] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (1.7s)
+2026-12-08T14:58:20.2279982Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (1.8s)
+2026-12-08T14:58:20.4290341Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (5.0s)
+2026-12-08T14:58:22.4380786Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (2.2s)
+2026-12-08T14:58:22.7363181Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (2.3s)
+2026-12-08T14:58:23.5392006Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (1.1s)
+2026-12-08T14:58:23.7440777Z ✔ [8760/8768] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (3.9s)
+2026-12-08T14:58:24.0413065Z ✔ [8761/8770] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (1.4s)
+2026-12-08T14:58:24.7450561Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.Basic (7.7s)
+2026-12-08T14:58:25.2470755Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (1.2s)
+2026-12-08T14:58:25.3465883Z ✔ [8764/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.6s)
+2026-12-08T14:58:25.8474031Z ✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (2.3s)
+2026-12-08T14:58:26.4520746Z ✔ [8766/8775] Built FormalConjecturesForMathlib.Combinatorics.Roommates (1.7s)
+2026-12-08T14:58:26.6571000Z ✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (1.4s)
+2026-12-08T14:58:27.2577276Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.9s)
+2026-12-08T14:58:27.3591099Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (1.5s)
+2026-12-08T14:58:28.3609746Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (1.9s)
+2026-12-08T14:58:28.4610730Z ✔ [8771/8779] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.1s)
+2026-12-08T14:58:28.8650112Z ✔ [8772/8780] Built FormalConjecturesForMathlib.Data.Set.Triplewise (1.7s)
+2026-12-08T14:58:29.0662781Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (2.4s)
+2026-12-08T14:58:29.6681189Z ✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.1s)
+2026-12-08T14:58:30.0701141Z ✔ [8775/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.2s)
+2026-12-08T14:58:30.2680658Z ✔ [8776/8783] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (1.2s)
+2026-12-08T14:58:30.4700763Z ✔ [8777/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.1s)
+2026-12-08T14:58:31.2730878Z ✔ [8778/8785] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (1.2s)
+2026-12-08T14:58:31.4800684Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.9s)
+2026-12-08T14:58:31.6770941Z ✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (1.3s)
+2026-12-08T14:58:31.9758141Z ✔ [8781/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (1.7s)
+2026-12-08T14:58:32.7780905Z ✔ [8782/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (1.5s)
+2026-12-08T14:58:32.7807237Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (1.2s)
+2026-12-08T14:58:33.2779191Z ✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (1.6s)
+2026-12-08T14:58:33.5804301Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (1.6s)
+2026-12-08T14:58:34.0870732Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (1.4s)
+2026-12-08T14:58:34.6900952Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (1.3s)
+2026-12-08T14:58:34.6931277Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (1.1s)
+2026-12-08T14:58:35.4910492Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (1.4s)
+2026-12-08T14:58:35.7930879Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (3.1s)
+2026-12-08T14:58:35.8930926Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.2s)
+2026-12-08T14:58:36.3918359Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.7s)
+2026-12-08T14:58:37.0940985Z ✔ [8793/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (1.3s)
+2026-12-08T14:58:37.1020647Z ✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (1.3s)
+2026-12-08T14:58:38.1978159Z ✔ [8795/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (1.2s)
+2026-12-08T14:58:38.2990873Z ✔ [8796/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (2.9s)
+2026-12-08T14:58:38.4007491Z ✔ [8797/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (1.0s)
+2026-12-08T14:58:38.8030581Z ✔ [8798/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (1.7s)
+2026-12-08T14:58:39.4018467Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (1.1s)
+2026-12-08T14:58:40.0024615Z ✔ [8800/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (1.8s)
+2026-12-08T14:58:40.2040870Z ✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (1.8s)
+2026-12-08T14:58:40.3019271Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (1.4s)
+2026-12-08T14:58:40.9045749Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (1.5s)
+2026-12-08T14:58:41.2091585Z ✔ [8804/8812] Built FormalConjecturesForMathlib.Data.Finset.Card (1.0s)
+2026-12-08T14:58:42.4093911Z ✔ [8805/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (2.3s)
+2026-12-08T14:58:42.8141261Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (1.8s)
+2026-12-08T14:58:43.4170966Z ✔ [8807/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (2.2s)
+2026-12-08T14:58:43.7193592Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (3.4s)
+2026-12-08T14:58:44.0301021Z ✔ [8809/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (1.7s)
+2026-12-08T14:58:44.0330575Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (1.3s)
+2026-12-08T14:58:45.2340985Z ✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (1.2s)
+2026-12-08T14:58:45.5311953Z ✔ [8812/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (1.8s)
+2026-12-08T14:58:45.5339887Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (1.5s)
+2026-12-08T14:58:45.7310801Z ✔ [8814/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (2.3s)
+2026-12-08T14:58:46.5312298Z ✔ [8815/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (1.3s)
+2026-12-08T14:58:46.8321192Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (1.3s)
+2026-12-08T14:58:46.9350797Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (1.1s)
+2026-12-08T14:58:47.0343578Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (1.5s)
+2026-12-08T14:58:47.9421694Z ✔ [8819/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (1.3s)
+2026-12-08T14:58:47.9455598Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (1.1s)
+2026-12-08T14:58:48.2440944Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (1.2s)
+2026-12-08T14:58:48.6430885Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (1.8s)
+2026-12-08T14:58:49.1440766Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (1.2s)
+2026-12-08T14:58:49.3428460Z ✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (1.1s)
+2026-12-08T14:58:49.8476348Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (1.9s)
+2026-12-08T14:58:50.3490824Z ✔ [8826/8833] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (1.1s)
+2026-12-08T14:58:50.6486172Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (1.0s)
+2026-12-08T14:58:50.9501051Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (1.1s)
+2026-12-08T14:58:52.4567121Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (3.4s)
+2026-12-08T14:58:52.5625223Z ✔ [8830/8839] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (2.2s)
+2026-12-08T14:58:52.5652973Z ✔ [8831/8839] Built FormalConjecturesForMathlib.Computability.DFA (1.6s)
+2026-12-08T14:58:52.6625662Z ✔ [8832/8841] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (2.0s)
+2026-12-08T14:58:53.5680988Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Computability.Primrec (1.1s)
+2026-12-08T14:58:53.7810899Z ✔ [8834/8842] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (1.2s)
+2026-12-08T14:58:53.9800852Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.Complexity (1.3s)
+2026-12-08T14:58:54.2830689Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Data.Bool.Basic (669ms)
+2026-12-08T14:58:54.9850935Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Data.Finset.Powerset (1.2s)
+2026-12-08T14:58:55.2830656Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (2.8s)
+2026-12-08T14:58:55.7925983Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (1.6s)
+2026-12-08T14:58:55.9928550Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (1.0s)
+2026-12-08T14:58:56.0940386Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (1.1s)
+2026-12-08T14:58:56.0950211Z ✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (830ms)
+2026-12-08T14:58:56.4970896Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (683ms)
+2026-12-08T14:58:57.1997998Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (681ms)
+2026-12-08T14:58:57.3980726Z ✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (1.4s)
+2026-12-08T14:58:57.6981441Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (1.6s)
+2026-12-08T14:58:58.7000875Z ✔ [8847/8853] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (992ms)
+2026-12-08T14:58:58.8031006Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (1.6s)
+2026-12-08T14:58:59.5110751Z ✔ [8849/8855] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (3.4s)
+2026-12-08T14:58:59.6121178Z ✔ [8850/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (945ms)
+2026-12-08T14:58:59.9102784Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (1.1s)
+2026-12-08T14:59:00.2162597Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (2.8s)
+2026-12-08T14:59:00.6194488Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (1.1s)
+2026-12-08T14:59:01.9218357Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (2.3s)
+2026-12-08T14:59:02.0219777Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (1.5s)
+2026-12-08T14:59:02.4262442Z ✔ [8856/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (2.2s)
+2026-12-08T14:59:02.7290674Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (2.7s)
+2026-12-08T14:59:03.2292704Z ✔ [8858/8866] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (1.3s)
+2026-12-08T14:59:03.2317960Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (1.2s)
+2026-12-08T14:59:03.6334735Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (1.2s)
+2026-12-08T14:59:03.8336309Z ✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.2s)
+2026-12-08T14:59:04.3350575Z ✔ [8862/8869] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (1.0s)
+2026-12-08T14:59:04.4333100Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.2s)
+2026-12-08T14:59:04.6342177Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.0s)
+2026-12-08T14:59:06.1371232Z ✔ [8865/8871] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (1.5s)
+2026-12-08T14:59:06.4403925Z ✔ [8866/8875] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (2.5s)
+2026-12-08T14:59:07.8430581Z ✔ [8867/8876] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (1.8s)
+2026-12-08T14:59:08.6470953Z ✔ [8868/8877] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (4.2s)
+2026-12-08T14:59:08.7430840Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Data.Set.Density (4.5s)
+2026-12-08T14:59:08.9450792Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (2.6s)
+2026-12-08T14:59:10.3440914Z ✔ [8871/8879] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (1.7s)
+2026-12-08T14:59:10.5500770Z ✔ [8872/8881] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (2.7s)
+2026-12-08T14:59:10.5527753Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Metric (1.7s)
+2026-12-08T14:59:12.3630935Z ✔ [8874/8882] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (1.8s)
+2026-12-08T14:59:12.4650668Z ✔ [8875/8883] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (2.0s)
+2026-12-08T14:59:14.1690823Z ✔ [8876/8884] Built FormalConjecturesForMathlib.Geometry.«3d» (3.6s)
+2026-12-08T14:59:14.1744562Z ✔ [8877/8884] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (1.9s)
+2026-12-08T14:59:15.5731104Z ✔ [8878/8884] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (1.4s)
+2026-12-08T14:59:16.0740841Z ✔ [8879/8885] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (1.8s)
+2026-12-08T14:59:17.2790860Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (1.8s)
+2026-12-08T14:59:17.9775914Z ✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (1.9s)
+2026-12-08T14:59:18.9809297Z ✔ [8882/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (1.6s)
+2026-12-08T14:59:19.0814103Z ✔ [8883/8889] Built FormalConjecturesForMathlib.Geometry.«2d» (6.7s)
+2026-12-08T14:59:19.3804466Z ✔ [8884/8890] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (1.5s)
+2026-12-08T14:59:20.3870999Z ✔ [8885/8892] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (1.4s)
+2026-12-08T14:59:20.3900325Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (1.4s)
+2026-12-08T14:59:20.5870921Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (1.2s)
+2026-12-08T14:59:21.0971095Z ✔ [8888/8894] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (457ms)
+2026-12-08T14:59:21.8980646Z ✔ [8889/8895] Built FormalConjecturesForMathlib.GroupTheory.Torsion (1.6s)
+2026-12-08T14:59:22.5021331Z ✔ [8890/8896] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (1.4s)
+2026-12-08T14:59:23.5020838Z ✔ [8891/8899] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (3.0s)
+2026-12-08T14:59:23.8019408Z ✔ [8892/8901] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (1.8s)
+2026-12-08T14:59:24.5100759Z ✔ [8893/8901] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (15s)
+2026-12-08T14:59:24.6091848Z ✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (2.1s)
+2026-12-08T14:59:25.0091938Z ✔ [8895/8903] Built FormalConjecturesForMathlib.ModelTheory.Encoding (1.6s)
+2026-12-08T14:59:25.5099433Z ✔ [8896/8904] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (1.7s)
+2026-12-08T14:59:25.5120410Z ✔ [8897/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (935ms)
+2026-12-08T14:59:26.0181604Z ✔ [8898/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (1.5s)
+2026-12-08T14:59:27.1237641Z ✔ [8899/8905] Built FormalConjecturesForMathlib.ModelTheory.Decidability (1.6s)
+2026-12-08T14:59:27.4242013Z ✔ [8900/8906] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (2.3s)
+2026-12-08T14:59:27.5260676Z ✔ [8901/8908] Built FormalConjecturesForMathlib.ModelTheory.Real (2.1s)
+2026-12-08T14:59:27.5290223Z ✔ [8902/8908] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (1.5s)
+2026-12-08T14:59:28.4255518Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.Amicable (1.3s)
+2026-12-08T14:59:29.0301000Z ✔ [8904/8913] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.5s)
+2026-12-08T14:59:29.3340968Z ✔ [8905/8914] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (1.9s)
+2026-12-08T14:59:29.9326127Z ✔ [8906/8914] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.4s)
+2026-12-08T14:59:30.8410605Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (1.5s)
+2026-12-08T14:59:31.4380979Z ✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (1.5s)
+2026-12-08T14:59:33.7510678Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (2.3s)
+2026-12-08T14:59:35.7580943Z ✔ [8910/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (6.7s)
+2026-12-08T14:59:36.3819966Z ✔ [8911/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (5.6s)
+2026-12-08T14:59:36.3821608Z ✔ [8912/8920] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (2.6s)
+2026-12-08T14:59:37.3800904Z ✔ [8913/8921] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (1.6s)
+2026-12-08T14:59:37.8830568Z ✔ [8914/8922] Built FormalConjecturesForMathlib.NumberTheory.Divisors (1.5s)
+2026-12-08T14:59:38.1810771Z ✔ [8915/8923] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (9.8s)
+2026-12-08T14:59:38.7910864Z ✔ [8916/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (1.4s)
+2026-12-08T14:59:38.8900924Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (2.6s)
+2026-12-08T14:59:39.7906236Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (1.9s)
+2026-12-08T14:59:39.8910889Z ✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (1.7s)
+2026-12-08T14:59:40.7968170Z ✔ [8920/8927] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (1.9s)
+2026-12-08T14:59:41.4992671Z ✔ [8921/8928] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (1.7s)
+2026-12-08T14:59:41.7999289Z ✔ [8922/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (1.8s)
+2026-12-08T14:59:42.3020955Z ✔ [8923/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (1.5s)
+2026-12-08T14:59:42.8021115Z ✔ [8924/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (1.3s)
+2026-12-08T14:59:43.2042327Z ✔ [8925/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (909ms)
+2026-12-08T14:59:44.0060872Z ✔ [8926/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (1.2s)
+2026-12-08T14:59:44.2070977Z ✔ [8927/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (2.4s)
+2026-12-08T14:59:44.6070559Z ✔ [8928/8935] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (1.4s)
+2026-12-08T14:59:45.6090867Z ✔ [8929/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (1.6s)
+2026-12-08T14:59:45.6120076Z ✔ [8930/8937] Built FormalConjecturesForMathlib.NumberTheory.Primitive (1.5s)
+2026-12-08T14:59:45.7081146Z ✔ [8931/8938] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (1.0s)
+2026-12-08T14:59:46.7110853Z ✔ [8932/8940] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (1.2s)
+2026-12-08T14:59:46.7120672Z ✔ [8933/8940] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (1.1s)
+2026-12-08T14:59:48.1111071Z ✔ [8934/8941] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (2.5s)
+2026-12-08T14:59:48.2125776Z ✔ [8935/8942] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (1.5s)
+2026-12-08T14:59:48.4141249Z ✔ [8936/8943] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (1.7s)
+2026-12-08T14:59:49.6151025Z ✔ [8937/8945] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (1.4s)
+2026-12-08T14:59:49.6152528Z ✔ [8938/8945] Built FormalConjecturesForMathlib.Order.Bounds.Basic (1.1s)
+2026-12-08T14:59:50.7235807Z ✔ [8939/8946] Built FormalConjecturesForMathlib.Order.Nat (1.2s)
+2026-12-08T14:59:51.0224714Z ✔ [8940/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (2.9s)
+2026-12-08T14:59:51.1250620Z ✔ [8941/8948] Built FormalConjecturesForMathlib.Order.Unimodular (1.5s)
+2026-12-08T14:59:52.2270579Z ✔ [8942/8950] Built FormalConjecturesForMathlib.Probability.FiniteMethod (1.5s)
+2026-12-08T14:59:52.9301080Z ✔ [8943/8953] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (1.9s)
+2026-12-08T14:59:53.0286015Z ✔ [8944/8955] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (1.9s)
+2026-12-08T14:59:54.0318107Z ✔ [8945/8956] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (1.9s)
+2026-12-08T14:59:54.0340474Z ✔ [8946/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (1.1s)
+2026-12-08T14:59:56.0400665Z ✔ [8947/8957] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (2.0s)
+2026-12-08T14:59:56.5405622Z ✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (2.5s)
+2026-12-08T14:59:56.6406861Z ✔ [8949/8958] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (17s)
+2026-12-08T14:59:56.6440504Z ✔ [8950/8958] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (3.7s)
+2026-12-08T14:59:57.3418224Z ✔ [8951/8959] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (1.3s)
+2026-12-08T14:59:57.9430915Z ✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (1.4s)
+2026-12-08T14:59:58.6439267Z ✔ [8953/8960] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (2.1s)
+2026-12-08T14:59:58.9544406Z ✔ [8954/8960] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (2.3s)
+2026-12-08T14:59:59.3550892Z ✔ [8955/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (1.4s)
+2026-12-08T15:00:00.2601173Z ✔ [8956/8962] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (1.7s)
+2026-12-08T15:00:00.4621189Z ✔ [8957/8964] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (1.5s)
+2026-12-08T15:00:01.0643406Z ✔ [8958/8965] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (1.7s)
+2026-12-08T15:00:01.3660788Z ✔ [8959/8966] Built FormalConjecturesForMathlib.Tactic.Linter.Term (924ms)
+2026-12-08T15:00:01.8653102Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (1.6s)
+2026-12-08T15:00:02.5661012Z ✔ [8961/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (1.4s)
+2026-12-08T15:00:03.1690880Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (1.8s)
+2026-12-08T15:00:03.8770866Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (2.0s)
+2026-12-08T15:00:04.3749679Z ✔ [8964/8970] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (1.9s)
+2026-12-08T15:00:04.4752200Z ✔ [8965/8972] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (7.1s)
+2026-12-08T15:00:04.4753554Z ✔ [8966/8972] Built FormalConjecturesForMathlib.Topology.Discrete (1.3s)
+2026-12-08T15:00:05.1790780Z ✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.GDelta (1.2s)
+2026-12-08T15:00:05.4800965Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.Homogeneous (1.1s)
+2026-12-08T15:00:05.6790700Z ✔ [8969/8980] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (1.2s)
+2026-12-08T15:00:05.8786037Z ✔ [8970/8982] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (1.3s)
+2026-12-08T15:00:06.1788472Z ✔ [8971/8982] Built FormalConjecturesUtil.Linters.CopyrightLinter (698ms)
+2026-12-08T15:00:06.3790680Z ✔ [8972/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (686ms)
+2026-12-08T15:00:06.6820969Z ✔ [8973/8984] Built FormalConjecturesUtil.Attributes.AMS (1.6s)
+2026-12-08T15:00:07.2805500Z ✔ [8975/8988] Built FormalConjecturesUtil.Linters.ImportLinter (1.1s)
+2026-12-08T15:00:07.2831158Z ✔ [8976/8988] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (929ms)
+2026-12-08T15:00:07.6823758Z ✔ [8977/8988] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (939ms)
+2026-12-08T15:00:07.8841747Z ✔ [8978/8988] Built FormalConjecturesUtil.Linters.NamespaceLinter (586ms)
+2026-12-08T15:00:08.3834068Z ✔ [8979/8988] Built FormalConjecturesUtil.Linters.StubLinter (691ms)
+2026-12-08T15:00:09.6838394Z ✔ [8980/8988] Built FormalConjecturesForMathlib (3.8s)
+2026-12-08T15:00:09.8852326Z ✔ [8981/8988] Built FormalConjecturesUtil.Attributes.Basic (2.6s)
+2026-12-08T15:00:11.0864198Z ✔ [8982/8988] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (1.2s)
+2026-12-08T15:00:11.3868854Z ✔ [8983/8988] Built FormalConjecturesUtil.Linters.CategoryLinter (1.5s)
+2026-12-08T15:00:11.4868232Z ✔ [8984/8988] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.6s)
+2026-12-08T15:00:11.6872034Z ✔ [8985/8988] Built FormalConjecturesUtil.Linters.AMSLinter (1.8s)
+2026-12-08T15:00:14.6907494Z ✔ [8986/8988] Built FormalConjecturesUtil (3.1s)
+2026-12-08T15:00:18.2952763Z ✔ [8987/8988] Built FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture (3.6s)
+2026-12-08T15:01:12.3628427Z ⚠ [8988/8988] Built OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2 (53s)
+2026-12-08T15:01:12.3630331Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3631281Z /-
+2026-12-08T15:01:12.3632349Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3632641Z 
+2026-12-08T15:01:12.3632863Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3633467Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3633968Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3634259Z 
+2026-12-08T15:01:12.3634567Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3634807Z 
+2026-12-08T15:01:12.3635060Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3635622Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3636139Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3636717Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3637142Z limitations under the License.
+2026-12-08T15:01:12.3637456Z -/
+2026-12-08T15:01:12.3637690Z 
+2026-12-08T15:01:12.3638063Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3639332Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3640475Z /-
+2026-12-08T15:01:12.3640886Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3641265Z 
+2026-12-08T15:01:12.3641515Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3642483Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3642998Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3643283Z 
+2026-12-08T15:01:12.3643577Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3643849Z 
+2026-12-08T15:01:12.3644127Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3644745Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3645898Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3646568Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3647097Z limitations under the License.
+2026-12-08T15:01:12.3647461Z -/
+2026-12-08T15:01:12.3647708Z 
+2026-12-08T15:01:12.3648286Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3649699Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3650728Z /-
+2026-12-08T15:01:12.3651103Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3651418Z 
+2026-12-08T15:01:12.3651626Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3652293Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3652796Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3653066Z 
+2026-12-08T15:01:12.3653373Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3653643Z 
+2026-12-08T15:01:12.3653919Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3654508Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3655214Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3655831Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3656386Z limitations under the License.
+2026-12-08T15:01:12.3656791Z -/
+2026-12-08T15:01:12.3656984Z 
+2026-12-08T15:01:12.3657333Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3658660Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3659771Z /-
+2026-12-08T15:01:12.3660175Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3660502Z 
+2026-12-08T15:01:12.3660720Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3661314Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3661871Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3662170Z 
+2026-12-08T15:01:12.3662393Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3662692Z 
+2026-12-08T15:01:12.3662998Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3663634Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3664296Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3664978Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3665491Z limitations under the License.
+2026-12-08T15:01:12.3665854Z -/
+2026-12-08T15:01:12.3666094Z 
+2026-12-08T15:01:12.3666435Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3667702Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3668847Z /-
+2026-12-08T15:01:12.3669250Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3669519Z 
+2026-12-08T15:01:12.3670003Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3670644Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3671171Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3671445Z 
+2026-12-08T15:01:12.3671671Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3672012Z 
+2026-12-08T15:01:12.3672289Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3672876Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3673569Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3674190Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3674718Z limitations under the License.
+2026-12-08T15:01:12.3675118Z -/
+2026-12-08T15:01:12.3675305Z 
+2026-12-08T15:01:12.3675759Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3677081Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3678029Z /-
+2026-12-08T15:01:12.3678423Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3678830Z 
+2026-12-08T15:01:12.3679118Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3679693Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3680265Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3680547Z 
+2026-12-08T15:01:12.3680734Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3681066Z 
+2026-12-08T15:01:12.3681358Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3681981Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3682605Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3683286Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3683799Z limitations under the License.
+2026-12-08T15:01:12.3684162Z -/
+2026-12-08T15:01:12.3684429Z 
+2026-12-08T15:01:12.3684776Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3686003Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3687045Z /-
+2026-12-08T15:01:12.3687413Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3687676Z 
+2026-12-08T15:01:12.3687924Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3688553Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3689352Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3689631Z 
+2026-12-08T15:01:12.3689859Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3690188Z 
+2026-12-08T15:01:12.3690434Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3691065Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3691733Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3692378Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3692903Z limitations under the License.
+2026-12-08T15:01:12.3693300Z -/
+2026-12-08T15:01:12.3693487Z 
+2026-12-08T15:01:12.3693832Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3695083Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3696102Z /-
+2026-12-08T15:01:12.3696486Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3696942Z 
+2026-12-08T15:01:12.3697210Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3697789Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3698339Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3698627Z 
+2026-12-08T15:01:12.3698949Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3699283Z 
+2026-12-08T15:01:12.3699494Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3700230Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3700859Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3701540Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3702050Z limitations under the License.
+2026-12-08T15:01:12.3702540Z -/
+2026-12-08T15:01:12.3702786Z 
+2026-12-08T15:01:12.3703130Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3704352Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3705427Z /-
+2026-12-08T15:01:12.3705796Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3706066Z 
+2026-12-08T15:01:12.3706315Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3706949Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3707463Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3707732Z 
+2026-12-08T15:01:12.3707957Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3708289Z 
+2026-12-08T15:01:12.3708537Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3711613Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3712362Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3713006Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3713541Z limitations under the License.
+2026-12-08T15:01:12.3713939Z -/
+2026-12-08T15:01:12.3714130Z 
+2026-12-08T15:01:12.3714481Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3715723Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3716713Z /-
+2026-12-08T15:01:12.3717167Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3717687Z 
+2026-12-08T15:01:12.3717911Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3718499Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3719204Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3719499Z 
+2026-12-08T15:01:12.3719727Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3720001Z 
+2026-12-08T15:01:12.3720303Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3720932Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3721553Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3722232Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3722746Z limitations under the License.
+2026-12-08T15:01:12.3723171Z -/
+2026-12-08T15:01:12.3723450Z 
+2026-12-08T15:01:12.3723891Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3725104Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3726451Z /-
+2026-12-08T15:01:12.3726809Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3727162Z 
+2026-12-08T15:01:12.3727367Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3727996Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3728515Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3729017Z 
+2026-12-08T15:01:12.3729301Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3729579Z 
+2026-12-08T15:01:12.3729872Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3730477Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3731149Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3731911Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3732441Z limitations under the License.
+2026-12-08T15:01:12.3732848Z -/
+2026-12-08T15:01:12.3733047Z 
+2026-12-08T15:01:12.3733392Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3734703Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3735666Z /-
+2026-12-08T15:01:12.3736161Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3736506Z 
+2026-12-08T15:01:12.3736726Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3737308Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3737886Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3738173Z 
+2026-12-08T15:01:12.3738392Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3738795Z 
+2026-12-08T15:01:12.3739113Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3739758Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3740381Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3741052Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3741560Z limitations under the License.
+2026-12-08T15:01:12.3741911Z -/
+2026-12-08T15:01:12.3742169Z 
+2026-12-08T15:01:12.3742509Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3743758Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3744768Z /-
+2026-12-08T15:01:12.3745121Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3745386Z 
+2026-12-08T15:01:12.3745656Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3746290Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3746810Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3747093Z 
+2026-12-08T15:01:12.3747302Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3747626Z 
+2026-12-08T15:01:12.3747900Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3748488Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3749289Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3749937Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3750466Z limitations under the License.
+2026-12-08T15:01:12.3750859Z -/
+2026-12-08T15:01:12.3751065Z 
+2026-12-08T15:01:12.3751409Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3752679Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3753833Z /-
+2026-12-08T15:01:12.3754207Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3754490Z 
+2026-12-08T15:01:12.3754768Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3755342Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3755879Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3756176Z 
+2026-12-08T15:01:12.3756349Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3756660Z 
+2026-12-08T15:01:12.3756963Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3757586Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3758306Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3759115Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3759655Z limitations under the License.
+2026-12-08T15:01:12.3760002Z -/
+2026-12-08T15:01:12.3760263Z 
+2026-12-08T15:01:12.3760618Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3761837Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3762881Z /-
+2026-12-08T15:01:12.3763229Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3763495Z 
+2026-12-08T15:01:12.3763759Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3764396Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3764905Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3765194Z 
+2026-12-08T15:01:12.3765418Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3765751Z 
+2026-12-08T15:01:12.3765978Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3766613Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3767280Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3767925Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3768479Z limitations under the License.
+2026-12-08T15:01:12.3769043Z -/
+2026-12-08T15:01:12.3769252Z 
+2026-12-08T15:01:12.3769596Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3770858Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3772049Z /-
+2026-12-08T15:01:12.3772470Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3772809Z 
+2026-12-08T15:01:12.3773053Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3773540Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3773992Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3774240Z 
+2026-12-08T15:01:12.3774397Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3774655Z 
+2026-12-08T15:01:12.3774830Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3775434Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3775939Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3776471Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3776904Z limitations under the License.
+2026-12-08T15:01:12.3777201Z -/
+2026-12-08T15:01:12.3777413Z 
+2026-12-08T15:01:12.3777697Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3778635Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3780037Z /-
+2026-12-08T15:01:12.3780390Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3780661Z 
+2026-12-08T15:01:12.3780905Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3781555Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3782064Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3782337Z 
+2026-12-08T15:01:12.3782544Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3782864Z 
+2026-12-08T15:01:12.3783093Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3783709Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3784504Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3785141Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3785665Z limitations under the License.
+2026-12-08T15:01:12.3786051Z -/
+2026-12-08T15:01:12.3786251Z 
+2026-12-08T15:01:12.3786605Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3787848Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3788962Z /-
+2026-12-08T15:01:12.3789379Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3789662Z 
+2026-12-08T15:01:12.3789937Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3790516Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3791077Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3791373Z 
+2026-12-08T15:01:12.3791555Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3791881Z 
+2026-12-08T15:01:12.3792100Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3792789Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3793451Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3794101Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3794626Z limitations under the License.
+2026-12-08T15:01:12.3794976Z -/
+2026-12-08T15:01:12.3795169Z 
+2026-12-08T15:01:12.3795587Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3796804Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3797781Z /-
+2026-12-08T15:01:12.3798160Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3798465Z 
+2026-12-08T15:01:12.3798958Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3799629Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3800135Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3800374Z 
+2026-12-08T15:01:12.3800629Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3800958Z 
+2026-12-08T15:01:12.3801187Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3801789Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3802474Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3803137Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3803686Z limitations under the License.
+2026-12-08T15:01:12.3804067Z -/
+2026-12-08T15:01:12.3804222Z 
+2026-12-08T15:01:12.3804624Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3806002Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3806962Z /-
+2026-12-08T15:01:12.3807314Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3807673Z 
+2026-12-08T15:01:12.3807934Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3808529Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3809596Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3809848Z 
+2026-12-08T15:01:12.3810090Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3810400Z 
+2026-12-08T15:01:12.3810619Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3811411Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3812039Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3812746Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3813267Z limitations under the License.
+2026-12-08T15:01:12.3813626Z -/
+2026-12-08T15:01:12.3813811Z 
+2026-12-08T15:01:12.3814230Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3815423Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3816417Z /-
+2026-12-08T15:01:12.3816797Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3817103Z 
+2026-12-08T15:01:12.3817321Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3817989Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3818492Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3818881Z 
+2026-12-08T15:01:12.3819155Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3819483Z 
+2026-12-08T15:01:12.3819714Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3820319Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3820997Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3821630Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3822211Z limitations under the License.
+2026-12-08T15:01:12.3822595Z -/
+2026-12-08T15:01:12.3822744Z 
+2026-12-08T15:01:12.3823224Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3824493Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3825465Z /-
+2026-12-08T15:01:12.3825815Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3826199Z 
+2026-12-08T15:01:12.3826425Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3827057Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3827591Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3827831Z 
+2026-12-08T15:01:12.3828052Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3828343Z 
+2026-12-08T15:01:12.3828601Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3829732Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3830341Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3830969Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3831573Z limitations under the License.
+2026-12-08T15:01:12.3831923Z -/
+2026-12-08T15:01:12.3832106Z 
+2026-12-08T15:01:12.3832695Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.3833914Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.3834906Z /-
+2026-12-08T15:01:12.3835284Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.3835595Z 
+2026-12-08T15:01:12.3835814Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.3836476Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.3836975Z You may obtain a copy of the License at
+2026-12-08T15:01:12.3837219Z 
+2026-12-08T15:01:12.3837450Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.3837760Z 
+2026-12-08T15:01:12.3838130Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.3838858Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.3839578Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.3840210Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.3841057Z limitations under the License.
+2026-12-08T15:01:12.4002374Z -/
+2026-12-08T15:01:12.4002583Z 
+2026-12-08T15:01:12.4003010Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4004392Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4005448Z /-
+2026-12-08T15:01:12.4005751Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4006038Z 
+2026-12-08T15:01:12.4006293Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4006856Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4007355Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4007608Z 
+2026-12-08T15:01:12.4007807Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4008087Z 
+2026-12-08T15:01:12.4008336Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4009095Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4009734Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4010339Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4010804Z limitations under the License.
+2026-12-08T15:01:12.4011104Z -/
+2026-12-08T15:01:12.4011245Z 
+2026-12-08T15:01:12.4011601Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4012878Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4013852Z /-
+2026-12-08T15:01:12.4014144Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4014412Z 
+2026-12-08T15:01:12.4014661Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4015227Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4015692Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4015936Z 
+2026-12-08T15:01:12.4016098Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4016383Z 
+2026-12-08T15:01:12.4016619Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4017227Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4017855Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4018504Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4019134Z limitations under the License.
+2026-12-08T15:01:12.4019747Z -/
+2026-12-08T15:01:12.4019887Z 
+2026-12-08T15:01:12.4020252Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4021625Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4022689Z /-
+2026-12-08T15:01:12.4023069Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4023376Z 
+2026-12-08T15:01:12.4023605Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4024180Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4024642Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4024914Z 
+2026-12-08T15:01:12.4025085Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4025504Z 
+2026-12-08T15:01:12.4025798Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4026516Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4027129Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4027777Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4028292Z limitations under the License.
+2026-12-08T15:01:12.4028608Z -/
+2026-12-08T15:01:12.4028863Z 
+2026-12-08T15:01:12.4029262Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4030607Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4031667Z /-
+2026-12-08T15:01:12.4031964Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4032282Z 
+2026-12-08T15:01:12.4032507Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4033111Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4033583Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4033822Z 
+2026-12-08T15:01:12.4034005Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4034271Z 
+2026-12-08T15:01:12.4034513Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4035082Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4035701Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4036322Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4036802Z limitations under the License.
+2026-12-08T15:01:12.4037123Z -/
+2026-12-08T15:01:12.4037255Z 
+2026-12-08T15:01:12.4037651Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4039108Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4040144Z /-
+2026-12-08T15:01:12.4040460Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4040755Z 
+2026-12-08T15:01:12.4040974Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4041550Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4042017Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4042320Z 
+2026-12-08T15:01:12.4042503Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4042800Z 
+2026-12-08T15:01:12.4043058Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4043664Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4044302Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4044958Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4045642Z limitations under the License.
+2026-12-08T15:01:12.4045949Z -/
+2026-12-08T15:01:12.4046087Z 
+2026-12-08T15:01:12.4046458Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4047787Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4048981Z /-
+2026-12-08T15:01:12.4049283Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4049558Z 
+2026-12-08T15:01:12.4049782Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4050336Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4050820Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4051221Z 
+2026-12-08T15:01:12.4051399Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4051696Z 
+2026-12-08T15:01:12.4051973Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4052571Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4053189Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4053815Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4054334Z limitations under the License.
+2026-12-08T15:01:12.4054654Z -/
+2026-12-08T15:01:12.4054803Z 
+2026-12-08T15:01:12.4055210Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4056587Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4057680Z /-
+2026-12-08T15:01:12.4057987Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4058293Z 
+2026-12-08T15:01:12.4058542Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4059236Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4059715Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4059975Z 
+2026-12-08T15:01:12.4060194Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4060523Z 
+2026-12-08T15:01:12.4060778Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4061411Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4062046Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4062682Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4063172Z limitations under the License.
+2026-12-08T15:01:12.4063478Z -/
+2026-12-08T15:01:12.4063603Z 
+2026-12-08T15:01:12.4064026Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4065424Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4066474Z /-
+2026-12-08T15:01:12.4066787Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4067068Z 
+2026-12-08T15:01:12.4067297Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4067866Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4068376Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4068627Z 
+2026-12-08T15:01:12.4068923Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4069220Z 
+2026-12-08T15:01:12.4069465Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4070064Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4070693Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4071461Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4071952Z limitations under the License.
+2026-12-08T15:01:12.4072263Z -/
+2026-12-08T15:01:12.4072391Z 
+2026-12-08T15:01:12.4072757Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4074004Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4075034Z /-
+2026-12-08T15:01:12.4075330Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4075618Z 
+2026-12-08T15:01:12.4075836Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4076380Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4076925Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4077165Z 
+2026-12-08T15:01:12.4077346Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4077627Z 
+2026-12-08T15:01:12.4077862Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4078443Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4079666Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4080165Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4080527Z limitations under the License.
+2026-12-08T15:01:12.4080778Z -/
+2026-12-08T15:01:12.4080905Z 
+2026-12-08T15:01:12.4081185Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4082093Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4082752Z /-
+2026-12-08T15:01:12.4082982Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4083192Z 
+2026-12-08T15:01:12.4083354Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4083739Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4084068Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4084245Z 
+2026-12-08T15:01:12.4084384Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4084589Z 
+2026-12-08T15:01:12.4084766Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4085167Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4085573Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4085983Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4086315Z limitations under the License.
+2026-12-08T15:01:12.4086549Z -/
+2026-12-08T15:01:12.4086660Z 
+2026-12-08T15:01:12.4086913Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4087778Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4088455Z /-
+2026-12-08T15:01:12.4088848Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4089057Z 
+2026-12-08T15:01:12.4089227Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4089615Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4089954Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4090137Z 
+2026-12-08T15:01:12.4090262Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4090462Z 
+2026-12-08T15:01:12.4090626Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4091024Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4091649Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4092116Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4092453Z limitations under the License.
+2026-12-08T15:01:12.4092677Z -/
+2026-12-08T15:01:12.4092775Z 
+2026-12-08T15:01:12.4093037Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4093890Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4094558Z /-
+2026-12-08T15:01:12.4094776Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4094971Z 
+2026-12-08T15:01:12.4095126Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4095591Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4095923Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4096094Z 
+2026-12-08T15:01:12.4096220Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4096413Z 
+2026-12-08T15:01:12.4096576Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4096951Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4097347Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4097756Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4098077Z limitations under the License.
+2026-12-08T15:01:12.4098305Z -/
+2026-12-08T15:01:12.4098401Z 
+2026-12-08T15:01:12.4098661Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4099691Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4100357Z /-
+2026-12-08T15:01:12.4100571Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4100765Z 
+2026-12-08T15:01:12.4100921Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4101296Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4101619Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4101791Z 
+2026-12-08T15:01:12.4101920Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4102108Z 
+2026-12-08T15:01:12.4102275Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4102670Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4103079Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4103495Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4103820Z limitations under the License.
+2026-12-08T15:01:12.4104042Z -/
+2026-12-08T15:01:12.4104155Z 
+2026-12-08T15:01:12.4104403Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4105260Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4105922Z /-
+2026-12-08T15:01:12.4106141Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4106326Z 
+2026-12-08T15:01:12.4106491Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4106868Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4107190Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4107363Z 
+2026-12-08T15:01:12.4107480Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4107672Z 
+2026-12-08T15:01:12.4107842Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4108246Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4108885Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4109313Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4109643Z limitations under the License.
+2026-12-08T15:01:12.4109868Z -/
+2026-12-08T15:01:12.4109978Z 
+2026-12-08T15:01:12.4110234Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4111077Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4111744Z /-
+2026-12-08T15:01:12.4111963Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4112148Z 
+2026-12-08T15:01:12.4112382Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4112761Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4113087Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4113259Z 
+2026-12-08T15:01:12.4113382Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4113574Z 
+2026-12-08T15:01:12.4113734Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4114128Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4114542Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4114951Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4115280Z limitations under the License.
+2026-12-08T15:01:12.4115504Z -/
+2026-12-08T15:01:12.4115602Z 
+2026-12-08T15:01:12.4115861Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4116708Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4117369Z /-
+2026-12-08T15:01:12.4117589Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4117778Z 
+2026-12-08T15:01:12.4117939Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4118309Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4118627Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4118946Z 
+2026-12-08T15:01:12.4119083Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4119281Z 
+2026-12-08T15:01:12.4119452Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4119852Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4120261Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4120691Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4121041Z limitations under the License.
+2026-12-08T15:01:12.4121267Z -/
+2026-12-08T15:01:12.4121363Z 
+2026-12-08T15:01:12.4121623Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4122473Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4123132Z /-
+2026-12-08T15:01:12.4123348Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4123541Z 
+2026-12-08T15:01:12.4123697Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4124069Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4124399Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4124566Z 
+2026-12-08T15:01:12.4124699Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4124891Z 
+2026-12-08T15:01:12.4125061Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4125548Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4125961Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4126373Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4126701Z limitations under the License.
+2026-12-08T15:01:12.4126920Z -/
+2026-12-08T15:01:12.4127027Z 
+2026-12-08T15:01:12.4127283Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4128143Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4128945Z /-
+2026-12-08T15:01:12.4129243Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4129438Z 
+2026-12-08T15:01:12.4129605Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4129990Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4130320Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4130494Z 
+2026-12-08T15:01:12.4130615Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4130812Z 
+2026-12-08T15:01:12.4130981Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4131380Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4131788Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4132201Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4132532Z limitations under the License.
+2026-12-08T15:01:12.4132757Z -/
+2026-12-08T15:01:12.4132863Z 
+2026-12-08T15:01:12.4133122Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4133969Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4134647Z /-
+2026-12-08T15:01:12.4134868Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4135057Z 
+2026-12-08T15:01:12.4135224Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4135608Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4135940Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4136122Z 
+2026-12-08T15:01:12.4136241Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4136437Z 
+2026-12-08T15:01:12.4136597Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4136991Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4137420Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4137835Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4138173Z limitations under the License.
+2026-12-08T15:01:12.4138400Z -/
+2026-12-08T15:01:12.4138499Z 
+2026-12-08T15:01:12.4138943Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4139810Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4140472Z /-
+2026-12-08T15:01:12.4140695Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4140889Z 
+2026-12-08T15:01:12.4141052Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4141434Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4141780Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4141940Z 
+2026-12-08T15:01:12.4142066Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4142335Z 
+2026-12-08T15:01:12.4142493Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4142877Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4143269Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4143667Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4143989Z limitations under the License.
+2026-12-08T15:01:12.4144205Z -/
+2026-12-08T15:01:12.4144300Z 
+2026-12-08T15:01:12.4144554Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4145385Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4146126Z /-
+2026-12-08T15:01:12.4146342Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4146535Z 
+2026-12-08T15:01:12.4146686Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4147057Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4147381Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4147542Z 
+2026-12-08T15:01:12.4147669Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4147854Z 
+2026-12-08T15:01:12.4148019Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4148414Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4148979Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4149405Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4149736Z limitations under the License.
+2026-12-08T15:01:12.4149961Z -/
+2026-12-08T15:01:12.4150069Z 
+2026-12-08T15:01:12.4150329Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4151173Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4151827Z /-
+2026-12-08T15:01:12.4152046Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4152236Z 
+2026-12-08T15:01:12.4152390Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4152768Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4153089Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4153263Z 
+2026-12-08T15:01:12.4153386Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4153585Z 
+2026-12-08T15:01:12.4153755Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4154154Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4154568Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4154984Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4155310Z limitations under the License.
+2026-12-08T15:01:12.4155535Z -/
+2026-12-08T15:01:12.4155640Z 
+2026-12-08T15:01:12.4155890Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4156741Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4157423Z /-
+2026-12-08T15:01:12.4157641Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4157825Z 
+2026-12-08T15:01:12.4157987Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4158370Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4158809Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4159191Z 
+2026-12-08T15:01:12.4159315Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4159513Z 
+2026-12-08T15:01:12.4159676Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4160081Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4160499Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4160913Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4161246Z limitations under the License.
+2026-12-08T15:01:12.4161479Z -/
+2026-12-08T15:01:12.4161583Z 
+2026-12-08T15:01:12.4161836Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4162748Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4163445Z /-
+2026-12-08T15:01:12.4163667Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4163855Z 
+2026-12-08T15:01:12.4164017Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4164398Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4164724Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4164897Z 
+2026-12-08T15:01:12.4165017Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4165213Z 
+2026-12-08T15:01:12.4165376Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4165776Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4166198Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4166613Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4166947Z limitations under the License.
+2026-12-08T15:01:12.4167178Z -/
+2026-12-08T15:01:12.4167275Z 
+2026-12-08T15:01:12.4167531Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4168385Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4169179Z /-
+2026-12-08T15:01:12.4169403Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4169597Z 
+2026-12-08T15:01:12.4169760Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4170147Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4170477Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4170647Z 
+2026-12-08T15:01:12.4170776Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4170972Z 
+2026-12-08T15:01:12.4171138Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4171534Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4171956Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4172380Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4172715Z limitations under the License.
+2026-12-08T15:01:12.4172944Z -/
+2026-12-08T15:01:12.4173042Z 
+2026-12-08T15:01:12.4173301Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4174151Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4174806Z /-
+2026-12-08T15:01:12.4175027Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4175219Z 
+2026-12-08T15:01:12.4175381Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4175765Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4176191Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4176356Z 
+2026-12-08T15:01:12.4176483Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4176669Z 
+2026-12-08T15:01:12.4176836Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4177236Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4177646Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4178084Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4178433Z limitations under the License.
+2026-12-08T15:01:12.4178665Z -/
+2026-12-08T15:01:12.4179018Z 
+2026-12-08T15:01:12.4179296Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4180245Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4180933Z /-
+2026-12-08T15:01:12.4181156Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4181350Z 
+2026-12-08T15:01:12.4181505Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4181885Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4182215Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4182392Z 
+2026-12-08T15:01:12.4182514Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4182711Z 
+2026-12-08T15:01:12.4182880Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4183277Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4183691Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4184111Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4184442Z limitations under the License.
+2026-12-08T15:01:12.4184672Z -/
+2026-12-08T15:01:12.4184775Z 
+2026-12-08T15:01:12.4185025Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4185865Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4186534Z /-
+2026-12-08T15:01:12.4186748Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4186931Z 
+2026-12-08T15:01:12.4187093Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4187469Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4187792Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4187966Z 
+2026-12-08T15:01:12.4188086Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4188282Z 
+2026-12-08T15:01:12.4188442Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4189104Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4189522Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4189938Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4190273Z limitations under the License.
+2026-12-08T15:01:12.4190501Z -/
+2026-12-08T15:01:12.4190609Z 
+2026-12-08T15:01:12.4190864Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4191715Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4192419Z /-
+2026-12-08T15:01:12.4192645Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4192841Z 
+2026-12-08T15:01:12.4193008Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4193488Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4193812Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4193977Z 
+2026-12-08T15:01:12.4194107Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4194300Z 
+2026-12-08T15:01:12.4194464Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4194864Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4195279Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4195703Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4196036Z limitations under the License.
+2026-12-08T15:01:12.4196266Z -/
+2026-12-08T15:01:12.4196365Z 
+2026-12-08T15:01:12.4196624Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4197547Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4198203Z /-
+2026-12-08T15:01:12.4198411Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4198597Z 
+2026-12-08T15:01:12.4198928Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4199317Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4199633Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4199798Z 
+2026-12-08T15:01:12.4199924Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4200107Z 
+2026-12-08T15:01:12.4200274Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4200658Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4201058Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4201457Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4201780Z limitations under the License.
+2026-12-08T15:01:12.4202000Z -/
+2026-12-08T15:01:12.4202100Z 
+2026-12-08T15:01:12.4202346Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4203159Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4203797Z /-
+2026-12-08T15:01:12.4204012Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4204197Z 
+2026-12-08T15:01:12.4204344Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4204707Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4205021Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4205189Z 
+2026-12-08T15:01:12.4205314Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4205495Z 
+2026-12-08T15:01:12.4205663Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4206044Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4206444Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4206842Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4207162Z limitations under the License.
+2026-12-08T15:01:12.4207383Z -/
+2026-12-08T15:01:12.4207484Z 
+2026-12-08T15:01:12.4207727Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4208561Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4209355Z /-
+2026-12-08T15:01:12.4209574Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4209757Z 
+2026-12-08T15:01:12.4209915Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4210386Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4210703Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4210873Z 
+2026-12-08T15:01:12.4210990Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4211177Z 
+2026-12-08T15:01:12.4211332Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4211718Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4212119Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4212514Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4212837Z limitations under the License.
+2026-12-08T15:01:12.4213062Z -/
+2026-12-08T15:01:12.4213162Z 
+2026-12-08T15:01:12.4213474Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4214305Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4214962Z /-
+2026-12-08T15:01:12.4215186Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4215371Z 
+2026-12-08T15:01:12.4215527Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4215901Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4216223Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4216384Z 
+2026-12-08T15:01:12.4216507Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4216695Z 
+2026-12-08T15:01:12.4216854Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4217237Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4217637Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4218044Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4218362Z limitations under the License.
+2026-12-08T15:01:12.4218580Z -/
+2026-12-08T15:01:12.4218771Z 
+2026-12-08T15:01:12.4219137Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4219962Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4220604Z /-
+2026-12-08T15:01:12.4220814Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4221004Z 
+2026-12-08T15:01:12.4221153Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4221530Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4221852Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4222016Z 
+2026-12-08T15:01:12.4222140Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4222325Z 
+2026-12-08T15:01:12.4222491Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4222884Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4223289Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4223696Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4224017Z limitations under the License.
+2026-12-08T15:01:12.4224241Z -/
+2026-12-08T15:01:12.4224344Z 
+2026-12-08T15:01:12.4224599Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4225425Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4226077Z /-
+2026-12-08T15:01:12.4226290Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4226584Z 
+2026-12-08T15:01:12.4226736Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4227106Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4227422Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4227592Z 
+2026-12-08T15:01:12.4227715Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4227894Z 
+2026-12-08T15:01:12.4228064Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4228455Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4229005Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4229426Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4229746Z limitations under the License.
+2026-12-08T15:01:12.4229965Z -/
+2026-12-08T15:01:12.4230148Z 
+2026-12-08T15:01:12.4230395Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4231230Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4231871Z /-
+2026-12-08T15:01:12.4232085Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4232270Z 
+2026-12-08T15:01:12.4232429Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4232796Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4233113Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4233280Z 
+2026-12-08T15:01:12.4233395Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4233589Z 
+2026-12-08T15:01:12.4233744Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4234134Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4234639Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4235124Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4235451Z limitations under the License.
+2026-12-08T15:01:12.4235674Z -/
+2026-12-08T15:01:12.4235781Z 
+2026-12-08T15:01:12.4236026Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4237024Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4237675Z /-
+2026-12-08T15:01:12.4237894Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4238076Z 
+2026-12-08T15:01:12.4238233Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4238606Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4239061Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4239243Z 
+2026-12-08T15:01:12.4239362Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4239553Z 
+2026-12-08T15:01:12.4239711Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4240098Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4240509Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4240924Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4241247Z limitations under the License.
+2026-12-08T15:01:12.4241477Z -/
+2026-12-08T15:01:12.4241571Z 
+2026-12-08T15:01:12.4241826Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4242688Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4243447Z /-
+2026-12-08T15:01:12.4243667Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4243863Z 
+2026-12-08T15:01:12.4244020Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4244415Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4244749Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4244925Z 
+2026-12-08T15:01:12.4245056Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4245247Z 
+2026-12-08T15:01:12.4245422Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4245824Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4246243Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4246667Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4247084Z limitations under the License.
+2026-12-08T15:01:12.4247329Z -/
+2026-12-08T15:01:12.4247431Z 
+2026-12-08T15:01:12.4247700Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4248574Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4249410Z /-
+2026-12-08T15:01:12.4249642Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4249846Z 
+2026-12-08T15:01:12.4250004Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4250395Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4250732Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4250914Z 
+2026-12-08T15:01:12.4251046Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4251242Z 
+2026-12-08T15:01:12.4251422Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4251830Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4252261Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4252687Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4253028Z limitations under the License.
+2026-12-08T15:01:12.4253260Z -/
+2026-12-08T15:01:12.4253372Z 
+2026-12-08T15:01:12.4253629Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4254505Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4255184Z /-
+2026-12-08T15:01:12.4255407Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4255600Z 
+2026-12-08T15:01:12.4255774Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4256165Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4256503Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4256684Z 
+2026-12-08T15:01:12.4256808Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4257008Z 
+2026-12-08T15:01:12.4257180Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4257588Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4258014Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4258439Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4258940Z limitations under the License.
+2026-12-08T15:01:12.4259184Z -/
+2026-12-08T15:01:12.4259294Z 
+2026-12-08T15:01:12.4259553Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4260424Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4261211Z /-
+2026-12-08T15:01:12.4261440Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4261634Z 
+2026-12-08T15:01:12.4261802Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4262199Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4262540Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4262735Z 
+2026-12-08T15:01:12.4262863Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4263073Z 
+2026-12-08T15:01:12.4263244Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4263669Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4264108Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4264618Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4264967Z limitations under the License.
+2026-12-08T15:01:12.4265209Z -/
+2026-12-08T15:01:12.4265312Z 
+2026-12-08T15:01:12.4265580Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4266517Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4267203Z /-
+2026-12-08T15:01:12.4267432Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4267633Z 
+2026-12-08T15:01:12.4267802Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4268203Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4268548Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4268858Z 
+2026-12-08T15:01:12.4269022Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4269231Z 
+2026-12-08T15:01:12.4269398Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4269813Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4270239Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4270663Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4271013Z limitations under the License.
+2026-12-08T15:01:12.4271248Z -/
+2026-12-08T15:01:12.4271347Z 
+2026-12-08T15:01:12.4271614Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4272489Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4273170Z /-
+2026-12-08T15:01:12.4273394Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4273599Z 
+2026-12-08T15:01:12.4273760Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4274161Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4274508Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4274683Z 
+2026-12-08T15:01:12.4274815Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4275013Z 
+2026-12-08T15:01:12.4275187Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4275600Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4276033Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4276467Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4276811Z limitations under the License.
+2026-12-08T15:01:12.4277046Z -/
+2026-12-08T15:01:12.4277157Z 
+2026-12-08T15:01:12.4277427Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4278300Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4279270Z /-
+2026-12-08T15:01:12.4279497Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4279695Z 
+2026-12-08T15:01:12.4279853Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4280240Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4280577Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4280760Z 
+2026-12-08T15:01:12.4280887Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4281098Z 
+2026-12-08T15:01:12.4281278Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4281687Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4282188Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4282615Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4282954Z limitations under the License.
+2026-12-08T15:01:12.4283274Z -/
+2026-12-08T15:01:12.4283403Z 
+2026-12-08T15:01:12.4283702Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4284864Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4285837Z /-
+2026-12-08T15:01:12.4286132Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4286386Z 
+2026-12-08T15:01:12.4286719Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4287231Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4287642Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4287900Z 
+2026-12-08T15:01:12.4288065Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4288277Z 
+2026-12-08T15:01:12.4288446Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4289131Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4289558Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4289978Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4290306Z limitations under the License.
+2026-12-08T15:01:12.4290542Z -/
+2026-12-08T15:01:12.4290655Z 
+2026-12-08T15:01:12.4290909Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4291752Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4292463Z /-
+2026-12-08T15:01:12.4292703Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4292895Z 
+2026-12-08T15:01:12.4293063Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4293450Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4293782Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4293960Z 
+2026-12-08T15:01:12.4294083Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4294285Z 
+2026-12-08T15:01:12.4294449Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4294851Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4295273Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4295697Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4296033Z limitations under the License.
+2026-12-08T15:01:12.4296266Z -/
+2026-12-08T15:01:12.4296367Z 
+2026-12-08T15:01:12.4296633Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4297622Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4298293Z /-
+2026-12-08T15:01:12.4298518Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4299298Z 
+2026-12-08T15:01:12.4299484Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4299887Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4300227Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4300401Z 
+2026-12-08T15:01:12.4300538Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4300732Z 
+2026-12-08T15:01:12.4300909Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4301399Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4301817Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4302237Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4302574Z limitations under the License.
+2026-12-08T15:01:12.4302817Z -/
+2026-12-08T15:01:12.4302917Z 
+2026-12-08T15:01:12.4303181Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4304026Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4304695Z /-
+2026-12-08T15:01:12.4304911Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4305107Z 
+2026-12-08T15:01:12.4305263Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4305642Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4305974Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4306150Z 
+2026-12-08T15:01:12.4306277Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4306467Z 
+2026-12-08T15:01:12.4306635Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4307039Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4307449Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4307860Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4308193Z limitations under the License.
+2026-12-08T15:01:12.4308423Z -/
+2026-12-08T15:01:12.4308531Z 
+2026-12-08T15:01:12.4308982Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4309873Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4310540Z /-
+2026-12-08T15:01:12.4310764Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4310958Z 
+2026-12-08T15:01:12.4311124Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4311510Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4311847Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4312028Z 
+2026-12-08T15:01:12.4312152Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4312349Z 
+2026-12-08T15:01:12.4312520Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4312923Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4313340Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4313754Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4314090Z limitations under the License.
+2026-12-08T15:01:12.4314325Z -/
+2026-12-08T15:01:12.4314440Z 
+2026-12-08T15:01:12.4314699Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4315632Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4316306Z /-
+2026-12-08T15:01:12.4316530Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4316716Z 
+2026-12-08T15:01:12.4316880Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4317260Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4317599Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4317782Z 
+2026-12-08T15:01:12.4317906Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4318102Z 
+2026-12-08T15:01:12.4318328Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4318865Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4319474Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4319901Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4320236Z limitations under the License.
+2026-12-08T15:01:12.4320470Z -/
+2026-12-08T15:01:12.4320570Z 
+2026-12-08T15:01:12.4320828Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4321675Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4322339Z /-
+2026-12-08T15:01:12.4322469Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4322474Z 
+2026-12-08T15:01:12.4322630Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4322798Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4322910Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4322918Z 
+2026-12-08T15:01:12.4323043Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4323047Z 
+2026-12-08T15:01:12.4323215Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4323372Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4323560Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4323728Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4323823Z limitations under the License.
+2026-12-08T15:01:12.4323904Z -/
+2026-12-08T15:01:12.4323909Z 
+2026-12-08T15:01:12.4324159Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4324674Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4324771Z /-
+2026-12-08T15:01:12.4324889Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4324893Z 
+2026-12-08T15:01:12.4325053Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4325202Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4325313Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4325318Z 
+2026-12-08T15:01:12.4325434Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4325446Z 
+2026-12-08T15:01:12.4325605Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4325770Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4325946Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4326115Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4326209Z limitations under the License.
+2026-12-08T15:01:12.4326294Z -/
+2026-12-08T15:01:12.4326381Z 
+2026-12-08T15:01:12.4326648Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4327155Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4327238Z /-
+2026-12-08T15:01:12.4327354Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4327358Z 
+2026-12-08T15:01:12.4327522Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4327669Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4327782Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4327787Z 
+2026-12-08T15:01:12.4327913Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4327917Z 
+2026-12-08T15:01:12.4328164Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4328342Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4328520Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4328809Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4328954Z limitations under the License.
+2026-12-08T15:01:12.4329034Z -/
+2026-12-08T15:01:12.4329038Z 
+2026-12-08T15:01:12.4329299Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4329802Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4329887Z /-
+2026-12-08T15:01:12.4330014Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4330018Z 
+2026-12-08T15:01:12.4330179Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4330334Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4330440Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4330444Z 
+2026-12-08T15:01:12.4330571Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4330575Z 
+2026-12-08T15:01:12.4330734Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4330902Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4331087Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4331247Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4331353Z limitations under the License.
+2026-12-08T15:01:12.4331432Z -/
+2026-12-08T15:01:12.4331436Z 
+2026-12-08T15:01:12.4331702Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4332217Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4332296Z /-
+2026-12-08T15:01:12.4332417Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4332421Z 
+2026-12-08T15:01:12.4332571Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4332727Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4332829Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4332841Z 
+2026-12-08T15:01:12.4332956Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4332960Z 
+2026-12-08T15:01:12.4333125Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4333280Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4333465Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4333623Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4333803Z limitations under the License.
+2026-12-08T15:01:12.4333888Z -/
+2026-12-08T15:01:12.4333893Z 
+2026-12-08T15:01:12.4334142Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4334659Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4334735Z /-
+2026-12-08T15:01:12.4334859Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4334864Z 
+2026-12-08T15:01:12.4335063Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4335272Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4335407Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4335413Z 
+2026-12-08T15:01:12.4335636Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4335642Z 
+2026-12-08T15:01:12.4335864Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4336055Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4336228Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4336392Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4336486Z limitations under the License.
+2026-12-08T15:01:12.4336567Z -/
+2026-12-08T15:01:12.4336571Z 
+2026-12-08T15:01:12.4336821Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4337340Z warning: OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-12-08T15:01:12.4337424Z /-
+2026-12-08T15:01:12.4337543Z Copyright 2026 The Formal Conjectures Authors.
+2026-12-08T15:01:12.4337547Z 
+2026-12-08T15:01:12.4337707Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-12-08T15:01:12.4337857Z you may not use this file except in compliance with the License.
+2026-12-08T15:01:12.4337969Z You may obtain a copy of the License at
+2026-12-08T15:01:12.4337973Z 
+2026-12-08T15:01:12.4338097Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-12-08T15:01:12.4338101Z 
+2026-12-08T15:01:12.4338260Z Unless required by applicable law or agreed to in writing, software
+2026-12-08T15:01:12.4338424Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-12-08T15:01:12.4338599Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-12-08T15:01:12.4338997Z See the License for the specific language governing permissions and
+2026-12-08T15:01:12.4339099Z limitations under the License.
+2026-12-08T15:01:12.4339188Z -/
+2026-12-08T15:01:12.4339192Z 
+2026-12-08T15:01:12.4339462Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-12-08T15:01:12.4339611Z Build completed successfully (8988 jobs).
+2026-12-08T15:01:12.4371578Z ##[group]Run set -euo pipefail
+2026-12-08T15:01:12.4371770Z [36;1mset -euo pipefail[0m
+2026-12-08T15:01:12.4371866Z [36;1mcd formal[0m
+2026-12-08T15:01:12.4372253Z [36;1mcat '../worker/research/math-fleet/workers/w9061627/research/finite-1e17/compact/RangeSeventeen.lean' >RangeSeventeen.lean[0m
+2026-12-08T15:01:12.4372487Z [36;1mprintf '\n#print axioms SierpinskiRangeSeventeen\n' >>RangeSeventeen.lean[0m
+2026-12-08T15:01:12.4372763Z [36;1mprintf '%s\n' 'lake env lean -DwarningAsError=true RangeSeventeen.lean' >../evidence/command.txt[0m
+2026-12-08T15:01:12.4372866Z [36;1mrc=0[0m
+2026-12-08T15:01:12.4373193Z [36;1mlake env lean -DwarningAsError=true RangeSeventeen.lean >../evidence/stdout.txt 2>../evidence/stderr.txt || rc=$?[0m
+2026-12-08T15:01:12.4373303Z [36;1mecho "$rc" >../evidence/exit.txt[0m
+2026-12-08T15:01:12.4373456Z [36;1mcat ../evidence/stdout.txt ../evidence/stderr.txt[0m
+2026-12-08T15:01:12.4373551Z [36;1mtest "$rc" -eq 0[0m
+2026-12-08T15:01:12.4373797Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-08T15:01:12.4373894Z [36;1mimport pathlib, re[0m
+2026-12-08T15:01:12.4374070Z [36;1mtext = pathlib.Path("../evidence/stdout.txt").read_text()[0m
+2026-12-08T15:01:12.4374285Z [36;1mlines = [l for l in text.splitlines() if "'SierpinskiRangeSeventeen'" in l][0m
+2026-12-08T15:01:12.4374389Z [36;1massert len(lines) == 1, lines[0m
+2026-12-08T15:01:12.4374553Z [36;1mm = re.search(r"depends on axioms: \[(.*?)\]", lines[0])[0m
+2026-12-08T15:01:12.4374820Z [36;1massert m and set(map(str.strip, m[1].split(","))) <= {"propext","Classical.choice","Quot.sound"}, lines[0][0m
+2026-12-08T15:01:12.4374913Z [36;1mPY[0m
+2026-12-08T15:01:12.4375279Z [36;1mif grep -E 'warning:|sorryAx|Lean.trustCompiler|Lean.ofReduceBool' ../evidence/stdout.txt ../evidence/stderr.txt; then exit 1; fi[0m
+2026-12-08T15:01:12.4375396Z [36;1mtest ! -s ../evidence/stderr.txt[0m
+2026-12-08T15:01:12.4417021Z shell: /usr/bin/bash -e {0}
+2026-12-08T15:01:12.4417130Z env:
+2026-12-08T15:01:12.4417880Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-08T15:01:12.4418031Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-08T15:01:12.4418159Z   LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+2026-12-08T15:01:12.4418379Z   LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-08T15:01:12.4418469Z ##[endgroup]
+2026-12-08T16:19:12.0686889Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-08T16:19:12.0767240Z ##[error]Process completed with exit code 143.
+2026-12-08T16:19:12.2907159Z Cleaning up orphan processes
+2026-12-08T16:19:12.4255932Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
