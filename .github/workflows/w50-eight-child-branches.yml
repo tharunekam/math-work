@@ -6,6 +6,9 @@ on:
       - .github/workflows/w50-eight-child-branches.yml
 permissions:
   contents: read
+concurrency:
+  group: w50-eight-site-git-inventory
+  cancel-in-progress: true
 jobs:
   inspect:
     runs-on: ubuntu-latest
@@ -51,19 +54,21 @@ jobs:
               if git(fork,'ls-tree',head,'--',proof).strip():
                   matches.append([branch,head])
           print('FORK',len(refs),'EXACT',json.dumps(matches),flush=True)
-          fleet,workers=snapshot('tharunekam/math-work','research/math-fleet/w')
+          fleet,workers=snapshot('tharunekam/math-work','research/math-fleet/')
           marker=re.compile(r'(?:claim|checkpoint|state|ready.for.publish|handoff|delivery|publish.intent|control|target)',re.I)
           ids={}
           for branch,head in workers.items():
-              worker=re.search(r'/w(\d+)',branch)
-              if not worker:
-                  continue
-              root='research/math-fleet/workers/w'+worker.group(1)+'/'
-              rows=git(fleet,'ls-tree','-r',head,'--',root).decode().splitlines()
+              worker=re.match(r'refs/heads/research/math-fleet/w(\d+)',branch)
+              if worker:
+                  roots=['research/math-fleet/workers/w'+worker.group(1)+'/']
+              else:
+                  roots=['research/math-fleet/']
+              roots.append('research/lefttosolve/'+target+'/')
+              rows=git(fleet,'ls-tree','-r',head,'--',*roots).decode().splitlines()
               rows+=git(fleet,'ls-tree',head).decode().splitlines()
               for row in rows:
                   meta,rel=row.split('\t',1)
-                  if ' blob ' not in meta or not rel.lower().endswith(('.json','.md','.yaml','.yml','.txt','.jsonl')) or not marker.search(rel.rsplit('/',1)[-1]):
+                  if ' blob ' not in meta or not rel.lower().endswith(('.json','.md','.yaml','.yml','.txt','.jsonl')) or not (marker.search(rel.rsplit('/',1)[-1]) or re.search(r'/(?:claims?|reservations|handoffs?)/',rel,re.I) or rel.startswith('research/lefttosolve/'+target+'/')):
                       continue
                   ids.setdefault(meta.split()[2],[]).append([branch,rel])
           if ids:
