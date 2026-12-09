@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{chart,primeList}=require('../rigid-t
 function support(model,M,name,shallow){
  const C=chart(M,name,8),K=C.K,{F,plus,minus,times,sc,mon,quotient,gcd,key,O,Z,pw,sub,mul,div,zero}=K,J=C.J;
  assert(!C.allBad);const hues=C.H.map(h=>{const [q,r]=quotient(h,J);assert(!r.length);return q;});
- const P=[[Z,Z],...M.pins.map(([,i])=>[pw[i],pw[(M.torsion-i)%M.torsion]])],old=[];
+ const P=M.pinPoints||[[Z,Z],...M.pins.map(([,i])=>[pw[i],pw[(M.torsion-i)%M.torsion]])],old=[];
  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
   const v=mul(sub(P[i][0],P[j][0]),sub(P[i][1],P[j][1]));if(!old.some(h=>zero(sub(h,v))))old.push(v);
  }
@@ -47,7 +47,7 @@ function support(model,M,name,shallow){
  }
  const reqHigh=16-shallow,highSet=new Set(possibleHigh),genH=gh.filter(Boolean).length;
  const all=[...carrier.values()];let surviving=all.map((_,i)=>i),used=[];
- for(const prime of primeList(M.torsion)){
+ for(const prime of (M.primes?M.primes():primeList(M.torsion))){
   if(!surviving.length||used.length===2)break;const {p,w,mod,inv}=prime;let pp;
   try{pp=all.map(({p:a})=>a.map(c=>K.specialize(c,w,p,mod,inv)));}catch(e){if(e.message==='prime denominator')continue;throw e;}
   used.push(p);
