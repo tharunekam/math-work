@@ -31,6 +31,7 @@ class Chart:
             a,b=self.S[i];c,d=self.S[j];h=self.red((a-c)*(b-d))
             if h not in self.H:self.H.append(h)
         assert len(self.H)==7
+        self.old=[self.red(t*self.J*self.J) for t in old]
         self.norm_cache={};self.mod_cache={};self.norm_factors={};self.fibers={};self.exceptional=set()
     def red(self,f):return f%self.phi
     def mod(self,f):
@@ -78,6 +79,9 @@ class Chart:
                 F=sp[missing[0]]
                 if F in H:continue
                 groups.extend([[s-F] for l,s in enumerate(sp) if l in missing and s!=F])
+            outer=[sp[a]-sp[b] for a,b in itertools.combinations(range(5),2)]
+            outer.extend(sp[i]-self.red(D*D*h) for i in range(5) for h in self.old)
+            if all(outer):groups.append(outer)
             if L is not None:
                 same=sp[i]-H[L[0]]
                 if same:groups.append([same])
