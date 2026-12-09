@@ -1,0 +1,9 @@
+# A cut from any penultimate edge outside the diameter endpoints
+
+Suppose that in a nineteen-site nine-distance configuration only the diameter is rare. Let u and v be two sites outside the diameter endpoints joined by the penultimate distance L. All cross distances from u,v to other sites are at most L. Every pair of other sites at distance at least L lies on opposite open sides of the line uv. This applies to each diameter and every penultimate edge disjoint from uv.
+
+In coordinates u=(0,0), v=(d,0), d=L, write two other sites of the closed upper half as (x,y),(z,t), where y≥t≥0. The disk inequalities imply 0<z<d because the point differs from both ends. If z≤x then (x−z)²<x². If z>x then (z−x)²<(d−x)². In each case (y−t)²≤y² and the corresponding endpoint disk bounds the sum strictly below d². Reflection gives the lower half. A long segment meets the line uv strictly between u and v since both its endpoints project into the open interval.
+
+The top-two distance graph induced on the seventeen other sites is therefore bipartite. Each site on the line uv is isolated in this graph. Each closed half among the seventeen avoids both largest distances and so contains at most ten sites by the eleven-site seven-distance exclusion. If l,r count sites on the open sides and z counts those on the line, then l+r+z=17, l+z≤10 and r+z≤10. Each open side contains at least seven sites. At most three sites are on the line. By König's theorem the remaining top-two graph has a matching of at least seven edges: an independent set of size eleven would have only seven distances. Every edge of this matching properly crosses uv.
+
+HalfLens.lean proves the unnormalized Cartesian inequality, its opposite-side consequence on the real plane and the arithmetic bound. The finite independence premise uses the separate ordinary eleven-site exclusion.
