@@ -1,5 +1,6 @@
 'use strict';
-const {anchor,observerRows}=require('./moving-spectrum-slices.cjs');
+const {anchor,observerRows,project}=require('./moving-spectrum-slices.cjs');
+const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
@@ -61,4 +62,29 @@ function join(pattern,parts){
    attempts++;const z=nineWord(A,[P[i],P[j],P[k]],[[-1,a,b],[a,-1,c],[b,c,-1]]);if(z)words.add(z);
  }return {profiles:P.length,attempts,words:[...words]};
 }
-module.exports={finite,sliceSix,join,nineWord};
+
+function joinAlgebraic(pattern,parts){
+ const w=Array.from(pattern,Number),A=matrix(w),state=anchor(w,7),profiles=[...new Set(parts.flatMap(p=>p.generic))].map(x=>Array.from(x,Number));
+ const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec));
+ const live=profiles.map(()=>profiles.map(()=>0));
+ for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)for(let c=0;c<7;c++){
+   const D=A.map((r,k)=>[...r,profiles[i][k],profiles[j][k]]);
+   D.push([...profiles[i],-1,c],[...profiles[j],c,-1]);
+   let ok=true;for(let omit=0;omit<8;omit++){
+     let mask=0;for(let a=0;a<8;a++)if(a!==omit)for(let b=a+1;b<8;b++)if(b!==omit)mask|=1<<D[a][b];
+     if(mask!==127){ok=false;break;}
+   }if(!ok)continue;
+   result.pairs++;const word=D.flatMap((r,k)=>r.slice(k+1)),rows=mixedRows(word,8,true,7).map(r=>project(r,state.cell.basis,state.cell.Ufree)).filter(r=>r.some(v=>v));
+   const t=evaluate(rows);if(!t.empty&&t.finite===undefined){live[i][j]|=1<<c;live[j][i]|=1<<c;result.genericPairs.push([i,j,c]);}
+ }
+ const words=new Set();
+ for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)if(live[i][j])for(let k=0;k<j;k++)if(live[i][k]&&live[j][k]){
+   for(let a=live[i][j];a;a&=a-1)for(let b=live[i][k];b;b&=b-1)for(let c=live[j][k];c;c&=c-1){
+     const x=31-Math.clz32(a&-a),y=31-Math.clz32(b&-b),z=31-Math.clz32(c&-c);
+     const h=nineWord(A,[profiles[i],profiles[j],profiles[k]],[[-1,x,y],[x,-1,z],[y,z,-1]]);if(h)words.add(h);
+   }
+ }
+ result.words=[...words];return result;
+}
+
+module.exports={finite,sliceSix,join,joinAlgebraic,nineWord};
