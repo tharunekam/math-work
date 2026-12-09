@@ -6,4 +6,4 @@ The original runner remains preserved at e48370a1a18bc9f21a994ccc8391c5963a3d02f
 
 This transport reduces the native source payload after the scheduled executor lost its temporary files between runs and the recovery invocation stopped after eight of twelve transfer parts. The original native execution reported all109 comparisons complete, while only90 summary checkpoints reached Git. A fresh complete native log archive remains required.
 
-The compact replay is being checked against every complete committed C11 state before native dispatch. Its eventual native receipt must record the compact source hash and actual runtime separately from the earlier full-runner execution.
+The compact code-mode replay and the independent native execution each compare every complete committed C11 state. Both comparisons can run concurrently. Its eventual native receipt must record the compact source hash and actual runtime separately from the earlier full-runner execution.
