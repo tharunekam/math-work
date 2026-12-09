@@ -49,20 +49,18 @@ theorem fixed_infinity_field_equation
         D * A ^ 2 * (t - E j) /
           ((A + lambda * t) * (A + lambda * E j)) := by
     field_simp [denominator, factors j]
-    <;> ring
+    ring
   change (D ^ 2 * A ^ 5 * v / (A + lambda * t) ^ 3) ^ 2 = _
   simp_rw [difference]
   simp only [Finset.prod_div_distrib, Finset.prod_mul_distrib,
     Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  change (D ^ 2 * A ^ 5 * v / (A + lambda * t) ^ 3) ^ 2 =
-    D ^ 5 * (A ^ 2) ^ 5 * (∏ j : Fin 5, (t - E j)) /
-      ((A + lambda * t) ^ 5 * D)
   have left :
       (D ^ 2 * A ^ 5 * v / (A + lambda * t) ^ 3) ^ 2 =
         D ^ 4 * A ^ 10 * v ^ 2 / (A + lambda * t) ^ 6 := by ring
   rw [left, point]
+  dsimp only [D] at nonzeroD ⊢
   field_simp [denominator, nonzeroD]
-  <;> ring
+  ring
 
 theorem fixed_infinity_reduction
     {R k : Type*} [CommRing R] [Field k] [CharP k 5]
@@ -77,7 +75,8 @@ theorem fixed_infinity_reduction
   have redW (j : Fin 5) : red (W j : R) = 1 := by
     rw [values, map_add, map_mul, redA, redLambda, zero_mul, add_zero]
   have redInverse (j : Fin 5) : red (↑(W j)⁻¹ : R) = 1 := by
-    have equation := congrArg red (Units.val_mul_inv (W j))
+    have unit_equation : (W j : R) * (↑(W j)⁻¹ : R) = 1 := by simp
+    have equation := congrArg red unit_equation
     simpa only [map_mul, map_one, redW, one_mul] using equation
   have redD : red (fixedInfinityScale W : R) = 1 := by
     simp [fixedInfinityScale, redW]
@@ -103,7 +102,8 @@ theorem fixed_infinity_coordinate_reduction
   have redB : red (B : R) = 1 := by
     rw [valueB, map_add, map_mul, redA, redLambda, zero_mul, add_zero]
   have inverse : red (↑B⁻¹ : R) = 1 := by
-    have equation := congrArg red (Units.val_mul_inv B)
+    have unit_equation : (B : R) * (↑B⁻¹ : R) = 1 := by simp
+    have equation := congrArg red unit_equation
     simpa only [map_mul, map_one, redB, one_mul] using equation
   simp only [map_mul, map_pow, redD, redA, inverse, one_pow, one_mul, mul_one,
     and_self]
