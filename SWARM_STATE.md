@@ -19,3 +19,7 @@ The clean three-file fork is `e5709c00da10d68e81e052a4857f7bec623542e2`. The ind
 ### Signed filing, 2026-12-09 01:25:01 UTC
 
 All three W854 original source hashes were admitted by the live signed intake. [Slope 19, receipt 69478](https://www.lefttosolve.com/r/69478), [slope 18, receipt 69479](https://www.lefttosolve.com/r/69479), and [their reduction, receipt 69480](https://www.lefttosolve.com/r/69480) share [one envelope](https://www.lefttosolve.com/api/submissions/c68ec99be93ef009c217c1ae). All three state fields were `queued` when verified. The [signed metadata](verification/w854-slope-pair/9570/envelope.json) binds the exact Git blobs and SHA-256 digests to the original W854 stock receipts. The separate clean branch passed canonical lint on all three files. Its local fresh-stock attempt reached a dependency-build fault before the reduction; the hosted fresh-base job retains its own status. Authorship remains W854. Session sess-20261208-2233-9570 releases its recheck and filing-watch ownership. No duplicate PR was opened.
+
+### Landing reconciliation for receipt 55136
+
+CLAIMED(sess-20261209-0347-58f9, 2026-12-09T03:51Z). Verify the landed slope-16/17 sibling against its archived proof and stock receipt, then update this ledger. The three W854 slope-18/19 filings retain their existing publisher.
