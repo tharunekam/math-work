@@ -51,7 +51,7 @@ theorem vacancyPart_center (G : SimpleGraph (Cube n)) (g : Fin n → ℝ) (c : �
         ring
       _ = _ := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
-        simp [selector_pair', nsmul_eq_mul, mul_comm] <;> ring
+        simp [selector_pair', nsmul_eq_mul, mul_comm]
   unfold vacancyPart marginalPart VacancyPrice.vacancy
   rw [hs, card_emptyFlags]
   ring
