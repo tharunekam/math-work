@@ -37,6 +37,8 @@ The independently recomputed integer margins and original 96 mask classification
 
 [The local clean source rebuild](clean-predecessor-replay.json) verified all 133 source blobs and completed compilation and kernel replay for the first five modules. The sixth, `Support26407DirectMasks`, compiled. Its kernel process received signal 9 on all seven attempts. The remaining 127 modules were unreached in that run. Its checkout was clean at the beginning and end. The source index above retains the independently completed per-module checks.
 
+[A separate joint kernel attempt](closure-kernel.json) matched all 143 object hashes to the source index and successfully compiled an import-only wrapper. The stock kernel checker received signal 9 while replaying all imported declarations in one fresh environment. It emitted no verdict.
+
 [The independent ARM replay](https://github.com/tharunekam/math-work/actions/runs/48206247338) uses the recorded source commit and the same portable driver on a clean checkout. Its job page records the live status and retains the per-module outputs. [The completed two-module clean-checkout smoke test](replay-smoke.json) verifies the driver and records the official compiler and kernel commands.
 
 ## Open mathematics
