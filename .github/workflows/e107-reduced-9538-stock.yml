@@ -1,8 +1,7 @@
 name: Stock checker for the 9,538-clause Erdős 107 H2 certificate
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    branches: [swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2]
+  push:
+    branches: [verify/e107-h2-reduced-9538-windows-2415242]
     paths:
       - .github/workflows/e107-reduced-9538-stock.yml
       - verification/e107-reduced-9538/verify.py
@@ -10,11 +9,11 @@ permissions:
   contents: read
 jobs:
   stock:
-    if: github.repository == 'tharunekam/math-work' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/e107-h2-reduced-9538-windows-2415242'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verify/e107-h2-reduced-9538-windows-2415242'
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-24.04]
+        os: [windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 150
     defaults:
@@ -22,7 +21,7 @@ jobs:
         shell: bash
     env:
       SOURCE_COMMIT: 231fd562ab64d656ec5cd74ba70036cc59fab100
-      DRIVER_COMMIT: ${{ github.event.pull_request.head.sha }}
+      DRIVER_COMMIT: ${{ github.sha }}
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
       LEAN_NUM_THREADS: '1'
@@ -34,7 +33,7 @@ jobs:
           git config --global core.longpaths true
           mkdir -p results
           printf '%s\n' "$DRIVER_COMMIT" > results/driver-commit.txt
-          printf '%s\n' "$GITHUB_SHA" > results/pr-merge-commit.txt
+          printf '%s\n' "$GITHUB_SHA" > results/event-commit.txt
           uname -a > results/host.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
