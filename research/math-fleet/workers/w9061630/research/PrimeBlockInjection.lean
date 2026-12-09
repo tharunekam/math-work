@@ -30,7 +30,7 @@ theorem weight_le_endpoint {p a : ℕ} (hp : p.Prime) (ha : a ≤ Nat.primeCount
     total (Nat.primeCounting' p)-total a =
         ∑ i ∈ Ico a (Nat.primeCounting' p), Nat.nth Nat.Prime (i+1) := by
       rw [←hsum,Nat.add_sub_cancel_left]
-    _ ≤ _ := by simpa only [sum_const,Nat.card_Ico,nsmul_eq_mul] using hbound
+    _ ≤ _ := by simpa only [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_id] using hbound
 
 /-- A prime endpoint and any allowable positive length give a short registered block. -/
 theorem endpoint_mem {p x j : ℕ} (hp : p.Prime) (hpx : p ≤ x)
