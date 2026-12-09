@@ -2,9 +2,9 @@
 
 Independent verification; W103's regular-factor reduction and the preceding affine/parity constructions retain attribution. This is an edit-distance obstruction, not universal nonexistence.
 
-Let q be an odd prime, X⊆F_q have size k, h=q-k, V=X×F_q. Define C[(x,y),(u,v)]=1 iff y+v=xu. C is symmetric binary, regular k, with k diagonal ones and off-diagonal codegrees ≤1. Let A be any loopless k-regular C4-free graph on V, with arbitrary labeling, and T={v:A[v,:] differs from C[v,:]}, t=|T|. If k≥4(h+4), then k^3 ≤128(h+3)t^2.
+Let q be an odd prime, X⊆F_q have size k, h=q-k, V=X×F_q. Define C[(x,y),(u,v)]=1 iff y+v=xu. C is symmetric binary, regular k, with k diagonal ones and off-diagonal codegrees ≤1. Let A be any loopless C4-free graph of minimum degree at least k on V, with arbitrary labeling, and T={v:A[v,:] differs from C[v,:]}, t=|T|. If k≥4(h+4), then k^3 ≤128(h+3)t^2.
 
-Proof. Exactly k loop vertices U={(x,x²/2):x∈X} belong to T and every loop vertex requires at least one added off-diagonal edge, since row sums agree. Every edited entry has both endpoints in T by symmetry.
+Proof. Exactly k loop vertices U={(x,x²/2):x∈X} belong to T and every loop vertex requires at least one added off-diagonal edge, since C has row sum k and A has minimum degree at least k. Every edited entry has both endpoints in T by symmetry.
 
 For distinct nonadjacent p=(x,y),r=(u,v) in C, let delta=xu-y-v≠0. A three-edge walk through (a,xa-y),(b,ub-v) requires (a-u)(b-x)=delta. There are q−1 solutions with distinct a and distinct b, and restricting a,b to X loses at most 2h. At most three of these walks are nonsimple: first internal vertex equals p, last internal vertex equals r, or the two internal vertices coincide. The last occurs at most once by the common-neighbor bound (direct affine linear equations); other repeats imply C_pr=1. Hence at least P=k−h−4 simple paths, with distinct first and distinct second internal vertices. If pr is added, each such path must be broken by deletion or it makes a C4. Every broken path has an internal vertex in T. Set d_T(v)=sum_{w∈T} C_vw, counting loops once. Thus d_T(p)+d_T(r)≥P.
 
@@ -12,7 +12,11 @@ H={v:2d_T(v)≥P}, b=|H|. Every added edge meets H. If t>N/8 with N=kq, the clai
 
 Else assign each loop vertex in U\H to an endpoint of some added edge, necessarily in H. Let l=|U\H|≥k−b, r_z counts assigned loops at z∈H. For two distinct loops indexed x,u, their unique full-matrix common neighbor is ((x+u)/2,xu/2). The sum and product determine the unordered roots, so distinct unordered pairs have distinct witnesses. There are at most kh/2 pairs with missing witness: for each x, each omitted fiber a allows only u=2a−x. Any present original witness of two loops assigned to the same z must be in T, since otherwise its original edges persist and create a C4 with z (z cannot be that witness, as both edges to z were added). Thus sum_z binom(r_z,2)≤t+kh/2. By Cauchy–Schwarz, l²≤b sum r_z²≤b(l+2t+kh). Since t≥k, b<k/2 and l≤k, k²/4≤b(k+2t+kh)≤(32t/k)(h+3)t. This proves the bound.
 
-For each fixed natural c take h=2c+3 and arbitrarily large odd primes q, k=q−h even. N=kq and N−(k+c+1)^2=k−(c+1)^2. The upper square exceeds kq by 3k+(c+3)^2. Thus these are exact H2 band orders, and every actual regular C4-free graph differs from every such labeled affine template on Ω_h(k^(3/2)) rows. At least half as many upper-triangular entries must be edited. This rules out O(k)-vertex/entry loop repairs. It does not exclude graphs far from the template or establish H2.
+For each fixed natural c take h=2c+3 and arbitrarily large odd primes q, k=q−h even. N=kq and N−(k+c+1)^2=k−(c+1)^2. The upper square exceeds kq by 3k+(c+3)^2. Thus these are exact H2 band orders, and every actual C4-free graph of minimum degree at least k differs from every such labeled affine template on Ω_h(k^(3/2)) rows. At least half as many upper-triangular entries must be edited. This rules out O(k)-vertex/entry loop repairs. It does not exclude graphs far from the template or establish H2.
+
+## Partial repair
+
+For arbitrary loopless C4-free A, let m be the number of the k template loop vertices with A-degree at least k. Only those m vertices are required to have added edges; T still contains every loop vertex. Under k≥4(h+4), t≤N/8, assign just the qualifying loop vertices outside H to high added-edge endpoints. The same packing proof yields max(0,m−b)^2 ≤ b(m+2t+kh) and bk≤32t. Hence m≤32t/k+sqrt(32(h+3)/k)t. If t=o(k^(3/2)) for fixed h, all but o(k) loop vertices remain of degree at most k−1, even when the rest of the graph is irregular. The main result requires only minimum degree k, not regularity. Removing precisely the loops gives m=0 and t=k, so the distinction between near-minimum degree and minimum degree is essential.
 
 ## Reproducibility and limits
 
