@@ -2,6 +2,8 @@ import Mathlib
 
 namespace Erdos552
 
+open scoped BigOperators
+
 /-- The tight union capacity forces every intermediate inequality to be equality. -/
 theorem tight_remote_capacity (a c r d u b : ℝ)
     (hr : r ≤ a - c) (hd : a ≤ d) (hu : u ≤ r)
@@ -53,6 +55,7 @@ theorem remote_residual_row_energy {ι : Type*} [Fintype ι]
     (hp : ∑ i, l i * m i = d - p)
     (hq : ∑ i, m i ^ 2 = d + 2*q) :
     ∑ i, (l i - m i)^2 = r - d + 2*p + 2*q := by
+  classical
   calc
     _ = ∑ i, (l i ^ 2 - 2*(l i*m i) + m i ^ 2) := by
       apply Finset.sum_congr rfl
@@ -60,8 +63,7 @@ theorem remote_residual_row_energy {ι : Type*} [Fintype ι]
       ring
     _ = r - d + 2*p + 2*q := by
       simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-        hl, hr, hp, hq]
-      ring
+        hl, hr, hp, hq] <;> ring
 
 end Erdos552
 
