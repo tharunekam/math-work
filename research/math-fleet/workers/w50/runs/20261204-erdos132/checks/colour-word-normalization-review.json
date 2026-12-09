@@ -1,0 +1,109 @@
+{
+  "observed_at": "2026-12-09 14:20:12 UTC",
+  "status": "SOURCE_COMPLETE_NATIVE_PENDING",
+  "source_commit": "d665240b6edb6b77e636ce13ed1c58439d5bb538",
+  "source_path": "finite/ColourWordNormalization.lean",
+  "source_blob": "42a8f4688e9d7cdf8652d4e37f41f09f1d714cc6",
+  "declaration": "Erdos132.ColourWordNormalization.exists_normalizing_permutation",
+  "signature": "{m k : ℕ} (word : Fin m → Fin k) : ∃ σ : Equiv.Perm (Fin k), ∀ (i : Fin m) (r : Fin k), r.val < (σ (word i)).val → ∃ j : Fin m, j < i ∧ σ (word j) = r",
+  "assumptions": "No hypotheses beyond a finite word and its finite color palette. Empty position and color domains are included.",
+  "proof": [
+    "Choose all first-occurrence positions and enumerate them in increasing order using Finset.orderIsoOfFin.",
+    "Their colors form an injection, so PaletteRefinement.exists_standardizing_permutation sends them to the initial palette labels.",
+    "Every position has a least equal-color predecessor. Every lower normalized label has a strictly earlier first-occurrence position."
+  ],
+  "dependencies": [
+    {
+      "path": "finite/PaletteRefinement.lean",
+      "commit": "2520546358bae490507ce45f94839a2c196ed7e0",
+      "blob": "a6a9bbe8fd1121aa0e61621e21ee7492a8e5b232",
+      "export": "Erdos132.PaletteRefinement.exists_standardizing_permutation",
+      "status": "SOURCE_COMPLETE_NATIVE_PENDING"
+    }
+  ],
+  "pinned_api_review": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "files": [
+      {
+        "path": "Mathlib/Data/Finset/Sort.lean",
+        "blob": "739519ada9a00f41e86b668a426321f840edd930",
+        "exports": [
+          "Finset.orderIsoOfFin"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Finset/Max.lean",
+        "blob": "9b281484b8f465846713498a0e86b69e8dd0e8b4",
+        "exports": [
+          "Finset.min'_mem",
+          "Finset.min'_le"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Fintype/Card.lean",
+        "blob": "882bcfa5829eca220faf26d0bee76bf2f055558f",
+        "exports": [
+          "Fintype.card_le_of_injective"
+        ]
+      }
+    ]
+  },
+  "source_holes": 0,
+  "new_axioms": 0,
+  "regression": {
+    "executor": "Available JavaScript V8 runtime",
+    "program_commit": "0e8e850824e6d907d214501bdbd674d1ab66c183",
+    "program_path": "checks/audit-colour-word-normalization.cjs",
+    "command": "node checks/audit-colour-word-normalization.cjs",
+    "scope": "Every word with 0 <= length <= 7 and 0 <= palette size <= 6, plus every restricted-growth ten-edge word with at most six colors.",
+    "result": {
+      "words": 458968,
+      "witnessChecks": 4372332,
+      "perPalette": [
+        {
+          "paletteSize": 0,
+          "words": 1
+        },
+        {
+          "paletteSize": 1,
+          "words": 8
+        },
+        {
+          "paletteSize": 2,
+          "words": 255
+        },
+        {
+          "paletteSize": 3,
+          "words": 3280
+        },
+        {
+          "paletteSize": 4,
+          "words": 21845
+        },
+        {
+          "paletteSize": 5,
+          "words": 97656
+        },
+        {
+          "paletteSize": 6,
+          "words": 335923
+        }
+      ],
+      "normalizedWords": 109299,
+      "countsByUsedColors": [
+        0,
+        1,
+        511,
+        9330,
+        34105,
+        42525,
+        22827
+      ],
+      "canonicalWitnessChecks": 1771543,
+      "weightedRawWords": 60466176,
+      "mutationsRejected": 3
+    },
+    "note": "The independent Stirling recurrence and falling-factorial orbit weights total all 60466176 raw six-color ten-edge words. Individual raw words of length ten were not each replayed."
+  },
+  "native_verification": "Pending. The held fixed13/fixed35/combined workflows were not changed."
+}
