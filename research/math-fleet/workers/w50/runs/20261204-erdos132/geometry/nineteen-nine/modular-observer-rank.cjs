@@ -1,6 +1,6 @@
 'use strict';
 const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs');
-const {observerRows,project}=require('./moving-spectrum-slices.cjs');
+const {project}=require('./moving-spectrum-slices.cjs');
 const frames=new WeakMap();
 function frame(state){
  if(frames.has(state))return frames.get(state);
@@ -18,16 +18,12 @@ function frame(state){
  }
  frames.set(state,null);return null;
 }
-function independentObserverRows(state,pins,spokes){
+function independentRows(state,rows){
  const F=frame(state);
- if(!F)return {rows:observerRows(state,pins,spokes)};
+ if(!F)return {rows:rows.map(row=>project(row,state.cell.basis,state.cell.Ufree)).filter(row=>row.some(Boolean))};
  const {p,inv,projection,dimension:n}=F;
  if(!n)return {empty:true,prime:p};
- const word=[];for(let i=0;i<pins.length;i++){
-  for(let j=i+1;j<pins.length;j++)word.push(state.A[pins[i]][pins[j]]);
-  word.push(spokes[i]);
- }
- const rows=mixedRows(word,pins.length+1,true,state.q),selected=[],basis=Array(n);
+ const selected=[],basis=Array(n);
  for(const row of rows){
   const reduced=new Float64Array(n);
   for(let k=0;k<row.length;k++)if(row[k])for(let j=0;j<n;j++)reduced[j]+=row[k]*projection[k][j];
@@ -40,4 +36,11 @@ function independentObserverRows(state,pins,spokes){
  }
  return {rows:selected.map(row=>project(row,state.cell.basis,state.cell.Ufree)).filter(row=>row.some(Boolean)),prime:p};
 }
-module.exports={independentObserverRows};
+function independentObserverRows(state,pins,spokes){
+ const word=[];for(let i=0;i<pins.length;i++){
+  for(let j=i+1;j<pins.length;j++)word.push(state.A[pins[i]][pins[j]]);
+  word.push(spokes[i]);
+ }
+ return independentRows(state,mixedRows(word,pins.length+1,true,state.q));
+}
+module.exports={independentRows,independentObserverRows};

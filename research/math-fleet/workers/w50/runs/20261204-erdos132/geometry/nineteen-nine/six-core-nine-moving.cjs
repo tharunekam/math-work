@@ -1,5 +1,5 @@
 'use strict';
-const {anchor,project}=require('./moving-spectrum-slices.cjs');
+const {anchor}=require('./moving-spectrum-slices.cjs');
 const {mixedRows}=require('./ten-core-seven-to-nineteen-nine.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
@@ -7,7 +7,7 @@ const {candidates}=require('../../certificates/ten-core-nine/fields/modular-obse
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const symmetry=require('./anchored-observer-symmetry.cjs');
 const sixIndex=require('./six-core-exchange-index.cjs');
-const {independentObserverRows}=require('./modular-observer-rank.cjs');
+const {independentRows,independentObserverRows}=require('./modular-observer-rank.cjs');
 function matrix(word){
  const A=Array.from({length:6},()=>Array(6).fill(-1));let k=0;
  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)A[i][j]=A[j][i]=word[k++];return A;
@@ -82,8 +82,9 @@ function joinAlgebraic(pattern,parts,book=null){
      const vertices=Array.from({length:8},(_,i)=>i).filter(i=>i!==omit&&i!==other),pins=vertices.slice(0,5),x=vertices[5],raw=sixIndex.edges.map(([i,j])=>D[pins[i]][pins[j]]),v=pins.map(i=>D[i][x]);
      const mask=raw.concat(v).reduce((m,c)=>m|1<<c,0);if(mask!==127&&!accepts(raw,v))ok=false;
    }if(!ok)continue;}
-   result.pairs++;const word=D.flatMap((r,k)=>r.slice(k+1)),rows=mixedRows(word,8,true,7).map(r=>project(r,state.cell.basis,state.cell.Ufree)).filter(r=>r.some(v=>v));
-   const t=evaluate(rows);if(!t.empty&&t.finite===undefined){live[i][j]|=1<<c;live[j][i]|=1<<c;result.genericPairs.push([i,j,c]);}
+   result.pairs++;const word=D.flatMap((r,k)=>r.slice(k+1)),reduced=independentRows(state,mixedRows(word,8,true,7));
+   if(reduced.empty)continue;
+   const t=evaluate(reduced.rows);if(!t.empty&&t.finite===undefined){live[i][j]|=1<<c;live[j][i]|=1<<c;result.genericPairs.push([i,j,c]);}
  }
  const words=new Set();
  for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)if(live[i][j])for(let k=0;k<j;k++)if(live[i][k]&&live[j][k]){
