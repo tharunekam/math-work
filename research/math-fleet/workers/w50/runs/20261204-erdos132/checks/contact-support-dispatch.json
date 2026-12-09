@@ -1,32 +1,76 @@
 {
-  "module_count": 8,
-  "export_count": 26,
+  "source_before_update": "c0faae7c985cd3fdba83e5a1e941f55e6b25523a",
+  "source_modules": {
+    "finite/DomainTrace.lean": [
+      "fits_pin",
+      "sound",
+      "excludes",
+      "join_branch",
+      "join_restriction"
+    ],
+    "finite/PlanarGram.lean": [
+      "sqDist_pos",
+      "sqDist_coords",
+      "gram_eq_zero"
+    ],
+    "geometry/nineteen-nine/TrapezoidProduct.lean": [
+      "gram_factor",
+      "squared_product",
+      "product",
+      "partner_order"
+    ],
+    "geometry/nineteen-nine/TrapezoidPartners.lean": [
+      "antitone_reversal",
+      "positive_product_reversal",
+      "product_pair_positions",
+      "family_positions"
+    ],
+    "geometry/nineteen-nine/TrapezoidSupport.lean": [
+      "witness",
+      "refine_subset",
+      "fits_refine",
+      "empty_excludes"
+    ],
+    "geometry/nineteen-nine/CircleCapOrder.lean": [
+      "cap_farthest_endpoint",
+      "long_pair_short_third_impossible"
+    ],
+    "geometry/nineteen-nine/CapChordObstruction.lean": [
+      "opposite_sides_impossible"
+    ],
+    "geometry/nineteen-nine/MinimumNeighborUniqueness.lean": [
+      "projection_threshold",
+      "nearby_points_close",
+      "minimum_neighbor_unique"
+    ],
+    "geometry/nineteen-nine/FourPointNonacute.lean": [
+      "nonacute_triangle",
+      "four_point_spoke_sum",
+      "maximal_triple_spoke_sum"
+    ],
+    "geometry/nineteen-nine/ContactMinimumSingleton.lean": [
+      "cone_component_bounds",
+      "cone_dot_lower",
+      "diameter_mate_impossible",
+      "shared_contact_close",
+      "small_gap_of_three_matching",
+      "excludes_additional_old_minimum"
+    ]
+  },
+  "counts": {
+    "modules": 10,
+    "exports": 35
+  },
+  "added_sources": {
+    "FourPointNonacute": "bda96c03e38dbada863d1754ed90578df88d9060",
+    "ContactMinimumSingleton": "ecc4ff83cef705f230aea9968e5297cabbca1b18"
+  },
+  "review": "Both new sources independently reviewed by the endpoint-search owner. Native acceptance remains pending.",
+  "preceding_run": 48306564719,
+  "preceding_jobs_at_update": "All three jobs queued, no active compilation.",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean_version": "4.33.1",
-  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "platforms": [
-    "windows-2022",
-    "ubuntu-24.04-arm",
-    "macos-26"
-  ],
-  "workflow": ".github/workflows/w50-contact-support-companions.yml",
-  "grader": "checks/grade-contact-support-companions.py",
-  "source_commits": {
-    "trapezoid_partners": "8b69566998146d4fc220f06e4df99487d9a85103",
-    "trapezoid_support": "a36769a48726d4e9e3ee53b87cd0260eb1d6bb08",
-    "cap_chord": "187a1213e1bdcb2d3e45c88cb8b91029ae08e36e",
-    "minimum_neighbor": "64915a1837f304ffa9be7ba8906c87623e1da770"
-  },
-  "command": [
-    "lean",
-    "-j1",
-    "-s65536",
-    "-DwarningAsError=true",
-    "-o",
-    "<module.olean>",
-    "<module.lean>"
-  ],
-  "native_status": "dispatched, awaiting actual compiler results",
-  "existing_companion29_run": 48300022619
+  "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "acceptance": "Every module must compile with warningAsError, export the expected axiom reports, and use only propext, Classical.choice, Quot.sound."
 }

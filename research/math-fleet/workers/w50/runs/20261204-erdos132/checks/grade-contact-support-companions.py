@@ -54,6 +54,19 @@ modules = {
         "projection_threshold",
         "nearby_points_close",
         "minimum_neighbor_unique"
+    ],
+    "geometry/nineteen-nine/FourPointNonacute.lean": [
+        "nonacute_triangle",
+        "four_point_spoke_sum",
+        "maximal_triple_spoke_sum"
+    ],
+    "geometry/nineteen-nine/ContactMinimumSingleton.lean": [
+        "cone_component_bounds",
+        "cone_dot_lower",
+        "diameter_mate_impossible",
+        "shared_contact_close",
+        "small_gap_of_three_matching",
+        "excludes_additional_old_minimum"
     ]
 }
 allowed = {"propext", "Classical.choice", "Quot.sound"}
