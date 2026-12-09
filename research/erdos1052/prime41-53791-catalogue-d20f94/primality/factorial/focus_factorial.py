@@ -50,11 +50,16 @@ for i in range(args.first,30):
     s=s.replace("(by decide +kernel)","(of_decide_eq_true rfl)")
     s=re.sub(r"\(advance_(\d+_\d+) ",r"(advance_\1 rule ",s)
     (out/f"CatalogueFactorialFastData{i:02d}.lean").write_bytes(s.encode('utf-8'))
-proof="(by decide +kernel)"
+lines = ["  have hbase : fac 0 % modulus = 1 := by decide +kernel"]
 for i in range(30):
-    proof=f"(step_{i:02d} {proof})" if i<args.first else f"(Fast.step_{i:02d} fast_rule {proof})"
+    previous = "hbase" if i == 0 else f"h{i-1:02d}"
+    step = f"step_{i:02d}" if i < args.first else f"Fast.step_{i:02d} (P := fun a r => fac a % modulus = r) fast_rule"
+    lines.append(f"  have h{i:02d} := {step} {previous}")
+lines.append("  exact h29")
+proof="\n".join(lines)
 s="".join(f"import CatalogueFactorialInterval{i:02d}\n" for i in range(args.first))
 s+="".join(f"import CatalogueFactorialFastData{i:02d}\n" for i in range(args.first,30))
 s+="import CatalogueFactorialFastTransfer\n\nnamespace Erdos1052.Catalogue53791.Factorial\n\n"
-s+="theorem factorial_residue : fac 974060 % modulus = residue :=\n  "+proof+"\n\n#print axioms factorial_residue\n\nend Erdos1052.Catalogue53791.Factorial\n"
+s+="set_option maxRecDepth 65536\nset_option maxHeartbeats 0\n\n"
+s+="theorem factorial_residue : fac 974060 % modulus = residue := by\n"+proof+"\n\n#print axioms factorial_residue\n\nend Erdos1052.Catalogue53791.Factorial\n"
 (out/"CatalogueFactorialValue.lean").write_bytes(s.encode('utf-8'))

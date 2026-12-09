@@ -25,3 +25,15 @@ The largest candidate is 948,794,059,483. Its integer square root is 974,060. Th
 ```sh
 python3 factorial/check.py ../realization.json factorial/receipt.json --check
 ```
+
+Lean 4.33.1 proves `Erdos1052.Catalogue53791.Factorial.all_305_noProperDivisor` for every member of the original list. Its sole arithmetic input is the preceding `factorial_residue` theorem, which proves the exact residue equality. Both the strict compiler and the independent `leanchecker` accepted both declarations. Each reports exactly `[propext, Quot.sound]`.
+
+The pure Lean proof evaluates 30 consecutive intervals with balanced products. Its first interval uses one binary product of length 32,768. The next three intervals split into groups of at most 1,024 integers. The remaining 26 use the same bounds and a smaller subset of the Lean standard library. A general induction identifies every grouped product with the factorial recurrence. The two endpoint declarations and their axiom reports are in [the final sources](factorial/endpoints) and [the kernel receipt](factorial/kernel-receipt.json). The receipt contains source and object digests, the strict compiler result and a separate kernel replay for every new module. The four earlier source dependencies are recorded separately. [Pinned interval table](https://github.com/tharunekam/math-work/blob/a23f8980433a08c79cf98b843b4a5b002b4f5fb9/research/erdos1052/prime41-53791-catalogue-d20f94/factorial-intervals/factorial-intervals.json)
+
+To reconstruct all 42 modules in an empty directory and replay each with the official compiler and independent checker, run the following with Lean 4.33.1 on PATH. The repository checkout needs the two original source commits used by the commands above. The generated source has UTF-8 encoding and LF line endings across platforms.
+
+```sh
+python3 factorial/replay_factorial.py /path/to/math-work /path/to/factorial-intervals.json /tmp/catalogue-factorial --chunk-log 10 --focused-from 4
+```
+
+Two workflows exercise the independent factorizations and the factorial proof on separate architectures. The ARM workflow checks the Lucas records against the original Mathlib adapter. The Windows workflow regenerates the same 42 factorial modules using the authenticated native distribution. [ARM Lucas run](https://github.com/tharunekam/math-work/actions/runs/48200232811) · [Windows factorial workflow](https://github.com/tharunekam/math-work/actions/workflows/catalogue-53791-factorial-windows-d20f94.yml)
