@@ -29,7 +29,7 @@ private theorem sum_weak (A : Finset Plane) (L : Finset ℝ) :
     _ = ∑ x ∈ A, ∑ d ∈ L, 2*deg A x d := by simp only [Finset.mul_sum]
     _ ≤ ∑ x ∈ A, ∑ d ∈ L, (wedges A x d+2) :=
       sum_le_sum (fun x _ => sum_le_sum (fun d _ => local_bound A x d))
-    _ = _ := by simp [Finset.sum_add_distrib, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+    _ = _ := by simp [Finset.sum_add_distrib, Nat.mul_comm, Nat.mul_assoc]
 
 private theorem sum_strict (A : Finset Plane) (L : Finset ℝ)
     (hi : ∃ x ∈ A, ∃ d ∈ L, 2 < deg A x d) :
@@ -43,7 +43,7 @@ private theorem sum_strict (A : Finset Plane) (L : Finset ℝ)
     _ = ∑ z ∈ A, ∑ c ∈ L, 2*deg A z c := by simp only [Finset.mul_sum]
     _ < ∑ z ∈ A, ∑ c ∈ L, (wedges A z c+2) :=
       sum_lt_sum (fun z _ => sum_le_sum (fun c _ => local_bound A z c)) ⟨x,hx,s⟩
-    _ = _ := by simp [Finset.sum_add_distrib, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+    _ = _ := by simp [Finset.sum_add_distrib, Nat.mul_comm, Nat.mul_assoc]
 
 private theorem high_degree (A : Finset Plane) (big : 5 ≤ A.card)
     (few : (rareDistances A).card ≤ 1) : ∃ x ∈ A, ∃ d ∈ spectrum A, 2 < deg A x d := by
