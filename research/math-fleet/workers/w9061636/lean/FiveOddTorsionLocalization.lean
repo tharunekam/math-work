@@ -40,7 +40,7 @@ theorem odd_torsion_map_bijective {G H : Type*} [CommGroup G] [CommGroup H]
     have power : (x ^ (m + 1)) ^ m = 1 := by
       calc
         (x ^ (m + 1)) ^ m = (x ^ m) ^ (m + 1) := by
-          rw [pow_mul, pow_mul, Nat.mul_comm]
+          rw [← pow_mul, ← pow_mul, Nat.mul_comm]
         _ = ((x ^ m) ^ 2) ^ (n + 1) := by rw [even, pow_mul]
         _ = 1 := by rw [square, one_pow]
     refine ⟨⟨x ^ (m + 1), power⟩, Subtype.ext ?_⟩

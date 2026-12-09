@@ -53,7 +53,7 @@ theorem odd_torsion_transport_exists (x : powerTorsion G p) :
   have power : (z ^ (p + 1)) ^ p = 1 := by
     calc
       (z ^ (p + 1)) ^ p = (z ^ p) ^ (p + 1) := by
-        rw [pow_mul, pow_mul, Nat.mul_comm]
+        rw [← pow_mul, ← pow_mul, Nat.mul_comm]
       _ = ((z ^ p) ^ 2) ^ (n + 1) := by rw [exponent, pow_mul]
       _ = 1 := by rw [square, one_pow]
   refine ⟨⟨z ^ (p + 1), power⟩, ?_, ?_⟩
