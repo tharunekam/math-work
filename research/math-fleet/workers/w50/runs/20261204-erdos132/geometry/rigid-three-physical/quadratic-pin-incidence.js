@@ -82,9 +82,9 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
  if(trackConstants)for(const t of fixed)for(const q of P){
   const n=mul(sub(t[0],q[0]),sub(t[1],q[1]));addConstant([neg(n),O]);
  }
- const pool=new Map(),skey=t=>t.join(',');
+ const sources=new Map(),pool=new Map(),skey=t=>t.join(',');
  const smush=t=>{pool.set(skey(t),t);return skey(t);};
- for(const T of fixed){const k=smush(T.map(ev));for(const {g,seats} of geom)if(zero(loc(g,T)))seats.add(k);}
+ for(const T of fixed){const k=smush(T.map(ev));if(opt.captureOrder&&!sources.has(k))sources.set(k,{point:T});for(const {g,seats} of geom)if(zero(loc(g,T)))seats.add(k);}
  for(const [i,r,b,c] of circles){
   const [u,v]=P[i],B=ev(b),C=ev(c),A=add(sub(c,mul(b,v)),u),f=sub(mul(u,sub(mul(b,v),c)),mul(b,r));
   if(trackConstants)for(const [s,t] of P){
@@ -97,6 +97,7 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
   }
   const lift=x=>[x,kmul(ksub(C,x),inv(B))];
   const seats0=roots(ev(A),ev(f)).map(x=>smush(lift(x)));
+  if(opt.captureOrder)for(const key of seats0)if(!sources.has(key))sources.set(key,{line:[b,c],quadratic:[sub(Z,f),sub(Z,A),O]});
   for(const G of geom){
    const [k,l,m,s]=G.g,aa=sub(sub(add(mul(k,c),mul(l,b)),m),mul(k,A)),ff=sub(add(mul(m,c),mul(b,s)),mul(k,f));
    if(zero(aa)){if(zero(ff))for(const t of seats0)G.seats.add(t);}
@@ -112,11 +113,16 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
  if(raw.eligibleFiniteSites!==undefined)assert.equal(bank.length,raw.eligibleFiniteSites);
  const edge=bank.map(({q},j)=>bank.slice(0,j).map(x=>dist(q,x.q))),cap=geom.map(g=>g.cap);
  function search(lim){
-  let max=0,finite=0,visited=0;
+  let max=0,finite=0,visited=0;const crowded=[],target=lim===3?(opt.captureOrder??Infinity):Infinity;
   function rec(sel,tail,colors,caps){visited++;finite=Math.max(finite,5+sel.length);
    const free=lim===3?weak.reduce((s,g)=>s+caps[g],0):0,at=5+sel.length+free;max=Math.max(max,at);
+   if(at>=target){const all=new Set(colors),edges=[];
+    for(let k=0;k<sel.length&&all.size<=8-H.length;k++)for(let j=0;j<k&&all.size<=8-H.length;j++){
+     const e=edge[sel[k]][sel[j]];if(!old.has(e)&&!all.has(e)){all.add(e);edges.push([bank[sel[k]].k,bank[sel[j]].k]);}}
+    crowded.push({seats:sel.map(j=>bank[j].k),free,distinctPinFresh:colors.size,distinctJointFresh:all.size,edges});
+   }
    for(let i=0;i<tail.length;i++){const j=tail[i],x=bank[j];
-    if(5+sel.length+tail.length-i<=finite&&at+tail.length-i<=max)break;
+    if(5+sel.length+tail.length-i<=finite&&at+tail.length-i<=max&&at+tail.length-i<target)break;
     if(x.gg.some(z=>!caps[z]))continue;
     const col=new Set([...colors,...x.rays,...(pinOnly?[]:sel.map(z=>edge[j][z]).filter(a=>!old.has(a)))]);if(col.size>(opt.pinBudget??(pinOnly?1:8-H.length)))continue;
     const cc=caps.slice();x.gg.forEach(g=>cc[g]--);
@@ -124,7 +130,7 @@ function grade(model,slots,raw,extra,pinOnly=false,trackConstants=false,opt={}){
     rec(sel.concat(j),next,col,cc);
    }
   }
-  rec([],bank.flatMap((x,i)=>x.rays.size<=lim?[i]:[]),new Set(),cap);return {finite,maximum:max,visited};
+  rec([],bank.flatMap((x,i)=>x.rays.size<=lim?[i]:[]),new Set(),cap);return {finite,maximum:max,visited,...(target<Infinity?{crowded,edgeSources:Object.fromEntries([...new Set(crowded.flatMap(r=>r.edges.flat()))].map(k=>[k,sources.get(k)]))}:{})};
  }
  return {model,p,phase:w,nonsquare:nr,groups:geom.length,weak,finiteBank:bank.length,...(opt.oldCount?{fixedRecordCount:pool.size}:{}),grades:{two:search(2),three:search(3)},...(trackConstants?{paletteConstants:[...paletteConstants.values()]}:{})};
 }
