@@ -1,6 +1,13 @@
 import FormalConjectures.ErdosProblems.«595»
 import Mathlib
 
+/-!
+# Countable triangle-free covers from incompatible finite supports
+
+The finite overlap record of an edge is a countable colour. An odd
+support difference supplies the incompatibility condition for these records.
+-/
+
 namespace W868.OddSupport
 
 open SimpleGraph Finset
