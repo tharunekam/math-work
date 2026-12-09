@@ -18,10 +18,10 @@ LEAF = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
 PROOF = f"proofs/{LEAF}.lean"
 MODULE = "OMAReductions.R_" + LEAF.rsplit(".", 1)[0].replace(".", "_")
 TARGET = "OMA." + MODULE.split(".", 1)[1] + ".H2"
-SOURCE = "verification/e107-reduced-9538/soundness-candidate"
-SOURCE_COMMIT = "79dad16b113b52661ae627dd47b665b7d2961902"
-DIGEST = "5a9db4ba8135df80517132908af6dd0bc4ccb843da081ef8b9d3e1ecb9a409eb"
-BLOB = "c697487d69177865c560a29af3eb16d7f6c00d43"
+SOURCE = "verification/e107-reduced-9538/structural-candidate"
+SOURCE_COMMIT = "231fd562ab64d656ec5cd74ba70036cc59fab100"
+DIGEST = "beb025d50e57fe2386c443437081ffdd682de3be256e6454fa26b090c63c9300"
+BLOB = "cfb8a4374b6e5ca818bd216601f1205242a5949f"
 FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
@@ -74,7 +74,7 @@ def bind():
             "the exact canonical proof already exists")
     require(git(FORMAL, "rev-parse", "HEAD") == FC, "wrong Formal Conjectures")
     source = (author / SOURCE / PROOF).read_bytes()
-    require(len(source) == 420064 and digest(source) == DIGEST and git_blob(source) == BLOB,
+    require(len(source) == 423731 and digest(source) == DIGEST and git_blob(source) == BLOB,
             "wrong proof bytes")
     require(at_head(author, SOURCE + "/" + PROOF)["blob"] == BLOB, "wrong author blob")
     manifest = json.loads((author / SOURCE / "manifest.json").read_bytes())
