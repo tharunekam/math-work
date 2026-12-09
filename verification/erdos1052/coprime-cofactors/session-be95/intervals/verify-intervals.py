@@ -8,6 +8,10 @@ import subprocess
 import sys
 import tarfile
 
+if os.name == "nt":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 source = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('stage', type=Path)
@@ -35,7 +39,7 @@ paths = [str(Path(p).resolve()) for p in os.environ.get('LEAN_PATH','').split(os
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(stage), *paths]))
 receipt = {'source_commit': env.get('GITHUB_SHA'), 'source_sha256': manifest['source_sha256'], 'checks': []}
 def run(cmd):
-    result = subprocess.run(cmd,env=env,cwd=stage,capture_output=True,text=True)
+    result = subprocess.run(cmd,env=env,cwd=stage,capture_output=True,encoding='utf-8')
     receipt['checks'].append(dict(command=cmd,exit=result.returncode,stdout=result.stdout,stderr=result.stderr))
     (stage/'interval-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     if result.stdout or result.stderr: print(result.stdout,result.stderr,flush=True)
@@ -52,7 +56,7 @@ if args.canonical_packet:
     packet = args.canonical_packet.resolve()
     if digest((packet/'Extended53CanonicalExclusions.lean').read_bytes()) != manifest['old_exclusions_source_sha256']:
         raise ValueError('Canonical exclusion source hash mismatch')
-    run([sys.executable, '-I', str(packet/'replay.py'), str(stage), '--resume', '--kernel', 'none'])
+    run([sys.executable, '-I', '-X', 'utf8', str(packet/'replay.py'), str(stage), '--resume', '--kernel', 'none'])
     n = manifest['canonical_module']
     compile_module(n)
     run(['leanchecker','--verbose',n])
