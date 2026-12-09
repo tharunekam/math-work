@@ -1,0 +1,60 @@
+{
+  "verified": true,
+  "source_sha256": "343a6c6da095f0b176ca7909593ee4e5690fb09ea64f37d506ad41a38dbea34e",
+  "olean_sha256": "70495ef9d09e6e1e1de3f31d2206299c642707e4479f0e7089eb16d1cd008f87",
+  "audit_input": "import Level24ThreeFactors\n#print axioms Level24ThreeFactors.product\n#print axioms Level24ThreeFactors.residues\n#print axioms Level24ThreeFactors.divides_primary\n#print axioms Level24ThreeFactors.normalized_product\n#print axioms Level24ThreeFactors.six_factors\n#print axioms Level24ThreeFactors.normalized_residues\n#print axioms Level24ThreeFactors.six_divide_primary\n",
+  "input_Level24ActiveComponents_source_sha256": "e3ede4474c06620b5dfcfa0d70a044696d254dd78090dfd9967c8daab15623d5",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level24ThreeFactors.olean",
+        "Level24ThreeFactors.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Level24ThreeFactors"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditTriple.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Level24ThreeFactors.product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ThreeFactors.residues' depends on axioms: [propext]\n'Level24ThreeFactors.divides_primary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ThreeFactors.normalized_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ThreeFactors.six_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level24ThreeFactors.normalized_residues' depends on axioms: [propext, Quot.sound]\n'Level24ThreeFactors.six_divide_primary' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "names": [
+    "Level24ThreeFactors.product",
+    "Level24ThreeFactors.residues",
+    "Level24ThreeFactors.divides_primary",
+    "Level24ThreeFactors.normalized_product",
+    "Level24ThreeFactors.six_factors",
+    "Level24ThreeFactors.normalized_residues",
+    "Level24ThreeFactors.six_divide_primary"
+  ]
+}

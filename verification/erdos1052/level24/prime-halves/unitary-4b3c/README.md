@@ -31,3 +31,7 @@ Let $X=53^{2^k}$ with $k\ge2$. For every odd prime $r\ne3$ with $r\not\equiv1\pm
 $$C=\frac{X^{r^{e+1}}+1}{X^{r^e}+1}$$
 
 is nontrivial modulo 19. Indeed, $X\bmod19$ has order nine. Raising to $r^e$ preserves that order. A quotient congruent to one would imply $Y^r\equiv Y\pmod{19}$ for $Y=X^{r^e}$ and hence $r\equiv1\pmod9$. The [Lean proof](../../../../../lemmas/PrimeHalfNineteenSectors.lean) checks the six possible primitive ninth roots and the general divisibility by the component. In particular, every index $25,125,625,\ldots$ has a composite-half witness by this test. All these same components have residue one modulo 11. [Canonical application](../../../../../lemmas/UnitaryPrimeHalfNineteen.lean).
+
+An odd composite half contains an ordinary pair or a power of 53, with at most one ordinary prime in the two small-support forms. The two-component restrictions give the universal lower bound 217 for such a half. [Factor classification and proof](PrimeHalfFactorSplit-source.md).
+
+The six factors at indices 1, 3, 9, 5, 15 and 45 have a joint divisibility theorem when 45 divides the odd multiplier. [Six factors](long19/ThreeFactors.md). The [cold sector replay](nineteen-sectors-receipt.json) records the pinned compiler and independent kernel checks for the general modulo-19 sector classification.

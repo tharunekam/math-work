@@ -1,0 +1,60 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "fb9684765fd6a68dc503e19c5257a307f62b76a5f24eb916b27a2fd6e156063d",
+  "importsSHA256": {
+    "PrimeHalfNineteen": "cfb9150d04bdb266c412e1654ed328740f5233b470faeedf6cd31cabdaf619cb",
+    "PrimeHalfDescent": "98483da7ceff2ddb130162f10de845b2fe0232fcf5fd832eb16f48b81b82556d",
+    "Level24PrimeHalves": "9a2cdb02445fe26fdda49a29d6eb10dcf4c6ebf1cc8a85488f9e0cbd0897b602",
+    "Level24SeedArithmetic": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+    "ModThreeElementary": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.37
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimeHalfFactorSplit.olean",
+        "PrimeHalfFactorSplit.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 241.03
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "PrimeHalfFactorSplit"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 36.58
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditFactorSplit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'PrimeHalfFactorSplit.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeHalfFactorSplit.divides53_or_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeHalfFactorSplit.pair_above_five' depends on axioms: [propext, Quot.sound]\n'PrimeHalfFactorSplit.no_seven_thirteen' depends on axioms: [propext, Quot.sound]\n'PrimeHalfFactorSplit.lower_bound_217' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 17.12
+    }
+  ],
+  "auditSource": "import PrimeHalfFactorSplit\n#print axioms PrimeHalfFactorSplit.classify\n#print axioms PrimeHalfFactorSplit.divides53_or_pair\n#print axioms PrimeHalfFactorSplit.pair_above_five\n#print axioms PrimeHalfFactorSplit.no_seven_thirteen\n#print axioms PrimeHalfFactorSplit.lower_bound_217\n"
+}

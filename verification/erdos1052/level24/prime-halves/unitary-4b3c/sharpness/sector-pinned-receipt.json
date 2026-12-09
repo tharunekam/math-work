@@ -1,0 +1,63 @@
+{
+  "cwd": "application/sharpness",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "environment": {
+    "PATH": "$PWD/../../native-lean-4.33.1/runtime/bin:$PATH",
+    "LEAN_PATH": "$PWD/build:$PWD/../../native-lean-4.33.1/prior-check"
+  },
+  "dependency_receipt_sha256": "089767bf0a39efe8767c2ba532097dcf309f22b2fe4a8d8980f9cd871d3d6faa",
+  "source_sha256": {
+    "PrimeHalfSharpnessSector.lean": "08f84f2ef88d7054236e4044e2d74f282529d2da7e31deda404274e952d0ef28",
+    "PrimeHalfSharpness.lean": "1cbd4ef11004d7a02e5cd66a8973adc5314c06dc52b366b65f2b05c0722ab716",
+    "verify_sector.py": "16dfe167a7903cd2fda1c1261851d3a76ba78f4215c7702c86a53d1fe7e470e1",
+    "verify.py": "15d7deb19b082ef7b532d53e152911cdabd5cf3dae909a01a89faf91748c0bd0",
+    "certificate.json": "9a1aa7167f9e0c1f20aafc63e3e36280f6d44696ab245f24d2996c96467101a1"
+  },
+  "object_sha256": {
+    "PrimeHalfSharpnessSector.olean": "a1eed8123791be48927a3f0d7cd604a68e86de77b0be91ff702cb9b4b4170d2c",
+    "PrimeHalfSharpness.olean": "c766d9d6312e24f0d5ba58aa593276dd7871d5d042d0a56b6c18b3c6e57e34fc",
+    "Repeated41Tail1913Certificates.olean": "f80b295e82b8c09e20df94c6c5532afdad96116c743c7a2b0ab2ccf30560b90e"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "build/PrimeHalfSharpnessSector.olean",
+        "PrimeHalfSharpnessSector.lean"
+      ],
+      "exit": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "PrimeHalfSharpnessSector"
+      ],
+      "exit": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "combined_output": "'PrimeHalfSharpnessSector.sector1' depends on axioms: [propext, Quot.sound]\n'PrimeHalfSharpnessSector.sector2' depends on axioms: [propext, Quot.sound]\n",
+      "stdin": "import PrimeHalfSharpnessSector\n\n/-! Report the logical dependencies of the two compatible-component divisors. -/\n#print axioms PrimeHalfSharpnessSector.sector1\n#print axioms PrimeHalfSharpnessSector.sector2\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-I",
+        "verify_sector.py"
+      ],
+      "exit": 0,
+      "combined_output": "seed 3739616239807365121: 53^186980811990368256 is -1 modulo 7479232479614730242, exact order modulo seed 373961623980736512\nseed 12731456747521: 53^6365728373760 is -1 modulo 25462913495042, exact order modulo seed 12731456747520\n"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source_sha256": "3cc8c23696ac888e70d03dd4bb3b7cf82993b6415a7f70d3cd02969c91420371",
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "PowerFiveChainCounts.olean",
+        "PowerFiveChainCounts.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/leanchecker",
+        "PowerFiveChainCounts"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/cb94ad235018/native-lean-4.33.1/runtime/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'PowerFiveChainCounts.split_total' depends on axioms: [propext, Quot.sound]\n'PowerFiveChainCounts.full_block' does not depend on any axioms\n'PowerFiveChainCounts.six_more' depends on axioms: [propext, Quot.sound]\n'PowerFiveChainCounts.blocks' depends on axioms: [propext, Quot.sound]\n'PowerFiveChainCounts.level24_prefixes' depends on axioms: [propext]\n'PowerFiveChainCounts.level24_exact' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "names": [
+    "split_total",
+    "full_block",
+    "six_more",
+    "blocks",
+    "level24_prefixes",
+    "level24_exact"
+  ]
+}

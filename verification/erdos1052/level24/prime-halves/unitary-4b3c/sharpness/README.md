@@ -35,3 +35,18 @@ The certificate lists the complete factorization of each half, the factorization
 [PrimeHalfSharpness.lean](../../../../../../lemmas/PrimeHalfSharpness.lean) proves `example1` and `example2` using the exact elementary primality and half iteration of the claimed theorem. Each is a `Sharp` structure containing closure for every ordinary prime divisor of the displayed number, primality at depths zero through seven, and divisibility and compositeness of the eighth half. The second support is that of the augmented number n. The additional theorems `repeated53_example2` and `exact_binary_example2` give the unique repeated odd prime and exact exponent six at 2. For any desired exponent E ≥ 2, multiplying this n by 53^(E−2) preserves its prime support, ordinary half divisibilities, and binary exponent.
 
 The source reuses the branch's pure-Init Lucas criterion and its proved binary modular exponentiation, changing the exponent bound from 40 to 64 bits. Pinned native Lean 4.33.1 compiled the complete file, and a separate leanchecker replay accepted its object. The two witnesses and the unique-53 theorem use propext, Classical.choice and Quot.sound. The three numerical stride or valuation theorems use propext. The exact commands, source hashes, outputs, axiom reports and compiled object digest are in `pinned-receipt.json`.
+
+## The seeds divide compatible 53-components
+
+Both seeds divide an explicit odd half component, with the level and odd multiplier shown below. The exact multiplicative orders are certified in integer arithmetic by the factorizations of twice the half-order in `verify_sector.py`.
+
+| Seed | Level $k$ | Odd multiplier $t$ | $E=2^kt$ | Order of 53 modulo the seed |
+|---|---:|---:|---:|---:|
+| $P_1$ | 23 | 22289849757 | 186980811990368256 | 373961623980736512 |
+| $P_2$ | 10 | 6216531615 | 6365728373760 | 12731456747520 |
+
+For each seed $p$, binary modular exponentiation gives $53^E\bmod(2p)=2p-1$. Therefore $p$ divides $(53^E+1)/2$. This half is odd because $53\equiv1\pmod4$. For the exact order $M=2E$, the integer verifier checks $53^M\equiv1\pmod p$ and $53^{M/\ell}\not\equiv1\pmod p$ for every prime divisor $\ell$ of $M$. It proves each such factor prime using the same certificates as the sharpness verifier. Run `python -I verify_sector.py` from this directory.
+
+Pinned Lean 4.33.1 compiled the two component theorems. [PrimeHalfSharpnessSector.lean](../../../../../../lemmas/PrimeHalfSharpnessSector.lean). An independent leanchecker replay passed. Both theorems use `propext` and `Quot.sound`. The exact commands, outputs and source and object hashes are in the [sector verification receipt](sector-pinned-receipt.json).
+
+In the second example set $n'=N_2\cdot 53^{6365728373760-2}$. Since $v_{53}(N_2)=2$, the new exponent is exactly $2^{10}\cdot6216531615$. Every prime factor of $n'$ already occurs in $N_2$. Thus ordinary prime-half closure, $11\nmid n'$, unique repeated odd prime 53, and $v_2(n')=6$ all follow from their proved counterparts for $N_2$. The specific seed $P_2$ divides $n'$ and the corresponding odd half of the 53-component. The divisibility certified here concerns the single seed $P_2$.
