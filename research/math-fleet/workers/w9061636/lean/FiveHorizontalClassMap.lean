@@ -61,7 +61,6 @@ def goodHorizontalSpecialization
           (goodHorizontalRepresentative P q model f y).toClass f
       rw [good_horizontal_representative_class, good_horizontal_representative_class,
         good_horizontal_representative_class]
-      rfl
     exact (respects chosen (first.append second) same).trans
       (GoodPointFamily.append_class q first second)
 
