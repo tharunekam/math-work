@@ -1,6 +1,7 @@
 'use strict';
 const {radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,circlePtolemyCheck}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 const {absoluteQuartets}=require('../../certificates/seventeen-diameter-graphs/verify_lower_endpoints.js');
+const {pathOrder}=require('./diameter-path-order.js');
 const {angleTest}=require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
 function pairs(m){const e=[];for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)e.push([a,b]);return e;}
 function pop(n){let k=0;for(;n;n&=n-1)k++;return k;}
@@ -20,15 +21,15 @@ function diameterGraphs(m,minimumCover=6){
  }
  visit(0,e.map((_,i)=>i));return records;
 }
-function makeGrade(m,bits,limit){
+function makeGrade(m,bits,limit,physicalPaths=false){
  const ed=pairs(m),sub=[];for(let t=0;t<1<<m;t++)if(pop(t)===8)sub.push(ed.flatMap(([a,b],j)=>((t>>a)&(t>>b)&1)?[j]:[]));
  // Every eight chosen endpoints require seven different distances in this branch.
  function subpalette(ds){for(const which of sub){let have=0;for(const i of which)have|=ds[i];if(have!==191)return 'eight-six';}return null;}
  const C={9:7,10:9,11:11,12:13,13:16}[m];if(!(m*m*49>(C+1)*484))throw Error('perimeter inequality');
  const charge=testPrincipal(perimeter(C)),angles=angleTest(m,5),pc=new Map(),cache=new Map();
  const base=congruentFrames(bits?ordinal(bits,96,radial):radial,5),check=(m,ds,f,g)=>mixed(m,ds,f,charge,g);
- return g=>{const seed=g.seed?g.seed.slice():ed.map(()=>63);g.w.forEach(i=>seed[i]=128);
-  function prop(arg){const z=base(arg);if(!z.ok)return z;const why=subpalette(z.domains)??angles(z.domains,z.circles)??circlePtolemyCheck(m,z.domains,z.circles,pc);return why?{ok:false,rule:why}:z;}
+ return g=>{const path=physicalPaths?pathOrder(m,g.w):null;const seed=g.seed?g.seed.slice():ed.map(()=>63);g.w.forEach(i=>seed[i]=128);
+  function prop(arg){let z;for(;;){z=base(arg);if(!z.ok)return z;if(!path)break;const p=path(z.domains);if(!p.ok)return p;if(!p.changed)break;arg={...arg,seed:z.domains};}const why=subpalette(z.domains)??angles(z.domains,z.circles)??circlePtolemyCheck(m,z.domains,z.circles,pc);return why?{ok:false,rule:why}:z;}
   const a=prop({m,w:g.w,seed});if(!a.ok)return {closed:true,root:a.rule};
   const why=check(m,a.domains,cache,gram);if(why)return {closed:true,root:why};
   return branch(m,{g,domains:a.domains},limit,prop,check,gram,cache);
