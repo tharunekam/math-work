@@ -3,7 +3,7 @@ const {radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,
 const {absoluteQuartets,diameterOrbits}=require('./verify_lower_endpoints.js');
 const {angleTest}=require('./convex-angle-order.js');
 const {centeredCircles}=require('./endpoint-centered-circles.js');
-function grade(order,graphs,bits,limit,exact=true){
+function grade(order,graphs,bits,limit,exact=true,options={}){
   const factor=2*order-11;
   if(!(order*order*49>484*(factor+1)))throw Error('invalid perimeter bound');
   const frames=congruentFrames(ordinal(bits,96,radial),5);
@@ -22,10 +22,23 @@ function grade(order,graphs,bits,limit,exact=true){
       return {...result,domains,circles:rim.circles};
     }
   }
-  const check=(m,d,c,g)=>mixed(m,d,c,primary,g);
+  const check=(m,d,c,g)=>{
+    const why=mixed(m,d,c,primary,g);
+    if(!why && options.capture && d.every(x=>x && !(x&(x-1))))
+      options.capture(Array.from(d,x=>32-Math.clz32(x)));
+    return why;
+  };
   return graphs.map(g=>{
-    const a=prop({m:order,w:g.w});
+    const a=prop({m:order,w:g.w,seed:g.seed});
     if(!a.ok)return {edges:g.w,closed:true,root:a.rule};
+    if(options.firstLayer){
+      const sectors=[];
+      const children=branch(order,{g,domains:a.domains},2,x=>{
+        sectors.push(Array.from(x.seed));return {ok:false,rule:'sector'};
+      },check,gram,cache);
+      if(children.front||children.nodes!==1)throw Error('first-layer coverage mismatch');
+      return {edges:g.w,sectors};
+    }
     const b=check(order,a.domains,cache,gram);
     if(b)return {edges:g.w,closed:true,root:b};
     return {edges:g.w,...branch(order,{g,domains:a.domains},limit,prop,check,gram,cache)};
