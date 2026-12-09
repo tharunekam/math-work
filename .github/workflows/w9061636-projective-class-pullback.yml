@@ -1,4 +1,4 @@
-name: Verify complete Beal projective divisor pullback
+name: Verify actual projective class pullback and complete exceptional boundary
 on:
   push:
     branches: [verification/w9061636-projective-class-pullback]
@@ -24,10 +24,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Read the divisor and equivariance proof closure
+      - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d829bd18d210fe3ee78158757d00f49fd7ae2e0b
+          ref: 4ba5c2f932182df3d8fb94be4f996c4bf3e546fc
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -121,7 +121,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check all 153 divisor, boundary and class equivariance kernel audits
+      - name: Check 44 modules and all 153 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -130,7 +130,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "d829bd18d210fe3ee78158757d00f49fd7ae2e0b"
+          source_commit = "4ba5c2f932182df3d8fb94be4f996c4bf3e546fc"
           modules = [
             {
               "module": "FiveFractionalDivisorOrder",
@@ -291,9 +291,9 @@ jobs:
             },
             {
               "module": "FiveSmoothPointPair",
-              "bytes": 3646,
-              "git_blob": "5a1ca49f2039611da0c61fefc38def1fa92a978c",
-              "sha256": "962c0ae0131eda45f17043938ff0a3c0c41a187831932cf3baeb9070c9ecffa2",
+              "bytes": 3648,
+              "git_blob": "850339db3ddd3fda6b232336d489ead94b10f35f",
+              "sha256": "0d86277878c2c1208279c95b3b49e21a0563ab4734e8d63a8fb97e165908ff64",
               "expected_audits": 2,
               "audit_names": [
                 "conjugate_pair_of_unit_difference",
@@ -403,9 +403,9 @@ jobs:
             },
             {
               "module": "FiveAffineFractionalIdeals",
-              "bytes": 6904,
-              "git_blob": "376df8c81269533cbc7818f7bcb99e737a5e2012",
-              "sha256": "b972c175ebae0fcd006a0b464e76688ea1d955a3fc44caa8c63b6b63e1b735cc",
+              "bytes": 6933,
+              "git_blob": "d55ee2f89cf24ebcefdc6684a87ff4efe2097424",
+              "sha256": "e78538fbc9541fcf3436afa5aac167a68021ca9f7146d5ff09a684e6f97b97ae",
               "expected_audits": 7,
               "audit_names": [
                 "span_unit_mul",
@@ -454,9 +454,9 @@ jobs:
             },
             {
               "module": "FiveClassMapFunctor",
-              "bytes": 6244,
-              "git_blob": "0c065be02dc8c52080a06e46c9e87fead4b2ae1c",
-              "sha256": "ce961aa88cccc7cd9a156d69303b95e18871c39bd3400f31072f8739fc98cb5a",
+              "bytes": 6650,
+              "git_blob": "c4f3e596ecd01dfcdfafde76443f6b59d7fd18ae",
+              "sha256": "94e7a3ddb22b4304495f42bfff1ab744629857fdda17df474970555646c6d560",
               "expected_audits": 9,
               "audit_names": [
                 "classMap_integral",
@@ -614,9 +614,9 @@ jobs:
             },
             {
               "module": "FiveBoundaryInverseCoordinates",
-              "bytes": 6301,
-              "git_blob": "9b50d5695e0e86fa38c204eac9fc9ec061d9dede",
-              "sha256": "fbfd476b19733a6ded7cf8f21ff74651b1a6d5d6343d3e4475027e0760147f98",
+              "bytes": 6360,
+              "git_blob": "14dabcde11fb6a3f55e0eea7f933a994e31d73c6",
+              "sha256": "0263416e7ee967433f1f1bfd42eaa279e23a5a5606c808448e38e4cc16c02f3c",
               "expected_audits": 4,
               "audit_names": [
                 "fixed_boundary_inverse_orders",
@@ -737,18 +737,22 @@ jobs:
               used = {entry.strip() for group in reports
                       for entry in group.split(",") if entry.strip()}
               approved = {"propext", "Classical.choice", "Quot.sound"}
-              named_reports = re.findall(r"'([^']+)' (?:depends on axioms:|does not depend on any axioms)", log)
-              identity_matches = {name: [found for found in named_reports if found == name or found.endswith("." + name)] for name in row["audit_names"]}
-              identity_ok = all(len(matches) == 1 for matches in identity_matches.values()) and len(named_reports) == expected_audits
-              accepted = process.returncode == 0 and harness_exit is None and len(reports) == expected_audits and used <= approved and identity_ok
+              identities = re.findall(
+                  r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms|required no axioms)",
+                  log)
+              identity_matches = {name: [actual for actual in identities
+                                        if actual == name or actual.endswith("." + name)]
+                                  for name in row["audit_names"]}
+              exact_identities = (len(identities) == expected_audits and
+                                  all(len(matches) == 1 for matches in identity_matches.values()))
+              accepted = (process.returncode == 0 and harness_exit is None and
+                          len(reports) == expected_audits and used <= approved and exact_identities)
               receipt = {"module": module, "source_commit": source_commit,
                          "git_blob": blob, "sha256": expected_sha, "command": command,
                          "lean_version": version,
                          "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
                          "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
-                         "native_exit": process.returncode if harness_exit is None else None,
-                         "post_kill_exit": process.returncode if harness_exit is not None else None,
-                         "harness_exit": harness_exit,
+                         "native_exit": process.returncode, "harness_exit": harness_exit,
                          "seconds": round(time.monotonic() - started, 3),
                          "stdout": log, "expected_audits": expected_audits, "observed_audits": len(reports),
                          "used_axioms": sorted(used), "audit_identity_matches": identity_matches,
@@ -783,7 +787,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: beal-projective-pullback-${{ github.sha }}
+          name: w9061636-projective-class-pullback-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
