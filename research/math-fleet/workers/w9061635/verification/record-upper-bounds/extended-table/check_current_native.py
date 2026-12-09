@@ -66,8 +66,18 @@ finite = [
 for ratio in (2, 4):
     for k in range(25, 36):
         finite.append((f"SortedFloor{k}x{ratio}", strong, ["SortedWindow"]))
+prefix = [
+    ("PrimeWindows", "crt", []),
+    ("PrimePrefixCompletion", "level27-arithmetic", ["PrimeWindows"]),
+    ("PronicSubsetSum", "level27-arithmetic", []),
+    ("SortedWindow", strong, ["PrimeWindows"]),
+    ("ShortJumpWindows", strong, ["SortedWindow"]),
+    ("ExactHigherWitnesses", table, []),
+    ("RefinedHigherWitnesses", table, []),
+    ("ExactLevelsInWindows", table, ["PrimeWindows", "ExactHigherWitnesses", "RefinedHigherWitnesses", "ShortJumpWindows"]),
+]
 lane = os.environ["MATH_LANE"]
-modules = {"finite": finite, "algebra": algebra}[lane]
+modules = {"finite": finite, "algebra": algebra, "prefix": prefix}[lane]
 expected_axioms = {"propext", "Classical.choice", "Quot.sound"}
 records = {}
 def sha(path):
