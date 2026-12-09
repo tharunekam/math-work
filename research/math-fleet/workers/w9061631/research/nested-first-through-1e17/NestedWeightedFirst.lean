@@ -7,7 +7,7 @@ def Weighted (p : Nat) : Prop :=
     a ∣ x ∧ b ∣ x ∧ ((5*x-p) ∣ a+b ∨ (5*x-p) ∣ a+p*b)
 
 /-- A complementary divisor directly supplies the first weighted alternative. -/
-theorem from_complement {p F q s v : Nat} (Fpos : 0<F) (qpos : 0<q)
+theorem from_complement {p F q s v : Nat} (Fpos : 0<F) (_qpos : 0<q)
     (spos : 0<s) (vpos : 0<v) (factor : q+1=s*F) (offset : p+F=5*(q*v)) :
     Weighted p := by
   have smallF : F ≤ q+1 := by
@@ -34,21 +34,18 @@ theorem from_first {p s d : Nat} (spos : 0<s)
     ∃ x a : Nat, p<5*x ∧ 5*x≤3*p ∧ a∣x ∧ (5*x-p)∣a+1 := by
   obtain ⟨q,hq⟩:=ordinary
   obtain ⟨v,hv⟩:=successor
-  have qp : 0<q := by
-    by_contra h
-    have qz : q=0 := by omega
-    simp [qz] at hq
   have vp : 0<v := by
-    by_contra h
-    have vz : v=0 := by omega
-    simp [vz] at hv
+    cases v with
+    | zero => simp at hv
+    | succ n => exact Nat.zero_lt_succ n
   have affine : s*(5*(q*v))=s*p+(q+1) := calc
     s*(5*(q*v)) = ((5*s)*v)*q := by ac_rfl
     _=(d+1)*q := by rw [hv]
     _=s*p+(q+1) := by rw [Nat.add_mul,Nat.one_mul,←hq]; omega
   have up : p<5*(q*v) := by
-    by_contra h
-    have m := Nat.mul_le_mul_left s (Nat.le_of_not_gt h)
+    apply Nat.lt_of_not_ge
+    intro h
+    have m := Nat.mul_le_mul_left s h
     omega
   let F := 5*(q*v)-p
   have off : p+F=5*(q*v) := by dsimp [F]; omega
