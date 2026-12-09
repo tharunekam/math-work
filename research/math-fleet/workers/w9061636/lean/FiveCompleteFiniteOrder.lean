@@ -1,4 +1,4 @@
-import FreyBranchAlgebra
+import FiveCompleteFreeModule
 import Mathlib.RingTheory.AdicCompletion.Exactness
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Finiteness.Cardinality
