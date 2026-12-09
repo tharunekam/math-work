@@ -43,7 +43,7 @@ assert b"819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 library = run([lake,"env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],formal,"path").stdout.decode().strip()
 env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) for entry in library.split(os.pathsep) if entry])
 invalid = set()
-theorems = {"SierpinskiFamilyObstruction": ["unit_obstruction"], "SierpinskiQuantitativeEscape": ["small_prime_congruent_one","loglog_cap","size_controlled_escape","infinitely_often_loglog_width"]}
+theorems = {"SierpinskiFamilyObstruction": ["unit_obstruction"], "SierpinskiQuantitativeEscape": ["small_prime_congruent_one","loglog_cap","size_controlled_escape","infinitely_often_loglog_width"], "SierpinskiSolvedEscape": ["unbounded_solved_primes","explicit_logarithmic_obstruction"]}
 summary = {}
 for module in theorems:
     name = module + ".lean"
