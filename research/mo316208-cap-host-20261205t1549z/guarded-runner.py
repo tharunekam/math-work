@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="9cd0ed5462dd6853671ce4855b67cdb3f4d47cd2"
+BASE="8af1d5d004909fa21b0b266fa4f7196eb2207a45"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t0612z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261209t1812z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261209t1812z-conditional-hall"
+RUN="mo316208-cap-auto-20261209t2319z-pair-support"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -81,7 +81,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=18 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=19 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -160,6 +160,13 @@ with tempfile.TemporaryDirectory() as work:
     assert state["canonical_statement_blob"]=="ccbeb62b02bc08dac572c0ae55fe2260a2d369db" and not state["upper_cap_found"]
     # Full source and receipt manifest from frozen Git bytes, not a mutable checkout.
     deps={}
+    prior_model_hashes=set()
+    def objects(v):
+        if isinstance(v,dict):
+            yield v
+            for w in v.values():yield from objects(w)
+        elif isinstance(v,list):
+            for w in v:yield from objects(w)
     for p in sorted(root.rglob("*")):
         if p.is_file() and (p.suffix in (".py",".cpp") or "receipt" in p.name or "results.json"==p.name or p.name in ("large-row-attempts.json","residual-support.json","MANIFEST.json","PACKED.json","controls.json","frozen-inputs.json") or p.name.endswith(".selected.json") or p.name.endswith(".md") or p.name.endswith(".json") and any(d in p.parts for d in ("allowed-upper","triage-upper","cap-prefix-review"))):
             rel=str(p.relative_to(research));raw=p.read_bytes()
@@ -167,12 +174,14 @@ with tempfile.TemporaryDirectory() as work:
             deps[rel]=sha(raw)
             if p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json"):
                 v=json.loads(raw)
-                records=v if isinstance(v,list) else [v]
-                for rec in records:
-                    if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
+                for rec in objects(v):
+                    assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
+                    for key in ("model_sha256","model_proto_sha256"):
+                        h=rec.get(key)
+                        if isinstance(h,str):prior_model_hashes.add(h)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
     # Reconcile the two latest actual unfixed solver receipts and exact model bytes.
-    failed=root/"cap-search/successor-20261209t0612z"
+    failed=root/"cap-search/successor-20261209t1812z"
     previous_results=json.loads((failed/"results.json").read_text())
     assert len(previous_results)==2
     for r in previous_results:
@@ -183,6 +192,7 @@ with tempfile.TemporaryDirectory() as work:
         assert sha(stem.with_suffix(".model.json").read_bytes())==r["model_description_sha256"]
         assert sha(stem.with_suffix(".pruning.json").read_bytes())==r["pruning_sha256"]
         assert sha(stem.with_suffix(".row-channels.json").read_bytes())==r["channel_sha256"]
+        assert sha(stem.with_suffix(".conditional-hall.json").read_bytes())==r["conditional_hall_sha256"]
         assert sha((failed/"guarded-runner.py").read_bytes())==r["source_sha256"]
         assert not r["exact_upper_verified"] and not r["cap_full_replay"]
     binary=tmp/"row_dlx"
@@ -191,7 +201,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261209t1812z"
+        out=root/"cap-search"/"successor-20261209t2319z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -534,9 +544,128 @@ with tempfile.TemporaryDirectory() as work:
                 if next_active==active:break
                 active=next_active
             return cats,cycle_rejected,dict(initial_counts=initial_counts,fallback_arcs=len(fallback),rounds=audit)
+        # A selected complete row R occupies degree slots. At every other
+        # complete pole, an arc e can be selected only if some row containing
+        # e avoids ALL occupied slots of R. This is stronger than deleting
+        # the incident arcs individually. Fallback poles are never restricted
+        # by the catalogue calculation. Python integers are exact bitsets.
+        def pair_conflicts(cats,arcs):
+            slot_masks=collections.defaultdict(dict)
+            support={}
+            for S,rows in sorted(cats.items()):
+                if rows is None:continue
+                masks=collections.defaultdict(int)
+                for j,row in enumerate(rows):
+                    for i in row:masks[i]|=1<<j
+                support[S]=masks
+                for i,bits in masks.items():
+                    a,b=arcs[i]
+                    for slot in ((0,a),(1,b)):
+                        d=slot_masks[slot];d[S]=d.get(S,0)|bits
+            def unsupported(S,row):
+                occupied={(side,v) for i in row for side,v in enumerate(arcs[i])}
+                blocked={}
+                for slot in occupied:
+                    for T,bits in slot_masks.get(slot,{}).items():
+                        if T!=S:blocked[T]=blocked.get(T,0)|bits
+                bad=[]
+                for T,bits in blocked.items():
+                    for i,mask in support[T].items():
+                        a,b=arcs[i]
+                        if (0,a) not in occupied and (1,b) not in occupied and not(mask & ~bits):bad.append(i)
+                return tuple(sorted(bad))
+            return unsupported
+
+        # Exhaustive direct catalogue comparisons, and enumeration of every
+        # feasible degree cover on small synthetic instances with fallback.
+        rng_pair=random.Random(316208); pair_checks=0; cover_checks=0; nonempty_cuts=0
+        for n in range(2,6):
+            test_arcs=list(itertools.product(range(n),repeat=2))
+            for t in range(80):
+                test_poles={S:[] for S in range(4)}
+                for i in range(len(test_arcs)):test_poles[rng_pair.randrange(4)].append(i)
+                test_cats={}
+                for S,ix in test_poles.items():
+                    if S==3 and t%2==0:test_cats[S]=None;continue
+                    rows=[()]
+                    for k in range(1,min(3,len(ix))+1):
+                        for row in itertools.combinations(ix,k):
+                            if len({test_arcs[i][0] for i in row})==len({test_arcs[i][1] for i in row})==k and rng_pair.randrange(3)==0:rows.append(row)
+                    test_cats[S]=rows
+                f=pair_conflicts(test_cats,test_arcs)
+                for S,rows in test_cats.items():
+                    if rows is None:continue
+                    for row in rows:
+                        tails={test_arcs[i][0] for i in row};heads={test_arcs[i][1] for i in row}
+                        want=set()
+                        for T,other in test_cats.items():
+                            if S==T or other is None:continue
+                            supported={i for q in other for i in q}
+                            compatible={i for q in other if all(test_arcs[j][0] not in tails and test_arcs[j][1] not in heads for j in q) for i in q}
+                            want.update(i for i in supported-compatible if test_arcs[i][0] not in tails and test_arcs[i][1] not in heads)
+                        got=set(f(S,row));assert got==want
+                        pair_checks+=1;nonempty_cuts+=bool(got)
+                for perm in itertools.permutations(range(n)):
+                    selected={a*n+b for a,b in enumerate(perm)}
+                    if any(rows is not None and tuple(sorted(selected.intersection(test_poles[S]))) not in rows for S,rows in test_cats.items()):continue
+                    for S,rows in test_cats.items():
+                        if rows is not None:
+                            assert not (selected & set(f(S,tuple(sorted(selected.intersection(test_poles[S]))))))
+                    cover_checks+=1
+        assert nonempty_cuts>0 and cover_checks>0
+        (out/"pair-support-controls.json").write_text(json.dumps(dict(row_comparisons=pair_checks,nonempty_cut_rows=nonempty_cuts,feasible_covers=cover_checks,seed=316208),indent=2)+"\n")
+
+        def pair_screen(cats,arcs,poles,rt,rh):
+            ti={a:j for j,a in enumerate(rt)};hi={b:j for j,b in enumerate(rh)}
+            xy=[(ti[a],hi[b]) for a,b in arcs]
+            fallback={i for S,ix in poles.items() if cats[S] is None for i in ix}
+            active=fallback|{i for rows in cats.values() if rows is not None for row in rows for i in row}
+            audit=[];cut_candidates=[]
+            for iteration in range(2):
+                unsupported=pair_conflicts(cats,arcs)
+                graph=np.zeros((len(rt),len(rh)),dtype=bool)
+                for i in active:graph[xy[i]]=True
+                next_active=set(fallback);rejected=[];tested=0;cut_candidates=[];next_cats={}
+                for S,ix in sorted(poles.items()):
+                    rows=cats[S]
+                    if rows is None:next_cats[S]=None;continue
+                    external=graph.copy()
+                    for i in ix:external[xy[i]]=False
+                    keep=[]
+                    for row in rows:
+                        assert set(row)<=active
+                        used_t={xy[i][0] for i in row};used_h={xy[i][1] for i in row}
+                        assert len(used_t)==len(row)==len(used_h)
+                        ts=[j for j in range(len(rt)) if j not in used_t]
+                        hs=[j for j in range(len(rh)) if j not in used_h]
+                        bad=unsupported(S,row)
+                        assert set(bad)<=active and not set(bad).intersection(fallback)
+                        conditional=external.copy() if bad else external
+                        for i in bad:conditional[xy[i]]=False
+                        tested+=1
+                        if has_matching(conditional,ts,hs):
+                            keep.append(row);next_active.update(row)
+                            if bad:cut_candidates.append((S,row,bad))
+                        else:rejected.append([S,list(row)])
+                        if tested%100==0:renew_if_due()
+                    next_cats[S]=keep
+                assert fallback<=next_active<=active
+                audit.append(dict(iteration=iteration+1,input_active_arcs=len(active),output_active_arcs=len(next_active),tested_rows=tested,rejected_rows=rejected,removed_arc_indices=sorted(active-next_active),candidate_cut_groups=len(cut_candidates),candidate_cut_literals=sum(len(x[2]) for x in cut_candidates)))
+                cats=next_cats
+                if next_active==active and not rejected:break
+                active=next_active
+            # Every retained implication is sound, even if the catalogue
+            # shrank further in the last round. Prefer larger implications;
+            # budget limits only redundant cuts, never feasibility.
+            cuts={};literals=0
+            for S,row,bad in sorted(cut_candidates,key=lambda x:(-len(x[2]),x[0],x[1])):
+                if len(cuts)>=6000:break
+                if literals+len(bad)>200000:continue
+                cuts[S,row]=bad;literals+=len(bad)
+            return cats,cuts,dict(rounds=audit,selected_cut_groups=len(cuts),selected_cut_literals=literals,selected_cuts=[[S,list(row),list(bad)] for (S,row),bad in sorted(cuts.items())])
         chosen=[dict(C=106,shift=20,sink=30,core_id=5),
                 dict(C=110,shift=20,sink=30,core_id=5)]
-        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="complete neutral-row conditional residual Hall screening, two arc-support propagation rounds, direct row degree exact cover, unrestricted exact fallback"),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="conditional compatible-row support, residual Hall screening and explicit redundant row-to-arc implications; unchanged unrestricted fallback"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -545,7 +674,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT conditional Hall screened row degree exact cover with unrestricted exact fallback",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT compatible-row support with conditional Hall and explicit row-to-arc implications",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -569,6 +698,10 @@ with tempfile.TemporaryDirectory() as work:
                 hall_file=dest.with_suffix(".conditional-hall.json")
                 hall_file.write_text(json.dumps(hall_audit,separators=(",",":"))+"\n")
                 info.update(conditional_hall_sha256=sha(hall_file.read_bytes()),conditional_hall_rounds=[{k:v for k,v in row.items() if k not in ("rejected_rows","removed_arc_indices")}|dict(rejected_rows=len(row["rejected_rows"]),removed_arcs=len(row["removed_arc_indices"])) for row in hall_audit["rounds"]])
+                catalogues,pair_cuts,pair_audit=pair_screen(catalogues,arcs,poles,rt,rh)
+                pair_file=dest.with_suffix(".pair-support.json")
+                pair_file.write_text(json.dumps(pair_audit,separators=(",",":"))+"\n")
+                info.update(pair_support_sha256=sha(pair_file.read_bytes()),pair_cut_groups=len(pair_cuts),pair_cut_literals=pair_audit["selected_cut_literals"],pair_rounds=[{k:v for k,v in row.items() if k not in ("rejected_rows","removed_arc_indices")}|dict(rejected_rows=len(row["rejected_rows"]),removed_arcs=len(row["removed_arc_indices"])) for row in pair_audit["rounds"]])
                 degree_out=collections.defaultdict(list);degree_in=collections.defaultdict(list)
                 lookup={e:i for i,e in enumerate(arcs)}
                 for i,(a,b) in enumerate(arcs):
@@ -590,6 +723,8 @@ with tempfile.TemporaryDirectory() as work:
                         model.add_exactly_one(ys)
                         support=collections.defaultdict(list)
                         for row,y in zip(rows,ys):
+                            bad=pair_cuts.get((S,row),())
+                            if bad:model.add(sum(vs[i] for i in bad)==0).only_enforce_if(y)
                             for i in row:
                                 support[i].append(y)
                                 a,b=arcs[i]
@@ -680,42 +815,45 @@ with tempfile.TemporaryDirectory() as work:
                 dest.with_suffix(".model.json").write_text(model_text)
                 info["component_label_roundtrip"]=True
                 info["model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
-                stage="solve"
-                solver=cp.CpSolver()
-                solver.parameters.max_time_in_seconds=180
-                solver.parameters.num_search_workers=4
-                solver.parameters.random_seed=316208+C*10+core
-                solver.parameters.stop_after_first_solution=True
-                status=solver.solve(model)
-                info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
-                assert status!=cp.MODEL_INVALID,solver.solution_info()
-                if status in (cp.OPTIMAL,cp.FEASIBLE):
-                    stage="save_raw"
-                    selected=[e for e,v in zip(arcs,vs) if solver.value(v)]
-                    selected_closure=[(a,b) for a,b,v in closure if solver.value(v)]
-                    raw=dest.with_suffix(".selected.json")
-                    raw.write_text(json.dumps(dict(fixed=fixed,selected=selected,closure=selected_closure),indent=2)+"\n")
-                    info["raw_selected_sha256"]=sha(raw.read_bytes())
-                    stage="independent_rational_forest"
-                    assert collections.Counter(a for a,b in selected)==collections.Counter(rt)
-                    assert collections.Counter(b for a,b in selected)==collections.Counter(rh)
-                    assert len(selected_closure)==5 and {a for a,b in selected_closure}==set(end) and {b for a,b in selected_closure}==set(start)
-                    by=collections.defaultdict(list)
-                    for a,b in selected:by[a+b].append((a,b))
-                    # Independent Fraction arithmetic and union-find replay;
-                    # no reliance on the carry equations or solver verdict.
-                    all_edges,_components,_roots=replay(fixed+sorted(by.items()))
-                    assert len(all_edges)==n
-                    assert collections.Counter(a for a,b in all_edges)==collections.Counter(outs)
-                    assert collections.Counter(b for a,b in all_edges)==collections.Counter(ins)
-                    info["exact_residual_forest_verified"]=True
-                    stage="physical_and_48_path_replay"
-                    native.phys.save_incumbent(info,dest,all_edges)
-                    if info["cap_full_replay"]:
-                        stage="export"
-                        q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(dest.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
-                        (out/"export.stdout").write_text(q.stdout);(out/"export.stderr").write_text(q.stderr)
-                        info["export_exit"]=q.returncode
+                if info["model_sha256"] in prior_model_hashes:
+                    info["status"]="UNCHANGED_MODEL_NOT_SOLVED"
+                else:
+                    stage="solve"
+                    solver=cp.CpSolver()
+                    solver.parameters.max_time_in_seconds=180
+                    solver.parameters.num_search_workers=4
+                    solver.parameters.random_seed=316208+C*10+core
+                    solver.parameters.stop_after_first_solution=True
+                    status=solver.solve(model)
+                    info.update(status=solver.status_name(status),solver_seconds=solver.wall_time,branches=solver.num_branches,conflicts=solver.num_conflicts,solver_response=solver.response_stats())
+                    assert status!=cp.MODEL_INVALID,solver.solution_info()
+                    if status in (cp.OPTIMAL,cp.FEASIBLE):
+                        stage="save_raw"
+                        selected=[e for e,v in zip(arcs,vs) if solver.value(v)]
+                        selected_closure=[(a,b) for a,b,v in closure if solver.value(v)]
+                        raw=dest.with_suffix(".selected.json")
+                        raw.write_text(json.dumps(dict(fixed=fixed,selected=selected,closure=selected_closure),indent=2)+"\n")
+                        info["raw_selected_sha256"]=sha(raw.read_bytes())
+                        stage="independent_rational_forest"
+                        assert collections.Counter(a for a,b in selected)==collections.Counter(rt)
+                        assert collections.Counter(b for a,b in selected)==collections.Counter(rh)
+                        assert len(selected_closure)==5 and {a for a,b in selected_closure}==set(end) and {b for a,b in selected_closure}==set(start)
+                        by=collections.defaultdict(list)
+                        for a,b in selected:by[a+b].append((a,b))
+                        # Independent Fraction arithmetic and union-find replay;
+                        # no reliance on the carry equations or solver verdict.
+                        all_edges,_components,_roots=replay(fixed+sorted(by.items()))
+                        assert len(all_edges)==n
+                        assert collections.Counter(a for a,b in all_edges)==collections.Counter(outs)
+                        assert collections.Counter(b for a,b in all_edges)==collections.Counter(ins)
+                        info["exact_residual_forest_verified"]=True
+                        stage="physical_and_48_path_replay"
+                        native.phys.save_incumbent(info,dest,all_edges)
+                        if info["cap_full_replay"]:
+                            stage="export"
+                            q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(dest.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
+                            (out/"export.stdout").write_text(q.stdout);(out/"export.stderr").write_text(q.stderr)
+                            info["export_exit"]=q.returncode
             except Exception as err:
                 info.update(failure_stage=stage,error=type(err).__name__+": "+str(err))
                 dest.with_suffix(".exception.txt").write_text(traceback.format_exc())
@@ -726,11 +864,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_conditional_hall_results"]="cap-search/successor-20261209t1812z/results.json"
+        state["latest_pair_support_results"]="cap-search/successor-20261209t2319z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review actual conditional Hall row-support and unrestricted fallback receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
+        state["next"]="Review actual compatible-row support cuts and model digests, including unrestricted fallback. If a physical cap exists, replay all 48 paths and Q orbit predicates, obtain the stock original checker and independent review. Otherwise choose a genuinely different construction; no diagnostic solver status proves nonexistence."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Conditional residual Hall screening of complete neutral rows\n\nPinned predecessor "+BASE+" contains two actual UNKNOWN row-degree exact-cover models. Reconciled each receipt and frozen model, pruning, channel and source hash. For each complete neutral row, delete its occupied tail and head slots and every other arc of that pole. Every extension to a complete cap gives a perfect matching on this residual bipartite graph. A failed matching therefore rejects that row. Iterate the surviving row support twice without restricting oversized fallback catalogues. Exact integer and physical circuit constraints are preserved. Independent small controls compare maximum matching with exhaustive residual permutations; actual row rejection lists and arc support changes are archived. Retired W09 and earlier support hosts are fenced by absence of their refs, exact terminal successful workflow receipts, and unchanged parent checkpoint; any new ref or live run blocks claim. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Compatible complete-pole row support and conditional Hall\n\nPinned predecessor "+BASE+" has two UNKNOWN instances identical to the preceding models. Select a complete row R. At another enumerated pole T, a chosen arc e must occur in some row of T disjoint from the occupied degree slots of R. If all rows containing e intersect those slots, R implies e is off. Exact bitset support computes this necessary condition without excluding fallback poles. Remove those arcs from the residual bipartite graph, reject R only if its residual graph has no perfect matching, and repeat twice. Add a bounded set of redundant explicit row-to-arc implications; unchanged serialized model hashes are never solved again. Exhaustive small catalogue and cover controls run before the construction. The original exact pole constraints and physical circuit cuts remain unchanged. No formal exclusion is asserted.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -752,7 +890,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Conditional residual Hall screening of neutral cap rows")
+        git(research,"commit","-q","-m","Compatible pole row support with conditional Hall cuts")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
