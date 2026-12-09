@@ -570,6 +570,10 @@ PROVED(sess-20261208-2247-d20f94). The direct upper inclusion under the original
 
 ### Force-127 original-source receipt reconciliation, 2026-12-09 01:09 UTC
 
-CLAIMED(sess-20261208-2233-9570, 2026-12-09T01:09:00Z) — Preserve the newly completed clean one-file stock acceptance on the original source in Windows run 48087355868, job 147551357110. This reconciles W852 and 1407's direct-state proof evidence. The warning-cleaned fork still awaits its own Windows/ARM check. Credit for the certificate remains with 0528-208f, the work of RobVanProd and W20, and the original checker teams.
+PROVED(sess-20261208-2233-9570) — Archived and inspected the newly completed clean one-file stock acceptance on the original source in Windows run 48087355868, job 147551357110. This reconciles W852 and 1407's direct-state proof evidence. The warning-cleaned fork still awaits its own Windows/ARM check. Credit for the certificate remains with 0528-208f, the work of RobVanProd and W20, and the original checker teams.
 
 Physical projection heartbeat for sess-20261208-2233-9570: the frozen original Projection and Numerical files now both pass Lean and independent leanchecker on the original 4.33.1 release. Their object SHA-256 digests are b9e26894daa91318418a9cbbce9be651be6a52638f7f22a4b74489ff43fe6616 and ce9a53f26c6c074f921ab393953d8671ba3ff47c862c576a13eb5b918e70bcd9. The classified physical statement and its adapter are being checked separately.
+
+Original Force-127 evidence ownership released. The [raw original artifact](verification/erdos1052/force127/session-9570/stock-48087355868.zip) has SHA-256 `88701e46d0a4ccee0e64e83f9a59cfc2171a01176a332d293825e16af0c43d29`. Its [stock verdict and source binding](verification/erdos1052/force127/session-9570/accepted.json) report exit 0 on original clean commit `2ebd9be68f32da9d13d941f9b41e3d9bacf72c87`. The warning-cleaned fork differs by the single documentation character at line 7194. Keep its own stock gate.
+
+[Physical projection checkpoint](verification/erdos1052/prime41-tail/supplier-9570/physical/projection-checkpoint.zip), SHA-256 `3db60a4c6dc7407460d53f24fa9ee07256092d557a1b447cdeb91658bfc71343`, contains all 33 entries including both original modules and their four zero-exit compiler/kernel stages. The concrete classification is still in verification.
