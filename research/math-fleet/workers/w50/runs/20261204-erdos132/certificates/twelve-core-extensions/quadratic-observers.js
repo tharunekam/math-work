@@ -49,7 +49,7 @@ function bisectorLines(c){
  }
  return [...out.values()];
 }
-function observerPool(core,total) {
+function observerPool(core,total,allowUncalibrated=false) {
   const metric=core.form||[1,1,1], [A,B,C]=metric, T=4*A*C-B*B;
   const distance=metricDistance(metric);
   const norm=(x,y)=>checked(A*x*x+B*x*y+C*y*y);
@@ -95,7 +95,7 @@ function observerPool(core,total) {
   }
   if(needOld<1){
     const lines=bisectorLines(core);
-    if(pins.length-budget<2||lines.some(l=>l.pairs.length>=pins.length-budget))
+    if(!allowUncalibrated && (pins.length-budget<2||lines.some(l=>l.pairs.length>=pins.length-budget)))
       throw Error('uncalibrated common bisector needs separate grading');
     for(let i=0;i<lines.length;i++)for(let j=0;j<i;j++){
       const a=lines[i],b=lines[j],det=a.a*b.b-b.a*a.b;
@@ -133,7 +133,7 @@ function classify(core,total,maxSize=32) {
   return {old:old.size,pool,candidates:candidates.length,irrational:candidates.filter(p=>p.r!==1).length,
           ...gradeExtensions(pins,candidates,old,total,maxSize,metricDistance(core.form||[1,1,1]))};
 }
-module.exports={classify,observerPool,distance,point,gradeExtensions,metricDistance};
+module.exports={classify,observerPool,distance,point,gradeExtensions,metricDistance,bisectorLines};
 if(require.main===module){
  const fs=require('fs'),path=require('path'),total=Number(process.argv[2]||9);
  const cores=JSON.parse(fs.readFileSync(path.join(__dirname,'triangular-cores.json'),'utf8'));
