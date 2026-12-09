@@ -1,0 +1,39 @@
+{
+  "scope": "Two supporting regular-fiber constancy theorems, not registered OMA.solution and not publication-ready",
+  "run": 48229191254,
+  "job": 148048397770,
+  "artifact": 16313905841,
+  "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/48229191254/artifacts/16313905841",
+  "artifact_sha256": "aa9686525b44bf552e9eb444c367aa09126fb2cabea7d68d9db85ad783348aa5",
+  "archive_integrity_and_source_sha256_locally_recomputed": true,
+  "source_commit": "1661de2110feb7921847fe1e465adcd903e1844c",
+  "source_path": "research/midpoint-rigidity/quartic-regularity/RegularFiberRigidity.lean",
+  "source_blob": "8614e5770f892edaf29a3a2cb36dde5185f75b21",
+  "source_sha256": "a05ec920f25796f3d18ba2680489a7f2f789fdc11de37a8201e3543edf0dc593",
+  "audit_sha256": "c5f31105d87b7893b12a554f4f846efef8c2ebaf0cb3288d8fa6dbbf66a15afc",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "commands": [
+    "export LEAN_PATH=\"$PWD:$(lake env printenv LEAN_PATH)\"",
+    "lean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean",
+    "lean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean",
+    "leanchecker -v RegularFiberRigidity"
+  ],
+  "axioms": {
+    "MidpointRegularFiber.constant_of_regular_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MidpointRegularFiber.constant_of_injective_symbol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit": 0,
+  "completed_at": "2026-12-09T17:30:08.8846676Z",
+  "limitations": "Hosted pinned native compiler and leanchecker replay; not tools/check.sh stock submission. No change to root or descendant publication ownership. Original mathematics and credit unchanged. The original ZIP is independently saved locally; log excerpt and its metadata are archived here."
+}

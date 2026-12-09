@@ -1,0 +1,146 @@
+2026-12-09T17:28:47.0857987Z ##[group]Run set -euo pipefail
+2026-12-09T17:28:47.0858440Z [36;1mset -euo pipefail[0m
+2026-12-09T17:28:47.0858744Z [36;1mmkdir -p results[0m
+2026-12-09T17:28:47.0859061Z [36;1mexec > >(tee results/check.log) 2>&1[0m
+2026-12-09T17:28:47.0859489Z [36;1mtrap 'echo "$?" > "$GITHUB_WORKSPACE/results/exit"' EXIT[0m
+2026-12-09T17:28:47.0859942Z [36;1mtest "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-09T17:28:47.0860387Z [36;1mgit -C evidence rev-parse HEAD[0m
+2026-12-09T17:28:47.0860718Z [36;1mgit -C formal rev-parse HEAD[0m
+2026-12-09T17:28:47.0861230Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-09T17:28:47.0862008Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-09T17:28:47.0862648Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-09T17:28:47.0863117Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-09T17:28:47.0863461Z [36;1mresult="$GITHUB_WORKSPACE/results"[0m
+2026-12-09T17:28:47.0863769Z [36;1mcd formal[0m
+2026-12-09T17:28:47.0864087Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-09T17:28:47.0864459Z [36;1mlean --version[0m
+2026-12-09T17:28:47.0864801Z [36;1mlake exe cache get Mathlib.Analysis.Calculus.MeanValue[0m
+2026-12-09T17:28:47.0865392Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-09T17:28:47.0866314Z [36;1mcp ../evidence/research/midpoint-rigidity/quartic-regularity/RegularFiberRigidity.lean .[0m
+2026-12-09T17:28:47.0866895Z [36;1mcat > AuditRegularFiberRigidity.lean <<'LEAN'[0m
+2026-12-09T17:28:47.0867261Z [36;1mimport RegularFiberRigidity[0m
+2026-12-09T17:28:47.0867551Z [36;1m[0m
+2026-12-09T17:28:47.0867895Z [36;1m/-! Named axiom audit of the two regular-fiber constancy criteria. -/[0m
+2026-12-09T17:28:47.0868305Z [36;1m[0m
+2026-12-09T17:28:47.0868643Z [36;1m#print axioms MidpointRegularFiber.constant_of_regular_value[0m
+2026-12-09T17:28:47.0869153Z [36;1m#print axioms MidpointRegularFiber.constant_of_injective_symbol[0m
+2026-12-09T17:28:47.0869557Z [36;1mLEAN[0m
+2026-12-09T17:28:47.0870043Z [36;1msha256sum RegularFiberRigidity.lean AuditRegularFiberRigidity.lean | tee "$result/sources.sha256"[0m
+2026-12-09T17:28:47.0870725Z [36;1mcp {RegularFiberRigidity,AuditRegularFiberRigidity}.lean "$result"[0m
+2026-12-09T17:28:47.0871240Z [36;1mexport LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"[0m
+2026-12-09T17:28:47.0871603Z [36;1mset -x[0m
+2026-12-09T17:28:47.0872113Z [36;1mlean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean[0m
+2026-12-09T17:28:47.0873144Z [36;1mlean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean | tee "$result/axiom.log"[0m
+2026-12-09T17:28:47.0873741Z [36;1mpython3 - "$result/axiom.log" <<'PY'[0m
+2026-12-09T17:28:47.0874098Z [36;1mimport pathlib, re, sys[0m
+2026-12-09T17:28:47.0874454Z [36;1mreport = pathlib.Path(sys.argv[1]).read_text()[0m
+2026-12-09T17:28:47.0874963Z [36;1mfor theorem in ("constant_of_regular_value", "constant_of_injective_symbol"):[0m
+2026-12-09T17:28:47.0875541Z [36;1m    tag = "'MidpointRegularFiber." + theorem + "' depends on axioms: "[0m
+2026-12-09T17:28:47.0876156Z [36;1m    hit = re.search(re.escape(tag) + r"\[([^\]]*)\]", report)[0m
+2026-12-09T17:28:47.0876723Z [36;1m    assert hit and set(hit[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, report[0m
+2026-12-09T17:28:47.0877209Z [36;1mPY[0m
+2026-12-09T17:28:47.0877495Z [36;1mleanchecker -v RegularFiberRigidity[0m
+2026-12-09T17:28:47.0929312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T17:28:47.0929712Z ##[endgroup]
+2026-12-09T17:28:47.1071528Z 1661de2110feb7921847fe1e465adcd903e1844c
+2026-12-09T17:28:47.1087944Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T17:28:47.1111553Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-09T17:28:47.1249817Z info: downloading installer
+2026-12-09T17:28:47.7852525Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-09T17:28:50.4812959Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-09T17:28:58.0318081Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T17:28:58.0772349Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-09T17:29:28.7736868Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-09T17:29:31.1972154Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-09T17:29:31.4890017Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-09T17:29:31.5027718Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-09T17:29:31.8034061Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-09T17:29:31.8171262Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-09T17:29:32.2126478Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-09T17:29:32.2345705Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-09T17:29:33.0039893Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-09T17:29:33.6295529Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-09T17:29:34.2213972Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-09T17:29:34.2417180Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-09T17:29:34.6314637Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-09T17:29:34.6462173Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-09T17:29:37.3688628Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-09T17:29:37.4097502Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-09T17:29:38.8027207Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-09T17:29:39.5227648Z ✔ [5/27] Built Cache.Cli (421ms)
+2026-12-09T17:29:39.6209669Z ✔ [6/27] Built Cache.Lean (512ms)
+2026-12-09T17:29:39.6241224Z ✔ [7/27] Built Cache.Cli:c.o (176ms)
+2026-12-09T17:29:39.8209895Z ✔ [8/27] Built Cache.Infra (557ms)
+2026-12-09T17:29:39.8214494Z ✔ [9/27] Built Cache.Lean:c.o (232ms)
+2026-12-09T17:29:40.0213517Z ✔ [10/27] Built Cache.Infra:c.o (236ms)
+2026-12-09T17:29:40.2257358Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.0s)
+2026-12-09T17:29:41.5277564Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.3s)
+2026-12-09T17:29:41.7280014Z ✔ [13/27] Built Cache.IO (1.5s)
+2026-12-09T17:29:42.5327346Z ✔ [14/27] Built Cache.Hashing (839ms)
+2026-12-09T17:29:43.0302442Z ✔ [15/27] Built Cache.Hashing:c.o (446ms)
+2026-12-09T17:29:43.4307582Z ✔ [16/27] Built Cache.IO:c.o (1.7s)
+2026-12-09T17:29:44.6337831Z ✔ [17/27] Built Cache.Requests (2.1s)
+2026-12-09T17:29:45.3327119Z ✔ [18/27] Built Cache.Marker (613ms)
+2026-12-09T17:29:45.4328859Z ✔ [19/27] Built Cache.Marker:c.o (164ms)
+2026-12-09T17:29:46.0337725Z ✔ [20/27] Built Cache.Query (783ms)
+2026-12-09T17:29:46.3324651Z ✔ [21/27] Built Cache.Query:c.o (294ms)
+2026-12-09T17:29:46.8391252Z ✔ [22/27] Built Cache.Warning (807ms)
+2026-12-09T17:29:47.1396120Z ✔ [23/27] Built Cache.Warning:c.o (255ms)
+2026-12-09T17:29:47.7402006Z ✔ [24/27] Built Cache.Requests:c.o (3.0s)
+2026-12-09T17:29:48.1407096Z ✔ [25/27] Built Cache.Main (1.2s)
+2026-12-09T17:29:49.0417847Z ✔ [26/27] Built Cache.Main:c.o (939ms)
+2026-12-09T17:29:49.8431164Z ✔ [27/27] Built cache:exe (787ms)
+2026-12-09T17:29:52.6551866Z Current branch: HEAD
+2026-12-09T17:29:52.6552469Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-09T17:29:52.6554048Z Attempting to download 2048 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-09T17:29:53.7587644Z 
+2026-12-09T17:29:53.8636949Z Downloaded: 1 file(s) [attempted 1/2048 = 0%, 27 KB/s], Decompressed: 0
+2026-12-09T17:29:53.9610224Z Downloaded: 141 file(s) [attempted 141/2048 = 6%, 1034 KB/s], Decompressed: 13
+2026-12-09T17:29:54.0617758Z Downloaded: 328 file(s) [attempted 328/2048 = 16%, 734 KB/s], Decompressed: 13
+2026-12-09T17:29:54.1624945Z Downloaded: 510 file(s) [attempted 510/2048 = 24%, 4679 KB/s], Decompressed: 61
+2026-12-09T17:29:54.2684146Z Downloaded: 689 file(s) [attempted 689/2048 = 33%, 2385 KB/s], Decompressed: 61
+2026-12-09T17:29:54.3743488Z Downloaded: 808 file(s) [attempted 808/2048 = 39%, 594 KB/s], Decompressed: 61
+2026-12-09T17:29:54.4835921Z Downloaded: 972 file(s) [attempted 972/2048 = 47%, 2350 KB/s], Decompressed: 61
+2026-12-09T17:29:54.5929284Z Downloaded: 1130 file(s) [attempted 1130/2048 = 55%, 3026 KB/s], Decompressed: 61
+2026-12-09T17:29:54.6981354Z Downloaded: 1282 file(s) [attempted 1282/2048 = 62%, 4860 KB/s], Decompressed: 61
+2026-12-09T17:29:54.8048016Z Downloaded: 1456 file(s) [attempted 1456/2048 = 71%, 5362 KB/s], Decompressed: 61
+2026-12-09T17:29:54.9052676Z Downloaded: 1639 file(s) [attempted 1639/2048 = 80%, 457 KB/s], Decompressed: 61
+2026-12-09T17:29:55.0182871Z Downloaded: 1836 file(s) [attempted 1836/2048 = 89%, 309 KB/s], Decompressed: 61
+2026-12-09T17:29:55.1038628Z Downloaded: 2020 file(s) [attempted 2020/2048 = 98%, 10048 KB/s], Decompressed: 61
+2026-12-09T17:29:55.1040094Z Downloaded: 2048 file(s) [attempted 2048/2048 = 100%, 10048 KB/s], Decompressed: 61
+2026-12-09T17:30:00.6717216Z Decompressed 2048 file(s)
+2026-12-09T17:30:00.6717750Z Already decompressed 2048 file(s)
+2026-12-09T17:30:00.7516086Z a05ec920f25796f3d18ba2680489a7f2f789fdc11de37a8201e3543edf0dc593  RegularFiberRigidity.lean
+2026-12-09T17:30:00.7516902Z c5f31105d87b7893b12a554f4f846efef8c2ebaf0cb3288d8fa6dbbf66a15afc  AuditRegularFiberRigidity.lean
+2026-12-09T17:30:01.4065422Z + lean -j1 -DElab.async=false -DwarningAsError=true -o RegularFiberRigidity.olean RegularFiberRigidity.lean
+2026-12-09T17:30:03.2958358Z + lean -j1 -DElab.async=false -DwarningAsError=true AuditRegularFiberRigidity.lean
+2026-12-09T17:30:03.2959650Z + tee /home/runner/work/math-work/math-work/results/axiom.log
+2026-12-09T17:30:04.9714585Z 'MidpointRegularFiber.constant_of_regular_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T17:30:04.9715997Z 'MidpointRegularFiber.constant_of_injective_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T17:30:05.0759724Z + python3 - /home/runner/work/math-work/math-work/results/axiom.log
+2026-12-09T17:30:05.1033065Z + leanchecker -v RegularFiberRigidity
+2026-12-09T17:30:08.8794727Z replaying RegularFiberRigidity
+2026-12-09T17:30:08.8846676Z + echo 0
+2026-12-09T17:30:08.8943536Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T17:30:08.8943953Z with:
+2026-12-09T17:30:08.8944295Z   name: midpoint-regular-fiber-1661de2110feb7921847fe1e465adcd903e1844c-1
+2026-12-09T17:30:08.8944701Z   path: results/
+2026-12-09T17:30:08.8944934Z   if-no-files-found: error
+2026-12-09T17:30:08.8945190Z   compression-level: 6
+2026-12-09T17:30:08.8945430Z   overwrite: false
+2026-12-09T17:30:08.8945874Z   include-hidden-files: false
+2026-12-09T17:30:08.8946135Z ##[endgroup]
+2026-12-09T17:30:09.0744591Z (node:3137) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T17:30:09.0745482Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T17:30:09.0804523Z With the provided path, there will be 6 files uploaded
+2026-12-09T17:30:09.0810677Z Artifact name is valid!
+2026-12-09T17:30:09.0811449Z Root directory input is valid!
+2026-12-09T17:30:09.5431715Z Beginning upload of artifact content to blob storage
+2026-12-09T17:30:09.5725770Z (node:3137) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T17:30:09.6844251Z Uploaded bytes 4012
+2026-12-09T17:30:09.7208920Z Finished uploading artifact content to blob storage!
+2026-12-09T17:30:09.7209889Z SHA256 digest of uploaded artifact zip is aa9686525b44bf552e9eb444c367aa09126fb2cabea7d68d9db85ad783348aa5
+2026-12-09T17:30:09.7211087Z Finalizing artifact upload
+2026-12-09T17:30:10.1426843Z Artifact midpoint-regular-fiber-1661de2110feb7921847fe1e465adcd903e1844c-1.zip successfully finalized. Artifact ID 16313905841
+2026-12-09T17:30:10.1428487Z Artifact midpoint-regular-fiber-1661de2110feb7921847fe1e465adcd903e1844c-1 has been successfully uploaded! Final size is 4012 bytes. Artifact ID is 16313905841
+2026-12-09T17:30:10.1433968Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48229191254/artifacts/16313905841
