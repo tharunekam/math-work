@@ -1,0 +1,77 @@
+{
+  "source_sha256": "27ad426a823434d7a4af3b62b324193d6729c0766a2b6d36e2d1f5da294a4493",
+  "canonical_main": "56d4f33ca5310691fb9d46b5f901717d4a4bc014",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "typecheck_scope": "Supplementary exact exported-parent-proposition check. The full registered ancestor files are reserved for the unmodified stock gate.",
+  "official_parent_git_blob": "f7e1afa1db209db34aa8dbc480226de513d3d223",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "OMAReductions/R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1.olean",
+        "OMAReductions/R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 11.8,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1"
+      ],
+      "exit_code": 0,
+      "seconds": 6.81,
+      "stdout": "replaying OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditReduction.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.13,
+      "stdout": "'OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "official_lint": {
+    "file": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.lean",
+    "type": "reduction",
+    "problem": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1",
+    "hypotheses": [
+      "\u2200 N k\u2080 a : \u2115, \u2200 S : Finset \u2115, 0 < N \u2192 1 \u2264 k\u2080 \u2192 k\u2080 \u2264 a + 1 \u2192 1 \u2264 S.card \u2192\n    (2 ^ a + 1) * (\u220f p \u2208 S, (1 + p)) = 2 ^ (a + 1 - k\u2080) * N * \u220f p \u2208 S, p \u2192\n    a + 1 \u2264 2 ^ S.card * (S.card.log2 + N.log2 + 3)",
+      "\u2200 q k k\u2080 j : \u2115, \u2200 T : Finset \u2115, q.Prime \u2192 q \u2260 2 \u2192 2 \u2264 k \u2192 q ^ k \u2260 9 \u2192\n    q ^ k \u2209 ({27, 81, 19321, 39601} : Finset \u2115) \u2192\n    T.Nonempty \u2192 (\u2200 p \u2208 T, p.Prime \u2227 p \u2260 2 \u2227 p \u2260 q) \u2192\n    (ordCompl[2] (1 + q ^ k)).primeFactors.erase q \u2286 T \u2192\n    (\u2200 p \u2208 T, (ordCompl[2] (1 + p)).primeFactors.erase q \u2286 T) \u2192\n    2 \u2264 k\u2080 \u2192 1 \u2264 j \u2192 2 ^ (k\u2080 - 1) < q ^ j \u2192\n    q ^ j * ((1 + q ^ k) * \u220f p \u2208 T, (1 + p)) = 2 ^ k\u2080 * q ^ k * \u220f p \u2208 T, p \u2192\n    (q : \u211a) ^ j / (2 : \u211a) ^ (k\u2080 - 1) \u2264\n      ((2048 : \u211a) / 2047) *\n        (\u220f m \u2208 (({3, 7, 31, 127} : Finset \u2115).filter fun m => m \u2260 q \u2227 m \u2209 T),\n          (((m : \u211a) + 1) / ((m : \u211a) - 1))) *\n        min (((q : \u211a) / ((q : \u211a) - 1)) ^ j)\n          (if q % 3 = 2 \u2227 5 \u2264 q then (((2 * (q : \u211a)) / (2 * (q : \u211a) - 1)) ^ j)\n           else if q % 3 = 1 \u2227 7 \u2264 q \u2227 2 \u2264 j then\n             ((q : \u211a) / ((q : \u211a) - 1)) * ((4 * (q : \u211a)) / (4 * (q : \u211a) - 1)) *\n               ((((min (32 * q - 1) (2 * q ^ 2 - 1) : \u2115) : \u211a) + 1) /\n                 (((min (32 * q - 1) (2 * q ^ 2 - 1) : \u2115) : \u211a) - 1)) ^ (j - 2)\n           else \u220f t \u2208 Finset.Icc 1 j, ((q : \u211a) ^ t / ((q : \u211a) ^ t - 2))) \u2192\n    let admissible (a : \u2115) (S' : Finset \u2115) : Prop :=\n      1 \u2264 S'.card \u2227 S'.card \u2264 a + 1 - k\u2080 \u2227\n        (\u2200 p \u2208 S', p.Prime \u2227 p \u2260 2 \u2227 p \u2260 q \u2227 p \u2209 T) \u2227\n        2 ^ a + 1 \u2223 \u220f p \u2208 S', p \u2227 q ^ j \u2223 \u220f p \u2208 S', (1 + p) \u2227\n        (2 ^ a + 1) * (\u220f p \u2208 S', (1 + p)) = 2 ^ (a + 1 - k\u2080) * q ^ j * \u220f p \u2208 S', p\n    \u2203 C : \u2115, \u2200 a : \u2115,\n      (5 \u2264 a \u2227 k\u2080 \u2264 a \u2227 \u00ac q \u2223 2 ^ a + 1 \u2227 Squarefree (2 ^ a + 1) \u2227\n      (\u2200 r \u2208 T, \u00ac r \u2223 2 ^ a + 1)) \u2192\n      (\u2203 S' : Finset \u2115, admissible a S') \u2192\n      \u2203 S' : Finset \u2115, admissible a S' \u2227 (S'.card + 1) * 2 ^ S'.card \u2264 C * (a + 1)"
+    ],
+    "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4_H1_R1.main",
+    "imports": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4",
+    "errors": [],
+    "target": "OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R4.H1",
+    "prerequisite": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean",
+    "needsReduction": "Erdos1052.erdos_1052.R2.H2.R1.H2.R4"
+  },
+  "verdict": "supplementary pass"
+}
