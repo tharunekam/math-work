@@ -11,6 +11,26 @@ set_option maxHeartbeats 0 in
 private theorem every_catalogue_model_colored :
     catalogue.toList.all coloredModels.contains=true := by decide +kernel
 
+theorem catalogue_packed_entry {idx : Nat} {masks : List Nat}
+    (present : catalogue[idx]?=some masks) :
+    ∃ k code, k≤13 ∧ E19Packed.good k (masks,code)=true := by
+  have member : masks∈catalogue.toList := Array.mem_toList_iff.mpr (Array.mem_of_getElem? present)
+  have found := List.contains_iff_mem.mp
+    (List.all_eq_true.mp every_catalogue_model_colored masks member)
+  obtain ten|eleven := List.mem_append.mp found
+  · obtain ⟨t,ht,rfl⟩:=List.mem_map.mp ten
+    exact ⟨10,t.2.1,by decide,(data_for_each (List.all_eq_true.mp all10 t ht)).1⟩
+  · obtain ⟨t,ht,rfl⟩:=List.mem_map.mp eleven
+    exact ⟨11,t.2.1,by decide,(data_for_each (List.all_eq_true.mp all11 t ht)).1⟩
+
+private theorem eight_rows_in_every_model :
+    catalogue.toList.all (fun masks => masks.length==8)=true := by decide +kernel
+
+theorem catalogue_model_length {idx : Nat} {masks : List Nat}
+    (present : catalogue[idx]?=some masks) : masks.length=8 := by
+  have member:=Array.mem_toList_iff.mpr (Array.mem_of_getElem? present)
+  exact beq_iff_eq.mp (List.all_eq_true.mp eight_rows_in_every_model masks member)
+
 /-- From the executable census index one obtains an actual optimal coloring
 function on the representative, including every two-point completion line. -/
 theorem optimal_representative {idx : Nat} {masks : List Nat}
