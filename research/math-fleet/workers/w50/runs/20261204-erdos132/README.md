@@ -1,6 +1,16 @@
 # Erdős 132, worker W50
 
-The upstream declaration OMA.S_erdos_132.main asks for at least two rare distances in every planar set with at least five sites and for divergence of the minimum rare-distance count. A length is rare when its unordered-pair multiplicity is between one and the size of the set. Both unrestricted assertions remain open here. No submission or prize claim has been made.
+## Current proof status
+
+The asymptotic conjunct of `OMA.S_erdos_132.main` has two independent Lean proofs against the exact upstream definitions. The unrestricted finite conjecture remains open. The [stock Lean 4.33.1 receipt](checks/power-rate-stock/verified-native-receipt.json) identifies both proofs, the eight compiled modules and their axiom reports.
+
+The finite conjecture holds for orders five through sixteen in the ordinary mathematics. The seven-site child was merged in [upstream PR #36282](https://github.com/lefttosolve2/open-math-agents/pull/36282). Among sets with at most eight distances, a possible finite counterexample now has order 17, 18, 19 or 20, with no four collinear sites and no five concyclic sites. See the [twenty-one-site reduction](geometry/sparse-shell/twenty-one-sites.md) and the [five-concyclic case](geometry/five-six-algebraic/FIVE-CIRCLE-EIGHT-DISTANCE-COMPLETE.md). Finite-field and classification arguments have their own native or ordinary proof records. They do not yet constitute a Lean proof of the finite root.
+
+For the active finite search, every counterexample contains [a four-site kite](geometry/two-apex-bisector/necessary-kite.md). The [thirteen- and twenty-site rank reduction](geometry/sparse-shell/universal-thirteen-and-twenty-rank.md) holds without sparsity assumptions. A separate [eighteen- and nineteen-site reduction](geometry/sparse-shell/eighteen-nineteen-rank.md) applies to the sparse residual. The worker's [state](../../STATE.json) records newer checkpoints and current ownership.
+
+## Earlier research record
+
+The dated research below describes the results available when the corresponding work was written.
 
 ## Exact finite and geometric Lean results
 
