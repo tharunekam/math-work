@@ -16,7 +16,7 @@ function fullGramRows(W,order){
   }if(v.some(x=>x!==0))rows.push(v);
  }return {rows,mon:[...mon.keys()]};
 }
-function rowCone(rows){
+function rowCone(rows,maxProducts=30000){
  const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
  const norm=r=>{let g=0n;for(const x of r){g=gcd(x,g);if(g===1n)break;}if(g>1n)for(let j=0;j<r.length;j++)r[j]/=g;return r;};
  const bad=r=>!r.some(x=>x>0n)||!r.some(x=>x<0n);
@@ -31,7 +31,7 @@ function rowCone(rows){
  while(dims--&&facets.length){
   const n=facets[0].length;let col=0,score=Infinity;
   for(let k=0;k<n;k++){const P=facets.filter(r=>r[k]>0n).length,N=facets.filter(r=>r[k]<0n).length;if(P*N<score){col=k;score=P*N;}}
-  if(score>30000)return {ok:true,free:free.length,relaxed:true};
+  if(score>maxProducts)return {ok:true,free:free.length,relaxed:true};
   const top=facets.filter(r=>r[col]>0n),low=facets.filter(r=>r[col]<0n),out=new Map();
   function put(v){const r=norm(v.filter((_,k)=>k!==col));if(!r.some(x=>x>0n))return false;if(r.some(x=>x<0n))out.set(r.join(','),r);return true;}
   for(const r of facets)if(!r[col]&&!put(r))return {ok:false,rule:'cone'};
