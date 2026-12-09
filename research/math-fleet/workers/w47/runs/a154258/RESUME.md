@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## E19 imported dependency recovery and Sun rank replay
+
+E19 clean stock run 48244923753 ended with imported-dependency build faults after its two 1200-second build phases. The original two source files remain pinned at 9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff. The complete native log, parent verdict, official pre/post snapshots and a source-preserving seven-module prebuild recovery are archived under `publication/erdos19-six-line-child/native-48244923753/`. At 12:25 UTC the four W843 leaves and E19 reducer retained their original signed priorities, with both earliest PR maps empty as of 12:15 UTC. The E19 child remains absent from the signed snapshot.
+
+Sun rank replay 48301543919 is running with all twelve source hashes authenticated and forty-four requested reports. The previous pass accepted eight modules and nineteen reports. Three proof-body repairs remove eight tactic-sequencing lint errors and prove the prime-divides-24 contradiction using prime factor divisibility. The six unchanged OffsetGcd reports now follow the repaired composite dependency.
+
+
 ## Sun full native replay and scoped queue retirement
 
 The source-authenticated Windows replay 48299858886 is running as job 148288937517. All 365 input guards, the three-run retirement step and numeric certificate replays succeeded. Exact run readbacks confirm the authorized queued pilots 48273337466, 48280095163 and 48281428475 were cancelled at 12:17 UTC. Complete 352-module theorem compilation remains pending. The exact retirement readback is archived under `shift-collisions/minimum-modulus/native-48296090170/retirement-readback.json`.
