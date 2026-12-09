@@ -55,8 +55,8 @@ theorem reciprocal_curve_function_equiv
       simpa only [map_sub, map_zero] using zero
     have polynomial := congrArg QuadraticAlgebra.re relation
     exact X_sub_C_ne_zero r (by simpa [xcoord, scalar] using polynomial)
-  have scaleA : c A ≠ 0 := c.injective.ne nonzeroA
-  have scaleB : c B ≠ 0 := c.injective.ne nonzeroB
+  have scaleA : c A ≠ 0 := by simpa only [map_zero] using c.injective.ne nonzeroA
+  have scaleB : c B ≠ 0 := by simpa only [map_zero] using c.injective.ne nonzeroB
   have originalX : U = c r + c A / X := by
     dsimp only [X]
     field_simp [denominator, scaleA]
