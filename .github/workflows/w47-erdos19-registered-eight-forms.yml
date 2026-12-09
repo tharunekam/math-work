@@ -1,0 +1,80 @@
+name: Verify physical completeness of the registered eight-line census
+on:
+  push:
+    branches: [verification/w47-erdos19-registered-eight-forms]
+    paths: ['.github/workflows/w47-erdos19-registered-eight-forms.yml']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: macos-15
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: efd012dbb4e7da827461dbc5027829910dde8173
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightRegisteredForms.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightObservedStep.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightBaseCoverage.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightBundle.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightNormalizedStep.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightMarkings.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightCatalogue.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/EightFiniteForms.lean
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/check-native-marked-orbits.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8d9a95eff62fea137dcebf6e46c5af4256911de2
+          path: prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenCost.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenUnique.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenInput.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenSelection.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenDegrees.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenObserved.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenColumns.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenEnumerate.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenPromotion.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenPrivateSites.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenGeometry.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/ExactPartition.lean
+      - name: Install the hash-checked upstream Lean compiler
+        run: |
+          set -euo pipefail
+          mkdir -p work results
+          test "$(uname -m)" = arm64
+          test "$(git -C proof rev-parse HEAD)" = 'efd012dbb4e7da827461dbc5027829910dde8173'
+          test "$(git -C prior rev-parse HEAD)" = '8d9a95eff62fea137dcebf6e46c5af4256911de2'
+          echo 'efd012dbb4e7da827461dbc5027829910dde8173  W47 physical coverage' > results/source-commits.txt
+          echo '8d9a95eff62fea137dcebf6e46c5af4256911de2  pre-existing six-clique prerequisites' >> results/source-commits.txt
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check | tee results/lean-archive.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Prove every actual registered full-support geometry enters the exact enumerator
+        run: |
+          set -euo pipefail
+          cp proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/*.lean work/
+          cp prior/research/math-fleet/workers/w9061633/research/rank-seven/*.lean work/
+          cd work
+          shasum -a 256 *.lean > ../results/module-hashes.txt
+          export LEAN_PATH="$PWD"
+          python3 -I ../proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/check-native-marked-orbits.py EightRegisteredForms
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: E19-registered-eight-physical-coverage
+          path: results/
+          retention-days: 30
