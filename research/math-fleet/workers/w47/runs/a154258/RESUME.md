@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Complete six-term residue and common-divisor kernel acceptance
+
+Native Windows run 48304110565 accepted all twelve modules and all forty-four requested theorem reports with the exact Lean 4.33.1 and Mathlib pins. CompositeRankClasses, SixPrimeRank, UnboundedOddSix, ModularOddSix and OffsetGcd all completed successfully. The immutable source is eb2cb57d2fac0d8593746ce55493a650b1553fb9. Full original stdout, thirteen native JSON receipts and the artifact digest are archived under maximum-common-prime/native-48304110565.
+
+Ten-factor run 48304873585 authenticated every input and completed both independent numerical replays. Its preflight compared the old TenFactorData source hash with the new bounds-proof source hash. The baselines now record the actual authenticated profile and partition proof source hashes. Every numerical result and all generated profile bytes agree. The Lean compiler was skipped in this run. Full logs and the previous native artifact’s exact receipts and compiled manifest are preserved. The full closure is being replayed after the metadata correction.
+
+
 ## Full ten-factor replay after bounded-memory proof repair
 
 Run 48304873585 checks the complete 352-module dependency closure and all 7,766 requested axiom reports. The exact source is 8680087f3cd7384ca54dbc34d72bf938cedbd47a and the workflow is a4ce563bdf363b8b4cf7cc4dca7d4f8ecdd667ec. The single-traversal profile bound retains every original data definition. Both generic capture instance repairs are included. Native authentication covers all 363 source and numerical inputs. The previous exact artifact is hash-verified and preserved with its complete receipts and compiled checkpoints.
