@@ -79,8 +79,8 @@ theorem overring_valuation_subring_eq
       exact outside
     rw [HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
     change q.valuation L (algebraMap R L a * (algebraMap R L b)⁻¹) ≤ 1
-    rw [← IsScalarTower.algebraMap_apply R S L a,
-      ← IsScalarTower.algebraMap_apply R S L b,
+    rw [IsScalarTower.algebraMap_apply R S L a,
+      IsScalarTower.algebraMap_apply R S L b,
       map_mul, map_inv₀, q.valuation_eq_one_iff_notMem.mpr outside_image,
       inv_one, mul_one]
     exact q.valuation_le_one (algebraMap R S a)

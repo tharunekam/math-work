@@ -42,7 +42,7 @@ theorem overring_prime_exists_of_regular
     apply RingHom.ext
     intro r
     apply Subtype.ext
-    exact IsScalarTower.algebraMap_apply R S L r
+    exact (IsScalarTower.algebraMap_apply R S L r).symm
   let M := (IsLocalRing.maximalIdeal O).comap intoLocal
   have prime : M.IsPrime := Ideal.IsPrime.comap intoLocal
   have contraction : M.under R = p.asIdeal := by
@@ -53,7 +53,7 @@ theorem overring_prime_exists_of_regular
   have injective : Function.Injective (algebraMap R S) := by
     intro a b equal
     apply IsFractionRing.injective R L
-    simpa only [IsScalarTower.algebraMap_apply] using
+    simpa only [← IsScalarTower.algebraMap_apply R S L] using
       congrArg (algebraMap S L) equal
   have nonzero : M ≠ ⊥ := by
     intro zero
