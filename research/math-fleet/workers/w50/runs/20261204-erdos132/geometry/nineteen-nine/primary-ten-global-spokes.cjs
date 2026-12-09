@@ -42,7 +42,7 @@ function solve(i,H,cat,geometric=false){
  });
  if(dom.some(d=>!d.length))return {nodes:0,models:0};
  const start=dom.reduce((best,d,j)=>d.length<dom[best].length?j:best,0);
- const order=bits(T[start]),plans=[];
+ const order=bits(T[start]).slice(),plans=[];
  let cur=T[start];
  while(cur!==1023){
   const remaining=bits(1023^cur);
