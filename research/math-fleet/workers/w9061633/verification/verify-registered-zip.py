@@ -2,6 +2,7 @@
 from pathlib import Path, PurePosixPath
 import hashlib
 import json
+import re
 import sys
 import zipfile
 
@@ -38,13 +39,21 @@ for kind,path in targets.items():
     command=body(kind+'-command.txt').strip()
     verdict=json.loads(body(kind+'-verdict.json'))
     assert path==verdict['file'] and path in command and 'tools/check.sh' in command
+    log=verdict.get('log','')
+    audited=None
+    warnings=[line for line in log.splitlines() if re.search(r'(^|:\s*)warning:',line,re.I)]
     if verdict.get('verdict')=='accepted':
         assert not verdict['errors'] and verdict['ok'] and exitcode==0
         if kind=='h1':assert verdict['theorem']=='OMA.solution'
-        assert not any(x not in {'propext','Quot.sound','Classical.choice'} for x in verdict.get('axioms',[]))
+        theorem=re.escape("'"+verdict['theorem']+"'")
+        match=re.search(theorem+r'\s+depends on axioms:\s*\[([^\]]*)\]',log,re.S)
+        if match:audited=[a.strip() for a in match.group(1).split(',') if a.strip()]
+        elif re.search(theorem+r'\s+does not depend on any axioms',log):audited=[]
+        else:raise ValueError('The original positive verdict omitted its expected theorem axiom report')
+        assert all(x in {'propext','Quot.sound','Classical.choice'} for x in audited)
     reports[kind]={'path':path,'git_blob':expected[kind],'source_sha256':src_hash(path),
         'verdict':verdict['verdict'],'exit':exitcode,'command':command,'errors':verdict.get('errors'),
-        'warnings':verdict.get('warnings',[]),'axioms':verdict.get('axioms',[]),
+        'warnings':warnings,'axioms':audited,
         'verdict_bytes_sha256':members[kind+'-verdict.json']['sha256']}
 result={'run':48188881113,'job':147911151848,'upstream_base':'55f5d163be18107c4473a4d5dcba3cb6179c567a',
         'fork_head':'a522ff42a4c551a5a84be3eccc67b3a73285dc6e','sha256':expected_digest,
