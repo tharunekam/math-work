@@ -38,6 +38,10 @@ jobs:
             architecture: aarch64
             release: lean-4.33.1-linux_aarch64
             sha256: f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07
+          - runner: macos-26
+            architecture: arm64
+            release: lean-4.33.1-darwin_aarch64
+            sha256: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     env:
@@ -73,6 +77,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Prepare the native macOS compiler utilities
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install bash coreutils gnu-tar zstd
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix gnu-tar)/libexec/gnubin" >> "$GITHUB_PATH"
       - name: Install the checksum-verified stock compiler
         id: compiler
         shell: bash
