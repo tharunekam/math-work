@@ -213,7 +213,7 @@ function projectedSevenSix(N,pins){
    const sites=[...bank.values()];let max=0,nodes=0;
    function expand(chosen,next,used){
      nodes++;max=Math.max(max,chosen.length);
-     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&max<target;i++){
+     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&max<9;i++){
        const x=next[i],needed=[...used,...x.colors];for(const y of chosen){const a=d(x.point,y.point);if(!old.includes(a))needed.push(a)}
        const colors=[...new Set(needed)];if(colors.length<=2)expand([...chosen,x],next.slice(i+1),colors);
      }
