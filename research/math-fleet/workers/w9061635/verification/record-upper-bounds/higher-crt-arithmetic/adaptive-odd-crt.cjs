@@ -5,9 +5,12 @@
  * Every recursive branch records all preceding larger primes as absent.
  */
 function makeAdaptivePrefixSearch(level, upper, earlyCount, onlySize = 0, targetRoots = 1000000,
-    patternStart = 0, patternStop = Infinity) {
-  const top = BigInt(upper);
+    patternStart = 0, patternStop = Infinity, checkedUpper = upper) {
+  const catalogTop = BigInt(upper);
+  const top = BigInt(checkedUpper);
+  if (top < 0n || top > catalogTop) throw new Error("invalid checked upper bound");
   const cap = top * (top + 1n);
+  const catalogCap = catalogTop * (catalogTop + 1n);
   const primeNumbers = [];
   for (let candidate = 2; candidate <= 40000; candidate++) {
     let prime = true;
@@ -38,7 +41,7 @@ function makeAdaptivePrefixSearch(level, upper, earlyCount, onlySize = 0, target
     const missing = Math.max(0, level - size);
     const tailFloor = minima[end][missing];
     if (tailFloor === undefined) throw new Error("insufficient initial prime table");
-    const bound = cap / tailFloor;
+    const bound = catalogCap / tailFloor;
     function fill(start, count, product, mask) {
       if (count === 0) {
         if (patternStart <= totalPatterns && totalPatterns < patternStop) {
@@ -94,9 +97,9 @@ function makeAdaptivePrefixSearch(level, upper, earlyCount, onlySize = 0, target
       throw new Error("requested range is outside the retained pattern interval");
     }
     const result = {
-      level, upper: String(top), first_prime_count: earlyCount, targetRoots, crt_mode: "odd-prime modulus",
+      level, upper: String(top), pattern_upper: String(catalogTop), first_prime_count: earlyCount, targetRoots, crt_mode: "odd-prime modulus",
       total_patterns: totalPatterns, start, stop: boundedStop,
-      refined_nodes: 0, leaves: 0, halfEntries: 0, unfiltered: 0, exactPatterns: 0,
+      refined_nodes: 0, product_pruned_nodes: 0, leaves: 0, halfEntries: 0, unfiltered: 0, exactPatterns: 0,
       earlyDivisions: 0, residualTests: 0, potential: [], unresolved: []
     };
     function visit(selected, omitted, modulus, cutoff, originalIndex) {
@@ -107,7 +110,10 @@ function makeAdaptivePrefixSearch(level, upper, earlyCount, onlySize = 0, target
         result.unresolved.push({ originalIndex, kind: "prime-table-bound", cutoff, size });
         return;
       }
-      if (modulus * floor > cap) return;
+      if (modulus * floor > cap) {
+        result.product_pruned_nodes++;
+        return;
+      }
       if (missing > 0 && (1n << BigInt(size)) * top > BigInt(targetRoots) * modulus) {
         result.refined_nodes++;
         let closed = false;
@@ -228,9 +234,9 @@ function makeAdaptivePrefixSearch(level, upper, earlyCount, onlySize = 0, target
 }
 
 if (require.main === module) {
-  const [level, upper, cutoff, size = "0", start = "0", stop, threshold = "1000000"] = process.argv.slice(2);
+  const [level, upper, cutoff, size = "0", start = "0", stop, threshold = "1000000", checkedUpper = upper] = process.argv.slice(2);
   const search = makeAdaptivePrefixSearch(Number(level), upper, Number(cutoff), Number(size), Number(threshold),
-    Number(start), stop === undefined ? Infinity : Number(stop));
+    Number(start), stop === undefined ? Infinity : Number(stop), checkedUpper);
   console.log(JSON.stringify(search.run(Number(start), stop === undefined ? search.totalPatterns : Number(stop)), null, 2));
 }
 module.exports = { makeAdaptivePrefixSearch };
