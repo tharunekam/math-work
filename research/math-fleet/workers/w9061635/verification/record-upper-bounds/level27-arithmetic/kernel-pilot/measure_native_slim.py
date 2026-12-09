@@ -16,7 +16,7 @@ ROOT = Path.cwd()
 DIRECTORY = Path("research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot")
 SOURCE_PIN = "44af312c4126766c2ff049f505f9ab9a318c6f10"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
-BRANCH = "research/math-fleet/w9061635"
+BRANCH = os.environ.get("MATH_EVIDENCE_BRANCH", "research/math-fleet/w9061635")
 OUT = ROOT / "results" / "prefix-pilot"
 OUT.mkdir(parents=True, exist_ok=True)
 BUDGET_SECONDS = 600
@@ -96,6 +96,9 @@ def measure():
         "compiler_version": version,
         "compiler_commit": COMPILER_COMMIT,
         "runner": "ubuntu-slim",
+        "repository": os.environ["GITHUB_REPOSITORY"],
+        "run_id": os.environ["GITHUB_RUN_ID"],
+        "evidence_branch": BRANCH,
         "memory_limit_mib": 3500,
         "harness_budget_seconds": round(budget, 3),
         "job_elapsed_at_start_seconds": round(job_elapsed, 3),
