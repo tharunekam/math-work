@@ -48,6 +48,20 @@ theorem specialized_average_isProj {K : Type*} [Field K] (f : R →+* K)
 characteristic-zero and residual inertia invariants have exactly the same
 dimension. The representations and their averaging projector are constructed
 from the given integral matrices. -/
+theorem prime_to_p_inertia_fixed_dimensions {p : ℕ} [Fact (Nat.Prime p)]
+    (hn : Fintype.card n < p) (hcop : ¬p∣Fintype.card G)
+    (ρ : G →* Matrix n n ℤ_[p]) :
+    Module.finrank ℚ_[p] (coefficientRepresentation (algebraMap ℤ_[p] ℚ_[p]) ρ).invariants =
+      Module.finrank (ZMod p) (coefficientRepresentation (PadicInt.toZMod (p := p)) ρ).invariants := by
+  obtain ⟨u,hu⟩ := prime_to_p_natCast_isUnit (p := p) _ hcop
+  let c : ℤ_[p] := ↑(u⁻¹)
+  have hc : c*(Fintype.card G:ℤ_[p])=1 := by rw [←hu]; simp [c]
+  apply projection_dimensions_under_reduction hn
+    (c • ∑ g : G, ρ g)
+  · exact specialized_average_isProj _ ρ c hc
+  · exact specialized_average_isProj _ ρ c hc
+
+/-- The order-twenty Kummer splitting group in the 5-adic branch. -/
 theorem registered_inertia_fixed_dimensions {p : ℕ} [Fact (Nat.Prime p)]
     (hp : 113≤p) (hn : Fintype.card n≤4) (hgroup : Fintype.card G ∣ 20)
     (ρ : G →* Matrix n n ℤ_[p]) :
@@ -57,14 +71,9 @@ theorem registered_inertia_fixed_dimensions {p : ℕ} [Fact (Nat.Prime p)]
     intro h
     have hh := Nat.le_of_dvd (by decide : 0<20) (dvd_trans h hgroup)
     omega
-  obtain ⟨u,hu⟩ := prime_to_p_natCast_isUnit (p := p) _ hcop
-  let c : ℤ_[p] := ↑(u⁻¹)
-  have hc : c*(Fintype.card G:ℤ_[p])=1 := by rw [←hu]; simp [c]
-  apply projection_dimensions_under_reduction (by omega : Fintype.card n<p)
-    (c • ∑ g : G, ρ g)
-  · exact specialized_average_isProj _ ρ c hc
-  · exact specialized_average_isProj _ ρ c hc
+  exact prime_to_p_inertia_fixed_dimensions (by omega) hcop ρ
 
 #print axioms specialized_average_isProj
+#print axioms prime_to_p_inertia_fixed_dimensions
 #print axioms registered_inertia_fixed_dimensions
 end BealCM
