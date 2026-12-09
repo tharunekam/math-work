@@ -181,5 +181,65 @@
     "actual_axiom_reports": 0,
     "axioms": [],
     "object_sha256": null
+  },
+  "RationalFiber": {
+    "status": "blocked",
+    "dependencies": [
+      "OneSidedBlocks"
+    ]
+  },
+  "ForwardSum": {
+    "status": "blocked",
+    "dependencies": [
+      "RationalFiber",
+      "PrimeFractionApproximation"
+    ]
+  },
+  "ForwardDenominator": {
+    "status": "blocked",
+    "dependencies": [
+      "ForwardSum"
+    ]
+  },
+  "BoundedMultiplier": {
+    "status": "blocked",
+    "dependencies": [
+      "ForwardDenominator"
+    ]
+  },
+  "AsymptoticRecords": {
+    "status": "blocked",
+    "dependencies": [
+      "CoveredPredecessor",
+      "PrimeMassCharacter",
+      "BoundedMultiplier"
+    ]
+  },
+  "PrimeWindows": {
+    "status": "failed",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M6500",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/PrimeWindows.olean",
+      "PrimeWindows.lean"
+    ],
+    "exit": 134,
+    "timed_out": false,
+    "math_work_source": "644e83e4a19150c27b5838294d09ab6bb9675648",
+    "upstream": "5dd3ddc5d07e16f5da412025f7bc98e0783e2500",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "1a79a494f44962dfc1dbf9f44f9b696dfc106cb0d719aa6c98c31772ac3eea70",
+    "stdout_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "seconds": 14.281,
+    "expected_axiom_reports": 3,
+    "actual_axiom_reports": 0,
+    "axioms": [],
+    "object_sha256": null
   }
 }
