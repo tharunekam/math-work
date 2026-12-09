@@ -1,5 +1,10 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Complete odd-prime capture source, 2026-12-09
+
+The original 255-index obstruction now has source-complete capture for every odd prime. The 429 small primes use exact partitions. Arbitrary larger primes use least-index suffix gcd closures and exact full-mask identification. All 3,742 positive and 1,406 negative profiles are preserved. The combined theorem `A154258.TenFactorPrimeCovers.ten_primes_required` uses the original nine-choice obstruction, label uniqueness and free pairs. The 287 new Lean modules contain 3,190 audit commands. Native compilation is pending. The 299-audit baseline remains run48273337466. Independent replay reads the actual generated Lean sources and verifies all65,025 factorizations and5,836,023 closure pairs.
+
+
 ## Concrete finite residue capture pilot on 9 December 2026
 
 Source `23d7950078572a7b334dc2ae9955f137fbdc473a` supplies the complete 255-value Fibonacci binding, exact prime-three classes and all anchor-zero capture obligations. The independent source replay verifies 255 multiplication witnesses, 1098 small-factor entries, the 262-element closure, 66810 indexed gcd pairs and 25 original negative masks. The residue-three masks match original choices 0, 2 and 1.
