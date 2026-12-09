@@ -5,7 +5,7 @@ function grade(M,packet,opt={}){
  const palette=packet.palette||7,C=chart(M,packet.chart,palette),K=C.K,{F,O,gcd,mon,sc,quotient,key,parse,mul,zero}=K;
  if(C.allBad||packet.identicallyFifthRim)return {model:packet.model,chart:packet.chart,wholeMarkedSetDegenerate:true,rows:[],unresolved:0};
  const source=[...packet.quadratics.map(r=>r.coefficients),...packet.genericWalls,...(packet.constantWalls||[])];
- const cache=new Map(),all=primeList(M.torsion);
+ const cache=new Map(),all=M.primes?M.primes():primeList(M.torsion);
  const getPrime=z=>{
   if(cache.has(z.p))return cache.get(z.p);const vals=new Map(),pol=new Map();
   const cv=c=>{const k=c.toJSON();if(!vals.has(k))vals.set(k,K.specialize(c,z.w,z.p,z.mod,z.inv));return vals.get(k);};
