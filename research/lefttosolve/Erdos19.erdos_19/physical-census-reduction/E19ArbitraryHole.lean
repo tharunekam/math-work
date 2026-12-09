@@ -54,13 +54,17 @@ theorem pull_coloring {k : Nat} (e : Point ≃ Point) {L : Family}
 
 /-- Choose the missing site in the original thirteen-point family, move it
 to point 12, apply the census, and pull the resulting coloring back. -/
-theorem color_of_classified_geometry (L : Family)
+theorem color_of_named_hole (k : Nat) (L : Family)
     (minimum : ∀ a ∈ L, 2 ≤ a.card)
     (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (pairs : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
     (upper : ∀ a ∈ L, a.card ≤ 5) (many : 55 ≤ L.card)
     (support : ((large L).biUnion id).card = 12) (critical : ¬ Proper 5 (large L))
-    (classify : ∀ rows, E19CensusOrder.Geometry rows → E19PaletteTransport.Classified rows) : Proper 13 L := by
+    (atHole : ∀ P : Family, (∀ a ∈ large P, (12 : Point) ∉ a) →
+      (∀ a ∈ large P, a.card ≤ 5) → (∀ a ∈ P, 2 ≤ a.card) →
+      (∀ a ∈ P, ∀ b ∈ P, a ≠ b → (a ∩ b).card ≤ 1) →
+      (∀ i j : Point, i ≠ j → ∃ b ∈ P, i ∈ b ∧ j ∈ b) → 55 ≤ P.card →
+      ((large P).biUnion id).card = 12 → (¬ Proper 5 (large P)) → Proper k P) : Proper k L := by
   classical
   have fewer : ((large L).biUnion id).card < (Finset.univ : Finset Point).card := by
     rw [support,Finset.card_univ,Fintype.card_fin] <;> decide
@@ -100,8 +104,19 @@ theorem color_of_classified_geometry (L : Family)
   have critical' : ¬ Proper 5 (large (relabel e L)) := by
     rw [large_relabel]
     exact fun h => critical (pull_coloring e h)
-  exact pull_coloring e (E19PhysicalCensus.color_of_classified_geometry (relabel e L) clear upper'
-    minimum' linear' pairs' many' support' critical' classify)
+  exact pull_coloring e (atHole (relabel e L) clear upper' minimum' linear' pairs' many' support' critical')
+
+theorem color_of_classified_geometry (L : Family)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (pairs : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
+    (upper : ∀ a ∈ L, a.card ≤ 5) (many : 55 ≤ L.card)
+    (support : ((large L).biUnion id).card = 12) (critical : ¬ Proper 5 (large L))
+    (classify : ∀ rows, E19CensusOrder.Geometry rows → E19PaletteTransport.Classified rows) : Proper 13 L := by
+  apply color_of_named_hole 13 L minimum linear pairs upper many support critical
+  intro P clear upperP minimumP linearP pairsP manyP supportP criticalP
+  exact E19PhysicalCensus.color_of_classified_geometry P clear upperP minimumP linearP
+    pairsP manyP supportP criticalP classify
 
 theorem color_from_census (L : Family)
     (minimum : ∀ a ∈ L, 2 ≤ a.card)
@@ -127,3 +142,4 @@ end E19ArbitraryHole
 #print axioms E19ArbitraryHole.pull_coloring
 #print axioms E19ArbitraryHole.color_from_census
 #print axioms E19ArbitraryHole.color_of_classified_geometry
+#print axioms E19ArbitraryHole.color_of_named_hole

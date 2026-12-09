@@ -16,6 +16,10 @@ KNOWN = {
     "E19PhysicalCensus": PHYSICAL,
     "E19ArbitraryHole": PHYSICAL,
     "E19RegisteredPalette": PHYSICAL,
+    "E19RegisteredFresh": PHYSICAL,
+    "E19PhysicalMatchingExtension": PHYSICAL,
+    "E19FreshMatching": PHYSICAL,
+    "E19ExactPaletteTable": PHYSICAL,
     "E19PalettePigeonhole": ROOT / "support-twelve-census-induction/sources",
 }
 MODULE = re.compile(r"[A-Z][A-Za-z0-9_]*\Z")
@@ -82,11 +86,12 @@ def main():
     parser.add_argument("--certificate-module")
     parser.add_argument("--certificate-constant")
     parser.add_argument("--only-six-through-eleven", action="store_true")
+    parser.add_argument("--matching-extension", action="store_true")
     parser.add_argument("--upstream", type=Path)
     args = parser.parse_args()
     fleet, worker, output = args.fleet.resolve(), args.worker.resolve(), args.output.resolve()
     if args.mode == "interface":
-        if args.certificate_module or args.certificate_constant or args.only_six_through_eleven:
+        if args.certificate_module or args.certificate_constant or args.only_six_through_eleven or args.matching_extension:
             parser.error("certificate arguments require proof mode")
         body, manifest = assemble(fleet, worker, [], ["E19RegisteredPalette", "E19PalettePigeonhole"])
         src = "import Mathlib\n\n" + body + "\n#print axioms E19RegisteredPalette.classified_H3\n"
@@ -99,18 +104,23 @@ def main():
         rel = Path("proofs") / (PARENT + ".H3.lean")
         if output != upstream / rel:
             parser.error(f"write the proof in the clean submission checkout at {rel}")
-        roots = ["E19ArbitraryHole"]
+        roots = ["E19RegisteredFresh" if args.matching_extension else "E19ArbitraryHole"]
         cert = args.certificate_constant
         if args.only_six_through_eleven:
             roots.append("E19PalettePigeonhole")
-            cert = "(E19PalettePigeonhole.only_six_through_eleven " + cert + ")"
+            lemma = "E19RegisteredFresh.six_through_eleven" if args.matching_extension else "E19PalettePigeonhole.only_six_through_eleven"
+            cert = "(" + lemma + " " + cert + ")"
         roots.append(args.certificate_module)
         body, manifest = assemble(fleet, worker, args.certificate_dir, roots)
+        if args.matching_extension:
+            ending = "  exact E19RegisteredFresh.exact_H3 " + cert + "\n"
+        else:
+            ending = ("  intro L minimum linear pairs _ many _ _ upper critical support\n"
+                      + "  exact E19ArbitraryHole.color_of_classified_geometry L minimum linear pairs "
+                      + "upper many support critical " + cert + "\n")
         src = ("import OMAReductions." + REG + "\nimport Mathlib\n\n" + body
                + "\ntheorem OMA.solution : OMA." + REG + ".H3 := by\n"
-               + "  intro L minimum linear pairs _ many _ _ upper critical support\n"
-               + "  exact E19ArbitraryHole.color_of_classified_geometry L minimum linear pairs "
-               + "upper many support critical " + cert + "\n")
+               + ending)
     result = write_result(output, src, manifest)
     if args.mode == "proof":
         subprocess.run([sys.executable, "-I", "tools/lint.py", rel.as_posix(), "data/catalog.json"],
