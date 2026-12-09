@@ -110,4 +110,4 @@ function run() {
   return [{name:'four-consecutive-axes',ex:[0,1,2,3],dir:[1,2,3],field:[]},...finiteHosts(7),...finiteHosts(8)].map(solve);
 }
 if(require.main===module) process.stdout.write(JSON.stringify(run(),null,2)+'\n');
-module.exports={run,solve,finiteHosts};
+module.exports={run,solve,finiteHosts,polynomial:{add,sub,sc,mul,sq,gcd,quotient,exclude,A,U,z,one,two,four}};
