@@ -40,6 +40,13 @@ elif VARIANT == "optimized-32":
     BLOB = "01edc713254014bdc2e59d9920dd8bdddfc06a00"
     SIZE = 383326
     MANIFEST_NAME = "manifest.json"
+elif VARIANT == "split-42":
+    SOURCE = "verification/e107-reduced-9538/one-split/sess-20261209-0333-bdd2/registered"
+    SOURCE_COMMIT = "5f7caee863704c244145fe84a90e180e76212c8d"
+    DIGEST = "26ecbd332c473bb4bc3ac52147a44ca009ea9d33ae599e022a9a804675afb3cb"
+    BLOB = "e846137a754b69cb4dfec5e82ffae9845a6d5c78"
+    SIZE = 413309
+    MANIFEST_NAME = "manifest.json"
 else:
     raise ValueError(f"Unknown Erdős 107 certificate: {VARIANT}")
 FC = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
