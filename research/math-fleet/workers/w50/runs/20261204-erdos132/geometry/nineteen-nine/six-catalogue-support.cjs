@@ -168,4 +168,170 @@ function run(models, cores) {
   return { schema: 1, models, permutationOrder: permutationsList, results };
 }
 
-module.exports = { edgePairs, matrix, permutations, witness, completion, check, pack, run };
+function emitPages(result, pageSize = 16) {
+  if (pageSize !== 16) throw new Error('This emitter uses sixteen-model pages');
+  const words = { 4: 'Four', 29: 'TwentyNine' };
+  const files = [];
+  const manifests = [];
+  const packWord = word => '0x' + Array.from(word, Number).reduce(
+    (packed, color, i) => packed + (BigInt(color) << BigInt(3 * i)), 0n).toString(16);
+  for (const output of result.results) {
+    const word = words[output.coreId];
+    const stem = 'Core' + word;
+    const namespace = 'Erdos132.' + stem + 'CatalogueSupport';
+    const folder = output.coreId === 4 ? 'core-four-support/' : 'core-twenty-nine-support/';
+    const pages = [];
+    for (let start = 0; start < result.models.length; start += pageSize) {
+      const page = Math.floor(start / pageSize);
+      const size = Math.min(pageSize, result.models.length - start);
+      const pageName = stem + 'SupportPage' + String(page).padStart(2, '0');
+      const pageNamespace = namespace + '.Page' + String(page).padStart(2, '0');
+      const data = output.records.slice(start, start + size);
+      const source = `import ${stem}CatalogueFrames
+
+namespace ${pageNamespace}
+
+open Erdos132.PatternRestriction Erdos132.ReflectedPattern
+open Erdos132.SixCatalogueSupport
+open Erdos132.SixObserverCatalogue
+open ${namespace}
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 150000
+
+private def localWords : Fin ${size} → Nat :=
+  ![${result.models.slice(start, start + size).map(record => packWord(record.word)).join(', ')}]
+
+def globalIndex (index : Fin ${size}) : Fin 831 :=
+  ⟨${start} + index.val, by have bound := index.isLt; omega⟩
+
+private theorem word_agrees : ∀ index,
+    localWords index = words (globalIndex index) := by decide +kernel
+
+private def data : Fin ${size} → Fin 6 → Nat :=
+  ![${data.map(record => '![' + record.parts.map(part => part.packed).join(', ') + ']').join(',\n    ')}]
+
+def certificate (index : Fin ${size}) (omitted : Fin 6)
+    (a : Fin 6) (b : Fin 5) (c : Fin 4) (d : Fin 3) (e : Fin 2) : Nat :=
+  (data index omitted >>> (8 * (120 * a.val + 24 * b.val + 6 * c.val + 2 * d.val + e.val))) % 256
+
+private theorem local_checked : ∀ index omitted a b c d e,
+    Check (frame omitted) (Erdos132.${stem}Support.mask omitted)
+      (colour (localWords index) : Colouring 6 6) (permutation a b c d e)
+      (certificate index omitted a b c d e) := by decide +kernel
+
+theorem checked (index : Fin ${size}) (omitted : Fin 6)
+    (a : Fin 6) (b : Fin 5) (c : Fin 4) (d : Fin 3) (e : Fin 2) :
+    Check (frame omitted) (Erdos132.${stem}Support.mask omitted)
+      (model (globalIndex index)) (permutation a b c d e)
+      (certificate index omitted a b c d e) := by
+  have result := local_checked index omitted a b c d e
+  simpa only [word_agrees index, model] using result
+
+end ${pageNamespace}
+
+#print axioms ${pageNamespace}.checked
+`;
+      const name = folder + pageName + '.lean';
+      files.push({ name, body: source });
+      pages.push({
+        page, name, module: pageName, namespace: pageNamespace, start, size,
+        firstCatalogueId: result.models[start].id,
+        lastCatalogueId: result.models[start + size - 1].id,
+        export: pageNamespace + '.checked', characters: source.length
+      });
+    }
+    const conditions = pages.map((page, i) => {
+      const call = `${page.namespace}.certificate ⟨index.val - ${page.start}, by
+      have bound := index.isLt
+      omega⟩ omitted a b c d e`;
+      if (i === pages.length - 1) return '  else ' + call;
+      return (i === 0 ? '  if' : '  else if') + ` h : index.val < ${page.start + page.size} then ` + call;
+    }).join('\n');
+    const cases = result.models.map((_, index) => {
+      const page = pages[Math.floor(index / pageSize)];
+      return `  · exact ${page.namespace}.checked ${index - page.start} omitted a b c d e`;
+    }).join('\n');
+    const aggregate = `${pages.map(page => 'import ' + page.module).join('\n')}
+
+namespace ${namespace}
+
+open Erdos132.PatternRestriction Erdos132.FiveSpokeEncoding
+open Erdos132.SixCatalogueSupport Erdos132.SixObserverCatalogue
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 150000
+
+def certificate (index : Fin 831) (omitted : Fin 6)
+    (a : Fin 6) (b : Fin 5) (c : Fin 4) (d : Fin 3) (e : Fin 2) : Nat :=
+${conditions}
+
+theorem checked : ∀ index omitted a b c d e,
+    Check (frame omitted) (Erdos132.${stem}Support.mask omitted)
+      (model index) (permutation a b c d e) (certificate index omitted a b c d e) := by
+  intro index omitted a b c d e
+  fin_cases index
+${cases}
+
+theorem model_admitted (omitted : Fin 6) (index : Fin 831) (target : Colouring 6 7)
+    (embedding : Embedding (model index) target)
+    (old : ∀ edge, label target (edgeLeft edge).castSucc (edgeRight edge).castSucc =
+      frame omitted edge) :
+    (Erdos132.${stem}Support.mask omitted).testBit
+      (encode (fun i => label target i.castSucc 5)).val = true :=
+  admits_embedding (frame omitted) (Erdos132.${stem}Support.mask omitted)
+    (model index) target (certificate index omitted) (checked index omitted) embedding old
+
+theorem classified_admitted (omitted : Fin 6) (target : Colouring 6 7)
+    (classified : Classified target)
+    (old : ∀ edge, label target (edgeLeft edge).castSucc (edgeRight edge).castSucc =
+      frame omitted edge) :
+    (Erdos132.${stem}Support.mask omitted).testBit
+      (encode (fun i => label target i.castSucc 5)).val = true := by
+  obtain ⟨index, ⟨embedding⟩⟩ := classified
+  exact model_admitted omitted index target embedding old
+
+def LocallyCovered (actual : Fin 6 → Fin 7) : Prop :=
+  ∀ omitted : Fin 6,
+    UsesAll (frame omitted) (fun i => actual (Erdos132.${stem}Support.positions omitted i)) ∨
+      Classified (localPattern omitted actual)
+
+theorem supported (actual : Fin 6 → Fin 7) (covered : LocallyCovered actual) :
+    ∀ omitted, (Erdos132.${stem}Support.table omitted).Valid actual := by
+  intro omitted
+  change (fun position => actual (Erdos132.${stem}Support.positions omitted position)) ∈
+    Finset.univ.filter (fun row : Fin 5 → Fin 7 =>
+      (Erdos132.${stem}Support.mask omitted).testBit (encode row).val = true)
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_univ _, ?_⟩
+  rcases covered omitted with full | classified
+  · exact full_admitted omitted _ full
+  · have result := classified_admitted omitted (localPattern omitted actual) classified
+      (old_edges omitted actual)
+    simpa only [observer_edges omitted actual] using result
+
+end ${namespace}
+
+#print axioms ${namespace}.checked
+#print axioms ${namespace}.model_admitted
+#print axioms ${namespace}.classified_admitted
+#print axioms ${namespace}.supported
+`;
+    files.push({ name: stem + 'CatalogueSupport.lean', body: aggregate });
+    const manifest = {
+      schema: 1, coreId: output.coreId, coreWord: output.coreWord,
+      counts: output.counts, pageSize, pages,
+      aggregate: stem + 'CatalogueSupport.lean',
+      exports: ['checked', 'model_admitted', 'classified_admitted', 'supported']
+        .map(name => namespace + '.' + name),
+      scope: 'All embeddings of the 831 registered six-site models are admitted by the literal local support masks. The full seven-color alternative is handled by the frame module.',
+      status: 'Every certificate replayed exactly in JavaScript. Native Lean compilation pending.',
+      remaining: 'Physical coverage by the 831 registered patterns is a separate premise.'
+    };
+    files.push({ name: folder + 'manifest.json', body: JSON.stringify(manifest, null, 2) + '\n' });
+    manifests.push(manifest);
+  }
+  return { files, manifests };
+}
+
+module.exports = { edgePairs, matrix, permutations, witness, completion, check, pack, run, emitPages };
