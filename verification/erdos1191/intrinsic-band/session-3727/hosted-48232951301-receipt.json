@@ -1,0 +1,65 @@
+{
+  "run_id": 48232951301,
+  "workflow": "Check the clean Erdős 1191 intrinsic-band submission",
+  "status": "completed",
+  "conclusion": "success",
+  "head_branch": "swarm/problem-Erdos1191.erdos_1191.parts.i",
+  "head_sha": "3d5d768585a277d02e85fdb068245743c5b00b4a",
+  "artifact": {
+    "id": 16313323799,
+    "name": "erdos1191-intrinsic-3727-48232951301-1",
+    "size_bytes": 5049,
+    "zip_sha256": "67052d8500ec3094d90205ab5ff95ce367f76b2995eaa898d7921363c56a7f7f"
+  },
+  "pins": {
+    "base": "b2c995df8c976d6547ef73cc29ae9393ee88be41",
+    "tree": "3385d80b20080c150e99d6c30c04c3c5c59e171d",
+    "verification_commit": "2fc0916e1f650a85cc3e37cfb1d9d4b51776f5a5",
+    "research_commit": "3d5d768585a277d02e85fdb068245743c5b00b4a",
+    "lean": "Lean 4.33.1 x86_64-unknown-linux-gnu commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "files": [
+    {
+      "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+      "git_blob": "a3c9d3e6b8bda0f07339b28d31de5ce654f27c91",
+      "sha256": "fe72a713d0a8b7130f1085b738fd6e39522a9328ee13c50a2ab8302e1262b12e",
+      "checker": "bash tools/check.sh",
+      "exit": 0,
+      "verdict": "accepted",
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main",
+      "audit": "OMA_AUDIT_2010d810a647b0ce2f22890129e59a2a"
+    },
+    {
+      "path": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean",
+      "git_blob": "47b69ca140d87750d08239a6904cc31b689f7f1e",
+      "sha256": "ccf499ef618e29433223c50e7f02751305952940eaf734979e9b9e8ba66413f7",
+      "checker": "bash tools/check.sh",
+      "exit": 0,
+      "verdict": "accepted",
+      "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.H1",
+      "audit": "OMA_AUDIT_082a0b0f20ab7ee7094245195a029205"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prerequisite": {
+    "path": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+    "upstream_main_git_blob": "29828f3ec6d5b1f61ec23e292d7789cc0b8d5a7f",
+    "status": "present and exact on current upstream main"
+  },
+  "pull_request": {
+    "number": 234766,
+    "head": "179e957e2791daaa46319d8c085a0a299a901e2b",
+    "source_blobs_match_both_accepted_files": true,
+    "commit_signature": "unsigned",
+    "current_upstream_main": "83251062880d8f1cc36de07b8b51e7ed4f53f169",
+    "mergeable": false,
+    "merged": false
+  },
+  "interpretation": "Both registered child files are accepted by the unmodified stock checker. This does not prove the parent Erdős 1191(i); the residual bounded-positive-means H2 remains open. The existing PR source bytes match the accepted blobs. The PR commit is unsigned and the PR currently reports mergeable=false; no new filing or source mutation is made in this receipt."
+}
