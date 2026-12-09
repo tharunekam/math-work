@@ -15,7 +15,7 @@ theorem branch_degree {k : Type*} [Field k] (c : k) : (branchPolynomial c).natDe
   have small : ((-X+C c):k[X]).natDegree≤1 :=
     (natDegree_add_le _ _).trans (by simp)
   have hl : ((-X+C c):k[X]).natDegree < ((X:k[X])^5).natDegree := by
-    simp only [natDegree_pow_X]
+    simp only [natDegree_X_pow]
     omega
   unfold branchPolynomial
   rw [sub_eq_add_neg,add_assoc,natDegree_add_eq_left_of_natDegree_lt hl]

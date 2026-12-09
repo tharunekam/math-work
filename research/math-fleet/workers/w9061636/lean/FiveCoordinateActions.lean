@@ -24,7 +24,7 @@ def curveSubst {k : Type*} [Field k] (c : k) (g e : k[X])
   map_add' f h := by ext <;> simp [mul_add]
   map_mul' f h := by
     have hcoeff : (substPoly g) (branchPolynomial c)=e^2*branchPolynomial c := he
-    ext <;> simp [QuadraticAlgebra.mul_re,QuadraticAlgebra.mul_im,hcoeff] <;> ring
+    ext <;> simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,hcoeff] <;> ring
 
 private theorem five_shift_branch {k : Type*} [Field k] [CharP k 5]
     (c t : k) (ht : t^5=t) :

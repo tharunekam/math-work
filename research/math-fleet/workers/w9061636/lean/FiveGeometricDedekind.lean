@@ -58,16 +58,18 @@ theorem geometric_curve_dedekind {k : Type*} [Field k] [CharP k 5] [IsAlgClosed 
     (c : k) : IsDedekindDomain (CurveRing c) := by
   letI : IsNoetherianRing (CurveRing c) := IsNoetherianRing.of_finite k[X] (CurveRing c)
   letI : Ring.DimensionLEOne (CurveRing c) := Ring.DimensionLEOne.of_isIntegral k[X] (CurveRing c)
-  apply isDedekindDomain_iff_isDiscreteValuationRing_atPrime.mpr
-  refine ⟨inferInstance,?_⟩
-  intro P hp hP
-  letI : P.IsMaximal := hP.isMaximal hp
-  obtain ⟨u,v,he,peq⟩ := every_maximal_is_point c P
-  have hn := IsLocalization.AtPrime.not_isField (CurveRing c) hp (Localization.AtPrime P)
-  apply ((IsDiscreteValuationRing.TFAE (Localization.AtPrime P) hn).out 4 0).mp
-  subst P
-  refine ⟨⟨_,?_⟩⟩
-  exact local_point_uniformizer c u v he
+  letI : IsDedekindDomainDvr (CurveRing c) := {
+    is_dvr_at_nonzero_prime := by
+      intro P hp hP
+      letI : P.IsMaximal := hP.isMaximal hp
+      obtain ⟨u,v,he,peq⟩ := every_maximal_is_point c P
+      have hn := IsLocalization.AtPrime.not_isField (CurveRing c) hp (Localization.AtPrime P)
+      apply ((IsDiscreteValuationRing.TFAE (Localization.AtPrime P) hn).out 4 0).mp
+      subst P
+      refine ⟨⟨_,?_⟩⟩
+      exact local_point_uniformizer c u v he
+  }
+  infer_instance
 
 #print axioms local_point_uniformizer
 #print axioms geometric_curve_dedekind

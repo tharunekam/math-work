@@ -12,7 +12,7 @@ def evalPoint {k : Type*} [Field k] (c u v : k) (h : v^2=u^5-u+c) : CurveRing c 
   map_one' := by simp
   map_add' s t := by simp; ring
   map_mul' s t := by
-    simp [QuadraticAlgebra.mul_re,QuadraticAlgebra.mul_im,branchPolynomial]
+    simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,branchPolynomial]
     <;> linear_combination -(s.im.eval u*t.im.eval u)*h
 
 def pointIdeal {k : Type*} [Field k] (c u v : k) : Ideal (CurveRing c) :=
