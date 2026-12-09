@@ -1,0 +1,130 @@
+name: E107 canonical mixed-quartet assembly
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2
+    paths:
+      - .github/workflows/e107-canonical-cross-b23a.yml
+      - verification/e107-reduced-9538/session-b23a/cross-branch/materialize.py
+      - verification/e107-reduced-9538/session-b23a/cross-branch/verify_assembly.py
+      - verification/e107-reduced-9538/session-b23a/cross-branch/dzako.py
+      - verification/e107-reduced-9538/session-b23a/cross-branch/MixedQuartetTransfer.lean
+      - verification/e107-reduced-9538/session-b23a/cross-branch/sources.json
+permissions:
+  contents: read
+concurrency:
+  group: e107-mixed-quartet-canonical-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      BASE: verification/e107-reduced-9538/session-b23a/cross-branch
+      FROZEN: verification/e107-reduced-9538/final-candidate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            verification/e107-reduced-9538/session-b23a/cross-branch
+            verification/e107-reduced-9538/final-candidate/proofs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - name: Identify the pinned Formal Conjectures checkout
+        id: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C harness rev-parse HEAD > results/harness-commit.txt
+          git -C canonical rev-parse HEAD > results/canonical-commit.txt
+          uname -a > results/host.txt
+          df -h >> results/host.txt
+          python -c 'import json,re; s=json.load(open("canonical/data/catalog.json"))["meta"]["upstreamCommit"]; assert re.fullmatch("[0-9a-f]{40}",s); print("sha="+s)' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.formal.outputs.sha }}
+          path: formal
+          persist-credentials: false
+      - name: Materialize the pinned proof sources and install the original Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I "harness/$BASE/materialize.py" "$GITHUB_WORKSPACE/generated" 2>&1 | tee results/materialize.log
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst" -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee results/release-check.log
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+      - name: Replay the transfer using only the sixteen-point laws
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results/transfer
+          cd results/transfer
+          python3 -I - <<'PY'
+          from pathlib import Path
+          src = Path('../../generated/MixedGeometry.lean').read_text()
+          def span(start, stop):
+              return src[src.index(start):src.index(stop, src.index(start))]
+          Path('MixedGeometry.lean').write_text(
+              'import Std\n\n/-! Geometry declarations from the frozen fifteen-point extension proof. -/\n'
+              + 'namespace OMA.E107ReachBridge\n\n' + span('abbrev Point :=','abbrev Prefix :=')
+              + span('def Packet ','def Chain ') + span('def Quad ','private def old ')
+              + '\nend OMA.E107ReachBridge\n')
+          PY
+          echo '4efc6fdc0922faaded5c834e3cc15d996b4d8120313a568bad44073b41b122ec  MixedGeometry.lean' | sha256sum --check
+          cp ../../generated/MixedQuartetTransfer.lean .
+          export LEAN_PATH="$PWD"
+          lean --version | tee lean-version.txt
+          for module in MixedGeometry MixedQuartetTransfer; do
+            lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "$module.elaborate.log"
+            leanchecker "$module" 2>&1 | tee "$module.replay.log"
+          done
+          printf 'import MixedQuartetTransfer\n#print axioms E107.Mixed.impossible_of_regions\n' > Audit.lean
+          lean Audit.lean 2>&1 | tee axioms.log
+          sha256sum *.lean *.olean > SHA256SUMS
+      - name: Retrieve the pinned dependency cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib 2>&1 | tee ../results/cache.log
+      - name: Compile the canonical parents, replay every assembly module, and audit the exact target
+        timeout-minutes: 315
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I "harness/$BASE/verify_assembly.py" \
+            --package generated --original "harness/$FROZEN" \
+            --upstream canonical --formal formal --work assembly-build --evidence results --workers 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-canonical-assembly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
