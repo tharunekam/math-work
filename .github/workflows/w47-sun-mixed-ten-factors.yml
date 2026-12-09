@@ -1,0 +1,127 @@
+name: Verify the sharp ten-factor mixed-parity Sun uniqueness theorem
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-sun-mixed-ten-factors.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-26
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 52154565304ee5afed6fe414e8191e68d222b689
+          path: proofs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/fifty-shifts/FiftyBase.lean
+            /research/math-fleet/workers/w47/runs/a154258/square-progression/SquarePeriod.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateProfiles.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateScan.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateScanAll.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateEven.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/DuplicateOdd.lean
+            /research/math-fleet/workers/w47/runs/a154258/odd-index-gaps/ShiftRecurrence.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionFacts.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionClassification.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionBoundary.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionMultiplicity.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionParity.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/CollisionProgressions.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/NatFibCollision.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/NatFibProgressions.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/MixedParityUnique.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/*.cjs
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/*.json
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/verify_ten_mixed_factors.py
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/verify_sharp_odd_prime_count.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay the arbitrary-prime lower certificate twice and every upper residue
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd "proofs/research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus"
+          node verify-ten-mixed-factors.cjs > "$GITHUB_WORKSPACE/results/ten-mixed-factors.json"
+          diff -u ten-mixed-factors.json "$GITHUB_WORKSPACE/results/ten-mixed-factors.json"
+          python3 -X utf8 verify_ten_mixed_factors.py | tee "$GITHUB_WORKSPACE/results/independent-python-lower.json"
+          node verify-mixed-parity.cjs > "$GITHUB_WORKSPACE/results/mixed-parity-classes.json"
+          diff -u mixed-parity-classes.json "$GITHUB_WORKSPACE/results/mixed-parity-classes.json"
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore the pinned catalog Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get Mathlib.Data.Nat.Prime.Defs Mathlib.Data.Nat.Fib.Basic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Rebuild the original classification and check both new prime-witness theorems
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, time
+          root = pathlib.Path.cwd()
+          formal, results = root/"formal", root/"results"
+          directories = {"FiftyBase":"research/math-fleet/workers/w47/runs/a154258/fifty-shifts/","SquarePeriod":"research/math-fleet/workers/w47/runs/a154258/square-progression/","DuplicateProfiles":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/","DuplicateScan":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/","DuplicateScanAll":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/","DuplicateEven":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/","DuplicateOdd":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/","ShiftRecurrence":"research/math-fleet/workers/w47/runs/a154258/odd-index-gaps/","CollisionFacts":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","CollisionClassification":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","CollisionBoundary":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","CollisionMultiplicity":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","CollisionParity":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","CollisionProgressions":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","NatFibCollision":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","NatFibProgressions":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal/","MixedParityUnique":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/"}
+          pins = {"FiftyBase":"98eba7a47d9c7c332b6e7b14a768a2a0b9fa6825","SquarePeriod":"f906a1eb1ff2c864cc5fe6f2c7d6fcfadca79306","DuplicateProfiles":"3b6a30908911c4b4850e665603c0fce49e5de6a6","DuplicateScan":"e7d651c0a518d62558f305b48036603935192808","DuplicateScanAll":"5e2d8e044bbdccb657011d9c8be71a6ffd670fcf","DuplicateEven":"bfd068bc7a3c7a7bd663626023ca2ab7f1620164","DuplicateOdd":"5a86780f351f39a519e0bd5e691526812b023b22","ShiftRecurrence":"c629df206655d0d9d3b1c63558bf11e02fc9b99d","CollisionFacts":"456e0c9274924ee9d711fe8045949873e19abe8e","CollisionClassification":"b86e5ee13b320d1305bba95158fee6f4497ee830","CollisionBoundary":"ddee143f8256b2d1f6cb1bc708c292e969efdb29","CollisionMultiplicity":"ceea397729171d932f2ce2f19b3a3126c51dbb85","CollisionParity":"f7b8b44ee40028f2505cdea147b4934c5ea2bdde","CollisionProgressions":"5a4d196a0a7986a542787d46bd7ae2fad49e9c83","NatFibCollision":"a4749591f92c74d1580eaaaccd01c61cbbcbfab5","NatFibProgressions":"2161a838a48c2b428db76e899996f6bb4caa9a27","MixedParityUnique":"39f5cceb91e58f80f3a4be55b0ffb33916a4371c"}
+          version = (results/"lean-version.txt").read_text().strip()
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          expected = {"FiftyBase":1,"SquarePeriod":1,"DuplicateProfiles":2,"DuplicateScan":2,"DuplicateScanAll":1,"DuplicateEven":2,"DuplicateOdd":2,"ShiftRecurrence":4,"CollisionFacts":1,"CollisionClassification":2,"CollisionBoundary":3,"CollisionMultiplicity":2,"CollisionParity":2,"CollisionProgressions":2,"NatFibCollision":6,"NatFibProgressions":2,"MixedParityUnique":2}
+          reports = []
+          for name, blob in pins.items():
+              data = (root/"proofs"/directories[name]/(name+".lean")).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob
+              assert not re.search(rb"\b(sorry|admit|native_decide|axiom|unsafe)\b", data)
+              (formal/(name+".lean")).write_bytes(data)
+              (results/(name+".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean")/(name+".olean")
+              (formal/output).parent.mkdir(parents=True,exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M6800","-DwarningAsError=true","-o",str(output),name+".lean"]
+              start = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results/(name+".log")).write_bytes(run.stdout)
+              audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+              audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
+              valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
+              valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
+              report = {"name":name,"source_pin":"52154565304ee5afed6fe414e8191e68d222b689","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              reports.append(report)
+              (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
+              print(name,run.returncode,valid,log,flush=True)
+          if not all(report["valid"] for report in reports):
+              raise SystemExit(1)
+          PY
+      - name: Preserve every Lean transcript and independent numerical certificate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-A154258-sharp-ten-odd-factors-and-mixed-parity-uniqueness
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
