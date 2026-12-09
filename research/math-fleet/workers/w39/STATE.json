@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261209t0009z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T00:12:25Z",
+  "updated_at": "2026-12-09T00:16:08Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Build on generation26-period-peeling: optimize weights on surviving cores and explore three-hit Catalan support or full proof/counterexample; do not repeat completed ECPP or finite censuses.",
+  "next_action": "Combine group peeling and zero-residue unit-index certificate with conditioned weights on remaining primes; pursue three-coordinate support or exact full-target proof/counterexample. No repeat of finished ECPP or finite censuses.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -1376,5 +1376,20 @@
     "full_density_checks": 7638,
     "root_proved": false,
     "status": "Written deduction; finite regression passed; no independent analytical review or Lean check"
+  },
+  "generation26_zero_residue": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation26-zero-residue-wheel",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation26-zero-residue-wheel/RECEIPT.json",
+    "scope": "Unbounded zero-residue wheel primes, with at most 8 or 11 distinct nonzero-residue primes",
+    "root_proved": false,
+    "odd_bound": "11/4",
+    "even_bound": "6967/2400",
+    "odd_nonzero_cutoff": 8,
+    "even_nonzero_cutoff": 11,
+    "prime_inventory": 123,
+    "lucas_primes": 148,
+    "script_git_blob": "d4f5345628f2b330dd8d23afffeca01e772236d4",
+    "script_sha256": "ed8812e1705f17bbecf9ba8a5947449257f6780ce17810569f95334c52e1ebfd",
+    "verification": "Exact arithmetic replay and written proof; not Lean or independently analytically reviewed."
   }
 }

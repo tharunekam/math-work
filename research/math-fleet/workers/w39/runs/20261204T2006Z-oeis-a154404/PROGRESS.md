@@ -367,3 +367,5 @@ Generation 15: independently audited complete exact census of 34,716 targets in 
 
 
 - Generation 26: effective-period group peeling deletes all maximal-exponent wheel primes when their lift capacities sum to less than the prime extension degree. Quantitative lift density and arbitrarily large prime-support families reducible to the 20/28-prime certificate cutoffs; 70,206 finite coset checks and 7,638 complete parity-density checks passed. See theory/catalan-support/generation26-period-peeling/README.md. Written, not Lean or full target.
+
+- Generation 26 second deduction: arbitrary zero-residue odd wheel primes contribute no hits on unit-index multiples of 1,2,3,6. Exact 123-prime inventory and totient tail establish infinite admissible Catalan rows with at most 8 (odd target) or 11 (even target) nonzero-residue odd primes. See theory/catalan-support/generation26-zero-residue-wheel/README.md. Not Lean or full-target proof.
