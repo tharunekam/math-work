@@ -29,27 +29,28 @@ theorem square_degree_six_coefficient_gap
   have twice_leading : (2 : K) * q.coeff 6 ≠ 0 :=
     mul_ne_zero (by norm_num) leading
   have coefficient0 : q.coeff 0 = 0 := by
-    apply pow_eq_zero (n := 2)
-    simpa only [pow_two, mul_coeff_zero] using zero0
+    have product : q.coeff 0 * q.coeff 0 = 0 := by
+      simpa only [pow_two, mul_coeff_zero] using zero0
+    exact (mul_eq_zero.mp product).elim id id
   have coefficient5 : q.coeff 5 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 5 = 0 := by
-      rw [pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ] at zero11
+      rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero11
       norm_num [Finset.sum_range_succ, above] at zero11
       linear_combination zero11
     exact (mul_eq_zero.mp product).resolve_left twice_leading
   have coefficient4 : q.coeff 4 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 4 = 0 := by
-      rw [pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ] at zero10
+      rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero10
       norm_num [Finset.sum_range_succ, above, coefficient5] at zero10
       linear_combination zero10
     exact (mul_eq_zero.mp product).resolve_left twice_leading
   have coefficient2 : q.coeff 2 = 0 := by
     have product : (2 : K) * q.coeff 6 * q.coeff 2 = 0 := by
-      rw [pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ] at zero8
+      rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map] at zero8
       norm_num [Finset.sum_range_succ, above, coefficient5, coefficient4] at zero8
       linear_combination zero8
     exact (mul_eq_zero.mp product).resolve_left twice_leading
-  rw [pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ]
+  rw [pow_two, coeff_mul, Finset.Nat.antidiagonal_eq_map]
   norm_num [Finset.sum_range_succ, coefficient0, coefficient2]
 
 #print axioms square_degree_six_coefficient_gap
