@@ -3,7 +3,7 @@ const {E6,resolver}=require('./seven-core-transversal-index.cjs');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
 const seq=n=>Array.from({length:n},(_,i)=>i);
 function subsets(n,k){const out=[];function rec(S,start){if(S.length===k){out.push(S.slice());return;}for(let i=start;i<n;i++){S.push(i);rec(S,i+1);S.pop();}}rec([],0);return out;}
-function searchBook(group,D,m,small,cap=Infinity){
+function searchBook(group,D,m,small,cap=Infinity,octads=null){
  const u=10-m,k=m-3,idx=Array.from({length:10},()=>[]);let serial=0;
  for(let a=0;a<10;a++)for(let b=a+1;b<10;b++)idx[a][b]=idx[b][a]=serial++;
  const K=edge=>idx[u+edge[0]][u+edge[1]],edgeT=new Set(D.map(K)),bases=subsets(m,k).filter(S=>S.every((a,i)=>S.slice(i+1).every(b=>!edgeT.has(K([a,b])))));
@@ -15,7 +15,7 @@ function searchBook(group,D,m,small,cap=Infinity){
   for(const a of S){points.add(a);for(const j of U)known.add(idx[j][u+a]);}for(const h of indices.slice(k))known.add(h);
   steps.push({S,indices,fixed,mo,tests:tests()});
  }
- const orphan=seq(m).filter(a=>!points.has(a));if(orphan.length)return {open:'endpoint absent from every maximum independent set',orphan};
+ const orphan=seq(m).filter(a=>!points.has(a));if(orphan.length&&!octads)return {open:'endpoint absent from every maximum independent set',orphan};
  for(let e=0;e<45;e++)if(!known.has(e)){known.add(e);steps.push({free:e,tests:tests()});}
  const Q=Int16Array.from({length:45+m},()=>-1),raw=group.base;let h=0;for(const [a,b]of subsets(u,2))Q[idx[a][b]]=raw[h++];for(const e of edgeT)Q[e]=6;
  const decode=new Map();function radial(t){if(!decode.has(t)){let v=t,c=Array(u);for(let i=u-1;i>=0;i--){c[i]=v%6;v=Math.floor(v/6);}decode.set(t,c);}return decode.get(t);}
@@ -24,8 +24,9 @@ function searchBook(group,D,m,small,cap=Infinity){
   let next=colors;const used=new Set(hues.slice(0,colors));
   for(const x of r.slice(0,k).flatMap(radial).concat(r.slice(k))){if(used.has(x))continue;if(x!==next)return false;next++;used.add(x);}return true;
  }
+ const octadSet=octads?new Set(octads):null,octadCache=new Map();
  const result={nodes:0,complete:0,missedPalette:0,missedBook:0,partial:false,words:[]},words=new Set(),R=resolver(small),sevenCache=new Map();
- function valid(tests){for(const t of tests){let mask=0;for(const e of t.eds)mask|=1<<Q[e];if(mask===127)continue;if(t.P.length===8){result.missedPalette++;return false;}
+ function valid(tests){for(const t of tests){let mask=0;for(const e of t.eds)mask|=1<<Q[e];if(mask===127){if(octadSet&&t.P.length===8){const cc=Array(7).fill(0),vv=t.eds.map(e=>Q[e]);for(const v of vv)cc[v]++;if(cc.includes(1)){const tag=vv.join('');let ok=octadCache.get(tag);if(ok===undefined){ok=octadSet.has(canonicalMetric(vv,8));if(octadCache.size<300000)octadCache.set(tag,ok);}if(!ok){result.missedOctad=(result.missedOctad||0)+1;return false;}}}continue;}if(t.P.length===8){result.missedPalette++;return false;}
   const key=t.eds.map(e=>Q[e]).join('');let ok=sevenCache.get(key);if(ok===undefined){ok=R.accepts(t.base.map(e=>Q[e]),t.spokes.map(e=>Q[e]));if(sevenCache.size<300000)sevenCache.set(key,ok);}
   if(!ok){result.missedBook++;return false;}
  }return true;}
