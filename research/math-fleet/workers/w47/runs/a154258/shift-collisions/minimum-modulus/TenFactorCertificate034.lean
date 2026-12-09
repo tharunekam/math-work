@@ -154,11 +154,11 @@ theorem noCoverNode4296 :
 /-- Nine labelled profiles and arbitrary leftover pairs cannot cover all 255 shifts. -/
 theorem nine_choices_impossible :
     ¬ Coverable masks labels (Finset.range 255) 9 (Finset.range 5148) := by
-  have universe : positions 255 universe4296 = Finset.range 255 := by
+  have «universe» : positions 255 universe4296 = Finset.range 255 := by
     decide +kernel
   have allowed : positions 5148 allowed4296 = Finset.range 5148 := by
     decide +kernel
-  simpa only [universe, allowed] using noCoverNode4296
+  simpa only [«universe», allowed] using noCoverNode4296
 
 #print axioms nine_choices_impossible
 
