@@ -65,30 +65,42 @@ private theorem repeatedly {α : Type*} (F : ℕ → α) (T : ℕ)
   | succ n ih =>
     rw [Nat.mul_succ,←Nat.add_assoc,period,ih]
 
+private theorem phase_value {α : Type*} (F : ℕ → α) {T j h : ℕ} (hT : 0<T)
+    (period : ∀ j, F (j+2*T)=F j) (index : j+2=T*h) :
+    F j = if h%2=0 then F (2*T-2) else F (3*T-2) := by
+  by_cases even : h%2=0
+  · rw [if_pos even]
+    obtain ⟨n,hn⟩ := Nat.dvd_of_mod_eq_zero even
+    cases n with
+    | zero => simp [hn] at index
+    | succ m =>
+      have shape : T*h=(2*T)*m+2*T := by rw [hn]; ring
+      have position : j=2*T-2+(2*T)*m := by omega
+      rw [position]
+      exact repeatedly F T period (2*T-2) m
+  · rw [if_neg even]
+    have odd : h=2*(h/2)+1 := by omega
+    generalize quotient : h/2=n at odd
+    cases n with
+    | zero =>
+      have one : h=1 := by omega
+      have at_rank : j+2=T := by simpa [one] using index
+      have position : 3*T-2=j+2*T := by omega
+      rw [position,period]
+    | succ m =>
+      have shape : T*h=(2*T)*m+3*T := by rw [odd]; ring
+      have position : j=3*T-2+(2*T)*m := by omega
+      rw [position]
+      exact repeatedly F T period (3*T-2) m
+
 private theorem phase_values {α : Type*} (F : ℕ → α) {T j : ℕ} (hT : 0<T)
     (period : ∀ j, F (j+2*T)=F j) (whole : T∣j+2) :
     F j=F (2*T-2) ∨ F j=F (3*T-2) := by
-  obtain ⟨h,eq⟩:=whole
+  obtain ⟨h,index⟩ := whole
+  have value := phase_value F hT period index
   by_cases even : h%2=0
-  · obtain ⟨n,hn⟩ := Nat.dvd_of_mod_eq_zero even
-    cases n with
-    | zero => simp [hn] at eq
-    | succ m =>
-      have shape : T*h=(2*T)*m+2*T := by rw [hn]; ring
-      have idx : j=2*T-2+(2*T)*m := by omega
-      exact Or.inl (by rw [idx]; exact repeatedly F T period (2*T-2) m)
-  · have he : h=2*(h/2)+1 := by omega
-    generalize hh : h/2=n at he
-    cases n with
-    | zero =>
-      have h1 : h=1 := by omega
-      have jt : j+2=T := by simpa [h1] using eq
-      have idx : 3*T-2=j+2*T := by omega
-      exact Or.inr (by rw [idx,period])
-    | succ m =>
-      have shape : T*h=(2*T)*m+3*T := by rw [he]; ring
-      have idx : j=3*T-2+(2*T)*m := by omega
-      exact Or.inr (by rw [idx]; exact repeatedly F T period (3*T-2) m)
+  · exact Or.inl (by simpa only [if_pos even] using value)
+  · exact Or.inr (by simpa only [if_neg even] using value)
 
 private theorem primary_anchor (M T : ℕ) (hT : 0<T) (zero : M ∣ Nat.fib (6*T)) :
     (start 1 (2*T-2):ZMod M)=2 := by
@@ -163,6 +175,72 @@ theorem all_moduli_offset_classes (M : ℕ) (positive : 0<M) :
         x=2 ∨ x=(start 1 (3*T-2):ZMod M) := by
   obtain ⟨T,hT,rank⟩ := six_step_rank M positive.ne'
   exact ⟨T,hT,rank,exact_composite_offset_classes M T hT rank⟩
+
+/-- The parity of the rank quotient selects the exact composite starting residue. -/
+theorem composite_offset_phase (M T j h : ℕ) (hT : 0<T)
+    (rank : ∀ t : ℕ, M ∣ Nat.fib (6*t) ↔ T ∣ t) (index : j+2=T*h) :
+    (start 1 j:ZMod M) =
+      if h%2=0 then 2 else (start 1 (3*T-2):ZMod M) := by
+  have zero := (rank T).mpr (dvd_refl T)
+  have value := phase_value (fun j => (start 1 j:ZMod M)) hT
+    (offset_period_of_zero M T zero) index
+  rw [primary_anchor M T hT zero] at value
+  exact value
+
+/-- Dividing the modulus divides its six-step Fibonacci zero rank. -/
+theorem composite_step_rank_divides (M N T U : ℕ) (divisor : M ∣ N)
+    (rankM : ∀ t : ℕ, M ∣ Nat.fib (6*t) ↔ T ∣ t)
+    (rankN : ∀ t : ℕ, N ∣ Nat.fib (6*t) ↔ U ∣ t) : T ∣ U := by
+  apply (rankM U).mp
+  exact dvd_trans divisor ((rankN U).mpr (dvd_refl U))
+
+/-- The secondary residue reduces to the primary or secondary residue of a divisor,
+according to the parity of the corresponding step-rank quotient. -/
+theorem composite_secondary_reduction (M N T U : ℕ) (hT : 0<T) (hU : 0<U)
+    (divisor : M ∣ N)
+    (rankM : ∀ t : ℕ, M ∣ Nat.fib (6*t) ↔ T ∣ t)
+    (rankN : ∀ t : ℕ, N ∣ Nat.fib (6*t) ↔ U ∣ t) :
+    (start 1 (3*U-2):ZMod M) =
+      if (U/T)%2=0 then 2 else (start 1 (3*T-2):ZMod M) := by
+  have divides := composite_step_rank_divides M N T U divisor rankM rankN
+  have factor : T*(U/T)=U := Nat.mul_div_cancel' divides
+  have index : (3*U-2)+2=T*(3*(U/T)) := by
+    rw [Nat.sub_add_cancel (by omega : 2≤3*U)]
+    calc
+      3*U = 3*(T*(U/T)) := by rw [factor]
+      _ = T*(3*(U/T)) := by ring
+  have value := composite_offset_phase M T (3*U-2) (3*(U/T)) hT rankM index
+  simpa only [show (3*(U/T))%2=(U/T)%2 by omega] using value
+
+/-- An even rank quotient forces the primary residue modulo a divisor
+at every parameter selected by the larger modulus. -/
+theorem even_rank_quotient_forces_primary (M N T U : ℕ) (hT : 0<T)
+    (divisor : M ∣ N)
+    (rankM : ∀ t : ℕ, M ∣ Nat.fib (6*t) ↔ T ∣ t)
+    (rankN : ∀ t : ℕ, N ∣ Nat.fib (6*t) ↔ U ∣ t)
+    (even : (U/T)%2=0) (j : ℕ) (selected : N ∣ step 1 j) :
+    (start 1 j:ZMod M)=2 := by
+  have divides := composite_step_rank_divides M N T U divisor rankM rankN
+  have factor : T*(U/T)=U := Nat.mul_div_cancel' divides
+  have zero : N ∣ Nat.fib (6*(j+2)) := by
+    change N ∣ Nat.fib (6*j+12) at selected
+    simpa only [show 6*(j+2)=6*j+12 by ring] using selected
+  obtain ⟨h,at_rank⟩ := (rankN (j+2)).mp zero
+  have index : j+2=T*((U/T)*h) := by
+    calc
+      j+2 = U*h := at_rank
+      _ = (T*(U/T))*h := by rw [factor]
+      _ = T*((U/T)*h) := by ring
+  have value := composite_offset_phase M T j ((U/T)*h) hT rankM index
+  have parity : ((U/T)*h)%2=0 := by
+    rw [Nat.mul_mod,even]
+    simp
+  simpa only [if_pos parity] using value
+
+#print axioms composite_offset_phase
+#print axioms composite_step_rank_divides
+#print axioms composite_secondary_reduction
+#print axioms even_rank_quotient_forces_primary
 
 #print axioms exact_composite_offset_classes
 #print axioms all_moduli_offset_classes
