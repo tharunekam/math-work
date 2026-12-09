@@ -1,8 +1,6 @@
 name: Verify the Beal (5,3,p) primitive local models and residue bridge
 on:
-  push:
-    branches: [research/math-fleet/w9061636]
-    paths: ['.github/workflows/w9061636-beal-cm-local.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -69,7 +67,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib/Tactic.lean Mathlib/NumberTheory/PrimesCongruentOne.lean Mathlib/FieldTheory/Finite/Basic.lean Mathlib/Data/Nat/GCD/BigOperators.lean Mathlib/Data/Nat/PrimeFin.lean > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Tactic Mathlib.NumberTheory.PrimesCongruentOne Mathlib.FieldTheory.Finite.Basic Mathlib.Data.Nat.GCD.BigOperators Mathlib.Data.Nat.PrimeFin > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'

@@ -1,8 +1,6 @@
 name: Check the Frey branch-field comparison and order-twenty splitting group
 on:
-  push:
-    branches: [research/math-fleet/w9061636]
-    paths: ['.github/workflows/w9061636-beal-cm-kummer-splitting.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -66,7 +64,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib/Tactic.lean Mathlib/RingTheory/Polynomial/Resultant/Basic.lean Mathlib/NumberTheory/Padics/PadicVal/Basic.lean Mathlib/NumberTheory/Padics/RingHoms.lean Mathlib/RingTheory/Henselian.lean Mathlib/RingTheory/Polynomial/Eisenstein/Basic.lean Mathlib/RingTheory/Polynomial/GaussLemma.lean Mathlib/Algebra/Polynomial/Taylor.lean Mathlib/RingTheory/AdicCompletion/Functoriality.lean Mathlib/RingTheory/Adjoin/PowerBasis.lean Mathlib/FieldTheory/KummerExtension.lean Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.lean Mathlib/RingTheory/Polynomial/Eisenstein/IsIntegral.lean > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Tactic Mathlib.RingTheory.Polynomial.Resultant.Basic Mathlib.NumberTheory.Padics.PadicVal.Basic Mathlib.NumberTheory.Padics.RingHoms Mathlib.RingTheory.Henselian Mathlib.RingTheory.Polynomial.Eisenstein.Basic Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.Algebra.Polynomial.Taylor Mathlib.RingTheory.AdicCompletion.Functoriality Mathlib.RingTheory.Adjoin.PowerBasis Mathlib.FieldTheory.KummerExtension Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
