@@ -1,0 +1,128 @@
+name: Stock-check the immutable two-file Erdős 1052 donor candidate
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-donor-armored-5911.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    env:
+      PACKET: verification/erdos1052/registered-donor-5911/stock
+      GIT_TERMINAL_PROMPT: '0'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/erdos1052/session-5911/verified-handoff.tar.gz.b64
+      - name: Verify the handoff and restore its three stock inputs
+        env:
+          EXPECTED_ARCHIVE_DIGEST: '2075d329864b3fcc2ef8a10986238d27779f7f4c728ddbbf13fbddbe8c172283'
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/verified-handoff.tar.gz"
+          base64 --decode harness/verification/erdos1052/session-5911/verified-handoff.tar.gz.b64 > "$archive"
+          echo "$EXPECTED_ARCHIVE_DIGEST  $archive" | sha256sum -c -
+          python3 - "$archive" <<'PYTHON'
+          import os
+          import sys
+          import tarfile
+          from pathlib import Path
+
+          packet = os.environ["PACKET"]
+          names = {f"{packet}/{name}" for name in ("candidate.bundle", "named-fork.json", "run_stock.py")}
+          restored = set()
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              for member in archive:
+                  name = member.name.removeprefix("./")
+                  if name not in names:
+                      continue
+                  if name in restored or not member.isfile():
+                      raise ValueError(f"invalid stock input {name!r}")
+                  payload = archive.extractfile(member)
+                  if payload is None:
+                      raise ValueError(f"unreadable stock input {name!r}")
+                  target = Path("harness", name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with payload, target.open("xb") as destination:
+                      while chunk := payload.read(65536):
+                          destination.write(chunk)
+                  restored.add(name)
+          if restored != names:
+              raise ValueError(f"missing stock inputs: {sorted(names - restored)}")
+          PYTHON
+      - id: inputs
+        run: |
+          set -euo pipefail
+          file="harness/$PACKET/named-fork.json"
+          test -f "$file"
+          head=$(jq -er '.head | select(test("^[a-f0-9]{40}$"))' "$file")
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 34a8a29a5c113541a8c4a3c4e9ee1581d1376630
+          path: submission
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052.R2.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean
+            /reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.lean
+            /proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H2.R1.H1.lean
+      - name: Restore the exact local candidate on its authentic upstream prerequisite
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/harness/$PACKET/candidate.bundle"
+          echo "4b780f673f6932aa369767eb65853a39877125c7a42674c2acb7b1be73ad60ba  $bundle" | sha256sum -c -
+          cd submission
+          test "$(git rev-parse HEAD)" = 34a8a29a5c113541a8c4a3c4e9ee1581d1376630
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/batch/erdos1052-r4-donor-search-sess-20261209-0345-5911
+          test "$(git rev-parse FETCH_HEAD)" = f01188aa490b25155ca27c9a4b63d0194e69f173
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${{ steps.inputs.outputs.head }}"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the catalogue toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the stock checker on both exact files
+        run: |
+          set -euo pipefail
+          python3 "harness/$PACKET/run_stock.py" --repo submission --formal formal --binding "harness/$PACKET/named-fork.json" --out results
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: donor-local-bundle-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
