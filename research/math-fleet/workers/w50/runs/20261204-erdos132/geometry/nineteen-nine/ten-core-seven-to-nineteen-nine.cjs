@@ -33,12 +33,12 @@ function tenFields(word,full=false){
  const spec=alg.spectralRecord(alg.normalizeByLargest(t)),factors=rationalFactors(pp.squarefree(spec.f.map(BigInt))).map(f=>f.map(String));
  return {rounds,rank:t.rank,spec,factors};
 }
-function gradeField(W,rec){
+function gradeField(W,rec,minimumFresh=1){
  const K=field(rec.f),labels=rec.lengths.map(x=>K.coefficients(x));
  if(labels.some((x,i)=>K.isZero(x)||labels.slice(0,i).some(y=>K.eq(x,y))))return {empty:'colliding labels'};
  let p=1009;for(let k=0;k<40;k++){let c;try{c=candidates(W,rec,p,9);}catch(e){if(e.message==='bad Gram placement')return {empty:'inconsistent Gram field'};if(/degenerate template|singular modular/.test(e.message)){p+=100;continue;}throw e;}
   let proof;try{proof=verifyFibers(W,rec,c,true);}catch(e){if(!/collid|accidental|collapse|residue mismatch/.test(e.message))throw e;p=c.p+2;continue;}
-  c.nonpins=c.nonpins.filter(b=>b.fresh.length>=1);const h=grade(c,19,9);return {p:c.p,z:c.z,positiveSlots:c.nonpins.length,generators:proof.checkedGenerators,maximumThrough19:Math.max(...Object.keys(h).map(Number)),at19:h[19]||null};
+  c.nonpins=c.nonpins.filter(b=>b.fresh.length>=minimumFresh);const h=grade(c,19,9);return {p:c.p,z:c.z,positiveSlots:c.nonpins.length,generators:proof.checkedGenerators,maximumThrough19:Math.max(...Object.keys(h).map(Number)),at19:h[19]||null};
  }return {open:'no faithful reduction in first forty tests'};
 }
 function solve(word,full=false){const h=tenFields(word,full);if(!h.spec)return {word,...h};return {word,rounds:h.rounds,rank:h.rank,polynomial:h.spec.f,grades:h.factors.map(f=>({f,...gradeField(Array.from(word,Number),reducePalette(f,h.spec.polys))}))};}
