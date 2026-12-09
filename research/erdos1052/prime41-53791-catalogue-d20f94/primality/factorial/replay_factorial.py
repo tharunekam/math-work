@@ -9,13 +9,17 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("repo",type=Path,help="math-work checkout containing the two original source commits")
 parser.add_argument("intervals",type=Path,help="factorial-intervals.json from the independent calculation")
 parser.add_argument("build",type=Path,help="empty build directory")
 parser.add_argument("--chunk-log",type=int,default=15,choices=range(8,16))
+parser.add_argument("--focused-from",type=int,choices=range(30),help="use smaller stock imports beginning at this interval")
 args=parser.parse_args()
+if args.focused_from is not None and args.chunk_log != 10:
+    parser.error("--focused-from requires --chunk-log 10")
 here=Path(__file__).resolve().parent
 out=args.build.resolve()
 out.mkdir(exist_ok=True,parents=True)
@@ -47,9 +51,22 @@ commons=["CatalogueFactorialCriterion","CatalogueFactorialBlocks","CatalogueFact
 for m in ["CatalogueFactorialCriterion","CatalogueFactorialBlocks","CatalogueFactorialReduction"]:
     shutil.copyfile(here/(m+".lean"),out/(m+".lean"))
 subprocess.run([sys.executable,str(here/"generate_factorial_lean.py"),str(args.intervals),str(out),"--chunk-log",str(args.chunk_log)],check=True)
-order+=commons+[f"CatalogueFactorialInterval{i:02d}" for i in range(30)]+["CatalogueFactorialValue","CatalogueFactorialPrimes"]
+order+=commons
+if args.focused_from is None:
+    order += [f"CatalogueFactorialInterval{i:02d}" for i in range(30)]
+else:
+    if args.focused_from > 0:
+        with tempfile.TemporaryDirectory() as temp:
+            subprocess.run([sys.executable,str(here/"generate_factorial_lean.py"),str(args.intervals),temp],check=True)
+            shutil.copyfile(Path(temp)/"CatalogueFactorialInterval00.lean",out/"CatalogueFactorialInterval00.lean")
+    subprocess.run([sys.executable,str(here/"focus_factorial.py"),str(out),str(out),"--first",str(args.focused_from)],check=True)
+    shutil.copyfile(here/"CatalogueFactorialFastTransfer.lean",out/"CatalogueFactorialFastTransfer.lean")
+    order += ["CatalogueFactorialFast","CatalogueFactorialFastTransfer"]
+    order += [f"CatalogueFactorialInterval{i:02d}" for i in range(args.focused_from)]
+    order += [f"CatalogueFactorialFastData{i:02d}" for i in range(args.focused_from,30)]
+order+=["CatalogueFactorialValue","CatalogueFactorialPrimes"]
 env=dict(os.environ,LEAN_PATH=str(out),LEAN_NUM_THREADS="1",MALLOC_ARENA_MAX="1")
-report={"compiler_release":version,"interval_sha256":sha(args.intervals.read_bytes()),"chunk_log":args.chunk_log,"modules":{}}
+report={"compiler_release":version,"interval_sha256":sha(args.intervals.read_bytes()),"chunk_log":args.chunk_log,"focused_from":args.focused_from,"modules":{}}
 for m in order:
     obj=out/(m+".olean")
     row=report["modules"][m]={"source_sha256":sha((out/(m+".lean")).read_bytes())}
