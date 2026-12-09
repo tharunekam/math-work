@@ -31,4 +31,6 @@ function movingObserver(word,small,octads,first=0,last=7,depthMax=8){
   const lo=h?0:first,hi=h?q:last;for(let j=lo;j<hi;j++){spokes.push(j);go(h+1);spokes.pop();}
  }go(0);return result;
 }
-module.exports={movingObserver};
+function dataFromFiles(patterns,preliminary,candidates) { const core=require("./seven-core-transversal-index.cjs"),oct=require("./singleton-octad-overlaps.cjs"),words=candidates.physical.filter(r=>r.open||r.grades?.some(g=>g.open)).map(r=>r.word);return {small:core.index(preliminary.open.map(i=>patterns[i])),octads:oct.index(words.map(w=>Array.from(w,Number))),words}; }
+module.exports={movingObserver,dataFromFiles};
+if(require.main===module){const fs=require('node:fs'),path=require('node:path'),[file,id,lo,hi]=process.argv.slice(2),P=JSON.parse(fs.readFileSync(file,'utf8')).patterns;const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8'));const {small,octads,words}=dataFromFiles(P,read('seven-core-seven-census.json'),read('seven-core-exchange-eight.json'));console.log(JSON.stringify(movingObserver(words[+id],small,octads,lo===undefined?0:+lo,hi===undefined?7:+hi)));}
