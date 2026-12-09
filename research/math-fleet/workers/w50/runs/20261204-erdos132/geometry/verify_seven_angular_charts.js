@@ -126,7 +126,7 @@ function sevenSmallHosts(census){
   }
   return [...hosts.values()].sort((a,b)=>a.N-b.N||a.pins.join(",").localeCompare(b.pins.join(",")));
 }
-function sevenRegularBank(N,pins,primes) {
+function sevenRegularBank(N,pins,primes,target=9) {
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
   const prime=p=>p>1&&Array.from({length:Math.max(0,Math.floor(Math.sqrt(p))-1)},(_,i)=>i+2).every(i=>p%i);
   const modN=x=>(x%N+N)%N,steps=new Set();
@@ -160,8 +160,8 @@ function sevenRegularBank(N,pins,primes) {
         const available=[...base,...(hits.get(fresh)||[])];
         if(available.length<=max)continue;
         function visit(remain,used){
-          max=Math.max(max,used);if(max>=9)return;
-          for(let i=0;i<remain.length&&used+remain.length-i>max&&max<9;i++){
+          max=Math.max(max,used);if(max>=target)return;
+          for(let i=0;i<remain.length&&used+remain.length-i>max&&max<target;i++){
             const a=remain[i],tail=remain.slice(i+1).filter(b=>{const d=dist(a,b);return D.has(d)||d===fresh});
             visit(tail,used+1);
           }
@@ -171,7 +171,7 @@ function sevenRegularBank(N,pins,primes) {
       verified.push({unit:k,maximum:max});
     }
     checks.push({p,g,verified});
-    if(verified.every(row=>row.maximum<9))return {N,pins,q,eligible:true,closed:true,last:checks.at(-1)};
+    if(verified.every(row=>row.maximum<target))return {N,pins,q,eligible:true,closed:true,last:checks.at(-1)};
   }
   return {N,pins,q,eligible:true,closed:false,checks};
 }
@@ -213,7 +213,7 @@ function projectedSevenSix(N,pins){
    const sites=[...bank.values()];let max=0,nodes=0;
    function expand(chosen,next,used){
      nodes++;max=Math.max(max,chosen.length);
-     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&max<9;i++){
+     for(let i=0;i<next.length&&chosen.length+next.length-i>max&&max<target;i++){
        const x=next[i],needed=[...used,...x.colors];for(const y of chosen){const a=d(x.point,y.point);if(!old.includes(a))needed.push(a)}
        const colors=[...new Set(needed)];if(colors.length<=2)expand([...chosen,x],next.slice(i+1),colors);
      }
@@ -222,7 +222,7 @@ function projectedSevenSix(N,pins){
  }
  return {N,pins,p:String(p),k:String(k),w:String(w),g:String(g),phi,exp,grades};
 }
-module.exports={circularGapCensus,normalizedCircleCharts};
+module.exports={circularGapCensus,normalizedCircleCharts,sevenSmallHosts,sevenRegularBank};
 if(require.main===module){
 const fs=require("node:fs"),path=require("node:path");
 const lock=JSON.parse(fs.readFileSync(path.join(__dirname,"seven-angular-charts.json"),"utf8"));
