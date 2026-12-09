@@ -1,0 +1,59 @@
+{
+  "source_commit": "7f11518df42256150a8a6f11da7c16f0608f33ae",
+  "path": "research/math-fleet/workers/w9061636/lean/FiveFractionalDivisorOrder.lean",
+  "sha256": "a4a7400b58a32468937b9c8bbdff4eef7da2f0506aeb1fdc5ca2e31e891534f8",
+  "review_kind": "Independent static mathematics and pinned API audit",
+  "native_status": "PENDING",
+  "audit_count": 5,
+  "static_issues_found": [],
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_apis": [
+    {
+      "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+      "declarations": {
+        "count_coe": 533,
+        "count_mul": 363,
+        "count_mono": 546,
+        "count_normalizedFactors_eq_multiplicity": 850,
+        "multiplicity_sup": 907
+      }
+    },
+    {
+      "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+      "declarations": {
+        "count_associates_factors_eq": 818
+      }
+    },
+    {
+      "path": "Mathlib/RingTheory/FractionalIdeal/Basic.lean",
+      "declarations": {
+        "sup_eq_add": 486,
+        "mem_add": 493,
+        "coeIdeal_sup": 504
+      }
+    },
+    {
+      "path": "Mathlib/RingTheory/FractionalIdeal/Operations.lean",
+      "declarations": {
+        "den_mul_self_eq_num": 589,
+        "spanSingleton_mul_spanSingleton": 644,
+        "coeIdeal_span_singleton": 656
+      }
+    },
+    {
+      "path": "Mathlib/RingTheory/Valuation/Basic.lean",
+      "declarations": {
+        "AddValuation_of": 1105
+      }
+    }
+  ],
+  "checks": [
+    "The common denominator is regular and its principal fractional ideal is nonzero.",
+    "Both numerator ideals multiply back to the same common denominator times the original fractional ideal.",
+    "The integral ideal sum is nonzero. Its count is the minimum of the two integral counts.",
+    "Multiplicativity subtracts the common denominator count from both sides.",
+    "The principal ideal of x+y is contained in the sum of the two principal ideals. Antitonicity of count gives the required valuation inequality.",
+    "The zero argument receives top, including the case x+y=0. Nonzero products use multiplicativity.",
+    "Coefficient-ring units generate the unit ideal, hence have valuation zero."
+  ]
+}

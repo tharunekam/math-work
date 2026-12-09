@@ -1,0 +1,193 @@
+name: Check Sun finite-cover pilot and concrete residue capture with 299 kernel audits
+'on':
+  push:
+    branches: ['verification/w47-windows-40-digit-shell-pilot']
+    paths: ['.github/workflows/w47-sun-finite-cover-kernel-pilot.yml']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  kernel:
+    runs-on: macos-26
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 23d7950078572a7b334dc2ae9955f137fbdc473a
+          path: proofs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteDivisibilityProfiles.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverCertificates.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverBitsets.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorData.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorCertificate000.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteGcdCapture.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorSampleValues.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorSmallPrimePilot.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorAnchor000.lean
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/generate-cover-certificate.cjs
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/verify-ten-mixed-factors.cjs
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-profiles.json
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-certificate.json
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/check-residue-capture-pilot.cjs
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/residue-capture-pilot-replay.json
+            /research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/residue-capture-witnesses.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify all exact proof and certificate inputs
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path.cwd()
+          rows = [{"name":"FiniteDivisibilityProfiles","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteDivisibilityProfiles.lean","blob":"8bd7c0feb4f87802e7db8facd25f414e9d1a5ebb","audits":11},{"name":"FiniteCoverCertificates","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverCertificates.lean","blob":"342e65d45bd3bf2ce6c295ea5e7fa054fd5a65ee","audits":9},{"name":"FiniteCoverBitsets","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverBitsets.lean","blob":"df4532e546ca703ecad770a5a35bf4d8cb9a4ded","audits":10},{"name":"TenFactorData","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorData.lean","blob":"272a7fc529330790b51645755d3444ade7e5ab8f","audits":185},{"name":"TenFactorCertificate000","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorCertificate000.lean","blob":"df675e75bf3b365552308828f206ff0d4080f52b","audits":64},{"name":"FiniteGcdCapture","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteGcdCapture.lean","blob":"086b519a0f8929b9b7022e32ac797afd2d7d6c3b","audits":6},{"name":"TenFactorSampleValues","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorSampleValues.lean","blob":"9e0f0a13ab0585028525e39de48ed4bbd2914126","audits":4},{"name":"TenFactorSmallPrimePilot","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorSmallPrimePilot.lean","blob":"aaf310bbfc0a98641b8b5a1064651fea20a8d9e5","audits":2},{"name":"TenFactorAnchor000","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorAnchor000.lean","blob":"4baa00475bd616687812f9436fafcf98de916c5b","audits":8},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/generate-cover-certificate.cjs","blob":"fa5f25cfb98d2e7d98efedaffe0517952c29654e"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/verify-ten-mixed-factors.cjs","blob":"596d42dd5e096eccf090537693f95177d687fb0f"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-profiles.json","blob":"4ede81868af0846e0b58479aa10a51c595882a70"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-certificate.json","blob":"696333ca61a5fdc188d21c70a55f8b2a6cbe6185"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/check-residue-capture-pilot.cjs","blob":"c2b15603d119fa5f1f6a0dbd857ebc03a0ee23a1"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/residue-capture-pilot-replay.json","blob":"216e7782ca163a2ba12ce07007bc5d219428c48d"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/residue-capture-witnesses.json","blob":"cefcc77593b28626b429903a9f2d3bd58fca45c9"}]
+          checked = []
+          for row in rows:
+              data = (root/"proofs"/row["path"]).read_bytes()
+              digest = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              assert digest == row["blob"], row["path"]
+              checked.append({"path":row["path"],"git_blob":digest,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
+          (root/"results"/"sources.json").write_text(json.dumps({"source_pin":"23d7950078572a7b334dc2ae9955f137fbdc473a","checked":checked},indent=2)+"\n")
+          print("All",len(checked),"exact input blobs verified",flush=True)
+          PY
+      - name: Retire exact queued predecessors after verifying all original and new inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, urllib.request
+          root = "https://api.github.com/repos/tharunekam/math-work"
+          headers = {"Authorization": "Bearer "+os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"}
+          def read_run(number):
+              request = urllib.request.Request(root+"/actions/runs/"+str(number), headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+          predecessors = [
+              {"id":48264763818,"head":"cc4564db1a26a9f6f4611d5a88513e1293c1b096","branch":"verification/w47-windows-40-digit-shell-pilot","path":".github/workflows/w47-sun-finite-cover-kernel-pilot.yml"},
+              {"id":48258772670,"head":"edf79e205bb8a936f8fce381c4f8545d9736d1a4","branch":"verification/w47-windows-40-digit-shell-pilot","path":".github/workflows/w47-sun-finite-cover.yml"}
+          ]
+          observations = []
+          try:
+              current = read_run(os.environ["GITHUB_RUN_ID"])
+              healthy = current.get("status")=="in_progress" and current.get("head_sha")==os.environ["GITHUB_SHA"]
+              healthy = healthy and current.get("head_branch")=="verification/w47-windows-40-digit-shell-pilot"
+              healthy = healthy and current.get("path")==".github/workflows/w47-sun-finite-cover-kernel-pilot.yml"
+              for item in predecessors:
+                  row = {"expected":item,"replacement_healthy":healthy}
+                  try:
+                      run = read_run(item["id"])
+                      exact = run.get("head_sha")==item["head"] and run.get("head_branch")==item["branch"] and run.get("path")==item["path"]
+                      row.update(status=run.get("status"),conclusion=run.get("conclusion"),exact_identity=exact)
+                      if healthy and exact and run.get("status")=="queued":
+                          fresh = read_run(item["id"])
+                          still_exact = fresh.get("head_sha")==item["head"] and fresh.get("head_branch")==item["branch"] and fresh.get("path")==item["path"]
+                          row["fresh_status"] = fresh.get("status")
+                          if still_exact and fresh.get("status")=="queued":
+                              request = urllib.request.Request(root+"/actions/runs/"+str(item["id"])+"/cancel",data=b"",headers=headers,method="POST")
+                              with urllib.request.urlopen(request,timeout=30) as response:
+                                  row["cancel_http_status"] = response.status
+                  except Exception as error:
+                      row["observation_error"] = str(error)
+                  observations.append(row)
+          except Exception as error:
+              observations.append({"replacement_observation_error":str(error)})
+          pathlib.Path("results/predecessor-dispositions.json").write_text(json.dumps(observations,indent=2)+"\n")
+          print(json.dumps(observations,indent=2),flush=True)
+          PY
+      - name: Rebuild and independently replay all 4297 certificate nodes
+        run: |
+          set -euo pipefail
+          cd "proofs/research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus"
+          node generate-cover-certificate.cjs | tee "$GITHUB_WORKSPACE/results/certificate-replay.log"
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, pathlib
+          for name, expected in [["ten-factor-profiles.json","4ede81868af0846e0b58479aa10a51c595882a70"],["ten-factor-certificate.json","696333ca61a5fdc188d21c70a55f8b2a6cbe6185"]]:
+              data = pathlib.Path(name).read_bytes()
+              actual = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              assert actual == expected, name
+          print("Regenerated profile data and complete certificate match the original blobs",flush=True)
+          PY
+      - name: Independently replay the literal anchor and prime-three pilot
+        run: |
+          set -euo pipefail
+          cd "proofs/research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus"
+          node check-residue-capture-pilot.cjs | tee "$GITHUB_WORKSPACE/results/residue-capture-pilot-replay.json"
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore the pinned catalog Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get Mathlib.Algebra.GCDMonoid.Finset Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile nine proof modules and audit all 299 named theorems
+        run: |
+          set -euo pipefail
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, time
+          root = pathlib.Path.cwd()
+          formal, results = root/"formal", root/"results"
+          directories = {"FiniteDivisibilityProfiles":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","FiniteCoverCertificates":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","FiniteCoverBitsets":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","TenFactorData":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","TenFactorCertificate000":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","FiniteGcdCapture":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","TenFactorSampleValues":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","TenFactorSmallPrimePilot":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","TenFactorAnchor000":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/"}
+          pins = {"FiniteDivisibilityProfiles":"8bd7c0feb4f87802e7db8facd25f414e9d1a5ebb","FiniteCoverCertificates":"342e65d45bd3bf2ce6c295ea5e7fa054fd5a65ee","FiniteCoverBitsets":"df4532e546ca703ecad770a5a35bf4d8cb9a4ded","TenFactorData":"272a7fc529330790b51645755d3444ade7e5ab8f","TenFactorCertificate000":"df675e75bf3b365552308828f206ff0d4080f52b","FiniteGcdCapture":"086b519a0f8929b9b7022e32ac797afd2d7d6c3b","TenFactorSampleValues":"9e0f0a13ab0585028525e39de48ed4bbd2914126","TenFactorSmallPrimePilot":"aaf310bbfc0a98641b8b5a1064651fea20a8d9e5","TenFactorAnchor000":"4baa00475bd616687812f9436fafcf98de916c5b"}
+          version = (results/"lean-version.txt").read_text().strip()
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          expected = {"FiniteDivisibilityProfiles":11,"FiniteCoverCertificates":9,"FiniteCoverBitsets":10,"TenFactorData":185,"TenFactorCertificate000":64,"FiniteGcdCapture":6,"TenFactorSampleValues":4,"TenFactorSmallPrimePilot":2,"TenFactorAnchor000":8}
+          reports = []
+          for name, blob in pins.items():
+              data = (root/"proofs"/directories[name]/(name+".lean")).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob
+              assert not re.search(rb"\b(sorry|admit|native_decide|axiom|unsafe)\b", data)
+              (formal/(name+".lean")).write_bytes(data)
+              (results/(name+".lean")).write_bytes(data)
+              output = pathlib.Path(".lake/build/lib/lean")/(name+".olean")
+              (formal/output).parent.mkdir(parents=True,exist_ok=True)
+              cmd = ["lake","env","lean","-j2","-M6800","-DwarningAsError=true","-o",str(output),name+".lean"]
+              start = time.monotonic()
+              run = subprocess.run(cmd,cwd=formal,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              log = run.stdout.decode("utf-8",errors="replace")
+              (results/(name+".log")).write_bytes(run.stdout)
+              audits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+              audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
+              valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
+              valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
+              report = {"name":name,"source_pin":"23d7950078572a7b334dc2ae9955f137fbdc473a","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              reports.append(report)
+              (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
+              print(name,run.returncode,valid,log,flush=True)
+          if not all(report["valid"] for report in reports):
+              raise SystemExit(1)
+          PY
+      - name: Preserve the complete checker transcripts and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W47-Sun-finite-cover-and-residue-capture-299-audits
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
