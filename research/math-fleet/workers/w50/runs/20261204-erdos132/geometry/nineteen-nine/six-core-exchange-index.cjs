@@ -27,7 +27,7 @@ function resolver(data){
  };
 }
 
-function compile(A,order,data){
+function compileTables(A,order,data){
  const book=new Map(data.entries),constraints=[],n=A.length;if(n!==6)throw Error('six-mark extension expected');
  for(let omit=0;omit<6;omit++){
    const scope=order.map((v,k)=>[v,k]).filter(([v])=>v!==omit),pins=scope.map(([v])=>v),positions=scope.map(([,k])=>k);
@@ -47,10 +47,15 @@ function compile(A,order,data){
    for(let depth=5;depth>0;depth--)for(let code=0;code<possible[depth].length;code++)if(possible[depth][code])possible[depth-1][Math.floor(code/7)]=1;
    constraints.push({positions,possible});
  }
+ return constraints;
+}
+
+function compile(A,order,data){
+ const constraints=compileTables(A,order,data);
  return spokes=>{
    for(const {positions,possible} of constraints){let depth=0,code=0;for(const k of positions){if(k>=spokes.length)break;depth++;code=7*code+spokes[k];}if(!possible[depth][code])return false;}
    return true;
  };
 }
 
-module.exports={index,resolver,edges,canonical,compile};
+module.exports={index,resolver,edges,canonical,compileTables,compile};
