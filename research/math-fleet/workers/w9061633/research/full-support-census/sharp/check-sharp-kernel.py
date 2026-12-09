@@ -23,7 +23,17 @@ def checked(n,expected=None):
 for module,blob in [('E19Packed','cd031020d0f3f417903233c0c3490f15862e4e81'),('E19FastPacked','fe5206826f9c9dbe62014d9a6aba09a97bf69627')]:
  source=(helpers/(module+'.lean')).read_bytes()
  assert hashlib.sha1(b'blob '+str(len(source)).encode()+b'\0'+source).hexdigest()==blob
- (stage/(module+'.lean')).write_bytes(source);checked(module)
+ (stage/(module+'.lean')).write_bytes(source)
+ cached=os.environ.get('E19_CHECKED_HELPER_DIR')
+ if cached:
+  pinned={'E19Packed':'9d436dfec40a9f076190cf526e0acace6b80b6d28a294a717150c905dd129a1e',
+          'E19FastPacked':'bdc6e396c3d0e3bc9ae290111da12526b82699677bd3742875b2f5962d6b1b32'}
+  data=(Path(cached)/(module+'.olean')).read_bytes()
+  assert hashlib.sha256(data).hexdigest()==pinned[module]
+  (stage/(module+'.olean')).write_bytes(data)
+  (stage/(module+'-import.json')).write_text(json.dumps({'source_git_blob':blob,
+   'imported_original_olean_sha256':pinned[module],'origin':'W9061618 native v4.33.1 packed-color proofs'})+'\n')
+ else:checked(module)
 data=(root/'sharp-colorings.tsv.gz').read_bytes()
 assert hashlib.sha256(data).hexdigest()=='c693303ee64e2a74dcce5390bc8d426e499ce4df3a8335801529a3591f5bb9ff'
 allrows=gzip.decompress(data).decode().splitlines();assert len(allrows)==19748
