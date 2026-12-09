@@ -10,7 +10,7 @@ permissions:
   contents: write
 jobs:
   audit:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -23,6 +23,7 @@ jobs:
             /verification/erdos1052/prime41-8191/2333/read_verdict.py
             /verification/erdos1052/prime41-8191/2333/refined-lint.json
             /verification/erdos1052/prime41-8191/2333/independent-clean-audit.json
+            /verification/erdos1052/prime41-8191/2333/clean-fork/
       - name: Check official artifact digests and signed receipts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,6 +43,7 @@ jobs:
           sparse-checkout: |
             /SWARM_STATE.md
             /verification/erdos1052/prime41-8191/2333/clean-fork/
+            /research/erdos1052/prime41-tail/forest-valuation-split/native-binding-retry-2333/
       - name: Synchronize and record the evidence under the verified publishing claim
         run: |
           git -C ledger config user.name 'math-work swarm'
