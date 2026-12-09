@@ -1,0 +1,56 @@
+{
+  "session": "sess-20261209-0334-a94c",
+  "base": "3b9059f53dae0b3f78dd812d0c59f0948b520571",
+  "head": "9ef157cdb1e69acf81660a19ea3e33b40fb92ea9",
+  "tree": "8a423e0e2feaf887e25753848ed16158d6b761aa",
+  "sources": {
+    "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean": "a3c9d3e6b8bda0f07339b28d31de5ce654f27c91",
+    "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean": "47b69ca140d87750d08239a6904cc31b689f7f1e"
+  },
+  "research_commit": "8dbb60874bf3218eca719eee74db03f88a8f5dcc",
+  "initial_solo_accepted": "13ea0123bb61bf3153c60fd691062c63e40d9847",
+  "verified_utc": "2026-12-09T07:00:52.833470+00:00",
+  "lint": {
+    "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean": {
+      "exit_code": 0,
+      "result": {
+        "file": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1",
+        "hypotheses": [
+          "\u2200 b : \u2115 \u2192 \u2115,\n    (\u2200 i j x y : \u2115, 0 < i \u2192 0 < j \u2192 0 < b i \u2192 0 < b j \u2192\n      (x = b i \u2228 x = b i + i) \u2192 (y = b j \u2228 y = b j + j) \u2192\n      x < y \u2192 b (y - x) = x) \u2192\n    \u2200 m J : \u2115,\n      (\u2200 n \u2265 J, 4 ^ n \u2264 m * (\u2211 i \u2208 Finset.Icc 1 (4 ^ n), Nat.sqrt (4 ^ n / b i))) \u2192\n      (\u2200 p q t : \u2115, q \u2264 p \u2192 p < t \u2192 t \u2264 2 * q \u2192\n      \u2203 c L : \u2115, 0 < c \u2227 \u2200 H \u2265 L,\n        H \u2264 c * ((Finset.Icc 1 H).filter\n          (fun d => d ^ p < (b d) ^ q \u2227 (b d) ^ q < d ^ t)).card)",
+          "\u2200 b : \u2115 \u2192 \u2115,\n    (\u2200 i j x y : \u2115, 0 < i \u2192 0 < j \u2192 0 < b i \u2192 0 < b j \u2192\n      (x = b i \u2228 x = b i + i) \u2192 (y = b j \u2228 y = b j + j) \u2192\n      x < y \u2192 b (y - x) = x) \u2192\n    (\u2200 p q t : \u2115, q \u2264 p \u2192 p < t \u2192 t \u2264 2 * q \u2192\n      \u2203 c L : \u2115, 0 < c \u2227 \u2200 H \u2265 L,\n        H \u2264 c * ((Finset.Icc 1 H).filter\n          (fun d => d ^ p < (b d) ^ q \u2227 (b d) ^ q < d ^ t)).card) \u2192\n    \u2200 m M U : \u2115, \u2203 N \u2265 U,\n      let S := \u2211 i \u2208 Finset.Icc 1 N, Nat.sqrt (N / b i)\n      m * S < N \u2228 M * N < S"
+        ],
+        "module": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1.H2",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1"
+      },
+      "stderr": ""
+    },
+    "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean": {
+      "exit_code": 0,
+      "result": {
+        "file": "proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos1191_erdos_1191_parts_i_R2_H1_R3_H1_R1_H2_R1.H1",
+        "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean",
+        "needsReduction": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1"
+      },
+      "stderr": ""
+    }
+  }
+}
