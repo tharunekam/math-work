@@ -1,0 +1,42 @@
+name: Replay W50 ten- and eleven-endpoint diameter certificates
+'on':
+  push:
+    branches: ['research/math-fleet/w50']
+    paths:
+      - '.github/workflows/w50-sixteen-eight-rank-replay.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/sixteen-eight-priority.cjs'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        endpoints: [10, 11]
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Enumerate every assigned diameter graph
+        env:
+          ENDPOINTS: ${{ matrix.endpoints }}
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD > receipts/commit.txt
+          node --version > receipts/node.txt
+          node 'research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/sixteen-eight-priority.cjs' "$ENDPOINTS" "$PART" 4 1000000 | tee receipts/graphs.jsonl
+          test -s receipts/graphs.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-sixteen-eight-${{ matrix.endpoints }}-${{ matrix.part }}-${{ github.run_id }}
+          path: receipts/
+          retention-days: 30
