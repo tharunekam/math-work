@@ -1,0 +1,49 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module": "Repeated41ForestSplit",
+  "sha256": "74925605ad8a752da03940b8d7ef828f7516c41ce9605db731ab35ae3f76227b",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M580",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41ForestSplit.olean",
+        "Repeated41ForestSplit.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 94.04
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41ForestSplit"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 17.99
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M540",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Repeated41ForestSplit.cancel' depends on axioms: [propext]\n'Repeated41ForestSplit.full_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41ForestSplit.known_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 4.32
+    }
+  ],
+  "audit": "module\nprelude\nimport Repeated41ForestSplit\n#print axioms Repeated41ForestSplit.cancel\n#print axioms Repeated41ForestSplit.full_intervals\n#print axioms Repeated41ForestSplit.known_intervals\n"
+}
