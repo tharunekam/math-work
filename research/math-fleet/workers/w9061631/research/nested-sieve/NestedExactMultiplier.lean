@@ -31,7 +31,7 @@ theorem exact_least_multipliers {q : ℕ} (primeQ : q.Prime) (largeQ : 127<q)
     ∃ p : ℕ, p.Prime ∧ bound<p ∧ p%278460=1 ∧
       original.all (fun z => z.2.testBit (p%z.1))=true ∧
       4 ∣ q*p+1 ∧ 5*q ∣ p+4 ∧
-      ∀ s : ℕ, 0<s → 4 ∣ s*p+1 → 5*s ∣ p+4 → q≤s := by
+      ∀ s : ℕ, 0<s → 4 ∣ s*p+1 → 5*s ∣ p+4 → q ≤ s := by
   let F := (q-1).factorial
   let A := 5*F
   let r := 1+A

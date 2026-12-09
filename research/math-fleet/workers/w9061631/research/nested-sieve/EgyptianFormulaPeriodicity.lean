@@ -11,7 +11,7 @@ namespace EgyptianPolynomialRigidity
 
 /-- A property of indices is eventually determined by an ordinary congruence. -/
 def TailPeriodic (S : ℕ → Prop) : Prop :=
-  ∃ d K : ℕ, 0<d ∧ ∀ i j : ℕ, K<i → K<j → i ≡ j [MOD d] → (S i ↔ S j)
+  ∃ d K : ℕ, 0<d ∧ ∀ i j : ℕ, K < i → K<j → i ≡ j [MOD d] → (S i ↔ S j)
 
 private theorem per_const (P : Prop) : TailPeriodic (fun _ => P) :=
   ⟨1,0,by decide,fun _ _ _ _ _ => Iff.rfl⟩

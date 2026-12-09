@@ -124,7 +124,7 @@ theorem registeredProgression_card {m T : ℕ} (conductor : m+1=5*T) :
     (registeredProgressionClasses m T).card = (progressionIndices T (Nat.gcd 278460 m)).card := by
   let g := Nat.gcd 278460 m
   have gp : 0<g := Nat.gcd_pos_of_pos_left m (by decide)
-  have mp : 0<m := by omega
+  have mp : 0 < m := by omega
   letI : NeZero (m/g) := ⟨(Nat.div_gcd_pos_of_pos_right 278460 mp).ne'⟩
   have con : g*(m/g)+1=5*T := by rw [Nat.mul_div_cancel' (Nat.gcd_dvd_right 278460 m),conductor]
   exact progressionClasses_card gp (Nat.coprime_div_gcd_div_gcd gp) con
