@@ -19,7 +19,8 @@ def doubleCoverMap {R S : Type*} [CommRing R] [CommRing S] (f : R→+*S)
     (P : R[X]) (Q : S[X]) (hh : P.map f=Q) : doubleCover P→+*doubleCover Q where
   toFun v := ⟨v.re.map f,v.im.map f⟩
   map_zero' := by ext <;> simp
-  map_one' := by ext <;> simp
+  map_one' := by
+    ext <;> simp [QuadraticAlgebra.re_one, QuadraticAlgebra.im_one]
   map_add' x y := by ext <;> simp
   map_mul' x y := by ext <;> simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,hh]
 
