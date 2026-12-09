@@ -37,7 +37,8 @@ function chooseField(rec,minimum){
   }
 }
 function place(pattern,labels,F){
-  const {plus,minus,times,div}=F, n=10;
+  const {plus,minus,times,div}=F, n=(1+Math.sqrt(1+8*pattern.length))/2;
+  if(!Number.isInteger(n))throw Error('incorrect pair count');
   const D=Array.from({length:n},()=>Array(n).fill(0));let k=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)D[i][j]=D[j][i]=labels[pattern[k++]];
   const G=D.map((row,i)=>row.map((d,j)=>div(minus(plus(D[0][i],D[0][j]),d),2)));
@@ -54,6 +55,7 @@ function place(pattern,labels,F){
 function candidates(pattern,rec,minPrime=100003){
   const {F,z,labels}=chooseField(rec,minPrime), {plus,minus,times,div,add,sub,scale}=F;
   const {pins,A,B,C,delta,dist,basis}=place(pattern,labels,F);
+  if(pins.length-2*(9-labels.length)<2)throw Error('two-old-spoke criterion does not hold');
   const known=new Set(labels), buckets=new Map();
   const key=x=>x.join(',');
   function trial(x,gen){
