@@ -96,7 +96,14 @@ theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : �
           (((singularSet E).ιChainComplex (R := coefficients) t ≫
             (sigmaConst.obj coefficients).map (h.h i)) ≫ (degreeIso (j+1) E).hom) := dist
       _ = _ := by
-        simp_rw [incl_index, ι_degreeIso]
+        exact congrArg (fun q : coefficients ⟶ ModuleCat.of ℚ (Chain (j+1) E) => -q)
+          (Finset.sum_congr rfl fun i _ =>
+            congrArg (fun q : coefficients ⟶ ModuleCat.of ℚ (Chain (j+1) E) =>
+              (-1 : ℤ)^i.val • q)
+              ((congrArg (fun q : coefficients ⟶
+                  (sigmaConst.obj coefficients).obj (SingularSimplex (j+1) E) =>
+                    q ≫ (degreeIso (j+1) E).hom)
+                (incl_index (h.h i) t)).trans (ι_degreeIso (h.h i t))))
   change (registeredι (simplexEquiv j E t) ≫ (transported H).hom j (j+1)).hom a = _
   rw [eqn, signed_apply]
   simp only [piece, h, Equiv.symm_apply_apply, registeredι, ModuleCat.hom_ofHom,

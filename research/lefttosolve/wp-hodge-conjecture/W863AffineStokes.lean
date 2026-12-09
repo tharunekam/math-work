@@ -24,8 +24,8 @@ private theorem continuous_face {j : ℕ} (d : Fin (j+2)) : Continuous (faceAffi
   continuous_iff_continuousAt.mpr fun u => (W863FacetDerivative.face_hasFDerivAt d u).continuousAt
 
 private theorem continuous_upper {j : ℕ} (i : Fin (j+1)) :
-    Continuous (fun u : Param j => i.insertNth (height u) u) := by
-  have eq : (fun u : Param j => i.insertNth (height u) u) =
+    Continuous (fun u : Param j => Fin.insertNth (α := fun _ : Fin (j+1) => ℝ) i (height u) u) := by
+  have eq : (fun u : Param j => Fin.insertNth (α := fun _ : Fin (j+1) => ℝ) i (height u) u) =
       faceAffine (0 : Fin (j+2)) ∘ W863SimplexReindex.act 1 (W863SimplexReindex.place i) :=
     funext fun u => (W863SimplexReindex.lift_place i u).symm
   rw [eq]
@@ -65,7 +65,7 @@ private theorem coordinate_boundary {j : ℕ} (β : AmbientForm (Param (j+1)) j)
     (i : Fin (j+1)) (hc : ContDiff ℝ 1 (coefficient β i)) :
     (∫ z in Δᵃ (j+1), partialDerivative (coefficient β i) i z) =
       (∫ u in Δᵃ j, coefficient β i (faceAffine (0 : Fin (j+2)) u)) - faceIntegral β i.succ := by
-  have up : IntegrableOn (fun u : Param j => coefficient β i (i.insertNth (height u) u)) (Δᵃ j) :=
+  have up : IntegrableOn (fun u : Param j => coefficient β i (Fin.insertNth (α := fun _ : Fin (j+1) => ℝ) i (height u) u)) (Δᵃ j) :=
     (hc.continuous.comp (continuous_upper i)).continuousOn.integrableOn_compact (compact_domain j)
   have down : IntegrableOn (fun u : Param j => coefficient β i (i.insertNth 0 u)) (Δᵃ j) :=
     (hc.continuous.comp (continuous_face i.succ)).continuousOn.integrableOn_compact (compact_domain j)

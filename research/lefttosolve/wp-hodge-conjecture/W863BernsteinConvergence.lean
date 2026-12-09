@@ -45,8 +45,8 @@ theorem error_le {d m : ℕ} (hm : 0 < m) (f : BarySimplex d → E) (x : BarySim
     _ = ε + (∑ w ∈ Finset.univ.filter far, weight x w) * M := by
       rw [Finset.sum_add_distrib, ← Finset.sum_mul, sum_weight (m := m) x,
         one_mul, Finset.sum_mul, Finset.sum_filter]
-    _ ≤ ε + (1 / ((m : ℝ) * δ^2)) * M := add_le_add_left
-      (mul_le_mul_of_nonneg_right (far_weight hm x hδ) hM) _
+    _ ≤ ε + (1 / ((m : ℝ) * δ^2)) * M :=
+      add_le_add (le_refl ε) (mul_le_mul_of_nonneg_right (far_weight hm x hδ) hM)
     _ = ε + M / ((m : ℝ) * δ^2) := by ring
 
 /-- One approximation degree works for every point of the simplex. -/

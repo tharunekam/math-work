@@ -13,7 +13,7 @@ theorem exists_distinguishing_unit (D : ℕ) :
   let z := Complex.exp (2 * Real.pi * Complex.I / M)
   have primitive : IsPrimitiveRoot z M := Complex.isPrimitiveRoot_exp M hM
   have unit : ‖z‖ = 1 :=
-    congrArg (fun u : ℝ≥0 => (u : ℝ)) (primitive.nnnorm_eq_one hM)
+    congrArg (fun u : NNReal => (u : ℝ)) (primitive.nnnorm_eq_one hM)
   have cancel : star z * z = 1 := by
     change (starRingEnd ℂ) z * z = 1
     rw [Complex.conj_mul', unit, Complex.ofReal_one, one_pow]
