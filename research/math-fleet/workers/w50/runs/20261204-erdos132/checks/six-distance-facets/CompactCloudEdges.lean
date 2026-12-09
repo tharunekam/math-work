@@ -71,7 +71,7 @@ theorem Cloud.codes_injective {A w} (c : Cloud A w) (size : 11≤A.card)
   obtain ⟨q,_,pins,covers,codes,_⟩:=c.local_chart T sub four
   obtain ⟨i,hi⟩:=covers x (all (by simp))
   obtain ⟨j,hj⟩:=covers y (all (by simp))
-  have inj:=codes_distinct q (pins ▸ c.seven) (pins ▸ few)
+  have inj:=codes_distinct q (by rw [pins];exact c.seven) (by rwa [pins])
   have ij : i=j:=inj (by simpa only [codes,hi,hj] using same)
   subst j
   exact xy (hi.symm.trans hj)
