@@ -29,14 +29,14 @@ theorem canonical_saturation (A : Finset Plane) (d : ℝ) (m : Nat)
       mem_filter.mpr ⟨orig,Erdos132.CollinearRare.realized_pos orig,by omega⟩
     rw [only,mem_singleton] at er
     exact diff er
-  have cost : (∑ _e ∈ H, A.card+1) = m*(A.card+1) := by simp [count]
+  have cost : (∑ _e ∈ H, (A.card+1)) = m*(A.card+1) := by simp [count]
   have lower := (sum_le_sum heavy)
   have partition := sum_erase_add (s := spectrum A) (f := pairMultiplicity A) live
   change (∑ e ∈ H, pairMultiplicity A e) + pairMultiplicity A d =
     (∑ e ∈ spectrum A, pairMultiplicity A e) at partition
   have total := Erdos132.ThirteenFrequency.total A
   rw [budget] at total
-  have costEq : (∑ _e ∈ H, A.card+1) = ∑ e ∈ H, pairMultiplicity A e := by omega
+  have costEq : (∑ _e ∈ H, (A.card+1)) = ∑ e ∈ H, pairMultiplicity A e := by omega
   have exactEach := (sum_eq_sum_iff_of_le heavy).mp costEq
   exact ⟨by omega,fun e he ne => (exactEach e (mem_erase.mpr ⟨ne,he⟩)).symm⟩
 
