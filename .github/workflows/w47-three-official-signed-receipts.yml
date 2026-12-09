@@ -1,0 +1,59 @@
+name: Verify original signed W854 receipt lines and source hashes
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-three-official-signed-receipts.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Read the three existing receipt lines and their linked public envelope
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const crypto = require('node:crypto');
+            const expected = [{"seq":69478,"path":"proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","git_blob":"4116a25e8b325170e6470d49e44827119d24b8a8","sha256":"ebf43d85953f823bcc25cb82468ba952ea2df99e15d9394bd55659f220cfdbec","bytes":433321},{"seq":69479,"path":"proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean","git_blob":"c961d9d0f374b7589515547456f73ad64d1f3f1b","sha256":"b2302ebd11567c17c958ce50051b7b732bbd3970967a2d27717f905f7d19a431","bytes":364900},{"seq":69480,"path":"reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","git_blob":"ad177fe44bb65f33c3fc66429a32f2ed7a9cdef7","sha256":"b31cf41163b8d0ca7690ed420fbf3f1265797309a959e4620cb6b938f1b4879b","bytes":923}];
+            const owner = 'tharunekam', repo = 'math-work';
+            const ref = 'heads/research/math-fleet/w47';
+            const prefix = 'research/math-fleet/workers/w47/publication/w854-signed-69478-69480/' + context.runId + '/';
+            const tree = [], report = [], envelopes = new Set();
+            async function stage(name, bytes) {
+              const blob = (await github.rest.git.createBlob({owner, repo, encoding:'base64', content:bytes.toString('base64')})).data;
+              tree.push({path:prefix + name, mode:'100644', type:'blob', sha:blob.sha});
+            }
+            async function read(url, filename) {
+              const resp = await fetch(url,{headers:{Accept:'application/json','Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});
+              if(!resp.ok) throw Error(url + ' HTTP ' + resp.status);
+              const bytes = Buffer.from(await resp.arrayBuffer());
+              const json = JSON.parse(bytes.toString('utf8'));
+              await stage(filename,bytes);
+              return {json,digest:crypto.createHash('sha256').update(bytes).digest('hex'),url:resp.url,date:resp.headers.get('date')};
+            }
+            for (const e of expected) {
+              const {json:r, digest, url, date} = await read('https://lefttosolve.com/r/'+e.seq,'receipt-'+e.seq+'.json');
+              const line = String(r.line).split(/\s+/);
+              if(r.seq!==e.seq || r.path!==e.path || r.handle!==owner || line[0]!=='r1' || line[1]!==String(e.seq) || r.path!==line[4] || !/^\/api\/submissions\/[a-f0-9]{24}$/.test(r.submission) || r.submission.split('/').pop()!==line[7]) throw Error('invalid original receipt '+e.seq);
+              envelopes.add(r.submission);
+              const match = line[5]===e.git_blob && line[6]===e.sha256;
+              report.push({expected:e,receipt:e.seq,url,date,response_sha256:digest,source_matches:match,signed_git_blob:line[5],signed_sha256:line[6],submission:r.submission,state:r.state,landed:r.landed||null,received_at:r.receivedAt,entry_hash:r.entryHash});
+            }
+            for(const path of envelopes) {
+              const {json,digest}=await read('https://lefttosolve.com'+path,'envelope-'+path.split('/').pop()+'.json');
+              console.log('PUBLIC_ENVELOPE '+JSON.stringify({path,digest,fields:Object.keys(json)}));
+            }
+            const record={checked:new Date().toISOString(),source:'00fcdd122d002a8186143a8f580bc78b0b2c9d46',report};
+            await stage('comparison.json',Buffer.from(JSON.stringify(record,null,2)+'\n'));
+            for (let attempt=0;attempt<5;attempt++){
+              const parent=(await github.rest.git.getRef({owner,repo,ref})).data.object.sha;
+              const base_tree=(await github.rest.git.getCommit({owner,repo,commit_sha:parent})).data.tree.sha;
+              const next=(await github.rest.git.createTree({owner,repo,base_tree,tree})).data.sha;
+              if(next===base_tree)break;
+              const commit=(await github.rest.git.createCommit({owner,repo,parents:[parent],tree:next,message:'W854: bind three exact signed receipt lines to registered source bytes and the live envelope (0 sorry)'})).data.sha;
+              try{await github.rest.git.updateRef({owner,repo,ref,sha:commit,force:false});console.log('W47_SIGNED_ARCHIVE '+commit);break;}
+              catch(e){if(attempt===4||![409,422].includes(e.status))throw e;}
+            }
+            console.log('W854_RECEIPTS '+JSON.stringify(record));
+            if(report.some(r=>!r.source_matches))core.setFailed('First signer supplied distinct source bytes. Preserve priority and inspect the archive.');
