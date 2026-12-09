@@ -1,0 +1,74 @@
+{
+  "problem_id": "Erdos161.erdos_161.parts.i",
+  "worker": "w163",
+  "status": "ANALYTIC_RESEARCH",
+  "base": "c889206786d75e3d248ed925e6a6aa4829cc633f",
+  "research_commit": "b0b4ca6e6453508a70a894e9e56ac5821fb580e4",
+  "proof": "research/math-fleet/workers/w163/affine/rank-cover/RESEARCH.md",
+  "source_blobs": {
+    "RESEARCH.md": "aa81da1042354df80a51320851d1ae7f0f8b2fc6",
+    "RankCover.lean": "0617be13a62c119f0dac31749fbdb8479875bb3c",
+    "audit.cjs": "e89580504923fd5aba43c779ecb5f78dc345a165",
+    "audit.stdout": "bc7f3a9dea06be722b17c3426f6ebb445ef44ee2"
+  },
+  "results": [
+    "Rank-cover compression for any low-rank direction ball covered modulo a subspace U: common isotropic dimension >=ceil(n/(dim U+3))-2tau.",
+    "Using preceding sparse-square high-min-rank theorem: common d-isotropic space whenever n >= (2d+1)(d+2tau), tau=(48d^2-64d+24)mu+3(d-1); unconditional cube-root for bounded mean defect, independent of scalar dimension.",
+    "Simultaneous defect-form flattening on all cosets of s-dimensional direction space at cost <=4s mu, selected zero coset additional mu/2; any prescribed coset additional 7mu/2.",
+    "Genuine affine symplectic family rank-two wedge defects with mean <2 and exact minimum common defect-isotropic codim m-1 on V of dimension 2m+2, despite original family possessing common Lagrangian."
+  ],
+  "audit": {
+    "command": "node audit.cjs (same exact source executed in V8 with console wrapper replaced by return for immutable-source replay)",
+    "executions": 3,
+    "identical_stdout": true,
+    "exit": 0,
+    "counts": {
+      "coverFamilies": 350,
+      "cosets": 3072,
+      "strictCovers": 110,
+      "restrictedRanks": 7934,
+      "compressionSteps": 248,
+      "rankPairs": 5030,
+      "greedyBounds": 350,
+      "compressionBounds": 656,
+      "defectFamilies": 150,
+      "defectDerivativeSteps": 306,
+      "defectFormChecks": 966,
+      "nonzeroDefectExamples": 121,
+      "wedgeParameters": 5456,
+      "wedgeWitnesses": 2547,
+      "wedgeSubspaces": 124
+    },
+    "scope": "Finite exact matrix diagnostics; not universal kernel proof."
+  },
+  "lean": {
+    "candidate_declarations": 5,
+    "run": 48320634169,
+    "status": "queued at inspection",
+    "local_lean": "unavailable",
+    "official_root_checker": false
+  },
+  "original_hosted": {
+    "run": 47511497103,
+    "conclusion": "success"
+  },
+  "prior_sparse_square_run": {
+    "run": 48312326237,
+    "status": "queued"
+  },
+  "ownership": {
+    "generation": 29,
+    "registry_blob": "5fffa9a6ab767ebd1d49ab9ebba9bbfccc3f1aa3",
+    "expires_at": "2026-12-09T14:58:00Z",
+    "offered_support_scopes": 0,
+    "method": "Independent disjoint research branch; no claim or live worker ref changes."
+  },
+  "root_proved": false,
+  "official_root_checker": false,
+  "ready_for_publish": false,
+  "upstream_submission": null,
+  "originality": "Unconfirmed; no credit claim.",
+  "priority": "W99 H1-H4 excluded, notes 1426878,1427141,1427223,1427281 and prior signed 36645. W72 existing signed landings not duplicated; fresh receipt and API retrieval failed. W120 untouched.",
+  "site": "Exact root open as of 2026-12-09 UTC; Brave originating context unavailable.",
+  "next": "Linear-in-s sparse orbit window or direct near-full common isotropy for high-rank cover; do not try to kill every defect form at cost depending only on mean rank, disproved by wedge example."
+}
