@@ -10,7 +10,7 @@ jobs:
   all-forced-joins:
     concurrency:
       group: w50-compact-h5-stock
-      cancel-in-progress: false
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     steps:
@@ -31,7 +31,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
-      - name: Grade all compact graphs, signed minors, frequency profiles and metric identities
+      - name: Grade raw and classified compact walks with the repaired stock induction
         shell: bash
         run: |
           python -u 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-compact-h5-stock.py' "$RUNNER_TEMP/w50-compact-h5" "$GITHUB_WORKSPACE/receipts"

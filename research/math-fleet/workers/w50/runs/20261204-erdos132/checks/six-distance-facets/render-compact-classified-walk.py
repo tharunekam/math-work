@@ -22,7 +22,7 @@ for r,b in enumerate(boards):
         assert w not in rows.setdefault(a,{})
         rows[a][w]=h
     for a,row in sorted(rows.items()):body.append(f"def row{a} (v : Nat) : Option Nat := "+tree(sorted(row.items()),"v",lambda h:f"some {h}","none"))
-    body.append("def links (a v : Nat) : Option Nat := "+tree([(a,a) for a in sorted(rows)],"a",lambda a:f"row{a} v","none"))
+    body.append("def links (a v : Nat) : Option Nat := "+tree([(a,a) for a in sorted(rows)],"a",lambda a:f"row{a} v","none") if rows else "def links (_a _v : Nat) : Option Nat := none")
     body.append("def board : Board := ⟨["+",".join(b["base"])+"],["+",".join(map(str,b["stars"]))+"],links⟩")
     keys=sorted((((u*131072+v)*131072+w),True) for item in negative if item["r"]==r for u,v,w in [item["ss"]])
     body.append("def denied (a b c : Nat) : Bool :=\n  let k:=(a*131072+b)*131072+c\n  "+tree(keys,"k",lambda _:"true","false") if keys else "def denied (_a _b _c : Nat) := false")

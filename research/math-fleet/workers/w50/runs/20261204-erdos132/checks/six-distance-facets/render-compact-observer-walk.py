@@ -18,7 +18,7 @@ for r,b in enumerate(boards):
         rows[a][v]=h
     body=["module","prelude","public import CompactObserverWalk","public import Init.Tactics","@[expose] public section","noncomputable section","set_option maxRecDepth 100000","set_option maxHeartbeats 0",f"namespace Erdos132.CompactObservers.R{r}","open Erdos132.CompactObservers"]
     for a,row in sorted(rows.items()):body.append(f"def row{a} (v : Nat) : Option Nat := "+tree(sorted(row.items()),"v",lambda h:f"some {h}","none"))
-    body.append("def links (a v : Nat) : Option Nat := "+tree([(a,a) for a in sorted(rows)],"a",lambda a:f"row{a} v","none"))
+    body.append("def links (a v : Nat) : Option Nat := "+tree([(a,a) for a in sorted(rows)],"a",lambda a:f"row{a} v","none") if rows else "def links (_a _v : Nat) : Option Nat := none")
     body.append("def board : Board := ⟨["+",".join(b["base"])+"],["+",".join(map(str,b["stars"]))+"],links⟩")
     for size in [11,12,14]:
         test=f"(rare {size})" if size<14 else "(fun _=>false)"

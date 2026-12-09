@@ -11,15 +11,15 @@ oid=lambda v:sha1(b"blob "+str(len(v)).encode()+b"\x00"+v).hexdigest()
 sha=lambda v:sha256(v).hexdigest()
 base=packet.parents[1]/"finite"
 modules={}
-for n,where in [("ReflectedSparseCore",base),("ReflectedGramCore",base),("PackedSubword",packet),("CompactObserverWalk",packet),("CompactClassifiedWalk",packet)]:
+for n,where in [("ReflectedSparseCore",base),("ReflectedGramCore",base),("PackedSubword",packet),("CompactObserverWalk",packet),("CompactClassifiedWalk",packet),("CompactBareDivide",packet)]:
     src=where/(n+".lean");raw=src.read_bytes();assert oid(raw)==git("rev-parse","HEAD:"+str(src.relative_to(Path(git("rev-parse","--show-toplevel")))))
     (work/src.name).write_bytes(raw)
-for name in ["render-compact-nine-grams.py","render-compact-classified-walk.py","render-compact-h5-metric.py"]:
+for name in ["render-compact-nine-grams.py","render-compact-classified-walk.py","render-compact-h5-metric.py","render-compact-observer-walk.py","render-compact-twelve-rarity.py"]:
     subprocess.run([sys.executable,str(packet/name),str(work)],check=True)
 groups=[("geometry",["ReflectedSparseCore","ReflectedGramCore","PackedSubword"]),("classification",["CompactObserverWalk","CompactClassifiedWalk"])]
 generated=sorted(p.stem for p in work.glob("CompactNineGram*.lean"))
 assert len(generated)==91
-groups+= [("metric",(work/"CompactMetricSchedule.txt").read_text().split()),("compact-graphs",(work/"CompactClassSchedule.txt").read_text().split()),("signed-pairs",generated)]
+groups+= [("metric",(work/"CompactMetricSchedule.txt").read_text().split()),("compact-graphs",(work/"CompactClassSchedule.txt").read_text().split()),("signed-pairs",generated),("original-rarity",[f"CompactWalkR{r:02}" for r in range(1,36)]),("physical-rarity",(work/"CompactRaritySchedule.txt").read_text().split())]
 files={x.stem:x for x in work.glob("*.lean")}
 results={"revision":git("rev-parse","HEAD"),"lean":version,"outputs":{},"modules":modules}
 def save(): (receipt/"receipt.json").write_text(json.dumps(results,indent=2)+"\n")

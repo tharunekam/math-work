@@ -4,7 +4,7 @@ import json,sys
 p=Path(__file__).resolve().parent;out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 bs=json.loads((p/"compact-nine-observer-graphs.json").read_text())
 schedule=["CompactBareDivide"]
-heavy={0,2,12,23,35}
+heavy={0}
 def emit(name,imports,ns,body):
     (out/(name+".lean")).write_text("\n".join(["module","prelude",*("public import "+k for k in imports),"public import Init.Tactics","@[expose] public section","noncomputable section","set_option maxHeartbeats 0","set_option maxRecDepth 100000","namespace Erdos132.CompactObservers."+ns,"open Erdos132.CompactObservers",*body,"end Erdos132.CompactObservers."+ns,"end",""]))
     schedule.append(name)
