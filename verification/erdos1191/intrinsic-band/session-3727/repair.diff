@@ -1,0 +1,56 @@
+--- a/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean
++++ b/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean
+@@ -1009,7 +1009,7 @@
+   rw [mul_pow] at square
+   exact square.trans (Nat.mul_le_mul_right _ (mark_energy b h k))
+ 
+-theorem count_lower (b : ℕ → ℕ) (h : Consistent b) (k m : ℕ) (lo : 4^k≤m*value b (4^k)) :
++theorem count_lower (b : ℕ → ℕ) (h : Consistent b) (k m : ℕ) (lo : 4^k≤ m*value b (4^k)) :
+     4^k ≤ 1042*m^2*(k+1)*(count b (k+1))^2 := by
+   have sq := Nat.pow_le_pow_left lo 2
+   rw [mul_pow] at sq
+@@ -1234,7 +1234,7 @@
+ theorem from_means (b : ℕ → ℕ) (h : Consistent b) (r k a G m : ℕ)
+     (pos : 0<G) (size : G≤4^r)
+     (separate : 16672*m^2*(r+k)≤4^a)
+-    (means : ∀ i, a≤i → i<k → 4^(r+i)≤m*value b (4^(r+i))) :
++    (means : ∀ i, a≤ i → i<k → 4^(r+i)≤ m*value b (4^(r+i))) :
+     let D := (Icc 1 G).filter (fun d => 4^r<b d ∧ b d≤4^(r+k))
+     G*(k-a) ≤ 16672*m^2*(r+k)*(8*(count b (r+k)-count b r)+16*D.card) := by
+   classical
+@@ -1246,7 +1246,7 @@
+     intro x hx
+     obtain ⟨⟨xp,small⟩,xm⟩ := in_prefix.mp hx
+     exact in_prefix.mpr ⟨⟨xp,small.trans (Nat.pow_le_pow_right (by decide) (by omega))⟩,xm⟩
+-  have one (i) (ai : a≤i) (ik : i<k) : (1:ℚ) ≤ 16*(Q:ℚ)*(v (i+1))^2 := by
++  have one (i) (ai : a≤ i) (ik : i<k) : (1:ℚ) ≤ 16*(Q:ℚ)*(v (i+1))^2 := by
+     let N := (4:ℕ)^(r+i)
+     let Y := count b (r+i+1)
+     have lo := CodeEnergy.count_lower b h (r+i) m (means i ai ik)
+@@ -1273,7 +1273,7 @@
+     rw [div_pow,denom,←mul_div_assoc]
+     apply (le_div_iff₀ (by positivity)).mpr
+     simpa only [one_mul] using raw
+-  let I := (range k).filter (fun i => a≤i)
++  let I := (range k).filter (fun i => a≤ i)
+   have num : I.card=k-a := by
+     have eq : I=Ico a k := by ext x; simp [I,and_comm]
+     rw [eq,Nat.card_Ico]
+@@ -1322,7 +1322,7 @@
+ 
+ theorem positive_density (b : ℕ → ℕ) (h : Consistent b) (p q t : ℕ)
+     (qp : q≤p) (pt : p<t) (tq : t<2*q) (m J : ℕ)
+-    (means : ∀ n≥J, 4^n≤m*value b (4^n)) :
++    (means : ∀ n≥J, 4^n≤ m*value b (4^n)) :
+     let C := 33344*m^2*t
+     ∀ k≥32*C+J+1, 4^(2*q*k) ≤ 32*C*(labels b p q t k).card := by
+   intro C k large
+@@ -1414,7 +1414,7 @@
+ 
+ theorem positive_density (b : ℕ → ℕ) (h : Consistent b) (p q t : ℕ)
+     (qp : q≤p) (pt : p<t) (tq : t≤2*q) (m J : ℕ)
+-    (means : ∀ n≥J, 4^n≤m*value b (4^n)) :
++    (means : ∀ n≥J, 4^n≤ m*value b (4^n)) :
+     ∃ c L : ℕ, 0<c ∧ ∀ H≥L, H≤c*(labels b p q t H).card := by
+   classical
+   let C := 33344*m^2*(p+t)

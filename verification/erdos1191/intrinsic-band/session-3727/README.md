@@ -1,0 +1,7 @@
+# Positive density of intrinsic exponent bands in Erdős 1191(i)
+
+Session `sess-20261209-0449-3727` recovered [the earlier stock job](https://github.com/tharunekam/math-work/actions/runs/48023502046) and the original three source blobs. The individual reduction passed the kernel with standard axioms. Its prerequisite landed byte for byte in [upstream #231094](https://github.com/lefttosolve2/open-math-agents/pull/231094). The individual density proof failed to parse.
+
+The density proof in this packet adds seven ASCII spaces. The old spellings `≤m` and `≤i` are global notation tokens when the complete Mathlib environment is loaded. Four occurrences of the first and three of the second must instead express a natural-number inequality with a variable on the right. The six-case Lean regression reproduces the original errors and checks the repaired expressions. The full registered signatures, assumptions and proof bodies retain their original mathematical meaning. Both exact files pass the unmodified upstream path and signature linter.
+
+The clean submission tree and input digests are in pins.json. The paired stock run reconstructs the exact tree on the recorded upstream base, checks both files with its unchanged tools/check.sh, and records each process, exit, output and axiom verdict in the workflow artifact. The original accepted reduction and rejected companion are recorded separately under original-stock. The bounded-positive-means residual H2 and the root conjecture remain open.

@@ -1,0 +1,82 @@
+name: Check the clean Erdős 1191 intrinsic-band submission
+'on':
+  push:
+    branches:
+    - swarm/problem-Erdos1191.erdos_1191.parts.i
+    paths:
+    - .github/workflows/erdos1191-intrinsic-3727.yml
+    - verification/erdos1191/intrinsic-band/session-3727/pins.json
+    - verification/erdos1191/intrinsic-band/session-3727/check_clean.py
+    - verification/erdos1191/intrinsic-band/session-3727/proofs/**
+    - verification/erdos1191/intrinsic-band/session-3727/reductions/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        path: harness
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /verification/erdos1191/intrinsic-band/session-3727/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: b2c995df8c976d6547ef73cc29ae9393ee88be41
+        path: canonical
+        fetch-depth: 1
+        sparse-checkout-cone-mode: false
+        sparse-checkout: '/data/
+
+          /tools/
+
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.lean
+
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.lean
+
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.lean
+
+          /reductions/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.lean
+
+          /proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H2.R1.H1.lean'
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Install and verify the pinned Lean toolchain
+      run: "set -euo pipefail\nmkdir -p results\nif [[ \"${RUNNER_ENVIRONMENT:-}\" == github-hosted ]] && (( $(df -Pk \"$RUNNER_TEMP\"\
+        \ | awk 'NR == 2 {print $4}') < 36*1024*1024 )); then\n  sudo rm -rf /usr/local/lib/android/sdk /usr/share/dotnet\
+        \ /opt/ghc /usr/local/.ghcup\nfi\ndf -h \"$RUNNER_TEMP\" >results/disk-before-cache.txt\nset -euo pipefail\narchive=\"\
+        $RUNNER_TEMP/lean.tar.zst\"\ncurl -fsSL --retry 3 -o \"$archive\" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst\n\
+        echo \"890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive\" | sha256sum -c -\ntar --zstd -xf\
+        \ \"$archive\" -C \"$RUNNER_TEMP\"\nrm \"$archive\"\necho \"$RUNNER_TEMP/lean-4.33.1-linux/bin\" >>\"$GITHUB_PATH\"\
+        \n"
+    - name: Check both files against the pinned clean submission tree
+      run: 'set -euo pipefail
+
+        (cd formal && lake exe cache get) >results/mathlib-cache.log 2>&1 || { tail -50 results/mathlib-cache.log; exit 1;
+        }
+
+        export OMA_FC="$PWD/formal" RECEIPTS="$PWD/results"
+
+        packet="$PWD/harness/verification/erdos1191/intrinsic-band/session-3727"
+
+        cd canonical
+
+        python3 -I "$packet/check_clean.py"
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: erdos1191-intrinsic-3727-${{ github.run_id }}-${{ github.run_attempt }}
+        path: results/
+        if-no-files-found: error
+        retention-days: 30

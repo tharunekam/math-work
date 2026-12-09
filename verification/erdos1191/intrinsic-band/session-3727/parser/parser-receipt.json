@@ -1,0 +1,50 @@
+{
+  "scope": "Isolated parser reproduction under the two literal binary tokens of pinned Mathlib",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "tests": {
+    "original": {
+      "exit": 1,
+      "seconds": 3.629,
+      "errors": [
+        {
+          "case": 1012,
+          "message": "unexpected token '*'; expected term"
+        },
+        {
+          "case": 1237,
+          "message": "unexpected token '\u2192'; expected term"
+        },
+        {
+          "case": 1249,
+          "message": "unexpected token ')'; expected term"
+        },
+        {
+          "case": 1276,
+          "message": "unexpected token 'def'; expected term"
+        },
+        {
+          "case": 1325,
+          "message": "unexpected token '*'; expected term"
+        },
+        {
+          "case": 1417,
+          "message": "unexpected token '*'; expected term"
+        }
+      ]
+    },
+    "repaired": {
+      "exit": 0,
+      "seconds": 0.496,
+      "errors": []
+    }
+  },
+  "original_file_sha256": "fa617a1ede1cab8a3d6022fbf364b2fbb6a2426b938335b9f5e59d57120dbb9c",
+  "repaired_file_sha256": "ccf499ef618e29433223c50e7f02751305952940eaf734979e9b9e8ba66413f7",
+  "original_bytes": 64216,
+  "repaired_bytes": 64223,
+  "import_source_locations": [
+    "Mathlib/Combinatorics/Matroid/Minor/Order.lean:51",
+    "Mathlib/Order/InitialSeg.lean:67"
+  ],
+  "full_stock_replay": "pending separately"
+}
