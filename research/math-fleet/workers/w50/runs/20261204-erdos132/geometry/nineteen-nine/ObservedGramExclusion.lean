@@ -4,6 +4,7 @@ import PatternRestriction
 namespace Erdos132.ObservedGramExclusion
 
 open Erdos132.PlanarGram Erdos132.PatternRestriction
+open scoped BigOperators
 
 /-- Replacing an unused zero label preserves every nonzero label and injectivity. -/
 theorem nonzero_replacement {k : Nat} (x : Fin k → ℝ)
