@@ -1,0 +1,82 @@
+name: W50 eight-site worker and fork clearance
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eight-child-branches.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Look for an existing exact-path receipt
+        id: intake
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.parse
+          path = 'proofs/erdos-132.R1.H1.R2.H3.R1.H2.R1.H1.lean'
+          base = 'https://lefttosolve.com/api/'
+          signed = json.load(urllib.request.urlopen(base+'queue?'+urllib.parse.urlencode({'view':'earliest','paths':path}), timeout=30))
+          assert isinstance(signed.get('earliest'),dict)
+          print('SIGNED', json.dumps(signed))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('clear='+('false' if path in signed['earliest'] else 'true'),file=out)
+      - name: Read the proof path on every fork branch, and claims on every fleet worker ref
+        if: steps.intake.outputs.clear == 'true'
+        shell: python
+        run: |
+          import json, os, re, subprocess, tempfile
+          from pathlib import Path
+          target = 'erdos-132.R1.H1.R2.H3.R1.H2.R1.H1'
+          proof = 'proofs/'+target+'.lean'
+          run = lambda args, **opts: subprocess.check_output(args, **opts)
+          def git(path, *args, **opts):
+              return run(['git','-C',str(path),*args], **opts)
+          def snapshot(repo, prefix):
+              path = Path(tempfile.mkdtemp(prefix='git-readonly-'))
+              git(path,'init','--bare','--quiet')
+              git(path,'config','remote.origin.url','https://github.com/'+repo+'.git')
+              git(path,'config','remote.origin.promisor','true')
+              git(path,'config','remote.origin.partialclonefilter','blob:none')
+              git(path,'fetch','--quiet','--no-tags','--filter=blob:none','--depth=1','origin','+refs/heads/'+prefix+'*:refs/heads/'+prefix+'*')
+              refs=git(path,'for-each-ref','--format=%(refname) %(objectname)','refs/heads/').decode().splitlines()
+              assert refs, repo
+              return path,dict(r.split(' ',1) for r in refs)
+          fork,refs=snapshot('tharunekam/open-math-agents','')
+          matches=[]
+          for branch,head in refs.items():
+              if git(fork,'ls-tree',head,'--',proof).strip():
+                  matches.append([branch,head])
+          print('FORK',len(refs),'EXACT',json.dumps(matches),flush=True)
+          fleet,workers=snapshot('tharunekam/math-work','research/math-fleet/w')
+          marker=re.compile(r'(?:claim|checkpoint|state|ready.for.publish|handoff|delivery|publish.intent|control|target)',re.I)
+          ids={}
+          for branch,head in workers.items():
+              worker=re.search(r'/w(\d+)',branch)
+              if not worker:
+                  continue
+              root='research/math-fleet/workers/w'+worker.group(1)+'/'
+              rows=git(fleet,'ls-tree','-r',head,'--',root).decode().splitlines()
+              rows+=git(fleet,'ls-tree',head).decode().splitlines()
+              for row in rows:
+                  meta,rel=row.split('\t',1)
+                  if ' blob ' not in meta or not rel.lower().endswith(('.json','.md','.yaml','.yml','.txt','.jsonl')) or not marker.search(rel.rsplit('/',1)[-1]):
+                      continue
+                  ids.setdefault(meta.split()[2],[]).append([branch,rel])
+          if ids:
+              subprocess.run(['git','-C',str(fleet),'fetch','--quiet','--no-tags','--no-write-fetch-head','--filter=blob:none','origin','--stdin'],input=('\n'.join(ids)+'\n').encode(),check=True)
+          claims=[]
+          for sha,records in ids.items():
+              value=git(fleet,'cat-file','blob',sha)
+              if target.encode() in value:
+                  hits=[line[:500] for line in value.decode(errors='replace').splitlines() if target in line]
+                  claims.append({'blob':sha,'records':records,'lines':hits[:10]})
+          print('FLEET',len(workers),'MARKERS',len(ids),'REFERENCES',json.dumps(claims),flush=True)
+          Path('eight-site-branches.json').write_text(json.dumps(dict(fork_refs=refs,fork_matches=matches,worker_refs=workers,worker_markers=len(ids),worker_matches=claims),indent=2)+'\n')
+      - uses: actions/upload-artifact@v4
+        if: steps.intake.outputs.clear == 'true'
+        with:
+          name: w50-eight-site-branch-clearance
+          path: eight-site-branches.json
