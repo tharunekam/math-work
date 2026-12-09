@@ -11,3 +11,11 @@ Next components are the concrete finite profile data, the covering-certificate c
 The existing independent numerical lower-bound receipts and queued 20-module native run remain pinned to their recorded immutable commits. This additional module will receive its own source-specific checker receipt.
 
 The extension defines the finite repeated-division procedure used to remove small factors. Its proved divisibility invariant holds for every fuel value. Composing the removals proves the exact residue-class/gcd-profile identity whenever all removed positive factors are smaller than the chosen prime. Thus the formal reduction now includes the actual stripping operation and its arbitrary-prime-size condition.
+
+## Covering certificate soundness
+
+`FiniteCoverCertificates.lean` adds seven theorem proofs for an exact finite covering model. Selected profiles use distinct prime labels. Each unspent choice may cover any two uncovered sample positions. A capacity certificate supplies a threshold at least two and a nonnegative weight for each prime label. Each individual profile must satisfy the declared capacity bound. The total threshold budget plus all label weights must be smaller than the uncovered sample.
+
+Binary inclusion/exclusion branches choose an explicit profile. The inclusion branch deletes that profile's positions, reduces the budget by one, and removes all profiles with its label. The exclusion branch removes only that profile. The soundness theorem reduces every certificate to these two rules. Choosing a threshold equal to the kth-largest label capacity reproduces the existing numerical capacity cut. The proof rules require no assumption about sorting or the search heuristic.
+
+These seven additional native audits are pending. Concrete certificate generation and kernel evaluation remain in progress.
