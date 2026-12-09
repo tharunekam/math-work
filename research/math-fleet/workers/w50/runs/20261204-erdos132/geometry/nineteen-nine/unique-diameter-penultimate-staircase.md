@@ -1,5 +1,7 @@
 # Penultimate edges of a set with a unique diameter
 
+Compare ../unique-diameter-second-rank-forest.md and ../unique-diameter-forces-exact-hull-saturation.md. Those establish the earlier forest and equality count. This note records the saturated monotone path with its four prescribed extremal spokes.
+
 Let n planar sites have a unique diameter ob of length D. Let L<D be the second-largest distance. If more than n pairs realize L, then exactly n+1 do. The following description of their graph applies at every ratio.
 
 From the L-neighbors of o delete the sites strictly between the two angular extremes about o. Each has only its edge to o: the semicircle inequality in star-penultimate-active-sites.md excludes any edge of length L or larger to another site distinct from o. Delete the analogous sites about b. The two deleted sets are disjoint, and each deletion removes one site and one L-edge. On the surviving set the two anchors o and b each have at most two L-neighbors.

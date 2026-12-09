@@ -1,5 +1,7 @@
 # A golden-ratio bound from a four-vertex diameter path
 
+Compare ../golden-ratio-diameter-graph.md for the original W50 induced-path inequality and its exact pentagon interpretation. The current coordinate companion is an independent formalization.
+
 Let D and L be the largest and second-largest distinct distances of any finite planar set. Suppose a,b,c,d induce a path of three diameter edges ab,bc,cd in the diameter graph. Then **D²≤L²+DL**, or D≤φL, where φ=(1+√5)/2. This path inequality holds in every Euclidean dimension.
 
 Normalize D=1 and project on the directed line bc, putting b at coordinate zero and c at one. Write x and z for the projected coordinates of a and d. The cosine identities give x=1−|a−c|²/2 and z=|b−d|²/2, since |a−b|=|c−d|=1. Projection does not increase distances. Writing l=L/D, the three shorter edges give l≥|a−d|≥x−z≥1−l². Rescaling proves the claim. Equality forces |a−c|=|b−d|=|a−d|=l and a−d parallel to bc. In the plane these are exactly four regular pentagon vertices up to a similarity: x=1−l²/2=cos(π/5), z=l²/2=1−cos(π/5), and both off-axis vertices have the same height ±sin(π/5).

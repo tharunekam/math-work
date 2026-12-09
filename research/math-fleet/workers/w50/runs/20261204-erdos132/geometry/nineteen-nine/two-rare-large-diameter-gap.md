@@ -1,5 +1,7 @@
 # Two rare distances at and above the √3 diameter gap
 
+W50 had already proved the unrestricted ordinary result for D≥√3 in ../large-diameter-gap.md, and the stronger all-order range D≥√2 in ../diameter-gap-star/all-configurations-above-root-two.md together with its equality and square cases. This file supplies an alternative geometric proof, the explicit four-pair witness, and the source companion LargeDiameterGap.lean.
+
 Let A be n≥5 distinct planar sites, with diameter D and second-largest distance L. **If D≥√3 L, at least two realized distances occur at most n times.** First suppose D>√3 L. The diameter is one by Hopf–Pannwitz. We exhibit a second at every cardinality. Rescale to L=1.
 
 Since D>√3>φ, the [induced-path classification](golden-diameter-gap.md) gives a star or a triangle with all leaves at one triangle vertex o. In the latter case a site whose distances to all three triangle vertices are at most one is impossible: their squared sum is three times its squared distance to the circumcenter plus D², strictly larger than three. Thus all sites are o or at distance D from o. The unit pairs occur only on that circle. Each circle site has at most two neighbors at a fixed positive chord length, so the unit distance is rare.

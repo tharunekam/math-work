@@ -1,5 +1,7 @@
 # At and above the golden ratio: equilateral diameter triangles and separated leaves
 
+The earlier archive ../golden-ratio-diameter-triangle.md proves the penultimate distance itself rare in the triangle case. ../two-diameter-leaf-isolate-region.md establishes the exact isolate-region diameter; ../diameter-gap-star/two-leaf-all-orders.md and all-configurations-above-root-two.md already cover the full ratio range here. The enclosures below give an alternative coordinate argument.
+
 Write φ=(1+√5)/2 and normalize the second-largest distance to one. The following two cases give two rare distances for every n≥5. They complement the unrestricted result for D≥√3.
 
 ## A diameter triangle with a common attachment site
@@ -26,4 +28,4 @@ The entire three-disk intersection lies in the disk of radius t centered at (0,v
 
 Its diameter is at most 2t=sqrt(17/4−D²−1/D²)−1/2, strictly decreasing for D>1. At φ, the identity φ²+φ⁻²=3 gives 2t=φ−1. Therefore at D>φ the diameter of the remaining sites is strictly smaller than D−1, whereas all their distances to o,a,b are at least D−1. Since n≥5 at least two sites remain, and their positive diameter is rare by the planar diameter bound. It is distinct from D and the internal endpoint distance 1. The known √3 result covers larger D.
 
-For D>φ, the diameter graph is a star or the triangle with common attachment. The triangle case is now covered, as are all stars with at least three leaves and all two-leaf stars whose leaves realize the penultimate distance. Remaining possibilities in the interval φ<D<√3 are a single diameter or two diameter edges with shorter leaf separation.
+For D>φ, the diameter graph is a star or the triangle with common attachment. The triangle case is now covered, as are all stars with at least three leaves and all two-leaf stars whose leaves realize the penultimate distance. The local arguments in this note leave the single-diameter and shorter-leaf-separation cases to the earlier all-orders proof.
