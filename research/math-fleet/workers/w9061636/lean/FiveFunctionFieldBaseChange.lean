@@ -15,6 +15,8 @@ def curveFunctionBaseChange {k K : Type*} [Field k] [Field K]
     [IsDomain (doubleCover P)] [IsDomain (doubleCover Q)] :
     FractionRing (doubleCover P) →+* FractionRing (doubleCover Q) :=
   IsFractionRing.lift
+    (g := (algebraMap (doubleCover Q) (FractionRing (doubleCover Q))).comp
+      (doubleCoverMap f P Q polynomial))
     ((IsFractionRing.injective (doubleCover Q) (FractionRing (doubleCover Q))).comp
       (double_cover_map_injective f f.injective P Q polynomial))
 
@@ -25,7 +27,7 @@ theorem curve_function_basechange_integral {k K : Type*} [Field k] [Field K]
       (algebraMap (doubleCover P) (FractionRing (doubleCover P)) z) =
     algebraMap (doubleCover Q) (FractionRing (doubleCover Q))
       (doubleCoverMap f P Q polynomial z) := by
-  exact IsFractionRing.lift_algebraMap _ z
+  rw [curveFunctionBaseChange, IsFractionRing.lift_algebraMap]
 
 theorem curve_function_basechange_coordinates {k K : Type*} [Field k] [Field K]
     (f : k →+* K) (P : k[X]) (Q : K[X]) (polynomial : P.map f = Q)
