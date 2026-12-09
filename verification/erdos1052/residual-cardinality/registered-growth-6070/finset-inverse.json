@@ -1,0 +1,57 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualFinsetInverseLog6070.olean",
+        "ResidualFinsetInverseLog6070.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ResidualFinsetInverseLog6070"
+      ],
+      "exit": 0,
+      "stdout": "replaying ResidualFinsetInverseLog6070\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditFinsetInverse.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ResidualLogEscape6070.stripped_minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResidualLogEscape6070.odd_core_minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "AuditFinsetInverse.lean": "5f7be20d5c8fae4ef166550d2732ff82dd9c1394f8d92bb2a5ebf138efc408cf",
+    "ResidualClosedBound.lean": "3f98f18d8c554bcc18ca7a3f16ae8ca41d051cc9671f0ea912b9c8c11190ddcb",
+    "ResidualEffectiveApplication.lean": "a3d4ee47b52c57b17f501b293ba41d1b0bf507fcb02d76d9cf2bcf3dd7aa2c9c",
+    "ResidualFinsetInverseLog6070.lean": "0076dc858f7d5716bfe0875cd42cd3895a548f238a934263cc0b425387a890dd",
+    "ResidualOddCore.lean": "f4d8d26a4cf1de0e6d09b412c21ba1fcf6de45998e0b284084b8e8dd7d5d2565",
+    "ResidualInverseLog6070.lean": "56d2c116b1ad56aa5f5582084910e7bb9ed47064e04169ac274e1853170df147"
+  },
+  "object_sha256": "c64b0abb1cf7a921a5bae91179abaa1adf1191eb8f6dc105e55c45ae48125e47"
+}
