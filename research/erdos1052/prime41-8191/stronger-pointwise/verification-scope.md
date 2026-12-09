@@ -1,0 +1,7 @@
+# Scope of the two canonical statements
+
+`PointwiseCanonical.lean` removes both registered exponent size hypotheses. It retains `padicValNat 2 n % 4 = 2` and imposes no condition on the exponent of 41. The five canonical theorems supply the necessary arithmetic. In particular, if 3 divides the repeated-prime successor `1 + 41^e`, its exclusivity contradicts `3 ∣ 5+1`. If 29 divides it, closure places 29 in the ordinary support, whereas the registered small-prime hypothesis excludes 29. The checked `Force8191Exponent.four_le` yields `4 ≤ e` from these two exclusions and positivity of the 41-exponent. The previously checked supplier strengthening then forces 8191.
+
+`StrongCanonical.lean` states the intermediate version retaining `4 ≤ n.factorization 41`. Both direct sources import the canonical `H2.R1` ancestor and the relevant pure Lean modules, with the five upstream declarations fully qualified. Neither theorem accepts extra supplier projections as hypotheses.
+
+`PointwiseFive.lean` and `StrongFive.lean` are the corresponding local interface harnesses. Each source-comparison receipt verifies its canonical signatures, its exact difference from the registered statement and equality of the body under the five stated substitutions. A passed harness checks every mathematical step and its axiom dependencies against those interfaces. A source-comparison pass is separate from an official full-ancestor rebuild of a direct source.
