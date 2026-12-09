@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "target": "oeis-a154258",
+  "scope": "One explicit original H2 input in the B=128 sparse-displacement obstruction set; not a universal theorem or counterexample.",
+  "source": {
+    "commit": "06e2c6106780d75694121bcbac71ddf6fb0a7a10",
+    "path": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certified-competitors/competitor-128-20.json",
+    "git_blob": "1c9d1d6dbdf26525cff4e6451478f28f15b4c615",
+    "bytes": 132753
+  },
+  "independent_replay": {
+    "method": "Fresh V8 BigInt implementation, independently written from the certificate format; exact modular arithmetic and elliptic group operations.",
+    "checks": {
+      "proth_shape_and_witness": true,
+      "elliptic_links": 70,
+      "all_discriminants_units": true,
+      "all_points_on_curve": true,
+      "all_prime_order_multiplications_zero": true,
+      "all_strict_hasse_bounds": true,
+      "complete_lucas_factorizations": true,
+      "lucas_nodes": 11,
+      "original_fibonacci_input": true,
+      "competing_fibonacci_representation": true
+    }
+  },
+  "result": {
+    "prime_root_digits": 298,
+    "competitor_prime_digits": 596,
+    "displacement": "3373346374644410040",
+    "original_offset": "114 = F_11 + F_5^2",
+    "identity": "m^2 + 114 = (m^2 - 3373346374644410040) + F_5 + F_16^2",
+    "indices": {
+      "original": [
+        11,
+        5
+      ],
+      "competitor": [
+        5,
+        16
+      ]
+    }
+  },
+  "limitations": [
+    "One certified competitor for one original input only.",
+    "Does not close either unrestricted tail or prove universal A154258.",
+    "No Lean kernel theorem or upstream submission is claimed."
+  ],
+  "observed_at_utc": "2026-12-09T19:45:00Z"
+}
