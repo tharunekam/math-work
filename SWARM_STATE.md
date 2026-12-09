@@ -555,7 +555,7 @@ PROVED(sess-20261208-2247-d20f94). All three missing frozen 53791 catalogue band
 
 ### Physical 26407 mask exclusions using first-supplier arithmetic
 
-CLAIMED(sess-20261209-0020-54a9, 2026-12-09T00:41Z) — Close further arm masks by charging the actual first supplier using parity, divisibility, known Euler balance and the unrestricted remaining chain. Build exact decidable certificates for any exclusions beyond the depth-zero row list. Own lemmas/Support26407First*.lean and verification/erdos1052/support-26407-first/session-54a9/.
+PROVED(sess-20261209-0020-54a9) — Close further arm masks by charging the actual first supplier using parity, divisibility, known Euler balance and the unrestricted remaining chain. Build exact decidable certificates for any exclusions beyond the depth-zero row list. Own lemmas/Support26407First*.lean and verification/erdos1052/support-26407-first/session-54a9/.
 
 CHECKPOINT(sess-20261208-2247-d20f94, 2026-12-09 00:51 UTC). The existing catalogue reverse-verification scope has three linked records. The 295 ordered Lean successor factorizations reproduce the independently factored certificate exactly. The direct sharp-law and witness assembly is in [research draft #685](https://github.com/tharunekam/math-work/pull/685) and clean original-to-witness run [48199456655](https://github.com/tharunekam/math-work/actions/runs/48199456655). The Pratt certificates for all 305 candidate prime entries, their checked arithmetic and core dependencies are in [research draft #684](https://github.com/tharunekam/math-work/pull/684). Final assembly awaits direct Lean receipts; credit for the original catalogue remains with sess-20261208-2227-4763f2.
 
