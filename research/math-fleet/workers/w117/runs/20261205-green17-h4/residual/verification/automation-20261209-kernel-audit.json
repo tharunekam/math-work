@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-09T15:22:30Z",
+  "worker": "w117",
+  "branch": "research/math-fleet/w117",
+  "audit_type": "read-only hosted kernel outcome reconciliation",
+  "observations": [
+    {
+      "run": 47503778393,
+      "head": "8db34faf48f645929a9bed3d2a136ed08f7728d1",
+      "job": 145623392932,
+      "status": "completed",
+      "conclusion": "success",
+      "step": "Check the same explicit split-tree value and its uniqueness theorem",
+      "artifact": {
+        "id": 15927996040,
+        "name": "W117-historical-unique",
+        "sha256": "c20eb5e77b6845e87bcfaf544151b5670c8607331bfcfebe3e19ff7a1fc7076a",
+        "bytes": 601829
+      }
+    },
+    {
+      "run": 47501434515,
+      "head": "be3521e35db8a9a69895fb858fc7ab55b6159642",
+      "job": 145616130741,
+      "status": "completed",
+      "conclusion": "success",
+      "step": "Check and checkpoint each independent group and the combined reduction",
+      "artifact": {
+        "id": 15926851096,
+        "name": "W117-432-historical-kernel",
+        "sha256": "0bc4abd6d61e55df7cdaadd383dd841a22d4860a28b0b7b4ff82417a5e2e16b7",
+        "bytes": 7887688
+      }
+    },
+    {
+      "run": 47503304015,
+      "job": 145621928726,
+      "status": "failure",
+      "step6_status": "in_progress",
+      "note": "Do not count as accepted; no artifact was returned."
+    },
+    {
+      "run": 48243745719,
+      "job": 148096967251,
+      "status": "queued",
+      "note": "Original planner renewal still queued; no renewal claimed."
+    }
+  ],
+  "interpretation": {
+    "exact_historical_partition": "ordinary Lean checker succeeded for exact explicit W02 partition and uniqueness theorem",
+    "direct_432": "all independent groups and combined reduction passed ordinary Lean",
+    "multipath_170": "not accepted; observed failure",
+    "full_H4": false,
+    "official_whole_checker_verdict": null,
+    "upstream_pr": null
+  },
+  "next": "Retrieve and inspect kernel artifacts where supported; resolve the multipath workflow failure from actual logs before retrying. Keep V42 numeric clause basis separate from terminal coverage. Do not infer H4 from component proofs."
+}
