@@ -1,0 +1,80 @@
+{
+  "stock": {
+    "event_commit": "4ac21659711032cf1af6dec02d3f843e54bfdc19",
+    "upstream_base": "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+    "proof_path": "proofs/wp-hodge-conjecture.R2.H2.lean",
+    "proof_git_blob": "1560c618cbae2e22735f7b18a834ef14a0ad1eb9",
+    "proof_sha256": "1fbfc2496c7ac158d4afb60925574e459ea1816729b905aaf6ed49d0e8fc84f2",
+    "checked_commit": "e9711756f9de25c61b511bcd9a9e93982d739d66",
+    "checked_tree": "f6a3503daac3cf3feb1e6ac52d6af1f8feaed249",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "package_revisions": [
+      "mathlib\t0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible\tb7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient\t5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph\t16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets\t4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop\t3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq\t92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries\t4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli\t6130a47896ce867c6a4a55373441e59e565bad0f"
+    ],
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/wp-hodge-conjecture.R2.H2.lean",
+      "/home/runner/work/math-work/math-work/results/verdict.json"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "check times: lint=0.89 prepare=0.16 stage=0.54 build=7.39 lean=29.22 audit=0.05 total=38.24\n",
+    "verdict": {
+      "file": "proofs/wp-hodge-conjecture.R2.H2.lean",
+      "type": "step",
+      "problem": "wp-hodge-conjecture.R2.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_wp_hodge_conjecture_R2",
+      "errors": [],
+      "target": "OMA.R_wp_hodge_conjecture_R2.H2",
+      "prerequisite": "reductions/wp-hodge-conjecture.R2.lean",
+      "needsReduction": "wp-hodge-conjecture.R2",
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "log": "OMASubmission_3603.lean:7288:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ.unop.op)) st.1)\nin the target expression\n  (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nE : Type\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace ℝ E\nA : Transform E\nR : E → E\nhR : Continuous R\nU V : SimplexCategoryᵒᵖ\nθ : U ⟶ V\nst : (singularSet E ⊗ Δ[1]).obj U\nleftMap :\n  (simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ.unop.op)) st.1) =\n    ContinuousMap.comp ((simplexEquiv U.1.len E) st.1)\n      { toFun := stdSimplex.map ⇑(ConcreteCategory.hom θ.unop), continuous_toFun := ⋯ }\nrightMap :\n  (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ.unop.op))\n        ((simplexEquiv (unop U).len E).symm\n          (evaluate A R hR ((simplexEquiv (unop U).len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k))) =\n    ContinuousMap.comp\n      ((simplexEquiv U.1.len E)\n        ((simplexEquiv (unop U).len E).symm\n          (evaluate A R hR ((simplexEquiv (unop U).len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n      { toFun := stdSimplex.map ⇑(ConcreteCategory.hom θ.unop), continuous_toFun := ⋯ }\n⊢ (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    SSet.stdSimplex\n  has type\n    CosimplicialObject SSet\n  but is expected to have type\n    SimplexCategory ⥤ SSet\n  in the application\n    SSet.stdSimplex.obj\nOMA_AUDIT_652badda7673d3976dcfd5dcd2a8a49d\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    "run": "48319578594"
+  },
+  "diagnostic": {
+    "caption": "",
+    "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ.unop.op)) st.1)\nin the target expression\n  (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nE : Type\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace ℝ E\nA : Transform E\nR : E → E\nhR : Continuous R\nU V : SimplexCategoryᵒᵖ\nθ : U ⟶ V\nst : (singularSet E ⊗ Δ[1]).obj U\nleftMap :\n  (simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ.unop.op)) st.1) =\n    ContinuousMap.comp ((simplexEquiv U.1.len E) st.1)\n      { toFun := stdSimplex.map ⇑(ConcreteCategory.hom θ.unop), continuous_toFun := ⋯ }\nrightMap :\n  (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ.unop.op))\n        ((simplexEquiv (unop U).len E).symm\n          (evaluate A R hR ((simplexEquiv (unop U).len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k))) =\n    ContinuousMap.comp\n      ((simplexEquiv U.1.len E)\n        ((simplexEquiv (unop U).len E).symm\n          (evaluate A R hR ((simplexEquiv (unop U).len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n      { toFun := stdSimplex.map ⇑(ConcreteCategory.hom θ.unop), continuous_toFun := ⋯ }\n⊢ (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    SSet.stdSimplex\n  has type\n    CosimplicialObject SSet\n  but is expected to have type\n    SimplexCategory ⥤ SSet\n  in the application\n    SSet.stdSimplex.obj",
+    "endPos": {
+      "column": 15,
+      "line": 7288
+    },
+    "fileName": "/home/runner/work/math-work/math-work/results/W863RejectedDiagnostics.lean",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+      "column": 8,
+      "line": 7288
+    },
+    "severity": "error"
+  },
+  "aggregate": {
+    "counts": {
+      "standard_axioms_reported": 755,
+      "unverified": 12
+    },
+    "stream_issues": [],
+    "diagnostic_exit": 1,
+    "generated_sha256": "0aa925061056015b5626bf2cfd460cc8b569b9acb3f38e8535dfcc45689a86db",
+    "report_sha256": "7911ca7b7c3faaba955159b43d055ae04753399d8bf14887af008bb3af2c7fd0"
+  },
+  "artifact_sha256": "4953492420034169c875c2f2376223574219bafa689d078852253934eab2b1c7"
+}

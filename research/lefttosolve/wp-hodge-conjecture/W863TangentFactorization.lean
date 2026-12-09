@@ -24,7 +24,7 @@ theorem differentiableAt_of_injective_fderiv {f : P → E} {p : P}
     (inj : Function.Injective (fderiv ℝ f p)) : DifferentiableAt ℝ f p := by
   by_contra hn
   have hz := fderiv_zero_of_not_differentiableAt hn
-  have unique (y : P) : y = p := inj (by simp only [hz, ContinuousLinearMap.zero_apply])
+  have unique (y : P) : y = p := inj (by simp only [hz, zero_apply])
   have hc : f = fun _ => f p := funext fun y => congrArg f (unique y)
   apply hn
   rw [hc]

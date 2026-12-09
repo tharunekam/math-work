@@ -73,9 +73,18 @@ noncomputable def cylinder (A : Transform E) (R : E → E) (hR : Continuous R) :
       ((simplexEquiv U.unop.len E).symm
         (evaluate A R hR (simplexEquiv U.unop.len E st.1)
           (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom k)))
-    rw [leftMap, rightMap, Equiv.apply_symm_apply]
-    exact evaluate_map A R hR (simplexEquiv U.unop.len E st.1)
-      θ.unop.toOrderHom (SSet.stdSimplex.objEquiv st.2).toOrderHom
+    let s : Simplex U.unop.len E := simplexEquiv U.unop.len E st.1
+    let v : Fin (V.unop.len+1) → Fin (U.unop.len+1) := θ.unop.toOrderHom
+    let τ : Fin (U.unop.len+1) → Fin 2 := (SSet.stdSimplex.objEquiv st.2).toOrderHom
+    have l : evaluate A R hR (simplexEquiv V.unop.len E ((singularSet E).map θ st.1))
+        (τ ∘ v) = evaluate A R hR (s.comp (vertexMap v)) (τ ∘ v) :=
+      congrArg (fun b : Simplex V.unop.len E => evaluate A R hR b (τ ∘ v)) leftMap
+    have r : simplexEquiv V.unop.len E ((singularSet E).map θ
+        ((simplexEquiv U.unop.len E).symm (evaluate A R hR s τ))) =
+        (evaluate A R hR s τ).comp (vertexMap v) :=
+      rightMap.trans (congrArg (fun b : Simplex U.unop.len E => b.comp (vertexMap v))
+        ((simplexEquiv U.unop.len E).apply_symm_apply (evaluate A R hR s τ)))
+    exact l.trans ((evaluate_map A R hR s v τ).trans r.symm)
 
 private theorem cylinder_apply (A : Transform E) (R : E → E) (hR : Continuous R)
     {p : ℕ} (x : SingularSimplex p E) (τ : Δ[1] _⦋p⦌) :

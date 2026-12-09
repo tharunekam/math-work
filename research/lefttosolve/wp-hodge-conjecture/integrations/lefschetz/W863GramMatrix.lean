@@ -16,11 +16,16 @@ theorem act_eq_mulVec {n m : ℕ} (A : Mat n m) (x : Vec m) : act A x = A *ᵥ x
   funext i
   change act A x i = ∑ j, A i j * x j
   induction m with
-  | zero => simp
+  | zero =>
+    exact (show act A x i = 0 from rfl).trans (by simp)
   | succ m ih =>
-    rw [Fin.sum_univ_succ]
-    change A i 0 * x 0 + act (fun l j => A l j.succ) (fun j => x j.succ) i = _
-    rw [ih]
+    let B : Mat n m := fun l j => A l j.succ
+    let y : Vec m := fun j => x j.succ
+    calc
+      act A x i = A i 0 * x 0 + act B y i := rfl
+      _ = A i 0 * x 0 + ∑ j, B i j * y j :=
+        congrArg (fun t : ℚ => A i 0 * x 0 + t) (ih B y)
+      _ = ∑ j, A i j * x j := (Fin.sum_univ_succ _).symm
 
 theorem act_act {n m r : ℕ} (A : Mat n m) (B : Mat m r) (x : Vec r) :
     act A (act B x) = act (A * B) x := by
