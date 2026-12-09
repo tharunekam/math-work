@@ -1594,3 +1594,16 @@ Native run 48329917638 checks 57 modules and 172 exact audit identities from sou
 Completed normalization run 48317241082 accepted eight modules and 25 audits. Completed boundary run 48319590081 accepted 44 modules and 124 audits. Complete logs and per-module receipts are archived at 4797c7582b014cd41735345f72b08424dc1bcb5b. Publication and Wilson workers own disjoint direct-root repairs. The root is constructing the actual second-projection map and residue evaluations while monitoring the 44-module owner and 30-module correspondence replays.
 
 The intrinsic torsion rank and registered CM/modularity/conductor bridge remain open. Source completion is recorded separately from native acceptance throughout the receipts.
+
+
+## Independent prime-certificate replay for one original B=128 input — 2026-12-09 16:41 UTC
+
+The new exact candidate at source commit `4bbd85bfa5941f208dbd3c4f37e7d6998f87367f` (certificate blob `995a3fa102cec8c294340fcb3a9a175b0ae5c1eb`) gives a **298-digit Proth-certified prime root** `m` and a **596-digit prime residual** `r=m^2-974060`. Its address is the original offset `114=F_11+F_5^2`, with the competing representation
+
+\[
+ m^2+114=(m^2-974060)+F_5+F_{16}^2.
+\]
+
+I independently replayed the exact certificate in a fresh JavaScript BigInt runtime: the Proth shape and modular witness; all 74 elliptic descent links, including unit discriminants, curve membership, prime-order multiplication and the strict Hasse separation; and all 16 recursively checked Lucas nodes with complete factorizations of each `n-1`. The original and competing Fibonacci identities and the H2 bound also passed. The reusable checker is `research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certified-competitors/verify-competitor-128-08.js`; its exact Git blob is `0415f6925a95057279c53fef01cfe1eccca052be`. Machine-readable replay: `research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certified-competitors/independent-replay-128-08.json` (blob `a861343e3cf6790d8e6223232202fd22498d15f0`).
+
+This is a genuine prime witness for one original H2 input, not a universal proof, not a counterexample, and not a Lean kernel theorem. The unrestricted A154258 target remains open.

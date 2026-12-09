@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "target": "oeis-a154258",
+  "scope": "One explicit original H2 input in the B=128 sparse-displacement obstruction set; not a universal theorem or counterexample.",
+  "source": {
+    "commit": "4bbd85bfa5941f208dbd3c4f37e7d6998f87367f",
+    "path": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certified-competitors/competitor-128-08.json",
+    "git_blob": "995a3fa102cec8c294340fcb3a9a175b0ae5c1eb"
+  },
+  "independent_replay": {
+    "method": "Exact JavaScript BigInt replay in a fresh V8 isolate; mirrors the published elliptic-order and Lucas certificate conditions.",
+    "checker_path": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certified-competitors/verify-competitor-128-08.js",
+    "checker_git_blob": "0415f6925a95057279c53fef01cfe1eccca052be",
+    "checks": {
+      "proth_shape_and_witness": true,
+      "elliptic_links": 74,
+      "all_discriminants_units": true,
+      "all_points_on_curve": true,
+      "all_prime_order_multiplications_zero": true,
+      "all_strict_hasse_bounds": true,
+      "complete_lucas_factorizations": true,
+      "lucas_nodes": 16,
+      "original_fibonacci_input": true,
+      "competing_fibonacci_representation": true
+    }
+  },
+  "result": {
+    "prime_root_digits": 298,
+    "competitor_prime_digits": 596,
+    "displacement": "974060",
+    "identity": "m^2 + 114 = (m^2 - 974060) + F_5 + F_16^2",
+    "original_offset": "114 = F_11 + F_5^2",
+    "indices": {
+      "original": [
+        11,
+        5
+      ],
+      "competitor": [
+        5,
+        16
+      ]
+    }
+  },
+  "limitations": [
+    "This is a single certified prime witness for one original input.",
+    "It does not prove the universal A154258 statement, close either unrestricted tail, or establish a Lean kernel theorem.",
+    "No upstream submission or acceptance is claimed."
+  ],
+  "observed_at_utc": "2026-12-09T16:41:33Z"
+}
