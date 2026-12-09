@@ -1,0 +1,122 @@
+name: W50 moving four-color centered angular projection
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-moving-centered-four-angular.yml
+permissions:
+  contents: read
+jobs:
+  project:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - model: 10
+            chart: axis-0-2
+          - model: 10
+            chart: axis-1-2
+          - model: 10
+            chart: axis-1-3
+          - model: 10
+            chart: circle-0-1
+          - model: 10
+            chart: circle-0-2
+          - model: 10
+            chart: circle-0-3
+          - model: 10
+            chart: circle-1-0
+          - model: 10
+            chart: circle-1-1
+          - model: 10
+            chart: circle-1-2
+          - model: 10
+            chart: circle-1-3
+          - model: 10
+            chart: circle-2-0
+          - model: 10
+            chart: circle-2-1
+          - model: 10
+            chart: circle-2-2
+          - model: 10
+            chart: circle-2-3
+          - model: 11
+            chart: axis-0-1
+          - model: 11
+            chart: axis-1-2
+          - model: 11
+            chart: circle-0-1
+          - model: 11
+            chart: circle-0-2
+          - model: 11
+            chart: circle-1-0
+          - model: 11
+            chart: circle-1-1
+          - model: 11
+            chart: circle-1-2
+          - model: 12
+            chart: axis-0-1
+          - model: 12
+            chart: axis-1-2
+          - model: 12
+            chart: axis-1-3
+          - model: 12
+            chart: circle-0-1
+          - model: 12
+            chart: circle-0-2
+          - model: 12
+            chart: circle-1-0
+          - model: 12
+            chart: circle-1-1
+          - model: 12
+            chart: circle-1-2
+          - model: 12
+            chart: circle-1-3
+          - model: 13
+            chart: axis-0-1
+          - model: 13
+            chart: axis-0-2
+          - model: 13
+            chart: axis-1-2
+          - model: 13
+            chart: circle-0-1
+          - model: 13
+            chart: circle-0-3
+          - model: 13
+            chart: circle-1-0
+          - model: 13
+            chart: circle-1-1
+          - model: 13
+            chart: circle-1-3
+          - model: 13
+            chart: circle-2-0
+          - model: 13
+            chart: circle-2-1
+          - model: 13
+            chart: circle-2-3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Install exact FLINT arithmetic
+        run: python3 -m pip install --user --break-system-packages python-flint==0.9.0
+      - name: Project all 512 labelled recovery words
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/moving-four-physical
+        env:
+          MODEL: ${{ matrix.model }}
+          CHART: ${{ matrix.chart }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 project.py "$MODEL" "$CHART"
+          cat "angular-$MODEL-$CHART.json"
+      - name: Archive the exact projection
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: centered-four-${{ matrix.model }}-${{ matrix.chart }}
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/moving-four-physical/angular-${{ matrix.model }}-${{ matrix.chart }}.json
