@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261209t1012z",
+  "run_id": "w39-recovery-20261209t1207z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T10:27:00Z",
+  "updated_at": "2026-12-09T12:25:57.778Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 30,
-  "operations_claim_commit": "2052659173ab95a9c6fbd96dc29edcec66b99621",
+  "operations_generation": 31,
+  "operations_claim_commit": "2b03ff5ec032afb03087f578fe9236b2faad206e",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Extend selective-period bounds if cheap; improve short-period conditioning and pursue original universal proof or complete counterexample. Do not repeat unresolved odd-11 deficit envelope or completed ECPP/census.",
+  "next_action": "Investigate finite three-hit covers for the restricted unit multipliers as limitations of the two-coordinate route; seek actual full-target proof or counterexample. Do not repeat previous odd-11 deficit search or failed ECPP envelope.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 30 parity-refined collision/group peeling and selective-period exact tail theorem. Long-period nonzero core cutoffs 56 odd/103 even with no short-period nonzero primes; full target remains open.",
+  "research_checkpoint": "Generation 31 conditional CRT unit-fiber theorem: simultaneous extensions of certified cores to arbitrarily many nonzero tail primes under explicit period bounds, including 18-odd/21-even nonpeelable prime wheels; full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -1496,5 +1496,45 @@
         3
       ]
     ]
+  },
+  "recovery_generation31": {
+    "claim_commit": "2b03ff5ec032afb03087f578fe9236b2faad206e",
+    "prior_generation": 30,
+    "prior_worker_head": "7fcb507840656c9772364de12d5d46d0c4670e27",
+    "operations_base": "a13e47daeba76c5335d8c5ba7e16e03888333090",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "original_planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "planner_archive_id": 16226322324,
+    "proposal_blob": "fffd4d5173886f86e139e50f98f14a9acb2f768d",
+    "claim_expires_at": "2026-12-09T13:44:59Z"
+  },
+  "generation31_conditional_fibers": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/generation31-conditional-fibers",
+    "root_proved": false,
+    "scope": "Fixed-progression admissibility; conditional simultaneous tail bound; not pointwise positivity",
+    "odd_example_nonzero_primes": 18,
+    "even_example_nonzero_primes": 21,
+    "tail_budget_odd_multiplier": "11/24",
+    "tail_budget_even_multiplier": "11/12",
+    "regression_fibers": 24732,
+    "regression_samples": 89314,
+    "crt_fibers": 23160,
+    "independent_arithmetic_replay": true,
+    "lean_verified": false,
+    "independent_analytical_review": false,
+    "git_blobs": {
+      "README.md": "f58f706a10c82261b85261f13ca3405573ddddf3",
+      "verify.py": "cf8d8fc3ab2649f82cc9a3cd8b783187677b76e5",
+      "cross.py": "4ee91ce4814f1afb80b37ccdd9203e1b5e0a0815",
+      "result.json": "7070191a7ba164aa789ee094f8e7aa160fd3e98b",
+      "cross.json": "f7a636126a961f2984b983a7469da5a5c9f61981"
+    },
+    "sha256": {
+      "README.md": "2c89eea4e6ba42dff76c2c9e2e8db8c07dc91f3cca399b9c035611175e114a33",
+      "verify.py": "dc45e38ffe7b529950493f4b59c3ed91fb6bdf5c33166328920f7f41324d46ab",
+      "cross.py": "9d7a650e9aae96fd5a6391e4d3c9ed3297c0cdda909993d0d7dd1c32d4b6e4b1",
+      "result.json": "a2ff7f0b20b3266504dc4304b824c0996802eb694038b847863917eacdd6b742",
+      "cross.json": "8b495bb5a3b8774d354123226d725505766621e748a245dc809db5e45077f2cd"
+    }
   }
 }
