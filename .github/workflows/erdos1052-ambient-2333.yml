@@ -1,0 +1,81 @@
+name: Check the joint ordinary Euler ratio for unanchored 41 sectors
+on:
+  push:
+    branches: ['verify/erdos1052-sector-ambient-2333-b855']
+    paths:
+      - .github/workflows/erdos1052-ambient-2333.yml
+      - verification/erdos1052/prime41-tail/sector-count-2333/ambient-replay/**
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/prime41-tail/sector-count-2333/ambient-replay/
+            /lemmas/Repeated41ForestSplit.lean
+            /lemmas/Repeated41ForestPartition.lean
+            /lemmas/Repeated41ForestIntervals.lean
+            /lemmas/Repeated41ForestGroups.lean
+            /lemmas/Repeated41UniqueSupplier.lean
+            /lemmas/Repeated41SectorCount.lean
+      - name: Install and verify the pinned Lean distribution
+        shell: bash
+        run: |
+          set -eu
+          if ! command -v zstd >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          curl --fail -L --retry 3 -o /tmp/lean-release.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  /tmp/lean-release.zst' | sha256sum -c -
+          mkdir -p /tmp/lean-install
+          tar --zstd -xf /tmp/lean-release.zst --strip-components=1 --exclude='*.a' --exclude='*/src/*' --exclude='*/include/*' -C /tmp/lean-install
+          echo '/tmp/lean-install/bin' >> "$GITHUB_PATH"
+      - name: Compile dependencies and check sector cap
+        working-directory: source
+        run: python3 verification/erdos1052/prime41-tail/sector-count-2333/ambient-replay/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ambient-2333-verdict
+          path: source/ambient-result/receipt.json
+          if-no-files-found: warn
+          retention-days: 60
+  record:
+    needs: compile
+    if: always()
+    permissions:
+      contents: write
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/erdos1052/prime41-tail/sector-count-2333/ambient-replay/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: ambient-2333-verdict
+          path: source/ambient-result
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: ledger
+          ref: swarm/problem-Erdos1052.erdos_1052
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /lemmas/Repeated41SectorAmbient.lean
+            /verification/erdos1052/prime41-tail/sector-count-2333/
+      - name: Commit the exact verdict under the current claim
+        run: |
+          git -C ledger config user.name 'math-work swarm'
+          git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 source/verification/erdos1052/prime41-tail/sector-count-2333/ambient-replay/publish.py
