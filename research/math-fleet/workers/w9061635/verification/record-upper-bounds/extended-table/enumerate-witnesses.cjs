@@ -61,26 +61,29 @@ function normalizeFamilySlice(index, total) {
   return integer < 0 ? Math.max(total + integer, 0) : Math.min(integer, total);
 }
 
-function subsetSums(values, modulus) {
-  const sums = [0n];
-  for (const value of values) {
-    const previousLength = sums.length;
-    for (let i = 0; i < previousLength; i++) {
-      const sum = sums[i] + value;
-      sums.push(sum < modulus ? sum : sum - modulus);
+function subsetSums(entries, modulus) {
+  let sorted = [0n];
+  for (const entry of entries) {
+    const cutoff = modulus - entry;
+    const count = sorted.length;
+    let middle = 0;
+    while (middle < count && sorted[middle] < cutoff) middle++;
+    const shifted = new Array(count);
+    let position = 0;
+    for (let index = middle; index < count; index++) shifted[position++] = sorted[index] - cutoff;
+    for (let index = 0; index < middle; index++) shifted[position++] = sorted[index] + entry;
+    const merged = new Array(2 * count);
+    let left = 0, right = 0;
+    for (let index = 0; index < merged.length; index++) {
+      if (right === count || (left < count && sorted[left] < shifted[right])) {
+        merged[index] = sorted[left++];
+      } else {
+        merged[index] = shifted[right++];
+      }
     }
+    sorted = merged;
   }
-  return sums;
-}
-
-function lowerBound(values, target) {
-  let first = 0, last = values.length;
-  while (first < last) {
-    const middle = (first + last) >>> 1;
-    if (values[middle] < target) first = middle + 1;
-    else last = middle;
-  }
-  return first;
+  return sorted;
 }
 
 function modularPower(base, exponent, modulus) {
@@ -125,7 +128,7 @@ function removePrime(value, prime, factors) {
   return value;
 }
 
-function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount) {
+function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount, lowerBoundAfter) {
   let left = m, right = m + 1n;
   const leftFactors = [], rightFactors = [];
   for (const prime of fixed) {
@@ -138,7 +141,8 @@ function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount) {
     right = removePrime(right, prime, rightFactors);
     const needed = level - leftFactors.length - rightFactors.length;
     if (needed > 0 && (i === 0 || (i + originalPrimeCount) % 8 === 0)) {
-      if (prime ** BigInt(needed) > left * right) return undefined;
+      const minimum = lowerBoundAfter ? lowerBoundAfter(i, needed) : prime ** BigInt(needed);
+      if (minimum > left * right) return undefined;
     }
     if (left === 1n && right === 1n) break;
   }
@@ -165,6 +169,15 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
   const initial = primes.slice(0, initialCount);
   const remaining = primes.slice(initialCount).map(BigInt);
   const families = makePrimeFamilyIndex(initial, fixedCount, requiredPrimes);
+  const lowerProducts = remaining.map(() => [1n]);
+  function lowerBoundAfter(index, needed) {
+    const products = lowerProducts[index];
+    while (products.length <= needed) {
+      const nextPrime = remaining[index + products.length] ?? remaining[remaining.length - 1];
+      products.push(products[products.length - 1] * nextPrime);
+    }
+    return products[needed];
+  }
   let upper = BigInt(initialMaximum), best;
   let candidates = 0, factored = 0, viable = 0, ranges = 0;
 
@@ -196,21 +209,25 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     const half = entries.length >>> 1;
     const first = subsetSums(entries.slice(0, half), modulus);
     const second = subsetSums(entries.slice(half), modulus);
-    second.sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 
-    for (const x of first) {
-      for (const shift of [0n, modulus]) {
-        const lo = shift - x, hi = shift + (upper < modulus ? upper : modulus) - x;
-        if (hi <= 0n || lo >= modulus) continue;
-        const begin = lowerBound(second, lo < 0n ? 0n : lo);
-        const end = lowerBound(second, hi > modulus ? modulus : hi);
+    // Decreasing left sums permit monotone scans of both right-hand bounds.
+    // The candidate loop also applies every newly improved upper bound.
+    for (const shift of [0n, modulus]) {
+      let begin = 0, end = 0;
+      for (let position = first.length - 1; position >= 0; position--) {
+        const x = first[position];
+        const lo = shift - x;
+        const hi = shift + (upper < modulus ? upper : modulus) - x;
+        while (begin < second.length && second[begin] < lo) begin++;
+        if (end < begin) end = begin;
+        while (end < second.length && second[end] < hi) end++;
         for (let index = begin; index < end; index++) {
           for (let m = x + second[index] - shift; m < upper; m += modulus) {
             if (m <= 0n) continue;
             candidates++;
             if (omitted.some(p => m % p === 0n || (m + 1n) % p === 0n)) continue;
             factored++;
-            const result = factorPair(m, divisors, remaining, level, initialCount);
+            const result = factorPair(m, divisors, remaining, level, initialCount, lowerBoundAfter);
             if (result) {
               viable++;
               upper = m;
