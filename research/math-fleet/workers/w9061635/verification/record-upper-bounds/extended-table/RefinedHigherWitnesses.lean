@@ -30,18 +30,32 @@ theorem upper_of_exact_factors {n m : ℕ} (hm : 1 ≤ m) (L R : Finset ℕ)
 #print axioms upper_of_exact_factors
 
 theorem upper_exact_28 :
-    let m : ℕ := 1252963524671738828483534
+    let m : ℕ := 497808175970941461312609
     (m*(m+1)).primeFactors.card = 28 ∧ a 28 ≤ m ∧ base 28 ≤ m+1 := by
-  let m : ℕ := 1252963524671738828483534
-  let L : Finset ℕ := {2,17,23,41,53,73,83,199,229,607,1109,3967}
-  let R : Finset ℕ := {3,5,7,11,13,19,29,31,37,43,47,59,61,89,131,173}
+  let m : ℕ := 497808175970941461312609
+  let L : Finset ℕ := {3,13,29,37,43,53,67,149,173,937,1559,2069}
+  let R : Finset ℕ := {2,5,7,11,17,19,23,31,47,59,61,71,103,107,127,167}
   have left : m.primeFactors = L :=
     factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   have right : (m+1).primeFactors = R :=
-    factors_with_excess (e:=9) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+    factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
   exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
 
 #print axioms upper_exact_28
+
+theorem upper_exact_29 :
+    let m : ℕ := 6764261324039879014442009
+    (m*(m+1)).primeFactors.card = 29 ∧ a 29 ≤ m ∧ base 29 ≤ m+1 := by
+  let m : ℕ := 6764261324039879014442009
+  let L : Finset ℕ := {13,17,19,23,37,41,47,79,197,211,593,641,787}
+  let R : Finset ℕ := {2,3,5,7,11,29,43,53,59,61,67,71,107,113,193,1109}
+  have left : m.primeFactors = L :=
+    factors_with_excess (e:=1) L (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  have right : (m+1).primeFactors = R :=
+    factors_with_excess (e:=1) R (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
+  exact upper_of_exact_factors (by decide) L R left right (by decide +kernel) (by decide +kernel)
+
+#print axioms upper_exact_29
 
 theorem upper_exact_30 :
     let m : ℕ := 220070560154507695624193565
