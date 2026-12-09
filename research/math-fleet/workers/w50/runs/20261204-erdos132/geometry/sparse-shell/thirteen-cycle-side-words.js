@@ -1,11 +1,11 @@
 'use strict';
 const {makeGrade}=require('./thirteen-secondary-diameters.js');
 function canonical(s){const n=s.length,v=[...s].reverse().join('');for(const w of [s,v])for(let j=0;j<n;j++)if(w.slice(j)+w.slice(0,j)<s)return false;return true;}
-function run(n,budget=1,threeSteps=true){
- const colors=(17-n)/2;if(![11,13].includes(n))throw Error('odd regular-order diameter cycle expected');
+function run(n,budget=1,threeSteps=true,physicalPaths=false){
+ const colors=(17-n)/2;if(![9,11,13].includes(n))throw Error('odd regular-order diameter cycle expected');
  const p=[],id=Array.from({length:n},()=>[]);for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){id[a][b]=id[b][a]=p.length;p.push([a,b]);}
  const V=i=>((i%n+n)%n)*(n>>1)%n,E=(i,h)=>id[V(i)][V(i+h)],w=Array.from({length:n},(_,i)=>E(i,1)).sort((a,b)=>a-b);
- const f=makeGrade(n,null,budget),closed={},open=[];let necklaces=0,ordered=0;
+ const f=makeGrade(n,null,budget,physicalPaths),closed={},open=[];let necklaces=0,ordered=0;
  for(let c=0;c<colors**n;c++){const s=c.toString(colors).padStart(n,'0');if(!canonical(s))continue;necklaces++;
   const a=i=>Number(s[(i+n)%n]),seed=p.map(()=>63);for(const j of w)seed[j]=128;
   for(let i=0;i<n;i++)seed[E(i-1,2)]=1<<a(i);
@@ -18,4 +18,4 @@ function run(n,budget=1,threeSteps=true){
   ordered++;const result=f({w,seed});if(result.closed){const k=result.root||'search';closed[k]=(closed[k]||0)+1;}else open.push(s);
  }return {n,budget,threeSteps,necklaces,ordered,closed,open};
 }
-module.exports={run};if(require.main===module)console.log(JSON.stringify(run(Number(process.argv[2]),Number(process.argv[3]||1),!process.argv.includes('--only-sides'))));
+module.exports={run};if(require.main===module)console.log(JSON.stringify(run(Number(process.argv[2]),Number(process.argv[3]||1),!process.argv.includes('--only-sides'),process.argv.includes('--paths'))));
