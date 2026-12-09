@@ -57,9 +57,17 @@ theorem covered_predecessor {D j Q : ℕ} (T B : Finset ℕ) (large : 2≤D) (jp
   have Xlarge : 2≤j*D := large.trans (Nat.le_mul_of_pos_left _ jpos)
   obtain ⟨p,prime,dvd,missing,coprime⟩ :=
     prime_outside_of_symbol large jpos Qdiv (insert 2 B) minus one
-  have pT : p∉T := fun h => coprime (val ▸ Finset.dvd_prod_of_mem id h)
+  have pT : p∉T := by
+    intro hp
+    apply coprime
+    rw [val]
+    exact Finset.dvd_prod_of_mem id hp
   have pB : p∉B := fun h => missing (mem_insert_of_mem h)
-  have pne : p≠2 := fun eq => missing (eq ▸ mem_insert_self _ _)
+  have pne : p≠2 := by
+    intro eq
+    apply missing
+    rw [eq]
+    exact mem_insert_self _ _
   have ptot : p∉T∪B := by simp [pT,pB]
   have two : (2:ℕ)∉insert p (T∪B) := by simp [pne.symm,oddT,oddB]
   have even : 2∣(j*D-1)*(j*D) := by
@@ -71,7 +79,7 @@ theorem covered_predecessor {D j Q : ℕ} (T B : Finset ℕ) (large : 2≤D) (jp
     rcases mem_insert.mp hq with rfl | hq
     · exact ⟨prime,dvd_mul_of_dvd_left dvd _⟩
     rcases mem_union.mp hq with h | h
-    · have d : q∣D := val ▸ Finset.dvd_prod_of_mem id h
+    · have d : q∣D := by rw [val]; exact Finset.dvd_prod_of_mem id h
       exact ⟨tprime q h,dvd_mul_of_dvd_right (dvd_mul_of_dvd_right d j) _⟩
     · exact ⟨bprime q h,covers q h⟩
   refine ⟨S,?_,fun q h => (all q h).1,?_⟩
