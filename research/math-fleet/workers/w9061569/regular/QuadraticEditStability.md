@@ -1,0 +1,17 @@
+# Quadratic affine row-edit stability (independent research, not an H2 proof)
+
+Continuation of fe7e35c03e9cd4a96c4cf41644e18270d51841ba; W103's reduction and the previous path and spectral estimates retain attribution. New result: let q be an odd prime, X subset F_q of size k=q-h, h>=1, C[(x,y),(u,v)]=1 iff y+v=xu on V=X times F_q. For ANY loopless C4-free adjacency A on V, let t count changed rows, m count template loop vertices attaining A-degree >=k. If k>=4(h+4), then m^2<=32(h+3)t. Full repair requires Omega_h(k^2) changed rows, strengthening the previous Omega_h(k^1.5).
+
+Proof. Put T=changed rows, P=k-h-4, d_T(v)=sum_{w in T}C[v,w], H={v:2d_T(v)>=P}, b=|H|. Previous path estimate: every added edge meets H, because at least P original simple length-three paths with distinct first and last internal vertices must be destroyed. The full affine identity M^2=qI+J-blockdiag(J_q) gives sum_v(d_T(v)-t/q)^2<=q(t-t^2/(kq)). If t>kq/8, the result follows from m<=k. Otherwise P>=3k/4, q<=2k, each heavy vertex contributes >=k^2/16, and bk<=32t.
+
+Let U_light be all qualifying template loops outside H, l=|U_light|, j=m-l<=b. Count ALL added incidences at U_light, e=sum_z r_z, where r_z is the number with heavy endpoint z. Let d count deleted off-diagonal incidences there. The degree requirement gives e>=l+d because the diagonal loop was removed. For each z, pairs of its added U_light neighbors occur for at most one z (A is C4-free). The full-plane common witness of distinct loops with coordinates x,u is ((x+u)/2,xu/2); different unordered pairs have different witnesses by sum/product. At most kh/2 pairs have missing midpoint. Each present witness must have lost one of its two original incidences to the paired loops, otherwise the two surviving edges and the two added edges form a quadrilateral. The witness is not z (edges to z were added) or either loop (distinct loops are not adjacent). Charge to a deleted incidence, injectively because its witness determines the pair. Thus sum_z binom(r_z,2)<=d+kh/2<=e-l+kh/2. This strengthens the previous one-assignment packing estimate.
+
+Cauchy gives e^2<=b(3e-2l+kh). Put M0=kh>=l. The exact identity
+ (l+M0)e^2-l^2(3e-2l+M0)=(e-l)[l(2M0-l)+(e-l)(l+M0)]>=0
+and positivity of 3e-2l+M0 give l^2<=b(l+M0). Then m^2=(l+j)^2<=b(l+M0)+2lb+bj<=b(3m+M0)<=bk(h+3)<=32(h+3)t.
+
+Asymptotic refinement: full repair implies b/k>=1/(h+3). At fixed h, set alpha=t/(kq); if a subsequential limit alpha<1/2, the unrounded variance bound b(P/2-alpha*k)^2<=q*k*q*alpha(1-alpha) gives (1/2-alpha)^2/(h+3)<=alpha(1-alpha) in the limit. Therefore liminf alpha >= (1-sqrt((h+3)/(h+4)))/2.
+
+For each c in N choose h=2c+3 and unbounded odd primes q, k=q-h even; kq lies in [(k+c+1)^2,(k+c+3)^2) for large k. Thus the exclusion holds at infinitely many exact H2 band orders for every c. No assertion that every graph is near an affine template, nor a universal forbidden-order theorem.
+
+Audit: all added edges checked on 72 actual regular relabelings (1378 added loop incidences, 1066 deleted, 183 distinct pairs, 81 charged present witnesses, 102 missing). Three actual partial-repair controls at k=42,58,70 satisfy the large-k and small-t conditions, have two repaired loops, three added incidences and one deleted incidence, with a charged pair. Scalar 38880 checks. Local audit source and full results accompany the handoff; graph proof not kernel-formalized.
