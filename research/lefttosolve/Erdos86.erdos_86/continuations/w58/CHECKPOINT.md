@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — canonical horizontal repair candidate
+
+The new `HorizontalConflictRepair.lean` defines the actual hypercube row installation and label-dependent transverse deletion graph. It states flip invariance, cube containment, the adjacency characterization, square exclusion and exact mixed-vacancy equivalence. This is a Lean candidate only; local Lean is unavailable and a fresh pinned kernel check is required. The phase-gap replay is [queued as 48423203940](https://github.com/tharunekam/math-work/actions/runs/48423203940), with all three stage blobs read back. No root proof.
+
 ## 2026-12-09 recovery — macroscopic fixed-mask phase obstruction
 
 Generation seventeen recovered at 5b4db72d37fd33d2356c140d0a57ace562c6c274 through 2026-12-10T00:06:10Z. [Written construction](priced_label_phase_gap.md) gives an exact positive gap between unrestricted and component-constrained label minima, already in Q5; for d=1 and b=n-3 the raw priced gap divided by crossing-site count tends to lambda/2. The starting row is itself optimal over all allowed repairs, so this is not a strict optimized-price improvement. The literal replay checks 1667 repairs, 132462 local label assignments and 10 strict fixed-mask parameter families. [Actual previous replay receipt](receipts/48400164038-recovered-20261209.json) and decoded job log archived. Artifact ZIP not independently downloaded or SHA256 recomputed. No kernel certification or root proof. New pinned replay to follow.
