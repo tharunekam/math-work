@@ -126,11 +126,12 @@ function factorPair(m, fixed, remainingPrimes, level, originalPrimeCount) {
   return { m: String(m), left: leftFactors, right: rightFactors };
 }
 
-function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity) {
+function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, stop = Infinity, requiredPrimes = []) {
   const primes = primesThrough(12000);
   const initial = primes.slice(0, initialCount);
   const remaining = primes.slice(initialCount).map(BigInt);
-  const families = subsetsOfSize(initial, fixedCount);
+  const families = subsetsOfSize(initial, fixedCount)
+    .filter(family => requiredPrimes.every(prime => family.includes(prime)));
   let upper = BigInt(initialMaximum), best;
   let candidates = 0, factored = 0, viable = 0, ranges = 0;
 
@@ -176,7 +177,8 @@ function findHigher(level, initialCount, fixedCount, initialMaximum, start = 0, 
     }
     ranges++;
   }
-  return {level, initialCount, fixedCount, ranges, candidates, factored, viable, best};
+  return {level, initialCount, fixedCount, requiredPrimes, totalFamilies: families.length,
+    ranges, candidates, factored, viable, best};
 }
 
 const plans = [
