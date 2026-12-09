@@ -5,7 +5,7 @@ namespace WilsonPrefixKernel
 
 def clearPower (p : Nat) : Nat → Nat → Nat
   | 0,r => r
-  | fuel+1,r => if r=0 || r%p!=0 then r else clearPower p fuel (r/p)
+  | fuel+1,r => if r == 0 || r % p != 0 then r else clearPower p fuel (r/p)
 
 /-- After processing every smaller prime, a residual with k distinct factors
 is at least p^k. The Boolean returns false on exhaustion or a possible hit. -/
@@ -16,7 +16,7 @@ def rejectRemaining : List Nat → Nat → Nat → Bool
     if r<p^(k+1) then true
     else if r%p=0 then
       let reduced := clearPower p 160 r
-      reduced%p!=0 && rejectRemaining ps k reduced
+      reduced % p != 0 && rejectRemaining ps k reduced
     else rejectRemaining ps (k+1) r
 
 def sums (d : Nat) : List Nat → List Nat
