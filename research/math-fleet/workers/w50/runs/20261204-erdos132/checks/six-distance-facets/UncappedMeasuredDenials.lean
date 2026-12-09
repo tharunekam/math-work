@@ -48,7 +48,8 @@ theorem decode_pair (w s t h : Nat) (ts : t<131072) (hs : h<5) :
     deniedWord 9 w (edgeKey s t h)=observerWord 9 w s t 0 h 0 0 := by
   have q : (edgeKey s t h)/5=s*131072+t := by unfold edgeKey; omega
   have r : (edgeKey s t h)%5=h := by unfold edgeKey; omega
-  simp only [deniedWord,show ¬9=8 by decide,if_neg,if_pos rfl,q,r]
+  change observerWord 9 w ((edgeKey s t h)/5/131072) ((edgeKey s t h)/5%131072) 0 ((edgeKey s t h)%5) 0 0=_
+  rw [q,r]
   congr 1 <;> omega
 
 theorem ignore_late9 (w s t u ab ac bc : Nat) :
