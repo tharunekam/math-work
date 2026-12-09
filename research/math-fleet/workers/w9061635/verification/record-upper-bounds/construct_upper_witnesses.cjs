@@ -28,7 +28,7 @@ function residueClasses(primeList) {
   return { modulus, residues };
 }
 
-function completeFactorization(n) {
+function completeFactorization(n, largestSinglePrime = 0n) {
   const out = [];
   for (const q of primes) {
     const p = BigInt(q);
@@ -37,6 +37,11 @@ function completeFactorization(n) {
     do { n /= p; exponent++; } while (n % p === 0n);
     out.push([q, exponent]);
     if (n === 1n) break;
+  }
+  if (n > 1n && n <= largestSinglePrime) {
+    if (largestSinglePrime >= 10000n ** 2n) throw Error('residual primality bound');
+    out.push([Number(n), 1]);
+    n = 1n;
   }
   return n === 1n ? out : null;
 }
@@ -68,11 +73,14 @@ function search(plan) {
       const m = r + BigInt(j) * modulus;
       if (m < 2n) continue;
       tested++;
-      const left = completeFactorization(m), right = completeFactorization(m + 1n);
+      const left = completeFactorization(m, plan.largestSinglePrime), right = completeFactorization(m + 1n, plan.largestSinglePrime);
       if (!left || !right || left.length + right.length !== plan.level) continue;
       if (!best || m < BigInt(best.m)) best = { m: String(m), left, right };
     }
   }
   return { level: plan.level, visited, tested, best };
 }
-for (const plan of plans) console.log(JSON.stringify(search(plan)));
+if (require.main === module) {
+  for (const plan of plans) console.log(JSON.stringify(search(plan)));
+}
+module.exports = { primes, search };
