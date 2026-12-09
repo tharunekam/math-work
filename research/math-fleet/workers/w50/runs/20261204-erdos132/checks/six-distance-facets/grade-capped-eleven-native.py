@@ -83,7 +83,7 @@ from functools import lru_cache
 @lru_cache(None)
 def stock_closure(n):
     raw=(work/(n+".lean")).read_text(encoding="utf8")
-    lines=re.findall(r"^(?:(?:public|private|meta) )*import ([^\\n]+)$",raw,re.M)
+    lines=re.findall(r"^(?:(?:public|private|meta) )*import (.+)$",raw,re.M)
     for line in lines:
         for module in line.split("--",1)[0].split():
             if module not in deps[n] and module.split(".")[0] not in {"Init","Std","Lean"}:
@@ -146,6 +146,7 @@ def refresh():
                         tool=str(report.get("compiler",report.get("lean",report.get("lean_version",""))))
                         if compiler not in tool:continue
                         stock_only=unrestricted and (report.get("formal")!=formal or report.get("mathlib")!=mathlib)
+                        if stock_only and rid!=48210271499:continue
                         reprs=report.get("modules",{})
                         if not isinstance(reprs,dict):continue
                         for n,item in reprs.items():
