@@ -1,13 +1,15 @@
-# A common-contact outsider's old minimum neighbor
+# Common-contact minimum-neighbor uniqueness
 
-The H=5 equality case has five outsiders with two old contacts sharing a diameter mate. Normalize the short radius to1 and put one outsider at the origin, its old mate at(t,0), and its two contacts at(-h,b) and(-h,-b). Then h²+b²=1, 0<b≤1/2 and D²=1+2ht+t².
+ContactMinimumSingleton.lean has six complete scalar exports. They establish contact-cone component bounds, its inner-product bound, the diameter-mate contradiction, the shared-contact reduction, the short-displacement inequalities from the induced three-matching bound, and their assembled exclusion of an additional old minimum neighbor.
 
-For another old point W at radius t, a shared diameter contact would place it at separation at most2bt≤t from the designated mate. The established strict separation of old sites excludes this. Both contact distances of W are therefore at most1, placing W in the cone hx+b|y|<0.
+Normalize the short radius to1 and put one outsider at the origin, its old mate at(t,0), and its two contacts at(-h,b) and(-h,-b). Then h²+b²=1, 0<b,4b²≤1, and D²=1+2ht+t².
 
-Let B be a diameter mate of W. The triangle inequality gives |B|≥D-t. The inequality2Dt<1 gives |B|²>D²-1. The two contact distances of B are at mostD, placing B in the same cone. Since |B|≤1, the cone's angular width gives W·B≥t(2b²-1)>-ht. This contradicts |W-B|²=D²=1+t²+2ht.
+For another old point W at radius t, sharing either diameter contact makes its separation from the designated mate at most t. The established strict separation of old sites excludes this. Both contact distances of W are therefore at most1, placing W in the cone hx+b|y|≤0.
 
-The scalar source currently proves the component bounds and cone inner-product bound. The diameter contradiction and shared-contact reduction are the next source steps. Native acceptance and finite-set transport remain pending.
+Let B be a diameter mate of W, and q its distance from the outsider. The triangle inequality gives q≥D-t. The inequality2Dt<1 implies q²>D²-1. Both contact distances of B are at mostD, placing B in the same cone. Since q≤1, the cone estimate gives W·B≥t(b²-h²)>-ht. This contradicts |W-B|²=D²=1+t²+2ht.
 
-The H=5 trees have an induced three-edge diameter matching. Its existing ordinary geometric bound D≤2/sqrt(3), together with t<2(D-1)/sqrt(3), implies2Dt<1 and5t<1. Exact graph witnesses and the independent full H=5 counting argument are being recorded by the endpoint-search owner.
+The scalar three-matching consequence uses3D²≤4 and h²≥3/4 directly. These give h>5/6 and5t<1, then2Dt<1. It supplies both numerical inequalities needed in the proposed full H=5 exclusion.
 
-A separate exploratory floating-point search checked1166400 parameter/angle cases, with450248 feasible placements of W. For every tested placement, the extrema of the allowable four-disk region for B had distance less thanD from W. This diagnostic supplies search guidance. The algebraic proof supplies the mathematical justification.
+The six exports have zero proof holes and zero custom axioms. Native compilation, coordinate-frame construction, finite-set degree counting, and the remaining graph arguments retain their explicit verification obligations.
+
+An exploratory floating-point search checked1166400 parameter/angle cases, with450248 feasible placements of W. It found no additional old minimum neighbor with an allowable diameter mate. Independent exact algebra and finite checks are being recorded with the endpoint-search proof.

@@ -143,9 +143,97 @@ theorem diameter_mate_impossible {h b D t q x y r z : ℝ}
     nlinarith only [product]
   nlinarith only [neighbor_length, mate_length, diameter, diameter_value, mate_square, dot_strict]
 
+
+/-- Two short displacements sharing a diameter contact are close to each other. -/
+theorem shared_contact_close {h b t x y : ℝ}
+    (short_chord : 4*b^2 ≤ 1) (unit_circle : h^2+b^2 = 1)
+    (neighbor_length : x^2+y^2 = t^2)
+    (same_contact : (x+h)^2+(y-b)^2 = (t+h)^2+b^2) :
+    (x-t)^2+y^2 ≤ t^2 := by
+  have projection : h*x-b*y = h*t := by
+    nlinarith only [neighbor_length, same_contact]
+  have sum_identity :
+      (h*(x+t)-b*y)^2+(b*(x+t)+h*y)^2 = (x+t)^2+y^2 := by
+    calc
+      (h*(x+t)-b*y)^2+(b*(x+t)+h*y)^2 =
+          (h^2+b^2)*((x+t)^2+y^2) := by ring
+      _ = (x+t)^2+y^2 := by rw [unit_circle]; ring
+  have sum_projection : h*(x+t)-b*y = 2*h*t := by
+    linarith only [projection]
+  rw [sum_projection] at sum_identity
+  have scaled_circle := congrArg (fun value : ℝ => value*t^2) unit_circle
+  have scaled_chord := mul_le_mul_of_nonneg_right short_chord (sq_nonneg t)
+  nlinarith only [sum_identity, neighbor_length, scaled_circle, scaled_chord,
+    sq_nonneg (b*(x+t)+h*y)]
+
+/-- The three-matching diameter bound makes the common-mate displacement
+short enough for the cone and seven-outsider arguments. -/
+theorem small_gap_of_three_matching {h D t : ℝ}
+    (h_positive : 0 < h) (minimum_positive : 0 < t)
+    (contact_height : 3 ≤ 4*h^2)
+    (diameter_value : D^2 = 1+2*h*t+t^2)
+    (diameter_bound : 3*D^2 ≤ 4) :
+    2*D*t < 1 ∧ 5*t < 1 := by
+  have height_lower : (5 : ℝ)/6 < h := by
+    by_contra! contrary
+    have product := mul_nonneg (show 0 ≤ (5 : ℝ)/6-h by linarith)
+      (show 0 ≤ (5 : ℝ)/6+h by linarith only [h_positive])
+    nlinarith only [contact_height, product]
+  have height_product := mul_pos
+    (show 0 < 6*h-5 by linarith only [height_lower]) minimum_positive
+  have five_small : 5*t < 1 := by
+    nlinarith only [diameter_value, diameter_bound, height_product, sq_nonneg t]
+  have diameter_upper : D < 2 := by
+    nlinarith only [diameter_bound, sq_nonneg (D-2)]
+  have product := mul_lt_mul_of_pos_right diameter_upper minimum_positive
+  exact ⟨by nlinarith only [five_small, product], five_small⟩
+
+/-- A common-mate outsider has no second old minimum neighbor under the
+old-pair separation and the diameter/short-distance alternatives. -/
+theorem excludes_additional_old_minimum {h b D t q x y r z : ℝ}
+    (h_positive : 0 < h) (b_positive : 0 < b)
+    (short_chord : 4*b^2 ≤ 1) (unit_circle : h^2+b^2 = 1)
+    (diameter_long : 1 < D) (minimum_positive : 0 < t)
+    (diameter_value : D^2 = 1+2*h*t+t^2) (short_gap : 2*D*t < 1)
+    (neighbor_length : x^2+y^2 = t^2)
+    (old_separated : t^2 < (x-t)^2+y^2)
+    (upper_status : (x+h)^2+(y-b)^2 ≤ 1 ∨ (x+h)^2+(y-b)^2 = D^2)
+    (lower_status : (x+h)^2+(y+b)^2 ≤ 1 ∨ (x+h)^2+(y+b)^2 = D^2)
+    (mate_length : r^2+z^2 = q^2)
+    (mate_nonnegative : 0 ≤ q) (mate_inside : q ≤ 1)
+    (triangle_bound : D ≤ t+q)
+    (mate_upper : (r+h)^2+(z-b)^2 ≤ D^2)
+    (mate_lower : (r+h)^2+(z+b)^2 ≤ D^2)
+    (diameter : (x-r)^2+(y-z)^2 = D^2) : False := by
+  have upper_short : (x+h)^2+(y-b)^2 ≤ 1 := by
+    rcases upper_status with short | long
+    · exact short
+    · have equal : (x+h)^2+(y-b)^2 = (t+h)^2+b^2 := by
+        nlinarith only [long, diameter_value, unit_circle]
+      have close := shared_contact_close short_chord unit_circle neighbor_length equal
+      linarith only [old_separated, close]
+  have lower_short : (x+h)^2+(y+b)^2 ≤ 1 := by
+    rcases lower_status with short | long
+    · exact short
+    · have equal : (x+h)^2+(y-(-b))^2 = (t+h)^2+(-b)^2 := by
+        nlinarith only [long, diameter_value, unit_circle]
+      have close := shared_contact_close
+        (h := h) (b := -b) (t := t) (x := x) (y := y)
+        (by nlinarith only [short_chord])
+        (by nlinarith only [unit_circle]) neighbor_length equal
+      linarith only [old_separated, close]
+  exact diameter_mate_impossible h_positive b_positive short_chord unit_circle
+    diameter_long minimum_positive diameter_value short_gap neighbor_length mate_length
+    mate_nonnegative mate_inside triangle_bound upper_short lower_short
+    mate_upper mate_lower diameter
+
 end Erdos132.ContactMinimumSingleton
 
 #print axioms Erdos132.ContactMinimumSingleton.cone_component_bounds
 #print axioms Erdos132.ContactMinimumSingleton.cone_dot_lower
 
 #print axioms Erdos132.ContactMinimumSingleton.diameter_mate_impossible
+
+#print axioms Erdos132.ContactMinimumSingleton.shared_contact_close
+#print axioms Erdos132.ContactMinimumSingleton.small_gap_of_three_matching
+#print axioms Erdos132.ContactMinimumSingleton.excludes_additional_old_minimum
