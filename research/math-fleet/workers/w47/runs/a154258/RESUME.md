@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Signed original tracking reconciliation on 9 December 2026
+
+PR 794 merged at 09:19:13 UTC into main `d060d58dd882433eab249dae19dc5d4ef2c4f81c`. The central ready manifest contains 75 rows after 62 exact original signed submissions moved to complete submitted history. Raw source and accepted checker SHA-256 values and official r1 hashes were checked for every moved row. The history preserves all original rows, signatures, priority timestamps and 13 touched group definitions. Eleven active groups and all 75 retained row objects were read back exactly after merge. Fourteen retained direct-child checker receipts preserve their original prerequisite paths, including the two mixed signed-parent pairs. All remaining rows retain their documented signed, pending, original-PR or prerequisite causes. The completed ledger and native archive remain pinned at `7803282d2009b2d46e11c2307489c8e5476ab9f8`.
+
+The original E19 parent receipt 69517 and W843 receipts 69731–69734 continue on their existing signed publication routes. The repaired E19 child and W843 H1 prebuild recovery still await native execution.
+
+
 ## Completed registered-original eligibility audit at 2026-12-09 09:05:24 UTC
 
 The current138-row registry was reconciled against the complete signed ledger and both live pending views. All54 rows with empty receipt history and empty live filing views have a concrete existing publication condition.
