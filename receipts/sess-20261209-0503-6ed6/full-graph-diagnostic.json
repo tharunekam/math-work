@@ -1,0 +1,59 @@
+{
+  "candidate_commit": "5ccabd17786ad904144c19c607da8bed003b0b14",
+  "graph_checker": {
+    "module": "RaylessColorComponents",
+    "source_commit": "pending-2994fa13a57e2509",
+    "source_sha256": "6d0dc47faf4f9a5d80ffef9e389aae66136cad2ce019f6969c913cf625d05449",
+    "local_imports": [],
+    "accepted": false,
+    "command": [
+      "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=/tmp/6ed6-406-src/warm-original/stage",
+      "-o",
+      "RaylessColorComponents.olean",
+      "RaylessColorComponents.lean"
+    ],
+    "exit": -9,
+    "audits": {},
+    "expected_audits": [
+      "OrdinalRay.reachable_crosses_cut",
+      "OrdinalRay.bad_component_of_not_natColorable",
+      "OrdinalRay.natColorableOn_of_delete"
+    ],
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ordinal_final_local": {
+    "verdict": "process killed before reporting a Lean result",
+    "subprocess_signal": "SIGKILL",
+    "wrapper_exit_code": 247,
+    "observed_last_state": {
+      "target": "OrdinalForestLabels.lean",
+      "elapsed": 450.0876184000008,
+      "processes": [
+        {
+          "pid": 13,
+          "exe": "python",
+          "state": "R (running)",
+          "rss": "9660 kB",
+          "read_bytes": "286720",
+          "user_ticks": "176",
+          "system_ticks": "27"
+        },
+        {
+          "pid": 14,
+          "exe": "lean",
+          "state": "S (sleeping)",
+          "rss": "842888 kB",
+          "read_bytes": "34118090752",
+          "user_ticks": "285",
+          "system_ticks": "2990"
+        }
+      ]
+    }
+  },
+  "ordinal_previous_linter": "OrdinalForestLabels.lean:36:2: error: Try this: \n  letI\u0335\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n'OrdinalRay.FiniteAncestorOrder.exact_size_ordinal_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalRay.FiniteAncestorOrder.distinct_ordinal_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalRay.FiniteAncestorOrder.end_embedding_of_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalRay.FiniteAncestorOrder.embeds_in_finite_end_forest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "corrective_source_sha256": "06ab313d7ec9b6e4129cc572afc32905aeed61aa2544952e02e799bbd777028e"
+}

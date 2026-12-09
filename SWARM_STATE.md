@@ -4,7 +4,9 @@ Existing research PR [#406](https://github.com/tharunekam/math-work/pull/406). T
 
 ### Existing PR checker repair
 
-CLAIMED(sess-20261209-0503-6ed6, 2026-12-09 05:10:32 UTC) — Repair the pinned Mathlib API errors and module documentation in the existing ordinal-forest proofs on research PR #406, preserving all theorem statements, and replay its verifier.
+PROVED(sess-20261209-0503-6ed6) — All five exact theorem signatures and verbatim repaired proof bodies passed focused Lean 4.33.1 compilation with warnings as errors. All reported only standard axioms. The complete manifest and signed source comparison cover 194 files. The exclusive source repair claim is released.
+
+OPEN — Existing [full graph run 48237382152](https://github.com/tharunekam/math-work/actions/runs/48237382152) is queued. Local replay of the original first graph prerequisite ended on signal 9 before project validation. The receipt records the distinction.
 
 Remaining sorrys: counted by the checker on the complete candidate. Upstream publication is gated on the original registered checker and signed queue status.
 
