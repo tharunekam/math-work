@@ -1,0 +1,36 @@
+name: W117 original planner heartbeat from V35 verified numerical checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-v35-original-planner-heartbeat.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-v35-original-planner-heartbeat
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+  SOURCE_COMMIT: 4618a2fb6a29b8245138805eda8f890548a6e911
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4618a2fb6a29b8245138805eda8f890548a6e911
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification
+      - name: Renew canonical original planner with V35 independently replayed proof checkpoint
+        run: |
+          set -euo pipefail
+          python3 - "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/heartbeat-v16.py" <<'PY'
+          import pathlib,sys
+          s=pathlib.Path(sys.argv[1]).read_text()
+          s=s.replace('entry["generation"]!=7','entry["generation"]!=10')
+          s=s.replace('7956ea0b67f21b6cc056fe07d5822eba90d96cf8','feab39a607025eb65b9339beb2d20f496dd31d44')
+          s=s.replace('verification/v10-kernels/replay-manifest.json','verification/w02-geometric-kernels/W02GeometricAssembly.receipt')
+          s=s.replace('checkpoint={"commit":"1d000725d64d679c484b08ac10bc70132b25e65f","path":"research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/accepted-candidate-581.json"}','checkpoint={"commit":"4618a2fb6a29b8245138805eda8f890548a6e911","path":"research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/v35-exact-complement-audit.json"}')
+          s=s.replace("Checkpoint W117 48 compact original-CNF terminal refutations and exact 581-component candidate union","Checkpoint W117 V35 independent ordered RUP readback and exact complement audit")
+          assert 'entry["generation"]!=10' in s and 'checkpoint={"commit":"4618a2fb6a29b8245138805eda8f890548a6e911"' in s
+          exec(compile(s,sys.argv[1],"exec"))
+          PY
