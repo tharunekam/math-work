@@ -24,13 +24,13 @@ theorem six_in_prime_plus_two_class (M : ℕ) (positive : 0 < M)
     rw [show q*K+i = i+e*(q*(L+3)) by dsimp [K]; ring]
     exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr (per _ _)
   have hz3 : (Nat.fib (3*j+6) : ZMod T) = 0 := by
-    rw [show 3*j+6 = 3*K+0 by omega, ret] <;> simp
+    simpa only [show 3*j+6 = 3*K+0 by omega, Nat.fib_zero, Nat.cast_zero] using ret 3 0
   have ho3 : (Nat.fib (3*j+7) : ZMod T) = 1 := by
-    rw [show 3*j+7 = 3*K+1 by omega, ret] <;> simp
+    simpa only [show 3*j+7 = 3*K+1 by omega, Nat.fib_one, Nat.cast_one] using ret 3 1
   have hz6 : (Nat.fib (6*j+12) : ZMod T) = 0 := by
-    rw [show 6*j+12 = 6*K+0 by omega, ret] <;> simp
+    simpa only [show 6*j+12 = 6*K+0 by omega, Nat.fib_zero, Nat.cast_zero] using ret 6 0
   have ho6 : (Nat.fib (6*j+13) : ZMod T) = 1 := by
-    rw [show 6*j+13 = 6*K+1 by omega, ret] <;> simp
+    simpa only [show 6*j+13 = 6*K+1 by omega, Nat.fib_one, Nat.cast_one] using ret 6 1
   have recurrence (n : ℕ) : (Nat.fib (n+2) : ZMod T) =
       (Nat.fib n : ZMod T) + Nat.fib (n+1) := by rw [Nat.fib_add_two, Nat.cast_add]
   have u := recurrence (3*j+4)

@@ -122,7 +122,7 @@ private theorem primary_anchor (M T : ℕ) (hT : 0<T) (zero : M ∣ Nat.fib (6*T
     exact det.trans sgn
   have first : (Nat.fib (2*k+3):ZMod M)=(u+v)^2+v^2 := by
     rw [offset_square_start]
-    simp only [Nat.cast_add,Nat.cast_pow] <;> rfl
+    simp only [Nat.cast_add,Nat.cast_pow]
   change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod M)=2
   push_cast
   rw [show 6*j+11=2*k+3 by dsimp [k]; omega,first]

@@ -1,0 +1,673 @@
+﻿2026-12-09T12:10:29.1302853Z Current runner version: '2.338.2'
+2026-12-09T12:10:29.1328109Z ##[group]Runner Image Provisioner
+2026-12-09T12:10:29.1328876Z Hosted Compute Agent
+2026-12-09T12:10:29.1329468Z Version: 20261111.635
+2026-12-09T12:10:29.1330042Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:10:29.1330713Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:10:29.1331349Z Worker ID: {9cd4bb00-1579-4f97-af80-e6609f8ab1ff}
+2026-12-09T12:10:29.1331995Z Region: westus2
+2026-12-09T12:10:29.1332513Z Cloud: Azure
+2026-12-09T12:10:29.1332977Z ##[endgroup]
+2026-12-09T12:10:29.1334228Z ##[group]Operating System
+2026-12-09T12:10:29.1334911Z Microsoft Windows Server 2025
+2026-12-09T12:10:29.1335469Z 10.0.26100
+2026-12-09T12:10:29.1335968Z Datacenter
+2026-12-09T12:10:29.1336430Z ##[endgroup]
+2026-12-09T12:10:29.1336904Z ##[group]Runner Image
+2026-12-09T12:10:29.1337451Z Image: windows-2025-vs2026
+2026-12-09T12:10:29.1337987Z Version: 20261129.326.1
+2026-12-09T12:10:29.1339449Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T12:10:29.1341505Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-09T12:10:29.1342560Z ##[endgroup]
+2026-12-09T12:10:29.1343678Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:10:29.1345593Z Actions: read
+2026-12-09T12:10:29.1346161Z Contents: read
+2026-12-09T12:10:29.1346673Z Metadata: read
+2026-12-09T12:10:29.1347190Z ##[endgroup]
+2026-12-09T12:10:29.1349146Z Secret source: Actions
+2026-12-09T12:10:29.1350035Z Cache mode: write
+2026-12-09T12:10:29.1350713Z Prepare workflow directory
+2026-12-09T12:10:29.1713655Z Prepare all required actions
+2026-12-09T12:10:29.1788088Z Getting action download info
+2026-12-09T12:10:29.5855362Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T12:10:29.7197531Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T12:10:30.0638536Z Complete job name: verify
+2026-12-09T12:10:30.2174985Z ##[group]Run git config --global core.longpaths true
+2026-12-09T12:10:30.2175966Z [36;1mgit config --global core.longpaths true[0m
+2026-12-09T12:10:30.2176685Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-09T12:10:30.2810024Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T12:10:30.2811201Z ##[endgroup]
+2026-12-09T12:10:31.2410107Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T12:10:31.2411724Z with:
+2026-12-09T12:10:31.2412663Z   ref: b291e1e600f74312b5d00d52244fe68ebc230a26
+2026-12-09T12:10:31.2413867Z   path: proof
+2026-12-09T12:10:31.2414744Z   persist-credentials: false
+2026-12-09T12:10:31.2415824Z   sparse-checkout-cone-mode: false
+2026-12-09T12:10:31.2421266Z   sparse-checkout: /research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean
+/research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean
+/research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean
+/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/
+
+2026-12-09T12:10:31.2426739Z   repository: tharunekam/math-work
+2026-12-09T12:10:31.2436669Z   token: ***
+2026-12-09T12:10:31.2437511Z   ssh-strict: true
+2026-12-09T12:10:31.2438362Z   ssh-user: git
+2026-12-09T12:10:31.2439182Z   clean: true
+2026-12-09T12:10:31.2440029Z   fetch-depth: 1
+2026-12-09T12:10:31.2440870Z   fetch-tags: false
+2026-12-09T12:10:31.2441734Z   show-progress: true
+2026-12-09T12:10:31.2442614Z   lfs: false
+2026-12-09T12:10:31.2443415Z   submodules: false
+2026-12-09T12:10:31.2444288Z   set-safe-directory: true
+2026-12-09T12:10:31.2445293Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:10:31.2446381Z ##[endgroup]
+2026-12-09T12:10:31.3867787Z Syncing repository: tharunekam/math-work
+2026-12-09T12:10:31.3873136Z ##[group]Getting Git version info
+2026-12-09T12:10:31.3874488Z Working directory is 'D:\a\math-work\math-work\proof'
+2026-12-09T12:10:31.4696789Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T12:10:31.5047737Z git version 2.56.1.windows.1
+2026-12-09T12:10:31.5092415Z ##[endgroup]
+2026-12-09T12:10:31.5104663Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\2f74d759-f131-410c-922d-4939cbc39834\.gitconfig'
+2026-12-09T12:10:31.5126942Z Temporarily overriding HOME='D:\a\_temp\2f74d759-f131-410c-922d-4939cbc39834' before making global git config changes
+2026-12-09T12:10:31.5129794Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:10:31.5137185Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T12:10:31.5582180Z ##[group]Initializing the repository
+2026-12-09T12:10:31.5603896Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\proof
+2026-12-09T12:10:31.6556190Z Initialized empty Git repository in D:/a/math-work/math-work/proof/.git/
+2026-12-09T12:10:31.6601688Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-09T12:10:31.7256815Z ##[endgroup]
+2026-12-09T12:10:31.7258289Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:10:31.7265865Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T12:10:31.7635019Z ##[endgroup]
+2026-12-09T12:10:31.7636420Z ##[group]Setting up auth
+2026-12-09T12:10:31.7647366Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:10:31.8015259Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:10:33.3180421Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:10:33.3559563Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:10:33.9168290Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:10:33.9538096Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:10:34.4918698Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T12:10:34.5300632Z ##[endgroup]
+2026-12-09T12:10:34.5301327Z ##[group]Fetching the repository
+2026-12-09T12:10:34.5313805Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b291e1e600f74312b5d00d52244fe68ebc230a26
+2026-12-09T12:10:35.5516328Z From https://github.com/tharunekam/math-work
+2026-12-09T12:10:35.5517164Z  * branch            b291e1e600f74312b5d00d52244fe68ebc230a26 -> FETCH_HEAD
+2026-12-09T12:10:35.5552601Z ##[endgroup]
+2026-12-09T12:10:35.5553326Z ##[group]Determining the checkout info
+2026-12-09T12:10:35.5555718Z ##[endgroup]
+2026-12-09T12:10:35.5556270Z ##[group]Setting up sparse checkout
+2026-12-09T12:10:35.5569505Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T12:10:35.6012438Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T12:10:35.6331463Z .git/info/sparse-checkout
+2026-12-09T12:10:35.6367802Z ##[endgroup]
+2026-12-09T12:10:35.6368786Z ##[group]Checking out the ref
+2026-12-09T12:10:35.6376260Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force b291e1e600f74312b5d00d52244fe68ebc230a26
+2026-12-09T12:10:36.4717607Z Note: switching to 'b291e1e600f74312b5d00d52244fe68ebc230a26'.
+2026-12-09T12:10:36.4717937Z 
+2026-12-09T12:10:36.4718485Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T12:10:36.4719214Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T12:10:36.4720747Z state without impacting any branches by switching back to a branch.
+2026-12-09T12:10:36.4721312Z 
+2026-12-09T12:10:36.4721699Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T12:10:36.4722368Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T12:10:36.4722657Z 
+2026-12-09T12:10:36.4722811Z   git switch -c <new-branch-name>
+2026-12-09T12:10:36.4723005Z 
+2026-12-09T12:10:36.4723103Z Or undo this operation with:
+2026-12-09T12:10:36.4723258Z 
+2026-12-09T12:10:36.4723339Z   git switch -
+2026-12-09T12:10:36.4723497Z 
+2026-12-09T12:10:36.4723707Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T12:10:36.4724090Z 
+2026-12-09T12:10:36.4724448Z HEAD is now at b291e1e A154258: audit all 44 qualified theorem names and preserve 16 prior accepted reports; sorry=0
+2026-12-09T12:10:36.4799707Z ##[endgroup]
+2026-12-09T12:10:36.5283542Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T12:10:36.5636878Z b291e1e600f74312b5d00d52244fe68ebc230a26
+2026-12-09T12:10:36.5675517Z ##[group]Removing auth
+2026-12-09T12:10:36.5683670Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:10:36.6047703Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:10:37.1846483Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:10:37.2180946Z http.https://github.com/.extraheader
+2026-12-09T12:10:37.2222549Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T12:10:37.2593328Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:10:37.8063221Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:10:37.8431757Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:10:38.4042940Z ##[endgroup]
+2026-12-09T12:10:38.4403751Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T12:10:38.4404188Z with:
+2026-12-09T12:10:38.4404829Z   repository: google-deepmind/formal-conjectures
+2026-12-09T12:10:38.4405187Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T12:10:38.4405459Z   path: formal
+2026-12-09T12:10:38.4405646Z   persist-credentials: false
+2026-12-09T12:10:38.4408244Z   token: ***
+2026-12-09T12:10:38.4408426Z   ssh-strict: true
+2026-12-09T12:10:38.4408603Z   ssh-user: git
+2026-12-09T12:10:38.4408770Z   clean: true
+2026-12-09T12:10:38.4408964Z   sparse-checkout-cone-mode: true
+2026-12-09T12:10:38.4409203Z   fetch-depth: 1
+2026-12-09T12:10:38.4409376Z   fetch-tags: false
+2026-12-09T12:10:38.4409558Z   show-progress: true
+2026-12-09T12:10:38.4409741Z   lfs: false
+2026-12-09T12:10:38.4409899Z   submodules: false
+2026-12-09T12:10:38.4410087Z   set-safe-directory: true
+2026-12-09T12:10:38.4410306Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:10:38.4410561Z ##[endgroup]
+2026-12-09T12:10:38.5492384Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-09T12:10:38.5501700Z ##[group]Getting Git version info
+2026-12-09T12:10:38.5502616Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-09T12:10:38.6301674Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T12:10:38.6643900Z git version 2.56.1.windows.1
+2026-12-09T12:10:38.6688729Z ##[endgroup]
+2026-12-09T12:10:38.6700723Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9c643549-db19-4430-b8c8-539f7a5019c7\.gitconfig'
+2026-12-09T12:10:38.6722583Z Temporarily overriding HOME='D:\a\_temp\9c643549-db19-4430-b8c8-539f7a5019c7' before making global git config changes
+2026-12-09T12:10:38.6723320Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:10:38.6732133Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T12:10:38.7107173Z ##[group]Initializing the repository
+2026-12-09T12:10:38.7117319Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-09T12:10:38.7584009Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-09T12:10:38.7640177Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-09T12:10:38.8038601Z ##[endgroup]
+2026-12-09T12:10:38.8039260Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:10:38.8048932Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T12:10:38.8437077Z ##[endgroup]
+2026-12-09T12:10:38.8437660Z ##[group]Setting up auth
+2026-12-09T12:10:38.8451069Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:10:38.8841667Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:10:39.4465736Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:10:39.4829534Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:10:40.0047116Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:10:40.0413933Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:10:40.6050848Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T12:10:40.6434125Z ##[endgroup]
+2026-12-09T12:10:40.6437293Z ##[group]Fetching the repository
+2026-12-09T12:10:40.6448464Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T12:10:41.4190627Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-09T12:10:41.4191476Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-09T12:10:41.4229390Z ##[endgroup]
+2026-12-09T12:10:41.4229910Z ##[group]Determining the checkout info
+2026-12-09T12:10:41.4232321Z ##[endgroup]
+2026-12-09T12:10:41.4241577Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-09T12:10:41.4874333Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:10:41.5237826Z ##[group]Checking out the ref
+2026-12-09T12:10:41.5249636Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T12:10:42.1792847Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-09T12:10:42.1793408Z 
+2026-12-09T12:10:42.1793769Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T12:10:42.1794979Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T12:10:42.1795842Z state without impacting any branches by switching back to a branch.
+2026-12-09T12:10:42.1796341Z 
+2026-12-09T12:10:42.1796664Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T12:10:42.1797437Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T12:10:42.1797902Z 
+2026-12-09T12:10:42.1798062Z   git switch -c <new-branch-name>
+2026-12-09T12:10:42.1798339Z 
+2026-12-09T12:10:42.1798481Z Or undo this operation with:
+2026-12-09T12:10:42.1798744Z 
+2026-12-09T12:10:42.1798868Z   git switch -
+2026-12-09T12:10:42.1799060Z 
+2026-12-09T12:10:42.1799424Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T12:10:42.1799958Z 
+2026-12-09T12:10:42.1800544Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-09T12:10:42.1858768Z ##[endgroup]
+2026-12-09T12:10:42.2253467Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T12:10:42.2583567Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-09T12:10:42.2621223Z ##[group]Removing auth
+2026-12-09T12:10:42.2630897Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:10:42.2995024Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:10:42.8719156Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:10:42.9042760Z http.https://github.com/.extraheader
+2026-12-09T12:10:42.9081945Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T12:10:42.9453449Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:10:43.5104078Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:10:43.5469556Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:10:44.1110890Z ##[endgroup]
+2026-12-09T12:10:44.1397672Z ##[group]Run $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+2026-12-09T12:10:44.1398219Z [36;1m$bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"[0m
+2026-12-09T12:10:44.1398589Z [36;1m$stage = Join-Path $env:RUNNER_TEMP "elan-win"[0m
+2026-12-09T12:10:44.1399263Z [36;1mInvoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle[0m
+2026-12-09T12:10:44.1400373Z [36;1mif ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }[0m
+2026-12-09T12:10:44.1401157Z [36;1mExpand-Archive $bundle -DestinationPath $stage[0m
+2026-12-09T12:10:44.1401582Z [36;1m& "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path[0m
+2026-12-09T12:10:44.1401981Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T12:10:44.1402338Z [36;1m$leanBin = Join-Path $env:USERPROFILE ".elan/bin"[0m
+2026-12-09T12:10:44.1402714Z [36;1m$leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH[0m
+2026-12-09T12:10:44.1403097Z [36;1m$version = (Get-Content lean-toolchain -Raw).Trim()[0m
+2026-12-09T12:10:44.1403554Z [36;1mif ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }[0m
+2026-12-09T12:10:44.1404012Z [36;1m& "$leanBin/elan.exe" toolchain install $version[0m
+2026-12-09T12:10:44.1405066Z [36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-09T12:10:44.1473848Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T12:10:44.1474183Z ##[endgroup]
+2026-12-09T12:10:46.2520219Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-windows.tar.zst
+2026-12-09T12:10:51.6199135Z info: installing C:\Users\runneradmin\.elan\toolchains\leanprover--lean4---v4.33.1
+2026-12-09T12:11:28.9137023Z 
+2026-12-09T12:11:28.9960502Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-09T12:11:28.9961183Z 
+2026-12-09T12:11:29.0415242Z ##[group]Run lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite Mathlib.Tactic.LinearCombination Mathlib.Algebra.Field.ZMod Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum
+2026-12-09T12:11:29.0418515Z [36;1mlake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Finset.Max Mathlib.Algebra.Ring.Parity Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite Mathlib.Tactic.LinearCombination Mathlib.Algebra.Field.ZMod Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum[0m
+2026-12-09T12:11:29.0491564Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T12:11:29.0491924Z ##[endgroup]
+2026-12-09T12:11:29.4273101Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-09T12:12:16.0728501Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-09T12:12:21.9771824Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-09T12:12:22.6953137Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-09T12:12:22.7485772Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-09T12:12:23.0975872Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-09T12:12:23.1498587Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-09T12:12:23.5766594Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-09T12:12:23.6551702Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-09T12:12:24.2330761Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-09T12:12:25.0560397Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-09T12:12:25.8007624Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-09T12:12:25.8672584Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-09T12:12:26.3331194Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-09T12:12:26.3861498Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-09T12:12:29.2406386Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-09T12:12:29.3844915Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-09T12:12:29.8053289Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-09T12:12:31.6334496Z ✔ [2/6] Built Cache.Cli (1.2s)
+2026-12-09T12:12:31.6334928Z ✔ [3/6] Built Cache.Lean (1.2s)
+2026-12-09T12:12:33.1904110Z ✔ [7/27] Built Cache.Infra (1.3s)
+2026-12-09T12:12:33.3965866Z ✔ [8/27] Built Cache.Infra:c.o (287ms)
+2026-12-09T12:12:33.9202931Z ✔ [9/27] Built Cache.Cli:c.o (2.1s)
+2026-12-09T12:12:33.9203572Z ✔ [10/27] Built Cache.Lean:c.o (2.1s)
+2026-12-09T12:12:34.0220455Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (2.2s)
+2026-12-09T12:12:36.7157816Z ✔ [12/27] Built Cache.IO (2.8s)
+2026-12-09T12:12:36.7159827Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (2.7s)
+2026-12-09T12:12:38.7892283Z ✔ [14/27] Built Cache.Hashing (2.1s)
+2026-12-09T12:12:38.7893340Z ✔ [15/27] Built Cache.IO:c.o (2.0s)
+2026-12-09T12:12:42.0043640Z ✔ [16/27] Built Cache.Requests (3.2s)
+2026-12-09T12:12:42.0045513Z ✔ [17/27] Built Cache.Hashing:c.o (3.2s)
+2026-12-09T12:12:43.7868466Z ✔ [18/27] Built Cache.Marker (1.8s)
+2026-12-09T12:12:45.5256082Z ✔ [19/27] Built Cache.Requests:c.o (3.5s)
+2026-12-09T12:12:45.9525748Z ✔ [20/27] Built Cache.Query (2.1s)
+2026-12-09T12:12:45.9528862Z ✔ [21/27] Built Cache.Marker:c.o (2.1s)
+2026-12-09T12:12:47.8039563Z ✔ [22/27] Built Cache.Warning (1.9s)
+2026-12-09T12:12:47.8040193Z ✔ [23/27] Built Cache.Query:c.o (1.8s)
+2026-12-09T12:12:50.1862913Z ✔ [24/27] Built Cache.Main (2.4s)
+2026-12-09T12:12:50.1863575Z ✔ [25/27] Built Cache.Warning:c.o (2.3s)
+2026-12-09T12:12:51.2313456Z ✔ [26/27] Built Cache.Main:c.o (1.1s)
+2026-12-09T12:12:52.8963649Z ✔ [27/27] Built cache:exe (1.6s)
+2026-12-09T12:13:02.3336617Z Current branch: HEAD
+2026-12-09T12:13:02.3337015Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-09T12:13:02.3337868Z Attempting to download 3675 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-09T12:13:02.7456792Z 
+2026-12-09T12:13:02.8512641Z Downloaded: 1 file(s) [attempted 1/3675 = 0%, 155 KB/s], Decompressed: 0
+2026-12-09T12:13:02.9514326Z Downloaded: 44 file(s) [attempted 44/3675 = 1%, 575 KB/s], Decompressed: 13
+2026-12-09T12:13:03.0684507Z Downloaded: 100 file(s) [attempted 100/3675 = 2%, 368 KB/s], Decompressed: 13
+2026-12-09T12:13:03.1819061Z Downloaded: 173 file(s) [attempted 173/3675 = 4%, 2177 KB/s], Decompressed: 39
+2026-12-09T12:13:03.2798108Z Downloaded: 242 file(s) [attempted 242/3675 = 6%, 263 KB/s], Decompressed: 39
+2026-12-09T12:13:03.4061506Z Downloaded: 314 file(s) [attempted 314/3675 = 8%, 60 KB/s], Decompressed: 39
+2026-12-09T12:13:03.5167818Z Downloaded: 377 file(s) [attempted 377/3675 = 10%, 325 KB/s], Decompressed: 39
+2026-12-09T12:13:03.6212320Z Downloaded: 435 file(s) [attempted 435/3675 = 11%, 4348 KB/s], Decompressed: 39
+2026-12-09T12:13:03.7227102Z Downloaded: 510 file(s) [attempted 510/3675 = 13%, 357 KB/s], Decompressed: 138
+2026-12-09T12:13:03.9150601Z Downloaded: 561 file(s) [attempted 561/3675 = 15%, 879 KB/s], Decompressed: 138
+2026-12-09T12:13:04.0209497Z Downloaded: 582 file(s) [attempted 582/3675 = 15%, 132 KB/s], Decompressed: 138
+2026-12-09T12:13:04.2131315Z Downloaded: 642 file(s) [attempted 642/3675 = 17%, 1108 KB/s], Decompressed: 138
+2026-12-09T12:13:04.3218397Z Downloaded: 689 file(s) [attempted 689/3675 = 18%, 471 KB/s], Decompressed: 138
+2026-12-09T12:13:04.4206054Z Downloaded: 769 file(s) [attempted 769/3675 = 20%, 268 KB/s], Decompressed: 138
+2026-12-09T12:13:04.5302404Z Downloaded: 833 file(s) [attempted 833/3675 = 22%, 582 KB/s], Decompressed: 138
+2026-12-09T12:13:04.6244582Z Downloaded: 888 file(s) [attempted 888/3675 = 24%, 1039 KB/s], Decompressed: 138
+2026-12-09T12:13:04.7486631Z Downloaded: 948 file(s) [attempted 948/3675 = 25%, 2851 KB/s], Decompressed: 138
+2026-12-09T12:13:04.8573015Z Downloaded: 1013 file(s) [attempted 1013/3675 = 27%, 2631 KB/s], Decompressed: 138
+2026-12-09T12:13:04.9578812Z Downloaded: 1064 file(s) [attempted 1064/3675 = 28%, 2813 KB/s], Decompressed: 138
+2026-12-09T12:13:05.0776914Z Downloaded: 1115 file(s) [attempted 1115/3675 = 30%, 1379 KB/s], Decompressed: 138
+2026-12-09T12:13:05.1681588Z Downloaded: 1178 file(s) [attempted 1178/3675 = 32%, 323 KB/s], Decompressed: 138
+2026-12-09T12:13:05.2648930Z Downloaded: 1251 file(s) [attempted 1251/3675 = 34%, 431 KB/s], Decompressed: 138
+2026-12-09T12:13:05.5166668Z Downloaded: 1272 file(s) [attempted 1272/3675 = 34%, 2513 KB/s], Decompressed: 138
+2026-12-09T12:13:05.6236901Z Downloaded: 1275 file(s) [attempted 1275/3675 = 34%, 572 KB/s], Decompressed: 138
+2026-12-09T12:13:05.7116558Z Downloaded: 1350 file(s) [attempted 1350/3675 = 36%, 343 KB/s], Decompressed: 138
+2026-12-09T12:13:05.8118276Z Downloaded: 1407 file(s) [attempted 1407/3675 = 38%, 770 KB/s], Decompressed: 468
+2026-12-09T12:13:05.9293488Z Downloaded: 1482 file(s) [attempted 1482/3675 = 40%, 1551 KB/s], Decompressed: 468
+2026-12-09T12:13:06.0267963Z Downloaded: 1547 file(s) [attempted 1547/3675 = 42%, 105 KB/s], Decompressed: 468
+2026-12-09T12:13:06.1311999Z Downloaded: 1610 file(s) [attempted 1610/3675 = 43%, 280 KB/s], Decompressed: 468
+2026-12-09T12:13:06.2620898Z Downloaded: 1663 file(s) [attempted 1663/3675 = 45%, 1371 KB/s], Decompressed: 468
+2026-12-09T12:13:06.3408119Z Downloaded: 1730 file(s) [attempted 1730/3675 = 47%, 1934 KB/s], Decompressed: 468
+2026-12-09T12:13:06.4407020Z Downloaded: 1799 file(s) [attempted 1799/3675 = 48%, 134 KB/s], Decompressed: 468
+2026-12-09T12:13:06.5693057Z Downloaded: 1872 file(s) [attempted 1872/3675 = 50%, 1641 KB/s], Decompressed: 468
+2026-12-09T12:13:06.6592330Z Downloaded: 1934 file(s) [attempted 1934/3675 = 52%, 450 KB/s], Decompressed: 468
+2026-12-09T12:13:06.7527463Z Downloaded: 1985 file(s) [attempted 1985/3675 = 54%, 408 KB/s], Decompressed: 468
+2026-12-09T12:13:06.8898554Z Downloaded: 2005 file(s) [attempted 2005/3675 = 54%, 124 KB/s], Decompressed: 468
+2026-12-09T12:13:06.9962033Z Downloaded: 2043 file(s) [attempted 2043/3675 = 55%, 478 KB/s], Decompressed: 468
+2026-12-09T12:13:07.0858147Z Downloaded: 2089 file(s) [attempted 2089/3675 = 56%, 166 KB/s], Decompressed: 468
+2026-12-09T12:13:07.1925332Z Downloaded: 2135 file(s) [attempted 2135/3675 = 58%, 342 KB/s], Decompressed: 468
+2026-12-09T12:13:07.2853461Z Downloaded: 2197 file(s) [attempted 2197/3675 = 59%, 1559 KB/s], Decompressed: 468
+2026-12-09T12:13:07.3869727Z Downloaded: 2259 file(s) [attempted 2259/3675 = 61%, 424 KB/s], Decompressed: 468
+2026-12-09T12:13:07.4868153Z Downloaded: 2310 file(s) [attempted 2310/3675 = 62%, 123 KB/s], Decompressed: 468
+2026-12-09T12:13:07.6036237Z Downloaded: 2371 file(s) [attempted 2371/3675 = 64%, 1345 KB/s], Decompressed: 468
+2026-12-09T12:13:07.6959901Z Downloaded: 2447 file(s) [attempted 2447/3675 = 66%, 1085 KB/s], Decompressed: 468
+2026-12-09T12:13:07.8163504Z Downloaded: 2512 file(s) [attempted 2512/3675 = 68%, 183 KB/s], Decompressed: 468
+2026-12-09T12:13:08.0134067Z Downloaded: 2577 file(s) [attempted 2577/3675 = 70%, 2008 KB/s], Decompressed: 468
+2026-12-09T12:13:08.1215972Z Downloaded: 2642 file(s) [attempted 2642/3675 = 71%, 426 KB/s], Decompressed: 468
+2026-12-09T12:13:08.2221968Z Downloaded: 2693 file(s) [attempted 2693/3675 = 73%, 2193 KB/s], Decompressed: 468
+2026-12-09T12:13:08.3475086Z Downloaded: 2740 file(s) [attempted 2740/3675 = 74%, 3310 KB/s], Decompressed: 468
+2026-12-09T12:13:08.4350234Z Downloaded: 2791 file(s) [attempted 2791/3675 = 75%, 1822 KB/s], Decompressed: 468
+2026-12-09T12:13:08.5589505Z Downloaded: 2833 file(s) [attempted 2833/3675 = 77%, 2959 KB/s], Decompressed: 468
+2026-12-09T12:13:08.6429107Z Downloaded: 2883 file(s) [attempted 2883/3675 = 78%, 483 KB/s], Decompressed: 468
+2026-12-09T12:13:08.7836611Z Downloaded: 2934 file(s) [attempted 2934/3675 = 79%, 305 KB/s], Decompressed: 468
+2026-12-09T12:13:08.8865055Z Downloaded: 2983 file(s) [attempted 2983/3675 = 81%, 1162 KB/s], Decompressed: 468
+2026-12-09T12:13:09.0102118Z Downloaded: 3027 file(s) [attempted 3027/3675 = 82%, 3128 KB/s], Decompressed: 468
+2026-12-09T12:13:09.1110772Z Downloaded: 3074 file(s) [attempted 3074/3675 = 83%, 79 KB/s], Decompressed: 468
+2026-12-09T12:13:09.2243023Z Downloaded: 3118 file(s) [attempted 3118/3675 = 84%, 935 KB/s], Decompressed: 468
+2026-12-09T12:13:09.3705133Z Downloaded: 3169 file(s) [attempted 3169/3675 = 86%, 563 KB/s], Decompressed: 468
+2026-12-09T12:13:09.4889140Z Downloaded: 3211 file(s) [attempted 3211/3675 = 87%, 1016 KB/s], Decompressed: 468
+2026-12-09T12:13:09.5898430Z Downloaded: 3265 file(s) [attempted 3265/3675 = 88%, 440 KB/s], Decompressed: 468
+2026-12-09T12:13:09.6924662Z Downloaded: 3317 file(s) [attempted 3317/3675 = 90%, 1250 KB/s], Decompressed: 468
+2026-12-09T12:13:09.8167402Z Downloaded: 3369 file(s) [attempted 3369/3675 = 91%, 172 KB/s], Decompressed: 468
+2026-12-09T12:13:09.9222175Z Downloaded: 3417 file(s) [attempted 3417/3675 = 92%, 407 KB/s], Decompressed: 468
+2026-12-09T12:13:10.0201515Z Downloaded: 3485 file(s) [attempted 3485/3675 = 94%, 123 KB/s], Decompressed: 468
+2026-12-09T12:13:10.1425877Z Downloaded: 3526 file(s) [attempted 3526/3675 = 95%, 735 KB/s], Decompressed: 468
+2026-12-09T12:13:10.2204110Z Downloaded: 3588 file(s) [attempted 3588/3675 = 97%, 222 KB/s], Decompressed: 468
+2026-12-09T12:13:10.3184953Z Downloaded: 3665 file(s) [attempted 3665/3675 = 99%, 1076 KB/s], Decompressed: 468
+2026-12-09T12:13:10.3231269Z Downloaded: 3675 file(s) [attempted 3675/3675 = 100%, 1076 KB/s], Decompressed: 468
+2026-12-09T12:13:22.7528251Z Decompressed 3675 file(s)
+2026-12-09T12:13:22.7528714Z Already decompressed 3675 file(s)
+2026-12-09T12:13:23.0149748Z ##[group]Run set -euo pipefail
+2026-12-09T12:13:23.0150205Z [36;1mset -euo pipefail[0m
+2026-12-09T12:13:23.0151075Z [36;1mpython -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/check-composite-classes.py' --modular-and-offset[0m
+2026-12-09T12:13:23.0170316Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T12:13:23.0170712Z env:
+2026-12-09T12:13:23.0170935Z   SOURCE_PIN: b291e1e600f74312b5d00d52244fe68ebc230a26
+2026-12-09T12:13:23.0171227Z   PYTHONUTF8: 1
+2026-12-09T12:13:23.0171410Z ##[endgroup]
+2026-12-09T12:13:42.2780363Z NearDifference 0 'A154258.ShiftDifference.near_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:42.2781941Z 'A154258.ShiftDifference.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:42.2783405Z 'A154258.ShiftDifference.no_shared_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:42.2784205Z 
+2026-12-09T12:13:46.2140978Z Positive 0 'A154258.unbounded_of_coprime_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:46.2142452Z 'A154258.infinite_of_coprime_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:46.2143988Z 'A154258.infinite_iff_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:46.2145351Z 'A154258.infinite_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:13:46.2146253Z 
+2026-12-09T12:14:00.9713728Z PatternReduction 0 'A154258.CommonPattern.at_max_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:00.9717961Z 'A154258.CommonPattern.joint_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:00.9718967Z 
+2026-12-09T12:14:09.5743306Z FibonacciZeroRank 0 'A154258.MaximumCommonPrime.fibonacci_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:09.5744335Z 
+2026-12-09T12:14:14.6928547Z SeparatedProgressions 0 'A154258.SeparatedProgressions.shared_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:14.6930367Z 'A154258.SeparatedProgressions.prime_in_finite_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:14.6931848Z 'A154258.SeparatedProgressions.progression_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:14.6933012Z 
+2026-12-09T12:14:25.7650695Z SixInfiniteFamilies 0 'A154258.MaximumCommonPrime.six_row_value' depends on axioms: [propext, Quot.sound]
+2026-12-09T12:14:25.7652208Z 'A154258.MaximumCommonPrime.six_row_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:25.7653700Z 'A154258.MaximumCommonPrime.six_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:25.7655019Z 
+2026-12-09T12:14:39.6168981Z UnboundedOddSix 0 'A154258.MaximumCommonPrime.unbounded_genuine_odd_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:39.6171186Z 
+2026-12-09T12:14:41.2946073Z SixStepPolynomial 0 'A154258.MaximumCommonPrime.six_family_step_dvd_offset_polynomial' depends on axioms: [propext, Quot.sound]
+2026-12-09T12:14:41.2947795Z 'A154258.MaximumCommonPrime.prime_factor_offset_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:41.2948749Z 
+2026-12-09T12:14:49.3671271Z ModularOddSix 1 ModularOddSix.lean:27:42: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:14:49.3672042Z 
+2026-12-09T12:14:49.3672424Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:14:49.3673325Z ModularOddSix.lean:29:42: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:14:49.3673834Z 
+2026-12-09T12:14:49.3676828Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:14:49.3678197Z ModularOddSix.lean:31:43: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:14:49.3678919Z 
+2026-12-09T12:14:49.3679408Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:14:49.3680506Z ModularOddSix.lean:33:43: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:14:49.3681126Z 
+2026-12-09T12:14:49.3681454Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:14:49.3682775Z 'A154258.MaximumCommonPrime.six_in_prime_plus_two_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:14:49.3684408Z 'A154258.MaximumCommonPrime.arbitrarily_large_common_prime_in_class' depends on axioms: [propext,
+2026-12-09T12:14:49.3685393Z  Classical.choice,
+2026-12-09T12:14:49.3685729Z  Quot.sound]
+2026-12-09T12:14:49.3685934Z 
+2026-12-09T12:15:02.3956343Z CompositeRankClasses 1 CompositeRankClasses.lean:125:42: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:15:02.3992989Z 
+2026-12-09T12:15:02.4055242Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:15:02.4115350Z 'A154258.MaximumCommonPrime.composite_offset_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4145997Z 'A154258.MaximumCommonPrime.composite_step_rank_divides' depends on axioms: [propext]
+2026-12-09T12:15:02.4187802Z 'A154258.MaximumCommonPrime.composite_step_rank_lcm' depends on axioms: [propext, Quot.sound]
+2026-12-09T12:15:02.4189621Z 'A154258.MaximumCommonPrime.composite_secondary_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4191755Z 'A154258.MaximumCommonPrime.even_rank_quotient_forces_primary' depends on axioms: [propext,
+2026-12-09T12:15:02.4192651Z  Classical.choice,
+2026-12-09T12:15:02.4193097Z  Quot.sound]
+2026-12-09T12:15:02.4194022Z 'A154258.MaximumCommonPrime.exact_composite_offset_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4195848Z 'A154258.MaximumCommonPrime.all_moduli_offset_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4197184Z 'A154258.MaximumCommonPrime.six_step_rank_formula' depends on axioms: [propext, Quot.sound]
+2026-12-09T12:15:02.4198462Z 'A154258.MaximumCommonPrime.six_step_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4199846Z 'A154258.MaximumCommonPrime.offset_period_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:02.4200689Z 
+2026-12-09T12:15:05.8396491Z SixPrimeRank 1 SixPrimeRank.lean:22:42: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:15:05.8397258Z 
+2026-12-09T12:15:05.8397757Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:15:05.8400164Z SixPrimeRank.lean:25:57: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:15:05.8401206Z 
+2026-12-09T12:15:05.8401659Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:15:05.8402767Z SixPrimeRank.lean:97:14: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T12:15:05.8403426Z 
+2026-12-09T12:15:05.8403926Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T12:15:05.8404759Z SixPrimeRank.lean:280:40: error: unsolved goals
+2026-12-09T12:15:05.8405595Z case «6»
+2026-12-09T12:15:05.8406050Z q r j : ℕ
+2026-12-09T12:15:05.8406437Z prime : Fact (Nat.Prime 6)
+2026-12-09T12:15:05.8407011Z rank : ∀ (n : ℕ), 6 ∣ Nat.fib n ↔ r ∣ n
+2026-12-09T12:15:05.8408313Z left✝¹ : 6 ∣ step 1 j
+2026-12-09T12:15:05.8408835Z odd : r % 2 = 1 → ↑(start 1 j) = -2
+2026-12-09T12:15:05.8409388Z two : r % 4 = 2 → 5 * ↑(start 1 j) = 14
+2026-12-09T12:15:05.8409939Z four : r % 4 = 0 → 5 * ↑(start 1 j) = -14
+2026-12-09T12:15:05.8411479Z b : ZMod 6 := ↑(start 1 j)
+2026-12-09T12:15:05.8412337Z alt : ZMod 6 → Prop := fun x => r % 2 = 1 ∧ x = -2 ∨ r % 4 = 2 ∧ 5 * x = 14 ∨ r % 4 = 0 ∧ 5 * x = -14
+2026-12-09T12:15:05.8413049Z four_ne : ¬4 = 0
+2026-12-09T12:15:05.8413389Z h : 24 = 0
+2026-12-09T12:15:05.8413718Z hp : Nat.Prime 6
+2026-12-09T12:15:05.8414049Z hb : alt b
+2026-12-09T12:15:05.8414357Z hr : 0 < r
+2026-12-09T12:15:05.8414733Z left✝ : 0 < j
+2026-12-09T12:15:05.8415096Z large dv le : True
+2026-12-09T12:15:05.8415540Z ⊢ False
+2026-12-09T12:15:05.8415697Z 
+2026-12-09T12:15:05.8415890Z case «8»
+2026-12-09T12:15:05.8416208Z q r j : ℕ
+2026-12-09T12:15:05.8416536Z prime : Fact (Nat.Prime 8)
+2026-12-09T12:15:05.8417018Z rank : ∀ (n : ℕ), 8 ∣ Nat.fib n ↔ r ∣ n
+2026-12-09T12:15:05.8417531Z left✝¹ : 8 ∣ step 1 j
+2026-12-09T12:15:05.8417963Z odd : r % 2 = 1 → ↑(start 1 j) = -2
+2026-12-09T12:15:05.8418445Z two : r % 4 = 2 → 5 * ↑(start 1 j) = 14
+2026-12-09T12:15:05.8419315Z four : r % 4 = 0 → 5 * ↑(start 1 j) = -14
+2026-12-09T12:15:05.8419979Z b : ZMod 8 := ↑(start 1 j)
+2026-12-09T12:15:05.8420807Z alt : ZMod 8 → Prop := fun x => r % 2 = 1 ∧ x = -2 ∨ r % 4 = 2 ∧ 5 * x = 14 ∨ r % 4 = 0 ∧ 5 * x = -14
+2026-12-09T12:15:05.8421524Z four_ne : ¬4 = 0
+2026-12-09T12:15:05.8421869Z h : 24 = 0
+2026-12-09T12:15:05.8422194Z hp : Nat.Prime 8
+2026-12-09T12:15:05.8422541Z hb : alt b
+2026-12-09T12:15:05.8422854Z hr : 0 < r
+2026-12-09T12:15:05.8423218Z left✝ : 0 < j
+2026-12-09T12:15:05.8423563Z large dv le : True
+2026-12-09T12:15:05.8423943Z ⊢ False
+2026-12-09T12:15:05.8424142Z 
+2026-12-09T12:15:05.8424306Z case «12»
+2026-12-09T12:15:05.8424679Z q r j : ℕ
+2026-12-09T12:15:05.8425015Z prime : Fact (Nat.Prime 12)
+2026-12-09T12:15:05.8425526Z rank : ∀ (n : ℕ), 12 ∣ Nat.fib n ↔ r ∣ n
+2026-12-09T12:15:05.8426044Z left✝¹ : 12 ∣ step 1 j
+2026-12-09T12:15:05.8426518Z odd : r % 2 = 1 → ↑(start 1 j) = -2
+2026-12-09T12:15:05.8427027Z two : r % 4 = 2 → 5 * ↑(start 1 j) = 14
+2026-12-09T12:15:05.8427577Z four : r % 4 = 0 → 5 * ↑(start 1 j) = -14
+2026-12-09T12:15:05.8428136Z b : ZMod 12 := ↑(start 1 j)
+2026-12-09T12:15:05.8428845Z alt : ZMod 12 → Prop := fun x => r % 2 = 1 ∧ x = -2 ∨ r % 4 = 2 ∧ 5 * x = 14 ∨ r % 4 = 0 ∧ 5 * x = -14
+2026-12-09T12:15:05.8429812Z four_ne : ¬4 = 0
+2026-12-09T12:15:05.8430173Z h : 24 = 0
+2026-12-09T12:15:05.8430533Z hp : Nat.Prime 12
+2026-12-09T12:15:05.8430894Z hb : alt b
+2026-12-09T12:15:05.8431242Z hr : 0 < r
+2026-12-09T12:15:05.8431623Z left✝ : 0 < j
+2026-12-09T12:15:05.8432016Z large dv le : True
+2026-12-09T12:15:05.8432434Z ⊢ False
+2026-12-09T12:15:05.8432640Z 
+2026-12-09T12:15:05.8432819Z case «24»
+2026-12-09T12:15:05.8433172Z q r j : ℕ
+2026-12-09T12:15:05.8433507Z prime : Fact (Nat.Prime 24)
+2026-12-09T12:15:05.8434001Z rank : ∀ (n : ℕ), 24 ∣ Nat.fib n ↔ r ∣ n
+2026-12-09T12:15:05.8434547Z left✝¹ : 24 ∣ step 1 j
+2026-12-09T12:15:05.8435014Z odd : r % 2 = 1 → ↑(start 1 j) = -2
+2026-12-09T12:15:05.8435550Z two : r % 4 = 2 → 5 * ↑(start 1 j) = 14
+2026-12-09T12:15:05.8436106Z four : r % 4 = 0 → 5 * ↑(start 1 j) = -14
+2026-12-09T12:15:05.8436659Z b : ZMod 24 := ↑(start 1 j)
+2026-12-09T12:15:05.8437705Z alt : ZMod 24 → Prop := fun x => r % 2 = 1 ∧ x = -2 ∨ r % 4 = 2 ∧ 5 * x = 14 ∨ r % 4 = 0 ∧ 5 * x = -14
+2026-12-09T12:15:05.8438467Z four_ne : ¬4 = 0
+2026-12-09T12:15:05.8438823Z h : 24 = 0
+2026-12-09T12:15:05.8439160Z hp : Nat.Prime 24
+2026-12-09T12:15:05.8439532Z hb : alt b
+2026-12-09T12:15:05.8439851Z hr : 0 < r
+2026-12-09T12:15:05.8440258Z left✝ : 0 < j
+2026-12-09T12:15:05.8440611Z large dv le : True
+2026-12-09T12:15:05.8441036Z ⊢ False
+2026-12-09T12:15:05.8441746Z 'A154258.MaximumCommonPrime.exactly_two_prime_offset_classes' depends on axioms: [propext,
+2026-12-09T12:15:05.8442510Z  sorryAx,
+2026-12-09T12:15:05.8442816Z  Classical.choice,
+2026-12-09T12:15:05.8443155Z  Quot.sound]
+2026-12-09T12:15:05.8443897Z 'A154258.MaximumCommonPrime.exact_prime_residue_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8445471Z 'A154258.MaximumCommonPrime.all_prime_offset_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8446780Z 'A154258.MaximumCommonPrime.primary_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8448020Z 'A154258.MaximumCommonPrime.secondary_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8449723Z 'A154258.MaximumCommonPrime.prime_rank_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8451071Z 'A154258.MaximumCommonPrime.exact_local_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T12:15:05.8451863Z 
+2026-12-09T12:15:05.8454351Z {"source": "b291e1e600f74312b5d00d52244fe68ebc230a26", "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "modules": 12, "passed": 8, "exact_endpoints": {"CompositeRankClasses": false, "SixPrimeRank": false, "UnboundedOddSix": true, "ModularOddSix": false, "OffsetGcd": false}, "failed_or_blocked": ["CompositeRankClasses", "ModularOddSix", "OffsetGcd", "SixPrimeRank"]}
+2026-12-09T12:15:05.8561270Z ##[error]Process completed with exit code 1.
+2026-12-09T12:15:05.8739349Z ##[group]Run python -I - <<'PY'
+2026-12-09T12:15:05.8739709Z [36;1mpython -I - <<'PY'[0m
+2026-12-09T12:15:05.8739969Z [36;1mfrom pathlib import Path[0m
+2026-12-09T12:15:05.8740288Z [36;1mfor path in sorted(Path('results').glob('*.json')):[0m
+2026-12-09T12:15:05.8740763Z [36;1m    print('SUN_NATIVE_RECEIPT ' + path.name + ' ' + path.read_bytes().hex(), flush=True)[0m
+2026-12-09T12:15:05.8741168Z [36;1mPY[0m
+2026-12-09T12:15:05.8756986Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T12:15:05.8757403Z ##[endgroup]
+2026-12-09T12:15:05.9821477Z SUN_NATIVE_RECEIPT CompositeRankClasses.json 7b0d0a2020226d6f64756c65223a2022436f6d706f7369746552616e6b436c6173736573222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202261356265643431333238346262313263363362353036333735343963386339613833303061393135623432393165653632643032626333396436393230623431222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c436f6d706f7369746552616e6b436c61737365732e6f6c65616e222c0d0a2020202022436f6d706f7369746552616e6b436c61737365732e6c65616e220d0a20205d2c0d0a20202265786974223a20312c0d0a2020227374646f7574223a2022436f6d706f7369746552616e6b436c61737365732e6c65616e3a3132353a34323a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e636f6d706f736974655f6f66667365745f70686173652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e636f6d706f736974655f737465705f72616e6b5f646976696465732720646570656e6473206f6e206178696f6d733a205b70726f706578745d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e636f6d706f736974655f737465705f72616e6b5f6c636d2720646570656e6473206f6e206178696f6d733a205b70726f706578742c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e636f6d706f736974655f7365636f6e646172795f726564756374696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6576656e5f72616e6b5f71756f7469656e745f666f726365735f7072696d6172792720646570656e6473206f6e206178696f6d733a205b70726f706578742c5c6e20436c6173736963616c2e63686f6963652c5c6e2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e65786163745f636f6d706f736974655f6f66667365745f636c61737365732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e616c6c5f6d6f64756c695f6f66667365745f636c61737365732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f737465705f72616e6b5f666f726d756c612720646570656e6473206f6e206178696f6d733a205b70726f706578742c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f737465705f72616e6b2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6f66667365745f706572696f645f6f665f7a65726f2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:05.9870253Z SUN_NATIVE_RECEIPT FibonacciZeroRank.json 7b0d0a2020226d6f64756c65223a20224669626f6e616363695a65726f52616e6b222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202264623439393662666363353365376364373634323337646632303961613131656235636334386161396530656164333235373962646438356534393830353630222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c4669626f6e616363695a65726f52616e6b2e6f6c65616e222c0d0a20202020224669626f6e616363695a65726f52616e6b2e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6669626f6e616363695f72616e6b2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6669626f6e616363695f72616e6b223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:05.9914485Z SUN_NATIVE_RECEIPT ModularOddSix.json 7b0d0a2020226d6f64756c65223a20224d6f64756c61724f6464536978222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202263366434613662393431663639346538626465393638393064393131633466303835616465643133616336373938353635323734663130316332653364336363222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c4d6f64756c61724f64645369782e6f6c65616e222c0d0a20202020224d6f64756c61724f64645369782e6c65616e220d0a20205d2c0d0a20202265786974223a20312c0d0a2020227374646f7574223a20224d6f64756c61724f64645369782e6c65616e3a32373a34323a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e4d6f64756c61724f64645369782e6c65616e3a32393a34323a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e4d6f64756c61724f64645369782e6c65616e3a33313a34333a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e4d6f64756c61724f64645369782e6c65616e3a33333a34333a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f696e5f7072696d655f706c75735f74776f5f636c6173732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6172626974726172696c795f6c617267655f636f6d6d6f6e5f7072696d655f696e5f636c6173732720646570656e6473206f6e206178696f6d733a205b70726f706578742c5c6e20436c6173736963616c2e63686f6963652c5c6e2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:05.9949067Z SUN_NATIVE_RECEIPT NearDifference.json 7b0d0a2020226d6f64756c65223a20224e656172446966666572656e6365222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202230393262616237656534313132366434326531373461643466393539333330393737613061333738333361643035336435383635626139646262633062313935222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c4e656172446966666572656e63652e6f6c65616e222c0d0a20202020224e656172446966666572656e63652e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e5368696674446966666572656e63652e6e6561725f6c617267652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e5368696674446966666572656e63652e66696e6974655f726564756374696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e5368696674446966666572656e63652e6e6f5f7368617265645f73756d6d616e642720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e5368696674446966666572656e63652e6e6561725f6c61726765223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e5368696674446966666572656e63652e66696e6974655f726564756374696f6e223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e5368696674446966666572656e63652e6e6f5f7368617265645f73756d6d616e64223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:05.9975670Z SUN_NATIVE_RECEIPT PatternReduction.json 7b0d0a2020226d6f64756c65223a20225061747465726e526564756374696f6e222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202235623333393533353531336437643564656131663164363262353266356464396662343861366437363062363763376633646137613139353763346131656165222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c5061747465726e526564756374696f6e2e6f6c65616e222c0d0a20202020225061747465726e526564756374696f6e2e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e436f6d6d6f6e5061747465726e2e61745f6d61785f7371756172652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e436f6d6d6f6e5061747465726e2e6a6f696e745f726564756374696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e436f6d6d6f6e5061747465726e2e61745f6d61785f737175617265223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e436f6d6d6f6e5061747465726e2e6a6f696e745f726564756374696f6e223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0004888Z SUN_NATIVE_RECEIPT Positive.json 7b0d0a2020226d6f64756c65223a2022506f736974697665222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202236353838333536303865396335643165666234363735643038303235303734633665653362383335326338333966336330626337313532383639366339323664222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c506f7369746976652e6f6c65616e222c0d0a2020202022506f7369746976652e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e756e626f756e6465645f6f665f636f7072696d655f73686966742720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f6f665f636f7072696d655f73686966742720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f6966665f6e6f6e656d7074792720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f7072696d655f706f7765722720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e756e626f756e6465645f6f665f636f7072696d655f7368696674223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e696e66696e6974655f6f665f636f7072696d655f7368696674223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e696e66696e6974655f6966665f6e6f6e656d707479223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e696e66696e6974655f7072696d655f706f776572223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0044790Z SUN_NATIVE_RECEIPT SeparatedProgressions.json 7b0d0a2020226d6f64756c65223a202253657061726174656450726f6772657373696f6e73222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202232383763383461333435323036323030623337616133303137343766663534666133366166353266613962313363646532383136323438633534373164326163222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c53657061726174656450726f6772657373696f6e732e6f6c65616e222c0d0a202020202253657061726174656450726f6772657373696f6e732e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e53657061726174656450726f6772657373696f6e732e7368617265645f626f756e6465642720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e53657061726174656450726f6772657373696f6e732e7072696d655f696e5f66696e6974655f6d656e752720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e53657061726174656450726f6772657373696f6e732e70726f6772657373696f6e5f706169722720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e7368617265645f626f756e646564223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e7072696d655f696e5f66696e6974655f6d656e75223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e70726f6772657373696f6e5f70616972223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0077033Z SUN_NATIVE_RECEIPT SixInfiniteFamilies.json 7b0d0a2020226d6f64756c65223a2022536978496e66696e69746546616d696c696573222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202238626563363731646364323336306437663835323465656531373964356537636437373466333633623962313739346162643037656339343636303465356235222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c536978496e66696e69746546616d696c6965732e6f6c65616e222c0d0a2020202022536978496e66696e69746546616d696c6965732e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f76616c75652720646570656e6473206f6e206178696f6d733a205b70726f706578742c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f656c696769626c652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f67656e75696e652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f76616c7565223a205b0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f656c696769626c65223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f67656e75696e65223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0200617Z SUN_NATIVE_RECEIPT SixPrimeRank.json 7b0d0a2020226d6f64756c65223a20225369785072696d6552616e6b222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202262316238343062313062346433656332633937393365333265643061626532636337613837363463353630356265366431623061363161666538646264353062222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c5369785072696d6552616e6b2e6f6c65616e222c0d0a20202020225369785072696d6552616e6b2e6c65616e220d0a20205d2c0d0a20202265786974223a20312c0d0a2020227374646f7574223a20225369785072696d6552616e6b2e6c65616e3a32323a34323a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e5369785072696d6552616e6b2e6c65616e3a32353a35373a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e5369785072696d6552616e6b2e6c65616e3a39373a31343a206572726f723a2055736564206074616331203c3b3e207461633260207768657265206028746163313b2074616332296020776f756c6420737566666963655c6e5c6e4e6f74653a2054686973206c696e7465722063616e2062652064697361626c6564207769746820607365745f6f7074696f6e206c696e7465722e756e6e6563657373617279536571466f6375732066616c7365605c6e5369785072696d6552616e6b2e6c65616e3a3238303a34303a206572726f723a20756e736f6c76656420676f616c735c6e63617365205c7530306162365c75303062625c6e712072206a203a205c75323131355c6e7072696d65203a204661637420284e61742e5072696d652036295c6e72616e6b203a205c753232303020286e203a205c7532313135292c2036205c7532323233204e61742e666962206e205c75323139342072205c7532323233206e5c6e6c6566745c75323731645c7530306239203a2036205c753232323320737465702031206a5c6e6f6464203a207220252032203d2031205c7532313932205c75323139312873746172742031206a29203d202d325c6e74776f203a207220252034203d2032205c75323139322035202a205c75323139312873746172742031206a29203d2031345c6e666f7572203a207220252034203d2030205c75323139322035202a205c75323139312873746172742031206a29203d202d31345c6e62203a205a4d6f642036203a3d205c75323139312873746172742031206a295c6e616c74203a205a4d6f642036205c75323139322050726f70203a3d2066756e2078203d3e207220252032203d2031205c75323232372078203d202d32205c7532323238207220252034203d2032205c75323232372035202a2078203d203134205c7532323238207220252034203d2030205c75323232372035202a2078203d202d31345c6e666f75725f6e65203a205c753030616334203d20305c6e68203a203234203d20305c6e6870203a204e61742e5072696d6520365c6e6862203a20616c7420625c6e6872203a2030203c20725c6e6c6566745c7532373164203a2030203c206a5c6e6c61726765206476206c65203a20547275655c6e5c75323261322046616c73655c6e5c6e63617365205c7530306162385c75303062625c6e712072206a203a205c75323131355c6e7072696d65203a204661637420284e61742e5072696d652038295c6e72616e6b203a205c753232303020286e203a205c7532313135292c2038205c7532323233204e61742e666962206e205c75323139342072205c7532323233206e5c6e6c6566745c75323731645c7530306239203a2038205c753232323320737465702031206a5c6e6f6464203a207220252032203d2031205c7532313932205c75323139312873746172742031206a29203d202d325c6e74776f203a207220252034203d2032205c75323139322035202a205c75323139312873746172742031206a29203d2031345c6e666f7572203a207220252034203d2030205c75323139322035202a205c75323139312873746172742031206a29203d202d31345c6e62203a205a4d6f642038203a3d205c75323139312873746172742031206a295c6e616c74203a205a4d6f642038205c75323139322050726f70203a3d2066756e2078203d3e207220252032203d2031205c75323232372078203d202d32205c7532323238207220252034203d2032205c75323232372035202a2078203d203134205c7532323238207220252034203d2030205c75323232372035202a2078203d202d31345c6e666f75725f6e65203a205c753030616334203d20305c6e68203a203234203d20305c6e6870203a204e61742e5072696d6520385c6e6862203a20616c7420625c6e6872203a2030203c20725c6e6c6566745c7532373164203a2030203c206a5c6e6c61726765206476206c65203a20547275655c6e5c75323261322046616c73655c6e5c6e63617365205c753030616231325c75303062625c6e712072206a203a205c75323131355c6e7072696d65203a204661637420284e61742e5072696d65203132295c6e72616e6b203a205c753232303020286e203a205c7532313135292c203132205c7532323233204e61742e666962206e205c75323139342072205c7532323233206e5c6e6c6566745c75323731645c7530306239203a203132205c753232323320737465702031206a5c6e6f6464203a207220252032203d2031205c7532313932205c75323139312873746172742031206a29203d202d325c6e74776f203a207220252034203d2032205c75323139322035202a205c75323139312873746172742031206a29203d2031345c6e666f7572203a207220252034203d2030205c75323139322035202a205c75323139312873746172742031206a29203d202d31345c6e62203a205a4d6f64203132203a3d205c75323139312873746172742031206a295c6e616c74203a205a4d6f64203132205c75323139322050726f70203a3d2066756e2078203d3e207220252032203d2031205c75323232372078203d202d32205c7532323238207220252034203d2032205c75323232372035202a2078203d203134205c7532323238207220252034203d2030205c75323232372035202a2078203d202d31345c6e666f75725f6e65203a205c753030616334203d20305c6e68203a203234203d20305c6e6870203a204e61742e5072696d652031325c6e6862203a20616c7420625c6e6872203a2030203c20725c6e6c6566745c7532373164203a2030203c206a5c6e6c61726765206476206c65203a20547275655c6e5c75323261322046616c73655c6e5c6e63617365205c753030616232345c75303062625c6e712072206a203a205c75323131355c6e7072696d65203a204661637420284e61742e5072696d65203234295c6e72616e6b203a205c753232303020286e203a205c7532313135292c203234205c7532323233204e61742e666962206e205c75323139342072205c7532323233206e5c6e6c6566745c75323731645c7530306239203a203234205c753232323320737465702031206a5c6e6f6464203a207220252032203d2031205c7532313932205c75323139312873746172742031206a29203d202d325c6e74776f203a207220252034203d2032205c75323139322035202a205c75323139312873746172742031206a29203d2031345c6e666f7572203a207220252034203d2030205c75323139322035202a205c75323139312873746172742031206a29203d202d31345c6e62203a205a4d6f64203234203a3d205c75323139312873746172742031206a295c6e616c74203a205a4d6f64203234205c75323139322050726f70203a3d2066756e2078203d3e207220252032203d2031205c75323232372078203d202d32205c7532323238207220252034203d2032205c75323232372035202a2078203d203134205c7532323238207220252034203d2030205c75323232372035202a2078203d202d31345c6e666f75725f6e65203a205c753030616334203d20305c6e68203a203234203d20305c6e6870203a204e61742e5072696d652032345c6e6862203a20616c7420625c6e6872203a2030203c20725c6e6c6566745c7532373164203a2030203c206a5c6e6c61726765206476206c65203a20547275655c6e5c75323261322046616c73655c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e65786163746c795f74776f5f7072696d655f6f66667365745f636c61737365732720646570656e6473206f6e206178696f6d733a205b70726f706578742c5c6e20736f72727941782c5c6e20436c6173736963616c2e63686f6963652c5c6e2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e65786163745f7072696d655f726573696475655f7461626c652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e616c6c5f7072696d655f6f66667365745f636c61737365732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7072696d6172795f726573696475652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7365636f6e646172795f726573696475652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7072696d655f72616e6b5f75707065722720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e65786163745f6c6f63616c5f6571756174696f6e732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:06.0340961Z SUN_NATIVE_RECEIPT SixStepPolynomial.json 7b0d0a2020226d6f64756c65223a202253697853746570506f6c796e6f6d69616c222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202230336363373636653264333238303636613135383463303133623330656462383866363539663364653239616266316236353637653862386463633563336263222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c53697853746570506f6c796e6f6d69616c2e6f6c65616e222c0d0a202020202253697853746570506f6c796e6f6d69616c2e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f66616d696c795f737465705f6476645f6f66667365745f706f6c796e6f6d69616c2720646570656e6473206f6e206178696f6d733a205b70726f706578742c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7072696d655f666163746f725f6f66667365745f636c61737365732720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f66616d696c795f737465705f6476645f6f66667365745f706f6c796e6f6d69616c223a205b0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7072696d655f666163746f725f6f66667365745f636c6173736573223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0358797Z SUN_NATIVE_RECEIPT summary.json 7b0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a2020226d6f64756c6573223a2031322c0d0a202022706173736564223a20382c0d0a20202265786163745f656e64706f696e7473223a207b0d0a2020202022436f6d706f7369746552616e6b436c6173736573223a2066616c73652c0d0a20202020225369785072696d6552616e6b223a2066616c73652c0d0a2020202022556e626f756e6465644f6464536978223a20747275652c0d0a20202020224d6f64756c61724f6464536978223a2066616c73652c0d0a20202020224f6666736574476364223a2066616c73650d0a20207d2c0d0a2020226661696c65645f6f725f626c6f636b6564223a205b0d0a2020202022436f6d706f7369746552616e6b436c6173736573222c0d0a20202020224d6f64756c61724f6464536978222c0d0a20202020224f6666736574476364222c0d0a20202020225369785072696d6552616e6b220d0a20205d0d0a7d
+2026-12-09T12:15:06.0372606Z SUN_NATIVE_RECEIPT UnboundedOddSix.json 7b0d0a2020226d6f64756c65223a2022556e626f756e6465644f6464536978222c0d0a202022736f75726365223a202262323931653165363030663734333132623564303064353232343466653638656263323330613236222c0d0a202022736861323536223a202265343064343965363362393739373461666337323336373130663135366432626365313563636239306664333762343034333965386435613533663636346539222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c556e626f756e6465644f64645369782e6f6c65616e222c0d0a2020202022556e626f756e6465644f64645369782e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e756e626f756e6465645f67656e75696e655f6f64645f7369782720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e756e626f756e6465645f67656e75696e655f6f64645f736978223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:06.0538828Z ##[group]Run python -I - <<'PY'
+2026-12-09T12:15:06.0539363Z [36;1mpython -I - <<'PY'[0m
+2026-12-09T12:15:06.0539684Z [36;1mimport hashlib[0m
+2026-12-09T12:15:06.0539968Z [36;1mimport io[0m
+2026-12-09T12:15:06.0540228Z [36;1mimport json[0m
+2026-12-09T12:15:06.0540482Z [36;1mimport os[0m
+2026-12-09T12:15:06.0540743Z [36;1mfrom pathlib import Path[0m
+2026-12-09T12:15:06.0541051Z [36;1mimport urllib.error[0m
+2026-12-09T12:15:06.0541345Z [36;1mimport urllib.request[0m
+2026-12-09T12:15:06.0541633Z [36;1mimport zipfile[0m
+2026-12-09T12:15:06.0541922Z [36;1m[0m
+2026-12-09T12:15:06.0542168Z [36;1martifact_id = 16261417874[0m
+2026-12-09T12:15:06.0542676Z [36;1mexpected_sha256 = "6d710f338a108c534845bff5d0e88e9738fa1943cd59e5bf3374b98c02cdf35a"[0m
+2026-12-09T12:15:06.0543261Z [36;1mdestination = Path("results/previous-48229515471")[0m
+2026-12-09T12:15:06.0543692Z [36;1mdestination.mkdir(parents=True, exist_ok=True)[0m
+2026-12-09T12:15:06.0544312Z [36;1mheaders = {"Authorization": "Bearer " + os.environ["ARTIFACT_READ_TOKEN"],[0m
+2026-12-09T12:15:06.0544947Z [36;1m           "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}[0m
+2026-12-09T12:15:06.0545670Z [36;1mendpoint = "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/" + str(artifact_id)[0m
+2026-12-09T12:15:06.0546493Z [36;1mwith urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), timeout=60) as response:[0m
+2026-12-09T12:15:06.0547318Z [36;1m    metadata_bytes = response.read()[0m
+2026-12-09T12:15:06.0547726Z [36;1mmetadata = json.loads(metadata_bytes)[0m
+2026-12-09T12:15:06.0548126Z [36;1massert metadata["workflow_run"]["id"] == 48229515471[0m
+2026-12-09T12:15:06.0548570Z [36;1massert metadata["digest"] == "sha256:" + expected_sha256[0m
+2026-12-09T12:15:06.0549082Z [36;1m(destination / "artifact-metadata.json").write_bytes(metadata_bytes)[0m
+2026-12-09T12:15:06.0549509Z [36;1m[0m
+2026-12-09T12:15:06.0549822Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-09T12:15:06.0550375Z [36;1m    def redirect_request(self, request, file, code, message, response_headers, new_url):[0m
+2026-12-09T12:15:06.0550868Z [36;1m        return None[0m
+2026-12-09T12:15:06.0551160Z [36;1m[0m
+2026-12-09T12:15:06.0551526Z [36;1mopener = urllib.request.build_opener(NoRedirect())[0m
+2026-12-09T12:15:06.0552062Z [36;1mtry:[0m
+2026-12-09T12:15:06.0552538Z [36;1m    with opener.open(urllib.request.Request(endpoint + "/zip", headers=headers), timeout=60) as response:[0m
+2026-12-09T12:15:06.0553100Z [36;1m        archive = response.read()[0m
+2026-12-09T12:15:06.0553460Z [36;1mexcept urllib.error.HTTPError as response:[0m
+2026-12-09T12:15:06.0553854Z [36;1m    if response.code not in (301, 302, 303, 307, 308):[0m
+2026-12-09T12:15:06.0554200Z [36;1m        raise[0m
+2026-12-09T12:15:06.0554636Z [36;1m    with urllib.request.urlopen(response.headers["Location"], timeout=120) as download:[0m
+2026-12-09T12:15:06.0555174Z [36;1m        archive = download.read()[0m
+2026-12-09T12:15:06.0555585Z [36;1massert hashlib.sha256(archive).hexdigest() == expected_sha256[0m
+2026-12-09T12:15:06.0556242Z [36;1m(destination / "raw.zip").write_bytes(archive)[0m
+2026-12-09T12:15:06.0556591Z [36;1mreceipts = [][0m
+2026-12-09T12:15:06.0556924Z [36;1mwith zipfile.ZipFile(io.BytesIO(archive)) as bundle:[0m
+2026-12-09T12:15:06.0557328Z [36;1m    for name in bundle.namelist():[0m
+2026-12-09T12:15:06.0557662Z [36;1m        if name.endswith(".json"):[0m
+2026-12-09T12:15:06.0557990Z [36;1m            raw = bundle.read(name)[0m
+2026-12-09T12:15:06.0558421Z [36;1m            (destination / Path(name).name).write_bytes(raw)[0m
+2026-12-09T12:15:06.0558968Z [36;1m            print("SUN_PRIOR_NATIVE_RECEIPT " + Path(name).name + " " + raw.hex(), flush=True)[0m
+2026-12-09T12:15:06.0559485Z [36;1m            receipts.append(json.loads(raw))[0m
+2026-12-09T12:15:06.0561393Z [36;1massert len(receipts) == 8, len(receipts)[0m
+2026-12-09T12:15:06.0561900Z [36;1mmodules = [row for row in receipts if "module" in row][0m
+2026-12-09T12:15:06.0562324Z [36;1massert len(modules) == 7[0m
+2026-12-09T12:15:06.0562829Z [36;1massert all(row["source"] == "b583989e945d3f28a6bcbd37fea671aefe1e9469" for row in modules)[0m
+2026-12-09T12:15:06.0563415Z [36;1massert sum(row["exit"] == 0 for row in modules) == 6[0m
+2026-12-09T12:15:06.0563944Z [36;1massert next(row for row in modules if row["module"] == "ModularOddSix")["exit"] == 1[0m
+2026-12-09T12:15:06.0564406Z [36;1mfor row in modules:[0m
+2026-12-09T12:15:06.0644492Z [36;1m    if row["exit"] == 0:[0m
+2026-12-09T12:15:06.0645067Z [36;1m        assert all(set(used) <= {"propext", "Classical.choice", "Quot.sound"} for used in row["axioms"].values())[0m
+2026-12-09T12:15:06.0645881Z [36;1m[0m
+2026-12-09T12:15:06.0646103Z [36;1mPY[0m
+2026-12-09T12:15:06.0663522Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-09T12:15:06.0663956Z env:
+2026-12-09T12:15:06.0667208Z   ARTIFACT_READ_TOKEN: ***
+2026-12-09T12:15:06.0667487Z ##[endgroup]
+2026-12-09T12:15:08.1302085Z SUN_PRIOR_NATIVE_RECEIPT NearDifference.json 7b0d0a2020226d6f64756c65223a20224e656172446966666572656e6365222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202230393262616237656534313132366434326531373461643466393539333330393737613061333738333361643035336435383635626139646262633062313935222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c4e656172446966666572656e63652e6f6c65616e222c0d0a20202020224e656172446966666572656e63652e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e5368696674446966666572656e63652e6e6561725f6c617267652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e5368696674446966666572656e63652e66696e6974655f726564756374696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e5368696674446966666572656e63652e6e6f5f7368617265645f73756d6d616e642720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:08.1325918Z SUN_PRIOR_NATIVE_RECEIPT ModularOddSix.json 7b0d0a2020226d6f64756c65223a20224d6f64756c61724f6464536978222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202232613039396561386430633733356337363638363565386236663866323232323736346538663764643966393262643065316432376138386234343564303033222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c4d6f64756c61724f64645369782e6f6c65616e222c0d0a20202020224d6f64756c61724f64645369782e6c65616e220d0a20205d2c0d0a20202265786974223a20312c0d0a2020227374646f7574223a20224d6f64756c61724f64645369782e6c65616e3a36393a34303a206572726f723a204170706c69636174696f6e2074797065206d69736d617463683a2054686520617267756d656e745c6e20206c6173745c6e68617320747970655c6e20202870202b20322920252032203d20315c6e62757420697320657870656374656420746f206861766520747970655c6e202070202b2032205c7532323631203f6d2e31303833205b4d4f4420325d5c6e696e20746865206170706c69636174696f6e5c6e20204e61742e4d6f6445712e7472616e7320284e61742e4d6f6445712e6f665f6476642074776f5420636f6e677275656e7429206c6173745c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f696e5f7072696d655f706c75735f74776f5f636c6173732720646570656e6473206f6e206178696f6d733a205b70726f706578742c5c6e20736f72727941782c5c6e20436c6173736963616c2e63686f6963652c5c6e2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e6172626974726172696c795f6c617267655f636f6d6d6f6e5f7072696d655f696e5f636c6173732720646570656e6473206f6e206178696f6d733a205b70726f706578742c5c6e20736f72727941782c5c6e20436c6173736963616c2e63686f6963652c5c6e2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:08.1346649Z SUN_PRIOR_NATIVE_RECEIPT PatternReduction.json 7b0d0a2020226d6f64756c65223a20225061747465726e526564756374696f6e222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202235623333393533353531336437643564656131663164363262353266356464396662343861366437363062363763376633646137613139353763346131656165222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c5061747465726e526564756374696f6e2e6f6c65616e222c0d0a20202020225061747465726e526564756374696f6e2e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e436f6d6d6f6e5061747465726e2e61745f6d61785f7371756172652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e436f6d6d6f6e5061747465726e2e6a6f696e745f726564756374696f6e2720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:08.1364480Z SUN_PRIOR_NATIVE_RECEIPT Positive.json 7b0d0a2020226d6f64756c65223a2022506f736974697665222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202236353838333536303865396335643165666234363735643038303235303734633665653362383335326338333966336330626337313532383639366339323664222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c506f7369746976652e6f6c65616e222c0d0a2020202022506f7369746976652e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e756e626f756e6465645f6f665f636f7072696d655f73686966742720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f6f665f636f7072696d655f73686966742720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f6966665f6e6f6e656d7074792720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e696e66696e6974655f7072696d655f706f7765722720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b7d0d0a7d
+2026-12-09T12:15:08.1390661Z SUN_PRIOR_NATIVE_RECEIPT SeparatedProgressions.json 7b0d0a2020226d6f64756c65223a202253657061726174656450726f6772657373696f6e73222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202232383763383461333435323036323030623337616133303137343766663534666133366166353266613962313363646532383136323438633534373164326163222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c53657061726174656450726f6772657373696f6e732e6f6c65616e222c0d0a202020202253657061726174656450726f6772657373696f6e732e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e53657061726174656450726f6772657373696f6e732e7368617265645f626f756e6465642720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e53657061726174656450726f6772657373696f6e732e7072696d655f696e5f66696e6974655f6d656e752720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e53657061726174656450726f6772657373696f6e732e70726f6772657373696f6e5f706169722720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e7368617265645f626f756e646564223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e7072696d655f696e5f66696e6974655f6d656e75223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e53657061726174656450726f6772657373696f6e732e70726f6772657373696f6e5f70616972223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:08.1422179Z SUN_PRIOR_NATIVE_RECEIPT SixInfiniteFamilies.json 7b0d0a2020226d6f64756c65223a2022536978496e66696e69746546616d696c696573222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202238626563363731646364323336306437663835323465656531373964356537636437373466333633623962313739346162643037656339343636303465356235222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c536978496e66696e69746546616d696c6965732e6f6c65616e222c0d0a2020202022536978496e66696e69746546616d696c6965732e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f76616c75652720646570656e6473206f6e206178696f6d733a205b70726f706578742c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f656c696769626c652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e27413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f67656e75696e652720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f76616c7565223a205b0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f726f775f656c696769626c65223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d2c0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e7369785f67656e75696e65223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:08.1445819Z SUN_PRIOR_NATIVE_RECEIPT UnboundedOddSix.json 7b0d0a2020226d6f64756c65223a2022556e626f756e6465644f6464536978222c0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a202022736861323536223a202265343064343965363362393739373461666337323336373130663135366432626365313563636239306664333762343034333965386435613533663636346539222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a202022636f6d6d616e64223a205b0d0a20202020226c616b65222c0d0a2020202022656e76222c0d0a20202020226c65616e222c0d0a20202020222d447761726e696e6741734572726f723d74727565222c0d0a20202020222d6f222c0d0a2020202022443a5c5c615c5c6d6174682d776f726b5c5c6d6174682d776f726b5c5c666f726d616c5c5c2e6c616b655c5c6275696c645c5c6c69625c5c6c65616e5c5c556e626f756e6465644f64645369782e6f6c65616e222c0d0a2020202022556e626f756e6465644f64645369782e6c65616e220d0a20205d2c0d0a20202265786974223a20302c0d0a2020227374646f7574223a202227413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e756e626f756e6465645f67656e75696e655f6f64645f7369782720646570656e6473206f6e206178696f6d733a205b70726f706578742c20436c6173736963616c2e63686f6963652c2051756f742e736f756e645d5c6e222c0d0a2020226178696f6d73223a207b0d0a2020202022413135343235382e4d6178696d756d436f6d6d6f6e5072696d652e756e626f756e6465645f67656e75696e655f6f64645f736978223a205b0d0a20202020202022436c6173736963616c2e63686f696365222c0d0a2020202020202251756f742e736f756e64222c0d0a2020202020202270726f70657874220d0a202020205d0d0a20207d0d0a7d
+2026-12-09T12:15:08.1457305Z SUN_PRIOR_NATIVE_RECEIPT summary.json 7b0d0a202022736f75726365223a202262353833393839653934356433663238613662636264333766656136373161656665316539343639222c0d0a2020226c65616e223a20224c65616e202876657273696f6e20342e33332e312c207838365f36342d7736342d77696e646f77732d676e752c20636f6d6d697420383139383136623265306133626634303561663435616535633761663234393164386635626565362c2052656c6561736529222c0d0a2020226d6f64756c6573223a20372c0d0a202022706173736564223a20362c0d0a20202265786163745f656e64706f696e7473223a207b0d0a2020202022556e626f756e6465644f6464536978223a20747275652c0d0a20202020224d6f64756c61724f6464536978223a2066616c73650d0a20207d2c0d0a2020226661696c65645f6f725f626c6f636b6564223a205b0d0a20202020224d6f64756c61724f6464536978220d0a20205d0d0a7d
+2026-12-09T12:15:08.1838524Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T12:15:08.1838993Z with:
+2026-12-09T12:15:08.1839219Z   name: sun-six-modular-rank-gcd-checks
+2026-12-09T12:15:08.1839482Z   path: results/
+
+2026-12-09T12:15:08.1839669Z   retention-days: 30
+2026-12-09T12:15:08.1839868Z   if-no-files-found: warn
+2026-12-09T12:15:08.1840080Z   compression-level: 6
+2026-12-09T12:15:08.1840270Z   overwrite: false
+2026-12-09T12:15:08.1840459Z   include-hidden-files: false
+2026-12-09T12:15:08.1840809Z ##[endgroup]
+2026-12-09T12:15:08.3785049Z (node:6404) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T12:15:08.3786350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T12:15:08.3915628Z With the provided path, there will be 22 files uploaded
+2026-12-09T12:15:08.3923143Z Artifact name is valid!
+2026-12-09T12:15:08.3924658Z Root directory input is valid!
+2026-12-09T12:15:08.8171761Z Beginning upload of artifact content to blob storage
+2026-12-09T12:15:08.8687794Z (node:6404) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T12:15:09.2159067Z Uploaded bytes 17924
+2026-12-09T12:15:09.2932063Z Finished uploading artifact content to blob storage!
+2026-12-09T12:15:09.2933754Z SHA256 digest of uploaded artifact zip is 37c305cf6b4ea9601cdec07fb43ad6c992356c9866292228c4586461093d5ad3
+2026-12-09T12:15:09.2936041Z Finalizing artifact upload
+2026-12-09T12:15:11.1561521Z Artifact sun-six-modular-rank-gcd-checks.zip successfully finalized. Artifact ID 16281313178
+2026-12-09T12:15:11.1562754Z Artifact sun-six-modular-rank-gcd-checks has been successfully uploaded! Final size is 17924 bytes. Artifact ID is 16281313178
+2026-12-09T12:15:11.1573709Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48295169160/artifacts/16281313178
+2026-12-09T12:15:11.1948499Z Post job cleanup.
+2026-12-09T12:15:11.3826594Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T12:15:11.4191553Z git version 2.56.1.windows.1
+2026-12-09T12:15:11.4255637Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9199cfb0-4352-4a10-b5b7-33805c609385\.gitconfig'
+2026-12-09T12:15:11.4279071Z Temporarily overriding HOME='D:\a\_temp\9199cfb0-4352-4a10-b5b7-33805c609385' before making global git config changes
+2026-12-09T12:15:11.4280188Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:15:11.4290427Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-09T12:15:11.4675836Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:15:11.5052643Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:15:12.0627292Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:15:12.1006154Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:15:12.6713097Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:15:12.7083765Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:15:13.3136737Z Post job cleanup.
+2026-12-09T12:15:13.5080780Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T12:15:13.5425229Z git version 2.56.1.windows.1
+2026-12-09T12:15:13.5489249Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\11f9c143-c241-4aad-90b6-754dac47595e\.gitconfig'
+2026-12-09T12:15:13.5509792Z Temporarily overriding HOME='D:\a\_temp\11f9c143-c241-4aad-90b6-754dac47595e' before making global git config changes
+2026-12-09T12:15:13.5510841Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:15:13.5520936Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\proof
+2026-12-09T12:15:13.5920906Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:15:13.6297366Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T12:15:14.1955215Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:15:14.2331096Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T12:15:14.7670370Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:15:14.8037784Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T12:15:15.3908146Z Cleaning up orphan processes
+2026-12-09T12:15:15.4464027Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

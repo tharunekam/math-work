@@ -44,10 +44,10 @@ expected_source_hashes = {
     "SixInfiniteFamilies": "8bec671dcd2360d7f8524eee179d5e7cd774f363b9b1794abd07ec946604e5b5",
     "FibonacciZeroRank": "db4996bfcc53e7cd764237df209aa11eb5cc48aa9e0ead32579bdd85e4980560",
     "SixStepPolynomial": "03cc766e2d328066a1584c013b30edb88f659f3de29abf1b6567e8b8dcc5c3bc",
-    "SixPrimeRank": "b1b840b10b4d3ec2c9793e32ed0abe2cc7a8764c5605be6d1b0a61afe8dbd50b",
-    "CompositeRankClasses": "a5bed413284bb12c63b50637549c8c9a8300a915b4291ee62d02bc39d6920b41",
+    "SixPrimeRank": "beaad64c01275f477b745e79d710d14fe3102b44a14baae41d83590bbeb615b7",
+    "CompositeRankClasses": "25136d0adf82db03e7f84bc87c1bef5637fbf45bf0f47cc4b201458e0bad805a",
     "UnboundedOddSix": "e40d49e63b97974afc7236710f156d2bce15ccb90fd37b40439e8d5a53f664e9",
-    "ModularOddSix": "c6d4a6b941f694e8bde96890d911c4f085aded13ac6798565274f101c2e3d3cc",
+    "ModularOddSix": "056c60bb45888bf384d964b7f3f4bbfab233e58f652baf52878e9ad51bd242c3",
     "OffsetGcd": "25c8db2cbf83b0d406481ca75b07d980832564ae538d47f0286f93b2cf1d64a8"
 }
 for name, expected_hash in expected_source_hashes.items():

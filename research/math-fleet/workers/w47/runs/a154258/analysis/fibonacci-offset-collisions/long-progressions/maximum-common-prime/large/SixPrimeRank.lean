@@ -19,10 +19,10 @@ theorem exact_local_equations (q k : ℕ) [Fact q.Prime]
   let x : ZMod q := (u+v)^2+v^2+u^2
   have hs : (Nat.fib (2*k+3):ZMod q)=(u+v)^2+v^2 := by
     rw [offset_square_start]
-    simp only [Nat.cast_add,Nat.cast_pow] <;> rfl
+    simp only [Nat.cast_add,Nat.cast_pow]
   have ds : (Nat.fib (2*k+4):ZMod q)=(u+v)*(u+3*v) := by
     rw [offset_product_step]
-    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] <;> rfl
+    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
   have det : v^2-u*v-u^2=e := by
     have t := congrArg (fun z : ℤ => (z:ZMod q)) (offset_cassini k)
     push_cast at t
@@ -94,7 +94,7 @@ private theorem at_parameter (q j : ℕ) [Fact q.Prime] (whole : q ∣ Nat.fib (
     parity_sign q (3*j+4),show (3*j+4)%2=(j+2)%2 by omega] at raw
   have hx : (start 1 j:ZMod q)=(Nat.fib (6*j+11):ZMod q)+(Nat.fib (3*j+4):ZMod q)^2 := by
     change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod q)=_
-    push_cast <;> rfl
+    push_cast
   rw [hx]
   exact raw
 
@@ -280,9 +280,13 @@ theorem exactly_two_prime_offset_classes (q : ℕ) [prime : Fact q.Prime] (large
   have twentyfour_ne : (24:ZMod q)≠0 := by
     intro h
     have dv : q ∣ 24 := (ZMod.natCast_eq_zero_iff 24 q).mp (by simpa using h)
-    have le := Nat.le_of_dvd (by decide : 0<24) dv
-    have hp : q.Prime := prime.out
-    interval_cases q <;> norm_num at *
+    have factors : q ∣ 3 * 2 ^ 3 := by simpa using dv
+    rcases prime.out.dvd_mul.mp factors with three | power
+    · have bound := Nat.le_of_dvd (by decide : 0 < 3) three
+      omega
+    · have two : q ∣ 2 := prime.out.dvd_of_dvd_pow power
+      have bound := Nat.le_of_dvd (by decide : 0 < 2) two
+      omega
   have distinct : b≠2 := by
     intro eq
     have h : alt 2 := eq ▸ hb
