@@ -7,7 +7,7 @@ const {nineQuartetTable}=require('./small-secondary-endpoints.cjs');
 const {gram}=require('../../certificates/seventeen-diameter-graphs/verify_twelve_strong.js');
 const {angleTest}=require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
 
-function searchSides(n,edges,grade,limit){
+function searchSides(n,edges,grade,limit,terminal=null){
  const id=Array.from({length:n},()=>[]);let serial=0;
  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)id[a][b]=id[b][a]=serial++;
  const top=new Set(edges.map(([a,b])=>id[a][b])),sides=[];
@@ -28,7 +28,7 @@ function searchSides(n,edges,grade,limit){
    matches(0,0);if(!options.length){record('empty-ordered-side');return;}
    const score=unknown/(options.length-0.6);if(score>best){best=score;selected=arc;assignments=options;}
   }
-  if(!assignments){frontier++;record('complete');return;}
+  if(!assignments){const why=terminal&&terminal(d);if(why)record(why);else{frontier++;record('complete');}return;}
   for(const word of assignments){const next=d.slice();selected.forEach((i,j)=>{next[i]=word[j];});visit(next);}
  }
  visit(undefined);return {nodes,frontier,leaves};
