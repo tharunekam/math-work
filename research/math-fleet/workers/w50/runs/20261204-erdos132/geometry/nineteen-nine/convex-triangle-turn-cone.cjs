@@ -12,7 +12,8 @@ function turnRankCone(n,K=9,limit=35){
   const a=idx[i][j],b=idx[i][k],c=idx[j][k];tri.push({e:[c,b,a],A:[[b-1,a-1,0],[a-1,c-1,1],[c-1,b-1,0]]});}
  const hi=m=>32-Math.clz32(m),lo=m=>32-Math.clz32(m&-m),one=m=>(m&(m-1))===0;
  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const v=a%b;a=b;b=v;}return a;};
- return d=>{const eq=[],lt=[],seen=new Set(),types=new Map();let bad=false;
+ const special=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let e=c+1;e<n;e++)special.push([idx[a][b],idx[a][c],idx[a][e],idx[b][c],idx[b][e],idx[c][e],(1<<a)|(1<<b)|(1<<c)|(1<<e)]);
+ return (d,circles=[])=>{const eq=[],lt=[],seen=new Set(),types=new Map();let bad=false;
  function row(a,b,equal){const r=Array(N).fill(0);if(a[0]>=0)r[a[0]]++;if(a[1]>=0)r[a[1]]--;if(b[0]>=0)r[b[0]]--;if(b[1]>=0)r[b[1]]++;r[pi]+=a[2]-b[2];
   if(r.every(x=>!x)){if(!equal)bad=true;return;}
   if(equal&&r.find(x=>x)<0)for(let j=0;j<N;j++)r[j]=-r[j];
@@ -21,6 +22,19 @@ function turnRankCone(n,K=9,limit=35){
   for(let i=0;i<3;i++){const x=d[e[(i+1)%3]],y=d[e[(i+2)%3]],z=d[e[i]];if(!one(x)||!one(y)||!one(z))continue;
    const a=Math.min(x,y),b=Math.max(x,y),key=a+','+b;let bucket=types.get(key);if(!bucket){bucket=new Map();types.set(key,bucket);}
    if(bucket.has(z))row(A[i],bucket.get(z),true);else bucket.set(z,A[i]);}}
+ // Congruent opposite sides make a parallelogram; an equidistant pair of
+ // observers gives perpendicular crossed diagonals. Four concyclic pins give
+ // the inscribed-angle equalities for every chord.
+ const eqDirect=(terms,t)=>{const r=Array(N).fill(0);for(const [e,c]of terms)if(e)r[e-1]+=c;r[pi]+=t;const k='E'+r.join(',');if(!seen.has(k)){seen.add(k);eq.push(r);}};
+ const same=(a,b)=>one(d[a])&&d[a]===d[b];
+ for(const [ab,ac,ae,bc,be,ce,mask] of special){
+  if(same(ab,ce)&&same(ae,bc)){eqDirect([[ce,1],[ab,-1]],-1);eqDirect([[ae,1],[bc,-1]],0);}
+  if(same(ab,ae)&&same(bc,ce)||same(ab,bc)&&same(ae,ce))eqDirect([[be,2],[ac,-2]],-1);
+  if(circles.some(c=>(c&mask)===mask)){
+   row([bc-1,ab-1,0],[ce-1,ae-1,0],true);
+   row([ac-1,ab-1,0],[ce-1,be-1,0],true);
+  }
+ }
  for(const B of types.values()){const v=[...B].sort((a,b)=>a[0]-b[0]);for(let i=1;i<v.length;i++)row(v[i][1],v[i-1][1],false);}
  if(bad)return false;if(eq.length<3)return true;
  // Pivot in exact integers. Refuse larger intermediates, which can only retain branches.
