@@ -1,0 +1,26 @@
+{
+  "requested_registry": {
+    "ref": "8fea828753a51440c1e10add99488990db73eb1a",
+    "path": "verification/oma-publication/ready.json",
+    "blob": "7b6d7e1f91b4c2797b64ae2a59861ebbf9fb4627",
+    "sha256": "2e9afdfe0a3d4be17445e0e9fb6487108e2a5502680dbd764cfea244a1617db6",
+    "bytes": 242779
+  },
+  "count": 146,
+  "native_run": 48241846656,
+  "workflow_commit": "448c1190723bf79dd92951259036af8acb9bbf6f",
+  "source_sha256": "4e9e1b259c5062bf6fe0391526f6c30e8604ce7be3c2d745c3b9727905c04500",
+  "offline_replay_sha256": "3ffed200dc0119d3f43f1ad2bd32b296c32f5b6ec796c6f8b15bd9e7d8a6ba7b",
+  "durable_result_branch": "verification/w47-public-receipts-48241846656-a1",
+  "durable_result_directory": "research/math-fleet/workers/w47/publication/verified-public-receipts",
+  "artifacts": {
+    "byte_exact_compressed_http_pages": "complete-raw-public-ledger-pages-and-146-path-identity-indices",
+    "durable_portable_complete_log": "complete-canonical-receipts.ndjson.gz",
+    "all_owner_history": "all-tharunekam-receipts.json",
+    "registered_source_hash_matches": "registered-146-by-path.json",
+    "live_all_author_and_pending": "current-146.json",
+    "matched_official_states": "exact-author-states.json"
+  },
+  "ordering": "The native job reads the four W843 and two E19 paths first. It publishes the full verified historical index before collecting the rest of the live registry and official individual dispositions.",
+  "offline_usage": "python3 replay.py complete-canonical-receipts.ndjson.gz --summary summary.json --registry ready.json --owner tharunekam --output verified-index.json"
+}
