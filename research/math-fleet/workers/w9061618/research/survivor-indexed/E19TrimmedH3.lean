@@ -138,5 +138,14 @@ theorem restorable (ok : verified = true) : ∀ rows, Geometry rows → Restorab
   · exact ninth eightOK geo n
   exact last nineOK geo (by omega)
 
+theorem up_to_nine (base : passed anySize 6=true) (eighth : passed onlyThree 8=true)
+    {rows : Family} (geo : Geometry rows) (low : 6≤rows.length) (high : rows.length≤9) :
+    Restorable rows := by
+  by_cases s : rows.length=6
+  · exact first base geo s
+  by_cases m : rows.length=7 ∨ rows.length=8
+  · exact middle base geo m
+  exact ninth eighth geo (by omega)
+
 end E19TrimmedH3
 #print axioms E19TrimmedH3.restorable
