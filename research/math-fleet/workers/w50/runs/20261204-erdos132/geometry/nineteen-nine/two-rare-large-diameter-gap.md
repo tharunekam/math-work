@@ -1,6 +1,6 @@
-# Two rare distances above the √3 diameter gap
+# Two rare distances at and above the √3 diameter gap
 
-Let A be n≥5 distinct planar sites, with diameter D and second-largest distance L. **If D>√3 L, at least two realized distances occur at most n times.** The diameter is one by Hopf–Pannwitz. We exhibit a second at every cardinality. Rescale to L=1.
+Let A be n≥5 distinct planar sites, with diameter D and second-largest distance L. **If D≥√3 L, at least two realized distances occur at most n times.** First suppose D>√3 L. The diameter is one by Hopf–Pannwitz. We exhibit a second at every cardinality. Rescale to L=1.
 
 Since D>√3>φ, the [induced-path classification](golden-diameter-gap.md) gives a star or a triangle with all leaves at one triangle vertex o. In the latter case a site whose distances to all three triangle vertices are at most one is impossible: their squared sum is three times its squared distance to the circumcenter plus D², strictly larger than three. Thus all sites are o or at distance D from o. The unit pairs occur only on that circle. Each circle site has at most two neighbors at a fixed positive chord length, so the unit distance is rare.
 
@@ -16,4 +16,20 @@ If B has no unit pair then all unit pairs cross from E to U, and L is rare. If B
 
 It remains that B consists of two leaves a,b at distance one. Choose a=(−1/2,0), b=(1/2,0), o=(0,h), where h²=D²−1/4>11/4. Every z=(x,y) in U belongs to the three unit disks. Therefore y≥h−1>13/20, and (|x|+1/2)²+y²≤1 gives y≤√3/2<9/10 and |x|<3/10. The rectangle has width less than 3/5 and height less than 1/4 on this finite set, so its diagonal is less than 13/20. In contrast every U-to-E distance is at least D−1>7/10, by the triangle inequality using a diameter neighbor of the E-site. The internal E distances are one or D. Since |U|=n−3≥2, its positive diameter is realized below 13/20 only within U. It occurs at most |U| times by the planar diameter bound. This supplies the second rare distance when the penultimate one is frequent.
 
-The unrestricted finite conjecture still has an open obligation. This argument uses the strict gap.
+This proves the strict range.
+
+## Equality at the threshold
+
+Take D=√3 and L=1. In the triangle case a site outside the diameter endpoints must equal the circumcenter O, by the sum of three squared distances. Without O the previous circle argument applies. With O there is a pendant leaf x since n≥5. Put the attachment vertex o at zero and write b,c for the other two triangle vertices, so O=(b+c)/3. As |x|=|b|=|c|=D and |O|²=D²/3, expansion gives 3|x−O|²=|x−b|²+|x−c|²≤2. Thus d=|x−O| is positive and less than one. The number of d-pairs within the D-circle is at most its number of sites. At most two more pairs join O to that circle, by intersecting two distinct circles. All distances from o are one or D. The total is at most n.
+
+For a star let oa be one diameter, putting o at zero. The midpoint disk enclosing U now has radius 1/2. If p,q in U are at unit distance, they are antipodal in that disk and p+q=a. Both have distance one to both o and a, by equality in the two-disk average. For another diameter leaf b, the inequalities |b−p|,|b−q|≤1 imply 2b·p,2b·q≥|b|². Adding gives b·a≥D², forcing |b−a|²≤0. Thus for two or more leaves, U contains no unit pair. The rest of the strict-case proof for multiple leaves applies, since h²≥11/4 still gives h>33/20.
+
+Suppose oa is the unique diameter. If U has no unit pair, its absence gives the bichromatic bound as before. Otherwise the only possible unit pair in U consists of the two common unit neighbors p,q of o and a. Choose o=(0,0), a=(√3,0), p=(√3/2,1/2), q=(√3/2,−1/2). The old four sites give five unit edges. Each further site supplies at most one unit edge, to o or a. If any further site supplies none, there are at most n unit edges. We may therefore assume that all k=n−4≥1 further sites lie on the two open unit arcs joining p,q inside the lens.
+
+Reflecting across the perpendicular bisector of oa fixes p,q and the midpoint C. Up to this reflection each further site is z=(cos θ,sin θ), with |θ|<π/6. Put t=max |θ| among the further sites. The distance F from an extreme site to its opposite anchor has F²=4−2√3 cos t, with 0<F<1.
+
+* Every further site has |z−C|²=7/4−√3 cos θ≤7/4−√3 cos t. Two such sites therefore have squared distance at most 7−4√3 cos t<F², since 2√3 cos t>3.
+* From p or q to a further site the largest squared chord is at most 2−√3 cos t+sin t. Subtracting this bound from F² gives 2−2 cos(π/6−t)>0.
+* All old distances are one or D, and every further site has one unit anchor spoke. Thus F occurs only between sites having |θ|=t and their opposite anchor. There are at most four such pairs.
+
+This proves the all-cardinality two-rare conclusion for the **closed range D≥√3 L**. When the diameter is unique and L is frequent at equality, F is the third-largest distance and has multiplicity at most four.
