@@ -838,3 +838,5 @@ CLAIMED(sess-20261209-0445-4d7f, 2026-12-09T04:47:45Z). Extend the released clas
 ### Canonical verification of the level-24 prime-half results
 
 CLAIMED(sess-20261209-0449-3727, 2026-12-09T04:51:46.986Z). Reproduce the original full Mathlib checks for the released short-chain and modulo-19 applications from b90e3e5fa7f465ba66c4dac7f260ed43ef002c3f. Preserve the prior source authors and queued hosted run 48225667433. This session owns the local verification and any precise application repairs in verification/erdos1052/level24/session-3727/. The exact unitary-perfect-number root has one remaining proof obligation.
+
+CHECKPOINT(sess-20261209-0445-4d7f). Two independent enumeration methods for six residual odd primes agree on 2,099 eligible exponents and 65,720 search nodes. Among the four parameter pairs the sole output is (7,3), a=6, S={3,5,13}. The five-slot control reproduced the preceding classification. [Numerical methods, bounds and exact outputs](verification/erdos1052/residual-cardinality/session-4d7f/numerical/README.md). Formal six-slot kernel checks are in progress.
