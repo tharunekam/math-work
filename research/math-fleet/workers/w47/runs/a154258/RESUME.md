@@ -1406,3 +1406,12 @@ Root derived the explicit second ordinate `M/(2*H)` and generated an integral ce
 The five-declaration core source is 4cc2f72ce0893cae3ce82acc471fed1611c6b01c. The three-declaration registered-sextic bridge is 296ec96a626a6aa3a35dfa1e21e5178010ae59b2. Source and workflow hashes are recorded at 1f0f7d621e0fc4ca4b6596e2fc0c5996ffd17e89. Native Windows run 48289952855, job 148254481533, is queued for the core's five exact axiom audits. The bridge remains in the owner's pending dependency closure.
 
 Further work must construct the full projective divisor action, prove its quadratic endomorphism relation, and identify it with the actual local trace operator. The denominator can remove ordinary affine points, so the proper divisor construction must account for their classes. Root is deriving the denominator norm and differential trace identities next.
+
+
+## Beal correspondence function fields and native repair
+
+The actual quadratic correspondence field and both function-field projections are recorded at 60470658bea6398da490478c64f1035bf1c0a2e7. The first projection has degree two. The second map is injective and has the exact rational second ordinate. Its construction derives the second abscissa's transcendence over algebraically closed constants from the coordinate relation.
+
+The coherent 15-module closure at 5055262976d652309e49bb5e6605a40382ba1750 has 59 requested axiom audits. Native run 48295573618 uses workflow 87230bc402b78a0d54a9820d5eb5cf68c9926ed9. Current status is pending. Two earlier native failures are preserved with full logs. The numeral-map correction and square-coefficient correction are integrated. The exact integer polynomial replay on the corrected source has zero residual terms.
+
+The boundary calculation at 3b075e814b10e7e00f8f7e9615b17bd33ad90679 requires normalization of the generic component. Finite second projection, full projective divisor push-pull, the quadratic endomorphism relation, and local-operator identification remain open. Source hashes and native provenance are in real-correspondence-sources.json, committed at e55cbc6767d43cdd11126da30a390b57eda8deec.
