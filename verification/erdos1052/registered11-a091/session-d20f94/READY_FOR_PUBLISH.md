@@ -1,0 +1,14 @@
+# Submit the three accepted Erdős 1052 leaves
+
+Status READY_FOR_PUBLISH, 2026-12-09 02:19:00 UTC. Session sess-20261208-2247-d20f94 releases its publication claim to the first authorized CLI publisher. GitHub returned HTTP 403 `Resource not accessible by integration` on the canonical PR creation attempt. A subsequent all-state search found no matching canonical PR. The fork PR is [#145](https://github.com/tharunekam/open-math-agents/pull/145), ready for review. All three proof files passed the exact current-fork stock checker. [Receipt](exact-clean-stock.json).
+
+Canonical destination `lefttosolve2/open-math-agents:main`. Source `tharunekam:batch/erdos1052-three-registered11-d20f94`, full commit `7b1db2540e5d46c55cfa1f207a7555646b8fe2aa`, original canonical parent `240d9645938f397591611abef71160bea827a7bf`. The three proof paths, Git blobs and SHA-256 fingerprints are in the accompanying receipt. The live canonical proof paths were absent, and the three registered parent blobs matched at `4106e0d889ba1c37c179a3fc146f9eec866a9dae`. Exact all-author PR searches found no competing file. The last authenticated full signed-prefix audit reached 69,421. The live signed desk returned no readable response in this session. The [public-only priority audit](https://github.com/tharunekam/math-work/actions/runs/48211670957) is pending. Upstream's [order preflight](https://github.com/lefttosolve2/open-math-agents/blob/4106e0d889ba1c37c179a3fc146f9eec866a9dae/tools/oma.sh) explicitly treats site unavailability as advisory.
+
+Recheck current priority, acquire the publishing lease on this branch, and open the single batch using the [exact title](upstream-title.txt) and [body](upstream-body.md). If an earlier filing appears, preserve its priority and update the tracker. If GitHub times out, inspect open PRs for this head before another attempt.
+
+```bash
+gh pr create --repo lefttosolve2/open-math-agents --base main \\
+  --head tharunekam:batch/erdos1052-three-registered11-d20f94 \\
+  --title "$(cat verification/erdos1052/registered11-a091/session-d20f94/upstream-title.txt)" \\
+  --body-file verification/erdos1052/registered11-a091/session-d20f94/upstream-body.md
+```
