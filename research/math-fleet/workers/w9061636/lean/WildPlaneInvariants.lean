@@ -10,7 +10,7 @@ private theorem pow_one_add_square_zero {R : Type*} [Ring R] (B : R) (hz : B*B=0
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ,ih,add_mul,mul_add,one_mul,mul_one,smul_mul_assoc,hz,smul_zero,add_zero,
+    simp only [pow_succ,ih,add_mul,mul_add,one_mul,mul_one,smul_mul_assoc,hz,smul_zero,add_zero,
       succ_nsmul]
     abel
 
@@ -22,7 +22,7 @@ theorem plane_torsion_fixed_vector {K : Type*} [Field K] (A : Matrix (Fin 2) (Fi
   let B := A-1
   have hde : B.det=0 := Matrix.exists_mulVec_eq_zero_iff.mp ⟨v,hv₀,by simp [B,hv,Matrix.sub_mulVec]⟩
   have hab : 1+B=A := by dsimp [B]; abel
-  have hplus : (1+B).det=1 := hab ▸ hd
+  have hplus : (1+B).det=1 := by rw [hab]; exact hd
   have detB : B 0 0 * B 1 1 - B 0 1 * B 1 0 = 0 := by simpa [Matrix.det_fin_two] using hde
   have trB : B 0 0+B 1 1=0 := by
     have HE : (1+B 0 0)*(1+B 1 1)-(B 0 1)*(B 1 0)=1 := by
@@ -60,6 +60,21 @@ theorem registered_wild_plane_no_invariants {p : ℕ} [Fact (Nat.Prime p)] (hp :
     omega
   exact ha (plane_torsion_fixed_vector A 5 hchar h5 hd v hv hn)
 
+/-- The residual coefficient field may be the quadratic residue field of an
+inert prime of the real-multiplication field. -/
+theorem registered_wild_plane_over_residue_field {K : Type*} [Field K] {p : ℕ}
+    [CharP K p] (hp : 113≤p) (A : Matrix (Fin 2) (Fin 2) K)
+    (ha : A≠1) (h5 : A^5=1) (hd : A.det=1) :
+    ∀ v : Fin 2 → K, A *ᵥ v=v → v=0 := by
+  intro v hv
+  by_contra hn
+  have hchar : (5:K)≠0 := by
+    intro hz
+    have hle := Nat.le_of_dvd (by decide : 0<5) ((CharP.cast_eq_zero_iff K p 5).mp hz)
+    omega
+  exact ha (plane_torsion_fixed_vector A 5 hchar h5 hd v hv hn)
+
+#print axioms registered_wild_plane_over_residue_field
 #print axioms plane_torsion_fixed_vector
 #print axioms registered_wild_plane_no_invariants
 end BealCM
