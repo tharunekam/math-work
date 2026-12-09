@@ -63,7 +63,7 @@ theorem witness_sound {models : Array (List Nat)} {form : List Nat} {tag : Nat}
     have ok : (unpackOrder tag).Perm (List.range 8) ∧
         sortColumns (modelColumns masks (unpackOrder tag))=sortColumns form := by
       simpa only [witnessOK,h,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] using pass
-    refine ⟨masks,unpackOrder tag,h,ok.1,?_⟩
+    refine ⟨masks,unpackOrder tag,(by first | exact h | rfl),ok.1,?_⟩
     have left := (List.mergeSort_perm (modelColumns masks (unpackOrder tag)) (· ≤ ·)).symm
     have right := List.mergeSort_perm form (· ≤ ·)
     change (modelColumns masks (unpackOrder tag)).Perm (sortColumns (modelColumns masks (unpackOrder tag))) at left
