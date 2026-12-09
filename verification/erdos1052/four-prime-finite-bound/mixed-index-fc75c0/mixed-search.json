@@ -1,0 +1,157 @@
+{
+  "session_id": "sess-20261209-0448-fc75c0",
+  "p": 2657,
+  "r": 2659,
+  "d": 7064963,
+  "formula": "q = 4*p*r*j + 1; sought 4^(p*r) = -1 mod q",
+  "j_inclusive": [
+    1,
+    54000000000
+  ],
+  "q_max": 1526032008000000001,
+  "mixed_primitive_prime_hits": 0,
+  "conclusion": "Search cutoff only. The mixed index 2657*2659 remains open.",
+  "programs": {
+    "search.cpp": "07493010af933e900e6c27a021584d95ede77d4e3d596552ed642b2d79d5620e",
+    "large.cpp": "e0184081000e4cb5295d894bba96776e40281975b2ef0bbbfca1a74cca5fbb95"
+  },
+  "stages": [
+    {
+      "j_min": 1,
+      "j_max": 30000,
+      "output": "hits-30000.txt",
+      "sha256": "638d7c71967f4db29cd27117291c539dad8bf086f99e7e14af9c2d07efdf6dc7"
+    },
+    {
+      "j_min": 30001,
+      "j_max": 1000000,
+      "output": "hits-1e6.txt",
+      "sha256": "c32e2f47257a8dd6541e7f2ad8fb86e5ce8cdbf16ea1366bd7f6989fb18de678"
+    },
+    {
+      "j_min": 1000001,
+      "j_max": 700000000,
+      "output": "deep-2657-2659.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "j_min": 700000001,
+      "j_max": 12000000000,
+      "output": "giant-2657-2659.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "j_min": 12000000001,
+      "j_max": 32000000000,
+      "output": "giant2-2657-2659.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "j_min": 32000000001,
+      "j_max": 54000000000,
+      "output": "giant3-2657-2659.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "positive_controls": [
+    {
+      "p": 2657,
+      "r": 131,
+      "j": 1,
+      "q": 1392269,
+      "successor_prime_factors": [
+        2,
+        3,
+        5,
+        11,
+        4219
+      ]
+    },
+    {
+      "p": 3761,
+      "r": 131,
+      "j": 20064,
+      "q": 39541408897,
+      "successor_prime_factors": [
+        2,
+        61,
+        101,
+        3209009
+      ]
+    },
+    {
+      "p": 3761,
+      "r": 2971,
+      "j": 138791120,
+      "q": 6203369593170881,
+      "successor_prime_factors": [
+        2,
+        3,
+        3,
+        11,
+        19,
+        19,
+        86787117619
+      ]
+    }
+  ],
+  "random_positive_cases_rechecked": 60,
+  "modular_arithmetic_verifier": "Python standard-library pow, generalized sieve versus independently implemented Montgomery arithmetic",
+  "million_position_crosschecks": [
+    [
+      2657,
+      2659,
+      1,
+      1000000
+    ],
+    [
+      3761,
+      2971,
+      1,
+      1000000
+    ],
+    [
+      2657,
+      283,
+      1,
+      1000000
+    ]
+  ],
+  "additional_pure_2659_search": {
+    "stock_trial_prime_progression_j_max_before": 2520000000,
+    "first": 2520000001,
+    "last": 21847352832,
+    "q_max": 232368444721153,
+    "method": "Block product gcd of (4*r*j+1) with each normalized Aurifeuillean wing, via FLINT equally spaced polynomial evaluations. Each gcd equals one.",
+    "positive_control": {
+      "p": 131,
+      "sign": 1,
+      "first": 1,
+      "last": 983040,
+      "seconds": 0.024095912001939723,
+      "rss_kib": 23436,
+      "gcd": "269665073"
+    },
+    "source_sha256": "8d87548e85af37bb62b84764a43c3af89e24d88689dd5ad6f5ba0bd30ac3eedf",
+    "results": [
+      {
+        "p": 2659,
+        "sign": -1,
+        "first": 2520000001,
+        "last": 21847352832,
+        "seconds": 101.75080691000039,
+        "rss_kib": 739540,
+        "gcd": "1"
+      },
+      {
+        "p": 2659,
+        "sign": 1,
+        "first": 2520000001,
+        "last": 21847352832,
+        "seconds": 64.65281713600052,
+        "rss_kib": 739684,
+        "gcd": "1"
+      }
+    ]
+  }
+}
