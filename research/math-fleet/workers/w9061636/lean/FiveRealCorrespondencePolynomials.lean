@@ -168,7 +168,7 @@ theorem second_ordinate_on_curve (A B r s v z : K)
 theorem second_ordinate_naturality (f : K →+* L) (A B r s v z : K) :
     f (secondOrdinate A B r s v z) =
       secondOrdinate (f A) (f B) (f r) (f s) (f v) (f z) := by
-  simp [secondOrdinate, ordinateNumerator, ordinateDenominator]
+  simp [secondOrdinate, ordinateNumerator, ordinateDenominator, map_ofNat]
 
 end FieldIdentities
 
