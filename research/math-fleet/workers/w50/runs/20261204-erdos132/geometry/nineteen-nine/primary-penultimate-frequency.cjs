@@ -1,4 +1,5 @@
 'use strict';
+const {contactPairs} = require('./primary-cap-contact-pairs.cjs');
 
 // The caller supplies the full primary endpoint set of a hypothetical
 // nineteen-site, nine-distance board with at most one rare distance.
@@ -21,7 +22,9 @@ function primaryPenultimateFrequency(n, diameters, rankCount = 9) {
  }
  // An induced pair of diameters gives D^2 <= 2 L^2 < 3 L^2.
  const outsiders = 19-n;
- const minimum = inducedPair ? Math.max(0,20-2*outsiders-Math.floor(outsiders/2)) : 0;
+ const noncommonPairs = inducedPair ? contactPairs(n,diameters).noncommon : outsiders;
+ const twoContactLimit = Math.min(outsiders,noncommonPairs);
+ const minimum = inducedPair ? Math.max(0,20-2*outsiders-Math.floor(twoContactLimit/2)) : 0;
  const penultimate = 1 << (rankCount-2);
  function step(domains) {
   if (domains.length !== n*(n-1)/2) throw Error('incorrect endpoint domain count');
