@@ -27,7 +27,7 @@ jobs:
       - name: Read the divisor and equivariance proof closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5105b4aa8b2bb7223d9af28ee9e69200638fcb3c
+          ref: d829bd18d210fe3ee78158757d00f49fd7ae2e0b
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -66,6 +66,16 @@ jobs:
             /research/math-fleet/workers/w9061636/lean/FiveNormalizationAction.lean
             /research/math-fleet/workers/w9061636/lean/FivePowerTorsion.lean
             /research/math-fleet/workers/w9061636/lean/FiveCurveTorsionModule.lean
+            /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondencePolynomials.lean
+            /research/math-fleet/workers/w9061636/lean/FiveRealCorrespondenceScaled.lean
+            /research/math-fleet/workers/w9061636/lean/FiveExceptionalCorrespondence.lean
+            /research/math-fleet/workers/w9061636/lean/FiveExceptionalFixedChart.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundaryInverseCoordinates.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundarySecondProjection.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundaryResiduePoint.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundaryPrimePoint.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundaryFixedChart.lean
+            /research/math-fleet/workers/w9061636/lean/FiveBoundaryTargetCoordinates.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -100,7 +110,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.Algebra.Group.Subgroup.Basic Mathlib.Algebra.Module.ZMod Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Ring.CharZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.ClassGroup.Basic Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.Dvr Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.DedekindDomain.IntegralClosure Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.Ideal.Span Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.Norm.Basic Mathlib.RingTheory.Valuation.Basic Mathlib.Tactic > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.CharP.Basic Mathlib.Algebra.Group.Subgroup.Basic Mathlib.Algebra.Module.ZMod Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.Polynomial.EraseLead Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Ring.CharZero Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.RingTheory.ClassGroup.Basic Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.DedekindDomain.Dvr Mathlib.RingTheory.DedekindDomain.Factorization Mathlib.RingTheory.DedekindDomain.IntegralClosure Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.Ideal.Span Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Localization.FractionRing Mathlib.RingTheory.Norm.Basic Mathlib.RingTheory.Valuation.Basic Mathlib.RingTheory.Valuation.ValuationSubring Mathlib.Tactic Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -111,7 +121,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check all 118 divisor, torsion and class equivariance kernel audits
+      - name: Check all 153 divisor, boundary and class equivariance kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -120,7 +130,7 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "5105b4aa8b2bb7223d9af28ee9e69200638fcb3c"
+          source_commit = "d829bd18d210fe3ee78158757d00f49fd7ae2e0b"
           modules = [
             {
               "module": "FiveFractionalDivisorOrder",
@@ -221,9 +231,9 @@ jobs:
             },
             {
               "module": "FiveRegularPointPullback",
-              "bytes": 5827,
-              "git_blob": "cf79b41f900105d12666901374689ec22b0dcc95",
-              "sha256": "4edb14a3755c17385dded5ba3428e14233318bcae533803777f9c5c498ac3fb2",
+              "bytes": 5926,
+              "git_blob": "0e39848ab751f9fa610ba8373bba34e75dbfcc0e",
+              "sha256": "fcc0ec5a49d0145067e82a62edb6ee47358e0324564ed76e32f9c03df74ee6d8",
               "expected_audits": 3,
               "audit_names": [
                 "curve_regular_function_values",
@@ -281,9 +291,9 @@ jobs:
             },
             {
               "module": "FiveSmoothPointPair",
-              "bytes": 3595,
-              "git_blob": "67af7bcf339aab0924bb11ad6aae919674aa92da",
-              "sha256": "67d3621b3ca06692e19d69f84bd00ef6c9f3802d78905aa0bd2f6593987ca1c2",
+              "bytes": 3646,
+              "git_blob": "5a1ca49f2039611da0c61fefc38def1fa92a978c",
+              "sha256": "962c0ae0131eda45f17043938ff0a3c0c41a187831932cf3baeb9070c9ecffa2",
               "expected_audits": 2,
               "audit_names": [
                 "conjugate_pair_of_unit_difference",
@@ -393,9 +403,9 @@ jobs:
             },
             {
               "module": "FiveAffineFractionalIdeals",
-              "bytes": 6875,
-              "git_blob": "f8e26a641291fcae252fea5df2ab36f230086e96",
-              "sha256": "21a82ec8854d53a3283f813fc31586418137d8725476d59fee19f52778f23666",
+              "bytes": 6904,
+              "git_blob": "376df8c81269533cbc7818f7bcb99e737a5e2012",
+              "sha256": "b972c175ebae0fcd006a0b464e76688ea1d955a3fc44caa8c63b6b63e1b735cc",
               "expected_audits": 7,
               "audit_names": [
                 "span_unit_mul",
@@ -434,9 +444,9 @@ jobs:
             },
             {
               "module": "FiveClassMapBase",
-              "bytes": 1133,
-              "git_blob": "09ba0df08d3a5648745cd9fed0b1e21bb6d2ef0a",
-              "sha256": "588da88a60292badf4c7f633f182094909a99f33a336449adf8420d429461836",
+              "bytes": 1254,
+              "git_blob": "092735f112d35255159e4f27e1f424c4c70b3110",
+              "sha256": "844df40ce31e5b8249c5367310949f022da1f7a93e2172c6240e6eaa0b438658",
               "expected_audits": 1,
               "audit_names": [
                 "classEnd_integral"
@@ -523,9 +533,9 @@ jobs:
             },
             {
               "module": "FivePowerTorsion",
-              "bytes": 1077,
-              "git_blob": "e4bc8767a27baea3ecdca95e8d93f084a12f444d",
-              "sha256": "9a8a590e8a2ce5b50c902b29d6b4212c149e638d63a40d5cb1100e79294c20a1",
+              "bytes": 1225,
+              "git_blob": "c1c8c27f0a42a8c8037b183f524eede85e1e6bbd",
+              "sha256": "bdf54ec62a6510cc84891c463082b520945b0f0fda164c4388f0e781ec8b5108",
               "expected_audits": 3,
               "audit_names": [
                 "torsionMap",
@@ -544,6 +554,131 @@ jobs:
                 "curveTorsionMap",
                 "curve_torsion_map_class",
                 "curve_torsion_maps_commute"
+              ]
+            },
+            {
+              "module": "FiveRealCorrespondencePolynomials",
+              "bytes": 7194,
+              "git_blob": "3da9ec38789148c04ca7d38011eab3183a3f552f",
+              "sha256": "16bf6196d9d935942d472258d1641e772f607ac5dbb8189b81dbbbcf0096b568",
+              "expected_audits": 5,
+              "audit_names": [
+                "frey_scale_to_kumar_mukamel",
+                "correspondence_scale",
+                "ordinate_numerator_square",
+                "second_ordinate_on_curve",
+                "second_ordinate_naturality"
+              ]
+            },
+            {
+              "module": "FiveRealCorrespondenceScaled",
+              "bytes": 6998,
+              "git_blob": "26155fd08454d9f071b69ac0c60dc9b4a5561517",
+              "sha256": "1f0a67f42a69d908f6b336f9c28617cc4c940fc0d974075cabb1dcc69c5f055b",
+              "expected_audits": 9,
+              "audit_names": [
+                "real_root_uniformizer_factor",
+                "correspondence_scaled_identity",
+                "denominator_scaled_identity",
+                "ordinate_scaled_error_identity",
+                "scaled_correspondence_residue",
+                "scaled_correspondence_two_residues",
+                "scaled_denominator_residue",
+                "normalized_ordinate_residue",
+                "normalized_ordinate_error"
+              ]
+            },
+            {
+              "module": "FiveExceptionalCorrespondence",
+              "bytes": 3959,
+              "git_blob": "7a2a1e1e81b4361e367e492fc4d3e86fb7e85665",
+              "sha256": "6f464268c269b3d3a6e77a1a57c3d1f8c0ab2f6c618b59abc1abf6089c067578",
+              "expected_audits": 4,
+              "audit_names": [
+                "exceptional_correspondence_factor",
+                "exceptional_root_factor",
+                "exceptional_correspondence_residue",
+                "exceptional_integral_abscissa_residue"
+              ]
+            },
+            {
+              "module": "FiveExceptionalFixedChart",
+              "bytes": 4390,
+              "git_blob": "659e38c00526323d4d07215363fbeb460bde9314",
+              "sha256": "0c593c9cb6e583df8e840de3df06f5c8465abe3eb88d47f6e87e6a7bfce862cb",
+              "expected_audits": 2,
+              "audit_names": [
+                "integral_fixed_chart_abscissa",
+                "exceptional_fixed_chart_nonintegral"
+              ]
+            },
+            {
+              "module": "FiveBoundaryInverseCoordinates",
+              "bytes": 6301,
+              "git_blob": "9b50d5695e0e86fa38c204eac9fc9ec061d9dede",
+              "sha256": "fbfd476b19733a6ded7cf8f21ff74651b1a6d5d6343d3e4475027e0760147f98",
+              "expected_audits": 4,
+              "audit_names": [
+                "fixed_boundary_inverse_orders",
+                "fixed_boundary_original_orders",
+                "boundary_residue_zero_iff",
+                "boundary_original_residues"
+              ]
+            },
+            {
+              "module": "FiveBoundarySecondProjection",
+              "bytes": 5497,
+              "git_blob": "2f96a7457082306c0ea56fd29bb6da2eec9ecec4",
+              "sha256": "941192d2a08b55c9e6c43f06b8e1d03e02cf88b801c3609257c026ff00db7f02",
+              "expected_audits": 3,
+              "audit_names": [
+                "quadratic_root_nonnegative",
+                "boundary_second_coordinates_integral",
+                "boundary_target_separation"
+              ]
+            },
+            {
+              "module": "FiveBoundaryResiduePoint",
+              "bytes": 6941,
+              "git_blob": "73691f8e230fbd2b1720900dc033c3a5b6375ce8",
+              "sha256": "c5a600cd9929598e34e371d5128376eb4877652d9540c423527de28a4858e4d3",
+              "expected_audits": 3,
+              "audit_names": [
+                "boundary_second_residue_point",
+                "integral_element_is_scalar",
+                "exceptional_residue_coordinates_are_scalars"
+              ]
+            },
+            {
+              "module": "FiveBoundaryPrimePoint",
+              "bytes": 5040,
+              "git_blob": "c5e4317606d7478811ee95d701fd6bd4682a8518",
+              "sha256": "6e1cf1a61ac3e9ecc597aee359cc83831ba841f6ef255167cbde063f80d88015",
+              "expected_audits": 2,
+              "audit_names": [
+                "fractionalPlace_nonnegative_integral",
+                "boundary_prime_geometric_point"
+              ]
+            },
+            {
+              "module": "FiveBoundaryFixedChart",
+              "bytes": 2484,
+              "git_blob": "cec3551b31da71c70ecc45182f44493b0bbdde63",
+              "sha256": "0f254fb3e8a60d73e36a7b85bf25d09441d5f022dc926bea86d2cad175c9e1a2",
+              "expected_audits": 2,
+              "audit_names": [
+                "fixed_affine_reciprocal_coordinate",
+                "exceptional_reciprocal_point_nonintegral"
+              ]
+            },
+            {
+              "module": "FiveBoundaryTargetCoordinates",
+              "bytes": 3717,
+              "git_blob": "dbb74fb1618ddcd8d6fc60459a09119651b91bd7",
+              "sha256": "210910fde579877efc895f74e722ee713c363f9946f0d37044a05cec72f7c635",
+              "expected_audits": 1,
+              "audit_names": [
+                "boundary_target_coordinate_residues"
               ]
             }
           ]
