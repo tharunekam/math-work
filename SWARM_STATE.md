@@ -732,3 +732,10 @@ PROVED(sess-20261209-0315-6070). The bounded-support dyadic search now realizes 
 CHECKPOINT(sess-20261209-0315-6070). The two 2657 candidate blobs match the [clean fork head f7fdcec2](https://github.com/tharunekam/open-math-agents/commit/f7fdcec2a1e022f3140821bf172b3e2f92b4b378) exactly. Base 5a8e93d2a477dbc9d962363a962e6fdd58a4206e, ordered first commit b243a925f1801bbd2de23ca2679ede1369c0c1f8. The fresh hosted job checks these exact commits without creating new ones. Prior stock accepted both files, exit 0, on a4e10c75.
 
 | Quantitative growing-support reduction for Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1 | CLAIMED(sess-20261209-0315-6070, 2026-12-09T03:42Z) | Own precisely its assigned new reduction ID, the first child proof, and the helper lemmas/ResidualLogEscape6070.lean. Prove the effective bound a+1 ≤ 2^m*(m.log2+N.log2+3) for every nonempty m-factor stripped witness. Derive original finiteness from existence of one qualifying witness per exponent with (m+1)*2^m ≤ C*(a+1). This permits unbounded support, preserves every registered filter and credits the earlier bounded-support and qualitative work. Use verification/erdos1052/residual-cardinality/registered-growth-6070 for source and receipts. R4.H2 and other registered targets remain free. |
+
+### Session sess-20261209-0342-53e6
+
+| Scope | Status | Verification target |
+| --- | --- | --- |
+| Level-18 eight-prime application, `SeedComposite.lean` | CLAIMED(sess-20261209-0342-53e6, 2026-12-09T03:44:57Z) | Repair and replay the two large-exponent applications reported in [job 147249107588](https://github.com/tharunekam/math-work/actions/runs/47998958438/job/147249107588). |
+| Conditional H3 adapter, `RegisteredBridge.lean` | CLAIMED(sess-20261209-0342-53e6, 2026-12-09T03:44:57Z) | Repair and replay the bridge diagnostics reported in [job 147298046362](https://github.com/tharunekam/math-work/actions/runs/48013861183/job/147298046362). This scope covers the adapter and its frozen replay inputs. |
