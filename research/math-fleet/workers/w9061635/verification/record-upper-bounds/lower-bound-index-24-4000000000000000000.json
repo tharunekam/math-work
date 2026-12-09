@@ -1,0 +1,53 @@
+{
+  "upper": "4000000000000000000",
+  "lowerExclusive": "3000000000000000000",
+  "previous_bound_commit": "e38b93b0bcc93fa8178142e6701f3ebe4ee5bdbb",
+  "dependencies": [
+    {
+      "predicate": "At most 24 prime factors throughout the range",
+      "source": "a7eacb815240962c389a35e8df64f2068732e1cc",
+      "file": "search-25-supports.json"
+    },
+    {
+      "predicate": "No earlier 24-factor pair contains the first twelve primes",
+      "source": "752a270d3da22127f7b49813bd6a78dbe68a0318",
+      "file": "first-twelve-search.json"
+    },
+    {
+      "predicate": "No earlier 24-factor pair contains fourteen of the first sixteen primes",
+      "source": "e7cfaa354e3130b655532c65498f7e7627f639b1",
+      "file": "fourteen-of-sixteen-search.json"
+    }
+  ],
+  "algorithm_commit": "122c416ae14c03a7fe4d372a6e75846eceba7999",
+  "checkpoint_commits": [
+    "39b4206d52fedd53b368d76572031cc730c74b79",
+    "f84d4f8b4ca62b32601191f03941b7cc0bee8cff",
+    "6497522836bc44cadc76bec16a70c782b6cd978d",
+    "87a0303596f678b15d863b3b9f6b87638552f4c5"
+  ],
+  "complementary_upper_supports": 4304357774,
+  "shell_multiples": 4201047761,
+  "upper_multiples_including_previous": 5067861285,
+  "exact_square_tests": 60063,
+  "found": [],
+  "replay": [
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 0 4096 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 4096 8192 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 8192 12288 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 12288 16384 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 16384 20480 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 20480 24576 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 24576 28672 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 28672 32768 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 32768 36864 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 36864 40960 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 40960 45056 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 45056 49152 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 49152 53248 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 53248 57344 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 57344 61440 exhaustive",
+    "node screen_complementary_24_interval.cjs 3000000000000000000 4000000000000000000 61440 65536 exhaustive"
+  ],
+  "consequence": "For every positive m through 4 × 10^18, m(m+1) has at most 23 distinct prime factors. Thus the first level-24 threshold exceeds that bound. Exact finite integer computations; original native Lean verification reaches the registered level-23 witness, and does not certify this larger lower bound."
+}
