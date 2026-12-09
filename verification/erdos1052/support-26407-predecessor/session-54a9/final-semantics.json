@@ -1,0 +1,248 @@
+{
+  "target": "Support26407PredecessorConclusion.physical_masks",
+  "companion": "Support26407PredecessorConclusion.named_intersection",
+  "interpretation": "For either arm, any finite natural-number list V and naturals u, v, seed satisfying the stated support laws and containing the arm's initial list has an actual named-membership mask in the displayed list. The intersection uses the arm's ordered names. This is a necessary restriction. Existence for an allowed mask, exclusivity between the two arms, exhaustion of all solutions by the arms, and the global Erdos 1052 theorem are not assertions of this theorem.",
+  "support_fields": [
+    "distinct",
+    "binaryFloor",
+    "otherFloor",
+    "ordinary",
+    "child",
+    "unique",
+    "seedExclusive",
+    "binaryCongruence",
+    "squareFree",
+    "balance"
+  ],
+  "support_laws": "V is duplicate-free. Both exceptional quantities u and v are at least 2^64. Every entry of V is prime and differs from 2 and 41. All ordinary prime divisors of p+1 for p in V belong to V. For t in V there is at most one p in V with t dividing p+1. No t in V dividing 2^seed+1 divides any p+1 for p in V. seed is 2 modulo 4. No t^2 for t in V divides p+1 for p in V. (u+1)(v+1) product_{p in V}(p+1) = 2uv product_{p in V}p.",
+  "arms": {
+    "X": {
+      "initial": [
+        3,
+        5,
+        7,
+        13,
+        127,
+        163,
+        1303,
+        3301,
+        3361,
+        8191,
+        26407,
+        131071,
+        166783
+      ],
+      "forced_additions": [
+        524287
+      ],
+      "bit_names_low_to_high": [
+        671743,
+        1048447,
+        1048573,
+        2096893,
+        4194271
+      ],
+      "nominal_survivors": [
+        {
+          "mask": 1,
+          "label": "A",
+          "intersection": [
+            671743
+          ]
+        },
+        {
+          "mask": 10,
+          "label": "BD",
+          "intersection": [
+            1048447,
+            2096893
+          ]
+        },
+        {
+          "mask": 17,
+          "label": "AE",
+          "intersection": [
+            671743,
+            4194271
+          ]
+        },
+        {
+          "mask": 26,
+          "label": "BDE",
+          "intersection": [
+            1048447,
+            2096893,
+            4194271
+          ]
+        }
+      ]
+    },
+    "Y": {
+      "initial": [
+        3,
+        5,
+        7,
+        13,
+        127,
+        163,
+        1303,
+        3301,
+        3361,
+        8191,
+        26407,
+        131071,
+        262111,
+        524287
+      ],
+      "forced_additions": [
+        524221,
+        671743,
+        4194271
+      ],
+      "bit_names_low_to_high": [
+        10747903,
+        13520383,
+        13676287,
+        13770751,
+        16777183,
+        33554167
+      ],
+      "nominal_survivors": [
+        {
+          "mask": 29,
+          "label": "ACDE",
+          "intersection": [
+            10747903,
+            13676287,
+            13770751,
+            16777183
+          ]
+        },
+        {
+          "mask": 30,
+          "label": "BCDE",
+          "intersection": [
+            13520383,
+            13676287,
+            13770751,
+            16777183
+          ]
+        },
+        {
+          "mask": 39,
+          "label": "ABCF",
+          "intersection": [
+            10747903,
+            13520383,
+            13676287,
+            33554167
+          ]
+        },
+        {
+          "mask": 43,
+          "label": "ABDF",
+          "intersection": [
+            10747903,
+            13520383,
+            13770751,
+            33554167
+          ]
+        },
+        {
+          "mask": 45,
+          "label": "ACDF",
+          "intersection": [
+            10747903,
+            13676287,
+            13770751,
+            33554167
+          ]
+        }
+      ]
+    }
+  },
+  "exclusion_counts": {
+    "X": {
+      "universe": 32,
+      "direct": 22,
+      "unrestricted": 4,
+      "first_edge": 2,
+      "final_split": [],
+      "remaining": 4
+    },
+    "Y": {
+      "universe": 64,
+      "direct": 8,
+      "unrestricted": 41,
+      "first_edge": 8,
+      "final_split": [
+        23,
+        27
+      ],
+      "remaining": 5
+    }
+  },
+  "crosscheck": "Parsed Lean lists and independently decoded each set bit at its zero-based index. All nine explicit Lean intersection lists and both sets of Python reference survivor labels agree. Set differences check the disjoint direct, unrestricted, first-edge and final-split eliminations.",
+  "source_audit": {
+    "entry_module": "Support26407PredecessorConclusion",
+    "nonstock_module_count": 133,
+    "session_modules_matched_to_individual_stock_compile_and_kernel_receipts": 88,
+    "prior_nonstock_modules_scanned": 45,
+    "direct_stock_imports_at_boundary": [
+      "Init",
+      "Init.ByCases",
+      "Init.Classical",
+      "Init.Data.AC",
+      "Init.Data.Array.Lemmas",
+      "Init.Data.List.Erase",
+      "Init.Data.List.Find",
+      "Init.Data.List.Lemmas",
+      "Init.Data.List.Nat.Prod",
+      "Init.Data.List.Nat.Range",
+      "Init.Data.List.Nat.Sum",
+      "Init.Data.List.Pairwise",
+      "Init.Data.List.Perm",
+      "Init.Data.List.Range",
+      "Init.Data.List.Sort.Lemmas",
+      "Init.Data.Nat.Bitwise.Lemmas",
+      "Init.Data.Nat.Coprime",
+      "Init.Data.Nat.Div.Lemmas",
+      "Init.Data.Nat.Lemmas",
+      "Init.NotationExtra",
+      "Init.Omega",
+      "Init.RCases",
+      "Init.Tactics",
+      "Init.TacticsExtra"
+    ],
+    "unresolved_nonstock_imports": 0,
+    "lexical_method": "Traverse the source import graph, skipping Lean bundled root modules; scan identifiers and declaration starts after stripping line comments, nested block comments and string literals.",
+    "forbidden_patterns_searched": [
+      "proof_placeholders",
+      "trust_declarations",
+      "native_decision_or_compiler_trust",
+      "unsafe_compiler_escape",
+      "runtime_tactic_injection"
+    ],
+    "matches": {},
+    "closure_digest_scheme": "SHA-256 of sorted rows: module, source SHA-256, sorted nonstock imports, single spaces and LF.",
+    "closure_sha256": "c023c36255874fae375f057bbe6152b840ea07782c0f2a7cc593df8bae958fa0"
+  },
+  "kernel": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "endpoint_compile_exit": 0,
+    "endpoint_independent_replay_exit": 0,
+    "audited_endpoint_declarations": [
+      "x_forces",
+      "y_forces",
+      "physical_masks",
+      "named_intersection"
+    ],
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "endpoint_source_sha256": "402dadb1426bdbc992822467ca880ac0b0514e765a6258d638d901cb07fe5b2a",
+    "endpoint_object_sha256": "f7dc95a06eb91e8a09740953b56fc89bcc87c6574b624e5bfe28d3edc651d38c"
+  }
+}

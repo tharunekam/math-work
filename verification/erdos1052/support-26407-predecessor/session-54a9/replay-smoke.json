@@ -1,0 +1,104 @@
+{
+  "description": "Clean sparse checkout of the published math-work Git commit with two tracked lemma sources. No project proof objects were supplied to the driver.",
+  "repository": "https://github.com/tharunekam/math-work",
+  "source_commit": "12c1debdf70f1e52fbc3e8d72b5d64021144464d",
+  "checkout": "/tmp/54a9-portable-smoke-yijo5d72",
+  "sparse_paths": [
+    "lemmas/Force8191Euler.lean",
+    "lemmas/Support26407PackingFloor.lean"
+  ],
+  "git_status_before": "",
+  "git_status_after": "",
+  "target": "Support26407PackingFloor",
+  "script_sha256": "8dbcc4e131b2da30339598e5b14ebec35847561c640444010ff9ede5a4f1bbdb",
+  "command": [
+    "python",
+    "/workspace/scratch/5a47c030ef80/run54/replay_checkout.py",
+    "/tmp/54a9-portable-smoke-yijo5d72",
+    "Support26407PackingFloor",
+    "/tmp/54a9-portable-receipts-ma_hffe_",
+    "--init-cache",
+    "/dev/shm/w50-4331-init",
+    "--retry-killed",
+    "8"
+  ],
+  "exit": 0,
+  "output": "Force8191Euler kernel exited on SIGKILL, retry 1\nForce8191Euler kernel exited on SIGKILL, retry 2\nForce8191Euler kernel exited on SIGKILL, retry 3\n[1/2] Force8191Euler\n[2/2] Support26407PackingFloor\n",
+  "summary": {
+    "source_commit": "12c1debdf70f1e52fbc3e8d72b5d64021144464d",
+    "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "target": "Support26407PackingFloor",
+    "verified": [
+      "Force8191Euler",
+      "Support26407PackingFloor"
+    ],
+    "stock_init_cache": {
+      "files": 3786,
+      "sha256": "88c7cdbab9b87114af31d7edc06a17edc98e24edb63bb1caa6f9fe97aa5b2a57"
+    },
+    "status": "passed"
+  },
+  "module_receipts": [
+    {
+      "module": "Force8191Euler",
+      "source_commit": "12c1debdf70f1e52fbc3e8d72b5d64021144464d",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_git_blob": "d25b826844d19d6eac0b6d14ebbcbb261df6c52e",
+      "source_sha256": "25999e589e96f52b896876986d62cad66cd6bae25bd70691024f5612c6b1e076",
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/lean-grid-replay-xgr92tuy/objects/Force8191Euler.olean",
+          "Force8191Euler.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "kernel": {
+        "command": [
+          "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/leanchecker",
+          "-v",
+          "Force8191Euler"
+        ],
+        "exit": 0,
+        "output": "replaying Force8191Euler\n",
+        "prior_sigkill_exits": 3
+      },
+      "olean_sha256": "ca0f8375c5d301a2587050c84320982d05c734dc68977ec9ef77d4e16aa73864"
+    },
+    {
+      "module": "Support26407PackingFloor",
+      "source_commit": "12c1debdf70f1e52fbc3e8d72b5d64021144464d",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "source_git_blob": "988b806c1cca3244b7a13dff5a651cab66c3570d",
+      "source_sha256": "db10c1e248e47c0fb06e528bd543f9bb2aced0a2a1add5834f2420f35c593c65",
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/lean-grid-replay-xgr92tuy/objects/Support26407PackingFloor.olean",
+          "Support26407PackingFloor.lean"
+        ],
+        "exit": 0,
+        "output": "'Support26407PackingFloor.strict_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Support26407PackingFloor.outside_gt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "kernel": {
+        "command": [
+          "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/leanchecker",
+          "-v",
+          "Support26407PackingFloor"
+        ],
+        "exit": 0,
+        "output": "replaying Support26407PackingFloor\n"
+      },
+      "olean_sha256": "cb291db7703fd9d6ba2c74c0fa6c27f70f8e7bbc49fc7b133183ff6215eb4703"
+    }
+  ]
+}
