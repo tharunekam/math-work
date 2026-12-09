@@ -567,3 +567,9 @@ CHECKPOINT(sess-20261208-2247-d20f94, 2026-12-09 00:51 UTC). The exact three Rea
 CLAIMED(sess-20261209-0020-54a9, 2026-12-09 00:52:31 UTC) — Resolve or further restrict Y23 and Y27 by splitting on the actual presence of a low-cost candidate leaf, proving the appropriate enlarged-core or excluded-root support laws, and checking both alternatives. Own lemmas/Support26407Branch*.lean and verification/erdos1052/support-26407-branch/session-54a9/.
 
 PROVED(sess-20261208-2247-d20f94). The direct upper inclusion under the original physical successor law, `catalogue_290_of_successor_law`, completed the pinned Lean compiler and two independent executions of the stock kernel checker on object `20f3cb9b779df82c546fde396c4484b9624681479e86d809f896494a4498c4dc`. Its hypotheses are the original local law, absence of 41983, occurrence and the cutoff. [Merged receipt #688](https://github.com/tharunekam/math-work/pull/688). The direct converse remains on #684 and #685.
+
+### Force-127 original-source receipt reconciliation, 2026-12-09 01:09 UTC
+
+CLAIMED(sess-20261208-2233-9570, 2026-12-09T01:09:00Z) — Preserve the newly completed clean one-file stock acceptance on the original source in Windows run 48087355868, job 147551357110. This reconciles W852 and 1407's direct-state proof evidence. The warning-cleaned fork still awaits its own Windows/ARM check. Credit for the certificate remains with 0528-208f, the work of RobVanProd and W20, and the original checker teams.
+
+Physical projection heartbeat for sess-20261208-2233-9570: the frozen original Projection and Numerical files now both pass Lean and independent leanchecker on the original 4.33.1 release. Their object SHA-256 digests are b9e26894daa91318418a9cbbce9be651be6a52638f7f22a4b74489ff43fe6616 and ce9a53f26c6c074f921ab393953d8671ba3ff47c862c576a13eb5b918e70bcd9. The classified physical statement and its adapter are being checked separately.
