@@ -1,0 +1,68 @@
+name: Kernel-check all rank-eight marked forms and unrestricted graph cases
+on:
+  push:
+    branches: [verification/w47-erdos19-all-eight-marked-orbits]
+    paths: ['.github/workflows/w47-erdos19-all-eight-marked-orbits.yml']
+permissions:
+  contents: read
+jobs:
+  complete-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c1f1224339d70a6770fc6e14360a2ffadd96cc17
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8d9a95eff62fea137dcebf6e46c5af4256911de2
+          path: prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061633/research/rank-seven/ExactPartition.lean
+            /research/math-fleet/workers/w9061633/research/rank-seven/SevenEnumerate.lean
+      - name: Recompute all incidence witnesses, graph leaves, and tight color tables
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          test "$(git -C proof rev-parse HEAD)" = 'c1f1224339d70a6770fc6e14360a2ffadd96cc17'
+          test "$(git -C prior rev-parse HEAD)" = '8d9a95eff62fea137dcebf6e46c5af4256911de2'
+          echo 'c1f1224339d70a6770fc6e14360a2ffadd96cc17  W47 proof' > results/source-commits.txt
+          echo '8d9a95eff62fea137dcebf6e46c5af4256911de2  W9061633 prerequisites' >> results/source-commits.txt
+          node proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/verify-marked-color-witnesses.cjs | tee results/marked-witnesses.json
+          node proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/verify-lean-graph-certificates.cjs | tee results/graph-assignment-replay.json
+          python3 -I proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/verify-exact-rank-eight-tables.py | tee results/tight-colors.txt
+      - name: Install and identify the upstream Linux Lean compiler
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check | tee results/compiler-archive.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Compile the 907 base checks, the universal witness theorem, and graph decision trees
+        run: |
+          set -euo pipefail
+          cp prior/research/math-fleet/workers/w9061633/research/rank-seven/{ExactPartition,SevenEnumerate}.lean work/
+          cp proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/{EightFiniteForms,EightCatalogue,EightBundle,EightAllWitnesses,EightGraph,AllEightGraphs,EightMarkings,EightPruned}.lean work/
+          cp proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/witnesses/EightWitness*.lean work/
+          (cd work && sha256sum *.lean) > results/all-sources.sha256
+          cd work
+          export LEAN_PATH="$PWD"
+          python3 -I ../proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/check-native-marked-orbits.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: E19-eight-marked-orbit-kernel-receipts
+          path: results/
+          retention-days: 30
