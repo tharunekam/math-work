@@ -37,7 +37,7 @@ function project(Q,lo,hi){
  const stat=allHeptagonalRanks(Q,lo,hi,(index,word,R,D)=>{
   const seed=R.map(r=>1<<(r-1)),g=rangeProp({m:7,w:D,seed},7,Q);if(!g.ok){record(g.rule);return;}
   const rule=angle(seed,g.circles)||test(7,seed,cache,geo.gram);if(rule){record(rule);return;}
-  const cone=alg.rowCone(alg.fullGramRows(R,order).rows);
+  const cone=alg.rowCone(alg.fullGramRows(R,order).rows,Q<=6?30000:180);
   if(!cone.ok){record(cone.rule);return;}record('open');good.push({index,word,R:R.slice(),free:cone.free});
  });return {stat,status,good};
 }
