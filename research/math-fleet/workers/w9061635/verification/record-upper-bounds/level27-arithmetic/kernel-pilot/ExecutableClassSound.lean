@@ -1,5 +1,6 @@
 import PronicBalancedCheck
 import TrialCountSound
+import StructuralSortSound
 
 namespace WilsonPrefixKernel
 open WilsonCRT WilsonCRT.OrderedResidues
@@ -83,10 +84,10 @@ theorem checkWith_true (f : ℕ → Bool) (L R : List ℕ) (S : Finset ℕ) (c :
     (root : ∀ p∈S,p∣m*(m+1)) (lower : lo≤m) (upper : m≤hi)
     (checked : checkWith f lo hi D (L.map c) (R.map c)=true) : f m=true := by
   obtain ⟨x,hx,y,hy,repr⟩ := WilsonCRT.pronic_root_half_pair L R S cover prime c diag off value small root
-  let ys := (sums D (R.map c)).mergeSort (fun a b => decide (a≤b))
+  let ys := sortFuel 16 (sums D (R.map c))
   let t := build 16 ys
   have rawX : x∈sums D (L.map c) := by rwa [sums_eq]
-  have rawY : y∈ys := List.mem_mergeSort.mpr (by rwa [sums_eq])
+  have rawY : y∈ys := (mem_sortFuel 16 (sums D (R.map c)) y).mpr (by rwa [sums_eq])
   change (sums D (L.map c)).all (fun x =>
     probe x lo hi 0 f t && probe x (D+lo) (D+hi) D f t)=true at checked
   have pair := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked x rawX)

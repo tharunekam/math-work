@@ -64,7 +64,6 @@ def probe (x lo hi shift : Nat) (f : Nat → Bool) : Box → Bool
   | .node a b l r =>
     if x+b<lo || hi<x+a then true else probe x lo hi shift f l && probe x lo hi shift f r
 
-
 /-- A fuel-bounded merge whose entire recursion is available to the kernel. -/
 def mergeFuel : Nat → List Nat → List Nat → List Nat
   | 0, xs, ys => xs ++ ys
@@ -84,11 +83,20 @@ def sortFuel : Nat → List Nat → List Nat
       mergeFuel xs.length (sortFuel fuel (xs.take middle))
         (sortFuel fuel (xs.drop middle))
 
-def check (k lower upper modulus : Nat) (left right primes : List Nat) : Bool :=
+def checkWith (f : Nat → Bool) (lower upper modulus : Nat) (left right : List Nat) : Bool :=
   let ys := sortFuel 16 (sums modulus right)
   let tree := build 16 ys
-  let f := fun m => rejectRemaining primes k (m*(m+1))
   (sums modulus left).all (fun x => probe x lower upper 0 f tree &&
     probe x (modulus+lower) (modulus+upper) modulus f tree)
+
+def check (k lower upper modulus : Nat) (left right primes : List Nat) : Bool :=
+  checkWith (fun m => rejectRemaining primes k (m*(m+1))) lower upper modulus left right
+
+def rejectExactPrefix (omitted trial : List Nat) (k m : Nat) : Bool :=
+  omitted.any (fun p => decide (p ∣ m*(m+1))) || rejectRemaining trial k (m*(m+1))
+
+def checkExactPrefix (k lower upper modulus : Nat)
+    (left right omitted trial : List Nat) : Bool :=
+  checkWith (rejectExactPrefix omitted trial k) lower upper modulus left right
 
 end WilsonPrefixKernel
