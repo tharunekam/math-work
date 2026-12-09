@@ -29,7 +29,7 @@ function field(h){
   const y=make(t.a.map(a=>a*N.b),t.b*N.a[0]);assert(zero(sub(mul(y,x),one)));cache.set(k,y);return y;
  }
  const specialize=(x,w,p,mod,inv)=>{let y=0;for(const a of x.a.slice().reverse())y=mod(y*w+Number(a%BigInt(p)));return mod(y*inv(Number(x.b%BigInt(p))));};
- return {h,F,add,sub,mul,div:(a,b)=>mul(a,inverse(b)),zero,specialize};
+ return {h,F,fromCoefficients:make,add,sub,mul,div:(a,b)=>mul(a,inverse(b)),zero,specialize};
 }
 function check(models,data){return data.map(r=>{const m=r.model,M=models[m];return grade(m,M.pins.map(x=>x[1]),r,field(M.torsion));});}
 module.exports={field,check};
