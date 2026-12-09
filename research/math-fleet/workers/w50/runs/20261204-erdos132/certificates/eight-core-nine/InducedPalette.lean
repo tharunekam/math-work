@@ -84,6 +84,30 @@ theorem sixteen_at_nineteen {f : α → α → β} {A C : Finset α} {T : Finset
   have h := cover_lower rich inside (by omega) hit
   omega
 
+/-- Deleting a five-site cover of a single color from sixteen sites contradicts
+an eight-color lower bound on every eleven-site subset. -/
+theorem sixteen_of_eleven {f : α → α → β} {A : Finset α}
+    (eleven : ∀ J ⊆ A, J.card = 11 → 7 < (palette f J).card)
+    (covers : ∀ B ⊆ A, B.card = 16 → (palette f B).card ≤ 8 →
+      ∃ d ∈ palette f B, ∃ C : Finset α, C.card ≤ 5 ∧
+        ∀ x ∈ B, ∀ y ∈ B, x ≠ y → f x y = d → x ∈ C ∨ y ∈ C) :
+    ∀ B ⊆ A, B.card = 16 → 8 < (palette f B).card := by
+  intro B hB hsize
+  by_contra! few
+  obtain ⟨d, hd, C, hC, meet⟩ := covers B hB hsize few
+  have inside : ({d} : Finset β) ⊆ palette f B := Finset.singleton_subset_iff.mpr hd
+  have hit : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → f x y ∈ ({d} : Finset β) → x ∈ C ∨ y ∈ C := by
+    intro x hx y hy hxy hmem
+    exact meet x hx y hy hxy (Finset.mem_singleton.mp hmem)
+  have rich : ∀ J ⊆ B, J.card = 11 → 7 < (palette f J).card := by
+    intro J hJ hcard
+    exact eleven J (fun x hx => hB (hJ hx)) hcard
+  have palette_bound : (palette f B).card ≤ ({d} : Finset β).card + 7 := by
+    simpa using few
+  have impossible := cover_lower rich inside palette_bound hit
+  omega
+
+#print axioms sixteen_of_eleven
 #print axioms eleven_at_nineteen
 #print axioms sixteen_at_nineteen
 #print axioms outside_palette
