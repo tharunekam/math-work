@@ -154,7 +154,7 @@ function regression(){
     function rec(hist,prod,prob,emitted){
       if(hist.length===3){
         counts.adaptiveTrajectories++;
-        if(prod[0]>prob[0])counts.adaptivePositiveTrajectories++;
+        if(!eq(prod,one))counts.adaptivePositiveTrajectories++;
         // All choices in the target S at each stage; selected values globally distinct.
         const slots=emitted.flatMap((v,j)=>v.row.map((x,r)=>({x,j,r}))).filter(v=>S.includes(v.x));
         for(let mask=0;mask<2**slots.length;mask++){
