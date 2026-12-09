@@ -1,5 +1,6 @@
 'use strict';
-const {anchor,observerRows}=require('./moving-spectrum-slices.cjs');
+const {anchor}=require('./moving-spectrum-slices.cjs');
+const {independentObserverRows}=require('./modular-observer-rank.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {candidates}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
 const {field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
@@ -38,12 +39,12 @@ function movingNine(word,first=0,last=8){
    if(seen.size>best){best=seen.size;select=j;}}
    order.push(select);
  }
- const group=symmetry.group(A,8),canonical=symmetry.prefixTest(group,order),r={word,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(10).fill(0),leaves:{},automorphisms:group.length};
- const evaluate=classifier(state.cell,w,null,r,rec=>fixedEighth(w,rec)),spokes=[],freq=Array(8).fill(0),mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
+ const group=symmetry.group(A,8),canonical=symmetry.prefixTest(group,order),r={word,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(10).fill(0),leaves:{},automorphisms:group.length,maximumSpectrumDimension:12};
+ const evaluate=classifier(state.cell,w,null,r,rec=>fixedEighth(w,rec),12),spokes=[],freq=Array(8).fill(0),mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h){
    r.nodes[h]++;if(!canonical(spokes)){mark('equivalent profile');return;}
    if(h===9&&!freq[7]){mark('ten-seven excluded');return;}
-   if(h>=3){const v=evaluate(observerRows(state,order.slice(0,h),spokes));
+   if(h>=3){const reduced=independentObserverRows(state,order.slice(0,h),spokes);if(reduced.empty){mark('full cubic rank modulo a good prime');return;}const v=evaluate(reduced.rows);
      if(v.empty){mark('zero');return;}if(v.finite!==undefined){mark('finite');return;}
      if(h===9){const p=Array(9);order.forEach((v,i)=>p[v]=spokes[i]);r.generic.push(p.join(''));mark('generic');return;}
    }
