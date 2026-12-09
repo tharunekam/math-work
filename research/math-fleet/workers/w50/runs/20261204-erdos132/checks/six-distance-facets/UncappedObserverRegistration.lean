@@ -41,7 +41,7 @@ structure Bank where
   terminal : Erdos132.UncappedSevenFinish.Tree
 
 def next (b : Bank) (a : Nat) : List Arc := (b.arcs.find a).getD []
-def joined (b : Bank) (a v h : Nat) : Bool := decide (Arc.mk v h ∈ next b a)
+def joined (b : Bank) (a v h : Nat) : Bool := (next b a).any fun entry=>decide (entry=Arc.mk v h)
 def signed (index : Index Nat) (k : Nat) := (index.find k).isSome
 def advance (b : Bank) (a v w ab ac bc : Nat) : Bool :=
   accepts b.terminal a v ab ⟨w,ac,bc⟩
@@ -81,7 +81,8 @@ theorem pair {b : Bank} {a v h : Nat} (ok : pairPass b a=true) (present : v∈b.
   rw [if_pos asc] at row
   have choice:=List.all_eq_true.mp row h (List.mem_range.mpr low)
   simp only [sound,Bool.or_false] at choice
-  exact of_decide_eq_true choice
+  obtain ⟨entry,present,eq⟩:=List.any_eq_true.mp choice
+  exact of_decide_eq_true eq ▸ present
 
 theorem triple {b : Bank} {a v w ab ac bc : Nat} (ok : fromStar b a=true)
     (av : Arc.mk v ab∈next b a) (aw : Arc.mk w ac∈next b a) (vw : Arc.mk w bc∈next b v)
@@ -92,7 +93,7 @@ theorem triple {b : Bank} {a v w ab ac bc : Nat} (ok : fromStar b a=true)
   change triplePass b a (Arc.mk v ab) (Arc.mk w ac)=true at two
   simp only [triplePass,if_pos asc] at two
   have last:=List.all_eq_true.mp two (Arc.mk w bc) vw
-  simpa only [if_pos rfl,sound,Bool.false_or,Bool.or_eq_true_iff] using last
+  simpa [sound,Bool.or_eq_true_iff] using last
 
 end Erdos132.UncappedObserverRegistration
 #print axioms Erdos132.UncappedObserverRegistration.first
