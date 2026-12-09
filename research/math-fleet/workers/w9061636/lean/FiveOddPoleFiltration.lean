@@ -72,7 +72,6 @@ def cutoff {R:Type*} [CommRing R] (p:R[X]) (b m:ℕ) : R[X] :=
 @[simp] theorem cutoff_coeff {R:Type*} [CommRing R] (p:R[X]) (b m j:ℕ) :
     (cutoff p b m).coeff j=if b+2*j≤m then p.coeff j else 0 := by
   change (Finsupp.filter _ _ j)=_
-  rw [Finsupp.filter_apply]
   rfl
 
 def truncate {R:Type*} [CommRing R] {P:R[X]} (a:QuadraticAlgebra R[X] P 0) (m:ℕ) :

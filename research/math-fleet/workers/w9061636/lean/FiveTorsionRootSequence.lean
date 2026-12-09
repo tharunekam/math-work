@@ -4,8 +4,8 @@ namespace BealCM.FiveFibre.FormalPicard
 noncomputable section
 
 /-- For a torsion integral ideal, every lift of its closed generator already
-has p-th power equal to the generic principal generator times a unit which
-reduces to one. This uses actual ideal membership. -/
+has p-th power equal to the principal generator times a factor which
+reduces to one. The factor becomes a unit on every finite thickening. -/
 theorem principal_power_factor {B D:Type*} [CommRing B] [CommRing D] [IsDomain D]
     (red:B→+*D) (I:Ideal B) (g h:B) (p:ℕ) (hin:h∈I) (hg:red g≠0)
     (eq:I^p=Ideal.span {g}) (re:(red h)^p=red g) :
