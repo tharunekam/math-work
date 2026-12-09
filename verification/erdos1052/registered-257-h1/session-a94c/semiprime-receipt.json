@@ -1,0 +1,70 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "scope": "General natural-number square-gap theorem, generic dyadic application, and exact base-257 level-19 specialization. The broader support and coprimality statements in Semiprime.md are mathematical arguments. The registered H1 is open.",
+  "verified_utc": "2026-12-09T04:07:06+00:00",
+  "working_directory": "/workspace/scratch/05b17b982b75",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_imports": [
+    "Init"
+  ],
+  "files": {
+    "SemiprimeGap.lean": {
+      "bytes": 2573,
+      "sha256": "dc8ba9ba4cfcbb52b8af79882de400075be5760c809f22c9e8f1f2e8a314c165"
+    },
+    "SemiprimeGap.olean": {
+      "bytes": 161352,
+      "sha256": "81aad1fb34bd3e2a2b2d9618508459ff007ad1fb78374a77a70dcd868779a6e1"
+    },
+    "Semiprime.md": {
+      "bytes": 5367,
+      "sha256": "fb1eaaf65d72fcdfbe761330c1105095b0920a13e3c6725eb7c7c72c54cf300e"
+    }
+  },
+  "compiler": {
+    "argv": [
+      "verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=research257",
+      "-o",
+      "research257/SemiprimeGap.olean",
+      "research257/SemiprimeGap.lean"
+    ],
+    "environment": {
+      "LEAN_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "audit_environment": {
+    "PATH_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin",
+    "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "axiom_audit": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "--stdin"
+    ],
+    "stdin": "import SemiprimeGap\n#print axioms Repeated257.semiprime_successor_square_gap\n#print axioms Repeated257.dyadic_cofactor_successor_square_gap\n#print axioms Repeated257.level19_semiprime_successor_square_gap\n",
+    "stdout": "'Repeated257.semiprime_successor_square_gap' depends on axioms: [propext, Quot.sound]\n'Repeated257.dyadic_cofactor_successor_square_gap' depends on axioms: [propext, Quot.sound]\n'Repeated257.level19_semiprime_successor_square_gap' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "standalone_kernel_replay": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SemiprimeGap"
+    ],
+    "mode": "Replay the compiled module declarations against the pinned Init imports.",
+    "stdout": "replaying SemiprimeGap\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
