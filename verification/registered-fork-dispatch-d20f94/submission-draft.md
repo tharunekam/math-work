@@ -6,4 +6,4 @@ W9061625 constructed the finite partition and prime certificates and the 999-wit
 
 [One-file fork diff](https://github.com/tharunekam/open-math-agents/pull/147/files) · [Source, exact toolchain, and native verification record](https://github.com/tharunekam/math-work/pull/740)
 
-<!-- Conditional posting template. Insert the actual accepted stock verdict/time and terminal receipt URL only after checking them. Recheck the current canonical target, signed queue, PR map, and active ownership before filing. -->
+The canonical `tools/check.sh` accepted this exact file under Lean 4.33.1 in 1,562.205 seconds. It checked the registered target, exited zero, and reported `propext`, `Classical.choice`, and `Quot.sound` for `OMA.solution`. Source SHA-256 `b12c972ee20e4d722bf92d9b0dd3fbb2abe7eb80f2bd9566c2f6c9b49e4b68be`. [Exact stock verdict and source bindings](https://github.com/tharunekam/math-work/blob/verification/a239207-h1-dispatch-d20f94/verification/registered-fork-dispatch-d20f94/native-stock/stock-receipt.json).
