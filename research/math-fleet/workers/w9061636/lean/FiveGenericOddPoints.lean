@@ -71,7 +71,7 @@ theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (
     [hM:M.IsMaximal] : ∃u v:k,v^2=P.eval u ∧ M=pointIdeal P u v := by
   let a:=algebraMap k[X] (doubleCover P)
   have : IsScalarTower k k[X] (doubleCover P) := inferInstance
-  have : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
+  have : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType k k[X]) inferInstance
   let : Field (doubleCover P ⧸ M):=Ideal.Quotient.field M
   have : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
   let q:=Ideal.Quotient.mk M
@@ -92,8 +92,8 @@ theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (
     exact RingHom.congr_fun ev P
   have inc:pointIdeal P u v≤M:=by
     apply sup_le <;> apply (Ideal.span_singleton_le_iff_mem _).mpr <;> apply Ideal.Quotient.eq_zero_iff_mem.mp
-    · simpa [map_sub] using sub_eq_zero.mpr hv.symm
-    · simpa [map_sub] using sub_eq_zero.mpr hu.symm
+    · simpa only [map_sub, q, f, RingHom.comp_apply] using sub_eq_zero.mpr hv.symm
+    · simpa only [map_sub, q, f, RingHom.comp_apply] using sub_eq_zero.mpr hu.symm
   exact ⟨u,v,rel,((point_maximal P u v rel).eq_of_le hM.ne_top inc).symm⟩
 
 #print axioms point_kernel
