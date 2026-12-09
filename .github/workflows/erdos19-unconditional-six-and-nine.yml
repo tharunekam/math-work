@@ -1,0 +1,141 @@
+name: Verify all 4823 six-block parents and replay 272764 physical twelve-colorings
+on:
+  push:
+    branches: [research/erdos19-stock-matching-reduction]
+    paths:
+      - .github/workflows/erdos19-unconditional-six-and-nine.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/unconditional-six-and-nine/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/unconditional-six-and-nine
+jobs:
+  numeric:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [6,7,8,9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/unconditional-six-and-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 72dcb59b57adc64d1d728485c065d18789731e6c
+          path: original
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original
+      - name: Reconstruct every assignment and check every physically intersecting pair
+        env:
+          RANK: ${{ matrix.rank }}
+        run: node "$PACKAGE/check-all.mjs" original/research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original "$PACKAGE/original-replay.json" "$RANK" receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: twelve-color-original-rank-${{ matrix.rank }}
+          path: receipt/
+  six:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/unconditional-six-and-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19*.lean
+            /research/math-fleet/workers/w9061618/research/census-indexed/rank-6-witnesses.json.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: a381e80ae73a533c0a20c77e78f0b1f94abe30b8
+          path: palette
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the genuine pinned native compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - name: Compile the geometry-only selector checker and all assigned original rank-six families
+        env:
+          INDEX: ${{ matrix.index }}
+        run: python3 -I "$PACKAGE/check-six.py" shard "$INDEX"
+      - name: Save components and receipts
+        if: always()
+        env:
+          INDEX: ${{ matrix.index }}
+        run: if test -d part; then tar --zstd -cf "six-$INDEX.tar.zst" -C part .; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-native-${{ matrix.index }}
+          path: six-*.tar.zst
+          compression-level: 0
+  join:
+    runs-on: ubuntu-24.04
+    needs: six
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/unconditional-six-and-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19*.lean
+            /research/math-fleet/workers/w9061618/research/census-indexed/rank-6-witnesses.json.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: a381e80ae73a533c0a20c77e78f0b1f94abe30b8
+          path: palette
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the genuine pinned native compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: six-native-*
+          path: artifacts
+          merge-multiple: true
+      - name: Join every rank-six declaration over the exact original order
+        run: |
+          set -euo pipefail
+          for i in {0..7}; do
+            mkdir -p "bundles/$i"
+            tar --zstd -xf "artifacts/six-$i.tar.zst" -C "bundles/$i"
+          done
+          python3 -I "$PACKAGE/check-six.py" join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: full-4823-physical-six
+          path: |
+            part/E19AllSixPhysical*
+            part/whole.json
