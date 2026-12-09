@@ -79,7 +79,7 @@ theorem mixed_turns_impossible {d c : ℂ} (hd : d≠0) (hc : c≠0)
     rw [h']
     calc
       (d^4*d^2)^3 = (d^9)^2 := by ring
-      _ = 1 := by rw [ninth] <;> norm_num
+      _ = 1 := by simp only [ninth, one_pow]
   · have h' := sub_eq_zero.mp h
     apply different
     rw [h']
