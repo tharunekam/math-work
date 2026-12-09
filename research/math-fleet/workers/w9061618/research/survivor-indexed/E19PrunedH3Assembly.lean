@@ -22,9 +22,9 @@ theorem all_geometry (six : ExactAt 6) (seven : ExactAt 7) (eight : ExactAt 8)
   have nd := permutation.nodup geometry.distinct
   have lengthEq := permutation.length_eq
   apply transport (equivalent_of_perm permutation)
-  have cases : ordered.length = 6 ∨ ordered.length = 7 ∨ ordered.length = 8 ∨
+  have ranks : ordered.length = 6 ∨ ordered.length = 7 ∨ ordered.length = 8 ∨
       ordered.length = 9 ∨ ordered.length = 10 ∨ ordered.length = 11 := by omega
-  rcases cases with a | a | a | a | a | a
+  rcases ranks with a | a | a | a | a | a
   · exact six _ legal nd a
   · exact seven _ legal nd a
   · exact eight _ legal nd a
