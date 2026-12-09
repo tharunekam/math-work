@@ -12,9 +12,9 @@ function positiveCubicRows(R){if(!R.length)return true;
  const free=Array.from({length:N},(_,i)=>i).filter(i=>!piv.includes(i));if(!free.length)return false;if(free.length>22)return true;
  // Every pivot monomial must be a strictly positive expression in the free positive monomials.
  const lt=piv.map((j,i)=>free.map(k=>-Math.sign(R[i][j])*R[i][k]));return !impossible(lt,free.length,40);}
-function markedGram(n,maxK=6){const id=Array.from({length:n},()=>[]);let z=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)id[i][j]=id[j][i]=z++;
+function markedGram(n,maxK=6,excludedSeven=null){const limit=excludedSeven?Math.max(maxK,7):maxK;const id=Array.from({length:n},()=>[]);let z=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)id[i][j]=id[j][i]=z++;
  const cache=new Map();return dom=>{const fixed=new Uint16Array(n);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const m=dom[id[i][j]];if(!(m&(m-1)))fixed[i]|=1<<j;}
  function visit(S,pool){if(S.length>=5){const r=[];for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)r.push(32-Math.clz32(dom[id[S[i]][S[j]]]));
- const vals=[...new Set(r)].sort((a,b)=>a-b),key=r.map(v=>vals.indexOf(v)).join('');let ok=cache.get(key);if(ok===undefined){ok=gramSpan(r,S.length);if(cache.size<100000)cache.set(key,ok);}if(!ok)return false;if(S.length===maxK)return true;}
+ const vals=[...new Set(r)].sort((a,b)=>a-b),key=r.map(v=>vals.indexOf(v)).join('');if(S.length===7&&excludedSeven?.has(key))return false;if(S.length<=maxK){let ok=cache.get(key);if(ok===undefined){ok=gramSpan(r,S.length);if(cache.size<100000)cache.set(key,ok);}if(!ok)return false;}if(S.length===limit)return true;}
  for(let p=pool;p;p&=p-1){const i=31-Math.clz32(p&-p);if(!visit([...S,i],p&fixed[i]))return false;}return true;}return visit([],(1<<n)-1);};}
 module.exports={gramSpan,markedGram,positiveCubicRows};
