@@ -164,7 +164,7 @@ function makeDistanceInequalityTest() {
     return infeasible(facets);
   };
 }
-function congruentFrames(base,cap){
+function congruentFrames(base,cap,rankCount=8){
  const layouts=new Map();
  function layout(m){
    if(layouts.has(m))return layouts.get(m);
@@ -179,12 +179,12 @@ function congruentFrames(base,cap){
    for(;;){
      const result=base({...arg,seed});if(!result.ok)return result;
      const d=result.domains.slice(),rank=d.map(v=>v&(v-1)?0:32-Math.clz32(v));
-     const groups=Array.from({length:9},()=>[]);
+     const groups=Array.from({length:rankCount+1},()=>[]);
      for(const [u,v,e] of segments)if(rank[e])for(const [a,b] of [[u,v],[v,u]]){
        const tab=new Map(),entries=[];
        for(let x=0;x<m;x++)if(x!==a&&x!==b){
          const l=rank[id[a][x]],r=rank[id[b][x]];if(!l||!r)continue;
-         const key=2*(9*l+r)+side(a,b,x);
+         const key=2*((rankCount+1)*l+r)+side(a,b,x);
          if(tab.has(key))return {ok:false,rule:"frame-two-pins"};
          tab.set(key,x);entries.push([key,x]);
        }
