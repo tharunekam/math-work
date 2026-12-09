@@ -2464,6 +2464,37 @@
       "receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/dec9-zero-cell-schur-pinned.txt",
       "result": "Pinned workflow step 'Compile research files and show axiom dependencies' completed successfully. TripleResidueCapacity.zero_lower proves (a+b+c)^3 <= 4*(a^3+b^3+c^3+6abc); unit_upper gives the complementary three-quarter bound, with sharp attainment. This is a local residue-capacity lemma only, not the root.",
       "limitation": "Does not prove unrestricted Erdős 41. The separate job 148223421498 failed and remains a distinct dependency-axiom audit."
+    },
+    "dec9_full_schur_palette_repair": {
+      "source_commit": "51f9eb9d6df61bf073e23e4af11476ba1a357879",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FullSchurCellPalette.lean",
+      "source_blob": "aa3ac232145186651e7fb85aa44b672fac26c530",
+      "prior_failure": {
+        "workflow_run": 48260071191,
+        "job": 148557837971,
+        "head": "d02bc13c15d0174bfe5540dd178480cd2f524e10",
+        "errors": [
+          "unused dependent sigma binder z",
+          "shiftInj proof omitted range-membership bounds",
+          "Finset.card_range was used as a value rather than applied to 3*T-2"
+        ]
+      },
+      "repair": "Changed the unused sigma binder to `_`; retained both range membership proofs and supplied them to omega; applied Finset.card_range (3*T-2). This repairs the exact three reported FullSchurCellPalette errors without changing the mathematical statement.",
+      "verification_pending": [
+        {
+          "workflow_run": 48419011432,
+          "job": 148714858334,
+          "workflow": "w48-original-mixed-slices",
+          "status": "queued"
+        },
+        {
+          "workflow_run": 48419011233,
+          "job": 148714858268,
+          "workflow": "w48-erdos41",
+          "status": "queued"
+        }
+      ],
+      "scope": "The prior FullSchurCellPalette failure blocked FullSchurCellCounts and OriginalFullSchurCellCounts. The December 9 successful TripleResidueCapacity check verifies only the local zero-residue capacity lemma; it does not certify these full Schur packing modules. No root theorem or publication claim."
     }
   }
 }
