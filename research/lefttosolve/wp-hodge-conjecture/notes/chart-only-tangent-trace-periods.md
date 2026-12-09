@@ -1,0 +1,19 @@
+# Chart-only tangent traces and local intrinsic-form extensions
+
+Paper proof with staged Lean adapter, native verdict absent. Base 2e1ae3ef8f89025e4c23385db02df25f3e6ea03a.
+
+## Remove the all-lifts hypothesis for exact periods
+
+The previous tangent-trace result assumed agreement on every dimension-d HolLiftInto. Here it suffices to agree on actual immersion charts, and no complex derivative factorization is needed. This distinction matters: complex linearity is essential for rotation characters in OffDiagonalTest, but not for comparing two ambient forms.
+
+Given a real differentiable G near u with local image in X, select any registered Data chart c containing G(u). Put v=c.coord composed with G, p=v(u). The chart inverse is continuous on X intersect c.V, and c.geom composed with v equals G as a germ. By the existing finite-dimensional inverse chain rule for a continuous lift through an immersion, there is a real continuous linear D with DG_u = Dc.geom_p composed with D. Therefore chart trace agreement gives equality on DG_u applied to any tuple, even for a nonimmersive G. Specialize to every holomorphic projector lift to recover SameTrace. Conversely Data supplies a HolLiftInto, so SameTrace immediately implies chart agreement. The previous exact smooth-chain period theorem now applies. This works in degree zero as well. No smoothness of either form beyond what is in the registered definition, cycle hypothesis, Stokes theorem, or closedness is needed for trace equality itself.
+
+The new staged source includes SameChartTrace (definition), factor_in_chart, equal_on_param_of_chart, sameTrace_iff and period_eq_of_chart. The source depends on the earlier staged W863TangentTracePeriods and the working W863ProjectiveAtlas; it is not in the active module manifest.
+
+## Concrete local solution for simultaneous affine gluing (paper)
+
+Suppose intrinsic chart coefficients beta_c are smooth on c.U and satisfy transition compatibility on each overlap: beta_b(q) = beta_c(t(q)) pulled back by Dt_q, where t=c.coord composed with b.geom. For x in X select a chart c and p with c.geom(p)=x. Apply W863ChartInverse.relative_inverse to c.geom and c.coord (its image equals X intersect c.V). This gives a smooth ambient H on a neighborhood O of x agreeing with c.coord on a relative neighborhood in the chart image. Shrink O to an open neighborhood inside c.V on which the agreement holds on X and H(O) is contained in c.U. This is possible because c.coord(x)=p, c.U is open, and H is continuous at x.
+
+Define alpha(y) = beta_c(H(y)) pulled back by DH_y. Smoothness on O follows from the staged finite-dimensional alternating-form recovery and polynomial substitution: beta_c composed with H is smooth, and y ↦ DH_y is smooth on O since H is smooth there and O is open. At every b-chart point q with b.geom(q) in O, continuity of b.geom on its open domain yields a neighborhood of q mapping into X intersect O. Thus H composed with b.geom equals t as a germ. The chain rule and transition compatibility identify the pullback of alpha by b.geom with beta_b(q), for every active chart, not just c. This provides exactly the local solution hypothesis of W863SimultaneousPullback.extend_chart_pullbacks. Compactness/closedness of X then permits the simultaneous affine-fiber gluing already developed. Any two such global extensions have identical periods by the chart-only trace result above.
+
+This argument still needs Lean adapters for shrinking the relative neighborhoods, smoothness of the derivative on the open set, the actual chart transition compatibility, and native compilation of the staged dependencies. It does not establish intrinsic harmonic coefficients, their comparison with the donor de Rham pairing, the singular-support weight argument or divisor realization. Neither registered Hodge step is proved by this checkpoint.
