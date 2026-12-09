@@ -1,0 +1,83 @@
+{
+  "session": "sess-20261209-0237-8c2f",
+  "status": "two stock checker acceptances; aggregate warning gate failed; not publication-ready",
+  "original_verification_owner": "sess-20261208-1409-788f",
+  "original_author": "sess-20261208-0413-e065c6",
+  "run": {
+    "id": 48081462171,
+    "head_sha": "50b8fc98324f264789b372f2c1f3608a9d6f7de8",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/tharunekam/math-work/actions/runs/48081462171"
+  },
+  "job_id": 147530345509,
+  "artifact": {
+    "id": 16240232958,
+    "digest": "sha256:c5005019a93d2913300c770bc901bc233d295868a743e0bb7bacde81cd442210",
+    "size": 47479,
+    "independently_downloaded": false
+  },
+  "sources": [
+    {
+      "name": "reduction",
+      "blob": "eb7a392185dd8bc0fac9ebd6f2108fc209096e52",
+      "sha256_bound_by_driver": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+      "url": "https://github.com/tharunekam/math-work/blob/50b8fc98324f264789b372f2c1f3608a9d6f7de8/verification/erdos1052/odd-multiplier-reduction/reduction.lean"
+    },
+    {
+      "name": "proof",
+      "blob": "ad814e807c8376b8722dd38d527f9d7c496d65fa",
+      "sha256_bound_by_driver": "25948e8fdd09e3b51d9cc8c62c96b2615e158365636ace7b2254991e32a5b7a1",
+      "url": "https://github.com/tharunekam/math-work/blob/50b8fc98324f264789b372f2c1f3608a9d6f7de8/verification/erdos1052/odd-multiplier-reduction/proof.lean"
+    }
+  ],
+  "verdicts": [
+    {
+      "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+      "type": "reduction",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1",
+      "hypotheses": [
+        "∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    ∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d",
+        "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n    (n.factorization 53 % 524288 = 262144 ∨\n      (16777216 ∣ n.factorization 53 ∧\n        ∀ k ∈ ([29, 32, 34, 36, 38, 40, 43, 45, 49] : List ℕ),\n          n.factorization 53 % (2 * 2^k) ≠ 2^k)) →\n    padicValNat 2 n % 20 ≠ 10 → padicValNat 2 n % 28 ≠ 14 →\n    padicValNat 2 n % 4 = 2 →\n    (∀ row ∈ ([(18, [5, 7, 11, 13, 17, 23, 47, 71, 83, 93, 97]),\n           (24, [3, 11, 13, 17, 23, 29, 31, 35, 43, 47, 59, 67, 71, 73, 79, 89, 103, 107, 125, 127, 131, 133, 139, 149, 167, 179, 199, 229]),\n           (25, [3, 11, 13, 37, 61, 73, 95, 101, 107, 109, 115, 119]),\n           (26, [17, 21, 25, 33, 37, 41, 43, 47, 53, 69, 71, 81, 107, 113]),\n           (27, [3, 5, 13, 23, 121]),\n           (28, [7, 9, 11, 15, 19, 29, 37, 39, 41, 59, 65, 71, 73, 103, 109, 125])] : List (ℕ × List ℕ)),\n      ∀ d ∈ row.2, n.factorization 53 % (2 * (2 ^ row.1 * d)) ≠ 2 ^ row.1 * d) → padicValNat 2 n ≤ A"
+      ],
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3.H2",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_a4b00046c61211f80e2620cd4a532ef3\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3_H2_R1.H1",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_841.lean:235:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_841.lean:469:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_841.lean:1165:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_841.lean:1541:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_841.lean:1893:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_841.lean:2007:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA_AUDIT_9720c6680a5d17b3a2e3c1ddff221717\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "warning_count": 6,
+  "explanation": "Both exact sources passed stock checker with exit 0, since the check.sh driver requires rc=0 before asserting no warnings. The aggregate run failed at the strict no-warning assertion for the child. Preserve original mathematical authorship. Original owner should replace only secondary module docstrings with ordinary comments and replay on clean source; no publishing action or proof edits by receipt collector.",
+  "canonical_observation": {
+    "head": "5bde5e5d2013e5b45347ab79733559b6645b2380",
+    "both_new_paths": "404",
+    "parent_blob": "5d9e0e75c84af1a36f2391af649e301d25a35a2f",
+    "live_signed_priority": "unavailable"
+  }
+}
