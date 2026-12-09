@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261209t1712z",
+  "run_id": "w39-recovery-20261209t1914z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T17:25:00Z",
+  "updated_at": "2026-12-09T19:25:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 35,
-  "operations_claim_commit": "d340c75949476a77c644ad987309706a88e04647",
+  "operations_generation": 36,
+  "operations_claim_commit": "b277554a5739a71f131a4229f63ce1d97ce59a1d",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Investigate odd15/even21 and general progression admissibility by weighted fibers and additional period inventory; seek full pointwise proof or counterexample. Do not file partial result.",
+  "next_action": "Combine reflected gcd-class collision bounds with conditional weighted fibers, resolve remaining odd15/even21 anchor masks or improve Catalan support; seek pointwise proof or complete counterexample. Do not file partial result.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 35: weighted unit-fiber collision majorant gives odd-14/even-20 nonzero-prime progression admissibility; arbitrary zero coordinates and prime powers; 96 leaves checked by two exact arithmetic implementations. Full target unresolved.",
+  "research_checkpoint": "Generation 36: reflected gcd-class collision bound, exact long-period cutoffs (no nonzero P<=180 factors: 69 odd/139 even P>180 factors), arbitrary zero coordinates and prime powers; 256 odd-prime inventory, 385 recursively certified primes; 26 rows checked by two exact arithmetic implementations. Full target unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Written weighted unit-fiber tail majorant and charged expectation proof, two exact arithmetic replays; not Lean or independent analytical review.",
+  "theory_checkpoint": "Written reflected gcd-class bound and charge/refund proof with exact tail majorant, not Lean or independent analytical review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1778,5 +1778,19 @@
     "leaves": 96,
     "scope": "fixed-progression admissibility only",
     "root_proved": false
+  },
+  "generation36_reflected_tail": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation36-reflected-tail",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/generation36-reflected-tail/receipt.json",
+    "scope": "fixed progression admissibility; not pointwise universal positivity",
+    "odd_no_short_cutoff": 69,
+    "even_no_short_cutoff": 139,
+    "odd_max_hit": "264499/88704",
+    "even_max_hit": "125292581/41801760",
+    "inventory": 256,
+    "certified_primes": 385,
+    "verified_rows": 26,
+    "lean_checked": false,
+    "universal_odd15_even21": "unresolved"
   }
 }
