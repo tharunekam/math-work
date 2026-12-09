@@ -153,7 +153,7 @@ def main():
     destination.write_bytes(source)
     (RESULTS / "candidate-original.lean").write_bytes(source)
     lint_command = [
-        sys.executable, "-I", str(CANONICAL / "tools/lint.py"),
+        sys.executable, "-X", "utf8", "-I", str(CANONICAL / "tools/lint.py"),
         TARGET_PATH, str(CANONICAL / "data/catalog.json"),
     ]
     lint = subprocess.run(lint_command, cwd=CANONICAL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
