@@ -3,7 +3,8 @@
 // Interior angles of convex triangles are determined by the opposite length
 // and the unordered pair of incident lengths. Use radians throughout.
 const {cosineSign}=require('./ordinal-angle-cosines.js');
-function angleTest(order, circleLimit = 5) {
+const {linearAngles}=require('./convex-angle-linear.js');
+function angleTest(order, circleLimit = 5, exact = true) {
   const edge = Array.from({length: order}, () => []);
   let e = 0;
   for (let i = 0; i < order; i++)
@@ -101,6 +102,12 @@ function angleTest(order, circleLimit = 5) {
     let seen=0;
     while(stack.length){seen++;const u=stack.pop();for(const v of next[u])if(!--degree[v])stack.push(v);}
     if(seen<size)return 'convex-angle-order';
+    let classes=null;
+    if(exact && sums.length>=12){
+      const linear=linearAngles(symbols.size,sums,strict,find);
+      if(linear.rule)return linear.rule;
+      classes=linear.classes;
+    }
     const circles=[...knownCircles];
     const pop=n=>{let k=0;for(;n;n&=n-1)k++;return k;};
     function circle(mask){
@@ -115,7 +122,8 @@ function angleTest(order, circleLimit = 5) {
       const groups=new Map();
       for(let q=0;q<order;q++)if(q!==i&&q!==j){
         const a=at(q,i,j);if(a<0)continue;
-        const id=find(i<q&&q<j?a^1:a);
+        const label=i<q&&q<j?a^1:a;
+        const id=classes?classes[label]:find(label);
         groups.set(id,(groups.get(id)||((1<<i)|(1<<j)))|(1<<q));
       }
       for(const mask of groups.values())if(circle(mask))return 'convex-angle-circle';
