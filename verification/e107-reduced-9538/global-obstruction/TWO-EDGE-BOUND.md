@@ -16,6 +16,9 @@ The hypothetical marked table gives an assignment to the 27,374 clauses generate
 
 There are also tables with shortest paths of zero and one edge. `boundary15-native.zip` contains the pinned six-module replay of two zero-edge examples, including the complete original-style geometric laws, explicit shared terminal (13,14) and all axiom reports. `depth0-witness.json` contains a one-edge example. `boundary-paths.py` and `check-depth.py` exhaust the directed edges independently of the SAT encoding.
 
+
+The companion [DepthRegistered.lean](two-step-kernel/DepthRegistered.lean) spells out the ten registered hypotheses and the original chain and edge definitions directly in the statement of `E107DepthTwo.registeredShortestTwo`. A nine-module compilation and independent kernel replay passed before the local host went offline. The archived companion source was recovered from the session transcript, with SHA-256 `b412f5c366df09e79b5ccfcef4f089d6ea64a3443679486c2afd0147888b3953`. The original nine-module ZIP (SHA-256 `379e36a997a939250ead6dbdcd047924b55633292fc4635b8db140250f6c081a`) and its JSON receipt (SHA-256 `05db8ed726fb3d0a25b218a878b7a7ea66d53ffa7ac62378bdd0e55a9df5227c`) were still on that host. The eight-module lower-bound proof, its original sources and its raw receipts are preserved in [depth-two-native.zip](depth-two-native.zip). Extract the sources from that archive to replay the companion against `DepthTwo`.
+
 ## Reproduction
 
 Run the setup commands in README.md, then use the same pinned CaDiCaL binary and independent verifier.
