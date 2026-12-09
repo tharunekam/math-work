@@ -52,9 +52,9 @@ theorem atLevel_iff_wilson (n : ℕ) (hn : 24 ≤ n)
   apply (Record23.eq_iff_exact n).mpr
   change ((a n) * (a n + 1)).primeFactors.card = n
   by_contra! h
-  have over : n + 1 ≤ ((a n) * (a n + 1)).primeFactors.card := by omega
+  have overshoot : n + 1 ≤ ((a n) * (a n + 1)).primeFactors.card := by omega
   obtain ⟨r, hr, hsmall, S, hcard, hprime, hprod⟩ :=
-    witnesses (a n) hw over (OMA.R_oeis_a059958_R1_H2_R1.record_modulus_gap n)
+    witnesses (a n) hw overshoot (OMA.R_oeis_a059958_R1_H2_R1.record_modulus_gap n)
   have hle := Record23.least_le hr (Record23.count_ge_of_prod_dvd hr S hprime hcard hprod)
   omega
 

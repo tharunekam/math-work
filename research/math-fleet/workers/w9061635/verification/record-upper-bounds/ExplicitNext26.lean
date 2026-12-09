@@ -26,7 +26,7 @@ theorem counts_26 : (m26 * (m26 + 1)).primeFactors.card = 26 ∧
   decide +kernel
 
 theorem upper_26 : a 26 ≤ m26 ∧ base 26 ≤ m26 + 1 := by
-  refine ⟨Record23.least_le (by decide : 1 ≤ m26) counts_26.1.le, ?_⟩
+  refine ⟨Record23.least_le (by decide : 1 ≤ m26) counts_26.1.ge, ?_⟩
   apply Nat.sInf_le (s := {b : ℕ | 2 ≤ b ∧ b.primeFactors.card + (b-1).primeFactors.card = 26})
   refine ⟨by decide, ?_⟩
   change (m26 + 1).primeFactors.card + (m26 + 1 - 1).primeFactors.card = 26

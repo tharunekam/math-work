@@ -21,7 +21,7 @@ private theorem from_supports {m n : ℕ} (pos : 1 ≤ m) (L R : Finset ℕ)
     (m*(m+1)).primeFactors.card=n ∧ a n ≤ m ∧ base n ≤ m+1 := by
   have actual : (m*(m+1)).primeFactors.card=n := by
     rw [Nat.primeFactors_mul (by omega : m ≠ 0) (by omega : m+1 ≠ 0),left,right,count]
-  refine ⟨actual,Record23.least_le pos actual.le,?_⟩
+  refine ⟨actual,Record23.least_le pos actual.ge,?_⟩
   apply Nat.sInf_le (s:={b : ℕ | 2 ≤ b ∧ b.primeFactors.card+(b-1).primeFactors.card=n})
   refine ⟨by omega,?_⟩
   change (m+1).primeFactors.card+(m+1-1).primeFactors.card=n
