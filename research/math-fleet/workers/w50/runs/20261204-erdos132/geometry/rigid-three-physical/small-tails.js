@@ -33,7 +33,8 @@ function eisenstein(m,model,h){
       const good=ds[0]===det*det*a&&ds.slice(1).every(z=>allowedH.includes(z));
       if(good)sites.push(p);
     }
-    const Hs=new Set(H.map(v=>v*det*det));const allowed=(a,b)=>Hs.has(dist(a,b));
+    const Hs=new Set(H.map(v=>v*det*det));if(!Number.isSafeInteger(4*Math.max(...Hs)))throw Error('unsafe mutual distance');
+    const allowed=(a,b)=>Hs.has(dist(a,b));
     const pts=[...pins,x].map(p=>p.map(c=>det*c)).concat(sites);
     const Bs=pts.map(p=>p.map(BigInt));
     const norm=p=>p[0]*p[0]+3n*p[1]*p[1],vec=(a,b)=>[a[0]-b[0],a[1]-b[1],norm(a)-norm(b)];
