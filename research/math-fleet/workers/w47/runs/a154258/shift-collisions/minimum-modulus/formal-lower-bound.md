@@ -19,3 +19,11 @@ The extension defines the finite repeated-division procedure used to remove smal
 Binary inclusion/exclusion branches choose an explicit profile. The inclusion branch deletes that profile's positions, reduces the budget by one, and removes all profiles with its label. The exclusion branch removes only that profile. The soundness theorem reduces every certificate to these two rules. Choosing a threshold equal to the kth-largest label capacity reproduces the existing numerical capacity cut. The proof rules require no assumption about sorting or the search heuristic.
 
 These seven additional native audits are pending. Concrete certificate generation and kernel evaluation remain in progress.
+
+## Concrete nine-choice certificate
+
+The actual generator produced 4,297 nodes for all 255 sample shifts and all 5,148 profiles. There are 2,148 binary branches and 2,149 capacity leaves. A separate traversal replayed every node against the two formal proof rules, checked every live profile capacity, recomputed every label-weight sum, checked every inclusion/exclusion state transition, and rejected reused or unreachable nodes. All checks passed in V8. Generation and replay took 34171 milliseconds together.
+
+The search uses the original profile generator and an explicit global tie order. The resulting search count can differ from the older verifier's stable inherited tie order. The certificate is in `ten-factor-certificate.json`, its exact finite profiles are in `ten-factor-profiles.json`, and the runnable generator is `generate-cover-certificate.cjs`. The original profile verifier now exports its existing functions while retaining its standalone verification entry point.
+
+The concrete certificate and its general soundness proofs still require native Lean compilation and kernel evaluation. Their numerical proof-rule replay is recorded in `ten-factor-certificate-receipt.json`.

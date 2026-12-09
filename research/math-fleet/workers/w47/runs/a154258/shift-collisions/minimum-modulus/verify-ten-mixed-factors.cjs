@@ -28,6 +28,12 @@ function mixedPossible(v,budget,nodeCap=1e7){
  return {endpoint:v.endpoint,cutoff:v.cutoff,sample:v.N,large_profiles:v.large_profiles,options:data.length,budget,possible,nodes,capacity_cuts:cuts}
 }
 
-const r = mixedPossible(mixedProfiles(192,3000),9);
-if (r.possible || r.sample !== 255 || r.options !== 5148) throw Error("unexpected cover");
-console.log(JSON.stringify(r, null, 2));
+module.exports = { mixedProfiles, mixedPossible };
+
+if (require.main === module) {
+  const result = mixedPossible(mixedProfiles(192, 3000), 9);
+  if (result.possible || result.sample !== 255 || result.options !== 5148) {
+    throw Error("unexpected cover");
+  }
+  console.log(JSON.stringify(result, null, 2));
+}
