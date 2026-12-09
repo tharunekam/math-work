@@ -20,6 +20,7 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 IMPORT = re.compile(r"^(?:(?:public|private|meta|all) )*import\s+([A-Za-z_][\w.]*)", re.M)
 AXIOMS = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", re.S)
 REQUIRED = {
+    "OrdinaryProduct.from_registered",
     "WitegDispatchElimination.ordinary", "WitegDispatchElimination.sixHoles",
     "WitegSurvivorHeight.registered_survivor", "WitegRegisteredStart.initial_state",
     "WitegRegisteredBalance.from_registered", "WitegRegisteredLive.initial",

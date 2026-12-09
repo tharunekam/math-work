@@ -1,5 +1,8 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1
 import OrdinaryProduct
+import Mathlib.Tactic.NormNum.Prime
+
+/-! Derive the ordinary-prime product divisibility from the registered H3 hypotheses. -/
 
 namespace OrdinaryProduct
 open Finset
@@ -38,11 +41,13 @@ theorem from_registered {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     have small : p ≤ 607 := by omega
     have nottwo : p ≠ 2 := by omega
     have isprime : p.Prime := by
-      rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+      rcases vals with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num1
     have hdvd := forced p (by simpa using vals)
     apply Finset.mem_filter.mpr
     exact ⟨Finset.mem_erase.mpr ⟨nottwo,Nat.mem_primeFactors.mpr ⟨isprime,hdvd,unit.2.ne'⟩⟩,
       by simp [K]; omega⟩
   exact initial (e := n.factorization) hw hz hw2 hz2 (by omega) ordinary members incl eqn
+
+#print axioms from_registered
 
 end OrdinaryProduct
