@@ -1,0 +1,514 @@
+{
+  "problem": "erdos-132",
+  "scope": "Nine-cycle encoding and geometric exclusions for six local edge patterns, a component of rare-distance work.",
+  "source_commit": "8fb170fe36e20df13be5c9d9be2fae2e9f63dfa5",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/48052484312",
+  "stock_lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "coverage": {
+    "job": 147429474307,
+    "native_theorem": "Erdos132.NineCycleCover.all_nine_cycles : Works 0 262144",
+    "commands": 69,
+    "source_warnings": 0,
+    "segments": 64,
+    "local_kernel_blocks": 1024,
+    "raw_assignments": 262144,
+    "admissible_assignments": 19684,
+    "certificate_classes": [
+      2701,
+      5986,
+      1078,
+      7852,
+      741,
+      1186,
+      140
+    ],
+    "meaning": "Each admissible code has a certified seven-site subset missing an edge color or realizes one of six excluded local edge patterns.",
+    "modules": [
+      {
+        "module": "ReflectedSparseCore",
+        "command": "lean -j1 -s 65536 -o ReflectedSparseCore.olean ReflectedSparseCore.lean",
+        "exit": 0,
+        "stdout": ""
+      },
+      {
+        "module": "ReflectedGramCore",
+        "command": "lean -j1 -s 65536 -o ReflectedGramCore.olean ReflectedGramCore.lean",
+        "exit": 0,
+        "stdout": ""
+      },
+      {
+        "module": "NineCycleGramCertificates",
+        "command": "lean -j1 -s 65536 -o NineCycleGramCertificates.olean NineCycleGramCertificates.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleGrams.checked_six' depends on axioms: [propext]\n"
+      },
+      {
+        "module": "NineCycleCoverCore",
+        "command": "lean -j1 -s 65536 -o NineCycleCoverCore.olean NineCycleCoverCore.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCycleCover.join' depends on axioms: [propext, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows00",
+        "command": "lean -j1 -s 65536 -o NineCycleRows00.olean NineCycleRows00.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment00' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows02",
+        "command": "lean -j1 -s 65536 -o NineCycleRows02.olean NineCycleRows02.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment02' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows01",
+        "command": "lean -j1 -s 65536 -o NineCycleRows01.olean NineCycleRows01.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment01' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows03",
+        "command": "lean -j1 -s 65536 -o NineCycleRows03.olean NineCycleRows03.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment03' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows04",
+        "command": "lean -j1 -s 65536 -o NineCycleRows04.olean NineCycleRows04.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment04' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows05",
+        "command": "lean -j1 -s 65536 -o NineCycleRows05.olean NineCycleRows05.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment05' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows07",
+        "command": "lean -j1 -s 65536 -o NineCycleRows07.olean NineCycleRows07.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment07' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows08",
+        "command": "lean -j1 -s 65536 -o NineCycleRows08.olean NineCycleRows08.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment08' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows09",
+        "command": "lean -j1 -s 65536 -o NineCycleRows09.olean NineCycleRows09.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment09' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows10",
+        "command": "lean -j1 -s 65536 -o NineCycleRows10.olean NineCycleRows10.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment10' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows06",
+        "command": "lean -j1 -s 65536 -o NineCycleRows06.olean NineCycleRows06.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment06' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows12",
+        "command": "lean -j1 -s 65536 -o NineCycleRows12.olean NineCycleRows12.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment12' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows11",
+        "command": "lean -j1 -s 65536 -o NineCycleRows11.olean NineCycleRows11.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment11' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows13",
+        "command": "lean -j1 -s 65536 -o NineCycleRows13.olean NineCycleRows13.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment13' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows14",
+        "command": "lean -j1 -s 65536 -o NineCycleRows14.olean NineCycleRows14.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment14' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows15",
+        "command": "lean -j1 -s 65536 -o NineCycleRows15.olean NineCycleRows15.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment15' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows16",
+        "command": "lean -j1 -s 65536 -o NineCycleRows16.olean NineCycleRows16.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment16' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows18",
+        "command": "lean -j1 -s 65536 -o NineCycleRows18.olean NineCycleRows18.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment18' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows19",
+        "command": "lean -j1 -s 65536 -o NineCycleRows19.olean NineCycleRows19.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment19' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows17",
+        "command": "lean -j1 -s 65536 -o NineCycleRows17.olean NineCycleRows17.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment17' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows20",
+        "command": "lean -j1 -s 65536 -o NineCycleRows20.olean NineCycleRows20.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment20' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows21",
+        "command": "lean -j1 -s 65536 -o NineCycleRows21.olean NineCycleRows21.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment21' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows23",
+        "command": "lean -j1 -s 65536 -o NineCycleRows23.olean NineCycleRows23.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment23' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows22",
+        "command": "lean -j1 -s 65536 -o NineCycleRows22.olean NineCycleRows22.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment22' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows24",
+        "command": "lean -j1 -s 65536 -o NineCycleRows24.olean NineCycleRows24.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment24' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows25",
+        "command": "lean -j1 -s 65536 -o NineCycleRows25.olean NineCycleRows25.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment25' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows26",
+        "command": "lean -j1 -s 65536 -o NineCycleRows26.olean NineCycleRows26.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment26' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows28",
+        "command": "lean -j1 -s 65536 -o NineCycleRows28.olean NineCycleRows28.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment28' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows29",
+        "command": "lean -j1 -s 65536 -o NineCycleRows29.olean NineCycleRows29.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment29' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows30",
+        "command": "lean -j1 -s 65536 -o NineCycleRows30.olean NineCycleRows30.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment30' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows27",
+        "command": "lean -j1 -s 65536 -o NineCycleRows27.olean NineCycleRows27.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment27' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows31",
+        "command": "lean -j1 -s 65536 -o NineCycleRows31.olean NineCycleRows31.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment31' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows32",
+        "command": "lean -j1 -s 65536 -o NineCycleRows32.olean NineCycleRows32.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment32' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows34",
+        "command": "lean -j1 -s 65536 -o NineCycleRows34.olean NineCycleRows34.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment34' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows33",
+        "command": "lean -j1 -s 65536 -o NineCycleRows33.olean NineCycleRows33.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment33' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows35",
+        "command": "lean -j1 -s 65536 -o NineCycleRows35.olean NineCycleRows35.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment35' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows36",
+        "command": "lean -j1 -s 65536 -o NineCycleRows36.olean NineCycleRows36.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment36' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows37",
+        "command": "lean -j1 -s 65536 -o NineCycleRows37.olean NineCycleRows37.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment37' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows39",
+        "command": "lean -j1 -s 65536 -o NineCycleRows39.olean NineCycleRows39.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment39' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows38",
+        "command": "lean -j1 -s 65536 -o NineCycleRows38.olean NineCycleRows38.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment38' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows40",
+        "command": "lean -j1 -s 65536 -o NineCycleRows40.olean NineCycleRows40.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment40' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows41",
+        "command": "lean -j1 -s 65536 -o NineCycleRows41.olean NineCycleRows41.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment41' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows42",
+        "command": "lean -j1 -s 65536 -o NineCycleRows42.olean NineCycleRows42.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment42' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows44",
+        "command": "lean -j1 -s 65536 -o NineCycleRows44.olean NineCycleRows44.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment44' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows43",
+        "command": "lean -j1 -s 65536 -o NineCycleRows43.olean NineCycleRows43.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment43' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows45",
+        "command": "lean -j1 -s 65536 -o NineCycleRows45.olean NineCycleRows45.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment45' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows46",
+        "command": "lean -j1 -s 65536 -o NineCycleRows46.olean NineCycleRows46.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment46' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows48",
+        "command": "lean -j1 -s 65536 -o NineCycleRows48.olean NineCycleRows48.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment48' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows47",
+        "command": "lean -j1 -s 65536 -o NineCycleRows47.olean NineCycleRows47.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment47' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows50",
+        "command": "lean -j1 -s 65536 -o NineCycleRows50.olean NineCycleRows50.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment50' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows49",
+        "command": "lean -j1 -s 65536 -o NineCycleRows49.olean NineCycleRows49.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment49' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows51",
+        "command": "lean -j1 -s 65536 -o NineCycleRows51.olean NineCycleRows51.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment51' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows52",
+        "command": "lean -j1 -s 65536 -o NineCycleRows52.olean NineCycleRows52.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment52' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows53",
+        "command": "lean -j1 -s 65536 -o NineCycleRows53.olean NineCycleRows53.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment53' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows55",
+        "command": "lean -j1 -s 65536 -o NineCycleRows55.olean NineCycleRows55.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment55' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows54",
+        "command": "lean -j1 -s 65536 -o NineCycleRows54.olean NineCycleRows54.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment54' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows56",
+        "command": "lean -j1 -s 65536 -o NineCycleRows56.olean NineCycleRows56.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment56' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows57",
+        "command": "lean -j1 -s 65536 -o NineCycleRows57.olean NineCycleRows57.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment57' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows58",
+        "command": "lean -j1 -s 65536 -o NineCycleRows58.olean NineCycleRows58.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment58' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows59",
+        "command": "lean -j1 -s 65536 -o NineCycleRows59.olean NineCycleRows59.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment59' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows60",
+        "command": "lean -j1 -s 65536 -o NineCycleRows60.olean NineCycleRows60.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment60' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows61",
+        "command": "lean -j1 -s 65536 -o NineCycleRows61.olean NineCycleRows61.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment61' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows62",
+        "command": "lean -j1 -s 65536 -o NineCycleRows62.olean NineCycleRows62.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment62' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleRows63",
+        "command": "lean -j1 -s 65536 -o NineCycleRows63.olean NineCycleRows63.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.segment63' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCycleComplete",
+        "command": "lean -j1 -s 65536 -o NineCycleComplete.olean NineCycleComplete.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.NineCycleCover.all_nine_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    ]
+  },
+  "physical": {
+    "job": 147429474877,
+    "commands": 4,
+    "source_warnings": 2,
+    "warning_note": "NineCyclePhysical has two unused binder warnings. Its six obstruction declarations received only the allowed axioms.",
+    "modules": [
+      {
+        "module": "ReflectedSparseCore",
+        "command": "lean -j1 -s 65536 -o ReflectedSparseCore.olean ReflectedSparseCore.lean",
+        "exit": 0,
+        "stdout": ""
+      },
+      {
+        "module": "ReflectedGramCore",
+        "command": "lean -j1 -s 65536 -o ReflectedGramCore.olean ReflectedGramCore.lean",
+        "exit": 0,
+        "stdout": ""
+      },
+      {
+        "module": "PlanarGram",
+        "command": "lean -j1 -s 65536 -o PlanarGram.olean PlanarGram.lean",
+        "exit": 0,
+        "stdout": "'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "module": "NineCyclePhysical",
+        "command": "lean -j1 -s 65536 -o NineCyclePhysical.olean NineCyclePhysical.lean",
+        "exit": 0,
+        "stdout": "NineCyclePhysical.lean:29:39: warning: Variable name `nonzero` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _nonzero\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nNineCyclePhysical.lean:61:39: warning: Variable name `nonzero` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _nonzero\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'Erdos132.NineCyclePhysical.no_word_001121023401330' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCyclePhysical.no_word_001121033304404' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCyclePhysical.no_word_001120231323240' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCyclePhysical.no_word_001121033304414' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCyclePhysical.no_word_0011023342' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.NineCyclePhysical.no_word_0011012230' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    ]
+  },
+  "independent_gap_count": {
+    "trace_by_length": [
+      4,
+      10,
+      28,
+      82,
+      244,
+      730,
+      2188,
+      6562,
+      19684
+    ],
+    "admissible_words": 19684,
+    "rotation_classes": 2196,
+    "rotation_and_reverse_complement_classes": 1098,
+    "derivation": "For M[i,j] = [i <= j+1], tr(M^9) counts closed length-nine gap walks. Burnside gives (tr(M^9)+2 tr(M^3)+6 tr(M))/9 rotation classes. No reverse-complement symmetry fixes an odd-length four-symbol cycle, because its fixed position would satisfy g=3-g. Direct enumeration agrees."
+  },
+  "artifacts": [
+    {
+      "id": 16256065612,
+      "name": "w50-nine-cycle-complete-coverage",
+      "sha256": "db195fc0a725500d059c4b0c8a15fd9168a64b9f2137d162194e070f83272028",
+      "bytes": 1421258
+    },
+    {
+      "id": 16193931732,
+      "name": "w50-nine-cycle-physical-geometry",
+      "sha256": "e49220604f5682ece7559fddda504ea619798f960616ba8401fcbc789faa0e41",
+      "bytes": 4092698
+    }
+  ]
+}
