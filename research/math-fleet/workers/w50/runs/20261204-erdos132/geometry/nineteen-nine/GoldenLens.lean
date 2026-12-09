@@ -99,3 +99,8 @@ theorem opposite_caps (p q : Point) (py : 37/100<p.2) (qy : q.2 < -(37/100)) :
   linarith [sq_nonneg (p.1-q.1)]
 
 end Erdos132.GoldenLens
+
+#print axioms Erdos132.GoldenLens.lens_of_disks
+#print axioms Erdos132.GoldenLens.active_caps
+#print axioms Erdos132.GoldenLens.same_cap
+#print axioms Erdos132.GoldenLens.opposite_caps
