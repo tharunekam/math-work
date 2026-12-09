@@ -3,7 +3,7 @@
   "source_sha256": {
     "Force8191ListBalance.lean": "6eabb3b9580c11d3073e4394f4855b14fde21cca6497016137b2540ea5818fd1",
     "Force8191PortableFinal.lean": "80a5ddb205215ee2ca6589758155eac7c0bf9568809e33f0480bc100f97243ec",
-    "Audit.lean": "a544b5d148b02ad38b92f637f89cc0c0ff2820162e150c0687f0517b224f1790"
+    "PublicAudit.lean": "91217389c6717ac5496d148a2310d2edb11f234e84f7fe4c2bacf485fa3b4ae2"
   },
   "dependency_sha256": {
     "Force8191TerminalPowers": {
@@ -114,14 +114,50 @@
     },
     {
       "command": [
-        "leanchecker",
+        "/tmp/w47-sun-kernel/bin/leanchecker",
         "-v",
         "Force8191ListBalance"
       ],
-      "exit": -9,
-      "elapsed_seconds": 428.15,
-      "peak_rss_kib": 373496,
-      "output": ""
+      "exit": 0,
+      "peak_rss_kib": 418752,
+      "elapsed": 1.63,
+      "module": "Force8191ListBalance",
+      "target_parts": "full .olean, .olean.server, .olean.private",
+      "imports": "unmodified .olean, .olean.server and .olean.private parts from pinned dependencies",
+      "output": "replaying Force8191ListBalance\n"
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "-v",
+        "Force8191PortableFinal"
+      ],
+      "exit": 0,
+      "peak_rss_kib": 425428,
+      "elapsed": 1.32,
+      "module": "Force8191PortableFinal",
+      "target_parts": "full .olean, .olean.server, .olean.private",
+      "imports": "unmodified .olean, .olean.server and .olean.private parts from pinned dependencies",
+      "output": "replaying Force8191PortableFinal\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M850",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "/tmp/force8191-public-audit.lean"
+      ],
+      "exit": 0,
+      "source_sha256": "91217389c6717ac5496d148a2310d2edb11f234e84f7fe4c2bacf485fa3b4ae2",
+      "output": "'Force8191ListBalance.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191ListBalance.exponent_pos' depends on axioms: [propext, Quot.sound]\n'Force8191PortableFinal.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
-  ]
+  ],
+  "object_sha256": {
+    "Force8191ListBalance": "8d49a1f1a225569ac7289f439343b15f346aa476950c352f6789de83d67965e0",
+    "Force8191PortableFinal": "992e81abce65396c7aa5a857229db409315b2a3601cbfde374dec7ca9fde477b"
+  },
+  "scope": "8191 divides n from ordinary-prime and raw supplier hypotheses. Extraction from the registered H1 is separate.",
+  "status": "passed"
 }
