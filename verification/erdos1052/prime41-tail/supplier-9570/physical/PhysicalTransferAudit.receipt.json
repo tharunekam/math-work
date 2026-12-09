@@ -1,0 +1,37 @@
+{
+  "module": "PhysicalTransferAudit",
+  "source_sha256": "e0eeccee1d88eaa09da0635ce9865b8b7ea646a9ff58750176ed9c318daa1451",
+  "lean_path": "/workspace/scratch/b183712b4030/supplier9570/physical/hot:/dev/shm/physical-53791-original-9570:/dev/shm/w50-4331-init:/workspace/scratch/b183712b4030/supplier9570/physical:/workspace/scratch/b183712b4030/supplier9570/standard:/workspace/scratch/b183712b4030/supplier9570/alias:/workspace/scratch/b183712b4030/supplier9570/physical/alias-native:/workspace/scratch/b183712b4030/supplier9570/slice:/workspace/scratch/6f9bb6004939/fresh:/workspace/scratch/6f9bb6004939/owned",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "stages": [
+    {
+      "stage": "compile",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PhysicalTransferAudit.olean",
+        "PhysicalTransferAudit.lean"
+      ],
+      "rc": 0,
+      "seconds": 0.587,
+      "utc": "2026-12-09T01:39:44.657038+00:00",
+      "log": "@physical_numerical : \u2200 {actual : Nat} (w : PhysicalConditions actual),\n  List.filter (fun x => decide (x \u2264 10 ^ 9)) (smallPrimes primes actual ++ w.tail) \u2208 physicalPatterns\n@numerical_classification : \u2200 {actual : Nat},\n  Erdos1052.Support53791.Sub actual (2 ^ primes.length - 1) \u2192\n    SupplierLaws supplierData actual \u2192\n      PhysicalEuler primes actual \u2192 smallPrimes primes (actual &&& low) \u2208 physicalPatterns\n@nine_forced : \u2200 {actual p : Nat},\n  Erdos1052.Support53791.Sub actual (2 ^ primes.length - 1) \u2192\n    SupplierLaws supplierData actual \u2192\n      PhysicalEuler primes actual \u2192 p \u2208 forcedValues \u2192 p \u2208 smallPrimes primes (actual &&& low)\n'Erdos1052.Support53791.projection' depends on axioms: [propext, Quot.sound]\n'Erdos1052.Support53791.Instance.physical_numerical_of_rules' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.physical_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.numerical_classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.Support53791.Instance.nine_forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "stage": "kernel",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "PhysicalTransferAudit"
+      ],
+      "rc": 0,
+      "seconds": 6.889,
+      "utc": "2026-12-09T01:39:51.546141+00:00",
+      "log": "replaying PhysicalTransferAudit\n"
+    }
+  ],
+  "object_sha256": "36c274591a1f02c8508e17c04b02e893205804f70bb955519468d44f4ab3a2c6"
+}
