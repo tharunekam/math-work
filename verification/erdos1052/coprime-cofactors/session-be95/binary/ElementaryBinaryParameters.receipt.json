@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "ElementaryBinaryParameters.lean": "aa75ec498d6ddeca8d0914fe9547e42b089f36a6f02be6cf1350b912a50da0da",
+    "ElementaryBinaryParametersAudit.lean": "03a4892656451dd5b83997252f428b9c1dfbd3d1833a74fc17b8c85d8b79bed0"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.098,
+      "peak_rss_kib": 84044
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ElementaryBinaryParameters.olean",
+        "ElementaryBinaryParameters.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 32.607,
+      "peak_rss_kib": 181532
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "ElementaryBinaryParameters"
+      ],
+      "exit": 0,
+      "stdout": "replaying ElementaryBinaryParameters\n",
+      "stderr": "",
+      "seconds": 85.67,
+      "peak_rss_kib": 181532
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "ElementaryBinaryParametersAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ElementaryBinaryParameters.parameters' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.602,
+      "peak_rss_kib": 477240
+    }
+  ]
+}

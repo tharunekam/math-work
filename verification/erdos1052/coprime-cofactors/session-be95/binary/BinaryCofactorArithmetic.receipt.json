@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "BinaryCofactorArithmetic.lean": "25d06515a06977a42e4136e8ac62711c3057fcac8b9442ca98a7f72ab640b4b1",
+    "BinaryCofactorArithmeticAudit.lean": "c5b284f2de55b08759f0f5e6f176042b4c0115cdfe36d2925b44e71f80a4c71c"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.076,
+      "peak_rss_kib": 88008
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryCofactorArithmetic.olean",
+        "BinaryCofactorArithmetic.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.838,
+      "peak_rss_kib": 177940
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "BinaryCofactorArithmetic"
+      ],
+      "exit": 0,
+      "stdout": "replaying BinaryCofactorArithmetic\n",
+      "stderr": "",
+      "seconds": 50.373,
+      "peak_rss_kib": 177940
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "BinaryCofactorArithmeticAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ElementaryBinaryParameters.arbitrarily_large' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.243,
+      "peak_rss_kib": 476184
+    }
+  ]
+}

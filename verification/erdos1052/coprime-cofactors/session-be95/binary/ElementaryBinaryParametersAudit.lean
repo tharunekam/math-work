@@ -1,0 +1,2 @@
+import ElementaryBinaryParameters
+#print axioms ElementaryBinaryParameters.parameters

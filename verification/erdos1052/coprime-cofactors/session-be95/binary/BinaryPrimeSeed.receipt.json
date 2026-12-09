@@ -1,0 +1,61 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "BinaryPrimeSeed.lean": "7992b1db44f0b21dcc3be8046a3214ac278145a5c1348d4233a9f0cc1c431113",
+    "BinaryPrimeSeedAudit.lean": "9f0883c7e1d27f239a0591ef1fc74038700cb24bddfaf362c112b66969a15bb2"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.032,
+      "peak_rss_kib": 477240
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "BinaryPrimeSeed.olean",
+        "BinaryPrimeSeed.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.091,
+      "peak_rss_kib": 477240
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "BinaryPrimeSeed"
+      ],
+      "exit": 0,
+      "stdout": "replaying BinaryPrimeSeed\n",
+      "stderr": "",
+      "seconds": 49.517,
+      "peak_rss_kib": 477240
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "BinaryPrimeSeedAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'BinaryPrimeSeed.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.329,
+      "peak_rss_kib": 481996
+    }
+  ]
+}

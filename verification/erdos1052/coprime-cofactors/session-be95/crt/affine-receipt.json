@@ -1,0 +1,63 @@
+{
+  "session": "sess-20261209-0023-be95",
+  "source": {
+    "CofactorAffine.lean": "43309f529200303a2e4a2a8fd724c09a36b98a9043d5d3c0769478582b4166c1",
+    "CofactorAffineAudit.lean": "e07853f58d81dba4bc155f7f8580d795779603e4d1835388b4ba9e784eff0508",
+    "CofactorCRTAudit.lean": "8d2d5917df690669d0f5be6ad6a1ba1dd5f505da5bbb41cc6e6ecf4cf0941f6e",
+    "CofactorCRT.lean": "674cc798937a0c7252c7feb9a09b67006da2af934d4fc20306a1d63e9e31155b"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.222,
+      "peak_rss_kib": 88096
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorAffine.olean",
+        "CofactorAffine.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 34.824,
+      "peak_rss_kib": 172824
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/leanchecker",
+        "--verbose",
+        "CofactorAffine"
+      ],
+      "exit": 0,
+      "stdout": "replaying CofactorAffine\n",
+      "stderr": "",
+      "seconds": 21.053,
+      "peak_rss_kib": 176344
+    },
+    {
+      "command": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CofactorAffineAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'CofactorAffine.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CofactorAffine.arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.507,
+      "peak_rss_kib": 476316
+    }
+  ]
+}
