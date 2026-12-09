@@ -24,7 +24,7 @@ theorem odd_chart_domain {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (deg:P.nat
       have e:=congrArg QuadraticAlgebra.norm h
       rw [map_mul,QuadraticAlgebra.norm_zero] at e
       exact (mul_eq_zero.mp e).imp (nz a) (nz b) }
-  exact NoZeroDivisors.to_isDomain
+  exact NoZeroDivisors.to_isDomain B
 
 #print axioms odd_chart_domain
 end
