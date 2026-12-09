@@ -1,6 +1,6 @@
 'use strict';
 const {field}=require('./cyclotomic-pin-incidence.js');
-function linear(model,chart,mode){
+function linear(model,chart,mode,options={}){
  const h=model.torsion,K=field(h),{F,add,sub,mul,div,zero}=K,O=F(1),Z=F(0);
  const pow=[O];for(let j=1;j<h;j++)pow.push(mul(pow.at(-1),F(0,1)));
  const pin=[[Z,Z],...model.pins.map(([,k])=>[pow[k],pow[(h-k)%h]])],dist=(a,b)=>mul(sub(a[0],b[0]),sub(a[1],b[1]));
@@ -103,13 +103,20 @@ function linear(model,chart,mode){
   if(vals.size<=1)visit([...sel,j],tail.slice(k+1),vals.size?[...vals][0]:-1);
  }}
  visit([],rational.map((_,i)=>i),-1);
- const undetermined=generic.length-rational.length,highRequired=16-[14,11,14,12,14,13,13,13,13,13][mode];
+ const undetermined=generic.length-rational.length,highRequired=16-(options.shallowBound??[14,11,14,12,14,13,13,13,13,13][mode]);
  const cut=best+undetermined<highRequired,walls=new Map();
  if(cut&&generic.length>=highRequired)for(let j=0;j<hues.length;j++)for(let i=0;i<j;i++){
   const d=mon(minus(hues[i],hues[j]));if(d.length>1)walls.set(key(d),d);
  }
+ const constantWalls=new Map();
+ if(options.paletteConstants)for(const f of options.paletteConstants)for(const g of H0.slice(3)){
+  let form=[];if(f.length===2)form=plus(sc(f[0],J0),sc(f[1],g));
+  else form=psum(sc(f[0],square(J0)),sc(f[1],times(J0,g)),sc(f[2],square(g)));
+  if(!form.length)throw Error('a purportedly fresh spoke is constant on the chart');
+  const z=mon(form);if(z.length>1)constantWalls.set(key(z),z);
+ }
  return {model:mode,chart,seedWord:tags,counts,generic,genericRational:rational.map(x=>x.word),
   highRequired,genericCompatible:best,undetermined,isolatedByHighStars:cut,
-  distinctLinearCarriers:quad.size,quadratics:[...quad.values()],genericWalls:[...walls.values()]};
+  distinctLinearCarriers:quad.size,quadratics:[...quad.values()],genericWalls:[...walls.values()],...(options.paletteConstants?{constantWalls:[...constantWalls.values()]}:{})};
 }
 module.exports={linear};
