@@ -55,14 +55,11 @@ theorem signed_radical {b Δ : ℝ} (hb : b^2 = Δ) :
 /-- A nonzero displacement has positive axial squared norm. -/
 theorem norm_pos {u v : ℝ} (different : u ≠ 0 ∨ v ≠ 0) : 0 < q u v := by
   have id : 4*q u v = (2*u+v)^2 + 3*v^2 := by unfold q; ring
-  by_contra! h
-  have h₁ : v^2 = 0 := by nlinarith only [id,h,sq_nonneg (2*u+v),sq_nonneg v]
-  have hv : v = 0 := by simpa using h₁
-  subst v
-  simp [q] at h
-  rcases different with hu | hv
-  · exact (sq_pos_of_ne_zero hu).not_ge h
-  · exact hv rfl
+  by_cases hv : v = 0
+  · subst v
+    have hu : u ≠ 0 := different.resolve_right (by simp)
+    simpa [q] using (sq_pos_of_ne_zero hu)
+  · nlinarith only [id, sq_nonneg (2*u+v), sq_pos_of_ne_zero hv]
 
 #print axioms three_equal_or_two_outside
 #print axioms circle_coordinates
