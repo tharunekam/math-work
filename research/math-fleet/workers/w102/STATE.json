@@ -4,7 +4,7 @@
   "active_target": "mo-460505",
   "run_id": "w102-geometry-continuation",
   "branch": "research/math-fleet/w102",
-  "operations_generation": 5,
+  "operations_generation": 20,
   "predecessor": {
     "commit": "e7527f9a7b4f39be776c1dd2652918777c7aaa06",
     "path": "research/lefttosolve/mo-460505/STATE.json"
@@ -69,9 +69,19 @@
       "commit": "a852315280262cb2c6b78527502c77fbd6be271a",
       "path": "research/lefttosolve/mo-460505/w102/constructions/NO-WEIGHT-38-TANGENT-MARGINALS.md",
       "scope": "All regular F3^7 translation witnesses at (2187,3,27): four-space W<=37, third generalized Hamming weight >=71. Tangent affine marginals imply h<=9-3M+T for each exterior slice of a putative W=38 solid. Two exact exhaustive programs agree on 21 weighted histograms, M<=6 and 2h<=3(6-M), contradicting 15 crossing hosts over 13 slices with sum M=70. Conditional mathematical theorem, not Lean-checked."
+    },
+    "weight_37_solid_ovoid": {
+      "commit": "b12a4bd7e878bdc394c2650b41ca72989d6c6306",
+      "path": "research/lefttosolve/mo-460505/w102/constructions/WEIGHT-37-SOLID-OVOID.md",
+      "scope": "Every W=37 solid has ten shorts, all with positive weight, and every contained three-space has W<=31. Two exact C++ enumerations agree on 1,770 normalized caps of sizes 7..10, none of 1,746 caps of sizes 7..9 admits a fourteen-line footprint packing. All ten-cap rows positive only as local packings. Conditional mathematical theorem, not Lean-checked."
+    },
+    "weight_37_all_short_meeting_excluded": {
+      "commit": "f205f47637062db32c6cc366897e03c4fb5f2ad0",
+      "path": "research/lefttosolve/mo-460505/w102/constructions/WEIGHT-37-NO-TWO-TANGENT-HOSTS.md",
+      "scope": "W=37 solid must have at least one host with no internal short. Corrected affine tangent marginals exclude b=14,c=95,d=0 with twelve secants and two tangent crossing hosts. Independent weight-ten census agrees on all support and weighted histogram counts, max T=15; summing 2(h-p)<=3(6-M) yields 24<=21. Conditional mathematical theorem, not Lean-checked."
     }
   },
-  "next": "Pursue asymmetric weighted-cap lane: weight-38 solids now excluded, strengthen restrictions for weight-37 four-spaces or independent construction. Respect active constructive reservations; no excluded sample-323 3/1392 descendant should be reopened. Pursue the asymmetric weighted-cap lane using the new saturated-solid exterior constraints; investigate global weight-38 feasibility or strong bounds on five-space sections without a saturated solid. Do not repeat closed 3/1392 subtree or active/queued continuation and projection lanes. Respect existing guarded renewal and W124 ownership; registered root remains open.",
+  "next": "Asymmetric weighted-cap lane: W=37 requires a ten-cap with all weights positive; all-short-meeting case is excluded. Remaining b=14 types (p,q)=(0,0),(1,0),(0,1) have one or two hosts with no internal short; b=15,d=3 has three disjoint hosts. Strengthen exterior capacity and marginal inequalities for exceptional hosts, or pursue independent unrestricted construction. Respect active constructive reservations and W124; never reopen closed 3/1392 subtree.",
   "checked_sublemmas": "https://github.com/tharunekam/math-work/actions/runs/47487817459",
   "site": {
     "target": "mo-460505",
@@ -509,27 +519,38 @@
     "status": "EXCLUDED; all descendants retired per released reservation; do not revisit 135,1177,1178,2353,2354",
     "observed_constructive_successor": {
       "run_id": 48030077918,
-      "status": "queued"
+      "status": "queued",
+      "admit": "success",
+      "wave_1": "queued"
     },
     "original_census": {
       "run_id": 47505631486,
       "status": "completed",
       "conclusion": "success",
       "scope": "First-host interval census (not complete geometry); all ten other sample orbits exhausted at that cutoff, 323 separately pinned."
+    },
+    "native_projection": {
+      "run_id": 47801424808,
+      "successful_jobs": 4,
+      "queued_jobs": 2
     }
   },
   "latest_registry_observation": {
     "branch": "agent-operations",
-    "blob": "5dbde4d4359ccb86b1879f79f2d4821d73ba29ac",
+    "blob": "137075fade9e5f6189a6e03c96bdcda6c265f15d",
     "run_id": "w102-geometry-continuation",
-    "generation": 19,
-    "expires_at": "2026-12-09T04:37:56.326758Z",
+    "generation": 20,
+    "expires_at": "2026-12-09T11:55:41.856736Z",
     "checkpoint": {
-      "commit": "989bd4b2fab259f20c34c0b975f075d52412459f",
-      "path": "research/lefttosolve/mo-460505/w102/constructions/ORDER-THREE-RANK-ONE-EXCLUSION.md"
+      "commit": "14cf1df3d0d42fc4b2563c63f81c3977e622d634",
+      "path": "research/lefttosolve/mo-460505/w102/constructions/order3-rank-two/NO-TWO-DISTINCT-LABEL-TRIPLE-PACKS.md"
     },
-    "existing_guarded_renewal": 48219961769,
-    "renewal_status": "queued",
-    "note": "Expired matching record observed again; existing guarded renewal remains queued, no competing renewal. Observation only; this worker-state file does not renew central ownership."
+    "completed_guarded_renewal": 48219961769,
+    "verified_claim_commit": "3906bb47d3b02da9302e072713b5b92885e55ad2",
+    "verified_heartbeat_commit": "a2605165c71682e3aad988b211da5333e4c33e08",
+    "new_guarded_renewal": 48289445310,
+    "new_guarded_renewal_status": "queued",
+    "new_guarded_checkpoint": "b12a4bd7e878bdc394c2650b41ca72989d6c6306",
+    "note": "Generation 20 reacquired and heartbeat read back from official planner's successful log and central contents. Newly queued renewal pinned to first theorem of this run; later mathematical checkpoint f205f476 is durably published but no second competing renewal launched."
   }
 }
