@@ -33,7 +33,7 @@ theorem bounded_wait (H L N : ℕ) :
   let P := primorial (H+L+2)
   let a := N/P + 1
   have hp : 0 < P := primorial_pos _
-  have ha : 0 < a := by dsimp [a]; omega
+  have ha : 0 < a := Nat.zero_lt_succ (N/P)
   have decomposition := Nat.mod_add_div N P
   have remlt := Nat.mod_lt N hp
   have periodBound : P ≤ 4^(H+L+2) := primorial_le_four_pow _
@@ -66,7 +66,7 @@ theorem logarithmic_blocks (K : ℕ) :
   · have hP : P ≤ 4^(K+K+2) := primorial_le_four_pow _
     have hK := le_four_pow (K+K+2)
     have hpow : 2^(4*K+5) = 4^(K+K+2)*2 := by
-      rw [show 4*K+5 = 2*(K+K+2)+1 by omega, pow_succ, pow_mul] <;> rfl
+      rw [show 4*K+5 = 2*(K+K+2)+1 by omega, pow_succ, pow_mul]
     rw [hpow]
     omega
   · intro p i t hp hsum
