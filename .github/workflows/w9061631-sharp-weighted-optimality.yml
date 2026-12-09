@@ -1,0 +1,82 @@
+name: Kernel-check both exact weighted-denominator minima and every Lucas primality node
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - 'research/math-fleet/workers/w9061631/research/nested-first-through-1e17/sharp-lower/**'
+      - '.github/workflows/w9061631-sharp-weighted-optimality.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-first-through-1e17/sharp-lower/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install authenticated native Linux Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          timeout --version
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Replay all primality nodes and both exact lower bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$PWD"
+          src="$repo/worker/research/math-fleet/workers/w9061631/research/nested-first-through-1e17/sharp-lower"
+          echo "$GITHUB_SHA" > evidence/worker-commit.txt
+          sha256sum "$src"/*.lean > evidence/source.sha256
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          for module in ModularPowerBits SharpLowerCore SharpPrimes00 SharpPrimes01 SharpPrimes02 SharpPrimes03 SharpPrimes04 SharpPrimes05 SharpPrimes SharpLower; do
+            cp "$src/$module.lean" "$module.lean"
+            printf 'lake env lean -DwarningAsError=true -o .lake/build/lib/lean/%s.olean %s.lean\n' "$module" "$module" | tee -a "$repo/evidence/commands.txt"
+            set +e
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "$repo/evidence/$module.log" 2>&1
+            rc=$?
+            set -e
+            sed -n '1,100p' "$repo/evidence/$module.log"
+            echo "$module $rc" | tee -a "$repo/evidence/status.txt"
+            if [[ "$rc" != 0 ]]; then exit "$rc"; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-sharp-weighted-minima-${{ github.run_id }}
+          retention-days: 30
+          path: evidence/
