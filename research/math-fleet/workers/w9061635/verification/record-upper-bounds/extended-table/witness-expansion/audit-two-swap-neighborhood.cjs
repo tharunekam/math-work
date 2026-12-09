@@ -60,6 +60,9 @@ function auditNeighborhood(plan, rows) {
   const upper=BigInt(plan.upper),cap=(upper-1n)*upper;
   requireCondition(String(cap)===plan.exclusive_pronic_cap,"pronic search cap differs");
   const extraStart=plan.base_prime_count;
+  const closedPosition=plan.closed_through_prime===undefined
+    ? extraStart-1 : primes.indexOf(plan.closed_through_prime);
+  requireCondition(closedPosition>=extraStart-1,"invalid closed prime interval");
   const excluded=plan.first_excluded_extra_prime.prime;
   const excludedPosition=primes.indexOf(excluded);
   requireCondition(excludedPosition>=extraStart,"invalid first excluded extra prime");
@@ -78,7 +81,15 @@ function auditNeighborhood(plan, rows) {
     requireCondition(Number.isSafeInteger(index) && index>=0 && index<expectedExtras.length &&
       !observed.has(index),"invalid or duplicate extra-prime index");
     observed.add(index);
-    const prime=expectedExtras[index],position=primes.indexOf(prime);
+    const prime=expectedExtras[index],position=Math.max(primes.indexOf(prime),closedPosition);
+    requireCondition(row.closed_through_prime===plan.closed_through_prime,
+      "row closed prime interval differs");
+    requireCondition(row.initialCount===position+1 && row.fixedCount===plan.base_selected_count+1 &&
+      row.totalFamilies===families.total && row.catalog_total===families.total,
+      "row family catalog differs");
+    requireCondition(sameNumbers(row.requiredPrimes,[2,prime]) &&
+      sameNumbers(row.excludedPrimes,primes.slice(extraStart,position+1).filter(value=>value!==prime)),
+      "row required or excluded prime set differs");
     requireCondition(row.level===plan.record_index &&
       row.base_prime_count===plan.base_prime_count &&
       row.base_selected_count===plan.base_selected_count,"row parameters differ from the plan");
