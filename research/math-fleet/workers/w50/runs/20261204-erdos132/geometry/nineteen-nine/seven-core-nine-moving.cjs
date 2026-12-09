@@ -3,8 +3,18 @@ const {anchor,observerRows}=require('./moving-spectrum-slices.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {fullOld}=require('./seven-core-exchange-eight-fields.cjs');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
+const {E6,resolver}=require('./seven-core-transversal-index.cjs');
 
-function movingNine(pattern,first=0,last=7) {
+// A seven-set with at most six colors must be in the moving catalogue once
+// the separate rigid nine-point bound has been applied. Undefined data keeps
+// the unrestricted search for replaying the earlier overestimates.
+function allowedSeven(A,pins,V,book){
+  let mask=0;const raw=E6.map(([i,j])=>A[pins[i]][pins[j]]);
+  for(const k of raw)mask|=1<<k;for(const k of V)mask|=1<<k;
+  return mask===127||book.accepts(raw,V);
+}
+
+function movingNine(pattern,first=0,last=7,small=null) {
   const w=Array.from(pattern,Number),state=anchor(w,7),A=state.A;
   if(A.length!==7||state.q!==7||state.cell.coeff.length!==7)throw Error('full seven-rank ambient core required');
   const original=new Set(w),order=[0];
@@ -19,11 +29,19 @@ function movingNine(pattern,first=0,last=7) {
   }
   const r={word:w.join(''),first,last,order,base:[state.cell.source,state.cell.target],paletteVariables:7,
     finite:[],generic:[],nodes:Array(8).fill(0),leaves:{}};
-  const evalSlice=classifier(state.cell,w,null,r,rec=>fullOld(w,rec,null,9));
+  const book=small?resolver(small):null;
+  if(book)r.sevenCoreRestriction='X64 after the 1724 finite nine-word checks';
+  const evalSlice=classifier(state.cell,w,small,r,rec=>fullOld(w,rec,small,9));
   const spokes=[],count=Array(7).fill(0);
   function leaf(k){r.leaves[k]=(r.leaves[k]||0)+1;}
   function visit(h){
     r.nodes[h]++;
+    if(book&&h>=6){
+      for(let omit=0;omit<(h===6?1:7);omit++){
+        const selected=Array.from({length:h},(_,k)=>k).filter(k=>h===6||k!==omit);
+        if(!allowedSeven(A,selected.map(k=>order[k]),selected.map(k=>spokes[k]),book)){leaf('covered-by-rigid-nine');return;}
+      }
+    }
     let missing=0;for(let j=0;j<7;j++)if(!original.has(j)&&!count[j])missing++;
     if(missing>7-h){leaf('eight-site-palette');return;}
     if(h>=3){
@@ -38,7 +56,8 @@ function movingNine(pattern,first=0,last=7) {
   }
   visit(0);return r;
 }
-function joinTwo(pattern,records){
+function joinTwo(pattern,records,small=null){
+  const book=small?resolver(small):null;
   const A=Array.from({length:7},()=>Array(7).fill(-1));let k=0;
   for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)A[i][j]=A[j][i]=Number(pattern[k++]);
   const profiles=[...new Set(records.flatMap(r=>r.generic))].map(s=>Array.from(s,Number)),words=new Set();let assignments=0;
@@ -47,6 +66,10 @@ function joinTwo(pattern,records){
     D.push([...u,-1,c],[...v,c,-1]);const count=Array(7).fill(0),deg=D.map(()=>Array(7).fill(0)),word=[];
     for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const t=D[i][j];count[t]++;deg[i][t]++;deg[j][t]++;word.push(t);}
     if(deg.some(r=>r.some((v,c)=>v===count[c])))continue;
+    if(book){let ok=true;for(let i=0;i<9&&ok;i++)for(let j=i+1;j<9&&ok;j++){
+      const t=Array.from({length:9},(_,k)=>k).filter(k=>k!==i&&k!==j),pins=t.slice(0,6),v=t[6];
+      if(!allowedSeven(D,pins,pins.map(k=>D[k][v]),book))ok=false;
+    }if(!ok)continue;}
     words.add(canonicalMetric(word,9));
   }
   return {profiles:profiles.length,assignments,words:[...words]};
