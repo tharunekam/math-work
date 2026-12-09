@@ -25,14 +25,14 @@
   },
   "remaining": "Prove MathFleet.W58.EmptySquare.CofinalSparseWitnesses. Its equivalence with type_of% @Erdos86.erdos_86 passed the canonical checker. The research draft has exactly one remaining sorry.",
   "execution": {
-    "status": "RUNNING",
+    "status": "HANDOFF",
     "timestamp": "2026-12-09T22:36:10Z",
-    "active_writer": true,
+    "active_writer": false,
     "worker_branch": "research/math-fleet/w58",
     "recovery_task_id": "Automation_8bb010764c4c8191aaf8f00053d2bae8",
     "recovery_schedule": "hourly, substantive research only",
-    "verified_checkpoint": "76fad5da324d998be26169260db7cd38f53bf5ba",
-    "resume_from": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T1936Z-component-deletion-handoff.json",
+    "verified_checkpoint": "66140d94207aa2e6f4317be87b872930aff528df",
+    "resume_from": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T2236Z-phase-gap-handoff.json",
     "next_obligation": "Unrestricted CofinalSparseWitnesses; fixed positive vacancy-price bound remains open.",
     "next_research": "Check pinned phase-gap replay, derive restrictions on label gaps at near-extremal rather than row-optimal graphs; unrestricted price bound remains open.",
     "acquisition": "Recovered expired generation sixteen by guarded registry CAS with exact Git blob validation; specialized claim logic, not full Python planner execution.",
@@ -45,7 +45,14 @@
       "scope": "exact macroscopic fixed-mask phase restriction gap and arbitrary-mask optimum"
     },
     "pending_receipt": {
-      "status": "staging needed",
+      "kind": "exact replay",
+      "run_id": 48423203940,
+      "job_id": 148729738777,
+      "stage": "7c64b2d61d435c3f083401244012940c09aeaa2b",
+      "source_blob": "7945e0b121d64d446067c7867b1bd5cb38597c3f",
+      "expected_blob": "bc1a91de4eca998f5cfc8f41359b94dc55f77b91",
+      "workflow_blob": "550e50d3845152cc7a92dbae66d12ab3f9751291",
+      "status": "queued",
       "root_verified": false
     },
     "registry_heartbeat": "33614c92ede4c9359ce821ab989e275ad5caf6f0",
@@ -712,14 +719,26 @@
         "root_verified": false
       },
       "48388766478": {
-        "stage": "56fcfe715557b31e011ff59f1b5d0b5f6dc10b89",
-        "branch": "verify/w58-support-window-20261208",
-        "source_blob": "b9e320e1f3d6e23e454dc6afbbb39157593fba8d",
-        "expected_blob": "ef3559b01c0406098f30a174423a3a9651d06241",
-        "workflow_blob": "a5d10289a2112f0f1a4e37e56ed32c212583a6ca",
+        "kind": "exact replay",
         "run_id": 48388766478,
-        "status": "queued",
-        "root_verified": false
+        "job_id": 148606417914,
+        "stage": "56fcfe715557b31e011ff59f1b5d0b5f6dc10b89",
+        "status": "completed",
+        "conclusion": "success",
+        "report": {
+          "commit": "56fcfe715557b31e011ff59f1b5d0b5f6dc10b89",
+          "run_id": "48388766478",
+          "source_sha256": "01fd26c825402bdb97186b1e82d1be7a274286f914d31f6fbc8266c56d4c91f0",
+          "actual_sha256": "8c59f7740d9c43486430bce0882a06f7df60cc5ecd8e54670d74d8941b765091",
+          "expected_sha256": "8c59f7740d9c43486430bce0882a06f7df60cc5ecd8e54670d74d8941b765091",
+          "exit_status": 0,
+          "stdout_matches": true,
+          "root_verified": false
+        },
+        "raw_log": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48388766478-job.log",
+        "root_verified": false,
+        "limitations": "Decoded actual job log archived. Artifact ZIP and independent SHA-256 audit not obtained.",
+        "receipt": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/48388766478-recovered-20261209.json"
       },
       "48400164038": {
         "kind": "exact replay",
@@ -749,6 +768,29 @@
         "raw_log": "48400164038-job.log",
         "limitations": "Decoded actual job log and reported artifact metadata; artifact ZIP not downloaded, SHA-256 not independently recomputed.",
         "root_verified": false
+      },
+      "48423203940": {
+        "kind": "exact replay",
+        "run_id": 48423203940,
+        "job_id": 148729738777,
+        "stage": "7c64b2d61d435c3f083401244012940c09aeaa2b",
+        "source_blob": "7945e0b121d64d446067c7867b1bd5cb38597c3f",
+        "expected_blob": "bc1a91de4eca998f5cfc8f41359b94dc55f77b91",
+        "workflow_blob": "550e50d3845152cc7a92dbae66d12ab3f9751291",
+        "status": "queued",
+        "root_verified": false
+      },
+      "48423878498": {
+        "kind": "Lean",
+        "run_id": 48423878498,
+        "stage": "a8bd276a0d5f76b87de69483eac8a343e58ddaf2",
+        "source": "research/math-fleet/workers/w58/bridges/HorizontalConflictRepair.lean",
+        "source_blob": "9cc9b71837d43049e79dab76dc61e225c8eabe1c",
+        "harness_blob": "dabadf1810e430f0a683c9444d84f2073a8ea5e1",
+        "workflow_blob": "17df4048c0b503bc2edf5c3a01711d53a36388de",
+        "status": "queued",
+        "modules": 4,
+        "root_verified": false
       }
     },
     "registry_planner": {
@@ -759,28 +801,19 @@
     },
     "latest_formal_candidate": {
       "kind": "Lean",
-      "stage": "23649eeff266a68ec9b75b6ffa68ddb2cd3936c8",
-      "branch": "verify/w58-portable-kernel-20261206",
-      "source_blob": "997128856f4850105ce9e9f48b3ec50a32a99a8f",
-      "harness_blob": "af4555eb0ee543f40e6ca87dcfa808dac7615426",
-      "workflow_blob": "40fa22c6fad92cd5165d586527a4418026ec34ef",
-      "run_id": 48328783203,
-      "job_id": 148391134197,
+      "run_id": 48423878498,
+      "stage": "a8bd276a0d5f76b87de69483eac8a343e58ddaf2",
+      "source": "research/math-fleet/workers/w58/bridges/HorizontalConflictRepair.lean",
+      "source_blob": "9cc9b71837d43049e79dab76dc61e225c8eabe1c",
+      "harness_blob": "dabadf1810e430f0a683c9444d84f2073a8ea5e1",
+      "workflow_blob": "17df4048c0b503bc2edf5c3a01711d53a36388de",
       "status": "queued",
-      "conclusion": null,
-      "jobs": [
-        {
-          "id": 148391134197,
-          "status": "queued",
-          "conclusion": null
-        }
-      ],
-      "modules": 5,
+      "modules": 4,
       "root_verified": false
     },
-    "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T1547Z-priced-short-flow-handoff.json",
+    "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T2236Z-phase-gap-handoff.json",
     "previous_execution_token": "w58-recovery-20261209t1536z",
-    "checkpoint_commit": "10972646f44fc8d9d69c04387455bde581869a18",
+    "checkpoint_commit": "66140d94207aa2e6f4317be87b872930aff528df",
     "predecessor_token": "w58-recovery-20261209t0026z",
     "worker_prior_sha": "b4efff5eb354940cad5cda10c0edd63e83d7faca",
     "last_progress_at": "2026-12-09T15:47:32Z",
@@ -921,7 +954,7 @@
         "raw": "574ecc0d46c8e66b6391e7f993e1d9639d3bdc9f"
       }
     },
-    "execution_token": "w58-recovery-20261209t2036z",
+    "execution_token": "w58-recovery-20261209t2236z",
     "recovered_diagnostic": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/47712777177-recovered.json",
     "latest_repair": {
       "source": "research/math-fleet/workers/w58/no_two/VacancySymmetricBudget.lean",
@@ -931,7 +964,7 @@
       "status": "VacancySymmetricBudget source accepted at exact pin in 47942072660; four further direct repairs pending pinned compilation",
       "verified_run": 47942072660
     },
-    "owner_token": "w58-recovery-20261209t2036z",
+    "owner_token": "w58-recovery-20261209t2236z",
     "latest_repair_receipt": {
       "run_id": 48133135187,
       "job_id": 147714379018,
@@ -3486,37 +3519,18 @@
     "audited_declarations": 10
   },
   "latest_formal_candidate": {
-    "run_id": 48142597808,
-    "job_id": 147748013633,
-    "stage": "f23feeb3f24c85014809190b71947cda311e5db4",
-    "branch": "verify/w58-portable-kernel-20261206",
-    "harness": "cc2a6f8e4950f1d9947ae52fb97bbda9aa71fdc5",
+    "kind": "Lean",
+    "run_id": 48423878498,
+    "stage": "a8bd276a0d5f76b87de69483eac8a343e58ddaf2",
+    "source": "research/math-fleet/workers/w58/bridges/HorizontalConflictRepair.lean",
+    "source_blob": "9cc9b71837d43049e79dab76dc61e225c8eabe1c",
+    "harness_blob": "dabadf1810e430f0a683c9444d84f2073a8ea5e1",
+    "workflow_blob": "17df4048c0b503bc2edf5c3a01711d53a36388de",
     "status": "queued",
-    "conclusion": null,
-    "modules": 11,
-    "pins": {
-      "research/math-fleet/workers/w58/helpers/RowContraction.lean": "0db76d10e2bcc782343e53e7962dbf16959e2926",
-      "research/math-fleet/workers/w58/helpers/MultilinearRounding.lean": "f5fff3b47f450772151399681558952f113cdbd6",
-      "research/math-fleet/workers/w58/bridges/EmptySquare.lean": "67d86a8587ae324c9c27cb26c3ad6b111e5ba5eb",
-      "research/math-fleet/workers/w58/bridges/AlternatingLayers.lean": "e206231c370da726418e5169363300e783fc5347",
-      "research/math-fleet/workers/w58/bridges/RowReplacement.lean": "337038544bccea1c173294cef1eaf6f1e6645520",
-      "research/math-fleet/workers/w58/bridges/RowReplacementEdges.lean": "5a0098d64bba7e7834962e74f8f40e3db00d702a",
-      "research/math-fleet/workers/w58/bridges/VacancyPrice.lean": "8fbad325e0d3f4a061e69c73b9b99d524c57c18b",
-      "research/math-fleet/workers/w58/bridges/ReplacementVacancies.lean": "51f1157124e74d61724ab56e104a8e1767db31f5",
-      "research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean": "eb1815b3ffce5483126140004911665a0438d726",
-      "research/math-fleet/workers/w58/bridges/ReplacementBound.lean": "abe7a6bdbdfa608c2e1db46002047ae136fa069b",
-      "research/math-fleet/workers/w58/bridges/MarkedReplacement.lean": "1ca16e42d0b853ed8bf3a8890a85d6e250465e2f",
-      "research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.js": "412c8dafcbcacff7d29bbfe35b288d7c58efc0e9",
-      "research/lefttosolve/Erdos86.erdos_86/continuations/w58/face_ratio_stationarity_replay.json": "bf79c87acc12c2a8f2eef14f3c7dbe45d4533593"
-    },
-    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "toolchain": "leanprover/lean4:v4.33.1",
-    "scope": "canonical marked replacement and exact rational face-stationarity replay",
-    "root_verified": false,
-    "observed_at": "2026-12-08T19:33:00Z"
+    "modules": 4,
+    "root_verified": false
   },
-  "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261208T1933Z-face-ratio-handoff.json",
+  "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261209T2236Z-phase-gap-handoff.json",
   "recovered_kernel_and_handoff": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261208T1842Z-recovered-kernel-and-repair-handoff.json",
   "prospective_kernel_modules": [
     {
