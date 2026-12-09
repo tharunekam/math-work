@@ -1,0 +1,63 @@
+"""Compile each independent W50 real-plane companion against the same pinned Mathlib."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
+destination.mkdir(parents=True, exist_ok=True)
+modules = {
+    "certificates/ten-core-nine/TwoCircleRecovery.lean": ["three_equal_or_two_outside", "circle_coordinates", "signed_radical", "norm_pos"],
+    "certificates/eight-core-nine/AxialObservers.lean": ["four_spoke_moment", "fourth_spoke_equation", "at_most_two_fourth_spokes", "at_most_two", "line_sum"],
+    "certificates/eight-core-nine/InducedPalette.lean": ["sixteen_of_eleven", "eleven_at_nineteen", "sixteen_at_nineteen", "outside_palette", "cover_lower", "eight_at_nineteen", "twelve_at_nineteen"],
+    "geometry/nineteen-nine/CycleTurns.lean": ["turn_not_cube", "mixed_turns_impossible"],
+    "geometry/nineteen-nine/DoubleNormalGap.lean": ["strict_above_gap", "diameter_witness", "equality_right_triangle"],
+}
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git_head(path):
+    return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+
+manifest = formal / "lake-manifest.json"
+assert digest(manifest) == "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+assert git_head(formal) == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+assert git_head(packet) == os.environ["GITHUB_SHA"]
+pins = {p["name"]: p["rev"] for p in json.loads(manifest.read_text())["packages"]}
+for name, rev in pins.items():
+    assert git_head(formal / ".lake" / "packages" / name) == rev
+version = subprocess.check_output(["lean", "--version"], encoding="utf-8").strip()
+assert "4.33.1" in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+receipt = {"worker_commit": git_head(packet), "formal_commit": git_head(formal), "pins": pins,
+           "lean_version": version, "run_id": os.environ["GITHUB_RUN_ID"], "modules": {}}
+for rel, proofs in modules.items():
+    source = packet / rel
+    local = formal / source.name
+    shutil.copyfile(source, local)
+    obj = destination / (source.stem + ".olean")
+    cmd = ["lake", "env", "lean", "-DwarningAsError=true", "-o", str(obj), source.name]
+    check = subprocess.run(cmd, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    output = check.stdout.decode("utf-8", errors="replace")
+    (destination / (source.stem + ".log")).write_bytes(check.stdout)
+    print(" ".join(cmd), flush=True)
+    print(output, flush=True)
+    groups = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output)
+    found = {a.strip() for g in groups for a in g.split(",") if a.strip()}
+    expected = ["Erdos132." + source.stem + "." + proof for proof in proofs]
+    passed = (check.returncode == 0 and obj.is_file() and found <= allowed
+              and "sorryAx" not in output and all(name in output for name in expected))
+    receipt["modules"][source.stem] = {"source": rel, "sha256": digest(local), "command": cmd,
+        "exit_status": check.returncode, "declarations": expected, "axioms": sorted(found),
+        "object_sha256": digest(obj) if obj.is_file() else None, "passed": passed}
+    (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+sys.exit(0 if all(m["passed"] for m in receipt["modules"].values()) else 1)
