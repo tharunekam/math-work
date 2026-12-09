@@ -8,6 +8,7 @@ low=runpy.run_path(str(home.parent/'center-four-rim'/'six-marked-sample.py'))
 Klass=runpy.run_path(str(home.parent/'center-four-rim'/'one-relation-trial.py'))['R']
 R=low['R'];zero=R.constant(0)
 def grade(S,phi,p,ev):
+    zero=S[0][0]-S[0][0]
     red=lambda a:a%phi
     K=Klass(p);P=[(ev(a),ev(b)) for a,b in S]
     pairs=list(combinations(range(5),2));old=[]
