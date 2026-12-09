@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-09T14:33:25.751Z",
+  "timestamp": "2026-12-09T18:12:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -205,19 +205,20 @@
       "commit": "feab39a607025eb65b9339beb2d20f496dd31d44",
       "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/w02-geometric-kernels/W02GeometricAssembly.receipt"
     },
-    "expires_at": "2026-12-09T05:40:37.851934Z",
-    "generation": 10,
+    "expires_at": "2026-12-09T19:40:40.634062Z",
+    "generation": 11,
     "opened_at": "2026-12-03T23:06:09Z",
     "phase": "work",
     "run_id": "green17-h4-cont-3a5d",
-    "status_note": "Canonical agent-operations CONTROL.json read at blob e217ba823cfa2ee44b1992192d75837e488a6ba6: same run generation 10 expired 2026-12-09T05:40:37.851934Z, checkpoint unchanged. Original planner workflow 48243745719 job 148096967251 observed queued; no duplicate renewal.",
+    "status_note": "Original planner workflow 48243745719/job 148096967251 completed success. Runner log confirms generation 11 heartbeat accepted and read back; expiry 2026-12-09T19:40:40.634062Z; checkpoint 4618a2fb6a29b8245138805eda8f890548a6e911:.../verification/composition/v35-exact-complement-audit.json. Agent-operations branch updated to 385c99d4e311f86179f1ff1e644e7021b676fa63.",
     "renewal_workflow_commit": "5a964ddf4c5bb6778636568aa5fd380a9ae1d3f6",
     "renewal_workflows_observed": [
       {
         "id": 48243745719,
-        "status": "queued",
-        "conclusion": null,
-        "name": "W117 original planner heartbeat from V35 verified numerical checkpoint"
+        "status": "completed",
+        "conclusion": "success",
+        "job": 148096967251,
+        "event": "push"
       }
     ]
   },
@@ -2759,62 +2760,29 @@
     "note": "Fresh committed-byte strict ordered-RUP replay of V34-V42 succeeded against exact original CNF and cached V33 premises. V33 underlying proof tapes were not freshly replayed."
   },
   "latest_automation_audit": {
-    "observed_at": "2026-12-09T17:25:00Z",
-    "branch_head": "8cc5986acb71291fc670e05094fbc56f5fc5dbfc",
-    "multipath_170": {
-      "workflow": 47503304015,
-      "job": 145621928726,
-      "job_conclusion": "failure",
-      "steps_observed": [
-        {
-          "name": "Verify raw inputs and produce ordinary Lean modules",
-          "conclusion": "success"
-        },
-        {
-          "name": "Check and checkpoint each independent group and the combined reduction",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "name": "upload-artifact",
-          "status": "pending"
-        }
-      ],
-      "logs": "GitHub job-log endpoint returned 404 BlobNotFound on two reads; workflow artifact list empty.",
-      "durable_receipts_found": 3,
-      "durable_receipts": [
-        "HistoricalMulti00.receipt",
-        "HistoricalMulti01.receipt",
-        "HistoricalMulti02.receipt"
-      ],
-      "receipt_runs": [
-        47502695297,
-        47502695297,
-        47502695297
-      ],
-      "interpretation": "No source-level Lean error or theorem counterexample is established by the available evidence. The job/run metadata is internally inconsistent (run completed failure while final checking step remains in_progress); exact failure cause remains unavailable. Do not count all 170 as kernel accepted."
-    },
+    "observed_at": "2026-12-09T18:12:00Z",
+    "branch_head_before_audit": "3fe4d1785fbfa1dab297fe078f4b2d405a157883",
+    "audit_commit": "f1d8937ea7656f2a8bf8c6855aa63c164a58f2fe",
+    "audit_path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/automation-20261209-ownership-and-multipath-recovery.json",
     "ownership": {
-      "renewal_workflow": 48243745719,
-      "event": "push",
-      "observed_status": "queued",
-      "conclusion": null,
-      "renewed": false,
-      "note": "Original planner renewal was not duplicated or treated as successful."
+      "workflow": 48243745719,
+      "job": 148096967251,
+      "generation": 11,
+      "status": "success",
+      "expires_at": "2026-12-09T19:40:40.634062Z"
     },
-    "confirmed_successes": {
-      "historical_partition": {
-        "workflow": 47503778393,
-        "job": 145623392932,
-        "conclusion": "success"
-      },
-      "original_432_groups": {
-        "workflow": 47501434515,
-        "job": 145616130741,
-        "conclusion": "success"
-      }
+    "multipath_170": {
+      "original_workflow": 47503304015,
+      "original_job": 145621928726,
+      "original_conclusion": "failure",
+      "rerun_job": 148553683800,
+      "rerun_status": "queued",
+      "rerun_only_failed_job": true,
+      "accepted": false,
+      "artifacts": [],
+      "diagnostic": "Prior logs unavailable (BlobNotFound); exact underlying cause remains unknown."
     },
     "root_proved": false,
-    "next_action": "Recover runner logs or a signed partial artifact for multipath run; otherwise redesign only the kernel-check execution into independently bounded jobs after confirming no extant run owns those exact module checks. Keep numerical solver assignments untouched."
+    "next_action": "Wait for the one-job multipath retry to complete; inspect its actual steps, logs, artifacts and signed receipts before counting any of the 170 groups."
   }
 }
