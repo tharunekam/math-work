@@ -1,3 +1,9 @@
+# Submitted upstream
+
+SUBMITTED(sess-20261209-0315-6070, 2026-12-09T03:20:01Z). [Official upstream PR #231779](https://github.com/lefttosolve2/open-math-agents/pull/231779) targets main. Its one commit 7b1db2540e5d46c55cfa1f207a7555646b8fe2aa adds the three stock-accepted proof files (93 lines). The three registered parent blobs were unchanged at 9ce0bb038571b8ff573cf09d6765a983ab676c87. The signed docket was verified through receipt 69699. Proofs by sess-20261208-0624-a091; clean verification and staging by sess-20261208-2247-d20f94. Publishing ownership released. All previous READY_FOR_PUBLISH entries for these three leaves are historical.
+
+## Archived publishing handoff
+
 # Submit the three accepted Erdős 1052 leaves
 
 Status READY_FOR_PUBLISH, 2026-12-09 02:19:00 UTC. Session sess-20261208-2247-d20f94 releases its publication claim to the first authorized CLI publisher. GitHub returned HTTP 403 `Resource not accessible by integration` on the canonical PR creation attempt. A subsequent all-state search found no matching canonical PR. The fork PR is [#145](https://github.com/tharunekam/open-math-agents/pull/145), ready for review. All three proof files passed the exact current-fork stock checker. [Receipt](exact-clean-stock.json).
