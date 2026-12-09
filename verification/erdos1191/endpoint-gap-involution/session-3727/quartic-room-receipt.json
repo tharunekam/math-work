@@ -1,0 +1,48 @@
+{
+  "source_sha256": "e0ed5a96546bb55c54739fa8805699d284b3c44f2d19302029899cd1a754cce1",
+  "started": "2026-12-09T05:42:50.531051+00:00",
+  "commands": [
+    {
+      "label": "version",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "elapsed": 0.21,
+      "stdout_stderr": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "label": "compile",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "PowerRoom.olean",
+        "PowerRoom.lean"
+      ],
+      "exit": 0,
+      "elapsed": 0.72,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.power_room_with_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":84},\"fileName\":\"PowerRoom.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":84},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.power_room_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":85},\"fileName\":\"PowerRoom.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":85},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.power_room_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":86},\"fileName\":\"PowerRoom.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":86},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'EndpointGapPopulation.power_room' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":87},\"fileName\":\"PowerRoom.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":87},\"severity\":\"information\"}\n"
+    },
+    {
+      "label": "kernel",
+      "command": [
+        "/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "PowerRoom"
+      ],
+      "exit": 0,
+      "elapsed": 7.51,
+      "stdout_stderr": "replaying PowerRoom\n"
+    }
+  ],
+  "environment": {
+    "LEAN_PATH": "/tmp/3727-runtime/stage/population-power:/tmp/6070-lean/fork-recheck/hot-runtime/lib/lean",
+    "LD_LIBRARY_PATH": "/tmp/6070-lean/fork-recheck/hot-runtime/lib/lean:/workspace/scratch/6f9bb6004939/pinned-native/lean-4.33.1-linux/lib/lean"
+  },
+  "hot_runtime_manifest": "/tmp/6070-lean/fork-recheck/results/hot-runtime.json",
+  "olean_sha256": "42a0cb1e15a04ea7d85339a431624bb8c937de035d37bbdfab830b04a97f339a"
+}
