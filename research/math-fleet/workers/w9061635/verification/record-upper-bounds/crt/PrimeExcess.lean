@@ -72,6 +72,54 @@ theorem record_prime_excess_bound {t k m p : ℕ} (hm : 1≤m) (hk : 2≤k)
   · rw [Nat.mul_comm (∏ q∈(m*(m+1)).primeFactors,q)]
     exact (Nat.div_mul_cancel (m*(m+1)).prod_primeFactors_dvd).symm
 
+theorem tail_smoothness_6 {n m p : ℕ} (hn : 24≤n) (hm : 1≤m)
+    (many : n+1≤(m*(m+1)).primeFactors.card) (hp : p∈(m*(m+1)).primeFactors)
+    (first : ¬∃ r : ℕ, 1≤r ∧ r<m ∧ ∃ S : Finset ℕ, S.card=n ∧
+      (∀ q∈S,q.Prime) ∧ (∏ q∈S,q)∣r*(r+1)) :
+    ((n-2)/2)*6*p*(m*(m+1)/(∏ q∈(m*(m+1)).primeFactors,q))≤m := by
+  let B : Finset ℕ := {2,3}
+  have size : B.card=2 := by decide
+  have cost : (∏ q∈B,q-1)=2 := by decide
+  have product : (∏ q∈B,q)=6 := by decide
+  have dimension : n-2+B.card=n := by omega
+  have bound := record_prime_excess_bound (t:=3) (k:=n-2) hm (by omega) B (by decide)
+    (by simpa only [dimension] using many) hp (by omega) (by simpa only [dimension] using first)
+  simpa only [cost,product] using bound
+
+#print axioms tail_smoothness_6
+
+theorem tail_smoothness_30 {n m p : ℕ} (hn : 24≤n) (hm : 1≤m)
+    (many : n+1≤(m*(m+1)).primeFactors.card) (hp : p∈(m*(m+1)).primeFactors)
+    (first : ¬∃ r : ℕ, 1≤r ∧ r<m ∧ ∃ S : Finset ℕ, S.card=n ∧
+      (∀ q∈S,q.Prime) ∧ (∏ q∈S,q)∣r*(r+1)) :
+    ((n-3)/8)*30*p*(m*(m+1)/(∏ q∈(m*(m+1)).primeFactors,q))≤m := by
+  let B : Finset ℕ := {2,3,5}
+  have size : B.card=3 := by decide
+  have cost : (∏ q∈B,q-1)=8 := by decide
+  have product : (∏ q∈B,q)=30 := by decide
+  have dimension : n-3+B.card=n := by omega
+  have bound := record_prime_excess_bound (t:=5) (k:=n-3) hm (by omega) B (by decide)
+    (by simpa only [dimension] using many) hp (by omega) (by simpa only [dimension] using first)
+  simpa only [cost,product] using bound
+
+#print axioms tail_smoothness_30
+
+theorem tail_smoothness_210 {n m p : ℕ} (hn : 52≤n) (hm : 1≤m)
+    (many : n+1≤(m*(m+1)).primeFactors.card) (hp : p∈(m*(m+1)).primeFactors)
+    (first : ¬∃ r : ℕ, 1≤r ∧ r<m ∧ ∃ S : Finset ℕ, S.card=n ∧
+      (∀ q∈S,q.Prime) ∧ (∏ q∈S,q)∣r*(r+1)) :
+    ((n-4)/48)*210*p*(m*(m+1)/(∏ q∈(m*(m+1)).primeFactors,q))≤m := by
+  let B : Finset ℕ := {2,3,5,7}
+  have size : B.card=4 := by decide
+  have cost : (∏ q∈B,q-1)=48 := by decide
+  have product : (∏ q∈B,q)=210 := by decide
+  have dimension : n-4+B.card=n := by omega
+  have bound := record_prime_excess_bound (t:=7) (k:=n-4) hm (by omega) B (by decide)
+    (by simpa only [dimension] using many) hp (by omega) (by simpa only [dimension] using first)
+  simpa only [cost,product] using bound
+
+#print axioms tail_smoothness_210
+
 #print axioms first_overshoot_prime_times_excess
 #print axioms record_prime_excess_bound
 end WilsonCRT
