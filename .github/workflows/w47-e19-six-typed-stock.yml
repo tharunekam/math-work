@@ -1,4 +1,4 @@
-name: Check the exact eleven-color pencil bound and its registered six-line consequence
+name: Verify the canonical E19 reducer and repaired H1 on their clean two-file branch
 on:
   push:
     branches: [verification/w47-e19-six-typed-stock]
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   stock:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 150
     defaults:
       run:
@@ -16,6 +16,67 @@ jobs:
       PYTHONUTF8: '1'
       PROBLEM: Erdos19.erdos_19
     steps:
+      - name: Capture exact signed source and both earliest PR maps before checking
+        continue-on-error: true
+        run: |
+          cat > "$RUNNER_TEMP/read-filing.py" <<'PY'
+          from datetime import datetime, timezone
+          from hashlib import sha256
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          import json, sys, time
+          phase=sys.argv[1]
+          origin="https://lefttosolve.com"
+          expected={"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"group":"w843","blob":"3818e521f3020643138b22193a0210face07fe30","sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"group":"w843","blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"group":"w843","blob":"0bd838f93913b711aeafb071827763229acdb325","sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"group":"w843","blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"group":"e19","blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055"},"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":{"group":"e19","blob":"2e10189c81e079962a42fb5dcecea3d12d57f379"}}
+          out=Path("results")/("official-"+phase)
+          out.mkdir(parents=True,exist_ok=True)
+          def get(name, endpoint):
+              req=Request(origin+endpoint,headers={"Accept":"application/json","User-Agent":"OMA registered child publication preflight"})
+              with urlopen(req,timeout=30) as response:
+                  raw=response.read()
+                  assert response.status==200
+                  date=response.headers.get("Date")
+              body=json.loads(raw)
+              record={"phase":phase,"name":name,"utc":datetime.now(timezone.utc).isoformat(),"server_date":date,"url":req.full_url,
+                      "raw_sha256":sha256(raw).hexdigest(),"body":body}
+              (out/(name+".json")).write_bytes(raw)
+              print("PUBLICATION_READ "+json.dumps(record,separators=(",",":")),flush=True)
+              time.sleep(3)
+              return body
+          params={"view":"earliest","paths":",".join(expected)}
+          signed=get("signed","/api/queue?"+urlencode(params))
+          assert signed["live"] is True and isinstance(signed["earliest"],dict), signed
+          mine=get("pending-exclude-tharunekam","/api/pending?"+urlencode(dict(params,by="tharunekam")))
+          upstream=get("pending-exclude-lefttosolve2","/api/pending?"+urlencode(dict(params,by="lefttosolve2")))
+          assert all(isinstance(p.get("earliest"),dict) and p.get("asOf") for p in (mine,upstream))
+          checked={}
+          for key in ("earliest","other"):
+              for path,row in (signed.get(key) or {}).items():
+                  assert path in expected
+                  num=row["seq"]
+                  if num in checked:
+                      continue
+                  rec=get("receipt-"+str(num),"/r/"+str(num))
+                  line=rec["line"]
+                  fields=line.split(" ")
+                  assert len(fields)==10 and fields[:2]==["r1",str(num)]
+                  assert rec["seq"]==num and rec["handle"]==row["handle"]==fields[3] and rec["path"]==path==fields[4]
+                  assert rec["entryHash"]==sha256(line.encode()).hexdigest() and rec["receivedAt"]==fields[2]
+                  assert rec["submission"]=="/api/submissions/"+fields[7]
+                  checked[num]={"path":path,"handle":rec["handle"],"seq":num,"received_at":rec["receivedAt"],"state":rec.get("state"),
+                                "git_blob":fields[5],"source_sha256":fields[6],"entry_hash":rec["entryHash"],
+                                "signature_sha256":fields[8],"registered_match":fields[5]==expected[path]["blob"] and
+                                fields[6]==expected[path].get("sha256",fields[6])}
+          summary={"phase":phase,"utc":datetime.now(timezone.utc).isoformat(),"earliest":signed["earliest"],"other":signed.get("other"),
+                   "signed_source_identities":checked,"pending_tharunekam":mine,"pending_lefttosolve2":upstream}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("PUBLICATION_SUMMARY "+json.dumps(summary,separators=(",",":")),flush=True)
+          notice=json.dumps({"phase":phase,"signed":checked,"pending_excluding_owner":mine["earliest"],"pending_excluding_upstream":upstream["earliest"],
+                             "asOf":mine["asOf"]},separators=(",",":"))
+          print("::notice title=Official W843 and E19 priority::"+notice.replace("%","%25").replace("\r","%0D").replace("\n","%0A"),flush=True)
+          PY
+          python3 -I "$RUNNER_TEMP/read-filing.py" before
       - name: Preserve original source bytes
         run: |
           git config --global core.autocrlf false
@@ -28,7 +89,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/open-math-agents
-          ref: 84e14de8c7ee6d9f7b1064b03018e55b559c1e4d
+          ref: 9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff
           fetch-depth: 2
           path: canonical
           persist-credentials: false
@@ -99,12 +160,12 @@ jobs:
           set -euo pipefail
           git -C canonical rev-parse HEAD | tee results/submission.sha
           git -C canonical rev-parse HEAD^ | tee results/upstream.sha
-          test "$(cat results/submission.sha)" = 84e14de8c7ee6d9f7b1064b03018e55b559c1e4d
-          test "$(cat results/upstream.sha)" = f9072f63e8a39af740a81c0608f50aabc63a0d47
+          test "$(cat results/submission.sha)" = 9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff
+          test "$(cat results/upstream.sha)" = d8942c097a7b992149be2db8e58cd76f35b9d653
           git -C canonical diff-tree --no-commit-id --name-status -r HEAD > results/diff.txt
           python -X utf8 -I - <<'PY'
           import hashlib, json, pathlib, shutil, subprocess
-          sources = {"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":["4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H4","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.main"],"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":["91c02d39d555179e01ba5ff7af1969f38ae0169a","006f52db5f75c93205d525d65812b346cf7e54d3a63ddcbedae07d2e41a1c6f3","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.H1","OMA.solution"]}
+          sources = {"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":["4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1.H4","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.main"],"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":["2f3f5ef4f903fe1a2d85f8d59972facdcfb6139a","642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46","OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.H1","OMA.solution"]}
           parents = {"tools/lint.py":"1de1860775096b64aa201a05483e73a5b8309d61","tools/check.sh":"811104a5e4640936c6756b6af84cebb84c13f9bc","reductions/Erdos19.erdos_19.R1.H1.R1.lean":"f95ec8c28fd43a47541c870a800629fcd036127e","reductions/Erdos19.erdos_19.R1.lean":"95a988d06f715cf10f919c88379675cc1cf66a17","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean":"f3cac281fb9fcb974130eab69812ca32563ee094","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean":"1671ac0cf615d56fe0dbf4df111ff39bbf9613f2","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean":"9eb9e29cb236c9adb5fb9190e16d95737edbcba5","reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean":"5e8765eac830cb0170de98a9d4bb6bf7ea4c3422"}
           root = pathlib.Path("canonical")
           out = pathlib.Path("results")
@@ -121,51 +182,7 @@ jobs:
           (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
           (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
           PY
-      - name: Read the two sharp eleven-color theorem sources
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 4bf4a6da804e6a51dfc3f361ed09a56fee1346c6
-          path: replacement
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/registered-six-eleven.lean
-            /research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean
-      - name: Bind the alternative H1 proof to an exact local Git tree
-        run: |
-          set -euo pipefail
-          target='proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
-          test "$(git -C replacement rev-parse HEAD)" = '4bf4a6da804e6a51dfc3f361ed09a56fee1346c6'
-          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/registered-six-eleven.lean" "canonical/$target"
-          echo "81d03d3a8177809508e2739ac63c8d3c37b723bed2c75430236091e3b8839425  canonical/$target" | shasum -a 256 --check
-          git -C canonical add -- "$target"
-          GIT_AUTHOR_DATE='2026-12-09T05:33:00Z' GIT_COMMITTER_DATE='2026-12-09T05:33:00Z' git -C canonical -c user.name='Formal proof verification' -c user.email='verification@users.noreply.github.com' commit -m 'Check the sharp eleven-color pencil proof at the registered H1 signature'
-          git -C canonical rev-parse HEAD | tee results/isolated-H1-commit.txt
-          git -C canonical diff-tree --no-commit-id --name-status -r HEAD | tee results/isolated-H1-diff.txt
-          test "$(git -C canonical diff-tree --no-commit-id --name-only -r HEAD)" = "$target"
-          cp "canonical/$target" "results/source/$target"
-          python3 -I - <<'PY'
-          import json,pathlib,subprocess
-          path="proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean"
-          out=pathlib.Path("results")
-          targets=json.loads((out/"registered-targets.json").read_bytes())
-          row=targets[path]
-          row[0]=subprocess.check_output(["git","-C","canonical","rev-parse","HEAD:"+path],text=True).strip()
-          row[1]="81d03d3a8177809508e2739ac63c8d3c37b723bed2c75430236091e3b8839425"
-          (out/"registered-targets.json").write_text(json.dumps({path:row},indent=2))
-          (out/"files.txt").write_text(path+"\n")
-          PY
-      - name: Check the canonical lower and upper bounds in the pinned Lean kernel
-        id: pencil
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          echo "96e2276a8cea1e640dec9fa064ff4dd4ae4c7d357d787bdf90509535653209c4  replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean" | shasum -a 256 --check
-          cp "replacement/research/math-fleet/workers/w47/reconciliation/erdos19-w9061633-clean-stock/pencil-eleven/E19PencilEleven.lean" formal/E19PencilEleven.lean
-          (cd formal && lake env lean -DwarningAsError=true E19PencilEleven.lean) 2>&1 | tee results/sharp-pencil-kernel.txt
-          grep -F 'E19PencilEleven.exact_eleven' results/sharp-pencil-kernel.txt
-          python3 -I -c 'import pathlib; print("SHARP_PENCIL_KERNEL "+pathlib.Path("results/sharp-pencil-kernel.txt").read_bytes().hex())'
-      - name: Run the unchanged stock checker on the isolated H1 proof
+      - name: Run the unchanged stock checker on the registered reducer and original repaired H1
         run: |
           set -euo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
@@ -206,14 +223,15 @@ jobs:
             sed -n '1,130p' results/H1-additional-diagnostics.txt
             exit 0
           fi
-      - name: Require the independent lower-bound kernel verdict
+      - name: Capture exact signed source and both earliest PR maps after checking
         if: always()
-        run: test "${{ steps.pencil.outcome }}" = success
-      - name: Preserve both sharp-bound and stock verdicts
+        continue-on-error: true
+        run: python3 -I "$RUNNER_TEMP/read-filing.py" after
+      - name: Preserve the two stock verdicts immediately
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Erdos19-sharp-eleven-color-pencil
+          name: Erdos19-original-two-file-clean-macOS26
           path: results/
           if-no-files-found: error
           retention-days: 30
