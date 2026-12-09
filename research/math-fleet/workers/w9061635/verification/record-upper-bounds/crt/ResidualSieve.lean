@@ -110,5 +110,31 @@ theorem no_count_of_small_support_sieve {k M lo mid hi f u j : ℕ}
   rw [checked] at selected
   exact Finset.notMem_empty (S\F) selected
 
-#print axioms no_count_of_small_support_sieve
+theorem no_25_through_residual_window {m : ℕ} (pos : 1≤m)
+    (small : m≤1800000000000000000) : (m*(m+1)).primeFactors.card < 25 :=
+  no_count_of_small_support_sieve (lo:=89) (mid:=97) (hi:=101)
+    (f:=71) (u:=136) (j:=5) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) pos small
+
+#print axioms no_25_through_residual_window
+
+theorem no_26_through_residual_window {m : ℕ} (pos : 1≤m)
+    (small : m≤18000000000000000000) : (m*(m+1)).primeFactors.card < 26 :=
+  no_count_of_small_support_sieve (lo:=97) (mid:=101) (hi:=103)
+    (f:=73) (u:=140) (j:=5) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) pos small
+
+#print axioms no_26_through_residual_window
+
+theorem no_27_through_residual_window {m : ℕ} (pos : 1≤m)
+    (small : m≤180000000000000000000) : (m*(m+1)).primeFactors.card < 27 :=
+  no_count_of_small_support_sieve (lo:=101) (mid:=103) (hi:=107)
+    (f:=79) (u:=139) (j:=5) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) pos small
+
+#print axioms no_27_through_residual_window
+
 end WilsonCRT
