@@ -51,12 +51,16 @@ private theorem orbit_excluded {v : ℕ} {offset u : ℤ} {b x : ℝ}
   have vhi := mul_le_mul_of_nonneg_left cell_41.2.le vnonneg
   apply harith u
   have le1 : -((v:ℝ)+2) ≤ (offset:ℝ)+(L:ℝ)*v-(S:ℝ)*u := by
+    ring_nf at hl hoffhi vhi ⊢
     linarith only [hl, hoffhi, vhi]
   have le2 : (offset:ℝ)+(L:ℝ)*v-(S:ℝ)*u ≤ (W:ℝ)+1 := by
+    ring_nf at hu hofflo vlo ⊢
     linarith only [hu, hofflo, vlo]
   constructor
   · exact_mod_cast le1
-  · exact_mod_cast le2
+  · apply (Int.cast_le (R := ℝ)).mp
+    push_cast
+    simpa only [cap, step, scale, S, L, W, Nat.cast_ofNat, Int.cast_ofNat] using le2
 
 private theorem blog_mul {a b:ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     binaryLog (a*b) = binaryLog a + binaryLog b := by
@@ -66,7 +70,7 @@ private theorem blog_realpow (a:ℝ) (v:ℕ) : binaryLog (a^v) = (v:ℝ)*binaryL
   simp only [binaryLog, Real.log_pow, mul_div_assoc]
 
 private theorem blog_zpow_two (j:ℤ) : binaryLog ((2:ℝ)^j) = (j:ℝ) := by
-  simp [binaryLog, Real.log_zpow, mul_div_assoc, log_two_pos'.ne']
+  simp [binaryLog, Real.log_zpow, log_two_pos'.ne']
 
 private theorem blog_41 : binaryLog 41 = binaryLog (41/32) + 5 := by
   have hf := blog_zpow_two (5:ℤ)
