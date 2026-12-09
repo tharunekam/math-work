@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "a68417f7496693c41f9c587aed37c361915add4b",
-  "generation": 24,
+  "modern_claim": "8c2cc7bcb0922afcb2d6bac1222263ebf324a4c8",
+  "generation": 25,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "d7538c21cc49a5453005b0ff30dbc491a7bf20c5",
+  "previous_worker": "cd51030b2c51dde88a361536e333b2e760edbf24",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Resolve small positive-rank quadratic defect maps when no majority exact list exists. Seek rank-aware Jacobi centralization for multiple defect directions or compression to exactness on a large vertex quotient. Majority-exact scalar systems are now classified; rank-one high-polar-rank defect centralizes without density assumption. Root remains open.",
+  "next_work": "Derive a rank-list entropy-to-defect variation dimension bound on large conditional slices, or an independent construction. Scalar centralization costs at most d+c and preserves uniform mean defect rank. Root remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -2577,5 +2577,69 @@
     "priority": "Classical quadratic Walsh bias, Reed-Muller minimum words and affine geometry attributed; related literature in proof; external originality unconfirmed.",
     "root_proved": false,
     "ready_for_publish": false
+  },
+  "centralization_slices": {
+    "status": "ANALYTIC_RESEARCH",
+    "root_proved": false,
+    "ready_for_publish": false,
+    "generation": 25,
+    "integrated_handoff": "3b79fef98da12a4ba1eac608b595c4e08fcd1ba4",
+    "research_commit": "467ba0ac52d7539f8b83394a94de8da459cd2daa",
+    "proof": "research/math-fleet/workers/w163/affine/centralization-slices/RESEARCH.md",
+    "source_blobs": {
+      "RESEARCH.md": "216b907629ef00733b0d651bfe258de49b381b93",
+      "audit.cjs": "96fccceb3df675dce35e51e5b71f888ba0c79030",
+      "audit.stdout": "bf80c32adee640a5ce6477c903bad9e416fd87ca",
+      "CentralizationSlices.lean": "3c7822d7e48c0c638451fba9f433ba41ffe45ddb"
+    },
+    "result": "Partition scalar affine family into central-defect affine leaves of codimension <= min(dim H,dim D+dim C) where D is variation and C polarization span; a mean-minimizing leaf retains uniform mean defect rank. Base defect centrality proven in terminal case D=C and [E,C]=0. Central spectral compression then yields common isotropic dim >= ceil((q-2mu)/(1+s)) for full family when q-2mu>0; rank-ball density retained on some central leaf.",
+    "audit": {
+      "counts": {
+        "families": 1100,
+        "alternatingFamilies": 366,
+        "steps": 1311,
+        "affineSteps": 1151,
+        "jacobiSteps": 160,
+        "cosets": 14470,
+        "linearChecks": 25902,
+        "rankBudgetChecks": 2411,
+        "terminalPairs": 7926,
+        "nonconstantTerminal": 80,
+        "strictBudget": 930,
+        "centralInitial": 18,
+        "noncentralInitial": 1082,
+        "maxCost": 6
+      },
+      "executions": 2,
+      "source_readback": true,
+      "exit": 0,
+      "scope": "Finite exact matrix diagnostics; executed deterministic source twice before commit and retrieved committed source; not kernel proof"
+    },
+    "lean": {
+      "candidate_declarations": 6,
+      "workflow": ".github/workflows/w163-centralization-slices.yml",
+      "local_lean_unavailable": true,
+      "official_root_checker": false,
+      "status": "Awaiting pinned hosted check"
+    },
+    "ownership": {
+      "claim": "8c2cc7bcb0922afcb2d6bac1222263ebf324a4c8",
+      "expiry": "2026-12-09T06:37:54.658Z",
+      "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+      "method": "Restricted inspected planner expired claim path, verified snapshot blob identities, legacy absence and guarded compare-and-swap, remote readback"
+    },
+    "original_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "prior_helper_runs": {
+      "48226843295": "queued",
+      "48218282844": "queued",
+      "48211085419": "queued"
+    },
+    "priority": "W99 exclusions unchanged; W72 no duplicate submission, fresh public receipt and solved-elsewhere API inaccessible; W120 untouched.",
+    "originality": "unconfirmed",
+    "next": "Derive a rank-list entropy-to-defect variation dimension bound on large conditional slices, or an independent construction. Scalar centralization costs at most d+c and preserves uniform mean defect rank. Root remains open."
   }
 }
