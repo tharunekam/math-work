@@ -364,3 +364,6 @@ Completed the other eight disjoint high-plateau phases. All twelve residue class
 
 
 Generation 15: independently audited complete exact census of 34,716 targets in 1024 disjoint selected residue classes in the new 4e18–5e18 band. All targets have at least nine distinct odd prime summands; the exact minimum indexed count is nine. See `search/generation15-high-plateau/RECEIPT.json`. No zero found, no root proof.
+
+
+- Generation 26: effective-period group peeling deletes all maximal-exponent wheel primes when their lift capacities sum to less than the prime extension degree. Quantitative lift density and arbitrarily large prime-support families reducible to the 20/28-prime certificate cutoffs; 70,206 finite coset checks and 7,638 complete parity-density checks passed. See theory/catalan-support/generation26-period-peeling/README.md. Written, not Lean or full target.
