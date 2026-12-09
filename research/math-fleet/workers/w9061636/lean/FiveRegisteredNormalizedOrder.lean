@@ -8,9 +8,19 @@ namespace BealCM.FiveFibre.IntegralTower
 noncomputable section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
+/-- The integral tower is an iterated quotient of three polynomial rings. -/
+theorem binary_noetherian (a:ℤ_[5]) : IsNoetherianRing (BinaryRing a) := by
+  letI : IsNoetherianRing (Cyclo ℤ_[5]) := inferInstanceAs
+    (IsNoetherianRing ((ℤ_[5])[X] ⧸ Ideal.span {fifthCycloPoly ℤ_[5]}))
+  letI : IsNoetherianRing (KummerRing a) := inferInstanceAs
+    (IsNoetherianRing ((Cyclo ℤ_[5])[X] ⧸ Ideal.span {radicalPoly 5 (baseMap ℤ_[5] a)}))
+  exact inferInstanceAs
+    (IsNoetherianRing ((KummerRing a)[X] ⧸ Ideal.span {radicalPoly 2 (zetaK a-1)}))
+
+
 /-- Adjoining d²/η³ to the explicit integral base gives a DVR with the
 same fraction field, with no auxiliary regularity assumption on the order. -/
-theorem registered_normalized_order (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
+theorem registered_normalization_data (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
     let a := -12*(y:ℤ_[5])
     let A := BinaryRing a
     letI : IsDomain A := registered_integral_domain y hc
@@ -20,7 +30,9 @@ theorem registered_normalized_order (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
     let e := eta a
     let π := (f d)^2/(f e)^3
     let S := Algebra.adjoin A ({π}:Set F)
-    IsDiscreteValuationRing S ∧ IsFractionRing S F ∧ Module.Finite A S := by
+    let s : S := ⟨π,Algebra.subset_adjoin rfl⟩
+    IsDiscreteValuationRing S ∧ IsFractionRing S F ∧ Module.Finite A S ∧
+      Associated (5:S) (s^40) ∧ Nonempty (ZMod 5≃+*(S ⧸ Ideal.span ({s}:Set S))) := by
   let a := -12*(y:ℤ_[5])
   let A := BinaryRing a
   letI : IsDomain A := registered_integral_domain y hc
@@ -44,12 +56,7 @@ theorem registered_normalized_order (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
   have hi : IsIntegral A π := ⟨X^40-C (5*(w:A)),monic_X_pow_sub_C _ (by decide : 40≠0),
     by simp [eint]⟩
   letI : Module.Finite A S := Algebra.finite_adjoin_simple_of_isIntegral hi
-  letI : IsNoetherianRing (Cyclo ℤ_[5]) := inferInstanceAs
-    (IsNoetherianRing ((ℤ_[5])[X] ⧸ Ideal.span {fifthCycloPoly ℤ_[5]}))
-  letI : IsNoetherianRing (KummerRing a) := inferInstanceAs
-    (IsNoetherianRing ((Cyclo ℤ_[5])[X] ⧸ Ideal.span {radicalPoly 5 (baseMap ℤ_[5] a)}))
-  letI : IsNoetherianRing A := inferInstanceAs
-    (IsNoetherianRing ((KummerRing a)[X] ⧸ Ideal.span {radicalPoly 2 (zetaK a-1)}))
+  letI : IsNoetherianRing A := binary_noetherian a
   letI : IsNoetherianRing S := IsNoetherianRing.of_finite A S
   have hs5 : s^5*(g v)^2=g e*(g u)^2 := Subtype.ext h5π
   have hs8 : s^8*(g v)^3=g d*(g u)^3 := Subtype.ext h8π
@@ -90,9 +97,33 @@ theorem registered_normalized_order (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
     obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨r,hr⟩ := Normalization.adjoin_residue_scalar (R:=A) π z
     exact ⟨residue a r,(DFunLike.congr_fun factors r).symm.trans hr.symm⟩
+  have hI : I≠⊤ := by
+    have L : I≤(⊥:Ideal S).jacobson := Ideal.span_singleton_le_iff_mem.mpr hsJ
+    intro Htop
+    exact bot_ne_top (Ideal.jacobson_eq_top_iff.mp (top_le_iff.mp (Htop ▸ L)))
+  letI : Nontrivial Q := Ideal.Quotient.nontrivial_iff.mpr hI
   exact ⟨Normalization.dvr_of_scalar_residue s hs0 hsJ _ hsur,
-    Normalization.intermediate_fraction_field S,inferInstance⟩
+    Normalization.intermediate_fraction_field S,inferInstance,
+    ⟨Units.map g.toMonoidHom w,by simpa only [map_ofNat] using hs40.symm⟩,
+    ⟨RingEquiv.ofBijective (primeScalar h5) ⟨(primeScalar h5).injective,hsur⟩⟩⟩
 
+/-- The finite normalized order has the same fraction field as the original
+integral model. -/
+theorem registered_normalized_order (y : ℤ) (hc : y^4%25=11 ∨ y^4%25=21) :
+    let a := -12*(y:ℤ_[5])
+    let A := BinaryRing a
+    letI : IsDomain A := registered_integral_domain y hc
+    let F := FractionRing A
+    let f := algebraMap A F
+    let d := betaB a-constant a a
+    let e := eta a
+    let π := (f d)^2/(f e)^3
+    let S := Algebra.adjoin A ({π}:Set F)
+    IsDiscreteValuationRing S ∧ IsFractionRing S F ∧ Module.Finite A S := by
+  obtain ⟨hD,hF,hfin,_,_⟩ := registered_normalization_data y hc
+  exact ⟨hD,hF,hfin⟩
+
+#print axioms registered_normalization_data
 #print axioms registered_normalized_order
 end
 end BealCM.FiveFibre.IntegralTower
