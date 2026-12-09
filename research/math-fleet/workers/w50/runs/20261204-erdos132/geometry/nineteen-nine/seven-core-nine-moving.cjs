@@ -3,6 +3,7 @@ const {anchor,observerRows}=require('./moving-spectrum-slices.cjs');
 const {classifier}=require('./moving-octad-observers.cjs');
 const {fullOld}=require('./seven-core-exchange-eight-fields.cjs');
 const {canonicalMetric}=require('./canonical-small-metric.cjs');
+const symmetry=require('./anchored-observer-symmetry.cjs');
 const {E6,resolver}=require('./seven-core-transversal-index.cjs');
 
 // A seven-set with at most six colors must be in the moving catalogue once
@@ -32,10 +33,13 @@ function movingNine(pattern,first=0,last=7,small=null) {
   const book=small?resolver(small):null;
   if(book)r.sevenCoreRestriction='X64 after the 1724 finite nine-word checks';
   const evalSlice=classifier(state.cell,w,small,r,rec=>fullOld(w,rec,small,9));
+  const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);
+  r.automorphisms=group.length;
   const spokes=[],count=Array(7).fill(0);
   function leaf(k){r.leaves[k]=(r.leaves[k]||0)+1;}
   function visit(h){
     r.nodes[h]++;
+    if(!canonical(spokes)){leaf('equivalent observer prefix');return;}
     if(book&&h>=6){
       for(let omit=0;omit<(h===6?1:7);omit++){
         const selected=Array.from({length:h},(_,k)=>k).filter(k=>h===6||k!==omit);
@@ -54,7 +58,7 @@ function movingNine(pattern,first=0,last=7,small=null) {
       count[j]++;spokes.push(j);visit(h+1);spokes.pop();count[j]--;
     }
   }
-  visit(0);return r;
+  visit(0);r.generic=symmetry.expand(r.generic,group);return r;
 }
 function joinTwo(pattern,records,small=null){
   const book=small?resolver(small):null;
