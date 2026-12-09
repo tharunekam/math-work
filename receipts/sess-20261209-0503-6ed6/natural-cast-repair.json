@@ -1,0 +1,141 @@
+{
+  "session": "sess-20261209-0503-6ed6",
+  "problem": "Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1",
+  "source_commit": "94ea1232ff2f70e5e3ab4f8e315e5ddc45d342e2",
+  "source_base": "5eda4dfbd06c3aa3ca568a8bb8e7c31118f2b725",
+  "original_stock_base": "6d4953bcb52731fe6862959023b045759d20b9fb",
+  "registered_parent_git_blob": "ff0ff43790d2ba7dddd793f303b0252500042977",
+  "stock_linter_inputs": {
+    "tools/check.sh": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/proof_checkout.py": "a76434322d636a059bee6892d474ebcd23d03242",
+    "reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean": "ff0ff43790d2ba7dddd793f303b0252500042977",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+  },
+  "original_checker_failure": "https://github.com/tharunekam/math-work/actions/runs/48128308662/job/147697270869",
+  "candidate": {
+    "git_blob": "b1832fd18fb07d00e03df3810943a624bb013287",
+    "sha256": "87e07170e3777686f05fc8fcb1b32ae516a7eb88e85ec346f4aa532fae619b89",
+    "bytes": 27764,
+    "original_git_blob": "670626d2d0e226b923d71951f0cd0800d59a1230",
+    "line_changed": 544
+  },
+  "component": {
+    "path": "research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean",
+    "git_blob": "e5f847e62a67c21e0ccbe35fed61e0a8f599a804",
+    "sha256": "a9af86239760b5259bc40765d1a9eced8f3668e43c425077607a6168be552560"
+  },
+  "assembler": {
+    "git_blob": "fc7899ccb42e0c966cbb908253cb0f4ec0e4d5d9",
+    "unchanged": true,
+    "old_regeneration_byte_identical": true,
+    "repaired_regeneration_byte_identical": true
+  },
+  "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "registered_lint": {
+    "command": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean",
+      "data/catalog.json"
+    ],
+    "exit": 0,
+    "output": {
+      "file": "proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean",
+      "type": "step",
+      "problem": "Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3",
+      "errors": [],
+      "target": "OMA.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3.H1",
+      "prerequisite": "reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean",
+      "needsReduction": "Erdos358.erdos_358.variants.prime_set_density_representation.R3"
+    }
+  },
+  "scoped_checks": {
+    "generic_natural_sum_cast": {
+      "source": {
+        "file": "CastRegression.lean",
+        "source": "import Mathlib.Data.Nat.Cast.Basic\nimport Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nopen Finset\ntheorem endpoint_cast_regression (p a b s : \u2115) (hbound : s \u2264 \u2211 _i \u2208 Ico a b, p) :\n    s \u2264 (b-a)*p := by\n  simpa only [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_id] using hbound\n#print axioms endpoint_cast_regression\n",
+        "source_sha256": "54f9fd2124e779e44bf93d670b80cc9654fbc19f5abdcd55fddd3c12f3adab9b",
+        "object_sha256": "138c3d7055502991465ce256bb3b10143df1b26c394704052ff770d85cbf0f22"
+      },
+      "old_source": {
+        "file": "Baseline.lean",
+        "source": "import Mathlib.Data.Nat.Cast.Basic\nimport Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nopen Finset\ntheorem endpoint_cast_regression (p a b s : \u2115) (hbound : s \u2264 \u2211 _i \u2208 Ico a b, p) :\n    s \u2264 (b-a)*p := by\n  simpa only [sum_const, Nat.card_Ico, nsmul_eq_mul] using hbound\n#print axioms endpoint_cast_regression\n",
+        "source_sha256": "93d399647ee9db22765aa2f9cf97a1c05e95b2358e87fc1327a0d6413dc9e56e",
+        "object_sha256": null
+      },
+      "before": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "Baseline.olean",
+          "Baseline.lean"
+        ],
+        "exit": 1,
+        "output": "Baseline.lean:7:2: error: Type mismatch: After simplification, term\n  hbound\n has type\n  @LE.le \u2115 instLENat s (\u2191(b - a) * p)\nbut is expected to have type\n  @LE.le \u2115 instLENat s ((b - a) * p)\n'endpoint_cast_regression' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "output_sha256": "f16d4daa02465c67f31d7a577c9c48866474407eac40185d745b98cbd231667a"
+      },
+      "after": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "CastRegression.olean",
+          "CastRegression.lean"
+        ],
+        "exit": 0,
+        "output": "'endpoint_cast_regression' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "output_sha256": "2e55e77406f4dba33bb226990010a3868b3a55b4bfaba3304062e3c6f2bed3f1"
+      },
+      "kernel": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "CastRegression.olean",
+          "CastRegression.lean"
+        ],
+        "exit": 0,
+        "output": "replaying CastRegression\n",
+        "output_sha256": "59afad83cec33602382741d2ca752b3e791c67c1e85e654118181df0d3b8ee2a"
+      }
+    },
+    "original_endpoint_theorem": {
+      "source": {
+        "file": "EndpointRegression.lean",
+        "source": "import Mathlib.Data.Nat.Cast.Basic\nimport Mathlib.NumberTheory.PrimeCounting\nimport Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\n\n/-! Lower bounds on the number of short blocks of consecutive odd primes.\nThe endpoint indexed by `Nat.primeCounting' p` is the cut just after the prime\n`p`, since the cumulative sum uses the prime enumeration starting at index one.\nDistinct endpoint primes and positive lengths identify distinct pairs of cuts. -/\n\nnamespace Erdos358PrimeBlocks\n\nopen Finset\n\nnoncomputable def total (b : \u2115) : \u2115 := \u2211 i \u2208 range b, Nat.nth Nat.Prime (i+1)\n\nnoncomputable def blocks (x : \u2115) : Finset (\u2115 \u00d7 \u2115) :=\n  ((range x) \u00d7\u02e2 (range x)).filter fun q => q.1 < q.2 \u2227 total q.2 - total q.1 < x\n\n/-- Every term of an interval ending at the prime `p` is at most `p`. -/\ntheorem weight_le_endpoint {p a : \u2115} (hp : p.Prime) (ha : a \u2264 Nat.primeCounting' p) :\n    total (Nat.primeCounting' p) - total a \u2264 (Nat.primeCounting' p - a) * p := by\n  have he : Nat.nth Nat.Prime (Nat.primeCounting' p) = p := Nat.nth_count hp\n  have hsum := sum_range_add_sum_Ico (fun i => Nat.nth Nat.Prime (i+1)) ha\n  change total a + _ = total (Nat.primeCounting' p) at hsum\n  have hbound : (\u2211 i \u2208 Ico a (Nat.primeCounting' p), Nat.nth Nat.Prime (i+1)) \u2264\n      \u2211 _i \u2208 Ico a (Nat.primeCounting' p), p := by\n    apply sum_le_sum\n    intro i hi\n    have h := (mem_Ico.mp hi).2\n    exact ((Nat.nth_monotone Nat.infinite_setOfPred_prime) (show i+1 \u2264 Nat.primeCounting' p by omega)).trans he.le\n  calc\n    total (Nat.primeCounting' p)-total a =\n        \u2211 i \u2208 Ico a (Nat.primeCounting' p), Nat.nth Nat.Prime (i+1) := by\n      rw [\u2190hsum,Nat.add_sub_cancel_left]\n    _ \u2264 _ := by simpa only [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_id] using hbound\n\n\n#print axioms weight_le_endpoint\nend Erdos358PrimeBlocks\n",
+        "source_sha256": "22920fc213539cb8df6d704cccc699ac25bba665970ebaf6e23dadc927134f60",
+        "object_sha256": "e2f025830270e9afd26a6cccddc26db2288c1d7803528850261df2a62320ca6e"
+      },
+      "scope": "Unchanged declarations total, blocks, and weight_le_endpoint with focused imports of original pinned Mathlib modules; remaining component declarations omitted from this focused check.",
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "EndpointRegression.olean",
+          "EndpointRegression.lean"
+        ],
+        "exit": 0,
+        "output": "'Erdos358PrimeBlocks.weight_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "output_sha256": "aa4844759e044f0fe90ed221bf2ee0f5870d0a7c58a125aac2aa1e8b4c992daa"
+      }
+    }
+  },
+  "full_checker": "The exact registered candidate requires its complete unmodified stock-checker verdict. This receipt covers the specified independent checks. Signed filing priority remains with seionwon, receipt 66091."
+}
