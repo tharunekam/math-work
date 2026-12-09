@@ -1,0 +1,20 @@
+{
+  "scope": "Direct connector-to-executor transfer for already-pinned native replays",
+  "instructions": "Direct transfer implementation. Keep the fetched bundle text inside one code-mode call and pass it directly to the local file tool. After github_fetch_file returns its structuredContent.content string, construct an Add File patch by prefixing each source line with + and call tools.apply_patch with that patch. This avoids copying the large source through a model response. Both bundles end with a newline, so remove the final newline before splitting the source and let the patch restore it. Verify the file with the native shell afterward. If a file-size limit appears, safely write chunks from the same fetched string through exec_command using proper shell quoting, then compare SHA256. The native Node executable found by the prior run is /opt/nvm/versions/node/v22.16.0/bin/node.",
+  "requests": [
+    "21f09601838673cfa569ad5a9ed2eacbb7f43f16",
+    "59b3e299a78a2c702e03bafabc2d684915f458cf"
+  ],
+  "native_input_files": [
+    {
+      "commit": "810f53839f4c572bec1f31bfb29e2d37eceace1d",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-six-core-runner.cjs",
+      "sha256": "94b76183cbdb3a35da4bd65f99934b408eadc2cac2206783f117f33444023b54"
+    },
+    {
+      "commit": "e48370a1a18bc9f21a994ccc8391c5963a3d02f0",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs",
+      "sha256": "43f5b114795606c105816438a1d99e7511b2143ea193bb3e1eec6b4defc3d7fa"
+    }
+  ]
+}
