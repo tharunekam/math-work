@@ -27,7 +27,7 @@ theorem curve_function_image_mem
   let h := φ.comp j
   have polynomial (Q : K[X]) :
       h (algebraMap K[X] (doubleCover P) Q) ∈ T := by
-    apply Polynomial.induction_on' Q
+    refine Polynomial.induction_on' Q ?_ ?_
     · intro U V hU hV
       simpa only [map_add] using T.add_mem hU hV
     · intro n c
@@ -60,7 +60,7 @@ theorem adjoinRoot_field_eq_top
     (coefficients : ∀ c : R, AdjoinRoot.of q c ∈ T)
     (root : AdjoinRoot.root q ∈ T) : T = ⊤ := by
   have polynomial (p : R[X]) : AdjoinRoot.mk q p ∈ T := by
-    apply Polynomial.induction_on' p
+    refine Polynomial.induction_on' p ?_ ?_
     · intro U V hU hV
       simpa only [map_add] using T.add_mem hU hV
     · intro n c
