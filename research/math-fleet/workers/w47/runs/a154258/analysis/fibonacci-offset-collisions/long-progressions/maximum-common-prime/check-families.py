@@ -39,6 +39,11 @@ if "--step-polynomial" in sys.argv[1:]:
     sources["Positive"] = proof/"research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean"
     sources["SixStepPolynomial"] = local/"maximum-common-prime/large/SixStepPolynomial.lean"
     targets = ["UnboundedOddSix","ModularOddSix","SixStepPolynomial"]
+if "--rank-table" in sys.argv[1:]:
+    sources["Positive"] = proof/"research/math-fleet/workers/w47/runs/a154258/positive/Positive.lean"
+    sources["SixStepPolynomial"] = local/"maximum-common-prime/large/SixStepPolynomial.lean"
+    sources["SixPrimeRank"] = local/"maximum-common-prime/large/SixPrimeRank.lean"
+    targets = ["SixPrimeRank"]
 deps = {}
 def visit(name):
     if name in deps:

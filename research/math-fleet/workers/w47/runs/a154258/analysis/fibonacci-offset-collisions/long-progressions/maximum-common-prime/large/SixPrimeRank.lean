@@ -236,6 +236,51 @@ theorem secondary_residue (q r B : ℕ) [Fact q.Prime] (hr : 0<r)
     obtain ⟨j,hj,div,yes,_⟩ := realize_parameter q r t B rank large full
     exact ⟨j,hj,div,fun _ => by simpa [et] using yes half,by omega,by omega⟩
 
+
+private theorem five_ne_zero_of_even_rank (q r : ℕ) (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n)
+    (even : r%2=0) : (5:ZMod q)≠0 := by
+  intro h
+  have q5 : q ∣ 5 := (ZMod.natCast_eq_zero_iff 5 q).mp (by simpa using h)
+  have d5 : r ∣ 5 := (rank 5).mp (by simpa [show Nat.fib 5=5 by decide] using q5)
+  have contra : 2 ∣ 5 := dvd_trans (Nat.dvd_of_mod_eq_zero even) d5
+  omega
+
+/-- Complete prime-residue classification, with arbitrarily large genuine
+six-family parameters realizing every permitted residue. -/
+theorem exact_prime_residue_table (q r : ℕ) [Fact q.Prime] (hr : 0<r)
+    (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n) (x : ZMod q) :
+    (∀ B : ℕ, ∃ j>B, q ∣ step 1 j ∧ (start 1 j:ZMod q)=x) ↔
+    x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14) := by
+  constructor
+  · intro h
+    obtain ⟨j,_,div,hx⟩ := h 0
+    have upper := prime_rank_upper q r j hr rank div
+    dsimp only at upper
+    rwa [hx] at upper
+  · intro h B
+    rcases h with hx | rest
+    · obtain ⟨j,hj,hd,hit⟩ := primary_residue q r B hr rank
+      exact ⟨j,hj,hd,hit.trans hx.symm⟩
+    · obtain ⟨j,hj,hd,odd,two,four⟩ := secondary_residue q r B hr rank
+      refine ⟨j,hj,hd,?_⟩
+      rcases rest with ⟨hrx,hx⟩ | ⟨hrx,hx⟩ | ⟨hrx,hx⟩
+      · exact (odd hrx).trans hx.symm
+      · exact mul_left_cancel₀ (five_ne_zero_of_even_rank q r rank (by omega))
+          ((two hrx).trans hx.symm)
+      · exact mul_left_cancel₀ (five_ne_zero_of_even_rank q r rank (by omega))
+          ((four hrx).trans hx.symm)
+
+/-- Every prime admits a rank with this exact modular description. -/
+theorem all_prime_offset_classes (q : ℕ) [prime : Fact q.Prime] :
+    ∃ r>0, (∀ n : ℕ, q ∣ Nat.fib n ↔ r ∣ n) ∧ ∀ x : ZMod q,
+      (∀ B : ℕ, ∃ j>B, q ∣ step 1 j ∧ (start 1 j:ZMod q)=x) ↔
+        x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14) := by
+  obtain ⟨r,hr,rank⟩ := fibonacci_rank q prime.out.ne_zero
+  exact ⟨r,hr,rank,exact_prime_residue_table q r hr rank⟩
+
+#print axioms exact_prime_residue_table
+#print axioms all_prime_offset_classes
+
 #print axioms primary_residue
 #print axioms secondary_residue
 
