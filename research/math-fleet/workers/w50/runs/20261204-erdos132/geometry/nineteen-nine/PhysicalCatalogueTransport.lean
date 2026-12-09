@@ -4,6 +4,7 @@ import PatternRestriction
 namespace Erdos132.PhysicalCatalogueTransport
 
 open Finset Erdos132.PlanarGram Erdos132.PatternRestriction
+open scoped Classical
 
 /-- A catalogue pattern realized by distinct sites inside the specified ambient set. -/
 def Contains (A : Finset Plane) {n k : Nat} (c : Colouring n k) : Prop :=
