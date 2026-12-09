@@ -1,0 +1,56 @@
+name: Preserve the complete native C11 replay
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-c11-native-receipt.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-native-c11-receipt.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-eleven-minimum-rank-excluded.json
+permissions:
+  contents: read
+concurrency:
+  group: w50-c11-native-receipt
+  cancel-in-progress: true
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            platform: macos
+            python: python3
+          - runner: windows-2022
+            platform: windows
+            python: python
+          - runner: ubuntu-24.04-arm
+            platform: linux-arm
+            python: python3
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve the exact text bytes on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Read the immutable search bundle and reference states
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-native-c11-receipt.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/native-c11-minimum-rank-runner.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-eleven-minimum-rank-excluded.json
+      - name: Replay109 cases and preserve every native result and log
+        run: ${{ matrix.python }} -u research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-native-c11-receipt.py research/math-fleet/workers/w50/runs/20261204-erdos132 results
+      - name: Preserve the complete authenticated native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-c11-complete-${{ matrix.platform }}-${{ github.run_id }}
+          path: results/
+          retention-days: 30
