@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   twelve-chart:
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2022
     timeout-minutes: 355
     env:
       PYTHONUTF8: '1'
@@ -81,7 +81,7 @@ jobs:
   twelve-canonical:
     needs: twelve-chart
     if: always()
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2022
     timeout-minutes: 355
     env:
       PYTHONUTF8: '1'
