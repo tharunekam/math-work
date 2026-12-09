@@ -8,9 +8,8 @@ open Finset
 Only the exact prefix of the number under consideration is used to obtain
 the completion lower bound. The individual checks may reject all roots. -/
 theorem no_count_of_prefix_classes {k lo U : ℕ} (two : 2≤lo)
-    (smallPrefix : (primesThrough lo).card<k)
     (xs : List ℕ) (xsset : xs.toFinset=(primesThrough lo).erase 2)
-    (xsunique : xs.Nodup) (xssorted : xs.Pairwise (·≤·))
+    (xssorted : xs.Pairwise (·≤·))
     (hi : ℕ → ℕ) (hihi : ∀s≤(primesThrough lo).card,lo≤hi s)
     (cardHi : ∀s≤(primesThrough lo).card,
       (primesThrough (hi s)\primesThrough lo).card+s=k)
@@ -33,7 +32,10 @@ theorem no_count_of_prefix_classes {k lo U : ℕ} (two : 2≤lo)
   have prime2 : (2:ℕ).Prime := Nat.prime_two
   have dvd2 : 2∣N := by
     change 2∣m*(m+1)
-    exact Nat.dvd_mul_succ_self m
+    have split : m%2=0 ∨ (m+1)%2=0 := by omega
+    rcases split with h | h
+    · exact dvd_mul_of_dvd_left (Nat.dvd_of_mod_eq_zero h) _
+    · exact dvd_mul_of_dvd_right (Nat.dvd_of_mod_eq_zero h) _
   have inF : 2∈F := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),prime2⟩
   have inS : 2∈S := Finset.mem_inter.mpr ⟨Nat.mem_primeFactors.mpr ⟨prime2,dvd2,positive.ne'⟩,inF⟩
   have spos : 1≤s := Finset.card_pos.mpr ⟨2,inS⟩
@@ -54,7 +56,7 @@ theorem no_count_of_prefix_classes {k lo U : ℕ} (two : 2≤lo)
     have pin := Finset.mem_sort.mp hp
     have pF : p∈F.erase 2 :=
       Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp pin).1,(Finset.mem_inter.mp (Finset.mem_of_mem_erase pin)).2⟩
-    exact List.mem_toFinset.mp (xsset ▸ pF)
+    exact List.mem_toFinset.mp (by simpa only [xsset] using pF)
   have sub : ys.Sublist xs :=
     List.sublist_of_subperm_of_pairwise (((S.erase 2).sort_nodup _).subperm subset)
       ((S.erase 2).pairwise_sort _) xssorted

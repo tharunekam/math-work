@@ -97,7 +97,7 @@ theorem rejectRemaining_sound (ps : List ℕ) {k N : ℕ} (pos : 0<N)
           have rz : r=0 := by omega
           rw [rz,Nat.mul_zero] at he
           omega
-        have div : r∣N := he ▸ dvd_mul_left r (p^e)
+        have div : r∣N := by rw [he]; exact dvd_mul_left r (p^e)
         have smaller := ih positive tailPr orderedTail (next_covered dom pos div miss) checked
         have count := count_drop_power pp positive he
         omega
