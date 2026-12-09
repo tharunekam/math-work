@@ -101,8 +101,8 @@ theorem arithmetic_possible {p x k F : Nat} (px : p+F=5*x)
     · have de : e.1∣k := Nat.dvd_of_mod_eq_zero z
       have rew : ((5*(x%k))%e.1+e.1-F%e.1)%e.1=p%e.1 := by
         rw [project_mul x k e.1 de,←px,remove_addend]
-      simpa only [z,ne_eq,beq_self_eq_true,Bool.not_true,Bool.false_or,rew]
-        using (List.all_eq_true.mp passed e em)
+      rw [z,rew]
+      exact List.all_eq_true.mp passed e em
     · simp [z]
   change (decide (((x%k)*(x%k))%k=0) &&
     decide ((5*(x%k))%d=(1+F)%d) && _)=true

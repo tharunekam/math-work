@@ -175,11 +175,11 @@ theorem ordered_iff_divisor_pair {p x f : ℕ} (hp : p.Prime) (p5 : 5<p)
 
 /-- A solution with p not dividing its middle denominator has positive
 parameters k and u with xt=yk, and 5xu=pu+5k+1. -/
-private theorem ratio_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
+theorem ratio_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
     (hx : 0<x) (xy : x≤y) (yz : y≤z) (miss : ¬p∣y)
     (eqn : 5*x*y*z=p*(y*z+x*z+x*y)) :
     ∃ t k u : ℕ, 0<t ∧ 0<k ∧ 0<u ∧ z=p*t ∧ t*x=y*k ∧
-      5*x*u=p*u+5*k+1 ∧ 5*x≤p+5*k+1 := by
+      5*x*u=p*u+5*k+1 ∧ 5*x≤p+5*k+1 ∧ x*u=t+k := by
   have hy : 0<y := by omega
   obtain ⟨t,et⟩ := largest_denominator hp p5 hx hy (by omega) xy yz eqn
   have ht : 0<t := by by_contra! bad; have : t=0 := by omega; simp [et,this] at yz; omega
@@ -227,7 +227,7 @@ private theorem ratio_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
   have recn : 5*x*u=p*u+5*k+1 := by
     calc 5*x*u = 5*(t+k) := by rw [←xu]; ring
          _ = p*u+5*k+1 := by omega
-  refine ⟨t,k,u,ht,hk,hu,et,ek,recn,?_⟩
+  refine ⟨t,k,u,ht,hk,hu,et,ek,recn,?_,xu⟩
   by_contra! bad
   have opp := Nat.mul_lt_mul_of_pos_right bad hu
   have floor := Nat.le_mul_of_pos_right (5*k+1) hu
@@ -237,7 +237,7 @@ private theorem ratio_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
 theorem sharp_middle_gap {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
     (hx : 0<x) (xy : x≤y) (yz : y≤z) (miss : ¬p∣y)
     (eqn : 5*x*y*z=p*(y*z+x*z+x*y)) : 7*y≤2*z := by
-  obtain ⟨t,k,u,ht,hk,hu,ez,ek,recn,cap⟩ := ratio_parameters hp p5 hx xy yz miss eqn
+  obtain ⟨t,k,u,ht,hk,hu,ez,ek,recn,cap,_⟩ := ratio_parameters hp p5 hx xy yz miss eqn
   have p7 : 7≤p := by
     by_contra! bad
     have : p=6 := by omega
@@ -265,5 +265,40 @@ theorem sharp_middle_gap {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
 
 theorem sharp_middle_gap_equality :
     5*2*6*21 = 7*(6*21+2*21+2*6) ∧ ¬(7:ℕ)∣6 ∧ 7*6=2*21 := by decide
+
+
+/-- Arithmetic parameters of an actual ordered type-I triple. Each conductor
+divides the square of x, and its offset divides 5k+1. -/
+theorem conductor_parameters {p x y z : ℕ} (hp : p.Prime) (p5 : 5<p)
+    (hx : 0<x) (xy : x≤y) (yz : y≤z) (miss : ¬p∣y)
+    (eqn : 5*x*y*z=p*(y*z+x*z+x*y)) :
+    ∃ t k u F : ℕ, 0<t ∧ 0<k ∧ 0<u ∧ 0<F ∧ z=p*t ∧ t*x=y*k ∧
+      p+F=5*x ∧ F*u=5*k+1 ∧ k∣x*x ∧ 5*x≤p+5*k+1 := by
+  obtain ⟨t,k,u,ht,hk,hu,ez,ek,recn,cap,xu⟩ := ratio_parameters hp p5 hx xy yz miss eqn
+  have strict : p<5*x := by
+    by_contra! bad
+    have bound := Nat.mul_le_mul_right u bad
+    omega
+  let F := 5*x-p
+  have fpos : 0<F := by dsimp [F]; omega
+  have total : p+F=5*x := by dsimp [F]; omega
+  have fu : F*u=5*k+1 := by
+    have h : (p+F)*u=p*u+5*k+1 := by rw [total]; exact recn
+    rw [Nat.add_mul] at h
+    omega
+  have div : k∣u*(x*x) := by
+    refine ⟨y+x,?_⟩
+    calc
+      u*(x*x)=(x*u)*x := by ring
+      _=(t+k)*x := by rw [xu]
+      _=y*k+k*x := by rw [Nat.add_mul,ek]
+      _=k*(y+x) := by ring
+  let g := Nat.gcd k u
+  have gu : g∣u := Nat.gcd_dvd_right _ _
+  have gk : g∣k := Nat.gcd_dvd_left _ _
+  have gfu : g∣5*k+1 := fu ▸ gu.trans (dvd_mul_left u F)
+  have g5 : g∣5*k := gk.trans (dvd_mul_left k 5)
+  have ku : k.Coprime u := Nat.eq_one_of_dvd_one ((Nat.dvd_add_right g5).mp gfu)
+  exact ⟨t,k,u,F,ht,hk,hu,fpos,ez,ek,total,fu,ku.dvd_of_dvd_mul_left div,cap⟩
 
 end SierpinskiOrderedEgyptian
