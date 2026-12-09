@@ -54,16 +54,13 @@ theorem pull_coloring {k : Nat} (e : Point ≃ Point) {L : Family}
 
 /-- Choose the missing site in the original thirteen-point family, move it
 to point 12, apply the census, and pull the resulting coloring back. -/
-theorem color_from_census (L : Family)
+theorem color_of_classified_geometry (L : Family)
     (minimum : ∀ a ∈ L, 2 ≤ a.card)
     (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (pairs : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
     (upper : ∀ a ∈ L, a.card ≤ 5) (many : 55 ≤ L.card)
     (support : ((large L).biUnion id).card = 12) (critical : ¬ Proper 5 (large L))
-    (catalog : Nat → List (List Nat))
-    (geometries : ∀ rows, E19CensusOrder.Geometry rows →
-      ∃ model ∈ catalog rows.length, E19Unordered.Equivalent 12 rows model)
-    (palettes : ∀ k ≤ 11, E19PaletteJoin.CoveredList (catalog k)) : Proper 13 L := by
+    (classify : ∀ rows, E19CensusOrder.Geometry rows → E19PaletteTransport.Classified rows) : Proper 13 L := by
   classical
   have fewer : ((large L).biUnion id).card < (Finset.univ : Finset Point).card := by
     rw [support,Finset.card_univ,Fintype.card_fin] <;> decide
@@ -103,11 +100,30 @@ theorem color_from_census (L : Family)
   have critical' : ¬ Proper 5 (large (relabel e L)) := by
     rw [large_relabel]
     exact fun h => critical (pull_coloring e h)
-  exact pull_coloring e (E19PhysicalCensus.color_from_census (relabel e L) clear upper'
-    minimum' linear' pairs' many' support' critical' catalog geometries palettes)
+  exact pull_coloring e (E19PhysicalCensus.color_of_classified_geometry (relabel e L) clear upper'
+    minimum' linear' pairs' many' support' critical' classify)
+
+theorem color_from_census (L : Family)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (pairs : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
+    (upper : ∀ a ∈ L, a.card ≤ 5) (many : 55 ≤ L.card)
+    (support : ((large L).biUnion id).card = 12) (critical : ¬ Proper 5 (large L))
+    (catalog : Nat → List (List Nat))
+    (geometries : ∀ rows, E19CensusOrder.Geometry rows →
+      ∃ model ∈ catalog rows.length, E19Unordered.Equivalent 12 rows model)
+    (palettes : ∀ k ≤ 11, E19PaletteJoin.CoveredList (catalog k)) : Proper 13 L := by
+  apply color_of_classified_geometry L minimum linear pairs upper many support critical
+  intro rows geo
+  obtain ⟨ordered,p,legal⟩ := E19CensusOrder.arrange geo
+  have short : rows.length ≤ 11 := by
+    rw [p.length_eq]
+    exact E19CensusBound.length_le_eleven legal
+  exact E19PaletteTransport.classify_from_catalog (palettes rows.length short) (geometries rows geo)
 
 end E19ArbitraryHole
 #print axioms E19ArbitraryHole.large_relabel
 #print axioms E19ArbitraryHole.support_relabel
 #print axioms E19ArbitraryHole.pull_coloring
 #print axioms E19ArbitraryHole.color_from_census
+#print axioms E19ArbitraryHole.color_of_classified_geometry

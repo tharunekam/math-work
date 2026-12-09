@@ -153,6 +153,19 @@ theorem geometry (L : Family) (hole : ∀ a ∈ large L, (12 : Point) ∉ a)
 
 /-- In the fixed-hole chart only the finite geometric coverage and finite
 palette coverage remain; the input contains no numerical encoding hypotheses. -/
+theorem color_of_classified_geometry (L : Family) (hole : ∀ a ∈ large L, (12 : Point) ∉ a)
+    (upper : ∀ a ∈ large L, a.card ≤ 5) (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (pairs : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
+    (many : 55 ≤ L.card) (support : ((large L).biUnion id).card = 12)
+    (critical : ¬ ∃ c : (large L) → Fin 5, ∀ A B : (large L), A ≠ B →
+      (A.val ∩ B.val).Nonempty → c A ≠ c B)
+    (classify : ∀ rows, E19CensusOrder.Geometry rows → E19PaletteTransport.Classified rows) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  obtain ⟨rows,rep,geo⟩ := geometry L hole upper minimum linear pairs many
+  exact E19PhysicalPalette.color_critical_of_classified rep geo.bounded support critical
+    minimum linear (classify rows geo)
+
 theorem color_from_census (L : Family) (hole : ∀ a ∈ large L, (12 : Point) ∉ a)
     (upper : ∀ a ∈ large L, a.card ≤ 5) (minimum : ∀ a ∈ L, 2 ≤ a.card)
     (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
@@ -182,3 +195,4 @@ end E19PhysicalCensus
 #print axioms E19PhysicalCensus.present
 #print axioms E19PhysicalCensus.geometry
 #print axioms E19PhysicalCensus.color_from_census
+#print axioms E19PhysicalCensus.color_of_classified_geometry

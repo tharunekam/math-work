@@ -41,5 +41,12 @@ theorem exact_H3 (catalog : Nat → List (List Nat))
   exact E19ArbitraryHole.color_from_census L minimum linear pairs upper many support critical
     catalog geometries palettes
 
+/-- A pruned census can return the classification of the input rows directly. -/
+theorem classified_H3
+    (classify : ∀ rows, E19CensusOrder.Geometry rows → E19PaletteTransport.Classified rows) : H3 := by
+  intro L minimum linear pairs _ many _ _ upper critical support
+  exact E19ArbitraryHole.color_of_classified_geometry L minimum linear pairs upper many support critical classify
+
 end E19RegisteredPalette
 #print axioms E19RegisteredPalette.exact_H3
+#print axioms E19RegisteredPalette.classified_H3

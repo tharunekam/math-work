@@ -86,6 +86,21 @@ theorem support_le_eleven {L : Family} {source : List Nat}
 /-- The actual thirteen-color conclusion for a twelve-site family whose large
 blocks cannot receive five colors. The remaining census input is a representative
 in the specified checked catalog. -/
+theorem color_critical_of_classified {L : Family} {source : List Nat}
+    (asMasks : large L = decoded source) (bounded : ∀ m ∈ source, m < 2^12)
+    (support : ((large L).biUnion id).card = 12)
+    (critical : ¬ ∃ c : (large L) → Fin 5, ∀ A B : (large L), A ≠ B →
+      (A.val ∩ B.val).Nonempty → c A ≠ c B)
+    (minimum : ∀ b ∈ L, 2 ≤ b.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (classified : Classified source) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  rcases classified with small | five | ⟨target,code,equiv,ok⟩
+  · have cap := support_le_eleven asMasks bounded small
+    omega
+  · exact False.elim (critical (five_on_blocks asMasks five))
+  · exact color_represented source (target,code) asMasks equiv 13 (by decide) ok minimum linear
+
 theorem color_critical_from_catalog {L : Family} {source : List Nat} {catalog : List (List Nat)}
     (asMasks : large L = decoded source) (bounded : ∀ m ∈ source, m < 2^12)
     (support : ((large L).biUnion id).card = 12)
@@ -95,14 +110,12 @@ theorem color_critical_from_catalog {L : Family} {source : List Nat} {catalog : 
     (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (verified : E19PaletteJoin.CoveredList catalog)
     (represented : ∃ model ∈ catalog, E19Unordered.Equivalent 12 source model) :
-    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
-  rcases classify_from_catalog verified represented with small | five | ⟨target,code,equiv,ok⟩
-  · have cap := support_le_eleven asMasks bounded small
-    omega
-  · exact False.elim (critical (five_on_blocks asMasks five))
-  · exact color_represented source (target,code) asMasks equiv 13 (by decide) ok minimum linear
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B :=
+  color_critical_of_classified asMasks bounded support critical minimum linear
+    (classify_from_catalog verified represented)
 
 end E19PhysicalPalette
 #print axioms E19PhysicalPalette.five_on_blocks
 #print axioms E19PhysicalPalette.support_le_eleven
 #print axioms E19PhysicalPalette.color_critical_from_catalog
+#print axioms E19PhysicalPalette.color_critical_of_classified
