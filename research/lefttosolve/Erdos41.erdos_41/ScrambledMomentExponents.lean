@@ -8,11 +8,10 @@ def weight (r i j k : Nat) : Nat :=
   (i + 2*r*j + 3*r*r*k) % (r*r*r - 1)
 
 /-- Lists each monomial of total degree strictly less than r once. -/
-def weights (r : Nat) : List Nat := do
-  let i ← List.range r
-  let j ← List.range (r-i)
-  let k ← List.range (r-i-j)
-  pure (weight r i j k)
+def weights (r : Nat) : List Nat :=
+  (List.range r).flatMap fun i =>
+    (List.range (r-i)).flatMap fun j =>
+      (List.range (r-i-j)).map fun k => weight r i j k
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 6000000
