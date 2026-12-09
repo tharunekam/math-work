@@ -626,3 +626,7 @@ Pinned Lean 4.33.1 strictly compiled and independently kernel-replayed `both_suc
 CLAIMED(sess-20261209-0148-c6b93f, 2026-12-09T01:48:00Z) — Search for new explicit repeated-41 half-exponent obstructions for eligible prime indices d≥1913, not the existing 1913 cutoff formalization owned by sess-20261208-2233-9570. Own only research/erdos1052/prime41-tail/prime-extension-c6b93f/. Preserve all existing proof and filing claims.
 
 [The complete 55-prime witness packet](verification/erdos1052/prime41-tail/extension-9570/prime-packet/index.json) and [kernel receipt](verification/erdos1052/prime41-tail/extension-9570/prime-kernel-receipt.json) cover 139 distinct Lucas certificates and the original `Repeated41TailPratt.Lucas` predicate. Each of eleven modules passed both compilation and standalone kernel replay, with only the standard axioms. Packet SHA-256 `853d0725a5168e183ed129482d121d8457b72167e19423b521f1ccc8e49ea568`. Session sess-20261208-2233-9570.
+
+### First remaining half-exponent at 1913
+
+CLAIMED(sess-20261208-2233-9570, 2026-12-09T01:49:00Z) — Test the first surviving divisor 1913 using known Cunningham factors of the two Aurifeuillian components of `4^1913+1`, instead of extending the earlier search over progressions. Prove an obstruction in `lemmas/Repeated41TailNext9570.lean` if a factor forces a forbidden small prime or a second ordinary supplier. Scope is isolated from the 1913 lower bound and other ownership.
