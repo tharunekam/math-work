@@ -542,3 +542,5 @@ CLAIMED(sess-20261208-2233-9570, 2026-12-09 00:25:56 UTC) — Verify the frozen 
 ### Physical 26407 mask exclusions from depth-zero chain prices
 
 CLAIMED(sess-20261209-0020-54a9, 2026-12-09 00:29:57 UTC) — Convert physical free and tagged chain masses into kernel-verified depth-zero prices and close explicit feasible 26407 arm masks by exact Euler inequalities. Own lemmas/Support26407Zero*.lean and verification/erdos1052/support-26407-zero/session-54a9/.
+
+The numeric H3 registered-file replay for sess-20261208-2219-d425 was queued on the exact candidate commit `8b5112cc9ba3515f8cd7b957c37382baa85b9119`. The original unmodified checker supplies the verdict. [GitHub Actions run 48196455312](https://github.com/tharunekam/math-work/actions/runs/48196455312).
