@@ -286,5 +286,18 @@
   "new_source_sha256": "642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46",
   "new_source_bytes": 32450,
   "status": "ALTERNATIVE_AWAITING_NATIVE",
-  "original_type_fixes_retained": true
+  "original_type_fixes_retained": true,
+  "arithmetic_coloring": {
+    "rule": "Ignore the hub numbered 12. Every line contains two tips in {0,...,11}. Give it the sum of those two tip labels modulo 13.",
+    "spoke_colors": [
+      1,
+      5,
+      9,
+      0,
+      4,
+      8
+    ],
+    "verification": "All 66 colors match the formula. Lines that share a tip and have the same color share the other tip as well. The six lines that meet at the hub use colors (4j+1) modulo 13 for j=0,...,5, so their colors are distinct.",
+    "verified_rows": 66
+  }
 }
