@@ -60,31 +60,33 @@ private theorem strike_table : ∀ r : Fin 11, r.val ≠ 1 → ∃ j : Fin 10,
     ∀ z : Fin 11, (2^j.val * z.val + 1) % 11 = (r.val + 2^j.val) % 11 → z.val = 0 := by
   decide
 
-private theorem mod_step (u v : Nat) :
-    (u * (v % 11) + 1) % 11 = (u * v + 1) % 11 := by
-  rw [Nat.add_mod (u * (v % 11)) 1 11, Nat.add_mod (u * v) 1 11,
-      Nat.mul_mod u (v % 11) 11, Nat.mul_mod u v 11, Nat.mod_mod]
+private theorem mod_step (u v m : Nat) :
+    (u * (v % m) + 1) % m = (u * v + 1) % m := by
+  rw [Nat.add_mod (u * (v % m)) 1 m, Nat.add_mod (u * v) 1 m,
+      Nat.mul_mod u (v % m) m, Nat.mul_mod u v m, Nat.mod_mod]
 
-/-- The first composite half is a divisor of n. Reaching it takes at most eight steps. -/
-theorem first_composite {n p : Nat} (start : p ∣ n) (prime : IsPrime p)
-    (gt : 5 < p) (ordinary : p ≠ 53) (active : p % 11 ≠ 1) (absent : ¬ 11 ∣ n)
-    (close : ∀ q : Nat, IsPrime q → 5 < q → q ≠ 53 → q ∣ n → (q+1)/2 ∣ n) :
-    ∃ k : Nat, 1 ≤ k ∧ k ≤ 8 ∧ (∀ i : Nat, i < k → IsPrime (halfIter i p)) ∧
+/-- A residue hit within one step beyond the proposed bound forces a
+genuine first composite divisor before that hit. -/
+theorem first_composite_of_strike {n p m limit : Nat} (start : p ∣ n) (prime : IsPrime p)
+    (gt : 5 < p) (ordinary : p ≠ 53) (hm : 0 < m) (absent : ¬ m ∣ n)
+    (close : ∀ q : Nat, IsPrime q → 5 < q → q ≠ 53 → q ∣ n → (q+1)/2 ∣ n)
+    (hit : ∃ j : Nat, j ≤ limit + 1 ∧ ∀ z : Fin m,
+      (2^j * z.val + 1) % m = (p % m + 2^j) % m → z.val = 0) :
+    ∃ k : Nat, 1 ≤ k ∧ k ≤ limit ∧ (∀ i : Nat, i < k → IsPrime (halfIter i p)) ∧
       halfIter k p ∣ n ∧ 1 < halfIter k p ∧ ¬ IsPrime (halfIter k p) := by
-  have fails : ∃ i : Nat, i ≤ 8 ∧ ¬ IsPrime (halfIter i p) := by
+  have fails : ∃ i : Nat, i ≤ limit ∧ ¬ IsPrime (halfIter i p) := by
     apply Classical.byContradiction
     intro no
-    let r : Fin 11 := ⟨p % 11, Nat.mod_lt _ (by decide)⟩
-    obtain ⟨j, strike⟩ := strike_table r active
-    have earlierPrime : ∀ i : Nat, i < j.val → IsPrime (halfIter i p) := by
+    obtain ⟨j, bound, strike⟩ := hit
+    have earlierPrime : ∀ i : Nat, i < j → IsPrime (halfIter i p) := by
       intro i hi
       apply Classical.byContradiction
       intro bad
-      exact no ⟨i, by have := j.isLt; omega, bad⟩
-    obtain ⟨dvd, _, _, eqn⟩ := prefix_state start gt ordinary close j.val earlierPrime
-    let z : Fin 11 := ⟨halfIter j.val p % 11, Nat.mod_lt _ (by decide)⟩
+      exact no ⟨i, by omega, bad⟩
+    obtain ⟨dvd, _, _, eqn⟩ := prefix_state start gt ordinary close j earlierPrime
+    let z : Fin m := ⟨halfIter j p % m, Nat.mod_lt _ hm⟩
     have zero := strike z (by
-      change (2^j.val * (halfIter j.val p % 11) + 1) % 11 = (p % 11 + 2^j.val) % 11
+      change (2^j * (halfIter j p % m) + 1) % m = (p % m + 2^j) % m
       rw [mod_step, eqn, Nat.mod_add_mod])
     exact absent (Nat.dvd_trans (Nat.dvd_of_mod_eq_zero zero) dvd)
   have choose : ∀ m : Nat, (∃ i : Nat, i ≤ m ∧ ¬ IsPrime (halfIter i p)) →
@@ -105,9 +107,20 @@ theorem first_composite {n p : Nat} (start : p ∣ n) (prime : IsPrime p)
         apply Classical.byContradiction
         intro h
         exact earlier ⟨i, by omega, h⟩
-  obtain ⟨k, hk, bad, earlierPrime⟩ := choose 8 fails
+  obtain ⟨k, hk, bad, earlierPrime⟩ := choose limit fails
   obtain ⟨dvd, large, _, _⟩ := prefix_state start gt ordinary close k earlierPrime
   have pos : k ≠ 0 := by intro h; subst k; exact bad prime
   exact ⟨k, by omega, hk, earlierPrime, dvd, large, bad⟩
+
+/-- The first composite half is a divisor of n. Reaching it takes at most eight steps. -/
+theorem first_composite {n p : Nat} (start : p ∣ n) (prime : IsPrime p)
+    (gt : 5 < p) (ordinary : p ≠ 53) (active : p % 11 ≠ 1) (absent : ¬ 11 ∣ n)
+    (close : ∀ q : Nat, IsPrime q → 5 < q → q ≠ 53 → q ∣ n → (q+1)/2 ∣ n) :
+    ∃ k : Nat, 1 ≤ k ∧ k ≤ 8 ∧ (∀ i : Nat, i < k → IsPrime (halfIter i p)) ∧
+      halfIter k p ∣ n ∧ 1 < halfIter k p ∧ ¬ IsPrime (halfIter k p) := by
+  apply first_composite_of_strike start prime gt ordinary (by decide : 0 < 11) absent close
+  let r : Fin 11 := ⟨p % 11, Nat.mod_lt _ (by decide)⟩
+  obtain ⟨j, strike⟩ := strike_table r active
+  exact ⟨j.val, by have := j.isLt; omega, strike⟩
 
 end PrimeHalfDescent

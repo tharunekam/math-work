@@ -17,8 +17,10 @@ args = parser.parse_args()
 binary = args.bin.resolve()
 sources = args.sources.resolve()
 report = {"source_sha256": {}, "commands": []}
-modules = ["ModThreeElementary", "Level24SeedArithmetic", "Level24PrimeHalves", "PrimeHalfDescent"]
-names = ["PrimeHalfDescent.halfIter_succ", "PrimeHalfDescent.first_composite"]
+modules = ["ModThreeElementary", "Level24SeedArithmetic", "Level24PrimeHalves", "PrimeHalfDescent", "PrimeHalfNineteen"]
+names = ["PrimeHalfDescent.halfIter_succ", "PrimeHalfDescent.first_composite_of_strike",
+         "PrimeHalfDescent.first_composite", "PrimeHalfNineteen.first_composite",
+         "PrimeHalfNineteen.prime_divisor_nonone", "PrimeHalfNineteen.bound_le"]
 with tempfile.TemporaryDirectory(dir=args.receipt.parent) as temp:
     build = Path(temp).resolve()
     env = dict(os.environ, LEAN_PATH=str(build), PATH=str(binary) + os.pathsep + os.environ["PATH"])
@@ -38,7 +40,7 @@ with tempfile.TemporaryDirectory(dir=args.receipt.parent) as temp:
         report["source_sha256"][src.name] = hashlib.sha256(dst.read_bytes()).hexdigest()
         run("lean", "-j1", "-DwarningAsError=true", "-o", module + ".olean", src.name)
         run("leanchecker", module)
-    (build / "Audit.lean").write_text("import PrimeHalfDescent\n" + "".join("#print axioms " + n + "\n" for n in names))
+    (build / "Audit.lean").write_text("import PrimeHalfNineteen\n" + "".join("#print axioms " + n + "\n" for n in names))
     result = run("lean", "-j1", "-DwarningAsError=true", "Audit.lean")
     axioms = {}
     for name in names:
