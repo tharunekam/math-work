@@ -5,11 +5,18 @@ namespace Erdos552
 theorem norm_three_residue_pair (a b q : ℤ)
     (ha : 0 ≤ a ∧ a < 3) (hb : 0 ≤ b ∧ b < 3)
     (h : a^2 - 2*b^2 = 3*q) : a = 0 ∧ b = 0 := by
-  interval_cases a <;> interval_cases b <;> norm_num at h ⊢ <;> omega
+  obtain ⟨ha0, ha3⟩ := ha
+  obtain ⟨hb0, hb3⟩ := hb
+  have ha' : a = 0 ∨ a = 1 ∨ a = 2 := by omega
+  have hb' : b = 0 ∨ b = 1 ∨ b = 2 := by omega
+  rcases ha' with rfl | rfl | rfl <;> rcases hb' with rfl | rfl | rfl <;>
+    norm_num at h ⊢ <;> omega
 
 theorem norm_three_residue_square (a q : ℤ)
     (ha : 0 ≤ a ∧ a < 3) (h : a^2 = 3*q) : a = 0 := by
-  interval_cases a <;> norm_num at h ⊢ <;> omega
+  obtain ⟨ha0, ha3⟩ := ha
+  have ha' : a = 0 ∨ a = 1 ∨ a = 2 := by omega
+  rcases ha' with rfl | rfl | rfl <;> norm_num at h ⊢ <;> omega
 
 theorem norm_three_descent (x y z : ℤ)
     (h : x^2 + 3*y^2 = 2*z^2) : 3 ∣ x ∧ 3 ∣ y ∧ 3 ∣ z := by
