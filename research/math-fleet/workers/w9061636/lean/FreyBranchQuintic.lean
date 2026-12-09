@@ -75,7 +75,7 @@ private theorem division_identity (k a s : R) :
     branchSextic k a = (X - C (25*s)) * branchQuintic k a s +
       C ((branchSextic k a).eval (25*s)) := by
   simp only [branchSextic, branchQuintic, quotientError, eval_add, eval_sub, eval_mul,
-    eval_pow, eval_X, eval_C, map_mul, map_pow, map_add, map_sub, map_ofNat]
+    eval_pow, eval_X, eval_C, map_mul, map_pow, map_add, map_sub, C_ofNat]
   ring
 
 /-- The translated genuine branch quintic is Eisenstein by comparison, coefficient by
@@ -188,8 +188,7 @@ theorem registered_frey_five_adic_factor (k y : ℤ)
     apply h₂₅
     have hi := (PadicInt.pow_p_dvd_int_iff (p := 5) 2 (ai^5-ai)).mp
       (by norm_num [a] at hd ⊢ <;> simpa using hd)
-    norm_num [ai] at hi ⊢
-    exact hi
+    simpa only [show (5 : ℤ)^2 = 25 by decide, ai] using hi
   letI : HenselianRing ℤ_[5] (Ideal.span ({5} : Set ℤ_[5])) := by
     rw [← PadicInt.maximalIdeal_eq_span_p (p := 5)]
     infer_instance

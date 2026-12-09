@@ -28,7 +28,7 @@ private theorem translated_expansion (a : R) :
     translatedQuintic a = X ^ 5 + C (5 * a) * X ^ 4 + C (10 * a ^ 2) * X ^ 3 +
       C (10 * a ^ 3) * X ^ 2 + C (5 * a ^ 4) * X + C (a ^ 5 - a) := by
   simp only [translatedQuintic, map_sub, taylor_X_pow, taylor_C, map_mul, map_pow,
-    map_ofNat]
+    C_ofNat]
   ring
 
 /-- The two constant-term tests give an explicit Eisenstein certificate of degree five. -/
@@ -48,7 +48,8 @@ theorem translated_eisenstein (a : R) (hp : Prime (5 : R))
       | exact ⟨2 * a ^ 2, by ring⟩
       | exact ⟨a, by ring⟩
   · rw [translated_expansion, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-    simpa [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C] using h₂₅
+    convert h₂₅ using 1 <;>
+      norm_num [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
 
 /-- Irreducibility of the original, unshifted Kummer quintic over the base ring. -/
 theorem kummer_quintic_irreducible (a : R) (hp : Prime (5 : R))
@@ -78,8 +79,7 @@ theorem registered_quintic_five_adic (y : ℤ)
     apply h₂₅
     have h := (PadicInt.pow_p_dvd_int_iff (p := 5) 2 (a ^ 5 - a)).mp
       (by norm_num at hd ⊢ <;> simpa using hd)
-    norm_num [a] at h ⊢
-    exact h
+    simpa only [show (5 : ℤ)^2 = 25 by decide, a] using h
   have hirr := kummer_quintic_irreducible (a : ℤ_[5])
       (by simpa using (PadicInt.prime_p (p := 5))) h₅' h₂₅'
   have hprim := (monic_X_pow_sub_C (a : ℤ_[5]) (by decide : 5 ≠ 0)).isPrimitive
