@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      HARNESS_PIN: 63ce95bd9f2af59b09c691dc3b18d3d402b06342
+      HARNESS_PIN: 61fb02d76f9034f423c1f67c65f1d8f75b3b2ccf
     defaults:
       run:
         shell: bash
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 63ce95bd9f2af59b09c691dc3b18d3d402b06342
+          ref: 61fb02d76f9034f423c1f67c65f1d8f75b3b2ccf
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -36,6 +36,32 @@ jobs:
       - name: Preserve current official H3 filing observations
         continue-on-error: true
         run: python -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w9061635
+          path: observations
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/native-windows-receipts/
+      - name: Commit the fresh filing responses before compiler setup
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if ! test -d audit-results; then exit 0; fi
+          output="research/math-fleet/workers/w9061635/verification/h3-reduction-candidate/native-windows-receipts/$GITHUB_RUN_ID"
+          mkdir -p "observations/$output"
+          cp -R audit-results "observations/$output/"
+          git -C observations config user.name 'github-actions[bot]'
+          git -C observations config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd observations
+          git add -- "$output"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'A059958: preserve current public H3 filing responses'
+          for attempt in $(seq 1 32); do
+            if git pull --rebase --no-tags origin research/math-fleet/w9061635 && git push origin HEAD:refs/heads/research/math-fleet/w9061635; then exit 0; fi
+            sleep 2
+          done
+          exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
