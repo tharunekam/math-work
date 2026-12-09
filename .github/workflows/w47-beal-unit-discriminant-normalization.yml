@@ -1,4 +1,4 @@
-name: Verify actual normalization fibres and their complete ideal product
+name: Verify actual split normalization and geometric fibre norm
 on:
   push:
     branches: [verification/w47-beal-unit-discriminant-normalization]
@@ -27,16 +27,22 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b2a72f2e87926016113bfc7d9d52bfefd09be86a
+          ref: 9052bbbfab51fdb813c518d0caae0da45c841356
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/math-fleet/workers/w9061636/lean/FiveDoubleCoverBase.lean
+            /research/math-fleet/workers/w9061636/lean/FiveOddDomain.lean
+            /research/math-fleet/workers/w9061636/lean/FiveGenericOddPoints.lean
+            /research/math-fleet/workers/w9061636/lean/FiveClassNorm.lean
+            /research/math-fleet/workers/w9061636/lean/FiveGeometricPrimeNorm.lean
             /research/math-fleet/workers/w9061636/lean/FiveUnitDiscriminantNormalization.lean
             /research/math-fleet/workers/w9061636/lean/FiveSplitQuadraticNormalization.lean
             /research/math-fleet/workers/w9061636/lean/FiveSplitFibreProduct.lean
             /research/math-fleet/workers/w9061636/lean/FiveMonogenicDenominatorUnit.lean
             /research/math-fleet/workers/w9061636/lean/FiveNormalizationOverring.lean
+            /research/math-fleet/workers/w9061636/lean/FiveActualFibreNorm.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -71,7 +77,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Discriminant Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Polynomial.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.LinearAlgebra.Dimension.Free Mathlib.RingTheory.ClassGroup.ExtendedHom Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Ideal.Norm.RelNorm Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.RamificationInertia.Inertia Mathlib.Tactic Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Discriminant Mathlib.RingTheory.Ideal.Operations Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.RingTheory.Polynomial.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -82,7 +88,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check 5 modules and all 21 kernel audits
+      - name: Check 11 modules and all 38 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -91,13 +97,73 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "b2a72f2e87926016113bfc7d9d52bfefd09be86a"
+          source_commit = "9052bbbfab51fdb813c518d0caae0da45c841356"
           modules = [
             {
+              "module": "FiveDoubleCoverBase",
+              "bytes": 2266,
+              "git_blob": "5390b9d6c317eb3e8031030a70d7132dbf0892cb",
+              "sha256": "10b5d894e8edbe89a2ca4b3271e5c4f1b482c06b2d9ad25078dea53abc216570",
+              "expected_audits": 2,
+              "audit_names": [
+                "doubleCoverMap_surjective",
+                "doubleCoverMap_kernel"
+              ]
+            },
+            {
+              "module": "FiveOddDomain",
+              "bytes": 1205,
+              "git_blob": "93ed0bbfbdf8d141b578904966cf063202dc3e6b",
+              "sha256": "50e12636dc428cd2e5adb433271c0b62ba7c323cc790d0f1d5c2ceeb04e002e5",
+              "expected_audits": 1,
+              "audit_names": [
+                "odd_chart_domain"
+              ]
+            },
+            {
+              "module": "FiveGenericOddPoints",
+              "bytes": 4699,
+              "git_blob": "ddb9cbafed26dcb74cbf9c91f1f126bed269a703",
+              "sha256": "671c032ab7e683b2c87d066e77967b37dcf2900b9385d569d67f3e89228b1243",
+              "expected_audits": 2,
+              "audit_names": [
+                "point_kernel",
+                "maximal_is_point"
+              ]
+            },
+            {
+              "module": "FiveClassNorm",
+              "bytes": 5080,
+              "git_blob": "741614f2412d6fa5c2bc0a32d09ff903a05841a2",
+              "sha256": "8bebb43da4845165bbaa432651b77b9b09fad9d183146adf9cb2ed34bf2f67b3",
+              "expected_audits": 7,
+              "audit_names": [
+                "nonzeroIdealNorm",
+                "class_norm_respects",
+                "classNorm",
+                "classNorm_integral",
+                "class_norm_extension",
+                "class_norm_integral_algEquiv",
+                "class_norm_tower"
+              ]
+            },
+            {
+              "module": "FiveGeometricPrimeNorm",
+              "bytes": 3996,
+              "git_blob": "607b44b1cd4cef06bdf8e5fac6941f4fe0d882fb",
+              "sha256": "e3764172296706d675b50d094192b5973b1d8213d27fdc558f336a3d76ac90ab",
+              "expected_audits": 3,
+              "audit_names": [
+                "geometric_prime_inertia_degree",
+                "geometric_prime_norm",
+                "geometric_evaluation_norm"
+              ]
+            },
+            {
               "module": "FiveUnitDiscriminantNormalization",
-              "bytes": 7637,
-              "git_blob": "9be64086f1d1a505066b362abbb89447d8ff8ebd",
-              "sha256": "87267ceccbb4b4ce968951a73ce00bb6f5ed7d4b0c63f95a58113b287b74fd85",
+              "bytes": 7706,
+              "git_blob": "0c54259e79e266d143bbe656f0c2708cf6fb6e3f",
+              "sha256": "9c61a4249d01e03a45a16725d8b69659ab86ddda414f19b45e9bbc32be72b64c",
               "expected_audits": 8,
               "audit_names": [
                 "integral_closure_eq_adjoin_of_unit_discriminant",
@@ -135,9 +201,9 @@ jobs:
             },
             {
               "module": "FiveMonogenicDenominatorUnit",
-              "bytes": 2678,
-              "git_blob": "2566b18814270f740e8138347e834bd8158b394e",
-              "sha256": "34b63b38ca533818914de98f85b72371722ac3fc7b3c3cceee56f3916772f626",
+              "bytes": 2682,
+              "git_blob": "9778fe0c594b3c6b19214580b0f26b2accd5f33b",
+              "sha256": "dacff40ff12582adc0785f22ed7756d20d1e0b16aed640fdc838cd478f5a3833",
               "expected_audits": 3,
               "audit_names": [
                 "quadratic_linear_product",
@@ -147,9 +213,9 @@ jobs:
             },
             {
               "module": "FiveNormalizationOverring",
-              "bytes": 3627,
-              "git_blob": "94f6e995d0a483b45025f89dccce232baa3bf5bf",
-              "sha256": "b77b04e1bc25a4769c3ab58d15b7ab1aa27199512ae240dfc5b5acd2907387a0",
+              "bytes": 3488,
+              "git_blob": "927c5c6dcae0d2ade21bbecb2fcb624f9837497c",
+              "sha256": "6f5cbfa32fa6d790bd2b00409aa6a79ccecb7a8e421dfda83da6ccabbbf52e0f",
               "expected_audits": 5,
               "audit_names": [
                 "integral_of_regular_projection",
@@ -157,6 +223,17 @@ jobs:
                 "normalization_overring_map_injective",
                 "normalization_overring_map_algebraMap",
                 "normalization_overring_evaluation_surjective"
+              ]
+            },
+            {
+              "module": "FiveActualFibreNorm",
+              "bytes": 3390,
+              "git_blob": "58dd763500d3c91c38cd67e7efbcd1b1e88e5646",
+              "sha256": "2a21d924bb9f8706ce25021f023566dda9a4355839a9e36fdd419b8444ca7262",
+              "expected_audits": 2,
+              "audit_names": [
+                "normalization_overring_point_norm",
+                "normalization_overring_two_point_norm"
               ]
             }
           ]
