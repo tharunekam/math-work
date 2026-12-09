@@ -1,0 +1,32 @@
+ResidualSixBand4d7f lean 0 50.686 
+ResidualSixBand4d7f leanchecker 0 34.787 
+ResidualSixBandCase31x4d7f lean 0 23.351 'ResidualEffectiveBound.bandSix31Value4d7f' depends on axioms: [propext]
+
+ResidualSixBandCase31x4d7f leanchecker 0 52.371 
+ResidualSixBandCase41x4d7f lean 0 5.922 'ResidualEffectiveBound.bandSix41Value4d7f' depends on axioms: [propext]
+
+ResidualSixBandCase41x4d7f leanchecker 0 10.025 
+ResidualSixBandCase7x4d7f lean 0 40.063 'ResidualEffectiveBound.bandSix7Value4d7f' depends on axioms: [propext]
+
+ResidualSixBandCase7x4d7f leanchecker 0 39.887 
+Traceback (most recent call last):
+  File "/workspace/scratch/ffc2165c9b2d/run4/bandvalue/replay.py", line 70, in <module>
+    namespace ResidualEffectiveBound
+                ^^^^^^^^^
+  File "/workspace/scratch/ffc2165c9b2d/run4/bandvalue/replay.py", line 38, in verify
+    ["leanchecker",module]]:
+^^^^^^^^^^^
+  File "/workspace/scratch/ffc2165c9b2d/run4/bandvalue/replay.py", line 25, in run
+    tick = time.monotonic()
+        ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '[PosixPath('/workspace/scratch/ffc2165c9b2d/runtime/lean-4.33.1-linux/bin/lean'), '-j1', '-DElab.async=false', '-DwarningAsError=true', '-o', 'ResidualSixBandCase53x4d7f.olean', 'ResidualSixBandCase53x4d7f.lean']' timed out after 900 seconds
