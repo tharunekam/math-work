@@ -11,7 +11,7 @@ function integers(){
         }a=b;b=primitive(r);}
    return b.length?[1n]:primitive(a);
  }
- function quotient(a,b){if(!b.length)throw Error('zero divisor');let r=a.slice(),res=Array(a.length-b.length+1).fill(0n);
+ function quotient(a,b){if(!b.length)throw Error('zero divisor');if(!a.length)return [];let r=a.slice(),res=Array(a.length-b.length+1).fill(0n);
    while(r.length>=b.length){let k=r.length-b.length,v=r.at(-1)/b.at(-1);if(r.at(-1)!==v*b.at(-1))throw Error('nonintegral exact quotient');
      res[k]=v;for(let j=0;j<b.length;j++)r[j+k]-=v*b[j];trim(r);
    }if(r.length)throw Error('inexact polynomial quotient');return trim(res);
