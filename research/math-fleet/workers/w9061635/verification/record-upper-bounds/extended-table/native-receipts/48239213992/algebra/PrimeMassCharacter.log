@@ -1,0 +1,20 @@
+PrimeMassCharacter.lean:54:42: error: unsolved goals
+B : Finset ℕ
+prime : ∀ p ∈ B, Nat.Prime p
+odd : 2 ∉ B
+M : ℕ := ∏ p ∈ B, p
+Mpos : 0 < M
+⊢ IsCoprime (-1) (8 * ↑M)
+PrimeMassCharacter.lean:69:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  a ≥ 1
+  a - c ≤ 0
+  a - d ≥ 0
+where
+ a := ↑(∏ p ∈ B, p)
+ c := ↑Q / 8
+ d := ↑(id Q)
+'WilsonOneSided.finite_prime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonOneSided.prime_character' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
