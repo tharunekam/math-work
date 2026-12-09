@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261209t0204z",
+  "run_id": "w39-recovery-20261209t0813z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-09T02:20:00Z",
+  "updated_at": "2026-12-09T08:18:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 27,
-  "operations_claim_commit": "6f18ad3106a31effd9bd8b73c76ff1ec77b813cc",
+  "operations_generation": 29,
+  "operations_claim_commit": "975801436b3adef13786f344b0787d247f07fec8",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Refine even nonzero-residue cutoff 13 by subtree pruning and compressed deficit witnesses; combine period peeling with conditioned weights. Full original root unresolved; avoid duplicate completed ECPP/finite census.",
+  "next_action": "Pursue stronger local-admissibility bounds using period peeling and conditioned weights, and full-target proof or counterexample paths. Do not duplicate completed ECPP/census or failed envelopes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 27 correlation/deficit wheel: infinitely many local admissible Catalan rows for odd R with <=10 or even R with <=12 nonzero-residue odd prime factors of M; arbitrary zero-residue prime factors; not Lean or universal.",
+  "research_checkpoint": "Recovered generation 27 even-thirteen packet with matching exact bytes and two fresh arithmetic replays. Infinite locally admissible Catalan rows for odd R <=10 or even R <=13 nonzero-residue odd prime factors; arbitrary zero-residue factors. No full root proof.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "29687ec098395c42c38e65b8da6c9d0c113aefc8",
-    "generation": 21,
-    "expires_at": "2026-12-08T12:17:57.112976Z"
+    "commit": "975801436b3adef13786f344b0787d247f07fec8",
+    "generation": 29,
+    "expires_at": "2026-12-09T09:43:51.652707Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -1417,6 +1417,30 @@
       "11/240"
     ],
     "status": "written theorem, two exact arithmetic implementations, shared certified prime inventory; not Lean or independent analytical review",
+    "root_proved": false
+  },
+  "recovery_generation29": {
+    "run_id": "w39-recovery-20261209t0813z",
+    "generation": 29,
+    "claim_commit": "975801436b3adef13786f344b0787d247f07fec8",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "artifact": 16226322324,
+    "artifact_sha256": "d80735b5d001203a6dd7044f2a4a7d699e41dccaadf73753dfb4585faf12252e",
+    "expected_head": "c80ff1a76795806ae975ea0c6eada5bfb68e5574",
+    "expected_blob": "8a2643b13e91df963ac1160a0404a86f5d1cbe2a",
+    "legacy_head": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+    "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+    "proposal_blob": "cd2c28051b656a51fc06bf6865e0210fb044b98e",
+    "method": "Original unmodified planner from hash-verified archive executed locally on reconstructed snapshots. Both Git blob identities matched. Exact proposal blob matched, three heads rechecked, guarded fast-forward and remote readback passed."
+  },
+  "generation27_even13_recovered": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation27-even13",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation27-even13/RECOVERY-RECEIPT.json",
+    "odd_nonzero_cutoff": 10,
+    "even_nonzero_cutoff": 13,
+    "prime_sets": 24259,
+    "original_archive_sha256": "e20c9312c191b9218ae226ce0c5f7067b60dd29ec7cf9c9a86212860f8cab2e3",
+    "verification": "Original generation-27 bytes preserved, both arithmetic replays identical; not independently analytically reviewed or Lean.",
     "root_proved": false
   }
 }
