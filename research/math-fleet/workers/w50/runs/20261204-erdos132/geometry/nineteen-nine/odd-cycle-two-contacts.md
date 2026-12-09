@@ -1,0 +1,9 @@
+# Outsiders have at most two contacts with a bare odd diameter cycle
+
+In the nineteen-point, nine-distance setting, assume the primary diameter graph is the bare eleven-cycle. The interval argument in primary-eleven-cycle-spokes.md places the penultimate neighbors of any outsider within three consecutive hull vertices. A three-vertex block A,B,C has common diameter mates V for A,B and W for B,C. They are distinct successive hull vertices. Their diameter neighborhoods differ. The induced matching of size three yields D/L≤2/√3, so boundary-angle-gap.md excludes that three-vertex block. Thus each of the eight outsiders has at most two old penultimate neighbors. The old-old penultimate graph consequently has at least four edges, since every non-diameter distance occurs exactly twenty times. This sharpens its initial seed range.
+
+The same conclusion holds for the nine-cycle-with-leaf ten-endpoint diagram 198. Every three-consecutive block has either a common diameter mate for all three or two mates with different diameter neighborhoods. In the first case two circles would meet at three distinct points. In the second case the polygon-corner estimate applies. Thus each of its nine outsiders has at most two penultimate neighbors, and at least two old-old penultimate edges are necessary.
+
+For ten-endpoint path 194, the corner argument applies at indices 2,3,4,7,8,9 in the established hull labelling. A three-contact outsider can be centered only at indices 0,1,5,6. Every four-consecutive block contains a forbidden corner, so the path permits at most three old contacts per outsider. The JSON lists the actual shared mates at each excluded corner for direct inspection.
+
+The eleven-cycle conclusion uses the nineteen-point frequency assumptions. It does not assert a general upper bound for arbitrary odd cycles without the stated gap estimate and contact-interval hypotheses.
