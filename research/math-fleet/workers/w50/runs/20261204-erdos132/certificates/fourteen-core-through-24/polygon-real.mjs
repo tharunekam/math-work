@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 function realCyclotomic(n) {
   const trim = p => { const v=p.slice(); while(v.length&&v.at(-1)===0)v.pop(); return v; };
   const sum=(a,b,sign=1)=>trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+sign*(b[i]||0)));
@@ -48,7 +49,7 @@ function realCyclotomic(n) {
   const quotient=(a,b)=>{const [u,d]=inv(b);return rat(mul(a,u),d);};
   return {P,ct,mul,add,sub,quotient,rat};
 }
-function polygonObservers(n, hasCenter, missing, budget) {
+function polygonObservers(n, hasCenter, missing, budget, expectedPalette=7) {
   const {P,ct,mul,add,sub,quotient,rat}=realCyclotomic(n);
   const vertices=Array.from({length:n},(_,j)=>j).filter(j=>j!==missing);
   const one=rat([1],1),zero=rat([],1),ring=vertices.map(j=>({axis:2*j,b:one}));
@@ -68,7 +69,7 @@ function polygonObservers(n, hasCenter, missing, budget) {
     const label=distance(base[i],base[j]);palette.set(key(label),label.p);
     if(label.d!==1)throw Error('nonintegral old chord');
   }
-  if(palette.size!==7||vertices.length-2*budget<3)throw Error('two old labels not forced');
+  if(palette.size!==expectedPalette||vertices.length<=palette.size+budget||vertices.length-2*budget<3)throw Error('two old labels not forced');
   const labels=[...palette.values()], options=[];
   let choices=0,firstMatch=0;
   for(let axis=0;axis<n;axis++) {
@@ -98,9 +99,13 @@ function polygonObservers(n, hasCenter, missing, budget) {
   }
   return {n,hasCenter,missing,budget,P,base,options,choices,firstMatch,palette:[...palette.keys()],distance:(x,y)=>key(distance(x,y))};
 }
+
+export {realCyclotomic, polygonObservers};
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const out={};
 for(const [n,c,m] of [[13,true,-1],[14,false,-1],[15,false,0]]) {
   const a=polygonObservers(n,c,m,4);
   out[n]={minimalPolynomial:a.P,assignments:a.choices,firstMatch:a.firstMatch,additionalSites:a.options};
 }
 console.log(JSON.stringify(out,null,2));
+}
