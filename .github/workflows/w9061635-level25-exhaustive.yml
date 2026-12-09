@@ -1,0 +1,150 @@
+name: Verify the 206145096 candidates for Wilson's conjecture at index 24
+'on':
+  push:
+    branches: ['research/math-fleet/w9061635']
+    paths: ['.github/workflows/w9061635-level25-exhaustive.yml']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  MATH_SOURCE_PIN: e6a16c0afc585143a00e0680c08c857f32616a2d
+  VERIFIER: worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/verify_lanes.py
+jobs:
+  tile:
+    runs-on: macos-15
+    timeout-minutes: 260
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: e6a16c0afc585143a00e0680c08c857f32616a2d
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson25NumericCore.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/ExplicitRecordUpper.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level25Canonical.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/HigherWitnessCriterion.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Compile every original leaf and join in this disjoint lane
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python3 -X utf8 -I "$VERIFIER" --lane "$LANE"
+      - name: Preserve the independent compiler receipts, Lean sources and all objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wilson25-lane-${{ matrix.lane }}
+          path: level25-native/
+          if-no-files-found: warn
+          retention-days: 30
+  assemble:
+    needs: tile
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: e6a16c0afc585143a00e0680c08c857f32616a2d
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Wilson25NumericCore.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/ExplicitRecordUpper.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/Level25Canonical.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/HigherWitnessCriterion.lean
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 0341b2cf8d56bbbe6eab1da804e31bf1d4c57686
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 68110b4ab12828c4da5cf71615a720feef9d91ae
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a059958.lean
+            /reductions/oeis-a059958.R1.lean
+            /reductions/oeis-a059958.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Import the twelve authenticated native proof collections
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: wilson25-lane-*
+          path: lanes
+      - name: Verify every object digest and join all 91 prime-support subtrees
+        run: |
+          ulimit -n 32768 || true
+          python3 -X utf8 -I "$VERIFIER" --combine lanes
+      - name: Restore the original canonical dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | shasum -a 256 --check
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the original three registered ancestor modules
+        run: python3 -X utf8 -I driver/research/math-fleet/workers/w47/runs/a059958-verification/prepare.py
+      - name: Check the original sequence equality, sharp maximum and strict next threshold
+        run: |
+          ulimit -n 32768 || true
+          python3 -X utf8 -I worker/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level25/check_root.py
+      - name: Preserve canonical source, receipts and unconditional proof output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wilson24-unconditional-record-${{ github.sha }}
+          path: |
+            results/
+            level25-native/
+          if-no-files-found: warn
+          retention-days: 30
