@@ -1,72 +1,63 @@
 # Internal near-defect rank of every cubic finite B3 row
 
-Erdos 41, w48, 2026-12-09. Written mathematics. This combines the safe-difference-of-grid-trials argument of CanonicalNearTripleRank.md with enumeration and JointRecordRankEntropy.md. The older canonical proof needs a lexicographically least viable row, small gaps removed, deadline slack and possibly triple witnesses outside the shell. Here a near-full-rank conclusion holds for **every** finite cubic-diameter B3 row using only its own triple words, at considerably larger scales. No extension, rank monotonicity during perturbation, slack, or minimality premise is needed.
+Erdos 41, w48, 2026-12-09. Written mathematics. This combines the safe-difference-of-grid-trials argument of CanonicalNearTripleRank.md with the published B3 enumeration theorem (already independently audited in earlier worker receipts). The older canonical proof needs a lexicographically least viable row, small gaps removed, deadline slack and possibly triple witnesses outside the shell. Here the near-full-rank conclusion holds for **every** finite cubic-diameter B3 row using only its own triple words, at much larger scales. No extension, gap, slack, or minimality premise is needed. In fact preservation of *all* near triple discrepancies also preserves the order of all triple sums, including ordinary site order. This observation supersedes the weaker inversion-count bound in the initial version of this file.
 
-## 1. Perturbation fibres
+## 1. Perturbation fibres preserve the entire order type
 
 Let a_1<...<a_n be integers whose unordered triple sums with repetition are unique. Let V be an n-by-d integer matrix of site displacement rows v_i with ||v_i||_1<=B, B>=1. For H>=1 take trials z in [0,H]^d, put R=H+1, and consider a+V(z-z0). Define the near-defect matrix A_H with rows c V, where c is the signed multiplicity vector of any two different three-site multisets (repetitions allowed) on these n sites with
 
     0<|c dot a|<=6 B H.
 
-All these discrepancies are nonzero by B3. Each row has l1 norm <=6B. Let r_def be its rational rank and choose any independent spanning rows w_1,...,w_{r_def}. Each w dot z takes at most 1+H||w||_1 distinct integer values. Thus there is a fibre F of the map z -> (w_l dot z)_l of size at least
+All these discrepancies are nonzero by B3. Each row has l1 norm <=6B. Let r be its rational rank and choose any independent spanning rows w_1,...,w_r. Each w dot z takes at most 1+H||w||_1 distinct integer values. Thus there is a fibre F of the map z -> (w_l dot z)_l of size at least
 
-    |F| >= R^d / product_l(1+H||w_l||_1).                  (4)
+    |F| >= R^d / product_l(1+H||w_l||_1).                 (1)
 
-Choose any z0 in that fibre. For every z in F all near discrepancies are preserved exactly, because cV is in the span of the w_l. All other nonzero discrepancies exceed 6BH and cannot vanish under a move with each site displacement of absolute size <=BH. Hence all trial words a+V(z-z0), z in F, are genuine B3 on index multisets. Their sites are distinct (a singleton equality padded twice would contradict index uniqueness). They need not retain their original order. All resulting integer sets lie in the interval [a_1-BH,a_n+BH], of N'=a_n-a_1+2BH+1 sites.
+Choose any z0 in that fibre. For every z in F all near discrepancies are preserved exactly, because cV is in the span of the w_l. All other nonzero discrepancies exceed 6BH and cannot vanish OR CHANGE SIGN under a move with each site displacement of absolute size <=BH. Hence all trial words a+V(z-z0), z in F, are genuine B3 on index multisets and, more strongly, have exactly the same strict order of unordered triple sums. In particular all trial words remain strictly increasing: compare two singleton sites after padding each twice by the same fixed site. This also handles n=1 trivially.
 
-The number of distinct B3 sets in this interval is at most exp(K (N')^(1/3)) by the published B_h enumeration theorem used in JointRecordRankEntropy.md. Translating the interval to [1,N'] preserves equality of all fixed-length sums. The new point is bounding how many trial vectors can yield the same set, without the n! loss of forgetting the order.
+This last fact is essential for counting: there is no n! ambiguity in going from a trial word to its set. Neither a gap assumption nor a separate order constraint is required; all possibly crossed site pairs already occur as padded near triple differences. All resulting sets lie in the interval [a_1-BH,a_n+BH], of N'=a_n-a_1+2BH+1 sites.
 
-## 2. Order-free bound from signed record labels
+Let s=rank_Q V. For each fixed resulting set, the ordered word is uniquely determined by sorting it. A nonsingular s-column minor of s independent rows of V shows that at most R^(d-s) parameters yield that word (fix the other d-s coordinates and solve for the pivots). The number of distinct B3 sets in the interval is at most exp(K (N')^(1/3)), by Theorem 1 of Dellamonica Jr., Kohayakawa, Lee, Rodl and Samotij, The number of B_h-sets of a given cardinality (https://www.ime.usp.br/~yoshi/MSs/B_h/B_h-sets.pdf). Translation of the interval to [1,N'] preserves equality of fixed-length sums. Compare this upper bound on |F| with (1), cancel R^(d-s), and take logarithms:
 
-Choose any collection E of signed records of length <=3 on distinct original slots, and a basis B_site of the rows v_i covered by these records. Write s for their rank, C for the product of the role capacities of the basis sites as in JointRecordRankEntropy.md (C<=3^s), and M for the number of possible joint label vectors of E over the entire trial box. Translation by the fixed base point z0 changes the affine constant, not the size M. All output words in the fibre have distinct sites, so the joint target decoding and minor argument of that note give, for every fixed resulting B3 set S, at most C M R^(d-s) trial vectors. Compare the enumeration upper bound on |F| with (4):
+    s log R <= K (N')^(1/3) + sum_l log(1+H||w_l||_1)
+              <= K (N')^(1/3) + r log(1+6BH).           (2)
 
-    s log R <= K (N')^(1/3) + log C + log M
-                + sum_l log(1+H||w_l||_1).              (5)
+This holds for **any** rational row basis of A_H. It is stronger here than the joint-record decoding inequality in JointRecordRankEntropy.md, because preservation of all triple comparisons makes the whole word order deterministic. For unrelated latent deformation families not known to preserve order, the joint-record decoder remains needed.
 
-This is an exact real logarithmic inequality for each finite B3 row and every choice of V and E. In particular the last sum is <=r_def log(1+6BH). If the label matrix of E has rank t and bounded row l1 norms <=3B, then M<=(1+3BH)^t. In a cubic-sized physical interval with B fixed, s,t<=n and R tending to infinity, (5) implies
+## 2. Unconditional finite near-full rank at every scale through cubic
 
-    r_def >= s-t-O_D,B(n/log R)                         (6)
+Suppose a_n-a_1<=D n^3, B is fixed, and 1<=H<=n^3 (a constant multiple also works). Then N'=O_D,B(n^3), s<=n, and (2) implies
 
-whenever N'<=D n^3. Negative lower bounds can be replaced by zero. To obtain the error explicitly use log(1+6BH)<=log R+log(6B), log(1+3BH)<=log R+log(3B), log C<=s log3, and r_def<=n. The estimate in (5) can be much better if the joint label palette M is small for a different reason. It is valid regardless of how the sites and deformation groups interleave.
+    r >= s - O_D,B(n/log(H+1)).                          (3)
 
-For example partition the n sites into g groups, each containing >=2 slots, with arbitrary shape and no size comparability. Use one integer translation parameter per group, so V is the group-indicator matrix, B=1, d=g. A fixed oriented pair difference within each group is invariant (M=1) and identifies its two ordered endpoints in every resulting B3 set. These g pairs give s=g, C=1. Hence
+Indeed r log(1+6BH) >= s log R - K (N')^(1/3), and log(1+6BH)<=log R+log(6B). Since r<=s, the claimed bound follows. In particular with V=I_n, B=1, the **internal** near-triple multiplicity matrix has
 
-    r_def >= (g log(H+1)-K (N')^(1/3))/log(1+6H).
+    rank_Q A_H >= n - O_D(n/log(H+1)),   1<=H<=n^3.      (4)
 
-For span <=D n^3, H<=n^3, this is g-O_D(n/log(H+1)). Thus every partition with g >> n/log H forces an asymptotically full rank **compressed** near-defect matrix on its group translations, independent of ordering, gap sizes, minimality and whether the original is a prefix or a separated finite donor. In particular this holds on every partition into bounded-size groups (sizes at least 2) at polynomial scales H through n^3. The general version also covers independent group translations plus shared nuisance modes with a small joint label palette.
+Uniformly as H tends to infinity it has nearly full rank. At H=n^beta for ANY fixed 0<beta<=3, the rank deficiency is O_D,beta(n/log n). The exact translation null vector shows rank<=n-1. The result needs no assumption about the earlier prefixes of this finite row. It therefore applies to every comparable-size finite rank block of any hypothetical infinite bounded-cubic parent, even if the block is selected adversarially or translated. All the independent witnesses are pairs of triple words **inside the prescribed finite block**, unlike the canonical argument of the earlier note. One may also choose an arbitrarily slowly growing H, for example log log n, with the corresponding deficiency O(n/log H). No proof uses the rank-specific cubic deadlines during the trial deformations; only the diameter for enumeration matters.
 
-## 3. Every individual-site rank, using allowed inversions
+More generally partition the n sites into g nonempty groups of arbitrary shape, including singletons, and use one translation parameter per group. The group-indicator matrix has s=g and B=1. No adjacency, size, or order condition is imposed on the groups. Thus the actual near-defect forms projected to these group translations have rank >=g-O_D(n/log(H+1)). For every partition with g >> n/log H the compressed matrix has asymptotically full rank, at polynomial scales through n^3. Arbitrary bounded-integer coefficient transformations (including overlapping or nonlocal shifts) obey (3), with the rank of their site rows in place of g. This is a necessary statement for genuine rows, not a premise about entropy in a proposed random construction.
 
-Take V=I_n and B=1, so d=n. For any fixed B3 set S arising from the fibre, each trial vector is determined by its assignment of the sorted sites of S to the original n slots. If original i<j become inverted after perturbation, then a_j-a_i<=2H (strict inequality actually holds). Let d_i be the number of later original sites within distance 2H of a_i and P=sum_i d_i. An allowed permutation of the n output sites is encoded injectively by its Lehmer code: the number of later output sites smaller than the output at slot i. That digit lies between zero and d_i. This remains valid when assignments interleave arbitrary groups. Thus for each S the number of trial vectors is at most
+There is an analogous rank conclusion after an arbitrary choice of retained sites: either use that subrow if its own diameter is cubic in its size, or restrict V to motions on selected sites while all other sites are fixed and pay the enumeration cost of the whole parent. The latter is useful only when the effective rank dominates n/log H.
 
-    Pi = product_i (1+d_i) <= (1+P/n)^n                 (7)
+## 3. Nonuniform displacement boxes and a weighted discrete certificate
 
-by AM-GM. There is also the bound Pi<=2^P since 1+d<=2^d. There is no n! loss unless the close-pair graph itself is complete. Applying (4) and enumeration now yields
+For the individual-site version let each trial coordinate have its own range [0,H_i], H_i>=0, R_i=H_i+1, and H_max=max H_i. Include the actual signed multiplicity form c whenever
 
-    rank_Q A_H >= (n log(H+1)-K (N')^(1/3)
-                    - min(P log 2, n log(1+P/n)))
-                   / log(1+6H).                        (8)
+    0<|c dot a|<= sum_i |c_i| H_i.
 
-Here A_H uses only actual pairs of internal triple words with discrepancies 1..6H in absolute value. Ordinary B3 implies uniqueness of all positive pair gaps, by cancellation and padding; hence P<=2H for every finite row, without any lower mass premise. If span<=D n^3 and 1<<H<=n, N'=O_D(n^3) and the loss in (8) is O_D(n) in the numerator. Consequently
+Use any rational basis c^(1),...,c^(r) from these forms. The number of possible basis label vectors on the whole mixed box is at most product_l (1+sum_i |c_i^(l)| H_i). The largest fibre has at least product_i R_i divided by this number of trials. Subtracting a fixed base trial in the fibre preserves every near discrepancy and the sign of all other discrepancies by the individual triangle bound. In particular site order is preserved by padding. Each trial yields a distinct set (identity site map), in the interval of N'=a_n-a_1+2H_max+1 sites. Enumeration gives the exact weighted inequality
 
-    rank_Q A_H >= n - O_D(n/log(H+1))                  (9)
+    sum_i log R_i <= K (N')^(1/3)
+                   + sum_l log(1+sum_i |c_i^(l)| H_i).  (5)
 
-uniformly for **every** such finite row. In particular at discrepancy width 6n there are n-O_D(n/log n) independent internal near-triple multiplicity forms. The same statement applies to any n-site rank shell of diameter O(n^3), even a translated or adversarially selected shell. This is stronger in scope than near-full rank on a canonical infinite row with slack and possible exterior witnesses. It does not assert that the defect vectors are independent over all fixed finite characteristics.
+Coordinates of zero range may alternatively be removed and the forms projected to the moving coordinates; the same proof applies. This can be more informative than a uniform rank bound for a highly nonuniform motion budget. It holds for EVERY independent basis of the relevant restricted forms, so the lowest-cost basis provides the strongest constraint. Because sum |c_i|<=6, each row cost is <=log6+max_{i:c_i!=0}log R_i; the standard greedy algorithm for a linear matroid selects a basis minimizing the sum of these row weights. This yields a weighted necessary certificate that can be tested on prescribed heterogeneous physical windows without replacing their ranges by the largest one in every row. It does not assert that arbitrary nonuniform profiles are impossible.
 
-If the entire B3 parent is hypothesized to have fixed cubic height, the existing centered positive-gap bound (902436d1f5df6c3bc96f33a286783a513618cecf) gives P=O_D((H+1)^(2/3)) for *every* n-site subrow, since its internal pairs are also genuine parent pairs. Inserting this in (8) improves the allowed H for (9) to H<=n^(3/2) (any fixed constant multiple also works). For H=floor(n^beta), 3/2<beta<=3, N'=O_D(n^3) and (8) gives
+## 4. Modular ranks and the root limitation
 
-    rank_Q A_H / n >= 1/3+1/beta-o_D(1),
+For V=I_n every signed difference vector has coefficient sum zero, so the rank is at most n-1 (global translation). For group-indicator matrices the sum over groups is likewise zero. The lower bound is consistent with this exact null direction. A rank-r witnessing minor has determinant <=(3 sqrt(2))^r by Hadamard for site and group indicators: each positive and negative multiplicity sum is <=3, so squared row norm <=18, and grouping can only cancel positive/negative totals. By integer Smith normal form the drop to rank r_p over F_p implies p^(r-r_p) divides the determinant; thus r_p>=r(1-log(3 sqrt(2))/log p). For p tending to infinity, near-full rational rank in (4) therefore implies near-full modular rank too. For general bounded V use row norm <=6B and the corresponding bound. This is the determinant argument of the canonical note applied to an arbitrary internal finite system.
 
-because log(1+P/n)<=(2beta/3-1)log n+O_D(1). This is a conditional improvement for actual infinite bounded-cubic parents, not a claim about arbitrary finite rows whose earlier prefixes have no cubic lower mass. The unconditional compressed group estimate in Section 2 still applies through H=n^3.
+Many near equalities among different triples with small nonzero discrepancies remain consistent with B3. Neither the rank bound nor enumeration forces defect systems from different shells to yield an incompatible integer relation. No conclusion that the unrestricted cubic budgets diverge, nor a counterexample, follows. The benefit is a stronger necessary discrete input on all genuine finite windows, on arbitrary projected coordinates, without any canonical minimizer, deadline slack or outside witnesses. Subsequent cross-scale work may choose all near relations inside each prescribed finite block.
 
-## 4. Intrinsic deficiency and the modular check
+## 5. Verification scope
 
-For V=I_n every signed difference vector has coefficient sum zero, so the rank is at most n-1 (global translation). The near-full rank bound is consistent with that exact null direction. It is a bound on rational rank, not a proof of uniqueness of the actual row or of a lower bound on cubic price beyond every constant.
-
-A rank-r witnessing minor of the site-wise matrix has determinant <=(3 sqrt(2))^r by Hadamard: each positive and negative multiplicity sum is <=3, so the squared row norm is <=18. The same norm bound holds for group-indicator projections (positive/negative totals can only cancel). By integer Smith normal form the drop to rank r_p over F_p implies p^(r-r_p) divides the determinant; thus r_p>=r(1-log(3 sqrt(2))/log p). For p tending to infinity, near-full rational rank in (9) therefore implies near-full modular rank as well. For general bounded V use row norm <=6B and the corresponding bound. This is the same determinant argument as the canonical note, now applied to an internal finite system.
-
-The uniform estimate has a real limitation: many near equalities among *different* triples with small nonzero discrepancy are consistent with B3, and need not give an exact equality. Neither the rank bound nor the enumeration argument forces such defect systems from different shells to yield an incompatible integer relation. It does not solve all budgets, and does not license an upstream root proof. The benefit is a stronger necessary discrete input with no canonical minimizer or slack assumption and without external witnesses. In subsequent cross-scale work one can choose all near relations inside each prescribed finite block rather than drawing them from uncontrolled distant sites.
-
-## 5. Verification
-
-The companion exact checker enumerates internal triple words, constructs the near-defect matrices, tests integer-rank elimination and independent-row fibre counts, deforms every point of tested largest fibres, checks true B3 and ordering ambiguity, and checks invariant group-pair decoding. It also includes deliberately sparse rows with genuine large rank deficits to show why a diameter hypothesis and the enumeration cost in (8) cannot be dropped. These are finite native checks only; the asymptotic rank estimates rely on the previously independently audited published B3 enumeration theorem, not a new pinned Lean proof. The existing NearTripleDeformation.lean kernel result covers the signed preservation logic in the earlier setting; it does not verify the new enumeration or inversion argument.
+The companion exact checker enumerates internal triple words, constructs uniform and nonuniform near-defect matrices, tests integer-rank elimination and independent-row fibre counts, deforms points of tested largest fibres, checks true B3 and preservation of the entire order of triple sums, and checks group and general bounded-integer matrix decoding. It includes sparse rows with genuine large rank deficits to show why the diameter hypothesis and enumeration cost in (2) cannot be dropped. These are finite native checks only; the asymptotic estimates rely on the previously independently audited published B3 enumeration theorem, not a new pinned Lean proof. The existing NearTripleDeformation.lean kernel result covers preservation of uniqueness in the earlier setting; it does not verify the new order-type, enumeration or weighted argument. No upstream root proof is claimed.
