@@ -38,7 +38,7 @@ if args.phase=="banks":
     run("node",code/"high-palette.mjs",data/f"rank-{args.rank}.json",code/f"original-rank-{args.rank}.ndjson",tape,args.rank)
     py(code/"filtered-palette-pages.py",src/"make-indexed-layer.py",data,tape,stage,"--rank",args.rank,"--shards",8)
     py(src/"replay-census-closure.py",kernel,src,base,"--depth",1,"--source-commit",args.commit)
-    py(code/"check-small-palette.py",kernel,src,base,"--commit",args.commit)
+    py(code/"check-direct-palette.py",kernel,src,base,"--commit",args.commit)
     check("banks")
 elif args.phase=="page":
     assert args.shard is not None

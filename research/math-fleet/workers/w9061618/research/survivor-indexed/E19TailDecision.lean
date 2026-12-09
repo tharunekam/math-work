@@ -1,4 +1,5 @@
 import E19PrunedTail
+import E19DirectPaletteEvidence
 
 namespace E19TailDecision
 open E19LayerWitness E19CensusAdvance E19PaletteTransport E19PrunedTail
@@ -8,6 +9,7 @@ site-incidence columns recover the named original table. -/
 inductive Outcome
   | smaller
   | five (code : Nat)
+  | physical (code : Nat)
   | archive (index : Nat) (order : List Nat)
 
 abbrev Bank := Nat → Option (List Nat × Nat)
@@ -18,6 +20,7 @@ def Verified (bank : Bank) : Prop :=
 def accept (bank : Bank) (p : List Nat) (x : Nat) : Outcome → Bool
   | .smaller => (List.range 12).any fun i => (x :: p).all fun m => !(m.testBit i)
   | .five code => E19PaletteDecision.fiveOK (x :: p) code
+  | .physical code => E19Packed.Fast.quick 12 (x :: p,code)
   | .archive i order =>
     match bank i with
     | none => false
@@ -30,6 +33,9 @@ theorem sound {bank : Bank} (verified : Verified bank) {p : List Nat} {x : Nat} 
     obtain ⟨i,hi,h⟩ := List.any_eq_true.mp ok
     exact Or.inl ⟨i,List.mem_range.mp hi,fun m hm => by simpa using List.all_eq_true.mp h m hm⟩
   | five code => exact Or.inr (Or.inl (E19PaletteDecision.five_sound ok))
+  | physical code =>
+    exact Or.inr (Or.inr ⟨x :: p,code,equivalent_of_perm (List.Perm.refl _),
+      E19DirectPaletteEvidence.good_thirteen ok⟩)
   | archive index order =>
     cases eq : bank index with
     | none => simp [accept,eq] at ok

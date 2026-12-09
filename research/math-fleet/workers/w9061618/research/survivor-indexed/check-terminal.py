@@ -38,13 +38,14 @@ expected = {
     "E19PalettePigeonhole": ["separate","short_classified","only_six_through_eleven"],
     "E19PrunedH3Assembly": ["transport","all_geometry"],
     "E19PrunedTail": ["visit","route_only","classify_one","classify_two","exact_ten","exact_eleven"],
+    "E19DirectPaletteEvidence": ["good_thirteen","covered","classify_page"],
     "E19TailDecision": ["sound","complete_sound"],
     "E19TailCertificate": ["Archive.verified","certify_row","RowBook.fact","close"],
 }
 report = []
 for module, names in expected.items():
     folders = {"E19SurvivorRouter":"survivor-indexed","E19SurvivorSafety":"survivor-indexed","E19PrunedH3Assembly":"survivor-indexed",
-               "E19PrunedTail":"survivor-indexed","E19TailDecision":"survivor-indexed","E19TailCertificate":"survivor-indexed",
+               "E19PrunedTail":"survivor-indexed","E19DirectPaletteEvidence":"survivor-indexed","E19TailDecision":"survivor-indexed","E19TailCertificate":"survivor-indexed",
                "E19PaletteTransport":"survivor-indexed","E19SurvivorPruning":"survivor-pruning"}
     src = args.source / folders.get(module,"") / (module + ".lean")
     shutil.copyfile(src, out / (module + ".lean"))

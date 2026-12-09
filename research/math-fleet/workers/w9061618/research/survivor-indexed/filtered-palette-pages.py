@@ -45,21 +45,23 @@ for rank,target,models in selected:
         inner=list(idx.segments(lo,hi,chunk))
         stage=program+"Rows"+str(lo)
         imports=sorted({owners[i].replace(old,target) for i,_ in inner})
-        lines=["open E19PaletteDecision E19PaletteJoin E19FilteredSmallPalette"]
+        evidence="E19DirectPaletteEvidence" if a.rank else "E19FilteredSmallPalette"
+        outcome="E19DirectPaletteEvidence.Outcome" if a.rank else "E19PaletteDecision.Verdict"
+        lines=["open E19PaletteJoin"]
         for start,end in inner:
             items=[]
             for i in range(start,end):
                 verdict=rec[i];kind=verdict[0]
-                tag=".smaller" if kind==-1 else (".table "+str(verdict[1]) if kind==-2 else ".five "+str(kind))
+                tag=".smaller" if kind==-1 else ((".physical " if a.rank else ".table ")+str(verdict[1]) if kind==-2 else ".five "+str(kind))
                 items.append("("+idx.natlist(models[i])+","+tag+")")
-            lines += [f"private def page{start} : List (List Nat × Verdict) := ["+",".join(items)+"]",
+            lines += [f"private def page{start} : List (List Nat × {outcome}) := ["+",".join(items)+"]",
                       f"private theorem leaf{start} : CoveredList {target}.bank{start}to{end}.rows :=",
-                      f"  classify_page page{start} (by decide +kernel)"]
+                      f"  {evidence}.classify_page page{start} (by decide +kernel)"]
         sub=layout(lo,hi,chunk,lambda x,y:"(.branch "+x+" "+y+")",lambda l,r:f"{target}.bank{l}to{r}")
         pr=layout(lo,hi,chunk,lambda x,y:"(E19PaletteJoin.append "+x+" "+y+")",lambda l,r:f"leaf{l}")
         lines += [f"def group{lo} : Bank := "+sub,f"theorem covered{lo} : CoveredList group{lo}.rows :=",
                   "  "+pr,f"#print axioms covered{lo}"]
-        idx.write(a.out,stage,["E19FilteredSmallPalette",*imports],program,lines)
+        idx.write(a.out,stage,[evidence,*imports],program,lines)
         pages.append(stage);audits[stage]=program+".covered"+str(lo)
     term=layout(0,len(models),128,lambda x,y:"(E19PaletteJoin.append "+x+" "+y+")",lambda l,r:f"covered{l}")
     idx.write(a.out,program,[targets[-1],*pages],program,[
