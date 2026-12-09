@@ -15,7 +15,7 @@ def emit(name,imports,body):
     header=["import "+v for v in dict.fromkeys(imports)]
     header+=["set_option maxRecDepth 200000","set_option maxHeartbeats 0",
              "namespace Erdos132.SixPinMeasurements","open Finset"]
-    (work/(name+".lean")).write_text("\n".join([*header,*body,"end Erdos132.SixPinMeasurements",""]),encoding="utf8")
+    (work/(name+".lean")).write_text("\n".join([*header,*body,"end Erdos132.SixPinMeasurements",""]),encoding="utf8", newline="\n")
 
 roots=[]
 for r,b in enumerate(banks):

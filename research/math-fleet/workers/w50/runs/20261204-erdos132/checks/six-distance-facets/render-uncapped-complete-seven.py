@@ -7,7 +7,7 @@ def emit(name,imports,body):
     prefix=["import "+i for i in dict.fromkeys(imports)]
     headings=["set_option maxHeartbeats 0","set_option maxRecDepth 120000",
               "namespace Erdos132.SevenPinGeometry", "open Finset Erdos132.UncappedObserverRegistration"]
-    (destination/(name+".lean")).write_text("\n".join(prefix+headings+body+["end Erdos132.SevenPinGeometry",""]),encoding="utf8")
+    (destination/(name+".lean")).write_text("\n".join(prefix+headings+body+["end Erdos132.SevenPinGeometry",""]),encoding="utf8", newline="\n")
 schedule=[]
 for r in range(36):
     rr=f"{r:02}";name=f"UncappedCompleteSevenR{rr}";schedule.append(name)

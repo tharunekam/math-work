@@ -46,7 +46,7 @@ def emit(name,imports,ns,body):
     s += ["set_option maxHeartbeats 0","set_option maxRecDepth 100000","namespace "+ns,
           "open Erdos132.UncappedObserverRegistration","open Erdos132.PackedSubword (Realizes accepts rejects_larger)",
           *body,"end "+ns,""]
-    (destination/(name+".lean")).write_text("\n".join(s),encoding="utf8")
+    (destination/(name+".lean")).write_text("\n".join(s),encoding="utf8", newline="\n")
     schedule.append(name)
 
 for r,types in enumerate(registry):

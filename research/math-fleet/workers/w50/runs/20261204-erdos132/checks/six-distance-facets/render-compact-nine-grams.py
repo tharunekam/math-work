@@ -35,6 +35,6 @@ for start in range(0,len(rows),page):
               f"#print axioms Erdos132.CompactNine.ok{i}"]
     buf+=["end Erdos132.CompactNine"]
     if native:buf+=["end"]
-    (work/(name+".lean")).write_text("\n".join(buf)+"\n",encoding="utf8")
+    (work/(name+".lean")).write_text("\n".join(buf)+"\n",encoding="utf8", newline="\n")
 (work/"CompactNineGramSchedule.txt").write_text("\n".join(schedule)+"\n")
 print(json.dumps({"pages":len(schedule),"certificates":len(rows)}))

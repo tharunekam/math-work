@@ -6,7 +6,7 @@ bs=json.loads((p/"compact-nine-observer-graphs.json").read_text())
 schedule=["CompactBareDivide"]
 heavy={0}
 def emit(name,imports,ns,body):
-    (out/(name+".lean")).write_text("\n".join(["module","prelude",*("public import "+k for k in imports),"public import Init.Tactics","@[expose] public section","noncomputable section","set_option maxHeartbeats 0","set_option maxRecDepth 100000","namespace Erdos132.CompactObservers."+ns,"open Erdos132.CompactObservers",*body,"end Erdos132.CompactObservers."+ns,"end",""]))
+    (out/(name+".lean")).write_text("\n".join(["module","prelude",*("public import "+k for k in imports),"public import Init.Tactics","@[expose] public section","noncomputable section","set_option maxHeartbeats 0","set_option maxRecDepth 100000","namespace Erdos132.CompactObservers."+ns,"open Erdos132.CompactObservers",*body,"end Erdos132.CompactObservers."+ns,"end",""]), encoding="utf8", newline="\n")
     schedule.append(name)
 for r,b in enumerate(bs):
     rr=f"{r:02}";base="CompactRarityR"+rr;ns="Class"+str(r)

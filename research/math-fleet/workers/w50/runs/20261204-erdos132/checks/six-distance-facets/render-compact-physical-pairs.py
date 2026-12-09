@@ -21,7 +21,7 @@ def emit(name,deps,lines):
     (out/(name+".lean")).write_text("\n".join([*("import "+d for d in dict.fromkeys(deps)),
       "set_option maxRecDepth 120000","set_option maxHeartbeats 0","namespace Erdos132.SevenPinGeometry",
       "open Erdos132.UncappedObserverRegistration Erdos132.SixPinExcluded Erdos132.PackedSubword",
-      *lines,"end Erdos132.SevenPinGeometry",""]),encoding="utf8")
+      *lines,"end Erdos132.SevenPinGeometry",""]),encoding="utf8", newline="\n")
 for r,board in enumerate(boards):
     rr=f"{r:02}";prefix=f"CompactPhysicalR{rr}"
     w=f"(Erdos132.SevenNormalization.word7 {r})"

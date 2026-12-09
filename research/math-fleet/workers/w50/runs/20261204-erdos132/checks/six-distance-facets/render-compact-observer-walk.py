@@ -24,6 +24,6 @@ for r,b in enumerate(boards):
         test=f"(rare {size})" if size<14 else "(fun _=>false)"
         body += [f"theorem pass{size} : walk board {test} {size-7} [] board.base=true := by decide",f"#print axioms Erdos132.CompactObservers.R{r}.pass{size}"]
     body += [f"end Erdos132.CompactObservers.R{r}","end",""]
-    (work/(n+".lean")).write_text("\n".join(body),encoding="utf8")
+    (work/(n+".lean")).write_text("\n".join(body),encoding="utf8", newline="\n")
 (work/"CompactObserverWalkSchedule.txt").write_text("\n".join(["CompactObserverWalk",*names])+"\n")
 print(len(names))

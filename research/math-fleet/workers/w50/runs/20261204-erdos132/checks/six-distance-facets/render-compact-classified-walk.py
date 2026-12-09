@@ -16,7 +16,7 @@ for r,b in enumerate(boards):
     rr=f"{r:02}";ns=f"Erdos132.CompactObservers.Class{r}";base=f"CompactClassR{rr}"
     def emit(n,deps,body):
         head=["module","prelude",*["public import "+p for p in deps],"public import Init.Tactics","@[expose] public section","noncomputable section","set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace "+ns,"open Erdos132.CompactObservers"]
-        (work/(n+".lean")).write_text("\n".join(head+body+["end "+ns,"end",""]),encoding="utf8");schedule.append(n)
+        (work/(n+".lean")).write_text("\n".join(head+body+["end "+ns,"end",""]),encoding="utf8", newline="\n");schedule.append(n)
     rows={};body=[]
     for a,w,h in b["pairs"]:
         assert w not in rows.setdefault(a,{})

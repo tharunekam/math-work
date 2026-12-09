@@ -17,7 +17,7 @@ def word(r,stars):
         return edges[stars[i-7],stars[j-7]]
     return "".join(str(label(i,j)) for i in range(n) for j in range(i+1,n))
 def page(name,body):
-    (out/(name+".lean")).write_text("\n".join(["import PackedSubword","set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace Erdos132.CompactMetric","open Erdos132.PackedSubword","open Erdos132.ReflectedPattern","open Erdos132.ReflectedSparse",*body,"end Erdos132.CompactMetric",""]),encoding="utf8")
+    (out/(name+".lean")).write_text("\n".join(["import PackedSubword","set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace Erdos132.CompactMetric","open Erdos132.PackedSubword","open Erdos132.ReflectedPattern","open Erdos132.ReflectedSparse",*body,"end Erdos132.CompactMetric",""]),encoding="utf8", newline="\n")
 schedule=[]
 def batch(name,entries,width=8):
     for j in range(0,len(entries),width):

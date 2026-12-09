@@ -62,7 +62,7 @@ def main(packet, compressed, destination):
             data.extend(["set_option maxHeartbeats 0", "set_option maxRecDepth 100000",
                          "namespace " + scope, "open Erdos132.UncappedHeavyCover", *body,
                          "end " + scope, ""])
-            (destination / (name + ".lean")).write_text("\n".join(data), encoding="utf-8")
+            (destination / (name + ".lean")).write_text("\n".join(data), encoding="utf-8", newline="\n")
             schedule.append(name)
         parts = []
         for start in range(0, len(entries), 16):
