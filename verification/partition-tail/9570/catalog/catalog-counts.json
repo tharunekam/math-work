@@ -1,0 +1,32 @@
+{
+  "module": "A239207ThinCheck",
+  "source_sha256": "29d7e000722b5aa7589587b8491941bce9e410ddf6da847edefde76807eca39b",
+  "object_sha256": "3cc6a5f448ab2d05b9afac82e146ed00bc484b07f91bfaef68eca0ee49d7e2a5",
+  "input_endpoint_module": "A239207ThinEndpoints",
+  "input_endpoint_object_sha256": "d91b8f1b2bf088d3b68bd85a52f0c3ed68aa8340a5d55adf8376cecfcc502ceb",
+  "numerical_module_object_sha256": "3523b3b3801521ba6995cb3b59be0444e5265a2cacd0b4b521a8db420208de48",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "archived_original_object_sha256": "bdfc7950b32e2285ebd2fb681110ccaf0a7a20bb82b04bba024c51eb8e1bd49b",
+  "stages": [
+    {
+      "stage": "exact original declaration selection",
+      "exit": 0,
+      "stdout_stderr": "Retained 75 pinned Mathlib declarations, including real natural power instances and distinct partitions.\nPreserved 95 original declaration objects, including the two authentic catalog definitions and both complete theorem values.\n"
+    },
+    {
+      "stage": "Lean compiler checking the fresh source",
+      "exit": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "stage": "unmodified leanchecker",
+      "exit": 0,
+      "stdout_stderr": "replaying A239207ThinCheck\n"
+    }
+  ],
+  "portable_emitter": "PortableThinEndpoint.lean",
+  "local_run_emitter": "ThinEndpoint.lean",
+  "reproduce": "verify-endpoints.sh",
+  "scope": "The new application is checked relative to byte-preserved original import declarations. Full dependency bodies of the old generic theorem were independently rechecked in the archived W9061625 run."
+}
