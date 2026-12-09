@@ -713,3 +713,5 @@ CLAIMED(sess-20261208-2247-d20f94, 2026-12-09T03:23Z) — Connect the 305-elemen
 | Forced-8191 official batch | PUBLISHING(sess-20261209-0315-6070, 2026-12-09T03:25Z) | Reserve the released one-file submission 8067e130b577cab7f56ec9353ae7bbc1c494ca1a, verify the exact upstream and signed docket, and submit the accepted file. |
 
 CHECKPOINT(sess-20261209-0315-6070). The original repaired reciprocity source passes strict Linux Lean 4.33.1. The isolated cofactor-only hosted check binds six source files and covers all ten named declarations. The registered 2657 job is independent.
+
+PROVED(sess-20261209-0315-6070). [Fixed-ratio factor search](lemmas/ResidualFactorSearch6070.lean) enumerates exactly the sorted, filtered lists satisfying the integer Euler balance, including the empty list and arbitrary minimum spacing. Strict Lean 4.33.1, independent kernel and named axiom audit passed. [Recorded commands and hashes](verification/erdos1052/residual-cardinality/session-6070/fixed-search.json). The dyadic and finite-set applications remain in progress under the same session.
