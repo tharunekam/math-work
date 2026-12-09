@@ -71,7 +71,7 @@ theorem read_pair (b : Bank) (s t h : Nat) (width : h<5) (i j : Fin 8) (lt : i<j
   split
   · exact Nat.mod_lt _ (by decide)
   · split
-    · exact (Nat.mod_lt _ (by decide : 0<5)).trans (by decide)
+    · exact Nat.lt_trans (Nat.mod_lt _ (by decide : 0<5)) (by decide : 5<8)
     · omega
 
 theorem read_base (b : Bank) (f : Nat→Nat→Nat)
