@@ -19,26 +19,26 @@ private theorem shared_excludes_one {p u v : ℕ} (hp : p.Prime)
 
 /-- Increasing cut indices advance every prime coordinate by either zero or
 one. All cut values lie in [0,D), and no two share a value or are neighbors. -/
-theorem ordered_root_family {n : ℕ} (hn : 2≤n) (S : Finset ℕ)
-    (card : S.card=n) (prime : ∀ p∈S,p.Prime) :
-    ∃ x : ℕ→ℕ, (∀ j≤n,x j<∏ p∈S,p) ∧
-      ∀ i j : ℕ, i<j → j≤n → x i≠x j ∧ ¬(x i+1=x j ∨ x j+1=x i) ∧
-        (∀ p∈S,x j ≡ x i [MOD p] ∨ x j ≡ x i+1 [MOD p]) := by
+theorem ordered_root_family {n : ℕ} (hn : 2 ≤ n) (S : Finset ℕ)
+    (card : S.card=n) (prime : ∀ p ∈ S,p.Prime) :
+    ∃ x : ℕ → ℕ, (∀ j ≤ n,x j<∏ p ∈ S,p) ∧
+      ∀ i j : ℕ, i < j → j ≤ n → x i ≠ x j ∧ ¬(x i+1=x j ∨ x j+1=x i) ∧
+        (∀ p ∈ S,x j ≡ x i [MOD p] ∨ x j ≡ x i+1 [MOD p]) := by
   classical
-  let D := ∏ p∈S,p
+  let D := ∏ p ∈ S,p
   obtain ⟨rank,x,_,onto,bounds,xzero,xlast,coords⟩ := prime_cut_family hn S card prime
-  have Dfour : 4≤D := by
+  have Dfour : 4 ≤ D := by
     have hp : (2:ℕ)^S.card ≤ D := Finset.pow_card_le_prod S id 2 (fun p hp => (prime p hp).two_le)
     rw [card] at hp
-    exact (Nat.pow_le_pow_right (by decide : 0<2) hn).trans hp
-  have distinguish {i j : ℕ} (hij : i<j) (hj : j≤n) : x i ≠ x j := by
+    exact (Nat.pow_le_pow_right (by decide : 0 < 2) hn).trans hp
+  have distinguish {i j : ℕ} (hij : i < j) (hj : j ≤ n) : x i ≠ x j := by
     obtain ⟨p,hp,hr⟩ := onto i (by omega)
     have hi := (coords i (by omega) p hp).2 (by omega)
     have hj' := (coords j hj p hp).1 (by omega)
     intro eq
     rw [←eq] at hj'
     exact conflict_on_consecutive (prime p hp) hj' hi
-  have separated {u v : ℕ} (huv : u<v) (hv : v≤n) :
+  have separated {u v : ℕ} (huv : u < v) (hv : v ≤ n) :
       ¬ (x u+1=x v ∨ x v+1=x u) := by
     by_cases zero : u=0
     · by_cases last : v=n
@@ -55,12 +55,12 @@ theorem ordered_root_family {n : ℕ} (hn : 2≤n) (S : Finset ℕ)
   intro i j lt hj
   refine ⟨distinguish lt hj,separated lt hj,?_⟩
   intro p hp
-  by_cases h : rank p<i
+  by_cases h : rank p < i
   · left
     have a := Nat.modEq_zero_iff_dvd.mpr ((coords i (by omega) p hp).1 h)
     have b := Nat.modEq_zero_iff_dvd.mpr ((coords j hj p hp).1 (by omega))
     exact b.trans a.symm
-  by_cases s : rank p<j
+  by_cases s : rank p < j
   · right
     have a := Nat.modEq_zero_iff_dvd.mpr ((coords i (by omega) p hp).2 (by omega))
     have b := Nat.modEq_zero_iff_dvd.mpr ((coords j hj p hp).1 s)
@@ -72,14 +72,14 @@ theorem ordered_root_family {n : ℕ} (hn : 2≤n) (S : Finset ℕ)
 
 /-- A forward CRT step simultaneously good at the selected primes supplies
 a positive consecutive-product witness no larger than its ordinary distance. -/
-theorem witness_of_good_step (S : Finset ℕ) (prime : ∀ p∈S,p.Prime)
-    {u v : ℕ} (ne : u≠v) (sep : ¬(u+1=v ∨ v+1=u))
-    (good : ∀ p∈S, v ≡ u [MOD p] ∨ v ≡ u+1 [MOD p]) :
-    ∃ r : ℕ, 1≤r ∧ r≤max (v-u) (u-v) ∧ (∏ p∈S,p) ∣ r*(r+1) := by
-  have primes : ∀ p∈S,Prime p := fun p hp => Nat.prime_iff.mp (prime p hp)
+theorem witness_of_good_step (S : Finset ℕ) (prime : ∀ p ∈ S,p.Prime)
+    {u v : ℕ} (ne : u ≠ v) (sep : ¬(u+1=v ∨ v+1=u))
+    (good : ∀ p ∈ S, v ≡ u [MOD p] ∨ v ≡ u+1 [MOD p]) :
+    ∃ r : ℕ, 1 ≤ r ∧ r ≤ max (v-u) (u-v) ∧ (∏ p ∈ S,p) ∣ r*(r+1) := by
+  have primes : ∀ p ∈ S,Prime p := fun p hp => Nat.prime_iff.mp (prime p hp)
   rcases lt_or_gt_of_ne ne with lt | gt
-  · have far : 2≤v-u := by omega
-    refine ⟨v-u-1,by omega,(show v-u-1≤v-u by omega).trans (le_max_left _ _),?_⟩
+  · have far : 2 ≤ v-u := by omega
+    refine ⟨v-u-1,by omega,(show v-u-1 ≤ v-u by omega).trans (le_max_left _ _),?_⟩
     apply Finset.prod_primes_dvd _ primes
     intro p hp
     rcases good p hp with same | succ

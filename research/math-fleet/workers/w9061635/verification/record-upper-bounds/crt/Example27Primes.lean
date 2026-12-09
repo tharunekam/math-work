@@ -4,10 +4,10 @@ import Mathlib.Tactic
 namespace WilsonConcrete
 
 private theorem prime_divisor_mem {q : ℕ} (hq : q.Prime) (xs : List ℕ)
-    (pr : ∀ p∈xs,p.Prime) (div : q∣xs.prod) : q∈xs := by
+    (pr : ∀ p ∈ xs,p.Prime) (div : q ∣ xs.prod) : q ∈ xs := by
   induction xs with
   | nil =>
-    have impossible : q∣1 := by simpa using div
+    have impossible : q ∣ 1 := by simpa using div
     exact (hq.not_dvd_one impossible).elim
   | cons x xs ih =>
     rw [List.prod_cons] at div
@@ -22,18 +22,18 @@ private theorem zmod_binary_power {d : ℕ} (a : ZMod (d+1)) (k : ℕ) :
   rw [npowRec_eq_npowBinRec]
 
 private theorem prime_from_binary_lucas {d : ℕ} (a : ZMod (d+1)) (xs : List ℕ)
-    (factor : xs.prod=d) (pr : ∀ p∈xs,p.Prime)
+    (factor : xs.prod=d) (pr : ∀ p ∈ xs,p.Prime)
     (fermat : npowBinRec d a=1)
     (steps : xs.toFinset.filter (fun q => npowBinRec (d/q) a=1)=∅) :
     (d+1).Prime := by
   apply lucas_primality (d+1) a
   · simpa only [Nat.add_sub_cancel,zmod_binary_power] using fermat
   · intro q hq div
-    have dv : q∣xs.prod := by simpa only [factor,Nat.add_sub_cancel] using div
+    have dv : q ∣ xs.prod := by simpa only [factor,Nat.add_sub_cancel] using div
     have mem := prime_divisor_mem hq xs pr dv
     rw [Nat.add_sub_cancel,zmod_binary_power]
     intro eq
-    have bad : q∈xs.toFinset.filter (fun t => npowBinRec (d/t) a=1) :=
+    have bad : q ∈ xs.toFinset.filter (fun t => npowBinRec (d/t) a=1) :=
       Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr mem,eq⟩
     rw [steps] at bad
     exact Finset.notMem_empty _ bad
