@@ -146,7 +146,7 @@ def refresh():
                         tool=str(report.get("compiler",report.get("lean",report.get("lean_version",""))))
                         if compiler not in tool:continue
                         stock_only=unrestricted and (report.get("formal")!=formal or report.get("mathlib")!=mathlib)
-                        if stock_only and rid!=48210271499:continue
+                        if stock_only and rid not in {48054328992, 48210271499}:continue
                         reprs=report.get("modules",{})
                         if not isinstance(reprs,dict):continue
                         for n,item in reprs.items():
