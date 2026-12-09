@@ -1,0 +1,39 @@
+name: Replay W50 exact primary twelve-endpoint rank branches
+'on':
+  push:
+    branches: ['research/math-fleet/w50']
+    paths:
+      - '.github/workflows/w50-primary-twelve-rank-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Replay complete endpoint branches
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD > receipts/commit.txt
+          node --version > receipts/node.txt
+          node research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-rank-cover.cjs "$PART" 16 220000 receipts/graphs.json fast
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-primary-twelve-rank-search-${{ matrix.part }}-${{ github.run_id }}
+          path: receipts/
+          retention-days: 30
