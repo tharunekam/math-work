@@ -259,4 +259,4 @@ const plans = [
 if (require.main === module) {
   for (const plan of plans) console.log(JSON.stringify(findHigher(...plan)));
 }
-module.exports = { findHigher, makePrimeFamilyIndex };
+module.exports = { findHigher, makePrimeFamilyIndex, primesThrough };
