@@ -41,7 +41,7 @@ theorem Tree.contains_bounds (t : Tree) {y : ℕ} (ok : t.Valid) (hy : t.Has y) 
     t.lower ≤ y ∧ y ≤ t.upper := by
   induction t with
   | empty => exact False.elim hy
-  | leaf z => exact ⟨Nat.le_of_eq hy,Nat.le_of_eq hy.symm⟩
+  | leaf z => exact ⟨le_of_eq hy,le_of_eq hy.symm⟩
   | fork lo hi l r left right =>
     obtain ⟨vl,vr,loL,loR,hiL,hiR⟩ := ok
     rcases hy with hl | hr
