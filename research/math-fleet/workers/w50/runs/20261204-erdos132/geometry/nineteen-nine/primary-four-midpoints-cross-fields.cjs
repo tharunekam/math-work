@@ -10,6 +10,7 @@ function inspect(seed){
  const vals=cp.map((v,i)=>sub(v,i?cp[i-1]:zero)),[T,U,V,Z,W]=vals,B=sub(T,U),palette=F.palette.map(v=>v.reduce((a,k,i)=>add(a,mul(K.coefficients([String(k)]),vals[i])),zero));
  const core=[[U,B],[U,neg(B)],[neg(U),B],[neg(U),neg(B)],[Z,W],[Z,neg(W)],[neg(Z),W],[neg(Z),neg(W)]];
  const norm=([x,y])=>add(div(mul(x,x),U),div(mul(y,y),B)),dist=(a,b)=>norm([sub(a[0],b[0]),sub(a[1],b[1])]);
+ if(!eq(mul(Z,Z),mul(U,V))||!eq(mul(W,W),mul(B,sub(T,V)))||core.some(p=>!eq(norm(p),T)))throw Error('field failed defining core equations');
  const sites=[];function include(pt){
   if(sites.some(q=>eq(q[0],pt[0])&&eq(q[1],pt[1])))return;
   if(eq(norm(pt),T))return;
