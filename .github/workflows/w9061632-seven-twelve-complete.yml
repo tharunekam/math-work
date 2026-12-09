@@ -1,0 +1,56 @@
+name: Verify the 48 seven-line support-twelve color tables and their exact older source binding
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths: ['.github/workflows/w9061632-seven-twelve-complete.yml']
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061632/verification/seven-support-twelve
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: donor
+          ref: 9253053ee102c9be50ad28f6770cc7c81301c097
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+          persist-credentials: false
+      - name: Reconstruct every support-twelve model and compare its labeled point count
+        working-directory: research/math-fleet/workers/w9061632/verification/seven-support-twelve
+        run: |
+          set -euo pipefail
+          python3 seven-twelve-partition.py > "$RUNNER_TEMP/seven-twelve.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open("seven-twelve-partition.json"))' "$RUNNER_TEMP/seven-twelve.json"
+          python3 seven-sharp-misses.py > "$RUNNER_TEMP/seven-sharp.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open("seven-sharp-misses.json"))' "$RUNNER_TEMP/seven-sharp.json"
+      - name: Check both independent color banks with the released Lean kernel
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          exe="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
+          "$exe" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          src=research/math-fleet/workers/w9061618/research
+          test "$(git -C donor rev-parse HEAD:$src/E19Packed.lean)" = cd031020d0f3f417903233c0c3490f15862e4e81
+          test "$(git -C donor rev-parse HEAD:$src/E19FastPacked.lean)" = fe5206826f9c9dbe62014d9a6aba09a97bf69627
+          cp "donor/$src/E19Packed.lean" "donor/$src/E19FastPacked.lean" 'research/math-fleet/workers/w9061632/verification/seven-support-twelve/'
+          cd 'research/math-fleet/workers/w9061632/verification/seven-support-twelve/'
+          export LEAN_PATH="$PWD"
+          mkdir -p result
+          for m in E19Packed E19FastPacked E19SevenExisting E19SevenTwelve{0,1,2,3,4,5} E19SevenTwelve; do
+            sha256sum "$m.lean" | tee -a result/source-sha256
+            "$exe" -j1 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean" 2>&1 | tee "result/$m.jsonl"
+            test -s "$m.olean"
+          done
+          if grep -rE 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|"severity":"error"' result; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-seven-twelve-both-kernel-banks
+          path: research/math-fleet/workers/w9061632/verification/seven-support-twelve/result/

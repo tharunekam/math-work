@@ -6,6 +6,7 @@ verification in math-work ff70dcf4cde5df8b243cc143d306fe7ba953218f.
 import hashlib
 import itertools
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -38,6 +39,7 @@ visited = set()
 histogram = Counter()
 counts = Counter()
 private_counts = Counter()
+labelled_point_orders = Counter()
 
 
 def add_seventh(multi):
@@ -71,6 +73,9 @@ def add_seventh(multi):
                 visited.add(norm)
                 histogram[labelled_classes[norm]] += 1
                 private_counts[extra] += 1
+                # Assign coordinate labels to repeated column types before taking the six-clique labels off.
+                kernel = math.prod(math.factorial(freq) for freq in Counter(norm).values())
+                labelled_point_orders[labelled_classes[norm]] += math.factorial(12) // kernel
 
 
 def partition(left, multi):
@@ -91,7 +96,17 @@ partition((1 << 15) - 1, ())
 assert visited == set(labelled_classes)
 assert len(histogram) == len(examples) == 48
 assert 0 not in private_counts
+provenance = []
+for i in range(len(examples)):
+    assert labelled_point_orders[i] % math.factorial(6) == 0
+    labelled = labelled_point_orders[i] // math.factorial(6)
+    assert math.factorial(12) % labelled == 0
+    provenance.append(dict(model=i, automorphismOrder=math.factorial(12)//labelled,
+                           labelledPointFamilies=labelled))
+total_labelled = sum(row['labelledPointFamilies'] for row in provenance)
+assert total_labelled == 3408063120
 stream = ''.join(','.join(map(str, cols))+'\n' for cols in sorted(visited))
 print(json.dumps(dict(support=12,classes=len(histogram),census=counts,countsByModel=[
     histogram[i] for i in range(len(examples))], privatePointsByLabelledForm=sorted(private_counts.items()),
+    labelledFamiliesOnNamedSupport=total_labelled, labelledFamiliesWithFreeHole=13*total_labelled, automorphismOrders=dict(sorted(Counter(row["automorphismOrder"] for row in provenance).items())), orbitSizes=provenance,
     sha256=hashlib.sha256(stream.encode()).hexdigest()),indent=2))
