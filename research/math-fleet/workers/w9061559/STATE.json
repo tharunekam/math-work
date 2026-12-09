@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Dense arbitrary phases and low-cofactor directions: cylinder entropy now handles dependent phase laws and adaptive corruption, but point-mass phases escape it. Seek structural lower bounds on higher-order incidence certificates or a genuinely smaller universal exponent. Mod75 literal roots 40/40 accepted; concrete phase preprocessing, seed exhaustiveness and Hall semantic link pending. Monitor #220990 and H1 gate.",
+  "next_mathematical_goal": "Dense arbitrary phases and low-cofactor directions remain. Limited-cylinder compression now needs only O(P^(1-2eta)/log P) controlled prime coordinates at k=P^eta, with adversarial corruption and short polynomial CRT seeds, but arbitrary point-mass phases escape it. Seek deterministic higher-order constraints or a smaller universal exponent. Finish mod75 semantic link (40/40 literal roots accepted). #177886 batch merged; monitor #193210, #220990 and H1 gate.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -4432,6 +4432,98 @@
       "prior_four_replays_preserved": true
     },
     "priority": "No fresh signed priority; H1 prerequisite absent",
+    "root": "IN_PROGRESS"
+  },
+  "limited_independence_certificates": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_NATIVE_NODE_EXACT_FINITE_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/LimitedIndependenceCertificates.md",
+    "proof_commit": "f4ad728acd37f51ec601e4b097212f4e4e793432",
+    "proof_blob": "541f69694a785309690c04ca586ded57fdee006d",
+    "checker": "erdos711/prime-widths/phase-entropy/check_limited_independence.js",
+    "checker_commit": "22fe84f527a9f82c90bc5716faf97991cdc06a1a",
+    "checker_blob": "fff5df91d2ec093c2d1bb6e2af4a0ec5b34142f3",
+    "checker_sha256": "1f7ce898a0ee54266600df9dc06cc73436be1a569873f45b6578352e77cca4b9",
+    "receipt": "erdos711/prime-widths/phase-entropy/limited-independence-receipt.json",
+    "receipt_commit": "e47bd0961a136220a07d22dec3ae788fb6ba5069",
+    "receipt_blob": "9a11d8391b8a4d6d24d60e8f3bfb470e5666eacb",
+    "receipt_sha256": "9c1d108ac75887009741f1e0e54e761bb2ae0480d75848fc6d33d9ed4ca1361d",
+    "theorem": "g rows of k>=2 distinct sites, union s<=2g, any 1<=h<=g/2: t=max(2,ceil(32 sqrt(g h)/k)) sites suffice to meet >=h rows twice. Sample with replacement in two halves, distinct-hit probability >=[(kt/(4s))/(1+kt/(4s))]^2 >=h/g. Dyadic prime pool N, W<=P^2, k>=6, g0=k(k-1)+2; original phases satisfy cylinder bound u^h only for h<=H. Adaptive changes E<=floor(g0/4). Exact failure <= sum_{h=h0}^H binom(W,t_h)(u binom(t_h,2))^h/h!, h0=min(H,floor(g0/4)), t_h=min(W,max(2,ceil(56h/k))) for h<H, t_H=min(W,max(2,ceil(32 sqrt(NH)/k))). For fixed 0<eta<1/2, k=ceil(P^eta), H=ceil((256/eta)^2 N/k^2), u<=D/P, W=2Pk, failure <=2 P^(-eta h0) = exp(-Omega_eta(min(k^2,H) log P)). Construct phases by uniform polynomial of degree <H over F_Q, 2P<Q<4P, evaluate at prime labels then reduce mod p; joint cylinder u<=2/P by Vandermonde. Seed entropy O_eta(P^(1-2eta)) rather than Theta(P). Single field/polynomial and disjoint dyadic windows extend to all primes <=n with O(n^(1+eta)) width, seed entropy O(n^(1-2eta)), failure exp(-n^c) for some c>0. Not arbitrary fixed phases or all divisors.",
+    "audit": {
+      "rationalBounds": 62814,
+      "drawSequences": 67080,
+      "drawExpectation": 442,
+      "certificateFamilies": 33,
+      "strictlyCompressed": 11,
+      "corruptionChecks": 45,
+      "pairCapacityChecks": 82670,
+      "symmetricSumChecks": 281078,
+      "fieldSeeds": 65084,
+      "fieldCylinderChecks": 235389,
+      "residueCylinderChecks": 78115,
+      "crtChecks": 247005,
+      "failures": 0
+    },
+    "replay": "Two separate native Node 22.16.0 runs identical; immutable checker and receipt blob SHA match local git hash-object. Native finite tests, no Lean or stock verdict.",
+    "root_proved": false
+  },
+  "latest_limited_independence_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "comments": 0,
+      "mergeable": false,
+      "limitation": "normalized mergeability flag alone not evidence of source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": {
+        "state": "closed",
+        "merged": true,
+        "merge_commit": "89d4e8bdd6db18008345f1f169235ff881c4ca0d",
+        "canonical_proof": "proofs/mo-341854.lean",
+        "canonical_blob": "27be221169753ea9af86f3c5033851d19e3ec38a",
+        "batch_comment": "https://github.com/lefttosolve2/open-math-agents/pull/177886#issuecomment-7538065577",
+        "action": "Observed only; no mutation."
+      },
+      "193210": "open unmerged, 2 existing comments, canonical proof absent",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "47803094931": "success historical",
+      "47804704735": "success historical",
+      "47812037002": "failure historical",
+      "47810698646": "failure superseded by 48029225853 success",
+      "47731977092": "failure historical partial preserved",
+      "48185504172": "success 40 literal roots previously verified, semantic link pending",
+      "48029225853": "success native source only"
+    },
+    "registries": {
+      "operations_blob": "fb961ae9444220d1cdb488e00cd6012ee60cc3c5",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "result": "No active exact 711 lease; W116 reconciliation untouched."
+    },
+    "endpoint": {
+      "primary_blob": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blocks_blob": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "primary_checker": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "primary_fresh_v8_replay": {
+        "configurations": 375,
+        "weight_terms": 1635,
+        "survivors": 25010,
+        "progression_indices": 51375,
+        "majority_checks": 2856
+      },
+      "other_prior_replays_preserved": true
+    },
+    "priority": "No fresh signed priority; H1 gate closed",
     "root": "IN_PROGRESS"
   }
 }
