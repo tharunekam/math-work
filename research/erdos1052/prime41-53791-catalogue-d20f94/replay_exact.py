@@ -19,7 +19,22 @@ local_receipt = json.loads((local/"local-law-receipt.json").read_text())
 prime_receipt = json.loads((prime/"receipt.json").read_text())
 if any(r["kernel"]["exit"] or r["compiler"]["exit"] for r in local_receipt["modules"].values()):
     raise SystemExit("Local law suite did not completely pass")
-if len(prime_receipt["modules"]) != 40 or any(r["independent_checker"]["exit"] or r["compiler"]["exit"]
+fixed_modules = {
+    "Repeated41TailOddMultiplier", "Repeated41TailRows", "Support53791CatalogueCore",
+    "Catalogue53791Exclusion", "CatalogueFactorialCriterion", "CatalogueFactorialBlocks",
+    "CatalogueFactorialNumbers", "CatalogueFactorialReduction", "CatalogueFactorialValue",
+    "CatalogueFactorialPrimes"
+}
+first_focused = prime_receipt.get("focused_from")
+if first_focused is None:
+    interval_modules = {f"CatalogueFactorialInterval{i:02d}" for i in range(30)}
+else:
+    if not isinstance(first_focused, int) or not 0 <= first_focused < 30:
+        raise SystemExit("Invalid start index in focused interval receipt")
+    interval_modules = {"CatalogueFactorialFast", "CatalogueFactorialFastTransfer"}
+    interval_modules.update(f"CatalogueFactorialInterval{i:02d}" for i in range(first_focused))
+    interval_modules.update(f"CatalogueFactorialFastData{i:02d}" for i in range(first_focused, 30))
+if set(prime_receipt["modules"]) != fixed_modules | interval_modules or any(r["independent_checker"]["exit"] or r["compiler"]["exit"]
         for r in prime_receipt["modules"].values()):
     raise SystemExit("Factorial primality suite did not completely pass")
 def sha(p):

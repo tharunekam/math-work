@@ -62,11 +62,11 @@ jobs:
       - name: Read the pinned pure Lean primality verifier
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: bff226141661f61e525cbccd2b77b8929006b781
+          ref: 7a1b5012ff8bcc4343909f6611a552ebf9de82bf
           path: prime-driver
           persist-credentials: false
           sparse-checkout: research/erdos1052/prime41-53791-catalogue-d20f94/primality
-      - name: Recheck the integer intervals, forty-module prime proof and unconditional endpoint
+      - name: Recheck the integer intervals, 42-module prime proof and unconditional endpoint
         shell: bash
         run: |
           set -euo pipefail
@@ -75,7 +75,7 @@ jobs:
           intervals="$base/factorial-intervals/factorial-intervals.json"
           python3 -I "$base/factorial-intervals/check_factorial_intervals.py" "$pc/factorial-crosscheck.json" "$intervals" --check
           git -C original fetch --no-tags --filter=tree:0 --depth=1 origin 2a0ec0b82df94306d41d0324bbcd9e2c5cde9a95 4e60186097bb43fc61ea8c2b0c0188821a9df1be
-          python3 -I "$pc/factorial/replay_factorial.py" "$GITHUB_WORKSPACE/original" "$intervals" "$GITHUB_WORKSPACE/prime-objects" --chunk-log 10
+          python3 -I "$pc/factorial/replay_factorial.py" "$GITHUB_WORKSPACE/original" "$intervals" "$GITHUB_WORKSPACE/prime-objects" --chunk-log 10 --focused-from 4
           python3 -I "$base/replay_exact.py" "$GITHUB_WORKSPACE/result" "$GITHUB_WORKSPACE/prime-objects"
       - name: Retain every verified band and the final audit
         if: always()
