@@ -1,0 +1,91 @@
+import FiveCoordinateRing
+import Mathlib.Algebra.CharP.Lemmas
+
+open Polynomial
+
+namespace BealCM.FiveFibre
+
+private def substPoly {k : Type*} [Field k] (g : k[X]) : k[X] →+* k[X] where
+  toFun f := f.comp g
+  map_zero' := by simp
+  map_one' := by simp
+  map_add' := by intro f h; simp
+  map_mul' := by intro f h; simp
+
+/-- Substitute a polynomial for x and multiply y by a scalar polynomial.
+The congruence on the branch polynomial is the exact condition for this to
+be a homomorphism of the affine curve ring. -/
+def curveSubst {k : Type*} [Field k] (c : k) (g e : k[X])
+    (he : (branchPolynomial c).comp g=e^2*branchPolynomial c) :
+    CurveRing c →+* CurveRing c where
+  toFun f := ⟨(substPoly g) f.re, e*(substPoly g) f.im⟩
+  map_zero' := by ext <;> simp
+  map_one' := by ext <;> simp
+  map_add' f h := by ext <;> simp [mul_add]
+  map_mul' f h := by
+    have hcoeff : (substPoly g) (branchPolynomial c)=e^2*branchPolynomial c := he
+    ext <;> simp [QuadraticAlgebra.mul_re,QuadraticAlgebra.mul_im,hcoeff] <;> ring
+
+private theorem five_shift_branch {k : Type*} [Field k] [CharP k 5]
+    (c t : k) (ht : t^5=t) :
+    (branchPolynomial c).comp (X+C t)=(1:k[X])^2*branchPolynomial c := by
+  simp [branchPolynomial,add_pow_char,←map_pow,ht]
+  <;> ring
+
+private theorem five_reflect_branch {k : Type*} [Field k] [CharP k 5]
+    (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) :
+    (branchPolynomial c).comp (C r-X)=(C i)^2*branchPolynomial c := by
+  have hr' := congrArg (Polynomial.C : k→+*k[X]) hr
+  simp only [map_sub,map_mul,map_pow,map_neg,map_ofNat] at hr'
+  rw [←map_pow,hi,map_neg,map_one]
+  simp [branchPolynomial,sub_pow_char]
+  <;> linear_combination hr'
+
+def wildShift {k : Type*} [Field k] [CharP k 5] (c t : k) (ht : t^5=t) :=
+  curveSubst c (X+C t) 1 (five_shift_branch c t ht)
+
+def tameReflect {k : Type*} [Field k] [CharP k 5] (c r i : k)
+    (hr : r^5-r= -2*c) (hi : i^2= -1) :=
+  curveSubst c (C r-X) (C i) (five_reflect_branch c r i hr hi)
+
+theorem wildShift_coordinates {k : Type*} [Field k] [CharP k 5] (c t : k) (ht : t^5=t) :
+    wildShift c t ht (fibreX c)=fibreX c+constantMap c t ∧
+    wildShift c t ht (fibreY c)=fibreY c ∧
+    ∀ a : k, wildShift c t ht (constantMap c a)=constantMap c a := by
+  refine ⟨?_,?_,?_⟩
+  · ext <;> simp [wildShift,curveSubst,substPoly,fibreX,constantMap]
+  · ext <;> simp [wildShift,curveSubst,substPoly,fibreY]
+  · intro a
+    ext <;> simp [wildShift,curveSubst,substPoly,constantMap]
+
+/-- TQT=Q on the entire coordinate ring, hence the tame inertia automorphism
+reverses the wild translation, including its action on y. -/
+theorem five_curve_reverse {k : Type*} [Field k] [CharP k 5]
+    (c t r i : k) (ht : t^5=t) (hr : r^5-r= -2*c) (hi : i^2= -1)
+    (f : CurveRing c) :
+    wildShift c t ht (tameReflect c r i hr hi (wildShift c t ht f))=
+      tameReflect c r i hr hi f := by
+  have hcomp (P : k[X]) : ((P.comp (X+C t)).comp (C r-X)).comp (X+C t)=P.comp (C r-X) := by
+    rw [Polynomial.comp_assoc,Polynomial.comp_assoc]
+    congr 1
+    simp
+    <;> ring
+  ext <;> simp [wildShift,tameReflect,curveSubst,substPoly,Polynomial.mul_comp,hcomp]
+
+/-- The same tame lift squares to the hyperelliptic involution, so is
+bijective of order dividing four, independently of its action on classes. -/
+theorem five_curve_tame_square {k : Type*} [Field k] [CharP k 5]
+    (c r i : k) (hr : r^5-r= -2*c) (hi : i^2= -1) (f : CurveRing c) :
+    tameReflect c r i hr hi (tameReflect c r i hr hi f) = ⟨f.re,-f.im⟩ := by
+  have hcomp (P : k[X]) : (P.comp (C r-X)).comp (C r-X)=P := by
+    rw [Polynomial.comp_assoc]
+    simp
+  have hi' := congrArg (Polynomial.C : k→+*k[X]) hi
+  simp only [map_pow,map_neg,map_one] at hi'
+  ext <;> simp [tameReflect,curveSubst,substPoly,Polynomial.mul_comp,hcomp]
+  <;> linear_combination f.im*hi'
+
+#print axioms curveSubst
+#print axioms five_curve_reverse
+#print axioms five_curve_tame_square
+end BealCM.FiveFibre
