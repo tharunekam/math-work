@@ -12,9 +12,9 @@ noncomputable section
 
 section FiniteCurves
 variable (k R S : Type*) [Field k] [IsAlgClosed k]
-    [CommRing R] [CommRing S] [IsDedekindDomain R] [IsDedekindDomain S]
+    [CommRing R] [CommRing S]
     [Algebra k R] [Algebra k S] [Algebra R S] [IsScalarTower k R S]
-    [Algebra.FiniteType k R] [Module.Finite R S] [Module.IsTorsionFree R S]
+    [Algebra.FiniteType k R] [Module.Finite R S]
 
 /-- A geometric prime in a finite extension of affine curve rings has
 residue degree one over its actual contracted prime. -/
@@ -46,7 +46,8 @@ theorem geometric_prime_inertia_degree (M : Ideal S) [M.IsMaximal] :
   rw [Ideal.inertiaDeg_eq_of_isMaximal p M]
   exact Module.nonempty_algEquiv_iff_finrank_eq_one.mp ⟨equivalence⟩
 
-variable [PerfectField (FractionRing R)]
+variable [IsDedekindDomain R] [IsDedekindDomain S]
+    [Module.IsTorsionFree R S] [PerfectField (FractionRing R)]
 
 /-- The genuine relative ideal norm of a geometric prime is precisely
 its contraction to the target curve. -/
