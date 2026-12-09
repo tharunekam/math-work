@@ -9,6 +9,12 @@ namespace BealCM.FiveFibre.ProjectiveCorrespondence
 open IntegralTower GeometricOdd
 noncomputable section
 
+/-- The localization at the actual geometric point ideal. -/
+abbrev pointLocalOrder {k : Type*} [Field k]
+    (P : k[X]) (u v : k) (point : v ^ 2 = P.eval u) :=
+  letI : (pointIdeal P u v).IsMaximal := point_maximal P u v point
+  Localization.AtPrime (pointIdeal P u v)
+
 /-- Evaluation at an actual affine point extends to its actual local
 ring and is a surjective local homomorphism to the coefficient field. -/
 theorem point_localization_evaluation
@@ -31,7 +37,7 @@ theorem point_localization_evaluation
   have coefficients (a : doubleCover P) :
       red (algebraMap (doubleCover P) A a) = evaluation a :=
     IsLocalization.lift_eq units a
-  have local : IsLocalHom red := IsLocalHom.mk fun x unit => by
+  have localMap : IsLocalHom red := IsLocalHom.mk fun x unit => by
     obtain ⟨a, d, rfl⟩ := IsLocalization.exists_mk'_eq m.primeCompl x
     apply (IsLocalization.AtPrime.isUnit_mk'_iff A m a d).mpr
     intro member
@@ -41,7 +47,7 @@ theorem point_localization_evaluation
     have product := congrArg red (IsLocalization.mk'_spec A a d)
     rw [map_mul, coefficients, coefficients, zero] at product
     exact unit.ne_zero ((mul_eq_zero.mp product).resolve_right (units d).ne_zero)
-  refine ⟨red, local, ?_, coefficients⟩
+  refine ⟨red, localMap, ?_, coefficients⟩
   intro a
   refine ⟨algebraMap (doubleCover P) A (scalar P a), ?_⟩
   rw [coefficients]
