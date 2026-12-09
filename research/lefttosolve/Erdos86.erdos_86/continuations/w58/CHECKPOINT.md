@@ -1,3 +1,7 @@
+## 2026-12-09 recovery — macroscopic fixed-mask phase obstruction
+
+Generation seventeen recovered at 5b4db72d37fd33d2356c140d0a57ace562c6c274 through 2026-12-10T00:06:10Z. [Written construction](priced_label_phase_gap.md) gives an exact positive gap between unrestricted and component-constrained label minima, already in Q5; for d=1 and b=n-3 the raw priced gap divided by crossing-site count tends to lambda/2. The starting row is itself optimal over all allowed repairs, so this is not a strict optimized-price improvement. The literal replay checks 1667 repairs, 132462 local label assignments and 10 strict fixed-mask parameter families. [Actual previous replay receipt](receipts/48400164038-recovered-20261209.json) and decoded job log archived. Artifact ZIP not independently downloaded or SHA256 recomputed. No kernel certification or root proof. New pinned replay to follow.
+
 ## 2026-12-09 recovery — exact unrestricted deletion-label cut
 
 [Written theorem](priced_unrestricted_label_cut.md) proves cancellation of cubic terms and an exact ordinary nonnegative weighted MaxCut representation for every literal conflict deletion label. Exact replay: {"schema":1,"graphs":{"2":15,"3":2902,"4":12,"5":12},"masks":153684,"assignments":245400,"literal_checks":245400,"paired_triples":511,"cut_identities":245400,"strict_phase_improvements":0,"strict_price_improvements":0,"first":null}. No root proof or kernel acceptance. Pinned replay to follow.
