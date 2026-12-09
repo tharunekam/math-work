@@ -1,0 +1,52 @@
+{
+  "sha": "a7cdb2d5982116b5f314062401f27f0c2aa1427f",
+  "method": "Finite ring calculation; tests integral coordinates and coefficients in the ramified Kummer suborder before adjoining eta.",
+  "native_proof": false,
+  "primary_input": "y^4 mod 25 in {11,21}",
+  "model": "(Z/625)[z,b]/(z^4+z^3+z^2+z+1,b^5+12y)",
+  "calculation": {
+    "modulus": 625,
+    "signed_y": [
+      -19,
+      -17,
+      -16,
+      -9,
+      -8,
+      -6,
+      6,
+      8,
+      9,
+      16,
+      17,
+      19
+    ],
+    "signed_k": [
+      -11,
+      -3,
+      -1,
+      1,
+      2,
+      7,
+      19
+    ],
+    "cases": 84,
+    "checked_hensel_roots": 504,
+    "checked_sextic_coefficients": 588,
+    "checked_quintic_coefficients": 504,
+    "checked_unit_differences": 840
+  },
+  "independent_scalar_checks": [
+    {
+      "modulus": 25,
+      "lift_cases": 15625,
+      "coefficient_equalities": 93750,
+      "coverage": "all 5^6 independent lifts of A, lambda, E1 through E4"
+    },
+    {
+      "modulus": 125,
+      "lift_cases": 30000,
+      "coefficient_equalities": 180000,
+      "coverage": "30000 deterministic samples; LCG seed 71897993, multiplier 1664525, increment 1013904223 modulo 2^32"
+    }
+  ]
+}
