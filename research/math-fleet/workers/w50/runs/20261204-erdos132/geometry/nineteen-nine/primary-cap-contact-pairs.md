@@ -79,4 +79,4 @@ The five equal common contact chords have five distinct common-mate centers. The
 
 The grouped-support regression covers 10,864 exact synthetic witnesses and 10,864 domain relaxations that preserve those witnesses. It also verifies all ten missing-support rejections, all thirty inactive diagrams, and the conditional rejection of the previously classified nine-color twelve-point host in orbit 748.
 
-The independent geometry, counting, equality, and separation review is recorded by the root agent at commit 121e0641ae17386bf1da6f24b5e0c46246a8290d.
+The independent cap and charging review is recorded at commit 121e0641ae17386bf1da6f24b5e0c46246a8290d. The H5 equality, all-pairs separation, and grouped-support review is recorded at commit bbd2caab6ca39b0f37ebfc5b71111e1b949053d2.

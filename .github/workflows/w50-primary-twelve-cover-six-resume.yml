@@ -1,0 +1,136 @@
+name: Continue W50 cover-six primary twelve-endpoint forests
+'on':
+  push:
+    branches: ['research/math-fleet/w50']
+    paths:
+      - '.github/workflows/w50-primary-twelve-cover-six-resume.yml'
+  workflow_dispatch:
+concurrency:
+  group: w50-primary-twelve-cover-six-resume
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  retire:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-publish.py
+      - name: Retire the two superseded queued twelve-endpoint runs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-publish.py
+          python3 research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-publish.py retire "$GITHUB_WORKSPACE/retirement"
+  continue:
+    needs: retire
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-core-nine/fields/moving-124-polynomials.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-core-nine/fields/moving-factorization.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/convex-angle-linear.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/convex-angle-order.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/ordinal-angle-cosines.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/six_circle_palette.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/six_circle_rectangular.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_lower_endpoints.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_twelve_strong.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/fields/fiber-identities.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/fields/modular-observers.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/all-diameter-directions.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/all-ten-color-support.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/branch-endpoints.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/circle-arc-rank-order.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/connected-diameter-priority.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/convex-common-length-gaps.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/convex-length-cones.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-angular-consistency.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-blocks.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-direction-gram.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-midpoint-palettes.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-mixed-gram.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-six-point-equality.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/diameter-trapezoid-products.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/eleven-seven-shell.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/eleven-seven-short-shells.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/exact-subset-palette-matching.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/excluded-seven-patterns.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/fast-congruent-frames.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/fast-range-prop.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/grouped-primary-branch.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/heptagon-integer-factors.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/marked-convex-gram-span.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/near-complete-marked-gram.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/nine-rank-quartet-gap-chart.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/positive-rank-cone.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-accelerated-base.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-aggregate-length-cones.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-cap-contact-pairs.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-diameter-shell.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-endpoint-minimum-gap.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-five-contact-equality.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-five-cover-shell.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-gap-shell.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-mixed-rank-shell.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-penultimate-frequency.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-ranked-survivors.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-resumable.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/seven-endpoint-distance-algebra.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/seven-endpoint-six-distance.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/seven-endpoint-six-distance.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/seventeen-diameter-endpoints.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/small-secondary-endpoints.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/strict-gap-cone.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/ten-core-seven-to-nineteen-nine.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/thirteen-secondary-endpoints.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/sparse-shell/diameter-path-order.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/sparse-shell/eight-subset-hues.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/sparse-shell/matching-direction-order.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/sparse-shell/thirteen-secondary-diameters.js
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-block.cjs
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-publish.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-native-claims.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/primary-twelve-source-d6cac516.json
+      - name: Continue disjoint forests and checkpoint every completed block
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          script_dir="$GITHUB_WORKSPACE/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine"
+          state_dir="$GITHUB_WORKSPACE/results"
+          mkdir -p "$state_dir"
+          git rev-parse HEAD > "$state_dir/worker-commit.txt"
+          node --version > "$state_dir/node-version.txt"
+          ids=$(node -e 'process.stdout.write(require(process.argv[1]).shards[Number(process.env.SHARD)].join(","))' "$script_dir/primary-twelve-native-claims.json")
+          python3 "$script_dir/primary-twelve-native-publish.py" initialize "$state_dir" "$ids" | tee "$state_dir/source-and-input.log"
+          finish_by=$((SECONDS+14400))
+          for ((block=0;block<64 && SECONDS<finish_by;block++)); do
+            node "$script_dir/primary-twelve-native-block.cjs" "$ids" "$state_dir" 2500 | tee -a "$state_dir/checker-stdout.log"
+            python3 "$script_dir/primary-twelve-native-publish.py" publish "$state_dir" | tee -a "$state_dir/publication.log"
+            if node -e 'process.exit(JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).complete?0:1)' "$state_dir/block.json"; then
+              break
+            fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-primary-twelve-cover-six-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
