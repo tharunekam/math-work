@@ -3,7 +3,7 @@ import CompactObserverWalk
 
 namespace Erdos132.SevenPinGeometry
 open Erdos132.SixPinMeasurements (Chart)
-open Erdos132.UncappedObserverRegistration (Arc firstPass pairPass checkedDenials next)
+open Erdos132.UncappedObserverRegistration (Arc firstPass pairPass checkedDenials next ignore_late9)
 open Erdos132.PackedSubword (Realizes)
 
 /-- Only the one- and two-observer signed registries enter the common
