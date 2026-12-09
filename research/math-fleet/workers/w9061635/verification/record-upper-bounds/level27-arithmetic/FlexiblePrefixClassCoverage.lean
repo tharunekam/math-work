@@ -4,8 +4,9 @@ import FlexiblePrefixCompletion
 namespace WilsonCRT
 open Finset
 
-/-- The finite interval may shrink while retaining a larger prime-prefix catalog. -/
-theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two : 2≤lo)
+/-- Exact prefix checks may use a separate catalog bound for each prefix size. -/
+theorem no_count_of_exact_prefix_catalogs {k lo U : ℕ} (B : ℕ → ℕ)
+    (window : ∀s≤(primesThrough lo).card,U≤B s) (two : 2≤lo)
     (xs : List ℕ) (xsset : xs.toFinset=(primesThrough lo).erase 2)
     (xssorted : xs.Pairwise (·≤·))
     (hi : ℕ → ℕ) (hihi : ∀s≤(primesThrough lo).card,lo≤hi s)
@@ -13,11 +14,12 @@ theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two
       (primesThrough (hi s)\primesThrough lo).card=k-s)
     (classes :
       ∀s : ℕ,1≤s → s≤(primesThrough lo).card →
-      ∀ys ∈ smallSubsets (B*(B+1)) xs (s-1)
+      ∀ys ∈ smallSubsets (B s*(B s+1)) xs (s-1)
         (2*(∏p∈primesThrough (hi s)\primesThrough lo,p)),
       ∀m : ℕ,1≤m → m≤U →
         2*ys.prod*(∏p∈primesThrough (hi s)\primesThrough lo,p)≤m*(m+1) →
         (∀p∈2::ys,p∣m*(m+1)) →
+        (m*(m+1)).primeFactors∩primesThrough lo=(2::ys).toFinset →
         (m*(m+1)).primeFactors.card<k)
     {m : ℕ} (pos : 1≤m) (small : m≤U) : (m*(m+1)).primeFactors.card<k := by
   classical
@@ -58,12 +60,12 @@ theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two
   have sub : ys.Sublist xs :=
     List.sublist_of_subperm_of_pairwise (((S.erase 2).sort_nodup _).subperm subset)
       ((S.erase 2).pairwise_sort _) xssorted
-  have mass : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod≤B*(B+1) := by
+  have mass : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod≤B s*(B s+1) := by
     have equal : (2*(∏p∈primesThrough (hi s)\F,p))*ys.prod =
         (2*ys.prod)*(∏p∈primesThrough (hi s)\F,p) := by ring
     rw [equal,prod]
-    exact floor.trans (Nat.mul_le_mul (small.trans window) (Nat.succ_le_succ (small.trans window)))
-  have included := smallSubsets_complete (B*(B+1)) sub xssorted
+    exact floor.trans (Nat.mul_le_mul (small.trans (window s ssmall)) (Nat.succ_le_succ (small.trans (window s ssmall))))
+  have included := smallSubsets_complete (B s*(B s+1)) sub xssorted
     (2*(∏p∈primesThrough (hi s)\F,p)) mass
   rw [len] at included
   have root (p : ℕ) (hp : p∈2::ys) : p∣m*(m+1) := by
@@ -71,8 +73,35 @@ theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two
     · exact dvd2
     · exact (Nat.mem_primeFactors.mp
         (Finset.mem_inter.mp (Finset.mem_of_mem_erase (Finset.mem_sort.mp hl))).1).2.1
-  have result := classes s spos ssmall ys included m pos small (by rwa [prod]) root
+  have exactPrefix : (m*(m+1)).primeFactors∩primesThrough lo=(2::ys).toFinset := by
+    change S=(2::ys).toFinset
+    have sorted : ys.toFinset=S.erase 2 := by
+      ext p
+      simp [ys]
+    rw [List.toFinset_cons,sorted,Finset.insert_erase inS]
+  have result := classes s spos ssmall ys included m pos small (by rwa [prod]) root exactPrefix
   omega
+
+/-- The finite interval may shrink while retaining a larger prime-prefix catalog. -/
+theorem no_count_of_prefix_classes_window {k lo U B : ℕ} (window : U≤B) (two : 2≤lo)
+    (xs : List ℕ) (xsset : xs.toFinset=(primesThrough lo).erase 2)
+    (xssorted : xs.Pairwise (·≤·))
+    (hi : ℕ → ℕ) (hihi : ∀s≤(primesThrough lo).card,lo≤hi s)
+    (cardHi : ∀s≤(primesThrough lo).card,
+      (primesThrough (hi s)\primesThrough lo).card=k-s)
+    (classes :
+      ∀s : ℕ,1≤s → s≤(primesThrough lo).card →
+      ∀ys ∈ smallSubsets (B*(B+1)) xs (s-1)
+        (2*(∏p∈primesThrough (hi s)\primesThrough lo,p)),
+      ∀m : ℕ,1≤m → m≤U →
+        2*ys.prod*(∏p∈primesThrough (hi s)\primesThrough lo,p)≤m*(m+1) →
+        (∀p∈2::ys,p∣m*(m+1)) →
+        (m*(m+1)).primeFactors.card<k)
+    {m : ℕ} (pos : 1≤m) (small : m≤U) : (m*(m+1)).primeFactors.card<k := by
+  exact no_count_of_exact_prefix_catalogs (fun _ => B) (fun _ _ => window) two xs xsset
+    xssorted hi hihi cardHi
+    (fun s hs hc ys hy m hm hU mass root _ => classes s hs hc ys hy m hm hU mass root)
+    pos small
 
 /-- A finite family of prime-prefix checks excludes the original count. -/
 theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
@@ -93,6 +122,7 @@ theorem no_count_of_prefix_classes_general {k lo U : ℕ} (two : 2≤lo)
   exact no_count_of_prefix_classes_window (U := U) (B := U) le_rfl two xs xsset
     xssorted hi hihi cardHi classes pos small
 
+#print axioms no_count_of_exact_prefix_catalogs
 #print axioms no_count_of_prefix_classes_window
 #print axioms no_count_of_prefix_classes_general
 end WilsonCRT
