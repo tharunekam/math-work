@@ -10,7 +10,7 @@ open Set W863DetectorOpen
 parameter locus on which the equations have no simultaneous zero. -/
 theorem isOpen_no_zero_on_patch {A B E : Type*}
     [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace E]
-    [T1Space E] [Zero E]
+    [T2Space E] [Zero E]
     {K : Set B} (hK : IsCompact K) (F : A × B → E)
     (hF : Continuous F) :
     IsOpen {a : A | ∀ b ∈ K, F (a,b) ≠ 0} := by
@@ -39,7 +39,7 @@ theorem finite_patch_cover {X B ι : Type*} [TopologicalSpace X]
 /-- Combining finitely many compact patch tests preserves openness. -/
 theorem isOpen_finite_patch_tests {A B E ι : Type*}
     [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace E]
-    [T1Space E] [Zero E] (s : Finset ι)
+    [T2Space E] [Zero E] (s : Finset ι)
     (K : ι → Set B) (F : ι → A × B → E)
     (hK : ∀ i, IsCompact (K i)) (hF : ∀ i, Continuous (F i)) :
     IsOpen {a : A | ∀ i ∈ s, ∀ b ∈ K i, F i (a,b) ≠ 0} := by
