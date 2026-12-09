@@ -26,8 +26,7 @@ theorem split_fractional_class_norm
     apply Units.ext
     simpa only [Units.val_mul, Units.val_inv_eq_inv_val,
       FractionalIdeal.coe_mk0] using factorization
-  rw [units, map_mul, map_mul, map_inv, ClassGroup.mk_mk0, ClassGroup.mk_mk0,
-    map_mul, map_mul, map_inv, classNorm_integral, classNorm_integral]
+  simp only [units, map_mul, map_inv, ClassGroup.mk_mk0, classNorm_integral]
 
 /-- Any genuine class specialization that kills the full boundary
 norm sends the split point class to the product of its two actual
@@ -43,8 +42,8 @@ theorem specialized_split_fractional_class_norm
     specialize (classNorm R S (ClassGroup.mk L I)) =
       specialize (ClassGroup.mk0 (nonzeroIdealNorm R S p₀)) *
         specialize (ClassGroup.mk0 (nonzeroIdealNorm R S p₁)) := by
-  rw [split_fractional_class_norm I H p₀ p₁ factorization,
-    map_mul, map_mul, map_inv, boundary, inv_one, mul_one]
+  simp only [split_fractional_class_norm I H p₀ p₁ factorization,
+    map_mul, map_inv, boundary, inv_one, mul_one]
 
 #print axioms split_fractional_class_norm
 #print axioms specialized_split_fractional_class_norm
