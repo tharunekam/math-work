@@ -1,6 +1,6 @@
 # A short distance from two penultimate contacts
 
-In the nineteen-site one-rare, nine-distance case with bare eleven-cycle diameter graph and no penultimate edge between outsiders, write D for the diameter and L for the penultimate length. There are eight outsiders. At most eleven old pairs have length L, so twenty L-pairs force an outsider u with at least two L-contacts. The five-site and circle-cap arguments bound the contact count by two and place those two contacts at consecutive old vertices A,B. Every consecutive pair on the bare eleven-cycle has a common diameter mate V.
+In the nineteen-site one-rare, nine-distance case with bare eleven-cycle diameter graph, write D for the diameter and L for the penultimate length. The half-lens theorem excludes every penultimate edge between outsiders because such an edge would make the diameter graph bipartite. The complete argument is recorded in penultimate-half-lens.md at commit 2fb43d5d31a585d85e3428f326589ee0d7ee5ee5. There are eight outsiders. At most eleven old pairs have length L, so twenty L-pairs force an outsider u with at least two L-contacts. The five-site and circle-cap arguments bound the contact count by two and place those two contacts at consecutive old vertices A,B. Every consecutive pair on the bare eleven-cycle has a common diameter mate V.
 
 Put s=AB≤L, h=√(L²−s²/4), and k=√(D²−s²/4). The opposite-side placement of u and V gives uV=h+k>√3 L>L, contradicting the outsider distance bound. Therefore uV=t=k−h>0. Since h≥√3 L/2 and k>√3 D/2,
 
