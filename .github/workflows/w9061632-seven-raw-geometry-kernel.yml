@@ -1,0 +1,47 @@
+name: Kernel-check the 352 seven-line incidence partitions and physical transport
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths: ['.github/workflows/w9061632-seven-raw-geometry-kernel.yml']
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061632/research/seven-support-twelve-kernel
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: merged
+          ref: 24f5d4215cd861790f3210de7c97aa574e0a18ac
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: rank33
+          ref: a7a17352b54ed53fe9800bd842e5c7a2aa52079e
+          sparse-checkout: research/math-fleet/workers/w9061633/research/rank-seven
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sort
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+          persist-credentials: false
+      - name: Rebuild and check all supported geometric configurations
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          python3 research/math-fleet/workers/w9061632/research/seven-support-twelve-kernel/hosted-replay.py "$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w632-seven-support-twelve-geometric-coverage
+          path: kernel-coverage/receipts/
