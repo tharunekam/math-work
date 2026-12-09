@@ -28,7 +28,10 @@ theorem intrinsic_repair_packing (e l b mu delta M : ℝ)
         _ ≤ b*((2*mu-1)*e+(delta-2*mu+2)*l) := hp
         _ ≤ b*(M*e) := h3
         _ = (b*M)*e := by ring
-    exact hle.trans ((mul_le_mul_right hpos).mp h4)
+    have h5 : e ≤ b*M := by
+      by_contra! hbad
+      exact (not_lt_of_ge h4) (mul_lt_mul_of_pos_right hbad hpos)
+    exact hle.trans h5
 
 /-- Combine the intrinsic repair packing and heavy-row bounds. -/
 theorem exceptional_repair_endgame (m f b M k t P : ℝ)
