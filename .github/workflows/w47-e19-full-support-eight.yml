@@ -1,0 +1,88 @@
+name: Check the full-support eight-line Erdos 19 theorem
+on:
+  push:
+    branches: [verification/w47-e19-full-support-eight]
+    paths: ['.github/workflows/w47-e19-full-support-eight.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '246a5031ee9ac761cc6f2b612288e92bd550c237'
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8d9a95eff62fea137dcebf6e46c5af4256911de2'
+          path: seven
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061633/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '893607bb2c99118afedb41962e8c9598134e7632'
+          path: common
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check pinned source revisions and independent vertex permutation semantics
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C proof rev-parse HEAD)" = '246a5031ee9ac761cc6f2b612288e92bd550c237'
+          test "$(git -C seven rev-parse HEAD)" = '8d9a95eff62fea137dcebf6e46c5af4256911de2'
+          test "$(git -C common rev-parse HEAD)" = '893607bb2c99118afedb41962e8c9598134e7632'
+          test "$(git -C formal rev-parse HEAD)" = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          node proof/research/math-fleet/workers/w47/runs/erdos19-eight-line-clique/check-eight-graph-meanings.cjs | tee results/independent-graph-witnesses.txt
+      - name: Install the pinned native ARM64 Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          out="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$out" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $out" | shasum -a 256 --check
+          zstd -dc "$out" | tar -xf - -C "$RUNNER_TEMP"
+          rm -- "$out"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+      - name: Restore formal-conjectures pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib-commit.txt
+      - name: Resolve all original module blobs and build the complete Lean dependency closure
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$GITHUB_WORKSPACE"
+          path="research/math-fleet/workers/w47/runs/erdos19-eight-line-clique"
+          lake env python3 "$base/proof/$path/check-full-eight.py" "$PWD" "$base/results" \
+            "$base/proof=$path" "$base/seven=research/math-fleet/workers/w9061633/research/rank-seven" \
+            "$base/common=research/math-fleet/workers/w9061618/research" 2>&1 | tee "$base/results/full-driver.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Erdos19-eight-full-support-native
+          path: results/
+          retention-days: 30
