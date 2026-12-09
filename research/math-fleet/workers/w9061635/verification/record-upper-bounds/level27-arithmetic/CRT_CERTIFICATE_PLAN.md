@@ -21,11 +21,11 @@ Every entry has zero potential and zero unresolved cases. These are exact ordina
 
 ## Mathematical interfaces
 
-`PrimePrefixCompletion.prime_intersection_completion` proves the minimum product forced by the exact intersection with the first t primes. `PrunedPrefixLists.smallSubsets_complete` proves coverage of the pruned increasing-subset enumeration. `PrefixClassCoverage.no_count_of_prefix_classes` connects the finite prefix classes to the full original prime-count bound.
+`WilsonCRT.prime_intersection_completion` proves the minimum product forced by the exact intersection with the first t primes. `WilsonCRT.smallSubsets_complete` proves coverage of the pruned increasing-subset enumeration. `WilsonCRT.no_count_of_prefix_classes` connects the finite prefix classes to the full original prime-count bound.
 
-`PronicSubsetSum.pronic_root_subset_sum` represents every pronic root as a negative-idempotent subset sum. `PronicHalfSums.pronic_root_half_pair` splits that subset into two half-lists. `PronicRangeTree` and `PronicBalancedCheck` prove the interval-tree pruning and its modular wraparound.
+`WilsonCRT.pronic_root_subset_sum` represents every pronic root as a negative-idempotent subset sum. `WilsonCRT.pronic_root_half_pair` splits that subset into two half-lists. `PronicRangeTree` and `PronicBalancedCheck` prove the interval-tree pruning and its modular wraparound.
 
-`PrefixPilotCore` supplies the exact executable predicate. `TrialCountSound.rejectRemaining_sound` proves its prime-count soundness. `ExecutableClassSound.reject_class` connects that precise executable implementation to every original pronic root in the given interval.
+`PrefixPilotCore` supplies the exact executable predicate. `WilsonPrefixKernel.rejectRemaining_sound` proves its prime-count soundness. `WilsonPrefixKernel.reject_class` connects that precise executable implementation to every original pronic root in the given interval.
 
 Every source is complete Lean text with zero placeholders. Compilation and axiom audits remain necessary for each new source.
 
