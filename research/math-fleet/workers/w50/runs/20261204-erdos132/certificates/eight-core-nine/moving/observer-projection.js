@@ -16,8 +16,8 @@ function model556(){
  const u=add(scale(square(S),2),one),old=[[4n],[2n],add(u,scale(S,2)),sub(u,scale(S,2)),scale(square(S),4),scale(square(S),8)];
  return {pins,old,form:[1n,0n,1n],symmetry:8};
 }
-function observerProjection(model){
- const {pins,old}=model,[A,B,C]=model.form,T=4n*A*C-B*B,n=pins.length,budget=9-old.length;
+function observerProjection(model,cap=9){
+ const {pins,old}=model,[A,B,C]=model.form,T=4n*A*C-B*B,n=pins.length,budget=cap-old.length;
  const q=(x,y)=>add(add(scale(square(x),A),scale(mul(x,y),B)),scale(square(y),C));
  const dot2=(x,y,u,v)=>add(add(scale(mul(x,u),2n*A),scale(mul(y,v),2n*C)),scale(add(mul(x,v),mul(y,u)),B));
  const str=p=>p.map(v=>v.join(',')).join('/'),eq=(a,b)=>a.join(',')===b.join(',');
@@ -53,7 +53,7 @@ function observerProjection(model){
     for(const j of representatives){const g=gcd(f,condition(i,j));
       if(g.length===f.length){hit=true;break;}
       if(g.length>1){grade(g);grade(quotient(f,g));return;}}
-    if(!hit){representatives.push(i);if(representatives.length>9)return;}
+    if(!hit){representatives.push(i);if(representatives.length>cap)return;}
    }
    support(f);
   }

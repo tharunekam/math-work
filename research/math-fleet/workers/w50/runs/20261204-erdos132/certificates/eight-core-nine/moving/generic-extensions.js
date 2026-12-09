@@ -11,7 +11,7 @@ function normTuple(v){
  const g=v.reduce(gcd,[]);if(g.length>1)v=v.map(a=>rawDivide(a,g));
  const d=v.flat().reduce(gcdInt,0n)*(v.at(-1).at(-1)<0n?-1n:1n);return v.map(a=>a.map(x=>x/d));
 }
-function genericGrade(model,data){
+function genericGrade(model,data,cap=9){
  const [A,B,C]=model.form;
  const norm=(x,y)=>add(add(scale(square(x),A),scale(mul(x,y),B)),scale(square(y),C));
  const sites=model.pins.map(([x,y])=>[x,y,one]), pinCount=sites.length;
@@ -25,7 +25,7 @@ function genericGrade(model,data){
  const labels=[],ids=new Map();
  function label(a,b){const z=normTuple([a,b]),k=z.map(v=>v.join(',')).join('/');
    if(!ids.has(k)){ids.set(k,labels.length);labels.push(z);}return ids.get(k);}
- const old=model.old.map(p=>label(p,one)), novelCount=9-old.length+1;
+ const old=model.old.map(p=>label(p,one)), novelCount=cap-old.length+1;
  const rows=sites.map(([x,y,h],i)=>sites.slice(0,i).map(([z,w,d])=>label(norm(sub(mul(x,d),mul(z,h)),sub(mul(y,d),mul(w,h))),square(mul(d,h)))));
  const exceptional=new Map(data.supports.map(f=>[f.join(','),f]));
  const bad=data.forbidden.map(BigInt),memo=new Set(),selected=sites.slice(0,pinCount).map((_,i)=>i);
@@ -37,7 +37,7 @@ function genericGrade(model,data){
   visited++;max=Math.max(max,selected.length);
   for(let j=start;j<sites.length;j++){
     const next=new Set(known);for(const i of selected)next.add(rows[j][i]);
-    if(next.size<=9){selected.push(j);descend(j+1,next);selected.pop();}else{
+    if(next.size<=cap){selected.push(j);descend(j+1,next);selected.pop();}else{
       frontier++;const n=[...next].filter(i=>!old.includes(i)).slice(0,novelCount);
       for(let u=0;u<n.length;u++)for(const i of [...old,...n.slice(0,u)])collision(n[u],i);
     }
