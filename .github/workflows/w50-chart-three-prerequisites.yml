@@ -1,0 +1,65 @@
+name: Grade the three standard-library twelve-site chart prerequisites
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-chart-three-prerequisites.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-three-chart-prerequisites.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PackedSubword.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinRuleCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinRuleCensus.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinClique.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinPairCensus.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinReadout.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedSevenFinish.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedObserverRegistration.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedFrequencyBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedObserverBudget.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-chart-three-prerequisites
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-three-chart-prerequisites.py
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PackedSubword.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinRuleCore.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinRuleCensus.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinClique.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinPairCensus.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SixPinReadout.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedSevenFinish.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedObserverRegistration.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedFrequencyBudget.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/UncappedObserverBudget.lean
+      - name: Install the stock Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v zstd >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y zstd; }
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the exact twelve-source closure
+        run: python3 research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/grade-three-chart-prerequisites.py receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-three-chart-prerequisites
+          path: receipt/
+          if-no-files-found: warn
