@@ -10,7 +10,7 @@ reduction='reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.le
 child='proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean'
 parent_blob=f3cac281fb9fcb974130eab69812ca32563ee094
 reduction_blob=4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4
-child_blob=6a99befdae3fd79fe376fd4296ba45393eb39ac9
+child_blob=2e10189c81e079962a42fb5dcecea3d12d57f379
 module='OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1'
 newmodule='OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1'
 mkdir -p "$result"

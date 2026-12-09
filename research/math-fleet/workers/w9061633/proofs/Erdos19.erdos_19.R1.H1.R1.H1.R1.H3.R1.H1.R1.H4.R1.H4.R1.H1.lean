@@ -321,8 +321,8 @@ namespace E19FullSupport
 open Finset
 
 def canonicalTriple (j : Fin 6) : Finset (Fin 13) :=
-  {Fin.last 12, (finProdFinEquiv (j,(0:Fin 2))).castSucc,
-                 (finProdFinEquiv (j,(1:Fin 2))).castSucc}
+  {Fin.last 12, ((@finProdFinEquiv 6 2) (j,(0:Fin 2))).castSucc,
+                 ((@finProdFinEquiv 6 2) (j,(1:Fin 2))).castSucc}
 
 /-- Label the six disjoint pairs of tips by consecutive pairs with the hub last. -/
 theorem pencil_coordinates (S : Finset (Finset (Fin 13))) (six : S.card=6)
@@ -346,9 +346,9 @@ theorem pencil_coordinates (S : Finset (Finset (Fin 13))) (six : S.card=6)
     · have lines : (line j).val≠(line k).val := fun h => jk (line.injective (Subtype.ext h))
       have dis := disj (line j).property (line k).property lines
       exact False.elim (Finset.disjoint_left.mp dis (mem j a) (eq.symm ▸ mem k b))
-  let fn : Fin 13 → Fin 13 := Fin.lastCases v (fun t : Fin 12 => tip (finProdFinEquiv.symm t))
+  let fn : Fin 13 → Fin 13 := Fin.lastCases v (fun t : Fin 12 => tip ((@finProdFinEquiv 6 2).symm t))
   have endVal : fn (Fin.last 12)=v := Fin.lastCases_last
-  have other (t : Fin 12) : fn t.castSucc = tip (finProdFinEquiv.symm t) := Fin.lastCases_castSucc _
+  have other (t : Fin 12) : fn t.castSucc = tip ((@finProdFinEquiv 6 2).symm t) := Fin.lastCases_castSucc _
   have one : Function.Injective fn := by
     intro x y
     induction x using Fin.lastCases with
@@ -361,11 +361,11 @@ theorem pencil_coordinates (S : Finset (Finset (Fin 13))) (six : S.card=6)
       | last => intro eq; exact False.elim (diff _ ((other x).symm.trans (eq.trans endVal)))
       | cast y =>
         intro eq
-        exact congrArg Fin.castSucc (finProdFinEquiv.symm.injective
+        exact congrArg Fin.castSucc ((@finProdFinEquiv 6 2).symm.injective
           (inj ((other x).symm.trans (eq.trans (other y)))))
   let coords : Fin 13 ≃ Fin 13 := Equiv.ofBijective fn one.bijective_of_finite
   have center : coords (Fin.last 12)=v := endVal
-  have tipVal (j : Fin 6) (t : Fin 2) : coords (finProdFinEquiv (j,t)).castSucc=tip (j,t) := by
+  have tipVal (j : Fin 6) (t : Fin 2) : coords ((@finProdFinEquiv 6 2) (j,t)).castSucc=tip (j,t) := by
     change fn _=_
     rw [other,Equiv.symm_apply_apply]
   have mapped (j : Fin 6) : ((line j).val.map coords.symm.toEmbedding) = canonicalTriple j := by
@@ -549,16 +549,19 @@ def pencilSpokes : Family :=
 def pencilRows : Finset (ℕ × Fin 13) :=
   ([(4099,1), (4108,5), (4144,9), (4288,0), (4864,4), (7168,8), (5,2), (6,3), (9,3), (10,4), (17,4), (18,5), (20,6), (24,7), (33,5), (34,6), (36,7), (40,8), (65,6), (66,7), (68,8), (72,9), (80,10), (96,11), (129,7), (130,8), (132,9), (136,10), (144,11), (160,12), (257,8), (258,9), (260,10), (264,11), (272,12), (288,0), (320,1), (384,2), (513,9), (514,10), (516,11), (520,12), (528,0), (544,1), (576,2), (640,3), (1025,10), (1026,11), (1028,12), (1032,0), (1040,1), (1056,2), (1088,3), (1152,4), (1280,5), (1536,6), (2049,11), (2050,12), (2052,0), (2056,1), (2064,2), (2080,3), (2112,4), (2176,5), (2304,6), (2560,7)] : List (ℕ × Fin 13)).toFinset
 
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private theorem pencilBig : ∀ b ∈ pencilSpokes, ∃ t ∈ pencilRows, decode t.1=b := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private theorem pencilPairs : ∀ i j : Point, i<j →
     (∀ a ∈ pencilSpokes, ¬({i,j} : Block) ⊆ a) → ∃ t∈pencilRows,decode t.1={i,j} := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private theorem pencilSound : ∀ t∈pencilRows,∀ u∈pencilRows,t.2=u.2 → t.1≠u.1 →
     Disjoint (decode t.1) (decode u.1) := by
   decide +kernel
@@ -575,15 +578,14 @@ end E19FullSupport
 
 namespace E19PencilFinset
 
-set_option maxRecDepth 10000
-set_option maxHeartbeats 0
-
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem masks_eq_spokes :
     ([4099,4108,4144,4288,4864,7168].map (fun m : Nat =>
       (Finset.univ : Finset (Fin 13)).filter (fun v => m.testBit v.val))).toFinset =
-      (Finset.univ : Finset (Fin 6)).image (fun j =>
-        ({Fin.last 12, (finProdFinEquiv (j,(0 : Fin 2))).castSucc,
-          (finProdFinEquiv (j,(1 : Fin 2))).castSucc} : Finset (Fin 13))) := by
+      (Finset.univ : Finset (Fin 6)).image (fun j : Fin 6 =>
+        ({Fin.last 12, ((@finProdFinEquiv 6 2) (j,(0 : Fin 2))).castSucc,
+          ((@finProdFinEquiv 6 2) (j,(1 : Fin 2))).castSucc} : Finset (Fin 13))) := by
   decide +kernel
 
 end E19PencilFinset
