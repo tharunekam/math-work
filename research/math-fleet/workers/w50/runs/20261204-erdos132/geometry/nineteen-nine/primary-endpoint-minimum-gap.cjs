@@ -1,20 +1,24 @@
 'use strict';
 const {graphOrbits,coverAtMost}=require('./diameter-blocks.cjs');
+function separationWitness(n,edges){
+ const neighbors=Array.from({length:n},()=>[]);
+ for(const [a,b]of edges){neighbors[a].push(b);neighbors[b].push(a);}
+ if(neighbors.some(row=>!row.length||row.filter(v=>neighbors[v].length===1).length>1))return null;
+ const has=(a,b)=>neighbors[a].includes(b);
+ if(edges.some(([a,b])=>neighbors[a].some(v=>has(b,v))))return null;
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(neighbors[a].filter(v=>has(b,v)).length>1)return null;
+ for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
+  const [a,b]=edges[i],[c,d]=edges[j];
+  if(new Set([a,b,c,d]).size===4&&![a,b].some(u=>[c,d].some(v=>has(u,v))))return {neighbors,inducedMatching:[edges[i],edges[j]]};
+ }
+ return null;
+}
 function run(){
  const graphs=graphOrbits(12,9,11),rows=[];
  for(let index=0;index<graphs.length;index++){
   const edges=graphs[index];if(coverAtMost(edges,4))continue;
-  const neighbors=Array.from({length:12},()=>[]);
-  for(const [a,b]of edges){neighbors[a].push(b);neighbors[b].push(a);}
-  const has=(a,b)=>neighbors[a].includes(b);
-  if(neighbors.some(row=>row.filter(v=>neighbors[v].length===1).length>1))continue;
-  if(edges.some(([a,b])=>neighbors[a].some(v=>has(b,v))))continue;
-  const induced=[];
-  for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
-   const [a,b]=edges[i],[c,e]=edges[j];
-   if(new Set([a,b,c,e]).size===4&&![a,b].some(u=>[c,e].some(v=>has(u,v))))induced.push([edges[i],edges[j]]);
-  }
-  if(!induced.length)continue;
+  const witness=separationWitness(12,edges);if(!witness)continue;
+  const {neighbors}=witness,has=(a,b)=>neighbors[a].includes(b);
   let commonMatePairs=0,ptolemyPairs=0;
   for(let a=0;a<12;a++)for(let b=a+1;b<12;b++){
    if(has(a,b))continue;
@@ -33,9 +37,9 @@ function run(){
    commonMatePairs++;
   }
   if(edges.length+commonMatePairs+ptolemyPairs!==66)throw Error('incomplete pair coverage');
-  rows.push({index,diameters:edges.length,coverSix:!coverAtMost(edges,5),inducedMatching:induced[0],commonMatePairs,ptolemyPairs});
+  rows.push({index,diameters:edges.length,coverSix:!coverAtMost(edges,5),inducedMatching:witness.inducedMatching,commonMatePairs,ptolemyPairs});
  }
  return {enumerated:graphs.length,eligible:rows.length,coverSix:rows.filter(r=>r.coverSix).length,rows};
 }
-module.exports={run};
+module.exports={run,separationWitness};
 if(require.main===module)console.log(JSON.stringify(run()));

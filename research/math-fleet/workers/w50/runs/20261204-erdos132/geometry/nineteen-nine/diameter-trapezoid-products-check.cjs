@@ -1,10 +1,11 @@
 'use strict';
 const {trapezoidProductOrder,trapezoidProductGram}=require('./diameter-trapezoid-products.cjs');
 const {graphOrbits}=require('./diameter-blocks.cjs');
-function run(){
+function run(inspectExtra=null){
  const regular=[];
  function inspect(n,K,edges,dom,label){
   if(!trapezoidProductOrder(n,edges,K)(dom)||!trapezoidProductGram(n,edges,K)(dom))throw Error('physical fixture rejected '+label);
+  if(inspectExtra)inspectExtra(n,K,edges,dom,label);
  }
  for(const n of [4,5,6,7,8,9,10,11,12,13,15,17]){
   const K=Math.floor(n/2),dom=[],edges=[];
