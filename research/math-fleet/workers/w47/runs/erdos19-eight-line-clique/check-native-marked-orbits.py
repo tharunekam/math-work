@@ -26,6 +26,24 @@ dependencies = {
     "EightPruned": ["EightMarkings"],
 }
 
+if len(sys.argv) > 1:
+    dependencies = {}
+    def include_module(name):
+        if name in dependencies:
+            return
+        source = (work / (name + ".lean")).read_text(encoding="utf-8")
+        imports = re.findall(r"^import\s+(\w+)\s*$", source, re.M)
+        dependencies[name] = [dep for dep in imports if (work / (dep + ".lean")).exists()]
+        for dep in dependencies[name]:
+            include_module(dep)
+    for requested in sys.argv[1:]:
+        include_module(requested)
+
+axiom_targets = {"EightAllWitnesses": "every_eighth_form_classified",
+                 "AllEightGraphs": "all_eight_graphs",
+                 "EightRegisteredForms": "registered_eight_forms",
+                 "EightRegisteredModels": "registered_eight_models"}
+
 def compile_module(name):
     source = work / (name + ".lean")
     args = ["lean", "-j1", "-DwarningAsError=true", "-o", name + ".olean", source.name]
@@ -41,9 +59,8 @@ def compile_module(name):
         "exit": result.returncode, "output_sha256": sha256(output).hexdigest(),
     }
     status = result.returncode == 0
-    if name in {"EightAllWitnesses", "AllEightGraphs"} and status:
-        goal = {"EightAllWitnesses": "every_eighth_form_classified",
-                "AllEightGraphs": "all_eight_graphs"}[name]
+    if name in axiom_targets and status:
+        goal = axiom_targets[name]
         report = output.decode("utf-8", errors="replace")
         declarations = re.findall(r"'[^']*\." + goal + r"' (does not depend on any axioms|depends on axioms:)", report)
         extras = [token.strip() for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", report)
