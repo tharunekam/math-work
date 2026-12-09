@@ -68,6 +68,79 @@ theorem exact_local_equations (q k : ℕ) [Fact q.Prime]
       5*x = -4*(u-2*v)*(u+3*v)-14*(v^2-u*v-u^2) := by dsimp [x]; ring
       _ = -14*e := by rw [eq,det]; ring
 
+/-- Divisibility by the half index is detected by the parity of the full-rank quotient. -/
+private theorem half_divides {r h t : ℕ} (hr : 0<r) (eq : 6*t=r*h) :
+    r ∣ 3*t ↔ 2 ∣ h := by
+  constructor
+  · rintro ⟨u,hu⟩
+    refine ⟨u,Nat.eq_of_mul_eq_mul_left hr ?_⟩
+    calc
+      r*h = 6*t := eq.symm
+      _ = 2*(3*t) := by ring
+      _ = r*(2*u) := by rw [hu]; ring
+  · rintro ⟨u,rfl⟩
+    refine ⟨u,Nat.eq_of_mul_eq_mul_left (by decide : 0<2) ?_⟩
+    calc
+      2*(3*t)=6*t := by ring
+      _ = r*(2*u) := eq
+      _ = 2*(r*u) := by ring
+
+private theorem rank_parities (r h t : ℕ) (eq : 6*t=r*h) :
+    (h%2=0 → t%2=1 → r%2=1) ∧
+    (h%2=1 → t%2=1 → r%4=2) ∧
+    (h%2=1 → t%2=0 → r%4=0) := by
+  have md : (r%4*(h%4))%4 = (6*t)%4 := by rw [← Nat.mul_mod,eq]
+  have rr : r%4=0 ∨ r%4=1 ∨ r%4=2 ∨ r%4=3 := by omega
+  have hh : h%4=0 ∨ h%4=1 ∨ h%4=2 ∨ h%4=3 := by omega
+  rcases rr with rr|rr|rr|rr <;> rcases hh with hh|hh|hh|hh <;>
+    rw [rr,hh] at md <;> norm_num at md <;> omega
+
+private theorem parity_sign (q n : ℕ) :
+    ((-1:ZMod q)^n = if n%2=0 then 1 else -1) := by
+  by_cases even : n%2=0
+  · rw [if_pos even,show n = 2*(n/2) by omega,pow_mul]
+    norm_num
+  · rw [if_neg even,show n = 2*(n/2)+1 by omega,pow_succ,pow_mul]
+    norm_num
+
+/-- Necessary prime residue classes, selected by the rank modulo four. -/
+theorem prime_rank_upper (q r j : ℕ) [Fact q.Prime] (hr : 0<r)
+    (rank : ∀ n, q ∣ Nat.fib n ↔ r ∣ n) (hd : q ∣ step 1 j) :
+    let x : ZMod q := start 1 j
+    x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14) := by
+  let t := j+2
+  let x : ZMod q := start 1 j
+  have whole : q ∣ Nat.fib (6*t) := by
+    change q ∣ Nat.fib (6*j+12) at hd
+    rwa [show 6*t=6*j+12 by dsimp [t]; omega]
+  obtain ⟨h,eq⟩ := (rank _).mp whole
+  have eq' : 6*t=r*h := eq
+  obtain ⟨a,b,c⟩ := rank_parities r h t eq'
+  have half : q ∣ Nat.fib (3*t) ↔ 2 ∣ h := (rank _).trans (half_divides hr eq')
+  have raw := exact_local_equations q (3*j+4)
+    (by rwa [show 2*(3*j+4)+4=6*t by dsimp [t]; omega])
+  dsimp only at raw
+  rw [show 2*(3*j+4)+3=6*j+11 by omega, show 3*j+4+2=3*t by dsimp [t]; omega,
+    parity_sign q (3*j+4), show (3*j+4)%2=t%2 by dsimp [t]; omega] at raw
+  have hx : x=(Nat.fib (6*j+11):ZMod q)+(Nat.fib (3*j+4):ZMod q)^2 := by
+    change ((Nat.fib (6*j+11)+Nat.fib (3*j+4)^2:ℕ):ZMod q)=_
+    push_cast <;> rfl
+  change x=2 ∨ (r%2=1 ∧ x= -2) ∨ (r%4=2 ∧ 5*x=14) ∨ (r%4=0 ∧ 5*x= -14)
+  rw [← hx] at raw
+  by_cases eh : h%2=0
+  · have ax := raw.1 (half.mpr (Nat.dvd_of_mod_eq_zero eh))
+    by_cases et : t%2=0
+    · exact Or.inl (by simpa [et] using ax)
+    · refine Or.inr (Or.inl ⟨a eh (by omega),?_⟩)
+      simpa [et] using ax
+  · have ax := raw.2 (fun h0 => eh (Nat.mod_eq_zero_of_dvd (half.mp h0)))
+    by_cases et : t%2=0
+    · refine Or.inr (Or.inr (Or.inr ⟨c (by omega) et,?_⟩))
+      simpa [et] using ax
+    · refine Or.inr (Or.inr (Or.inl ⟨b (by omega) (by omega),?_⟩))
+      simpa [et] using ax
+
+#print axioms prime_rank_upper
 #print axioms fibonacci_rank
 #print axioms exact_local_equations
 end A154258.MaximumCommonPrime
