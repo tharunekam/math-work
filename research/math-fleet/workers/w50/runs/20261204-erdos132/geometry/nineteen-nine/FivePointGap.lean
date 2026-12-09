@@ -49,6 +49,26 @@ theorem third_contact_short_impossible {r s h k x y : ℝ}
   nlinarith only [unit_circle, third_unit, diameter_bound,
     left_bound, right_bound, weighted, strict_product]
 
+/-- A third unit contact is impossible when one pin distance is at most one
+and the squared diameter is at most three. -/
+theorem third_contact_with_short_side {r s h k x y : ℝ}
+    (height_positive : 0 < h) (height_order : h < k)
+    (diameter_bound : r^2 ≤ 3)
+    (unit_circle : h^2 + s^2/4 = 1)
+    (third_unit : x^2 + (y-h)^2 = 1)
+    (third_short : x^2 + (y-k)^2 ≤ 1)
+    (left_bound : (x+s/2)^2 + y^2 ≤ r^2)
+    (right_bound : (x-s/2)^2 + y^2 ≤ 1) : False := by
+  have height_sum : h+k ≤ 2*y := by
+    by_contra! contrary
+    have product := mul_pos (sub_pos.mpr height_order)
+      (show 0 < h+k-2*y by linarith)
+    nlinarith only [third_unit, third_short, product]
+  have weighted := mul_le_mul_of_nonneg_left height_sum height_positive.le
+  have strict_product := mul_pos height_positive (sub_pos.mpr height_order)
+  nlinarith only [unit_circle, third_unit, diameter_bound,
+    left_bound, right_bound, weighted, strict_product]
+
 /-- The third simultaneous unit/diameter contact equals one of the two pins. -/
 theorem third_contact_diameter {r s h k x y : ℝ}
     (height_order : h < k)
@@ -93,6 +113,31 @@ theorem no_third_contact {r s h k x y : ℝ}
     · exact distinct_left left_pin
     · exact distinct_right right_pin
 
+/-- The five-site obstruction with one short side between the three contacts. -/
+theorem no_third_contact_with_short_side {r s h k x y : ℝ}
+    (radius : 1 < r) (diameter_bound : r^2 ≤ 3)
+    (chord_nonnegative : 0 ≤ s) (chord_bound : s ≤ 1)
+    (height_nonnegative : 0 ≤ h)
+    (unit_circle : h^2 + s^2/4 = 1)
+    (diameter_circle : k^2 + s^2/4 = r^2)
+    (center_distance : (k-h)^2 ≤ 1)
+    (third_unit : x^2 + (y-h)^2 = 1)
+    (third_alternative : x^2 + (y-k)^2 ≤ 1 ∨ x^2 + (y-k)^2 = r^2)
+    (left_bound : (x+s/2)^2 + y^2 ≤ r^2)
+    (right_bound : (x-s/2)^2 + y^2 ≤ 1)
+    (distinct_left : ¬(x = -s/2 ∧ y = 0))
+    (distinct_right : ¬(x = s/2 ∧ y = 0)) : False := by
+  obtain ⟨height_positive, height_order⟩ := ordered_centers radius
+    chord_nonnegative chord_bound height_nonnegative unit_circle
+    diameter_circle center_distance
+  rcases third_alternative with third_short | third_diameter
+  · exact third_contact_with_short_side height_positive height_order
+      diameter_bound unit_circle third_unit third_short left_bound right_bound
+  · rcases third_contact_diameter height_order unit_circle diameter_circle
+      third_unit third_diameter with left_pin | right_pin
+    · exact distinct_left left_pin
+    · exact distinct_right right_pin
+
 end Erdos132.FivePointGap
 
 #print axioms Erdos132.FivePointGap.ordered_centers
@@ -100,3 +145,6 @@ end Erdos132.FivePointGap
 #print axioms Erdos132.FivePointGap.third_contact_diameter
 
 #print axioms Erdos132.FivePointGap.no_third_contact
+
+#print axioms Erdos132.FivePointGap.third_contact_with_short_side
+#print axioms Erdos132.FivePointGap.no_third_contact_with_short_side
