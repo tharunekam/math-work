@@ -17,7 +17,8 @@ modules = [
     *("Repeated41Tail1913Group" + str(i) for i in range(1, 8)),
     "Repeated41Tail1913Primes", "Repeated41Tail1913ClosedLucas",
     "Repeated41Tail1913Structure", "Repeated41Tail1913Classes", "Repeated41Tail1913Data",
-    "Repeated41Tail1913", "Repeated41Tail1913Original", "Repeated41Tail1913StructuralBounds"
+    "Repeated41Tail1913", "Repeated41Tail1913Original", "Repeated41Tail1913StructuralBounds",
+    "Repeated41TailNext9570", "Repeated41TailNextBounds9570"
 ]
 source, out = (Path(p).resolve() for p in sys.argv[1:3])
 if out.exists() and any(out.iterdir()):
@@ -52,13 +53,14 @@ for module in modules:
     manifest["sources"][module]["object_sha256"] = digest(out/(module+".olean"))
     record(module,"kernel",[checker,"-v",module])
 src = out / "Audit.lean"
-src.write_text("import Repeated41Tail1913StructuralBounds\n\n"+
+src.write_text("import Repeated41TailNextBounds9570\n\n"+
+    "#print axioms Repeated41TailNext9570.structural_bounds\n"+
     "#print axioms Repeated41Tail1913.structural_bounds\n"+
     "#print axioms Repeated41Tail1913.excluded\n"+
     "#print axioms Repeated41Tail1913Primes.closedLucas\n")
 record("Audit","axioms",[lean,"-j1","-DElab.async=false","-DwarningAsError=true",src.name])
 result=(out/"Audit.axioms.log").read_text()
-for name in ("Repeated41Tail1913.structural_bounds","Repeated41Tail1913.excluded","Repeated41Tail1913Primes.closedLucas"):
+for name in ("Repeated41TailNext9570.structural_bounds","Repeated41Tail1913.structural_bounds","Repeated41Tail1913.excluded","Repeated41Tail1913Primes.closedLucas"):
     line=next(line for line in result.splitlines() if name in line)
     if "does not depend on any axioms" not in line:
         proof_axioms = line.split("[",1)[1].split("]",1)[0].split(",")
