@@ -89,10 +89,13 @@ theorem generic_correspondence_no_constant_root (P : K[X])
   intro zero
   have imaginary := congrArg QuadraticAlgebra.im zero
   have linear := congrArg (fun Q : K[X] => Q.coeff 1) imaginary
+  have one_coefficient : (1 : K[X]).coeff 1 = 0 := by
+    change (C (1 : K)).coeff 1 = 0
+    simp
   have impossible : r - 1 = 0 := by
     simpa [correspondence, scalar, xcoord, ycoord, pow_succ,
       QuadraticAlgebra.re_one, QuadraticAlgebra.im_one,
-      QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat] using linear
+      QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat, one_coefficient] using linear
   exact root_ne_one (sub_eq_zero.mp impossible)
 
 end EmbeddedFunctionField

@@ -1,0 +1,42 @@
+{
+  "source_commit": "594eee13cc990ecf393393432414888c17be246b",
+  "workflow_commit": "a58e2cfb24764f3b3f96b5b9c1396a9a1fde5492",
+  "run_id": 48312102859,
+  "job_id": 148331675134,
+  "accepted_modules": [
+    "FiveDoubleCoverBase",
+    "FiveOddDomain",
+    "FiveGenericOddPoints",
+    "FiveRealCorrespondencePolynomials",
+    "FiveRealCorrespondenceNorm",
+    "FivePolynomialSquareGap",
+    "FiveCorrespondenceDiscriminant",
+    "FiveFractionSquareNorm",
+    "FiveRealCorrespondenceBoundary",
+    "FiveCurveCoefficientAction",
+    "FiveRealCorrespondenceScaled",
+    "FiveRealCorrespondenceDerivative",
+    "FiveCorrespondenceReversePolynomial",
+    "FiveFunctionFieldGenerators",
+    "FiveRealCorrespondenceSaturation",
+    "FiveMoveInfinityPolynomial",
+    "FiveMoveInfinityHensel",
+    "FiveRealCorrespondenceLocalRoots"
+  ],
+  "accepted_audits": 78,
+  "direct_failures": [
+    {
+      "module": "FiveRealCorrespondenceGeneric",
+      "stdout": "FiveRealCorrespondenceGeneric.lean:93:4: error: Type mismatch: After simplification, term\n  linear\n has type\n  -(coeff 1 1 * z) + (r - 1) = 0\nbut is expected to have type\n  r - 1 = 0\n'BealCM.RealCorrespondence.generic_abscissa_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.generic_norm_factor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.embedded_norm_factor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.generic_projection_denominator_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.RealCorrespondence.generic_correspondence_no_constant_root' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "FiveCurveFunctionExt",
+      "stdout": "FiveCurveFunctionExt.lean:43:2: error: Type mismatch: After simplification, term\n  congrArg (fun t => g (j (polynomial a.re)) + g (j (polynomial a.im)) * t) ordinate\n has type\n  g (j (polynomial a.re)) +\n      g (j (polynomial a.im)) * f ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (ycoord P)) =\n    g (j (polynomial a.re)) +\n      g (j (polynomial a.im)) * g ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (ycoord P))\nbut is expected to have type\n  f ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (polynomial a.re)) +\n      f ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (polynomial a.im)) *\n        f ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (ycoord P)) =\n    g ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (polynomial a.re)) +\n      g ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (polynomial a.im)) *\n        g ((algebraMap (doubleCover P) (FractionRing (doubleCover P))) (ycoord P))\n'BealCM.RealCorrespondence.curve_function_hom_ext' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "FiveRealCorrespondenceLocalOrdinates",
+      "stdout": "FiveRealCorrespondenceLocalOrdinates.lean:93:0: error: automatically included section variable(s) unused in theorem `BealCM.RealCorrespondence.integral_second_ordinate_residue`:\n  [CharP k 5]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharP k 5] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFiveRealCorrespondenceLocalOrdinates.lean:107:0: error: automatically included section variable(s) unused in theorem `BealCM.RealCorrespondence.normalized_branch_residue`:\n  [CharP k 5]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharP k 5] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'BealCM.RealCorrespondence.integral_second_ordinate_equation' depends on axioms: [propext]\n'BealCM.RealCorrespondence.integral_second_ordinate_numerator' depends on axioms: [propext, Quot.sound]\n'BealCM.RealCorrespondence.chosen_center_coordinate' depends on axioms: [propext, Quot.sound]\n'BealCM.RealCorrespondence.chosen_center_derivative' depends on axioms: [propext, Quot.sound]\n'BealCM.RealCorrespondence.scaled_root_denominator_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.integral_second_ordinate_residue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.RealCorrespondence.chosen_center_residue' depends on axioms: [propext, Quot.sound]\n'BealCM.RealCorrespondence.normalized_branch_residue' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "conclusion": "Three direct source failures repaired in the accompanying commit. Exact native replay pending."
+}

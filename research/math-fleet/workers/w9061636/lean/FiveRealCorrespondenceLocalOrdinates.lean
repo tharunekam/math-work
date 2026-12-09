@@ -90,6 +90,7 @@ theorem scaled_root_denominator_unit
   rw [map_mul, map_ofNat, scaled_denominator_residue red A rho s V d u uniformizer]
   exact mul_ne_zero two (mul_ne_zero (pow_ne_zero 2 abscissa) difference)
 
+omit [CharP k 5] in
 theorem integral_second_ordinate_residue
     (red : R →+* k) (A rho s V d fiveFactor derivativeFactor u : R)
     (denominator : Rˣ) (uniformizer : red u = 0) :
@@ -104,6 +105,7 @@ theorem chosen_center_residue (red : R →+* k)
   have five : (5 : k) = 0 := CharP.cast_eq_zero k 5
   simp [near, map_ofNat, five, uniformizer]
 
+omit [CharP k 5] in
 theorem normalized_branch_residue (red : R →+* k)
     (beta inverse x v d W : R) (unit : beta * inverse = 1)
     (abscissa : red d = 2 * red beta ∨ red d = -(2 * red beta))

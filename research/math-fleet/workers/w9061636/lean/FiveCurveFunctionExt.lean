@@ -35,13 +35,14 @@ theorem curve_function_hom_ext
     RingHom.congr_fun agreement Q
   apply IsFractionRing.ringHom_ext (A := doubleCover P)
   intro a
+  change f (j a) = g (j a)
+  have ordinate_agreement : f (j (ycoord P)) = g (j (ycoord P)) := ordinate
   have decomposition :
       a = polynomial a.re + polynomial a.im * ycoord P := by
     apply QuadraticAlgebra.ext <;>
       simp [polynomial, ycoord, QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]
   rw [decomposition]
-  simpa only [_root_.map_add, _root_.map_mul, polynomials] using
-    congrArg (fun t => g (j (polynomial a.re)) + g (j (polynomial a.im)) * t) ordinate
+  simp only [_root_.map_add, _root_.map_mul, polynomials, ordinate_agreement]
 
 #print axioms curve_function_hom_ext
 
