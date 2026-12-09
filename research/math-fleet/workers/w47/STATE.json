@@ -10627,14 +10627,14 @@
     "finite_verified_upper_endpoint": 30000000
   },
   "sun_windows_ten_factor_optimality_native": {
-    "status": "FAILED_TEN_FACTOR_DATA_MEMORY_AND_TWO_INSTANCE_LINTS",
-    "run": 48299858886,
-    "job": 148288937517,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48299858886",
-    "workflow_commit": "7a391e023632e8c666e79e05d4b207e367335978",
+    "status": "QUEUED",
+    "run": 48304873585,
+    "job": null,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48304873585",
+    "workflow_commit": "a4ce563bdf363b8b4cf7cc4dca7d4f8ecdd667ec",
     "workflow_path": ".github/workflows/w47-sun-ten-factor-optimality-windows.yml",
     "workflow_branch": "verification/w47-sun-optimality-windows",
-    "source_commit": "e78b7eb86a8aca611be6c0496f3717fafb187bf1",
+    "source_commit": "8680087f3cd7384ca54dbc34d72bf938cedbd47a",
     "runner": "windows-latest",
     "lean_version": "4.33.1",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -10648,7 +10648,7 @@
     "diagnostic_audits": 373,
     "remaining_proof_placeholders": 0,
     "native_endpoint": "A154258.TenFactorOptimality.exactly_ten_factors",
-    "verification": "Pending complete native dependency closure.",
+    "verification": "Six accepted source modules and40approved reports are preserved. The complete352module closure is queued with the kernel-only single-traversal bounds proof and two explicit capture instance binders.",
     "proven_installer_run": 48229763691,
     "preserved_runs": [
       48254702567,
@@ -10657,20 +10657,20 @@
       48253602805,
       48295169160
     ],
-    "workflow_sha256": "c61e6c8f90308d19577e8810ce040986e964e9b026bed601b915000421e2a5ed",
-    "observed_at_utc": "2026-12-09 12:22:01 UTC",
+    "workflow_sha256": "b1a26ae779ab4cd50610e0acffae07f7867f86a9045285bc74d89eafda872413",
+    "observed_at_utc": "2026-12-09T12:46:00Z",
     "command": "<authenticated lake.exe> env <authenticated lean.exe> -j2 -M6800 -DwarningAsError=true -o .lake/build/lib/lean/<module>.olean <module>.lean",
     "checkpoint": "Each accepted module and its companion files is preserved with source blob, compiler identity, Mathlib pin and SHA256.",
     "workflow_readback_exact": true,
     "previous_run": {
-      "run": 48296090170,
-      "job": 148275745981,
-      "status": "WORKFLOW_FAILED_ON_WHITESPACE_PARSER",
-      "native_accepted_modules": 4,
-      "native_accepted_axiom_reports": 27,
-      "raw_archive_commit": "e78b7eb86a8aca611be6c0496f3717fafb187bf1",
-      "artifact_id": 16280597847,
-      "artifact_sha256": "267ac716555656f97ed5219d6b1e99388a86a9efcc9dac8b488886505a50ab7f"
+      "run": 48299858886,
+      "job": 148288937517,
+      "status": "FAILED_MEMORY_AND_INSTANCE_LINTS",
+      "archive_commit": "eb2cb57d2fac0d8593746ce55493a650b1553fb9",
+      "artifact_id": 16283083203,
+      "artifact_sha256": "8e3cc56bffc967565eab4549ad1a9d7af37a97e7000469f73aafcb91a39c869a",
+      "accepted_modules": 6,
+      "accepted_reports": 40
     },
     "repairs": [
       {
@@ -10700,9 +10700,27 @@
     ],
     "source_authentication": {
       "proof_and_numeric_inputs": 363,
-      "operational_inputs": 2,
       "modules": 352,
-      "unchanged_proof_inputs_from": "e17fc2919f490104ab46e2e8d0ac2d6cd36a118d"
+      "changes": [
+        {
+          "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteGcdCapture.lean",
+          "blob": "7d668d60320d2379cd609a68244fcf7adec56a83"
+        },
+        {
+          "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/TenFactorData.lean",
+          "blob": "3cd76bb0b6a9805f6c1bc7757de97a8968e27e54"
+        },
+        {
+          "path": "research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteResiduePartitions.lean",
+          "blob": "46cbe5708b48f04ba25396cde60ce0a32548b70a"
+        }
+      ],
+      "closure": {
+        "modules": 352,
+        "audits": 7766,
+        "dependency_order_and_exports": "exact",
+        "source_placeholders": 0
+      }
     },
     "axiom_parser": {
       "wrapped_lists": "Comma-separated names are individually stripped.",
@@ -10757,23 +10775,6 @@
     },
     "accepted_modules": 6,
     "accepted_reports": 40,
-    "failures": [
-      {
-        "name": "TenFactorData",
-        "exit": 3221226505,
-        "diagnosis": "Interpreter memory limit exceeded after approximately617seconds under6800MiB limit. Requires concrete data proof reduction."
-      },
-      {
-        "name": "FiniteGcdCapture",
-        "exit": 1,
-        "diagnosis": "Unused automatically included DecidableEq κ instance. Localized explicit theorem binder preserves declaration parameters."
-      },
-      {
-        "name": "FiniteResiduePartitions",
-        "exit": 1,
-        "diagnosis": "Unused automatically included DecidableEq κ instance. Localized explicit theorem binder preserves declaration parameters."
-      }
-    ],
     "artifact": {
       "id": 16283083203,
       "bytes": 4233518,
@@ -11158,9 +11159,9 @@
     "preflight_metadata_correction": "The previous observer still named an earlier child blob. The repaired workflow observes the actual typed child blob 2f3f5ef4f903fe1a2d85f8d59972facdcfb6139a with SHA256 642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46. The child was absent from both actual signed snapshots, so the five existing signed matches and the observed child absence remain valid."
   },
   "sun_modular_odd_six_native": {
-    "status": "QUEUED",
+    "status": "IN_PROGRESS",
     "run": 48304110565,
-    "job": null,
+    "job": 148303853711,
     "run_url": "https://github.com/tharunekam/math-work/actions/runs/48301543919",
     "source_commit": "eb2cb57d2fac0d8593746ce55493a650b1553fb9",
     "workflow_commit": "164f8e8c2006b6e1a5ca46bfc0a3026895d946ca",
@@ -11196,7 +11197,7 @@
       "fully_reaudited_actual_stdout_reports": 16
     },
     "verification": "Nine original modules and21theorem reports are accepted. Full12/44closure awaiting restored four reflexivity steps.",
-    "observed_at_utc": "2026-12-09 12:32:02 UTC",
+    "observed_at_utc": "2026-12-09T12:46:00Z",
     "expected_reports": 44,
     "previous_run": {
       "run": 48301543919,

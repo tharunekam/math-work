@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Full ten-factor replay after bounded-memory proof repair
+
+Run 48304873585 checks the complete 352-module dependency closure and all 7,766 requested axiom reports. The exact source is 8680087f3cd7384ca54dbc34d72bf938cedbd47a and the workflow is a4ce563bdf363b8b4cf7cc4dca7d4f8ecdd667ec. The single-traversal profile bound retains every original data definition. Both generic capture instance repairs are included. Native authentication covers all 363 source and numerical inputs. The previous exact artifact is hash-verified and preserved with its complete receipts and compiled checkpoints.
+
+Run 48304110565 is in progress for all twelve six-term residue, rank and common-divisor modules. Its restored four definitional equality closures retain the earlier accepted ModularOddSix endpoints.
+
+
 ## Single-traversal profile bound
 
 TenFactorData now checks the stored masks once through Array.all and derives the existing masks_bounded theorem from membership. Both original arrays and the masks and labels definitions are byte-preserved. All 5,148 profiles contain a total of 23,656 positions below 255. The previous monolithic bounded-index decision exhausted its memory limit before its first axiom report. The replacement retains kernel checking and awaits the complete dependency replay.
