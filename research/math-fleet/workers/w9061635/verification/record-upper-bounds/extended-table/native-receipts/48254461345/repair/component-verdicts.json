@@ -280,5 +280,56 @@
     "actual_axiom_reports": 0,
     "axioms": [],
     "object_sha256": null
+  },
+  "PronicHalfSums": {
+    "status": "blocked",
+    "dependencies": [
+      "PronicSubsetSum"
+    ]
+  },
+  "PronicRangeTree": {
+    "status": "blocked",
+    "dependencies": [
+      "PronicHalfSums"
+    ]
+  },
+  "PronicBalancedCheck": {
+    "status": "blocked",
+    "dependencies": [
+      "PronicRangeTree"
+    ]
+  },
+  "ResidualCountCertificate": {
+    "status": "blocked",
+    "dependencies": [
+      "PrimePrefixCompletion"
+    ]
+  },
+  "PrunedPrefixLists": {
+    "status": "failed",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M6500",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/PrunedPrefixLists.olean",
+      "PrunedPrefixLists.lean"
+    ],
+    "exit": 134,
+    "timed_out": false,
+    "math_work_source": "644e83e4a19150c27b5838294d09ab6bb9675648",
+    "upstream": "5dd3ddc5d07e16f5da412025f7bc98e0783e2500",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "921c6ad9e0ddb8b5093c1d02d02a96ccd19dcb025b381a936ab0375192d95333",
+    "stdout_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "seconds": 14.247,
+    "expected_axiom_reports": 1,
+    "actual_axiom_reports": 0,
+    "axioms": [],
+    "object_sha256": null
   }
 }
