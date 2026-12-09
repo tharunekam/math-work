@@ -14,3 +14,7 @@ Both witnesses satisfy the strict inequalities $100005/100000 < 2^z h41^v < 1000
 ## Independent logarithm enclosures
 
 For positive $q>1$, set $y=(q-1)/(q+1)$. Integrating the finite geometric sum for $1/(1-t^2)$ from zero to $y$ bounds the remainder after $N$ terms in $\log q$ by $2 y^{2N+1}/((2N+1)(1-y^2))$. The [exact rational calculation](check-log-series.py) brackets both the numerator logarithm and $\log 2$, then compares the resulting quotient with two adjacent multiples of $10^{-30}$. The [output](receipts/log-series.txt) reports which floors each calculation certifies. The Lean power comparisons and this series calculation independently check the specified numerical values. The separate [Mathlib build](https://github.com/tharunekam/math-work/actions/runs/48184185366) tracks the explicit Lean `Real.log` statement.
+
+## Lean verification
+
+All six modules compiled from an empty directory with warnings treated as errors. The stock `leanchecker` accepted each newly built object. The rational module compiled in 0.613 seconds and its independent replay finished in 0.422 seconds. [Six-module summary](receipts/six-module-receipt.json) · [Complete command and digest record](receipts/six-module-raw.json) · [Separate rational-module replay](receipts/rational-module-receipt.json).
