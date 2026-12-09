@@ -85,6 +85,7 @@ def main():
     run = json.loads(api(f"actions/runs/{spec['run']}"))
     require(run["head_sha"] == spec["worker"] and run["repository"]["full_name"] == REPO, "Unexpected run")
     arts = json.loads(api(f"actions/runs/{spec['run']}/artifacts?per_page=100"))["artifacts"]
+    inspect = sys.argv[2:] == ["--inspect"]
     rows = []
     incomplete = []
     for case in spec["cases"]:
@@ -105,6 +106,10 @@ def main():
             require(receipt["verdict"] == "rejected" and receipt["verdict_sha256"] == spec["expected_verdict"], "Incorrect historical regression")
             print(json.dumps(receipt), flush=True)
             return
+        if inspect:
+            print(json.dumps(receipt), flush=True)
+            rows.append(receipt)
+            continue
         # A fixed destination is used, independently of file names in the archive.
         directory = Path("ledger/verification/registered-receipts-d20f94") / str(spec["run"]) / case["key"]
         directory.mkdir(parents=True, exist_ok=True)
@@ -112,36 +117,57 @@ def main():
         (directory / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(receipt), flush=True)
         rows.append(receipt)
+    if inspect:
+        require(rows and not incomplete, "No authenticated receipts available for this check")
+        return
     if not rows:
         print("No stock verdicts to archive", flush=True)
         require(not incomplete, "Verdict extraction failed for " + str(incomplete))
         require(group != "regression", "Historical reference artifact missing")
         return
-    git("add", "--sparse", "verification/registered-receipts-d20f94")
-    if not git("diff", "--cached", "--name-only"):
-        return
-    path = Path("ledger/SWARM_STATE.md")
-    lines = ["", f"### Stock checker receipts for run {spec['run']}", ""]
+    # Reapply the additive receipt change if a concurrent session appends to the ledger.
+    branch = spec["branch"]
+    directory = Path("ledger/verification/registered-receipts-d20f94") / str(spec["run"])
+    payload = {}
+    for row in rows:
+        for name in ("receipt.json", "verdict.json"):
+            path = directory / row["case"] / name
+            payload[path] = path.read_bytes()
+    section = ["", f"### Stock checker receipts for run {spec['run']}", ""]
     for row in rows:
         key = row["case"]
         dest = f"verification/registered-receipts-d20f94/{spec['run']}/{key}/receipt.json"
-        lines.append(f"- [{key}]({dest}) returned {row['verdict']} on fork {spec['candidate']}.")
-    with path.open("a", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-    git("add", "--sparse", "SWARM_STATE.md")
+        section.append(f"- [{key}]({dest}) returned {row['verdict']} on fork {spec['candidate']}.")
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-    problem = spec["branch"].removeprefix("swarm/problem-")
-    git("commit", "-m", f"[problem-{problem}][sess-20261208-2247-d20f94] checkpoint: archive registered stock verdicts | remaining sorrys: 0 in candidates")
+    problem = branch.removeprefix("swarm/problem-")
     for attempt in range(5):
-        git("pull", "--rebase", "origin", spec["branch"])
-        pushed = subprocess.run(["git", "-C", "ledger", "push", "origin", "HEAD:" + spec["branch"]])
+        # Only this disposable Actions checkout is reset. No shared ref is reset.
+        git("fetch", "--no-tags", "origin", branch)
+        git("reset", "--hard", "FETCH_HEAD")
+        git("pull", "--rebase", "origin", branch)
+        for path, content in payload.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        git("add", "--sparse", "verification/registered-receipts-d20f94")
+        if not git("diff", "--cached", "--name-only"):
+            require(not incomplete, "Other artifacts need inspection: " + str(incomplete))
+            return
+        with Path("ledger/SWARM_STATE.md").open("a", encoding="utf-8") as ledger:
+            ledger.write("\n".join(section) + "\n")
+        git("add", "--sparse", "SWARM_STATE.md")
+        git("commit", "-m", f"[problem-{problem}][sess-20261208-2247-d20f94] checkpoint: archive registered stock verdicts | remaining sorrys: 0 in candidates")
+        pull = subprocess.run(["git", "-C", "ledger", "pull", "--rebase", "origin", branch])
+        if pull.returncode:
+            subprocess.run(["git", "-C", "ledger", "rebase", "--abort"])
+            continue
+        pushed = subprocess.run(["git", "-C", "ledger", "push", "origin", "HEAD:" + branch])
         if pushed.returncode == 0:
-            git("fetch", "--no-tags", "origin", spec["branch"])
+            git("fetch", "--no-tags", "origin", branch)
             git("merge-base", "--is-ancestor", "HEAD", "FETCH_HEAD")
             require(not incomplete, "Other artifacts need inspection: " + str(incomplete))
             return
-    raise RuntimeError("Shared ref kept moving. Preserve this commit and retry.")
+    raise RuntimeError("Shared ref kept moving through five pull/rebase attempts")
 
 if __name__ == "__main__":
     main()
