@@ -9,11 +9,11 @@ permissions:
   contents: read
 concurrency:
   group: w50-eight-child-intake
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   public-records:
-    runs-on: macos-15
-    timeout-minutes: 45
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
