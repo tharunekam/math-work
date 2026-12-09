@@ -87,9 +87,42 @@ def matchesWord (h : Table) (w : Nat) : Prop :=
   h 3 4 5 = w.testBit 3 ∧ h 4 5 6 = w.testBit 4 ∧ h 5 6 7 = w.testBit 5 ∧
   h 8 9 10 = w.testBit 8 ∧ h 9 10 11 = w.testBit 9
 
+/-- Filter the copied table in a single traversal. Pairs have the form (case,word). -/
+private def matchingFrom : List Nat → Nat → List (Nat × Nat)
+  | [], _ => []
+  | w :: ws, j =>
+    if fiveWordBits w then (j,w) :: matchingFrom ws (j+1) else matchingFrom ws (j+1)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+theorem caseZero_exact_coverage :
+    validWords.size = 990 ∧ matchingFrom validWords.toList 0 = caseZeroCases := by
+  decide +kernel
+
+private theorem matching_mem_zip {ws : List Nat} {j w start : Nat}
+    (hm : (j,w) ∈ matchingFrom ws start) : (w,j) ∈ ws.zipIdx start := by
+  induction ws generalizing start with
+  | nil => simp [matchingFrom] at hm
+  | cons x xs ih =>
+    simp only [matchingFrom] at hm
+    rw [List.zipIdx_cons]
+    split at hm
+    · rcases List.mem_cons.mp hm with pair | tail
+      · cases pair
+        exact List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (ih tail)
+    · exact List.mem_cons_of_mem _ (ih hm)
+
 private theorem caseZero_word_lookups :
     caseZeroCases.all (fun c => validWords[c.1]? == some c.2) = true := by
-  decide +kernel
+  apply List.all_eq_true.mpr
+  intro ⟨j,w⟩ hc
+  have found : (j,w) ∈ matchingFrom validWords.toList 0 := by
+    rwa [caseZero_exact_coverage.2]
+  have mem := matching_mem_zip found
+  have lookup : validWords[j]? = some w := by
+    simpa using List.mk_mem_zipIdx_iff_getElem?.mp mem
+  exact beq_iff_eq.mpr lookup
 
 private theorem caseZero_word_bits :
     caseZeroCases.all (fun c => fiveWordBits c.2) = true := by

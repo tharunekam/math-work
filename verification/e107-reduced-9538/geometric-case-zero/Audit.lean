@@ -11,3 +11,4 @@ import E107CaseZero
 #print axioms OMA.E107CompactProof.caseZero_cases_impossible
 #print axioms OMA.E107CompactProof.caseZero_cases_impossible_row_laws
 #print axioms OMA.E107CompactProof.caseZero_classified_index_impossible
+#print axioms OMA.E107CompactProof.caseZero_exact_coverage
