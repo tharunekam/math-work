@@ -36,7 +36,7 @@ theorem classMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
   rw [classMap_integral, classMap_integral, classMap_integral]
   congr 1
   apply Subtype.ext
-  exact Ideal.map_map g f I.val
+  simp only [Ideal.map_map]
 
 theorem classMap_identity {R : Type*} [CommRing R] [IsDedekindDomain R]
     (D : ClassGroup R) :
@@ -45,7 +45,7 @@ theorem classMap_identity {R : Type*} [CommRing R] [IsDedekindDomain R]
   rw [classMap_integral]
   congr 1
   apply Subtype.ext
-  exact Ideal.map_id I.val
+  simp only [Ideal.map_id]
 
 /-- A ring isomorphism induces an isomorphism of the actual ideal class groups. -/
 def classEquiv {R S : Type*} [CommRing R] [CommRing S]
