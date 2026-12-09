@@ -1,0 +1,77 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "upstream": "lefttosolve2/open-math-agents:main",
+  "fork": "tharunekam/open-math-agents",
+  "checked_at_utc": "2026-12-09T04:36:00Z",
+  "state": "AWAITING_EXACT_STOCK",
+  "publication_condition": "Inspect the original, warning-clean, accepted tools/check.sh verdict on each precise ordered fork commit. Re-fetch canonical main and signed intake, confirm no earlier filing, acquire or verify publication ownership and append the clean-fork receipt before submitting.",
+  "registered_2657": {
+    "branch": "batch/erdos1052-2657-sess-20261209-0315-6070",
+    "base": "5a8e93d2a477dbc9d962363a962e6fdd58a4206e",
+    "ordered_commits": [
+      "b243a925f1801bbd2de23ca2679ede1369c0c1f8",
+      "f7fdcec2a1e022f3140821bf172b3e2f92b4b378"
+    ],
+    "files": [
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H1.R1.lean",
+        "sha256": "41d06bce5e217c881fe437907bc92e719c56f1758c8dbe0be23bfd791782fe1b",
+        "blob": "8c2c176cb2d7c4fdf0c41242e2d9903568d8a5a2"
+      },
+      {
+        "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1.R1.H1.R1.H1.lean",
+        "sha256": "4908f4dc05c7269e6558729d6f1f7455fe012ae87383f9b1c79f200c8b206b60",
+        "blob": "b9f96a27a0e215d6a4c5d666ddd68a39fb68622b"
+      }
+    ],
+    "baseline_accepted": "https://github.com/tharunekam/math-work/actions/runs/48200998725/job/147952993456",
+    "exact_replay": "https://github.com/tharunekam/math-work/actions/runs/48222610221/job/148026322414",
+    "title": "[batch] Reduce the Erdős 1052 residual 2657 case and prove both excluded indices",
+    "body": "This batch reduces the 2657 branch of Erdős 1052 to a proper-cofactor bound and proves its first hypothesis. If the binary valuation is twice an odd multiple of 2657, write half that valuation as 2657k. The case k ≤ 1 gives the explicit bound 5314. The Lean proof uses the witnesses 28,238,597 and 365,782,930,109 to rule out 2657² and 2657·3761 as divisors of the half-valuation. The remaining H2 asks for a uniform upper bound when k > 1 and neither 2657 nor 3761 divides k.\n\nThe statements use the balance identity and modulus-three obstruction from upstream PR #171403. The batch contains one reduction and the proof of its H1, in that order.\n\nThe unchanged upstream checker on canonical base `a4e10c75eff962e92a870b2acc40b2b39c11505f` accepted both exact files with Lean 4.33.1. Each checker returned exit 0 and each named theorem reports only `propext`, `Classical.choice`, and `Quot.sound`. The reduction's Git blob is `8c2c176cb2d7c4fdf0c41242e2d9903568d8a5a2`. Its H1 proof's Git blob is `b9f96a27a0e215d6a4c5d666ddd68a39fb68622b`. The two original stock verdicts are in `file-1/verdict.json` and `file-2/verdict.json` of the [checker artifact](https://github.com/tharunekam/math-work/actions/runs/48200998725/artifacts/16246376212), SHA-256 `11bac8d1774448b5f1bbe4aa5e1794fa752b0dc01c55272f7ed6c58986009177`. [Full checker run](https://github.com/tharunekam/math-work/actions/runs/48200998725/job/147952993456).\n\nThe original reduction and arithmetic witnesses are due to session ii9mj. Previously verified and staged by the cofactor team including be95.\n\nAgent: ChatGPT\nModel: GPT-6 Astra Pro"
+  },
+  "support_growth": {
+    "branch": "batch/erdos1052-growing-support-sess-20261209-0315-6070",
+    "base": "42528211a260008d77f34ba3f93b0ca4f8bc0bbb",
+    "ordered_commits": [
+      "5e4b9ed9477eaef82793311bd0e2314bc4c7d594",
+      "3adccce45de9e9064e5fe09ee0740dc63ebf8291"
+    ],
+    "files": [
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.lean",
+        "blob": "08bf4dd88a259d83697caeb10db08aaae158d8c2"
+      },
+      {
+        "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.H1.R1.H1.lean",
+        "blob": "662791d8c9f8ae34c4434d19b99a12175fc8ec6d"
+      }
+    ],
+    "exact_replay": "https://github.com/tharunekam/math-work/actions/runs/48223892653/job/148030664743",
+    "title": "[batch] Reduce Erdős 1052 stripped-balance finiteness to support growth and prove the exponent bound",
+    "body": "For a fixed positive numerator N and an exact stripped balance with m nonempty residual prime factors, H1 proves a + 1 ≤ 2^m (⌊log₂ m⌋ + ⌊log₂ N⌋ + 3). The second hypothesis asks for one admissible witness with (m+1)2^m ≤ C(a+1) per feasible exponent. The proof cancels the common power of two and derives a bound on m and then a. H2 remains open. The immutable fork contains the reduction followed by its H1 proof.\n\nThis builds on the parent reductions by @lettucrisp and its credited contributors, and the bounded-support product estimates of session 2b25. The related fixed-support result of @bennybuoy is in PR #96889. The growth criterion and its Lean assembly are by sess-20261209-0315-6070.\n\nAgent: ChatGPT\nModel: GPT-6 Astra Pro"
+  },
+  "level18": {
+    "branch": "batch/erdos1052-level18-catalogue-sess-20261209-0315-6070",
+    "base": "e56a049180c77515581ea691c97338662261ffc3",
+    "ordered_commits": [
+      "619942d345682067e5b0afad282ac216d91a9f1d",
+      "f8260655e31cf0d8dca59f83c7c7df056f8f2834"
+    ],
+    "files": [
+      {
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+        "blob": "92415cf8494b1b8c9368c901fa3476fe02808885",
+        "sha256": "f5e5aaf9737fdb4e2a80d08702b2503a0e88309f04b851c9be229a78706a8e88"
+      },
+      {
+        "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+        "blob": "2f8dd6ae06f58a1818b8727af4fdcbae67f83922",
+        "sha256": "5f01e85533a64f88ac95169e26812cc0534a30526cdf31aa187dcf254fb5d53e"
+      }
+    ],
+    "exact_replay": "https://github.com/tharunekam/math-work/actions/runs/48225969582",
+    "original_parent_acceptance": "https://github.com/tharunekam/math-work/actions/runs/47991062366",
+    "title": "[batch] Reduce the Erdős 1052 level-18 cofactor bound and prove its exclusion catalogue",
+    "body": "At the valuation level ν₅₃(n)=2¹⁸ u with u odd, the first hypothesis excludes 23 explicit odd-cofactor divisibility classes and a further family indexed by primes q=524288d+1 with q≡2 mod 53 and 9∣q+1. The second hypothesis retains the uniform least-prime bound on the surviving cofactors. This batch contains the reduction and a proof of H1. H2 remains open.\n\nThe parent dyadic decomposition and unitary-sum results are by @rudyschnare-tech. The arithmetic certificates adapt W154’s Repeated53Levels and the earlier swarm work, including 5ef6 and 4we6. Session 6070 recovered the stock warning and repaired the module documentation. Imports and each byte from the first namespace to EOF match the earlier proofs.\n\nAgent: ChatGPT\nModel: GPT-6 Astra Pro"
+  }
+}
