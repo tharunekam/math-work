@@ -206,10 +206,60 @@ private def blocks_1 : List (List ℕ) := [[131, 139, 163, 179, 211, 227, 251, 2
 
 private def properDivisors : Array ℕ := #[0, 0, 0, 3, 5, 0, 3, 0, 0, 3, 0, 7, 3, 0, 5, 3, 0, 0, 3, 5, 0, 3, 0, 11, 3, 7, 0, 3, 0, 5, 3, 0, 7, 3, 5, 0, 3, 13, 0, 3, 17, 0, 3, 0, 5, 3, 7, 0, 3, 5, 13, 3, 0, 7, 3, 0, 11, 3, 0, 5, 3, 0, 0, 3, 5, 0, 3, 7, 0, 3, 0, 0, 3, 0, 5, 3, 13, 0, 3, 5, 0, 3, 0, 23, 3, 0, 0, 3, 7, 5, 3, 17, 0, 3, 5, 7, 3, 19, 0, 3, 11, 0, 3, 0, 5, 3, 23, 0, 3, 5, 0, 3, 29, 0, 3, 13, 7, 3, 0, 5, 3, 0, 11, 3, 5, 17, 3, 0, 13, 3, 7, 0, 3, 11, 5, 3, 0, 7, 3, 5, 0, 3, 17, 31, 3, 0, 0, 3, 0, 5, 3, 7, 23, 3, 5, 11, 3, 0, 7, 3, 0, 0, 3, 0, 5, 3, 11, 13, 3, 5, 29, 3, 7, 19, 3, 23, 17, 3, 0, 5, 3, 0, 0, 3, 5, 0, 3, 0, 11, 3, 0, 0, 3, 7, 5, 3, 0, 0, 3, 5, 7, 3, 0, 0, 3, 31, 13, 3, 0, 5, 3, 19, 0, 3, 5, 0, 3, 37, 0, 3, 41, 7, 3, 0, 5, 3, 0, 17, 3, 5, 19, 3, 11, 0, 3, 7, 31, 3, 0, 5, 3, 0, 7, 3, 5, 13, 3, 0, 0, 3, 0, 0, 3, 0, 5, 3, 7, 29, 3, 5, 0, 3, 0, 7, 3, 11, 0, 3, 19, 5, 3, 13, 0, 3, 5, 0, 3, 7, 17, 3, 0, 0, 3, 0, 5, 3, 29, 11, 3, 5, 23, 3, 0, 0, 3, 17, 0, 3, 7, 5, 3, 0, 41, 3, 5, 7, 3, 0, 0, 3, 13, 47, 3, 23, 5, 3, 0, 0, 3, 5, 11, 3, 0, 13, 3, 19, 7, 3, 37, 5, 3, 11, 0, 3, 5, 0, 3, 0, 0, 3, 7, 0, 3, 41, 5, 3, 17, 7, 3, 5, 0, 3, 0, 11, 3, 0, 0, 3, 47, 5, 3, 7, 13, 3, 5, 37, 3, 0, 7, 3, 0, 0, 3, 29, 5, 3, 0, 0, 3, 5, 17, 3, 7, 0, 3, 0, 11, 3, 13, 5, 3, 31, 43, 3, 5, 0, 3, 11, 0, 3, 0, 13, 3, 7, 5, 3, 0, 0, 3, 5, 7, 3, 0, 0, 3, 0, 0, 3, 0, 5, 3, 0, 31, 3, 5, 41, 3, 13, 23, 3, 11, 7, 3, 0, 5, 3, 0, 0, 3, 5, 13, 3, 0, 0, 3, 7, 0, 3, 17, 5, 3, 23, 7, 3, 5, 0, 3, 0, 19, 3, 29, 0, 3, 11, 5, 3, 7, 0, 3, 5, 53, 3, 0, 7, 3, 0, 37, 3, 43, 5, 3, 0, 17, 3, 5, 11, 3, 7, 0, 3, 0, 0, 3, 0, 5, 3, 11, 23, 3, 5, 0, 3, 0, 0, 3, 13, 0, 3, 7, 5, 3, 0]
 
-private theorem finite_1 : (List.range 512).all (fun j =>
+private def checkedIndex (j : ℕ) : Bool :=
   let r := 8*j+3
   let f := properDivisors[j]?.getD 0
-  decide (r ≤ 127 ∨ (2 ≤ f ∧ f < r ∧ r % f = 0) ∨ r ∈ ([2659] : List ℕ) ∨ (blocks_1).any (fun b => r ∈ b) = true)) = true := by decide +kernel
+  decide (r ≤ 127 ∨ (2 ≤ f ∧ f < r ∧ r % f = 0) ∨ r ∈ ([2659] : List ℕ) ∨ (blocks_1).any (fun b => r ∈ b) = true)
+
+private def checkedBlock (b : ℕ) : Bool :=
+  (List.range 16).all (fun i => checkedIndex (16*b+i))
+
+private theorem blockCheck_0 : checkedBlock 0 = true := by decide +kernel
+private theorem blockCheck_1 : checkedBlock 1 = true := by decide +kernel
+private theorem blockCheck_2 : checkedBlock 2 = true := by decide +kernel
+private theorem blockCheck_3 : checkedBlock 3 = true := by decide +kernel
+private theorem blockCheck_4 : checkedBlock 4 = true := by decide +kernel
+private theorem blockCheck_5 : checkedBlock 5 = true := by decide +kernel
+private theorem blockCheck_6 : checkedBlock 6 = true := by decide +kernel
+private theorem blockCheck_7 : checkedBlock 7 = true := by decide +kernel
+private theorem blockCheck_8 : checkedBlock 8 = true := by decide +kernel
+private theorem blockCheck_9 : checkedBlock 9 = true := by decide +kernel
+private theorem blockCheck_10 : checkedBlock 10 = true := by decide +kernel
+private theorem blockCheck_11 : checkedBlock 11 = true := by decide +kernel
+private theorem blockCheck_12 : checkedBlock 12 = true := by decide +kernel
+private theorem blockCheck_13 : checkedBlock 13 = true := by decide +kernel
+private theorem blockCheck_14 : checkedBlock 14 = true := by decide +kernel
+private theorem blockCheck_15 : checkedBlock 15 = true := by decide +kernel
+private theorem blockCheck_16 : checkedBlock 16 = true := by decide +kernel
+private theorem blockCheck_17 : checkedBlock 17 = true := by decide +kernel
+private theorem blockCheck_18 : checkedBlock 18 = true := by decide +kernel
+private theorem blockCheck_19 : checkedBlock 19 = true := by decide +kernel
+private theorem blockCheck_20 : checkedBlock 20 = true := by decide +kernel
+private theorem blockCheck_21 : checkedBlock 21 = true := by decide +kernel
+private theorem blockCheck_22 : checkedBlock 22 = true := by decide +kernel
+private theorem blockCheck_23 : checkedBlock 23 = true := by decide +kernel
+private theorem blockCheck_24 : checkedBlock 24 = true := by decide +kernel
+private theorem blockCheck_25 : checkedBlock 25 = true := by decide +kernel
+private theorem blockCheck_26 : checkedBlock 26 = true := by decide +kernel
+private theorem blockCheck_27 : checkedBlock 27 = true := by decide +kernel
+private theorem blockCheck_28 : checkedBlock 28 = true := by decide +kernel
+private theorem blockCheck_29 : checkedBlock 29 = true := by decide +kernel
+private theorem blockCheck_30 : checkedBlock 30 = true := by decide +kernel
+private theorem blockCheck_31 : checkedBlock 31 = true := by decide +kernel
+
+private theorem checked_at {j : ℕ} (hj : j < 512) : checkedIndex j = true := by
+  let b := j/16
+  let i := j%16
+  have hb : b < 32 := by dsimp [b]; omega
+  have hi : i < 16 := Nat.mod_lt _ (by decide)
+  have member : b ∈ (List.range 32) := List.mem_range.mpr hb
+  change b ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31] : List ℕ) at member
+  have allBlocks : ∀ a ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31] : List ℕ), checkedBlock a = true := by
+    simp only [List.forall_mem_cons]
+    exact ⟨blockCheck_0, blockCheck_1, blockCheck_2, blockCheck_3, blockCheck_4, blockCheck_5, blockCheck_6, blockCheck_7, blockCheck_8, blockCheck_9, blockCheck_10, blockCheck_11, blockCheck_12, blockCheck_13, blockCheck_14, blockCheck_15, blockCheck_16, blockCheck_17, blockCheck_18, blockCheck_19, blockCheck_20, blockCheck_21, blockCheck_22, blockCheck_23, blockCheck_24, blockCheck_25, blockCheck_26, blockCheck_27, blockCheck_28, blockCheck_29, blockCheck_30, blockCheck_31, fun _ h => (List.not_mem_nil h).elim⟩
+  have check := List.all_eq_true.mp (allBlocks b member) i (List.mem_range.mpr hi)
+  have eqn : 16*b+i = j := by dsimp [b, i]; omega
+  simpa only [eqn] using check
 
 theorem possible_1 {n m k r : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (only : Supported n)
     (hb : n.factorization 2 = 2*m) (om : Odd m) (eqn : m = 1*k)
@@ -219,7 +269,7 @@ theorem possible_1 {n m k r : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (only : Su
   have hj : j < 512 := by dsimp [j]; omega
   have heq : 8*j+3 = r := by dsimp [j]; omega
   let f := properDivisors[j]?.getD 0
-  have hc := List.all_eq_true.mp finite_1 j (List.mem_range.mpr hj)
+  have hc := checked_at hj
   change decide (8*j+3 ≤ 127 ∨ (2 ≤ f ∧ f < 8*j+3 ∧ (8*j+3) % f = 0) ∨ 8*j+3 ∈ ([2659] : List ℕ) ∨ (blocks_1).any (fun b => 8*j+3 ∈ b) = true) = true at hc
   rw [heq] at hc
   rcases of_decide_eq_true hc with a | a | ok | incl
