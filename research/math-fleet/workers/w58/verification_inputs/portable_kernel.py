@@ -42,6 +42,7 @@ PINNED = {
     "research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean": "eb1815b3ffce5483126140004911665a0438d726",
     "research/math-fleet/workers/w58/bridges/ReplacementBound.lean": "abe7a6bdbdfa608c2e1db46002047ae136fa069b",
     "research/math-fleet/workers/w58/bridges/MarkedReplacement.lean": "d9492d5c7a567a22ee9ec79a11b237a1683fb9d7",
+    "research/math-fleet/workers/w58/bridges/MarginalVacancyDebt.lean": "a7c12f6f98a587b52c603a757c2082ee286003c3",
 }
 
 REPLAY_PINS = {

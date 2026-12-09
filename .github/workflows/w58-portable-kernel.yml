@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/w58-portable-kernel.yml
       - research/math-fleet/workers/w58/verification_inputs/portable_kernel.py
+      - research/math-fleet/workers/w58/bridges/*.lean
       - research/math-fleet/workers/w58/unique_sink/*.lean
       - research/math-fleet/workers/w58/no_two/*.lean
       - research/math-fleet/workers/w58/rank_transport/*.lean
@@ -77,7 +78,7 @@ jobs:
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py cache
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      - name: Compile all 24 current modules and audit axioms
+      - name: Compile all 12 pinned modules and audit axioms
         shell: pwsh
         run: |
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py check
