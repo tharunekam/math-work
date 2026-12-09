@@ -43,7 +43,14 @@ theorem odd_core_cutoff (a c M : ℕ) (hc : Odd c) (S : Finset ℕ) (hlen : S.ca
       omega
   obtain ⟨ps, hl, hd, hn⟩ := ResidualCardinality.list_realization S
   let D := ∏ q ∈ c.primeFactors, (1+q^c.factorization q)
-  have hD : 0 < D := Finset.prod_pos fun q _ => by omega
+  have hD : 0 < D := by
+    have pos (T : Finset ℕ) : 0 < ∏ q ∈ T, (1 + q ^ c.factorization q) := by
+      induction T using Finset.induction_on with
+      | empty => simp
+      | insert q T hq ih =>
+        rw [Finset.prod_insert hq]
+        exact Nat.mul_pos (by omega) ih
+    exact pos c.primeFactors
   apply sharp_parameter_bound M M (2*c) D (2*c) (2^a) ps hD
     (hl.trans_le hlen) (Nat.le_refl _) (Nat.le_refl _)
   rw [hd, hn]
