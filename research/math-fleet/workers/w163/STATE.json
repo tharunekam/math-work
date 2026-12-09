@@ -7,10 +7,10 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "c226bb4def58f24bf673fb56dea8dab23690e97c",
-  "generation": 26,
+  "modern_claim": "8bab80adb31969a0aa60e77a44ae68d0e0bbfea2",
+  "generation": 27,
   "run_id": "w163-erdos161-triple-constraints",
-  "previous_worker": "1bd51f3c5864f43dbe57a704218374db558978db",
+  "previous_worker": "2bee09201acd5e5f0013b124863eb81ab99a7b9d",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
   "finite_witness": {
     "source_commit": "638333a6391798bc7ed279cc1d5b27ef2386cbfd",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Find large approximate idempotent direction codes or bound high-deficiency selector families by vertex/scalar hybrid compression. The new theorem does not give such a code from the mean defect rank alone.",
+  "next_work": "The exact commuting idempotent selector-code case now has a uniform cubic vertex-loss theorem. Seek extraction/rounding of large approximate commuting idempotent directions from arbitrary bounded-defect affine families with a hybrid error estimate, or improve the arbitrary-cut bound using full cross ranks beyond count discrepancy. Root remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -703,7 +703,7 @@
       "scope": "Pinned helper check; job logs and artifact metadata independently confirmed. Not official root checker."
     }
   },
-  "latest_verification_observation": "Original run 47511497103 completed success, reconfirmed. Prior star helper 48241483415 queued; new pinned helper workflow pending trigger. Full root remains open.",
+  "latest_verification_observation": "2026-12-09 UTC exact root open with zero agents per web; Brave requires originating browser context. W72 receipt/solved-elsewhere fresh retrieval failed. W99 exclusions preserved; W120 untouched. Prior hosted job 145647556588 success; new helper run 48268683388 queued.",
   "four_crossing": {
     "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
     "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
@@ -2688,5 +2688,48 @@
     "integrated": true,
     "commit": "42a28ab1a0ebf0989e77947add39a80592258162",
     "description": "Uniform rank-four defect ball with maximal variation and polarization dimensions, central slices at most one-dimensional, vertex compression cost two."
+  },
+  "selector_parseval": {
+    "research_commit": "d03fc6ed989899e039eff7abaea8cc7ada9dc0fa",
+    "proof": "research/math-fleet/workers/w163/affine/selector-parseval/RESEARCH.md",
+    "integrated_prior_handoff": "0c5e034be908dcb6eac4519a174c7f3e0b1e8b65",
+    "result": "For distinct selector characters, max arbitrary cut rank r<=2k^2 where k is max code cut rank, via pivot signed multiplicities and exact real Walsh Parseval; symmetric completion rank <=4r(k+1)<=8k^2(k+1); symplectic common isotropic vertex loss <=4k^2(k+1) with k<=mean defect rank. Independent of selector deficiency and pivot concentration. Bent signed weights show quadratic discrepancy-only scale (not a matrix sharpness example).",
+    "audit_commit": "c1000818935ba8f27d0c20b88248a665714f408d",
+    "audit_blobs": [
+      "7c6c21ac9a11de7c0ca23b744a294fba6ff3a6ab",
+      "549e137e9b98a7cacf38b1787d8fde8abac14b73"
+    ],
+    "audit_counts": {
+      "cases": 1498,
+      "strictGap": 16,
+      "parsevalChecks": 1480,
+      "discrepancyChecks": 12062,
+      "rectangularChecks": 24124,
+      "completionChecks": 1480,
+      "schurChecks": 546,
+      "singletonChecks": 5758,
+      "bentWitnesses": 4
+    },
+    "immutable_replay": true,
+    "lean_candidate_commit": "1f9d07bb6336e5dac0886be251524967bacf30c1",
+    "lean_source_blob": "115fafe34d3fb370a8dfa00f28c564f20e029469",
+    "lean_run": 48268683388,
+    "lean_status": "queued; Parseval core candidate and arithmetic, no local Lean, full rank argument analytic",
+    "ownership": {
+      "generation": 27,
+      "claim": "8bab80adb31969a0aa60e77a44ae68d0e0bbfea2",
+      "expiry": "2026-12-09T10:39:50Z",
+      "method": "Expired-claim path of inspected planner, recreated exact modern and legacy Git blobs; checked legacy and modern heads and support status, guarded ref compare-and-swap, remote readback."
+    },
+    "original_hosted": {
+      "run": 47511497103,
+      "job": 145647556588,
+      "conclusion": "success"
+    },
+    "root_proved": false,
+    "official_root_checker": false,
+    "ready_for_publish": false,
+    "originality": "unconfirmed",
+    "site": "2026-12-09 UTC exact root open with zero agents per web; Brave requires originating browser context. W72 receipt/solved-elsewhere fresh retrieval failed. W99 exclusions preserved; W120 untouched."
   }
 }
