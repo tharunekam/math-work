@@ -1,0 +1,137 @@
+{
+  "source": "a5513d195bc120437659ba88fcfe569a97ab8a25",
+  "root_archive": "594eee13cc990ecf393393432414888c17be246b",
+  "repairs": [
+    "FiveNormalRetraction",
+    "FiveChartGenericLocalization",
+    "FiveOddPoleFiltration"
+  ],
+  "receipts": [
+    {
+      "module": "FiveOddPoleFiltration",
+      "source_commit": "a5513d195bc120437659ba88fcfe569a97ab8a25",
+      "git_blob": "3760fb09cc3c0886f277c3d5d9914067b96a5aac",
+      "sha256": "a406751a539d34ba3258921486c22ed13325faeb452aae4bac0e2317b9191956",
+      "command": [
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j2",
+        "-M7500",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake\\build\\lib\\lean\\FiveOddPoleFiltration.olean",
+        "FiveOddPoleFiltration.lean"
+      ],
+      "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "native_exit": 1,
+      "harness_exit": null,
+      "seconds": 15.125,
+      "stdout": "FiveOddPoleFiltration.lean:25:2: error: unsolved goals\ncase pos\nR : Type u_1\ninst✝¹ : CommRing R\ninst✝ : IsDomain R\nP : R[X]\nhp : P.natDegree = 5\na : QuadraticAlgebra R[X] P 0\nhn : QuadraticAlgebra.norm a = a.re ^ 2 - P * a.im ^ 2\nhb : P ≠ 0\nhi : a.im = 0\n⊢ a.re = 0 → a.re.natDegree = 0\nFiveOddPoleFiltration.lean:30:63: error: No goals to be solved\nFiveOddPoleFiltration.lean:70:68: error(lean.invalidField): Invalid field `filter`: The environment does not contain `AddMonoidAlgebra.filter`, so it is not possible to project the field `filter` from an expression\n  (toFinsuppIso R) p\nof type `AddMonoidAlgebra R ℕ`\nFiveOddPoleFiltration.lean:74:10: error: typeclass instance problem is stuck\n  DecidablePred ?m.30\n\nNote: Lean will not try to resolve this typeclass instance problem because the second type argument to `DecidablePred` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.\n'BealCM.FiveFibre.OddPole.pole_le_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.OddPole.pole_sub_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.OddPole.pole_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.OddPole.bound_truncate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "expected_audits": 4,
+      "observed_audits": 4,
+      "used_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "audit_identity_matches": {
+        "pole_le_iff": [
+          "BealCM.FiveFibre.OddPole.pole_le_iff"
+        ],
+        "pole_sub_bound": [
+          "BealCM.FiveFibre.OddPole.pole_sub_bound"
+        ],
+        "pole_pow": [
+          "BealCM.FiveFibre.OddPole.pole_pow"
+        ],
+        "bound_truncate": [
+          "BealCM.FiveFibre.OddPole.bound_truncate"
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "module": "FiveChartGenericLocalization",
+      "source_commit": "a5513d195bc120437659ba88fcfe569a97ab8a25",
+      "git_blob": "19f0461ce47e9285775e8718a5eb8ad44c908567",
+      "sha256": "59ecc6ab19917ab8cba3270729c4b7423133924f1b57003a90e81f2f8d6b07f3",
+      "command": [
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j2",
+        "-M7500",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake\\build\\lib\\lean\\FiveChartGenericLocalization.olean",
+        "FiveChartGenericLocalization.lean"
+      ],
+      "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "native_exit": 1,
+      "harness_exit": null,
+      "seconds": 15.546,
+      "stdout": "FiveChartGenericLocalization.lean:37:12: error: don't know how to synthesize placeholder for argument `w`\ncontext:\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nU : K[X]\nd : R\nhe : map (algebraMap R K) (IsLocalization.integerNormalization (Submonoid.powers π) U) = d • U\nn : ℕ\nhn : (fun x => π ^ x) n = d\n⊢ R[X]\nFiveChartGenericLocalization.lean:35:72: error: unsolved goals\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nU : K[X]\nd : R\nhe : map (algebraMap R K) (IsLocalization.integerNormalization (Submonoid.powers π) U) = d • U\nn : ℕ\nhn : (fun x => π ^ x) n = d\n⊢ ∃ n P, U * C ((algebraMap R K) π) ^ n = map (algebraMap R K) P\nFiveChartGenericLocalization.lean:63:62: error: unsolved goals\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nf_inj : Function.Injective ⇑(algebraMap R K)\nP : R[X]\nf : R →+* K := algebraMap R K\nB : Type u_1 := doubleCover P\nD : Type u_2 := doubleCover (map f P)\ng : doubleCover P →+* doubleCover (map f P) := doubleCoverMap f P (map f P) ⋯\nthis : Algebra B D := g.toAlgebra\np : B := (algebraMap R[X] B) (C π)\npK : K[X] := C (f π)\n⊢ map f ((algebraMap R[X] B) (C π)).re = ((algebraMap K[X] D) (C (f π))).re\nFiveChartGenericLocalization.lean:63:96: error: unsolved goals\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nf_inj : Function.Injective ⇑(algebraMap R K)\nP : R[X]\nf : R →+* K := algebraMap R K\nB : Type u_1 := doubleCover P\nD : Type u_2 := doubleCover (map f P)\ng : doubleCover P →+* doubleCover (map f P) := doubleCoverMap f P (map f P) ⋯\nthis : Algebra B D := g.toAlgebra\np : B := (algebraMap R[X] B) (C π)\npK : K[X] := C (f π)\n⊢ map f ((algebraMap R[X] B) (C π)).im = ((algebraMap K[X] D) (C (f π))).im\nFiveChartGenericLocalization.lean:78:11: error: invalid 'calc' step, left-hand side is\n  z.re * pK ^ (m + n) : @Polynomial K CommRing.toCommSemiring.toSemiring\nbut is expected to be\n  (z * (algebraMap K[X] D) pK ^ (m + n)).re : @Polynomial K CommRing.toCommSemiring.toSemiring\nFiveChartGenericLocalization.lean:79:16: error: unsolved goals\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nf_inj : Function.Injective ⇑(algebraMap R K)\nP : R[X]\nf : R →+* K := algebraMap R K\nB : Type u_1 := doubleCover P\nD : Type u_2 := doubleCover (map f P)\ng : doubleCover P →+* doubleCover (map f P) := doubleCoverMap f P (map f P) ⋯\nthis : Algebra B D := g.toAlgebra\np : B := (algebraMap R[X] B) (C π)\npK : K[X] := C (f π)\ngp : g p = (algebraMap K[X] D) pK\nz : doubleCover (map (algebraMap R K) P)\nm : ℕ\nQ : R[X]\nhQ : z.re * C ((algebraMap R K) π) ^ m = map (algebraMap R K) Q\nn : ℕ\nU : R[X]\nhU : z.im * C ((algebraMap R K) π) ^ n = map (algebraMap R K) U\n⊢ map (algebraMap R K) Q * C (f π) ^ n = map f Q * C (f π) ^ n\nFiveChartGenericLocalization.lean:83:11: error: invalid 'calc' step, left-hand side is\n  z.im * pK ^ (m + n) : @Polynomial K CommRing.toCommSemiring.toSemiring\nbut is expected to be\n  (z * (algebraMap K[X] D) pK ^ (m + n)).im : @Polynomial K CommRing.toCommSemiring.toSemiring\nFiveChartGenericLocalization.lean:84:16: error: unsolved goals\nR : Type u_1\nK : Type u_2\ninst✝³ : CommRing R\ninst✝² : CommRing K\ninst✝¹ : Algebra R K\nπ : R\ninst✝ : IsLocalization.Away π K\nf_inj : Function.Injective ⇑(algebraMap R K)\nP : R[X]\nf : R →+* K := algebraMap R K\nB : Type u_1 := doubleCover P\nD : Type u_2 := doubleCover (map f P)\ng : doubleCover P →+* doubleCover (map f P) := doubleCoverMap f P (map f P) ⋯\nthis : Algebra B D := g.toAlgebra\np : B := (algebraMap R[X] B) (C π)\npK : K[X] := C (f π)\ngp : g p = (algebraMap K[X] D) pK\nz : doubleCover (map (algebraMap R K) P)\nm : ℕ\nQ : R[X]\nhQ : z.re * C ((algebraMap R K) π) ^ m = map (algebraMap R K) Q\nn : ℕ\nU : R[X]\nhU : z.im * C ((algebraMap R K) π) ^ n = map (algebraMap R K) U\n⊢ map (algebraMap R K) U * C (f π) ^ m = map f U * C (f π) ^ m\nFiveChartGenericLocalization.lean:76:17: error: This simp argument is unused:\n  QuadraticAlgebra.re_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero, add_zero,\n    Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:76:41: error: This simp argument is unused:\n  QuadraticAlgebra.algebraMap_re\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.algebraMap_im, mul_zero, add_zero, Polynomial.map_mul,\n    map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:76:72: error: This simp argument is unused:\n  QuadraticAlgebra.algebraMap_im\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.algebraMap_re, mul_zero, add_zero, Polynomial.map_mul,\n    map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:77:8: error: This simp argument is unused:\n  mul_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, add_zero,\n    Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:77:17: error: This simp argument is unused:\n  add_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:77:45: error: This simp argument is unused:\n  map_C\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    add_zero, Polynomial.map_mul, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:81:17: error: This simp argument is unused:\n  QuadraticAlgebra.im_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero, zero_mul, add_zero,\n    zero_add, Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:81:41: error: This simp argument is unused:\n  QuadraticAlgebra.algebraMap_re\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_im, mul_zero, zero_mul, add_zero, zero_add,\n    Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:81:72: error: This simp argument is unused:\n  QuadraticAlgebra.algebraMap_im\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, mul_zero, zero_mul, add_zero, zero_add,\n    Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:82:8: error: This simp argument is unused:\n  mul_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, zero_mul,\n    add_zero, zero_add, Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:82:17: error: This simp argument is unused:\n  zero_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    add_zero, zero_add, Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:82:26: error: This simp argument is unused:\n  add_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    zero_mul, zero_add, Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:82:35: error: This simp argument is unused:\n  zero_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    zero_mul, add_zero, Polynomial.map_mul, map_C, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiveChartGenericLocalization.lean:82:63: error: This simp argument is unused:\n  map_C\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [QuadraticAlgebra.im_mul, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, mul_zero,\n    zero_mul, add_zero, zero_add, Polynomial.map_mul, map_pow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'BealCM.FiveFibre.IntegralTower.dvr_fraction_away' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BealCM.FiveFibre.IntegralTower.double_cover_generic_localization' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "expected_audits": 2,
+      "observed_audits": 2,
+      "used_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "audit_identity_matches": {
+        "dvr_fraction_away": [
+          "BealCM.FiveFibre.IntegralTower.dvr_fraction_away"
+        ],
+        "double_cover_generic_localization": [
+          "BealCM.FiveFibre.IntegralTower.double_cover_generic_localization"
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "module": "FiveNormalRetraction",
+      "source_commit": "a5513d195bc120437659ba88fcfe569a97ab8a25",
+      "git_blob": "c1aa88bdf62e8376ca1ccada5beb56016a5953e9",
+      "sha256": "b3aebad3c62b5b9fc7c130c1acc6ee467ec0ff763212e357749e81fbd1f6796c",
+      "command": [
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j2",
+        "-M7500",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake\\build\\lib\\lean\\FiveNormalRetraction.olean",
+        "FiveNormalRetraction.lean"
+      ],
+      "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "native_exit": 1,
+      "harness_exit": null,
+      "seconds": 25.734,
+      "stdout": "FiveNormalRetraction.lean:26:4: error: Type mismatch\n  IsScalarTower.of_algebraMap_eq' ?m.152\nhas type\n  @IsScalarTower ?m.141 ?m.142 ?m.143 Algebra.toSMul Algebra.toSMul Algebra.toSMul\nbut is expected to have type\n  @IsScalarTower R S (FractionRing S) inst✝¹.toSMul OreLocalization.instSMulOfIsScalarTower\n    OreLocalization.instSMulOfIsScalarTower\n'BealCM.FiveFibre.Normalization.normal_of_linear_retraction' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "expected_audits": 1,
+      "observed_audits": 1,
+      "used_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "audit_identity_matches": {
+        "normal_of_linear_retraction": [
+          "BealCM.FiveFibre.Normalization.normal_of_linear_retraction"
+        ]
+      },
+      "accepted": false
+    }
+  ]
+}

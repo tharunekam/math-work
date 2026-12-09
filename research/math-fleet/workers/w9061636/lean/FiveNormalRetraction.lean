@@ -20,13 +20,12 @@ theorem normal_of_linear_retraction {R S : Type*}
   have injective : Function.Injective (algebraMap R S) := by
     intro a b equation
     simpa only [retract] using congrArg projection equation
-  let : Algebra R (FractionRing S) :=
-    ((algebraMap S (FractionRing S)).comp (algebraMap R S)).toAlgebra
-  have : IsScalarTower R S (FractionRing S) :=
-    IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower R S (FractionRing S) := inferInstance
   let g : R →ₐ[R] FractionRing S := Algebra.ofId R (FractionRing S)
-  have ginjective : Function.Injective g :=
-    (IsFractionRing.injective S (FractionRing S)).comp injective
+  have ginjective : Function.Injective g := by
+    change Function.Injective (algebraMap R (FractionRing S))
+    rw [IsScalarTower.algebraMap_eq R S (FractionRing S)]
+    exact (IsFractionRing.injective S (FractionRing S)).comp injective
   let lift : FractionRing R →ₐ[R] FractionRing S :=
     IsFractionRing.liftAlgHom (g := g) ginjective
   apply (isIntegrallyClosed_iff (FractionRing R)).mpr
@@ -48,13 +47,13 @@ theorem normal_of_linear_retraction {R S : Type*}
     calc
       algebraMap S (FractionRing S) (algebraMap R S b * s) =
           algebraMap R (FractionRing S) b * lift x := by
-        rw [map_mul, equation]
-        rfl
+        rw [map_mul, equation, ← IsScalarTower.algebraMap_apply R S (FractionRing S)]
       _ = lift (algebraMap R (FractionRing R) b * x) := by
         rw [map_mul, lift.commutes]
       _ = algebraMap R (FractionRing S) a := by
         rw [cleared, lift.commutes]
-      _ = algebraMap S (FractionRing S) (algebraMap R S a) := rfl
+      _ = algebraMap S (FractionRing S) (algebraMap R S a) :=
+        IsScalarTower.algebraMap_apply R S (FractionRing S) a
   have in_base : b * projection s = a := by
     calc
       b * projection s = projection (algebraMap R S b * s) := by

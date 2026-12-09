@@ -34,7 +34,7 @@ private theorem polynomial_clear_power {R K:Type*} [CommRing R] [CommRing K] [Al
     (π:R) [IsLocalization.Away π K] (U:K[X]) :
     ∃(n:ℕ)(P:R[X]),U*(C (algebraMap R K π))^n=P.map (algebraMap R K) := by
   obtain ⟨d,⟨n,hn⟩,he⟩:=IsLocalization.integerNormalization_spec (Submonoid.powers π) U
-  refine ⟨n,_,?_⟩
+  refine ⟨n, IsLocalization.integerNormalization (Submonoid.powers π) U, ?_⟩
   rw [he,←hn]
   ext j
   rw [←Polynomial.C_pow,coeff_mul_C,coeff_smul,Algebra.smul_def,map_pow]
@@ -60,7 +60,12 @@ theorem double_cover_generic_localization {R K:Type*} [CommRing R] [CommRing K]
   let : Algebra B D:=g.toAlgebra
   let p:B:=algebraMap R[X] B (C π)
   let pK:K[X]:=C (f π)
-  have gp : g p=algebraMap K[X] D pK := QuadraticAlgebra.ext (by simp [g,p,pK,doubleCoverMap]) (by simp [g,p,pK,doubleCoverMap])
+  have gp : g p = algebraMap K[X] D pK := by
+    apply QuadraticAlgebra.ext
+    · change (C π).map f = C (f π)
+      exact Polynomial.map_C f π
+    · change (0 : R[X]).map f = 0
+      exact Polynomial.map_zero f
   apply IsLocalization.Away.mk
   · change IsUnit (g p)
     rw [gp]
@@ -69,19 +74,26 @@ theorem double_cover_generic_localization {R K:Type*} [CommRing R] [CommRing K]
     obtain ⟨m,Q,hQ⟩:=polynomial_clear_power π z.re
     obtain ⟨n,U,hU⟩:=polynomial_clear_power π z.im
     refine ⟨m+n,(⟨Q*C (π^n),U*C (π^m)⟩:B),?_⟩
-    change z*(g p)^(m+n)=g _
-    rw [gp,←map_pow]
+    change z * (g p) ^ (m + n) = g _
+    have scalar_power :
+        (g p) ^ (m + n) = algebraMap K[X] D (pK ^ (m + n)) := by
+      rw [gp, map_pow]
+    rw [scalar_power]
     apply QuadraticAlgebra.ext
-    · change (z*(algebraMap K[X] D (pK^(m+n)))).re=(Q*C (π^n)).map f
-      simp only [QuadraticAlgebra.re_mul,QuadraticAlgebra.algebraMap_re,QuadraticAlgebra.algebraMap_im,
-        mul_zero,add_zero,Polynomial.map_mul,map_C,map_pow]
-      calc z.re*pK^(m+n)=(z.re*pK^m)*pK^n:=by rw [pow_add]; ring
-           _=_:=by rw [hQ]; simp [pK]
-    · change (z*(algebraMap K[X] D (pK^(m+n)))).im=(U*C (π^m)).map f
-      simp only [QuadraticAlgebra.im_mul,QuadraticAlgebra.algebraMap_re,QuadraticAlgebra.algebraMap_im,
-        mul_zero,zero_mul,add_zero,zero_add,Polynomial.map_mul,map_C,map_pow]
-      calc z.im*pK^(m+n)=(z.im*pK^n)*pK^m:=by rw [pow_add]; ring
-           _=_:=by rw [hU]; simp [pK]
+    · change z.re * pK ^ (m + n) + (P.map f) * z.im * 0 =
+        (Q * C (π ^ n)).map f
+      calc
+        z.re * pK ^ (m + n) + (P.map f) * z.im * 0 =
+            z.re * pK ^ (m + n) := by ring
+        _ = (z.re * pK ^ m) * pK ^ n := by rw [pow_add]; ring
+        _ = _ := by rw [hQ]; simp [pK, f]
+    · change z.re * 0 + z.im * pK ^ (m + n) + 0 * z.im * 0 =
+        (U * C (π ^ m)).map f
+      calc
+        z.re * 0 + z.im * pK ^ (m + n) + 0 * z.im * 0 =
+            z.im * pK ^ (m + n) := by ring
+        _ = (z.im * pK ^ n) * pK ^ m := by rw [pow_add]; ring
+        _ = _ := by rw [hU]; simp [pK, f]
   · intro x y he
     have er:=congrArg QuadraticAlgebra.re he
     have ei:=congrArg QuadraticAlgebra.im he

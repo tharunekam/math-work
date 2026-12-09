@@ -22,12 +22,14 @@ theorem pole_formula {R:Type*} [CommRing R] [IsDomain R] (P:R[X]) (hp:P.natDegre
   have hb:P≠0:=by intro e; simp [e] at hp
   rw [pole,hn]
   by_cases hi:a.im=0
-  · simp [hi,weight,natDegree_pow]
+  · by_cases hr : a.re = 0
+    · simp [hi, hr, weight]
+    · simp [hi, hr, weight, natDegree_pow]
   by_cases hr:a.re=0
   · simp [hr,hi,weight,natDegree_mul hb (pow_ne_zero _ hi),natDegree_pow,hp]
   have hL:(a.re^2).natDegree=2*a.re.natDegree:=by simp [natDegree_pow]
   have hR:(P*a.im^2).natDegree=5+2*a.im.natDegree:=by
-    rw [natDegree_mul hb (pow_ne_zero _ hi),natDegree_pow,hp]; omega
+    rw [natDegree_mul hb (pow_ne_zero _ hi),natDegree_pow,hp]
   simp only [weight,if_neg hi,if_neg hr,zero_add]
   rcases lt_or_gt_of_ne (show 2*a.re.natDegree≠5+2*a.im.natDegree by omega) with lt|gt
   · rw [natDegree_sub_eq_right_of_natDegree_lt (by omega),hR,max_eq_right (by omega)]
@@ -67,11 +69,10 @@ theorem pole_pow {R:Type*} [CommRing R] [IsDomain R] {P:R[X]}
 
 /-- Keep exactly the coefficients allowed by a prescribed pole order. -/
 def cutoff {R:Type*} [CommRing R] (p:R[X]) (b m:ℕ) : R[X] :=
-  (Polynomial.toFinsuppIso R).symm (((Polynomial.toFinsuppIso R) p).filter (fun j=>b+2*j≤m))
+  ⟨⟨p.toFinsupp.coeff.filter (fun j : ℕ => b + 2 * j ≤ m)⟩⟩
 
 @[simp] theorem cutoff_coeff {R:Type*} [CommRing R] (p:R[X]) (b m j:ℕ) :
     (cutoff p b m).coeff j=if b+2*j≤m then p.coeff j else 0 := by
-  change (Finsupp.filter _ _ j)=_
   rfl
 
 def truncate {R:Type*} [CommRing R] {P:R[X]} (a:QuadraticAlgebra R[X] P 0) (m:ℕ) :
