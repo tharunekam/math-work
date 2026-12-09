@@ -9,10 +9,14 @@ import sys
 import tarfile
 import time
 
+# Python -I ignores PYTHONUTF8/PYTHONIOENCODING on Windows.
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 root = Path(__file__).resolve().parent
 stage = Path(sys.argv[1]).resolve()
 stage.mkdir(parents=True, exist_ok=True)
-manifest = json.loads((root/'compact-manifest.json').read_text())
+manifest = json.loads((root/'compact-manifest.json').read_text(encoding='utf-8'))
 archive = root/'compact-sources.tar.gz'
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -37,10 +41,10 @@ env['LEAN_PATH'] = os.pathsep.join([str(stage),*paths])
 receipt = {'source_commit':env.get('GITHUB_SHA'), 'sources':manifest['sources'], 'checks':[]}
 def run(cmd, cwd=stage):
     started=time.monotonic()
-    result = subprocess.run(cmd,cwd=cwd,env=env,capture_output=True,text=True)
+    result = subprocess.run(cmd,cwd=cwd,env=env,capture_output=True,text=True,encoding='utf-8')
     record = dict(argv=cmd,exit=result.returncode,stdout=result.stdout,stderr=result.stderr,seconds=round(time.monotonic()-started,3))
     receipt['checks'].append(record)
-    (stage/'compact-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    (stage/'compact-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     print(' '.join(cmd),str(result.returncode),flush=True)
     if result.stdout or result.stderr: print(result.stdout,result.stderr,flush=True)
     result.check_returncode()
