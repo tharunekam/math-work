@@ -1,0 +1,23 @@
+{
+  "session": "sess-20261208-2333-b855",
+  "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "f099775f9ec1af833e17547dea2b5b0e84ee17c49c219976146d9ce23effea1c",
+  "checks": [
+    {
+      "command": "lean -j1 -M430 -DElab.async=false -DwarningAsError=true -o Force8191Exponent.olean Force8191Exponent.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh Force8191Exponent",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -M430 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit": 0,
+      "output": "'Force8191Exponent.four_dvd' depends on axioms: [propext, Quot.sound]\n'Force8191Exponent.four_le' depends on axioms: [propext, Quot.sound]\n'Force8191Exponent.sixteen_dvd' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "audit_source": "module\nprelude\nimport Force8191Exponent\n#print axioms Force8191Exponent.four_dvd\n#print axioms Force8191Exponent.four_le\n#print axioms Force8191Exponent.sixteen_dvd\n"
+}
