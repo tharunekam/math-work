@@ -9,8 +9,8 @@
   "registry_claim": "a5538eae4e3679829585753fdc0f93d0dba31f16",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "f74c0f4bbbbeb4dedee1b560c4321e392dad3bd2",
-    "path": "research/math-fleet/workers/w57/erdos99/TWO-CONTACT-PHASE-EXTENSION.md"
+    "commit": "f62bdd1aa05371b94cc19bdb6252ad4fcc9d2ec8",
+    "path": "research/math-fleet/workers/w57/erdos99/STRADDLED-TERMINAL-PEELING.md"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -1284,6 +1284,116 @@
         "method": "Reviewed planner heartbeat semantics via guarded Git CAS; offline planner not executed. Final checkpoint pointer follows."
       },
       "incident": "Compact fetch_commit lacks tree SHA; omission of base_tree_sha in tree creation caused temporary incomplete worker and registry trees. Restored worker using original full tree plus three intended blobs at f74c0f4; compare against initial head shows only three intended files. Restored registry at abf0b9c using original full tree plus exact latest concurrent CONTROL blob, verified compare against initial registry head only CONTROL differs. No forced updates. Use raw Git commit API for tree SHA henceforth; incomplete-tree replay 48423778541 is not qualifying."
+    },
+    "latest_reconciliation_20261209_2348": {
+      "observed_at": "2026-12-09T23:48:00Z",
+      "root_proved": false,
+      "mathematics": {
+        "scope": "Sharper two-contact terminal count O(D^(2/3)) rather than O(D^(3/4)) for k fixed, e<=K/D. Genuine global optimality: >=ceil(D) ORIGINAL diameter chords survive exact-unit-graph-preserving simple endpoint deletion, iterative protected peeling, and preliminary deletion at all unanchored or terminal-anchored degree-one endpoints. Surviving degree-one contact terminals can be made strictly straddled in a new minimizing realization; only weak straddle is inferred in original coordinates. Root open. Written proofs only, not Lean verified.",
+        "files": [
+          {
+            "commit": "289521bf0f6dba01d847ccefd882bdd2f095919a",
+            "path": "research/math-fleet/workers/w57/erdos99/TERMINAL-CONTACT-AND-HARD-CHORDS.md",
+            "blob": "6f2a3b2715f92aacdcb5714a5b62f6a2c1ab7914"
+          },
+          {
+            "commit": "ca9267b0f657a81eb8109bfd83376bcdab82bfa7",
+            "path": "research/math-fleet/workers/w57/erdos99/PROTECTED-DIAMETER-PEELING.md",
+            "blob": "54022c449125c1fd5dcc5b7686c50ae5bbe60d74"
+          },
+          {
+            "commit": "f62bdd1aa05371b94cc19bdb6252ad4fcc9d2ec8",
+            "path": "research/math-fleet/workers/w57/erdos99/STRADDLED-TERMINAL-PEELING.md",
+            "blob": "cc28f66e3d9fb4de87e5bb632fdb4ae195aeecc2"
+          }
+        ],
+        "verification": "Written proofs only, exact remote readback. Local Lean and gh absent. No native verification of the new geometry."
+      },
+      "native": {
+        "success": [
+          47724129547,
+          47706020546,
+          48052541787,
+          48052541836,
+          48052541800,
+          48413320696
+        ],
+        "failed": [
+          47730768823,
+          47729014711,
+          47713670564
+        ],
+        "queued": [
+          48424559821
+        ],
+        "scope": "Ten job lists polled. Distinct corrected quantitative runs green; original failures not reclassified. Native latest staged accepted, entire OMA.solution; baseline and failed direct candidate distinct. Corrected scalar harness still queued."
+      },
+      "alspach": {
+        "prior_pr": 181010,
+        "state": "closed unmerged",
+        "signed_predecessor": 51849,
+        "linked_pr": 211663,
+        "merged_at": "2026-12-06T20:16:13Z",
+        "exact_path": true,
+        "current_upstream": "bba70fd894188eeea2902ceb753231c0edb41091",
+        "fork_main": "b728401bd0a25637b9b33da3755f01bfb9246bbc",
+        "incumbent_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+        "checker_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+        "accepted_normalized": [
+          410243,
+          453705
+        ],
+        "accepted_run": 48413320696,
+        "receipt": {
+          "commit": "7d624caf30bb248b383ecda521b809f631e6311b",
+          "path": "research/math-fleet/workers/w57/cleanup/pr181010/native/48413320696-receipt.json",
+          "blob": "c2c695b2c54af76dc9423e4042b675f874a16f72"
+        },
+        "job_log": {
+          "commit": "3c68e795a902f818eba5c59445fba1166156b9f5",
+          "path": "research/math-fleet/workers/w57/cleanup/pr181010/native/48413320696-job.log",
+          "blob": "0cd30916d1ad71e20917fbcf48e21c8a903abe76"
+        },
+        "archive": {
+          "artifact": 16344598091,
+          "sha256": "07447f09dfd9fc60990bbf1e78143c770e8b90e9bdc9c96ebbad541cf4e62a37",
+          "bytes": 795283,
+          "verification": "All 18 entries CRC clean; raw accepted verdict, 0 exit, Lean 4.33.1, 487.34 seconds, only allowed axioms. Both earlier accepted ZIPs independently rechecked."
+        },
+        "disposition": "HOLD. Direct signed receipt and both pending/queue queries DNS exit 6; fork divergent, full current guards not qualified. No new publication or publisher-ready marker."
+      },
+      "audit": {
+        "site": "Public root open zero agents; canonical root exact path 404. Named desk GET DNS exit 6. Read FLEET_SETUP, ORCHESTRATION, AGENTS, planner, own state and claim and both registries.",
+        "worker_prefix_refs": 345,
+        "exact_worker_branches": 290,
+        "individual_claims": "Central and legacy exact ownership reconciled; not exhaustive.",
+        "open_erdos": [
+          164000,
+          195456,
+          186887,
+          185336
+        ],
+        "previous_alspach_open_candidates": [
+          157379,
+          156968,
+          170191,
+          113091,
+          111263,
+          175952,
+          174270,
+          227687,
+          226008,
+          198132
+        ],
+        "scope": "All 14 selected changed-file lists nonempty and exclude exact paths. Current Alspach open and recent merged searches returned empty, inconclusive. Current fork main differs; fork branch-level reconciliation incomplete. No upstream/fork or other worker writes."
+      },
+      "registry": {
+        "generation": 3,
+        "heartbeat": "1ab3cab904b1cdb57ddc31029b35983341d85de3",
+        "revision": 5793,
+        "expires_at": "2026-12-10T01:09:45Z",
+        "method": "Reviewed planner heartbeat semantics mirrored via guarded Git CAS, explicit raw base tree and compare before ref update; planner not executed. Final checkpoint heartbeat follows."
+      }
     }
   },
   "upstream_recheck": {
@@ -1305,9 +1415,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 3,
-    "source_checkpoint": "f74c0f4bbbbeb4dedee1b560c4321e392dad3bd2",
-    "current_work": "Two-contact extension: an original site having two unit neighbors within e<=1/32 of one triangular lattice is within 4 sqrt(e) of that phase (10e for nontangent label pair). Combined with cyclic endpoint bound, for e<=K/D fixed k, at least D-O(D^(3/4)) original diameter endpoints have <=k aligned contacts. For k=1, nonleaf far endpoints force an exceptional-exception unit matching of size >=(far endpoints - leaves)/10. No arbitrary phase coherence or leaf bound. Written only. Quadratic scalar audit failed solely on sixth generated auxiliary theorem; corrected workflow on restored full worker tree pending.",
-    "updated_at": "2026-12-09T22:52:00Z",
+    "source_checkpoint": "f62bdd1aa05371b94cc19bdb6252ad4fcc9d2ec8",
+    "current_work": "Sharper two-contact terminal count O(D^(2/3)) rather than O(D^(3/4)) for k fixed, e<=K/D. Genuine global optimality: >=ceil(D) ORIGINAL diameter chords survive exact-unit-graph-preserving simple endpoint deletion, iterative protected peeling, and preliminary deletion at all unanchored or terminal-anchored degree-one endpoints. Surviving degree-one contact terminals can be made strictly straddled in a new minimizing realization; only weak straddle is inferred in original coordinates. Root open. Written proofs only, not Lean verified.",
+    "updated_at": "2026-12-09T23:48:00Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -1373,7 +1483,8 @@
       "Use SEVEN-VACANCY-TRIANGLE-PROPAGATION.md: analytic patch certificate for arbitrary cluster sizes, seven-vacancy classification and ring-free exchange budget. Seek phase coherence or a genuine strict global exchange; no root proof. Review and compile W57TrianglePropagationBudget.lean; poll 48389637535 (new checker), collect exact full receipt, recheck signed queue, current guards and fork before filing Alspach. Respect current generation and live ownership.",
       "Use GLOBAL-NEAR-PHASE-QUADRATIC-MATCHING.md: derive common phase with O(1/D) alignment on all but O(D) original sites, or alternative boundary/energy budget; investigate arithmetic and true diameter shortening. Native scalar run 48403039383 queued, only arithmetic interfaces. Requalify changed checker 8441434, pending prior replay 48389637535, full guards, queue and fork before Alspach filing.",
       "Use ONE-SIDED-NEAR-PHASE-CYCLIC-CHARGING.md to bound exceptional original boundary sites below (1-alpha)D or seek a strict boundary exchange. Formalize cyclic gap charging and prior native chord-count adapter. Poll scalar 48403039383 and latest checker 48413320696. Require live signed queue clearance and full current guards/fork before Alspach submission.",
-      "Review TWO-CONTACT-PHASE-EXTENSION.md: use exceptional unit contacts and original terminal skeleton to seek strict annular replacement; derive leaf bound or avoid it. Poll restored-tree scalar replay and latest staged Alspach 48413320696; require live signed queue and full current qualification before filing."
+      "Review TWO-CONTACT-PHASE-EXTENSION.md: use exceptional unit contacts and original terminal skeleton to seek strict annular replacement; derive leaf bound or avoid it. Poll restored-tree scalar replay and latest staged Alspach 48413320696; require live signed queue and full current qualification before filing.",
+      "Use TERMINAL-CONTACT-AND-HARD-CHORDS.md, PROTECTED-DIAMETER-PEELING.md and STRADDLED-TERMINAL-PEELING.md to bound inward anchors or eliminate multi-partner leaf terminals by genuine collective diameter shortening. Poll 48424559821; use complete distinct Alspach 48413320696 receipt, requalify all guards and clear signed queue before publication."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
