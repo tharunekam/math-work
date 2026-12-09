@@ -86,7 +86,9 @@ theorem composite_through_seventeen {n : ℕ} (low : 2≤n) (high : n≤10^17)
 
 theorem registered_composite {n : ℕ} (low : 10^15<n) (high : n≤10^17)
     (base : n%278460=1) (composite : ¬n.Prime) : Weighted n := by
-  have n1 : n%5=1 := by rw [←Nat.mod_mod_of_dvd n (by decide : 5∣278460),base]; decide
+  have n1 : n%5=1 := calc
+    n%5=(n%278460)%5 := (Nat.mod_mod_of_dvd n (by decide : 5∣278460)).symm
+    _=1 := by rw [base]
   apply composite_through_seventeen (by omega) high composite
   intro d
   have := Nat.mod_eq_zero_of_dvd d

@@ -1,6 +1,8 @@
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! Recover the registered weighted-divisor condition from any bounded first
 denominator of a three-unit decomposition. -/
@@ -61,7 +63,7 @@ private theorem offset_coprime {p x : ℕ} (hp : p.Prime) (p5 : 5<p)
     (Nat.not_le_of_lt xp) (Nat.le_of_dvd hx h)
   have pf : p.Coprime f := hp.coprime_iff_not_dvd.mpr (by
     intro d
-    have h : p∣5*x := total ▸ Nat.dvd_add (dvd_refl p) d
+    have h : p∣5*x := by rw [←total]; exact Nat.dvd_add (dvd_refl p) d
     rcases hp.dvd_mul.mp h with h5|hx'
     · exact (Nat.not_le_of_lt p5) (Nat.le_of_dvd (by decide : 0<5) h5)
     · exact (hp.coprime_iff_not_dvd.mp px) hx')
