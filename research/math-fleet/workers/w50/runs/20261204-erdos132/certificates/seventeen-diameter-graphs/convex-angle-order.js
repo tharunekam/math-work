@@ -2,6 +2,7 @@
 
 // Interior angles of convex triangles are determined by the opposite length
 // and the unordered pair of incident lengths. Use radians throughout.
+const {cosineSign}=require('./ordinal-angle-cosines.js');
 function angleTest(order, circleLimit = 5) {
   const edge = Array.from({length: order}, () => []);
   let e = 0;
@@ -61,6 +62,17 @@ function angleTest(order, circleLimit = 5) {
     }
     function equate(a,b){
       join(a,b); join(a^1,b^1);
+    }
+    const keys=[...symbols.keys()];
+    for(let i=0;i<keys.length;i++)for(let j=i;j<keys.length;j++){
+      for(const supplement of [false,true]){
+        const sign=cosineSign(keys[i],keys[j],supplement);
+        if(sign===null)continue;
+        const x=2*i,y=2*j+Number(supplement);
+        if(sign===0)equate(x,y);
+        else if(sign>0)strict.push([x,y]);
+        else strict.push([y,x]);
+      }
     }
     do {
       changed=false;
