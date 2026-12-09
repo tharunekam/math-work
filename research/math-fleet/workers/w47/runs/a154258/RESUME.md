@@ -1581,3 +1581,16 @@ The full seventeen-module source closure is pinned at a2a0eff781c015deee78dcdd03
 All thirteen direct errors in the previous boundary run have source repairs consolidated at b7f318e41aa83d223dee0523fd16050a59c711b1. Its 86-module/250-audit replay is 48319590081. The last completed correspondence run accepted 20 modules and 87 audits. Both remaining direct errors were repaired at 3fb69cbd4bbcd34626dbf3c9447a506e24b90c08, and the 30-module/126-audit replay is 48319090429. The 11-module/38-audit normalization replay remains 48317241082. Each replay was queued at the latest read.
 
 The Beal owner is deriving the actual source-local coordinate elements, leading unit, Hensel roots and second-projection coordinates. Root must consume all native results, integrate the actual split-point factorization with the accepted geometric prime norm and the owner's boundary principality, and complete the original theorem before the unchanged stock submission checker. Both the exact Beal leaf and original A154258 remain open.
+
+
+## Actual point-local normalization continuation at 2026-12-09T14:56:21Z
+
+The primary W47 agent is continuing the original W9061636 Beal task after the agent service rejected fresh geometry activations. The exact Beal leaf and A154258 remain open.
+
+The actual point-local normalization and original source-ideal split are committed at bdbcdd9b3bf0a1db64499ca7a18fa008805e3904. The original-field coordinate transport repair is bc9df9c2a2a63981c29524c1db8f652cfd46265f. The complete factorization and actual geometric norm sources are 7531903ac9126df062ac950e2e0cfcf60f3dbd13 and 36fe472e50a36d0671a5f29713ed3b8ac87fa9c9.
+
+Native run 48329917638 checks 57 modules and 172 exact audit identities from source 5cf8e6f97b69818d578ee7b3819760b9f1b3ef57 with workflow 632d8d9de36d4c95d79a9b3571e25e0f742ef96f. It preserves the prior 36-module audit inventory and includes the repaired normalization root and finite-product index. Last observed queued.
+
+Completed normalization run 48317241082 accepted eight modules and 25 audits. Completed boundary run 48319590081 accepted 44 modules and 124 audits. Complete logs and per-module receipts are archived at 4797c7582b014cd41735345f72b08424dc1bcb5b. Publication and Wilson workers own disjoint direct-root repairs. The root is constructing the actual second-projection map and residue evaluations while monitoring the 44-module owner and 30-module correspondence replays.
+
+The intrinsic torsion rank and registered CM/modularity/conductor bridge remain open. Source completion is recorded separately from native acceptance throughout the receipts.
