@@ -1,0 +1,758 @@
+{
+  "observed_utc": "2026-12-09 08:01:29 UTC",
+  "source_commit": "4087e265b6e9ada6630566f70fd5052f62104946",
+  "run": 48058376197,
+  "job": 147449718814,
+  "workflow": ".github/workflows/w50-anchored-upper.yml",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "artifact": {
+    "id": 16257956905,
+    "name": "w50-anchored-upper-native",
+    "bytes": 21833173,
+    "sha256": "2c8ba085b972a87b59a10a920683e5b622775317168f7a0fbb9ca2a2bc9d8e6a"
+  },
+  "native_invocations": 54,
+  "axiom_reports": 55,
+  "source_warnings": 0,
+  "source_errors": 0,
+  "certificate_rows": 510,
+  "registered_embeddings": 7881,
+  "certificate_pages": 48,
+  "seven_star_banks": 36,
+  "meaning": "The native kernel checked each of the 510 polynomial Gram certificates and each of the 7,881 registered exact embeddings. In each of the 36 recorded seven-site banks, four mutually compatible extension stars force at least fourteen occurrences of some color among old-old and old-new pairs.",
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean",
+      "original_blob": "78f6eafded4913a09515bd309c43e5085f991756",
+      "current_blob": "78f6eafded4913a09515bd309c43e5085f991756",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean",
+      "original_blob": "eaedfcd5045d582dc34d86c345b96c0f9df775c2",
+      "current_blob": "eaedfcd5045d582dc34d86c345b96c0f9df775c2",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/SevenAnchorPairs.lean",
+      "original_blob": "01b065fd12a0775fe75de9fbb1fe3be4a569c5a9",
+      "current_blob": "01b065fd12a0775fe75de9fbb1fe3be4a569c5a9",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/PackedSubword.lean",
+      "original_blob": "a0d5523fd6097359d928141d07e845ca9b28757e",
+      "current_blob": "a0d5523fd6097359d928141d07e845ca9b28757e",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/AnchorObstructions.lean",
+      "original_blob": "fffa59f6e992f8287b7bb045ff0e70e029067f3b",
+      "current_blob": "fffa59f6e992f8287b7bb045ff0e70e029067f3b",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/make-anchored-upper-pages.py",
+      "original_blob": "44f1c6f5db15980dbbee15adb9b48f06ddfa1786",
+      "current_blob": "44f1c6f5db15980dbbee15adb9b48f06ddfa1786",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/anchored-five-hue.gram",
+      "original_blob": "8b5fde6e752be7370b8d78023cfc4f59c81f0235",
+      "current_blob": "8b5fde6e752be7370b8d78023cfc4f59c81f0235",
+      "match": true
+    },
+    {
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/anchored-inclusions.pack",
+      "original_blob": "ed8e6c92253c1ba5064b4cd44abb1ce35dbfdef4",
+      "current_blob": "ed8e6c92253c1ba5064b4cd44abb1ce35dbfdef4",
+      "match": true
+    }
+  ],
+  "targets": [
+    "Erdos132.AnchorObstructions.upper_valid",
+    "Erdos132.SevenAnchorPairs.all_36",
+    "Erdos132.SevenAnchorPairs.incompatible_four"
+  ],
+  "modules": [
+    {
+      "module": "SevenAnchorPairs",
+      "command": "lean -j1 -s 65536 -o SevenAnchorPairs.olean SevenAnchorPairs.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.SevenAnchorPairs.incompatible_four' depends on axioms: [propext, Quot.sound]\n'Erdos132.SevenAnchorPairs.all_36' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "ReflectedSparseCore",
+      "command": "lean -j1 -s 65536 -o ReflectedSparseCore.olean ReflectedSparseCore.lean",
+      "exit_status": 0,
+      "stdout": "\n"
+    },
+    {
+      "module": "ReflectedGramCore",
+      "command": "lean -j1 -s 65536 -o ReflectedGramCore.olean ReflectedGramCore.lean",
+      "exit_status": 0,
+      "stdout": "\n"
+    },
+    {
+      "module": "PackedSubword",
+      "command": "lean -j1 -s 65536 -o PackedSubword.olean PackedSubword.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.PackedSubword.singles_spec' depends on axioms: [propext, Quot.sound]\n'Erdos132.PackedSubword.pairs_spec' depends on axioms: [propext, Quot.sound]\n\n"
+    },
+    {
+      "module": "AnchorObstructions",
+      "command": "lean -j1 -s 65536 -o AnchorObstructions.olean AnchorObstructions.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.checked_of_valid' depends on axioms: [propext]\n'Erdos132.AnchorObstructions.accepts_of_valid' depends on axioms: [propext, Quot.sound]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage000",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage000.olean AnchorObstructionPage000.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid000' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage001",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage001.olean AnchorObstructionPage001.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid001' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage002",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage002.olean AnchorObstructionPage002.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid002' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage003",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage003.olean AnchorObstructionPage003.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid003' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage005",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage005.olean AnchorObstructionPage005.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid005' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage004",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage004.olean AnchorObstructionPage004.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid004' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage006",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage006.olean AnchorObstructionPage006.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid006' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage007",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage007.olean AnchorObstructionPage007.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid007' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage009",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage009.olean AnchorObstructionPage009.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid009' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage008",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage008.olean AnchorObstructionPage008.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid008' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage010",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage010.olean AnchorObstructionPage010.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid010' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage011",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage011.olean AnchorObstructionPage011.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid011' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage013",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage013.olean AnchorObstructionPage013.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid013' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage012",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage012.olean AnchorObstructionPage012.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid012' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage014",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage014.olean AnchorObstructionPage014.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid014' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage015",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage015.olean AnchorObstructionPage015.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid015' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage016",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage016.olean AnchorObstructionPage016.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid016' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage017",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage017.olean AnchorObstructionPage017.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid017' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage018",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage018.olean AnchorObstructionPage018.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid018' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage019",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage019.olean AnchorObstructionPage019.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid019' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage020",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage020.olean AnchorObstructionPage020.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid020' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage021",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage021.olean AnchorObstructionPage021.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid021' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage022",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage022.olean AnchorObstructionPage022.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid022' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage023",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage023.olean AnchorObstructionPage023.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid023' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage024",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage024.olean AnchorObstructionPage024.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid024' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage025",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage025.olean AnchorObstructionPage025.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid025' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage027",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage027.olean AnchorObstructionPage027.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid027' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage026",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage026.olean AnchorObstructionPage026.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid026' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage029",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage029.olean AnchorObstructionPage029.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid029' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage028",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage028.olean AnchorObstructionPage028.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid028' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage030",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage030.olean AnchorObstructionPage030.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid030' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage031",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage031.olean AnchorObstructionPage031.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid031' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage033",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage033.olean AnchorObstructionPage033.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid033' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage032",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage032.olean AnchorObstructionPage032.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid032' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage034",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage034.olean AnchorObstructionPage034.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid034' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage035",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage035.olean AnchorObstructionPage035.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid035' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage037",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage037.olean AnchorObstructionPage037.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid037' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage036",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage036.olean AnchorObstructionPage036.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid036' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage038",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage038.olean AnchorObstructionPage038.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid038' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage039",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage039.olean AnchorObstructionPage039.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid039' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage041",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage041.olean AnchorObstructionPage041.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid041' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage040",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage040.olean AnchorObstructionPage040.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid040' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage042",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage042.olean AnchorObstructionPage042.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid042' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage043",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage043.olean AnchorObstructionPage043.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid043' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage044",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage044.olean AnchorObstructionPage044.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid044' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage045",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage045.olean AnchorObstructionPage045.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid045' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage046",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage046.olean AnchorObstructionPage046.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid046' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionPage047",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionPage047.olean AnchorObstructionPage047.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.valid047' depends on axioms: [propext]\n\n"
+    },
+    {
+      "module": "AnchorObstructionAll",
+      "command": "lean -j1 -s 65536 -o AnchorObstructionAll.olean AnchorObstructionAll.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.AnchorObstructions.upper_valid' depends on axioms: [propext]\n\n"
+    }
+  ],
+  "axioms": [
+    {
+      "declaration": "Erdos132.SevenAnchorPairs.incompatible_four",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos132.SevenAnchorPairs.all_36",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.PackedSubword.singles_spec",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos132.PackedSubword.pairs_spec",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.checked_of_valid",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.accepts_of_valid",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid000",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid001",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid002",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid003",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid005",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid004",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid006",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid007",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid009",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid008",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid010",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid011",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid013",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid012",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid014",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid015",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid016",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid017",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid018",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid019",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid020",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid021",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid022",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid023",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid024",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid025",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid027",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid026",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid029",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid028",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid030",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid031",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid033",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid032",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid034",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid035",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid037",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid036",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid038",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid039",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid041",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid040",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid042",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid043",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid044",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid045",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid046",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.valid047",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos132.AnchorObstructions.upper_valid",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "reuse": {
+    "checker_commit": "c711312ecd538c69e3638c9eb289f66d309773ba",
+    "reason": "This original stock-only receipt omits Formal Conjectures and Mathlib revisions. Reuse now follows the already source-bound pure Lean import-closure test for every immutable donor in the committed donor map.",
+    "guards": [
+      "pinned donor run head",
+      "pinned Lean compiler",
+      "exact per-module source blob",
+      "pure Init/Std/Lean transitive external imports for stock-only records",
+      "artifact/object/command-log SHA256 checks",
+      "native zero exit and expected axiom audit",
+      "exact imported-object dependency hashes"
+    ],
+    "replacement_runs": [
+      48256830061,
+      48256830109,
+      48256830287
+    ]
+  }
+}
