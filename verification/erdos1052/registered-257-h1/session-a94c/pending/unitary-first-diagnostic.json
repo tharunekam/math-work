@@ -1,0 +1,70 @@
+{
+  "status": "compiler rejected source; downstream axiom and kernel audits were not started for this revision",
+  "original_source": {
+    "path": "research257/Level19UnitarySemiprime.lean",
+    "bytes": 7050,
+    "sha256": "427c6894fc7a63dff58b448141075d6b412a865adf6c97330007f496d60831fd"
+  },
+  "fixed_source": {
+    "path": "research257/Level19UnitarySemiprime.lean",
+    "sha256": "35d49c744c8e4537d010336c63f5dabf3559fe1b04d16e7440bab7d2e5747ee7",
+    "bytes": 7052
+  },
+  "canonical_dependencies": [
+    {
+      "path": "research257/Level19CofactorA94c.lean",
+      "sha256": "3891c23aa94093edc365356a6bbad5e295bb1ac352e1b0988551738b1401b5e5",
+      "bytes": 5033
+    },
+    {
+      "path": "research257/Level19CofactorA94c.olean",
+      "sha256": "99dd3aa28f8ac69b0ad0486a938416368508c5068324d324348a8b3a7b2c7ff5",
+      "bytes": 240056
+    },
+    {
+      "path": "research257/SemiprimeOutsidePrimes.lean",
+      "sha256": "d95ca2b1a4b03af62325733796af36cdbe38b7c5692f65ff4e9d8c9940744c90",
+      "bytes": 2727
+    },
+    {
+      "path": "research257/SemiprimeOutsidePrimes.olean",
+      "sha256": "ea0dd7623b9f51dc953e95404aa0789046e5595ff3febea6c0a346e0acaa34c5",
+      "bytes": 266512
+    }
+  ],
+  "launcher": {
+    "cwd": "/workspace/scratch/05b17b982b75",
+    "argv": [
+      "nice",
+      "-n",
+      "8",
+      "python",
+      "-u",
+      "tmp-index257/audit-unitary.py"
+    ]
+  },
+  "compiler": {
+    "cwd": "/workspace/scratch/05b17b982b75/research257",
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3000",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "Level19UnitarySemiprime.olean",
+      "Level19UnitarySemiprime.lean"
+    ],
+    "environment": {
+      "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/05b17b982b75/verify-runtime/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "LEAN_NUM_THREADS": "1",
+      "PATH_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin"
+    },
+    "exit_code": 1,
+    "stdout": "Level19UnitarySemiprime.lean:109:69: error: unexpected token ':'; expected '⟩'\nLevel19UnitarySemiprime.lean:109:59: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided\nLevel19UnitarySemiprime.lean:100:85: error: unsolved goals\nn p q : ℕ\nhn : Erdos1052.IsUnitaryPerfect n\nhu : ∀ (i : ℕ), Nat.Prime i ∧ i ≠ 2 ∧ i ^ 2 ∣ n ↔ i = 257\nh5 : 5 ∣ n\nlevel : n.factorization 257 % (2 * 2 ^ 19) = 2 ^ 19\nhp : Nat.Prime p\nhq : Nat.Prime q\nhlt : p < q\nhf : Level19Cofactor.oddPart = p * q\nhQ : Level19Cofactor.oddPart ∣ n\nhpQ : p ∣ Level19Cofactor.oddPart\nhqQ : q ∣ Level19Cofactor.oddPart\nhpC : p % 1048576 = 1\nhqC : q % 1048576 = 1\nhp2 : p ≠ 2\nhp5 : p ≠ 5\nhp257 : p ≠ 257\nhq2 : q ≠ 2\nhq5 : q ≠ 5\nhq257 : q ≠ 257\nmp : p ∈ n.primeFactors\nmq : q ∈ n.primeFactors\nm5 : 5 ∈ n.primeFactors\n⊢ ∃ s t,\n    Nat.Prime s ∧\n      Nat.Prime t ∧\n        s ∣ n ∧\n          t ∣ n ∧\n            n.factorization s = 1 ∧\n              n.factorization t = 1 ∧\n                s ∣ (p + 1) / 2 ∧\n                  t ∣ (q + 1) / 2 ∧ s ≠ t ∧ SemiprimeOutsidePrimes.Outside s p q ∧ SemiprimeOutsidePrimes.Outside t p q\n",
+    "stderr": "",
+    "elapsed_seconds": 908.029,
+    "sampled_high_water_kib": 2258404
+  }
+}

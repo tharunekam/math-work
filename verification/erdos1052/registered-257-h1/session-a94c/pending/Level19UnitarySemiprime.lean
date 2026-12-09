@@ -106,7 +106,7 @@ theorem two_new_primes_of_unitary_semiprime {n p q : Nat} (hn : Erdos1052.IsUnit
   obtain ⟨hq2, hq5, hq257⟩ := root_avoids hqC
   have mp : p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hpQ.trans hQ, hn.2.ne'⟩
   have mq : q ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hq, hqQ.trans hQ, hn.2.ne'⟩
-  have m5 : 5 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨by decide : Nat.Prime 5, h5, hn.2.ne'⟩
+  have m5 : 5 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨(by decide : Nat.Prime 5), h5, hn.2.ne'⟩
   have hs := (simple_of_unique_repeated hn.2.ne' hu).2
   have ep := hs p mp hp2 hp257
   have eqn := hs q mq hq2 hq257
