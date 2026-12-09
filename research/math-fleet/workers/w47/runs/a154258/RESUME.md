@@ -1,5 +1,12 @@
 ## Continuation checkpoint 2026-12-09T08:31:00Z
 
+## Sun bounded-mask native recovery
+
+The full352-module run48306655142 returned eight accepted modules and48 exact approved-axiom reports. Its raw log and diagnostic receipts are preserved at 738dc57d8c8cc5592fd5eb055c1bf352306e8fd4. TenFactorData exceeded the6.8GB interpreter limit before the first bound audit. CanonicalGcdCapture had an unused section instance, repaired without changing its mathematical statement.
+
+Run 48315983534 now checks10 modules and45 audits at exact source 449ba7120012a4c3fa57b78ebc6e46ca87599440. It separates the original table definitions, one-row checking, first64-row checking, and generic singleton-bit interpretation into individual native invocations. Both arrays and both public lookup definitions are checked byte-for-byte against the original table prefix. The full ten-factor endpoint remains pending. The next run also authenticates and exports the previous original raw receipts and compiled checkpoint.
+
+
 ## 2026-12-09T13:12:51Z original E19 Windows UTF-8 retry
 
 E19 run48306829750 completed with an isolated-Python encoding error while streaming Lake's checkmark during import prebuild. All source identities, the exact seven staged module bytes and stage exit0 were verified before that output error. The original stock invocation awaits its native run.
