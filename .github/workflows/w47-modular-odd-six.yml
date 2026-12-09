@@ -1,4 +1,4 @@
-name: Verify corrected six-term residue, rank and exact common-divisor theorems
+name: Verify all 44 six-term residue, rank and common-divisor audits
 on:
   push:
     branches: [verification/w47-modular-odd-six]
@@ -17,7 +17,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 389fd3050daa49b4f5257956dac83dbde970aad6
+          ref: b291e1e600f74312b5d00d52244fe68ebc230a26
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -54,7 +54,7 @@ jobs:
       - name: Check twelve pinned modules and all forty-four axiom reports
         shell: bash
         env:
-          SOURCE_PIN: '389fd3050daa49b4f5257956dac83dbde970aad6'
+          SOURCE_PIN: 'b291e1e600f74312b5d00d52244fe68ebc230a26'
           PYTHONUTF8: 1
         run: |
           set -euo pipefail
