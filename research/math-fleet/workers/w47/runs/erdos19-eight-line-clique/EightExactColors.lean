@@ -59,7 +59,7 @@ theorem no_color_below_star {k : Nat} {t : Entry} (accepted : checked k t=true)
   have inject : Function.Injective (fun x : ↥star => paint (embed x)) := by
     intro x y same
     by_contra diff
-    have ne : embed x ≠ embed y := fun h => diff (Subtype.ext (congrArg Subtype.val h))
+    have ne : embed x ≠ embed y := fun h => diff (Subtype.ext (by simpa only [embed] using congrArg Subtype.val h))
     have zero := legal (embed x) (embed y) ne same
     change (x.val &&& y.val)=0 at zero
     have bits := congrArg (fun m : Nat => m.testBit p) zero

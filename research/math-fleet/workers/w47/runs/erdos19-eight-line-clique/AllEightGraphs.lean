@@ -38,13 +38,13 @@ theorem Setup.sound (t : Setup) (g : ℕ → Bool) (facts : List Literal)
     ∃ w : FirstStep, w.valid=true ∧ Holds g w.required := by
   induction t generalizing facts with
   | leaf w =>
-    change w.valid && w.required.all facts.contains = true at pass
+    change (w.valid && w.required.all facts.contains) = true at pass
     obtain ⟨valid,covered⟩ := Bool.and_eq_true_iff.mp pass
     refine ⟨w,valid,?_⟩
     intro p hp
     exact known p (List.contains_iff_mem.mp (List.all_eq_true.mp covered p hp))
   | fork k no yes ln ly =>
-    change no.check ((k,false)::facts) && yes.check ((k,true)::facts) = true at pass
+    change (no.check ((k,false)::facts) && yes.check ((k,true)::facts)) = true at pass
     obtain ⟨left,right⟩ := Bool.and_eq_true_iff.mp pass
     have append {b : Bool} (value : g k=b) : Holds g ((k,b)::facts) := by
       intro p hp

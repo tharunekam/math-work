@@ -65,13 +65,13 @@ theorem Tree.sound (t : Tree) (g : ℕ → Bool) (facts : List Literal)
     ∃ w : Outcome, w.valid=true ∧ Holds g w.required := by
   induction t generalizing facts with
   | leaf w =>
-    change w.valid && w.required.all facts.contains = true at pass
+    change (w.valid && w.required.all facts.contains) = true at pass
     obtain ⟨valid,covered⟩ := Bool.and_eq_true_iff.mp pass
     refine ⟨w,valid,?_⟩
     intro p hp
     exact known p (List.contains_iff_mem.mp (List.all_eq_true.mp covered p hp))
   | fork i no yes ln ly =>
-    change no.check ((i,false)::facts) && yes.check ((i,true)::facts) = true at pass
+    change (no.check ((i,false)::facts) && yes.check ((i,true)::facts)) = true at pass
     obtain ⟨left,right⟩ := Bool.and_eq_true_iff.mp pass
     cases h : g i with
     | false => exact ln _ left (holds_cons known h)
