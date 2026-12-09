@@ -1,7 +1,6 @@
 """Collect row orders from the original W632 canonicalizer for independent kernel checks."""
 from pathlib import Path
 import argparse,hashlib,json,subprocess,tempfile
-from collections import Counter
 
 def canonicalizer(source):
     origin=source.read_bytes()
@@ -35,19 +34,45 @@ for (let depth=1; depth<=Number(process.argv[2]); depth++) {
 
 def natlist(xs):return '['+','.join(map(str,xs))+']'
 
-def lean_source(depth,model):
-    order=lambda e:'⟨'+str(e[0])+','+natlist(e[1])+'⟩'
-    mod='E19CensusDepth'+str(depth)
-    lines=['import E19LayerWitness','', 'namespace '+mod, 'open E19LayerWitness',
-           'set_option maxRecDepth 80000','set_option maxHeartbeats 0',
-           'def models : List (List Nat) := [', ',\n'.join('  '+natlist(row) for row in model['models']), ']']
-    for idx,(p,edges) in enumerate(model['parents']):
-        lines += ['def edges'+str(idx)+' : List Edge := [',',\n'.join('  '+order(e) for e in edges),']',
-                  'theorem parent'+str(idx)+' : checked '+natlist(p)+' models edges'+str(idx)+' = true := by decide +kernel',
-                  '#print axioms parent'+str(idx)]
-    lines+=['end '+mod,'']
-    return '\n'.join(lines)
-
+def lean_modules(depth, data):
+    prefix = f'E19CensusDepth{depth}'
+    models_name = prefix + 'Models'
+    parents = data['parents']
+    def module(imports, body):
+        return '\n'.join([*('import '+name for name in imports), '', 'namespace '+prefix,
+            'open E19LayerWitness', 'set_option maxRecDepth 80000',
+            'set_option maxHeartbeats 0', *body, 'end '+prefix, ''])
+    yield models_name, module(['E19LayerWitness'], [
+        'def models : List (List Nat) := [',
+        ',\n'.join('  '+natlist(row) for row in data['models']), ']'])
+    names = []
+    for i, (parent, edges) in enumerate(parents):
+        name = f'{prefix}Parent{i}'
+        names.append(name)
+        yield name, module([models_name], [
+            f'def edges{i} : List Edge := [',
+            ',\n'.join('  ⟨'+str(mask)+','+natlist(order)+'⟩' for mask,order in edges), ']',
+            f'theorem parent{i} : checked {natlist(parent)} models edges{i} = true := by decide +kernel',
+            f'#print axioms parent{i}'])
+    remaining = 'true'
+    for i in range(len(parents)-1, -1, -1):
+        remaining = f'(checked {natlist(parents[i][0])} models edges{i} && {remaining})'
+    previous = f'E19CensusDepth{depth-1}'
+    imports = names + ([previous+'Models'] if depth>1 else [])
+    expected = previous+'.models' if depth>1 else '[[]]'
+    yield prefix, module(imports, ['def sources : List (List Nat × List Edge) := [',
+        ',\n'.join(f'  ({natlist(parent)},edges{i})' for i,(parent,_) in enumerate(parents)), ']',
+        f'theorem source_rows : sources.map Prod.fst = {expected} := rfl',
+        'theorem allChecked : sources.all (fun a => checked a.1 models a.2) = true := by',
+        f'  change {remaining} = true',
+        '  simp only ['+', '.join('parent'+str(i) for i in range(len(parents)))+', Bool.true_and]',
+        f'theorem layer_covers (p : List Nat) (hp : p ∈ ({expected} : List (List Nat)))',
+        '    (m : Nat) (hm : m ∈ candidates p) :',
+        '    ∃ rows ∈ models, E19Unordered.Equivalent 12 (m :: p) rows := by',
+        '  rw [← source_rows] at hp',
+        '  obtain ⟨a,member,rfl⟩ := List.mem_map.mp hp',
+        '  exact covers (List.all_eq_true.mp allChecked a member) hm',
+        '#print axioms source_rows', '#print axioms allChecked', '#print axioms layer_covers'])
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('original',type=Path);ap.add_argument('out',type=Path);ap.add_argument('depth',type=int)
@@ -59,4 +84,5 @@ if __name__=='__main__':
         subprocess.run(['node',str(script),str(args.depth),str(args.out.resolve())],check=True)
     for d in range(1,args.depth+1):
         data=json.loads((args.out/f'rank-{d}.json').read_bytes())
-        (args.out/f'E19CensusDepth{d}.lean').write_text(lean_source(d,data))
+        for name, source in lean_modules(d,data):
+            (args.out/(name+'.lean')).write_text(source)

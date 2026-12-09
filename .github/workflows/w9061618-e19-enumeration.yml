@@ -19,12 +19,15 @@ on:
       - research/math-fleet/workers/w9061618/research/E19LayerWitness.lean
       - research/math-fleet/workers/w9061618/research/E19CensusInvariants.lean
       - research/math-fleet/workers/w9061618/research/E19CensusAdvance.lean
+      - research/math-fleet/workers/w9061618/research/make-census-edges.py
+      - research/math-fleet/workers/w9061618/research/check-census-layers.py
+      - research/math-fleet/workers/w9061618/research/w632-original-enumerate.mjs
 permissions:
   contents: read
 jobs:
   kernel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,6 +73,12 @@ jobs:
                   assert 'does not depend on any axioms' in matching[0] or (audit and set(audit[1].split(', '))<=allowed), matching
           PY
           exit "$status"
+      - name: Check all 508 geometric edges and the four exact layer maps
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/math-fleet/workers/w9061618/research/check-census-layers.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -80,5 +89,6 @@ jobs:
             evidence/*.exit
             evidence/*.stdout
             evidence/*.stderr
+            evidence/*.json
             evidence/*.txt
             evidence/*.sha256
