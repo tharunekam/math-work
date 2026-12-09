@@ -11,7 +11,11 @@ import time
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]).resolve()
 EXPECTED = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
-MODULES = ["Catalogue53791Exclusion", "Catalogue53791Physical", "Catalogue53791Witness"]
+MODULES = (
+    ["Catalogue53791Exclusion", "Catalogue53791Physical", "Catalogue53791SuccessorRow"]
+    + [f"Catalogue53791SuccessorRows{i:02d}" for i in range(19)]
+    + ["Catalogue53791SuccessorData", "Catalogue53791Witness"]
+)
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
