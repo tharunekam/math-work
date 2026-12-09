@@ -72,6 +72,28 @@ def read_axioms(output, names):
     return found
 
 
+def stage_source(module, source):
+    """Demote exactly the duplicate section docstring; preserve the immutable input."""
+    original = source.read_bytes()
+    if module != "CoprimeCofactorObstructions":
+        return original, None
+    if hashlib.sha256(original).hexdigest() != "eaf08357468f8dba90150e1961e46b5555eeb84884705a46753e6111baab44ec":
+        raise ValueError("Coprime source changed before duplicate-docstring repair")
+    before = (b"/-!\nFor every dyadic valuation of the repeated-53 exponent, rule out odd\n"
+              b"multiples of arbitrarily large divisors coprime to any given positive integer.\n-/")
+    if original.count(before) != 1 or original.count(b"/-!") != 2:
+        raise ValueError("Expected exactly one duplicate section docstring")
+    derived = original.replace(before, before.replace(b"/-!", b"/-", 1), 1)
+    expected = "ac3e6b59b06365724ef62b96d23e158e3b7e348e8228ae37f454890cf32fd4ee"
+    actual = hashlib.sha256(derived).hexdigest()
+    if actual != expected:
+        raise ValueError("Unexpected derived cofactor source bytes")
+    return derived, {"kind": "duplicate-module-docstring-to-section-comment",
+                     "source_sha256": hashlib.sha256(original).hexdigest(),
+                     "derived_sha256": actual,
+                     "change": "Delete only the ! in the second /-! opening; all declarations and proof tokens unchanged."}
+
+
 def replay(mode):
     if mode not in {"qr", "originals"}:
         raise ValueError("Choose qr or originals")
@@ -81,7 +103,8 @@ def replay(mode):
     output = RESULTS / mode
     output.mkdir()
     record = {"status": "running", "commits": {}, "sources": {}, "commands": [],
-              "objects": {}, "axioms": {}, "run_id": os.environ.get("GITHUB_RUN_ID")}
+              "objects": {}, "axioms": {}, "staged_sources": {}, "derived_repairs": {},
+              "run_id": os.environ.get("GITHUB_RUN_ID")}
 
     def save():
         (output / "receipt.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
@@ -126,8 +149,15 @@ def replay(mode):
                 public = re.findall(r"^(?:theorem|lemma) ([A-Za-z0-9_]+)", source.read_text(encoding="utf-8"), re.M)
                 if sorted(public) != sorted(name.rsplit(".", 1)[-1] for name in NAMES[module]):
                     raise ValueError(f"{module}: audit names do not cover the source declarations {public}")
-            shutil.copyfile(source, stage / (module + ".lean"))
-            shutil.copyfile(source, output / (module + ".lean"))
+            staged_bytes, repair = stage_source(module, source)
+            (stage / (module + ".lean")).write_bytes(staged_bytes)
+            (output / (module + ".lean")).write_bytes(staged_bytes)
+            record["staged_sources"][module] = hashlib.sha256(staged_bytes).hexdigest()
+            if repair:
+                record["derived_repairs"][module] = repair
+                originals = output / "original-sources"
+                originals.mkdir(exist_ok=True)
+                shutil.copyfile(source, originals / (module + ".lean"))
 
         if mode == "originals":
             with (FORMAL / "lakefile.toml").open("a", encoding="utf-8") as config:
@@ -137,6 +167,16 @@ def replay(mode):
                                  'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
             run("stage-canonical", ["lean", "--run", str(CHECKER / "tools/oma_stage.lean"),
                                     str(CHECKER), CANONICAL_MODULE, "--git"], FORMAL)
+            # Retain the exact generated catalogue inputs before the first compilation.
+            record["canonical_sources"] = {}
+            for library in ["OMAStatements", "OMAReductions"]:
+                for generated in sorted((FORMAL / library).rglob("*.lean")):
+                    relative = generated.relative_to(FORMAL)
+                    target = output / "canonical-sources" / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(generated, target)
+                    record["canonical_sources"][str(relative)] = sha(generated)
+            save()
             run("build-canonical", ["lake", "build", CANONICAL_MODULE], FORMAL)
 
         search = run("lean-path", ["lake", "env", sys.executable, "-I", "-c",

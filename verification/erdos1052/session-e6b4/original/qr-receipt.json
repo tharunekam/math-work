@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "commits": {
+    "evidence": "b4da747f4dee42c5c19ed243a965e9aba01185f1",
+    "canonical": "a4e10c75eff962e92a870b2acc40b2b39c11505f",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "sources": {
+    "verification/erdos1052/coprime-cofactors/session-6070/CofactorReciprocityQR.lean": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13"
+  },
+  "commands": [
+    {
+      "label": "git-evidence",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/evidence",
+      "exit": 0,
+      "seconds": 0.011
+    },
+    {
+      "label": "git-canonical",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/checker",
+      "exit": 0,
+      "seconds": 0.013
+    },
+    {
+      "label": "git-formal",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/formal",
+      "exit": 0,
+      "seconds": 0.011
+    },
+    {
+      "label": "git-mathlib",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/formal/.lake/packages/mathlib",
+      "exit": 0,
+      "seconds": 0.008
+    },
+    {
+      "label": "lean-version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/formal",
+      "exit": 0,
+      "seconds": 0.149
+    },
+    {
+      "label": "lean-path",
+      "command": [
+        "lake",
+        "env",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-c",
+        "import os; print(os.environ[\"LEAN_PATH\"])"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/formal",
+      "exit": 0,
+      "seconds": 2.77
+    },
+    {
+      "label": "compile-CofactorReciprocityQR",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CofactorReciprocityQR.olean",
+        "CofactorReciprocityQR.lean"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/stage-qr",
+      "exit": 0,
+      "seconds": 5.989
+    },
+    {
+      "label": "kernel-CofactorReciprocityQR",
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "CofactorReciprocityQR"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/stage-qr",
+      "exit": 0,
+      "seconds": 29.271
+    },
+    {
+      "label": "axioms-CofactorReciprocityQR",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditCofactorReciprocityQR.lean"
+      ],
+      "cwd": "/workspace/scratch/dd202452f937/e6b4/original/stage-qr",
+      "exit": 0,
+      "seconds": 9.315
+    }
+  ],
+  "objects": {
+    "CofactorReciprocityQR": "4fd4f5f1ad3307806acc6ba52c0ce32b384f0d2cc0b09c4f6afcc77cd91462f3"
+  },
+  "axioms": {
+    "CofactorReciprocityQR": {
+      "Level18Uniform.reciprocity_seed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "staged_sources": {
+    "CofactorReciprocityQR": "4ccb1193110dd39db4e5e4e5678d2c70659a777e21e804b325202d74b32d2f13"
+  },
+  "derived_repairs": {},
+  "run_id": null,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}
