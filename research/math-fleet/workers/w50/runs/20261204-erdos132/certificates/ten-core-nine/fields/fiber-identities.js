@@ -92,6 +92,14 @@ function verifyFibers(pattern,rec,cell){
  }
  let omitted=0,tangencies=0,generators=0;
  const n=pins.length;
+ if(n-2*(9-labels.length)<1){
+   const directions=[];
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)directions.push(diff(pins[j],pins[i]));
+   for(let j=0;j<directions.length;j++)for(let i=0;i<j;i++){
+     const [a,b]=directions[i],[c,d]=directions[j],det=sub(mul(a,d),mul(b,c));
+     if(!red(det)&&!isZero(det))throw Error('two distinct bisector directions collided');
+   }
+ }
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
    const v=diff(pins[j],pins[i]),w=diff(pins[k],pins[i]),det=sub(mul(v[0],w[1]),mul(v[1],w[0]));
    if(!red(det)){omitted++;if(!isZero(det))throw Error('noncollinear triangle collapsed');}
@@ -99,7 +107,13 @@ function verifyFibers(pattern,rec,cell){
  for(const bucket of cell.all){
    const pinIndex=cell.pins.findIndex(q=>q[0]===bucket.x[0]&&q[1]===bucket.x[1]);
    const circumstance=bucket.gen.find(g=>g.kind==='center');
-   const fixed=pinIndex>=0?pins[pinIndex]:circumstance?center(circumstance):null;
+   const cross=bucket.gen.find(g=>g.kind==='cross');
+   function intersectBisectors(g){
+     const [a,b]=linear(diff(pins[g.j],pins[g.i])),[c,d]=linear(diff(pins[g.l],pins[g.k]));
+     const h=sub(D[g.j][0],D[g.i][0]),t=sub(D[g.l][0],D[g.k][0]),den=mul(two,sub(mul(a,d),mul(b,c)));
+     return [div(sub(mul(h,d),mul(t,b)),den),div(sub(mul(a,t),mul(c,h)),den)];
+   }
+   const fixed=pinIndex>=0?pins[pinIndex]:circumstance?center(circumstance):cross?intersectBisectors(cross):null;
    const origin=fixed?{center:fixed,step:[zero,zero],H:zero,root:0}:pairInfo(bucket.gen[0]);
    const {center:o,step:s,H,root}=origin;
    for(let i=0;i<2;i++){if(F.add(red(o[i]),F.scale(root,red(s[i])))!==bucket.x[i])throw Error('residue mismatch');}
@@ -117,6 +131,8 @@ function verifyFibers(pattern,rec,cell){
        if(!g.root){tangencies++;if(!isZero(pairInfo(g).H))throw Error('two distinct roots collapsed');}
        if(g.kind==='pair'&&(!spoke(g.i,labels[g.f])||!spoke(g.j,labels[g.g])))throw Error('distinct old-circle lifts collide');
        if(g.kind==='mixed'&&(!spoke(g.k,labels[g.f])||!equalSpokes(g.i,g.j)))throw Error('distinct circle/bisector lifts collide');
+     }else if(g.kind==='cross'){
+       if(!equalSpokes(g.i,g.j)||!equalSpokes(g.k,g.l))throw Error('distinct bisector intersection lifts collide');
      }else if(!equalSpokes(g.i,g.j)||!equalSpokes(g.j,g.k))throw Error('distinct circumcenter lifts collide');
    }
  }
