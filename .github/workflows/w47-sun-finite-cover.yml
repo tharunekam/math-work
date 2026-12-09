@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 2e035f4e3a7882b82dd63dec03d76811981aa09d
+          ref: 0a55a9ce40d9cd972f43ddc17e07394e3375850f
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -40,14 +40,14 @@ jobs:
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, pathlib
           root = pathlib.Path.cwd()
-          rows = [{"name":"FiniteDivisibilityProfiles","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteDivisibilityProfiles.lean","blob":"8bd7c0feb4f87802e7db8facd25f414e9d1a5ebb","audits":11},{"name":"FiniteCoverCertificates","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverCertificates.lean","blob":"342e65d45bd3bf2ce6c295ea5e7fa054fd5a65ee","audits":9},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/generate-cover-certificate.cjs","blob":"fa5f25cfb98d2e7d98efedaffe0517952c29654e"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/verify-ten-mixed-factors.cjs","blob":"596d42dd5e096eccf090537693f95177d687fb0f"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-profiles.json","blob":"4ede81868af0846e0b58479aa10a51c595882a70"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-certificate.json","blob":"696333ca61a5fdc188d21c70a55f8b2a6cbe6185"}]
+          rows = [{"name":"FiniteDivisibilityProfiles","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteDivisibilityProfiles.lean","blob":"e819662ad6999642eda97fb89400d2b1408a06ed","audits":11},{"name":"FiniteCoverCertificates","path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/FiniteCoverCertificates.lean","blob":"6e96433f05f599292582fc165b1f8e2595e786ea","audits":9},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/generate-cover-certificate.cjs","blob":"fa5f25cfb98d2e7d98efedaffe0517952c29654e"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/verify-ten-mixed-factors.cjs","blob":"596d42dd5e096eccf090537693f95177d687fb0f"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-profiles.json","blob":"4ede81868af0846e0b58479aa10a51c595882a70"},{"path":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/ten-factor-certificate.json","blob":"696333ca61a5fdc188d21c70a55f8b2a6cbe6185"}]
           checked = []
           for row in rows:
               data = (root/"proofs"/row["path"]).read_bytes()
               digest = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
               assert digest == row["blob"], row["path"]
               checked.append({"path":row["path"],"git_blob":digest,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
-          (root/"results"/"sources.json").write_text(json.dumps({"source_pin":"2e035f4e3a7882b82dd63dec03d76811981aa09d","checked":checked},indent=2)+"\n")
+          (root/"results"/"sources.json").write_text(json.dumps({"source_pin":"0a55a9ce40d9cd972f43ddc17e07394e3375850f","checked":checked},indent=2)+"\n")
           print("All",len(checked),"exact input blobs verified",flush=True)
           PY
       - name: Rebuild and independently replay all 4297 certificate nodes
@@ -93,7 +93,7 @@ jobs:
           root = pathlib.Path.cwd()
           formal, results = root/"formal", root/"results"
           directories = {"FiniteDivisibilityProfiles":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/","FiniteCoverCertificates":"research/math-fleet/workers/w47/runs/a154258/shift-collisions/minimum-modulus/"}
-          pins = {"FiniteDivisibilityProfiles":"8bd7c0feb4f87802e7db8facd25f414e9d1a5ebb","FiniteCoverCertificates":"342e65d45bd3bf2ce6c295ea5e7fa054fd5a65ee"}
+          pins = {"FiniteDivisibilityProfiles":"e819662ad6999642eda97fb89400d2b1408a06ed","FiniteCoverCertificates":"6e96433f05f599292582fc165b1f8e2595e786ea"}
           version = (results/"lean-version.txt").read_text().strip()
           assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
           expected = {"FiniteDivisibilityProfiles":11,"FiniteCoverCertificates":9}
@@ -115,7 +115,7 @@ jobs:
               audits += [(theorem, "") for theorem in re.findall(r"'([^']+)' does not depend on any axioms",log)]
               valid = run.returncode==0 and len(audits)==expected[name] and not re.search(r"sorryAx|warning:|error:",log)
               valid = valid and all(not items or set(items.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for _,items in audits)
-              report = {"name":name,"source_pin":"2e035f4e3a7882b82dd63dec03d76811981aa09d","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
+              report = {"name":name,"source_pin":"0a55a9ce40d9cd972f43ddc17e07394e3375850f","git_blob":blob,"sha256":hashlib.sha256(data).hexdigest(),"lean":version,"command":cmd,"exit":run.returncode,"valid":valid,"seconds":round(time.monotonic()-start,3),"stdout":log}
               reports.append(report)
               (results/"receipts.json").write_text(json.dumps(reports,indent=2)+"\n")
               print(name,run.returncode,valid,log,flush=True)
