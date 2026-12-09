@@ -5,10 +5,11 @@ on:
     paths: ['.github/workflows/w47-e19-six-typed-stock.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   stock:
     runs-on: macos-26
-    timeout-minutes: 150
+    timeout-minutes: 300
     defaults:
       run:
         shell: bash
@@ -28,7 +29,7 @@ jobs:
           import json, sys, time
           phase=sys.argv[1]
           origin="https://lefttosolve.com"
-          expected={"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"group":"w843","blob":"3818e521f3020643138b22193a0210face07fe30","sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"group":"w843","blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"group":"w843","blob":"0bd838f93913b711aeafb071827763229acdb325","sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"group":"w843","blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"group":"e19","blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055"},"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":{"group":"e19","blob":"2e10189c81e079962a42fb5dcecea3d12d57f379"}}
+          expected={"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean":{"group":"w843","blob":"3818e521f3020643138b22193a0210face07fe30","sha256":"318dd55a4f26543a867b6ddd211ef3dbe6cdb828125736f916f475d73ed719a7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean":{"group":"w843","blob":"1d07b183165b2eea4a24f12d8e2353ec90e48775","sha256":"cd19c35a73646ab9cb8df1ca7107656a09a51c37a1576a35bec501a3f813d7b7"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean":{"group":"w843","blob":"0bd838f93913b711aeafb071827763229acdb325","sha256":"46e8433ff3d1d6460cc740ab56e31e793bb9a3890bc23beb4bac943f592734a8"},"proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean":{"group":"w843","blob":"32548b70f6d43840966d134c91b5f1ae5d2d7e27","sha256":"526e38a3266fa5253bfdbc117401cb16ec8ae1d547143d37415ee58dd6722681"},"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":{"group":"e19","blob":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","sha256":"9f9e2a738fd6ee98cc7cdc66cc986003cec856b2a22f510ba96f1d3d4ae6b055"},"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":{"group":"e19","blob":"2f3f5ef4f903fe1a2d85f8d59972facdcfb6139a","sha256":"642c6ebcd29695ba43c4670922a5c5f79f6771ee3a3d378ef867e40edc467a46"}}
           out=Path("results")/("official-"+phase)
           out.mkdir(parents=True,exist_ok=True)
           def get(name, endpoint):
@@ -75,6 +76,18 @@ jobs:
           notice=json.dumps({"phase":phase,"signed":checked,"pending_excluding_owner":mine["earliest"],"pending_excluding_upstream":upstream["earliest"],
                              "asOf":mine["asOf"]},separators=(",",":"))
           print("::notice title=Official W843 and E19 priority::"+notice.replace("%","%25").replace("\r","%0D").replace("\n","%0A"),flush=True)
+          extra_paths=["proofs/oeis-a059958.R1.H2.R1.H3.lean",
+                       "reductions/oeis-a059958.R1.H2.R1.H3.R1.lean"]
+          extra_params={"view":"earliest","paths":",".join(extra_paths)}
+          extra_reads=[
+              ("wilson-signed","/api/queue?"+urlencode(extra_params)),
+              ("wilson-pending-exclude-tharunekam","/api/pending?"+urlencode(dict(extra_params,by="tharunekam"))),
+              ("wilson-pending-exclude-lefttosolve2","/api/pending?"+urlencode(dict(extra_params,by="lefttosolve2")))]
+          for name, endpoint in extra_reads:
+              try:
+                  get(name,endpoint)
+              except Exception as error:
+                  print("PUBLICATION_READ_FAILURE "+json.dumps({"phase":phase,"name":name,"error":str(error)}),flush=True)
           PY
           python3 -I "$RUNNER_TEMP/read-filing.py" before
       - name: Preserve original source bytes
@@ -180,7 +193,141 @@ jobs:
                   target.parent.mkdir(parents=True,exist_ok=True)
                   target.write_bytes(raw)
           (out/"registered-targets.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
+          (out/"prerequisites.json").write_text(json.dumps(parents,indent=2),encoding="utf-8")
           (out/"files.txt").write_text("\n".join(sources)+"\n",encoding="utf-8",newline="\n")
+          PY
+      - name: Recover the complete previous stock verdicts
+        continue-on-error: true
+        env:
+          ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          """Read every previous E19 stock verdict from the authenticated native artifact."""
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import urllib.error
+          import urllib.request
+          import zipfile
+          
+          artifact_id = 16284405538
+          expected = "41239716e25188e5bfe9c7c4c6fc0b9423c35bcd167ae0fce348577f147b0583"
+          out = Path("results/previous-48244923753")
+          out.mkdir(parents=True, exist_ok=True)
+          headers = {"Authorization": "Bearer " + os.environ["ARTIFACT_READ_TOKEN"],
+                     "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          endpoint = "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/" + str(artifact_id)
+          with urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), timeout=60) as response:
+              metadata_bytes = response.read()
+          metadata = json.loads(metadata_bytes)
+          assert metadata["workflow_run"]["id"] == 48244923753
+          assert metadata["digest"] == "sha256:" + expected
+          (out / "artifact.json").write_bytes(metadata_bytes)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, file, code, message, response_headers, new_url):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          try:
+              with opener.open(urllib.request.Request(endpoint + "/zip", headers=headers), timeout=60) as response:
+                  archive = response.read()
+          except urllib.error.HTTPError as response:
+              if response.code not in (301, 302, 303, 307, 308):
+                  raise
+              with urllib.request.urlopen(response.headers["Location"], timeout=120) as download:
+                  archive = download.read()
+          assert hashlib.sha256(archive).hexdigest() == expected
+          (out / "raw.zip").write_bytes(archive)
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              for name in bundle.namelist():
+                  relative = Path(name)
+                  assert not relative.is_absolute() and ".." not in relative.parts
+                  if name.endswith("/"):
+                      continue
+                  raw = bundle.read(name)
+                  destination = out / relative
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  destination.write_bytes(raw)
+                  if name.endswith((".verdict.json", ".exit", "H1-additional-diagnostics.txt")):
+                      print("E19_PRIOR_FILE " + name + " " + raw.hex(), flush=True)
+          PY
+      - name: Prebuild the exact seven-module registered import chain
+        run: |
+          python3 -I - <<'PY'
+          """Prepare and compile the exact registered E19 import chain."""
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import time
+          
+          canonical = Path("canonical").resolve()
+          formal = Path("formal").resolve()
+          out = Path("results").resolve()
+          out.mkdir(exist_ok=True)
+          entry = "OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1"
+          stager = canonical / "tools/oma_stage.lean"
+          assert hashlib.sha256(stager.read_bytes()).hexdigest() == "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4"
+          sources = json.loads((out / "registered-targets.json").read_bytes())
+          parents = json.loads((out / "prerequisites.json").read_bytes())
+          expected = parents | {path: row[0] for path, row in sources.items()}
+          configuration = formal / "lakefile.toml"
+          text = configuration.read_text(encoding="utf-8")
+          for library in ("OMAReductions", "OMAStatements"):
+              (formal / library).mkdir(exist_ok=True)
+              options = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+              globs = 'globs = ["' + library + '.+"]'
+              if 'name = "' + library + '"' not in text:
+                  text += '\n[[lean_lib]]\nname = "' + library + '"\n' + globs + "\n" + options + "\n"
+              elif globs + "\n" + options not in text:
+                  text = text.replace(globs + "\n", globs + "\n" + options + "\n", 1)
+          configuration.write_text(text, encoding="utf-8")
+          stage_command = ["timeout", "180", "lean", "--run", str(stager), str(canonical), entry, "--git"]
+          stage = subprocess.run(stage_command, cwd=formal, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+          (out / "prebuild-stage.log").write_text(stage.stdout, encoding="utf-8")
+          print(stage.stdout, flush=True)
+          assert stage.returncode == 0, stage.returncode
+          identities = []
+          for path, expected_blob in expected.items():
+              if not path.startswith(("reductions/", "statements/")):
+                  continue
+              raw = (canonical / path).read_bytes()
+              blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert blob == expected_blob, path
+              library, prefix = ("OMAReductions", "R_") if path.startswith("reductions/") else ("OMAStatements", "S_")
+              module = prefix + re.sub(r"[^A-Za-z0-9]", "_", Path(path).stem)
+              generated = formal / library / (module + ".lean")
+              assert generated.read_bytes() == raw, path
+              identities.append({"path": path, "module": library + "." + module,
+                                 "git_blob": blob, "sha256": hashlib.sha256(raw).hexdigest()})
+          assert len(identities) == 7, identities
+          command = ["timeout", "7200", "lake", "build", entry]
+          receipt = {"started_at": datetime.now(timezone.utc).isoformat(), "command": command,
+                     "cwd": str(formal), "source_commit": "9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff",
+                     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                     "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+                     "lean": subprocess.check_output(["lean", "--version"], cwd=formal, text=True).strip(),
+                     "stage_command": stage_command, "stage_exit": stage.returncode, "staged_sources": identities}
+          (out / "prebuild.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          started = time.monotonic()
+          with (out / "prebuild.log").open("w", encoding="utf-8") as stream:
+              process = subprocess.Popen(command, cwd=formal, stdout=subprocess.PIPE,
+                                         stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+              for line in process.stdout:
+                  stream.write(line)
+                  stream.flush()
+                  print(line, end="", flush=True)
+              code = process.wait()
+          receipt.update(exit=code, elapsed_seconds=time.monotonic() - started,
+                         completed_at=datetime.now(timezone.utc).isoformat())
+          (out / "prebuild.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          print("E19_PREBUILD " + json.dumps(receipt, separators=(",", ":")), flush=True)
+          sys.exit(code)
           PY
       - name: Run the unchanged stock checker on the registered reducer and original repaired H1
         run: |
@@ -208,6 +355,9 @@ jobs:
               v = json.loads((root/(name+".verdict.json")).read_bytes())
               print("EXACT_STOCK " + (root/(name+".verdict.json")).read_bytes().hex(),flush=True)
               print(v["file"],v["verdict"],v["target"],v["reason"],flush=True)
+          for path, (_,_,target,theorem) in inputs.items():
+              name = pathlib.Path(path).stem
+              v = json.loads((root/(name+".verdict.json")).read_bytes())
               assert v["ok"] and v["verdict"] == "accepted" and v["errors"] == [],v
               assert (v["file"],v["target"],v["theorem"]) == (path,target,theorem),v
               assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
@@ -227,6 +377,56 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 -I "$RUNNER_TEMP/read-filing.py" after
+      - name: Preserve authenticated compiled checkpoints and all native verdicts
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          """Preserve exact compiled checkpoints and complete E19 stock diagnostics."""
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+          import tarfile
+          
+          formal = Path("formal").resolve()
+          out = Path("results").resolve()
+          out.mkdir(exist_ok=True)
+          files = []
+          for directory in ("OMAReductions", "OMAStatements", ".lake/build"):
+              root = formal / directory
+              if root.exists():
+                  files.extend(path for path in root.rglob("*") if path.is_file() and not path.is_symlink())
+          for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+              path = formal / name
+              if path.exists():
+                  files.append(path)
+          files = sorted(set(files))
+          rows = []
+          archive = out / "compiled-checkpoint.tar.gz"
+          with tarfile.open(archive, "w:gz") as bundle:
+              for path in files:
+                  relative = path.relative_to(formal).as_posix()
+                  with path.open("rb") as stream:
+                      digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                  rows.append({"path": relative, "bytes": path.stat().st_size, "sha256": digest})
+                  bundle.add(path, arcname=relative, recursive=False)
+          with archive.open("rb") as stream:
+              archive_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          manifest = {"created_at": datetime.now(timezone.utc).isoformat(),
+                      "source_commit": "9b361c68cd0fe7c5f2ef1087c6a290a57b9c4bff",
+                      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+                      "lean_archive_sha256": "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d",
+                      "lean": subprocess.check_output(["lean", "--version"], cwd=formal, text=True).strip(),
+                      "archive_sha256": archive_digest,
+                      "archive_bytes": archive.stat().st_size, "files": rows}
+          (out / "compiled-checkpoint.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print("E19_CHECKPOINT " + json.dumps(manifest, separators=(",", ":")), flush=True)
+          for pattern in ("*.verdict.json", "*.exit", "*diagnostics.txt", "prebuild.json"):
+              for path in sorted(out.glob(pattern)):
+                  print("E19_NATIVE_FILE " + path.name + " " + path.read_bytes().hex(), flush=True)
+          PY
       - name: Preserve the two stock verdicts immediately
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
