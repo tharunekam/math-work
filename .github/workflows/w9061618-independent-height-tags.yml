@@ -10,6 +10,11 @@ on:
       - 'research/math-fleet/workers/w9061618/research/E39IndexTwelveDeficit.lean'
       - 'research/math-fleet/workers/w9061618/research/E39UnusedPrimeModuli.lean'
       - 'research/math-fleet/workers/w9061618/research/OctaveVolume.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39FoldedHeightTags.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39AffineTagOptimality.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39TaggedVolumeWindow.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39TagBudgetBarrier.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39OneDigitWindow.lean'
 permissions:
   contents: read
 jobs:
@@ -54,11 +59,11 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/compiler.txt
           (cd formal && lake exe cache get Mathlib.Tactic Mathlib.Analysis.Real.Sqrt Mathlib.NumberTheory.Bertrand Mathlib.NumberTheory.SumPrimeReciprocals Mathlib.Data.Nat.Totient Mathlib.Data.Nat.GCD.BigOperators Mathlib.Topology.Algebra.InfiniteSum.Real)
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Check the six exact sources and retain every declaration audit
+      - name: Check the independent exact sources and retain every declaration audit
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I evidence/research/math-fleet/workers/w9061618/verification/check-constant-octave.py "evidence/$SOURCE" formal stage E39ThreeStrideTags E39UnusedPrimeModuli
+          python3 -I evidence/research/math-fleet/workers/w9061618/verification/check-constant-octave.py "evidence/$SOURCE" formal stage E39AffineTagOptimality E39FoldedHeightTags E39TagBudgetBarrier E39OneDigitWindow E39UnusedPrimeModuli
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
