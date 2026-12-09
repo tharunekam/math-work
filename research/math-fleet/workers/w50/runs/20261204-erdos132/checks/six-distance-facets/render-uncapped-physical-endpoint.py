@@ -8,7 +8,7 @@ import sys
 import tarfile
 from hashlib import sha256
 
-def render(packet,work,receipts):
+def render(packet,work,receipts,unrestricted=False):
     p=packet/"render-capped-eleven.py"
     spec=importlib.util.spec_from_file_location("original_capped",p)
     old=importlib.util.module_from_spec(spec)
@@ -43,6 +43,8 @@ load('render-uncapped-registration-histograms.js')(bank,report,o);console.log(JS
     commands=[("render-uncapped-heavy-links.py",[packet,work/"selected-heavy.json",work]),
               ("render-uncapped-registration-denials.py",[packet,work/"registered-observers.json",work]),
               ("render-uncapped-complete-seven.py",[work])]
+    if unrestricted:
+        commands.append(("render-uncapped-complete-six.py",[work]))
     logs={}
     for name,args in commands:
         logs[name]=command([sys.executable,str(packet/name),*map(str,args)])
@@ -66,7 +68,7 @@ load('render-uncapped-registration-histograms.js')(bank,report,o);console.log(JS
                     raise FileNotFoundError((n,item))
         deps[n]=list(dict.fromkeys(imports))
         for item in deps[n]:visit(item)
-    visit("UncappedSparseSevenComplete")
+    visit("UncappedElevenCanonical" if unrestricted else "UncappedSparseSevenComplete")
     return deps,source,generated
 
 if __name__=="__main__":
