@@ -1,6 +1,7 @@
 import E39WeightedDeletion
 import E39GapDeletion
 import E39SparseCharges
+import E39PrimeWitnesses
 import OctavePrimeHeight
 import CompleteDeletionBound
 
@@ -280,10 +281,27 @@ private theorem prime_products {a b c d : ℕ} (pa : eligible a) (pc : eligible 
   · obtain rfl := (Nat.prime_dvd_prime_iff_eq pa.1 pd.1).mp ad
     exact Or.inr ⟨rfl,Nat.eq_of_mul_eq_mul_left pa.1.pos (eq.trans (Nat.mul_comm _ _))⟩
 
+/-- Collision candidates may be restricted to a list of admissible smaller labels
+at each height. The same divisor-owner argument then covers every actual deletion. -/
+noncomputable def witnessesFrom (small : ℕ → List ℕ) (k s : ℕ) : List Int :=
+  collisionList (lowBlock s) (highBlock k s) (cap k*cap s/lowBlock s) (cap k/highBlock k s)
+    (small s)
+
+noncomputable def tableFrom (small : ℕ → List ℕ) (k s : ℕ) : List ℕ := by
+  classical
+  exact if 257≤k ∧ 257≤s ∧ lowBlock s≤cap k*cap s then
+    divisorOwners (fun p => eligible p ∧ height p=k) (2^(labelBits (k-1))) (witnessesFrom small k s)
+  else []
+
+noncomputable def erasedFrom (small : ℕ → List ℕ) (K : ℕ) : List ℕ :=
+  (List.range (K+1)).flatMap fun k => (List.range (k+1)).flatMap fun s => tableFrom small k s
+
 /-- Each actual discarded prime occurs in the counted table, with the same
 signed integer and the two heights determined by its word collision. -/
-theorem erased_mem {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
-    (bad : coords.discard eligible a) : a ∈ erased K := by
+theorem erasedFrom_mem (small : ℕ → List ℕ)
+    (includePrime : ∀ d, eligible d → d ∈ small (height d))
+    (bounded : ∀ s v, v ∈ small s → v ≤ cap s) {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
+    (bad : coords.discard eligible a) : a ∈ erasedFrom small K := by
   classical
   obtain ⟨b,c,d,pb,pc,pd,ba,dc,eq,nontrivial⟩ := bad
   have qp (j : ℕ) : 0 < coords.q j := (modulus_spec j).1.pos
@@ -325,8 +343,8 @@ theorem erased_mem {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
     exact (Nat.not_lt_of_ge powcap) (Nat.pow_lt_pow_right (by decide : 1<2) h)
   obtain ⟨w,mem,nz,div⟩ := collisionList_covers lo hi
     (coprime_moduli _ independent _ _) (coprime_moduli _ independent _ _) pa.1.pos bd ac pr low high lp0 hp0
-    mab mac (oneThrough (cap s)) (oneThrough_mem.mpr ⟨pd.1.pos,ud⟩)
-  have mag := collisionList_magnitude (fun v hv => (oneThrough_mem.mp hv).2) mem
+    mab mac (small s) (by change d ∈ small (height b); rw [sh]; exact includePrime d pd)
+  have mag := collisionList_magnitude (bounded s) mem
   have sep : 2*(cap k*cap s) < 2^(labelBits (k-1))*2^(labelBits (k-1)) :=
     by
       have bound := square_separation hk hs overlap
@@ -334,14 +352,52 @@ theorem erased_mem {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
       change 2*(2^(labelBits k)*2^(labelBits s)) < _
       rw [show 2*(2^(labelBits k)*2^(labelBits s))=2^(1+(labelBits k+labelBits s)) by simp [Nat.pow_add]]
       exact Nat.pow_lt_pow_right (by decide : 1<2) (by omega)
-  have hit : a∈table k s := by
-    rw [table,if_pos (show 257≤k ∧ 257≤s ∧ lowBlock s≤cap k*cap s from ⟨hk,hs,fits⟩)]
+  have hit : a∈tableFrom small k s := by
+    rw [tableFrom,if_pos (show 257≤k ∧ 257≤s ∧ lowBlock s≤cap k*cap s from ⟨hk,hs,fits⟩)]
     exact divisorOwners_mem
       (fun p q (hp : eligible p ∧ height p=k) (hq : eligible q ∧ height q=k) neq =>
         (Nat.coprime_primes hp.1.1 hq.1.1).mpr neq)
       ⟨pa,rfl⟩ (previous pa) div mem nz (mag.trans_lt sep)
   exact List.mem_flatMap.mpr ⟨k,List.mem_range.mpr (by omega), List.mem_flatMap.mpr
     ⟨s,List.mem_range.mpr (by omega),hit⟩⟩
+
+theorem erased_mem {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
+    (bad : coords.discard eligible a) : a ∈ erased K := by
+  have cover := erasedFrom_mem (fun s => oneThrough (cap s))
+    (fun d hd => oneThrough_mem.mpr ⟨hd.1.pos,height_cap d⟩)
+    (fun _ _ hv => (oneThrough_mem.mp hv).2) pa size bad
+  simpa only [erasedFrom,tableFrom,witnessesFrom,erased,table,witnesses] using cover
+
+noncomputable def primeWindow (s : ℕ) : List ℕ :=
+  PrimeWindow.labels (labelBits (s-1)) (cap s)
+
+/-- Every discarded prime label appears in a table enumerating only the primes
+from the actual smaller-height window. -/
+theorem prime_window_erased_mem {a K : ℕ} (pa : eligible a) (size : height a ≤ K)
+    (bad : coords.discard eligible a) : a ∈ erasedFrom primeWindow K := by
+  apply erasedFrom_mem primeWindow _ _ pa size bad
+  · intro d hd
+    exact PrimeWindow.mem_labels.mpr ⟨hd.1,previous hd,height_cap d⟩
+  · intro s v hv
+    exact (PrimeWindow.mem_labels.mp hv).2.2
+
+/-- The smaller prime's previous label length multiplies the exact table count,
+on every pair of heights, with the complete common volume retained. -/
+theorem prime_window_row_budget {k s : ℕ} (sk : s ≤ k) :
+    (tableFrom primeWindow k s).length*2^(volume k)*labelBits (s-1) ≤
+        8*2^(2*(labelBits k+labelBits s)) := by
+  classical
+  by_cases active : 257≤k ∧ 257≤s ∧ lowBlock s≤cap k*cap s
+  · rw [tableFrom,if_pos active,divisorOwners_length]
+    have raw := PrimeWindow.collision_charge (lowBlock s) (highBlock k s) (cap k) (cap s)
+      (labelBits (s-1))
+    have scaled := Nat.mul_le_mul_right (labelBits (s-1)) (Nat.mul_le_mul_left
+      (witnessesFrom primeWindow k s).length ((mass_floor k).trans (modulus_volume sk)))
+    calc
+      _ ≤ (witnessesFrom primeWindow k s).length*(lowBlock s*highBlock k s)*labelBits (s-1) := scaled
+      _ ≤ 8*((cap k*cap k)*(cap s*cap s)) := raw
+      _ = _ := by simp only [Nat.two_mul,Nat.pow_add,cap]; ring
+  · simp [tableFrom,active]
 
 end DenseSidon.MixedRadix.OctaveVolume
 
@@ -353,3 +409,6 @@ end DenseSidon.MixedRadix.OctaveVolume
 
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_gap96
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_two_height
+#print axioms DenseSidon.MixedRadix.OctaveVolume.erasedFrom_mem
+#print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_erased_mem
+#print axioms DenseSidon.MixedRadix.OctaveVolume.prime_window_row_budget

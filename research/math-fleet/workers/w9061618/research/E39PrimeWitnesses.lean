@@ -32,7 +32,7 @@ theorem count (bits top : ℕ) :
     _ = (2^bits)^ps.card := pow_mul _ _ _
     _ ≤ primorial top := lower.trans upper
     _ ≤ 4^top := primorial_le_four_pow top
-    _ = 2^(2*top) := by simp only [pow_mul]; rfl
+    _ = 2^(2*top) := (pow_mul (2 : ℕ) 2 top).symm
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp powers
 
 noncomputable def labels (bits top : ℕ) : List ℕ := (candidates bits top).toList
