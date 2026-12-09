@@ -1,5 +1,6 @@
 import CoreFourSupportedObserver
 import CoreFourUnorderedPairs
+import PhysicalCatalogueTransport
 
 namespace Erdos132.CoreFourSupportedPair
 
@@ -40,6 +41,24 @@ private theorem generic_pair (a b : Fin 6) (rank : Fin 7) :
     joinedTwo (generic a) (generic b) rank =
       Erdos132.CoreFourGenericPairCover.joinedLabel a b rank := rfl
 
+theorem contains_observers {ambient : Finset Plane}
+    (left right : Fin 6 → Fin 7) (rank : Fin 7)
+    (actual : Erdos132.PhysicalCatalogueTransport.Contains ambient (joinedTwo left right rank)) :
+    Erdos132.PhysicalCatalogueTransport.Contains ambient (joined left) ∧
+      Erdos132.PhysicalCatalogueTransport.Contains ambient (joined right) := by
+  obtain ⟨p, x, injective, distinct, inside, measured⟩ := actual
+  constructor
+  · refine ⟨p ∘ first, x, injective.comp first.injective, distinct,
+      (fun i => inside (first i)), ?_⟩
+    intro i j ordered
+    have edge := measured (first i) (first j) (first_order i j ordered)
+    simpa only [first_matches left right rank i j ordered] using edge
+  · refine ⟨p ∘ second, x, injective.comp second.injective, distinct,
+      (fun i => inside (second i)), ?_⟩
+    intro i j ordered
+    have edge := measured (second i) (second j) (second_order i j ordered)
+    simpa only [second_matches left right rank i j ordered] using edge
+
 /-- Two supported physical observers are impossible when every seven-site
 deletion set of the eight sites has seven ordinary distances. -/
 theorem excludes (left right : Fin 6 → Fin 7) (rank : Fin 7)
@@ -70,4 +89,5 @@ theorem excludes (left right : Fin 6 → Fin 7) (rank : Fin 7)
 
 end Erdos132.CoreFourSupportedPair
 
+#print axioms Erdos132.CoreFourSupportedPair.contains_observers
 #print axioms Erdos132.CoreFourSupportedPair.excludes
