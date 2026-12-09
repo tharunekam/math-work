@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T12:55:00Z",
+  "reviewer": "native_transfer",
+  "status": "PHYSICAL_WRAPPER_SOURCE_REVIEW_PASSED_NATIVE_PENDING",
+  "sources": [
+    {
+      "path": "geometry/nineteen-nine/CoreFourSupportedPair.lean",
+      "blob": "38e28881a8841214dd08bee3ff73f9c8f0a3c4e1",
+      "bytes": 3367
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourUnorderedPairs.lean",
+      "blob": "6f253ec8d9d3591c7c55f5e3ba83c5f3c7494507",
+      "bytes": 2663
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourSupportedObserver.lean",
+      "blob": "2df35822c6457320f00506e364e291f8a38cbe72",
+      "bytes": 982
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourObserverRows.lean",
+      "blob": "b0c158934961af994b7a5d584063248ab3d6db94",
+      "bytes": 43276
+    },
+    {
+      "path": "geometry/nineteen-nine/CoreFourSupport.lean",
+      "blob": "8664001dada0cb94e7c844d411b7207418983590",
+      "bytes": 30262
+    }
+  ],
+  "reused_pair_cover": {
+    "blob": "dbdfa032fd2f14c8efee84683b07a6705d21f43b",
+    "source": "geometry/nineteen-nine/CoreFourGenericPairCover.lean"
+  },
+  "finite_audit": {
+    "generic_core_definitions_identical": true,
+    "generic_profile_definitions_identical": true,
+    "word_matches": 7056,
+    "swapped_edge_identities": 14112,
+    "deletion_palette_invariances": 252,
+    "words_full_after_every_deletion": 52
+  },
+  "review": [
+    "The first and second embeddings retain the six core sites and select exactly one of the two observers. They are injective and preserve the upper-triangular order used by measured.",
+    "Both restricted realizations preserve the same injective physical palette. Their edge equalities specialize joinedTwo to joined without adding a geometric assumption.",
+    "CoreFourSupportedObserver transports each supported profile through the finite entry cover and its realization, producing one of the six generic profiles.",
+    "The generic core and profile arrays agree exactly with CoreFourGenericPairCover. Substitution therefore gives its full two-observer coloring.",
+    "The unordered wrapper handles both orders using the observer-swap embedding. Every directed edge and the seven-color condition after each deletion were checked over all 252 choices.",
+    "IndexedPalette.after_deletion transfers the stated ordinary-distance lower bounds on the actual seven-site deletion sets to the finite color premise before the existing pair contradiction is applied."
+  ],
+  "exact_scope": {
+    "sites": 8,
+    "palette_size": 7,
+    "ordinary_distance_lower_bound_after_each_deletion": 7,
+    "local_support_membership_required_for_both_observers": true,
+    "external_fresh_color_hypothesis": false
+  },
+  "remaining_verification": "Stock Lean elaboration, finite kernel reductions and axiom reports are pending."
+}
