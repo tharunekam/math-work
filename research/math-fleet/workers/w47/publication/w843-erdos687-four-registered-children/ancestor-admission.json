@@ -1,0 +1,75 @@
+{
+  "canonical": "21653f2f1590315550ff67fe0644a255996734e4",
+  "local": "b85d7d35dd58a8df16170f1380e62cdaaa203361",
+  "classifier": {
+    "script": "research/math-fleet/workers/w9061618/publication/registry-audit/classify-publication.py",
+    "source": "131378cdb5770a49e0529b8846000ad387d28687",
+    "summary": "Separate worker classification adds a hold for any ancestor proof independently of exact-node status."
+  },
+  "ancestor": {
+    "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.lean",
+    "blob": "5d745d837c0d809e1826950a2e82c662915d2936",
+    "statement": "Eventually for every n there is a prime p>n with (p-n)^3≤n^2."
+  },
+  "child_reduction": {
+    "path": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+    "blob": "6ccecd1c61a7917f93f97794e4f4a866e74cff6b",
+    "strictly_stronger_exponent": "5/8<2/3"
+  },
+  "site_policy": {
+    "source": "lib/submitcore.ts",
+    "lines": [
+      561,
+      592
+    ],
+    "check": "mainHints looks up the exact path of each proposed file."
+  },
+  "pr_policy": {
+    "source": "tools/batch_check.sh",
+    "lines": [
+      116,
+      136
+    ],
+    "check": "existing proof replacement is checked at the exact submitted path"
+  },
+  "upstream_cli": {
+    "source": "tools/oma.sh",
+    "function": "check_upstream_submission",
+    "check": "current exact prerequisite plus exact submitted file"
+  },
+  "ordinary_publisher": {
+    "source": "tools/oma_publish.py",
+    "lines": [
+      720,
+      723,
+      2189,
+      2202
+    ],
+    "check": "fresh signed/public priority, exact path, and exact direct prerequisite"
+  },
+  "recovery_lane": {
+    "source": "tools/oma_publish.py",
+    "lines": [
+      1865,
+      1884,
+      1939,
+      1945
+    ],
+    "scope": "Only the explicitly bound dependency-retries.json plan checks transitive ancestor proofs. None of these four paths occurs in that plan."
+  },
+  "plan_files": [
+    {
+      "path": "verification/oma-publication/dependency-retries.json",
+      "includes_w843_child": false
+    },
+    {
+      "path": "verification/oma-publication/batch-holds.json",
+      "includes_w843_child": false
+    },
+    {
+      "path": "verification/oma-publication/verified-fork.json",
+      "includes_w843_child": false
+    }
+  ],
+  "decision": "The separate historical classifier is evidence of the weaker solved ancestor. It does not govern ordinary initial signed admission of these four exact children. Fresh all-author signed/public priority, current canonical bytes, and the original publisher's stock recheck still apply."
+}
