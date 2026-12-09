@@ -1,0 +1,65 @@
+name: Verify bounded A325480 inherited tables
+on:
+  push:
+    branches: [verification/oeis-a325480-bounded-inherited-d20f94]
+    paths:
+      - .github/workflows/a325480-bounded-inherited-d20f94.yml
+      - research/oeis-a325480/inherited-tables-d20f94/bounded/**
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - name: Read the bounded replay sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/oeis-a325480/inherited-tables-d20f94
+          path: driver
+      - name: Read the original arithmetic and proof archive
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6b74b5e3c7c09f3e1ca641043cdd518eb33cb97a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+            /research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+          path: original
+      - name: Install the authenticated Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          pkg=lean-4.33.1-linux_aarch64
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+      - name: Compare all sources, compile the proof and replay each object
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C original rev-parse HEAD)" = 6b74b5e3c7c09f3e1ca641043cdd518eb33cb97a
+          archive=original/research/math-fleet/workers/w9061626/experiments/cofactor-oracle/oracle-family-checkpoint.tar.gz
+          words=original/research/math-fleet/workers/w9061626/experiments/coset-words/word-certificate-checkpoint.tar.gz
+          python3 -I driver/research/oeis-a325480/inherited-tables-d20f94/bounded/verify.py "$archive" "$words" "$GITHUB_WORKSPACE/result"
+      - name: Retain proof objects, permanent module receipts and compiler logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a325480-bounded-inherited-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/objects/receipt.json
+            result/objects/*.log
+            result/objects/*.olean
+            result/generated/split-plan.json
+          if-no-files-found: warn
+          retention-days: 30
