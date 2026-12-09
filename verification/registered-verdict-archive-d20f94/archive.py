@@ -53,6 +53,11 @@ def audit(artifact, case, group, spec):
             require("parent " + spec["base"] + "\n" in commit, "Unexpected canonical parent")
             binding = json.loads(read(z, "checked-inputs.json"))
             require(binding[case["path"]]["git_blob"] == blob, "Incorrect proof binding")
+            if "input_blobs" in spec:
+                for path, expected in spec["input_blobs"].items():
+                    require(binding[path]["git_blob"] == expected, f"Unexpected input blob for {path}")
+                require(read(z, "tree-delta.txt") == f"A\t{case['path']}\n".encode(), "Unexpected fork delta")
+                require(int(read(z, "prerequisite-exit-code.txt")) == 0, "Registered prerequisite did not build")
         code = int(read(z, "check.exit" if scalar else "stock-exit-code.txt").strip())
         raw_verdict = read(z, "verdict.json")
         v = json.loads(raw_verdict)
@@ -77,6 +82,8 @@ def audit(artifact, case, group, spec):
                        path=case["path"], source_blob=blob, source_sha256=sha(source),
                        artifact_id=artifact["id"], archive_sha256=sha(raw), verdict_sha256=sha(raw_verdict),
                        verdict=verdict, checker_exit=code, printed_axioms=axes)
+        if "job" in spec:
+            receipt.update(job=spec["job"], run_attempt=spec["attempt"])
         return receipt, raw_verdict
 
 def main():
@@ -84,13 +91,20 @@ def main():
     spec = CASES[group]
     run = json.loads(api(f"actions/runs/{spec['run']}"))
     require(run["head_sha"] == spec["worker"] and run["repository"]["full_name"] == REPO, "Unexpected run")
+    if "job" in spec:
+        require(run.get("run_attempt") == spec["attempt"] and run.get("event") == "push", "Unexpected run attempt or event")
+        job = json.loads(api(f"actions/jobs/{spec['job']}"))
+        require((job["id"], job["run_id"], job["run_attempt"], job["head_sha"]) ==
+                (spec["job"], spec["run"], spec["attempt"], spec["worker"]), "Wrong hosted job")
+        require(job["name"] == "stock" and job["labels"] == ["ubuntu-24.04"] and
+                job["status"] == "completed", "Hosted stock job has not completed on its pinned runner")
     arts = json.loads(api(f"actions/runs/{spec['run']}/artifacts?per_page=100"))["artifacts"]
     inspect = sys.argv[2:] == ["--inspect"]
     rows = []
     incomplete = []
     for case in spec["cases"]:
         prefix = "registered11-d20f94-" + case["key"] if group == "r11" else spec.get("artifact_prefix", "a239207-h1-lexical")
-        name = f"{prefix}-{spec['run']}-{run['run_attempt']}"
+        name = spec.get("artifact_name", f"{prefix}-{spec['run']}-{run['run_attempt']}")
         matches = [a for a in arts if a["name"] == name and not a["expired"]]
         if not matches:
             print(f"{case['key']}: verdict artifact unavailable", flush=True)
