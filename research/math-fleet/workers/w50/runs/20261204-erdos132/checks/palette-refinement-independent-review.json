@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T13:13:41Z",
+  "status": "SOURCE_REVIEW_PASSED_NATIVE_PENDING",
+  "reviewer": "native_transfer",
+  "source": {
+    "commit": "b2ab7d9e95652589f410adc971c21f7270cc2371",
+    "path": "finite/PaletteRefinement.lean",
+    "blob": "d17124e81fa5fb82107ef6d9fe0e2f0c2e68f626"
+  },
+  "exports": [
+    "Erdos132.PaletteRefinement.exists_embedding",
+    "Erdos132.PaletteRefinement.reindex"
+  ],
+  "review": [
+    "The prescribed color map is defined on exactly the off-diagonal colors used by the source. Both palettes measure those edges, so every prescribed value has a representative in the target palette.",
+    "Injectivity of the source palette proves injectivity of the prescribed map. Injectivity of the target palette converts equality of measured values to equality of target color labels.",
+    "The used-image finset has the same cardinality as the used source colors. The size bound gives enough elements in its complement to extend to an injection on all source colors.",
+    "The complement construction separates the inside and outside ranges. Its two internal injectivity arguments and both mixed cases preserve the prescribed values.",
+    "The resulting site map is definitionally the identity. Every off-diagonal edge belongs to the used-color set, so agreement of the extended map supplies the embedding equation.",
+    "The equal-size site embedding is promoted to a permutation using finite injectivity. Applying its inverse at both endpoints gives the stated target-order reindexing.",
+    "The construction also covers empty used-color sets and zero-size palettes when the stated input data exists."
+  ],
+  "pinned_mathlib": {
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "apis": [
+      {
+        "path": "Mathlib/Data/Fintype/Card.lean",
+        "blob": "882bcfa5829eca220faf26d0bee76bf2f055558f",
+        "declarations": [
+          "Finset.card_univ_sdiff",
+          "Fintype.card_coe",
+          "Finite.surjective_of_injective"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Fintype/EquivFin.lean",
+        "blob": "da18f6fa261c2e24e13d49375d83e60de6a25705",
+        "declarations": [
+          "Finset.equivFin"
+        ]
+      }
+    ]
+  },
+  "local_dependencies": [
+    {
+      "module": "PatternRestriction",
+      "blob": "d6694676f429410b374bea40809198f63d64875c"
+    },
+    {
+      "module": "PatternSoundness",
+      "blob": "6517f828cc30445a337da841d90d8853a0870be7"
+    }
+  ],
+  "finite_model_audit": {
+    "sizes": "All zero through seven with sourceSize at most targetSize",
+    "partialEmbeddings": 201516,
+    "prescribedAgreementChecks": 949632,
+    "bySizes": [
+      {
+        "sourceSize": 0,
+        "targetSize": 0,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 1,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 2,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 3,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 4,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 5,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 6,
+        "cases": 1
+      },
+      {
+        "sourceSize": 0,
+        "targetSize": 7,
+        "cases": 1
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 1,
+        "cases": 2
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 2,
+        "cases": 3
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 3,
+        "cases": 4
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 4,
+        "cases": 5
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 5,
+        "cases": 6
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 6,
+        "cases": 7
+      },
+      {
+        "sourceSize": 1,
+        "targetSize": 7,
+        "cases": 8
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 2,
+        "cases": 7
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 3,
+        "cases": 13
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 4,
+        "cases": 21
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 5,
+        "cases": 31
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 6,
+        "cases": 43
+      },
+      {
+        "sourceSize": 2,
+        "targetSize": 7,
+        "cases": 57
+      },
+      {
+        "sourceSize": 3,
+        "targetSize": 3,
+        "cases": 34
+      },
+      {
+        "sourceSize": 3,
+        "targetSize": 4,
+        "cases": 73
+      },
+      {
+        "sourceSize": 3,
+        "targetSize": 5,
+        "cases": 136
+      },
+      {
+        "sourceSize": 3,
+        "targetSize": 6,
+        "cases": 229
+      },
+      {
+        "sourceSize": 3,
+        "targetSize": 7,
+        "cases": 358
+      },
+      {
+        "sourceSize": 4,
+        "targetSize": 4,
+        "cases": 209
+      },
+      {
+        "sourceSize": 4,
+        "targetSize": 5,
+        "cases": 501
+      },
+      {
+        "sourceSize": 4,
+        "targetSize": 6,
+        "cases": 1045
+      },
+      {
+        "sourceSize": 4,
+        "targetSize": 7,
+        "cases": 1961
+      },
+      {
+        "sourceSize": 5,
+        "targetSize": 5,
+        "cases": 1546
+      },
+      {
+        "sourceSize": 5,
+        "targetSize": 6,
+        "cases": 4051
+      },
+      {
+        "sourceSize": 5,
+        "targetSize": 7,
+        "cases": 9276
+      },
+      {
+        "sourceSize": 6,
+        "targetSize": 6,
+        "cases": 13327
+      },
+      {
+        "sourceSize": 6,
+        "targetSize": 7,
+        "cases": 37633
+      },
+      {
+        "sourceSize": 7,
+        "targetSize": 7,
+        "cases": 130922
+      }
+    ],
+    "sitePermutations": 5914,
+    "inverseEdgeChecks": 236008,
+    "reproducer_commit": "ed63a25235bf773ccd9747d6b1cafbbd6a6b0bde",
+    "reproducer": "checks/audit-palette-refinement-models.cjs",
+    "scope": "Exhaustive finite models of the complement and inverse-endpoint constructions through size seven."
+  },
+  "native_status": "PENDING",
+  "remaining": "Native Lean elaboration and the two complete axiom reports."
+}
