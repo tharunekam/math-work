@@ -65,7 +65,7 @@ theorem observer_realizes {A} (q : Chart A) {w : Nat} (given : Form q w) (a b c 
     intro i j eq
     let i' : Fin 10:=⟨i.val,i.isLt.trans_le bound⟩
     let j' : Fin 10:=⟨j.val,j.isLt.trans_le bound⟩
-    have hit : i'=j' := chooseTen_injective a b c distinct (a:=i') (b:=j') eq
+    have hit : i'=j' := chooseTen_injective a b c distinct (show chooseTen a b c i'.val=chooseTen a b c j'.val from eq)
     exact Fin.ext (congrArg Fin.val hit)
   refine ⟨fun i=>q.site (p i),q.squared,q.squared_injective,q.squared_nonzero,?_⟩
   intro i j lt
