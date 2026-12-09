@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic
 
 /-! A cyclic edge coloring used by completed pencils of three-point lines. -/
 namespace E19RoundRobin
