@@ -1,4 +1,5 @@
-import SixPrimeRank
+import FibonacciZeroRank
+import SixStepPolynomial
 
 namespace A154258.MaximumCommonPrime
 
