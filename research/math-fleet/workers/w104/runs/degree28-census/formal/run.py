@@ -64,7 +64,8 @@ def report(good):
     (out/"ground28-verdict.json").write_text(json.dumps(dict(accepted=good,source_commit=os.environ.get("GITHUB_SHA","local"),
         lean=version,ground_negative=743,ground_surviving=13,ground_residues=16383,prerequisites=sorted(inherited),reports=reports),indent=2)+"\n")
 small=check("Degree28Four")
-lower=materialize("FleetResearch.W23.A401119.ModEightExhaustion") and check("Degree28NamedLower")
+# Use the isolated, previously checked H3 helper prefix; no old parent imports.
+lower=check("Degree28NamedLower")
 foundation=check("Ground14Data")
 part_ok=False
 if foundation:
