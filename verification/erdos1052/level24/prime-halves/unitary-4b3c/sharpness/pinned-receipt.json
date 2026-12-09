@@ -1,0 +1,117 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": {
+    "PrimeHalfSharpness.lean": "1cbd4ef11004d7a02e5cd66a8973adc5314c06dc52b366b65f2b05c0722ab716",
+    "Repeated41Tail1913Lucas.lean": "4688c28986636338094cdda3eb7e5b7cc75cbbbde923dba554222187ab2094a6",
+    "Repeated41Tail1913Certificates.lean": "2bba2de3d93d6e409f85d612d78b1087e7659ea6289bcd4be5e6c5b133e3b872",
+    "Level24PrimeHalves.lean": "9a2cdb02445fe26fdda49a29d6eb10dcf4c6ebf1cc8a85488f9e0cbd0897b602",
+    "Level24SeedArithmetic.lean": "2319b358a691a19440f44aceadc2a19e051b7ce7897208a80da670327afdd0f4",
+    "ModThreeElementary.lean": "eb4a08d47e97498f6726e837793c13b218a223ce31e019ad64a069b37629bec9",
+    "verify.py": "15d7deb19b082ef7b532d53e152911cdabd5cf3dae909a01a89faf91748c0bd0",
+    "certificate.json": "9a1aa7167f9e0c1f20aafc63e3e36280f6d44696ab245f24d2996c96467101a1"
+  },
+  "dependency_commit": "4c5401c9da49c39b7f96b7aef27f2158f5634795",
+  "dependency_git_blobs": {
+    "Repeated41Tail1913Lucas.lean": "fac479d40aaa230a44cae7d2e5bbc50ca1127bb0",
+    "Repeated41Tail1913Certificates.lean": "d5a35f9aa92953f303e8bcad140e91edae166cba"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "Repeated41Tail1913Lucas.olean",
+        "Repeated41Tail1913Lucas.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "Repeated41Tail1913Certificates.olean",
+        "Repeated41Tail1913Certificates.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41Tail1913Lucas"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41Tail1913Certificates"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "build/PrimeHalfSharpness.olean",
+        "PrimeHalfSharpness.lean"
+      ],
+      "exit": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "PrimeHalfSharpness"
+      ],
+      "exit": 0,
+      "combined_output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "build/Audit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'PrimeHalfSharpness.example1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeHalfSharpness.example2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeHalfSharpness.repeated53_example2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeHalfSharpness.exact_binary_example2' depends on axioms: [propext]\n'PrimeHalfSharpness.stride_example1' depends on axioms: [propext]\n'PrimeHalfSharpness.stride_example2' depends on axioms: [propext]\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-I",
+        "verify.py"
+      ],
+      "exit": 0,
+      "stdout": "seed=3739616239807365121; v2(seed-1)=25; eighth half=14607875936747521\nminimum closed multiple=18420905616733996360583592601923557771315555555702211619885652622136634100497274351619118793174461904708353665981344170380953498574428179794955796631122781489467708728514506769908592720; distinct support size=23\nodd part outside 53 is squarefree: False\nseed=12731456747521; v2(seed-1)=11; eighth half=49732252921\nminimum closed multiple=299440540280565997704645697525084573277572823774830781644871144582737507362409614520574053340941051770442048884135509880; distinct support size=20\nodd part outside 53 is squarefree: True\nunique-53 multiple with v2 = 2 modulo 4: 126962789078959983026769775750635859069690877280528251417425365303080703121661676556723398616559005950667428726873456189120\n"
+    }
+  ],
+  "olean_sha256": "c766d9d6312e24f0d5ba58aa593276dd7871d5d042d0a56b6c18b3c6e57e34fc",
+  "olean_bytes": 710792,
+  "audited_axioms": {
+    "PrimeHalfSharpness.example1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeHalfSharpness.example2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeHalfSharpness.repeated53_example2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeHalfSharpness.exact_binary_example2": [
+      "propext"
+    ],
+    "PrimeHalfSharpness.stride_example1": [
+      "propext"
+    ],
+    "PrimeHalfSharpness.stride_example2": [
+      "propext"
+    ]
+  }
+}
