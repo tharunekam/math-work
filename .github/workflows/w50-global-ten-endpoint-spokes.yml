@@ -29,7 +29,8 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/output"
           cd research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine
           for i in $ORBITS; do
-            node primary-ten-global-replay.cjs "$i" "$GITHUB_WORKSPACE/output/$i.json"
+            node primary-ten-global-replay.cjs "$i" "$GITHUB_WORKSPACE/output/geometric-$i.json" geometric
+            node primary-ten-global-replay.cjs "$i" "$GITHUB_WORKSPACE/output/relaxed-$i.json"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
