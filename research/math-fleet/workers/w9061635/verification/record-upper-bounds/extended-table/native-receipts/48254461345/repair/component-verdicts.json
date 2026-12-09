@@ -331,5 +331,46 @@
     "actual_axiom_reports": 0,
     "axioms": [],
     "object_sha256": null
+  },
+  "PrefixClassCoverage": {
+    "status": "blocked",
+    "dependencies": [
+      "PrunedPrefixLists",
+      "PrimePrefixCompletion"
+    ]
+  },
+  "FlexiblePrefixClassCoverage": {
+    "status": "blocked",
+    "dependencies": [
+      "PrunedPrefixLists",
+      "FlexiblePrefixCompletion"
+    ]
+  },
+  "PrefixPilotCore": {
+    "status": "passed",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M6500",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/PrefixPilotCore.olean",
+      "PrefixPilotCore.lean"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "math_work_source": "644e83e4a19150c27b5838294d09ab6bb9675648",
+    "upstream": "5dd3ddc5d07e16f5da412025f7bc98e0783e2500",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "d7fe7f856110440e5aba921257e5fe5d5067b1d7aa9589e4985e79aaedadd43c",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seconds": 0.905,
+    "expected_axiom_reports": 0,
+    "actual_axiom_reports": 0,
+    "axioms": [],
+    "object_sha256": "0f9c335d0f6c4a4dced1bed0e285236ad5d4272748f5629286b78f3ead547662"
   }
 }
