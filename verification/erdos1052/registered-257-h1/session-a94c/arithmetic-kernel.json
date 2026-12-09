@@ -1,0 +1,32 @@
+{
+  "session": "sess-20261209-0334-a94c",
+  "registered_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "platform": "x86_64-linux",
+  "modules": [
+    {
+      "source": "lemmas/CofactorArithmetic.lean",
+      "sha256": "6d0013d4489214767a26334d1d5c1797083fb193f3991c460d8037243c9b78e7",
+      "olean_sha256": "40e134dfb8d5e96c88ea62f8e94d817f6f0f835f0e0571ae75c7101bfb82b5ae",
+      "compile": "lean -j1 -M512 -o CofactorArithmetic.olean CofactorArithmetic.lean",
+      "compile_exit": 0,
+      "compiler_stdout": "'Level19Numerics.residue' depends on axioms: [propext]\n'Level19Numerics.half_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "kernel": "leanchecker -v CofactorArithmetic",
+      "kernel_exit": 0,
+      "kernel_stdout": "replaying CofactorArithmetic\n"
+    },
+    {
+      "source": "lemmas/Level19SmallFactors.lean",
+      "sha256": "6c8f496bbec7527f41988f9a0d336a02f5211192803fba26ea56653c0070c8dd",
+      "olean_sha256": "b35571649b103abb8eba0488be76133d88d7ff5113af603fa3b8ad7debb2890f",
+      "compile": "lean -j1 -M550 -DwarningAsError=true -o Level19SmallFactors.olean Level19SmallFactors.lean",
+      "compile_exit": 0,
+      "compiler_stdout": "'Level19Numerics.exclude_first_256' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "kernel": "leanchecker -v Level19SmallFactors",
+      "kernel_exit": 0,
+      "kernel_stdout": "replaying Level19SmallFactors\n"
+    }
+  ],
+  "meaning": "The remainder of 257^(2^19) modulo 196 is 193. A standalone kernel proof excludes all 256 progression candidates k*2^20+1 for 1 <= k <= 256 as divisors. The larger C++ enumeration is a separate calculation."
+}
