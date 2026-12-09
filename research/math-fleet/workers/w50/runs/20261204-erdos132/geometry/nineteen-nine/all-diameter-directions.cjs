@@ -27,6 +27,6 @@ function allDiameterDirections(n,edges,K=9){
    }
   }return {ok:true,changed};
  }
- step.rowCount=rows.length;return step;
+ step.rowCount=rows.length;step.forms=rows;return step;
 }
 module.exports={allDiameterDirections};
