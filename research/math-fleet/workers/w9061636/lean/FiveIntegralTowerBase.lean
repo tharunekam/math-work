@@ -89,6 +89,8 @@ theorem base_sqrt_neg_one : ∃i:ℤ_[5],i^2= -1 ∧ (5:ℤ_[5])∣i-2 := by
   rw [hu] at hs
   exact ⟨2+5*s,by linear_combination 5*hs,⟨s,by ring⟩⟩
 
+#print axioms conjugation_twice
+#print axioms base_sqrt_neg_one
 end
 end IntegralTower
 end BealCM.FiveFibre
