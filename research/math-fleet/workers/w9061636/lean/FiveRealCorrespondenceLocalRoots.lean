@@ -47,8 +47,9 @@ theorem scaled_polynomial_reduction (red : R →+* k)
         ((X - C (2 * red s)) * (X + C (2 * red s))) := by
   have five : (5 : k[X]) = 0 := CharP.cast_eq_zero k[X] 5
   simp only [scaledCorrespondencePolynomial, Polynomial.map_add, Polynomial.map_mul,
-    Polynomial.map_pow, map_X, map_C, map_add, map_sub, map_mul, map_pow,
-    map_ofNat, uniformizer, parameter, root]
+    Polynomial.map_pow, map_X, map_C]
+  simp only [_root_.map_add, _root_.map_sub, _root_.map_mul, _root_.map_pow,
+    _root_.map_ofNat, uniformizer, parameter, root]
   norm_num
   linear_combination 4 * (C (red s)) ^ 4 * five
 
