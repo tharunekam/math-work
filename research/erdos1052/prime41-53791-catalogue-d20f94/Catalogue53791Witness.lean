@@ -332,36 +332,38 @@ private theorem row_sound {ps : List Nat} {r : SuccessorRow} (h : validB ps r = 
   obtain ⟨bound,mem⟩ := child
   exact ⟨(of_decide_eq_true bound).1,(of_decide_eq_true bound).2,List.contains_iff_mem.mp mem⟩
 
-private def verified (ps : List Nat) : Bool :=
-  (ps.all (fun p => baseline.contains p || rows.any (fun r => r.p == p))) &&
-  rows.all (fun r => !ps.contains r.p || validB ps r)
+private theorem candidates_eq : candidates = baseline ++ rows.map SuccessorRow.p := by
+  decide +kernel
 
-private theorem local_law {ps : List Nat} (h : verified ps = true)
-    (prime : ∀ p ∈ ps, NoProperDivisor p) : SuccessorLaw (fun p => p ∈ ps) := by
+private theorem required_eq :
+    required = rows.flatMap (fun r => r.children.map (fun q => (r.p, q))) := by
+  decide +kernel
+
+private theorem rows_valid : rows.all (validB candidates) = true := by decide +kernel
+
+private theorem local_law {ps : List Nat} (subset : ps ⊆ candidates)
+    (children : ∀ r ∈ rows, r.p ∈ ps → ∀ q ∈ r.children, q ∈ candidates → q ∈ ps)
+    (prime : ∀ p ∈ candidates, NoProperDivisor p) : SuccessorLaw (fun p => p ∈ ps) := by
   intro p hp _
-  unfold verified at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨coverage, legality⟩ := h
-  have found := List.all_eq_true.mp coverage p hp
-  simp only [Bool.or_eq_true] at found
-  rcases found with hb | hr
-  · exact Or.inl (List.contains_iff_mem.mp hb)
-  · obtain ⟨r,hr',same⟩ := List.any_eq_true.mp hr
-    have eq : r.p = p := beq_iff_eq.mp same
-    subst p
-    have hv := List.all_eq_true.mp legality r hr'
-    have v : validB ps r = true := by simpa [hp] using hv
-    obtain ⟨sz,apos,sort,sub,eq⟩ := row_sound v
-    exact Or.inr ⟨sz,prime r.p hp,r.a,r.b,r.children,apos,sort,sub,eq⟩
-
-private theorem all_checked : verified candidates = true := by decide +kernel
-private theorem kept_checked : verified kept = true := by decide +kernel
+  have hfull := subset hp
+  rw [candidates_eq] at hfull
+  rcases List.mem_append.mp hfull with hb | hr
+  · exact Or.inl hb
+  · obtain ⟨r,hr',rfl⟩ := List.mem_map.mp hr
+    obtain ⟨sz,apos,sort,sub,eq⟩ := row_sound (List.all_eq_true.mp rows_valid r hr')
+    refine Or.inr ⟨sz,prime r.p (subset hp),r.a,r.b,r.children,apos,sort,?_,eq⟩
+    intro q hq
+    exact ⟨(sub q hq).1,(sub q hq).2.1,children r hr' hp q hq (sub q hq).2.2⟩
 
 theorem both_successor_witnesses_of_prime
     (prime : ∀ p ∈ candidates, NoProperDivisor p) :
     SuccessorLaw (fun p => p ∈ candidates) ∧ SuccessorLaw (fun p => p ∈ kept) := by
-  refine ⟨local_law all_checked prime, local_law kept_checked ?_⟩
-  exact fun p hp => prime p (List.mem_filter.mp hp).1
+  refine ⟨local_law (fun _ hp => hp) (fun _ _ _ _ _ hq => hq) prime, ?_⟩
+  apply local_law (fun _ hp => (List.mem_filter.mp hp).1) _ prime
+  intro r hr hp q hq _
+  apply retained_follows r.p q _ hp
+  rw [required_eq]
+  exact List.mem_flatMap.mpr ⟨r, hr, List.mem_map.mpr ⟨q, hq, rfl⟩⟩
 
 #print axioms both_successor_witnesses_of_prime
 end Erdos1052.Catalogue53791
