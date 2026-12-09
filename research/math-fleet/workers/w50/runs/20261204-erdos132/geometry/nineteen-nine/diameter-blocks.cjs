@@ -49,6 +49,7 @@ function graphOrbits(n,K=9,E=11){
 }
 
 function coverAtMost(edges,k){
+ if(k<0)return false;
  if(!edges.length)return true;
  if(!k)return false;
  return edges[0].some(v=>coverAtMost(edges.filter(e=>!e.includes(v)),k-1));
