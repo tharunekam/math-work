@@ -21,13 +21,13 @@ theorem no_witness {base star : List Nat} (site : Nat→Plane) (value : Nat→�
     simp only [Bool.and_eq_true,decide_eq_true_eq] at flag
     have bounds : [w.left,w.right,w.a,w.b,w.c].all (fun x=>decide (x<7))=true := by tauto
     have distinct : [w.left,w.right,w.a,w.b,w.c].Nodup := by tauto
-    have matches : [w.a,w.b,w.c].all (fun x=>decide (edge base star w.left x=h ∧
+    have edge_matches : [w.a,w.b,w.c].all (fun x=>decide (edge base star w.left x=h ∧
         edge base star w.right x=h))=true := by tauto
     have small {i} (hi : i∈[w.left,w.right,w.a,w.b,w.c]) : i<7 :=
       of_decide_eq_true (List.all_eq_true.mp bounds i hi)
     have lab {i} (hi : i∈[w.a,w.b,w.c]) :
         edge base star w.left i=h ∧ edge base star w.right i=h :=
-      of_decide_eq_true (List.all_eq_true.mp matches i hi)
+      of_decide_eq_true (List.all_eq_true.mp edge_matches i hi)
     have l:=small (i:=w.left) (by simp)
     have r:=small (i:=w.right) (by simp)
     have a:=small (i:=w.a) (by simp)
