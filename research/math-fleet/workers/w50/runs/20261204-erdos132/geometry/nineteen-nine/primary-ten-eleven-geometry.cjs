@@ -8,6 +8,7 @@ const {directionSystem}=require('./diameter-direction-chords.cjs');
 const {convexLengthCones}=require('./convex-length-cones.cjs');
 const {arbitraryPriority}=require('./primary-diameter-shell.cjs');
 const {trapezoidProducts}=require('./trapezoid-products.cjs');
+const {repeatedRank}=require('./repeated-boundary-rank.cjs');
 
 function board(n,i){
  if(n!==10&&n!==11)throw Error('ten or eleven endpoints required');
@@ -31,6 +32,7 @@ function board(n,i){
  };
  const angles=directionSystem(n,D,9),cones=convexLengthCones(n,9,n===10,mateGaps),order=arbitraryPriority(n,D);
  const products=trapezoidProducts(n,D,9);
+ const boundary=Array.from({length:n},(_,a)=>idx[a][(a+1)%n]);
  const baseForms=cones.ordinary.length;
  function withSignature(signature){
   if(n!==10)throw Error('contact labels use ten-site indexing');
@@ -65,6 +67,13 @@ function board(n,i){
    if(p.changed){seed=r.domains;continue;}
    const t=products.test(r.domains);if(!t.ok)return t;
    if(t.changed){seed=r.domains;continue;}
+   if(n===11||i===198){
+    const oldChords=r.domains.filter(mask=>mask===128).length;
+    const minimum=(n===11?12:11)-oldChords;
+    const repeats=repeatedRank(r.domains,boundary,minimum);
+    if(!repeats.ok)return repeats;
+    if(repeats.changed){seed=r.domains;continue;}
+   }
    const a=angles.test(r.domains);if(!a.ok)return a;
    const c=cones.run(r.domains);if(!c.ok)return c;
    return r;
