@@ -4,7 +4,7 @@ const {absoluteQuartets}=require('../../certificates/seventeen-diameter-graphs/v
 const {angleTest}=require('../../certificates/seventeen-diameter-graphs/convex-angle-order.js');
 function pairs(m){const e=[];for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)e.push([a,b]);return e;}
 function pop(n){let k=0;for(;n;n&=n-1)k++;return k;}
-function diameterGraphs(m){
+function diameterGraphs(m,minimumCover=6){
  const e=pairs(m),id=Array.from({length:m},()=>[]);e.forEach(([a,b],i)=>id[a][b]=id[b][a]=i);
  const end=e.map(([a,b])=>1<<a|1<<b),all=(1<<m)-1,adj=e.map(([a,b],i)=>e.map(([c,d],j)=>(end[i]&end[j])!==0 || ((a<c && c<b) !== (a<d && d<b))));
  const maps=[];for(let k=0;k<m;k++)for(const sign of [1,-1])maps.push(e.map(([a,b])=>id[(k+sign*a+m)%m][(k+sign*b+m)%m]));
@@ -13,7 +13,7 @@ function diameterGraphs(m){
  function visit(vertices,allowed){
   if(vertices===all){const key=graph.join(',');if(!seen.has(key)){
    const orbit=maps.map(t=>graph.map(i=>t[i]).sort((a,b)=>a-b));for(const q of orbit)seen.add(q.join(','));
-   const c=cover(graph);if(c>=6)records.push({w:graph.slice(),cover:c});
+   const c=cover(graph);if(c>=minimumCover)records.push({w:graph.slice(),cover:c});
   }}
   if(allowed.reduce((u,i)=>u|end[i],vertices)!==all)return;
   for(let j=0;j<allowed.length;j++){const i=allowed[j];graph.push(i);visit(vertices|end[i],allowed.slice(j+1).filter(k=>adj[i][k]));graph.pop();}
@@ -24,7 +24,7 @@ function makeGrade(m,bits,limit){
  const ed=pairs(m),sub=[];for(let t=0;t<1<<m;t++)if(pop(t)===8)sub.push(ed.flatMap(([a,b],j)=>((t>>a)&(t>>b)&1)?[j]:[]));
  // Every eight chosen endpoints require seven different distances in this branch.
  function subpalette(ds){for(const which of sub){let have=0;for(const i of which)have|=ds[i];if(have!==191)return 'eight-six';}return null;}
- const C={11:11,12:13,13:16}[m];if(!(m*m*49>(C+1)*484))throw Error('perimeter inequality');
+ const C={9:7,10:9,11:11,12:13,13:16}[m];if(!(m*m*49>(C+1)*484))throw Error('perimeter inequality');
  const charge=testPrincipal(perimeter(C)),angles=angleTest(m,5),pc=new Map(),cache=new Map();
  const base=congruentFrames(bits?ordinal(bits,96,radial):radial,5),check=(m,ds,f,g)=>mixed(m,ds,f,charge,g);
  return g=>{const seed=g.seed?g.seed.slice():ed.map(()=>63);g.w.forEach(i=>seed[i]=128);
@@ -35,5 +35,5 @@ function makeGrade(m,bits,limit){
  };
 }
 module.exports={diameterGraphs,makeGrade};
-if(require.main===module){const m=Number(process.argv[2]),budget=Number(process.argv[3]||65),C={11:11,12:13,13:16}[m];const rows=diameterGraphs(m),grade=makeGrade(m,process.argv.includes("--no-quartet")?null:absoluteQuartets([C])[0].bits,budget);
+if(require.main===module){const m=Number(process.argv[2]),budget=Number(process.argv[3]||65),C={9:7,10:9,11:11,12:13,13:16}[m];const rows=diameterGraphs(m),grade=makeGrade(m,process.argv.includes("--no-quartet")?null:absoluteQuartets([C])[0].bits,budget);
  for(const g of rows)console.log(JSON.stringify({m,...g,...grade(g)}));}
