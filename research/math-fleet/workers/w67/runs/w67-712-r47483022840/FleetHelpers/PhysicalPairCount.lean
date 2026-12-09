@@ -114,6 +114,7 @@ theorem pairEncode_injective (f : V → W) (J : Finset (W × W))
   subst U
   rfl
 
+omit [Fintype V] in
 theorem pairFamily_card (f : V → W) (J : Finset (W × W))
     (P Q : W × W → Finset (Finset V))
     (distinct : ∀ p ∈ J, p.1 ≠ p.2)
