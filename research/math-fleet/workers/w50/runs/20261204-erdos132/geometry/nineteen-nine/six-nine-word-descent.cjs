@@ -19,6 +19,13 @@ function gradeBlocks(parts,first,last,known=[]){
 }
 module.exports={gradeBlocks};
 if(require.main===module){const fs=require('node:fs'),path=require('node:path'),[first,last]=process.argv.slice(2).map(Number),parts=[];
-  for(let i=first;i<last;i+=50)parts.push(JSON.parse(fs.readFileSync(path.join(__dirname,'six-nine-fields',i+'.json'),'utf8')));
+  for(let i=first;i<last;i+=50){
+    const file=path.join(__dirname,'six-nine-fields',i+'.json');
+    if(fs.existsSync(file))parts.push(JSON.parse(fs.readFileSync(file,'utf8')));
+    else {
+      const batch=JSON.parse(fs.readFileSync(path.join(__dirname,'six-nine-batches',(200*Math.floor(i/200))+'.json'),'utf8'));
+      const p=batch.parts.find(q=>q.first===i);if(!p)throw Error('missing batched source '+i);parts.push(p);
+    }
+  }
   console.log(JSON.stringify(gradeBlocks(parts,first,last)));
 }
