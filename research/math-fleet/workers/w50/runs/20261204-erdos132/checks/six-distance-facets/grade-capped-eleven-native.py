@@ -11,7 +11,7 @@ import json,os,re,shutil,subprocess,sys,time,zipfile
 
 project,work,receipt,canonical=map(lambda p:Path(p).resolve(),sys.argv[1:5])
 stage=sys.argv[5];shard=int(sys.argv[6]) if len(sys.argv)>6 else 0
-assert stage in {"basis","root","final"} and 0<=shard<3
+assert stage in {"basis","root","final","uncapped_chart","uncapped_full"} and 0<=shard<3
 packet=Path(__file__).resolve().parent
 run=packet.parents[1];name_repo="tharunekam/math-work"
 for d in (work,receipt,receipt/"objects",receipt/"logs"):d.mkdir(exist_ok=True,parents=True)
@@ -44,11 +44,15 @@ assert upstream=="dbd51d6176978b2a6a89be618e5deb0843295f57"
 assert sh((fixed/"S_erdos_132.olean").read_bytes())=="4fa760fc73cd06526adfc2413e99a54fb118d65573103aa8f4b50ffa314e48dc"
 
 import importlib.util
-spec=importlib.util.spec_from_file_location("capped_eleven_render",packet/"render-capped-eleven.py")
+unrestricted=stage.startswith("uncapped_")
+render_script="render-uncapped-physical-endpoint.py" if unrestricted else "render-capped-eleven.py"
+spec=importlib.util.spec_from_file_location("eleven_render",packet/render_script)
 renderer=importlib.util.module_from_spec(spec);spec.loader.exec_module(renderer)
-deps,source,generated=renderer.render(packet,work,receipt)
+deps,source,generated=renderer.render(packet,work,receipt,unrestricted=True) if unrestricted else renderer.render(packet,work,receipt)
 allmods=set(deps)
-if stage=="final":targets=["CappedElevenRigidity"]
+if stage=="uncapped_chart":targets=["UncappedSparseSixCanonical","UncappedElevenResolveAnchors","UncappedCompleteSixR108"]
+elif stage=="uncapped_full":targets=["UncappedElevenCanonical"]
+elif stage=="final":targets=["CappedElevenRigidity"]
 elif stage=="basis":
     targets=["NoSparseSevenPhysical","NoSparseSixPhysical","CanonicalElevenRegular","DirectPhysicalAllNeg","SevenDirectPhysicalNeg"]
     targets+=sorted(n for n in allmods if re.fullmatch(r"SixPinDenied(?:Lower|Upper|Direct)\d+|SevenExtraDeny(?:Lower|Upper)\d+",n))
@@ -77,15 +81,17 @@ def grade_log(n,raw,log):
     text=log.decode("utf8",errors="replace").replace("\r\n","\n")
     want={line.split()[2] for line in raw.decode().splitlines() if line.startswith("#print axioms ")}
     audit=parsed_axes(text)
-    assert want<=audit.keys() and all(set(a)<=allowed for a in audit.values()),(n,want-set(audit),audit)
+    assert all(any(v==q or v.endswith("."+q) for v in audit) for q in want) and all(set(a)<=allowed for a in audit.values()),(n,want-set(audit),audit)
     assert "sorryAx" not in text and "declaration uses" not in text,n
-    if n in {"NoSparseSevenPhysical","NoSparseSixPhysical","CappedElevenRigidity"}:assert "warning:" not in text,n
+    if (unrestricted and n.startswith("Uncapped")) or n in {"NoSparseSevenPhysical","NoSparseSixPhysical","CappedElevenRigidity"}:assert "warning:" not in text,n
     return audit
 def api(url):
     out=subprocess.run(["gh","api","repos/"+name_repo+"/"+url],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if out.returncode:raise RuntimeError(out.stderr.decode(errors="replace")[-1000:])
     return json.loads(out.stdout)
 donors=json.loads(committed(packet/"capped-eleven-native-donors.json"))
+if unrestricted:
+    donors.update(json.loads(committed(packet/"uncapped-eleven-donors.json")))
 same_run=int(os.environ.get("GITHUB_RUN_ID","0"))
 def refresh():
     requested={int(k):v for k,v in donors.items()}
@@ -101,7 +107,7 @@ def refresh():
             aid=entry["id"]
             if entry.get("expired") or aid in done_artifacts:continue
             done_artifacts.add(aid)
-            if rid==same_run and not entry["name"].startswith("w50-capped-eleven-"):continue
+            if rid==same_run and not entry["name"].startswith(("w50-capped-eleven-","w50-uncapped-eleven-")):continue
             # A native receipt, its original sources, a specific object, and the
             # actual command output must all be present in the same download.
             tmp=work/(f"artifact-{aid}.zip")
@@ -120,6 +126,7 @@ def refresh():
                         report=json.loads(z.read(rec))
                         tool=str(report.get("compiler",report.get("lean",report.get("lean_version",""))))
                         if compiler not in tool:continue
+                        if unrestricted and (report.get("formal")!=formal or report.get("mathlib")!=mathlib):continue
                         reprs=report.get("modules",{})
                         if not isinstance(reprs,dict):continue
                         for n,item in reprs.items():
@@ -146,7 +153,7 @@ def refresh():
                                 (loc/(n+".log")).write_bytes(stdout)
                                 found[n]={"source":source[n],"object":expect,"loghash":loghash,"axioms":ax,
                                     "where":loc,"run":rid,"artifact":aid,"command":item.get("cmd",item.get("command")),
-                                    "imports":item.get("import_objects")}
+                                    "imports":item.get("import_objects",item.get("imports"))}
                                 break
                 summary["artifacts"][str(aid)]={"run":rid,"head":commit,"sha256":digest,"modules":len(found)}
                 # Unchanged original import closures can be inherited from
