@@ -321,11 +321,15 @@ private def validB (ps : List Nat) (r : SuccessorRow) : Bool :=
   r.children.all (fun q => decide (1303 ≤ q ∧ q < r.p) && ps.contains q)
 
 private theorem row_sound {ps : List Nat} {r : SuccessorRow} (h : validB ps r = true) : valid ps r := by
-  obtain ⟨static, children⟩ := Bool.and_eq_true.mp h
+  unfold validB at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨static, children⟩ := h
   obtain ⟨size, a, sorted, product⟩ := of_decide_eq_true static
   refine ⟨size,a,sorted,?_,product⟩
   intro q hq
-  obtain ⟨bound,mem⟩ := Bool.and_eq_true.mp (List.all_eq_true.mp children q hq)
+  have child := List.all_eq_true.mp children q hq
+  simp only [Bool.and_eq_true] at child
+  obtain ⟨bound,mem⟩ := child
   exact ⟨(of_decide_eq_true bound).1,(of_decide_eq_true bound).2,List.contains_iff_mem.mp mem⟩
 
 private def verified (ps : List Nat) : Bool :=
@@ -335,8 +339,12 @@ private def verified (ps : List Nat) : Bool :=
 private theorem local_law {ps : List Nat} (h : verified ps = true)
     (prime : ∀ p ∈ ps, NoProperDivisor p) : SuccessorLaw (fun p => p ∈ ps) := by
   intro p hp _
-  obtain ⟨coverage, legality⟩ := Bool.and_eq_true.mp h
-  rcases Bool.or_eq_true.mp (List.all_eq_true.mp coverage p hp) with hb | hr
+  unfold verified at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨coverage, legality⟩ := h
+  have found := List.all_eq_true.mp coverage p hp
+  simp only [Bool.or_eq_true] at found
+  rcases found with hb | hr
   · exact Or.inl (List.contains_iff_mem.mp hb)
   · obtain ⟨r,hr',same⟩ := List.any_eq_true.mp hr
     have eq : r.p = p := beq_iff_eq.mp same
