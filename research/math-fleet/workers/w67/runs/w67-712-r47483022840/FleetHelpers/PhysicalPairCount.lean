@@ -14,7 +14,8 @@ open Finset FleetHelpers.Blowup
 
 variable {V W : Type*} [Fintype V] [DecidableEq V] [DecidableEq W]
 
-/-- Recover a full fibre from the union of that fibre and its complement. -/
+/- Recover a full fibre from the union of that fibre and its complement. -/
+omit [Fintype V] in
 theorem recover_union_fibre (f : V → W) (i : W) (A T : Finset V)
     (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x ≠ i) :
     (A ∪ T).filter (fun x => f x = i) = A := by
@@ -29,7 +30,8 @@ theorem recover_union_fibre (f : V → W) (i : W) (A T : Finset V)
   · intro hx
     exact mem_filter.mpr ⟨mem_union.mpr (Or.inl hx), ha x hx⟩
 
-/-- Recover the two colours without a choice of orientation. -/
+/- Recover the two colours without a choice of orientation. -/
+omit [Fintype V] in
 theorem image_two_fibres (f : V → W) {i j : W} {A T : Finset V}
     (ha : ∀ x ∈ A, f x = i) (ht : ∀ x ∈ T, f x = j)
     (na : A.Nonempty) (nt : T.Nonempty) :
