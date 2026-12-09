@@ -35,7 +35,7 @@ theorem two_remainder_test {p a d r s : Nat} (ha : 0<a) (hd : 0<d)
     have coeff : m=5*w := by dsimp [m,w]; ring
     rw [identity,coeff]
     nlinarith only [ww,aw]
-  have equal_small {x y : Nat} (h : Nat.ModEq m x y) (hx : x<m) (hy : y<m) : x=y := by
+  have equal_small {x y : Nat} (h : Nat.ModEq m x y) (hx : x < m) (hy : y < m) : x=y := by
     change x%m=y%m at h
     simpa only [Nat.mod_eq_of_lt hx,Nat.mod_eq_of_lt hy] using h
   constructor
@@ -47,10 +47,10 @@ theorem two_remainder_test {p a d r s : Nat} (ha : 0<a) (hd : 0<d)
     have gs : Nat.ModEq m g s := by
       apply cancel_unit inverse
       simpa only [Nat.mul_comm g r, Nat.mul_comm s r] using rg.trans inverse.symm
-    by_cases small : f<m
+    by_cases small : f < m
     · have eqn := equal_small rf small r_small
       exact Or.inl (eqn ▸ (show f ∣ n from ⟨g,productEq⟩))
-    · have smaller : g<m := by
+    · have smaller : g < m := by
         by_contra! large
         have bound := Nat.mul_le_mul (Nat.le_of_not_gt small) large
         omega

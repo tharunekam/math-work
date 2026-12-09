@@ -60,7 +60,7 @@ private theorem prime_mem_of_dvd_prod {q : Nat} (hq : q.Prime) (xs : List Nat)
 private def row (p w s : Nat) : Bool :=
   let m := 5*w
   let r := (m-p%m)%m
-  decide (r<m ∧ s<m ∧ m ∣ p+r ∧ Nat.ModEq m (r*s) 1) &&
+  decide (r < m ∧ s < m ∧ m ∣ p+r ∧ Nat.ModEq m (r*s) 1) &&
     (List.range (w+1)).all (fun a =>
       if 0<a ∧ a ∣ w then
         decide (¬r ∣ 5*a*w+1 ∧ ¬s ∣ 5*a*w+1)
@@ -83,7 +83,7 @@ private theorem certificate_sound {p a d f : Nat} {inverses : Array Nat}
     omega
   have checked := List.all_eq_true.mp yes (w-1) (List.mem_range.mpr index)
   rw [show w-1+1=w by omega] at checked
-  change (decide (r<m ∧ s<m ∧ m ∣ p+r ∧ Nat.ModEq m (r*s) 1) &&
+  change (decide (r < m ∧ s < m ∧ m ∣ p+r ∧ Nat.ModEq m (r*s) 1) &&
     (List.range (w+1)).all (fun a => if 0<a ∧ a ∣ w then
       decide (¬r ∣ 5*a*w+1 ∧ ¬s ∣ 5*a*w+1) else true)) = true at checked
   obtain ⟨header,records⟩ := Bool.and_eq_true.mp checked
