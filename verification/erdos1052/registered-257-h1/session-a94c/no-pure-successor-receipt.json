@@ -1,0 +1,65 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H1",
+  "scope": "No divisor r > 1 of the level-19 odd cofactor congruent to 1 modulo 2^20 has r+1 = 2*257^s for any natural s. A second declaration applies directly to divisors of twice the cofactor. The registered H1 remains open.",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/workspace/scratch/05b17b982b75/research257",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/05b17b982b75/research257",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "path_prefix": "/workspace/scratch/05b17b982b75/verify-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin",
+  "source_imports": [
+    "Init"
+  ],
+  "compiler": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--root=.",
+      "-o",
+      "NoPureSuccessor.olean",
+      "NoPureSuccessor.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 19.051
+  },
+  "axiom_audit": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout": "'Repeated257.NoPureSuccessor.root_successor_not_pure' depends on axioms: [propext, Quot.sound]\n'Repeated257.NoPureSuccessor.cofactor_successor_not_pure' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "elapsed_seconds": 12.016,
+    "stdin": "import NoPureSuccessor\n#print axioms Repeated257.NoPureSuccessor.root_successor_not_pure\n#print axioms Repeated257.NoPureSuccessor.cofactor_successor_not_pure\n"
+  },
+  "standalone_kernel_replay": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "NoPureSuccessor"
+    ],
+    "exit_code": 0,
+    "stdout": "replaying NoPureSuccessor\n",
+    "stderr": "",
+    "elapsed_seconds": 8.981
+  },
+  "verified_utc": "2026-12-09T04:31:33+00:00",
+  "files": {
+    "NoPureSuccessor.lean": {
+      "bytes": 6298,
+      "sha256": "892059028ac45c1af1a316ec83e54b93c0d1512095786cb59614b47d401268ed"
+    },
+    "NoPureSuccessor.olean": {
+      "bytes": 307008,
+      "sha256": "4edfe65ae058f13d5351d64efa34248984449478b7f6356d3fc1308766ffe474"
+    }
+  }
+}
