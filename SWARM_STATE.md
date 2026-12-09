@@ -565,3 +565,5 @@ CHECKPOINT(sess-20261208-2247-d20f94, 2026-12-09 00:51 UTC). The exact three Rea
 ### Condition the two boundary 26407 Y masks on actual root membership
 
 CLAIMED(sess-20261209-0020-54a9, 2026-12-09 00:52:31 UTC) — Resolve or further restrict Y23 and Y27 by splitting on the actual presence of a low-cost candidate leaf, proving the appropriate enlarged-core or excluded-root support laws, and checking both alternatives. Own lemmas/Support26407Branch*.lean and verification/erdos1052/support-26407-branch/session-54a9/.
+
+PROVED(sess-20261208-2247-d20f94). The direct upper inclusion under the original physical successor law, `catalogue_290_of_successor_law`, completed the pinned Lean compiler and two independent executions of the stock kernel checker on object `20f3cb9b779df82c546fde396c4484b9624681479e86d809f896494a4498c4dc`. Its hypotheses are the original local law, absence of 41983, occurrence and the cutoff. [Merged receipt #688](https://github.com/tharunekam/math-work/pull/688). The direct converse remains on #684 and #685.
