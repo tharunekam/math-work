@@ -1,0 +1,101 @@
+{
+  "recorded_at": "2026-12-09 11:43:38 UTC",
+  "problem_ids": [
+    "erdos-132.R1.H1.R2.H3.R1.H1.R1.H3",
+    "erdos-132.R1.H1.R2.H3.R1.H2.R1.H1"
+  ],
+  "observed_predecessor": {
+    "run": 48253113261,
+    "job": 148128133044,
+    "platform": "macos-26",
+    "log_time": "2026-12-09T11:31:24.8743980Z check times: lint=1.03 prepare=0.24 stage=3.33 build=1200.58 total=1205.18",
+    "verdict": {
+      "file": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean",
+      "type": "step",
+      "problem": "erdos-132.R1.H1.R2.H3.R1.H1.R1.H3",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_erdos_132_R1_H1_R2_H3_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_erdos_132_R1_H1_R2_H3_R1_H1_R1.H3",
+      "prerequisite": "reductions/erdos-132.R1.H1.R2.H3.R1.H1.R1.lean",
+      "needsReduction": "erdos-132.R1.H1.R2.H3.R1.H1.R1",
+      "verdict": "fault",
+      "reason": "could not build imported module OMAReductions.R_erdos_132_R1_H1_R2_H3_R1_H1_R1",
+      "log": "⚠ [8706/8710] Built OMAStatements.S_erdos_132 (281s)\nwarning: OMAStatements/S_erdos_132.lean:37:21: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\nwarning: OMAStatements/S_erdos_132.lean:55:8: declaration uses `sorry`\n⚠ [8707/8710] Built OMAReductions.R_erdos_132_R1 (224s)\nwarning: OMAReductions/R_erdos_132_R1.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\n⚠ [8708/8710] Built OMAReductions.R_erdos_132_R1_H1_R2 (255s)\nwarning: OMAReductions/R_erdos_132_R1_H1_R2.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\n⚠ [8709/8710] Built OMAReductions.R_erdos_132_R1_H1_R2_H3_R1 (226s)\nwarning: OMAReductions/R_erdos_132_R1_H1_R2_H3_R1.lean:20:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`"
+    },
+    "artifact": {
+      "id": 16276872452,
+      "bytes": 6101,
+      "sha256": "f30efaa48fada0081fb4e0c69cbce5c6fc2684926e79d50a37a4883ef0b01791"
+    }
+  },
+  "repair": {
+    "driver_commit": "4672c36c4b454b7877c126532ff26a991b8fcac4",
+    "driver_blob": "a264d562e244269a9e0c0fc6a991fdc3a2dfebb0",
+    "workflow_commit": "111aa3e272a99bf82afe99a6b919257c95eec54a",
+    "workflow_blob": "be86f4de314602b5fb0490ad42be1bffabc7c9b8",
+    "successor_run": 48294290673,
+    "state": "PENDING",
+    "official_checker_attempts": 2,
+    "official_checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+    "recovery_command": [
+      "timeout",
+      "3600",
+      "lake",
+      "build",
+      "<canonical lint imports>"
+    ],
+    "recovery_condition": "The original checker returned fault with exit 2, the imported-module reason, a build timing at least 1190 seconds, and no Lean error diagnostic. Warming succeeds before a second official attempt.",
+    "receipts": [
+      "official-1.stdout",
+      "official-1.stderr",
+      "official-1.command.json",
+      "verdict-1.json",
+      "warm-imports-1.stdout",
+      "warm-imports-1.stderr",
+      "warm-imports-1.command.json",
+      "official-2.stdout",
+      "official-2.stderr",
+      "official-2.command.json",
+      "verdict-2.json",
+      "official-attempts.json",
+      "summary.json"
+    ],
+    "acceptance": "The unmodified canonical checker accepts the exact candidate, followed by a zero-warning/error standalone compile of identical bytes."
+  },
+  "review": {
+    "method": "JavaScript replay of equivalent timeout classification against observed stock log and four negative fixtures",
+    "tests": [
+      {
+        "case": "observed stock import timeout",
+        "actual": true,
+        "expected": true
+      },
+      {
+        "case": "actual imported Lean error",
+        "actual": false,
+        "expected": false
+      },
+      {
+        "case": "candidate rejection",
+        "actual": false,
+        "expected": false
+      },
+      {
+        "case": "early dependency fault",
+        "actual": false,
+        "expected": false
+      },
+      {
+        "case": "missing timer",
+        "actual": false,
+        "expected": false
+      }
+    ],
+    "python_execution": "PENDING_HOSTED_EXECUTION",
+    "local_executor_error": "No execution environment is selected for this turn."
+  }
+}
