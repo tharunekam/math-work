@@ -4,7 +4,7 @@ const {findHigher,makePrimeFamilyIndex,primesThrough} = require("../enumerate-wi
 const {verifyWitness} = require("./verify-witness.cjs");
 
 function searchPrefixExtension(level, basePrimeCount, baseSelectedCount, extraPrimes,
-    upper, start = 0, stop = Infinity) {
+    upper, start = 0, stop = Infinity, explicitIndices) {
   const primes = primesThrough(12000);
   const extras = [...extraPrimes].sort((left,right) => left-right);
   const bound = BigInt(upper);
@@ -21,6 +21,13 @@ function searchPrefixExtension(level, basePrimeCount, baseSelectedCount, extraPr
   const required = [2,...extras];
   const familyIndex = makePrimeFamilyIndex(primes.slice(0,basePrimeCount),baseSelectedCount,[2]);
   const end = Math.min(stop,familyIndex.total);
+  const requested = explicitIndices === undefined
+    ? Array.from({length: Math.max(0, end-start)}, (_, offset) => start+offset)
+    : [...explicitIndices];
+  if (new Set(requested).size !== requested.length ||
+      requested.some(index => !Number.isSafeInteger(index) || index < start || index >= end)) {
+    throw new Error("invalid explicit prefix-family indices");
+  }
   const excluded = primes.slice(basePrimeCount,position+1).filter(prime => !extras.includes(prime));
   const needed = Math.max(0,level-fixedCount);
   const completionPrimes = primes.slice(position+1,position+1+needed);
@@ -29,7 +36,7 @@ function searchPrefixExtension(level, basePrimeCount, baseSelectedCount, extraPr
   const prescribedProduct = extras.reduce((product,prime) => product * BigInt(prime),1n);
   const cap = bound > 1n ? (bound-1n)*bound : 0n;
   const selected = [], pruned = [];
-  for (let index = start; index < end; index++) {
+  for (const index of requested) {
     const product = familyIndex.at(index).reduce((value,prime) => value * BigInt(prime),prescribedProduct);
     if (product * completion <= cap) selected.push(index);
     else pruned.push(index);
@@ -38,6 +45,8 @@ function searchPrefixExtension(level, basePrimeCount, baseSelectedCount, extraPr
   const verified = result.best ? verifyWitness(result.best,level) : null;
   return {...result,base_prime_count:basePrimeCount,base_selected_count:baseSelectedCount,
     prescribed_extra_primes:extras,catalog_start:start,catalog_stop:end,catalog_total:familyIndex.total,
+    catalog_slice_complete:explicitIndices === undefined,requested_families:requested.length,
+    explicit_family_indices:explicitIndices === undefined ? null : requested,
     necessary_completion_product:String(completion),exclusive_pronic_cap:String(cap),
     product_pruned_indices:pruned,verified_witness:verified,
     before:String(bound),after:result.best?.m ?? String(bound),native_lean_verdict:null};
