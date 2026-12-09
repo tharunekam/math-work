@@ -1,0 +1,60 @@
+{
+  "module": "FirstOffsetCoverage",
+  "source_sha256": "1556b2063d3fc270c760ca0ffe24a4b89a7094022db0dae4bbf38c5d46b598e8",
+  "direct_objects_sha256": {
+    "FirstOffsetFormula": "28f02812c4888be91d617a2c358489f747f23611fde49676f286005938c91434"
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "tool_binaries_sha256": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "stages": [
+    {
+      "stage": "compiler",
+      "argv": [
+        "lean",
+        "--root=.",
+        "-j1",
+        "-M1600",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "FirstOffsetCoverage.olean",
+        "FirstOffsetCoverage.lean"
+      ],
+      "utc": "2026-12-09T04:40:33.285717+00:00",
+      "seconds": 1.604,
+      "exit": 0,
+      "max_rss_kib": 833772,
+      "log_sha256": "e6e00d412425b03bafa2744aaaa62cce3697ba7858b1a28e97b82848658f62bb",
+      "output": "'Owner36FirstOffset.outsideFirst' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Owner36FirstOffset.stageOneCounts' does not depend on any axioms\n'Owner36FirstOffset.admissibleFirstOffsets' does not depend on any axioms\n'Owner36FirstOffset.excludedFirstOffsets' does not depend on any axioms\n"
+    },
+    {
+      "stage": "kernel",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "FirstOffsetCoverage"
+      ],
+      "utc": "2026-12-09T04:40:34.889903+00:00",
+      "seconds": 7.085,
+      "exit": 0,
+      "max_rss_kib": 747372,
+      "log_sha256": "1d73e673fc6e8dd943db4dcd1464d7416130391939e46e216adef5a123268bba",
+      "output": "replaying FirstOffsetCoverage\n"
+    }
+  ],
+  "complete": true,
+  "object_sha256": "03052a18473f51b723313a5c66efdd9ab5d38498d8f70751eee23a104a2cda11",
+  "axioms": {
+    "Owner36FirstOffset.outsideFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Owner36FirstOffset.stageOneCounts": [],
+    "Owner36FirstOffset.admissibleFirstOffsets": [],
+    "Owner36FirstOffset.excludedFirstOffsets": []
+  }
+}
