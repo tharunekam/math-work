@@ -1,0 +1,115 @@
+name: Recheck the seven-point extension on a clean upstream base
+on:
+  push:
+    branches: [research/math-fleet/w9061637]
+    paths:
+      - .github/workflows/seven-point-extension-clean.yml
+      - research/lefttosolve/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3/proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean
+permissions:
+  contents: read
+jobs:
+  official:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 125
+    env:
+      CANONICAL: 79c0007a16e490c5502f090aba761e0578c8d9fc
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      SUBMISSION: proofs/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.lean
+      PACKET: research/lefttosolve/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3
+    steps:
+      - name: Read exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: research/lefttosolve/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3
+          persist-credentials: false
+      - name: Read unchanged official checker and data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Prepare native macOS tools and the clean local verification branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew list --versions bash >/dev/null || brew install bash
+          brew list --versions coreutils >/dev/null || brew install coreutils
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$RUNNER_TEMP/oma-seven/fc" >> "$GITHUB_ENV"
+          echo "ELAN_HOME=$RUNNER_TEMP/oma-seven/elan" >> "$GITHUB_ENV"
+          git -C canonical switch -c seven-site-clean-replay
+          test -z "$(git -C canonical status --porcelain)"
+          mkdir -p receipt
+          git -C canonical rev-parse HEAD > receipt/clean-branch-base.txt
+      - name: Stage the exact file and check the official lint
+        run: |
+          set -euo pipefail
+          mkdir -p receipt canonical/proofs
+          cp "worker/$PACKET/$SUBMISSION" "canonical/$SUBMISSION"
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$CANONICAL"
+          echo "98afef58be057cfdf73c1cc4003258ab411eedce9b67a61847c04c3759211d40  $SUBMISSION" | sha256sum -c -
+          test "$(git status --porcelain --untracked-files=all)" = "?? $SUBMISSION"
+          while IFS= read -r item; do
+            if git cat-file -e "HEAD:$item" 2>/dev/null; then
+              git restore --source=HEAD --ignore-skip-worktree-bits --worktree -- "$item"
+            fi
+          done < <(python3 -I tools/proof_checkout.py --prerequisites "$SUBMISSION")
+          python3 -I tools/lint.py "$SUBMISSION" data/catalog.json | tee ../receipt/lint.json
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          printf '%s\n' "$CANONICAL" > ../receipt/upstream-commit.txt
+          printf '%s\n' "$GITHUB_SHA" > ../receipt/worker-commit.txt
+          sha256sum "$SUBMISSION" tools/check.sh tools/lint.py > ../receipt/source-and-checker.sha256
+      - name: Install the pinned compiler and recover Mathlib objects
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/oma-seven"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth=1 origin "$FORMAL"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+          test "$(git -C "$OMA_FC" rev-parse HEAD)" = "$FORMAL"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh' -o "$RUNNER_TEMP/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $RUNNER_TEMP/elan-init.sh" | sha256sum -c -
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd "$OMA_FC"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$GITHUB_WORKSPACE/receipt/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$GITHUB_WORKSPACE/receipt/lean-version.txt"
+          for attempt in 1 2 3; do
+            if lake exe cache get > "$GITHUB_WORKSPACE/receipt/mathlib-cache.log" 2>&1; then break; fi
+            if [ "$attempt" = 3 ]; then tail -60 "$GITHUB_WORKSPACE/receipt/mathlib-cache.log"; exit 1; fi
+          done
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          printf '%s\n%s\n' "$FORMAL" "$MATHLIB" > "$GITHUB_WORKSPACE/receipt/dependency-commits.txt"
+      - name: Compile the exact theorem and audit its axioms
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+        run: |
+          set -euo pipefail
+          cd canonical
+          printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s tools/check.sh %s ../receipt/verdict.json\n' "$OMA_FC" "$SUBMISSION" | tee ../receipt/command.txt
+          rc=0
+          tools/check.sh "$SUBMISSION" ../receipt/verdict.json > ../receipt/check.stdout 2> ../receipt/check.stderr || rc=$?
+          printf '%s\n' "$rc" > ../receipt/exit-status.txt
+          cat ../receipt/check.stdout ../receipt/check.stderr
+          if [ -f ../receipt/verdict.json ]; then cat ../receipt/verdict.json; fi
+          test "$rc" = 0
+          jq -e '.verdict=="accepted" and ((.axioms // []) - ["propext","Classical.choice","Quot.sound"] | length==0)' ../receipt/verdict.json
+      - name: Preserve commands, hashes, unmodified stdout, stderr and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-point-extension-clean-${{ github.run_id }}
+          path: receipt/
+          if-no-files-found: warn
