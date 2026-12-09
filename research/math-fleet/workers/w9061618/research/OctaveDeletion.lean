@@ -1,4 +1,5 @@
 import E39WeightedDeletion
+import E39GapDeletion
 import OctavePrimeHeight
 import CompleteDeletionBound
 
@@ -122,10 +123,9 @@ theorem erased_length (K : ℕ) :
   rw [List.length_range,←Nat.mul_assoc] at t
   exact t
 
-/-- Summing the dyadic deletion allowance at the actual height removes one
-factor of K+1 from the cumulative deletion bound. -/
-theorem erased_geometric (K : ℕ) :
-    (erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K + 1) := by
+private theorem erased_geometric_aux (K gap : ℕ)
+    (gain : ∀ k, 257 ≤ k → deletionBits k + gap ≤ deletionBits (k+1)) :
+    (2^gap-1) * (erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K + gap) := by
   let charge (k : ℕ) := ((List.range (k+1)).flatMap (table k)).length
   have empty (k : ℕ) (low : k < 257) : charge k = 0 := by
     have nilRow (s : ℕ) : table k s = [] := by
@@ -143,15 +143,30 @@ theorem erased_geometric (K : ℕ) :
       _ ≤ (K+1)*2^(2+deletionBits k) :=
         Nat.mul_le_mul_right _ (Nat.add_le_add_right le 1)
       _ = 4*(K+1)*2^(deletionBits k) := by rw [Nat.pow_add]; ring
-  have gain (k : ℕ) (large : 257 ≤ k) : deletionBits k + 1 ≤ deletionBits (k+1) := by
-    have j := OneWidth.deletion_jump geometry (show 256 ≤ k by omega)
-      (show volume k + k ≤ volume (k+1) by have h := (volume_step k).1; omega)
-    change OneWidth.deletions volume k + 1 ≤ OneWidth.deletions volume (k+1)
-    omega
   have exactSum := E39WeightedDeletion.actual_size (fun k => (List.range (k+1)).flatMap (table k)) (K+1)
   change (erased K).length = E39WeightedDeletion.chargeSum charge (K+1) at exactSum
   rw [exactSum]
-  exact E39WeightedDeletion.geometric charge deletionBits 257 (4*(K+1)) K empty bound gain
+  exact E39GapDeletion.geometric_gap charge deletionBits 257 (4*(K+1)) K gap empty bound gain
+
+private theorem actual_deletion_jump (k : ℕ) (active : 257 ≤ k) :
+    deletionBits k + 96 ≤ deletionBits (k+1) :=
+  OneWidth.deletion_jump geometry (show 256 ≤ k by omega)
+    (show volume k + k ≤ volume (k+1) by have h := (volume_step k).1; omega)
+
+/-- Charge the complete list of erased prime labels at the actual 96-bit increase. -/
+theorem erased_gap96 (K : ℕ) :
+    (2^96-1)*(erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K+96) :=
+  erased_geometric_aux K 96 actual_deletion_jump
+
+/-- Summing the dyadic deletion allowance at the actual height removes one
+factor of K+1 from the cumulative deletion bound. -/
+theorem erased_geometric (K : ℕ) :
+    (erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K + 1) := by
+  have h := erased_geometric_aux K 1 (fun k active => by
+    have large := actual_deletion_jump k active
+    omega)
+  change 1*(erased K).length + 4*(K+1) ≤ 4*(K+1)*2^(deletionBits K+1) at h
+  simpa only [Nat.one_mul] using h
 
 theorem erased_budget {k : ℕ} (hk : 256≤k) :
     16*(labelBits k*(erased k).length) ≤ 2^(labelBits k) :=
@@ -237,3 +252,5 @@ end DenseSidon.MixedRadix.OctaveVolume
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_mem
 
 #print axioms DenseSidon.MixedRadix.OctaveVolume.erased_geometric
+
+#print axioms DenseSidon.MixedRadix.OctaveVolume.erased_gap96

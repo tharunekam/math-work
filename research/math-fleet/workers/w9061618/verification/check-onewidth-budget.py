@@ -47,9 +47,9 @@ theorems = {"OneWidthDeletion": ["collision_exponent","deletion_jump","label_gap
             "CoordinatesBounds": ["word_injective_of_mass","word_injective"],
             "OctaveLabelGeometry": ["geometry","square_separation","active_label_below_product","word_injective"],
             "OctavePrimeHeight": ["label_supply","height_large","valid","separates_labels"],
-            "OctaveDeletion": ["list_size","erased_budget","erased_geometric","erased_mem"]}
+            "OctaveDeletion": ["list_size","erased_budget","erased_geometric","erased_gap96","erased_mem"]}
 summary = {}
-for module in "E39WeightedDeletion MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight PrimeDigits DyadicPrimeSupply CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry OctavePrimeHeight OctaveDeletion".split():
+for module in "E39WeightedDeletion E39GapDeletion MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight PrimeDigits DyadicPrimeSupply CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry OctavePrimeHeight OctaveDeletion".split():
     name = module + ".lean"
     source = git("show","HEAD:research/math-fleet/workers/w9061618/research/"+name)
     (stage/name).write_bytes(source)
