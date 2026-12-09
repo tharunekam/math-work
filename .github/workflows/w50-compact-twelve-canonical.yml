@@ -16,7 +16,7 @@ permissions:
   actions: read
   contents: read
 concurrency:
-  group: w50-compact-twelve-canonical
+  group: w50-compact-twelve-canonical-windows-2022
   cancel-in-progress: true
 jobs:
   twelve-chart:
@@ -90,7 +90,7 @@ jobs:
 
   twelve-canonical:
     needs: twelve-chart
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: windows-2022
     timeout-minutes: 355
     env:
