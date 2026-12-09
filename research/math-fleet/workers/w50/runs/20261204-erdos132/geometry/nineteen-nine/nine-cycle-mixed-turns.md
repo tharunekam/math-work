@@ -1,0 +1,9 @@
+# Nonperiodic nine-edge diameter cycles in a sixteen-site eight-distance subset
+
+The turn-necklace root and full ordinal search in this directory have 44 terminal ranked metrics. The preliminary commit subject misstated that count; the JSON table is definitive. Fifteen of the 44 are nonperiodic and all have the turn equality pattern ABABABCCB. None are realizable over the real plane.
+
+Traverse the diameter cycle, whose step in convex vertex order is four modulo nine. Normalize the first directed diameter to 1 in the complex plane. The directed ratio of successive edges has modulus one and is determined by their named two-step chord, since all turns have the same oriented sense (reflection of the full cycle changes every sign). Let a,b,c denote the ratios for A,B,C and d=ab. The ratio product is a³b⁴c²=1, giving b=d⁻³c⁻² and a=d⁴c². The successive unit diameter vectors are therefore 1, a, d, ad, d², ad², d³, d³c and d³c². Their sum vanishes at every realization. With R=1+d+d²+d³ this says
+
+    d³ R c² + d³ c + R = 0.
+
+Here R≠0 since c,d are nonzero. Each squared chord is a Laurent polynomial in d and c, obtained by summing the corresponding vectors, then multiplying by the conjugate, which inverts both variables. Equal ranks impose equal polynomials. After clearing invertible monomials and reducing each required equality modulo the displayed quadratic, write each result as v(d)+u(d)c=0. Its norm and every determinant of two linear remainders must vanish at d. The [exact computation](nine-cycle-mixed-turns.cjs) takes their common polynomial GCD. For every one of the fifteen words the GCD is R(d)(d+1) or R(d)³. Since d+1 divides R, this contradicts R≠0. The [individual eliminants](nine-cycle-mixed-turns.json) record the complete results. This leaves the three-periodic cycles to the separate geometric extension step.
