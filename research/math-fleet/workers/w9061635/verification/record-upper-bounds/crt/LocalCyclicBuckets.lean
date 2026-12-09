@@ -9,15 +9,16 @@ namespace WilsonCRT
 bounded, and every prescribed prime sees the same orientation of a 0/1 step.
 The moduli for this combinatorial statement need only be at least two. -/
 theorem close_forward_moduli (B : Finset ℕ) (hB : ∀ p ∈ B, 2 ≤ p)
-    (k H : ℕ) (x : ℕ → ℕ) (inside : ∀ j ≤ k, x j ≤ H) (enough : (∏ p ∈ B,p-1) ≤ k) :
+    (k H : ℕ) (x : ℕ → ℕ) (inside : ∀ j ≤ k, x j ≤ H) (enough : (∏ p ∈ B, (p - 1)) ≤ k) :
     ∃ i j : ℕ, i < j ∧ j ≤ k ∧
       (∀ p ∈ B, x j ≡ x i [MOD p] ∨ x j ≡ x i+1 [MOD p]) ∧
-      (k/(∏ p ∈ B,p-1))*(x j-x i) ≤ H ∧ (k/(∏ p ∈ B,p-1))*(x i-x j) ≤ H := by
+      (k/(∏ p ∈ B, (p - 1)))*(x j-x i) ≤ H ∧ (k/(∏ p ∈ B, (p - 1)))*(x i-x j) ≤ H := by
   classical
-  let C := (∏ p ∈ B,p-1)
+  let C := (∏ p ∈ B, (p - 1))
   let q := k/C
   let L := H/q+1
   have Cpos : 0 < C := by
+    dsimp [C]
     apply Finset.prod_pos
     intro p hp
     have two := hB p hp
@@ -39,7 +40,8 @@ theorem close_forward_moduli (B : Finset ℕ) (hB : ∀ p ∈ B, 2 ≤ p)
   let idx := cell.orderEmbOfFin rfl
   have belongs (a : Fin cell.card) : idx a ∈ cell := cell.orderEmbOfFin_mem rfl a
   let width := fun p : B => p.val-1
-  have widths : (∏ p : B, width p)=C := Finset.prod_coe_sort B (fun p : ℕ => p-1)
+  have widths : (∏ p : B, width p)=C := by
+    simpa only [width, C] using Finset.prod_coe_sort B (fun p : ℕ => p-1)
   have pos (p : B) : 0 < width p := by
     have two := hB p p.property
     dsimp [width]
