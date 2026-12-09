@@ -1,0 +1,47 @@
+import Owner36Adaptive25G00Data
+import Owner36Adaptive25G01Data
+import Owner36Adaptive25G02Data
+import Owner36Adaptive25G03Data
+import Owner36Adaptive25G04Data
+import Owner36Adaptive25G05Data
+import Owner36Adaptive25G06Data
+import Owner36Adaptive25G07Data
+import Owner36Adaptive25G08Data
+import Owner36Adaptive25G09Data
+import Owner36Adaptive25G10Data
+import Owner36Adaptive25G11Data
+import Owner36Adaptive25G12Data
+import Owner36Adaptive25G13Data
+import Owner36Adaptive25G14Data
+import Owner36Adaptive25G15Data
+import Owner36Adaptive25G16Data
+import Owner36Adaptive25G17Data
+import Owner36Adaptive25G18Data
+import Owner36Adaptive25G19Data
+import Owner36Adaptive25G20Data
+import Owner36Adaptive25G21Data
+import Owner36Adaptive25G22Data
+
+#print axioms Owner36Adaptive25G00.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G01.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G02.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G03.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G04.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G05.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G06.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G07.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G08.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G09.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G10.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G11.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G12.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G13.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G14.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G15.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G16.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G17.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G18.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G19.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G20.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G21.Owner36FullChecks.allAuthentic
+#print axioms Owner36Adaptive25G22.Owner36FullChecks.allAuthentic
