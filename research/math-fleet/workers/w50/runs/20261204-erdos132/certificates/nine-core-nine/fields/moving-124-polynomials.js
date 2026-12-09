@@ -105,4 +105,4 @@ function specialization(g,cache){
  }
  return {generic,factors:[...factors.keys()]};
 }
-module.exports={pp,old,pins,generator,descriptors,specialization};
+module.exports={pp,old,pins,q,vsub,generator,descriptors,specialization};
