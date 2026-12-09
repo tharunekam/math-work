@@ -1,0 +1,47 @@
+{
+  "session": "sess-20261209-0315-6070",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "e82a52d1d060ae820d7d99951a75cf19604d2b929467d05a08e1b8528f701ecf",
+  "object_sha256": "595867c338d335cf242c3cce0f26ce5f5b7a9038678053f0edc707a1f9d7d3a3",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "combined_output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ResidualOddLargePrime6070.olean",
+        "ResidualOddLargePrime6070.lean"
+      ],
+      "exit": 0,
+      "combined_output": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ResidualOddLargePrime6070"
+      ],
+      "exit": 0,
+      "combined_output": "replaying ResidualOddLargePrime6070\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditLargePrime.lean"
+      ],
+      "exit": 0,
+      "combined_output": "'ResidualOddGap6070.registered_odd_has_large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
