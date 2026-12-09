@@ -1,0 +1,11 @@
+# The first stable degree core and its realized ranks
+
+Let V be a set, N(v) an arbitrary directed neighborhood for each v, and κ any cardinal. Start with L₀=V. At a successor keep just the vertices of the current layer with at least κ neighbors in that layer. At a limit take the intersection.
+
+**Theorem.** There is a first stable stage δ strictly below the initial ordinal of the successor cardinal of |V|. Its layer C is the greatest subset in which every vertex has at least κ neighbors. Every removed vertex has a last surviving stage f(v). The values on V outside C are precisely the entire ordinal interval [0,δ). In particular |δ|≤|V outside C|, including when C is nonempty. A vertex survives at stage a exactly when it belongs to C or a≤f(v). The rank f is pointwise least outside C among assignments for which every outside vertex has fewer than κ neighbors in C together with the outside vertices of rank at least its own.
+
+To see the cardinal bound, choose one vertex lost at each strict successor step below a given ordinal θ. A vertex chosen at stage a has already left before every stage b>a. The chosen vertices therefore form an injection from θ into the complement of Lθ. Strict change throughout the successor cardinal of |V| would embed that cardinal into V, which is impossible. Choose the first fixed stage by well-ordering. Every internally stable subset survives all layers by induction, so C contains each of them.
+
+The prior module OrdinalSparseCoreRank supplies the pointwise least rank when a stable endpoint is given. Apply it at the first fixed stage. Every a<δ has a vertex present at a and absent at a+1; its last surviving stage must equal a. Conversely, a vertex outside C cannot have rank ≥δ because then it would still be present in C. This also identifies the exact range of the rank when the pruning process starts already stable or the vertex set is empty.
+
+The finite replay enumerates every directed relation, including loops, on at most four vertices, and every integer threshold from zero to one greater than the number of vertices. Its 395,848 relation/threshold cases test 6,312,206 candidate subsets for containment of every stable subset, and 401,745 individual rank classes. These finite checks accompany the general Lean source. The unrestricted Erdős 601 partition classification remains open.
