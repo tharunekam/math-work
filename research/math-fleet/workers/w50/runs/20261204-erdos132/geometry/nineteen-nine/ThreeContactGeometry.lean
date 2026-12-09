@@ -452,6 +452,137 @@ theorem three_contacts_impossible {A B C : Plane} {r : ℝ}
       (by simpa only [distance_comm C B] using last_palette)
       middle center diameter first second
 
+private def normalize (u : Plane) (L : ℝ) (A : Plane) : Plane :=
+  L⁻¹ • (A-u)
+
+private theorem normalize_distance (u A B : Plane) {L : ℝ} (length : 0 < L) :
+    PlanarGram.sqDist (normalize u L A) (normalize u L B) =
+      PlanarGram.sqDist A B / L^2 := by
+  simp only [PlanarGram.sqDist_coords, normalize, PiLp.smul_apply,
+    PiLp.sub_apply, smul_eq_mul]
+  field_simp [ne_of_gt length]
+  <;> ring
+
+private theorem normalize_norm (u A : Plane) {L : ℝ} (length : 0 < L) :
+    normSq (normalize u L A) = PlanarGram.sqDist u A / L^2 := by
+  simp only [normSq, PlanarGram.sqDist_coords, normalize, PiLp.smul_apply,
+    PiLp.sub_apply, smul_eq_mul]
+  field_simp [ne_of_gt length]
+  <;> ring
+
+/-- The penultimate contacts of an observer that are also diameter endpoints. -/
+noncomputable def diameterContacts (S : Finset Plane) (u : Plane) (L D : ℝ) :
+    Finset Plane := by
+  classical
+  exact S.filter fun A =>
+    PlanarGram.sqDist u A = L^2 ∧ ∃ V ∈ S, PlanarGram.sqDist A V = D^2
+
+/-- Translation and scaling transport the normalized obstruction to any finite
+planar set with the stated two-largest-distance palette. -/
+theorem three_set_contacts_impossible {S : Finset Plane} {u A B C : Plane} {L D : ℝ}
+    (observer : u ∈ S)
+    (length : 0 < L) (diameter : L < D) (diameter_bound : D^2 < 3*L^2)
+    (palette : ∀ P ∈ S, ∀ Q ∈ S,
+      PlanarGram.sqDist P Q ≤ L^2 ∨ PlanarGram.sqDist P Q = D^2)
+    (nonendpoint : ∀ V ∈ S, PlanarGram.sqDist u V ≠ D^2)
+    (first : A ∈ diameterContacts S u L D)
+    (second : B ∈ diameterContacts S u L D)
+    (third : C ∈ diameterContacts S u L D)
+    (first_distinct : A ≠ B) (outer_distinct : A ≠ C)
+    (last_distinct : B ≠ C) : False := by
+  classical
+  simp only [diameterContacts, Finset.mem_filter] at first second third
+  rcases first with ⟨first_member, first_length, first_mate⟩
+  rcases second with ⟨second_member, second_length, second_mate⟩
+  rcases third with ⟨third_member, third_length, third_mate⟩
+  have length_square : 0 < L^2 := pow_pos length 2
+  have ratio : 1 < D/L := (lt_div_iff₀ length).mpr (by simpa using diameter)
+  have ratio_bound : (D/L)^2 < 3 := by
+    rw [div_pow]
+    exact (div_lt_iff₀ length_square).mpr diameter_bound
+  have normalized_palette (P Q : Plane) (p_member : P ∈ S) (q_member : Q ∈ S) :
+      PlanarGram.sqDist (normalize u L P) (normalize u L Q) ≤ 1 ∨
+        PlanarGram.sqDist (normalize u L P) (normalize u L Q) = (D/L)^2 := by
+    rw [normalize_distance u P Q length]
+    rcases palette P p_member Q q_member with short | long
+    · left
+      exact (div_le_iff₀ length_square).mpr (by simpa using short)
+    · right
+      rw [long, div_pow]
+  have normalized_mate (P : Plane)
+      (mate : ∃ V ∈ S, PlanarGram.sqDist P V = D^2) :
+      HasDiameterMate (D/L) (normalize u L A) (normalize u L B)
+        (normalize u L C) (normalize u L P) := by
+    rcases mate with ⟨V, v_member, contact⟩
+    have short : PlanarGram.sqDist u V ≤ L^2 :=
+      (palette u observer V v_member).resolve_right (nonendpoint V v_member)
+    refine ⟨normalize u L V, ?_, ?_,
+      normalized_palette V A v_member first_member,
+      normalized_palette V B v_member second_member,
+      normalized_palette V C v_member third_member⟩
+    · rw [normalize_norm u V length]
+      exact (div_le_iff₀ length_square).mpr (by simpa using short)
+    · rw [normalize_distance u V P length, distance_comm V P, contact, div_pow]
+  apply three_contacts_impossible
+    (A := normalize u L A) (B := normalize u L B) (C := normalize u L C)
+    ratio ratio_bound
+  · rw [normalize_norm u A length, first_length, div_self (ne_of_gt length_square)]
+  · rw [normalize_norm u B length, second_length, div_self (ne_of_gt length_square)]
+  · rw [normalize_norm u C length, third_length, div_self (ne_of_gt length_square)]
+  · rw [normalize_distance u A B length]
+    exact div_pos (PlanarGram.sqDist_pos first_distinct) length_square
+  · rw [normalize_distance u A C length]
+    exact div_pos (PlanarGram.sqDist_pos outer_distinct) length_square
+  · rw [normalize_distance u B C length]
+    exact div_pos (PlanarGram.sqDist_pos last_distinct) length_square
+  · exact normalized_palette A B first_member second_member
+  · exact normalized_palette A C first_member third_member
+  · exact normalized_palette B C second_member third_member
+  · exact normalized_mate A first_mate
+  · exact normalized_mate B second_mate
+  · exact normalized_mate C third_mate
+
+/-- Every non-diameter endpoint has at most two penultimate-distance neighbors
+among the diameter endpoints whenever D² < 3L². -/
+theorem diameter_contacts_card_le_two {S : Finset Plane} {u : Plane} {L D : ℝ}
+    (observer : u ∈ S)
+    (length : 0 < L) (diameter : L < D) (diameter_bound : D^2 < 3*L^2)
+    (palette : ∀ P ∈ S, ∀ Q ∈ S,
+      PlanarGram.sqDist P Q ≤ L^2 ∨ PlanarGram.sqDist P Q = D^2)
+    (nonendpoint : ∀ V ∈ S, PlanarGram.sqDist u V ≠ D^2) :
+    (diameterContacts S u L D).card ≤ 2 := by
+  classical
+  let T := diameterContacts S u L D
+  change T.card ≤ 2
+  by_cases first_exists : ∃ A, A ∈ T
+  · rcases first_exists with ⟨A, first⟩
+    by_cases second_exists : ∃ B, B ∈ T ∧ B ≠ A
+    · rcases second_exists with ⟨B, second, distinct⟩
+      have subset : T ⊆ {A, B} := by
+        intro C third
+        by_cases equal_first : C = A
+        · simp [equal_first]
+        by_cases equal_second : C = B
+        · simp [equal_second]
+        exact False.elim (three_set_contacts_impossible observer length diameter
+          diameter_bound palette nonendpoint first second third
+          (Ne.symm distinct) (Ne.symm equal_first) (Ne.symm equal_second))
+      have bound := Finset.card_le_card subset
+      simpa [Ne.symm distinct] using bound
+    · have subset : T ⊆ {A} := by
+        intro B second
+        have equal : B = A := by
+          by_contra distinct
+          exact second_exists ⟨B, second, distinct⟩
+        simp [equal]
+      have bound : T.card ≤ 1 := by simpa using Finset.card_le_card subset
+      omega
+  · have subset : T ⊆ ∅ := by
+      intro A first
+      exact False.elim (first_exists ⟨A, first⟩)
+    have bound : T.card ≤ 0 := by simpa using Finset.card_le_card subset
+    omega
+
 end
 
 end Erdos132.ThreeContactGeometry
@@ -463,3 +594,6 @@ end Erdos132.ThreeContactGeometry
 
 #print axioms Erdos132.ThreeContactGeometry.middle_has_no_diameter_mate
 #print axioms Erdos132.ThreeContactGeometry.three_contacts_impossible
+
+#print axioms Erdos132.ThreeContactGeometry.three_set_contacts_impossible
+#print axioms Erdos132.ThreeContactGeometry.diameter_contacts_card_le_two

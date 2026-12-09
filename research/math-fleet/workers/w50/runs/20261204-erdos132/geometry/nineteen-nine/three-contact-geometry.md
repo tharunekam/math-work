@@ -40,8 +40,10 @@ If VC is diametral, V has the same projection on all three unit contacts. The po
 * short_side_unit_impossible proves the Cartesian five-point contradiction.
 * middle_has_no_diameter_mate excludes a diameter mate of the selected middle contact.
 * three_contacts_impossible combines the three possible orders.
+* three_set_contacts_impossible translates and scales an arbitrary observer and positive penultimate distance to the normalized setting.
+* diameter_contacts_card_le_two proves the finite-set cardinality bound.
 
-The final theorem has an explicit normalized observer at the origin. Applying it to an arbitrary observer and positive penultimate length requires translation and division of coordinates by that length, together with the displayed short-or-diameter palette and non-diameter-endpoint hypotheses. The finite-set cardinality transport remains to be attached to the ambient theorem.
+The finite-set theorem accepts a finite subset of the Euclidean plane, an observer in that set, positive lengths L < D with D² < 3L², and the short-or-diameter palette on every pair. The observer is assumed to have no diameter spoke. It proves that the set of its L-neighbors that themselves have a D-mate has cardinality at most two. Translation, division by L, and the finite-cardinality argument are included. Applying the theorem to the root statement requires the established ambient diameter-ratio and two-largest-distance hypotheses.
 
 ## Verification status
 
