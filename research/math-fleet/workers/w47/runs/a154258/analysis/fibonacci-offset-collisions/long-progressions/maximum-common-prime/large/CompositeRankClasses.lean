@@ -194,6 +194,22 @@ theorem composite_step_rank_divides (M N T U : ℕ) (divisor : M ∣ N)
   apply (rankM U).mp
   exact dvd_trans divisor ((rankN U).mpr (dvd_refl U))
 
+/-- The six-step zero rank preserves least common multiples of moduli. -/
+theorem composite_step_rank_lcm (M N T U V : ℕ)
+    (rankM : ∀ t : ℕ, M ∣ Nat.fib (6*t) ↔ T ∣ t)
+    (rankN : ∀ t : ℕ, N ∣ Nat.fib (6*t) ↔ U ∣ t)
+    (rankL : ∀ t : ℕ, M.lcm N ∣ Nat.fib (6*t) ↔ V ∣ t) :
+    V=T.lcm U := by
+  apply Nat.dvd_antisymm
+  · apply (rankL (T.lcm U)).mp
+    exact Nat.lcm_dvd ((rankM _).mpr (Nat.dvd_lcm_left T U))
+      ((rankN _).mpr (Nat.dvd_lcm_right T U))
+  · apply Nat.lcm_dvd
+    · exact (rankM V).mp (dvd_trans (Nat.dvd_lcm_left M N)
+        ((rankL V).mpr (dvd_refl V)))
+    · exact (rankN V).mp (dvd_trans (Nat.dvd_lcm_right M N)
+        ((rankL V).mpr (dvd_refl V)))
+
 /-- The secondary residue reduces to the primary or secondary residue of a divisor,
 according to the parity of the corresponding step-rank quotient. -/
 theorem composite_secondary_reduction (M N T U : ℕ) (hT : 0<T) (hU : 0<U)
@@ -239,6 +255,7 @@ theorem even_rank_quotient_forces_primary (M N T U : ℕ) (hT : 0<T)
 
 #print axioms composite_offset_phase
 #print axioms composite_step_rank_divides
+#print axioms composite_step_rank_lcm
 #print axioms composite_secondary_reduction
 #print axioms even_rank_quotient_forces_primary
 
