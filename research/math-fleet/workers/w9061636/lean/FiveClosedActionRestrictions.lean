@@ -92,7 +92,8 @@ theorem conjugated_tame_open_coe (i : k) (square : i ^ 2 = -1) (z : closedOpen k
       conjugatedTame k i square z := rfl
 
 theorem conjugated_wild_open_order : conjugatedWildOpen k ^ 5 = 1 := by
-  ext z
+  apply RingEquiv.ext
+  intro z
   apply Subtype.ext
   change (conjugatedWild k ^ 5) (z : ClosedFunctionField k) = z
   exact congrArg (fun action : ClosedFunctionField k ≃+* ClosedFunctionField k =>
@@ -100,7 +101,8 @@ theorem conjugated_wild_open_order : conjugatedWildOpen k ^ 5 = 1 := by
 
 theorem conjugated_tame_open_order (i : k) (square : i ^ 2 = -1) :
     conjugatedTameOpen k i square ^ 4 = 1 := by
-  ext z
+  apply RingEquiv.ext
+  intro z
   apply Subtype.ext
   change (conjugatedTame k i square ^ 4) (z : ClosedFunctionField k) = z
   exact congrArg (fun action : ClosedFunctionField k ≃+* ClosedFunctionField k =>
