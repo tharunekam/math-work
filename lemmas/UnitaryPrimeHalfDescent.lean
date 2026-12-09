@@ -47,6 +47,14 @@ theorem active_component {n k t C : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
 
 open Level24ActiveComponents (base)
 
+local notation "initPow" =>
+  @HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat))
+
+private theorem nat_pow_eq (x d : ℕ) : initPow x d = x ^ d := rfl
+
+private theorem sector_pow_eq (k t : ℕ) :
+    initPow (initPow 53 (initPow 2 k)) t = (53 ^ (2 ^ k) : ℕ) ^ t := rfl
+
 /-- The explicit components at dyadic level 24. The factor with index one is
 always present. The others are present when their respective indices divide t. -/
 theorem level24_components {n t : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
@@ -55,14 +63,21 @@ theorem level24_components {n t : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)
     HasCompositeSeed n ((base+1)/2) ∧
       (5 ∣ t → HasCompositeSeed n ((base^5+1)/(base+1))) ∧
       (7 ∣ t → HasCompositeSeed n ((base^7+1)/(base+1))) := by
-  have useComponent {C : ℕ} (facts : 1 < C ∧ C % 11 ≠ 1 ∧ C ∣ (Level24ActiveComponents.base ^ t + 1) / 2) :
+  have useComponent {C : ℕ}
+      (facts : 1 < C ∧ C % 11 ≠ 1 ∧ C ∣ (initPow base t + 1) / 2) :
       HasCompositeSeed n C := by
-    have e : base = (53:ℕ)^(2^24) := by delta Level24ActiveComponents.base; rfl
-    have sector := (congrArg (fun x : ℕ => C ∣ (x^t+1)/2) e).mp facts.2.2
+    have e : initPow base t = (53 ^ (2 ^ 24) : ℕ) ^ t := by
+      delta Level24ActiveComponents.base
+      exact sector_pow_eq 24 t
+    have sector := (congrArg (fun z : ℕ => C ∣ (z + 1) / 2) e).mp facts.2.2
     exact active_component (k := 24) (t := t) (C := C) unit unique binary
       (by decide : 2 ≤ 24) level facts.1 facts.2.1 sector
-  exact ⟨useComponent (C := ((base+1)/2)) (Level24ActiveComponents.one odd),
-    fun h => useComponent (C := ((base^5+1)/(base+1))) (Level24ActiveComponents.five odd h),
-    fun h => useComponent (C := ((base^7+1)/(base+1))) (Level24ActiveComponents.seven odd h)⟩
+  have convertSeed (d : ℕ) :
+      HasCompositeSeed n ((initPow base d + 1) / (base + 1)) →
+        HasCompositeSeed n ((base ^ d + 1) / (base + 1)) :=
+    (congrArg (fun z : ℕ => HasCompositeSeed n ((z + 1) / (base + 1))) (nat_pow_eq base d)).mp
+  exact ⟨useComponent (Level24ActiveComponents.one odd),
+    fun h => convertSeed 5 (useComponent (Level24ActiveComponents.five odd h)),
+    fun h => convertSeed 7 (useComponent (Level24ActiveComponents.seven odd h))⟩
 
 end UnitaryPrimeHalfDescent
