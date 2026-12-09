@@ -1,4 +1,4 @@
-name: Check the repaired forced-8191 proof on Windows Server 2022
+name: Verify the final 8191 supplier proof on the current Windows runner
 on:
   push:
     branches: [swarm/problem-Erdos1052.erdos_1052]
@@ -13,7 +13,7 @@ permissions:
 jobs:
   forced-8191:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 350
     env:
       PYTHONUTF8: '1'
@@ -91,7 +91,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formal/.lake/build
-          key: forced-8191-win2022-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
+          key: forced-8191-winlatest-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
       - name: Verify the checker and build the shared Formal Conjectures module
         id: warm
         run: |
@@ -126,4 +126,4 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formal/.lake/build
-          key: forced-8191-win2022-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1
+          key: forced-8191-winlatest-1ec8bdb7-fc9097e2f90e66-lean819816b2e0a3-v1

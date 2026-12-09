@@ -24,8 +24,8 @@ def main():
     spec.loader.exec_module(driver)
     target, _, _, _, parent = driver.CASES["h1"]
     driver.CASES = {"h1": (target, "research/erdos1052/prime41-8191/repaired-input",
-                           "f59730e31d5fc80704af93ec3f6da6da4e7a0e44",
-                           "051af7a9e1d0bf1e3877fd8060103ad16918b3acec00e2d11daaba052409827b",
+                           "0a6ef7f0e9f1d6b0b8980b5492c2088e8809af1b",
+                           "67a25b8b8cdb1a58e261ab8830a944cd1188f9ee57fc542d3c50edd240e1cb9e",
                            parent)}
     driver.BASE = base
     return driver.main()

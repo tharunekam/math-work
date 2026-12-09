@@ -1,5 +1,11 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R2_H2_R2_H2_R1_H2_R1_H2_R1_H4_R1
 
+/-! # The forced prime 8191 in the repeated-41 branch
+
+The supplier balance on ordinary prime factors gives a forest. Its leaf bounds
+control the Euler product outside the nine known primes and force 8191 to divide n.
+-/
+
 -- Credit: @tharunekam
 -- Uses the canonical repeated-41 reduction by @jeffreywong7 and its registered supplier facts.
 
@@ -289,7 +295,7 @@ theorem support_bound (V : List Nat) (nd : V.Nodup) (large : ∀ p ∈ V, 1 < p)
 
 end Force8191ForestSupport
 
-/-! Cleared-denominator Euler-product bounds for the repeated-41 branch. -/
+/- Cleared-denominator Euler-product bounds for the repeated-41 branch. -/
 namespace Force8191Euler
 
 def eulerNum (xs : List Nat) := (xs.map (fun p => p+1)).prod
@@ -573,7 +579,7 @@ theorem finite_budget (ps : List Nat) (L : Nat) (nd : ps.Nodup)
 
 end Force8191Seeds
 
-/-! Geometric estimates over arbitrary finite subsets of the two unbounded
+/- Geometric estimates over arbitrary finite subsets of the two unbounded
 coordinate rectangles for p+1=2^b 41^c C. All numerators are integers. -/
 namespace Force8191Tail
 private def band (s n : Nat) : List Nat :=
@@ -945,7 +951,7 @@ private theorem remove_terminals {p : ℕ} (podd : p % 2=1)
   have odd41 (j : ℕ) : 41^j%2=1 := by
     induction j with
     | zero => decide
-    | succ j ih => rw [Nat.pow_succ,Nat.mul_mod,ih] <;> decide
+    | succ j ih => rw [Nat.pow_succ,Nat.mul_mod,ih]
   have hb : 1 ≤ b := by
     by_contra h
     have hz : b=0 := by omega
@@ -966,6 +972,12 @@ structure OutsideData (n : ℕ) : Prop where
   leaf_form : ∀ p ∈ outside n, (∀ q ∈ outside n, ¬ q ∣ p+1) →
       ∃ b c C : ℕ, 1 ≤ b ∧ C ∈ caps ∧ p+1 = 2^b*41^c*C
 
+private theorem mem_core_of_list {p : ℕ}
+    (hp : p ∈ ([3,5,7,13,127,163,1303,3301,3361] : List ℕ)) : p ∈ core := by
+  simpa only [core, Finset.mem_insert, Finset.mem_singleton, List.mem_cons,
+    List.not_mem_nil, or_false] using hp
+
+set_option maxHeartbeats 1000000 in
 /-- The canonical balance and supplier exclusivity, specialized to the nine forced ordinary primes. -/
 theorem supply {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
     (hs : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p=41) (ha : padicValNat 2 n % 4=2)
@@ -1026,8 +1038,7 @@ theorem supply {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
   · intro p hp
     obtain ⟨hpP,hpc⟩ := Finset.mem_sdiff.mp hp
     obtain ⟨prime,h2,h41,hd⟩ := ord p hpP
-    by_contra hh
-    exact hpc (by simpa [core] using hsmall p prime hd (by omega) h2 h41)
+    exact lt_of_not_ge (fun hle => hpc (mem_core_of_list (hsmall p prime hd hle h2 h41)))
   · intro p hp q hq hd
     have pq := ord p (Finset.mem_sdiff.mp hp).1
     have qq := ord q (Finset.mem_sdiff.mp hq).1
@@ -1090,7 +1101,7 @@ theorem outside_residual {n : ℕ} (s : OutsideData n) (absent : ¬8191 ∣ n) :
 
 end Force8191ForestRegistered
 
-/-! The canonical supplier balance is from @adammcarter's reduction
+/- The canonical supplier balance is from @adammcarter's reduction
 `Erdos1052.erdos_1052.R1.H2.R1.H1.R1`. The target and the nine-prime
 core are from @jeffreywong7's registered reduction containing this H1.
 The forest estimate below bounds all other ordinary prime factors. -/
