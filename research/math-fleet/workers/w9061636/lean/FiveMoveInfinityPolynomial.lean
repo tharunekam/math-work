@@ -28,20 +28,16 @@ private theorem quintic_expansion {R:Type*} [CommRing R] (P:R[X]) (deg:P.natDegr
 All six coefficients are given by the finite geometric recurrence. -/
 theorem quintic_tail_factor {R:Type*} [CommRing R] (P:R[X]) (deg:P.natDegree≤5) (u:R) :
     P-C (u*quinticLead P u)*X^6=(1-C u*X)*quinticTail P u := by
-  conv_lhs => rw [quintic_expansion P deg]
-  simp only [quinticLead,quinticTail,map_add,map_mul,map_pow]
-  ring
+  have hP:=quintic_expansion P deg
+  unfold quinticLead quinticTail
+  simp only [map_add,map_mul,map_pow]
+  linear_combination hP
 
 theorem quintic_tail_reduction {R k:Type*} [CommRing R] [CommRing k]
     (q:R→+*k) (P:R[X]) (deg:P.natDegree≤5) (u:R) (zero:q u=0) :
     (quinticTail P u).map q=P.map q := by
-  have cf (j:ℕ):q (P.coeff j)=(P.map q).coeff j:=by simp
-  change (quinticTail P u).map q=P.map q
-  simp only [quinticTail,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,map_C,map_X]
-  simp only [map_add,map_mul,map_pow,zero,zero_pow (by decide:1≠0),zero_pow (by decide:2≠0),
-    zero_pow (by decide:3≠0),zero_pow (by decide:4≠0),zero_pow (by decide:5≠0),zero_mul,add_zero]
-  simp_rw [cf]
-  exact (quintic_expansion (P.map q) (natDegree_map_le.trans deg)).symm
+  have h:=congrArg (Polynomial.map q) (quintic_expansion P deg)
+  simpa [quinticTail,zero] using h.symm
 
 /-- The tail leading coefficient is a unit, and its monic scaling
 reduces to the original monic quintic. -/
