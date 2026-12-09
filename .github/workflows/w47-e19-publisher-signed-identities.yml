@@ -1,0 +1,66 @@
+name: Check the signed source identity of the registered Erdős 19 reduction and original six-line H1
+on:
+  push:
+    branches: [verification/w47-e19-publisher-signed-identities]
+    paths: ['.github/workflows/w47-e19-publisher-signed-identities.yml']
+permissions: {}
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read exact signed and pending maps and recover each official signed source identity
+        run: |
+          python3 -I - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timezone
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          import hashlib,json,pathlib
+          origin = "https://lefttosolve.com"
+          registered = {"reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean":"4ba24d7b62ebe1187827af578fdc9c3e1ab7c7c4","proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean":"2e10189c81e079962a42fb5dcecea3d12d57f379"}
+          out = pathlib.Path("results")
+          out.mkdir()
+          def read(label, endpoint):
+              request = Request(origin + endpoint,headers={"Accept":"application/json","User-Agent":"OMA registered proof receipt audit"})
+              with urlopen(request,timeout=25) as response:
+                  raw=response.read()
+                  http=response.status
+                  dated=response.headers.get("Date")
+              data=json.loads(raw)
+              (out/(label+".json")).write_bytes(raw)
+              record={"label":label,"http":http,"server_date":dated,"observation":datetime.now(timezone.utc).isoformat(),"url":request.full_url,"sha256":hashlib.sha256(raw).hexdigest(),"body":data}
+              print("E19_RECEIPT "+json.dumps(record,separators=(",",":")),flush=True)
+              return data
+          def query(label, path, by=None):
+              params={"view":"earliest","paths":",".join(registered)}
+              if by: params["by"]=by
+              return read(label,path+"?"+urlencode(params))
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              signed=pool.submit(query,"signed","/api/queue")
+              mine=pool.submit(query,"pending-exclude-tharunekam","/api/pending","tharunekam")
+              upstream=pool.submit(query,"pending-exclude-lefttosolve2","/api/pending","lefttosolve2")
+              maps=[signed.result(),mine.result(),upstream.result()]
+          assert maps[0]["live"] is True
+          assert all(isinstance(x["earliest"],dict) for x in maps)
+          disposition={}
+          for path,expected in registered.items():
+              row=maps[0]["earliest"].get(path)
+              if row is None:
+                  disposition[path]={"signed":None}
+                  continue
+              seq=int(row["seq"])
+              rec=read("signed-source-"+str(seq),"/r/"+str(seq))
+              line=rec["line"].split()
+              assert rec["path"]==path and rec["seq"]==seq and rec["handle"]==row["handle"],rec
+              assert line[0:2]==["r1",str(seq)] and line[4]==path,rec
+              disposition[path]={"sequence":seq,"handle":row["handle"],"intake":row["receivedAt"],"signed_git_blob":line[5],"registered_git_blob":expected,"source_identical":line[5]==expected,"entry_hash":rec["entryHash"],"state":rec.get("state"),"landed":rec.get("landed")}
+          (out/"source-identities.json").write_text(json.dumps(disposition,indent=2)+"\n")
+          print("E19_IDENTITIES "+json.dumps(disposition,separators=(",",":")),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: E19-official-priority-and-source-blobs
+          path: results/
+          retention-days: 30
