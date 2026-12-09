@@ -33,7 +33,7 @@ theorem greedy (R : Finset Interval) (valid : ∀ I∈R,I.1≤I.2) :
     obtain ⟨first,hf,minimal⟩ := R.exists_min_image Prod.snd existsInterval
     let rest := R.filter (fun J => first.2<J.1)
     have late {I : Interval} (hi : I∈rest) : I∈R ∧ first.2<I.1 := Finset.mem_filter.mp hi
-    have omit : rest⊆R.erase first := by
+    have rest_subset_erase : rest⊆R.erase first := by
       intro I hi
       obtain ⟨own,after⟩ := late hi
       refine Finset.mem_erase.mpr ⟨?_,own⟩
@@ -42,7 +42,7 @@ theorem greedy (R : Finset Interval) (valid : ∀ I∈R,I.1≤I.2) :
       exact (not_lt_of_ge (well first hf)) after
     have smaller : rest.card<n := by
       rw [←size]
-      exact lt_of_le_of_lt (Finset.card_le_card omit) (Finset.card_erase_lt_of_mem hf)
+      exact lt_of_le_of_lt (Finset.card_le_card rest_subset_erase) (Finset.card_erase_lt_of_mem hf)
     obtain ⟨W,sub,disjoint,hit⟩ := ih rest.card smaller rest rfl
       (fun I hi => well I (late hi).1)
     have apart {I : Interval} (hi : I∈W) {x : Int} (left : Inside first x) (right : Inside I x) :
