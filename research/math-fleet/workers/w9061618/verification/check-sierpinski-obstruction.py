@@ -43,7 +43,7 @@ assert b"819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 library = run([lake,"env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],formal,"path").stdout.decode().strip()
 env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) for entry in library.split(os.pathsep) if entry])
 invalid = set()
-theorems = {"SierpinskiFamilyObstruction": ["unit_obstruction", "arbitrarily_large_primes_avoid_bounded_width"], "SierpinskiExplicitPrime": ["prime", "all_stock_miss", "passes_registered_masks", "discarded_by_tail_tests", "ordered_weighted_solution"]}
+theorems = {"SierpinskiFamilyObstruction": ["unit_obstruction", "arbitrarily_large_primes_avoid_bounded_width"], "SierpinskiExplicitPrime": ["prime", "all_stock_miss", "passes_registered_masks", "discarded_by_tail_tests", "ordered_weighted_solution"], "SierpinskiTwoRemainders": ["two_remainder_test","no_single_extension","two_cover_four"]}
 summary = {}
 for module in theorems:
     name = module + ".lean"
