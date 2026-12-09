@@ -115,7 +115,7 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
       closed_prime_tails: closedPrimeTails, enumeration_complete: enumerationComplete,
       total_patterns: totalPatterns, start, stop: boundedStop,
       refined_nodes: 0, product_pruned_nodes: 0, leaves: 0, halfEntries: 0, unfiltered: 0, exactPatterns: 0,
-      earlyDivisions: 0, residualTests: 0, potential: [], unresolved: []
+      earlyDivisions: 0, bulkProductDivisions: 0, residualTests: 0, potential: [], unresolved: []
     };
     function visit(selected, omitted, modulus, cutoff, originalIndex) {
       const size = selected.length;
@@ -185,13 +185,16 @@ function makeLeastPrimeSearch(level, upper, targetRoots = 1000,
           if (value % prime === 0n || (value + 1n) % prime === 0n) return;
         }
         result.exactPatterns++;
-        let remaining = value * (value + 1n);
+        const consecutiveProduct = value * (value + 1n);
+        if (consecutiveProduct % modulus !== 0n) throw new Error("CRT product lost");
+        let remaining = consecutiveProduct / modulus;
+        result.bulkProductDivisions++;
+        result.earlyDivisions += selected.length;
         for (const prime of selected) {
-          if (remaining % prime !== 0n) throw new Error("CRT coordinate lost");
-          do {
+          while (remaining % prime === 0n) {
             remaining /= prime;
             result.earlyDivisions++;
-          } while (remaining % prime === 0n);
+          }
         }
         let needed = level - size;
         const known = [];
