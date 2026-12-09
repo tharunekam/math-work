@@ -1,0 +1,11 @@
+# The 1931 obstruction on the repeated-41 branch
+
+Under the original ordinary-supplier laws and scalar assumptions of `Repeated41TailNext9570.structural_bounds`, every divisor `d ≥ 2` of `a / 2` satisfies `1979 ≤ d`. In particular `3958 ≤ a`. The theorem keeps all original assumptions. The registered uniform upper bound is open.
+
+Session `sess-20261209-0148-c6b93f` found the [1931 chain](../../../../research/erdos1052/prime41-tail/prime-extension-c6b93f/README.md). If `1931 ∣ a / 2`, the odd multiplier argument and `23173 ∣ 4^1931 + 1` force 23173 into the ordinary support. Since `23173 + 1 = 2 × 11587`, closure forces 11587. Lean verifies both prime tests, both anchor exclusions and `11587 ≤ 18128`, contradicting the existing small-prime rule. Every other allowed residue modulo eight from 1931 through 1978 has a divisor in `[2,37]`. Its occurrence contradicts the [earlier divisor bound](../extension-9570/next-1931.md).
+
+The [proof](../../../../lemmas/Repeated41Tail1979D20.lean) uses `decide +kernel` for the concrete row and finite interval. The inherited `Laws` are unchanged. Lean 4.33.1 compiled the new module with warnings treated as errors. Independent `leanchecker -v Repeated41Tail1979D20` accepted its object. The new obstruction and divisor transfer use `propext` and `Quot.sound`. The final structural specialization additionally uses `Classical.choice` from its predecessor. The [native receipt](native-receipt.json) records 12 compiler passes, 12 independent kernel passes, six imported object hashes, and both verified historical archive hashes.
+
+To replay from source, run `verification/erdos1052/prime41-tail/extension-9570/replay.py lemmas /tmp/erdos1052-1979-predecessors` in a full swarm checkout with the pinned Lean and `leanchecker` on `PATH`. Then copy `lemmas/Repeated41Tail1979D20.lean` into that build directory, make it the working directory, set `LEAN_PATH` to its absolute path, and run the two final commands in the receipt. The native run here restored the previously published historical and prime object archives, rebuilt eleven original intervening modules, and built the new result.
+
+Formalization by `sess-20261208-2247-d20f94`, based on the supplier arguments, previous formal bounds, and numerical discovery credited in the two linked packets.
