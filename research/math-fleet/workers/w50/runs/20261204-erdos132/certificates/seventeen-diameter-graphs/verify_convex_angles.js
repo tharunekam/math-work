@@ -3,8 +3,10 @@ const {radial,ordinal,perimeter,testPrincipal,mixed,gram,branch,congruentFrames,
 const {absoluteQuartets,diameterOrbits}=require('./verify_lower_endpoints.js');
 const {angleTest}=require('./convex-angle-order.js');
 const {centeredCircles}=require('./endpoint-centered-circles.js');
+const {pathOrder}=require('../../geometry/sparse-shell/diameter-path-order.js');
 function grade(order,graphs,bits,limit,exact=true,options={}){
   const factor=2*order-11;
+  const paths=new Map();
   if(!(order*order*49>484*(factor+1)))throw Error('invalid perimeter bound');
   const frames=congruentFrames(ordinal(bits,96,radial),5);
   const circles=centeredCircles(order),angles=angleTest(order,5,exact);
@@ -16,7 +18,11 @@ function grade(order,graphs,bits,limit,exact=true,options={}){
       if(!result.ok)return result;
       const domains=result.domains.slice(),rim=circles(domains,result.circles||[]);
       if(rim.rule)return {ok:false,rule:rim.rule};
-      if(rim.changed){seed=domains;continue;}
+      const k=arg.w.join(',');
+      if(!paths.has(k))paths.set(k,pathOrder(order,arg.w));
+      const step=paths.get(k)(domains);
+      if(!step.ok)return step;
+      if(rim.changed||step.changed){seed=domains;continue;}
       const why=angles(domains,rim.circles)||circlePtolemyCheck(order,domains,rim.circles,ptolemy);
       if(why)return {ok:false,rule:why};
       return {...result,domains,circles:rim.circles};
