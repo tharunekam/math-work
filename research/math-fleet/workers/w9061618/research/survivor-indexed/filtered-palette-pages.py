@@ -10,6 +10,8 @@ p.add_argument("generator",type=Path)
 p.add_argument("data",type=Path)
 p.add_argument("tape",type=Path)
 p.add_argument("out",type=Path)
+p.add_argument("--rank",type=int,choices=[8,9],help="build one upper rank from its standalone tape")
+p.add_argument("--shards",type=int,default=8)
 a=p.parse_args()
 spec=spec_from_file_location("indexed",a.generator)
 idx=module_from_spec(spec);spec.loader.exec_module(idx)
@@ -18,23 +20,29 @@ tape=json.loads(a.tape.read_bytes())
 plans=[]
 def layout(lo,hi,cut,branch,leaf):
     return idx.expression(lo,hi,None,branch,cut,leaf)
-for rank,target,models in [
+if a.rank:
+    selected=[(a.rank,f"E19SurvivorRank{a.rank}",json.loads((a.data/f"rank-{a.rank}.json").read_bytes())["models"])]
+    tape={str(a.rank):tape}
+else:
+    selected=[
     (6,"E19IndexedRank6",json.loads((a.data/"filter-six.json").read_bytes())["full"]),
     (7,"E19SurvivorRank7",json.loads((a.data/"rank-7.json").read_bytes())["models"]),
-]:
+]
+for rank,target,models in selected:
+    chunk,definitions={6:(8,4),7:(8,4),8:(16,16),9:(32,16)}[rank]
     rec=tape[str(rank)]
     assert len(rec)==len(models)
     old=f"E19IndexedRank{rank}"
     with tempfile.TemporaryDirectory() as path:
         tmp=Path(path)
-        defs,owners=idx.bank(tmp,rank,models,8,4)
+        defs,owners=idx.bank(tmp,rank,models,chunk,definitions)
         for mod in defs:
             (a.out/(mod.replace(old,target)+".lean")).write_text((tmp/(mod+".lean")).read_text().replace(old,target))
     targets=[m.replace(old,target) for m in defs]
     program=f"E19FilteredPalette{rank}"
     pages=[];audits={}
     for lo,hi in idx.segments(0,len(models),128):
-        inner=list(idx.segments(lo,hi,8))
+        inner=list(idx.segments(lo,hi,chunk))
         stage=program+"Rows"+str(lo)
         imports=sorted({owners[i].replace(old,target) for i,_ in inner})
         lines=["open E19PaletteDecision E19PaletteJoin E19FilteredSmallPalette"]
@@ -47,8 +55,8 @@ for rank,target,models in [
             lines += [f"private def page{start} : List (List Nat × Verdict) := ["+",".join(items)+"]",
                       f"private theorem leaf{start} : CoveredList {target}.bank{start}to{end}.rows :=",
                       f"  classify_page page{start} (by decide +kernel)"]
-        sub=layout(lo,hi,8,lambda x,y:"(.branch "+x+" "+y+")",lambda l,r:f"{target}.bank{l}to{r}")
-        pr=layout(lo,hi,8,lambda x,y:"(E19PaletteJoin.append "+x+" "+y+")",lambda l,r:f"leaf{l}")
+        sub=layout(lo,hi,chunk,lambda x,y:"(.branch "+x+" "+y+")",lambda l,r:f"{target}.bank{l}to{r}")
+        pr=layout(lo,hi,chunk,lambda x,y:"(E19PaletteJoin.append "+x+" "+y+")",lambda l,r:f"leaf{l}")
         lines += [f"def group{lo} : Bank := "+sub,f"theorem covered{lo} : CoveredList group{lo}.rows :=",
                   "  "+pr,f"#print axioms covered{lo}"]
         idx.write(a.out,stage,["E19FilteredSmallPalette",*imports],program,lines)
@@ -59,4 +67,13 @@ for rank,target,models in [
     audits[program]=program+".covers"
     (a.out/f"indexed-rank-{rank}.json").write_text(json.dumps(dict(parents=len(models),models=len(models),
          edges=0,modules=targets+pages+[program],audits=audits),indent=2)+"\n")
+    if a.rank:
+        def plan(label,modules):
+            selectedAudits={m:audits[m] for m in modules if m in audits}
+            (a.out/(label+"-plan.json")).write_text(json.dumps(dict(parents=len(models),models=len(models),
+                edges=0,modules=modules,audits=selectedAudits),indent=2)+"\n")
+        plan("banks",targets)
+        for shard in range(a.shards):
+            plan(f"page-{shard}",pages[shard::a.shards])
+        plan("geometric-join",[program])
     print(rank,len(models),len(pages),"palette pages",flush=True)
