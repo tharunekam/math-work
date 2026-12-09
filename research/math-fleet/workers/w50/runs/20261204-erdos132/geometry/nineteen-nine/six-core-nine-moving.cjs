@@ -12,15 +12,21 @@ function matrix(word){
  const A=Array.from({length:6},()=>Array(6).fill(-1));let k=0;
  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)A[i][j]=A[j][i]=word[k++];return A;
 }
-function nineWord(A,S,M){
+function nineWord(A,S,M,accepts=null){
  const D=A.map((r,i)=>[...r,...S.map(s=>s[i])]);
  for(let t=0;t<3;t++)D.push([...S[t],...M[t]]);
  for(let u=0;u<9;u++)for(let v=u+1;v<9;v++){let mask=0;
    for(let i=0;i<9;i++)if(i!==u&&i!==v)for(let j=i+1;j<9;j++)if(j!==u&&j!==v)mask|=1<<D[i][j];
    if(mask!==127)return null;
- }return canonicalMetric(D.flatMap((r,i)=>r.slice(i+1)),9);
+ }
+ if(accepts)for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)for(let c=b+1;c<9;c++){
+  const vertices=Array.from({length:9},(_,i)=>i).filter(i=>i!==a&&i!==b&&i!==c),pins=vertices.slice(0,5),x=vertices[5];
+  const raw=sixIndex.edges.map(([i,j])=>D[pins[i]][pins[j]]),spokes=pins.map(i=>D[i][x]),mask=raw.concat(spokes).reduce((m,k)=>m|1<<k,0);
+  if(mask!==127&&!accepts(raw,spokes))return null;
+ }
+ return canonicalMetric(D.flatMap((r,i)=>r.slice(i+1)),9);
 }
-function finite(w,rec){
+function finite(w,rec,book=null){
  const K=field(rec.f),L=rec.lengths.map(t=>K.coefficients(t));if(L.length!==7)throw Error('all seven labels required');
  if(L.some((x,i)=>K.isZero(x)||L.slice(0,i).some(y=>K.eq(x,y))))return {empty:'coincident ranks'};
  let p=1009,cell;for(let i=0;i<40;i++){try{cell=candidates(w,rec,p,7);break;}
@@ -29,10 +35,10 @@ function finite(w,rec){
  const rank=new Map(cell.labels.map((x,i)=>[x,i])),A=matrix(w),existing=w.reduce((m,k)=>m|1<<k,0),xs=[];
  for(const t of cell.nonpins){const spokes=cell.pins.map(q=>rank.get(cell.dist(t.x,q)));if(spokes.includes(undefined))continue;
    if(spokes.reduce((m,j)=>m|1<<j,existing)===127)xs.push({x:t.x,spokes});}
- const words=new Set();let attempts=0;for(let i=0;i<xs.length;i++)for(let j=0;j<i;j++){
+ const words=new Set(),accepts=book?sixIndex.resolver(book):null;let attempts=0;for(let i=0;i<xs.length;i++)for(let j=0;j<i;j++){
    const a=rank.get(cell.dist(xs[i].x,xs[j].x));if(a===undefined)continue;
    for(let k=0;k<j;k++){const b=rank.get(cell.dist(xs[i].x,xs[k].x)),c=rank.get(cell.dist(xs[j].x,xs[k].x));if(b===undefined||c===undefined)continue;
-     attempts++;const z=nineWord(A,[xs[i].spokes,xs[j].spokes,xs[k].spokes],[[-1,a,b],[a,-1,c],[b,c,-1]]);if(z)words.add(z);
+     attempts++;const z=nineWord(A,[xs[i].spokes,xs[j].spokes,xs[k].spokes],[[-1,a,b],[a,-1,c],[b,c,-1]],accepts);if(z)words.add(z);
    }
  }return {p:cell.p,z:cell.z,sites:xs.length,attempts,words:[...words]};
 }
@@ -45,9 +51,9 @@ function sliceSix(pattern,first,last,book=null){
    const s=[...order,j],a=new Set();for(let u=0;u<s.length;u++)for(let v=u+1;v<s.length;v++)a.add(A[s[u]][s[v]]);
    if(a.size>score){score=a.size;next=j;}}order.push(next);}
  const r={word:w.join(''),q,first,last,order,base:[state.cell.source,state.cell.target],finite:[],generic:[],nodes:Array(7).fill(0),leaves:{}};
- const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec),12),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
+ const evalSlice=classifier(state.cell,w,null,r,rec=>finite(w,rec,book),12),spokes=[],all=w.reduce((m,k)=>m|1<<k,0);
  const group=symmetry.group(A,7),canonical=symmetry.prefixTest(group,order);r.automorphisms=group.length;r.maximumSpectrumDimension=12;r.strategy='complete observer profiles with certified modular row selection';
- const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book)r.hereditarySix=831;
+ const compatible=book?sixIndex.compile(A,order,book):()=>true;if(book){r.hereditarySix=831;r.allNineSixSubsetsChecked=true;}
  const mark=k=>{r.leaves[k]=(r.leaves[k]||0)+1;};
  function visit(h,mask){
    r.nodes[h]++;if(!compatible(spokes)){mark('closed six-site spectrum');return;}if(!canonical(spokes)){mark('equivalent observer prefix');return;}let missing=0;for(let j=0;j<7;j++)if(!(mask>>j&1))missing++;
@@ -69,7 +75,7 @@ function join(pattern,parts){
 function joinAlgebraic(pattern,parts,book=null){
  const accepts=book?sixIndex.resolver(book):null;
  const w=Array.from(pattern,Number),A=matrix(w),state=anchor(w,7),profiles=[...new Set(parts.flatMap(p=>p.generic))].map(x=>Array.from(x,Number));
- const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec),12);
+ const result={profiles:profiles.length,pairs:0,finite:[],genericPairs:[],words:[]},evaluate=classifier(state.cell,w,null,result,rec=>finite(w,rec,book),12);
  const live=profiles.map(()=>profiles.map(()=>0));
  for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)for(let c=0;c<7;c++){
    const D=A.map((r,k)=>[...r,profiles[i][k],profiles[j][k]]);
@@ -90,7 +96,7 @@ function joinAlgebraic(pattern,parts,book=null){
  for(let i=0;i<profiles.length;i++)for(let j=0;j<i;j++)if(live[i][j])for(let k=0;k<j;k++)if(live[i][k]&&live[j][k]){
    for(let a=live[i][j];a;a&=a-1)for(let b=live[i][k];b;b&=b-1)for(let c=live[j][k];c;c&=c-1){
      const x=31-Math.clz32(a&-a),y=31-Math.clz32(b&-b),z=31-Math.clz32(c&-c);
-     const h=nineWord(A,[profiles[i],profiles[j],profiles[k]],[[-1,x,y],[x,-1,z],[y,z,-1]]);if(h)words.add(h);
+     const h=nineWord(A,[profiles[i],profiles[j],profiles[k]],[[-1,x,y],[x,-1,z],[y,z,-1]],accepts);if(h)words.add(h);
    }
  }
  result.words=[...words];return result;
