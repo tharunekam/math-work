@@ -29,7 +29,7 @@ modules = {
     "geometry/nineteen-nine/HalfLens.lean": ["cartesian", "same_side_short", "opposite_sides", "cut_counts"],
     "certificates/ten-core-nine/TwoCircleRecovery.lean": ["three_equal_or_two_outside", "circle_coordinates", "signed_radical", "norm_pos"],
     "certificates/eight-core-nine/AxialObservers.lean": ["four_spoke_moment", "fourth_spoke_equation", "at_most_two_fourth_spokes", "at_most_two", "line_sum"],
-    "certificates/eight-core-nine/InducedPalette.lean": ["sixteen_of_eleven", "eleven_at_nineteen", "sixteen_at_nineteen", "outside_palette", "cover_lower", "eight_at_nineteen", "twelve_at_nineteen"],
+    "certificates/eight-core-nine/InducedPalette.lean": ["fourteen_at_nineteen", "fourteen_of_nine", "sixteen_of_eleven", "eleven_at_nineteen", "sixteen_at_nineteen", "outside_palette", "cover_lower", "eight_at_nineteen", "twelve_at_nineteen"],
     "geometry/nineteen-nine/CycleTurns.lean": ["turn_not_cube", "mixed_turns_impossible"],
     "geometry/nineteen-nine/DoubleNormalGap.lean": ["strict_above_gap", "diameter_witness", "equality_right_triangle"],
 }

@@ -107,6 +107,42 @@ theorem sixteen_of_eleven {f : α → α → β} {A : Finset α}
   have impossible := cover_lower rich inside palette_bound hit
   omega
 
+/-- The fourteen-site palette lower bound at nineteen forces a six-site
+cover for every realized color. -/
+theorem fourteen_at_nineteen {f : α → α → β} {A C : Finset α} {T : Finset β}
+    (n : A.card = 19) (k : (palette f A).card = 9) (t : T.card = 1)
+    (rich : ∀ B ⊆ A, B.card = 14 → 8 < (palette f B).card)
+    (inside : T ⊆ palette f A)
+    (hit : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → f x y ∈ T → x ∈ C ∨ y ∈ C) :
+    6 ≤ C.card := by
+  have bound := cover_lower rich inside (by omega) hit
+  omega
+
+/-- A five-site cover inside a fourteen-site eight-color subset produces
+the nine-site seven-color obstruction required by the catalogue proof. -/
+theorem fourteen_of_nine {f : α → α → β} {A : Finset α}
+    (nine : ∀ B ⊆ A, B.card = 14 → (palette f B).card ≤ 8 →
+      ∀ J ⊆ B, J.card = 9 → 7 < (palette f J).card)
+    (covers : ∀ B ⊆ A, B.card = 14 → (palette f B).card ≤ 8 →
+      ∃ d ∈ palette f B, ∃ C : Finset α, C.card ≤ 5 ∧
+        ∀ x ∈ B, ∀ y ∈ B, x ≠ y → f x y = d → x ∈ C ∨ y ∈ C) :
+    ∀ B ⊆ A, B.card = 14 → 8 < (palette f B).card := by
+  intro B hB hsize
+  by_contra! few
+  obtain ⟨d, hd, C, hC, meet⟩ := covers B hB hsize few
+  have inside : ({d} : Finset β) ⊆ palette f B :=
+    Finset.singleton_subset_iff.mpr hd
+  have hit : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → f x y ∈ ({d} : Finset β) →
+      x ∈ C ∨ y ∈ C := by
+    intro x hx y hy hxy hmem
+    exact meet x hx y hy hxy (Finset.mem_singleton.mp hmem)
+  have palette_bound : (palette f B).card ≤ ({d} : Finset β).card + 7 := by
+    simpa using few
+  have impossible := cover_lower (nine B hB hsize few) inside palette_bound hit
+  omega
+
+#print axioms fourteen_at_nineteen
+#print axioms fourteen_of_nine
 #print axioms sixteen_of_eleven
 #print axioms eleven_at_nineteen
 #print axioms sixteen_at_nineteen
