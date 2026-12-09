@@ -487,7 +487,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-09T03:46:00Z",
+  "updated_at": "2026-12-09T04:52:28Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -6128,9 +6128,9 @@
   },
   "independent_lease": {
     "generation": 7,
-    "expires_at": "2026-12-09T05:16:50Z",
-    "registry_commit": "d6ec795e56a2b0c8af7600e82e0b4f2b7a829f8b",
-    "revision": 5405,
+    "expires_at": "2026-12-09T06:16:50Z",
+    "registry_commit": "8b42b6941807eeb8e517992be701e9bb15df3e67",
+    "revision": 5427,
     "foreground_checkpoint": {
       "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
@@ -7628,5 +7628,116 @@
     },
     "limitations": "Fresh job status only; no new compiler result or reauthenticated historical archive.",
     "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/receipts/hosted-repair-poll-20261209-0343.json"
+  },
+  "independent_occupancy_alteration_all_ranks": {
+    "commit": "67e5683743d307af517dbfb8c50451383112788d",
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-random-alteration-all-ranks.md",
+    "replay": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-random-alteration-all-ranks.py",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-random-alteration-all-ranks-receipt.json",
+    "source_blob": "eecb2ae6351514ffbabc9e321cf9f39b53f64b28",
+    "all_rank_bound": "B(q,k,r,p)=p+q^(-r)*sum_b min_{a<=b,|a|=r}w(a)*(1-p)^N(b); d(k,r)>=1-min(1,B). Deterministic conditional-expectation algorithm.",
+    "simplex_bound": "d(r+1,r)>=1-min(1,6 log(r)/r+3/r^2+r(2/3)^r/3) for r>=4; exact rational recurrence sharper.",
+    "join": "l=floor((k-1)/r), deficit<=min(1,B_r(p))/l^(r-1)",
+    "results": [
+      [
+        14,
+        229,
+        685665987
+      ],
+      [
+        16,
+        213,
+        710178628
+      ],
+      [
+        20,
+        188,
+        748186060
+      ],
+      [
+        24,
+        169,
+        776503751
+      ],
+      [
+        32,
+        141,
+        816227109
+      ],
+      [
+        40,
+        122,
+        843002433
+      ],
+      [
+        50,
+        105,
+        866464073
+      ],
+      [
+        64,
+        89,
+        888861861
+      ],
+      [
+        100,
+        64,
+        921091225
+      ],
+      [
+        128,
+        53,
+        935030191
+      ]
+    ],
+    "denominator": 1000000000,
+    "direct_parents": 15516,
+    "grid_points_per_rank": 1001,
+    "root_status": "IN_PROGRESS",
+    "limitations": "No large missing-set enumeration, no Lean verdict or literature priority; exact rational estimator only."
+  },
+  "independent_native_repair_poll_0452": {
+    "checked_at": "2026-12-09T04:52:28Z",
+    "matching": {
+      "run": 48123518813,
+      "job": 147680234239,
+      "status": "queued"
+    },
+    "private_witness": {
+      "run": 48190559482,
+      "job": 147916943321,
+      "status": "queued"
+    },
+    "foreground": [
+      {
+        "run": 47945458140,
+        "job": 147069654111,
+        "conclusion": "failure"
+      },
+      {
+        "run": 47945459538,
+        "job": 147069661361,
+        "conclusion": "failure"
+      },
+      {
+        "run": 47945459538,
+        "job": 147069661854,
+        "conclusion": "failure"
+      },
+      {
+        "run": 47949270415,
+        "job": 147082752628,
+        "conclusion": "failure"
+      }
+    ],
+    "local": "No lean/lake/elan in PATH or located under /opt, /root, /home/oai, /mnt/data; git remote DNS failure.",
+    "prior_core": {
+      "modules": 85,
+      "total_modules": 93,
+      "audits": 522,
+      "total_audits": 624
+    },
+    "new_kernel_credit": 0,
+    "limitations": "Fresh official job status only; no new archive/log reauthentication."
   }
 }
