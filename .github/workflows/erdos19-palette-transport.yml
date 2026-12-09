@@ -1,0 +1,44 @@
+name: Check transfer of all three palette verdicts to the original incidence geometry
+on:
+  push:
+    branches: [research/erdos19-transport-checked-palettes]
+    paths:
+      - 'research/lefttosolve/Erdos19.erdos_19/palette-transport/**'
+      - .github/workflows/erdos19-palette-transport.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/palette-transport
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/research/*.lean
+          persist-credentials: false
+      - name: Install Lean 4.33.1 and verify the release identity
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - name: Rebuild each dependency and the original-family transport theorems
+        run: python -I research/lefttosolve/Erdos19.erdos_19/palette-transport/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: palette-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/*.olean
+          retention-days: 30
