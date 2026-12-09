@@ -61,7 +61,7 @@ theorem stable_scalar_quotient (S U : Module.End K V) (a : K)
     ∀ v ∈ LinearMap.range (S - a • LinearMap.id), U v ∈ LinearMap.range (S - a • LinearMap.id) := by
   rintro v ⟨w, rfl⟩
   refine ⟨U w, ?_⟩
-  have hc := LinearMap.congr_fun hSU w
+  have hc := DFunLike.congr_fun hSU w
   change S (U w) = U (S w) at hc
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, map_sub, map_smul]
   rw [hc]
