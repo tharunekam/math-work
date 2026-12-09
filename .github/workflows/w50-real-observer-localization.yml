@@ -21,6 +21,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/MinimumRankSeparation.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CircleCapOrder.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/InducedPartners.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ConvexRankGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CongruentFrameRanks.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/HullCircles.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CyclicDiagonal.lean
 concurrency:
   group: w50-real-observer-localization
   cancel-in-progress: true
@@ -62,6 +66,10 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/MinimumRankSeparation.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CircleCapOrder.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/InducedPartners.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ConvexRankGeometry.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CongruentFrameRanks.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/HullCircles.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CyclicDiagonal.lean
       - name: Check out the exact catalogue environment
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -102,5 +110,75 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-real-observer-${{ github.run_id }}
+          path: receipts/
+          retention-days: 30
+
+  verify_arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - name: Check out the pinned W50 geometry sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-real-plane-companions.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/ConvexRankGeometry.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CongruentFrameRanks.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/HullCircles.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/CyclicDiagonal.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/Leaf198SixPoint.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/MinimumRankSeparation.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CommonMateGap.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CircleCapOrder.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/FivePointGap.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/GoldenLens.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/LargeDiameterGap.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/InducedPartners.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/HalfLens.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-core-nine/TwoCircleRecovery.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/AxialObservers.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eight-core-nine/InducedPalette.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/CycleTurns.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/nineteen-nine/DoubleNormalGap.lean
+      - name: Check out the exact catalogue environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official Lean 4.33.1 Linux ARM release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst' -o "$archive"
+          printf '%s  %s\n' 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07' "$archive" | sha256sum --check -
+          tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" --version
+      - name: Load the pinned Mathlib build
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Grade every real-plane module
+        shell: bash
+        run: |
+          python3 -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-real-plane-companions.py' 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132' formal receipts
+      - name: Store complete compiler output, objects and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-real-observer-arm-${{ github.run_id }}
           path: receipts/
           retention-days: 30

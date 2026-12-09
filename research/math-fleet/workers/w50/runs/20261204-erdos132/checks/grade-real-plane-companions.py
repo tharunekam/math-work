@@ -12,6 +12,10 @@ import sys
 packet, formal, destination = [Path(arg).resolve() for arg in sys.argv[1:]]
 destination.mkdir(parents=True, exist_ok=True)
 modules = {
+    "geometry/ConvexRankGeometry.lean": ["circle_from_three","swapped_spokes_circle","opposite_sides","positive_cut","squared_chord_half_angle","positive_chord_half_angle","circle_ptolemy"],
+    "geometry/CongruentFrameRanks.lean": ["frame_identity","equal_two_pin_projection","equal_oriented_side","transfer_edge","rotation_preserves_radius","rotation_center"],
+    "geometry/HullCircles.lean": ["two_circles_one_side","segment_strict"],
+    "geometry/CyclicDiagonal.lean": ["chord_law","half_angle_ptolemy","ratio_from_cosines","physical_ratio","diagonal_comparison"],
     "finite/PlanarGram.lean": ["sqDist_pos", "sqDist_coords", "gram_eq_zero"],
     "finite/MixedGram.lean": ["entry_coords", "minor_zero", "excludes_nonzero_identity"],
     "geometry/nineteen-nine/Leaf198SixPoint.lean": ["gram_identity", "forced_equality", "impossible"],
