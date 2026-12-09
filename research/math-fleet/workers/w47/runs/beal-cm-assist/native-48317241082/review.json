@@ -1,0 +1,48 @@
+{
+  "job": 148349829636,
+  "logLength": 101011,
+  "rows": 11,
+  "accepted_modules": 8,
+  "accepted_audits": 25,
+  "accepted": [
+    {
+      "module": "FiveDoubleCoverBase",
+      "audits": 2
+    },
+    {
+      "module": "FiveOddDomain",
+      "audits": 1
+    },
+    {
+      "module": "FiveGenericOddPoints",
+      "audits": 2
+    },
+    {
+      "module": "FiveClassNorm",
+      "audits": 7
+    },
+    {
+      "module": "FiveGeometricPrimeNorm",
+      "audits": 3
+    },
+    {
+      "module": "FiveMonogenicDenominatorUnit",
+      "audits": 3
+    },
+    {
+      "module": "FiveNormalizationOverring",
+      "audits": 5
+    },
+    {
+      "module": "FiveActualFibreNorm",
+      "audits": 2
+    }
+  ],
+  "direct": [
+    {
+      "module": "FiveUnitDiscriminantNormalization",
+      "stdout": "FiveUnitDiscriminantNormalization.lean:60:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (AlgEquiv.ofBijective ?f ?hf) ?a\nin the target expression\n  ↑((AlgEquiv.ofBijective (AdjoinRoot.Minpoly.toAdjoin R B.gen) ⋯) (AdjoinRoot.root (minpoly R B.gen))) = B.gen\n\nR : Type u_1\nK : Type u_2\nL : Type u_3\ninst✝¹⁰ : CommRing R\ninst✝⁹ : IsDomain R\ninst✝⁸ : IsIntegrallyClosed R\ninst✝⁷ : Field K\ninst✝⁶ : Field L\ninst✝⁵ : Algebra R K\ninst✝⁴ : Algebra R L\ninst✝³ : Algebra K L\ninst✝² : IsScalarTower R K L\ninst✝¹ : IsFractionRing R K\ninst✝ : Algebra.IsSeparable K L\nB : PowerBasis K L\nintegral : IsIntegral R B.gen\nd : Rˣ\ndiscriminant : Algebra.discr K ⇑B.basis = (algebraMap R K) ↑d\nthis : Module.IsTorsionFree R L\n⊢ ↑((AlgEquiv.ofBijective (AdjoinRoot.Minpoly.toAdjoin R B.gen) ⋯) (AdjoinRoot.root (minpoly R B.gen))) = B.gen\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    minpoly.equivAdjoin._proof_1 integral\n  has type\n    Function.Injective ⇑(AdjoinRoot.Minpoly.toAdjoin R B.gen) ∧\n      Function.Surjective ⇑(AdjoinRoot.Minpoly.toAdjoin R B.gen)\n  but is expected to have type\n    Function.Bijective ⇑(AdjoinRoot.Minpoly.toAdjoin R B.gen)\n  in the application\n    AlgEquiv.ofBijective (AdjoinRoot.Minpoly.toAdjoin R B.gen) ⋯\n'BealCM.FiveFibre.ProjectiveCorrespondence.integral_closure_eq_adjoin_of_unit_discriminant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.unitDiscriminantNormalizationEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.unit_discriminant_normalization_root' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalizationFibreEvaluation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalization_fibre_evaluation_algebraMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalization_fibre_evaluation_generator' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalization_fibre_evaluation_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'BealCM.FiveFibre.ProjectiveCorrespondence.normalization_fibre_kernels_ne' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "exact_beal_target_proved": false
+}
