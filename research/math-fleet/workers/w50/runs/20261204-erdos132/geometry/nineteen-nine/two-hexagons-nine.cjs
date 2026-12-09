@@ -61,14 +61,14 @@ function restrict(previous,polys){
  return [...out.values()];
 }
 function same(p,q){return !sub(p[0],q[0]).length&&!sub(p[1],q[1]).length;}
-function project(){
+function project(required=[1,3,5,6,7,8,9,10]){
  const generic=[],finite=[],counts={pins:0,first:0,all:0};
  for(let a=0;a<9;a++)for(let b=0;b<9;b++)for(let c=0;c<9;c++){
   const word=[a,b,c],p=pointFrom(word);
   if(pins.some(q=>same(p,q))){counts.pins++;continue;}
   let req=restrict(null,[sub(sq(p,pins[0]),actual[a])]);
   if(req!==null&&!req.length)continue;counts.first++;
-  for(const i of [1,3,5,6,7,8,9,10]){
+  for(const i of required){
    const s=sq(p,pins[i]);req=restrict(req,actual.map(z=>sub(s,z)));
    if(req!==null&&!req.length)break;
   }
@@ -77,7 +77,10 @@ function project(){
  }
  return {generic,finite,counts};
 }
+module.exports={project,quotient,sub,mono,I};
+if(require.main===module){
 const r=project(), roots=[...new Set(r.finite.flatMap(v=>v.factors))];
 for(const s of roots){const f=s.split(';').map(c=>c.split(',').map(BigInt));quotient(sub(mono(18,I),[I]),f);}
 if(r.counts.pins!==12||r.counts.first!==565||r.finite.length!==6||r.generic.length!==1||r.generic[0].join(',')!=='0,0,0'||roots.length!==4)throw Error('unexpected two-hexagon census');
 console.log(JSON.stringify(r,null,2));
+}
