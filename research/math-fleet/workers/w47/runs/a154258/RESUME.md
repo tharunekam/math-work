@@ -2,7 +2,7 @@
 
 ## Windows workflow checksum readback
 
-The published workflow at 5cb566ec4ef8e9966508fb162fac94a7202aea3b was read back byte for byte and its final SHA256 is e167fc8facfa7736dd1d6cf4c8c67e6e464bacedcfdc0c0da862adb72a5e7c57. This replaces the checksum captured before the native-executable and import-order checks were added. The native run is 48288277259, and all 363 proof inputs retain their recorded identities.
+The published workflow at 5cb566ec4ef8e9966508fb162fac94a7202aea3b was read back byte for byte and its final SHA256 is e167fc8facfa7736dd1d6cf4c8c67e6e464bacedcfdc0c0da862adb72a5e7c57. The readback matches the checksum already recorded in the dispatch packet. The native run is 48288277259, and all 363 proof inputs retain their recorded identities.
 
 
 ## Native Windows verification of sharp ten-factor optimality
