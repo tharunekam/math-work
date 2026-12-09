@@ -19,3 +19,11 @@ Run `python3 realization.py native-inputs.zip --check realization.json` to regen
 ## Direct application of the original successor law
 
 The [Lean application](Catalogue53791Physical.lean) assumes the original `SuccessorLaw`, that 41,983 does not occur, that `p` occurs, and that `p ≤ 10^12`. It proves `p ∈ kept`, where `kept` has length 290. Each forced edge follows from the given successor product. If the child were absent, every other candidate factor and both 2 and 41 would be coprime to it. The whole successor would then be coprime to a known nontrivial divisor. The pinned Lean compiler and independent kernel checker both accepted the original-law theorem. The [native receipt](physical-receipt.json) records both commands, their exit codes, and the source and object digests. The [named axiom audit](physical-axioms.txt) records its three standard Lean axioms. Run `python3 realization.py native-inputs.zip --check realization.json --check-lean Catalogue53791Exclusion.lean` to recompute and compare every edge in the finite proof.
+
+## Exact support under the registered local law
+
+The [unconditional Lean proof](Catalogue53791Exact.lean) constructs both supports and proves each is greatest for inclusion at the cutoff. All 305 catalogue entries satisfy the original `SuccessorLaw` simultaneously. Among supports omitting 41,983, the greatest has 290 entries and retains 53,791. Every allowed support through one trillion is contained in the corresponding explicit list. These are exact finite consequences of the local law. Existence of a unitary-perfect integer with either support is a separate question.
+
+The proof uses all 295 successor factorizations, the original 15-module coverage result, [the 290-entry upper bound](Catalogue53791Physical.lean), and [the independent prime certificate](https://github.com/tharunekam/math-work/pull/684) for all 305 entries. The certificate proves the coprimality of a single factorial with the product of the 281 larger entries by chaining 30 disjoint intervals. A direct small-divisor check handles the other 24 entries.
+
+The [compiler and kernel receipt](receipts/exact-original-law.json) and [axiom reports](receipts/exact-original-law-axioms.txt) cover the unconditional endpoint. The 305-entry theorem uses `propext` and `Quot.sound`. The 290-entry theorem also uses `Classical.choice`.
