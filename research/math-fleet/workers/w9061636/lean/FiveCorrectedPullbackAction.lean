@@ -51,8 +51,8 @@ theorem corrected_prime_pullback_semilinear
   let dUnit : Rˣ := Units.map coefficientMap (Units.mk0 d nonzeroD)
   have bValue : (bUnit : R) = coefficientMap b := rfl
   have dValue : (dUnit : R) = coefficientMap d := rfl
-  have bInverse : (↑bUnit⁻¹ : R) = coefficientMap b⁻¹ := rfl
-  have dInverse : (↑dUnit⁻¹ : R) = coefficientMap d⁻¹ := rfl
+  have bInverse : (↑bUnit⁻¹ : R) = coefficientMap (b⁻¹) := rfl
+  have dInverse : (↑dUnit⁻¹ : R) = coefficientMap (d⁻¹) := rfl
   have formula := normalized_point_pullback_affine
     (coefficientMap a) (coefficientMap (sigma u)) (coefficientMap (sigma v))
     bUnit dUnit (j (xcoord P)) (j (ycoord P))

@@ -137,18 +137,18 @@ theorem affine_curve_action_of_units
     rw [Phi.apply_symm_apply, coefficients, sigma.apply_symm_apply]
   have inverseX :
       Phi.symm (j (xcoord P)) =
-        j (scalar P (sigma.symm b⁻¹) * (xcoord P - scalar P (sigma.symm a))) := by
+        j (scalar P (sigma.symm (b⁻¹)) * (xcoord P - scalar P (sigma.symm a))) := by
     apply Phi.injective
-    have cancel : j (scalar P b⁻¹) * j (scalar P b) = 1 := by
+    have cancel : j (scalar P (b⁻¹)) * j (scalar P b) = 1 := by
       rw [← map_mul, ← map_mul, inv_mul_cancel₀ nonzeroB, map_one, map_one]
     simp only [Phi.apply_symm_apply, map_mul, map_sub, coefficients, abscissa,
       sigma.apply_symm_apply]
     rw [add_sub_cancel_left, ← mul_assoc, cancel, one_mul]
   have inverseY :
       Phi.symm (j (ycoord P)) =
-        j (scalar P (sigma.symm d⁻¹) * ycoord P) := by
+        j (scalar P (sigma.symm (d⁻¹)) * ycoord P) := by
     apply Phi.injective
-    have cancel : j (scalar P d⁻¹) * j (scalar P d) = 1 := by
+    have cancel : j (scalar P (d⁻¹)) * j (scalar P d) = 1 := by
       rw [← map_mul, ← map_mul, inv_mul_cancel₀ nonzeroD, map_one, map_one]
     simp only [Phi.apply_symm_apply, map_mul, coefficients, ordinate,
       sigma.apply_symm_apply]
@@ -158,9 +158,9 @@ theorem affine_curve_action_of_units
     apply curve_coordinate_image_mem P (Phi.symm.toRingHom.comp j) S
     · intro c
       exact ⟨scalar P (sigma.symm c), (inverseCoefficients c).symm⟩
-    · exact ⟨scalar P (sigma.symm b⁻¹) *
+    · exact ⟨scalar P (sigma.symm (b⁻¹)) *
         (xcoord P - scalar P (sigma.symm a)), inverseX.symm⟩
-    · exact ⟨scalar P (sigma.symm d⁻¹) * ycoord P, inverseY.symm⟩
+    · exact ⟨scalar P (sigma.symm (d⁻¹)) * ycoord P, inverseY.symm⟩
   obtain ⟨alpha, square⟩ :=
     ring_action_of_range_stability j injective Phi forward backward
   refine ⟨alpha, square, ?_, ?_, ?_⟩
