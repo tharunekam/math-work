@@ -5,6 +5,7 @@ arithmetic, and each permutation, capacity claim and energy identity is
 checked by Lean. All graph and theorem definitions are in ApexDefs.lean.
 """
 import json
+import re
 import sys
 from collections import Counter
 from fractions import Fraction as F
@@ -94,7 +95,11 @@ def cost(entries, omit_zero=False):
            if not omit_zero or '0' not in (entries[i],entries[j])]
     return '(2 * ('+plus(terms)+'))'
 
-write('ApexDefs',['Mathlib'],[
+write('ApexDefs', [
+    'Mathlib.Data.Real.Basic', 'Mathlib.Data.Fin.VecNotation', 'Mathlib.Data.Fintype.Basic',
+    'Mathlib.Tactic.Linarith', 'Mathlib.Tactic.Ring',
+    'Mathlib.Tactic.FinCases', 'Mathlib.Tactic.NormNum',
+], [
     'abbrev Weights := Fin 14 → ℝ',
     'def mass (w : Weights) : ℝ := '+plus(map(w,V)),
     'def orderedEnergy (w : Weights) : ℝ := '+cost(list(map(w,V))),
@@ -147,9 +152,11 @@ def leaf(name, rows, proof, bound):
         energies.append(f'{num(q)} * {energy}')
         for cert,goal,side in [(l,'0 ≤ '+form(pivot),'lo'),(u,form(pivot)+' ≤ '+w(p),'hi')]:
             used = list(range(N)) + [N+i-1 for i,_ in cert if i]
-            facts=', '.join('h'+str(i) for i in dict.fromkeys(used))
+            used = list(dict.fromkeys(used))
+            facts=', '.join('h'+str(i) for i in used)
+            expand_at = ' '.join(['hm', *[f'h{i}' for i in used if 'mass w' in form(rows[i])], '⊢'])
             outln += [f'  have {side}{n} : {goal} := by',
-                      '    simp only [mass] at *',
+                      f'    simp only [mass] at {expand_at}',
                       f'    linarith only [hm, {facts}]']
         outln += [f'  have bad{n} : {num(bound)} * (mass w)^2 < {energy} := by',
                   '    apply lt_of_not_ge','    intro hc','    apply bad',
@@ -181,6 +188,12 @@ def leaf(name, rows, proof, bound):
               '      (0 : ℝ) ≤ '+expr+' := by exact '+pos,
               '      _ = '+lhs+' := by simp only [mass]; ring',
               '  linarith only [hbound, '+', '.join('bad'+str(n) for n in range(len(actions)))+']']
+    # Keep a uniform argument list for the decision tree. Each certificate
+    # uses a subset of the inequalities, so identify its unused binders.
+    used = set(re.findall(r'\bh\d+\b', '\n'.join(outln[len(rows) + 1:])))
+    for i in range(len(rows)):
+        if f'h{i}' not in used:
+            outln[i + 1] = outln[i + 1].replace(f'(h{i} :', f'(_h{i} :')
     write('Apex'+name,['ApexDefs'],outln)
 
 def order(name, packet, alpha, bound):
@@ -203,7 +216,6 @@ def order(name, packet, alpha, bound):
 
 def reindex(p,row):
     """Normal form evaluated on the permuted vector v, retaining mass v."""
-    import re
     return re.sub(r'w (\d+)',lambda m:w(p[int(m.group(1))]),form(row).replace('mass w','mass v'))
 
 def orbit_maps():
