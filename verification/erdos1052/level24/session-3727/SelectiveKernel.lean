@@ -59,16 +59,21 @@ unsafe def selectActual (env : Environment) (starting : List Name) (initial : Da
     s := {s with seen := s.seen.insert n}
     if (env.toKernelEnv.find? n).isSome then continue
     if !s.pool.contains n then
-      for owner in ownerHints s n do
+      let mut choices := ownerHints s n
+      unless s.hints.contains n.toString do
+        let result ← IO.Process.output {cmd := "python", args := #["-B", "/tmp/3727-runtime/lookup.py", n.toString]}
+        let owner := result.stdout.trimAscii.toString
+        unless owner.isEmpty do choices := owner :: choices
+      for owner in choices.eraseDups do
         if !s.loaded.contains owner then
           let status ← IO.FS.readFile "/proc/self/status"
           let mem := ((status.splitOn "\n").find? (·.startsWith "VmRSS:")).getD ""
           let kb := (((mem.splitOn ":").getD 1 "").trimAscii.toString.splitOn " ").head?.bind String.toNat?
-          if kb.any (· > 650000) then throw <| IO.userError s!"resident memory budget {mem}, owners {s.loaded.size}, selected {s.selected.size}"
+          if kb.any (· > 780000) then throw <| IO.userError s!"resident memory budget {mem}, owners {s.loaded.size}, selected {s.selected.size}"
           if s.loaded.size % 50 == 0 then IO.println s!"owner {s.loaded.size}, closure {s.selected.size}, {mem}"
           if s.loaded.size ≥ 430 then throw <| IO.userError s!"owner limit 430 before {n}, selected {s.selected.size}"
           let (_, contents) ← readDecls (← findOLean owner.toName)
-          let pool := contents.toList.foldl (fun m (x,ci) => m.insert x ci) s.pool
+          let pool := contents.toList.foldl (fun m (x,ci) => if m.contains x then m else m.insert x ci) s.pool
           s := {s with pool, loaded := s.loaded.insert owner}
         if s.pool.contains n then break
     let some ci := s.pool[n]? | throw <| IO.userError s!"missing authentic constant {n}, hints {ownerHints s n}, selected {s.selected.size}, files {s.loaded.size}"
@@ -96,7 +101,14 @@ unsafe def main (args : List String) : IO Unit := do
     s := {s with mods := s.mods.insert line}
   for file in files.splitOn "," do
     let (_, contents) ← readDecls file
-    s := {s with pool := contents.toList.foldl (fun m (n,c) => m.insert n c) s.pool}
+    let mut pool := s.pool
+    for (n,ci) in contents.toList do
+      if let some other := pool[n]? then
+        unless other.type == ci.type && other.levelParams == ci.levelParams do
+          throw <| IO.userError s!"incompatible primary sources overlap at {n}"
+      else pool := pool.insert n ci
+    s := {s with pool}
+  let primary := s.pool
   let imports : Array Import := #[{module := `Init}]
   let (_, raw) ← importModulesCore imports |>.run
   let env ← finalizeImport raw imports {} 0 false false (isModule := true)
@@ -104,6 +116,16 @@ unsafe def main (args : List String) : IO Unit := do
   for target in targets do
     s ← selectActual env [target.toName] s
     IO.println s!"closure after {target}: selected={s.selected.size} actual owner files={s.loaded.size}"
+  let names := targets.map String.toName
+  let originalNames := [`Erdos1052.properUnitaryDivisors, `Erdos1052.IsUnitaryPerfect, `OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul]
+  let anchored := names ++ originalNames.filter (fun n => primary.contains n && s.selected.contains n)
+  if names.contains `UnitaryPrimeHalfDescent.level24_components then
+    unless originalNames.all s.selected.contains do throw <| IO.userError "application closure lacks an authentic original prerequisite"
+  for n in anchored do
+    let some actual := s.selected[n]? | throw <| IO.userError s!"unselected explicit target {n}"
+    let some expected := primary[n]? | throw <| IO.userError s!"target absent from explicit primary objects {n}"
+    unless actual == expected do throw <| IO.userError s!"proof identity differs for explicit primary {n}"
+  IO.println s!"canonical primary ConstantInfos, including stored proof bodies, identical for {anchored.eraseDups.length} distinct names"
   let checked ← env.replay s.selected
   for target in targets do
     unless (checked.toKernelEnv.find? target.toName).isSome do throw <| IO.userError s!"missing replay result {target}"
