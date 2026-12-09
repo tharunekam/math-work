@@ -13,7 +13,7 @@ const names = {
 };
 const expected = {
   "core": "16bf6196d9d935942d472258d1641e772f607ac5dbb8189b81dbbbcf0096b568",
-  "scaled": "1376bd0512207fe8ff1ae227edef5d46c39b56b227855eefcc185075d23d19ea",
+  "scaled": "1f0a67f42a69d908f6b336f9c28617cc4c940fc0d974075cabb1dcc69c5f055b",
   "derivative": "fe8cacd06d1304ae37791b608fb332233e74024fd819e2fde34d640d63d0263b"
 };
 const sources = {};
