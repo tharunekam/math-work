@@ -31,7 +31,7 @@ theorem counts_24 : (m24 * (m24 + 1)).primeFactors.card = 24 ∧
   decide +kernel
 
 theorem upper_24 : a 24 ≤ m24 ∧ base 24 ≤ m24 + 1 := by
-  refine ⟨Record23.least_le (by decide : 1 ≤ m24) (counts_24).1.le, ?_⟩
+  refine ⟨Record23.least_le (by decide : 1 ≤ m24) (counts_24).1.ge, ?_⟩
   apply Nat.sInf_le (s := {b : ℕ | 2 ≤ b ∧ b.primeFactors.card + (b-1).primeFactors.card = 24})
   refine ⟨by decide, ?_⟩
   change (m24 + 1).primeFactors.card + (m24 + 1 - 1).primeFactors.card = 24
@@ -57,7 +57,7 @@ theorem counts_25 : (m25 * (m25 + 1)).primeFactors.card = 25 ∧
   decide +kernel
 
 theorem upper_25 : a 25 ≤ m25 ∧ base 25 ≤ m25 + 1 := by
-  refine ⟨Record23.least_le (by decide : 1 ≤ m25) (counts_25).1.le, ?_⟩
+  refine ⟨Record23.least_le (by decide : 1 ≤ m25) (counts_25).1.ge, ?_⟩
   apply Nat.sInf_le (s := {b : ℕ | 2 ≤ b ∧ b.primeFactors.card + (b-1).primeFactors.card = 25})
   refine ⟨by decide, ?_⟩
   change (m25 + 1).primeFactors.card + (m25 + 1 - 1).primeFactors.card = 25
