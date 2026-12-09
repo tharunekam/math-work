@@ -1,11 +1,11 @@
 import {realCyclotomic} from '../../certificates/fourteen-core-through-24/polygon-real.mjs';
-function ringTable(n, minPins, realCyclotomic, steps=Array.from({length:n>>1},(_,i)=>i+1), allowWeak=false) {
+function ringTable(n, minPins, realCyclotomic, steps=Array.from({length:n>>1},(_,i)=>i+1), allowWeak=false,cap=9) {
  const {ct,mul,add,sub,rat,quotient}=realCyclotomic(n), one=rat([1],1), zero=rat([],1);
  const key=a=>a.p.join(',')+'/'+a.d, scale=(p,k)=>p.map(x=>x*k);
  const pins=Array.from({length:n},(_,i)=>({axis:2*i,b:one}));
  const labels=steps.map(k=>sub([2],ct(2*k)));
- const old=new Set(labels.map(x=>key(rat(x,1)))),budget=9-old.size;
- if(minPins<=9||(!allowWeak&&minPins-2*budget<3))throw Error('calibration does not follow');
+ const old=new Set(labels.map(x=>key(rat(x,1)))),budget=cap-old.size;
+ if(minPins<=cap||(!allowWeak&&minPins-2*budget<3))throw Error('calibration does not follow');
  const dist=(p,q)=>{
   const a=p.b.p,b=q.b.p,u=p.b.d,v=q.b.d,den=u*u*v*v;
   if(!Number.isSafeInteger(den))throw Error('denominator overflow');
