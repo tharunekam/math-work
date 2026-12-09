@@ -7,10 +7,11 @@ const {verifyFibers}=require('../../ten-core-nine/fields/fiber-identities.js');
 const {candidates,grade}=require('../../ten-core-nine/fields/modular-observers.js');
 function getModel(id,pattern){
  if(id===597)return model597(pattern);if(id===1562)return model1562(pattern);
- if(id!==556)throw Error('unknown model');
+ if(id!==556)return require('./conic-charts.js').chart(id,pattern);
  const m=model556();m.images=(x,y,h)=>[false,true].flatMap(s=>[1,-1].flatMap(a=>[1,-1].map(b=>[P.scale(s?y:x,a),P.scale(s?x:y,b),h])));return m;
 }
-function parameters(model){const projection=observerProjection(model),family=genericGrade(model,projection);
+function parameters(model,id){const projection=observerProjection(model);
+ const family=id===1562?{genericCount:projection.generic.length,exceptional:require('./spoke-exceptions.js').spokeExceptions(model,projection)}:genericGrade(model,projection);
  const map=new Map();for(const support of family.exceptional)for(const f of factor7(support.map(BigInt)))map.set(f.join(','),f.map(String));
  return {family,factors:[...map.values()]};
 }
@@ -37,4 +38,4 @@ function gradeFactor(model,factor){const word=pinWord(model),r=fieldRecord(model
 }
 module.exports={getModel,parameters,gradeFactor,fieldRecord,pinWord};
 if(require.main===module){const id=Number(process.argv[2]),patterns=require(process.argv[3]).patterns,m=getModel(id,patterns[id]);
- const {factors,family}=parameters(m);console.log(JSON.stringify({family,factors,grades:factors.map(f=>gradeFactor(m,f))}));}
+ const {factors,family}=parameters(m,id);console.log(JSON.stringify({family,factors,grades:factors.map(f=>gradeFactor(m,f))}));}
