@@ -34,8 +34,7 @@ theorem integral_conjugate_pair {R:Type*} [CommRing R] (t z w b c:R)
     have identity : t = (t*b)*(↑v⁻¹:R) := by
       rw [←hv,mul_assoc]
       simp
-    rw [identity]
-    exact (I*J).mul_mem_right _ h
+    simpa only [← identity] using (I*J).mul_mem_right (↑v⁻¹:R) h
 
 /-- A section and its conjugate have an explicit inverse fractional ideal
 on the integral affine double cover, provided the derivative at that

@@ -92,18 +92,20 @@ theorem split_odd_dedekind {k:Type*} [Field k] [IsAlgClosed k] (two:(2:k)≠0)
     (E:Fin 5→k) (inj:Function.Injective E) :
     IsDedekindDomain (doubleCover (∏j:Fin 5,X-C (E j))) := by
   classical
-  let P:k[X]:=∏j:Fin 5,X-C (E j)
+  let P : k[X] := Finset.univ.prod (fun j : Fin 5 => X - C (E j))
   have deg:P.natDegree=5:=by
-    rw [P,natDegree_prod_of_monic _ _ (fun i _=>monic_X_sub_C _)]
+    change (Finset.univ.prod (fun j : Fin 5 => X - C (E j))).natDegree = 5
+    rw [natDegree_prod_of_monic _ _ (fun i _ => monic_X_sub_C _)]
     simp
   apply smooth_odd_dedekind P deg
   intro u v rel
   by_cases hv:v=0
   · left
-    have h0:(∏j:Fin 5,u-E j)=0:=by simpa [P,hv,eval_prod] using rel.symm
+    have h0 : Finset.univ.prod (fun j : Fin 5 => u - E j) = 0 := by
+      simpa [P, hv, eval_prod] using rel.symm
     obtain ⟨j,_,e⟩:=Finset.prod_eq_zero_iff.mp h0
     obtain rfl:=sub_eq_zero.mp e
-    let B:k[X]:=∏i∈Finset.univ.erase j,X-C (E i)
+    let B : k[X] := (Finset.univ.erase j).prod (fun i : Fin 5 => X - C (E i))
     have fac:P=(X-C (E j))*B:=(Finset.mul_prod_erase _ _ (Finset.mem_univ j)).symm
     have nz:B.eval (E j)≠0:=by
       simp only [B,eval_prod,eval_sub,eval_X,eval_C]

@@ -25,8 +25,7 @@ theorem embedded_coordinate_differences_nonzero
       apply injective
       simpa only [map_sub, map_zero] using zero
     have polynomial := congrArg QuadraticAlgebra.im relation
-    have impossible : (1 : k[X]) = 0 := by simpa [ycoord, scalar] using polynomial
-    exact one_ne_zero impossible
+    simp [ycoord, scalar] at polynomial
 
 /-- The actual fractional ideal H has exactly the pullback-infinity
 orders at every prime of the affine normalization. The same computation
@@ -52,7 +51,7 @@ theorem complete_boundary_orders
   let x := j (xcoord P)
   let y := j (ycoord P)
   let g := j.comp (algebraMap k[X] (doubleCover P))
-  let ν := fractionalPlace q
+  let ν : AddValuation L (WithTop ℤ) := fractionalPlace q
   have units (a : k) (nonzero : a ≠ 0) : ν (g (C a)) = 0 := by
     change fractionalPlace q (j (scalar P a)) = 0
     rw [coefficients a]
