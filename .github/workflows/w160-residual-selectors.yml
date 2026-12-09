@@ -3,7 +3,7 @@
   "on": {
     "push": {
       "branches": [
-        "research/w160-authenticated-native-six-20261208"
+        "verification/w160-residual-pairs-whnf-repair-20261209"
       ],
       "paths": [
         ".github/workflows/w160-residual-selectors.yml",
@@ -78,7 +78,7 @@
         },
         {
           "name": "Independently optimize the rational anchors and check the real neighborhood theorem",
-          "run": "mkdir -p evidence/generated result\ncp control/research/math-fleet/workers/w160/support/residual-selectors/*.lean evidence/generated/\npython3 -I control/research/math-fleet/workers/w160/support/residual-selectors/verify.py evidence/research/math-fleet/workers/w160/vega16 > result/numeric-census.json\ncmp result/numeric-census.json control/research/math-fleet/workers/w160/support/residual-selectors/numeric-census.json\npython3 -I control/research/math-fleet/workers/w160/support/registered-folds/compile.py ../residual-selectors/inputs.json"
+          "run": "mkdir -p evidence/generated result\ncp control/research/math-fleet/workers/w160/support/residual-selectors/*.lean evidence/generated/\npython3 -I control/research/math-fleet/workers/w160/support/residual-selectors/verify.py evidence/research/math-fleet/workers/w160/vega16 > result/numeric-census.json\ncmp result/numeric-census.json control/research/math-fleet/workers/w160/support/residual-selectors/numeric-census.json\npython3 -I control/research/math-fleet/workers/w160/support/residual-selectors/compare_radii.py evidence/research/math-fleet/workers/w160/vega16/graph-audit.json > result/radius-comparison.json\ncmp result/radius-comparison.json control/research/math-fleet/workers/w160/support/residual-selectors/radius-comparison.json\npython3 -I control/research/math-fleet/workers/w160/support/registered-folds/compile.py ../residual-selectors/inputs.json"
         },
         {
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",

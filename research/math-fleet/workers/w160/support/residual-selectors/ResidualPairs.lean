@@ -584,14 +584,12 @@ theorem catalog_balanced (group : Fin 4) (i : Fin 131) : Balanced (catalog group
   · exact checked_2 i
   · exact checked_3 i
 
-theorem sparse_mask_in_pair_ball (group : Fin 4) (i : Fin 131) (w : V → ℝ)
+private theorem sparse_mask_of_balanced_pair (p : Pair) (h : Balanced p) (w : V → ℝ)
     (hw : ∀ z, 0 ≤ w z) (hn : (∑ z, w z) = 1)
-    (ball : (∑ z, |half (first (catalog group i)) z + half (second (catalog group i)) z - w z|) ≤
+    (ball : (∑ z, |half (first p) z + half (second p) z - w z|) ≤
       21/2560) :
     ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ z ∈ I, w z) ≤ 1/2 ∧
       1/2 - (∑ z ∈ I, w z) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 := by
-  let p := catalog group i
-  have h : Balanced p := catalog_balanced group i
   have hd : (0 : ℝ) < p.denominator := by exact_mod_cast h.1
   have hu := mass_of_numerators (first p) h.1 h.2.1
   have hv := mass_of_numerators (second p) h.1 h.2.2.1
@@ -605,9 +603,19 @@ theorem sparse_mask_in_pair_ball (group : Fin 4) (i : Fin 131) (w : V → ℝ)
     rw [eq_first, eq_second, ← add_div]
     apply (div_le_iff₀ (sq_pos_of_pos hd)).2
     linarith only [sum_bound]
+  have hp (r : Selector) (z : V) : 0 ≤ half r z := by
+    unfold half
+    exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   apply W160PairNeighborhood.sparse_of_pair_l1 (half (first p)) (half (second p)) w
-    (fun z => by unfold half; positivity) (fun z => by unfold half; positivity) hw hu hv hn
-  change (∑ z, |half (first p) z + half (second p) z - w z|) ≤ 21/2560 at ball
+    (hp (first p)) (hp (second p)) hw hu hv hn
   linarith only [ball, cost]
+
+theorem sparse_mask_in_pair_ball (group : Fin 4) (i : Fin 131) (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hn : (∑ z, w z) = 1)
+    (ball : (∑ z, |half (first (catalog group i)) z + half (second (catalog group i)) z - w z|) ≤
+      21/2560) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ z ∈ I, w z) ≤ 1/2 ∧
+      1/2 - (∑ z ∈ I, w z) ≤ w j ∧ 25 * energy (choose w I j) ≤ 1 := by
+  exact sparse_mask_of_balanced_pair (catalog group i) (catalog_balanced group i) w hw hn ball
 
 end W160ResidualPairs

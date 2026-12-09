@@ -1,0 +1,8 @@
+# Residual-pair elaboration repair and local radius comparison
+
+Source: e541182fa4d41a998b4c6fd904d984408073125b; original ResidualPairs blob ea4709fd4ea57210fa158be683149a9600253bcb.
+Run 47994803102, job 147235465538, failed at lines 609:30 and 587:0 with deterministic whnf timeout (40,000,000 heartbeats). The pinned compiler setup and exact numerical replay preceded this failure. The repair abstracts over a single Pair before applying the real perturbation theorem, and replaces positivity on the catalog expression with elementary nonnegativity of a quotient of two natural casts. The public theorem and all 524 table rows are unchanged. Native acceptance remains pending.
+
+For a normalized center s=u+v and any normalized nonnegative capacities w, the sum of positive coordinate losses (s_i-w_i)_+ equals half their L1 distance. A reference half x<=s therefore loses at most this amount. Combining the original single-half theorem with the original complementary-pair theorem yields the valid radius max(2(1/25-E(x)), 2(2/25-E(u)-E(v))) at each center. It is a sufficient bound, not necessarily the actual largest radius. Original numerical optima and neighborhood theorems are credited to W160 contributors.
+
+A separate exact BigInt comparison of the pinned tables found 24 single-better centers, 498 pair-better centers, 2 ties; the worst radius stays 21/2560 (center index 110, mask 32694), and the best of the combined radii is 1147/11760. The included independent Python checker is wired into the native replay and compares the committed expected output. No claim of unrestricted H2 or closure of the 1006-cell simplex.
