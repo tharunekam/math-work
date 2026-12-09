@@ -1,0 +1,107 @@
+name: Measure the unchanged Wilson kernel pilot on the submission fork
+'on':
+  push:
+    branches: ['verification/w9061635-kernel-20261209t1054']
+    paths: ['.github/workflows/w9061635-fork-kernel-native.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  measured-pilot:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      MATH_SOURCE_PIN: 44af312c4126766c2ff049f505f9ab9a318c6f10
+      HARNESS_SOURCE_PIN: 02381183772e707eb6d9d06d034309bb77ad2933
+      LEAN_NUM_THREADS: '1'
+      MATH_EVIDENCE_BRANCH: 'verification/w9061635-kernel-20261209t1054'
+    steps:
+      - name: Start the bounded job clock
+        run: |
+          echo "SLIM_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+          mkdir -p results
+      - name: Read the immutable measurement and official-reader sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 02381183772e707eb6d9d06d034309bb77ad2933
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_slim.py
+            /research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Prepare durable worker receipts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: verification/w9061635-kernel-20261209t1054
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/native/
+      - name: Configure the receipt author and validate Python syntax
+        run: |
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m py_compile harness/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_slim.py
+      - name: Read the exact Wilson sibling signed and pending maps
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 -I harness/research/math-fleet/workers/w9061635/verification/wilson-successor-audit/read_official.py
+      - name: Read the original pure Lean inputs unchanged
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 44af312c4126766c2ff049f505f9ab9a318c6f10
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/
+      - name: Install and verify the official native Lean release
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w9061635-lean"
+          {
+            curl --fail --location --retry 2 --retry-delay 2 --connect-timeout 15 --max-time 150 \
+              https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+              --output "$RUNNER_TEMP/w9061635-lean/lean.tar.zst"
+            printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 \
+              "$RUNNER_TEMP/w9061635-lean/lean.tar.zst" | sha256sum --check --strict
+            tar --zstd -xf "$RUNNER_TEMP/w9061635-lean/lean.tar.zst" -C "$RUNNER_TEMP/w9061635-lean"
+            "$RUNNER_TEMP/w9061635-lean/lean-4.33.1-linux/bin/lean" --version
+          } 2>&1 | tee results/bootstrap.log
+          echo "$RUNNER_TEMP/w9061635-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          directory = Path(os.environ["RUNNER_TEMP"]) / "w9061635-lean"
+          archive = directory / "lean.tar.zst"
+          digest = hashlib.file_digest(archive.open("rb"), "sha256").hexdigest()
+          assert digest == "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+          version = subprocess.check_output([str(directory / "lean-4.33.1-linux/bin/lean"), "--version"], text=True).strip()
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          Path("results/bootstrap.json").write_text(json.dumps({
+              "archive_sha256": digest,
+              "lean_version": version,
+              "source": os.environ["MATH_SOURCE_PIN"],
+              "harness_source": os.environ["HARNESS_SOURCE_PIN"]
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Measure the bounded unchanged kernel cases and publish each verdict
+        timeout-minutes: 11
+        run: python3 -I harness/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_slim.py
+      - name: Preserve all finished receipts and raw official responses
+        if: always()
+        timeout-minutes: 2
+        run: python3 -I harness/research/math-fleet/workers/w9061635/verification/record-upper-bounds/level27-arithmetic/kernel-pilot/measure_native_slim.py --publish-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W9061635-bounded-native-kernel-pilot
+          path: |
+            results/
+            audit-results/
+          retention-days: 30
