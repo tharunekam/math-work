@@ -1,4 +1,4 @@
-name: Verify the actual unit-discriminant normalization and fibre evaluations
+name: Verify the actual split quadratic normalization fibres
 on:
   push:
     branches: [verification/w47-beal-unit-discriminant-normalization]
@@ -27,12 +27,13 @@ jobs:
       - name: Read the complete source closure
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: df738d0c53d29ce7d16c573d5b0a74efff3750ab
+          ref: e62a2cb51ec9e3e7deaa971ebd9c27fb55de1436
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w9061636/lean/FiveUnitDiscriminantNormalization.lean
+            /research/math-fleet/workers/w9061636/lean/FiveSplitQuadraticNormalization.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -67,7 +68,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          lake exe cache get Mathlib.RingTheory.Discriminant Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Ideal.Maps > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          lake exe cache get Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Discriminant Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.LocalRing.RingHom.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
           python3 -X utf8 -I - <<'PY'
@@ -78,7 +79,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Check 1 modules and all 8 kernel audits
+      - name: Check 2 modules and all 11 kernel audits
         run: |
           set -euo pipefail
           python -X utf8 -I - <<'PY'
@@ -87,13 +88,13 @@ jobs:
           base = pathlib.Path.cwd()
           results = base / "results"
           formal = base / "formal"
-          source_commit = "df738d0c53d29ce7d16c573d5b0a74efff3750ab"
+          source_commit = "e62a2cb51ec9e3e7deaa971ebd9c27fb55de1436"
           modules = [
             {
               "module": "FiveUnitDiscriminantNormalization",
-              "bytes": 7414,
-              "git_blob": "0a53fa9095ba8ef184d5738519ae080b9ab5b896",
-              "sha256": "54cf322a17594566a2234d6c80d03e5cb5e2a8b8a50d06c9f31b3ed54086c18c",
+              "bytes": 7442,
+              "git_blob": "7ff8dbd10389a8fd5b1667946c1c01cf1640c908",
+              "sha256": "6dd60f7fc08209c7c8170fed9e73b92db33fb331623cd37269a24b4200ff977d",
               "expected_audits": 8,
               "audit_names": [
                 "integral_closure_eq_adjoin_of_unit_discriminant",
@@ -104,6 +105,18 @@ jobs:
                 "normalization_fibre_evaluation_generator",
                 "normalization_fibre_evaluation_surjective",
                 "normalization_fibre_kernels_ne"
+              ]
+            },
+            {
+              "module": "FiveSplitQuadraticNormalization",
+              "bytes": 7006,
+              "git_blob": "3bf17527a9db81fdeda53c8784ed98054c38b520",
+              "sha256": "7d139a94e5479cab179582ff82bc2554e43a8a76a7c1dcc27aa80b13611e2754",
+              "expected_audits": 3,
+              "audit_names": [
+                "quadratic_power_basis_discriminant",
+                "quadratic_discriminant_unit_of_split_fibre",
+                "split_quadratic_normalization_evaluations"
               ]
             }
           ]
