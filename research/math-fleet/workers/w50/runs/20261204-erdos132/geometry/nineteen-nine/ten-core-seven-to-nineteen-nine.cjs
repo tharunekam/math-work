@@ -5,8 +5,8 @@ const {rationalFactors}=require('./heptagon-integer-factors.cjs');
 const {reducePalette}=require('./seven-endpoint-six-distance.cjs');
 const {candidates,grade}=require('../../certificates/ten-core-nine/fields/modular-observers.js');
 const {verifyFibers,field}=require('../../certificates/ten-core-nine/fields/fiber-identities.js');
-function mixedRows(word,n=10,full=false){
- const w=Array.from(word,Number),q=1+Math.max(...w),D=Array.from({length:n},()=>Array(n).fill(0));let k=0;
+function mixedRows(word,n=10,full=false,ambient=null){
+ const w=Array.from(word,Number),q=ambient??(1+Math.max(...w)),D=Array.from({length:n},()=>Array(n).fill(0));let k=0;
  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)D[a][b]=D[b][a]=1+w[k++];
  const linear=[],by=new Map(),G=D.map((r,a)=>r.map((z,b)=>{const v=Array.from({length:q},(_,i)=>(D[0][a]>i)+(D[0][b]>i)-(z>i)),tag=v.join(',');if(!by.has(tag)){by.set(tag,linear.length);linear.push(v);}return by.get(tag);}));
  const mon=new Map();for(let a=0;a<q;a++)for(let b=a;b<q;b++)for(let c=b;c<q;c++)mon.set((a*q+b)*q+c,mon.size);
