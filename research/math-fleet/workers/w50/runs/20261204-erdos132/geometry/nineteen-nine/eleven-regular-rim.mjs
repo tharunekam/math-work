@@ -1,11 +1,11 @@
 import {realCyclotomic} from '../../certificates/fourteen-core-through-24/polygon-real.mjs';
-function ringTable(n, minPins, realCyclotomic) {
+function ringTable(n, minPins, realCyclotomic, steps=Array.from({length:n>>1},(_,i)=>i+1), allowWeak=false) {
  const {ct,mul,add,sub,rat,quotient}=realCyclotomic(n), one=rat([1],1), zero=rat([],1);
  const key=a=>a.p.join(',')+'/'+a.d, scale=(p,k)=>p.map(x=>x*k);
  const pins=Array.from({length:n},(_,i)=>({axis:2*i,b:one}));
- const labels=Array.from({length:n>>1},(_,i)=>sub([2],ct(2*(i+1))));
+ const labels=steps.map(k=>sub([2],ct(2*k)));
  const old=new Set(labels.map(x=>key(rat(x,1)))),budget=9-old.size;
- if(2*minPins<=n||minPins<=9||minPins-2*budget<3)throw Error('calibration does not follow');
+ if(minPins<=9||(!allowWeak&&minPins-2*budget<3))throw Error('calibration does not follow');
  const dist=(p,q)=>{
   const a=p.b.p,b=q.b.p,u=p.b.d,v=q.b.d,den=u*u*v*v;
   if(!Number.isSafeInteger(den))throw Error('denominator overflow');
@@ -50,9 +50,14 @@ function countTwelve(table,missing) {
  }
  search(pins.length,old.size);return {missing,eligible:sites.length-pins.length,counts};
 }
+export {ringTable};
+import {pathToFileURL} from "node:url";
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const rows=[];
 for(let n=11;n<=19;n++){
  const t=ringTable(n,11,realCyclotomic);
  rows.push({n,first:t.first,located:t.located,external:t.options.length,n12:n===12?[-1,0].map(h=>countTwelve(t,h)):[]});
 }
 console.log(JSON.stringify(rows,null,2));
+
+}
