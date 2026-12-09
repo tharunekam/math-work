@@ -23,7 +23,7 @@ def evalPoint {k:Type*} [CommRing k] (P:k[X]) (u v:k) (rel:v^2=P.eval u) : doubl
   map_add' a b:=by simp;ring
   map_mul' a b:=by
     simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul]
-    <;> linear_combination -(a.im.eval u*b.im.eval u)*rel
+    linear_combination -(a.im.eval u*b.im.eval u)*rel
 
 def pointIdeal {k:Type*} [CommRing k] (P:k[X]) (u v:k) : Ideal (doubleCover P):=
   Ideal.span {ycoord P-scalar P v} ⊔ Ideal.span {xcoord P-scalar P u}
@@ -70,8 +70,7 @@ cover over an algebraically closed field is its evaluation ideal. -/
 theorem maximal_is_point {k:Type*} [Field k] [IsAlgClosed k] (P:k[X]) (M:Ideal (doubleCover P))
     [hM:M.IsMaximal] : ∃u v:k,v^2=P.eval u ∧ M=pointIdeal P u v := by
   let a:=algebraMap k[X] (doubleCover P)
-  let : Algebra k (doubleCover P):=(scalar P).toAlgebra
-  have : IsScalarTower k k[X] (doubleCover P):=IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower k k[X] (doubleCover P) := inferInstance
   have : Algebra.FiniteType k (doubleCover P):=Algebra.FiniteType.trans k k[X] (doubleCover P)
   let : Field (doubleCover P ⧸ M):=Ideal.Quotient.field M
   have : Module.Finite k (doubleCover P ⧸ M):=finite_of_finite_type_of_isJacobsonRing k (doubleCover P ⧸ M)
