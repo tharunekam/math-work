@@ -26,7 +26,7 @@ theorem selected_gcd_mem (values : List Nat) (predicate : Nat → Prop)
       · rw [List.toFinset_cons, Finset.filter_insert, if_neg selected]
         exact Finset.mem_union_left _ ih
 
-variable {ι : Type*} [DecidableEq ι]
+variable {ι : Type*}
 
 /-- A divisor's exact class is recovered by the gcd of all values in that class. -/
 theorem class_eq_gcd_profile (indices : Finset ι) (value : ι → Nat) (q : Nat) :
