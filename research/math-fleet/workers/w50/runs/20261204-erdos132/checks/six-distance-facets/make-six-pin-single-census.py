@@ -67,5 +67,28 @@ for r,b in enumerate(banks):
     emit(finish,["SixPinCoverageRanges"]+[n for n,_,_ in rangeTheorems],finishBody,[f"complete{r}"])
     rawtotal+=15625
 nums=[f"((List.range 625).map (fun i=>i+{i*625}))" for i in range(25)]
-emit("SixPinCoverageRanges",["SixPinRuleCensus"],"theorem coverageRanges : List.range 15625="+tree(nums)+" := by decide\n",["coverageRanges"])
+def range_proof(start,blocks):
+    if blocks==1:
+        return f"(shiftedRange {625*start} 625)"
+    left=blocks//2
+    first=range_proof(start,left)
+    second=range_proof(start+left,blocks-left)
+    joined=f"(congrArg₂ List.append {first} {second})"
+    append=f"(List.range'_append_1 (s := {625*start}) (m := {625*left}) (n := {625*(blocks-left)}))"
+    return f"({joined}.trans {append})"
+rangeBody="""private theorem shiftedRange (start count : Nat) :
+    (List.range count).map (fun i => i + start) = List.range' start count := by
+  calc
+    (List.range count).map (fun i => i + start) =
+        (List.range count).map (fun i => start + i) :=
+      congrArg (fun f : Nat → Nat => (List.range count).map f)
+        (funext fun i => Nat.add_comm i start)
+    _ = List.range' start count :=
+      (List.range'_eq_map_range (s := start) (n := count)).symm
+
+"""
+rangeBody+="theorem coverageRanges : List.range 15625="+tree(nums)+" := by\n"
+rangeBody+="  calc\n    List.range 15625 = List.range' 0 15625 := List.range_eq_range'\n"
+rangeBody+="    _ = "+tree(nums)+" := "+range_proof(0,25)+".symm\n"
+emit("SixPinCoverageRanges",["SixPinRuleCensus"],rangeBody,["coverageRanges"])
 print(json.dumps({"parity":parity,"rules":used,"raw_stars":rawtotal,"roots":len(rootModules),"rule_pages":len(mapPages),"range_pages":len(rangePages)}))
