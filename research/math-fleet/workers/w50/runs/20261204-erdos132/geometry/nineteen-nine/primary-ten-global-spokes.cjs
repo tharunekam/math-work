@@ -3,12 +3,20 @@ const {graphOrbits}=require('./diameter-blocks.cjs');
 const {layout}=require('./primary-eight-one-outsider-edge.cjs');
 const {reduce}=require('./primary-ten-outsider-count.cjs');
 const {catalogue}=require('./primary-ten-no-outsider-catalog.cjs');
-const bits=m=>Array.from({length:10},(_,i)=>i).filter(i=>(m>>i)&1);
-const pop=m=>bits(m).length;
+const positions=Array.from({length:1024},(_,m)=>Array.from({length:10},(_,i)=>i).filter(i=>(m>>i)&1));
+const bits=m=>positions[m];
+const pop=m=>positions[m].length;
+const primary=new Map();
+let orbits;
+function board(i){
+ if(!orbits)orbits=graphOrbits(10,9,11);
+ if(!primary.has(i)){const q=layout(10,orbits[i]);primary.set(i,{q,W:reduce(q).W});}
+ return primary.get(i);
+}
 const key=a=>a.slice().sort((x,y)=>x-y).join(',');
 const pairMask=(u,v)=>(1<<u)|(1<<v);
 function solve(i,H,cat){
- const D=graphOrbits(10,9,11)[i],q=layout(10,D),T=q.signed,W=reduce(q).W;
+ const {q,W}=board(i),T=q.signed;
  const E=q.H.filter((e,j)=>(H>>j)&1),edges=new Set(E),adj=bits(1023).map(v=>E.reduce((s,e)=>e&(1<<v)?s|(e^(1<<v)):s,0));
  const dom=T.map(t=>{
   const old=bits(t),allowed=new Set(W.map(s=>s&t));
