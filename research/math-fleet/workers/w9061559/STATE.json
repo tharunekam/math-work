@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Dense unrestricted prime and low-cofactor directions: direction-entropy compression now gives all-phase expansion for most sparse direction families, but full-density estimate is insufficient. Seek deterministic upper bounds for the number of pool directions decoded from actual two-hit certificates (beyond pair capacity), or genuinely smaller universal exponent. Monitor #220990 and H1 prerequisite; repaired mod75 verdict remains pending.",
+  "next_mathematical_goal": "Dense arbitrary phases and low-cofactor directions: cylinder entropy now handles dependent phase laws and adaptive corruption, but point-mass phases escape it. Seek structural lower bounds on higher-order incidence certificates or a genuinely smaller universal exponent. Mod75 literal roots 40/40 accepted; concrete phase preprocessing, seed exhaustiveness and Hall semantic link pending. Monitor #220990 and H1 gate.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -4356,6 +4356,75 @@
       "fresh_checker_execution": false
     },
     "priority": "No fresh signed priority; H1 gate closed.",
+    "root": "IN_PROGRESS"
+  },
+  "cylinder_entropy_corruption": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_V8_BIGINT_AUDIT_NOT_LEAN",
+    "proof": "erdos711/prime-widths/phase-entropy/CylinderEntropyCorruption.md",
+    "proof_commit": "3e3af0ea697c2ead48768f1f6ffcfe2a3b2cc886",
+    "proof_blob": "7c25989fef543ef8917ae7cc0f6bb2226d787546",
+    "checker": "erdos711/prime-widths/phase-entropy/check_cylinder_entropy.js",
+    "checker_commit": "8acd1058c78621f346bfb387cce4584e45d3be3b",
+    "checker_blob": "9cebdb4ad0387f00bf5850c1b59d19538a94dbb2",
+    "receipt": "erdos711/prime-widths/phase-entropy/cylinder-entropy-receipt.json",
+    "receipt_commit": "04d24fff4a955e49c466cb544ebbf42196db6d2c",
+    "receipt_blob": "e60869b3b42817a392b0e192fbcd756fcfb17830",
+    "theorem": "In common W<=P^2 integer window, N primes in (P,2P], k>=6, phase law satisfying every cylinder atom bound u^h, arbitrary adaptive changes of E coordinates and row placements. Let g0=k(k-1)+2 (or any valid deficient-family lower bound), 4E<=g0, h0=ceil(g0/4), t_h=min(W,floor(48h/k)). Failure <=sum_h binom(W,t_h)(u binom(t_h,2))^h/h! for h0<=h<=N; no failure if g0>N. For u<=D P^-lambda, fixed 0<lambda<1, k>=max(6,48 log W), k²>=4608 e² D N/P^lambda gives <=(4/3)4^-h0. W=2Pk, k=O(P^((1-lambda)/2)/sqrt(log P)), failure exp(-Omega(k²)) robust to Omega(k²) phase changes; width exponent (3-lambda)/2 below 4/3 for lambda>1/3. Conditional on written CoprimePeriodSets.md, g0>=c k³ yields Omega(k³) corruption radius and failure exp(-Omega(k³)). For lambda=1, linear all-prime width outside O(n^-A), no cross-band independence required, fixed E changes tolerated. Deterministically any product of arbitrary phase lists of cardinality >=P^lambda contains a tuple whose entire E-Hamming neighborhood is good when bound<1. No arbitrary fixed-phase guarantee.",
+    "audit": {
+      "syntheticFamilies": 9,
+      "syntheticPairChecks": 77726,
+      "conditionalSteps": 1017,
+      "certificates": 9,
+      "corruptionChecks": 243,
+      "phaseVectors": 23206,
+      "cylinderChecks": 37538,
+      "supports": 32027,
+      "pairChecks": 172888,
+      "probabilityChecks": 24,
+      "nontrivialProbabilityChecks": 2,
+      "failures": 0
+    },
+    "replay": "Two exact V8 BigInt runs matched; independently fetched immutable checker and executed it in V8, exact counts matched archived receipt. Remote proof/checker/receipt UTF-8 exact readback. Direct raw GitHub DNS unavailable, no local Node replay or Lean verdict.",
+    "root_proved": false
+  },
+  "latest_cylinder_entropy_publication": {
+    "date_utc": "2026-12-09",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "comments": 0,
+      "mergeable": false,
+      "limitation": "Normalized mergeable=false not established source conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "193210": "open unmerged; current head bd332363295700b0587aa050c96aaf824f571b6c; 2 earlier comments preserved",
+      "206831": "open unmerged; current head a66c216cb195b48d1e592fe44695410b75805d62; no comments"
+    },
+    "jobs": {
+      "47803094931": "completed success historical",
+      "47804704735": "completed success historical",
+      "48185504172": "completed success (40/40 literal roots; semantic link pending)"
+    },
+    "registries": {
+      "operations_blob": "55d9637b9301dc52f8874143d01979b14edee69a",
+      "legacy_blob": "e25c4a4e52e82a31bdee050509e23ccf631862fd",
+      "status": "No exact active 711 lease found; W116 reconciliation untouched"
+    },
+    "endpoint": {
+      "primary_blob": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blocks_blob": "b302669f4be1d73dc018a264c76fd910ce123298",
+      "fresh_checker_execution": false,
+      "prior_four_replays_preserved": true
+    },
+    "priority": "No fresh signed priority; H1 prerequisite absent",
     "root": "IN_PROGRESS"
   }
 }
