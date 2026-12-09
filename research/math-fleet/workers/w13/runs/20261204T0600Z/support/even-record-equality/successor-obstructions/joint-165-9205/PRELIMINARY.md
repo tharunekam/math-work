@@ -1,0 +1,3 @@
+# Uniform removal of shift-165 smoothness cutoff (ordinary proof, preliminary)
+
+Let prime P>113 and C=336 or 1008. If CP²+1=X², then (X-1)(X+1)=CP², gcd(X-1,X+1) divides 2. Thus P² divides one factor. But X+1<P² since (P²-1)²>CP²+1 (P²>C+2), contradiction. At shift165, A=336P²+1 and B=1008P²+1 are coprime and odd. Their core primes are 5,11,113: 113 never divides A, 5 never divides B. If A is core-smooth, A=5^a11^b; A≡1 mod8 implies both exponents even. If B is core-smooth, B=11^b113^c; B≡1 mod8 implies b even, B≡1 mod3 implies b+c even. Thus each smooth factor would be a square, impossible. No enormous cutoff is needed. The same reasoning excludes square stripped cofactors. Continue with exact cube exclusion and joint constraints. Root open, not kernel checked.
