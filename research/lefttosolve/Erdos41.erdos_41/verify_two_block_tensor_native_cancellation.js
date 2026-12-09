@@ -36,7 +36,7 @@ function regression(){
  let es=[edge(get(0,0,0,1),get(1,1,1,1),1,[0,1]),edge(get(0,0,0,1),get(2,2,2,1),1,[0,2]),edge(get(0,1,0,-1),get(1,0,1,-1),-1,[0,2]),edge(get(3,0,1,1),get(2,3,0,1),1,[1,2])];
  ok(es[0].d===es[2].d,"cross-sign common offset");
  let roles=Array.from({length:3},()=>[[],[]]);let planted=Array.from({length:3},()=>[]);
- for(let j=0;j<3;j++){const ds=[...new Set(es.filter(e=>e.blockpair.includes(j)).map(e=>e.d))];for(let d of ds)for(let t=0;t<3;t++){let x=fresh(),xp=fresh(),y=fresh(),yp=x+y-xp-d;ok(yp>0n,"positive donor");roles[j][0].push(x,xp);roles[j][1].push(y,yp);planted[j].push({d,rec:[x,y,xp,yp]});out.plantedRecords++}}
+ for(let j=0;j<3;j++){const ds=[...new Set(es.filter(e=>e.blockpair.includes(j)).map(e=>e.d))];const sharedX=j===0?fresh():null;for(let d of ds)for(let t=0;t<3;t++){let x=j===0&&t===0?sharedX:fresh(),xp=fresh(),y=fresh(),yp=x+y-xp-d;ok(yp>0n,"positive donor");if(!roles[j][0].includes(x))roles[j][0].push(x);roles[j][0].push(xp);roles[j][1].push(y,yp);planted[j].push({d,rec:[x,y,xp,yp]});out.plantedRecords++}}
  const aa=verifyB3([...P.flat(),...roles.flat(2)]), ng=native(aa);
  let bs=roles.map(r=>stats(labels(...r),ng));for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)allProductCheck([bs[i],bs[j]],ng);allProductCheck(bs,ng);
  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const ds=es.filter(e=>e.blockpair.includes(i)&&e.blockpair.includes(j));for(let e of ds){
@@ -49,10 +49,10 @@ function regression(){
  let d=es[0].d;let restricted=bs.map((b,i)=>stats(b.L.filter(l=>planted[i].some(p=>p.d===d&&((p.rec[0]===l.x&&p.rec[1]===l.y)||(p.rec[2]===l.x&&p.rec[3]===l.y)))),ng));
  tensor([0n,d],[1n,1n],restricted,ng);
  for(let T of [plus,minus])oldErasure(T,T.map(()=>BigInt(1+rand(4))));
- for(let j=0;j<3;j++){let selected=[],loads=new Map;for(let e of es.filter(e=>e.blockpair.includes(j))){let f=bs[j].F.get(e.d)||[];let cand=[];const used=new Set;for(let r of f)if(r.every(x=>!used.has(x))){cand.push(r);r.forEach(x=>used.add(x))}let found=null;for(let r of cand){if(selected.some(s=>s.r.every((x,i)=>x===r[i]))){out.reuseRejections++;continue}if(selected.some(s=>s.e.sign===e.sign&&[s.e.s.v,s.e.t.v].some(v=>v===e.s.v||v===e.t.v)&&s.r.some(x=>r.includes(x)))){out.sharedEndpointRejections++;continue}found=r;break}ok(found!==null,"late assignment");for(let x of found)loads.set(x,(loads.get(x)||0)+1);selected.push({e,r:found});}
+ for(let j=0;j<3;j++){let selected=[],loads=new Map;for(let e of es.filter(e=>e.blockpair.includes(j))){let f=[...(bs[j].F.get(e.d)||[])];let first=planted[j].find(p=>p.d===e.d)?.rec;if(first)f.sort((a,b)=>Number(!a.every((v,i)=>v===first[i]))-Number(!b.every((v,i)=>v===first[i])));let cand=[];const used=new Set;for(let r of f)if(r.every(x=>!used.has(x))){cand.push(r);r.forEach(x=>used.add(x))}let found=null;for(let r of cand){if(selected.some(s=>s.r.every((x,i)=>x===r[i]))){out.reuseRejections++;continue}if(selected.some(s=>s.e.sign===e.sign&&[s.e.s.v,s.e.t.v].some(v=>v===e.s.v||v===e.t.v)&&s.r.some(x=>r.includes(x)))){out.sharedEndpointRejections++;continue}found=r;break}ok(found!==null,"late assignment");for(let x of found)loads.set(x,(loads.get(x)||0)+1);selected.push({e,r:found});}
  for(let [x,l]of loads){ok(l<=selected.length,"load");out.assignmentLoadChecks++}}
  // Saturated offsets impose at most two neighbours per offset on any label set.
  for(let n=5;n<40;n++){let T=Array.from({length:n},(_,i)=>i*i+2*i),caps=new Set(T.slice(1,Math.min(n,6)).map(t=>t-T[0]));for(let x of T){let hits=T.filter(y=>y!==x&&caps.has(Math.abs(y-x))).length;ok(hits<=2*caps.size,"saturation degree");out.saturationChecks++;if(hits>0)out.positiveSaturation++}}
- ok(out.positiveProduct>0&&out.positiveCauchyResiduals>0&&out.nativeComparisons>0&&out.positiveOldErasure>0&&out.reuseRejections>0&&out.positiveSaturation>0,"vacuous regression");return out;
+ ok(out.positiveProduct>0&&out.positiveCauchyResiduals>0&&out.nativeComparisons>0&&out.positiveOldErasure>0&&out.reuseRejections>0&&out.sharedEndpointRejections>0&&out.positiveSaturation>0,"vacuous regression");return out;
 }
 console.log(JSON.stringify(regression()));
