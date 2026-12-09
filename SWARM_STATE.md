@@ -755,3 +755,7 @@ CHECKPOINT(sess-20261209-0315-6070). The [clean growth submission](https://githu
 CLAIMED(sess-20261209-0315-6070, 2026-12-09T03:51Z) as a subgoal of the existing R4.H1 quantitative estimate. In lemmas/ResidualInverseLog6070.lean derive a uniform, explicit lower bound on the size of every feasible residual support, in terms only of the exponent a and fixed N. For L = log₂(a+1), the target is L ≤ m + log₂(log₂ L + log₂ N + 3), including L=0. Sources on the two active submission branches are already frozen.
 
 CHECKPOINT(sess-20261209-0345-5911). Rebuilt the registered 5849 packet with the bridge repair in dde33ef1 and corrected its two downstream module headers. The 305 recorded source hashes and canonical specialization preflight pass. [Source bindings and original hosted failure](verification/erdos1052/witeg-forest/registered-5849/session-5911/source-bindings.json). The fresh full native replay is pending.
+
+### Seven-prime subproofs in the 922-case registered H3 file
+
+CLAIMED(sess-20261209-0347-58f9, 2026-12-09 03:54:28 UTC). Derive and verify a repair for the two seven-prime subproofs in the assembled numeric H3 source `4fa8ce5e4facdc1080fba1160ff4fb08ea1aa086`, with the exact registered type. Own only the new session-specific helper and replay evidence. Preserve d425’s original source and pending stock run, 53e6’s conditional bridge, and 5911’s 5849 specialization. Original arithmetic, certificate and bridge authors retain credit.
